@@ -67,6 +67,11 @@ const zuSchritt = (n: 1 | 2 | 3 | 4 | 5) => {
   else if (n === 2 || n === 3) fireEvent.click(station(2));
   else fireEvent.click(station(3));
   if (n === 3) fireEvent.click(screen.getAllByRole('button', { name: /^Teilgruppen (einrichten|bearbeiten)$/ })[0]);
+  // Schritt 4 von früher: der Abschnitt „Material“ der Station Szenario, aufgeklappt (sein Inhalt entsteht erst beim Öffnen).
+  if (n === 4) {
+    const material = screen.getByText('Material und freie Inhalte für die Phasen').closest('details')!;
+    if (!material.open) fireEvent.click(material.querySelector('summary')!);
+  }
 };
 const propose = (text: string) => {
   fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: text } });

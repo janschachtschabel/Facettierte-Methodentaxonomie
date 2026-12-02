@@ -76,7 +76,8 @@ export function Seitenleiste({
     );
   }
   const schritte = schritteNachRollen(block?.durchfuehrung || []);
-  const abweichend = gruppen.filter((g) => g.zelle && g.zelle.art !== 'gleich');
+  // Im Ablauf stehen nur Gruppen, die eine andere Methode mit eigenen Schritten haben; Hilfen stehen einmal, unter „Teilgruppen in dieser Phase“.
+  const abweichend = gruppen.filter((g) => g.zelle && (g.zelle.art === 'tausch' || g.zelle.art === 'eigen'));
   const schritteVon = (k?: string) => (k ? blocksById.get(k)?.durchfuehrung || [] : []);
 
   return (

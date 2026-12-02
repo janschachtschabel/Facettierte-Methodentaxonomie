@@ -1537,7 +1537,7 @@ export function PlannerPage() {
             <li key={z.baustein}>
               <strong>{z.name}</strong> {z.grund}.
               {z.merkmal && (
-                <div className="muted" style={{ fontSize: 12 }}>
+                <div className="muted bk-klein">
                   Merkmal: {z.merkmal}
                   {z.wfeld ? ` · W-Feld: ${z.wfeld}` : ''}
                 </div>
@@ -1728,7 +1728,7 @@ export function PlannerPage() {
       .flatMap((s) => {
         const z = s.spur!.zellen.find((x) => x.stepKey === stepKey);
         return z && z.art !== 'gleich' && z.status !== 'abgelehnt'
-          ? [{ gruppe: s.gruppe.label, text: `${z.text}${z.status === 'offen' ? ' (Vorschlag, nicht übernommen)' : ''}` }]
+          ? [{ gruppe: s.gruppe.label, text: `${z.text}${z.status === 'offen' ? ' (Vorschlag, noch nicht entschieden)' : ''}` }]
           : [];
       });
   rollenFuerDruck.current = () => ({
@@ -1754,7 +1754,7 @@ export function PlannerPage() {
       id: 2,
       label: 'Ablauf',
       sub: hasFlow
-        ? `${scenarioRows.length} Phasen für die ganze Klasse${
+        ? `${zeitModell.haupt.length} ${zeitModell.haupt.length === 1 ? 'Phase' : 'Phasen'} für die ganze Klasse${
             subgroups.length
               ? ` · ${subgroups.length} ${subgroups.length === 1 ? 'Teilgruppe' : 'Teilgruppen'}${adjustmentsNow.length ? ` · ${adjustmentsNow.length} ${adjustmentsNow.length === 1 ? 'Methode' : 'Methoden'} angepasst` : ''}`
               : ''
@@ -2216,7 +2216,7 @@ export function PlannerPage() {
                   </div>
                 )}
                 {verstanden.fehlt.length > 0 && (
-                  <p className="muted" style={{ fontSize: 12.5, margin: '4px 0 0' }}>
+                  <p className="muted bk-klein" style={{ margin: '4px 0 0' }}>
                     Der Ablauf entsteht auch mit Lücken. Was du ergänzt, gilt beim nächsten Vorschlag.
                   </p>
                 )}
@@ -2404,7 +2404,7 @@ export function PlannerPage() {
             <summary>
               Mehr Angaben (freiwillig)
               <small>
-                : Fach, Stufe, Vorwissen, Sprachniveau, Komplexität, Funktionskette, Lernziele, Klassengröße, Lehrende, Fachausstattung, Technik,
+                Fach, Stufe, Vorwissen, Sprachniveau, Komplexität, Funktionskette, Lernziele, Klassengröße, Lehrende, Fachausstattung, Technik,
                 Lesen und Schreiben, Termine, Nachweis, Bewertung, Einheit, Planungsprofil, Begleitziel
               </small>
             </summary>
@@ -3001,7 +3001,12 @@ export function PlannerPage() {
                         </span>
                       ) : null}
                     </p>
-                    {SPRUNGZIEL[rueckfrage.merkmal] ? (
+                    {rueckfrage.merkmal === 'participants' && !gruppeSize && Number(matchResult?.kriterien?.gruppe) > 0 ? (
+                      // Die Prüfung liest nichts aus dem Freitext; die Zahl aus dem Text geht erst auf Klick in das Feld.
+                      <button type="button" className="bk-btn bk-btn--klein" onClick={() => setGruppeSize(String(Number(matchResult?.kriterien?.gruppe)))}>
+                        {Number(matchResult?.kriterien?.gruppe)} Lernende aus deinem Text übernehmen
+                      </button>
+                    ) : SPRUNGZIEL[rueckfrage.merkmal] ? (
                       <button type="button" className="bk-btn bk-btn--klein" onClick={() => springeZuFeld(SPRUNGZIEL[rueckfrage.merkmal]!)}>
                         Jetzt angeben
                       </button>
@@ -3085,11 +3090,11 @@ export function PlannerPage() {
                     {f3.fmt3 ? (
                       fmt3Suche.art === 'liste' ? (
                         <span>
-                          Katalogangaben ungeprüft:{' '}
+                          Katalogangaben ungeprüft ·{' '}
                           {klassen.haeufigste
                             ? klassen.alleGleich
-                              ? `alle Methoden ${klassenLabel(klassen.haeufigste)}`
-                              : `die meisten Methoden ${klassenLabel(klassen.haeufigste)}; Abweichungen stehen am Block`
+                              ? `Prüfung nach FMT 3.0 für alle Methoden: „${klassenLabel(klassen.haeufigste)}“`
+                              : `Prüfung nach FMT 3.0 für die meisten Methoden: „${klassenLabel(klassen.haeufigste)}“; Abweichungen stehen am Block`
                             : 'keine Methode des Ablaufs ist in der Methodensuche'}
                           .
                         </span>
@@ -3360,7 +3365,7 @@ export function PlannerPage() {
               onVoll={handlePrintPdf}
               material={
                 <>
-                  <Abschnitt titel="Material und freie Inhalte für die Phasen" zusatz={`${totalAttachedOer} freie Materialien · ${generatedMaterials.length} eigene`} offen={materialAuf}>
+                  <Abschnitt titel="Material und freie Inhalte für die Phasen" zusatz={`${totalAttachedOer} freie Materialien · ${generatedMaterials.length} eigene`} offen={materialAuf} spaet>
                     <div className="no-print" style={{ marginBottom: 'var(--s4)' }}>
                       <p className="bk-klein" style={{ marginBottom: 'var(--s2)' }}>
                         Für welche Phase suchst du Material? Klicke sie im Zeitband an.

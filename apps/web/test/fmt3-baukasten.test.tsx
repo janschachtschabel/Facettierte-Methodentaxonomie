@@ -363,6 +363,23 @@ describe('Baukasten-Seite mit FMT 3.0', () => {
     const fokus = document.activeElement as HTMLElement;
     expect(fokus.closest('details')?.open ?? true).toBe(true);
   });
+
+  it('Arbeitsfläche: höchstens eine Rückfrage; die Zahl aus dem Text geht erst auf Klick in die Prüfung (Paket 7)', async () => {
+    await renderPlanner();
+    fireEvent.change(screen.getByLabelText('Lernhandlung'), { target: { value: 'act.explain' } });
+    fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: 'Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende' } });
+    fireEvent.click(screen.getAllByRole('button', { name: /Ablauf vorschlagen/ })[0]);
+    const frage = await screen.findByRole('region', { name: 'Offene Rückfrage' }, { timeout: 5000 });
+    expect(screen.getAllByRole('region', { name: 'Offene Rückfrage' })).toHaveLength(1);
+    await waitFor(() => expect(frage.textContent).toContain(UI.rueckfragen.participants as string), { timeout: 5000 });
+    // Nichts aus dem Freitext ist übertragen, bis die Lehrkraft es bestätigt.
+    expect((screen.getByLabelText('Lernende gesamt') as HTMLInputElement).value).toBe('');
+    fireEvent.click(within(frage).getByRole('button', { name: '26 Lernende aus deinem Text übernehmen' }));
+    expect((screen.getByLabelText('Lernende gesamt') as HTMLInputElement).value).toBe('26');
+    await waitFor(() => expect(screen.queryByRole('region', { name: 'Offene Rückfrage' })?.textContent ?? '').not.toContain(UI.rueckfragen.participants as string), {
+      timeout: 5000
+    });
+  });
 });
 
 /* ---------------------------------------------------------------- Differenzierungsseite */

@@ -22,7 +22,8 @@ export function Abschnitt({
   const [geoeffnet, setGeoeffnet] = useState(Boolean(offen));
   return (
     <details className="bk-auf" id={id} open={offen || undefined} onToggle={(e) => setGeoeffnet((e.currentTarget as HTMLDetailsElement).open || geoeffnet)}>
-      <summary>
+      {/* Der Klick legt den Inhalt sofort an; das toggle-Ereignis folgt im Browser erst danach. */}
+      <summary onClick={() => setGeoeffnet(true)}>
         <span>{titel}</span>
         {zusatz ? <small>{zusatz}</small> : null}
       </summary>

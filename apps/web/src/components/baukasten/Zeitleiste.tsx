@@ -21,6 +21,9 @@ export interface SpurEintrag {
 
 const ZELL_ART: Record<SpurZelle['art'], string> = { gleich: 'wie alle', hilfe: 'Hilfe', tausch: 'andere Methode', eigen: 'eigene Methode' };
 const STATUS: Record<SpurZelle['status'], string> = { offen: 'Entscheidung offen', uebernommen: 'übernommen', abgelehnt: 'nicht übernommen' };
+const ZELL_KOPF: Record<SpurZelle['art'], string> = { gleich: 'Wie alle', hilfe: 'Hilfe', tausch: 'Andere Methode', eigen: 'Eigene Methode' };
+/** Der Inhalt einer Zelle ohne die vorangestellte Art („Hilfe: …“ wird zu „…“). */
+const zellInhalt = (text: string) => text.replace(/^(Hilfe|Andere Methode|Eigene Methode):\s*/, '');
 
 export function Zeitleiste({
   modell,
@@ -126,7 +129,7 @@ export function Zeitleiste({
           const an = Boolean(spur);
           return (
             <div key={gruppe.id} className="bk-spur" data-neu={neu || undefined}>
-              <div className="bk-spurname">
+              <div className="bk-spurname bk-spurname--gruppe">
                 <span>
                   {gruppe.label}
                   {an && spur ? (
@@ -140,6 +143,16 @@ export function Zeitleiste({
                   ) : (
                     <small>ausgeschaltet</small>
                   )}
+                </span>
+                <span className="bk-spur-steuer">
+                  <button
+                    type="button"
+                    role="switch"
+                    className="bk-schalter"
+                    aria-checked={an}
+                    aria-label={`Spur ${gruppe.label} ${an ? 'ausschalten' : 'einschalten'}`}
+                    onClick={() => onSchalten(gruppe.id, !an)}
+                  />
                   <span className="bk-spur-anzahl">
                     <label htmlFor={`bk-anzahl-${gruppe.id}`}>Lernende</label>
                     <input
@@ -157,14 +170,6 @@ export function Zeitleiste({
                     />
                   </span>
                 </span>
-                <button
-                  type="button"
-                  role="switch"
-                  className="bk-schalter"
-                  aria-checked={an}
-                  aria-label={`Spur ${gruppe.label} ${an ? 'ausschalten' : 'einschalten'}`}
-                  onClick={() => onSchalten(gruppe.id, !an)}
-                />
               </div>
               {an && spur && spur.geprueft && !veraltet ? (
                 <div className="bk-strecke" role="group" aria-label={`Abweichungen von ${gruppe.label}`} style={{ gridTemplateColumns: spalten }}>
@@ -189,8 +194,12 @@ export function Zeitleiste({
                         aria-label={`${gruppe.label}, Phase ${phase?.nr}: ${ZELL_ART[z.art]}, ${STATUS[z.status]}`}
                         onClick={() => onZelle(z.stepKey, gruppe.id)}
                       >
-                        {z.text}
-                        {z.status === 'offen' ? '' : ` (${STATUS[z.status]})`}
+                        {/* Kurz in der Spur: Art und höchstens zwei Zeilen Inhalt; der volle Text steht in der Seitenleiste. */}
+                        <b>{ZELL_KOPF[z.art]}</b>
+                        <span className="bk-zelle-text" aria-hidden="true">
+                          {zellInhalt(z.text)}
+                        </span>
+                        <small aria-hidden="true">{STATUS[z.status]}</small>
                       </button>
                     );
                   })}
