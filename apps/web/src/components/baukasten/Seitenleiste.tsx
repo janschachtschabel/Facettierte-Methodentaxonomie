@@ -1,0 +1,294 @@
+/**
+ * Seitenleiste der Arbeitsfläche (Paket 7) zur gewählten Phase: Ablauf der Methode Schritt für Schritt nach Rollen
+ * (dazu, was aktive Teilgruppen anders tun), Prüfung nach FMT 3.0 für die Methode, Teilgruppen in dieser Phase mit
+ * „Übernehmen“ und „Nicht übernehmen“, Material und der Weg zur Methodenseite, und „Methode tauschen“ mit nur den
+ * Methoden, die in den Rahmen dieser Phase gehen.
+ */
+import type { ReactNode } from 'react';
+import { Link } from 'react-router-dom';
+import type { Baustein, fmt3 } from '@fmt/core';
+import { useFmt3 } from '../../data/Fmt3Context.js';
+import { TeilgruppenKarte } from '../fmt3/Baukasten3.js';
+import { HINWEIS_ROLLEN, schritteNachRollen } from '../../planner/ablaufRollen.js';
+import type { LearnerGroup, ScenarioPhaseRow } from '../../planner/scenarioModel.js';
+import type { SpurZelle } from '../../planner/teilgruppenSpur.js';
+import type { TauschKandidat } from '../../planner/tauschKandidaten.js';
+import { KlassenMarke } from './KlassenMarke.js';
+
+export interface PhasenGruppe {
+  gruppe: LearnerGroup;
+  zelle?: SpurZelle;
+  /** Befunde des Adapters nach FMT 3.0 für diese Phase und Gruppe. */
+  befund?: fmt3.TeilgruppenPruefung;
+}
+
+export interface TauschZustand {
+  offen: boolean;
+  /** Warum diese Phase nicht hier getauscht wird (eingebettete Methode, Zweig, Phase außerhalb des Hauptablaufs). */
+  nichtHier?: string;
+  kandidaten: TauschKandidat[] | null;
+}
+
+export function Seitenleiste({
+  row,
+  block,
+  begriffe,
+  pruefung3,
+  gruppen,
+  blocksById,
+  ohneAuswahl,
+  materialZahl,
+  tausch,
+  onTauschOeffnen,
+  onTauschen,
+  onUebernehmen,
+  onNichtUebernehmen,
+  onZuruecknehmen,
+  onMaterial,
+  onTeilgruppen,
+  klassenLabel
+}: {
+  row: ScenarioPhaseRow | null;
+  block?: Baustein;
+  begriffe: { lehrende: string; lernende: string };
+  pruefung3: ReactNode;
+  gruppen: PhasenGruppe[];
+  blocksById: Map<string, Baustein>;
+  ohneAuswahl?: ReactNode;
+  materialZahl: number;
+  tausch: TauschZustand;
+  onTauschOeffnen: () => void;
+  onTauschen: (k: TauschKandidat) => void;
+  onUebernehmen: (z: SpurZelle, g: LearnerGroup) => void;
+  onNichtUebernehmen: (z: SpurZelle, g: LearnerGroup) => void;
+  onZuruecknehmen: (z: SpurZelle, g: LearnerGroup) => void;
+  onMaterial: () => void;
+  onTeilgruppen: () => void;
+  klassenLabel: (klasse: string) => string;
+}) {
+  const { fmt3: b3 } = useFmt3();
+  if (!row) {
+    return (
+      <aside className="bk-seite" aria-labelledby="bk-seite-titel">
+        <h2 id="bk-seite-titel">Phase</h2>
+        {ohneAuswahl ?? <p className="muted">Wähle eine Phase in der Zeitleiste.</p>}
+      </aside>
+    );
+  }
+  const schritte = schritteNachRollen(block?.durchfuehrung || []);
+  // Im Ablauf stehen nur Gruppen, die eine andere Methode mit eigenen Schritten haben; Hilfen stehen einmal, unter „Teilgruppen in dieser Phase“.
+  const abweichend = gruppen.filter((g) => g.zelle && (g.zelle.art === 'tausch' || g.zelle.art === 'eigen'));
+  const schritteVon = (k?: string) => (k ? blocksById.get(k)?.durchfuehrung || [] : []);
+
+  return (
+    <aside className="bk-seite" aria-labelledby="bk-seite-titel">
+      <section className="bk-seite-kopf">
+        <p className="muted bk-klein">
+          Phase {row.orderLabel} · <span data-katalogtext>{row.phaseLabel}</span> · <span className="bk-num">{row.durationMin} min</span>
+        </p>
+        <h2 id="bk-seite-titel" data-katalogtext>
+          {row.methodName}
+        </h2>
+        {row.socialForm ? (
+          <p className="muted bk-klein" data-katalogtext>
+            {row.socialForm}
+          </p>
+        ) : null}
+      </section>
+
+      <section aria-labelledby="bk-seite-ablauf">
+        <h3 id="bk-seite-ablauf">So läuft die Methode ab</h3>
+        {schritte.length ? (
+          <>
+            <ol className="bk-rollen">
+              {schritte.map((s) => (
+                <li key={s.nr}>
+                  <span className="bk-rollen-nr bk-num">{s.nr}</span>
+                  <dl className="bk-rolle">
+                    {s.wer === 'gemeinsam' ? (
+                      <>
+                        <dt>Gemeinsam</dt>
+                        <dd data-katalogtext>{s.text}</dd>
+                      </>
+                    ) : s.wer === 'vorbereitung' ? (
+                      <>
+                        <dt>Vorbereitung</dt>
+                        <dd data-katalogtext>{s.text}</dd>
+                      </>
+                    ) : (
+                      <>
+                        <dt>{begriffe.lehrende}</dt>
+                        <dd data-ergaenzt={s.ergaenzt === 'lehrkraft' || undefined} {...(s.ergaenzt === 'lehrkraft' ? {} : { 'data-katalogtext': true })}>
+                          {s.lehrkraft}
+                        </dd>
+                        <dt>{begriffe.lernende}</dt>
+                        <dd data-ergaenzt={s.ergaenzt === 'lernende' || undefined} {...(s.ergaenzt === 'lernende' ? {} : { 'data-katalogtext': true })}>
+                          {s.lernende}
+                        </dd>
+                      </>
+                    )}
+                  </dl>
+                </li>
+              ))}
+            </ol>
+            <p className="muted bk-klein" style={{ marginTop: 'var(--s3)' }}>
+              {HINWEIS_ROLLEN}
+            </p>
+          </>
+        ) : (
+          <p className="muted">Der Katalog nennt für diese Methode keine Schritte.</p>
+        )}
+        {abweichend.map(({ gruppe, zelle }) => (
+          <div key={gruppe.id} className="bk-abweichung">
+            <strong>{gruppe.label}</strong>
+            <p>
+              {zelle!.text}
+              {zelle!.status === 'offen' ? ' (Vorschlag, noch nicht entschieden)' : zelle!.status === 'abgelehnt' ? ' (nicht übernommen)' : ''}
+            </p>
+            {zelle!.art === 'tausch' && zelle!.vorschlag && (
+              <ol className="bk-klein" style={{ margin: 'var(--s1) 0 0', paddingLeft: '1.2em' }}>
+                {schritteVon(zelle!.vorschlag.zuKennung).map((t) => (
+                  <li key={t} data-katalogtext>
+                    {t}
+                  </li>
+                ))}
+              </ol>
+            )}
+          </div>
+        ))}
+        {(block?.material?.length || block?.hinweis) && (
+          <details className="bk-auf" style={{ marginTop: 'var(--s3)' }}>
+            <summary>Material und Hinweise der Methode</summary>
+            {block?.material?.length ? (
+              <p className="bk-klein">
+                <strong>Material:</strong> <span data-katalogtext>{block.material.join(', ')}</span>
+              </p>
+            ) : null}
+            {block?.hinweis ? (
+              <p className="bk-klein" style={{ marginTop: 'var(--s2)' }} data-katalogtext>
+                {block.hinweis}
+              </p>
+            ) : null}
+          </details>
+        )}
+      </section>
+
+      {b3 && (
+        <section aria-labelledby="bk-seite-pruefung">
+          <h3 id="bk-seite-pruefung">Prüfung dieser Methode nach FMT 3.0</h3>
+          {pruefung3}
+        </section>
+      )}
+
+      <section aria-labelledby="bk-seite-teilgruppen">
+        <h3 id="bk-seite-teilgruppen">Teilgruppen in dieser Phase</h3>
+        {gruppen.length === 0 ? (
+          <p className="muted bk-klein">
+            Keine Teilgruppe eingeschaltet.{' '}
+            <button type="button" className="bk-link bk-klein" onClick={onTeilgruppen}>
+              Teilgruppen einrichten
+            </button>
+          </p>
+        ) : (
+          gruppen.map(({ gruppe, zelle, befund }) => (
+            <div key={gruppe.id} className="bk-abweichung">
+              <strong>{gruppe.label}</strong>
+              <p className="bk-klein">
+                {!zelle ? 'Noch nicht geprüft.' : zelle.art === 'gleich' ? 'Arbeitet wie alle.' : zelle.text}
+                {zelle && zelle.art !== 'gleich' && zelle.status !== 'offen' ? ` (${zelle.status === 'uebernommen' ? 'übernommen' : 'nicht übernommen'})` : ''}
+              </p>
+              {zelle && (zelle.art === 'hilfe' || zelle.art === 'tausch') && (
+                <div className="bk-aktionen">
+                  {zelle.status === 'offen' ? (
+                    <>
+                      <button type="button" className="bk-btn bk-btn--klein" aria-label={`${zelle.text} für ${gruppe.label} übernehmen`} onClick={() => onUebernehmen(zelle, gruppe)}>
+                        Übernehmen
+                      </button>
+                      <button type="button" className="bk-btn bk-btn--klein" aria-label={`${zelle.text} für ${gruppe.label} nicht übernehmen`} onClick={() => onNichtUebernehmen(zelle, gruppe)}>
+                        Nicht übernehmen
+                      </button>
+                    </>
+                  ) : (
+                    <button type="button" className="bk-btn bk-btn--klein" aria-label={`Entscheidung zu ${zelle.text} für ${gruppe.label} zurücknehmen`} onClick={() => onZuruecknehmen(zelle, gruppe)}>
+                      Entscheidung zurücknehmen
+                    </button>
+                  )}
+                </div>
+              )}
+              {befund && b3 && (
+                <details className="bk-auf" style={{ marginTop: 'var(--s2)' }}>
+                  <summary>Befunde nach FMT 3.0</summary>
+                  <div data-fmt3-bereich="teilgruppe-phase">
+                    <TeilgruppenKarte t={befund} ui={b3.uiTexte} phase={`${row.orderLabel} · ${row.methodName}`} />
+                  </div>
+                </details>
+              )}
+            </div>
+          ))
+        )}
+      </section>
+
+      <section aria-labelledby="bk-seite-material">
+        <h3 id="bk-seite-material">Material und freie Inhalte</h3>
+        <p className="bk-klein muted">
+          {materialZahl ? `${materialZahl} ${materialZahl === 1 ? 'Material' : 'Materialien'} angehängt.` : 'Noch nichts angehängt.'}
+        </p>
+        <div className="bk-aktionen">
+          <button type="button" className="bk-btn bk-btn--klein" onClick={onMaterial}>
+            Material für diese Phase suchen
+          </button>
+          {row.methodId && (
+            <Link className="bk-link bk-klein" to={`/methoden/${row.methodId}`}>
+              Zur Methodenseite
+            </Link>
+          )}
+        </div>
+      </section>
+
+      <section aria-labelledby="bk-seite-tausch">
+        <h3 id="bk-seite-tausch">Andere Methode</h3>
+        {tausch.nichtHier ? (
+          <p className="bk-klein muted">{tausch.nichtHier}</p>
+        ) : (
+          <>
+            <button type="button" className="bk-btn bk-btn--klein" aria-expanded={tausch.offen} onClick={onTauschOeffnen}>
+              Methode tauschen
+            </button>
+            {tausch.offen && tausch.kandidaten && (
+              <div data-fmt3-bereich="tausch">
+                {tausch.kandidaten.length === 0 ? (
+                  <p className="bk-klein" style={{ marginTop: 'var(--s3)' }}>
+                    Keine weitere Methode für diese Phase: Keine andere Methode deckt Lernfunktion, Zeit, Gruppengröße und Raum dieser Phase.
+                  </p>
+                ) : (
+                  <ul className="bk-kandidaten">
+                    {tausch.kandidaten.map((k) => (
+                      <li key={k.baustein}>
+                        <span>
+                          <span data-katalogtext>{k.name}</span>
+                          <small>
+                            <span className="bk-num">{k.dauerMin} min</span>
+                            {k.klasse ? (
+                              <>
+                                {' · '}
+                                <KlassenMarke klasse={k.klasse} label={klassenLabel(k.klasse)} />
+                              </>
+                            ) : null}
+                            {k.warnungen.length ? ` · ${k.warnungen.length} ${k.warnungen.length === 1 ? 'Hinweis' : 'Hinweise'}` : ''}
+                          </small>
+                        </span>
+                        <button type="button" className="bk-btn bk-btn--klein" aria-label={`${k.name} einsetzen`} onClick={() => onTauschen(k)}>
+                          Einsetzen
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </>
+        )}
+      </section>
+    </aside>
+  );
+}

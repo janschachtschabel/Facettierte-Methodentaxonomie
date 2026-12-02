@@ -21,7 +21,7 @@ type Ui = fmt3.UiTexte;
 /** Name des Hinweises über dem Ablauf (Design D8). */
 export const ABLAUF_TITEL = 'Ablaufvorlage, ungeprüft';
 
-const zusagegrenzen = (ui: Ui | undefined): Record<string, string> => ui?.zusagegrenzen ?? fmt3.FMT3_ZUSAGEGRENZEN;
+export const zusagegrenzen = (ui: Ui | undefined): Record<string, string> => ui?.zusagegrenzen ?? fmt3.FMT3_ZUSAGEGRENZEN;
 
 /* ---------------------------------------------------------------- Schritt 1 */
 
@@ -287,7 +287,7 @@ function SprungKnopf({ ziel, onSprung, children }: { ziel?: string; onSprung: (f
   );
 }
 
-function EintragKarte({
+export function EintragKarte({
   e,
   ui,
   name,
@@ -554,7 +554,7 @@ export const DIFF_GRENZE =
   'Keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg.';
 const E50_TEXT = 'Reihenfolge der Anpassungen (E50): Zugang → Unterstützung → Rolle → Methodenwechsel';
 
-function TeilgruppenKarte({ t, ui, phase }: { t: fmt3.TeilgruppenPruefung; ui: Ui; phase: string }) {
+export function TeilgruppenKarte({ t, ui, phase }: { t: fmt3.TeilgruppenPruefung; ui: Ui; phase: string }) {
   const kopf = (
     <div className="fmt3-bk-eintrag-kopf">
       <span className="fmt3-bk-name">

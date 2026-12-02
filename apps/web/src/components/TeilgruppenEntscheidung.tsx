@@ -90,7 +90,24 @@ export function TeilgruppenEntscheidung({
           <section key={g.id} className="tg-gruppe" role="region" aria-label={`Entscheidung für ${g.label}`}>
             <div className="tg-gruppe-kopf">
               <strong>{g.label}</strong>
-              {g.count ? <span className="muted"> · {g.count} Lernende</span> : null}
+              {onGroupChange ? (
+                <label className="tg-anzahl">
+                  Lernende in dieser Teilgruppe
+                  <input
+                    type="number"
+                    min={1}
+                    inputMode="numeric"
+                    placeholder="nicht angegeben"
+                    value={g.count ?? ''}
+                    onChange={(e) => {
+                      const n = Number(e.target.value);
+                      onGroupChange(g.id, { count: e.target.value && n > 0 ? Math.round(n) : undefined });
+                    }}
+                  />
+                </label>
+              ) : g.count ? (
+                <span className="muted"> · {g.count} Lernende</span>
+              ) : null}
             </div>
             {onGroupChange && (
               <fieldset className="tg-kann">

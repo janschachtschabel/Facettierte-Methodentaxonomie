@@ -1,0 +1,1200 @@
+/*
+ * Szenario-Baukasten, Richtung „Zeitleiste“ (Paket 7). Vorlage: docs/fmt3/ui/prototyp-baukasten.html (?v=3).
+ * Ein System: eine Knopfart in zwei Ausprägungen (ein gefüllter Hauptknopf je Ansicht, sonst Umriss), eine Kartenart,
+ * Radius 8, Abstände 4/8/12/16/24/32/48/64. Hervorhebung über Kontrast, nicht über Farbflächen. Höchstens zwei Ebenen.
+ * Bewegung: Druck scale(.97), Zuschalten einer Spur 200 ms ease-out (opacity/transform), nichts animiert Höhe,
+ * keine Animation auf Tastaturaktionen oder beim Wechsel der Auswahl.
+ */
+
+.bk {
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 24px;
+  --s6: 32px;
+  --s7: 48px;
+  --s8: 64px;
+  --bk-r: 8px;
+  --bk-block-min: 92px;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  font-size: 16.5px;
+}
+
+.bk p {
+  margin: 0;
+}
+.bk .muted {
+  color: var(--ink-2);
+}
+.bk-num {
+  font-variant-numeric: tabular-nums;
+}
+.bk-measure {
+  max-width: 62ch;
+}
+.bk-lbl {
+  display: block;
+  font: 500 14px/1.3 var(--display);
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+.bk h1 {
+  font-size: clamp(30px, 3.4vw, 44px);
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.bk h2 {
+  font-size: 26px;
+  margin: 0;
+}
+.bk h3 {
+  font-size: 19px;
+  margin: 0;
+}
+
+/* ------------------------------------------------------------------ Knöpfe */
+
+.bk-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: var(--bk-r);
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--ink);
+  font: 600 16px/1.2 var(--display);
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms ease,
+    border-color 150ms ease;
+}
+.bk-btn:active:not(:disabled) {
+  transform: scale(0.97);
+  transition-duration: 90ms;
+}
+.bk-btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+.bk-btn--haupt {
+  background: var(--dA);
+  border-color: var(--dA);
+  color: var(--on-domain);
+}
+.bk-btn--klein {
+  min-height: 36px;
+  padding: 0 12px;
+  font-size: 15px;
+}
+.bk-btn[aria-pressed='true'],
+.bk-btn[aria-expanded='true'] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.bk-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  min-height: 0;
+  text-align: left;
+  color: var(--dA);
+  font: 600 16px/1.4 var(--display);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  .bk-btn:hover:not(:disabled) {
+    border-color: var(--ink-2);
+  }
+  .bk-btn--haupt:hover:not(:disabled) {
+    border-color: var(--dA);
+    filter: brightness(1.08);
+  }
+  .bk-link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+@media (max-width: 760px) {
+  .bk-btn {
+    min-height: 48px;
+  }
+  .bk-btn--klein {
+    min-height: 44px;
+  }
+}
+
+/* Innerhalb des Baukastens bleibt ein Knopf gefüllt; ältere Teile mit eigenem Hauptknopf zeigen ihn als Umriss. */
+.bk .btn-primary {
+  background: var(--surface);
+  border-color: var(--ink-2);
+  color: var(--ink);
+}
+.bk .btn {
+  min-height: 36px;
+}
+
+.bk-feld {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--bk-r);
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 16px/1.4 var(--text);
+  transition:
+    border-color 140ms ease,
+    box-shadow 140ms ease;
+}
+.bk-feld:focus {
+  outline: 0;
+  border-color: var(--dA);
+  box-shadow: 0 0 0 3px var(--dA-soft);
+}
+textarea.bk-feld {
+  resize: vertical;
+  line-height: 1.5;
+}
+
+/* Schalter (role=switch) */
+.bk-schalter {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 26px;
+  border-radius: 999px;
+  border: 0;
+  padding: 0;
+  background: var(--rule);
+  cursor: pointer;
+  transition: background-color 180ms ease;
+}
+.bk-schalter::after {
+  content: '';
+  position: absolute;
+  left: 3px;
+  top: 3px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  transition: transform 180ms var(--ease-out);
+}
+.bk-schalter[aria-checked='true'] {
+  background: var(--group);
+}
+.bk-schalter[aria-checked='true']::after {
+  transform: translateX(18px);
+}
+/* Unsichtbare Fläche: der Schalter trifft auch als 44 × 44. */
+.bk-schalter::before {
+  content: '';
+  position: absolute;
+  inset: -9px 0;
+}
+
+/* Stempel und Zusageklassen: Punkt und Wort */
+.bk-stempel {
+  display: inline-block;
+  font: 500 14px/1.3 var(--display);
+  color: var(--ink-2);
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  padding: 3px 10px;
+  white-space: nowrap;
+}
+.bk-klasse {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font: 500 14.5px/1.2 var(--display);
+  white-space: nowrap;
+}
+.bk-klasse i {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--ink-2);
+  flex: none;
+}
+.bk-klasse--gestuetzt i {
+  background: var(--dC);
+}
+.bk-klasse--klaeren i {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--dB);
+}
+.bk-klasse--konflikt i {
+  background: var(--err);
+  border-radius: 2px;
+}
+.bk-klasse--idee i {
+  background: transparent;
+  box-shadow: inset 0 0 0 2px var(--ink-2);
+}
+.bk-hinweis {
+  border-left: 3px solid var(--dB);
+  padding: 2px 0 2px var(--s4);
+}
+
+/* Aufklappbare Abschnitte */
+.bk-auf {
+  border-top: 1px solid var(--rule);
+}
+.bk-auf > summary {
+  position: relative;
+  display: block;
+  min-height: 52px;
+  padding: var(--s3) 0 var(--s3) 28px;
+  cursor: pointer;
+  list-style: none;
+  font: 600 17px/1.5 var(--display);
+  color: var(--ink);
+}
+.bk-auf > summary::-webkit-details-marker {
+  display: none;
+}
+.bk-auf > summary::before {
+  content: '+';
+  position: absolute;
+  left: 0;
+  top: var(--s3);
+  width: 20px;
+  color: var(--dA);
+  font-weight: 700;
+}
+.bk-auf[open] > summary::before {
+  content: '–';
+}
+/* Die kurze Angabe steht unter dem Titel, damit lange Listen den Titel nicht zusammendrücken. */
+.bk-auf > summary small {
+  display: block;
+  max-width: 62ch;
+  margin-top: var(--s1);
+  font: 500 14px/1.45 var(--display);
+  color: var(--ink-2);
+}
+.bk-auf-inhalt {
+  padding: 0 0 var(--s5);
+}
+
+/* „Mehr Angaben“: Gruppen mit Trennlinie, Felder im Raster, Beschriftung über dem Feld */
+.bk-angaben {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  margin: var(--s3) 0 var(--s5);
+}
+.bk-angabe-gruppe {
+  padding-top: var(--s4);
+  border-top: 1px solid var(--rule);
+}
+.bk-angabe-titel {
+  font: 600 16px/1.3 var(--display);
+}
+.bk-angabe-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(216px, 1fr));
+  gap: var(--s3) var(--s4);
+  margin-top: var(--s2);
+  align-items: end;
+}
+.bk-angabe-raster--breit {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: var(--s3);
+}
+.bk-angabe-raster--schmal {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  max-width: 640px;
+}
+.bk-angabe-feld {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  font: 600 14px/1.3 var(--display);
+}
+.bk-angabe-feld > input,
+.bk-angabe-feld > select,
+.bk-angabe-feld > textarea {
+  width: 100%;
+}
+.bk-angabe-kreuze {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  align-items: center;
+  margin-top: var(--s3);
+}
+.bk-angabe-kreuz {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  cursor: pointer;
+}
+.bk-angabe-hinweis {
+  margin: var(--s2) 0 0;
+  max-width: 62ch;
+  font-size: 15px;
+}
+
+/* ------------------------------------------------------------------ Kopf und Schrittleiste */
+
+.bk-kopfzeile {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  flex-wrap: wrap;
+}
+.bk-werkzeuge {
+  display: flex;
+  gap: var(--s2);
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.bk-schritte {
+  margin: var(--s4) 0 var(--s5);
+  display: flex;
+  align-items: stretch;
+  border-bottom: 1px solid var(--rule);
+  overflow-x: auto;
+}
+.bk-schritt {
+  display: flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 48px;
+  padding: 0 var(--s4) 0 0;
+  margin-right: var(--s5);
+  background: none;
+  border: 0;
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+  color: var(--ink-2);
+  font: 600 16px/1.2 var(--display);
+  cursor: pointer;
+  white-space: nowrap;
+}
+.bk-schritt-nr {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--rule);
+  font: 600 13px var(--display);
+}
+.bk-schritt[aria-current='step'] {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
+}
+.bk-schritt[aria-current='step'] .bk-schritt-nr {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--paper);
+}
+.bk-schritt:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+.bk-schritt-sub {
+  font: 500 14px var(--display);
+  color: var(--ink-2);
+}
+@media (max-width: 760px) {
+  .bk-schritt {
+    margin-right: var(--s3);
+    padding-right: var(--s2);
+  }
+  .bk-schritt-sub {
+    display: none;
+  }
+}
+
+/* Mehr-Menü */
+.bk-mehr {
+  position: relative;
+}
+.bk-mehr > summary {
+  list-style: none;
+}
+.bk-mehr > summary::-webkit-details-marker {
+  display: none;
+}
+.bk-mehr-menue {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 6px);
+  z-index: 30;
+  min-width: 260px;
+  display: grid;
+  gap: var(--s1);
+  padding: var(--s2);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--bk-r);
+  box-shadow: var(--shadow);
+  transform-origin: top right;
+  transition:
+    opacity 160ms var(--ease-out),
+    transform 160ms var(--ease-out);
+}
+@starting-style {
+  .bk-mehr[open] .bk-mehr-menue {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+}
+.bk-mehr-menue .bk-btn {
+  justify-content: flex-start;
+  width: 100%;
+  border-color: transparent;
+}
+
+.bk-meldung {
+  margin-top: var(--s3);
+  font: 600 15.5px/1.4 var(--display);
+}
+
+/* ------------------------------------------------------------------ 1 · Einstieg */
+
+.bk-einstieg {
+  max-width: 760px;
+  margin: 0 auto;
+  padding-top: var(--s5);
+}
+.bk-einstieg h1 {
+  margin-bottom: var(--s3);
+}
+.bk-einstieg textarea.bk-feld {
+  min-height: 120px;
+  font-size: 19px;
+}
+.bk-einstieg-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  align-items: center;
+  margin-top: var(--s4);
+}
+.bk-einstieg-block {
+  margin-top: var(--s5);
+}
+.bk-einstieg-gruppen {
+  margin-top: var(--s6);
+}
+.bk-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+
+/* ------------------------------------------------------------------ 2 · Arbeitsfläche */
+
+.bk-arbeitskopf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s5);
+  align-items: end;
+  padding-bottom: var(--s5);
+  border-bottom: 1px solid var(--rule);
+}
+.bk-arbeitskopf-titel {
+  flex: 1 1 340px;
+  min-width: 0;
+}
+.bk-arbeitskopf-titel h1 {
+  overflow-wrap: anywhere;
+}
+.bk-kernzeile {
+  margin-top: var(--s2);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s1) var(--s3);
+  align-items: center;
+  color: var(--ink-2);
+}
+.bk-kopffelder {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  align-items: end;
+}
+.bk-kopffelder label {
+  display: grid;
+}
+.bk-kopffelder .bk-feld--zahl {
+  width: 104px;
+}
+.bk-kopffelder select.bk-feld {
+  min-width: 200px;
+  max-width: 260px;
+}
+
+.bk-zeile-rueckfrage {
+  margin-top: var(--s5);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3) var(--s4);
+  align-items: center;
+}
+.bk-zeile-rueckfrage p {
+  flex: 1 1 360px;
+  max-width: 62ch;
+}
+.bk-antwort {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+}
+
+.bk-hinweiszeile {
+  margin-top: var(--s4);
+}
+.bk-hinweiszeile-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  align-items: center;
+}
+.bk-hinweiszeile ul {
+  margin: var(--s3) 0 0;
+  padding-left: 1.2em;
+  display: grid;
+  gap: var(--s2);
+}
+.bk-hinweiszeile li small {
+  display: block;
+  color: var(--ink-2);
+  font-size: 14px;
+}
+
+.bk-flaeche {
+  margin-top: var(--s6);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: var(--s6);
+  align-items: start;
+}
+@media (max-width: 1100px) {
+  .bk-flaeche {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.bk-katalogzeile {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s4);
+  align-items: center;
+  margin-bottom: var(--s4);
+  color: var(--ink-2);
+  min-height: 24px;
+}
+
+/* Zeitleiste */
+.bk-spuren-rolle {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  /* Platz für den Fokusrahmen der Blöcke */
+  padding: 3px;
+  margin: -3px;
+}
+.bk-spuren {
+  display: grid;
+  gap: var(--s2);
+}
+.bk-spur {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr);
+  gap: var(--s4);
+  align-items: stretch;
+}
+.bk-spur[data-neu] {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+@starting-style {
+  .bk-spur[data-neu] {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.bk-spurname {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s2);
+  min-width: 0;
+  font: 600 16px/1.2 var(--display);
+}
+.bk-spurname > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bk-spurname small {
+  display: block;
+  margin-top: 2px;
+  font: 500 14px/1.3 var(--display);
+  color: var(--ink-2);
+}
+.bk-spurname input.bk-feld {
+  width: 72px;
+  min-height: 36px;
+  padding: 4px 8px;
+  font-size: 15px;
+}
+/* Teilgruppen-Spur: Name und Stand oben, darunter Schalter und Anzahl in einer Zeile. */
+.bk-spurname--gruppe {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.bk-spurname--gruppe > span:first-child {
+  overflow-wrap: break-word;
+  hyphens: auto;
+}
+.bk-spur-steuer {
+  display: flex;
+  align-items: center;
+  gap: var(--s3);
+}
+.bk-spur-anzahl {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+}
+.bk-spur-anzahl label {
+  font: 500 14px var(--display);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.bk-strecke {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+.bk-lineal {
+  font: 500 13px/1 var(--display);
+  color: var(--ink-2);
+}
+.bk-lineal span {
+  min-width: 0;
+  white-space: nowrap;
+}
+.bk-lineal {
+  position: relative;
+}
+/* Das Ende deckt die letzte Marke ab, wenn die letzte Phase kurz ist. */
+.bk-lineal-ende {
+  position: absolute;
+  right: 0;
+  top: 0;
+  padding-left: var(--s2);
+  background: var(--paper);
+}
+.bk-block {
+  min-width: 0;
+  min-height: 92px;
+  padding: 10px 12px;
+  border: 1px solid var(--rule);
+  border-radius: var(--bk-r);
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 6px;
+  transition:
+    transform 150ms var(--ease-out),
+    border-color 150ms ease;
+}
+.bk-block:active {
+  transform: scale(0.98);
+}
+.bk-block b {
+  font: 600 17px/1.15 var(--display);
+  overflow-wrap: anywhere;
+  hyphens: auto;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bk-block-fuss {
+  display: flex;
+  justify-content: space-between;
+  gap: 4px 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.bk-block .bk-min {
+  font: 500 14px var(--display);
+  color: var(--ink-2);
+  white-space: nowrap;
+}
+.bk-block[aria-pressed='true'] {
+  border-color: var(--ink);
+  box-shadow: inset 0 -3px 0 var(--ink);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bk-block:hover {
+    border-color: var(--ink-2);
+  }
+  .bk-block[aria-pressed='true']:hover {
+    border-color: var(--ink);
+  }
+}
+.bk-zelle {
+  min-width: 0;
+  min-height: 56px;
+  border-radius: var(--bk-r);
+  display: flex;
+  align-items: center;
+}
+.bk-zelle--gleich {
+  background: linear-gradient(var(--grid), var(--grid)) center / 100% 2px no-repeat;
+}
+.bk-zelle--diff {
+  padding: 8px 10px;
+  background: var(--group-soft);
+  border: 1px solid var(--group);
+  color: var(--ink);
+  font: 500 14px/1.3 var(--display);
+  cursor: pointer;
+  text-align: left;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  gap: 2px;
+  hyphens: auto;
+}
+.bk-zelle--diff b {
+  font: 600 15px/1.2 var(--display);
+  color: var(--group);
+}
+.bk-zelle-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  overflow-wrap: break-word;
+}
+.bk-zelle--diff small {
+  margin-top: auto;
+  font: 500 13px/1.2 var(--display);
+  color: var(--ink-2);
+}
+.bk-zelle--diff[data-status='uebernommen'],
+.bk-zelle--diff[data-status='abgelehnt'] {
+  background: var(--surface);
+  border-style: dashed;
+}
+.bk-zelle--diff[data-status='abgelehnt'] {
+  color: var(--ink-2);
+  border-color: var(--rule);
+}
+.bk-zelle--diff[aria-pressed='true'] {
+  box-shadow: inset 0 -3px 0 var(--group);
+}
+.bk-zelle--diff:active {
+  transform: scale(0.98);
+}
+.bk-spur-leer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  align-items: center;
+  min-height: 56px;
+  color: var(--ink-2);
+}
+.bk-zuschalten {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+  margin-top: var(--s4);
+}
+.bk-neben {
+  margin-top: var(--s4);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s3);
+  align-items: center;
+}
+.bk-neben .bk-btn {
+  border-style: dashed;
+  font-weight: 500;
+}
+
+@media (max-width: 760px) {
+  .bk-spuren {
+    min-width: 0 !important;
+  }
+  .bk-spur {
+    grid-template-columns: 1fr;
+    gap: var(--s2);
+  }
+  .bk-strecke {
+    grid-template-columns: 1fr !important;
+  }
+  .bk-lineal {
+    display: none !important;
+  }
+  .bk-block {
+    min-height: 60px;
+    flex-direction: row;
+    align-items: center;
+  }
+  .bk-zelle--gleich {
+    display: none;
+  }
+}
+
+/* Alternativen */
+.bk-alternativen {
+  margin-top: var(--s5);
+}
+.bk-alternativen-liste {
+  margin-top: var(--s4);
+  display: grid;
+  gap: var(--s4);
+}
+.bk-alternative {
+  padding: var(--s4);
+  border: 1px solid var(--rule);
+  border-radius: var(--bk-r);
+  background: var(--surface);
+  display: grid;
+  gap: var(--s3);
+}
+.bk-mini {
+  display: grid;
+  gap: 2px;
+}
+.bk-mini span {
+  min-width: 0;
+  padding: 6px 8px;
+  border-radius: 4px;
+  background: var(--surface-2);
+  font: 500 14px/1.2 var(--display);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bk-mini span[data-anders] {
+  background: var(--paper);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.bk-alternative ul {
+  margin: 0;
+  padding-left: 1.2em;
+  font-size: 15.5px;
+}
+@media (max-width: 760px) {
+  .bk-mini {
+    grid-template-columns: 1fr !important;
+  }
+}
+
+/* Seitenleiste */
+.bk-seite {
+  position: sticky;
+  top: 84px;
+  max-height: calc(100vh - 100px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s5);
+  border: 1px solid var(--rule);
+  border-radius: var(--bk-r);
+  background: var(--surface);
+  display: grid;
+  gap: var(--s5);
+}
+.bk-seite > section + section {
+  padding-top: var(--s4);
+  border-top: 1px solid var(--rule);
+}
+.bk-seite h3 {
+  margin-bottom: var(--s3);
+}
+.bk-seite-kopf h2 {
+  font-size: 24px;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 1100px) {
+  .bk-seite {
+    position: static;
+    max-height: none;
+  }
+}
+.bk-rollen {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s4);
+}
+.bk-rollen li {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr);
+  gap: var(--s2);
+}
+.bk-rollen-nr {
+  font: 600 16px var(--display);
+  color: var(--ink-2);
+}
+.bk-rolle {
+  display: grid;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: 2px var(--s2);
+  font-size: 16px;
+  line-height: 1.45;
+}
+.bk-rolle dt {
+  font: 600 14px/1.6 var(--display);
+  color: var(--ink-2);
+}
+.bk-rolle dd {
+  margin: 0;
+}
+.bk-rolle dd[data-ergaenzt] {
+  color: var(--ink-2);
+}
+.bk-abweichung {
+  margin-top: var(--s3);
+  padding-left: var(--s3);
+  border-left: 3px solid var(--group);
+}
+.bk-abweichung + .bk-abweichung {
+  margin-top: var(--s4);
+}
+.bk-aktionen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+  margin-top: var(--s3);
+}
+.bk-pruefplatz {
+  min-height: 132px;
+}
+.bk-kandidaten {
+  list-style: none;
+  margin: var(--s3) 0 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+.bk-kandidaten li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  align-items: center;
+  padding: var(--s2) 0;
+  border-bottom: 1px solid var(--grid);
+}
+.bk-kandidaten li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.bk-kandidaten small {
+  display: block;
+  color: var(--ink-2);
+  font: 500 14px var(--display);
+}
+.bk-klein {
+  font-size: 15px;
+}
+
+/* Blatt (Dialog von rechts, am Handy von unten) */
+.bk-blatt-hinter {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: color-mix(in srgb, var(--ink) 38%, transparent);
+  transition: opacity 200ms ease;
+}
+@starting-style {
+  .bk-blatt-hinter {
+    opacity: 0;
+  }
+}
+.bk-blatt {
+  position: fixed;
+  z-index: 61;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(980px, 100vw);
+  background: var(--paper);
+  border-left: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  transition:
+    transform 260ms cubic-bezier(0.32, 0.72, 0, 1),
+    opacity 200ms ease;
+}
+@starting-style {
+  .bk-blatt {
+    transform: translateX(24px);
+    opacity: 0;
+  }
+}
+.bk-blatt-kopf {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--s3);
+  padding: var(--s4) var(--s5);
+  border-bottom: 1px solid var(--rule);
+}
+.bk-blatt-kopf h2 {
+  font-size: 24px;
+}
+.bk-blatt-inhalt {
+  flex: 1;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: var(--s5);
+}
+/* Im Blatt ist das Blatt selbst die Fläche: die äußere Karte der Teilgruppen-Ansicht verliert Rahmen und Polster (keine Box in der Box). */
+.bk-blatt-inhalt > section > .card {
+  border: 0;
+  border-top: 0 !important;
+  background: none;
+  box-shadow: none;
+  padding: 0 !important;
+}
+@media (max-width: 760px) {
+  .bk-blatt {
+    top: auto;
+    left: 0;
+    width: 100vw;
+    max-height: 92vh;
+    border-left: 0;
+    border-top: 1px solid var(--rule);
+    border-radius: 16px 16px 0 0;
+  }
+  @starting-style {
+    .bk-blatt {
+      transform: translateY(32px);
+      opacity: 0;
+    }
+  }
+  .bk-blatt-inhalt {
+    padding: var(--s4);
+  }
+}
+
+/* ------------------------------------------------------------------ 3 · Vorschau und Druck */
+
+.bk-vorschau-kopf {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s4);
+  flex-wrap: wrap;
+  align-items: baseline;
+}
+.bk-druck {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s3);
+  align-items: center;
+  margin: var(--s5) 0;
+}
+.bk-plan {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: var(--s4);
+}
+.bk-plan th {
+  font: 500 14px var(--display);
+  color: var(--ink-2);
+  text-align: left;
+  padding: 0 12px 8px 0;
+  border-bottom: 1px solid var(--ink);
+}
+.bk-plan td {
+  padding: 12px 12px 12px 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+  font-size: 16px;
+}
+.bk-plan td:first-child {
+  white-space: nowrap;
+}
+.bk-plan .bk-grp {
+  display: block;
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 3px solid var(--group);
+}
+@media (max-width: 760px) {
+  .bk-plan thead {
+    display: none;
+  }
+  .bk-plan,
+  .bk-plan tbody,
+  .bk-plan tr,
+  .bk-plan td {
+    display: block;
+  }
+  .bk-plan tr {
+    padding: var(--s3) 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .bk-plan td {
+    border: 0;
+    padding: 2px 0;
+  }
+  .bk-plan td[data-titel]::before {
+    content: attr(data-titel) ': ';
+    font: 600 14px var(--display);
+    color: var(--ink-2);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bk-btn,
+  .bk-block,
+  .bk-schalter::after,
+  .bk-zelle--diff {
+    transition: none;
+  }
+  .bk-spur[data-neu],
+  .bk-mehr-menue,
+  .bk-blatt {
+    transition: opacity 150ms ease;
+  }
+  @starting-style {
+    .bk-spur[data-neu],
+    .bk-blatt {
+      transform: none;
+    }
+  }
+}
+
+@media print {
+  .bk-schritte,
+  .bk-werkzeuge,
+  .bk-druck {
+    display: none;
+  }
+}

@@ -19,6 +19,9 @@
   --diff: #fff6da;
   --err: #a4323b;
   --err-soft: #f7dde0;
+  /* Teilgruppen-Spuren im Baukasten (Petrol) */
+  --group: #1f6f6b;
+  --group-soft: #dcebe9;
   --display: 'Barlow Semi Condensed', 'Arial Narrow', Arial, sans-serif;
   --text: 'Literata', Georgia, 'Times New Roman', serif;
   --mono: ui-monospace, 'Cascadia Code', 'Fira Code', Consolas, monospace;
@@ -49,6 +52,8 @@
     --diff: #2e2a17;
     --err: #ee8c94;
     --err-soft: #3d1d22;
+    --group: #6cc3bc;
+    --group-soft: #173634;
     --shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
   }
 }
@@ -75,5 +80,7 @@
   --diff: #2e2a17;
   --err: #ee8c94;
   --err-soft: #3d1d22;
+  --group: #6cc3bc;
+  --group-soft: #173634;
   --shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
 }
