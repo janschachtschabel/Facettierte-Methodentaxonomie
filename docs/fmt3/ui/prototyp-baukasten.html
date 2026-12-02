@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Szenario-Baukasten: drei Richtungen zum Ausprobieren</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@500;600&family=Literata:opsz,wght@7..72,400;7..72,500&display=swap">
+<style>
+/* Tokens der App (apps/web/src/styles/tokens.css), dazu Abstände und Bewegung */
+:root{
+  --paper:#eef2ee;--surface:#f8faf7;--surface-2:#e4ebe5;--ink:#14212e;--ink-2:#4a5864;--rule:#c6d0c9;--grid:#dce4de;
+  --action:#2c5d8a;--action-soft:#dce7f1;--ok:#3f7343;--warn:#9a6a12;--err:#a4323b;--group:#1f6f6b;--group-soft:#dcebe9;
+  --display:'Barlow Semi Condensed','Arial Narrow',Arial,sans-serif;--text:'Literata',Georgia,serif;
+  --r:8px;--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font:400 16.5px/1.58 var(--text);-webkit-font-smoothing:antialiased;padding-bottom:96px}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:1.12;letter-spacing:-.01em}
+h1{font-size:clamp(30px,3.4vw,44px)}
+h2{font-size:26px}
+h3{font-size:19px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--action);outline-offset:2px}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-2)}
+.measure{max-width:62ch}
+.lbl{display:block;font:500 14px/1.3 var(--display);color:var(--ink-2);margin-bottom:6px}
+
+/* App-Rahmen */
+.topbar{position:sticky;top:0;z-index:40;background:var(--paper);border-bottom:1px solid var(--rule)}
+.topbar-in{display:flex;align-items:center;gap:var(--s4);min-height:60px;padding:8px 24px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;font:600 20px var(--display)}
+.brand i{width:26px;height:26px;border-radius:50%;background:conic-gradient(var(--action) 0 25%,var(--warn) 0 50%,var(--ok) 0 75%,var(--group) 0);box-shadow:inset 0 0 0 7px var(--paper),inset 0 0 0 9px var(--ink)}
+.nav{display:flex;gap:4px;flex-wrap:wrap}
+.nav span{font:600 15.5px var(--display);color:var(--ink-2);padding:6px 12px;border-radius:6px}
+.nav span.on{background:var(--ink);color:var(--paper)}
+.page{max-width:1360px;margin:0 auto;padding:var(--s6) 24px}
+
+/* Knöpfe: ein gefüllter je Ansicht, sonst Umriss; Druck und Schritt nach oben */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:var(--r);border:1px solid var(--rule);background:var(--surface);font:600 16px var(--display);cursor:pointer;transition:transform 150ms var(--ease-out),background-color 150ms ease,border-color 150ms ease}
+.btn:active{transform:scale(.97);transition-duration:90ms}
+.btn.pri{background:var(--action);border-color:var(--action);color:#fff}
+.btn.sm{min-height:36px;padding:0 12px;font-size:15px}
+.btn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.link{background:none;border:0;padding:0;text-align:left;color:var(--action);font:600 16px var(--display);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;cursor:pointer}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{transform:translateY(-1px);border-color:var(--ink-2)}
+  .btn.pri:hover{background:#264f76;border-color:#264f76}
+  .btn:active{transform:scale(.97)}
+  .link:hover{text-decoration-thickness:2px}
+}
+.field{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);font-size:16.5px;transition:border-color 140ms ease,box-shadow 140ms ease}
+.field:focus{outline:0;border-color:var(--action);box-shadow:0 0 0 3px var(--action-soft)}
+textarea.field{resize:vertical;line-height:1.5}
+
+/* Zusageklasse: Punkt und Wort, Hervorhebung über Kontrast statt Fläche */
+.st{display:inline-flex;align-items:center;gap:7px;font:500 14.5px var(--display);white-space:nowrap}
+.st i{width:9px;height:9px;border-radius:50%;background:var(--ink-2);flex:none}
+.st-gestuetzt i{background:var(--ok)}
+.st-klaeren i{background:transparent;box-shadow:inset 0 0 0 2px var(--warn)}
+.st-konflikt i{background:var(--err);border-radius:2px}
+.st-idee i{background:transparent;box-shadow:inset 0 0 0 2px var(--ink-2)}
+.notice{border-left:3px solid var(--warn);padding:2px 0 2px var(--s4)}
+.stamp{font:500 14px var(--display);color:var(--ink-2);border:1px solid var(--rule);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.sw{position:relative;width:42px;height:24px;border-radius:999px;border:0;background:var(--rule);cursor:pointer;flex:none;transition:background-color 180ms ease}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform 180ms var(--ease-out)}
+.sw[aria-checked=true]{background:var(--group)}
+.sw[aria-checked=true]::after{transform:translateX(18px)}
+.sw:active::after{transform:scaleX(1.2)}
+.sw[aria-checked=true]:active::after{transform:translateX(15px) scaleX(1.2)}
+details>summary{cursor:pointer;font:600 16px var(--display);color:var(--action);list-style:none}
+details>summary::-webkit-details-marker{display:none}
+details>summary::before{content:"+ "}
+details[open]>summary::before{content:"– "}
+ol.steps{margin:var(--s2) 0 0;padding-left:1.2em}
+[data-enter]{transition:opacity 220ms var(--ease-out),transform 220ms var(--ease-out)}
+@starting-style{[data-enter]{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){[data-enter]{transition:opacity 150ms ease}@starting-style{[data-enter]{transform:none}}.btn,.sw::after{transition:none}}
+
+/* Vorschau des Verlaufsplans (alle Richtungen) */
+.preview{margin-top:var(--s7);border-top:2px solid var(--ink);padding-top:var(--s5)}
+.preview table{width:100%;border-collapse:collapse;margin-top:var(--s4)}
+.preview th{font:500 14px var(--display);color:var(--ink-2);text-align:left;padding:0 12px 8px 0;border-bottom:1px solid var(--ink)}
+.preview td{padding:12px 12px 12px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.preview td:first-child{white-space:nowrap}
+.preview .grp{display:block;margin-top:6px;padding-left:10px;border-left:3px solid var(--group)}
+
+/* 1 · Geführt */
+.g{max-width:720px;margin:0 auto}
+.g-start{padding-top:var(--s7)}
+.g-start h1{margin-bottom:var(--s3)}
+.g-start textarea{margin:var(--s5) 0 var(--s4);min-height:112px;font-size:19px}
+.g-sum{padding-bottom:var(--s5);border-bottom:1px solid var(--rule)}
+.g-sum p{margin-top:var(--s2)}
+.g-q{margin:var(--s5) 0;padding:var(--s5);background:var(--surface);border:1px solid var(--rule);border-radius:var(--r)}
+.g-q h2{font-size:22px;margin-bottom:var(--s2)}
+.opts{display:flex;flex-wrap:wrap;gap:var(--s2);margin-top:var(--s4)}
+.g-head{display:flex;justify-content:space-between;align-items:baseline;gap:var(--s4);flex-wrap:wrap;margin:var(--s7) 0 var(--s2)}
+.g-row{border-top:1px solid var(--rule)}
+.g-row>button{display:grid;grid-template-columns:72px 1fr auto;gap:var(--s4);align-items:baseline;width:100%;min-height:64px;padding:var(--s4) 0;background:none;border:0;text-align:left;cursor:pointer}
+.g-row .t{font:600 19px var(--display)}
+.g-row .m{font:600 19px var(--display)}
+.g-row .m small{display:block;font:400 15px var(--text);color:var(--ink-2);margin-top:2px}
+.g-open{padding:0 0 var(--s5) 88px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:var(--s5)}
+.acts{display:flex;flex-wrap:wrap;gap:var(--s3);align-items:center;margin-top:var(--s4)}
+.g-grp{border-top:1px solid var(--rule);padding:var(--s5) 0}
+.g-prop{margin-top:var(--s4);padding-left:var(--s4);border-left:3px solid var(--group)}
+.g-foot{display:flex;justify-content:flex-end;margin-top:var(--s6)}
+
+/* 2 · Werkbank */
+.w{display:grid;grid-template-columns:300px minmax(0,1fr) 330px;gap:var(--s5);align-items:start}
+.w-side{position:sticky;top:84px;display:grid;gap:var(--s4)}
+.w-sec{padding-bottom:var(--s4);border-bottom:1px solid var(--rule)}
+.w-sec:last-child{border-bottom:0}
+.w-sec h3{font-size:17px;margin-bottom:var(--s3)}
+.w-2{display:grid;grid-template-columns:1fr 1fr;gap:var(--s3)}
+.w-2 .field,.w-sec .field{min-height:44px;padding:8px 10px;font-size:16px}
+.w-grp{display:flex;justify-content:space-between;align-items:center;gap:var(--s3);min-height:44px}
+.w-head{display:flex;justify-content:space-between;align-items:center;gap:var(--s4);flex-wrap:wrap;margin-bottom:var(--s4)}
+.w-tbl{width:100%;border-collapse:collapse;background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);overflow:hidden}
+.w-tbl th{font:500 14px var(--display);color:var(--ink-2);text-align:left;padding:10px 12px;border-bottom:1px solid var(--rule)}
+.w-tbl td{padding:12px;border-bottom:1px solid var(--grid);vertical-align:top}
+.w-tbl tr:last-child td{border-bottom:0}
+.w-tbl tbody tr{cursor:pointer;transition:background-color 120ms ease}
+.w-tbl tr[aria-selected=true]{background:var(--action-soft)}
+.w-tbl td.gc{border-left:1px solid var(--grid);font-size:15.5px}
+.w-tbl td.gc b{font:600 15.5px var(--display)}
+.w-tbl .m{font:600 18px var(--display)}
+.w-tbl .m small{display:block;font:400 15px var(--text);color:var(--ink-2)}
+@media (hover:hover) and (pointer:fine){.w-tbl tbody tr:hover{background:var(--surface-2)}.w-tbl tr[aria-selected=true]:hover{background:var(--action-soft)}}
+.w-insp{position:sticky;top:84px;padding:var(--s5);background:var(--surface);border:1px solid var(--rule);border-radius:var(--r);display:grid;gap:var(--s4)}
+
+/* 3 · Zeitleiste */
+.z-bar{display:flex;flex-wrap:wrap;gap:var(--s3) var(--s5);align-items:end;padding-bottom:var(--s5);border-bottom:1px solid var(--rule)}
+.z-bar h1{flex:1 1 320px}
+.z-bar label{display:grid}
+.z-bar select{min-height:44px;min-width:200px}
+.z-lanes{margin-top:var(--s6);display:grid;gap:var(--s2)}
+.z-lane{display:grid;grid-template-columns:190px minmax(0,1fr);gap:var(--s4);align-items:stretch}
+.z-name{display:flex;justify-content:space-between;align-items:center;gap:var(--s2);font:600 16px var(--display)}
+.z-name small{display:block;font:500 14px var(--display);color:var(--ink-2)}
+.z-track{display:grid;grid-template-columns:minmax(0,10fr) minmax(0,25fr) minmax(0,30fr) minmax(0,15fr) minmax(0,10fr);gap:3px}
+.z-ruler{display:flex;justify-content:space-between;font:500 13px var(--display);color:var(--ink-2)}
+.z-blk{min-width:0;min-height:92px;padding:10px 12px;border:1px solid var(--rule);border-radius:var(--r);background:var(--surface);text-align:left;cursor:pointer;display:flex;flex-direction:column;justify-content:space-between;gap:6px;transition:transform 150ms var(--ease-out),border-color 150ms ease}
+.z-blk:active{transform:scale(.98)}
+.z-blk b{font:600 17px/1.15 var(--display);overflow:hidden;text-overflow:ellipsis}
+.z-blk .min{font:500 14px var(--display);color:var(--ink-2)}
+.z-blk[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 -3px 0 var(--ink)}
+.z-cell{min-width:0;min-height:56px;border-radius:var(--r);display:flex;align-items:center}
+.z-cell.same{background:linear-gradient(var(--grid),var(--grid)) center/100% 2px no-repeat}
+.z-cell.diff{padding:8px 12px;background:var(--group-soft);border:1px solid var(--group);font:500 15px/1.25 var(--display);cursor:pointer;text-align:left}
+.z-cell.diff.done{background:var(--surface);border-style:dashed}
+.z-add{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;margin-top:var(--s4)}
+.z-detail{margin-top:var(--s6);padding-top:var(--s5);border-top:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--s7)}
+.z-q{margin-top:var(--s5)}
+
+@media (max-width:1100px){.w{grid-template-columns:280px minmax(0,1fr)}.w-insp{grid-column:1/-1;position:static}}
+@media (max-width:760px){
+  .page{padding:var(--s5) 16px}
+  .nav{display:none}
+  .two,.w,.z-detail{grid-template-columns:1fr}
+  .w-side{position:static}
+  .g-row>button{grid-template-columns:56px 1fr}
+  .g-row .st{grid-column:2}
+  .g-open{padding-left:0}
+  .w-tbl thead{display:none}
+  .w-tbl,.w-tbl tbody,.w-tbl tr,.w-tbl td{display:block}
+  .w-tbl td{border:0;padding:4px 12px}
+  .w-tbl tr{padding:10px 0;border-bottom:1px solid var(--grid)}
+  .w-tbl td.gc{border:0}
+  .z-lane{grid-template-columns:1fr}
+  .z-track{grid-template-columns:1fr}
+  .z-blk{min-height:64px;flex-direction:row;align-items:center}
+  .z-ruler{display:none}
+  .z-cell.same{display:none}
+  .btn{min-height:48px}
+}
+
+/* Auswahlleiste: Vorgabe des Skills „prototype“, unverändert */
+.proto-picker{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);z-index:2147483647;display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(10,10,10,.82);-webkit-backdrop-filter:blur(12px) saturate(1.4);backdrop-filter:blur(12px) saturate(1.4);box-shadow:0 0 0 1px rgba(255,255,255,.08) inset,0 8px 24px rgba(0,0,0,.24),0 2px 6px rgba(0,0,0,.12);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-size:13px;line-height:1;-webkit-font-smoothing:antialiased;user-select:none;-webkit-user-select:none}
+.proto-picker-highlight{position:absolute;top:4px;left:0;height:28px;border-radius:999px;background:rgba(255,255,255,.12)}
+.proto-picker[data-ready] .proto-picker-highlight{transition:transform 250ms cubic-bezier(.23,1,.32,1),width 250ms cubic-bezier(.23,1,.32,1)}
+@media (prefers-reduced-motion:reduce){.proto-picker[data-ready] .proto-picker-highlight{transition:none}}
+.proto-picker-item{position:relative;display:flex;align-items:center;height:28px;padding:0 12px;border:0;border-radius:999px;background:transparent;color:rgba(255,255,255,.55);font:inherit;cursor:pointer;transition:color 150ms ease-out,transform 160ms cubic-bezier(.23,1,.32,1)}
+@media (hover:hover) and (pointer:fine){.proto-picker-item:hover{color:rgba(255,255,255,.85)}}
+.proto-picker-item:active{transform:scale(.97)}
+.proto-picker-item:focus-visible{outline:2px solid rgba(255,255,255,.4);outline-offset:2px}
+.proto-picker-item[data-active]{color:#fff}
+</style>
+</head>
+<body>
+<header class="topbar"><div class="topbar-in">
+  <div class="brand"><i></i>FMT Methodendatenbank</div>
+  <div class="nav"><span>Katalog</span><span class="on">Szenario-Baukasten</span><span>Vergleich</span><span>Systematik</span><span>API und MCP</span></div>
+</div></header>
+<main class="page" id="stage"></main>
+
+<nav class="proto-picker" aria-label="Prototype variants">
+  <span class="proto-picker-highlight" aria-hidden="true"></span>
+  <button class="proto-picker-item" data-active aria-current="true">Geführt</button>
+  <button class="proto-picker-item">Werkbank</button>
+  <button class="proto-picker-item">Zeitleiste</button>
+</nav>
+
+<script>
+// ---------------------------------------------------------------- Beispielstunde und Zustand
+const PH = [
+  { id:'p1', min:10, phase:'Einstieg', form:'Plenum', m:'Stummer Impuls', lk:'Zeigt ein Foto vom Waldboden, ohne etwas dazu zu sagen.', ln:'Beobachten, sammeln Fragen und Vermutungen.',
+    alt:{ m:'Bildimpuls mit Murmelphase', form:'Partnerarbeit', lk:'Zeigt das Foto und gibt eine Minute Murmelzeit.', ln:'Tauschen sich zu zweit aus und nennen eine Frage.' } },
+  { id:'p2', min:25, phase:'Erarbeitung', form:'Kleingruppen', m:'Gruppenpuzzle', lk:'Bildet Stammgruppen, verteilt vier Teilthemen und begleitet die Expertengruppen.', ln:'Erarbeiten ein Teilthema und erklären es ihrer Stammgruppe.',
+    alt:{ m:'Lerntempoduett', form:'Partnerarbeit', lk:'Gibt zwei Texte aus und richtet einen Treffpunkt ein.', ln:'Bearbeiten einen Text allein und erklären ihn dann einer Person im gleichen Tempo.' } },
+  { id:'p3', min:30, phase:'Sicherung', form:'Partnerarbeit', m:'Concept Map', schreiben:true, lk:'Gibt zwölf Begriffe vor und berät an den Tischen.', ln:'Ordnen die Begriffe, verbinden sie und beschriften die Pfeile.',
+    alt:{ m:'Strukturlegen mit Bildkarten', form:'Partnerarbeit', lk:'Gibt Bildkarten aus und lässt die Ordnung begründen.', ln:'Legen die Karten in eine Ordnung und erklären sie mündlich.' } },
+  { id:'p4', min:15, phase:'Austausch', form:'Plenum', m:'Galeriegang', lk:'Hängt die Ergebnisse aus und leitet den Rundgang.', ln:'Gehen von Plakat zu Plakat und vergleichen die Ergebnisse.',
+    alt:{ m:'Tischgalerie', form:'Plenum', lk:'Lässt die Plakate von Tisch zu Tisch wandern.', ln:'Vergleichen die Ergebnisse am Platz.' } },
+  { id:'p5', min:10, phase:'Rückmeldung', form:'Einzelarbeit', m:'Exit-Ticket', schreiben:true, lk:'Stellt eine Kernfrage zum Stundenziel.', ln:'Antworten einzeln und schriftlich.',
+    alt:{ m:'Ampelabfrage', form:'Plenum', lk:'Stellt drei Aussagen zur Wahl.', ln:'Zeigen mit Farbkarten, wie sicher sie sich sind.' } }
+];
+const HANDLUNGEN = ['Abrufen','Erklären','Anwenden','Untersuchen','Diskutieren','Gestalten'];
+const GR = [
+  { id:'vw', name:'Geringes Vorwissen', n:6, pid:'p2', art:'Unterstützung in derselben Methode', kurz:'Lösungsbeispiel und Leitfragen', text:'Die Expertengruppe bekommt ein Lösungsbeispiel und drei Leitfragen.', ziel:'Die Lernhandlung bleibt erhalten.', offen:'Ob diese Hilfe für die Gruppe trägt, ist fachlich noch nicht geprüft.' },
+  { id:'bw', name:'Kann sich nicht frei bewegen', n:1, pid:'p4', art:'Anderer Zugang, gleiche Handlung', kurz:'Plakate kommen an den Platz', text:'Die Plakate wandern an den Tisch dieser Person, die Gruppe vergleicht dort.', ziel:'Die Lernhandlung bleibt erhalten.', offen:'Ob der Raum das Herumreichen zulässt, entscheidest du vor Ort.' }
+];
+const S = { started:false, text:'Biologie Klasse 7, Ökosystem Wald, 90 Minuten, 26 Lernende', handlung:null, schreiben:null, open:null, sel:'p2', alt:{}, groups:{}, dec:{}, preview:false, fresh:null };
+const KL = { gestuetzt:'gestützt', klaeren:'zu klären', konflikt:'Konflikt', idee:'Idee' };
+const GRUND = {
+  gestuetzt:'Lernhandlung, Gruppengröße und Dauer sind mit den Angaben erfüllt. Das sagt nichts über die Lernwirksamkeit.',
+  klaeren:'Die Methode verlangt Schreiben. Ob alle schreiben können, ist noch nicht angegeben.',
+  konflikt:'Die Methode verlangt Schreiben, das können nach deiner Angabe nicht alle.',
+  idee:'Anregung ohne Prüfung, weil noch keine Lernhandlung angegeben ist.'
+};
+const cur = (p) => S.alt[p.id] ? { ...p, ...p.alt, schreiben:false } : p;
+function klasse(p){
+  if (!S.handlung) return 'idee';
+  const c = cur(p);
+  if (c.schreiben && S.schreiben === null) return 'klaeren';
+  if (c.schreiben && S.schreiben === false) return 'konflikt';
+  return 'gestuetzt';
+}
+const st = (k) => `<span class="st st-${k}"><i></i>${KL[k]}</span>`;
+const zaehl = () => PH.reduce((a,p)=>{const k=klasse(p);a[k]=(a[k]||0)+1;return a;},{});
+const enter = (key) => S.fresh === key ? ' data-enter' : '';
+const aktiv = () => GR.filter(g => S.groups[g.id]);
+function frage(){
+  if (!S.handlung) return { h:'Was sollen die Lernenden selbst tun?', p:'Erst mit dieser Angabe lässt sich prüfen, ob eine Methode trägt. Ohne sie bekommst du Anregungen.', opts:HANDLUNGEN.map(h=>[h,'handlung:'+h]) };
+  if (S.schreiben === null) return { h:'Können alle Lernenden schreiben?', p:'Concept Map und Exit-Ticket lassen sich erst damit prüfen.', opts:[['Ja, alle','schreiben:ja'],['Nein, nicht alle','schreiben:nein']] };
+  const k = PH.filter(p => klasse(p) === 'konflikt');
+  if (k.length) return { h:`${k.map(p=>cur(p).m).join(' und ')} ${k.length>1?'verlangen':'verlangt'} Schreiben`, p:'Tausche gegen eine Methode, die ohne Schreiben auskommt, oder behalte sie bewusst.', opts:k.map(p=>[`${p.m} tauschen gegen ${p.alt.m}`,'swap:'+p.id]) };
+  return null;
+}
+function detail(p){
+  const c = cur(p), k = klasse(p);
+  return `<div class="two"><div><span class="lbl">Lehrkraft</span>${c.lk}</div><div><span class="lbl">Lernende</span>${c.ln}</div></div>
+  <p class="muted" style="margin-top:var(--s4)">${GRUND[k]}</p>
+  <div class="acts"><button class="btn sm" data-act="swap:${p.id}">${S.alt[p.id] ? 'Zurück zu '+p.m : 'Tauschen gegen '+p.alt.m}</button>
+  <details><summary>Schritte und Quellen lesen</summary><ol class="steps"><li>${c.lk}</li><li>${c.ln}</li><li>Ergebnis kurz im Plenum festhalten.</li></ol><p class="muted" style="margin-top:8px">Quelle: Eintrag „${c.m}“ im Methodenkatalog, Angaben ungeprüft.</p></details></div>`;
+}
+function vorschlag(g, knapp){
+  const d = S.dec[g.id];
+  if (d === 'ja') return `<p><b>Übernommen:</b> ${g.kurz}. <button class="link" data-act="dec:${g.id}:">Zurücknehmen</button></p>`;
+  if (d === 'nein') return `<p class="muted">Nicht übernommen. <button class="link" data-act="dec:${g.id}:">Erneut ansehen</button></p>`;
+  return `<p><b>${g.art}:</b> ${knapp ? g.kurz+'.' : g.text}</p>${knapp ? '' : `<p class="muted" style="margin-top:6px">${g.ziel} ${g.offen}</p>`}
+  <div class="acts"><button class="btn sm" data-act="dec:${g.id}:ja">Hilfe übernehmen</button><button class="btn sm" data-act="dec:${g.id}:nein">Nicht übernehmen</button></div>`;
+}
+function vorschau(){
+  if (!S.preview) return '';
+  return `<section class="preview"${enter('preview')}><div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:baseline"><h2>Verlaufsplan: Ökosystem Wald</h2><span class="stamp">Ablaufvorlage, ungeprüft</span></div>
+  <p class="muted">Biologie · Klasse 7 · 90 Minuten · 26 Lernende${S.handlung ? ' · Lernhandlung: '+S.handlung : ''}</p>
+  <table><thead><tr><th>Zeit</th><th>Phase und Methode</th><th>Lehrkraft</th><th>Lernende</th></tr></thead><tbody>${(()=>{let t=0;return PH.map(p=>{const c=cur(p);const von=t;t+=p.min;const gs=aktiv().filter(g=>g.pid===p.id&&S.dec[g.id]==='ja');
+    return `<tr><td class="num">${von}–${t}</td><td><b>${c.m}</b><br><span class="muted">${p.phase}</span></td><td>${c.lk}</td><td>${c.ln}${gs.map(g=>`<span class="grp"><b>${g.name}:</b> ${g.text}</span>`).join('')}</td></tr>`;}).join('');})()}</tbody></table></section>`;
+}
+
+// ---------------------------------------------------------------- 1 · Geführt: eine Entscheidung nach der anderen
+function gefuehrt(){
+  if (!S.started) return `<div class="g g-start"><h1>Was möchtest du unterrichten?</h1>
+    <p class="muted measure">Ein bis zwei Sätze reichen: Fach, Thema, Klasse und Zeit. Bitte keine Namen von Lernenden.</p>
+    <label class="lbl" for="vt" style="margin-top:var(--s5)">Dein Vorhaben</label>
+    <textarea class="field" id="vt" data-k="vt" style="margin-top:0">${S.text}</textarea>
+    <button class="btn pri" data-act="start" data-k="start">Ablauf vorschlagen</button></div>`;
+  const q = frage(), z = zaehl();
+  return `<div class="g">
+  <header class="g-sum"><h1>Ökosystem Wald</h1><p class="muted">Biologie · Klasse 7 · 90 Minuten · 26 Lernende${S.handlung?' · '+S.handlung:''} · <button class="link" data-act="reset" data-k="reset">Vorhaben ändern</button></p></header>
+  ${q ? `<section class="g-q"${enter('q')}><h2>${q.h}</h2><p class="muted">${q.p}</p><div class="opts">${q.opts.map(([l,a])=>`<button class="btn" data-act="${a}" data-k="${a}">${l}</button>`).join('')}</div></section>`
+      : `<p class="measure" style="margin:var(--s5) 0"${enter('q')}>Alle Angaben für die Prüfung liegen vor. ${z.gestuetzt||0} von 5 Methoden sind gestützt.</p>`}
+  <div class="g-head"><h2>Ablauf für alle</h2><span class="stamp">Ablaufvorlage, ungeprüft</span></div>
+  <p class="muted measure" style="margin-bottom:var(--s4)">Geprüft wird jede Methode einzeln, nicht ihre Abfolge. Tippe eine Zeile an, um sie zu lesen oder zu tauschen.</p>
+  ${PH.map(p=>{const c=cur(p);const o=S.open===p.id;return `<div class="g-row"><button data-act="open:${p.id}" data-k="open:${p.id}" aria-expanded="${o}"><span class="t num">${p.min} min</span><span class="m">${c.m}<small>${p.phase} · ${c.form}</small></span>${st(klasse(p))}</button>${o?`<div class="g-open"${enter('open')}>${detail(p)}</div>`:''}</div>`;}).join('')}
+  <div class="g-head"><h2>Teilgruppen</h2></div>
+  <p class="muted measure">Schalte eine Gruppe zu, wenn der Ablauf für sie eine Anpassung braucht. Gezeigt wird nur, was eine Entscheidung von dir verlangt.</p>
+  <div class="opts">${GR.map(g=>`<button class="btn" aria-pressed="${!!S.groups[g.id]}" data-act="group:${g.id}" data-k="group:${g.id}">${g.name}</button>`).join('')}</div>
+  ${aktiv().map(g=>{const p=PH.find(x=>x.id===g.pid);return `<section class="g-grp"${enter('g'+g.id)}><h3>${g.name} · ${g.n} von 26</h3><p class="muted">Vier Phasen bleiben für diese Gruppe wie für alle. Eine Phase braucht eine Entscheidung.</p><div class="g-prop"><span class="lbl">${p.phase} · ${cur(p).m}</span>${vorschlag(g)}</div></section>`;}).join('')}
+  <div class="g-foot"><button class="btn pri" data-act="preview" data-k="preview">${S.preview?'Verlaufsplan ausblenden':'Verlaufsplan zeigen'}</button></div>
+  ${vorschau()}</div>`;
+}
+
+// ---------------------------------------------------------------- 2 · Werkbank: alles in einer Ansicht
+function werkbank(){
+  const z = zaehl(), sel = PH.find(p=>p.id===S.sel) || PH[0], gs = aktiv();
+  return `<div class="w">
+  <aside class="w-side">
+    <div class="w-sec"><h3>Vorhaben</h3><label class="lbl" for="w-th">Thema</label><input class="field" id="w-th" data-k="w-th" value="Ökosystem Wald">
+      <div class="w-2" style="margin-top:var(--s3)"><div><label class="lbl" for="w-f">Fach</label><input class="field" id="w-f" data-k="w-f" value="Biologie"></div><div><label class="lbl" for="w-k">Klasse</label><input class="field" id="w-k" data-k="w-k" value="7"></div>
+      <div><label class="lbl" for="w-z">Minuten</label><input class="field num" id="w-z" data-k="w-z" inputmode="numeric" value="90"></div><div><label class="lbl" for="w-n">Lernende</label><input class="field num" id="w-n" data-k="w-n" inputmode="numeric" value="26"></div></div></div>
+    <div class="w-sec"><h3>Prüfung</h3><label class="lbl" for="w-h">Lernhandlung</label><select class="field" id="w-h" data-k="w-h" data-chg="handlung"><option value="">noch nicht angegeben</option>${HANDLUNGEN.map(h=>`<option${S.handlung===h?' selected':''}>${h}</option>`).join('')}</select>
+      <label class="lbl" for="w-s" style="margin-top:var(--s3)">Können alle schreiben?</label><select class="field" id="w-s" data-k="w-s" data-chg="schreiben"><option value="">noch nicht angegeben</option><option value="ja"${S.schreiben===true?' selected':''}>Ja, alle</option><option value="nein"${S.schreiben===false?' selected':''}>Nein, nicht alle</option></select></div>
+    <div class="w-sec"><h3>Teilgruppen</h3>${GR.map(g=>`<div class="w-grp"><span id="wl-${g.id}">${g.name} <span class="muted num">· ${g.n}</span></span><button class="sw" role="switch" aria-checked="${!!S.groups[g.id]}" aria-labelledby="wl-${g.id}" data-act="group:${g.id}" data-k="group:${g.id}"></button></div>`).join('')}</div>
+    <div class="w-sec"><details><summary>Weitere Angaben öffnen</summary><div style="display:grid;gap:var(--s3);margin-top:var(--s3)"><div><label class="lbl" for="w-r">Raum</label><select class="field" id="w-r" data-k="w-r"><option>Klassenraum</option><option>Fachraum</option><option>Draußen</option></select></div><div><label class="lbl" for="w-t">Geräte</label><select class="field" id="w-t" data-k="w-t"><option>keine</option><option>ein Gerät je Gruppe</option><option>ein Gerät je Person</option></select></div></div></details></div>
+  </aside>
+  <section>
+    <div class="w-head"><div><h1>Ökosystem Wald</h1><p class="muted">90 von 90 Minuten · ${S.handlung ? `${z.gestuetzt||0} gestützt, ${z.klaeren||0} zu klären, ${z.konflikt||0} im Konflikt` : 'fünf Anregungen, noch ohne Prüfung'}</p></div>
+      <div class="acts" style="margin:0"><span class="stamp">Ablaufvorlage, ungeprüft</span><button class="btn pri" data-act="preview" data-k="preview">${S.preview?'Verlaufsplan ausblenden':'Verlaufsplan zeigen'}</button></div></div>
+    <table class="w-tbl"><thead><tr><th>Minuten</th><th>Phase und Methode</th><th>Prüfung</th>${gs.map(g=>`<th>${g.name} · ${g.n}</th>`).join('')}</tr></thead><tbody>
+    ${PH.map(p=>{const c=cur(p);return `<tr aria-selected="${sel.id===p.id}" data-act="sel:${p.id}"><td class="num">${p.min}</td><td class="m"><button class="link" style="font-size:18px;color:inherit;text-decoration:none" data-act="sel:${p.id}" data-k="sel:${p.id}">${c.m}</button><small>${p.phase} · ${c.form}</small></td><td>${st(klasse(p))}</td>${gs.map(g=>`<td class="gc"${enter('g'+g.id)}>${g.pid===p.id ? (S.dec[g.id]==='ja'?`<b>Übernommen</b><br>${g.kurz}`:S.dec[g.id]==='nein'?'<span class="muted">nicht übernommen</span>':`<b>Entscheidung offen</b><br>${g.kurz}`) : '<span class="muted">wie alle</span>'}</td>`).join('')}</tr>`;}).join('')}
+    </tbody></table>
+    ${vorschau()}
+  </section>
+  <aside class="w-insp"><div><span class="lbl">${sel.phase} · ${sel.min} Minuten</span><h2>${cur(sel).m}</h2><div style="margin-top:6px">${st(klasse(sel))}</div></div>
+    ${detail(sel).replace('class="two"','style="display:grid;gap:var(--s4)"')}
+    ${gs.filter(g=>g.pid===sel.id).map(g=>`<div style="padding-top:var(--s4);border-top:1px solid var(--rule)"><span class="lbl">${g.name} · ${g.n} von 26</span>${vorschlag(g)}</div>`).join('')}
+  </aside></div>`;
+}
+
+// ---------------------------------------------------------------- 3 · Zeitleiste: die Stunde als Strecke, Teilgruppen als Spuren
+function zeitleiste(){
+  const sel = PH.find(p=>p.id===S.sel) || PH[0], gs = aktiv(), rest = GR.filter(g=>!S.groups[g.id]), q = frage();
+  return `<div class="z">
+  <div class="z-bar"><div style="flex:1 1 320px"><h1>Ökosystem Wald</h1><p class="muted">Biologie · Klasse 7 · 90 Minuten · 26 Lernende · <span class="stamp">Ablaufvorlage, ungeprüft</span></p></div>
+    <label><span class="lbl">Lernhandlung</span><select class="field" data-k="z-h" data-chg="handlung"><option value="">noch nicht angegeben</option>${HANDLUNGEN.map(h=>`<option${S.handlung===h?' selected':''}>${h}</option>`).join('')}</select></label>
+    <label><span class="lbl">Können alle schreiben?</span><select class="field" data-k="z-s" data-chg="schreiben"><option value="">noch nicht angegeben</option><option value="ja"${S.schreiben===true?' selected':''}>Ja, alle</option><option value="nein"${S.schreiben===false?' selected':''}>Nein, nicht alle</option></select></label>
+    <button class="btn pri" data-act="preview" data-k="preview">${S.preview?'Verlaufsplan ausblenden':'Verlaufsplan zeigen'}</button></div>
+  ${q ? `<p class="notice z-q measure"><b>${q.h}${/[?]$/.test(q.h)?'':'.'}</b> ${q.p}</p>` : ''}
+  <div class="z-lanes">
+    <div class="z-lane"><span></span><div class="z-ruler num"><span>0</span><span>15</span><span>30</span><span>45</span><span>60</span><span>75</span><span>90 min</span></div></div>
+    <div class="z-lane"><div class="z-name"><span>Alle<small>26 Lernende</small></span></div>
+      <div class="z-track">${PH.map(p=>`<button class="z-blk" aria-pressed="${sel.id===p.id}" data-act="sel:${p.id}" data-k="sel:${p.id}"><b>${cur(p).m}</b><span style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="min num">${p.min} min</span>${st(klasse(p))}</span></button>`).join('')}</div></div>
+    ${gs.map(g=>`<div class="z-lane"${enter('g'+g.id)}><div class="z-name"><span id="zl-${g.id}">${g.name}<small>${g.n} von 26</small></span><button class="sw" role="switch" aria-checked="true" aria-labelledby="zl-${g.id}" data-act="group:${g.id}" data-k="group:${g.id}"></button></div>
+      <div class="z-track">${PH.map(p=>g.pid===p.id ? `<button class="z-cell diff${S.dec[g.id]?' done':''}" data-act="sel:${p.id}" data-k="cell:${g.id}">${S.dec[g.id]==='ja'?'Übernommen: ':S.dec[g.id]==='nein'?'Nicht übernommen: ':''}${g.kurz}</button>` : `<span class="z-cell same" title="wie alle"></span>`).join('')}</div></div>`).join('')}
+  </div>
+  ${rest.length ? `<div class="z-add"><span class="lbl" style="margin:0">Teilgruppe als Spur zuschalten</span>${rest.map(g=>`<button class="btn sm" data-act="group:${g.id}" data-k="group:${g.id}">${g.name}</button>`).join('')}</div>` : ''}
+  <section class="z-detail"><div><span class="lbl">${sel.phase} · ${sel.min} Minuten · ${cur(sel).form}</span><h2 style="margin-bottom:var(--s4)">${cur(sel).m}</h2>${detail(sel)}</div>
+    <div><h3 style="margin-bottom:var(--s3)">Teilgruppen in dieser Phase</h3>${gs.filter(g=>g.pid===sel.id).map(g=>`<div style="margin-bottom:var(--s5)"><span class="lbl">${g.name} · ${g.n} von 26</span>${vorschlag(g)}</div>`).join('') || `<p class="muted">${gs.length ? 'Alle zugeschalteten Gruppen arbeiten hier wie die übrigen.' : 'Noch keine Teilgruppe zugeschaltet.'}</p>`}</div></section>
+  ${vorschau()}</div>`;
+}
+
+// ---------------------------------------------------------------- Bedienung
+const variants = [gefuehrt, werkbank, zeitleiste];
+const stage = document.getElementById('stage');
+function render(){
+  const k = document.activeElement && document.activeElement.dataset ? document.activeElement.dataset.k : null;
+  stage.innerHTML = variants[current]();
+  S.fresh = null;
+  if (k) { const el = stage.querySelector(`[data-k="${k}"]`); if (el) el.focus({ preventScroll:true }); }
+}
+function act(a){
+  const [n, x, y] = a.split(':');
+  if (n === 'start') { S.started = true; S.fresh = 'q'; }
+  else if (n === 'reset') { S.started = false; }
+  else if (n === 'handlung') { S.handlung = x || null; S.fresh = 'q'; }
+  else if (n === 'schreiben') { S.schreiben = x === 'ja' ? true : x === 'nein' ? false : null; S.fresh = 'q'; }
+  else if (n === 'open') { S.open = S.open === x ? null : x; S.fresh = 'open'; }
+  else if (n === 'sel') { S.sel = x; }
+  else if (n === 'swap') { S.alt[x] = !S.alt[x]; S.fresh = 'q'; }
+  else if (n === 'group') { S.groups[x] = !S.groups[x]; if (S.groups[x]) { S.fresh = 'g' + x; S.sel = GR.find(g=>g.id===x).pid; } }
+  else if (n === 'dec') { S.dec[x] = y || undefined; }
+  else if (n === 'preview') { S.preview = !S.preview; S.fresh = 'preview'; }
+  render();
+}
+stage.addEventListener('click', (e) => { const el = e.target.closest('[data-act]'); if (el) act(el.dataset.act); });
+stage.addEventListener('change', (e) => { const c = e.target.dataset.chg; if (c) act(c + ':' + e.target.value); });
+stage.addEventListener('input', (e) => { if (e.target.id === 'vt') S.text = e.target.value; });
+
+// Auswahlleiste: Verdrahtung nach Vorgabe; der Wechsel ist sofort, nur die Markierung gleitet
+const picker = document.querySelector('.proto-picker');
+const highlight = picker.querySelector('.proto-picker-highlight');
+const items = [...picker.querySelectorAll('.proto-picker-item')];
+let current = 0;
+function moveHighlight(){ const el = items[current]; highlight.style.width = el.offsetWidth + 'px'; highlight.style.transform = `translateX(${el.offsetLeft}px)`; }
+function setActive(i){
+  if (i < 0 || i >= variants.length) return;
+  current = i;
+  items.forEach((el, j) => { el.toggleAttribute('data-active', j === i); if (j === i) el.setAttribute('aria-current', 'true'); else el.removeAttribute('aria-current'); });
+  moveHighlight();
+  try { const url = new URL(location); url.searchParams.set('v', i + 1); history.replaceState(null, '', url); } catch (_) { /* eingebettete Ansicht ohne Adresszeile */ }
+  render();
+}
+items.forEach((el, i) => el.addEventListener('click', () => setActive(i)));
+window.addEventListener('resize', moveHighlight);
+document.addEventListener('keydown', (e) => {
+  if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || e.target.isContentEditable) return;
+  if (e.metaKey || e.ctrlKey || e.altKey) return;
+  const num = parseInt(e.key, 10);
+  if (num >= 1 && num <= variants.length) setActive(num - 1);
+  else if (e.key === 'ArrowRight') setActive((current + 1) % variants.length);
+  else if (e.key === 'ArrowLeft') setActive((current - 1 + variants.length) % variants.length);
+});
+const requested = parseInt(new URLSearchParams(location.search).get('v'), 10);
+setActive(requested >= 1 && requested <= variants.length ? requested - 1 : 0);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(moveHighlight);
+requestAnimationFrame(() => requestAnimationFrame(() => picker.setAttribute('data-ready', '')));
+</script>
+</body>
+</html>
