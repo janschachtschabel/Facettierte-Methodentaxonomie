@@ -36,6 +36,8 @@ interface Props {
    * methods only, needs covered, knowledge type of the step, equivalent where it can check that.
    */
   kandidaten?: KandidatenRahmen;
+  /** Etikett neben dem Methodennamen (FMT 3.0: Zusageklasse aus der Methodensuche). */
+  etikett?: (methodId: string) => ReactNode;
 }
 
 const RANGE_READABLE: Record<string, string> = {
@@ -66,7 +68,8 @@ export function VerlaufsplanView({
   spalten,
   schemes,
   zielart,
-  kandidaten
+  kandidaten,
+  etikett
 }: Props) {
   const spalteLehrende = spalten?.lehrende || 'Tätigkeit der Lehrkraft';
   const spalteLernende = spalten?.lernende || 'Tätigkeit der Lernenden';
@@ -209,6 +212,7 @@ export function VerlaufsplanView({
                         {r.methodName}
                       </Link>
                       {r.evidenceGrade && <EvidenceBadge grade={r.evidenceGrade as 'A' | 'B' | 'C'} />}
+                      {etikett && r.methodId ? etikett(r.methodId) : null}
                       {r.evidenceGrade && r.evidenceBezug?.length ? (
                         <span className="muted" aria-label={`Evidenzbezug ${r.methodName}`} style={{ fontSize: 11.5 }}>
                           {r.evidenceBezug.join(' · ')}

@@ -31,6 +31,8 @@ export interface ActivePlannerDraft {
   groups: LearnerGroup[];
   /** Request of step 1 as the matcher read it (room, time …); the subgroup check reads it. */
   anfrage?: MatchRequest;
+  /** FMT 3.0: what step 1 states explicitly for the check of the subgroups (learning actions, class size, teachers). */
+  fmt3?: { handlungen: string[]; anzahl?: number; lehrende?: number };
 }
 
 export function saveActivePlannerDraft(draft: ActivePlannerDraft): void {

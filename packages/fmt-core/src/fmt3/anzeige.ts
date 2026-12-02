@@ -241,3 +241,38 @@ export function lernhandlungen(methode: Pick<Methode3Anzeige, 'merkmale'>): Lern
     .filter((a) => a.merkmal === 'F03' && typeof a.wert === 'string')
     .map((a) => ({ handlung: a.wert as string, status: a.status === 'vorschlag' ? 'vorschlag' : 'setzung' }));
 }
+
+/* ---------- Operative Merkmale der Suche ---------- */
+
+/**
+ * Namen der operativen Merkmale (Schlüssel der Bedingungen in Antworten der Suche: `nachweise[].merkmal`,
+ * `naechste_frage.merkmal`) im Klartext, für „Noch offen: {bedingung}“ und Vorbehalte (MCP und Baukasten).
+ */
+export const MERKMAL_KLARTEXT: Record<string, string> = {
+  actions: 'Lernhandlung',
+  methods: 'Methode oder Darstellungsform',
+  evidence_channels: 'Nachweis',
+  choice_options: 'Wahlmöglichkeit',
+  grouping: 'Sozialform',
+  granularity: 'Angebotsgröße',
+  participants: 'Anzahl der Lernenden',
+  available_time_seconds: 'Zeit',
+  resource_capabilities: 'Raumausstattung',
+  devices: 'Geräte',
+  network: 'Internetzugang',
+  supports_writing: 'Schreiben',
+  supports_reading: 'Lesen',
+  supports_hearing: 'Hören',
+  supports_movement: 'Bewegung',
+  safety_cleared: 'Sicherheitsvoraussetzungen',
+  supervisors: 'Lehrende oder Aufsicht',
+  prior_knowledge: 'Vorwissen',
+  education_context: 'Stufe oder Bildungsbereich',
+  ai_use: 'KI-Einsatz',
+  allowed_contexts: 'Teilnahme nach Zeit und Ort',
+  material_types: 'Materialart',
+  'system:catalog_scope_coverage': 'Abdeckung des Katalogs für diese Anfrage'
+};
+
+/** Klartext eines operativen Merkmals; unbekannte ohne Präfix ext:. */
+export const merkmalKlartext = (k: string): string => MERKMAL_KLARTEXT[k] ?? k.replace(/^ext:/, '');

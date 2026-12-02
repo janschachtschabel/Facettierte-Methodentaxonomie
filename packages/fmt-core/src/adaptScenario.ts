@@ -956,6 +956,78 @@ function contextualizeMeasureForBlock(
 }
 
 /**
+ * Learner groups of an adaptation: the given ones ('explizit'), those read from the text ('erkannt', with the rest of
+ * the class as 'erkannt+regelniveau') or, without any, three standard groups ('standard-heterogenitaet').
+ */
+export function gruppenAufloesen(input: Pick<AdaptScenarioInput, 'gruppen' | 'lerngruppenText' | 'scenarioText'>): {
+  resolvedGroups: AdaptGroupInput[];
+  signalsByGroupId: Record<string, string[]>;
+  gruppenQuelle: AdaptScenarioResult['kontext']['gruppenQuelle'];
+} {
+  // Resolve learner groups cleanly without attaching unrelated clinical persona traits to detected subgroups
+  if (input.gruppen && input.gruppen.length > 0) return { resolvedGroups: input.gruppen, signalsByGroupId: {}, gruppenQuelle: 'explizit' };
+  const detected = detectLearnerGroupsFromText(input.lerngruppenText || input.scenarioText || '');
+  const signalsByGroupId = detected.signalsByGroupId;
+  if (detected.groups.length >= 2) return { resolvedGroups: detected.groups, signalsByGroupId, gruppenQuelle: 'erkannt' };
+  if (detected.groups.length === 1) {
+    return {
+      resolvedGroups: [detected.groups[0], { id: 'regel', label: 'Regelgruppe (übrige Klasse)', personaId: 'average' }],
+      signalsByGroupId,
+      gruppenQuelle: 'erkannt+regelniveau'
+    };
+  }
+  return {
+    resolvedGroups: [
+      {
+        id: 'basis',
+        label: 'Basisunterstützung & Strukturbedarf',
+        selectedValues: {
+          vorwissen: 'vorwissen-gering',
+          strukturierung: 'strukturierung-stark',
+          sprachkompetenz: 'sprachkompetenz-mittel',
+          denkverarbeitung: 'denkverarbeitung-langsam'
+        }
+      },
+      { id: 'regel', label: 'Regelgruppe', personaId: 'average' },
+      { id: 'vertiefung', label: 'Vertiefung & Leistungsstark', personaId: 'highPerforming' }
+    ],
+    signalsByGroupId,
+    gruppenQuelle: 'standard-heterogenitaet'
+  };
+}
+
+/**
+ * Groups of the subgroup decision (teilgruppen.json): profile per group from its values and the traits read from its
+ * text; blocked traits are reported per group.
+ */
+export function anpassungsgruppen(
+  teilgruppen: FmtData['teilgruppen'],
+  resolvedGroups: AdaptGroupInput[]
+): { gruppen: MethodAdjustmentGroup[]; gesperrt: AdaptScenarioResult['gesperrt'] } {
+  const gesperrt: AdaptScenarioResult['gesperrt'] = [];
+  const gruppen: MethodAdjustmentGroup[] = resolvedGroups.map((g) => {
+    const det = g.text ? detectMatrixTraitsFromText(g.text, { gesperrt: teilgruppen.gesperrt }) : null;
+    const selectedValues = { ...(det?.selectedValues || {}), ...(g.selectedValues || {}) };
+    const isMain = isRegularGroupId(g.id);
+    const gesperrtGenannt = bereinigeProfil({ id: g.id, label: g.label, selectedValues }, teilgruppen).gesperrt;
+    if (!isMain && (gesperrtGenannt.length || det?.gesperrt.length)) gesperrt.push({ gruppe: g.label, text: teilgruppen.gesperrtText });
+    // Traits read from the group's text are named; with a core list, they join it.
+    const genannt = g.genannt ? [...g.genannt, ...Object.values(det?.selectedValues || {})] : undefined;
+    return {
+      id: g.id,
+      label: g.label,
+      isMain,
+      personaId: g.personaId,
+      ...(Object.keys(selectedValues).length ? { selectedValues } : {}),
+      ...(genannt ? { genannt } : {}),
+      ...(g.ohneSchrift?.length ? { ohneSchrift: g.ohneSchrift } : {}),
+      ...(g.ohneBewegung ? { ohneBewegung: true } : {})
+    };
+  });
+  return { gruppen, gesperrt };
+}
+
+/**
  * Zero-LLM end-to-end scenario differentiation & adaptation engine (< 5 ms).
  * Works seamlessly for BOTH standalone free-text scenarios (chat / MCP / API / /differenzierung),
  * direct single-method adaptation (`baustein`), AND structured FMT arrangements from the Baukasten.
@@ -982,44 +1054,7 @@ export function adaptScenario(
       ? ['unterricht-sofort', 'material-planung', 'organisation-system']
       : [...DEFAULT_CLASSROOM_LEVELS];
 
-  // Resolve learner groups cleanly without attaching unrelated clinical persona traits to detected subgroups
-  let resolvedGroups: AdaptGroupInput[] = [];
-  let signalsByGroupId: Record<string, string[]> = {};
-  let gruppenQuelle: AdaptScenarioResult['kontext']['gruppenQuelle'] = 'standard-heterogenitaet';
-
-  if (input.gruppen && input.gruppen.length > 0) {
-    resolvedGroups = input.gruppen;
-    gruppenQuelle = 'explizit';
-  } else {
-    const detected = detectLearnerGroupsFromText(input.lerngruppenText || input.scenarioText || '');
-    signalsByGroupId = detected.signalsByGroupId;
-    if (detected.groups.length >= 2) {
-      resolvedGroups = detected.groups;
-      gruppenQuelle = 'erkannt';
-    } else if (detected.groups.length === 1) {
-      resolvedGroups = [
-        detected.groups[0],
-        { id: 'regel', label: 'Regelgruppe (übrige Klasse)', personaId: 'average' }
-      ];
-      gruppenQuelle = 'erkannt+regelniveau';
-    } else {
-      resolvedGroups = [
-        {
-          id: 'basis',
-          label: 'Basisunterstützung & Strukturbedarf',
-          selectedValues: {
-            vorwissen: 'vorwissen-gering',
-            strukturierung: 'strukturierung-stark',
-            sprachkompetenz: 'sprachkompetenz-mittel',
-            denkverarbeitung: 'denkverarbeitung-langsam'
-          }
-        },
-        { id: 'regel', label: 'Regelgruppe', personaId: 'average' },
-        { id: 'vertiefung', label: 'Vertiefung & Leistungsstark', personaId: 'highPerforming' }
-      ];
-      gruppenQuelle = 'standard-heterogenitaet';
-    }
-  }
+  const { resolvedGroups, signalsByGroupId, gruppenQuelle } = gruppenAufloesen(input);
 
   const constraints = {
     ebenen: aktiveEbenen,
@@ -1085,26 +1120,7 @@ export function adaptScenario(
 
   // Subgroup decision (teilgruppen.json): profile per group from its values and the traits read from its text.
   const regelsatz: TeilgruppenRegelwerk = { teilgruppen: data.teilgruppen, regeln: data.regeln, schemes: data.schemes };
-  const gesperrt: AdaptScenarioResult['gesperrt'] = [];
-  const adjustmentGroups: MethodAdjustmentGroup[] = resolvedGroups.map((g) => {
-    const det = g.text ? detectMatrixTraitsFromText(g.text, { gesperrt: data.teilgruppen.gesperrt }) : null;
-    const selectedValues = { ...(det?.selectedValues || {}), ...(g.selectedValues || {}) };
-    const isMain = isRegularGroupId(g.id);
-    const gesperrtGenannt = bereinigeProfil({ id: g.id, label: g.label, selectedValues }, data.teilgruppen).gesperrt;
-    if (!isMain && (gesperrtGenannt.length || det?.gesperrt.length)) gesperrt.push({ gruppe: g.label, text: data.teilgruppen.gesperrtText });
-    // Traits read from the group's text are named; with a core list, they join it.
-    const genannt = g.genannt ? [...g.genannt, ...Object.values(det?.selectedValues || {})] : undefined;
-    return {
-      id: g.id,
-      label: g.label,
-      isMain,
-      personaId: g.personaId,
-      ...(Object.keys(selectedValues).length ? { selectedValues } : {}),
-      ...(genannt ? { genannt } : {}),
-      ...(g.ohneSchrift?.length ? { ohneSchrift: g.ohneSchrift } : {}),
-      ...(g.ohneBewegung ? { ohneBewegung: true } : {})
-    };
-  });
+  const { gruppen: adjustmentGroups, gesperrt } = anpassungsgruppen(data.teilgruppen, resolvedGroups);
   const adjustmentConstraints = {
     maxTechnik,
     ohneInternet,

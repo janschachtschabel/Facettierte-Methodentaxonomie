@@ -5,7 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { createSearch, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
+import { createMatcher, createSearch, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
 import { baueFmt3Bundle, loadFmt3Data } from '@fmt/core/fmt3-laden';
 
 export const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -22,19 +22,28 @@ export const UI_TEXTE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt3
   nicht_gestuetzt_verboten: string[];
 };
 
+const validator = createValidator(DATA);
+
 export const CATALOG = {
   bundle: BUNDLE,
+  meta: null,
   loading: false,
   error: null,
   blocksById: new Map(BUNDLE.bausteine.map((b) => [b.kennung, b])),
-  search: createSearch(DATA, createValidator(DATA)),
+  validator,
+  search: createSearch(DATA, validator),
+  // Für die Baukasten-Seite (Schritte 1 bis 3).
+  matcher: createMatcher(DATA, validator),
+  exampleRegistry: new Map(BUNDLE.beispiele.filter((e) => e['@id']).map((e) => [e['@id']!, e])),
+  pendingPlannerBlock: null,
+  consumePendingPlannerBlock: () => null,
   comparePair: ['gruppenpuzzle', 'ki-tutor'] as [string, string],
   setComparePair: (p: [string, string]) => {
     CATALOG.comparePair = p;
   },
   queueBlockForPlanner: () => {},
   setLlmSettingsOpen: () => {},
-  byok: { enabled: false },
+  byok: { enabled: false, apiKey: '', provider: '', model: '', baseUrl: '', directBrowser: false },
   labelOf,
   valuesOf: (scheme: string) => {
     const s = BUNDLE.schemes.find((x) => x.id === scheme);
