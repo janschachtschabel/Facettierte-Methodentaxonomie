@@ -76,6 +76,43 @@ describe('B1: ohne Schrift für die ganze Lerngruppe', () => {
   });
 });
 
+describe('B4: Fehllesungen des Ziels', () => {
+  const zielGeraten = (text: string) => {
+    const r = M.zuordnen({ text });
+    return { r, k: M.lesen(text).kriterien };
+  };
+
+  it('(a) „experimentell untersuchen“ ist keine Diagnose; dann lieber kein Ziel', () => {
+    const { r, k } = zielGeraten('Chemie Klasse 9, 24 Lernende, 90 Minuten, Säuren und Basen experimentell untersuchen, Gefahrstoffe, Fachraum');
+    expect(k.lernfunktion || []).not.toContain('diagnose');
+    expect(k.ansatz || []).not.toContain('diagnose-feedback');
+    expect(r.pflichtangaben?.fehlt).toContain('ziel');
+    expect((r.pflichtangaben?.angenommen || []).some((x) => x.wert === 'diagnose')).toBe(false);
+  });
+
+  it('(b) „eigenes Produkt planen und gestalten“ ist keine Metakognition und kein Ansatz Reflexion', () => {
+    const { r, k } = zielGeraten('Projekttag Klasse 10, 300 Minuten, 25 Lernende, Nachhaltigkeit, eigenes Produkt planen und gestalten');
+    expect(k.lernfunktion || []).not.toContain('metakognition');
+    expect(k.ansatz || []).not.toContain('reflexion');
+    expect(k.engagement).toEqual(['konstruktiv']);
+    expect((r.pflichtangaben?.angenommen || []).some((x) => x.wert === 'metakognition')).toBe(false);
+  });
+
+  it('(c) „beobachten und beschreiben“ ist keine Orientierung', () => {
+    const { r, k } = zielGeraten(
+      'Sachunterricht Klasse 3, 24 Kinder, 45 Minuten, Thema Wasserkreislauf, die Kinder sollen beobachten und beschreiben, Klassenraum ohne Geräte'
+    );
+    expect(k.lernfunktion || []).not.toContain('orientierung');
+    expect(r.pflichtangaben?.fehlt).toContain('ziel');
+  });
+
+  it('wo der Text das Ziel trägt, bleibt es', () => {
+    expect(M.lesen('Irgendwas Aktivierendes zum Thema Klimawandel').kriterien.lernfunktion).toEqual(['orientierung']);
+    expect(M.lesen('Mathe Klasse 8, 45 Minuten, Lernstand zu linearen Funktionen feststellen').kriterien.lernfunktion).toContain('diagnose');
+    expect(M.lesen('Klasse 9, 45 Minuten, das eigene Lernen planen und reflektieren').kriterien.lernfunktion).toContain('metakognition');
+  });
+});
+
 describe('B2: Raumwörter', () => {
   const raum = (text: string) => M.lesen(text).kriterien.raum;
 

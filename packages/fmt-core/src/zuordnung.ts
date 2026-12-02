@@ -831,6 +831,31 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const subjects = createSubjectDetector(data.faecher);
   /** Verbs with an everyday meaning ("etwas prüfen", "was brauchen"); a guessed learning function must not rest on them alone. */
   const ALLTAGSVERB = /\b(?:prufe|prufen|pruft|brauche|brauchen|braucht|mache|machen|macht)\b/g;
+  /** Inquiry in the text ("experimentell untersuchen", "beobachten"): the learners work on a phenomenon, not on their learning state. */
+  const FORSCHEND_TUN = /\bexperiment\w*|\buntersuch\w*|\bversuch\w*|\berforsch\w*|\bbeobacht\w*|\bbeschreib\w*|\bmessen\b/;
+  /** Planning or designing a product or project ("eigenes Produkt planen und gestalten"): project work, not reflection. */
+  const PRODUKT = /\b(?:produkt|projekt|modell|prototyp|werkstuck|plakat)\w*/;
+  const PRODUKT_TUN = /\b(?:planen|plant|gestalt\w*|entwerf\w*|entwirf\w*|entwickeln|herstell\w*|bauen|baut)\b/;
+  /** Words that do name reflection, diagnosis or an opening; with them a guess of that kind stays. */
+  const REFLEXION_WORT = /\breflekt\w*|\breflexion\w*|\blernweg\w*|\blernprozess\w*|\beigene[nms]?\s+lernen\w*|\bselbsteinsch\w*|\blerntagebuch\w*|\bruckblick\w*|\bnachdenk\w*/;
+  const DIAGNOSE_WORT = /\bdiagnos\w*|\blernstand\w*|\bvorwissen\w*|\bfehlvorstell\w*|\btest\w*|\babfrag\w*|\bkontroll\w*|\bfeedback\w*|\bruckmeld\w*/;
+  const ORIENTIERUNG_WORT = /\beinstieg\w*|\bmotivier\w*|\bneugier\w*|\bvorwissen\w*|\baktivier\w*|\bhinfuhr\w*|\binteresse\w*|\bankommen\b|\buberblick\w*/;
+  /**
+   * A goal or approach guessed from the wording only (semantic reading) is dropped when the text names an activity of
+   * another kind and no word of the guessed kind: in doubt no goal (it then stays under pflichtangaben.fehlt) rather
+   * than a wrong one. The guess rests on frame words otherwise ("Lernende", "Thema", "eigenes").
+   */
+  const semantischWiderlegt = (feld: 'lernfunktion' | 'ansatz', code: string, t: string): boolean => {
+    const produktArbeit = PRODUKT.test(t) && PRODUKT_TUN.test(t);
+    if ((feld === 'lernfunktion' && code === 'metakognition') || (feld === 'ansatz' && code === 'reflexion')) {
+      return produktArbeit && !REFLEXION_WORT.test(t);
+    }
+    if ((feld === 'lernfunktion' && code === 'diagnose') || (feld === 'ansatz' && code === 'diagnose-feedback')) {
+      return FORSCHEND_TUN.test(t) && !DIAGNOSE_WORT.test(t);
+    }
+    if (feld === 'lernfunktion' && code === 'orientierung') return (FORSCHEND_TUN.test(t) || produktArbeit) && !ORIENTIERUNG_WORT.test(t);
+    return false;
+  };
   /** Words of a request that name no topic ("Ich brauche was für morgen"). */
   const FUELLWORT = new Set('etwas irgendwas irgendetwas morgen heute ubermorgen nachste nachsten woche stunde bitte schnell'.split(' '));
   /** Whether the topic of the text has a content word (four letters or more) that is no filler word. */
@@ -932,7 +957,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         topAnsatz &&
         topAnsatz.score >= 0.55 &&
         !(forbidDigitalKi && topAnsatz.code === 'digital-ki') &&
-        !(forbidKooperativ && topAnsatz.code === 'kooperativ')
+        !(forbidKooperativ && topAnsatz.code === 'kooperativ') &&
+        !semantischWiderlegt('ansatz', topAnsatz.code, tPos)
       ) {
         take('ansatz', [topAnsatz.code], `semantisch: ${topAnsatz.label}`);
       }
@@ -980,7 +1006,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       !('zieltyp' in kriterien) &&
       !('zielart' in kriterien) &&
       !('modus' in kriterien) &&
-      ('fachbereich' in kriterien || 'bildungsstufe' in kriterien || hatThemenwort(text))
+      ('fachbereich' in kriterien || 'bildungsstufe' in kriterien || hatThemenwort(text)) &&
+      !semantischWiderlegt('lernfunktion', semLernfunktion.code, tPos)
     ) {
       const ohneAlltagsverb = tPos.replace(ALLTAGSVERB, ' ');
       const ohne = ohneAlltagsverb === tPos ? semLernfunktion : semantic.classifyScales(ohneAlltagsverb).scales.lernfunktion[0];
