@@ -1,0 +1,370 @@
+{
+ "kennung": "chorsprechen",
+ "name": "Chorsprechen & Strukturierte Nachsprechübung",
+ "alternativnamen": [
+  "Chorisches Sprechen",
+  "Choral Response"
+ ],
+ "kurzbeschreibung": "Gemeinsames, rhythmisches Nachsprechen neuer Fachbegriffe, Formeln oder Fremdsprachen-Sätze im Klassenchor – hemmungsfrei und mit 100 % Sprechzeit.",
+ "status_2_1": "entwurf",
+ "suchfaehig": "nein",
+ "korrekturen": [],
+ "zusammenfuehrung": null,
+ "merkmale": [
+  {
+   "merkmal": "F14",
+   "wert": {
+    "min": 4,
+    "max": 40
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#gruppeMin/gruppeMax",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F37",
+   "wert": {
+    "art": "duration.active",
+    "min_s": 180,
+    "max_s": 480
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#dauerMin/dauerMax",
+   "kraft": "hart",
+   "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "plenum (lehrergeleitet)",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#interaktion"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.enactive",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#repraesentation"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.symbolic",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#repraesentation"
+  },
+  {
+   "merkmal": "F26",
+   "wert": "space.co_located",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#raumzeit"
+  },
+  {
+   "merkmal": "F27",
+   "wert": "timing.simultaneous",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#raumzeit"
+  },
+  {
+   "merkmal": "F48",
+   "wert": "knowledge.factual",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#aufgabe"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "erwerb"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "konsolidierung"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "interaktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "aktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "world_reference",
+    "wert_2_1": "gegenstand"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#weltbezug",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "guidance_profile",
+    "wert_2_1": "explizit"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:chorsprechen.json#anleitung",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F46",
+   "wert": {
+    "granularitaet": "activity",
+    "reichweite_2_1": "r1"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "abgeleitet",
+   "quelle": "app-2.1@633e460:chorsprechen.json#reichweite"
+  }
+ ],
+ "vorschlaege_2_2": {
+  "werte": {
+   "raumbedarf_vorschlag": "stellflaeche",
+   "wissensart_d1": "fakten|psychomotorik",
+   "fach_ungeeignet_vorschlag": "mathe-informatik|nawi-technik"
+  },
+  "pruefstatus": {
+   "raum_pruefstatus": "unreviewed",
+   "schrift_pruefstatus": "unknown",
+   "termine_pruefstatus": "unknown",
+   "fachausstattung_pruefstatus": "unknown",
+   "d1_pruefstatus": "unreviewed"
+  },
+  "harte_filter_freigegeben": false,
+  "pruefreihenfolge": "strukturelle_pruefanlaesse",
+  "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | Verbleibende Fachausschlüsse besitzen in diesem Export keine Eintragsbegründung.",
+  "abweichung_zum_bestand": [
+   "raumbedarf"
+  ],
+  "quelle": "FMT 2.2 Prüfliste 303"
+ },
+ "evidenz": [
+  {
+   "grad": "C",
+   "befund": "Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.",
+   "geltung": "Deutschsprachiger Schul-, Berufs- und Hochschulbereich",
+   "quelle": "Meyer 1987; Mühlhausen 2023",
+   "richtung_vorschlag": "unklar",
+   "review": "unreviewed"
+  }
+ ],
+ "operativ": [
+  {
+   "variant_id": "chorsprechen",
+   "pattern_id": "chorsprechen",
+   "granularity": "activity",
+   "source_refs": [
+    "repo:chorsprechen.json"
+   ],
+   "label": "Chorsprechen & Strukturierte Nachsprechübung",
+   "facts": [
+    {
+     "key": "grouping",
+     "value": [
+      "plenum-lehrergeleitet"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:chorsprechen.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "allowed_contexts",
+     "value": [
+      "praesenz",
+      "synchron"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:chorsprechen.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "methods",
+     "value": [
+      "funktion:erwerb",
+      "funktion:konsolidierung",
+      "darstellung:enaktiv",
+      "darstellung:symbolisch"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:chorsprechen.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "choice_options",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:chorsprechen.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "ai_use",
+     "value": false,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:chorsprechen.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "evidence_channels",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:chorsprechen.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "scope_complete",
+     "value": true,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:chorsprechen.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "material_types",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:chorsprechen.json"
+     ],
+     "coverage": "complete"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "chorsprechen:zeit",
+     "key": "available_time_seconds",
+     "operator": "ge",
+     "expected": 180,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:chorsprechen.json"
+     ]
+    },
+    {
+     "id": "chorsprechen:gruppe-max",
+     "key": "participants",
+     "operator": "le",
+     "expected": 40,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:chorsprechen.json"
+     ]
+    },
+    {
+     "id": "chorsprechen:gruppe-min",
+     "key": "participants",
+     "operator": "ge",
+     "expected": 4,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:chorsprechen.json"
+     ]
+    }
+   ],
+   "coverage": {
+    "key": "scope_complete",
+    "value": true,
+    "scope": {},
+    "state": "known",
+    "review": "unreviewed",
+    "source_refs": [
+     "methodendatenbank:3.0"
+    ],
+    "coverage": "complete"
+   },
+   "_vorbereitung": 2
+  }
+ ],
+ "kuration_offen": [
+  "F03 setzen: keine Lernhandlung vorhanden",
+  "Vorschlag 2.2 weicht ab bei raumbedarf: fachlich entscheiden",
+  "Fach- oder Stufenausschluss aus 2.1/2.2 prüfen (in 3.0 Hinweis, keine Suchbedingung)",
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
+ ]
+}

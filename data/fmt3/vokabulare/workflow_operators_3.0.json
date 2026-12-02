@@ -1,0 +1,83 @@
+{
+ "id": "workflow_operators",
+ "version": "3.0.0",
+ "label_de": "Grundoperatoren eines Ablaufs",
+ "closure": "extensible",
+ "max_terms_in_this_release": 4,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "flow.sequence",
+   "pref_label_de": "Sequenz",
+   "definition_de": "Die bezeichneten Kinder werden in der angegebenen Reihenfolge ausgeführt.",
+   "counterexample_de": "Alternative Wege werden als nacheinander auszuführende Schritte behandelt.",
+   "aliases": [
+    {
+     "label_de": "nacheinander",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Zeitliche Ordnung allein garantiert keinen fachlichen Materialanschluss.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "flow.parallel",
+   "pref_label_de": "Parallelität",
+   "definition_de": "Die bezeichneten Aktivitäten dürfen oder sollen in überlappenden Zeitfenstern stattfinden.",
+   "counterexample_de": "Zwei Schritte stehen nur nebeneinander in der Ansicht, müssen aber dasselbe Gerät exklusiv nutzen.",
+   "aliases": [
+    {
+     "label_de": "gleichzeitig",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Personen- und Ressourcenüberschneidungen zusätzlich prüfen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "flow.choice",
+   "pref_label_de": "Exklusive Auswahl",
+   "definition_de": "Unter den angegebenen Bedingungen wird genau einer der bezeichneten Wege gewählt.",
+   "counterexample_de": "Beide Zweige werden ohne Kennzeichnung zugleich zugesagt.",
+   "aliases": [
+    {
+     "label_de": "entweder oder",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Ungeklärte Auswahl bleibt offen; bei Zusage aller Möglichkeiten jeden Pfad prüfen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "flow.repeat",
+   "pref_label_de": "Begrenzte Wiederholung",
+   "definition_de": "Ein benannter Teil wird nach einer Regel erneut ausgeführt; eine obere Grenze ist für endliche Zeitgarantien nötig.",
+   "counterexample_de": "Wiederhole bis es klappt wird ohne Grenze als sicher endlicher Ablauf berechnet.",
+   "aliases": [
+    {
+     "label_de": "Wiederkehr",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Anzahl und Abstände sind verschiedene Angaben; Label verteilt ersetzt keinen Terminplan.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

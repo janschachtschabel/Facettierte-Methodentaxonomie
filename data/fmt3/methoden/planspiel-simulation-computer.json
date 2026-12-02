@@ -1,0 +1,465 @@
+{
+ "kennung": "planspiel-simulation-computer",
+ "name": "Computersimulation & Virtuelles Labor",
+ "alternativnamen": [
+  "Virtuelles Experiment",
+  "Interaktive Simulation"
+ ],
+ "kurzbeschreibung": "Interaktive digitale Simulation (z. B. PhET, Ökosystem-, Wirtschaftsmodell), in der Lernende Parameter gezielt variieren, Hypothesen testen und Daten auswerten.",
+ "status_2_1": "entwurf",
+ "suchfaehig": "nein",
+ "korrekturen": [],
+ "zusammenfuehrung": null,
+ "merkmale": [
+  {
+   "merkmal": "F14",
+   "wert": {
+    "min": 1,
+    "max": 35
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#gruppeMin/gruppeMax",
+   "kraft": "hart",
+   "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)"
+  },
+  {
+   "merkmal": "F37",
+   "wert": {
+    "art": "duration.active",
+    "min_s": 1200,
+    "max_s": 2700
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#dauerMin/dauerMax",
+   "kraft": "hart",
+   "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+  },
+  {
+   "merkmal": "F40",
+   "wert": "cap.work_surface",
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#raumbedarf",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F15",
+   "wert": "cap.create_text",
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#schriftbedarf",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F41",
+   "wert": {
+    "ressource": "geraet",
+    "je": "gruppe"
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#technik",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F40",
+   "wert": "cap.network_access",
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#internet",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "paar",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#interaktion"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "einzeln",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#interaktion"
+  },
+  {
+   "merkmal": "F19",
+   "wert": "austausch",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#interaktion",
+   "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.iconic",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#repraesentation"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.symbolic",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#repraesentation"
+  },
+  {
+   "merkmal": "F26",
+   "wert": "space.co_located",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#raumzeit"
+  },
+  {
+   "merkmal": "F26",
+   "wert": "space.distributed",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#raumzeit"
+  },
+  {
+   "merkmal": "F27",
+   "wert": "timing.simultaneous",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#raumzeit"
+  },
+  {
+   "merkmal": "F48",
+   "wert": "knowledge.conceptual",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#aufgabe"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "verstehen"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "problemloesen"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "konstruktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "interaktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "world_reference",
+    "wert_2_1": "gegenstand"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#weltbezug",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "guidance_profile",
+    "wert_2_1": "geleitet"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#anleitung",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F46",
+   "wert": {
+    "granularitaet": "activity",
+    "reichweite_2_1": "r2"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "abgeleitet",
+   "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#reichweite"
+  }
+ ],
+ "vorschlaege_2_2": {
+  "werte": {
+   "wissensart_d1": "konzepte"
+  },
+  "pruefstatus": {
+   "raum_pruefstatus": "unknown",
+   "schrift_pruefstatus": "unknown",
+   "termine_pruefstatus": "unknown",
+   "fachausstattung_pruefstatus": "unknown",
+   "d1_pruefstatus": "unreviewed"
+  },
+  "harte_filter_freigegeben": false,
+  "pruefreihenfolge": "strukturelle_pruefanlaesse",
+  "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt.",
+  "abweichung_zum_bestand": [
+   "raumbedarf",
+   "schriftbedarf"
+  ],
+  "quelle": "FMT 2.2 Prüfliste 303"
+ },
+ "evidenz": [
+  {
+   "grad": "B",
+   "befund": "Interaktive Computersimulationen fördern konzeptuelles Verständnis in den Naturwissenschaften, besonders mit klarer Anleitung.",
+   "geltung": "Sekundarstufe und Hochschule, MINT",
+   "quelle": "Rutten et al. 2012; D’Angelo et al. 2014",
+   "richtung_vorschlag": "unklar",
+   "review": "unreviewed"
+  }
+ ],
+ "operativ": [
+  {
+   "variant_id": "planspiel-simulation-computer",
+   "pattern_id": "planspiel-simulation-computer",
+   "granularity": "activity",
+   "source_refs": [
+    "repo:planspiel-simulation-computer.json"
+   ],
+   "label": "Computersimulation & Virtuelles Labor",
+   "facts": [
+    {
+     "key": "grouping",
+     "value": [
+      "austausch",
+      "einzel",
+      "partner"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "allowed_contexts",
+     "value": [
+      "distanz",
+      "praesenz",
+      "synchron"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "methods",
+     "value": [
+      "funktion:verstehen",
+      "funktion:problemloesen",
+      "darstellung:ikonisch",
+      "darstellung:symbolisch"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "choice_options",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "ai_use",
+     "value": false,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "evidence_channels",
+     "value": [
+      "response"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "scope_complete",
+     "value": true,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "material_types",
+     "value": [
+      "geraet"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ],
+     "coverage": "complete"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "planspiel-simulation-computer:zeit",
+     "key": "available_time_seconds",
+     "operator": "ge",
+     "expected": 1200,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ]
+    },
+    {
+     "id": "planspiel-simulation-computer:gruppe-max",
+     "key": "participants",
+     "operator": "le",
+     "expected": 35,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ]
+    },
+    {
+     "id": "planspiel-simulation-computer:raum-schreibplatz",
+     "key": "resource_capabilities",
+     "operator": "contains",
+     "expected": "schreibplatz",
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ]
+    },
+    {
+     "id": "planspiel-simulation-computer:schreiben",
+     "key": "supports_writing",
+     "operator": "eq",
+     "expected": true,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ]
+    },
+    {
+     "id": "planspiel-simulation-computer:netz",
+     "key": "network",
+     "operator": "eq",
+     "expected": true,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:planspiel-simulation-computer.json"
+     ]
+    }
+   ],
+   "coverage": {
+    "key": "scope_complete",
+    "value": true,
+    "scope": {},
+    "state": "known",
+    "review": "unreviewed",
+    "source_refs": [
+     "methodendatenbank:3.0"
+    ],
+    "coverage": "complete"
+   },
+   "_vorbereitung": 15
+  }
+ ],
+ "kuration_offen": [
+  "F03 setzen: keine Lernhandlung vorhanden",
+  "F14 Obergrenze prüfen (Verdacht Standardwert)",
+  "Vorschlag 2.2 weicht ab bei raumbedarf, schriftbedarf: fachlich entscheiden",
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
+ ]
+}

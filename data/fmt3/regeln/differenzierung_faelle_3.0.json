@@ -1,0 +1,1899 @@
+{
+ "id": "fmt-differenzierung-faelle",
+ "version": "3.0.0",
+ "stand": "2026-12-02",
+ "zweck": "Abnahmefälle für die Binnendifferenzierung der App (Regeln D1–D7, Reihenfolge E50, Zielwirkung F50) mit drei getrennten Befunden: Zielerhaltung, Durchführbarkeit, fachliche Eignung. Eine Zusage gibt es nur, wenn alle drei gegeben sind; fachliche Eignung nur mit geprüftem Beleg. Fälle V1–V11 prüfen, dass ungültige oder widersprüchliche Eingaben abgewiesen werden. Die Erwartung ist eine Teilmenge des Ergebnisses von differenzierung30.pruefe.",
+ "hinweis": "Die Fälle sind konstruiert. Fachlich offen bleibt, welche Hilfen bei welcher Handlung was übernehmen (Feld 'uebernimmt'); das liefert die Differenzierung der App oder die Kuration (F22).",
+ "faelle": [
+  {
+   "id": "B2",
+   "fall": "Teilgruppe Hören (1) bei Vortrag mit Notizen; Untertitel und Methodenwechsel vorgeschlagen",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.describe"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:hoeren",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "vortrag-prompts",
+    "handlungen": [
+     "act.describe"
+    ],
+    "braucht": [
+     "cap.hear_spoken"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A2",
+     "teilgruppe": "tg:hoeren",
+     "art": "methodenwechsel",
+     "deckt": "cap.hear_spoken",
+     "mittel": "variant:loesungsbeispiele",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.describe"
+     ]
+    },
+    {
+     "id": "A1",
+     "teilgruppe": "tg:hoeren",
+     "art": "zugang",
+     "deckt": "cap.hear_spoken",
+     "mittel": "access.captions",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.describe"
+     ],
+     "beleg": {
+      "review": "reviewed",
+      "quelle": "kuration:testfall"
+     }
+    }
+   ],
+   "erwartung": {
+    "anpassungen": {
+     "A1": {
+      "zulaessig": true,
+      "zielwirkung": "erhalten"
+     }
+    },
+    "teilgruppen": {
+     "tg:hoeren": {
+      "zusage": true,
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "A1",
+        "status": "gedeckt"
+       }
+      },
+      "stand": "gestützt",
+      "fachliche_eignung": "belegt",
+      "durchfuehrbarkeit": "ok",
+      "zielerhaltung": true
+     }
+    }
+   }
+  },
+  {
+   "id": "B2u",
+   "fall": "wie B2, aber die Eignung der Untertitel ist nur eine Angabe der App (kein geprüfter Beleg)",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.describe"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:hoeren",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "vortrag-prompts",
+    "handlungen": [
+     "act.describe"
+    ],
+    "braucht": [
+     "cap.hear_spoken"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A2",
+     "teilgruppe": "tg:hoeren",
+     "art": "methodenwechsel",
+     "deckt": "cap.hear_spoken",
+     "mittel": "variant:loesungsbeispiele",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.describe"
+     ]
+    },
+    {
+     "id": "A1",
+     "teilgruppe": "tg:hoeren",
+     "art": "zugang",
+     "deckt": "cap.hear_spoken",
+     "mittel": "access.captions",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.describe"
+     ]
+    }
+   ],
+   "erwartung": {
+    "anpassungen": {
+     "A1": {
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "fachliche_eignung": "unbelegt"
+     }
+    },
+    "teilgruppen": {
+     "tg:hoeren": {
+      "zusage": false,
+      "stand": "zu klären",
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "unbelegt"
+     }
+    }
+   }
+  },
+  {
+   "id": "B5",
+   "fall": "Teilgruppen Bewegung (2) und Hören (2) überlappen in einer Person",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.investigate"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:bewegung",
+      "anzahl": 2,
+      "bedarf": [
+       "cap.relocate"
+      ]
+     },
+     {
+      "id": "tg:hoeren",
+      "anzahl": 2,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ],
+    "ueberlappungen": [
+     {
+      "teilgruppen": [
+       "tg:bewegung",
+       "tg:hoeren"
+      ],
+      "anzahl": 1
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "experiment",
+    "handlungen": [
+     "act.investigate"
+    ],
+    "braucht": []
+   },
+   "anpassungen": [],
+   "erwartung": {
+    "personen_mit_bedarf": 3,
+    "zaehlung": "exakt"
+   }
+  },
+  {
+   "id": "B5b",
+   "fall": "Bewegung (2) und Hören (1) überlappen in einer Person (Fall B5 der Baukastenregeln bis 02.12.2026: dort stand irrtümlich 'drei Personen')",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.investigate"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:bewegung",
+      "anzahl": 2,
+      "bedarf": [
+       "cap.relocate"
+      ]
+     },
+     {
+      "id": "tg:hoeren",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ],
+    "ueberlappungen": [
+     {
+      "teilgruppen": [
+       "tg:bewegung",
+       "tg:hoeren"
+      ],
+      "anzahl": 1
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "experiment",
+    "handlungen": [
+     "act.investigate"
+    ],
+    "braucht": []
+   },
+   "anpassungen": [],
+   "erwartung": {
+    "personen_mit_bedarf": 2
+   }
+  },
+  {
+   "id": "B5c",
+   "fall": "Überlappung größer als eine Teilgruppe",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.investigate"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:bewegung",
+      "anzahl": 2,
+      "bedarf": [
+       "cap.relocate"
+      ]
+     },
+     {
+      "id": "tg:hoeren",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ],
+    "ueberlappungen": [
+     {
+      "teilgruppen": [
+       "tg:bewegung",
+       "tg:hoeren"
+      ],
+      "anzahl": 2
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "experiment",
+    "handlungen": [
+     "act.investigate"
+    ],
+    "braucht": []
+   },
+   "anpassungen": [],
+   "erwartung_fehler": "größer als eine ihrer Teilgruppen"
+  },
+  {
+   "id": "B6",
+   "fall": "Vorlesen als Hilfe, wenn Leseverstehen Prüfgegenstand ist",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.analyse"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:lesen",
+      "anzahl": 3,
+      "bedarf": [
+       "cap.read_content"
+      ]
+     }
+    ],
+    "pruefbezug": [
+     "cap.read_content"
+    ]
+   },
+   "variante": {
+    "variant_id": "textarbeit",
+    "handlungen": [
+     "act.analyse"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:lesen",
+     "art": "unterstuetzung",
+     "deckt": "cap.read_content",
+     "mittel": "support.access: Vorlesen",
+     "uebernimmt": [
+      "cap.read_content"
+     ],
+     "handlung_nachher": [
+      "act.analyse"
+     ]
+    }
+   ],
+   "erwartung": {
+    "anpassungen": {
+     "A1": {
+      "zulaessig": false
+     }
+    },
+    "teilgruppen": {
+     "tg:lesen": {
+      "zusage": false,
+      "bedarfe": {
+       "cap.read_content": {
+        "vorrang": null,
+        "status": "nicht gedeckt"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "B6b",
+   "fall": "Vorlesen als Hilfe, wenn Lesen nicht Prüfgegenstand ist (Gegenstück zu B6)",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.analyse"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:lesen",
+      "anzahl": 3,
+      "bedarf": [
+       "cap.read_content"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "textarbeit",
+    "handlungen": [
+     "act.analyse"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:lesen",
+     "art": "unterstuetzung",
+     "deckt": "cap.read_content",
+     "mittel": "support.access: Vorlesen",
+     "uebernimmt": [
+      "cap.read_content"
+     ],
+     "handlung_nachher": [
+      "act.analyse"
+     ],
+     "beleg": {
+      "review": "reviewed",
+      "quelle": "kuration:testfall"
+     }
+    }
+   ],
+   "erwartung": {
+    "anpassungen": {
+     "A1": {
+      "zulaessig": true,
+      "zielwirkung": "erhalten"
+     }
+    },
+    "teilgruppen": {
+     "tg:lesen": {
+      "zusage": true
+     }
+    }
+   }
+  },
+  {
+   "id": "B7",
+   "fall": "Rolle Beobachter für Lernende mit Bewegungseinschränkung beim Experiment",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.investigate"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:bewegung",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.relocate"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "experiment",
+    "handlungen": [
+     "act.investigate"
+    ],
+    "braucht": [
+     "cap.relocate"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:bewegung",
+     "art": "rolle",
+     "deckt": "cap.relocate",
+     "mittel": "Beobachter",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.observe"
+     ]
+    },
+    {
+     "id": "A2",
+     "teilgruppe": "tg:bewegung",
+     "art": "zugang",
+     "deckt": "cap.relocate",
+     "mittel": "Material an einen festen Platz bringen",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.investigate"
+     ],
+     "beleg": {
+      "review": "reviewed",
+      "quelle": "kuration:testfall"
+     }
+    }
+   ],
+   "erwartung": {
+    "anpassungen": {
+     "A1": {
+      "zulaessig": false,
+      "zielwirkung": "verändert"
+     },
+     "A2": {
+      "zulaessig": true,
+      "zielwirkung": "erhalten"
+     }
+    },
+    "teilgruppen": {
+     "tg:bewegung": {
+      "zusage": true,
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A2",
+        "status": "gedeckt"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "B7b",
+   "fall": "Nur passive Rolle vorgeschlagen, mit Zustimmung der Lehrkraft",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.investigate"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:bewegung",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.relocate"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "experiment",
+    "handlungen": [
+     "act.investigate"
+    ],
+    "braucht": [
+     "cap.relocate"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:bewegung",
+     "art": "rolle",
+     "deckt": "cap.relocate",
+     "mittel": "Beobachter",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.observe"
+     ],
+     "zustimmung_lehrkraft": true
+    }
+   ],
+   "erwartung": {
+    "anpassungen": {
+     "A1": {
+      "zulaessig": true,
+      "zielwirkung": "verändert"
+     }
+    },
+    "teilgruppen": {
+     "tg:bewegung": {
+      "zusage": false,
+      "bedarfe": {
+       "cap.relocate": {
+        "status": "gedeckt mit Zieländerung (Zustimmung)"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "B8",
+   "fall": "Zwei Anpassungen brauchen gleichzeitig dieselbe Aufsicht",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.investigate"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:a",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.relocate"
+      ]
+     },
+     {
+      "id": "tg:b",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "experiment",
+    "handlungen": [
+     "act.investigate"
+    ],
+    "braucht": [
+     "cap.relocate",
+     "cap.hear_spoken"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:a",
+     "art": "unterstuetzung",
+     "deckt": "cap.relocate",
+     "mittel": "Begleitung",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.investigate"
+     ],
+     "ressourcen": [
+      {
+       "id": "aufsicht:zweitkraft",
+       "phase": "phase:praesenz",
+       "von": 0,
+       "bis": 20
+      }
+     ],
+     "beleg": {
+      "review": "reviewed",
+      "quelle": "kuration:testfall"
+     }
+    },
+    {
+     "id": "A2",
+     "teilgruppe": "tg:b",
+     "art": "unterstuetzung",
+     "deckt": "cap.hear_spoken",
+     "mittel": "Gebärdensprachliche Begleitung",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.investigate"
+     ],
+     "ressourcen": [
+      {
+       "id": "aufsicht:zweitkraft",
+       "phase": "phase:praesenz",
+       "von": 10,
+       "bis": 30
+      }
+     ],
+     "beleg": {
+      "review": "reviewed",
+      "quelle": "kuration:testfall"
+     }
+    }
+   ],
+   "verfuegbar": {
+    "aufsicht:zweitkraft": 1
+   },
+   "erwartung": {
+    "ressourcenkonflikte": [
+     {
+      "ressource": "aufsicht:zweitkraft",
+      "phase": "phase:praesenz",
+      "anpassungen": [
+       "A1",
+       "A2"
+      ],
+      "kapazitaet": 1
+     }
+    ],
+    "teilgruppen": {
+     "tg:a": {
+      "zusage": false,
+      "stand": "zu klären",
+      "durchfuehrbarkeit": "konflikt"
+     },
+     "tg:b": {
+      "zusage": false,
+      "stand": "zu klären",
+      "durchfuehrbarkeit": "konflikt"
+     }
+    }
+   }
+  },
+  {
+   "id": "B8b",
+   "fall": "Dieselbe Aufsicht nacheinander (Gegenstück zu B8)",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.investigate"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:a",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.relocate"
+      ]
+     },
+     {
+      "id": "tg:b",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "experiment",
+    "handlungen": [
+     "act.investigate"
+    ],
+    "braucht": [
+     "cap.relocate",
+     "cap.hear_spoken"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:a",
+     "art": "unterstuetzung",
+     "deckt": "cap.relocate",
+     "mittel": "Begleitung",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.investigate"
+     ],
+     "ressourcen": [
+      {
+       "id": "aufsicht:zweitkraft",
+       "phase": "phase:praesenz",
+       "von": 0,
+       "bis": 10
+      }
+     ],
+     "beleg": {
+      "review": "reviewed",
+      "quelle": "kuration:testfall"
+     }
+    },
+    {
+     "id": "A2",
+     "teilgruppe": "tg:b",
+     "art": "unterstuetzung",
+     "deckt": "cap.hear_spoken",
+     "mittel": "Begleitung",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.investigate"
+     ],
+     "ressourcen": [
+      {
+       "id": "aufsicht:zweitkraft",
+       "phase": "phase:praesenz",
+       "von": 10,
+       "bis": 30
+      }
+     ],
+     "beleg": {
+      "review": "reviewed",
+      "quelle": "kuration:testfall"
+     }
+    }
+   ],
+   "verfuegbar": {
+    "aufsicht:zweitkraft": 1
+   },
+   "erwartung": {
+    "ressourcenkonflikte": [],
+    "teilgruppen": {
+     "tg:a": {
+      "zusage": true,
+      "durchfuehrbarkeit": "ok"
+     },
+     "tg:b": {
+      "zusage": true,
+      "durchfuehrbarkeit": "ok"
+     }
+    }
+   }
+  },
+  {
+   "id": "B9",
+   "fall": "Anpassung verändert die Handlung (erklären statt begründen), ohne Zustimmung",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.justify"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:s",
+      "anzahl": 2,
+      "bedarf": [
+       "cap.create_text"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "textlupe",
+    "handlungen": [
+     "act.justify"
+    ],
+    "braucht": [
+     "cap.create_text"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:s",
+     "art": "unterstuetzung",
+     "deckt": "cap.create_text",
+     "mittel": "Satzanfänge zum Erklären",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ]
+    }
+   ],
+   "erwartung": {
+    "anpassungen": {
+     "A1": {
+      "zulaessig": false,
+      "zielwirkung": "verändert"
+     }
+    },
+    "teilgruppen": {
+     "tg:s": {
+      "zusage": false
+     }
+    }
+   }
+  },
+  {
+   "id": "B9b",
+   "fall": "wie B9, mit ausdrücklicher Zustimmung der Lehrkraft",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.justify"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:s",
+      "anzahl": 2,
+      "bedarf": [
+       "cap.create_text"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "textlupe",
+    "handlungen": [
+     "act.justify"
+    ],
+    "braucht": [
+     "cap.create_text"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:s",
+     "art": "unterstuetzung",
+     "deckt": "cap.create_text",
+     "mittel": "Satzanfänge zum Erklären",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ],
+     "zustimmung_lehrkraft": true
+    }
+   ],
+   "erwartung": {
+    "anpassungen": {
+     "A1": {
+      "zulaessig": true,
+      "zielwirkung": "verändert"
+     }
+    },
+    "teilgruppen": {
+     "tg:s": {
+      "zusage": false,
+      "bedarfe": {
+       "cap.create_text": {
+        "status": "gedeckt mit Zieländerung (Zustimmung)"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "D1",
+   "fall": "Teilgruppe größer als die Lerngruppe",
+   "anfrage": {
+    "anzahl": 4,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 5,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.hear_spoken"
+    ]
+   },
+   "anpassungen": [],
+   "erwartung_fehler": "größer als die Lerngruppe"
+  },
+  {
+   "id": "D3",
+   "fall": "Anpassung ohne Art nach E50",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.hear_spoken"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "sonstiges",
+     "deckt": "cap.hear_spoken",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ]
+    }
+   ],
+   "erwartung_fehler": "Art muss eine von"
+  },
+  {
+   "id": "D7",
+   "fall": "Bedarf der Variante ohne vorgeschlagene Anpassung",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.hear_spoken"
+    ]
+   },
+   "anpassungen": [],
+   "erwartung": {
+    "teilgruppen": {
+     "tg:x": {
+      "zusage": false,
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "status": "nicht gedeckt"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "D7b",
+   "fall": "Bedarf, den die Variante nicht voraussetzt (keine Anpassung nötig)",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.relocate"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.hear_spoken"
+    ]
+   },
+   "anpassungen": [],
+   "erwartung": {
+    "teilgruppen": {
+     "tg:x": {
+      "zusage": true,
+      "bedarfe": {}
+     }
+    }
+   }
+  },
+  {
+   "id": "E50a",
+   "fall": "Zugang und Unterstützung zulässig: Zugang zuerst, auch wenn später genannt",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.hear_spoken"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "unterstuetzung",
+     "deckt": "cap.hear_spoken",
+     "mittel": "Lernpartner wiederholt",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ]
+    },
+    {
+     "id": "A2",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.hear_spoken",
+     "mittel": "access.transcript",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ]
+    }
+   ],
+   "erwartung": {
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "A2",
+        "status": "gedeckt"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "E50b",
+   "fall": "Rolle unzulässig: Methodenwechsel nur deshalb",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.investigate"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.relocate"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "experiment",
+    "handlungen": [
+     "act.investigate"
+    ],
+    "braucht": [
+     "cap.relocate"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "rolle",
+     "deckt": "cap.relocate",
+     "mittel": "Protokoll führen",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.describe"
+     ]
+    },
+    {
+     "id": "A2",
+     "teilgruppe": "tg:x",
+     "art": "methodenwechsel",
+     "deckt": "cap.relocate",
+     "mittel": "variant:simulation",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.investigate"
+     ]
+    }
+   ],
+   "erwartung": {
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A2",
+        "status": "gedeckt",
+        "hinweise": [
+         "Methodenwechsel nur, weil keine zulässige Anpassung 1–3 vorliegt."
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "F50",
+   "fall": "Die App sagt nicht, was die Teilgruppe nach der Anpassung tut",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.hear_spoken"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.hear_spoken",
+     "mittel": "access.captions",
+     "uebernimmt": [],
+     "handlung_nachher": null
+    }
+   ],
+   "erwartung": {
+    "anpassungen": {
+     "A1": {
+      "zielwirkung": "unbekannt"
+     }
+    },
+    "teilgruppen": {
+     "tg:x": {
+      "zusage": false,
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "status": "offen"
+       }
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": "N18",
+   "fall": "Drei Teilgruppen, eine Person in zwei Überlappungen: Zählung nur untere Schranke",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:a",
+      "anzahl": 2,
+      "bedarf": []
+     },
+     {
+      "id": "tg:b",
+      "anzahl": 2,
+      "bedarf": []
+     },
+     {
+      "id": "tg:c",
+      "anzahl": 2,
+      "bedarf": []
+     }
+    ],
+    "ueberlappungen": [
+     {
+      "teilgruppen": [
+       "tg:a",
+       "tg:b"
+      ],
+      "anzahl": 1
+     },
+     {
+      "teilgruppen": [
+       "tg:a",
+       "tg:c"
+      ],
+      "anzahl": 1
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": []
+   },
+   "anpassungen": [],
+   "erwartung": {
+    "personen_mit_bedarf": 4,
+    "zaehlung": "untere Schranke"
+   }
+  },
+  {
+   "id": "R1",
+   "fall": "Prüfung 02.12.2026: zwei Teilgruppen, zwei zulässige und belegte Anpassungen, ein Bildschirm gleichzeitig (Kapazität 1)",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.describe"
+    ],
+    "teilgruppen": [
+     {
+      "id": "g1",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.see_visual"
+      ]
+     },
+     {
+      "id": "g2",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.hear_spoken"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "vortrag-prompts",
+    "handlungen": [
+     "act.describe"
+    ],
+    "braucht": [
+     "cap.see_visual",
+     "cap.hear_spoken"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "a1",
+     "teilgruppe": "g1",
+     "art": "zugang",
+     "deckt": "cap.see_visual",
+     "mittel": "Vergrößerung am Bildschirm",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.describe"
+     ],
+     "beleg": {
+      "review": "reviewed",
+      "quelle": "kuration:testfall"
+     },
+     "ressourcen": [
+      {
+       "id": "screen",
+       "phase": "phase:praesenz",
+       "von": 0,
+       "bis": 20
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "teilgruppe": "g2",
+     "art": "zugang",
+     "deckt": "cap.hear_spoken",
+     "mittel": "Live-Untertitel am Bildschirm",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.describe"
+     ],
+     "beleg": {
+      "review": "reviewed",
+      "quelle": "kuration:testfall"
+     },
+     "ressourcen": [
+      {
+       "id": "screen",
+       "phase": "phase:praesenz",
+       "von": 5,
+       "bis": 25
+      }
+     ]
+    }
+   ],
+   "verfuegbar": {
+    "screen": 1
+   },
+   "erwartung": {
+    "teilgruppen": {
+     "g1": {
+      "zusage": false,
+      "stand": "zu klären",
+      "durchfuehrbarkeit": "konflikt",
+      "zielerhaltung": true
+     },
+     "g2": {
+      "zusage": false,
+      "stand": "zu klären",
+      "durchfuehrbarkeit": "konflikt",
+      "zielerhaltung": true
+     }
+    },
+    "anpassungen": {
+     "a1": {
+      "zulaessig": true,
+      "durchfuehrbar": false
+     },
+     "a2": {
+      "zulaessig": true,
+      "durchfuehrbar": false
+     }
+    },
+    "ressourcenkonflikte": [
+     {
+      "ressource": "screen",
+      "phase": "phase:praesenz",
+      "anpassungen": [
+       "a1",
+       "a2"
+      ],
+      "kapazitaet": 1
+     }
+    ]
+   }
+  },
+  {
+   "id": "V1",
+   "fall": "Doppelte Teilgruppenkennung (erster Eintrag mit Lesebedarf, zweiter ohne): nicht still überschreiben",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.read_content"
+      ]
+     },
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": []
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.read_content",
+     "mittel": "Großdruck",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ]
+    }
+   ],
+   "erwartung_fehler": "Teilgruppenkennung 'tg:x' mehrfach"
+  },
+  {
+   "id": "V2",
+   "fall": "Doppelte Anpassungskennung",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.read_content"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.read_content",
+     "mittel": "Großdruck",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ]
+    },
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "unterstuetzung",
+     "deckt": "cap.read_content",
+     "mittel": "Großdruck",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ]
+    }
+   ],
+   "erwartung_fehler": "Anpassungskennung 'A1' mehrfach"
+  },
+  {
+   "id": "V3",
+   "fall": "Teilgruppengröße als Wahrheitswert",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": true,
+      "bedarf": [
+       "cap.read_content"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.read_content",
+     "mittel": "Großdruck",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ]
+    }
+   ],
+   "erwartung_fehler": "anzahl muss eine ganze Zahl"
+  },
+  {
+   "id": "V4",
+   "fall": "Lerngruppengröße als Wahrheitswert",
+   "anfrage": {
+    "anzahl": true,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.read_content"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.read_content",
+     "mittel": "Großdruck",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ]
+    }
+   ],
+   "erwartung_fehler": "anzahl muss eine ganze Zahl"
+  },
+  {
+   "id": "V5",
+   "fall": "Ungültiges Zeitintervall (von 10, bis 3)",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.read_content"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.read_content",
+     "mittel": "Großdruck",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ],
+     "ressourcen": [
+      {
+       "id": "aufsicht",
+       "phase": "phase:praesenz",
+       "von": 10,
+       "bis": 3
+      }
+     ]
+    }
+   ],
+   "erwartung_fehler": "Zeitintervall der Ressource aufsicht ungültig"
+  },
+  {
+   "id": "V6",
+   "fall": "Leeres Zeitintervall (von = bis)",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.read_content"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.read_content",
+     "mittel": "Großdruck",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ],
+     "ressourcen": [
+      {
+       "id": "aufsicht",
+       "phase": "phase:praesenz",
+       "von": 5,
+       "bis": 5
+      }
+     ]
+    }
+   ],
+   "erwartung_fehler": "Zeitintervall der Ressource aufsicht ungültig"
+  },
+  {
+   "id": "V7",
+   "fall": "Unbekannte Handlungskennung in der Anfrage",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.erfunden"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.read_content"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.read_content",
+     "mittel": "Großdruck",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ]
+    }
+   ],
+   "erwartung_fehler": "unbekannte Handlung 'act.erfunden'"
+  },
+  {
+   "id": "V8",
+   "fall": "Unbekannte Handlungskennung nach der Anpassung",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.read_content"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.read_content",
+     "mittel": "Großdruck",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.zuschauen"
+     ]
+    }
+   ],
+   "erwartung_fehler": "unbekannte Handlung 'act.zuschauen'"
+  },
+  {
+   "id": "V9",
+   "fall": "Unbekannter Bedarf",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.lesen"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.read_content",
+     "mittel": "Großdruck",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ]
+    }
+   ],
+   "erwartung_fehler": "unbekannter Bedarf 'cap.lesen'"
+  },
+  {
+   "id": "V10",
+   "fall": "Beleg ohne gültigen Reviewstatus und Quelle",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.read_content"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.read_content",
+     "mittel": "Großdruck",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ],
+     "beleg": {
+      "review": "geprüft"
+     }
+    }
+   ],
+   "erwartung_fehler": "beleg braucht review"
+  },
+  {
+   "id": "V11",
+   "fall": "Negative Kapazität",
+   "anfrage": {
+    "anzahl": 24,
+    "handlungen": [
+     "act.explain"
+    ],
+    "teilgruppen": [
+     {
+      "id": "tg:x",
+      "anzahl": 1,
+      "bedarf": [
+       "cap.read_content"
+      ]
+     }
+    ]
+   },
+   "variante": {
+    "variant_id": "tps",
+    "handlungen": [
+     "act.explain"
+    ],
+    "braucht": [
+     "cap.read_content"
+    ]
+   },
+   "anpassungen": [
+    {
+     "id": "A1",
+     "teilgruppe": "tg:x",
+     "art": "zugang",
+     "deckt": "cap.read_content",
+     "mittel": "Großdruck",
+     "uebernimmt": [],
+     "handlung_nachher": [
+      "act.explain"
+     ]
+    }
+   ],
+   "erwartung_fehler": "Kapazität muss eine ganze Zahl",
+   "verfuegbar": {
+    "aufsicht": -1
+   }
+  }
+ ]
+}

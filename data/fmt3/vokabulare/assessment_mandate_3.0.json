@@ -1,0 +1,83 @@
+{
+ "id": "assessment_mandate",
+ "version": "3.0.0",
+ "label_de": "Auftrag zur Erhebung und Beurteilung",
+ "closure": "extensible",
+ "max_terms_in_this_release": 4,
+ "default_decision_use": "contract",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "assess.none_requested",
+   "pref_label_de": "Nicht beauftragt",
+   "definition_de": "Für den im Scope benannten Vorgang, Erhebung oder Beurteilung, liegt kein Auftrag vor. Dies ist kein ausdrückliches Verbot.",
+   "counterexample_de": "Nicht erwähnt wird als ausdrücklich ausgeschlossen umgedeutet.",
+   "aliases": [
+    {
+     "label_de": "nicht verlangt",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Eine Erhebung kann beauftragt sein, während eine Bewertung nicht beauftragt ist. Scope muss den Vorgang nennen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "assess.offer_only",
+   "pref_label_de": "Nur als Option anbieten",
+   "definition_de": "Der bezeichnete Vorgang darf vorgeschlagen, aber vor Entscheidung nicht verbindlich eingeplant werden.",
+   "counterexample_de": "Ein optional vorgeschlagener Test wird bereits als Pflichtabgabe behandelt.",
+   "aliases": [
+    {
+     "label_de": "bei Bedarf prüfen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Option ist noch keine gewählte Erhebung oder autorisierte Bewertung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "assess.required",
+   "pref_label_de": "Beauftragt",
+   "definition_de": "Der im Scope benannte Erhebungs- oder Beurteilungsvorgang gehört zum Auftrag.",
+   "counterexample_de": "Ein Erhebungsauftrag wird automatisch als Erlaubnis zur Benotung gelesen.",
+   "aliases": [
+    {
+     "label_de": "verlangter Nachweis",
+     "type": "input_phrase",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Bezug, Maßstab und Konsequenzen werden gesondert festgelegt.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "assess.excluded",
+   "pref_label_de": "Ausdrücklich ausgeschlossen",
+   "definition_de": "Der im Scope benannte Erhebungs- oder Beurteilungsvorgang ist ausdrücklich ausgeschlossen.",
+   "counterexample_de": "Ein nicht beauftragter Vorgang wird ohne ausdrückliches Verbot so kodiert.",
+   "aliases": [
+    {
+     "label_de": "keine Bewertung",
+     "type": "input_phrase",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Ein Ausschluss der Bewertung schließt nicht automatisch beobachtende oder informierende Rückmeldung aus; die genaue Grenze erhalten.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

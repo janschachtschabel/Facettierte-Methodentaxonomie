@@ -1,0 +1,395 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fmt:eingabe:3.0.0",
+ "title": "FMT 3.0 Eingabe (Anfrage an Suche und Baukasten)",
+ "description": "Geschlossener Eingabevertrag. Semantische Regeln, die JSON Schema nicht ausdrücken kann (Teilgruppe ≤ anzahl, handlung2 ≠ handlung), prüft der Adapter; siehe regeln/eingabevertrag_3.0.json.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": [
+  "id",
+  "angaben"
+ ],
+ "properties": {
+  "id": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9._:-]{1,80}$"
+  },
+  "text": {
+   "type": "string",
+   "maxLength": 4000,
+   "description": "Originaltext der Lehrkraft; keine Angaben über einzelne Lernende (Datenminimierung)"
+  },
+  "absicht": {
+   "type": "string",
+   "enum": [
+    "suche",
+    "zielpassung"
+   ],
+   "default": "zielpassung"
+  },
+  "angaben": {
+   "type": "object",
+   "additionalProperties": false,
+   "minProperties": 1,
+   "properties": {
+    "handlung": {
+     "type": "string",
+     "enum": [
+      "act.explore",
+      "act.observe",
+      "act.recall",
+      "act.describe",
+      "act.explain",
+      "act.compare",
+      "act.analyse",
+      "act.justify",
+      "act.judge",
+      "act.execute_procedure",
+      "act.perform_movement",
+      "act.investigate",
+      "act.create",
+      "act.plan",
+      "act.monitor_adjust",
+      "act.negotiate",
+      "act.present",
+      "act.read",
+      "act.listen_watch",
+      "act.perform_artistic",
+      "act.give_feedback",
+      "act.ask"
+     ]
+    },
+    "handlung2": {
+     "type": "string",
+     "enum": [
+      "act.explore",
+      "act.observe",
+      "act.recall",
+      "act.describe",
+      "act.explain",
+      "act.compare",
+      "act.analyse",
+      "act.justify",
+      "act.judge",
+      "act.execute_procedure",
+      "act.perform_movement",
+      "act.investigate",
+      "act.create",
+      "act.plan",
+      "act.monitor_adjust",
+      "act.negotiate",
+      "act.present",
+      "act.read",
+      "act.listen_watch",
+      "act.perform_artistic",
+      "act.give_feedback",
+      "act.ask"
+     ]
+    },
+    "handlung_zuhause": {
+     "type": "string",
+     "enum": [
+      "act.explore",
+      "act.observe",
+      "act.recall",
+      "act.describe",
+      "act.explain",
+      "act.compare",
+      "act.analyse",
+      "act.justify",
+      "act.judge",
+      "act.execute_procedure",
+      "act.perform_movement",
+      "act.investigate",
+      "act.create",
+      "act.plan",
+      "act.monitor_adjust",
+      "act.negotiate",
+      "act.present",
+      "act.read",
+      "act.listen_watch",
+      "act.perform_artistic",
+      "act.give_feedback",
+      "act.ask"
+     ]
+    },
+    "zeit_zuhause": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000
+    },
+    "lehrkraft_handlung": {
+     "type": "string",
+     "enum": [
+      "vormachen"
+     ]
+    },
+    "anzahl": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100000
+    },
+    "zeit": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100000
+    },
+    "termine": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 1000
+    },
+    "lehrende": {
+     "type": "integer",
+     "minimum": 0,
+     "maximum": 1000
+    },
+    "geraete": {
+     "oneOf": [
+      {
+       "type": "integer",
+       "minimum": 0,
+       "maximum": 100000
+      },
+      {
+       "type": "string",
+       "enum": [
+        "je_person"
+       ]
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "geraete_nutzung": {
+     "type": "string",
+     "enum": [
+      "pflicht"
+     ]
+    },
+    "raum": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "enum": [
+       "schreibplatz",
+       "stellflaeche",
+       "fachausstattung"
+      ]
+     },
+     "minItems": 1,
+     "uniqueItems": true
+    },
+    "netz": {
+     "type": [
+      "boolean",
+      "null"
+     ]
+    },
+    "netz_zuhause": {
+     "type": "string",
+     "enum": [
+      "ja",
+      "nein",
+      "teilweise"
+     ]
+    },
+    "austausch": {
+     "type": "string",
+     "enum": [
+      "exchange"
+     ]
+    },
+    "wahl": {
+     "type": "string",
+     "enum": [
+      "reihenfolge",
+      "thema"
+     ]
+    },
+    "ausschluss": {
+     "type": "string",
+     "enum": [
+      "gruppenarbeit"
+     ]
+    },
+    "faehigkeit_lesen": {
+     "type": "boolean"
+    },
+    "faehigkeit_schreiben": {
+     "type": "boolean"
+    },
+    "teilgruppe_bewegung": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100000
+    },
+    "teilgruppe_hoeren": {
+     "type": "integer",
+     "minimum": 1,
+     "maximum": 100000
+    },
+    "teilnahme_zeit": {
+     "type": "string",
+     "enum": [
+      "unabhaengig"
+     ]
+    },
+    "teilnahme_ort": {
+     "type": "string",
+     "enum": [
+      "verteilt"
+     ]
+    },
+    "ki": {
+     "type": "boolean"
+    },
+    "risiko": {
+     "type": "string",
+     "enum": [
+      "gefahrstoff",
+      "offene_flamme"
+     ]
+    },
+    "nachweis": {
+     "type": "string",
+     "enum": [
+      "evidence.response"
+     ]
+    },
+    "nachweis_zweck": {
+     "type": "string",
+     "enum": [
+      "diagnose"
+     ]
+    },
+    "nachweis_bezug": {
+     "type": "string",
+     "enum": [
+      "einzeln",
+      "gruppe"
+     ]
+    },
+    "aufgabenrahmen": {
+     "type": "string",
+     "enum": [
+      "simuliert"
+     ]
+    },
+    "struktur": {
+     "type": "string",
+     "enum": [
+      "expertengruppen"
+     ]
+    },
+    "funktion": {
+     "type": "string",
+     "enum": [
+      "orientierung",
+      "erarbeitung",
+      "verstehen",
+      "transfer",
+      "konsolidierung",
+      "anwendung",
+      "reflexion",
+      "diagnose"
+     ]
+    },
+    "darstellung": {
+     "type": "string",
+     "enum": [
+      "enaktiv",
+      "ikonisch",
+      "symbolisch"
+     ]
+    },
+    "vorwissen": {
+     "type": "string",
+     "enum": [
+      "keins",
+      "solide"
+     ]
+    },
+    "stufe": {
+     "type": "string",
+     "enum": [
+      "primar-1",
+      "primar-2",
+      "primar-3",
+      "primar-4",
+      "sek1-5",
+      "sek1-6",
+      "sek1-7",
+      "sek1-8",
+      "sek1-9",
+      "sek1-10",
+      "sek2-11",
+      "sek2-12",
+      "sek2-13",
+      "beruf",
+      "hochschule",
+      "erwachsene",
+      "elementar"
+     ]
+    },
+    "angebotsgroesse": {
+     "type": "string",
+     "enum": [
+      "block",
+      "reihe"
+     ]
+    },
+    "fach": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_-]{1,40}$"
+    },
+    "sprache_unterricht": {
+     "type": "string",
+     "pattern": "^[a-z]{2,3}(-[A-Z]{2})?$"
+    },
+    "sprachniveau": {
+     "type": "string",
+     "enum": [
+      "A1",
+      "A2",
+      "B1",
+      "B2",
+      "C1",
+      "C2"
+     ]
+    },
+    "lizenz": {
+     "type": "string",
+     "enum": [
+      "offen",
+      "intern"
+     ]
+    },
+    "offenlegung": {
+     "type": "string",
+     "enum": [
+      "keine",
+      "anonymisiert"
+     ]
+    },
+    "rechtsraum": {
+     "type": "string",
+     "pattern": "^[A-Z]{2}$"
+    },
+    "ziel_haltung": {
+     "type": "string",
+     "pattern": "^[a-z][a-z0-9_-]{1,40}$"
+    }
+   },
+   "dependentRequired": {
+    "handlung_zuhause": [
+     "zeit_zuhause"
+    ],
+    "zeit_zuhause": [
+     "handlung_zuhause"
+    ]
+   }
+  }
+ }
+}

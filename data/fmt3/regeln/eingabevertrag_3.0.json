@@ -1,0 +1,433 @@
+{
+ "id": "fmt-eingabevertrag",
+ "version": "3.0.0",
+ "stand": "2026-12-01",
+ "zweck": "Geschlossener, typisierter Vertrag für strukturierte Anfragen an Suche und Baukasten. Unbekannte Kategorien, unbekannte Werte, falsche Typen und Widersprüche sind Eingabefehler (fail closed). Der Referenzkern liest genau diese Datei.",
+ "grundsaetze": [
+  "Keine stillen Annahmen: Phasen, Zeitfenster und Teilgruppen entstehen nur aus ausdrücklichen Angaben.",
+  "Jede Kategorie höchstens einmal; mehrere Lernhandlungen nur über handlung und handlung2 (beide verlangt, gleiche Phase) oder handlung_zuhause (eigene Phase).",
+  "Kontextangaben werden geprüft und weitergereicht, binden aber nur, wo force_hart gesetzt ist.",
+  "Personenbezogene Angaben über einzelne Lernende sind unzulässig; Teilgruppen nur als Anzahl mit Bedarf (Datenminimierung).",
+  "Fehlende Angaben sind nie ein Fehler und schließen nie aus: Die betroffene Bedingung bleibt offen, die Antwort nennt die wirksamste Rückfrage."
+ ],
+ "absicht": {
+  "typ": "aufzaehlung",
+  "werte": [
+   "suche",
+   "zielpassung"
+  ],
+  "standard": "zielpassung",
+  "labels": {
+   "suche": "Ideensuche ohne Eignungszusage",
+   "zielpassung": "verbindliche Planung mit Zielpassung"
+  }
+ },
+ "kategorien": {
+  "handlung": {
+   "typ": "aufzaehlung",
+   "werte": "vokabular:actions",
+   "rolle": "lernhandlung",
+   "merkmal": "F03+F04+F05",
+   "schluessel": "actions",
+   "akteur": "learners"
+  },
+  "handlung2": {
+   "typ": "aufzaehlung",
+   "werte": "vokabular:actions",
+   "rolle": "lernhandlung",
+   "merkmal": "F03+F04+F05",
+   "schluessel": "actions",
+   "akteur": "learners",
+   "hinweis": "zweite verlangte Lernhandlung in derselben Phase; erzeugt keine Phase"
+  },
+  "handlung_zuhause": {
+   "typ": "aufzaehlung",
+   "werte": "vokabular:actions",
+   "rolle": "lernhandlung",
+   "merkmal": "F03+F04+F05+F38",
+   "schluessel": "actions",
+   "akteur": "learners",
+   "geltung": "phase:zuhause",
+   "benoetigt": [
+    "zeit_zuhause"
+   ]
+  },
+  "zeit_zuhause": {
+   "typ": "ganzzahl",
+   "min": 1,
+   "max": 1000,
+   "einheit": "Minuten",
+   "merkmal": "F37+F38",
+   "schluessel": "available_time_seconds",
+   "geltung": "phase:zuhause",
+   "benoetigt": [
+    "handlung_zuhause"
+   ]
+  },
+  "lehrkraft_handlung": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "vormachen"
+   ],
+   "rolle": "lehrkrafthandlung",
+   "merkmal": "F03+F05",
+   "schluessel": "actions",
+   "akteur": "instructor"
+  },
+  "anzahl": {
+   "typ": "ganzzahl",
+   "min": 1,
+   "max": 100000,
+   "merkmal": "F14",
+   "schluessel": "participants"
+  },
+  "zeit": {
+   "typ": "ganzzahl",
+   "min": 1,
+   "max": 100000,
+   "einheit": "Minuten",
+   "merkmal": "F37",
+   "schluessel": "available_time_seconds"
+  },
+  "termine": {
+   "typ": "ganzzahl",
+   "min": 1,
+   "max": 1000,
+   "merkmal": "F39",
+   "schluessel": null,
+   "hinweis": "nur für den Größenhinweis"
+  },
+  "lehrende": {
+   "typ": "ganzzahl",
+   "min": 0,
+   "max": 1000,
+   "merkmal": "F14+F16",
+   "schluessel": "supervisors"
+  },
+  "geraete": {
+   "typ": "ganzzahl_oder_wert",
+   "min": 0,
+   "max": 100000,
+   "werte": [
+    "je_person"
+   ],
+   "merkmal": "F41",
+   "schluessel": "devices",
+   "hinweis": "je_person = Teilnehmerzahl; ohne Teilnehmerzahl unbekannt"
+  },
+  "geraete_nutzung": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "pflicht"
+   ],
+   "merkmal": "F40",
+   "schluessel": "material_types",
+   "hinweis": "Anforderung an die Variante; erzeugt keine Lernhandlung"
+  },
+  "raum": {
+   "typ": "menge",
+   "werte": [
+    "schreibplatz",
+    "stellflaeche",
+    "fachausstattung"
+   ],
+   "min_elemente": 1,
+   "merkmal": "F41",
+   "schluessel": "resource_capabilities",
+   "fmt_begriffe": {
+    "schreibplatz": "cap.work_surface",
+    "stellflaeche": "cap.standing_surface",
+    "fachausstattung": "fachausstattung (lokale Erweiterung)"
+   }
+  },
+  "netz": {
+   "typ": "wahrheitswert",
+   "merkmal": "F40",
+   "schluessel": "network"
+  },
+  "netz_zuhause": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "ja",
+    "nein",
+    "teilweise"
+   ],
+   "merkmal": "F40",
+   "schluessel": "network",
+   "geltung": "phase:zuhause",
+   "hinweis": "teilweise = unbekannt für die Gruppe"
+  },
+  "austausch": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "exchange"
+   ],
+   "merkmal": "F19",
+   "schluessel": "grouping"
+  },
+  "wahl": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "reihenfolge",
+    "thema"
+   ],
+   "merkmal": "F17",
+   "schluessel": "choice_options"
+  },
+  "ausschluss": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "gruppenarbeit"
+   ],
+   "merkmal": "F18",
+   "schluessel": "grouping"
+  },
+  "faehigkeit_lesen": {
+   "typ": "wahrheitswert",
+   "merkmal": "F15",
+   "schluessel": "supports_reading"
+  },
+  "faehigkeit_schreiben": {
+   "typ": "wahrheitswert",
+   "merkmal": "F15",
+   "schluessel": "supports_writing"
+  },
+  "teilgruppe_bewegung": {
+   "typ": "ganzzahl",
+   "min": 1,
+   "max": 100000,
+   "merkmal": "F13+F15",
+   "schluessel": "supports_movement",
+   "geltung": "teilgruppe:bewegung",
+   "hinweis": "nicht größer als anzahl, wenn anzahl genannt ist; ohne anzahl bleibt die Gesamtzahl offen (Rückfrage)"
+  },
+  "teilgruppe_hoeren": {
+   "typ": "ganzzahl",
+   "min": 1,
+   "max": 100000,
+   "merkmal": "F13+F15",
+   "schluessel": "supports_hearing",
+   "geltung": "teilgruppe:hoeren",
+   "hinweis": "nicht größer als anzahl, wenn anzahl genannt ist; ohne anzahl bleibt die Gesamtzahl offen (Rückfrage)"
+  },
+  "teilnahme_zeit": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "unabhaengig"
+   ],
+   "merkmal": "F27",
+   "schluessel": "allowed_contexts"
+  },
+  "teilnahme_ort": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "verteilt"
+   ],
+   "merkmal": "F26",
+   "schluessel": "allowed_contexts"
+  },
+  "ki": {
+   "typ": "wahrheitswert",
+   "merkmal": "F44",
+   "schluessel": "ai_use"
+  },
+  "risiko": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "gefahrstoff",
+    "offene_flamme"
+   ],
+   "merkmal": "F44",
+   "schluessel": "safety_cleared"
+  },
+  "nachweis": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "evidence.response"
+   ],
+   "merkmal": "F30",
+   "schluessel": "evidence_channels"
+  },
+  "nachweis_zweck": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "diagnose"
+   ],
+   "merkmal": "F28",
+   "schluessel": "methods",
+   "kraft": "weich"
+  },
+  "nachweis_bezug": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "einzeln",
+    "gruppe"
+   ],
+   "merkmal": "F29",
+   "schluessel": "ext:nachweis_bezug",
+   "kraft": "kontext"
+  },
+  "aufgabenrahmen": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "simuliert"
+   ],
+   "merkmal": "F49",
+   "schluessel": "methods",
+   "kraft": "hart",
+   "hinweis": "Teil der Aufgabe"
+  },
+  "struktur": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "expertengruppen"
+   ],
+   "merkmal": "F20",
+   "schluessel": "methods",
+   "kraft": "hart"
+  },
+  "funktion": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "orientierung",
+    "erarbeitung",
+    "verstehen",
+    "transfer",
+    "konsolidierung",
+    "anwendung",
+    "reflexion",
+    "diagnose"
+   ],
+   "merkmal": "F47 (Suchlabel, nicht F08)",
+   "schluessel": "methods",
+   "kraft": "weich"
+  },
+  "darstellung": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "enaktiv",
+    "ikonisch",
+    "symbolisch"
+   ],
+   "merkmal": "F24",
+   "schluessel": "methods",
+   "kraft": "weich"
+  },
+  "vorwissen": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "keins",
+    "solide"
+   ],
+   "merkmal": "F53",
+   "schluessel": "prior_knowledge",
+   "fmt_begriffe": {
+    "keins": "prior.none",
+    "solide": "prior.solid"
+   }
+  },
+  "stufe": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "primar-1",
+    "primar-2",
+    "primar-3",
+    "primar-4",
+    "sek1-5",
+    "sek1-6",
+    "sek1-7",
+    "sek1-8",
+    "sek1-9",
+    "sek1-10",
+    "sek2-11",
+    "sek2-12",
+    "sek2-13",
+    "beruf",
+    "hochschule",
+    "erwachsene",
+    "elementar"
+   ],
+   "merkmal": "F51",
+   "schluessel": "education_context"
+  },
+  "angebotsgroesse": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "block",
+    "reihe"
+   ],
+   "merkmal": "F35",
+   "schluessel": "granularity",
+   "kraft": "hart",
+   "hinweis": "genannt bindet; erschlossen ist Hinweis"
+  },
+  "fach": {
+   "typ": "kennung",
+   "muster": "^[a-z][a-z0-9_-]{1,40}$",
+   "merkmal": "F52",
+   "schluessel": "ext:fach",
+   "kraft": "kontext"
+  },
+  "sprache_unterricht": {
+   "typ": "kennung",
+   "muster": "^[a-z]{2,3}(-[A-Z]{2})?$",
+   "merkmal": "F54",
+   "schluessel": "ext:sprache_unterricht",
+   "kraft": "kontext"
+  },
+  "sprachniveau": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+   ],
+   "merkmal": "F54",
+   "schluessel": "ext:sprachniveau",
+   "kraft": "kontext"
+  },
+  "lizenz": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "offen",
+    "intern"
+   ],
+   "merkmal": "F55",
+   "schluessel": "ext:lizenz",
+   "kraft": "hart"
+  },
+  "offenlegung": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "keine",
+    "anonymisiert"
+   ],
+   "merkmal": "F55",
+   "schluessel": "ext:offenlegung",
+   "kraft": "hart"
+  },
+  "rechtsraum": {
+   "typ": "kennung",
+   "muster": "^[A-Z]{2}$",
+   "merkmal": "F44",
+   "schluessel": "ext:rechtsraum",
+   "kraft": "kontext"
+  },
+  "ziel_haltung": {
+   "typ": "kennung",
+   "muster": "^[a-z][a-z0-9_-]{1,40}$",
+   "merkmal": "F01",
+   "schluessel": "ext:ziel_haltung",
+   "kraft": "kontext"
+  }
+ },
+ "widersprueche": [
+  "dieselbe Kategorie mehrfach",
+  "Teilgruppe größer als anzahl (falls anzahl genannt)",
+  "handlung_zuhause ohne zeit_zuhause oder umgekehrt",
+  "handlung2 gleich handlung"
+ ]
+}

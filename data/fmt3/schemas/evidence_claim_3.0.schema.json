@@ -1,0 +1,598 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fmt:evidence-claim:3.0.0",
+ "title": "FMT Forschungsbezug – struktureller Übergabevertrag",
+ "description": "Prüft die Form eines Quellenbefunds und der getrennten Übertragungsbeurteilung. Verifiziert weder Quelle, Studienqualität, Effekt, Kausalität noch die Passung zur Variante.",
+ "type": "object",
+ "properties": {
+  "record_id": {
+   "type": "string",
+   "minLength": 1,
+   "pattern": "^\\S+$"
+  },
+  "schema_version": {
+   "const": "3.0.0"
+  },
+  "record_kind": {
+   "const": "research_claim"
+  },
+  "is_synthetic_example": {
+   "type": "boolean"
+  },
+  "claim_status": {
+   "enum": [
+    "draft",
+    "reviewed_within_scope",
+    "not_evaluated"
+   ]
+  },
+  "source": {
+   "type": "object",
+   "properties": {
+    "source_id": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "^\\S+$"
+    },
+    "title": {
+     "type": "string",
+     "minLength": 1
+    },
+    "authors": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minItems": 1
+    },
+    "publication_year": {
+     "type": "integer",
+     "minimum": 1000,
+     "maximum": 9999
+    },
+    "doi": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "pattern": "^10\\.[0-9]{4,9}/\\S+$"
+    },
+    "url": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "uri"
+    },
+    "source_kind": {
+     "enum": [
+      "theoretical_paper",
+      "primary_empirical_study",
+      "systematic_review",
+      "meta_analysis",
+      "other",
+      "unknown"
+     ]
+    },
+    "accessed_extent": {
+     "enum": [
+      "full_text",
+      "abstract_only",
+      "bibliographic_record",
+      "not_accessed"
+     ]
+    },
+    "locator": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "source_id",
+    "title",
+    "authors",
+    "publication_year",
+    "doi",
+    "url",
+    "source_kind",
+    "accessed_extent",
+    "locator"
+   ],
+   "additionalProperties": false
+  },
+  "study_design": {
+   "type": "object",
+   "properties": {
+    "knowledge_state": {
+     "enum": [
+      "known",
+      "unknown",
+      "not_applicable"
+     ]
+    },
+    "description_de": {
+     "type": "string",
+     "minLength": 1
+    },
+    "source_locator": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "knowledge_state",
+    "description_de"
+   ],
+   "additionalProperties": false
+  },
+  "investigated_variant": {
+   "type": "object",
+   "properties": {
+    "knowledge_state": {
+     "enum": [
+      "known",
+      "unknown",
+      "not_applicable"
+     ]
+    },
+    "description_de": {
+     "type": "string",
+     "minLength": 1
+    },
+    "source_locator": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "knowledge_state",
+    "description_de"
+   ],
+   "additionalProperties": false
+  },
+  "population_and_context": {
+   "type": "object",
+   "properties": {
+    "knowledge_state": {
+     "enum": [
+      "known",
+      "unknown",
+      "not_applicable"
+     ]
+    },
+    "description_de": {
+     "type": "string",
+     "minLength": 1
+    },
+    "source_locator": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "knowledge_state",
+    "description_de"
+   ],
+   "additionalProperties": false
+  },
+  "comparison": {
+   "type": "object",
+   "properties": {
+    "knowledge_state": {
+     "enum": [
+      "known",
+      "unknown",
+      "not_applicable"
+     ]
+    },
+    "description_de": {
+     "type": "string",
+     "minLength": 1
+    },
+    "source_locator": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "knowledge_state",
+    "description_de"
+   ],
+   "additionalProperties": false
+  },
+  "outcome": {
+   "type": "object",
+   "properties": {
+    "knowledge_state": {
+     "enum": [
+      "known",
+      "unknown",
+      "not_applicable"
+     ]
+    },
+    "description_de": {
+     "type": "string",
+     "minLength": 1
+    },
+    "source_locator": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "knowledge_state",
+    "description_de"
+   ],
+   "additionalProperties": false
+  },
+  "measurement_time": {
+   "type": "object",
+   "properties": {
+    "knowledge_state": {
+     "enum": [
+      "known",
+      "unknown",
+      "not_applicable"
+     ]
+    },
+    "description_de": {
+     "type": "string",
+     "minLength": 1
+    },
+    "source_locator": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "knowledge_state",
+    "description_de"
+   ],
+   "additionalProperties": false
+  },
+  "result": {
+   "type": "object",
+   "properties": {
+    "knowledge_state": {
+     "enum": [
+      "known",
+      "unknown",
+      "not_applicable"
+     ]
+    },
+    "conclusion_de": {
+     "type": "string",
+     "minLength": 1
+    },
+    "effect_estimates": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "metric": {
+        "type": "string",
+        "minLength": 1
+       },
+       "estimate": {
+        "type": "number"
+       },
+       "outcome_description_de": {
+        "type": "string",
+        "minLength": 1
+       },
+       "comparison_description_de": {
+        "type": "string",
+        "minLength": 1
+       },
+       "uncertainty_description_de": {
+        "type": "string",
+        "minLength": 1
+       },
+       "interval": {
+        "type": [
+         "object",
+         "null"
+        ],
+        "properties": {
+         "kind": {
+          "type": "string",
+          "minLength": 1
+         },
+         "level": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "exclusiveMaximum": 1
+         },
+         "lower": {
+          "type": "number"
+         },
+         "upper": {
+          "type": "number"
+         }
+        },
+        "required": [
+         "kind",
+         "level",
+         "lower",
+         "upper"
+        ],
+        "additionalProperties": false
+       },
+       "source_locator": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "metric",
+       "estimate",
+       "outcome_description_de",
+       "comparison_description_de",
+       "uncertainty_description_de",
+       "interval",
+       "source_locator"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "uncertainty_de": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "knowledge_state",
+    "conclusion_de",
+    "effect_estimates",
+    "uncertainty_de"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "knowledge_state": {
+        "enum": [
+         "unknown",
+         "not_applicable"
+        ]
+       }
+      },
+      "required": [
+       "knowledge_state"
+      ]
+     },
+     "then": {
+      "properties": {
+       "effect_estimates": {
+        "maxItems": 0
+       }
+      }
+     }
+    }
+   ]
+  },
+  "limitations_de": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "minItems": 1
+  },
+  "transfer_assessment": {
+   "type": "object",
+   "properties": {
+    "target_variant_ref": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "^\\S+$"
+    },
+    "target_revision": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "^\\S+$"
+    },
+    "state": {
+     "enum": [
+      "not_checked",
+      "unresolved",
+      "plausible_with_conditions",
+      "not_supported"
+     ]
+    },
+    "reasoning_de": {
+     "type": "string",
+     "minLength": 1
+    },
+    "matching_conditions_de": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "differences_de": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "open_conditions_de": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "assessor_ref": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 1,
+     "pattern": "^\\S+$"
+    },
+    "assessment_date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    }
+   },
+   "required": [
+    "target_variant_ref",
+    "target_revision",
+    "state",
+    "reasoning_de",
+    "matching_conditions_de",
+    "differences_de",
+    "open_conditions_de",
+    "assessor_ref",
+    "assessment_date"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "state": {
+        "enum": [
+         "plausible_with_conditions",
+         "not_supported"
+        ]
+       }
+      },
+      "required": [
+       "state"
+      ]
+     },
+     "then": {
+      "properties": {
+       "assessor_ref": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^\\S+$"
+       },
+       "assessment_date": {
+        "type": "string",
+        "format": "date"
+       }
+      }
+     }
+    }
+   ]
+  },
+  "review": {
+   "type": "object",
+   "properties": {
+    "status": {
+     "enum": [
+      "unreviewed",
+      "reviewed"
+     ]
+    },
+    "reviewer_ref": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "minLength": 1,
+     "pattern": "^\\S+$"
+    },
+    "date": {
+     "type": [
+      "string",
+      "null"
+     ],
+     "format": "date"
+    },
+    "scope_de": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "status",
+    "reviewer_ref",
+    "date",
+    "scope_de"
+   ],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "if": {
+      "properties": {
+       "status": {
+        "const": "reviewed"
+       }
+      },
+      "required": [
+       "status"
+      ]
+     },
+     "then": {
+      "properties": {
+       "reviewer_ref": {
+        "type": "string",
+        "minLength": 1,
+        "pattern": "^\\S+$"
+       },
+       "date": {
+        "type": "string",
+        "format": "date"
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "required": [
+  "record_id",
+  "schema_version",
+  "record_kind",
+  "is_synthetic_example",
+  "claim_status",
+  "source",
+  "study_design",
+  "investigated_variant",
+  "population_and_context",
+  "comparison",
+  "outcome",
+  "measurement_time",
+  "result",
+  "limitations_de",
+  "transfer_assessment",
+  "review"
+ ],
+ "additionalProperties": false,
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "claim_status": {
+      "const": "reviewed_within_scope"
+     }
+    },
+    "required": [
+     "claim_status"
+    ]
+   },
+   "then": {
+    "properties": {
+     "review": {
+      "properties": {
+       "status": {
+        "const": "reviewed"
+       }
+      }
+     }
+    }
+   }
+  }
+ ]
+}

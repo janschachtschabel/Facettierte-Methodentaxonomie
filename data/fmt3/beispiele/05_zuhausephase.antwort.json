@@ -1,0 +1,1288 @@
+{
+ "anfrage": "B05",
+ "anfrage_ref": "request:B05",
+ "original_input": {
+  "text": "Video zu Hause (20 Minuten), danach im Unterricht üben, 45 Minuten.",
+  "angaben": [
+   [
+    "handlung",
+    "act.execute_procedure"
+   ],
+   [
+    "handlung_zuhause",
+    "act.listen_watch"
+   ],
+   [
+    "zeit_zuhause",
+    20
+   ],
+   [
+    "anzahl",
+    24
+   ],
+   [
+    "zeit",
+    45
+   ],
+   [
+    "raum",
+    [
+     "schreibplatz"
+    ]
+   ],
+   [
+    "netz",
+    true
+   ],
+   [
+    "netz_zuhause",
+    "teilweise"
+   ]
+  ],
+  "absicht": "zielpassung",
+  "vertrag": "3.0.0"
+ },
+ "version": "3.0.0",
+ "ergebnis": "liste",
+ "naechste_frage": {
+  "merkmal": "supports_writing",
+  "geltung": {},
+  "frage": "Können alle Lernenden schreiben?",
+  "haelt_offen": 7,
+  "weitere": [
+   {
+    "merkmal": "devices",
+    "haelt_offen": 2
+   },
+   {
+    "merkmal": "safety_cleared",
+    "haelt_offen": 2
+   },
+   {
+    "merkmal": "supports_reading",
+    "haelt_offen": 2
+   }
+  ]
+ },
+ "katalogstand": {
+  "modus": "streng",
+  "sha256": "db83d8a5edcac5bfeade5d126c7d03f3600ba1d6c9216ebf0d5b5859ec0be841",
+  "varianten": 23,
+  "katalogrevision": null
+ },
+ "zusagegrenzen": {
+  "profil": "Methodensuche (Stufe 1)",
+  "plan": "Es wird kein Ablauf und kein Gesamtplan zugesagt; Ablaufvorlagen sind ungeprüft (Stufe 2).",
+  "teilgruppen": "Zugang je Teilgruppe wird geprüft; Anpassungen und ihre Zielwirkung werden nicht geplant (Stufe 2).",
+  "lernwirksamkeit": "Keine Aussage über Lernwirksamkeit.",
+  "didaktik": "Didaktische Hinweise und Vorbehalte, keine didaktische Eignungsprüfung."
+ },
+ "liste": [
+  {
+   "variant_id": "flipped",
+   "status": "conditional",
+   "klasse": "zu klären",
+   "achsen": {
+    "zielpassung": "offen",
+    "durchfuehrbarkeit": "offen",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 1,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 0,
+    "offene_klaerungen_nur_muster": 2,
+    "vorlaeufig_erfuellte_pflichten_negativ": -2,
+    "textnaehe_negativ": -0.083,
+    "vorbereitung": 120,
+    "kennung": "flipped"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "handlung",
+     "wert": "act.execute_procedure",
+     "ziele": [
+      "B05:r1"
+     ],
+     "befunde": [
+      {
+       "ziel": "B05:r1",
+       "befund": "B05:r1",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "handlung_zuhause",
+     "wert": "act.listen_watch",
+     "ziele": [
+      "B05:r2"
+     ],
+     "befunde": [
+      {
+       "ziel": "B05:r2",
+       "befund": "B05:r2",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "zeit_zuhause",
+     "wert": 20,
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:1",
+       "befund": "flipped:zeit-zuhause",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 3,
+     "kategorie": "anzahl",
+     "wert": 24,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "flipped:gruppe-max",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 4,
+     "kategorie": "zeit",
+     "wert": 45,
+     "ziele": [
+      "fact:3",
+      "fact:4"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:4",
+       "befund": "flipped:zeit-praesenz",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 5,
+     "kategorie": "raum",
+     "wert": [
+      "schreibplatz"
+     ],
+     "ziele": [
+      "fact:5"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 6,
+     "kategorie": "netz",
+     "wert": true,
+     "ziele": [
+      "fact:6"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 7,
+     "kategorie": "netz_zuhause",
+     "wert": "teilweise",
+     "ziele": [
+      "fact:7"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:7",
+       "befund": "flipped:netz-zuhause",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "B05:r1",
+     "merkmal": "actions",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B05"
+     ],
+     "fakt_quelle": [
+      "repo:flipped.json"
+     ]
+    },
+    {
+     "anforderung": "B05:r2",
+     "merkmal": "actions",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B05"
+     ],
+     "fakt_quelle": [
+      "repo:flipped.json"
+     ]
+    },
+    {
+     "anforderung": "flipped:zeit-zuhause",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:flipped.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    },
+    {
+     "anforderung": "flipped:zeit-praesenz",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:flipped.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    },
+    {
+     "anforderung": "flipped:netz-zuhause",
+     "merkmal": "network",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:flipped.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    },
+    {
+     "anforderung": "flipped:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:flipped.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    },
+    {
+     "anforderung": "flipped:geraete",
+     "merkmal": "devices",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:flipped.json"
+     ],
+     "fakt_quelle": []
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "B05:r1",
+    "B05:r2",
+    "flipped:netz-zuhause",
+    "flipped:geraete",
+    "system:catalog_scope_coverage"
+   ]
+  },
+  {
+   "variant_id": "loesungsbeispiele",
+   "status": "conditional",
+   "klasse": "zu klären",
+   "achsen": {
+    "zielpassung": "offen",
+    "durchfuehrbarkeit": "erfüllt",
+    "didaktik": "offen"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 1,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 1,
+    "offene_klaerungen_nur_muster": 0,
+    "vorlaeufig_erfuellte_pflichten_negativ": -1,
+    "textnaehe_negativ": -0.0,
+    "vorbereitung": 45,
+    "kennung": "loesungsbeispiele"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "handlung",
+     "wert": "act.execute_procedure",
+     "ziele": [
+      "B05:r1"
+     ],
+     "befunde": [
+      {
+       "ziel": "B05:r1",
+       "befund": "B05:r1",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "handlung_zuhause",
+     "wert": "act.listen_watch",
+     "ziele": [
+      "B05:r2"
+     ],
+     "befunde": [
+      {
+       "ziel": "B05:r2",
+       "befund": "B05:r2",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "zeit_zuhause",
+     "wert": 20,
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 3,
+     "kategorie": "anzahl",
+     "wert": 24,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "loesungsbeispiele:gruppe-max",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 4,
+     "kategorie": "zeit",
+     "wert": 45,
+     "ziele": [
+      "fact:3",
+      "fact:4"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:3",
+       "befund": "loesungsbeispiele:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 5,
+     "kategorie": "raum",
+     "wert": [
+      "schreibplatz"
+     ],
+     "ziele": [
+      "fact:5"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 6,
+     "kategorie": "netz",
+     "wert": true,
+     "ziele": [
+      "fact:6"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 7,
+     "kategorie": "netz_zuhause",
+     "wert": "teilweise",
+     "ziele": [
+      "fact:7"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "B05:r1",
+     "merkmal": "actions",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B05"
+     ],
+     "fakt_quelle": [
+      "repo:loesungsbeispiele.json"
+     ]
+    },
+    {
+     "anforderung": "B05:r2",
+     "merkmal": "actions",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B05"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "loesungsbeispiele:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:loesungsbeispiele.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    },
+    {
+     "anforderung": "loesungsbeispiele:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:loesungsbeispiele.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    },
+    {
+     "anforderung": "loesungsbeispiele:novizen",
+     "merkmal": "prior_knowledge",
+     "kraft": "soft",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:loesungsbeispiele.json"
+     ],
+     "fakt_quelle": []
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "B05:r1",
+    "B05:r2",
+    "system:catalog_scope_coverage"
+   ]
+  },
+  {
+   "variant_id": "ki-tutor",
+   "status": "conditional",
+   "klasse": "zu klären",
+   "achsen": {
+    "zielpassung": "offen",
+    "durchfuehrbarkeit": "offen",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 1,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 1,
+    "offene_klaerungen_nur_muster": 1,
+    "vorlaeufig_erfuellte_pflichten_negativ": -1,
+    "textnaehe_negativ": -0.0,
+    "vorbereitung": 60,
+    "kennung": "ki-tutor"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "handlung",
+     "wert": "act.execute_procedure",
+     "ziele": [
+      "B05:r1"
+     ],
+     "befunde": [
+      {
+       "ziel": "B05:r1",
+       "befund": "B05:r1",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "handlung_zuhause",
+     "wert": "act.listen_watch",
+     "ziele": [
+      "B05:r2"
+     ],
+     "befunde": [
+      {
+       "ziel": "B05:r2",
+       "befund": "B05:r2",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "zeit_zuhause",
+     "wert": 20,
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 3,
+     "kategorie": "anzahl",
+     "wert": 24,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "ki-tutor:gruppe-max",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 4,
+     "kategorie": "zeit",
+     "wert": 45,
+     "ziele": [
+      "fact:3",
+      "fact:4"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:3",
+       "befund": "ki-tutor:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 5,
+     "kategorie": "raum",
+     "wert": [
+      "schreibplatz"
+     ],
+     "ziele": [
+      "fact:5"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 6,
+     "kategorie": "netz",
+     "wert": true,
+     "ziele": [
+      "fact:6"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:6",
+       "befund": "ki-tutor:netz",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 7,
+     "kategorie": "netz_zuhause",
+     "wert": "teilweise",
+     "ziele": [
+      "fact:7"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "B05:r1",
+     "merkmal": "actions",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B05"
+     ],
+     "fakt_quelle": [
+      "repo:ki-tutor.json"
+     ]
+    },
+    {
+     "anforderung": "B05:r2",
+     "merkmal": "actions",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B05"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "ki-tutor:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:ki-tutor.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    },
+    {
+     "anforderung": "ki-tutor:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:ki-tutor.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    },
+    {
+     "anforderung": "ki-tutor:geraete",
+     "merkmal": "devices",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:ki-tutor.json"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "ki-tutor:netz",
+     "merkmal": "network",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:ki-tutor.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "B05:r1",
+    "B05:r2",
+    "ki-tutor:geraete",
+    "system:catalog_scope_coverage"
+   ]
+  },
+  {
+   "variant_id": "direkte-instruktion",
+   "status": "conditional",
+   "klasse": "zu klären",
+   "achsen": {
+    "zielpassung": "offen",
+    "durchfuehrbarkeit": "offen",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 1,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 1,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 1,
+    "offene_klaerungen_nur_muster": 0,
+    "vorlaeufig_erfuellte_pflichten_negativ": -1,
+    "textnaehe_negativ": -0.091,
+    "vorbereitung": 60,
+    "kennung": "direkte-instruktion"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "handlung",
+     "wert": "act.execute_procedure",
+     "ziele": [
+      "B05:r1"
+     ],
+     "befunde": [
+      {
+       "ziel": "B05:r1",
+       "befund": "B05:r1",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "handlung_zuhause",
+     "wert": "act.listen_watch",
+     "ziele": [
+      "B05:r2"
+     ],
+     "befunde": [
+      {
+       "ziel": "B05:r2",
+       "befund": "B05:r2",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "zeit_zuhause",
+     "wert": 20,
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 3,
+     "kategorie": "anzahl",
+     "wert": 24,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "direkte-instruktion:gruppe-max",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 4,
+     "kategorie": "zeit",
+     "wert": 45,
+     "ziele": [
+      "fact:3",
+      "fact:4"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:3",
+       "befund": "direkte-instruktion:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    },
+    {
+     "angabe": 5,
+     "kategorie": "raum",
+     "wert": [
+      "schreibplatz"
+     ],
+     "ziele": [
+      "fact:5"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 6,
+     "kategorie": "netz",
+     "wert": true,
+     "ziele": [
+      "fact:6"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 7,
+     "kategorie": "netz_zuhause",
+     "wert": "teilweise",
+     "ziele": [
+      "fact:7"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "B05:r1",
+     "merkmal": "actions",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B05"
+     ],
+     "fakt_quelle": [
+      "repo:direkte-instruktion.json"
+     ]
+    },
+    {
+     "anforderung": "B05:r2",
+     "merkmal": "actions",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B05"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "direkte-instruktion:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:direkte-instruktion.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    },
+    {
+     "anforderung": "direkte-instruktion:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:direkte-instruktion.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "B05:r1",
+    "B05:r2",
+    "direkte-instruktion:zeit",
+    "system:catalog_scope_coverage"
+   ]
+  },
+  {
+   "variant_id": "tps",
+   "status": "conditional",
+   "klasse": "zu klären",
+   "achsen": {
+    "zielpassung": "offen",
+    "durchfuehrbarkeit": "erfüllt",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 1,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 1,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 1,
+    "offene_klaerungen_nur_muster": 0,
+    "vorlaeufig_erfuellte_pflichten_negativ": 0,
+    "textnaehe_negativ": -0.0,
+    "vorbereitung": 5,
+    "kennung": "tps"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "handlung",
+     "wert": "act.execute_procedure",
+     "ziele": [
+      "B05:r1"
+     ],
+     "befunde": [
+      {
+       "ziel": "B05:r1",
+       "befund": "B05:r1",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "handlung_zuhause",
+     "wert": "act.listen_watch",
+     "ziele": [
+      "B05:r2"
+     ],
+     "befunde": [
+      {
+       "ziel": "B05:r2",
+       "befund": "B05:r2",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "zeit_zuhause",
+     "wert": 20,
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 3,
+     "kategorie": "anzahl",
+     "wert": 24,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "tps:gruppe-max",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 4,
+     "kategorie": "zeit",
+     "wert": 45,
+     "ziele": [
+      "fact:3",
+      "fact:4"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:3",
+       "befund": "tps:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 5,
+     "kategorie": "raum",
+     "wert": [
+      "schreibplatz"
+     ],
+     "ziele": [
+      "fact:5"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 6,
+     "kategorie": "netz",
+     "wert": true,
+     "ziele": [
+      "fact:6"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 7,
+     "kategorie": "netz_zuhause",
+     "wert": "teilweise",
+     "ziele": [
+      "fact:7"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "B05:r1",
+     "merkmal": "actions",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B05"
+     ],
+     "fakt_quelle": [
+      "repo:tps.json"
+     ]
+    },
+    {
+     "anforderung": "B05:r2",
+     "merkmal": "actions",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B05"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "tps:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:tps.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    },
+    {
+     "anforderung": "tps:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:tps.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B05"
+     ]
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "B05:r1",
+    "B05:r2",
+    "system:catalog_scope_coverage"
+   ]
+  }
+ ],
+ "_hinweis": "gekürzt auf die ersten 5 Varianten; ungeprüfter Pilotkatalog (Modus streng)"
+}

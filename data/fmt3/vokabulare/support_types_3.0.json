@@ -1,0 +1,83 @@
+{
+ "id": "support_types",
+ "version": "3.0.0",
+ "label_de": "Funktion einer konkreten Hilfe",
+ "closure": "extensible",
+ "max_terms_in_this_release": 4,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "support.access",
+   "pref_label_de": "Zugang eröffnen",
+   "definition_de": "Die Hilfe ermöglicht Zugriff oder Ausdruck, während die relevante Zielhandlung bei der Person bleibt.",
+   "counterexample_de": "Eine KI schreibt die zu beurteilende eigene Argumentation vollständig.",
+   "aliases": [
+    {
+     "label_de": "Zugangshilfe",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Ob Zugang erhalten bleibt, hängt am konkreten Ziel ab; ein bestimmtes Gerät ist nicht generell nur Zugangshilfe.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "support.guidance",
+   "pref_label_de": "Vorgehen anleiten",
+   "definition_de": "Die Hilfe liefert Informationen, Hinweise, Beispiele oder Schrittstruktur für die Bearbeitung.",
+   "counterexample_de": "Nur eine größere Schrift ohne fachliche Information anbieten.",
+   "aliases": [
+    {
+     "label_de": "Anleitung",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Von Entscheidungsrecht und globalem Anleitungsgrad unterscheiden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "support.scaffold",
+   "pref_label_de": "Fachliche Bearbeitung stützen",
+   "definition_de": "Die Hilfe übernimmt begrenzte Teilfunktionen oder bietet ein fachliches Gerüst für eine selbst ausgeführte Tätigkeit.",
+   "counterexample_de": "Die gesamte verlangte Leistung wird ersetzt.",
+   "aliases": [
+    {
+     "label_de": "Gerüst",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Die zulässige Unterstützung im Nachweis kann enger sein als in der Übung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "support.delegation",
+   "pref_label_de": "Teilhandlung übertragen",
+   "definition_de": "Eine ausdrücklich bezeichnete Teilhandlung wird einem anderen Akteur übertragen.",
+   "counterexample_de": "Eine übertragene Begründung als eigene Begründungsleistung zählen.",
+   "aliases": [
+    {
+     "label_de": "Aufgabe abgeben",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Kann im Auftrag erlaubt sein; Gleichwertigkeit ist separat am verlangten Eigenanteil zu prüfen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,65 @@
+{
+ "id": "authority_modes",
+ "version": "3.0.0",
+ "label_de": "Ausübung eines Entscheidungsrechts",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "authority.sole",
+   "pref_label_de": "Alleinige Entscheidung",
+   "definition_de": "Ein benannter Akteur oder eine als Einheit handelnde Instanz entscheidet im angegebenen Bereich.",
+   "counterexample_de": "Mehrere Personen werden nur angehört; das ist keine gemeinsame Endentscheidung.",
+   "aliases": [
+    {
+     "label_de": "entscheidet allein",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Von alleiniger Ausführung der Tätigkeit unterscheiden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "authority.joint",
+   "pref_label_de": "Gemeinsame Entscheidung",
+   "definition_de": "Mehrere benannte Beteiligte entscheiden nach einer benannten oder noch offenen gemeinsamen Regel.",
+   "counterexample_de": "Eine Lehrkraft entscheidet nach einer unverbindlichen Abstimmung allein.",
+   "aliases": [
+    {
+     "label_de": "geteilt",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Geteilt ohne Abstimmungsregel bleibt teilbestimmt; nicht automatisch Einstimmigkeit unterstellen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "authority.proposal",
+   "pref_label_de": "Vorschlagsrecht",
+   "definition_de": "Ein Akteur darf Vorschläge einbringen, die Entscheidung liegt ausdrücklich anderswo.",
+   "counterexample_de": "Ein Vorschlag wird als bereits genehmigte Zieländerung übernommen.",
+   "aliases": [
+    {
+     "label_de": "darf vorschlagen",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Vorschlagsrecht ist keine Entscheidungsautorisierung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

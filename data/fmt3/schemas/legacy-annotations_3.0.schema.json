@@ -1,0 +1,163 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fmt:legacy-annotations:3.0.0",
+ "title": "FMT 0.7-feedback: explizite Annotationen deklarierter Eingabepaare",
+ "description": "JSON-Objekt mit kanonischen nullbasierten Positionsschlüsseln. Leere Annotation bedeutet keine bestätigte Kodierentscheidung. Unreviewte Annotationen erzeugen keine bindende Autorität.",
+ "type": "object",
+ "patternProperties": {
+  "^(0|[1-9][0-9]*)$": {
+   "type": "object",
+   "properties": {
+    "force": {
+     "enum": [
+      "hard",
+      "soft",
+      "context",
+      "unresolved"
+     ]
+    },
+    "scope": {
+     "type": "object",
+     "properties": {
+      "activity_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "participant_set_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "time_window_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "material_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "path_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "location_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "plan_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "plan_revision": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pattern_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "variant_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "pattern_occurrence_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "performance_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "goal_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "actor_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "scope_ref": {
+       "type": "string",
+       "minLength": 1
+      },
+      "assessment_process": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "additionalProperties": false
+    },
+    "actor_ref": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "object_ref": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "role": {
+     "enum": [
+      "requirement",
+      "context_fact",
+      "metadata"
+     ]
+    },
+    "review": {
+     "enum": [
+      "user_stated",
+      "confirmed",
+      "unreviewed"
+     ]
+    },
+    "source_refs": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+     },
+     "minItems": 1
+    }
+   },
+   "required": [],
+   "additionalProperties": false,
+   "allOf": [
+    {
+     "anyOf": [
+      {
+       "maxProperties": 0
+      },
+      {
+       "required": [
+        "review",
+        "source_refs"
+       ]
+      }
+     ]
+    },
+    {
+     "not": {
+      "required": [
+       "role",
+       "force"
+      ],
+      "properties": {
+       "role": {
+        "const": "metadata"
+       },
+       "force": {
+        "enum": [
+         "hard",
+         "soft"
+        ]
+       }
+      }
+     }
+    }
+   ]
+  }
+ },
+ "additionalProperties": false,
+ "$comment": "The key range depends on the separate scenario and is checked in intake.py. JSON schemas cannot authenticate a review or prove correspondence of an annotation with its source. Duplicate raw JSON keys require a strict parser."
+}

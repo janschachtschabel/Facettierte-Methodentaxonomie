@@ -1,0 +1,470 @@
+{
+ "kennung": "team-based-learning",
+ "name": "Team-Based Learning (TBL: iRAT → tRAT → Transfer)",
+ "alternativnamen": [
+  "TBL",
+  "Team-basiertes Lernen",
+  "iRAT-tRAT-Methode"
+ ],
+ "kurzbeschreibung": "Hochstrukturiertes Großgruppen- und Kursverfahren nach Michaelsen: Vorbereitungslektüre, Einzeltest (iRAT), identischer Teamtest mit Sofortfeedback (tRAT) und authentische 4S-Anwendungsentscheidungen.",
+ "status_2_1": "entwurf",
+ "suchfaehig": "nein",
+ "korrekturen": [],
+ "zusammenfuehrung": null,
+ "merkmale": [
+  {
+   "merkmal": "F14",
+   "wert": {
+    "min": 12,
+    "max": 200
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#gruppeMin/gruppeMax",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F37",
+   "wert": {
+    "art": "duration.active",
+    "min_s": 5400,
+    "max_s": 10800
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#dauerMin/dauerMax",
+   "kraft": "hart",
+   "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+  },
+  {
+   "merkmal": "F15",
+   "wert": "cap.read_content",
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#schriftbedarf",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F40",
+   "wert": "cap.visual_output",
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#technik",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "einzeln",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#interaktion"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "kleingruppe (kooperativ)",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#interaktion"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "plenum (lernendengeleitet)",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#interaktion"
+  },
+  {
+   "merkmal": "F19",
+   "wert": "austausch",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#interaktion",
+   "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.symbolic",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#repraesentation"
+  },
+  {
+   "merkmal": "F26",
+   "wert": "space.co_located",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#raumzeit"
+  },
+  {
+   "merkmal": "F27",
+   "wert": "timing.simultaneous",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#raumzeit"
+  },
+  {
+   "merkmal": "F48",
+   "wert": "knowledge.conceptual",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#aufgabe"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "diagnose"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "verstehen"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "anwendung"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "konsolidierung"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "interaktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "konstruktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "world_reference",
+    "wert_2_1": "gegenstand"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#weltbezug",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "world_reference",
+    "wert_2_1": "andere"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#weltbezug",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "world_reference",
+    "wert_2_1": "gesellschaft"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#weltbezug",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "guidance_profile",
+    "wert_2_1": "geleitet"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#anleitung",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "guidance_profile",
+    "wert_2_1": "explizit"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:team-based-learning.json#anleitung",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F46",
+   "wert": {
+    "granularitaet": "sequence",
+    "reichweite_2_1": "r3"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "abgeleitet",
+   "quelle": "app-2.1@633e460:team-based-learning.json#reichweite"
+  }
+ ],
+ "vorschlaege_2_2": {
+  "werte": {
+   "termineMin_vorschlag": "2",
+   "wissensart_d1": "konzepte",
+   "vorwissen_alt": "mittel|hoch"
+  },
+  "pruefstatus": {
+   "raum_pruefstatus": "unknown",
+   "schrift_pruefstatus": "unknown",
+   "termine_pruefstatus": "unreviewed",
+   "fachausstattung_pruefstatus": "unknown",
+   "d1_pruefstatus": "unreviewed"
+  },
+  "harte_filter_freigegeben": false,
+  "pruefreihenfolge": "strukturelle_pruefanlaesse",
+  "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | termineMin stammt aus Reichweite/Dauer-Heuristik; ein notwendiger Abstand zwischen Terminen ist dadurch nicht belegt. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt.",
+  "abweichung_zum_bestand": [
+   "schriftbedarf",
+   "termineMin"
+  ],
+  "quelle": "FMT 2.2 Prüfliste 303"
+ },
+ "evidenz": [
+  {
+   "grad": "A",
+   "befund": "Team-Based Learning erzielt signifikante Verbesserungen bei Konzeptverständnis, Anwendungsleistung und Beteiligung gegenüber klassischen Vorlesungen.",
+   "geltung": "Sekundarstufe II, Berufsbildung und Hochschule (auch in großen Gruppen).",
+   "quelle": "Swanson et al. (2019): Meta-Analysis of Team-Based Learning; Fatmi et al. (2013): Effectiveness of TBL in Health Professions Education",
+   "richtung_vorschlag": "unklar",
+   "review": "unreviewed"
+  }
+ ],
+ "operativ": [
+  {
+   "variant_id": "team-based-learning",
+   "pattern_id": "team-based-learning",
+   "granularity": "sequence",
+   "source_refs": [
+    "repo:team-based-learning.json"
+   ],
+   "label": "Team-Based Learning (TBL: iRAT → tRAT → Transfer)",
+   "facts": [
+    {
+     "key": "grouping",
+     "value": [
+      "austausch",
+      "einzel",
+      "kleingruppe-kooperativ",
+      "plenum-lernendengeleitet"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:team-based-learning.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "allowed_contexts",
+     "value": [
+      "praesenz",
+      "synchron"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:team-based-learning.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "methods",
+     "value": [
+      "funktion:diagnose",
+      "funktion:verstehen",
+      "funktion:anwendung",
+      "funktion:konsolidierung",
+      "darstellung:symbolisch"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:team-based-learning.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "choice_options",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:team-based-learning.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "ai_use",
+     "value": false,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:team-based-learning.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "evidence_channels",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:team-based-learning.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "scope_complete",
+     "value": true,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:team-based-learning.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "material_types",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:team-based-learning.json"
+     ],
+     "coverage": "complete"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "team-based-learning:zeit",
+     "key": "available_time_seconds",
+     "operator": "ge",
+     "expected": 5400,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:team-based-learning.json"
+     ]
+    },
+    {
+     "id": "team-based-learning:gruppe-max",
+     "key": "participants",
+     "operator": "le",
+     "expected": 200,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:team-based-learning.json"
+     ]
+    },
+    {
+     "id": "team-based-learning:lesen",
+     "key": "supports_reading",
+     "operator": "eq",
+     "expected": true,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:team-based-learning.json"
+     ]
+    }
+   ],
+   "coverage": {
+    "key": "scope_complete",
+    "value": true,
+    "scope": {},
+    "state": "known",
+    "review": "unreviewed",
+    "source_refs": [
+     "methodendatenbank:3.0"
+    ],
+    "coverage": "complete"
+   },
+   "_vorbereitung": 45
+  }
+ ],
+ "kuration_offen": [
+  "F03 setzen: keine Lernhandlung vorhanden",
+  "Vorschlag 2.2 weicht ab bei schriftbedarf, termineMin: fachlich entscheiden",
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
+ ]
+}

@@ -1,0 +1,729 @@
+{
+ "kennung": "experiment",
+ "name": "Geleitetes Experiment in Kleingruppen",
+ "alternativnamen": [
+  "Geleitetes Forschen",
+  "Guided Inquiry",
+  "Schülerexperiment"
+ ],
+ "kurzbeschreibung": "Hypothesengeleitetes Schülerexperiment in Kleingruppen mit strukturierter Auswertung und Rückbezug auf das Fachkonzept.",
+ "status_2_1": "kuratiert",
+ "suchfaehig": "pilot",
+ "korrekturen": [],
+ "zusammenfuehrung": null,
+ "merkmale": [
+  {
+   "merkmal": "F03",
+   "wert": "act.investigate",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "setzung (Pilot)",
+   "quelle": "setzung:fmt07-pilot"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.observe",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "setzung (Pilot)",
+   "quelle": "setzung:fmt07-pilot"
+  },
+  {
+   "merkmal": "F14",
+   "wert": {
+    "min": 6,
+    "max": 32
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#gruppeMin/gruppeMax",
+   "kraft": "hart",
+   "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)"
+  },
+  {
+   "merkmal": "F37",
+   "wert": {
+    "art": "duration.active",
+    "min_s": 1800,
+    "max_s": 5400
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#dauerMin/dauerMax",
+   "kraft": "hart",
+   "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+  },
+  {
+   "merkmal": "F40",
+   "wert": "lokal:fachausstattung",
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#raumbedarf",
+   "kraft": "hart",
+   "hinweis": "lokaler Begriff (Overlay)"
+  },
+  {
+   "merkmal": "F15",
+   "wert": "cap.create_text",
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#schriftbedarf",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "kleingruppe (kooperativ)",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#interaktion"
+  },
+  {
+   "merkmal": "F19",
+   "wert": "austausch",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#interaktion",
+   "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.enactive",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#repraesentation"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.symbolic",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#repraesentation"
+  },
+  {
+   "merkmal": "F26",
+   "wert": "space.co_located",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#raumzeit"
+  },
+  {
+   "merkmal": "F27",
+   "wert": "timing.simultaneous",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#raumzeit"
+  },
+  {
+   "merkmal": "F48",
+   "wert": "knowledge.conceptual",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#aufgabe"
+  },
+  {
+   "merkmal": "F48",
+   "wert": "knowledge.procedural",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#aufgabe"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "anwendung"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "problemloesen"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "interaktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "world_reference",
+    "wert_2_1": "gegenstand"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#weltbezug",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "world_reference",
+    "wert_2_1": "andere"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#weltbezug",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "guidance_profile",
+    "wert_2_1": "geleitet"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:experiment.json#anleitung",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F46",
+   "wert": {
+    "granularitaet": "activity",
+    "reichweite_2_1": "r2"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "abgeleitet",
+   "quelle": "app-2.1@633e460:experiment.json#reichweite"
+  }
+ ],
+ "vorschlaege_2_2": {
+  "werte": {
+   "wissensart_d1": "konzepte|prozeduren",
+   "fach_ungeeignet_vorschlag": "sprachen|gesellschaft|mathe-informatik"
+  },
+  "pruefstatus": {
+   "raum_pruefstatus": "unknown",
+   "schrift_pruefstatus": "unknown",
+   "termine_pruefstatus": "unknown",
+   "fachausstattung_pruefstatus": "unknown",
+   "d1_pruefstatus": "unreviewed"
+  },
+  "harte_filter_freigegeben": false,
+  "pruefreihenfolge": "belegte_pruefanlaesse_zuerst",
+  "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | Kodierleitfaden, Abschnitt Arbeiten mit dem Datenvorschlag, nennt ausdrücklich eine Lücke im Raumbedarf. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt. | Verbleibende Fachausschlüsse besitzen in diesem Export keine Eintragsbegründung.",
+  "abweichung_zum_bestand": [
+   "raumbedarf",
+   "schriftbedarf"
+  ],
+  "quelle": "FMT 2.2 Prüfliste 303"
+ },
+ "evidenz": [
+  {
+   "grad": "A",
+   "befund": "Geleitetes Forschen ist wirksamer als ungeleitetes",
+   "geltung": "Schule und Hochschule, überwiegend Naturwissenschaften und Mathematik; international",
+   "quelle": "Lazonder & Harmsen 2016; Alfieri et al. 2011",
+   "richtung_vorschlag": "für",
+   "review": "unreviewed"
+  }
+ ],
+ "operativ": [
+  {
+   "variant_id": "experiment:labor",
+   "pattern_id": "experiment",
+   "granularity": "activity",
+   "source_refs": [
+    "repo:experiment.json"
+   ],
+   "label": "Geleitetes Experiment in Kleingruppen",
+   "facts": [
+    {
+     "key": "actions",
+     "value": [
+      {
+       "actor": "learners",
+       "action": "act.investigate",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.observe",
+       "object": "param:gegenstand"
+      }
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "ai_use",
+     "value": false,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "grouping",
+     "value": [
+      "austausch",
+      "kleingruppe-kooperativ",
+      "nur-gruppe"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "allowed_contexts",
+     "value": [
+      "praesenz",
+      "synchron"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "methods",
+     "value": [
+      "funktion:anwendung",
+      "funktion:problemloesen",
+      "darstellung:enaktiv",
+      "darstellung:symbolisch"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "choice_options",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "ai_use",
+     "value": false,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "evidence_channels",
+     "value": [
+      "response"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "scope_complete",
+     "value": true,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "material_types",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "experiment:labor:zeit",
+     "key": "available_time_seconds",
+     "operator": "ge",
+     "expected": 1800,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:experiment.json"
+     ]
+    },
+    {
+     "id": "experiment:labor:gruppe-max",
+     "key": "participants",
+     "operator": "le",
+     "expected": 32,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:experiment.json"
+     ]
+    },
+    {
+     "id": "experiment:labor:gruppe-min",
+     "key": "participants",
+     "operator": "ge",
+     "expected": 6,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:experiment.json"
+     ]
+    },
+    {
+     "id": "experiment:labor:raum-fachausstattung",
+     "key": "resource_capabilities",
+     "operator": "contains",
+     "expected": "fachausstattung",
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:experiment.json"
+     ]
+    },
+    {
+     "id": "experiment:labor:schreiben",
+     "key": "supports_writing",
+     "operator": "eq",
+     "expected": true,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:experiment.json"
+     ]
+    },
+    {
+     "id": "experiment:labor:sicherheit",
+     "key": "safety_cleared",
+     "operator": "eq",
+     "expected": true,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:experiment.json"
+     ]
+    }
+   ],
+   "coverage": {
+    "key": "scope_complete",
+    "value": true,
+    "scope": {},
+    "state": "known",
+    "review": "unreviewed",
+    "source_refs": [
+     "curation:fmt07"
+    ],
+    "coverage": "complete"
+   },
+   "_vorbereitung": 60
+  },
+  {
+   "variant_id": "experiment:alltag",
+   "pattern_id": "experiment",
+   "granularity": "activity",
+   "source_refs": [
+    "repo:experiment.json"
+   ],
+   "label": "Geleitetes Experiment in Kleingruppen (Alltagsmaterial)",
+   "facts": [
+    {
+     "key": "actions",
+     "value": [
+      {
+       "actor": "learners",
+       "action": "act.investigate",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.observe",
+       "object": "param:gegenstand"
+      }
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "ai_use",
+     "value": false,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "grouping",
+     "value": [
+      "austausch",
+      "kleingruppe-kooperativ",
+      "nur-gruppe"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "allowed_contexts",
+     "value": [
+      "praesenz",
+      "synchron"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "methods",
+     "value": [
+      "funktion:anwendung",
+      "funktion:problemloesen",
+      "darstellung:enaktiv"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "choice_options",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "ai_use",
+     "value": false,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "evidence_channels",
+     "value": [
+      "response"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "scope_complete",
+     "value": true,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "material_types",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:experiment.json"
+     ],
+     "coverage": "complete"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "experiment:alltag:zeit",
+     "key": "available_time_seconds",
+     "operator": "ge",
+     "expected": 1800,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:experiment.json"
+     ]
+    },
+    {
+     "id": "experiment:alltag:gruppe-max",
+     "key": "participants",
+     "operator": "le",
+     "expected": 32,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:experiment.json"
+     ]
+    },
+    {
+     "id": "experiment:alltag:gruppe-min",
+     "key": "participants",
+     "operator": "ge",
+     "expected": 6,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:experiment.json"
+     ]
+    },
+    {
+     "id": "experiment:alltag:raum-stellflaeche",
+     "key": "resource_capabilities",
+     "operator": "contains",
+     "expected": "stellflaeche",
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:experiment.json"
+     ]
+    },
+    {
+     "id": "experiment:alltag:schreiben",
+     "key": "supports_writing",
+     "operator": "eq",
+     "expected": true,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:experiment.json"
+     ]
+    },
+    {
+     "id": "experiment:alltag:sicherheit",
+     "key": "safety_cleared",
+     "operator": "eq",
+     "expected": true,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:experiment.json"
+     ]
+    }
+   ],
+   "coverage": {
+    "key": "scope_complete",
+    "value": true,
+    "scope": {},
+    "state": "known",
+    "review": "unreviewed",
+    "source_refs": [
+     "curation:fmt07"
+    ],
+    "coverage": "complete"
+   },
+   "_vorbereitung": 60
+  }
+ ],
+ "kuration_offen": [
+  "F03 fachlich bestätigen (Pilotsetzung, ungeprüft)",
+  "F14 Obergrenze prüfen (Verdacht Standardwert)",
+  "Vorschlag 2.2 weicht ab bei raumbedarf, schriftbedarf: fachlich entscheiden",
+  "Fach- oder Stufenausschluss aus 2.1/2.2 prüfen (in 3.0 Hinweis, keine Suchbedingung)",
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
+ ]
+}

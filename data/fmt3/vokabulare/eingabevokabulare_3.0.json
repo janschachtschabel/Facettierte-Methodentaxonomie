@@ -1,0 +1,292 @@
+{
+ "id": "fmt-eingabevokabulare",
+ "version": "3.0.0",
+ "hinweis": "Wertebereiche des Eingabevertrags; Abbildung auf FMT-Begriffe in projektion_3.0.json",
+ "absicht": {
+  "typ": "aufzaehlung",
+  "werte": [
+   "suche",
+   "zielpassung"
+  ],
+  "standard": "zielpassung",
+  "labels": {
+   "suche": "Ideensuche ohne Eignungszusage",
+   "zielpassung": "verbindliche Planung mit Zielpassung"
+  }
+ },
+ "kategorien": {
+  "handlung": {
+   "typ": "aufzaehlung",
+   "werte": "vokabular:actions"
+  },
+  "handlung2": {
+   "typ": "aufzaehlung",
+   "werte": "vokabular:actions"
+  },
+  "handlung_zuhause": {
+   "typ": "aufzaehlung",
+   "werte": "vokabular:actions"
+  },
+  "zeit_zuhause": {
+   "typ": "ganzzahl",
+   "min": 1,
+   "max": 1000,
+   "einheit": "Minuten"
+  },
+  "lehrkraft_handlung": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "vormachen"
+   ]
+  },
+  "anzahl": {
+   "typ": "ganzzahl",
+   "min": 1,
+   "max": 100000
+  },
+  "zeit": {
+   "typ": "ganzzahl",
+   "min": 1,
+   "max": 100000,
+   "einheit": "Minuten"
+  },
+  "termine": {
+   "typ": "ganzzahl",
+   "min": 1,
+   "max": 1000
+  },
+  "lehrende": {
+   "typ": "ganzzahl",
+   "min": 0,
+   "max": 1000
+  },
+  "geraete": {
+   "typ": "ganzzahl_oder_wert",
+   "min": 0,
+   "max": 100000,
+   "werte": [
+    "je_person"
+   ]
+  },
+  "geraete_nutzung": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "pflicht"
+   ]
+  },
+  "raum": {
+   "typ": "menge",
+   "werte": [
+    "schreibplatz",
+    "stellflaeche",
+    "fachausstattung"
+   ],
+   "fmt_begriffe": {
+    "schreibplatz": "cap.work_surface",
+    "stellflaeche": "cap.standing_surface",
+    "fachausstattung": "fachausstattung (lokale Erweiterung)"
+   }
+  },
+  "netz": {
+   "typ": "wahrheitswert"
+  },
+  "netz_zuhause": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "ja",
+    "nein",
+    "teilweise"
+   ]
+  },
+  "austausch": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "exchange"
+   ]
+  },
+  "wahl": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "reihenfolge",
+    "thema"
+   ]
+  },
+  "ausschluss": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "gruppenarbeit"
+   ]
+  },
+  "faehigkeit_lesen": {
+   "typ": "wahrheitswert"
+  },
+  "faehigkeit_schreiben": {
+   "typ": "wahrheitswert"
+  },
+  "teilgruppe_bewegung": {
+   "typ": "ganzzahl",
+   "min": 1,
+   "max": 100000
+  },
+  "teilgruppe_hoeren": {
+   "typ": "ganzzahl",
+   "min": 1,
+   "max": 100000
+  },
+  "teilnahme_zeit": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "unabhaengig"
+   ]
+  },
+  "teilnahme_ort": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "verteilt"
+   ]
+  },
+  "ki": {
+   "typ": "wahrheitswert"
+  },
+  "risiko": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "gefahrstoff",
+    "offene_flamme"
+   ]
+  },
+  "nachweis": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "evidence.response"
+   ]
+  },
+  "nachweis_zweck": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "diagnose"
+   ]
+  },
+  "nachweis_bezug": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "einzeln",
+    "gruppe"
+   ]
+  },
+  "aufgabenrahmen": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "simuliert"
+   ]
+  },
+  "struktur": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "expertengruppen"
+   ]
+  },
+  "funktion": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "orientierung",
+    "erarbeitung",
+    "verstehen",
+    "transfer",
+    "konsolidierung",
+    "anwendung",
+    "reflexion",
+    "diagnose"
+   ]
+  },
+  "darstellung": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "enaktiv",
+    "ikonisch",
+    "symbolisch"
+   ]
+  },
+  "vorwissen": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "keins",
+    "solide"
+   ],
+   "fmt_begriffe": {
+    "keins": "prior.none",
+    "solide": "prior.solid"
+   }
+  },
+  "stufe": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "primar-1",
+    "primar-2",
+    "primar-3",
+    "primar-4",
+    "sek1-5",
+    "sek1-6",
+    "sek1-7",
+    "sek1-8",
+    "sek1-9",
+    "sek1-10",
+    "sek2-11",
+    "sek2-12",
+    "sek2-13",
+    "beruf",
+    "hochschule",
+    "erwachsene",
+    "elementar"
+   ]
+  },
+  "angebotsgroesse": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "block",
+    "reihe"
+   ]
+  },
+  "fach": {
+   "typ": "kennung",
+   "muster": "^[a-z][a-z0-9_-]{1,40}$"
+  },
+  "sprache_unterricht": {
+   "typ": "kennung",
+   "muster": "^[a-z]{2,3}(-[A-Z]{2})?$"
+  },
+  "sprachniveau": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "A1",
+    "A2",
+    "B1",
+    "B2",
+    "C1",
+    "C2"
+   ]
+  },
+  "lizenz": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "offen",
+    "intern"
+   ]
+  },
+  "offenlegung": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "keine",
+    "anonymisiert"
+   ]
+  },
+  "rechtsraum": {
+   "typ": "kennung",
+   "muster": "^[A-Z]{2}$"
+  },
+  "ziel_haltung": {
+   "typ": "kennung",
+   "muster": "^[a-z][a-z0-9_-]{1,40}$"
+  }
+ }
+}

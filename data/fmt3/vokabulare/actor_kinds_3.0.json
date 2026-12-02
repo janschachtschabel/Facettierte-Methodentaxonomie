@@ -1,0 +1,47 @@
+{
+ "id": "actor_kinds",
+ "version": "3.0.0",
+ "label_de": "Art eines handelnden Akteurs",
+ "closure": "extensible",
+ "max_terms_in_this_release": 2,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "actor.human",
+   "pref_label_de": "Mensch",
+   "definition_de": "Eine Person übernimmt die bezeichnete Handlung.",
+   "counterexample_de": "Ein Computerprogramm wird nicht dadurch menschlicher Akteur, dass seine Ausgabe freundlich formuliert ist.",
+   "aliases": [
+    {
+     "label_de": "Person",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Lehrkraft, Peer und Lernende sind Rollen beziehungsweise Beziehungen, keine Unterarten menschlicher Kognition.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "actor.software",
+   "pref_label_de": "Technisches System",
+   "definition_de": "Ein technisches System führt eine bezeichnete Verarbeitung oder Interaktion aus.",
+   "counterexample_de": "Ein unbenutztes Tablet ist zunächst Ressource, noch kein handelnder Akteur der Aufgabe.",
+   "aliases": [
+    {
+     "label_de": "Softwareagent",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "KI ist eine mögliche technische Ausprägung; Akteursart allein beschreibt weder Erlaubnis noch Qualität.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

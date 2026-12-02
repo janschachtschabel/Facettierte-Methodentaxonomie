@@ -1,0 +1,44 @@
+{
+ "id": "prior_knowledge_levels",
+ "version": "3.0.0",
+ "label_de": "Bedienbegriffe für inhaltsbezogenes Vorwissen",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "descriptive",
+ "notes_de": "Für entscheidungswirksame Schwellen sind Rubrik, Geltung und Befundgrundlage nötig.",
+ "terms": [
+  {
+   "id": "prior.none",
+   "pref_label_de": "Keine einschlägigen Vorkenntnisse berichtet",
+   "definition_de": "Unter dem genannten Maßstab wurden keine einschlägigen Vorkenntnisse berichtet oder festgestellt.",
+   "counterexample_de": "Fehlende Angabe ist unknown, nicht none.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ]
+  },
+  {
+   "id": "prior.basic",
+   "pref_label_de": "Grundlagen berichtet",
+   "definition_de": "Unter dem genannten Maßstab werden Grundlagen für den benannten Inhalt berichtet.",
+   "counterexample_de": "Kein universeller Abstand zu solid.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ]
+  },
+  {
+   "id": "prior.solid",
+   "pref_label_de": "Gefestigte Vorkenntnisse berichtet",
+   "definition_de": "Unter dem genannten Maßstab werden gefestigte Kenntnisse für den benannten Inhalt berichtet.",
+   "counterexample_de": "Kein automatischer Expertenstatus in anderen Inhalten.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ]
+  }
+ ]
+}

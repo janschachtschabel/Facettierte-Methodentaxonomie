@@ -1,0 +1,397 @@
+{
+ "kennung": "teil-ganz-ueben",
+ "name": "Abschnittsweises Üben (Teil-Ganz-Methode)",
+ "alternativnamen": [
+  "Teil-Ganz-Methode",
+  "Abschnittsweises Einüben",
+  "Vor- und Nachsingen in Abschnitten"
+ ],
+ "kurzbeschreibung": "Ein Lied, eine Choreografie oder ein Bewegungsablauf wird in kurze Abschnitte zerlegt, die nacheinander geübt und schrittweise zum Ganzen verbunden werden.",
+ "status_2_1": "entwurf",
+ "suchfaehig": "vorschlag",
+ "korrekturen": [],
+ "zusammenfuehrung": null,
+ "merkmale": [
+  {
+   "merkmal": "F03",
+   "wert": "act.perform_movement",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "vorschlag",
+   "quelle": "vorschlag:2.3-handlungsart"
+  },
+  {
+   "merkmal": "F14",
+   "wert": {
+    "min": 1,
+    "max": 32
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#gruppeMin/gruppeMax",
+   "kraft": "hart",
+   "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)"
+  },
+  {
+   "merkmal": "F37",
+   "wert": {
+    "art": "duration.active",
+    "min_s": 600,
+    "max_s": 1500
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#dauerMin/dauerMax",
+   "kraft": "hart",
+   "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "plenum (lehrergeleitet)",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#interaktion"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "kleingruppe (kooperativ)",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#interaktion"
+  },
+  {
+   "merkmal": "F19",
+   "wert": "austausch",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#interaktion",
+   "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.enactive",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#repraesentation"
+  },
+  {
+   "merkmal": "F26",
+   "wert": "space.co_located",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#raumzeit"
+  },
+  {
+   "merkmal": "F27",
+   "wert": "timing.simultaneous",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#raumzeit"
+  },
+  {
+   "merkmal": "F48",
+   "wert": "knowledge.procedural",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#aufgabe"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "konsolidierung"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "erwerb"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "aktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "world_reference",
+    "wert_2_1": "gegenstand"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#weltbezug",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "guidance_profile",
+    "wert_2_1": "explizit"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#anleitung",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "guidance_profile",
+    "wert_2_1": "geleitet"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#anleitung",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F46",
+   "wert": {
+    "granularitaet": "activity",
+    "reichweite_2_1": "r1"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "abgeleitet",
+   "quelle": "app-2.1@633e460:teil-ganz-ueben.json#reichweite"
+  }
+ ],
+ "vorschlaege_2_2": {
+  "werte": {
+   "raumbedarf_vorschlag": "stellflaeche",
+   "wissensart_d1": "prozeduren|psychomotorik",
+   "fach_ungeeignet_vorschlag": "mathe-informatik|gesellschaft"
+  },
+  "pruefstatus": {
+   "raum_pruefstatus": "unreviewed",
+   "schrift_pruefstatus": "unknown",
+   "termine_pruefstatus": "unknown",
+   "fachausstattung_pruefstatus": "unknown",
+   "d1_pruefstatus": "unreviewed"
+  },
+  "harte_filter_freigegeben": false,
+  "pruefreihenfolge": "strukturelle_pruefanlaesse",
+  "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | Verbleibende Fachausschlüsse besitzen in diesem Export keine Eintragsbegründung.",
+  "abweichung_zum_bestand": [
+   "raumbedarf"
+  ],
+  "quelle": "FMT 2.2 Prüfliste 303"
+ },
+ "evidenz": [
+  {
+   "grad": "B",
+   "befund": "Teil-Ganz-Übung ist für komplexe, gut gliederbare Abläufe dem Ganzheitsüben überlegen; für stark verbundene Bewegungen gilt das nicht.",
+   "geltung": "Musik, Tanz, Sport, motorische Fertigkeiten",
+   "quelle": "Wickens et al. 2013 (Part-task training meta-analysis); Schmidt & Lee 2019",
+   "richtung_vorschlag": "unklar",
+   "review": "unreviewed"
+  }
+ ],
+ "operativ": [
+  {
+   "variant_id": "teil-ganz-ueben",
+   "pattern_id": "teil-ganz-ueben",
+   "granularity": "activity",
+   "source_refs": [
+    "repo:teil-ganz-ueben.json"
+   ],
+   "label": "Abschnittsweises Üben (Teil-Ganz-Methode)",
+   "facts": [
+    {
+     "key": "actions",
+     "value": [
+      {
+       "actor": "learners",
+       "action": "act.perform_movement",
+       "object": "param:gegenstand"
+      }
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "vorschlag:2.3-handlungsart"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "grouping",
+     "value": [
+      "austausch",
+      "kleingruppe-kooperativ",
+      "nur-gruppe",
+      "plenum-lehrergeleitet"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:teil-ganz-ueben.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "allowed_contexts",
+     "value": [
+      "praesenz",
+      "synchron"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:teil-ganz-ueben.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "methods",
+     "value": [
+      "funktion:konsolidierung",
+      "funktion:erwerb",
+      "darstellung:enaktiv"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:teil-ganz-ueben.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "choice_options",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:teil-ganz-ueben.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "ai_use",
+     "value": false,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:teil-ganz-ueben.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "evidence_channels",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:teil-ganz-ueben.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "scope_complete",
+     "value": true,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:teil-ganz-ueben.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "material_types",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:teil-ganz-ueben.json"
+     ],
+     "coverage": "complete"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "teil-ganz-ueben:zeit",
+     "key": "available_time_seconds",
+     "operator": "ge",
+     "expected": 600,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:teil-ganz-ueben.json"
+     ]
+    },
+    {
+     "id": "teil-ganz-ueben:gruppe-max",
+     "key": "participants",
+     "operator": "le",
+     "expected": 32,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:teil-ganz-ueben.json"
+     ]
+    }
+   ],
+   "coverage": {
+    "key": "scope_complete",
+    "value": true,
+    "scope": {},
+    "state": "known",
+    "review": "unreviewed",
+    "source_refs": [
+     "methodendatenbank:3.0"
+    ],
+    "coverage": "complete"
+   },
+   "_vorbereitung": 10
+  }
+ ],
+ "kuration_offen": [
+  "F03 prüfen: nur Vorschlag aus der Handlungsart 2.3",
+  "F14 Obergrenze prüfen (Verdacht Standardwert)",
+  "Vorschlag 2.2 weicht ab bei raumbedarf: fachlich entscheiden",
+  "Fach- oder Stufenausschluss aus 2.1/2.2 prüfen (in 3.0 Hinweis, keine Suchbedingung)",
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
+ ]
+}

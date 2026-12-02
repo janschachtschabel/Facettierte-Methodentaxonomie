@@ -1,0 +1,155 @@
+{
+ "id": "legacy_learning_functions",
+ "version": "3.0.0",
+ "label_de": "A1: beschreibende Lernfunktionen, kompatible Startliste",
+ "closure": "extensible",
+ "max_terms_in_this_release": 8,
+ "default_decision_use": "descriptive",
+ "notes_de": "Absichtlich als Legacy-Suchliste erhalten. Zusammengesetzte Kategorien werden nicht in zwei bestätigte Wirkungen gespalten und nicht als harte Filter eingesetzt.",
+ "terms": [
+  {
+   "id": "function.orientation_motivation",
+   "pref_label_de": "Orientierung und Motivierung",
+   "definition_de": "Breite Legacy-Kategorie für beabsichtigte Orientierung oder das Aufgreifen eines Lernanlasses.",
+   "counterexample_de": "Jeder Einstieg wird automatisch als gelungene Motivierung ausgegeben.",
+   "aliases": [
+    {
+     "label_de": "Einstieg",
+     "type": "input_phrase",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Der alte Sammelwert bestätigt nicht beide Teilfunktionen und keinen tatsächlichen Motivationseffekt.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "function.acquisition",
+   "pref_label_de": "Erwerb",
+   "definition_de": "Beabsichtigte Bereitstellung oder Erarbeitung einer ersten inhaltlichen Grundlage.",
+   "counterexample_de": "Die bloße Bezeichnung Erwerb bestätigt einen individuellen Lernzuwachs.",
+   "aliases": [
+    {
+     "label_de": "Erarbeitung",
+     "type": "input_phrase",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Die konkrete Zielhandlung steht separat.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "function.understanding",
+   "pref_label_de": "Verstehen und Konzeptaufbau",
+   "definition_de": "Beabsichtigte Arbeit an Bedeutungen und Zusammenhängen.",
+   "counterexample_de": "Ein Konzepttag oder ein abgelesener Merksatz beweist bereits Verständnis.",
+   "aliases": [
+    {
+     "label_de": "Verstehen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Funktionsbehauptung ist kein Leistungsnachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "function.problem_transfer",
+   "pref_label_de": "Problemlösen und Transfer",
+   "definition_de": "Breite Legacy-Kategorie für Problembearbeitung oder Übertragung unter geänderten Bedingungen.",
+   "counterexample_de": "Eine bekannte Routine ohne veränderte Anforderung automatisch als Transfer werten.",
+   "aliases": [
+    {
+     "label_de": "Transfer",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Problemlösen und Transfer müssen für eine genaue Zusage getrennt an der Aufgabe beschrieben werden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "function.consolidation",
+   "pref_label_de": "Konsolidierung",
+   "definition_de": "Beabsichtigte Wiederaufnahme oder Festigung eines bezeichneten Gegenstands.",
+   "counterexample_de": "Ein Abschnitt heißt Sicherung; deshalb ist das Können gefestigt.",
+   "aliases": [
+    {
+     "label_de": "Sicherung",
+     "type": "input_phrase",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Gegenstand, Handlung und Wiederholung zählen; ein Phasenname genügt nicht.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "function.application_production",
+   "pref_label_de": "Anwendung und Produktion",
+   "definition_de": "Breite Legacy-Kategorie für Anwenden oder Herstellen eines Ergebnisses.",
+   "counterexample_de": "Ein Produkt ansehen wird allein aufgrund des Themas als eigene Produktion eingeordnet.",
+   "aliases": [
+    {
+     "label_de": "anwenden",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Die ausführende Person und die tatsächliche Handlung bleiben gesondert.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "function.reflection",
+   "pref_label_de": "Metakognition und Reflexion",
+   "definition_de": "Beabsichtigte Betrachtung des eigenen Vorgehens, von Entscheidungen oder Ergebnissen.",
+   "counterexample_de": "Eine Abschlussrunde bestätigt automatisch eine nachhaltige Selbstregulationswirkung.",
+   "aliases": [
+    {
+     "label_de": "Reflexion",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Gegenstand und konkrete Tätigkeit angeben; keine globale Lernstrategiequalität ableiten.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "function.diagnosis",
+   "pref_label_de": "Diagnose",
+   "definition_de": "Beabsichtigte Erhebung von Informationen über einen benannten Stand.",
+   "counterexample_de": "Eine geplante Diagnose wird als bereits bekanntes Diagnoseergebnis behandelt.",
+   "aliases": [
+    {
+     "label_de": "Stand feststellen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Erhebungsauftrag prüfen; Diagnose ist weder automatisch Lernzuwachs noch in jeder Anfrage erforderlich.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  }
+ ]
+}

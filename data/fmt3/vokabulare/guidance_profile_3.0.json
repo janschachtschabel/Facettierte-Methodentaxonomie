@@ -1,0 +1,65 @@
+{
+ "id": "guidance_profile",
+ "version": "3.0.0",
+ "label_de": "B1: verdichtetes Anleitungsprofil",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "guidance.explicit",
+   "pref_label_de": "Explizit instruiert",
+   "definition_de": "Die beschriebene Variante stellt wesentliche Informationen oder Vorgehensweisen ausdrücklich bereit.",
+   "counterexample_de": "Lehrkraft legt nur den Termin fest und wird deshalb als explizit instruierend kodiert.",
+   "aliases": [
+    {
+     "label_de": "explizit-instruiert",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Entscheidungshoheit, Tätigkeit und Anleitung bleiben getrennt.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "guidance.guided",
+   "pref_label_de": "Geleitet entdeckend",
+   "definition_de": "Die Variante lässt eigene Erschließung zu und beschreibt dafür konkrete Unterstützung.",
+   "counterexample_de": "Offene Aufgabe ohne benannte Hilfen als angeleitet deklarieren.",
+   "aliases": [
+    {
+     "label_de": "geleitet-entdeckend",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Art, Umfang und Zeitpunkt der Hilfen müssen bei entscheidender Verwendung konkretisiert sein.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "guidance.open",
+   "pref_label_de": "Offen entdeckend",
+   "definition_de": "Die Variante lässt die Erschließung weitgehend offen und beschreibt keine wesentliche inhaltliche Führung für den betrachteten Schritt.",
+   "counterexample_de": "Kein ausgefülltes Hilfefeld wird als bestätigte Abwesenheit jeder Unterstützung behandelt.",
+   "aliases": [
+    {
+     "label_de": "offen-entdeckend",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Unbekannte Unterstützung bleibt unbekannt; kein genereller Qualitätswert.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  }
+ ]
+}

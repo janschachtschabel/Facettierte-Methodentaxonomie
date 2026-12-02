@@ -1,0 +1,377 @@
+{
+ "id": "actions",
+ "version": "3.0.0",
+ "label_de": "Handlungen: erster fachübergreifender Bestand",
+ "closure": "extensible",
+ "max_terms_in_this_release": 22,
+ "default_decision_use": "descriptive",
+ "notes_de": "Offen erweiterbar. Keine Zielhierarchie. Fachverben wie kalibrieren, improvisieren oder übersetzen bleiben mit eigener Definition erhalten, wenn die Oberbegriffe den Auftrag nicht genau tragen.",
+ "terms": [
+  {
+   "id": "act.explore",
+   "pref_label_de": "Offen erkunden",
+   "definition_de": "Einen bezeichneten Gegenstand, ein Material oder Ausdrucksmöglichkeiten erproben, ohne dass dafür eine vorab bestimmte Antwort oder ein festes Produkt verlangt sein muss.",
+   "counterexample_de": "Ein bereits festgelegtes Versuchsverfahren zur Beantwortung einer konkreten Untersuchungsfrage durchführen.",
+   "aliases": [
+    {
+     "label_de": "erkunden",
+     "type": "near",
+     "automatic_label_normalization": false
+    },
+    {
+     "label_de": "ausprobieren",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Von systematischer Untersuchung mit festgelegter Frage und von der Herstellung eines verlangten Produkts unterscheiden. Das Erkunden selbst kann ein klar beschriebener Zielauftrag sein.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.observe",
+   "pref_label_de": "Beobachten",
+   "definition_de": "Einen bezeichneten Gegenstand gezielt wahrnehmen und relevante Merkmale aufnehmen.",
+   "counterexample_de": "Bloß anwesend sein bestätigt keine Beobachtung.",
+   "aliases": [
+    {
+     "label_de": "anschauen",
+     "type": "input_phrase",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Beobachten ist noch kein Beschreiben, Erklären oder Ausführen des beobachteten Vorgangs.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.recall",
+   "pref_label_de": "Abrufen",
+   "definition_de": "Eine Information oder Vorgehensweise aus dem Gedächtnis verfügbar machen.",
+   "counterexample_de": "Eine Antwort in einer geöffneten Quelle abschreiben ist kein Gedächtnisabruf.",
+   "aliases": [
+    {
+     "label_de": "aus dem Gedächtnis wiedergeben",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Von Nachschlagen und vom bloßen Wiedererkennen abgrenzen; die Aufgabe muss den verlangten Zugriff nennen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.describe",
+   "pref_label_de": "Beschreiben",
+   "definition_de": "Merkmale oder einen Verlauf nachvollziehbar darstellen, ohne notwendigerweise Ursachen zu erklären.",
+   "counterexample_de": "Eine unbegründete Benennung der Ursache erfüllt keine verlangte Beschreibung.",
+   "aliases": [
+    {
+     "label_de": "darstellen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Beschreibung kann Vorstufe einer Erklärung sein, ist aber keine vollständige Erklärung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.explain",
+   "pref_label_de": "Erklären",
+   "definition_de": "Einen Zusammenhang durch nachvollziehbare Beziehungen, Gründe oder Mechanismen verständlich machen.",
+   "counterexample_de": "Die Formel nur nennen oder ein Beispiel ohne Zusammenhang zeigen genügt nicht.",
+   "aliases": [
+    {
+     "label_de": "erläutern",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Nicht mit Präsentieren, Benennen oder dem Lesen einer fremden Erklärung gleichsetzen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.compare",
+   "pref_label_de": "Vergleichen",
+   "definition_de": "Mindestens zwei Gegenstände anhand benannter oder zu entwickelnder Vergleichspunkte gegenüberstellen.",
+   "counterexample_de": "Zwei Texte nacheinander zusammenfassen enthält noch keinen Vergleich.",
+   "aliases": [
+    {
+     "label_de": "gegenüberstellen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Ein Urteil kann folgen, ist aber kein notwendiger Bestandteil jedes Vergleichs.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.analyse",
+   "pref_label_de": "Analysieren",
+   "definition_de": "Einen Gegenstand unter einer Frage in Bestandteile und Beziehungen erschließen.",
+   "counterexample_de": "Einzelne Stichwörter markieren beweist noch keine Analyse.",
+   "aliases": [
+    {
+     "label_de": "untersuchen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Die Leitfrage und der Gegenstand müssen die Breite des Verbs begrenzen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.justify",
+   "pref_label_de": "Begründen",
+   "definition_de": "Eine Behauptung, Entscheidung oder Vorgehensweise durch einschlägige Gründe stützen.",
+   "counterexample_de": "Eine Entscheidung ohne Gründe nennen genügt nicht.",
+   "aliases": [
+    {
+     "label_de": "mit Gründen stützen",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Von Erklären eines Sachverhalts und Bewerten anhand eines Maßstabs unterscheiden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.judge",
+   "pref_label_de": "Beurteilen",
+   "definition_de": "Einen Gegenstand oder Vorschlag anhand expliziter oder zu begründender Maßstäbe einschätzen.",
+   "counterexample_de": "Gefallen äußern ist ohne passenden Maßstab kein fachliches Urteil.",
+   "aliases": [
+    {
+     "label_de": "bewerten",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Bewerten als Lernhandlung ist von einer institutionellen Leistungsentscheidung über Lernende verschieden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.execute_procedure",
+   "pref_label_de": "Verfahren ausführen",
+   "definition_de": "Eine bezeichnete regelhafte Vorgehensweise selbst praktisch oder symbolisch durchführen.",
+   "counterexample_de": "Schritte eines Verfahrens aufsagen bestätigt seine Ausführung nicht.",
+   "aliases": [
+    {
+     "label_de": "anwenden",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Das Verfahren und die Bedingungen müssen referenziert sein; nicht jedes Anwenden ist ein festgelegtes Verfahren.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.perform_movement",
+   "pref_label_de": "Bewegung ausführen",
+   "definition_de": "Eine bezeichnete körperliche Bewegungsfolge selbst ausführen.",
+   "counterexample_de": "Eine Bewegungsfolge erklären oder anschauen ersetzt ihre eigene Ausführung nicht.",
+   "aliases": [
+    {
+     "label_de": "vormachen",
+     "type": "input_phrase",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Vormachen kann von der Lehrperson stammen; die ausführende Person bleibt gesondert gebunden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.investigate",
+   "pref_label_de": "Untersuchung durchführen",
+   "definition_de": "Eine Frage durch eine bezeichnete Untersuchung mit erhobenen oder ausgewerteten Befunden bearbeiten.",
+   "counterexample_de": "Ein Versuchsvideo ansehen ist keine eigene Durchführung des gezeigten Versuchs.",
+   "aliases": [
+    {
+     "label_de": "forschen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Nicht auf naturwissenschaftliche Experimente beschränken; Vorgehen und Befundquelle konkretisieren.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.create",
+   "pref_label_de": "Ergebnis gestalten oder herstellen",
+   "definition_de": "Ein bezeichnetes neues Ergebnis selbst entwerfen, gestalten oder herstellen.",
+   "counterexample_de": "Ein fremdes Produkt auswählen oder konsumieren erfüllt keine eigene Herstellung.",
+   "aliases": [
+    {
+     "label_de": "produzieren",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Material, Gestaltungsanteil und erlaubte Fremdleistung gehören zur konkreten Aufgabe.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.plan",
+   "pref_label_de": "Planen",
+   "definition_de": "Einen begründeten Entwurf für künftige Schritte, Mittel und Bedingungen erstellen.",
+   "counterexample_de": "Einen vorgegebenen Ablauf nur befolgen ist nicht dessen eigene Planung.",
+   "aliases": [
+    {
+     "label_de": "Vorgehen entwerfen",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Planen ist eine Lernhandlung; der Systemplan für den Unterricht ist ein anderer Gegenstand.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.monitor_adjust",
+   "pref_label_de": "Eigenes Vorgehen prüfen und anpassen",
+   "definition_de": "Den eigenen Arbeitsprozess anhand einer Rückmeldung oder eines Maßstabs prüfen und gegebenenfalls verändern.",
+   "counterexample_de": "Eine fremde Korrektur ohne eigene Auseinandersetzung übernehmen zeigt dies nicht.",
+   "aliases": [
+    {
+     "label_de": "selbst regulieren",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Keine globale Persönlichkeitseigenschaft; konkrete Handlung, Maßstab und Änderung benennen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.negotiate",
+   "pref_label_de": "Aushandeln",
+   "definition_de": "Mit anderen Beteiligten unterschiedliche Vorschläge oder Interessen zu einer Regelung bearbeiten.",
+   "counterexample_de": "Ein vorgegebenes Ergebnis nacheinander vorlesen ist kein Aushandeln.",
+   "aliases": [
+    {
+     "label_de": "sich einigen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Einigkeit allein belegt nicht den Aushandlungsprozess; Zustimmung unter Vorgabe kann etwas anderes sein.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.present",
+   "pref_label_de": "Präsentieren",
+   "definition_de": "Ein Ergebnis oder eine Darstellung einem bezeichneten Publikum zugänglich machen.",
+   "counterexample_de": "Ein Text im privaten Entwurf wurde noch nicht präsentiert.",
+   "aliases": [
+    {
+     "label_de": "vorstellen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Die Präsentation verlangt nicht automatisch eigenes Erklären, eigenes Urteilen oder Urheberschaft am Produkt.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "act.read",
+   "pref_label_de": "Lesend erschließen",
+   "definition_de": "Einen bezeichneten Text selbst lesen; Tiefe und Ergebnis werden zusätzlich im Handlungsvertrag bestimmt.",
+   "counterexample_de": "Das Anhören einer fremden Zusammenfassung ist kein Nachweis eigener Leseflüssigkeit.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ]
+  },
+  {
+   "id": "act.listen_watch",
+   "pref_label_de": "Eine Darbietung aufnehmen",
+   "definition_de": "Eine bezeichnete Audio- oder Videodarbietung oder einen Vortrag rezipieren; Kanal, eigene Verarbeitung und Ergebnis gesondert beschreiben.",
+   "counterexample_de": "Das Rezipieren allein bestätigt weder Passivität noch konstruktive Verarbeitung.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ]
+  },
+  {
+   "id": "act.perform_artistic",
+   "pref_label_de": "Künstlerisch ausführen",
+   "definition_de": "Eine benannte künstlerische Ausführung selbst vollziehen, beispielsweise singen oder darstellen; Improvisation und Neuschöpfung gegebenenfalls zusätzlich binden.",
+   "counterexample_de": "Eine Aufführung betrachten ist keine eigene Ausführung.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ]
+  },
+  {
+   "id": "act.give_feedback",
+   "pref_label_de": "Rückmeldung geben",
+   "definition_de": "Einer benannten Person Rückmeldung zu einem benannten Gegenstand geben; Informationsgehalt und geplante Nutzung über F31–F33 beschreiben.",
+   "counterexample_de": "Ein Lob ohne Bezug bestätigt keine begründete konstruktive Rückmeldung.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ]
+  },
+  {
+   "id": "act.ask",
+   "pref_label_de": "Fragen stellen",
+   "definition_de": "Eigene Fragen zum bezeichneten Gegenstand stellen; Funktion und Qualität durch Aufgabe und Kriterien konkretisieren.",
+   "counterexample_de": "Eine organisatorische Frage ist kein Beleg für konstruktives fachliches Engagement.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fmt:condition-reviews:3.0.0",
+ "title": "FMT 0.7-feedback: Deklarierte Reviews von Katalogbedingungen",
+ "description": "Form der Reviewliste. Ein syntaktisch gültiger Hash bestätigt weder seine Übereinstimmung noch Autorität oder fachliche Wahrheit.",
+ "type": "array",
+ "items": {
+  "type": "object",
+  "properties": {
+   "variant_id": {
+    "type": "string",
+    "minLength": 1,
+    "pattern": "\\S"
+   },
+   "requirement_id": {
+    "type": "string",
+    "minLength": 1,
+    "pattern": "\\S"
+   },
+   "condition_sha256": {
+    "type": "string",
+    "pattern": "^[0-9a-f]{64}$"
+   },
+   "result": {
+    "enum": [
+     "confirmed",
+     "rejected",
+     "unreviewed"
+    ]
+   },
+   "source_refs": {
+    "type": "array",
+    "items": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "minItems": 1
+   }
+  },
+  "required": [
+   "variant_id",
+   "requirement_id",
+   "condition_sha256",
+   "result",
+   "source_refs"
+  ],
+  "additionalProperties": false
+ },
+ "$comment": "pipeline._reviews checks target existence, duplicate review identities and comparison with the exact current condition hash. Only an explicit matching confirmed result can support the bounded condition check."
+}

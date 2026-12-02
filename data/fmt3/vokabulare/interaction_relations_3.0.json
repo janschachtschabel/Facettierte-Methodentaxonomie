@@ -1,0 +1,65 @@
+{
+ "id": "interaction_relations",
+ "version": "3.0.0",
+ "label_de": "Beziehung zwischen Beiträgen",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "interact.transmit",
+   "pref_label_de": "Beitrag vermitteln",
+   "definition_de": "Ein Akteur richtet einen bezeichneten Beitrag an andere.",
+   "counterexample_de": "Alle Personen bearbeiten still eigene Aufgaben ohne Austausch.",
+   "aliases": [
+    {
+     "label_de": "vortragen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Der Empfang beweist weder gemeinsames Entwickeln noch eigenes Begründen der Zuhörenden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "interact.exchange",
+   "pref_label_de": "Wechselseitig austauschen",
+   "definition_de": "Beteiligte reagieren mit Beiträgen aufeinander.",
+   "counterexample_de": "Unabhängige Einzelbeiträge werden nur nebeneinander abgelegt.",
+   "aliases": [
+    {
+     "label_de": "Austausch",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Wechselseitigkeit allein bestätigt keine gemeinsame Wissenskonstruktion.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "interact.co_produce",
+   "pref_label_de": "Gemeinsam ein Ergebnis entwickeln",
+   "definition_de": "Beiträge verschiedener Beteiligter sind ausdrücklich in die Entwicklung eines gemeinsamen Ergebnisses eingebunden.",
+   "counterexample_de": "Eine Person erstellt alles; die übrigen stehen nur auf der Abgabe.",
+   "aliases": [
+    {
+     "label_de": "gemeinsam erarbeiten",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Keine automatische individuelle Leistungszuordnung; eigene Beiträge bleiben zu prüfen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

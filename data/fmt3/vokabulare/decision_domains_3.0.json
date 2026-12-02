@@ -1,0 +1,119 @@
+{
+ "id": "decision_domains",
+ "version": "3.0.0",
+ "label_de": "Bereich eines Entscheidungsrechts",
+ "closure": "extensible",
+ "max_terms_in_this_release": 6,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "decision.goals",
+   "pref_label_de": "Ziele und Anliegen",
+   "definition_de": "Wer darf Ziele festlegen, konkretisieren oder ändern?",
+   "counterexample_de": "Eine Materialwahl ist keine automatische Erlaubnis, das Lernziel abzusenken.",
+   "aliases": [
+    {
+     "label_de": "Zielentscheidung",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Neu gegenüber den fünf Legacy-B2-Dimensionen; Zieloffenheit bezeichnet noch keine zuständige Person.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "decision.organization",
+   "pref_label_de": "Organisation",
+   "definition_de": "Wer bestimmt organisatorische Anordnung und Ablauf innerhalb des Auftrags?",
+   "counterexample_de": "Die Sitzordnung bestimmen heißt nicht die Bewertungsnorm bestimmen.",
+   "aliases": [
+    {
+     "label_de": "Organisation",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Zeit- und Ressourcenbedingungen bleiben unabhängig gültig.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "decision.path",
+   "pref_label_de": "Lernweg",
+   "definition_de": "Wer bestimmt Vorgehen, Reihenfolge oder zulässige Bearbeitungswege?",
+   "counterexample_de": "Eine vorgegebene Aufgabe bearbeiten beweist nicht, dass der Weg selbst gewählt wurde.",
+   "aliases": [
+    {
+     "label_de": "Lernweg",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Von Offenheit des sachlich möglichen Lösungswegs unterscheiden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "decision.content",
+   "pref_label_de": "Inhalt",
+   "definition_de": "Wer entscheidet über Gegenstände, Themen oder Aufgabeninhalt?",
+   "counterexample_de": "Ein Thema vorschlagen gibt nicht automatisch das Recht zur endgültigen Auswahl.",
+   "aliases": [
+    {
+     "label_de": "Inhalt",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Vorschlagsrecht und Entscheidungsrecht sind verschieden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "decision.social",
+   "pref_label_de": "Zusammenarbeit",
+   "definition_de": "Wer bestimmt Partnerwahl, Gruppierung oder Regeln sozialer Beziehungen?",
+   "counterexample_de": "In einer Gruppe arbeiten bedeutet keine freie Gruppenwahl.",
+   "aliases": [
+    {
+     "label_de": "Sozialbeziehung",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Organisationsgruppen und Merkmalsmengen nicht gleichsetzen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "decision.assessment",
+   "pref_label_de": "Beurteilung",
+   "definition_de": "Wer entscheidet über Maßstäbe und/oder Folgen einer Beurteilung?",
+   "counterexample_de": "Feedback geben ist nicht die Erlaubnis zur Benotung.",
+   "aliases": [
+    {
+     "label_de": "Bewertung",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Maßstabssetzung und konkrete Endentscheidung nötigenfalls als zwei scoped Rechte führen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

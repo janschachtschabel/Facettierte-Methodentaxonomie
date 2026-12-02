@@ -1,0 +1,6 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fmt:catalog:3.0.0",
+ "title": "FMT catalog: struktureller Dokumentvertrag",
+ "$ref": "urn:fmt:document:3.0.0#/$defs/catalog"
+}

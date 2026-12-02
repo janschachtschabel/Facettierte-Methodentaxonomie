@@ -1,0 +1,357 @@
+{
+ "id": "fmt-projektion",
+ "version": "3.0.0",
+ "zweck": "Ausdrückliche, versionierte Abbildung (ADR-B): Eingabe → FMT-Merkmal → operativer Prüferschlüssel, mit Verlustklasse. Die FMT-Aussagen sind die kanonischen Fachdaten; der Prüfer arbeitet auf dieser vereinfachten Projektion.",
+ "verlustklassen": {
+  "erhalten": "Wert und Bedeutung bleiben vollständig",
+  "verdichtet": "Wert wird vergröbert (Bedeutung bleibt, Feinheit geht verloren)",
+  "abgeleitet": "Wert wird aus anderen Angaben bestimmt",
+  "Kontext": "weitergereicht, nicht geprüft",
+  "nur_hinweis": "ordnet, schließt nie aus"
+ },
+ "eingabe": {
+  "handlung": {
+   "merkmal": "F03+F04+F05",
+   "operativer_schluessel": "actions",
+   "kraft": "hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "handlung2": {
+   "merkmal": "F03+F04+F05",
+   "operativer_schluessel": "actions",
+   "kraft": "hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "handlung_zuhause": {
+   "merkmal": "F03+F04+F05+F38",
+   "operativer_schluessel": "actions",
+   "kraft": "hart",
+   "geltung": "phase:zuhause",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "zeit_zuhause": {
+   "merkmal": "F37+F38",
+   "operativer_schluessel": "available_time_seconds",
+   "kraft": "fakt/hart",
+   "geltung": "phase:zuhause",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "lehrkraft_handlung": {
+   "merkmal": "F03+F05",
+   "operativer_schluessel": "actions",
+   "kraft": "hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "anzahl": {
+   "merkmal": "F14",
+   "operativer_schluessel": "participants",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "zeit": {
+   "merkmal": "F37",
+   "operativer_schluessel": "available_time_seconds",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "termine": {
+   "merkmal": "F39",
+   "operativer_schluessel": null,
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "nur_hinweis (Angebotsgröße)",
+   "fmt_begriffe": null
+  },
+  "lehrende": {
+   "merkmal": "F14+F16",
+   "operativer_schluessel": "supervisors",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "geraete": {
+   "merkmal": "F41",
+   "operativer_schluessel": "devices",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "abgeleitet (je_person = Teilnehmerzahl; ohne Teilnehmerzahl unbekannt)",
+   "fmt_begriffe": null
+  },
+  "geraete_nutzung": {
+   "merkmal": "F40",
+   "operativer_schluessel": "material_types",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "raum": {
+   "merkmal": "F41",
+   "operativer_schluessel": "resource_capabilities",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten (als Liste)",
+   "fmt_begriffe": {
+    "schreibplatz": "cap.work_surface",
+    "stellflaeche": "cap.standing_surface",
+    "fachausstattung": "fachausstattung (lokale Erweiterung)"
+   }
+  },
+  "netz": {
+   "merkmal": "F40",
+   "operativer_schluessel": "network",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "netz_zuhause": {
+   "merkmal": "F40",
+   "operativer_schluessel": "network",
+   "kraft": "fakt/hart",
+   "geltung": "phase:zuhause",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "austausch": {
+   "merkmal": "F19",
+   "operativer_schluessel": "grouping",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "wahl": {
+   "merkmal": "F17",
+   "operativer_schluessel": "choice_options",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "ausschluss": {
+   "merkmal": "F18",
+   "operativer_schluessel": "grouping",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "faehigkeit_lesen": {
+   "merkmal": "F15",
+   "operativer_schluessel": "supports_reading",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "faehigkeit_schreiben": {
+   "merkmal": "F15",
+   "operativer_schluessel": "supports_writing",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "teilgruppe_bewegung": {
+   "merkmal": "F13+F15",
+   "operativer_schluessel": "supports_movement",
+   "kraft": "fakt/hart",
+   "geltung": "teilgruppe:bewegung",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "teilgruppe_hoeren": {
+   "merkmal": "F13+F15",
+   "operativer_schluessel": "supports_hearing",
+   "kraft": "fakt/hart",
+   "geltung": "teilgruppe:hoeren",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "teilnahme_zeit": {
+   "merkmal": "F27",
+   "operativer_schluessel": "allowed_contexts",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "teilnahme_ort": {
+   "merkmal": "F26",
+   "operativer_schluessel": "allowed_contexts",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "ki": {
+   "merkmal": "F44",
+   "operativer_schluessel": "ai_use",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "risiko": {
+   "merkmal": "F44",
+   "operativer_schluessel": "safety_cleared",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "nachweis": {
+   "merkmal": "F30",
+   "operativer_schluessel": "evidence_channels",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "nachweis_zweck": {
+   "merkmal": "F28",
+   "operativer_schluessel": "methods",
+   "kraft": "weich",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten als weiche Präferenz (Suchlabel)",
+   "fmt_begriffe": null
+  },
+  "nachweis_bezug": {
+   "merkmal": "F29",
+   "operativer_schluessel": "ext:nachweis_bezug",
+   "kraft": "kontext",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "aufgabenrahmen": {
+   "merkmal": "F49",
+   "operativer_schluessel": "methods",
+   "kraft": "hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "struktur": {
+   "merkmal": "F20",
+   "operativer_schluessel": "methods",
+   "kraft": "hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "funktion": {
+   "merkmal": "F47 (Suchlabel, nicht F08)",
+   "operativer_schluessel": "methods",
+   "kraft": "weich",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten als weiche Präferenz (Suchlabel)",
+   "fmt_begriffe": null
+  },
+  "darstellung": {
+   "merkmal": "F24",
+   "operativer_schluessel": "methods",
+   "kraft": "weich",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten als weiche Präferenz (Suchlabel)",
+   "fmt_begriffe": null
+  },
+  "vorwissen": {
+   "merkmal": "F53",
+   "operativer_schluessel": "prior_knowledge",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": {
+    "keins": "prior.none",
+    "solide": "prior.solid"
+   }
+  },
+  "stufe": {
+   "merkmal": "F51",
+   "operativer_schluessel": "education_context",
+   "kraft": "fakt/hart",
+   "geltung": "ohne",
+   "verlustklasse": "verdichtet (z. B. sek1-7 → sek1 als education_context)",
+   "fmt_begriffe": null
+  },
+  "angebotsgroesse": {
+   "merkmal": "F35",
+   "operativer_schluessel": "granularity",
+   "kraft": "hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "fach": {
+   "merkmal": "F52",
+   "operativer_schluessel": "ext:fach",
+   "kraft": "kontext",
+   "geltung": "ohne",
+   "verlustklasse": "Kontext (weitergereicht, vom Katalog nicht geprüft)",
+   "fmt_begriffe": null
+  },
+  "sprache_unterricht": {
+   "merkmal": "F54",
+   "operativer_schluessel": "ext:sprache_unterricht",
+   "kraft": "kontext",
+   "geltung": "ohne",
+   "verlustklasse": "Kontext (weitergereicht, vom Katalog nicht geprüft)",
+   "fmt_begriffe": null
+  },
+  "sprachniveau": {
+   "merkmal": "F54",
+   "operativer_schluessel": "ext:sprachniveau",
+   "kraft": "kontext",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "lizenz": {
+   "merkmal": "F55",
+   "operativer_schluessel": "ext:lizenz",
+   "kraft": "hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "offenlegung": {
+   "merkmal": "F55",
+   "operativer_schluessel": "ext:offenlegung",
+   "kraft": "hart",
+   "geltung": "ohne",
+   "verlustklasse": "erhalten",
+   "fmt_begriffe": null
+  },
+  "rechtsraum": {
+   "merkmal": "F44",
+   "operativer_schluessel": "ext:rechtsraum",
+   "kraft": "kontext",
+   "geltung": "ohne",
+   "verlustklasse": "Kontext (weitergereicht, vom Katalog nicht geprüft)",
+   "fmt_begriffe": null
+  },
+  "ziel_haltung": {
+   "merkmal": "F01",
+   "operativer_schluessel": "ext:ziel_haltung",
+   "kraft": "kontext",
+   "geltung": "ohne",
+   "verlustklasse": "Kontext (weitergereicht, vom Katalog nicht geprüft)",
+   "fmt_begriffe": null
+  }
+ }
+}

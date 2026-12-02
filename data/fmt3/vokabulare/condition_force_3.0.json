@@ -1,0 +1,47 @@
+{
+ "id": "condition_force",
+ "version": "3.0.0",
+ "label_de": "Verbindlichkeit einer Bedingung",
+ "closure": "extensible",
+ "max_terms_in_this_release": 2,
+ "default_decision_use": "contract",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "force.binding",
+   "pref_label_de": "Verbindlich",
+   "definition_de": "Eine ausdrücklich gesetzte, anwendbare Vorgabe muss für die zugesagte Erfüllung gelten.",
+   "counterexample_de": "Ein oft günstiger Erfahrungswert wird ohne Autorisierung zum Ausschlusskriterium.",
+   "aliases": [
+    {
+     "label_de": "Muss",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Verbindlichkeit ersetzt weder Quellenprüfung noch die Frage, ob die Bedingung auf diese Variante zutrifft.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "force.preference",
+   "pref_label_de": "Präferenz",
+   "definition_de": "Die Bedingung ordnet unter sonst zulässigen Angeboten oder begründet einen Wunsch.",
+   "counterexample_de": "Eine verletzte harte Vorgabe wird durch viele erfüllte Wünsche kompensiert.",
+   "aliases": [
+    {
+     "label_de": "bevorzugt",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Eine Präferenz ist kein Default. Ein Default ist eine erkennbare Vorbelegung mit eigener Herkunft.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

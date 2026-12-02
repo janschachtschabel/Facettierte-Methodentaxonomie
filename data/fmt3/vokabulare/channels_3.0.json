@@ -1,0 +1,65 @@
+{
+ "id": "channels",
+ "version": "3.0.0",
+ "label_de": "Wahrnehmungs- oder Kommunikationskanal",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "descriptive",
+ "notes_de": "Kein Lernstilvokabular. Andere relevante Kanäle erhalten bei Bedarf eine definierte Erweiterung; sie werden nicht aus Personenkategorien erraten.",
+ "terms": [
+  {
+   "id": "channel.visual",
+   "pref_label_de": "Visuell",
+   "definition_de": "In dieser Variante werden relevante Informationen über Sehen aufgenommen.",
+   "counterexample_de": "Eine nur gehörte Beschreibung ist kein visueller Zugriff auf die Ausgangsgrafik.",
+   "aliases": [
+    {
+     "label_de": "über Sehen",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Nicht mit ikonisch oder einem visuellen Lerntyp gleichsetzen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "channel.auditory",
+   "pref_label_de": "Auditiv",
+   "definition_de": "In dieser Variante werden relevante Informationen über Hören aufgenommen.",
+   "counterexample_de": "Untertitel lesen ist ein anderer Kanal als den Ton hören.",
+   "aliases": [
+    {
+     "label_de": "über Hören",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Ein akustisches Medium kann symbolische Sprache oder nichtsprachliche Information tragen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "channel.tactile",
+   "pref_label_de": "Taktil",
+   "definition_de": "In dieser Variante werden relevante Informationen über Tasten aufgenommen.",
+   "counterexample_de": "Ein Gegenstand wird nur gehalten, ohne dadurch Information zu erfassen.",
+   "aliases": [
+    {
+     "label_de": "über Tasten",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Von der bloßen motorischen Bedienung eines Geräts unterscheiden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

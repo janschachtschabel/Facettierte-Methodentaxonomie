@@ -1,0 +1,47 @@
+{
+ "id": "spatial_participation",
+ "version": "3.0.0",
+ "label_de": "Räumliche Relation",
+ "closure": "extensible",
+ "max_terms_in_this_release": 2,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "space.co_located",
+   "pref_label_de": "Am selben relevanten Ort",
+   "definition_de": "Die bezeichneten Beteiligten sind für diese Aktivität am selben relevanten Ort.",
+   "counterexample_de": "Die Lerngruppe sitzt zusammen, ihre externe Partnergruppe aber nicht: nicht alle sind gemeinsam vor Ort.",
+   "aliases": [
+    {
+     "label_de": "Präsenz",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Ort relativ zur benannten Beteiligtenmenge; ein virtueller Raum ist nicht automatisch physische Kopräsenz.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "space.distributed",
+   "pref_label_de": "Räumlich verteilt",
+   "definition_de": "Die bezeichneten Beteiligten führen diese Aktivität an verschiedenen relevanten Orten aus.",
+   "counterexample_de": "An verschiedenen Tischen desselben Raums sitzen bedeutet nicht zwangsläufig Distanzteilnahme.",
+   "aliases": [
+    {
+     "label_de": "Distanz",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Keine Aussage über Gleichzeitigkeit oder digitale Ausstattung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

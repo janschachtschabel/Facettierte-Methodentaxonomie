@@ -1,0 +1,2830 @@
+{
+ "version": "3.0.0",
+ "registry_sha256": "0d71e3eeac0ad5c57ebc9bd4968f8515f3644d855e43c930d67a7ccd75c46b1d",
+ "attributes": [
+  {
+   "id": "F01",
+   "canonical_predicate": "goal.description",
+   "label_de": "Anliegen oder Ziel in eigenen Worten",
+   "subject_types": [
+    "goal"
+   ],
+   "scope_de": "Auftrag, Personenkreis und Zielrevision",
+   "value_type": {
+    "kind": "text"
+   },
+   "unit": null,
+   "definition_de": "Die erhaltene Formulierung dessen, was erreicht oder erkundet werden soll.",
+   "required_when_de": "Für eine Planung mit Zielbezug; bei reiner Methodensuche nur wenn genannt.",
+   "multiple_value_logic_de": "Mehrere Anliegen als getrennte Ziele; keine stille Verdichtung zum Hauptziel.",
+   "source_review_policy": "user_contract",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Erhält den Auftrag; allein keine präzise Erreichungszusage.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Die Gruppe soll eine eigene Frage zum Stadtteil entwickeln.",
+   "counterexample_de": "Aus einem offenen Anliegen eine Prüfung mit erfundenem Leistungsschwellenwert machen.",
+   "legacy_facet_ids": [
+    "D1"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "minLength": 1
+   },
+   "canonical_owner_area": "goals",
+   "canonical_owner_label_de": "Ziele und Anliegen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "ziel_haltung"
+   ]
+  },
+  {
+   "id": "F02",
+   "canonical_predicate": "goal.determination",
+   "label_de": "Bestimmtheit des Ziels",
+   "subject_types": [
+    "goal"
+   ],
+   "scope_de": "Je Ziel und dessen beschriebenem Entwicklungsstand; Entscheidungsrecht separat",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "goal_determination"
+   },
+   "unit": null,
+   "definition_de": "Ob ein Ziel inhaltlich beschrieben ist, eine bewusste Wahl aus beschriebenen Zieloptionen oder eine bewusste Zielentwicklung vorgesehen ist.",
+   "required_when_de": "Wenn Zielkonkretisierung oder die Wahl eines passenden Angebots davon abhängt.",
+   "multiple_value_logic_de": "Ein Wert je Ziel/Teilziel; unbekannt bleibt Wissensstatus, Produktlösungen bleiben getrennt.",
+   "source_review_policy": "user_contract",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Steuert nötige Klärung, aber erteilt kein Änderungsrecht.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ein klarer Lernanspruch erlaubt viele unterschiedliche künstlerische Produkte.",
+   "counterexample_de": "Offene Produktlösung wird automatisch als erst zu entwickelndes Ziel gelesen.",
+   "legacy_facet_ids": [],
+   "validation_rules_de": [
+    "Bei goal.option_set müssen die beschriebenen Zieloptionen referenzierbar sein; das kurze Schema prüft ihre Existenz nicht."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "enum": [
+     "goal.specified",
+     "goal.option_set",
+     "goal.emergent"
+    ]
+   },
+   "canonical_owner_area": "goals",
+   "canonical_owner_label_de": "Ziele und Anliegen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F03",
+   "canonical_predicate": "performance.action",
+   "label_de": "Verlangte oder angebotene Handlung",
+   "subject_types": [
+    "performance"
+   ],
+   "scope_de": "Einzelner Handlungsvertrag; Norm, Angebot oder Beobachtung getrennt",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "actions",
+    "local_term_kind": "action",
+    "permitted_term_ids_scope": "core_only; explicitly declared local references follow the overlay contract"
+   },
+   "unit": null,
+   "definition_de": "Was der bezeichnete Akteur am bezeichneten Gegenstand selbst tun soll oder tut.",
+   "required_when_de": "Sobald Handlungsgleichheit oder eigene Ausführung eine Zusage trägt.",
+   "multiple_value_logic_de": "Eine Handlung je Vertrag; zusammengesetzte Aufträge durch mehrere verbundene Verträge.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture",
+    "abschlussbericht"
+   ],
+   "decision_effect_de": "Zielabgleich und Vermeidung des Tauschs von Ausführen gegen Zuschauen.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Die Lernenden begründen selbst eine Auswahl.",
+   "counterexample_de": "Eine fremde Begründung lesen als eigenes Begründen kodieren.",
+   "legacy_facet_ids": [
+    "D1",
+    "A2"
+   ],
+   "validation_rules_de": [
+    "Lokale Werte sind explizite ID-/Versionsreferenzen mit Definition und passendem Träger. Formvalidität bestätigt weder das Können einer Person noch die Bereitstellung einer Ressource.",
+    "Eine Kodierung act.monitor_adjust belegt nicht automatisch getrennte Planung, Überwachung, Bewertung und Entscheidung. Teilhandlungen werden nur bei entsprechender Quelle separat kodiert; passende lokale Begriffe bleiben optional.",
+    "Die handelnde Person bleibt gebunden: Planung durch Lehrkraft oder KI ist kein Nachweis einer eigenen Planungsleistung der Lernenden."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "oneOf": [
+     {
+      "type": "string",
+      "enum": [
+       "act.explore",
+       "act.observe",
+       "act.recall",
+       "act.describe",
+       "act.explain",
+       "act.compare",
+       "act.analyse",
+       "act.justify",
+       "act.judge",
+       "act.execute_procedure",
+       "act.perform_movement",
+       "act.investigate",
+       "act.create",
+       "act.plan",
+       "act.monitor_adjust",
+       "act.negotiate",
+       "act.present",
+       "act.read",
+       "act.listen_watch",
+       "act.perform_artistic",
+       "act.give_feedback",
+       "act.ask"
+      ]
+     },
+     {
+      "$ref": "#/$defs/local_term_reference"
+     }
+    ]
+   },
+   "canonical_owner_area": "goals",
+   "canonical_owner_label_de": "Ziele und Anliegen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
+   "eingabekategorien_3_0": [
+    "handlung",
+    "handlung2",
+    "handlung_zuhause",
+    "lehrkraft_handlung"
+   ]
+  },
+  {
+   "id": "F04",
+   "canonical_predicate": "performance.object",
+   "label_de": "Gegenstand der Handlung",
+   "subject_types": [
+    "performance"
+   ],
+   "scope_de": "Derselbe Handlungsvertrag wie F03 und F05",
+   "value_type": {
+    "kind": "id_ref"
+   },
+   "unit": null,
+   "definition_de": "Der konkrete oder parametrisierte Inhalt, auf den sich die Handlung richtet.",
+   "required_when_de": "Für eine präzise Ziel- oder Nachweispassung.",
+   "multiple_value_logic_de": "Mehrere Gegenstände nur mit expliziter all/any- oder Rollenbindung.",
+   "source_review_policy": "identity",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Verhindert falsche Gleichwertigkeit bei gleichem Verb und anderem Gegenstand.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Das Originaldiagramm und seine Achsenbeschriftung.",
+   "counterexample_de": "Das Thema Diagramme als ausreichende Identität jedes Materials behandeln.",
+   "legacy_facet_ids": [
+    "A3",
+    "D1"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "minLength": 1,
+    "pattern": "^\\S+$"
+   },
+   "canonical_owner_area": "goals",
+   "canonical_owner_label_de": "Ziele und Anliegen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "handlung",
+    "handlung2",
+    "handlung_zuhause"
+   ]
+  },
+  {
+   "id": "F05",
+   "canonical_predicate": "performance.performer",
+   "label_de": "Ausführende Personen oder Akteure",
+   "subject_types": [
+    "performance"
+   ],
+   "scope_de": "Handlung und Personenmenge, einschließlich Rolle/Phase",
+   "value_type": {
+    "kind": "id_ref"
+   },
+   "unit": null,
+   "definition_de": "Wer die konkrete Zielhandlung selbst ausführt; Bezug auf Akteur oder auswertbare Menge.",
+   "required_when_de": "Bei jeder zugesagten Eigenleistung und jeder Kapazitätsrechnung.",
+   "multiple_value_logic_de": "Pro Rollenbeitrag eigener Vertrag; eine Gruppe bedeutet nicht automatisch jedes Mitglied.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Prüft Eigenleistung, Teilhabe und richtige Zählbasis.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Jede Person zeichnet selbst; der Peer gibt anschließend Rückmeldung.",
+   "counterexample_de": "Die Lehrkraft führt vor und alle erhalten einen eigenen Ausführungsnachweis.",
+   "legacy_facet_ids": [
+    "C4",
+    "C1"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "minLength": 1,
+    "pattern": "^\\S+$"
+   },
+   "canonical_owner_area": "goals",
+   "canonical_owner_label_de": "Ziele und Anliegen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "handlung",
+    "handlung2",
+    "handlung_zuhause",
+    "lehrkraft_handlung"
+   ]
+  },
+  {
+   "id": "F06",
+   "canonical_predicate": "participation.mandate",
+   "label_de": "Teilnahmeauftrag",
+   "subject_types": [
+    "participation_agreement"
+   ],
+   "scope_de": "Konkrete Handlung, Personenkreis, Termin und gegebenenfalls Gesamtangebot",
+   "value_type": {
+    "kind": "record",
+    "record_type": "participation_mandate"
+   },
+   "unit": null,
+   "definition_de": "Ob eine Teilnahmehandlung verlangt, optional oder ausgeschlossen ist. Beobachten wird unabhängig als Handlung kodiert.",
+   "required_when_de": "Wenn Teilnahmebindung oder ein optionaler Beitrag für den Ablauf relevant ist.",
+   "multiple_value_logic_de": "Mehrere scoped Verträge statt global freiwillig/pflichtig; nur zugesagte weitere Teilnahme verlangt eine Fortsetzungsreferenz.",
+   "source_review_policy": "user_contract",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Verhindert ungewollte Ersatzpflichten und Ausschluss nach ausgelassenem Einzelbeitrag.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ein optionales Vorlesen hat eine benannte Fortsetzung; ein freiwilliges Gesamtangebot kann einen geregelten Ausstieg erlauben.",
+   "counterexample_de": "Freiwilliges Gesamtangebot zwingt automatisch zu einer Ersatzaufgabe.",
+   "legacy_facet_ids": [
+    "B2",
+    "B3"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/participation_mandate"
+   },
+   "canonical_owner_area": "participants",
+   "canonical_owner_label_de": "Lernende und Teilhabe",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F07",
+   "canonical_predicate": "assessment.mandate",
+   "label_de": "Auftrag zur Erhebung oder Beurteilung",
+   "subject_types": [
+    "assessment_agreement"
+   ],
+   "scope_de": "Auftrag, Ziel und Personenkreis; scope.assessment_process benennt elicitation oder judgement",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "assessment_mandate"
+   },
+   "unit": null,
+   "definition_de": "Ob der ausdrücklich bezeichnete Erhebungs- oder Beurteilungsvorgang beauftragt, optional anzubieten, nicht beauftragt oder ausdrücklich ausgeschlossen ist.",
+   "required_when_de": "Vor dem automatischen Einplanen einer Erhebung oder Beurteilung.",
+   "multiple_value_logic_de": "Je Vorgang eigener scoped Wert; Erhebung ist nicht automatisch Bewertung.",
+   "source_review_policy": "user_contract",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Erhält ausdrückliche Verbote und verhindert ungefragte Tests oder Benotungen.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ein Arbeitsprodukt darf besprochen, aber nicht bewertet werden.",
+   "counterexample_de": "Nicht beauftragt wird als ausdrückliches Verbot oder Erhebung als Benotung interpretiert.",
+   "legacy_facet_ids": [],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "enum": [
+     "assess.none_requested",
+     "assess.offer_only",
+     "assess.required",
+     "assess.excluded"
+    ]
+   },
+   "canonical_owner_area": "goals",
+   "canonical_owner_label_de": "Ziele und Anliegen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F08",
+   "canonical_predicate": "contribution.binding",
+   "label_de": "Gebundener Zielbeitrag",
+   "subject_types": [
+    "contribution"
+   ],
+   "scope_de": "Variante oder Aktivität und abgegrenztes Zielprofil",
+   "value_type": {
+    "kind": "record",
+    "record_type": "contribution"
+   },
+   "unit": null,
+   "definition_de": "Gemeinsam gespeichertes Tupel aus angebotener Durchführung, Zielprofil und geltenden Bedingungen.",
+   "required_when_de": "Wenn eine Methode oder Aktivität als Beitrag zu einem konkreten Ziel empfohlen wird.",
+   "multiple_value_logic_de": "Jeder bestätigte Beitrag ist ein eigenes vollständiges Tupel; nie Kreuzprodukt unabhängiger Listen.",
+   "source_review_policy": "interpretive",
+   "source_refs": [
+    "architecture",
+    "abschlussbericht"
+   ],
+   "decision_effect_de": "Erlaubt begründeten Zielabgleich, garantiert keinen tatsächlichen Lernerfolg.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Eine Variante eröffnet das eigene Erklären des angegebenen Verfahrens mit benannten Hilfen.",
+   "counterexample_de": "Zwei Wissensarten mal zwei Nachbedingungen werden ohne Prüfung zu vier Beiträgen.",
+   "legacy_facet_ids": [
+    "A1",
+    "D1"
+   ],
+   "validation_rules_de": [
+    "Ziel, eigene Handlung, Gegenstand, beteiligte Personen und geltende Bedingungen gemeinsam prüfen. Eine Vorbereitung darf einen begrenzten Beitrag leisten, ohne schon die vollständige Zielhandlung zu sein.",
+    "Ein Forschungsbefund oder ein formal vorhandener Begründungstext bestätigt keine tatsächliche Lernwirkung. Beurteilungskriterien nur einbeziehen, wenn eine entsprechende Erhebung oder Beurteilung beauftragt ist."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/contribution"
+   },
+   "canonical_owner_area": "goals",
+   "canonical_owner_label_de": "Ziele und Anliegen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
+   "eingabekategorien_3_0": [
+    "funktion"
+   ]
+  },
+  {
+   "id": "F09",
+   "canonical_predicate": "material.information_property",
+   "label_de": "Benötigte Informationseigenschaft",
+   "subject_types": [
+    "material"
+   ],
+   "scope_de": "Konkrete Materialversion, Ausschnitt und Verwendung",
+   "value_type": {
+    "kind": "record",
+    "record_type": "material_property"
+   },
+   "unit": null,
+   "definition_de": "Ob eine für die Aufgabe relevante Informationsform oder Herkunft im Material vorliegt.",
+   "required_when_de": "Wenn eine Übergabe oder Aufgabe von dieser Eigenschaft abhängt.",
+   "multiple_value_logic_de": "Je Eigenschaft eigene Aussage; Anforderungen all/any ausdrücklich.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Prüft Materialanschluss jenseits gleicher Themenwörter.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ein Datensatz enthält Einheit und Messbedingungen.",
+   "counterexample_de": "Zwei unbeschriftete Zahlen werden als direkt vergleichbare Messung behandelt.",
+   "legacy_facet_ids": [
+    "C2",
+    "D1"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/material_property"
+   },
+   "canonical_owner_area": "contents",
+   "canonical_owner_label_de": "Inhalte und Gegenstände",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F10",
+   "canonical_predicate": "task.solution_path",
+   "label_de": "Vorgabe des Bearbeitungswegs",
+   "subject_types": [
+    "task"
+   ],
+   "scope_de": "Konkrete Aufgabe/Variante und Hilfebedingungen",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "solution_path"
+   },
+   "unit": null,
+   "definition_de": "Wie weit der Weg vorgegeben, aus einer Menge wählbar oder selbst zu entwickeln ist.",
+   "required_when_de": "Wenn Wegwahl oder selbstständige Entwicklung eine Anforderung bildet.",
+   "multiple_value_logic_de": "Ein Wert je Teilaufgabe; unterschiedliche Schritte getrennt.",
+   "source_review_policy": "descriptive",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Unterstützt Aufgabenvergleich; keine allgemeine Offenheitsrangfolge.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Die Lösung darf auf zwei bezeichneten Wegen entstehen.",
+   "counterexample_de": "Freier Lösungsweg wird mit mehreren richtigen Ergebnissen gleichgesetzt.",
+   "legacy_facet_ids": [
+    "D1",
+    "B1"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "enum": [
+     "path.prescribed",
+     "path.selectable",
+     "path.develop"
+    ]
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F11",
+   "canonical_predicate": "participation.exposure_condition",
+   "label_de": "Situative Bedingung für öffentliche oder persönliche Beteiligung",
+   "subject_types": [
+    "participation_condition"
+   ],
+   "scope_de": "Benannte Tätigkeit, Publikum, Personenmenge und Zeitpunkt",
+   "value_type": {
+    "kind": "record",
+    "record_type": "exposure"
+   },
+   "unit": null,
+   "definition_de": "Eine konkrete Grenze oder Erlaubnis für Öffentlichkeit, Offenlegung, Aufnahme, Kontakt oder Personenvergleich.",
+   "required_when_de": "Wenn ausdrücklich genannt oder wenn das Angebot die betreffende Exposition vorsieht.",
+   "multiple_value_logic_de": "Je Merkmal und Scope eigene Bedingung; keine globale psychologische Eigenschaft.",
+   "source_review_policy": "user_contract",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Steuert zulässige Teilnahmeform und Alternativen ohne Diagnose.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ein Beitrag darf gesprochen, aber nicht aufgezeichnet werden.",
+   "counterexample_de": "Aus einer Aufzeichnungsgrenze mangelnde Motivation oder eine Diagnose ableiten.",
+   "legacy_facet_ids": [
+    "B3",
+    "C1"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/exposure"
+   },
+   "canonical_owner_area": "participants",
+   "canonical_owner_label_de": "Lernende und Teilhabe",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F12",
+   "canonical_predicate": "actor.kind",
+   "label_de": "Akteursart",
+   "subject_types": [
+    "actor"
+   ],
+   "scope_de": "Identifizierter Akteur; Rolle ist separat",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "actor_kinds"
+   },
+   "unit": null,
+   "definition_de": "Unterscheidet menschliche und technische Akteure, ohne deren Befugnisse zu behaupten.",
+   "required_when_de": "Wenn technische Systeme handeln oder Rollen verwechselt werden könnten.",
+   "multiple_value_logic_de": "Ein Akteurtyp pro Akteur; Mensch-System-Zusammenarbeit erhält mehrere Referenzen.",
+   "source_review_policy": "descriptive",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Ermöglicht rollenbezogene Erlaubnis- und Eigenleistungsprüfung.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ein Tutorprogramm formuliert Hinweise.",
+   "counterexample_de": "Ein vorhandenes Tablet gilt als eigenständig handelnder Tutor.",
+   "legacy_facet_ids": [
+    "C4"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "enum": [
+     "actor.human",
+     "actor.software"
+    ]
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F13",
+   "canonical_predicate": "participants.membership",
+   "label_de": "Auswertbare Personenmenge",
+   "subject_types": [
+    "participant_set"
+   ],
+   "scope_de": "Organisationsgruppe oder Merkmalsmenge mit Zweck",
+   "value_type": {
+    "kind": "record",
+    "record_type": "membership"
+   },
+   "unit": null,
+   "definition_de": "Bekannte Mitglieder oder explizite Mengenbeziehung; Gruppen und Merkmalsmengen bleiben unterscheidbar.",
+   "required_when_de": "Bei Überschneidungen, paralleler Zuweisung oder individuellen Zusagen.",
+   "multiple_value_logic_de": "Union/Schnitt/Differenz brauchen bekannte Mengenrelationen; keine Addition unbekannter Überschneidungen.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Verhindert Doppelzählung und unvereinbare gleichzeitige Zuweisungen.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Zwei Bedarfsgruppen teilen drei Personen.",
+   "counterexample_de": "Sechs plus vier ohne Kenntnis der Schnittmenge sicher als zehn Personen ausgeben.",
+   "legacy_facet_ids": [
+    "C1",
+    "B3"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/membership"
+   },
+   "canonical_owner_area": "participants",
+   "canonical_owner_label_de": "Lernende und Teilhabe",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "teilgruppe_bewegung",
+    "teilgruppe_hoeren"
+   ]
+  },
+  {
+   "id": "F14",
+   "canonical_predicate": "participants.count",
+   "label_de": "Anzahl der bezeichneten Menge",
+   "subject_types": [
+    "participant_set"
+   ],
+   "scope_de": "Genau die referenzierte Menge und Datenrevision",
+   "value_type": {
+    "kind": "count"
+   },
+   "unit": "person",
+   "definition_de": "Zahl verschiedener Mitglieder dieser Menge, keine Methoden- oder Teamgröße.",
+   "required_when_de": "Für Mengen- und Kapazitätsrechnung.",
+   "multiple_value_logic_de": "Ein bekannter Wert pro Scope; Grenzen oder unbekannte Schnittmengen nicht als exakte Zahl ausgeben.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Liefert die korrekte Zählbasis; verlangt bei Unklarheit eine begrenzte Aussage.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Acht verschiedene betroffene Personen.",
+   "counterexample_de": "0 als Platzhalter für unbekannt.",
+   "legacy_facet_ids": [
+    "C1"
+   ],
+   "validation_rules_de": [
+    "Nicht boolesch; Ganzzahl >=0. Für eine stattfindende Aktivität muss die beteiligte Menge positiv sein."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "integer",
+    "minimum": 0
+   },
+   "canonical_owner_area": "participants",
+   "canonical_owner_label_de": "Lernende und Teilhabe",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "anzahl",
+    "lehrende"
+   ]
+  },
+  {
+   "id": "F15",
+   "canonical_predicate": "participant.capability",
+   "label_de": "Konkrete Personenfähigkeit unter Bedingungen",
+   "subject_types": [
+    "actor",
+    "participant_set"
+   ],
+   "scope_de": "Menschliche Akteure; bezeichneter Inhalt, Kanal, Hilfe und Zeitpunkt",
+   "value_type": {
+    "kind": "record",
+    "record_type": "capability",
+    "permitted_term_ids": [
+     "cap.read_content",
+     "cap.create_text",
+     "cap.spoken_instruction",
+     "cap.relocate",
+     "cap.hear_spoken",
+     "cap.see_visual"
+    ],
+    "local_term_kind": "participant_capability",
+    "permitted_term_ids_scope": "core_only; explicitly declared local references follow the overlay contract"
+   },
+   "unit": null,
+   "definition_de": "Eine konkret benötigte menschliche Fähigkeit mit Reichweite; kein globaler Leistungs- oder Lernstilscore.",
+   "required_when_de": "Wenn eine Fähigkeit die Zugänglichkeit oder Aufgabe wesentlich entscheidet.",
+   "multiple_value_logic_de": "All/some/known_members ausdrücklich; Gruppenangabe nie still auf jedes Mitglied übertragen.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Vergleicht konkrete Tätigkeit mit Zugang und Voraussetzung; keine Stufen- oder Diagnoseableitung ohne Grundlage.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Alle bezeichneten Personen können den kurzen Text mit der angegebenen Hilfe erschließen.",
+   "counterexample_de": "Ein Arbeitstisch erhält menschliches Sprachverständnis oder eine Person eine technische Audioausgabe als Personenfähigkeit.",
+   "legacy_facet_ids": [
+    "B3"
+   ],
+   "validation_rules_de": [
+    "Der referenzierte actor muss ein menschlicher Akteur sein; ein participant_set enthält die benannten menschlichen Akteure. Das kurze Kodierschema löst Entitäten nicht auf.",
+    "Lokale Werte sind explizite ID-/Versionsreferenzen mit Definition und passendem Träger. Formvalidität bestätigt weder das Können einer Person noch die Bereitstellung einer Ressource."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/capability"
+   },
+   "canonical_owner_area": "participants",
+   "canonical_owner_label_de": "Lernende und Teilhabe",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "faehigkeit_lesen",
+    "faehigkeit_schreiben",
+    "teilgruppe_bewegung",
+    "teilgruppe_hoeren"
+   ]
+  },
+  {
+   "id": "F16",
+   "canonical_predicate": "actor.role_assignment",
+   "label_de": "Funktion eines Akteurs in einer Tätigkeit",
+   "subject_types": [
+    "actor"
+   ],
+   "scope_de": "Aktivität oder Rollenbeitrag und Zeitpunkt",
+   "value_type": {
+    "kind": "record",
+    "record_type": "role_assignment"
+   },
+   "unit": null,
+   "definition_de": "Die tatsächlich vorgesehene Funktion des Akteurs, unabhängig von Entscheidungshoheit und Zeitbindung.",
+   "required_when_de": "Bei verbindlicher Rollen- oder Eigenleistungszuweisung.",
+   "multiple_value_logic_de": "Mehrere Funktionen als einzelne scoped Bindungen; keine globale Hauptrolle.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Verhindert die Gleichsetzung von Feedbackgeber, Entscheider und ausführender Person.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Eine Person moderiert hier und beurteilt in einem anderen Schritt.",
+   "counterexample_de": "Coach bedeutet automatisch während der ganzen Stunde exklusiv gebunden.",
+   "legacy_facet_ids": [
+    "C4"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/role_assignment"
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "lehrende"
+   ]
+  },
+  {
+   "id": "F17",
+   "canonical_predicate": "decision.authority",
+   "label_de": "Entscheidungsrecht nach Bereich",
+   "subject_types": [
+    "decision_agreement"
+   ],
+   "scope_de": "Ziele, Organisation, Lernweg, Inhalt, Zusammenarbeit oder Beurteilung",
+   "value_type": {
+    "kind": "record",
+    "record_type": "authority"
+   },
+   "unit": null,
+   "definition_de": "Wer eine Entscheidung treffen oder vorschlagen darf und nach welcher gemeinsamen Regel.",
+   "required_when_de": "Wenn Ziele, Wege, Gruppierung oder Bewertung verändert werden sollen.",
+   "multiple_value_logic_de": "Je Bereich eigenes Tupel aus Berechtigten und Modus; geteilt ist ohne Regel nur teilbestimmt.",
+   "source_review_policy": "user_contract",
+   "source_refs": [
+    "architecture",
+    "abschlussbericht"
+   ],
+   "decision_effect_de": "Prüft Autorisierung von Veränderungen; nicht mit Ausführung oder Personalbindung verrechnen.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Lernende wählen die Fragestellung; die Kriterien werden gemeinsam vereinbart.",
+   "counterexample_de": "Die KI gibt Hinweise und entscheidet deshalb automatisch über die Endbewertung.",
+   "legacy_facet_ids": [
+    "B2",
+    "C4"
+   ],
+   "validation_rules_de": [
+    "Entscheidungsrechte sind von tatsächlich ausgeführten Regulationshandlungen und von erlebter Autonomie getrennt. Vorgegebene Ziele schließen Selbstregulation innerhalb des Rahmens nicht aus."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/authority"
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
+   "eingabekategorien_3_0": [
+    "wahl"
+   ]
+  },
+  {
+   "id": "F18",
+   "canonical_predicate": "activity.grouping",
+   "label_de": "Konkrete Arbeitsgruppierung",
+   "subject_types": [
+    "activity"
+   ],
+   "scope_de": "Eine Aktivität und ihr gültiger Personen-/Zeitbereich",
+   "value_type": {
+    "kind": "record",
+    "record_type": "grouping"
+   },
+   "unit": null,
+   "definition_de": "Welche Organisationsgruppen tatsächlich zusammenarbeiten; Mindestgrößen werden als Bedingungen geführt.",
+   "required_when_de": "Wenn Gruppierung Interaktion, Zuordnung oder Ressourcenbedarf beeinflusst.",
+   "multiple_value_logic_de": "Gruppenliste ist keine Wertalternative; bekannte Mehrfachmitgliedschaft gesondert prüfen.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Bestimmt Bearbeitungseinheiten und verhindert fehlende Zuweisungen.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Drei Zweierteams bearbeiten je eine Aufgabe.",
+   "counterexample_de": "Eine Merkmalsmenge automatisch als feste Arbeitsgruppe behandeln.",
+   "legacy_facet_ids": [
+    "C1"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/grouping"
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "ausschluss"
+   ]
+  },
+  {
+   "id": "F19",
+   "canonical_predicate": "interaction.relation",
+   "label_de": "Gerichteter oder gemeinsamer Austausch",
+   "subject_types": [
+    "interaction"
+   ],
+   "scope_de": "Quelle, Empfänger oder Mitwirkende, Aktivität und Inhalt",
+   "value_type": {
+    "kind": "record",
+    "record_type": "interaction"
+   },
+   "unit": null,
+   "definition_de": "Auswertbare Beziehung zwischen konkreten Beiträgen oder Beteiligten.",
+   "required_when_de": "Wenn Austausch, Zusammenarbeit oder öffentliches Sprechen zum Auftrag gehört.",
+   "multiple_value_logic_de": "Jede Beziehung ein Tupel; Kanal steht in F25, Gruppierung in F18.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Prüft, ob der zugesagte Austausch wirklich vorgesehen ist.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Team A erhält eine Rückfrage von Team B.",
+   "counterexample_de": "Nebeneinandersitzen wird als inhaltlicher Austausch ausgegeben.",
+   "legacy_facet_ids": [
+    "C1",
+    "A2"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/interaction"
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "austausch"
+   ]
+  },
+  {
+   "id": "F20",
+   "canonical_predicate": "cooperation.condition",
+   "label_de": "Kernbedingung kooperativer Struktur",
+   "subject_types": [
+    "activity",
+    "pattern_variant"
+   ],
+   "scope_de": "Bezeichnete Kooperation und konkreter Mechanismus",
+   "value_type": {
+    "kind": "record",
+    "record_type": "cooperation"
+   },
+   "unit": null,
+   "definition_de": "Beschriebene positive Abhängigkeit oder individuelle Verantwortlichkeit, nicht bloßer Gruppenname.",
+   "required_when_de": "Wenn eine kooperative Struktur oder deren Kern zugesagt wird.",
+   "multiple_value_logic_de": "Je Bedingung eigener Mechanismus; all nur wenn beide tatsächlich verlangt werden.",
+   "source_review_policy": "interpretive",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Unterstützt Identitäts-/Auftragsprüfung, begründet keine Wirkungsgarantie.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Jeder Beitrag wird für das gemeinsame Ergebnis benötigt und die eigene Bearbeitung sichtbar.",
+   "counterexample_de": "Kleingruppenarbeit ohne Mechanismus automatisch kooperativ strukturiert nennen.",
+   "legacy_facet_ids": [
+    "C1"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/cooperation"
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "struktur"
+   ]
+  },
+  {
+   "id": "F21",
+   "canonical_predicate": "support.function",
+   "label_de": "Funktion einer Hilfe",
+   "subject_types": [
+    "support_action"
+   ],
+   "scope_de": "Unterstützte Zielhandlung und Personen",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "support_types"
+   },
+   "unit": null,
+   "definition_de": "Zugang, Anleitung, fachliches Gerüst oder Übertragung einer Teilhandlung.",
+   "required_when_de": "Wenn eine Hilfe angeboten oder verändert wird.",
+   "multiple_value_logic_de": "Bei mehreren Funktionen einzelne Handlungen oder begründete getrennte Aussagen; keine pauschale Geräteklassifikation.",
+   "source_review_policy": "interpretive",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Prüft Hilfe und Eigenleistung; gleiche Oberfläche kann je Ziel eine andere Funktion haben.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Sprachausgabe eröffnet Zugriff auf einen Fachinhalt.",
+   "counterexample_de": "Sprachausgabe automatisch als zielgleich akzeptieren, wenn gerade eigenes Decodieren geprüft wird.",
+   "legacy_facet_ids": [
+    "B1",
+    "B3"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "enum": [
+     "support.access",
+     "support.guidance",
+     "support.scaffold",
+     "support.delegation"
+    ]
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F22",
+   "canonical_predicate": "support.allowed_use",
+   "label_de": "Zulässigkeit einer Hilfe je Handlung",
+   "subject_types": [
+    "support_policy"
+   ],
+   "scope_de": "Übung, Nachweis, Personen und konkrete Hilfe",
+   "value_type": {
+    "kind": "record",
+    "record_type": "support_policy"
+   },
+   "unit": null,
+   "definition_de": "Welche Hilfe bei welcher Leistung erlaubt oder ausgeschlossen ist.",
+   "required_when_de": "Wenn Eigenständigkeit, Prüfung oder Anpassung vom Hilfeneinsatz abhängt.",
+   "multiple_value_logic_de": "Je Hilfe/Leistung/Phase eigenes Ja oder Nein; unbekannt bleibt offen.",
+   "source_review_policy": "user_contract",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Hält Hilfen beim Üben und beim Nachweis auseinander.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Schrittkarte beim Üben erlaubt, bei dieser Einzelaufgabe ausgeschlossen.",
+   "counterexample_de": "Global Hilfen erlaubt hebt jede engere Nachweisbedingung auf.",
+   "legacy_facet_ids": [
+    "B1",
+    "B3",
+    "B4"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/support_policy"
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F23",
+   "canonical_predicate": "adaptation.change",
+   "label_de": "Konkrete Anpassung mit Auslöser",
+   "subject_types": [
+    "adaptation"
+   ],
+   "scope_de": "Vorher-/Nachher-Aussagen, betroffene Personen und Revision",
+   "value_type": {
+    "kind": "record",
+    "record_type": "adaptation"
+   },
+   "unit": null,
+   "definition_de": "Welche Aussagen geändert werden, worauf reagiert wird und wer die Änderung gegebenenfalls autorisiert.",
+   "required_when_de": "Bei jeder Änderung, die Ziel, Zugang, Bedarf oder Zusage beeinflusst.",
+   "multiple_value_logic_de": "Änderungen einzeln referenzieren; mögliche Variante ist kein bereits angewandter Eingriff.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Erzeugt erneute Prüfung betroffener Beziehungen; kein globales adaptiv-Label als Ersatz.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Nach benannter Rückmeldung wird die Eingabeform geändert.",
+   "counterexample_de": "Uniform im Altbestand wird als Verbot jeder Anpassung gelesen.",
+   "legacy_facet_ids": [
+    "B3"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/adaptation"
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F24",
+   "canonical_predicate": "representation.form",
+   "label_de": "Darstellungsform",
+   "subject_types": [
+    "representation"
+   ],
+   "scope_de": "Material oder Handlung mit konkreter Ein-/Ausgaberolle",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "representation_forms"
+   },
+   "unit": null,
+   "definition_de": "Enaktive, ikonische oder symbolische Darstellung des Gegenstands.",
+   "required_when_de": "Wenn Darstellungswechsel oder eine Formvorgabe entscheidend ist; sonst optional.",
+   "multiple_value_logic_de": "Mehrere Formen als eigene Darstellungskomponenten, Alternativen oder Abfolge markieren.",
+   "source_review_policy": "descriptive",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Such-/Aufgabenmerkmal; allein kein Kanal- oder Schriftbedarfsfilter.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ein Diagramm verbindet ikonische Struktur und symbolische Beschriftung.",
+   "counterexample_de": "Symbolisch wird automatisch als visuell gelesen oder handschriftlich geschrieben interpretiert.",
+   "legacy_facet_ids": [
+    "C2"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "enum": [
+     "repr.enactive",
+     "repr.iconic",
+     "repr.symbolic"
+    ]
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "darstellung"
+   ]
+  },
+  {
+   "id": "F25",
+   "canonical_predicate": "representation.channel",
+   "label_de": "Konkreter Zugriffs- oder Kommunikationskanal",
+   "subject_types": [
+    "representation",
+    "interaction"
+   ],
+   "scope_de": "Diese Variante, Eingabe/Ausgabe und Personenkreis",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "channels"
+   },
+   "unit": null,
+   "definition_de": "Über welchen Kanal die bezeichnete Information zugänglich wird.",
+   "required_when_de": "Wenn Zugang, Kanalwechsel oder Ressourcenbedarf entscheidend ist.",
+   "multiple_value_logic_de": "Gemeinsame Kanäle und alternative Kanäle ausdrücklich unterscheiden.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Erlaubt konkrete Zugangsprüfung ohne Lernstilannahme.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Eine symbolische Erklärung wird auditiv oder als Text angeboten.",
+   "counterexample_de": "Aus visuell einen bevorzugten Lerntyp oder bessere Wirkung folgern.",
+   "legacy_facet_ids": [
+    "C2",
+    "B3"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "enum": [
+     "channel.visual",
+     "channel.auditory",
+     "channel.tactile"
+    ]
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F26",
+   "canonical_predicate": "participation.spatial_relation",
+   "label_de": "Räumliche Teilnahmebeziehung",
+   "subject_types": [
+    "participation_relation"
+   ],
+   "scope_de": "Benannte Beteiligtenmenge und Aktivität",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "spatial_participation"
+   },
+   "unit": null,
+   "definition_de": "Ob die bezeichneten Beteiligten am selben Ort oder verteilt teilnehmen.",
+   "required_when_de": "Wenn Ortsverteilung Durchführung oder Interaktion beeinflusst.",
+   "multiple_value_logic_de": "Mischungen als scoped Beziehungen; hybrid ist eine Ansicht, kein ungebundener globaler Wert.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Prüft konkrete Teilnahme, nicht automatisch digitale Technik.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Lerngruppe vor Ort, externe Gesprächspartnerin entfernt.",
+   "counterexample_de": "Digitales Material im Klassenraum bedeutet online oder räumlich verteilt.",
+   "legacy_facet_ids": [
+    "C3"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "enum": [
+     "space.co_located",
+     "space.distributed"
+    ]
+   },
+   "canonical_owner_area": "resources",
+   "canonical_owner_label_de": "Rahmen und Ressourcen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "teilnahme_ort"
+   ]
+  },
+  {
+   "id": "F27",
+   "canonical_predicate": "participation.temporal_relation",
+   "label_de": "Zeitliche Teilnahmebeziehung",
+   "subject_types": [
+    "participation_relation"
+   ],
+   "scope_de": "Benannte Beteiligtenmenge und Aktivität",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "temporal_participation"
+   },
+   "unit": null,
+   "definition_de": "Ob gemeinsame Gleichzeitigkeit nötig ist oder Bearbeitungszeiten unabhängig gewählt werden.",
+   "required_when_de": "Wenn gemeinsame Teilnahme oder Übergaben zeitkritisch sind.",
+   "multiple_value_logic_de": "Je Aktivität eigener Wert; ein mehrteiliger Ablauf kann beides enthalten.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Prüft Terminbedarf; kein Ersatz für Fristen und Dauer.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ein zeitversetzter Austausch hat trotzdem einen Abgabetermin.",
+   "counterexample_de": "Asynchron wird als ohne Zeitbedarf oder ohne Deadline behandelt.",
+   "legacy_facet_ids": [
+    "C3"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "enum": [
+     "timing.simultaneous",
+     "timing.independent"
+    ]
+   },
+   "canonical_owner_area": "time",
+   "canonical_owner_label_de": "Ablauf und Zeit",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "teilnahme_zeit"
+   ]
+  },
+  {
+   "id": "F28",
+   "canonical_predicate": "evidence.target",
+   "label_de": "Zielbezug einer Erhebung",
+   "subject_types": [
+    "evidence_plan"
+   ],
+   "scope_de": "Erhebungsereignis, Zielrevision und verlangte Leistung",
+   "value_type": {
+    "kind": "record",
+    "record_type": "evidence_target"
+   },
+   "unit": null,
+   "definition_de": "Welchen Zielvertrag eine geplante Erhebung unter welchen Kriterien adressieren soll.",
+   "required_when_de": "Nur wenn eine Erhebung beauftragt oder ausdrücklich als Option gewählt ist.",
+   "multiple_value_logic_de": "Jeder Zielbezug ein vollständiges Tupel; gemeinsame Erhebung mehrerer Ziele braucht getrennte Begründung.",
+   "source_review_policy": "interpretive",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Prüft Nachweispassung; keine automatische Lernstandserzeugung.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Eine beobachtete Reparatur soll die eigene Ausführung nach den genannten Kriterien zeigen.",
+   "counterexample_de": "Eine Wissensabfrage gilt allein wegen gleicher D1-Kategorie als Bewegungsnachweis.",
+   "legacy_facet_ids": [
+    "B4",
+    "D1"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/evidence_target"
+   },
+   "canonical_owner_area": "feedback",
+   "canonical_owner_label_de": "Rückmeldung und Beurteilung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "nachweis_zweck"
+   ]
+  },
+  {
+   "id": "F29",
+   "canonical_predicate": "evidence.attribution",
+   "label_de": "Zuordnung eines Nachweises",
+   "subject_types": [
+    "evidence_plan",
+    "evidence_record"
+   ],
+   "scope_de": "Individuum oder Gruppe und konkret erhobene Beiträge",
+   "value_type": {
+    "kind": "record",
+    "record_type": "attribution"
+   },
+   "unit": null,
+   "definition_de": "Wem der Nachweis zugerechnet werden soll und worauf die Zuordnung beruht.",
+   "required_when_de": "Bei jeder individuellen oder gruppenbezogenen Leistungszusage.",
+   "multiple_value_logic_de": "Individual und group sind verschiedene Modi; bei individual je Person auswertbare Zuordnung.",
+   "source_review_policy": "interpretive",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Verhindert Gruppenprodukt als pauschalen Einzelnachweis.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Eine Beobachtung pro bezeichnetem Mitglied dokumentiert dessen eigenen Arbeitsschritt.",
+   "counterexample_de": "Ein Gruppenname auf einer Abgabe belegt jede individuelle Leistung.",
+   "legacy_facet_ids": [
+    "B4",
+    "C1"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/attribution"
+   },
+   "canonical_owner_area": "feedback",
+   "canonical_owner_label_de": "Rückmeldung und Beurteilung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "nachweis_bezug"
+   ]
+  },
+  {
+   "id": "F30",
+   "canonical_predicate": "evidence.method",
+   "label_de": "Art der Erhebung",
+   "subject_types": [
+    "evidence_plan"
+   ],
+   "scope_de": "Konkretes Ereignis und betroffene Leistung",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "evidence_methods"
+   },
+   "unit": null,
+   "definition_de": "Arbeitsprodukt, Ausführungsbeobachtung, Antwort oder Selbstauskunft als Erhebungsweg.",
+   "required_when_de": "Wenn eine Erhebung geplant ist.",
+   "multiple_value_logic_de": "Mehrere Wege als getrennte Ereignisse oder ausdrückliche Alternativen.",
+   "source_review_policy": "descriptive",
+   "source_refs": [
+    "architecture",
+    "abschlussbericht"
+   ],
+   "decision_effect_de": "Ordnet Erhebungsweg und Aufwand; Gültigkeit bleibt gesondert.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ein Selbstbericht über Sicherheit im Umgang mit dem Werkzeug.",
+   "counterexample_de": "Selbstbericht wird als beobachtete sichere Werkzeugausführung ausgegeben.",
+   "legacy_facet_ids": [
+    "B4"
+   ],
+   "validation_rules_de": [
+    "Selbstauskunft und beobachtete Handlung bleiben verschiedene Erhebungsarten; die eine belegt nicht automatisch die andere."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "enum": [
+     "evidence.work_sample",
+     "evidence.performance",
+     "evidence.response",
+     "evidence.self_report"
+    ]
+   },
+   "canonical_owner_area": "feedback",
+   "canonical_owner_label_de": "Rückmeldung und Beurteilung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
+   "eingabekategorien_3_0": [
+    "nachweis"
+   ]
+  },
+  {
+   "id": "F31",
+   "canonical_predicate": "feedback.participants",
+   "label_de": "Quelle, Empfänger und Bezug der Rückmeldung",
+   "subject_types": [
+    "feedback_event"
+   ],
+   "scope_de": "Rückmeldungsereignis und konkrete Tätigkeit/Ergebnis",
+   "value_type": {
+    "kind": "record",
+    "record_type": "feedback_participants"
+   },
+   "unit": null,
+   "definition_de": "Wer wem wozu Rückmeldung gibt; Rolle gilt nur für dieses Ereignis.",
+   "required_when_de": "Wenn Rückmeldung vorgesehen ist.",
+   "multiple_value_logic_de": "Jedes Quelle-Empfänger-Bezug-Tupel einzeln; nicht unabhängige Listen kreuzen.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Verhindert ungerichtetes Feedback-Label und falsche Bewertungszuständigkeit.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ein Peer gibt der Autorin Rückmeldung zu ihrer Begründung.",
+   "counterexample_de": "Peerfeedback bedeutet automatisch, dass Peers die Endnote vergeben.",
+   "legacy_facet_ids": [
+    "B4",
+    "C4"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/feedback_participants"
+   },
+   "canonical_owner_area": "feedback",
+   "canonical_owner_label_de": "Rückmeldung und Beurteilung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F32",
+   "canonical_predicate": "feedback.information",
+   "label_de": "Konkreter Informationsgehalt",
+   "subject_types": [
+    "feedback_event"
+   ],
+   "scope_de": "Bezeichneter Gegenstand und gegebenenfalls Kriterium",
+   "value_type": {
+    "kind": "record",
+    "record_type": "feedback_information"
+   },
+   "unit": null,
+   "definition_de": "Welcher inhaltliche Rückmeldungsauftrag oder tatsächliche Hinweis mit welchem Bezug vorliegt.",
+   "required_when_de": "Wenn eine bestimmte Qualität oder Nutzbarkeit der Rückmeldung zugesagt wird.",
+   "multiple_value_logic_de": "Mehrere Hinweise als getrennte Informationen; Fokus und Informationsart nicht verwechseln.",
+   "source_review_policy": "interpretive",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Macht Rückmeldung fachlich verwendbar; ein Label allein garantiert keine Wirkung.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Hinweis auf eine unbelegte Behauptung mit Nachfrage nach einem passenden Beleg.",
+   "counterexample_de": "Gut gemacht wird als konkrete Überarbeitungsanweisung ausgewiesen.",
+   "legacy_facet_ids": [
+    "B4"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/feedback_information"
+   },
+   "canonical_owner_area": "feedback",
+   "canonical_owner_label_de": "Rückmeldung und Beurteilung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F33",
+   "canonical_predicate": "feedback.follow_up",
+   "label_de": "Geplante Nutzung der Rückmeldung",
+   "subject_types": [
+    "feedback_event"
+   ],
+   "scope_de": "Empfänger, Folgeaktivität und verfügbarer Zeitraum",
+   "value_type": {
+    "kind": "record",
+    "record_type": "feedback_follow_up"
+   },
+   "unit": null,
+   "definition_de": "Welche reale Gelegenheit zur begründeten Nutzung einer Rückmeldung besteht: Revision, erneute Erprobung, Klärung, Anwendung oder begründetes Fortführen einer Folgeaktivität.",
+   "required_when_de": "Wenn formative Nutzung, Revision oder Weiterarbeit versprochen wird.",
+   "multiple_value_logic_de": "Je Nutzung eigener Bezug; ausdrücklich keine Folgeaktivität ist ein bekannter Zustand, nicht fehlende Angabe.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture",
+    "abschlussbericht"
+   ],
+   "decision_effect_de": "Prüft, ob Rückmeldung im Ablauf verwendbar ist; Nutzung bleibt bis Beobachtung geplant.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Nach Rückmeldung prüfen die Lernenden ihre Begründung und setzen die nächste Aufgabe begründet fort; bei festgestelltem Bedarf überarbeiten sie zuvor den Absatz.",
+   "counterexample_de": "Rückmeldung wird gesammelt, ohne eine folgende Entscheidung zu informieren; eine reine Abfolge beweist keine Nutzung.",
+   "legacy_facet_ids": [
+    "B4",
+    "D2"
+   ],
+   "validation_rules_de": [
+    "Begründetes Fortführen oder Anwenden ist eine zulässige Nutzung von Rückmeldung; eine Änderung ist nicht zwingend.",
+    "Geplante Nutzung ist keine beobachtete Nutzung. Ein Formativitätsanspruch benötigt eine nachvollziehbare Verbindung von Befund und nachfolgender Entscheidung.",
+    "Eine ausschließlich lehrkraftbezogene Diagnose ohne Rückmeldungsereignis wird nicht durch ein künstliches F33-Objekt erzwungen. Befund, nächste Entscheidung und zugehörige Aktivität gesondert verbinden."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/feedback_follow_up"
+   },
+   "canonical_owner_area": "feedback",
+   "canonical_owner_label_de": "Rückmeldung und Beurteilung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F34",
+   "canonical_predicate": "assessment.decision",
+   "label_de": "Beurteilungsentscheidung und Folgen",
+   "subject_types": [
+    "assessment_event"
+   ],
+   "scope_de": "Auftrag, Nachweise, Kriterien, zuständige Person und Zeitpunkt",
+   "value_type": {
+    "kind": "record",
+    "record_type": "assessment"
+   },
+   "unit": null,
+   "definition_de": "Wer auf welcher Grundlage welche Art Entscheidung mit welcher Folge treffen soll oder getroffen hat.",
+   "required_when_de": "Wenn über eine informierende Rückmeldung hinaus eine Beurteilung vorgesehen ist.",
+   "multiple_value_logic_de": "Mehrere Entscheidungen einzeln; Normvorgabe, geplante Regel und tatsächliches Ergebnis getrennt.",
+   "source_review_policy": "user_contract",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Prüft Zuständigkeit und Maßstabsbezug; keine ungefragte Benotung.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Eine Person beurteilt nach der vereinbarten Rubrik; das Ergebnis dient nur der weiteren Planung.",
+   "counterexample_de": "Eine Zahl ohne Maßstab wird als valide benotete Leistung ausgewiesen.",
+   "legacy_facet_ids": [
+    "B4",
+    "B2"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/assessment"
+   },
+   "canonical_owner_area": "feedback",
+   "canonical_owner_label_de": "Rückmeldung und Beurteilung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F35",
+   "canonical_predicate": "workflow.composition",
+   "label_de": "Kompositionsoperator mit Kindern",
+   "subject_types": [
+    "workflow_node"
+   ],
+   "scope_de": "Konkreter Plan oder wiederverwendbares Ablaufmuster",
+   "value_type": {
+    "kind": "record",
+    "record_type": "workflow"
+   },
+   "unit": null,
+   "definition_de": "Sequenz, Parallelität, exklusive Wahl oder Wiederholung mit referenzierten Teilaktivitäten.",
+   "required_when_de": "Für mehrteilige Pläne und deren Zeit-/Abdeckungsprüfung.",
+   "multiple_value_logic_de": "Die Verknüpfung ist Teil des Werts; Kinderliste allein ist unvollständig.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Verhindert Summe exklusiver Wege und unerkannte Parallelkonflikte.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Nach einer Entscheidung wird genau eine von zwei Aufgaben gewählt.",
+   "counterexample_de": "Beide Wahlzweige werden stets als nacheinander erforderlich summiert.",
+   "legacy_facet_ids": [
+    "D2"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/workflow"
+   },
+   "canonical_owner_area": "time",
+   "canonical_owner_label_de": "Ablauf und Zeit",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "angebotsgroesse"
+   ]
+  },
+  {
+   "id": "F36",
+   "canonical_predicate": "workflow.dependency",
+   "label_de": "Vorgänger- oder Materialabhängigkeit",
+   "subject_types": [
+    "workflow_relation"
+   ],
+   "scope_de": "Zwei Aktivitäten und gegebenenfalls ein Materialvertrag",
+   "value_type": {
+    "kind": "record",
+    "record_type": "dependency"
+   },
+   "unit": null,
+   "definition_de": "Welche Aktivität oder Eingabe vor einer anderen verfügbar sein muss.",
+   "required_when_de": "Wenn Reihenfolge, Übergabe oder fachlicher Input erforderlich ist.",
+   "multiple_value_logic_de": "Jede Kante einzeln; Ablaufnähe ist keine automatisch erfüllte Informationsabhängigkeit.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Prüft fachlichen Anschluss und Reihenfolge.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Die Auswertung benötigt den erhobenen Datensatz mit Einheiten.",
+   "counterexample_de": "Eine vorherige Aktivität erzeugt irgendein Produkt und gilt damit als ausreichende Eingabe.",
+   "legacy_facet_ids": [
+    "D2"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/dependency"
+   },
+   "canonical_owner_area": "time",
+   "canonical_owner_label_de": "Ablauf und Zeit",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F37",
+   "canonical_predicate": "time.duration",
+   "label_de": "Dauer mit Bezugsgröße",
+   "subject_types": [
+    "activity",
+    "resource_use",
+    "preparation",
+    "observation"
+   ],
+   "scope_de": "Aktivität, Personen-/Teameinheit, Termin und Revision",
+   "value_type": {
+    "kind": "record",
+    "record_type": "duration"
+   },
+   "unit": "s",
+   "definition_de": "Endliche Zeitmenge mit Art und Bezugsgröße, z. B. aktive Zeit pro Person oder Rüsten einmal.",
+   "required_when_de": "Wenn Zeit, Kapazität oder Aufwand für die Aussage entscheidend ist.",
+   "multiple_value_logic_de": "Unterschiedliche Arten getrennt; gemeinsame Aufbauzeit nicht mehrfach addieren.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Trägt Zeit-/Kapazitätsrechnung nur mit passenden Skalierungsannahmen.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "120 Sekunden aktive Bearbeitung je Zweierteam.",
+   "counterexample_de": "Zehn Minuten ohne zu wissen, ob pro Person, Team oder Gesamtphase.",
+   "legacy_facet_ids": [
+    "D2",
+    "C3"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/duration"
+   },
+   "canonical_owner_area": "time",
+   "canonical_owner_label_de": "Ablauf und Zeit",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "zeit",
+    "zeit_zuhause"
+   ]
+  },
+  {
+   "id": "F38",
+   "canonical_predicate": "time.window",
+   "label_de": "Kalenderfenster oder Frist",
+   "subject_types": [
+    "activity",
+    "resource",
+    "goal",
+    "feedback_event"
+   ],
+   "scope_de": "Benannter Zeitanker, Termin und Geltung",
+   "value_type": {
+    "kind": "record",
+    "record_type": "time_window"
+   },
+   "unit": "s_relative_or_datetime",
+   "definition_de": "Verfügbares, geplantes oder verlangtes Zeitfenster; Rolle der Aussage unterscheidet diese Verwendungen.",
+   "required_when_de": "Wenn lokale Machbarkeit, Ressourcenverfügbarkeit oder Deadline benötigt wird.",
+   "multiple_value_logic_de": "Mehrere Fenster ausdrücklich als getrennte Termine oder Alternativen; keine Summierung ohne Beziehung.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Prüft lokale und globale Grenzen; speichert Ressourcenverfügbarkeit ohne zweites Zeitfeld.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ressource ist innerhalb des Termins von Minute zehn bis zwanzig verfügbar.",
+   "counterexample_de": "Ein freies Gesamtbudget hebt ein engeres Phasenfenster auf.",
+   "legacy_facet_ids": [
+    "C3",
+    "D2"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/time_window"
+   },
+   "canonical_owner_area": "time",
+   "canonical_owner_label_de": "Ablauf und Zeit",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "handlung_zuhause",
+    "zeit_zuhause"
+   ]
+  },
+  {
+   "id": "F39",
+   "canonical_predicate": "workflow.repetition",
+   "label_de": "Grenze und Abstand von Wiederholung",
+   "subject_types": [
+    "repeat_node"
+   ],
+   "scope_de": "Wiederholter Teil, Terminfolge und Endbedingung",
+   "value_type": {
+    "kind": "record",
+    "record_type": "repetition"
+   },
+   "unit": null,
+   "definition_de": "Maximale Durchläufe sowie gegebenenfalls Mindestabstände und fachliche Stopbedingung.",
+   "required_when_de": "Wenn eine Wiederholung angeboten oder eine verteilte Bearbeitung zugesagt wird.",
+   "multiple_value_logic_de": "Ein Wiederholungsknoten pro Teil; Anzahl, Abstand und alternative Wege nicht vermischen.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Keine endliche Dauer garantieren, wenn die obere Grenze offen ist.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Bis zu drei Durchläufe mit einem benannten Abstand zwischen zwei Terminen.",
+   "counterexample_de": "Langdauernde Methode automatisch mit zwei erforderlichen Terminen kodieren.",
+   "legacy_facet_ids": [
+    "D2"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/repetition"
+   },
+   "canonical_owner_area": "time",
+   "canonical_owner_label_de": "Ablauf und Zeit",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "termine"
+   ]
+  },
+  {
+   "id": "F40",
+   "canonical_predicate": "resource.capability",
+   "label_de": "Leistung einer Ressource",
+   "subject_types": [
+    "resource"
+   ],
+   "scope_de": "Konkrete Ressource, Betriebszustand und Verwendung",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "capabilities",
+    "permitted_term_ids": [
+     "cap.visual_output",
+     "cap.audio_output",
+     "cap.work_surface",
+     "cap.guidance",
+     "cap.standing_surface",
+     "cap.movement_space",
+     "cap.digital_execution",
+     "cap.network_access"
+    ],
+    "local_term_kind": "resource_capability",
+    "permitted_term_ids_scope": "core_only; explicitly declared local references follow the overlay contract"
+   },
+   "unit": null,
+   "definition_de": "Was eine Ressource unter benannten Bedingungen bereitstellen kann.",
+   "required_when_de": "Wenn Bedarf an eine Ressource abgeglichen wird.",
+   "multiple_value_logic_de": "Mehrere Fähigkeiten einzeln; Fähigkeit ist keine zeitliche Verfügbarkeit.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Vergleicht konkret benötigte Funktion statt Raum- oder Gerätenamen.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ein Arbeitsplatz bietet eine geeignete Arbeitsfläche.",
+   "counterexample_de": "Computerraum garantiert jedem Teilnehmer einen funktionierenden vernetzten Rechner.",
+   "legacy_facet_ids": [
+    "C2",
+    "C3"
+   ],
+   "validation_rules_de": [
+    "Lokale Werte sind explizite ID-/Versionsreferenzen mit Definition und passendem Träger. Formvalidität bestätigt weder das Können einer Person noch die Bereitstellung einer Ressource."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "oneOf": [
+     {
+      "type": "string",
+      "enum": [
+       "cap.visual_output",
+       "cap.audio_output",
+       "cap.work_surface",
+       "cap.guidance",
+       "cap.standing_surface",
+       "cap.movement_space",
+       "cap.digital_execution",
+       "cap.network_access"
+      ]
+     },
+     {
+      "$ref": "#/$defs/local_term_reference"
+     }
+    ]
+   },
+   "canonical_owner_area": "resources",
+   "canonical_owner_label_de": "Rahmen und Ressourcen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "geraete_nutzung",
+    "netz",
+    "netz_zuhause"
+   ]
+  },
+  {
+   "id": "F41",
+   "canonical_predicate": "resource.capacity",
+   "label_de": "Nutzbare Kapazität",
+   "subject_types": [
+    "resource"
+   ],
+   "scope_de": "Nutzungsart, Einheit, Zeitfenster und Personengruppe",
+   "value_type": {
+    "kind": "record",
+    "record_type": "capacity"
+   },
+   "unit": null,
+   "definition_de": "Gleichzeitig verfügbare Zahl oder Menge von Nutzungsplätzen; Bezugsgröße ausdrücklich.",
+   "required_when_de": "Bei knappen oder gemeinsam beanspruchten Ressourcen.",
+   "multiple_value_logic_de": "Eine Menge pro Scope; unabhängige Ressourcen nur bei tatsächlicher Gleichartigkeit zusammenrechnen.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Trägt Kapazitätsrechnung; Teilnehmerzahl und Zahl von Geräten sind nicht dasselbe.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Zwei Stationen mit je einem nutzbaren Platz.",
+   "counterexample_de": "Zwei Geräte werden ohne Prüfung als zwei Plätze für Gruppen beliebiger Größe behandelt.",
+   "legacy_facet_ids": [
+    "C3",
+    "C4"
+   ],
+   "validation_rules_de": [
+    "person, team, device und place verlangen ganze Zahlen. square_metre und resource_unit dürfen nur bei entsprechend definierter Teilbarkeit Bruchteile verwenden. Prozentuale Personalbindung ist keine halbe gleichzeitig vorhandene Person."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/capacity"
+   },
+   "canonical_owner_area": "resources",
+   "canonical_owner_label_de": "Rahmen und Ressourcen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "geraete",
+    "raum"
+   ]
+  },
+  {
+   "id": "F42",
+   "canonical_predicate": "performance.criteria",
+   "label_de": "Maßstab oder Qualitätsbedingung",
+   "subject_types": [
+    "performance"
+   ],
+   "scope_de": "Konkreter Ziel-/Aufgabenvertrag und benannter Anwendungsbereich",
+   "value_type": {
+    "kind": "record",
+    "record_type": "criteria"
+   },
+   "unit": null,
+   "definition_de": "Was als passende Leistung gelten soll; kann textlich begründet oder an eine vorhandene Rubrik gebunden sein.",
+   "required_when_de": "Wenn eine genaue Qualität, Beurteilung oder Gleichwertigkeit zugesagt wird; nicht für jede offene Erkundung.",
+   "multiple_value_logic_de": "Mehrere Kriterien sind all, sofern tatsächlich gemeinsam verlangt; Alternativen ausdrücklich.",
+   "source_review_policy": "user_contract",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Erhält den Maßstab, statt ihn durch ein Tätigkeitswort zu ersetzen.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Die Erklärung verwendet den verlangten Fachbegriff korrekt und begründet den Zusammenhang.",
+   "counterexample_de": "Erklären gilt unabhängig von Gegenstand und Maßstab stets als erfüllt.",
+   "legacy_facet_ids": [
+    "D1",
+    "B4"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/criteria"
+   },
+   "canonical_owner_area": "goals",
+   "canonical_owner_label_de": "Ziele und Anliegen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F43",
+   "canonical_predicate": "resource.reservation",
+   "label_de": "Konkrete Ressourcenbindung",
+   "subject_types": [
+    "reservation"
+   ],
+   "scope_de": "Ressource, Aktivität, Personenmenge und Zeitfenster",
+   "value_type": {
+    "kind": "record",
+    "record_type": "reservation"
+   },
+   "unit": null,
+   "definition_de": "Welche Menge derselben Ressource für diese Tätigkeit wann gebunden ist.",
+   "required_when_de": "Bei kollisionsgefährdeter oder exklusiver Nutzung einschließlich Betreuung.",
+   "multiple_value_logic_de": "Reservierungen gleicher Ressource im überlappenden Fenster addieren; exklusive Pfade nicht zugleich zählen.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Prüft tatsächliche Belegung und Personalbindung.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Eine Begleitperson ist zehn Minuten an eine Demonstration gebunden.",
+   "counterexample_de": "Zwei parallel geplante Tätigkeiten reservieren unabhängig dieselbe Person ohne Konflikt.",
+   "legacy_facet_ids": [
+    "C3",
+    "C4",
+    "B2"
+   ],
+   "validation_rules_de": [
+    "person, team, device und place verlangen ganze Zahlen. square_metre und resource_unit dürfen nur bei entsprechend definierter Teilbarkeit Bruchteile verwenden. Prozentuale Personalbindung ist keine halbe gleichzeitig vorhandene Person."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/reservation"
+   },
+   "canonical_owner_area": "resources",
+   "canonical_owner_label_de": "Rahmen und Ressourcen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F44",
+   "canonical_predicate": "condition.expression",
+   "label_de": "Prüfbare Bedingung",
+   "subject_types": [
+    "condition"
+   ],
+   "scope_de": "Benannte Subjekte/Prädikate, Aktivität, Personen und Pfad",
+   "value_type": {
+    "kind": "record",
+    "record_type": "condition"
+   },
+   "unit": null,
+   "definition_de": "Vergleich oder logisch verknüpfte Vergleiche mit klaren Operanden; fachliches Urteil kann als eigener noch offener Befund eingehen.",
+   "required_when_de": "Wenn eine Anforderung, Präferenz, Erlaubnis oder Verzweigung geprüft werden soll.",
+   "multiple_value_logic_de": "all/any/not ausdrücklich; kein leeres any; unbekannte Operanden ergeben keine Bestätigung.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Einheitlicher Abgleich; ein Schema prüft Syntax, nicht didaktische Wahrheit.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Benötigt wird entweder eine definierte akustische oder eine geeignete textliche Ausgabe.",
+   "counterexample_de": "Fehlende Fähigkeit wird automatisch als nicht vorhanden behandelt.",
+   "legacy_facet_ids": [
+    "B3",
+    "D1",
+    "C3"
+   ],
+   "validation_rules_de": [
+    "Zahlenliterale nennen ihre Einheit; boolesche Werte sind keine Zahlen.",
+    "Ungebundene Musterparameter tragen binding_kind=parameter und einen parameter_contract. Eine Typprüfung benötigt keinen erfundenen Ist-Wert.",
+    "Der frühere Registry-0.3-Referenzchecker typisierte eine begrenzte Auswahl numerischer Operanden. Diese kanonische Operandprüfung ist im aktuellen Austauschprüfer nicht implementiert. Nicht implementierte Vergleiche bleiben not_checked; der historische Prüfkern 0.4 liest eine getrennte Normalform."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/condition"
+   },
+   "canonical_owner_area": "crosscut_contract",
+   "canonical_owner_label_de": "Querliegend: Auftrag und Bedingungen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "ki",
+    "rechtsraum",
+    "risiko"
+   ]
+  },
+  {
+   "id": "F45",
+   "canonical_predicate": "condition.force",
+   "label_de": "Verbindlichkeit der Bedingung",
+   "subject_types": [
+    "condition"
+   ],
+   "scope_de": "Bedingung und anwendbarer Auftrag",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "condition_force"
+   },
+   "unit": null,
+   "definition_de": "Ob eine anwendbare Vorgabe bindend oder bevorzugt ist; Default ist Herkunft, kein dritter Verbindlichkeitswert.",
+   "required_when_de": "Bei jeder Bedingung, die Auswahl oder Rang beeinflussen darf.",
+   "multiple_value_logic_de": "Ein Wert pro Bedingung und Scope; Widerspruch nicht durch Mittelwert verdecken.",
+   "source_review_policy": "user_contract",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Harte Erfüllung vor weicher Ordnung; Forschungshinweis nicht automatisch zum Muss machen.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Die Nutzerin bevorzugt Partnerarbeit, verlangt aber einen eigenen Nachweis.",
+   "counterexample_de": "Viele Präferenzpunkte kompensieren einen fehlenden verlangten Nachweis.",
+   "legacy_facet_ids": [],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "enum": [
+     "force.binding",
+     "force.preference"
+    ]
+   },
+   "canonical_owner_area": "crosscut_contract",
+   "canonical_owner_label_de": "Querliegend: Auftrag und Bedingungen",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F46",
+   "canonical_predicate": "pattern.occurrence_binding",
+   "label_de": "Konkrete Musterverwendung",
+   "subject_types": [
+    "pattern_occurrence"
+   ],
+   "scope_de": "Muster-/Variantenrevision und genau dieses Vorkommen im Plan",
+   "value_type": {
+    "kind": "record",
+    "record_type": "pattern_binding"
+   },
+   "unit": null,
+   "definition_de": "Bindet die Aktivitäten eines konkreten Einsatzes an dessen Muster und Kernbedingungen.",
+   "required_when_de": "Wenn ein benanntes Muster mit Kernschritten zugesagt wird.",
+   "multiple_value_logic_de": "Jedes Vorkommen besitzt eine eigene ID; Schritte anderer Vorkommen ergänzen seinen Kern nicht.",
+   "source_review_policy": "identity",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Prüft Identität und vollständige Verwendung ohne Methodenvermehrung für bloße Parameterwerte.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Zwei Einsätze derselben Methode haben unterschiedliche Vorkommens-IDs.",
+   "counterexample_de": "Der Einstieg aus dem ersten Einsatz vervollständigt den fehlenden Einstieg im zweiten.",
+   "legacy_facet_ids": [
+    "C1",
+    "D2"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/pattern_binding"
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F47",
+   "canonical_predicate": "classification.profile",
+   "label_de": "Benannte interpretierende oder beschreibende Klassifikation",
+   "subject_types": [
+    "pattern_variant",
+    "activity",
+    "content"
+   ],
+   "scope_de": "Explizites Schema, Version, Gegenstand und Grund",
+   "value_type": {
+    "kind": "record",
+    "record_type": "classification"
+   },
+   "unit": null,
+   "definition_de": "Ein eng abgegrenztes Profil aus A1, A2, A3 oder B1; keine selbstständige Wirkungs- oder Anforderungsbehauptung.",
+   "required_when_de": "Optional für Suche/Erklärung; nötig, wenn gerade diese Klassifikation zur Begründung verwendet wird.",
+   "multiple_value_logic_de": "Je Schema eigene Aussage; mehrere Tags sind keine gemeinsame Muss-Liste und kein globaler Score.",
+   "source_review_policy": "interpretive",
+   "source_refs": [
+    "architecture",
+    "legacy_facets",
+    "abschlussbericht"
+   ],
+   "decision_effect_de": "Suche und Begründung; ICAP erhält keine numerische Rangfolge.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Eine Aufgabe verlangt neue Begründungen und wird dafür konstruktiv klassifiziert.",
+   "counterexample_de": "Partnerformat allein erzeugt interaktiv und einen Qualitätsbonus.",
+   "legacy_facet_ids": [
+    "A1",
+    "A2",
+    "A3",
+    "B1"
+   ],
+   "validation_rules_de": [
+    "ICAP und verwandte Interpretationen nicht allein aus Medium, Sozialform oder Produkt ableiten. F47 ist kein allgemeines Feld für sämtliche Lerntheorien und erzeugt keinen automatischen Rangbonus."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/classification"
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
+   "eingabekategorien_3_0": [
+    "funktion"
+   ]
+  },
+  {
+   "id": "F48",
+   "canonical_predicate": "content.knowledge_reference",
+   "label_de": "Zusätzlicher Wissensbezug",
+   "subject_types": [
+    "content",
+    "task"
+   ],
+   "scope_de": "Konkreter Gegenstand und Aufgabe, nicht Methodenname allein",
+   "value_type": {
+    "kind": "term_ref",
+    "vocabulary_id": "knowledge_reference"
+   },
+   "unit": null,
+   "definition_de": "Beschreibung von Einzelangaben, Konzepten, Verfahrenswissen oder Wissen über eigenes Lernen.",
+   "required_when_de": "Optional; nur für Entscheidungen nutzen, deren Relevanz konkret begründet ist.",
+   "multiple_value_logic_de": "Mehrfachbezüge möglich; nie mit mehreren Nachbedingungen automatisch kreuzen.",
+   "source_review_policy": "interpretive",
+   "source_refs": [
+    "architecture",
+    "legacy_rules"
+   ],
+   "decision_effect_de": "Beschreibt fachlichen Bezug; ersetzt weder Handlung noch Körperausführung noch Zielkriterium.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Eine Aufgabe erklärt Bedingungen eines Verfahrens.",
+   "counterexample_de": "Psychomotorik wird als siebte Wissensart mit einem Konzept-Quiz abgedeckt.",
+   "legacy_facet_ids": [
+    "D1"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "type": "string",
+    "enum": [
+     "knowledge.factual",
+     "knowledge.conceptual",
+     "knowledge.procedural",
+     "knowledge.metacognitive"
+    ]
+   },
+   "canonical_owner_area": "contents",
+   "canonical_owner_label_de": "Inhalte und Gegenstände",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F49",
+   "canonical_predicate": "task.context_relation",
+   "label_de": "Aufgabenrahmen und Bezugspraktik",
+   "subject_types": [
+    "task"
+   ],
+   "scope_de": "Konkrete Aufgabe, Praxis und ausdrücklich relevante Abweichungen",
+   "value_type": {
+    "kind": "record",
+    "record_type": "task_context"
+   },
+   "unit": null,
+   "definition_de": "Ob und wie eine Aufgabe abstrakt, simuliert oder als tatsächliche Praxis angelegt ist.",
+   "required_when_de": "Wenn Praxisnähe, Authentizität oder reale Folgen für den Auftrag entscheidend sind.",
+   "multiple_value_logic_de": "Ein Bezug pro Praktik/Teilaufgabe; unterschiedliche Kontexte nicht zu einer Qualitätszahl verdichten.",
+   "source_review_policy": "interpretive",
+   "source_refs": [
+    "architecture"
+   ],
+   "decision_effect_de": "Unterstützt Aufgabenpassung; kein genereller Vorteil authentischer Aufgaben behauptet.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Ein simulierter Beratungsfall mit benannten Vereinfachungen.",
+   "counterexample_de": "Ein methodischer Name Projekt garantiert eine reale berufliche Situation.",
+   "legacy_facet_ids": [
+    "D1"
+   ],
+   "validation_rules_de": [],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/task_context"
+   },
+   "canonical_owner_area": "contents",
+   "canonical_owner_label_de": "Inhalte und Gegenstände",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "eingabekategorien_3_0": [
+    "aufgabenrahmen"
+   ]
+  },
+  {
+   "id": "F50",
+   "canonical_predicate": "adaptation.goal_effect",
+   "label_de": "Geprüfter Bezug einer Änderung zum Zielvertrag",
+   "subject_types": [
+    "adaptation"
+   ],
+   "scope_de": "Geänderte Handlung und betroffene Ziel-/Nachweisverträge",
+   "value_type": {
+    "kind": "record",
+    "record_type": "goal_effect"
+   },
+   "unit": null,
+   "definition_de": "Begründeter Erhalt, fachlich klare Änderung oder noch ungeklärte Zielwirkung; der separate decision_state beschreibt Vorschlag, Übernahme oder Ablehnung.",
+   "required_when_de": "Wenn eine Anpassung auf Zielgleichheit geprüft, als Zieländerung vorgeschlagen oder übernommen wird.",
+   "multiple_value_logic_de": "Je betroffenem Zielvertrag eigene Aussage; Erhalt eines Ziels bestätigt nicht sämtliche anderen.",
+   "source_review_policy": "interpretive",
+   "source_refs": [
+    "architecture",
+    "abschlussbericht"
+   ],
+   "decision_effect_de": "Kennzeichnet fachliche Folgen getrennt von der Entscheidung. changed + proposed braucht keine erfundene Autorisierung; changed + adopted braucht einen nachvollziehbaren Autorisierungsbezug.",
+   "missing_value_policy": "unknown",
+   "coding_example_de": "Eine Ausgabeform wechselt, die verlangte eigene Begründung und ihr Maßstab bleiben erhalten.",
+   "counterexample_de": "Dasselbe A1-Label wird als Beleg vollständiger Zielgleichheit verwendet.",
+   "legacy_facet_ids": [
+    "B3",
+    "D1",
+    "B4"
+   ],
+   "validation_rules_de": [
+    "Für goal_effect.changed ist decision_state Pflicht. proposed/adopted/rejected ändern die fachliche Wirkung nicht.",
+    "changed + adopted verlangt authorization_ref. Das Schema prüft die Form. Die Existenz, Zuständigkeit und der Inhalt dieser geschachtelten Referenz müssen zusätzlich implementiert und geprüft werden; der mitgelieferte Austauschprüfer bestätigt sie nicht.",
+    "Eine bestätigte Entscheidung darf goal_effect.unresolved nicht still in preserved oder changed umwandeln. Bei anderen Legacy-Werten kann decision_state fehlen und bleibt dann unknown_legacy.",
+    "Eine Zielwirkung bestätigt nicht automatisch die Einhaltung anderer harter Anforderungen oder Entscheidungsrechte. Jede konstruktive Alternative ist ein neuer, erneut zu prüfender Planstand."
+   ],
+   "definition_review_status": "proposal_unreviewed",
+   "value_schema": {
+    "$ref": "#/$defs/goal_effect"
+   },
+   "canonical_owner_area": "activities",
+   "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
+   "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
+   "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
+   "eingabekategorien_3_0": []
+  },
+  {
+   "id": "F51",
+   "label_de": "Bildungskontext",
+   "subject_types": [
+    "participant_set"
+   ],
+   "canonical_predicate": "participant.education_context",
+   "value_schema": {
+    "type": "object",
+    "properties": {
+     "sectors": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "enum": [
+        "sector.early",
+        "sector.school",
+        "sector.vocational",
+        "sector.higher",
+        "sector.adult",
+        "sector.informal"
+       ]
+      },
+      "minItems": 1,
+      "uniqueItems": true
+     },
+     "local_context": {
+      "type": "object",
+      "properties": {
+       "label": {
+        "type": "string",
+        "minLength": 1
+       },
+       "education_system_ref": {
+        "type": "string",
+        "minLength": 1
+       },
+       "local_code": {
+        "type": "string",
+        "minLength": 1
+       },
+       "version": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "label"
+      ],
+      "additionalProperties": false
+     },
+     "isced_programme_level": {
+      "type": "object",
+      "properties": {
+       "scheme": {
+        "const": "ISCED"
+       },
+       "version": {
+        "const": "2011"
+       },
+       "level": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 8
+       },
+       "national_mapping_ref": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "scheme",
+       "version",
+       "level"
+      ],
+      "additionalProperties": false
+     },
+     "isced_attainment_level": {
+      "type": "object",
+      "properties": {
+       "scheme": {
+        "const": "ISCED"
+       },
+       "version": {
+        "const": "2011"
+       },
+       "level": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 8
+       },
+       "national_mapping_ref": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "scheme",
+       "version",
+       "level"
+      ],
+      "additionalProperties": false
+     },
+     "age_range": {
+      "type": "object",
+      "properties": {
+       "unit": {
+        "const": "years"
+       },
+       "minimum": {
+        "type": "number",
+        "minimum": 0
+       },
+       "maximum": {
+        "type": "number",
+        "minimum": 0
+       },
+       "as_of": {
+        "type": "string",
+        "format": "date"
+       },
+       "source_ref": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "unit",
+       "source_ref"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+       {
+        "required": [
+         "minimum"
+        ]
+       },
+       {
+        "required": [
+         "maximum"
+        ]
+       }
+      ]
+     }
+    },
+    "required": [],
+    "additionalProperties": false,
+    "minProperties": 1
+   },
+   "definition_de": "Benannter Bildungskontext einer Personenmenge. Sektoren dürfen sich überlagern. Lokale Klassen-/Programmbezeichnungen, ISCED-Programmlevel, ISCED-Abschlussniveau und Alter sind verschiedene Aussagen; sie erzeugen keine Fähigkeitsdiagnose.",
+   "migration_06": [
+    "sector → sectors mit genau einem Element, ohne daraus Exklusivität abzuleiten.",
+    "local_label → local_context.label.",
+    "isced_level nur nach geprüfter Klärung der Bedeutung in programme oder attainment überführen; sonst den Originalwert im Migrationsbeleg erhalten und die neue Klassifikation offen lassen.",
+    "age_min/age_max nur mit dokumentierter Einheit/Quelle in age_range überführen; fehlende Herkunft nicht erfinden."
+   ],
+   "scope_de": "Konkreter Träger, Materialstand, Inhalt und benannte Personenmenge; Herkunft und Geltung stehen an jeder Aussage.",
+   "value_type": {
+    "kind": "record"
+   },
+   "unit": null,
+   "required_when_de": "Wenn die Angabe für den Auftrag oder einen konkret beanspruchten Abgleich erforderlich ist; kein allgemeines Pflichtfeld.",
+   "multiple_value_logic_de": "Unabhängige Aussagen getrennt; all/any bzw. Teilgruppen ausdrücklich im Auftrag binden.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ],
+   "decision_effect_de": "Ermöglicht präzises Erfassen und begrenztes Prüfen; keine automatische Eignungs-, Wirkungs- oder Rechtezusage.",
+   "missing_value_policy": "unknown",
+   "legacy_facet_ids": [],
+   "validation_rules_de": [
+    "Jede angegebene Information behält Scope und Herkunft; Angaben mit verschiedener Herkunft oder Wissenslage in getrennten F51-Aussagen führen. Nur überlappende Felder mit identischem Scope auf Widerspruch prüfen.",
+    "minimum <= maximum für age_range prüfen; Jahre als Einheit ausdrücklich, keine Ableitung von Alter aus Klasse.",
+    "ISCED-Programmlevel und Abschlussniveau nicht austauschbar; für Klassencode → ISCED eine benannte nationale Mapping-Version verlangen. Fehlende Mappingprüfung bleibt not_checked.",
+    "F51 wird nicht direkt an pattern_variant gesetzt. Muster adressieren Zielkontexte über anwendbare Bedingungen bzw. typisierte Parameter. Unbekannte Eignung ist kein Ausschluss."
+   ],
+   "definition_review_status": "proposal_reviewed_in_this_audit",
+   "canonical_owner_area": "participants",
+   "eingabekategorien_3_0": [
+    "stufe"
+   ]
+  },
+  {
+   "id": "F52",
+   "label_de": "Fach- oder Themenbereich",
+   "subject_types": [
+    "content",
+    "pattern_variant"
+   ],
+   "canonical_predicate": "content.domain_classification",
+   "value_schema": {
+    "type": "object",
+    "properties": {
+     "local_label": {
+      "type": "string",
+      "minLength": 1
+     },
+     "local_scheme_ref": {
+      "type": "string",
+      "minLength": 1
+     },
+     "classifications": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "scheme": {
+         "const": "ISCED-F"
+        },
+        "version": {
+         "const": "2013"
+        },
+        "code": {
+         "type": "string",
+         "pattern": "^[0-9]{2,4}$"
+        },
+        "mapping_relation": {
+         "type": "string",
+         "enum": [
+          "exact",
+          "broader",
+          "narrower",
+          "related",
+          "unreviewed"
+         ]
+        },
+        "mapping_ref": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "required": [
+        "scheme",
+        "version",
+        "code",
+        "mapping_relation"
+       ],
+       "additionalProperties": false
+      },
+      "minItems": 1
+     }
+    },
+    "required": [],
+    "additionalProperties": false,
+    "anyOf": [
+     {
+      "required": [
+       "local_label"
+      ]
+     },
+     {
+      "required": [
+       "classifications"
+      ]
+     }
+    ]
+   },
+   "definition_de": "Lokale Fach-/Themenbezeichnung und optionale versionierte Zuordnungen zu einer externen Klassifikation. Am Muster bezeichnet die Angabe typische Einsatzbereiche, keine ausschließliche fachliche Eignung.",
+   "migration_06": [
+    "local_label unverändert übernehmen.",
+    "iscedf_code → classifications[0] mit scheme ISCED-F, version 2013, mapping_relation unreviewed, sofern keine geprüfte Mappingquelle vorliegt. Originalabbildung erhalten."
+   ],
+   "scope_de": "Konkreter Träger, Materialstand, Inhalt und benannte Personenmenge; Herkunft und Geltung stehen an jeder Aussage.",
+   "value_type": {
+    "kind": "record"
+   },
+   "unit": null,
+   "required_when_de": "Wenn die Angabe für den Auftrag oder einen konkret beanspruchten Abgleich erforderlich ist; kein allgemeines Pflichtfeld.",
+   "multiple_value_logic_de": "Unabhängige Aussagen getrennt; all/any bzw. Teilgruppen ausdrücklich im Auftrag binden.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ],
+   "decision_effect_de": "Ermöglicht präzises Erfassen und begrenztes Prüfen; keine automatische Eignungs-, Wirkungs- oder Rechtezusage.",
+   "missing_value_policy": "unknown",
+   "legacy_facet_ids": [],
+   "validation_rules_de": [
+    "Codeform und Mitgliedschaft getrennt prüfen. Der Regex ist ausdrücklich nur eine Formprüfung. Ohne autoritativen ISCED-F-2013-Codelistensnapshot ist Mitgliedschaft not_checked.",
+    "ISCED-F klassifiziert Bildungsprogramme und Qualifikationen nach Fachfeldern; Verwendung als Inhaltsindex ist eine dokumentierte FMT-Abbildung. Keine automatische exakte Gleichsetzung von acht Altbereichen mit sämtlichen Schul-/Themenfächern.",
+    "Mehrfachzuordnungen und lokale Bezeichnungen sind zulässig. mapping_relation=unreviewed darf keine harte Eignungsbestätigung oder Ausschlussregel auslösen.",
+    "Keine Ableitung von Vorwissen, Leistungsniveau, Klasse oder Altersgrenze aus F52."
+   ],
+   "definition_review_status": "proposal_reviewed_in_this_audit",
+   "canonical_owner_area": "contents",
+   "eingabekategorien_3_0": [
+    "fach"
+   ]
+  },
+  {
+   "id": "F53",
+   "label_de": "Vorwissen zu einem Inhalt",
+   "subject_types": [
+    "participant_set"
+   ],
+   "canonical_predicate": "participant.prior_knowledge_for_content",
+   "value_schema": {
+    "type": "object",
+    "properties": {
+     "content_ref": {
+      "type": "string",
+      "minLength": 1
+     },
+     "level": {
+      "type": "string",
+      "enum": [
+       "prior.none",
+       "prior.basic",
+       "prior.solid"
+      ]
+     },
+     "coverage": {
+      "type": "object",
+      "properties": {
+       "quantifier": {
+        "type": "string",
+        "enum": [
+         "all",
+         "some",
+         "known_members",
+         "aggregate",
+         "unspecified"
+        ]
+       },
+       "member_refs": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+       },
+       "aggregation_ref": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "quantifier"
+      ],
+      "additionalProperties": false,
+      "allOf": [
+       {
+        "if": {
+         "properties": {
+          "quantifier": {
+           "const": "known_members"
+          }
+         },
+         "required": [
+          "quantifier"
+         ]
+        },
+        "then": {
+         "required": [
+          "member_refs"
+         ]
+        }
+       },
+       {
+        "if": {
+         "properties": {
+          "quantifier": {
+           "const": "aggregate"
+          }
+         },
+         "required": [
+          "quantifier"
+         ]
+        },
+        "then": {
+         "required": [
+          "aggregation_ref"
+         ]
+        }
+       }
+      ]
+     },
+     "rubric_ref": {
+      "type": "string",
+      "minLength": 1
+     },
+     "assessment_ref": {
+      "type": "string",
+      "minLength": 1
+     },
+     "basis": {
+      "type": "string",
+      "enum": [
+       "self_report",
+       "teacher_judgment",
+       "assessment",
+       "legacy_unspecified"
+      ]
+     },
+     "as_of": {
+      "type": "string",
+      "format": "date"
+     }
+    },
+    "required": [
+     "content_ref",
+     "level",
+     "coverage"
+    ],
+    "additionalProperties": false
+   },
+   "definition_de": "Inhaltsbezogener Vorwissensbefund für eine benannte Personenmenge mit ausdrücklicher Reichweite. Die drei Stufen sind ein FMT-Bedienvokabular und benötigen für entscheidungswirksame Vergleiche einen nachvollziehbaren Maßstab. Fehlende Information ist unknown, niemals prior.none.",
+   "migration_06": [
+    "content_ref und level erhalten.",
+    "Fehlende Reichweite ausdrücklich coverage.quantifier=unspecified und basis=legacy_unspecified; Review vor entscheidungswirksamer Nutzung.",
+    "Keine erfundene Rubrik, Messung, Geltung oder Mitgliederliste ergänzen."
+   ],
+   "scope_de": "Konkreter Träger, Materialstand, Inhalt und benannte Personenmenge; Herkunft und Geltung stehen an jeder Aussage.",
+   "value_type": {
+    "kind": "record"
+   },
+   "unit": null,
+   "required_when_de": "Wenn die Angabe für den Auftrag oder einen konkret beanspruchten Abgleich erforderlich ist; kein allgemeines Pflichtfeld.",
+   "multiple_value_logic_de": "Unabhängige Aussagen getrennt; all/any bzw. Teilgruppen ausdrücklich im Auftrag binden.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ],
+   "decision_effect_de": "Ermöglicht präzises Erfassen und begrenztes Prüfen; keine automatische Eignungs-, Wirkungs- oder Rechtezusage.",
+   "missing_value_policy": "unknown",
+   "legacy_facet_ids": [],
+   "validation_rules_de": [
+    "content_ref und alle member_refs müssen auflösbar sein; benannte Mitglieder müssen zur Personenmenge gehören.",
+    "some/aggregate/unspecified darf nicht als all gelesen werden. Heterogenität durch Teilgruppen oder einzelne Befunde erhalten.",
+    "rubric_ref und basis können beim bloßen Erfassen fehlen; ohne anwendbare Rubrik/Befundgrundlage keine quantitative Schwelle oder zwingende Unterrichtsempfehlung ableiten.",
+    "Vorwissensbefunde sind zeit- und inhaltsgebunden; as_of bzw. vorhandene äußere zeitliche Geltung verwenden. Keine Gleichsetzung von Bildungsstufe und Vorwissen."
+   ],
+   "definition_review_status": "proposal_reviewed_in_this_audit",
+   "canonical_owner_area": "participants",
+   "eingabekategorien_3_0": [
+    "vorwissen"
+   ]
+  },
+  {
+   "id": "F54",
+   "label_de": "Sprache einer Aktivität oder eines Materials",
+   "subject_types": [
+    "activity",
+    "material"
+   ],
+   "canonical_predicate": "delivery.language",
+   "value_schema": {
+    "type": "string",
+    "minLength": 1
+   },
+   "definition_de": "Sprach-Tag nach BCP 47 für eine konkret bezeichnete Aktivität oder Materialfassung. Well-formedness, Registrierung und Eignung für konkrete Lernende sind verschiedene Prüfungen.",
+   "migration_06": [
+    "Gültige ursprüngliche Strings erhalten; ein normalisierter Vergleichswert kann zusätzlich berechnet werden. Original-Tag nicht vernichten.",
+    "Vom alten Regex akzeptierte Werte mit vollständigem Parser erneut prüfen. Abgelehnte Altwerte als Migrationsproblem behalten, nicht durch und oder de ersetzen."
+   ],
+   "scope_de": "Konkreter Träger, Materialstand, Inhalt und benannte Personenmenge; Herkunft und Geltung stehen an jeder Aussage.",
+   "value_type": {
+    "kind": "string"
+   },
+   "unit": null,
+   "required_when_de": "Wenn die Angabe für den Auftrag oder einen konkret beanspruchten Abgleich erforderlich ist; kein allgemeines Pflichtfeld.",
+   "multiple_value_logic_de": "Unabhängige Aussagen getrennt; all/any bzw. Teilgruppen ausdrücklich im Auftrag binden.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ],
+   "decision_effect_de": "Ermöglicht präzises Erfassen und begrenztes Prüfen; keine automatische Eignungs-, Wirkungs- oder Rechtezusage.",
+   "missing_value_policy": "unknown",
+   "legacy_facet_ids": [],
+   "validation_rules_de": [
+    "RFC-5646-Strukturprüfung mit zusätzlichen Duplikatsperren für Varianten und Singletons. Registrierung, Preferred-Value-Normalisierung, Prefix-/Extension-Bedingungen und Eignung bleiben gesondert ungeprüft; kein einfacher Regex als Vollvalidierung.",
+    "Registrierungsprüfung gegen einen benannten IANA-Snapshot separat; ohne Snapshot not_checked. Private-use-Tags sind möglich, ihre Bedeutung ist nur bei expliziter Vereinbarung austauschbar.",
+    "Mehrere Sprachen durch gescopte Aussagen/Materialversionen erhalten; instruktionale Sprache, Eingabesprache und verlangte Ausgabesprache nicht still gleichsetzen. Alternative oder gemeinsam erforderliche Sprachen im Auftrag mit any/all binden.",
+    "Ein valider Sprach-Tag bestätigt weder Sprachniveau noch persönliche Zugänglichkeit."
+   ],
+   "definition_review_status": "proposal_reviewed_in_this_audit",
+   "canonical_owner_area": "activities",
+   "eingabekategorien_3_0": [
+    "sprache_unterricht",
+    "sprachniveau"
+   ]
+  },
+  {
+   "id": "F55",
+   "label_de": "Lizenz- oder Zugänglichkeitsaussage zu Material",
+   "subject_types": [
+    "material"
+   ],
+   "canonical_predicate": "material.license_or_accessibility_claim",
+   "value_schema": {
+    "oneOf": [
+     {
+      "type": "object",
+      "properties": {
+       "claim_kind": {
+        "const": "license"
+       },
+       "identifier": {
+        "oneOf": [
+         {
+          "type": "object",
+          "properties": {
+           "scheme": {
+            "const": "uri"
+           },
+           "value": {
+            "type": "string",
+            "format": "uri",
+            "minLength": 1
+           }
+          },
+          "required": [
+           "scheme",
+           "value"
+          ],
+          "additionalProperties": false
+         },
+         {
+          "type": "object",
+          "properties": {
+           "scheme": {
+            "const": "spdx-expression"
+           },
+           "value": {
+            "type": "string",
+            "minLength": 1
+           }
+          },
+          "required": [
+           "scheme",
+           "value"
+          ],
+          "additionalProperties": false
+         }
+        ]
+       },
+       "applies_to_component_ref": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "claim_kind",
+       "identifier"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "claim_kind": {
+        "const": "accessibility_feature"
+       },
+       "feature_ref": {
+        "type": "string",
+        "minLength": 1
+       },
+       "result": {
+        "type": "string",
+        "enum": [
+         "present",
+         "absent"
+        ]
+       },
+       "language_tag": {
+        "type": "string",
+        "minLength": 1
+       },
+       "test_context_ref": {
+        "type": "string",
+        "minLength": 1
+       }
+      },
+      "required": [
+       "claim_kind",
+       "feature_ref",
+       "result"
+      ],
+      "additionalProperties": false
+     },
+     {
+      "type": "object",
+      "properties": {
+       "claim_kind": {
+        "const": "accessibility_conformance"
+       },
+       "standard_uri": {
+        "type": "string",
+        "format": "uri"
+       },
+       "standard_version": {
+        "type": "string",
+        "minLength": 1
+       },
+       "conformance_level": {
+        "type": "string",
+        "minLength": 1
+       },
+       "scope_material_refs": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        },
+        "minItems": 1,
+        "uniqueItems": true
+       },
+       "assessment_ref": {
+        "type": "string",
+        "minLength": 1
+       },
+       "result": {
+        "type": "string",
+        "enum": [
+         "conforms",
+         "does_not_conform",
+         "partial"
+        ]
+       }
+      },
+      "required": [
+       "claim_kind",
+       "standard_uri",
+       "standard_version",
+       "scope_material_refs",
+       "assessment_ref",
+       "result"
+      ],
+      "additionalProperties": false
+     }
+    ]
+   },
+   "definition_de": "Eine typisierte Aussage über die Lizenz, ein konkretes Zugänglichkeitsmerkmal oder eine begrenzte Konformitätsbehauptung zu einer Materialfassung. Jede Aussage trägt eigene Herkunft und Wissenslage. Keiner der drei Typen bestätigt die beiden anderen.",
+   "migration_06": [
+    "license_uri in einen einzelnen license-Claim überführen, nur nach überprüfbarer Unterscheidung von URI und SPDX-Ausdruck. Unsicherer Typ bleibt Reviewfall mit erhaltenem Original.",
+    "Jeden accessibility-Listeneintrag separat auf definierten feature_ref abbilden; Herkunft als legacy/reported erhalten. Nicht auflösbare Freitextmerkmale bleiben ungeprüfte Migrationsnotiz.",
+    "Eine leere Accessibility-Liste erzeugt keine Abwesenheits- oder Konformitätsaussage. Ein Wort wie barrierefrei erzeugt keine WCAG-Konformität."
+   ],
+   "scope_de": "Konkreter Träger, Materialstand, Inhalt und benannte Personenmenge; Herkunft und Geltung stehen an jeder Aussage.",
+   "value_type": {
+    "kind": "record"
+   },
+   "unit": null,
+   "required_when_de": "Wenn die Angabe für den Auftrag oder einen konkret beanspruchten Abgleich erforderlich ist; kein allgemeines Pflichtfeld.",
+   "multiple_value_logic_de": "Unabhängige Aussagen getrennt; all/any bzw. Teilgruppen ausdrücklich im Auftrag binden.",
+   "source_review_policy": "operational",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ],
+   "decision_effect_de": "Ermöglicht präzises Erfassen und begrenztes Prüfen; keine automatische Eignungs-, Wirkungs- oder Rechtezusage.",
+   "missing_value_policy": "unknown",
+   "legacy_facet_ids": [],
+   "validation_rules_de": [
+    "Ein F55-Objekt enthält genau einen claim_kind; {} ist keine bekannte Aussage. Fehlende Lizenz-/Zugangsinformation bleibt in der entsprechenden Prüfung unknown.",
+    "URI-Syntax, SPDX-Ausdruckssyntax, Registermitgliedschaft und materielle Rechte sind getrennte Prüfungen. Ein syntaktisch gültiger Lizenzbezeichner ist kein Rechtebeleg.",
+    "feature_ref muss aus einem versionierten Vokabular/Overlay auflösbar sein. Sprach- und Nutzungskontext können entscheidend sein; ein Feature allein bestätigt keine allgemeine Barrierefreiheit.",
+    "Bei accessibility_conformance assessment_ref, Materialscope, Standardversion und gegebenenfalls Konformitätsstufe auflösen; für WCAG muss der Befund den tatsächlich geprüften Webseiten-/Prozessumfang und Prüfkontext tragen. Unaufgelöste Referenz niemals als verified behandeln.",
+    "Die Verwendbarkeit für einen konkreten Unterrichtszweck ist eine gesonderte, an den Nutzungsvorgang und den Zugangskontext gebundene Prüfung."
+   ],
+   "definition_review_status": "proposal_reviewed_in_this_audit",
+   "canonical_owner_area": "resources",
+   "eingabekategorien_3_0": [
+    "lizenz",
+    "offenlegung"
+   ]
+  }
+ ]
+}

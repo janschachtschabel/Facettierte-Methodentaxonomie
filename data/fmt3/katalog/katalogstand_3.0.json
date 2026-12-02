@@ -1,0 +1,98 @@
+{
+ "id": "fmt-katalogstand",
+ "version": "3.0.0",
+ "muster": 314,
+ "aussagen": 4444,
+ "reviewstatus": {
+  "unreviewed": 4444
+ },
+ "aussagen_je_merkmal": {
+  "F47": 2113,
+  "F37": 628,
+  "F24": 500,
+  "F48": 432,
+  "F26": 416,
+  "F27": 355
+ },
+ "muster_je_merkmal": {
+  "F24": 314,
+  "F26": 314,
+  "F27": 308,
+  "F37": 314,
+  "F48": 300,
+  "F47": 314
+ },
+ "suchbedarf": {
+  "F03": {
+   "zweck": "Lernhandlung (Hauptkriterium der Suche, Gate, Zusage)",
+   "muster_mit_aussage": 0,
+   "von": 314
+  },
+  "F14": {
+   "zweck": "Gruppengröße",
+   "muster_mit_aussage": 0,
+   "von": 314
+  },
+  "F37": {
+   "zweck": "Dauer",
+   "muster_mit_aussage": 314,
+   "von": 314
+  },
+  "F40": {
+   "zweck": "Raum- und Ressourcenleistung",
+   "muster_mit_aussage": 0,
+   "von": 314
+  },
+  "F41": {
+   "zweck": "Gerätekapazität",
+   "muster_mit_aussage": 0,
+   "von": 314
+  },
+  "F15": {
+   "zweck": "Lese-, Schreib-, Zugangsanforderungen",
+   "muster_mit_aussage": 0,
+   "von": 314
+  },
+  "F17": {
+   "zweck": "Wahl",
+   "muster_mit_aussage": 0,
+   "von": 314
+  },
+  "F18": {
+   "zweck": "Gruppierung",
+   "muster_mit_aussage": 0,
+   "von": 314
+  },
+  "F19": {
+   "zweck": "Austausch",
+   "muster_mit_aussage": 0,
+   "von": 314
+  },
+  "F44": {
+   "zweck": "Sicherheit, KI, Bedingungen",
+   "muster_mit_aussage": 0,
+   "von": 314
+  },
+  "F49": {
+   "zweck": "Aufgabenrahmen",
+   "muster_mit_aussage": 0,
+   "von": 314
+  },
+  "F24": {
+   "zweck": "Darstellung",
+   "muster_mit_aussage": 314,
+   "von": 314
+  },
+  "F26": {
+   "zweck": "räumliche Teilnahme",
+   "muster_mit_aussage": 314,
+   "von": 314
+  },
+  "F27": {
+   "zweck": "zeitliche Teilnahme",
+   "muster_mit_aussage": 308,
+   "von": 314
+  }
+ },
+ "folgerung": "Der Gesamtkatalog trägt die Suche noch nicht: Für die Lernhandlung (F03) und die meisten Prüfmerkmale gibt es keine Aussage; alle Aussagen sind ungeprüft. Die Referenzfreigabe gilt für den Pilotkatalog (23 Varianten). Abnahmeplan für App und Gesamtkatalog: IMPLEMENTIERUNG.md, Abschnitt 6."
+}

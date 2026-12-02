@@ -1,0 +1,17 @@
+{
+ "id": "B05",
+ "text": "Video zu Hause (20 Minuten), danach im Unterricht üben, 45 Minuten.",
+ "absicht": "zielpassung",
+ "angaben": {
+  "handlung": "act.execute_procedure",
+  "handlung_zuhause": "act.listen_watch",
+  "zeit_zuhause": 20,
+  "anzahl": 24,
+  "zeit": 45,
+  "raum": [
+   "schreibplatz"
+  ],
+  "netz": true,
+  "netz_zuhause": "teilweise"
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "id": "icap",
+ "version": "3.0.0",
+ "label_de": "A2: interpretierende ICAP-Klassifikation",
+ "closure": "extensible",
+ "max_terms_in_this_release": 4,
+ "default_decision_use": "descriptive",
+ "notes_de": "Die operationalen Beschreibungen sind Kodierhilfen. Keine neue wissenschaftliche Wirkungsbehauptung; keine numerische Ordnung im Katalog.",
+ "terms": [
+  {
+   "id": "icap.passive",
+   "pref_label_de": "Passiv",
+   "definition_de": "Der vorgesehene Auftrag verlangt in dieser Beschreibung vor allem rezeptive Zuwendung ohne zusätzlich sichtbaren Bearbeitungsauftrag.",
+   "counterexample_de": "Tatsächliche gedankliche Inaktivität einer Person daraus behaupten.",
+   "aliases": [
+    {
+     "label_de": "rezeptiv",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Beschreibt einen Auftrag unter Interpretationsvorbehalt, keinen inneren Zustand.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets",
+    "architecture"
+   ]
+  },
+  {
+   "id": "icap.active",
+   "pref_label_de": "Aktiv",
+   "definition_de": "Der Auftrag verlangt sichtbare Bearbeitung vorliegender Information, ohne dass daraus bereits eine neue inhaltliche Konstruktion folgen muss.",
+   "counterexample_de": "Jede körperliche Bewegung wird unabhängig vom Lerngegenstand als aktives Verarbeiten kodiert.",
+   "aliases": [
+    {
+     "label_de": "bearbeitend",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Nicht als gesicherte Rangstufe über passiv verwenden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets",
+    "architecture"
+   ]
+  },
+  {
+   "id": "icap.constructive",
+   "pref_label_de": "Konstruktiv",
+   "definition_de": "Der Auftrag verlangt eigene inhaltliche Ergänzungen, Schlussfolgerungen oder Darstellungen über das bloß Gegebene hinaus.",
+   "counterexample_de": "Eine vorgegebene Erklärung abschreiben erfüllt das Kriterium allein nicht.",
+   "aliases": [
+    {
+     "label_de": "selbst erzeugend",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Auftragsinhalt und tatsächliche Hervorbringung getrennt kodieren.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets",
+    "architecture"
+   ]
+  },
+  {
+   "id": "icap.interactive",
+   "pref_label_de": "Interaktiv",
+   "definition_de": "Der Auftrag ist auf wechselseitiges Aufgreifen und gemeinsames Weiterentwickeln inhaltlicher Beiträge angelegt.",
+   "counterexample_de": "Zwei Personen arbeiten schweigend nebeneinander oder tauschen nur vorgegebene Antworten.",
+   "aliases": [
+    {
+     "label_de": "ko-konstruktiv",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Partnerarbeit allein genügt nicht. Kein allgemeiner Qualitätsbonus und kein universelles I>C>A>P-Ranking.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets",
+    "architecture"
+   ]
+  }
+ ]
+}

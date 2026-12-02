@@ -1,0 +1,55 @@
+{
+ "id": "goal_profile_kinds",
+ "version": "3.0.0",
+ "label_de": "Deskriptive Zielprofilarten",
+ "closure": "extensible",
+ "max_terms_in_this_release": 4,
+ "default_decision_use": "descriptive",
+ "notes_de": "Nur im optionalen Zielprofil-Tag-Vertrag; keine F08-Wirkungsgarantie, keine Klassifikationsautomatik.",
+ "terms": [
+  {
+   "id": "goal.knowledge",
+   "pref_label_de": "Wissen",
+   "definition_de": "Optionale Beschreibung eines Zielprofils; konkrete Handlung, Gegenstand und Kriterien bleiben maßgeblich.",
+   "counterexample_de": "Eine Kategorie ersetzt keinen vollständigen Zielvertrag.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ]
+  },
+  {
+   "id": "goal.skill",
+   "pref_label_de": "Können",
+   "definition_de": "Optionale Beschreibung eines Zielprofils; konkrete Handlung, Gegenstand und Kriterien bleiben maßgeblich.",
+   "counterexample_de": "Eine Kategorie ersetzt keinen vollständigen Zielvertrag.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ]
+  },
+  {
+   "id": "goal.attitude",
+   "pref_label_de": "Haltung",
+   "definition_de": "Optionale Beschreibung eines Zielprofils; konkrete Handlung, Gegenstand und Kriterien bleiben maßgeblich.",
+   "counterexample_de": "Eine Kategorie ersetzt keinen vollständigen Zielvertrag.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ]
+  },
+  {
+   "id": "goal.self_regulation",
+   "pref_label_de": "Selbstregulation",
+   "definition_de": "Optionale Beschreibung eines Zielprofils; konkrete Handlung, Gegenstand und Kriterien bleiben maßgeblich.",
+   "counterexample_de": "Eine Kategorie ersetzt keinen vollständigen Zielvertrag.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ]
+  }
+ ]
+}

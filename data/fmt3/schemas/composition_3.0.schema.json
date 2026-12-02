@@ -1,0 +1,412 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fmt:composition:3.0.0",
+ "title": "FMT 0.7-feedback: begrenzte instanziierte Komposition",
+ "description": "Flacher endlicher Ablauf mit Artefaktversionen, Anschlussverträgen und expliziten Mustervorkommen. Eine korrekte Form ist keine Anschluss-, Kapazitäts- oder Lernwirksamkeitsprüfung.",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string",
+   "minLength": 1,
+   "pattern": "\\S"
+  },
+  "revision": {
+   "type": "string",
+   "minLength": 1,
+   "pattern": "\\S"
+  },
+  "schedule": {
+   "$ref": "#/$defs/schedule"
+  },
+  "artifacts": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/interface"
+   },
+   "maxItems": 1000
+  },
+  "dependencies": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/dependency"
+   },
+   "maxItems": 1000
+  },
+  "occurrences": {
+   "type": "array",
+   "items": {
+    "$ref": "#/$defs/occurrence"
+   },
+   "maxItems": 1000
+  },
+  "source_refs": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1,
+    "pattern": "\\S"
+   },
+   "minItems": 1
+  }
+ },
+ "required": [
+  "id",
+  "revision",
+  "schedule",
+  "artifacts",
+  "dependencies",
+  "occurrences",
+  "source_refs"
+ ],
+ "additionalProperties": false,
+ "$defs": {
+  "artifact": {
+   "type": "object",
+   "properties": {
+    "artifact_ref": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "contract_ref": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "artifact_ref",
+    "version",
+    "contract_ref"
+   ],
+   "additionalProperties": false
+  },
+  "window": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "start": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "end": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "location": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "id",
+    "start",
+    "end",
+    "location"
+   ],
+   "additionalProperties": false
+  },
+  "resource": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "capacity": {
+     "anyOf": [
+      {
+       "type": "integer",
+       "minimum": 0
+      },
+      {
+       "type": "null"
+      }
+     ]
+    },
+    "location": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "id",
+    "capacity",
+    "location"
+   ],
+   "additionalProperties": false
+  },
+  "activity": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "window_ref": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "location": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "start": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "end": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "participant_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+     },
+     "minItems": 1,
+     "uniqueItems": true
+    },
+    "resource_demands": {
+     "type": "object",
+     "propertyNames": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+     },
+     "additionalProperties": {
+      "type": "integer",
+      "minimum": 1
+     }
+    },
+    "participation": {
+     "enum": [
+      "perform",
+      "observe"
+     ]
+    }
+   },
+   "required": [
+    "id",
+    "window_ref",
+    "location",
+    "start",
+    "end",
+    "participant_ids",
+    "resource_demands",
+    "participation"
+   ],
+   "additionalProperties": false
+  },
+  "interface": {
+   "type": "object",
+   "properties": {
+    "activity_ref": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "inputs": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/artifact"
+     }
+    },
+    "outputs": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/artifact"
+     }
+    },
+    "outputs_complete": {
+     "type": "boolean"
+    }
+   },
+   "required": [
+    "activity_ref",
+    "inputs",
+    "outputs",
+    "outputs_complete"
+   ],
+   "additionalProperties": false
+  },
+  "dependency": {
+   "type": "object",
+   "properties": {
+    "producer": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "consumer": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "artifact_ref": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "version": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "contract_ref": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    }
+   },
+   "required": [
+    "producer",
+    "consumer",
+    "artifact_ref",
+    "version",
+    "contract_ref"
+   ],
+   "additionalProperties": false
+  },
+  "occurrence": {
+   "type": "object",
+   "properties": {
+    "occurrence_ref": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "pattern_ref": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "variant_ref": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "activity_refs": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+     },
+     "minItems": 1,
+     "uniqueItems": true
+    },
+    "required_core_roles": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+     },
+     "minItems": 1,
+     "uniqueItems": true
+    },
+    "role_bindings": {
+     "type": "object",
+     "propertyNames": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+     },
+     "additionalProperties": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+     }
+    }
+   },
+   "required": [
+    "occurrence_ref",
+    "pattern_ref",
+    "variant_ref",
+    "activity_refs",
+    "required_core_roles",
+    "role_bindings"
+   ],
+   "additionalProperties": false
+  },
+  "schedule": {
+   "type": "object",
+   "properties": {
+    "id": {
+     "type": "string",
+     "minLength": 1,
+     "pattern": "\\S"
+    },
+    "windows": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/window"
+     }
+    },
+    "resources": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/resource"
+     }
+    },
+    "activities": {
+     "type": "array",
+     "items": {
+      "$ref": "#/$defs/activity"
+     }
+    },
+    "participant_ids": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+     },
+     "minItems": 1,
+     "uniqueItems": true
+    },
+    "required_active_seconds": {
+     "type": "integer",
+     "minimum": 1
+    },
+    "source_refs": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+     },
+     "minItems": 1
+    }
+   },
+   "required": [
+    "windows",
+    "resources",
+    "activities",
+    "participant_ids",
+    "required_active_seconds",
+    "source_refs"
+   ],
+   "additionalProperties": false
+  }
+ },
+ "$comment": "Runtime checks resolve activity/member references, compare start/end values and artifact identities, inspect cycles, count occupancy and inspect core-role membership. Shared/nested occurrences can remain not_checked."
+}

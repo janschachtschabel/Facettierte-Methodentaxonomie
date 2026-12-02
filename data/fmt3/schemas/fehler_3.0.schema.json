@@ -1,0 +1,21 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fmt:fehler:3.0.0",
+ "title": "FMT 3.0 Eingabefehler",
+ "type": "object",
+ "required": [
+  "fehler",
+  "meldung"
+ ],
+ "properties": {
+  "fehler": {
+   "const": "EingabeFehler"
+  },
+  "meldung": {
+   "type": "string"
+  },
+  "kategorie": {
+   "type": "string"
+  }
+ }
+}

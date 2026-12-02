@@ -1,0 +1,38 @@
+{
+ "anfrage": "B02",
+ "anfrage_ref": "request:B02",
+ "original_input": {
+  "text": "Bitte plane verbindlich: Computerraum, 26 Lernende, 90 Minuten.",
+  "angaben": [
+   [
+    "geraete",
+    "je_person"
+   ],
+   [
+    "geraete_nutzung",
+    "pflicht"
+   ],
+   [
+    "anzahl",
+    26
+   ],
+   [
+    "zeit",
+    90
+   ],
+   [
+    "raum",
+    [
+     "schreibplatz"
+    ]
+   ]
+  ],
+  "absicht": "zielpassung",
+  "vertrag": "3.0.0"
+ },
+ "version": "3.0.0",
+ "ergebnis": "rueckfrage",
+ "frage": "Welche Tätigkeit sollen die Lernenden selbst ausführen?",
+ "liste": [],
+ "_hinweis": "gekürzt auf die ersten 5 Varianten; ungeprüfter Pilotkatalog (Modus streng)"
+}

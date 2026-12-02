@@ -1,0 +1,65 @@
+{
+ "id": "solution_path",
+ "version": "3.0.0",
+ "label_de": "Vorgabe des Bearbeitungswegs",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "path.prescribed",
+   "pref_label_de": "Weg vorgegeben",
+   "definition_de": "Wesentliche Bearbeitungsschritte sind im Auftrag vorgegeben.",
+   "counterexample_de": "Nur das Ergebnis ist vorgegeben; der Weg ist frei.",
+   "aliases": [
+    {
+     "label_de": "Rezept vorgegeben",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Nicht gleichbedeutend mit nur einer richtigen Lösung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "path.selectable",
+   "pref_label_de": "Aus Wegen wählbar",
+   "definition_de": "Mehrere bezeichnete oder begrenzte Wege stehen zur Auswahl.",
+   "counterexample_de": "Völlig freies Entwickeln eines eigenen Vorgehens.",
+   "aliases": [
+    {
+     "label_de": "Wahlweg",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Auswahl und eigenständige Entwicklung sind verschiedene Grade der Wegbestimmung, keine Werteskala.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "path.develop",
+   "pref_label_de": "Weg zu entwickeln",
+   "definition_de": "Die Bearbeitenden sollen einen wesentlichen Teil des Vorgehens selbst entwickeln.",
+   "counterexample_de": "Ein Verfahren wird nur auswendig nachgesprochen.",
+   "aliases": [
+    {
+     "label_de": "offener Lösungsweg",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Ein offener Weg bedeutet weder unklare Ziele noch fehlende Unterstützung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}
