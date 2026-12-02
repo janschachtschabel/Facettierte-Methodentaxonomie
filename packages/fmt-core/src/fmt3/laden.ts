@@ -8,6 +8,7 @@ import type {
   Altwerte,
   Eingabevertrag,
   Eingabevokabulare,
+  Fmt3Beispiel,
   Fmt3Bundle,
   Fmt3Data,
   MerkmaleDatei,
@@ -56,6 +57,18 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
     altwerte[id] = { titel: s.titel, werte: Object.fromEntries((s.werte || (s.gruppen || []).flatMap((g) => g.werte)).map((w) => [w.id, w.label])) };
   }
 
+  const beispiele: Fmt3Beispiel[] = fs
+    .readdirSync(path.join(basis, 'beispiele'))
+    .filter((f) => f.endsWith('.eingabe.json'))
+    .sort()
+    .map((f) => {
+      const name = f.slice(0, -'.eingabe.json'.length);
+      const eingabe = lies<Record<string, unknown>>(`beispiele/${f}`);
+      return { id: String(eingabe.id), name, eingabe, antwort: lies<Record<string, unknown>>(`beispiele/${name}.antwort.json`) };
+    });
+  const kurationsPfad = path.join(basis, 'kuratiert.json');
+  const kuratiertRoh = fs.existsSync(kurationsPfad) ? lies<Partial<NonNullable<Fmt3Data['kuratiert']>>>('kuratiert.json') : undefined;
+
   return {
     version: text('VERSION').trim(),
     referenzSha256: text('REFERENZ.sha256').trim().split(/\s+/)[0],
@@ -87,14 +100,17 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
     schemas,
     kopf,
     methoden,
-    altwerte
+    altwerte,
+    beispiele,
+    ...(kuratiertRoh ? { kuratiert: { katalogrevision: kuratiertRoh.katalogrevision ?? null, assertions: kuratiertRoh.assertions ?? [] } } : {})
   };
 }
 
-/** Bündel für die Web-App: alles außer der operativen Projektion der Methoden (die liest nur die Suche im Server). */
+/** Bündel für die Web-App: alles außer der operativen Projektion der Methoden und der Kuration (beides liest nur die Suche im Server). */
 export function baueFmt3Bundle(data: Fmt3Data): Fmt3Bundle {
+  const { kuratiert: _kuratiert, ...rest } = data;
   return {
-    ...data,
-    methoden: data.methoden.map(({ operativ: _operativ, ...rest }) => rest)
+    ...rest,
+    methoden: rest.methoden.map(({ operativ: _operativ, ...anzeige }) => anzeige)
   };
 }

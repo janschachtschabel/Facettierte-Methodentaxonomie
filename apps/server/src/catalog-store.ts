@@ -25,7 +25,7 @@ import {
   type FmtSubjectDetector,
   createSubjectDetector
 } from '@fmt/core';
-import { KennungIndex, type fmt3 } from '@fmt/core';
+import { KennungIndex, fmt3 } from '@fmt/core';
 import { baueFmt3Bundle } from '@fmt/core/fmt3-laden';
 import { loadModel2VecClassifier, type Model2VecClassifier } from './embeddings/model2vec.js';
 
@@ -81,14 +81,32 @@ export interface Fmt3Store {
   etag: string;
   /** Methoden nach Kennung; frühere Kennungen (weiterleitungen.json) führen zur aktuellen Methode. */
   methodenById: Map<string, fmt3.Methode3>;
+  /**
+   * Methodensuche (D4), einmal beim Start gebaut aus dist-data: operative Varianten aus `data.methoden[].operativ`,
+   * Vertrag und Aktionen aus `data`, Dokumenttexte aus den Bausteinen des Katalogbündels (nicht aus data/).
+   */
+  suche: fmt3.Fmt3Suche;
+  /** Standardmodus der Suche: kuratiert, sobald die Kuration geprüfte Aussagen enthält, sonst streng. */
+  modusStandard: fmt3.Fmt3Modus;
+  /** Binnendifferenzierung (E50/F50) mit den Vokabularen actions und capabilities. */
+  differenzierung: fmt3.Differenzierungspruefung;
 }
 
-/** Lädt FMT 3.0 aus dist-data/fmt3.data.json (geschrieben von build-artefacts aus data/fmt3). */
-export function loadFmt3Store(distDataDir: string, weiterleitungen?: Record<string, string>): Fmt3Store {
+/**
+ * Lädt FMT 3.0 aus dist-data/fmt3.data.json (geschrieben von build-artefacts aus data/fmt3). `bausteine` sind die
+ * Bausteine des Katalogbündels; die Suche liest daraus Kurzbeschreibung und Durchführung für die Textnähe.
+ */
+export function loadFmt3Store(
+  distDataDir: string,
+  weiterleitungen: Record<string, string> | undefined,
+  bausteine: ReadonlyArray<{ kennung: string; kurzbeschreibung?: unknown; durchfuehrung?: unknown }>
+): Fmt3Store {
   const data = JSON.parse(fs.readFileSync(path.join(distDataDir, 'fmt3.data.json'), 'utf8')) as fmt3.Fmt3Data;
   const bundle = baueFmt3Bundle(data);
   const bundleJson = JSON.stringify(bundle);
   const versionHash = crypto.createHash('sha256').update(bundleJson).digest('hex');
+  const bausteinById = new Map(bausteine.map((b) => [b.kennung, b] as const));
+  const begriffe = (id: string) => (data.vokabulare.find((v) => v.id === id)?.terms ?? []).map((t) => t.id);
   return {
     data,
     bundle,
@@ -98,7 +116,10 @@ export function loadFmt3Store(distDataDir: string, weiterleitungen?: Record<stri
     methodenById: new KennungIndex(
       data.methoden.map((m) => [m.kennung, m] as const),
       weiterleitungen
-    )
+    ),
+    suche: fmt3.erstelleSuche(fmt3.suchdatenAusFmt3(data, (k) => bausteinById.get(k))),
+    modusStandard: fmt3.hatGepruefteAussagen(data.kuratiert) ? 'kuratiert' : 'streng',
+    differenzierung: fmt3.erstelleDifferenzierungspruefung({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities') })
   };
 }
 
@@ -363,7 +384,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     anfrageSchemaJson,
     anfrageSchemaObj: JSON.parse(anfrageSchemaJson) as Record<string, unknown>,
     katalogJsonld: read(path.join('bausteine', 'katalog.jsonld')),
-    fmt3: loadFmt3Store(distDataDir, bundle.weiterleitungen),
+    fmt3: loadFmt3Store(distDataDir, bundle.weiterleitungen, bundle.bausteine),
     bausteineJsonld,
     beispieleJsonld
   };

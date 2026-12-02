@@ -103,6 +103,14 @@ describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
     expect(F3.altwerte.lernfunktion.werte.orientierung).toBe('Orientierung & Motivierung');
   });
 
+  it('sieben Beispielanfragen mit Referenzantwort; ohne kuratiert.json keine Kuration', () => {
+    expect(F3.beispiele.map((b) => b.id)).toEqual(['B01', 'B02', 'B03', 'B04', 'B05', 'B06', 'B07']);
+    expect(F3.beispiele[0].name).toBe('01_suche_zielpassung');
+    expect(F3.beispiele.every((b) => b.eingabe.id === b.id && typeof b.antwort === 'object')).toBe(true);
+    expect(fs.existsSync(path.join(DATA, 'fmt3', 'kuratiert.json'))).toBe(false);
+    expect(F3.kuratiert).toBeUndefined();
+  });
+
   it('Bündel für die Web-App: alles außer operativ', () => {
     const b = baueFmt3Bundle(F3);
     expect(b.methoden.length).toBe(314);
