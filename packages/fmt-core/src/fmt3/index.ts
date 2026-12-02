@@ -6,3 +6,4 @@ export * from './typen.js';
 export * from './anzeige.js';
 export * from './suche-index.js';
 export * from './differenzierung.js';
+export * from './kiHinweise.js';

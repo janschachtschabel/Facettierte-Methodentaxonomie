@@ -90,6 +90,10 @@ export interface Fmt3Store {
   modusStandard: fmt3.Fmt3Modus;
   /** Binnendifferenzierung (E50/F50) mit den Vokabularen actions und capabilities. */
   differenzierung: fmt3.Differenzierungspruefung;
+  /** Operative Varianten nach variant_id mit ihrer Methode (Namen in der kompakten Suchantwort). */
+  variantenById: Map<string, { methode: fmt3.Methode3; variante: fmt3.OperativeVariante }>;
+  /** Bedingungen der operativen Varianten nach ihrer Kennung (Vorbehalte des Methodenkatalogs im Klartext). */
+  bedingungen: Map<string, fmt3.OperativeBedingung>;
 }
 
 /**
@@ -106,6 +110,14 @@ export function loadFmt3Store(
   const bundleJson = JSON.stringify(bundle);
   const versionHash = crypto.createHash('sha256').update(bundleJson).digest('hex');
   const bausteinById = new Map(bausteine.map((b) => [b.kennung, b] as const));
+  const variantenById = new Map<string, { methode: fmt3.Methode3; variante: fmt3.OperativeVariante }>();
+  const bedingungen = new Map<string, fmt3.OperativeBedingung>();
+  for (const methode of data.methoden) {
+    for (const variante of methode.operativ ?? []) {
+      variantenById.set(variante.variant_id, { methode, variante });
+      for (const r of variante.requirements) bedingungen.set(r.id, r);
+    }
+  }
   const begriffe = (id: string) => (data.vokabulare.find((v) => v.id === id)?.terms ?? []).map((t) => t.id);
   return {
     data,
@@ -119,7 +131,9 @@ export function loadFmt3Store(
     ),
     suche: fmt3.erstelleSuche(fmt3.suchdatenAusFmt3(data, (k) => bausteinById.get(k))),
     modusStandard: fmt3.hatGepruefteAussagen(data.kuratiert) ? 'kuratiert' : 'streng',
-    differenzierung: fmt3.erstelleDifferenzierungspruefung({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities') })
+    differenzierung: fmt3.erstelleDifferenzierungspruefung({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities') }),
+    variantenById,
+    bedingungen
   };
 }
 

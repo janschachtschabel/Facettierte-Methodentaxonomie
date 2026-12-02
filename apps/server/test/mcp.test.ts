@@ -52,7 +52,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     await app.close();
   });
 
-  it('lists all 15 FMT tools, resources, and prompts', async () => {
+  it('lists all 20 FMT tools (15 + 5 of FMT 3.0), resources, and prompts', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name).sort();
     expect(names).toEqual([
@@ -61,6 +61,11 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
       'classify_scenario_text',
       'compare_methods',
       'elaborate_scenario',
+      'fmt3_check_differentiation',
+      'fmt3_contract',
+      'fmt3_features',
+      'fmt3_method',
+      'fmt3_search',
       'generate_phase_material',
       'get_method',
       'list_differentiation_options',

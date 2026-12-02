@@ -1,0 +1,236 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { FastifyInstance } from 'fastify';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
+import { fmt3 } from '@fmt/core';
+import { buildApp } from '../src/app.js';
+import type { CatalogStore } from '../src/catalog-store.js';
+import { createFmtMcpServer } from '../src/mcp/server.js';
+import { loadConfig } from '../src/config.js';
+
+// MCP-Werkzeuge von FMT 3.0 (D6): fmt3_search, fmt3_contract, fmt3_features, fmt3_method, fmt3_check_differentiation.
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt3', rel), 'utf8'));
+const UI = roh('regeln/ui_texte_3.0.json');
+const B01 = roh('beispiele/01_suche_zielpassung.eingabe.json');
+
+type Ergebnis = { isError?: boolean; content: Array<{ type: string; text: string }> };
+
+describe('MCP FMT 3.0', () => {
+  let app: FastifyInstance;
+  let client: Client;
+  const rufe = async (name: string, args: Record<string, unknown>) => {
+    const r = (await client.callTool({ name, arguments: args })) as Ergebnis;
+    return { fehler: r.isError === true, json: JSON.parse(r.content[0].text), text: r.content[0].text };
+  };
+
+  beforeAll(async () => {
+    app = await buildApp({
+      distDataDir: path.join(ROOT, 'dist-data'),
+      config: { ...loadConfig({}), host: '127.0.0.1', llmBaseUrl: '', llmApiKey: '', apiRateLimitPerMin: 100000 }
+    });
+    const addr = await app.listen({ port: 0, host: '127.0.0.1' });
+    client = new Client({ name: 'fmt3-test', version: '1.0.0' });
+    await client.connect(new StreamableHTTPClientTransport(new URL('/mcp', addr)));
+  });
+  afterAll(async () => {
+    await client.close();
+    await app.close();
+  });
+
+  it('die fünf Werkzeuge sind registriert; fmt3_search nennt die KI-Hinweise in der Beschreibung', async () => {
+    const { tools } = await client.listTools();
+    const namen = tools.map((t) => t.name);
+    for (const n of ['fmt3_search', 'fmt3_contract', 'fmt3_features', 'fmt3_method', 'fmt3_check_differentiation']) expect(namen).toContain(n);
+    const suche = tools.find((t) => t.name === 'fmt3_search')!;
+    for (const h of fmt3.FMT3_KI_HINWEISE) expect(suche.description).toContain(h);
+  });
+
+  describe('fmt3_search', () => {
+    it('kompakt: Ergebnis, nächste Frage, Zusagegrenzen, Katalogstand, Hinweise und höchstens 10 Einträge', async () => {
+      const { fehler, json } = await rufe('fmt3_search', B01);
+      expect(fehler).toBe(false);
+      expect(json.ergebnis).toBe('liste');
+      expect(json.hinweise).toEqual([...fmt3.FMT3_KI_HINWEISE]);
+      expect(json.zusagegrenzen).toEqual(UI.zusagegrenzen);
+      expect(Object.keys(json.katalogstand).sort()).toEqual(['modus', 'varianten']);
+      expect(json.katalogstand.modus).toBe('streng');
+      expect('naechste_frage' in json).toBe(true);
+      expect(json.liste).toHaveLength(10);
+      expect(json.liste_gesamt).toBe(json.katalogstand.varianten);
+      for (const e of json.liste) {
+        expect(Object.keys(UI.klassen)).toContain(e.klasse.name);
+        expect(e.klasse.label).toBe(UI.klassen[e.klasse.name].label);
+        expect(e.klasse.erklaerung).toBe(UI.klassen[e.klasse.name].erklaerung);
+        expect(Object.values(UI.datengrundlage)).toContain(e.datengrundlage);
+        expect(typeof e.name).toBe('string');
+        expect(Array.isArray(e.offen)).toBe(true);
+        for (const v of e.vorbehalte) {
+          expect(['Wunsch nicht erfüllt', 'Hinweis aus dem Methodenkatalog', 'Wunsch nicht belegt']).toContain(v.ursache);
+          expect(v.text).not.toMatch(/\{\w+\}/);
+        }
+        // Kompakt: kein Entscheidungsnachweis, keine Rohnachweise.
+        expect(e).not.toHaveProperty('nachweise');
+        expect(e).not.toHaveProperty('entscheidungsnachweis');
+      }
+    });
+
+    it('offene Punkte erscheinen als Rückfragetext aus ui_texte, wo es einen gibt', async () => {
+      const { json } = await rufe('fmt3_search', { id: 'M1', angaben: { handlung: 'act.recall', anzahl: 24, zeit: 20 }, limit: 50 });
+      const offen = json.liste.flatMap((e: { offen: string[] }) => e.offen) as string[];
+      expect(offen.length).toBeGreaterThan(0);
+      expect(offen).toContain(UI.rueckfragen.supports_writing);
+      for (const t of offen) expect(Object.values(UI.rueckfragen).includes(t) || t.startsWith('Noch offen: ')).toBe(true);
+    });
+
+    it('Vorbehalte nach Ursache im Klartext (Wunsch nicht erfüllt / Hinweis aus dem Methodenkatalog)', async () => {
+      const { json } = await rufe('fmt3_search', {
+        id: 'M2',
+        angaben: { handlung: 'act.explain', austausch: 'exchange', stufe: 'primar-2', vorwissen: 'keins', anzahl: 24, zeit: 45, raum: ['schreibplatz'] },
+        limit: 400
+      });
+      const alle = json.liste.flatMap((e: { vorbehalte: { ursache: string; text: string }[] }) => e.vorbehalte);
+      const katalog = alle.filter((v: { ursache: string }) => v.ursache === 'Hinweis aus dem Methodenkatalog');
+      expect(katalog.length).toBeGreaterThan(0);
+      expect(katalog[0].text).toMatch(/^Der Methodenkatalog nennt: /);
+    });
+
+    it('ohne id, mit Text: die Anfrage bekommt eine Kennung; Rückfrage ohne Lernhandlung', async () => {
+      const { fehler, json } = await rufe('fmt3_search', { text: 'Bitte plane verbindlich', angaben: { anzahl: 20 } });
+      expect(fehler).toBe(false);
+      expect(json.ergebnis).toBe('rueckfrage');
+      expect(json.frage).toBe(UI.rueckfragen.actions);
+      expect(json.hinweise).toEqual([...fmt3.FMT3_KI_HINWEISE]);
+    });
+
+    it('umfang voll liefert die Rohantwort des Kerns wie REST', async () => {
+      const { json } = await rufe('fmt3_search', { ...B01, umfang: 'voll' });
+      const rest = (await app.inject({ method: 'POST', url: '/api/v3/suche', payload: B01 })).json();
+      expect(json).toEqual(rest);
+    });
+
+    it('Eingabefehler: isError mit der Meldung des Kerns', async () => {
+      const { fehler, json } = await rufe('fmt3_search', { id: 'B06', angaben: { handlung: 'act.recall', raum: 'labor' } });
+      expect(fehler).toBe(true);
+      expect(json).toEqual({ fehler: 'EingabeFehler', meldung: 'B06: raum muss eine Menge sein, nicht str', kategorie: 'raum' });
+    });
+
+    it('__proto__ in angaben über HTTP: der Körper wird abgewiesen, nichts verändert', async () => {
+      await expect(
+        client.callTool({ name: 'fmt3_search', arguments: JSON.parse('{"id":"P1","angaben":{"__proto__":{"polluted":true},"handlung":"act.recall"}}') })
+      ).rejects.toThrow();
+      expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+    });
+
+    it('__proto__ als eigener Schlüssel in angaben (stdio, JSON.parse): Eingabefehler, kein verändertes Object.prototype', async () => {
+      const server = createFmtMcpServer((app as unknown as { fmtStore: CatalogStore }).fmtStore);
+      const [a, b] = InMemoryTransport.createLinkedPair();
+      const c = new Client({ name: 'proto', version: '1.0.0' });
+      await Promise.all([server.connect(a), c.connect(b)]);
+      const args = JSON.parse('{"id":"P1","angaben":{"__proto__":{"polluted":true},"handlung":"act.recall"}}');
+      expect(Object.keys(args.angaben)).toContain('__proto__');
+      const r = (await c.callTool({ name: 'fmt3_search', arguments: args })) as Ergebnis;
+      expect(({} as Record<string, unknown>).polluted).toBeUndefined();
+      expect(r.isError).toBe(true);
+      expect(r.content[0].text).toContain('unbekannte Kategorie __proto__');
+      await c.close();
+    });
+  });
+
+  it('fmt3_contract: Kategorien mit Typ und Werten, Lernhandlungen mit deutschem Label und Definition', async () => {
+    const { json } = await rufe('fmt3_contract', {});
+    const vertrag = roh('regeln/eingabevertrag_3.0.json');
+    expect(Object.keys(json.kategorien)).toEqual(Object.keys(vertrag.kategorien));
+    expect(json.kategorien.raum).toMatchObject({ typ: 'menge', werte: ['schreibplatz', 'stellflaeche', 'fachausstattung'] });
+    expect(json.kategorien.handlung.werte).toBe('vokabular:actions');
+    const actions = roh('vokabulare/actions_3.0.json');
+    expect(json.lernhandlungen).toHaveLength(actions.terms.length);
+    expect(json.lernhandlungen[0]).toEqual({ id: actions.terms[0].id, label: actions.terms[0].pref_label_de, definition: actions.terms[0].definition_de });
+    expect(json.absicht.werte).toEqual(['suche', 'zielpassung']);
+    // Das Beispiel ist eine gültige Anfrage.
+    expect((await rufe('fmt3_search', json.beispiel)).fehler).toBe(false);
+  });
+
+  describe('fmt3_features', () => {
+    it('ohne Filter: 55 Merkmale mit Label, Sicht, W-Fragen, Träger und Definition', async () => {
+      const { json } = await rufe('fmt3_features', {});
+      expect(json.merkmale).toHaveLength(55);
+      expect(json.sichten).toHaveLength(6);
+      const f03 = json.merkmale.find((m: { id: string }) => m.id === 'F03');
+      expect(f03).toMatchObject({ id: 'F03', label: expect.any(String), sicht: { id: expect.any(String) }, w_fragen: expect.any(Array), traeger: expect.any(Array), definition: expect.any(String) });
+    });
+    it('Filter sicht und id', async () => {
+      const s = (await rufe('fmt3_features', { sicht: 'time' })).json;
+      expect(s.merkmale.length).toBeGreaterThan(0);
+      expect(s.merkmale.every((m: { sicht: { id: string } }) => m.sicht.id === 'time')).toBe(true);
+      const i = (await rufe('fmt3_features', { id: 'F15' })).json;
+      expect(i.merkmale.map((m: { id: string }) => m.id)).toEqual(['F15']);
+    });
+    it('vokabular: ein Vokabular mit Begriffen; unbekannt ist ein Fehler', async () => {
+      const v = (await rufe('fmt3_features', { vokabular: 'capabilities' })).json;
+      expect(v.id).toBe('capabilities');
+      expect(v.begriffe.length).toBe(roh('vokabulare/capabilities_3.0.json').terms.length);
+      const x = await rufe('fmt3_features', { vokabular: 'gibtsnicht' });
+      expect(x.fehler).toBe(true);
+    });
+  });
+
+  describe('fmt3_method', () => {
+    it('Aussagen im Klartext nach Sichten, Suchfähigkeit, offene Kurationspunkte, Hinweis „ungeprüft“', async () => {
+      const { fehler, json } = await rufe('fmt3_method', { kennung: 'abc-liste' });
+      expect(fehler).toBe(false);
+      expect(json.kennung).toBe('abc-liste');
+      expect(json.hinweis).toMatch(/Alle Aussagen sind ungeprüft/);
+      expect(json.suchfaehig.wert).toBe('nein');
+      expect(Array.isArray(json.kuration_offen)).toBe(true);
+      expect(json.sichten.length).toBeGreaterThan(0);
+      const aussagen = json.sichten.flatMap((s: { merkmale: { aussagen: { wert: string; pruefstand: string }[] }[] }) => s.merkmale.flatMap((m) => m.aussagen));
+      expect(aussagen.length).toBe(roh('methoden/abc-liste.json').merkmale.length);
+      expect(aussagen.every((a: { wert: unknown }) => typeof a.wert === 'string')).toBe(true);
+      expect(aussagen.every((a: { pruefstand: string }) => /ungeprüft/i.test(a.pruefstand))).toBe(true);
+    });
+    it('unbekannte Kennung: Fehler', async () => {
+      expect((await rufe('fmt3_method', { kennung: 'gibtsnicht' })).fehler).toBe(true);
+    });
+  });
+
+  describe('fmt3_check_differentiation', () => {
+    const FAELLE = roh('regeln/differenzierung_faelle_3.0.json').faelle as Array<Record<string, unknown> & { id: string }>;
+    const koerper = (f: Record<string, unknown>) => ({
+      anfrage: f.anfrage,
+      variante: f.variante,
+      anpassungen: f.anpassungen,
+      ...(f.verfuegbar !== undefined ? { verfuegbar: f.verfuegbar } : {})
+    });
+    it('wie der REST-Endpunkt', async () => {
+      const f = FAELLE.find((x) => x.id === 'B2')!;
+      const m = await rufe('fmt3_check_differentiation', koerper(f));
+      const r = (await app.inject({ method: 'POST', url: '/api/v3/differenzierung/pruefen', payload: koerper(f) })).json();
+      expect(m.fehler).toBe(false);
+      expect(m.json).toEqual(r);
+    });
+    it('Fehlerfall: isError mit der Meldung', async () => {
+      const f = FAELLE.find((x) => x.id === 'V1')!;
+      const m = await rufe('fmt3_check_differentiation', koerper(f));
+      expect(m.fehler).toBe(true);
+      expect(m.json.fehler).toBe('EingabeFehler');
+      expect(m.json.meldung).toContain(f.erwartung_fehler as string);
+    });
+  });
+
+  it('die Planungswerkzeuge nennen die ungeprüfte Ablaufvorlage (K9) und fmt3_search, in Beschreibung und Antwort', async () => {
+    const { tools } = await client.listTools();
+    for (const n of ['build_scenario_plan', 'match_scenario', 'elaborate_scenario', 'adapt_scenario']) {
+      expect(tools.find((t) => t.name === n)!.description, n).toContain(fmt3.FMT3_ABLAUF_HINWEIS);
+    }
+    const plan = await rufe('build_scenario_plan', { text: 'Klasse 7 Englisch, Vokabeln wiederholen, 45 Minuten, 26 Lernende, Klassenraum' });
+    expect(plan.json.ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+    const match = await rufe('match_scenario', { text: 'Klasse 7 Englisch, Vokabeln wiederholen, 45 Minuten, 26 Lernende, Klassenraum', modus: 'ablauf' });
+    expect(match.json.ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+  });
+});

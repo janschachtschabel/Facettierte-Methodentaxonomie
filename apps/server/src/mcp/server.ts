@@ -22,7 +22,7 @@ import {
   type SearchCriteria,
   type ZahlGrenze
 } from '@fmt/core';
-import { oehDisciplinesForFachbereich, resolveKennung } from '@fmt/core';
+import { fmt3, oehDisciplinesForFachbereich, resolveKennung } from '@fmt/core';
 import { differenzierungsMerkmale, merkmalsEntscheidungenFuerAnfrage, schemeValues, type CatalogStore } from '../catalog-store.js';
 import { SITUATION_FELDER, anpassungsAnfrage, pruefSituationFehler, situationAus, situationFehler, teilgruppenAlternativen } from '../kandidaten.js';
 import {
@@ -61,6 +61,8 @@ import {
 } from '../llm/briefings.js';
 import { LLM_BUDGET_EXCEEDED, serverLlmBudget } from '../llm/budget.js';
 import { MAX_TEXT_CHARS } from '../routes/validation.js';
+import { fmt3Merkmale, fmt3Methode, fmt3SucheKompakt, fmt3Vertrag, fmt3Vokabular } from '../fmt3-antworten.js';
+import { SUCHE_LIMIT_MAX } from '../routes/openapi-v3.js';
 import { applySubjectFilter } from '../routes/api.js';
 
 /** Required and optional details (shared with the web page "API & MCP" via the core). */
@@ -331,7 +333,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
   // 4. match_scenario
   server.tool(
     'match_scenario',
-    `Deterministische 5-Stufen-Zuordnung für eine Phase oder einen geprüften Ablauf (Funktionskette nach Zielart, Zieltyp oder Ansatz), ohne Halluzinationen, <1 ms. Die Antwort nennt pflichtangaben (fehlt: Angaben, nach denen du fragst; angenommen: Annahmen mit Feld, Wert und Grund), regelmeldungen (Passungsregeln mit Wirkung, Grundlage und Quelle), begleitstrang (kurze Methode zum Begleitziel, ein Vorschlag) und planungsprofil (Begriffe des Entwurfs). Ausdrücklich gesetzte Felder haben Vorrang vor dem Text; fach (Fachname) wird zum Fachbereich wie bei build_scenario_plan. Wie REST /match ist fach in der Antwort das erkannte Fach als Objekt (früher Text); den gelesenen Fachnamen nennt erkanntesFach, das Thema erkanntesThema. Teilgruppen nimmt dieses Tool nicht an: dafür build_scenario_plan (gruppen) oder adapt_scenario. Erfrage beim Nutzer: ${PFLICHT}; wenn bekannt ${OPTIONAL_OHNE_TEILGRUPPEN}. ${RUECKFRAGE}`,
+    `Deterministische 5-Stufen-Zuordnung für eine Phase oder einen geprüften Ablauf (Funktionskette nach Zielart, Zieltyp oder Ansatz), ohne Halluzinationen, <1 ms. Die Antwort nennt pflichtangaben (fehlt: Angaben, nach denen du fragst; angenommen: Annahmen mit Feld, Wert und Grund), regelmeldungen (Passungsregeln mit Wirkung, Grundlage und Quelle), begleitstrang (kurze Methode zum Begleitziel, ein Vorschlag) und planungsprofil (Begriffe des Entwurfs). Ausdrücklich gesetzte Felder haben Vorrang vor dem Text; fach (Fachname) wird zum Fachbereich wie bei build_scenario_plan. Wie REST /match ist fach in der Antwort das erkannte Fach als Objekt (früher Text); den gelesenen Fachnamen nennt erkanntesFach, das Thema erkanntesThema. Teilgruppen nimmt dieses Tool nicht an: dafür build_scenario_plan (gruppen) oder adapt_scenario. Erfrage beim Nutzer: ${PFLICHT}; wenn bekannt ${OPTIONAL_OHNE_TEILGRUPPEN}. ${RUECKFRAGE} ${fmt3.FMT3_ABLAUF_HINWEIS}`,
     {
       // Every core request field with its codes and meaning; the entries below refine the descriptions.
       ...felderSchema(),
@@ -401,8 +403,9 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
     },
     async ({ limit, ...args }) => {
       try {
-        // Same answer as REST /match (shared builder).
-        return textResult(zuordnungsAntwort(store, args as MatchRequest, limit));
+        // Same answer as REST /match (shared builder); a sequence is an unchecked template (rule K9).
+        const res = zuordnungsAntwort(store, args as MatchRequest, limit);
+        return textResult(res.modus === 'phase' ? res : { ...res, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS });
       } catch (e) {
         return errorResult(e instanceof Error ? e.message : 'Ungültige Anfrage.');
       }
@@ -612,7 +615,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
   server.tool(
     'build_scenario_plan',
     'Komponiert in <5 ms ohne Server-LLM ein vollständiges, R-00..R-12-geprüftes Lehr-/Lernszenario (FMT-Methodenablauf, methodenDetails mit Durchführungsschritten/Risiken/Evidenz, technik-gefilterte Binnendifferenzierungsmatrix, zeitkonsistente thematischeTabelle, `teilgruppenMethoden` und `zusatzphasen` als Vorschläge wie Schritt 3 des Baukastens, `verbindlicheUmsetzungsregeln`; mit `umfang: "voll"` zusätzlich `llmBriefing` und JSON-LD `maschinenlesbar` für den Baukasten-Import). WICHTIG FÜR CLIENT-LLMs: Die zurückgegebenen FMT-Methoden (inkl. Durchführungsschritten, Kernkomponenten, Status, Risiken & Evidenz mit Geltung) methodentreu aufs Thema übertragen und exakte Phasendauern aus `thematischeTabelle` beibehalten; Abweichungen explizit kennzeichnen. Ohne Zeitangabe wird eine Stunde von 45 Minuten geplant; reicht das Zeitbudget für keinen Ablauf, antwortet das Tool mit `modus: "phase"` und Methodenvorschlägen für eine Phase. Die Antwort nennt pflichtangaben (fehlt, angenommen) und regelmeldungen (Passungsregeln mit Wirkung und Grundlage). Nimmt alle Anfragefelder des Kerns an wie REST /plan.' +
-      ` Erfrage beim Nutzer: ${PFLICHT} sowie Teilgruppen mit Anzahl und Merkmalen; wenn bekannt ${OPTIONAL}. ${RUECKFRAGE}`,
+      ` Erfrage beim Nutzer: ${PFLICHT} sowie Teilgruppen mit Anzahl und Merkmalen; wenn bekannt ${OPTIONAL}. ${RUECKFRAGE} ${fmt3.FMT3_ABLAUF_HINWEIS}`,
     {
       // Every core request field (modus is set by the plan); the entries below refine the descriptions.
       ...felderSchema(['modus']),
@@ -683,7 +686,9 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
     async (args) => {
       try {
         const plan = await buildScenarioPlanZeroLlm(store, args);
-        return 'fehler' in plan && typeof plan.fehler === 'string' ? { ...textResult(plan), isError: true } : textResult(plan);
+        return 'fehler' in plan && typeof plan.fehler === 'string'
+          ? { ...textResult(plan), isError: true }
+          : textResult({ ...plan, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS });
       } catch (e) {
         return errorResult(e instanceof Error ? e.message : 'Szenarioplan fehlgeschlagen.');
       }
@@ -693,7 +698,8 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
   // 11. elaborate_scenario (Zero-LLM by default: <2 ms deterministic table + ready-to-use llmBriefing for the caller's LLM!)
   server.tool(
     'elaborate_scenario',
-    'Erstellt in <2 ms deterministisch eine thematische Verlaufstabelle und den Entwurf mit sieben Kernfeldern (Rahmendaten, Lernvoraussetzungen, Ziele, Einordnung, Verlaufsplan, Sicherung des Lernerfolgs, Reflexion) in den Begriffen des Planungsprofils, validiert R-00..R-12 und liefert ein vorab gefiltertes llmBriefing (Katalogdaten, Durchführungsschritte, Kernkomponenten, Evidenz & Leitplanken), damit das aufrufende Enduser-LLM den Entwurf direkt ohne Halluzinationen ausformulieren kann. Raum, Anzahl, Einheit, Nachweis, bewertet und hinweiseListe (aus build_scenario_plan: Raum, Gruppengröße, hinweise) erscheinen in den Rahmendaten und der Sicherung des Lernerfolgs; regelmeldungen (aus build_scenario_plan, unverändert) stehen mit Regel, Wirkung und Grundlage unter Reflexion; planungsprofilAngenommen markiert das Planungsprofil als Annahme; text, entwurfTeilgruppen, differenzierung, phasen und materialien wie REST /assistant/elaborate. Erfrage beim Nutzer: Raum, Gruppengröße, übergeordnete Einheit, Nachweis und ob bewertet wird, wenn sie noch nicht bekannt sind.',
+    'Erstellt in <2 ms deterministisch eine thematische Verlaufstabelle und den Entwurf mit sieben Kernfeldern (Rahmendaten, Lernvoraussetzungen, Ziele, Einordnung, Verlaufsplan, Sicherung des Lernerfolgs, Reflexion) in den Begriffen des Planungsprofils, validiert R-00..R-12 und liefert ein vorab gefiltertes llmBriefing (Katalogdaten, Durchführungsschritte, Kernkomponenten, Evidenz & Leitplanken), damit das aufrufende Enduser-LLM den Entwurf direkt ohne Halluzinationen ausformulieren kann. Raum, Anzahl, Einheit, Nachweis, bewertet und hinweiseListe (aus build_scenario_plan: Raum, Gruppengröße, hinweise) erscheinen in den Rahmendaten und der Sicherung des Lernerfolgs; regelmeldungen (aus build_scenario_plan, unverändert) stehen mit Regel, Wirkung und Grundlage unter Reflexion; planungsprofilAngenommen markiert das Planungsprofil als Annahme; text, entwurfTeilgruppen, differenzierung, phasen und materialien wie REST /assistant/elaborate. Erfrage beim Nutzer: Raum, Gruppengröße, übergeordnete Einheit, Nachweis und ob bewertet wird, wenn sie noch nicht bekannt sind. ' +
+      fmt3.FMT3_ABLAUF_HINWEIS,
     {
       arrangement: z.record(z.string().max(MAX_TEXT_CHARS), z.unknown()).describe('FMT-Arrangement JSON-LD'),
       text: z.string().max(MAX_TEXT_CHARS).optional().describe('Text der Anfrage; Wörter wie Betrieb oder Ausbildung wählen das Planungsprofil'),
@@ -861,7 +867,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
         if (args.useServerLlm && effectiveConfig.llmApiKey) {
           if (!serverLlmBudget(effectiveConfig).tryTake()) return errorResult(LLM_BUDGET_EXCEEDED);
           const res = await elaborateScenarioCore(store, effectiveConfig, {}, payload);
-          return textResult({ ...res, leitplanken: FMT_GUARDRAILS });
+          return textResult({ ...res, leitplanken: FMT_GUARDRAILS, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS });
         }
         const briefing = buildElaborateBriefing(store, payload);
         const dauerMs = Math.round(Number(process.hrtime.bigint() - t0) / 1e4) / 100;
@@ -873,7 +879,8 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
           thematischeTabelle: briefing.fallbackTable,
           entwurf: briefing.entwurf,
           llmBriefing: briefing.llmBriefing,
-          leitplanken: FMT_GUARDRAILS
+          leitplanken: FMT_GUARDRAILS,
+          ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS
         });
       } catch (e) {
         return errorResult(e instanceof Error ? e.message : 'Ausarbeitung fehlgeschlagen.');
@@ -958,7 +965,8 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
   // 14. adapt_scenario (Standalone & FMT-integrated Zero-LLM differentiation + UDL + conflict resolution)
   server.tool(
     'adapt_scenario',
-    'Eigenständiges Binnendifferenzierungs- & Anpassungs-Tool (vollständig unabhängig von build_scenario_plan nutzbar!): Nutze dieses Tool immer, wenn ein freies Unterrichtsszenario, eine einzelne FMT-Methode (`baustein`) oder ein FMT-Arrangement an konkrete Lernvoraussetzungen (z. B. DaZ, ADHS, LRS, Förderbedarf, geringes Vorwissen, schüchtern, Motorik, Leistungsstarke) angepasst werden soll. Liefert in <5 ms deterministisch: gemeinsame UDL-Basis, Zielkonflikte mit Auflösungsstrategien, teilgruppenspezifische Maßnahmen (-100..+100 %) mit Umsetzungsimpuls, methodentreuen Phasen-Kontext (`methodenKontext` inkl. Kernkomponente & Anpassungshinweis), passende/alternative FMT-Methoden, `teilgruppenMethoden` (parallele Methode für eine Teilgruppe, wo die geplante schlecht passt; die Regelgruppe mit id "regel" behält den Plan) und `zusatzphasen` (kurze Phasen für alle am Anfang oder Ende) wie Schritt 3 des Baukastens, sowie ein fertiges `llmBriefing`. Je Gruppe und Phase nennt `teilgruppenImpulse` die Antwort (`antwort`: passt, hilfe = die geplante Methode bleibt und die Gruppe bekommt eine Hilfe, oder tausch gegen eine gleichwertige Methode) mit `beleg` (Merkmal, Grundlage, Quelle), `hilfen` (je mit `abbau`, wann sie entfallen) und `alternativeMethoden` (nur beim Tausch). Steht `ohneMethode: true` (freier Text ohne geplante FMT-Methode), wurde keine Passung geprüft: `antwort: hilfe` nennt dann nur die Hilfen der Matrix für die Gruppe, keine Entscheidung über eine Methode. `teilgruppenHilfen`, `gesperrt` (Merkmale ohne Beleg, z. B. Lerntypen; kein Fehler) und `regelmeldungen` stehen immer auf oberster Ebene. Die Situation der Stunde (`anfrage` oder raum, ohneSchrift, termine … auf oberster Ebene) und `lehrende` prüfen, ob eine parallele Methode ihren Bedarf im selben Rahmen deckt; dieselbe Prüfung wie REST /adapt. Erfrage beim Nutzer: Teilgruppen mit Anzahl und Merkmalen (z. B. DaZ, liest noch nicht, kann sich nicht frei bewegen), Raum und Zahl der Lehrenden; beschreibe Gruppen, keine einzelnen Lernenden.',
+    'Eigenständiges Binnendifferenzierungs- & Anpassungs-Tool (vollständig unabhängig von build_scenario_plan nutzbar!): Nutze dieses Tool immer, wenn ein freies Unterrichtsszenario, eine einzelne FMT-Methode (`baustein`) oder ein FMT-Arrangement an konkrete Lernvoraussetzungen (z. B. DaZ, ADHS, LRS, Förderbedarf, geringes Vorwissen, schüchtern, Motorik, Leistungsstarke) angepasst werden soll. Liefert in <5 ms deterministisch: gemeinsame UDL-Basis, Zielkonflikte mit Auflösungsstrategien, teilgruppenspezifische Maßnahmen (-100..+100 %) mit Umsetzungsimpuls, methodentreuen Phasen-Kontext (`methodenKontext` inkl. Kernkomponente & Anpassungshinweis), passende/alternative FMT-Methoden, `teilgruppenMethoden` (parallele Methode für eine Teilgruppe, wo die geplante schlecht passt; die Regelgruppe mit id "regel" behält den Plan) und `zusatzphasen` (kurze Phasen für alle am Anfang oder Ende) wie Schritt 3 des Baukastens, sowie ein fertiges `llmBriefing`. Je Gruppe und Phase nennt `teilgruppenImpulse` die Antwort (`antwort`: passt, hilfe = die geplante Methode bleibt und die Gruppe bekommt eine Hilfe, oder tausch gegen eine gleichwertige Methode) mit `beleg` (Merkmal, Grundlage, Quelle), `hilfen` (je mit `abbau`, wann sie entfallen) und `alternativeMethoden` (nur beim Tausch). Steht `ohneMethode: true` (freier Text ohne geplante FMT-Methode), wurde keine Passung geprüft: `antwort: hilfe` nennt dann nur die Hilfen der Matrix für die Gruppe, keine Entscheidung über eine Methode. `teilgruppenHilfen`, `gesperrt` (Merkmale ohne Beleg, z. B. Lerntypen; kein Fehler) und `regelmeldungen` stehen immer auf oberster Ebene. Die Situation der Stunde (`anfrage` oder raum, ohneSchrift, termine … auf oberster Ebene) und `lehrende` prüfen, ob eine parallele Methode ihren Bedarf im selben Rahmen deckt; dieselbe Prüfung wie REST /adapt. Erfrage beim Nutzer: Teilgruppen mit Anzahl und Merkmalen (z. B. DaZ, liest noch nicht, kann sich nicht frei bewegen), Raum und Zahl der Lehrenden; beschreibe Gruppen, keine einzelnen Lernenden. ' +
+      fmt3.FMT3_ABLAUF_HINWEIS,
     {
       scenarioText: z.string().max(MAX_TEXT_CHARS).optional().describe('Freitext-Beschreibung des vorhandenen Unterrichtsszenarios oder Entwurfs'),
       text: z.string().max(MAX_TEXT_CHARS).optional().describe('Gleichbedeutend mit scenarioText (wie REST /adapt)'),
@@ -1035,7 +1043,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
           ebenen: args.ebenen as MeasureLevel[] | undefined,
           ...(anfrage ? { anfrage } : {})
         });
-        return textResult(res);
+        return textResult({ ...res, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS });
       } catch (e) {
         return errorResult(e instanceof Error ? e.message : 'Anpassung fehlgeschlagen.');
       }
@@ -1062,6 +1070,107 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
         anpassungsvariablen: variables,
         gesperrteKategorien
       });
+    }
+  );
+
+  // ---------------------------------------------------------------- FMT 3.0 (D6)
+  const f3 = store.fmt3;
+  /** Eingabefehler von FMT 3.0 im Format von fehler_3.0.schema.json, mit isError. */
+  const fmt3Fehler = (fehler: { fehler: string; meldung: string; kategorie?: string }) => ({
+    content: [{ type: 'text' as const, text: JSON.stringify(fehler) }],
+    isError: true
+  });
+  const vokabularIds = f3.data.vokabulare.map((v) => v.id) as [string, ...string[]];
+
+  // 16. fmt3_search
+  server.tool(
+    'fmt3_search',
+    `Methodensuche FMT 3.0 (Stufe 1) nach dem Eingabevertrag: prüft jede Methode des Katalogs und ordnet sie in eine Zusageklasse ein (gestützt, gestützt mit Vorbehalt, zu klären, Idee, Konflikt). Gleiche Prüfung wie REST POST /api/v3/suche. Den Vertrag (Kategorien, Werte, Lernhandlungen) liefert fmt3_contract; Merkmale und Vokabulare fmt3_features; die Aussagen einer Methode fmt3_method. Ohne Lernhandlung (angaben.handlung) und mit absicht zielpassung antwortet die Suche mit einer Rückfrage. Antwort kompakt: ergebnis, naechste_frage, zusagegrenzen, katalogstand (modus, varianten), hinweise und je Eintrag (die ersten limit) Kennung, Name, Klasse mit Erklärung, Datengrundlage, offene Punkte als Rückfrage und Vorbehalte nach Ursache; umfang voll liefert die Rohantwort mit Entscheidungsnachweis. Hinweise für deine Antwort:\n${fmt3.FMT3_KI_HINWEISE.map((h) => `- ${h}`).join('\n')}`,
+    {
+      id: z.string().max(80).optional().describe('Kennung der Anfrage (A–Z a–z 0–9 . _ : -); ohne Angabe „mcp“'),
+      text: z.string().max(MAX_TEXT_CHARS).optional().describe('Text der Anfrage (höchstens 4000 Zeichen); Angaben gehen vor dem Text, eine Lernhandlung wird nie aus dem Text erzeugt'),
+      absicht: z.enum(['suche', 'zielpassung']).optional().describe('zielpassung (Standard): verbindliche Planung mit Zielpassung; suche: Ideensuche ohne Eignungszusage'),
+      angaben: z
+        .preprocess((v, ctx) => {
+          // Die Schemaprüfung würde einen eigenen Schlüssel „__proto__“ (stdio, JSON.parse) still verwerfen: lieber ablehnen.
+          if (typeof v === 'object' && v !== null && Object.prototype.hasOwnProperty.call(v, '__proto__')) {
+            ctx.addIssue({ code: 'custom', message: 'angaben: unbekannte Kategorie __proto__; der Vertrag ist geschlossen' });
+          }
+          return v;
+        }, z.record(z.string().max(80), z.unknown()))
+        .describe('Angaben nach dem Eingabevertrag (fmt3_contract), z. B. { "handlung": "act.explain", "anzahl": 26, "zeit": 15, "raum": ["schreibplatz"] }; unbekannte Kategorien und Werte sind Eingabefehler'),
+      umfang: z.enum(['kompakt', 'voll']).optional().default('kompakt').describe('kompakt (Standard) oder voll (Rohantwort des Kerns wie REST, mit Nachweisen)'),
+      limit: z.number().int().min(1).max(SUCHE_LIMIT_MAX).optional().default(10).describe('Einträge in der kompakten Antwort (Standard 10); liste_gesamt nennt alle')
+    },
+    async ({ umfang, limit, id, ...rest }) => {
+      let antwort: fmt3.Fmt3Antwort;
+      try {
+        antwort = f3.suche.beantworten({ id: id ?? 'mcp', ...rest } as fmt3.Fmt3Eingabe, f3.modusStandard);
+      } catch (e) {
+        if (e instanceof fmt3.Fmt3EingabeFehler) return fmt3Fehler(fmt3.fehlerAntwort(e));
+        return errorResult(e instanceof Error ? e.message : 'Suche fehlgeschlagen.');
+      }
+      return textResult(umfang === 'voll' ? antwort : fmt3SucheKompakt(f3, antwort, limit));
+    }
+  );
+
+  // 17. fmt3_contract
+  server.tool(
+    'fmt3_contract',
+    'Eingabevertrag der Methodensuche FMT 3.0 (wie REST GET /api/v3/vertrag, kompakt): Form der Anfrage, Absichten, Kategorien mit Typ, Werten, Grenzen und Hinweis, Widersprüche, die Lernhandlungen (Vokabular actions) mit deutschem Label und Definition und eine gültige Beispielanfrage. Damit baust du gültige Anfragen für fmt3_search; frag den Nutzer nach der Lernhandlung, statt sie zu raten.',
+    {},
+    async () => textResult(fmt3Vertrag(f3))
+  );
+
+  // 18. fmt3_features
+  server.tool(
+    'fmt3_features',
+    'Merkmale F01–F55 von FMT 3.0 kompakt: Kennung, Label, Sicht (eine von sechs), W-Fragen der Sicht, Träger und Definition; optional gefiltert nach sicht oder id. Mit vokabular statt dessen ein Vokabular mit seinen Begriffen (Kennung, Label, Definition).',
+    {
+      sicht: z.enum([...fmt3.SICHT_REIHENFOLGE] as [string, ...string[]]).optional().describe('Nur Merkmale dieser Standardsicht'),
+      id: z.string().regex(/^F\d{2}$/).optional().describe('Nur dieses Merkmal, z. B. F03'),
+      vokabular: z.string().max(80).optional().describe(`Kennung eines Vokabulars: ${vokabularIds.join(', ')}`)
+    },
+    async ({ sicht, id, vokabular }) => {
+      if (vokabular !== undefined) {
+        const v = fmt3Vokabular(f3, vokabular);
+        if (!v) return { ...textResult({ fehler: `Unbekanntes Vokabular „${vokabular}“.`, erlaubt: vokabularIds }), isError: true };
+        return textResult(v);
+      }
+      return textResult(fmt3Merkmale(f3, { sicht, id }));
+    }
+  );
+
+  // 19. fmt3_method
+  server.tool(
+    'fmt3_method',
+    'Die Aussagen einer Methode nach FMT 3.0 im Klartext, nach den sechs Sichten gruppiert (Wert, Rolle, Kraft, Prüfstand, Herkunft), mit Suchfähigkeit, Lernhandlungen, offenen Kurationspunkten und Evidenz (vorgeschlagene Richtung). Alle Aussagen sind derzeit ungeprüft. Frühere Kennungen führen zur aktuellen Methode. Durchführung und Quellen nennt get_method.',
+    { kennung: z.string().max(200).describe('Kennung der Methode, z. B. abc-liste (Kennung der Treffer von fmt3_search vor dem Doppelpunkt)') },
+    async ({ kennung }) => {
+      const k = kennung.split(':')[0];
+      const m = f3.methodenById.get(k);
+      if (!m) return errorResult(`Unbekannte Methode „${kennung}“.`);
+      return textResult(fmt3Methode(f3, m, k));
+    }
+  );
+
+  // 20. fmt3_check_differentiation
+  server.tool(
+    'fmt3_check_differentiation',
+    'Binnendifferenzierung FMT 3.0 (E50/F50) prüfen, wie REST POST /api/v3/differenzierung/pruefen: Anfrage (anzahl, handlungen, teilgruppen nur mit Anzahl und Bedarf cap.*, keine einzelnen Lernenden), Variante (handlungen, braucht), Anpassungen (zugang, unterstuetzung, rolle, methodenwechsel mit deckt, mittel, handlung_nachher, beleg) und optional verfügbare Ressourcen. Antwort je Anpassung Zulässigkeit und Zielwirkung, je Teilgruppe Bedarfe, Stand (gestützt, zu klären, nicht gedeckt), fachliche Eignung nur mit geprüftem Beleg, Ressourcenkonflikte und Zusagegrenze. Keine Aussage über Lernwirksamkeit.',
+    {
+      anfrage: z.record(z.string(), z.unknown()).describe('anzahl, handlungen, pruefbezug, teilgruppen [{id, anzahl, bedarf}], ueberlappungen'),
+      variante: z.record(z.string(), z.unknown()).describe('variant_id, handlungen, braucht'),
+      anpassungen: z.array(z.unknown()).describe('Anpassungen [{id, teilgruppe, art, deckt, mittel, uebernimmt, handlung_nachher, beleg?, ressourcen?}]'),
+      verfuegbar: z.record(z.string(), z.number()).optional().describe('verfügbare Ressourcen je Kennung')
+    },
+    async ({ anfrage, variante, anpassungen, verfuegbar }) => {
+      try {
+        return textResult(f3.differenzierung.pruefe(anfrage as never, variante as never, anpassungen as never, (verfuegbar ?? null) as never));
+      } catch (e) {
+        if (e instanceof fmt3.Fmt3DifferenzierungFehler) return fmt3Fehler({ fehler: 'EingabeFehler', meldung: e.message });
+        return errorResult(e instanceof Error ? e.message : 'Prüfung fehlgeschlagen.');
+      }
     }
   );
 
