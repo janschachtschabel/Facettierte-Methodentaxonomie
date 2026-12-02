@@ -2,8 +2,12 @@ import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import type { FastifyInstance } from 'fastify';
+import { Client } from '@modelcontextprotocol/sdk/client/index.js';
+import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { buildApp } from '../src/app.js';
+import type { CatalogStore } from '../src/catalog-store.js';
 import { loadConfig } from '../src/config.js';
+import { createFmtMcpServer } from '../src/mcp/server.js';
 
 // Befunde aus dem Review von /api/v3 und den fmt3_*-Werkzeugen (W5, K1–K8): je Befund ein Block.
 
@@ -54,5 +58,88 @@ describe('W5: Ratenlimit auf POST /api/v3/* antwortet 429 (nicht 422)', () => {
     for (const p of ['/api/v3/suche', '/api/v3/differenzierung/pruefen']) {
       expect(Object.keys(o.paths[p].post.responses)).toEqual(expect.arrayContaining(['413', '415', '422', '429']));
     }
+  });
+});
+
+type Ergebnis = { isError?: boolean; content: Array<{ type: string; text: string }> };
+
+describe('MCP fmt3_* wie REST /api/v3 (K1, K2)', () => {
+  let app: FastifyInstance & { fmtStore: CatalogStore };
+  let client: Client;
+  const rufe = async (name: string, args: Record<string, unknown>) => {
+    const r = (await client.callTool({ name, arguments: args })) as Ergebnis;
+    let json: unknown;
+    try {
+      json = JSON.parse(r.content[0].text);
+    } catch {
+      json = undefined;
+    }
+    return { fehler: r.isError === true, json: json as Record<string, unknown>, text: r.content[0].text };
+  };
+  const rest = (payload: unknown, query = '') => app.inject({ method: 'POST', url: `/api/v3/suche${query}`, payload: payload as object });
+
+  beforeAll(async () => {
+    app = (await baue(100000)) as FastifyInstance & { fmtStore: CatalogStore };
+    await app.ready();
+    const server = createFmtMcpServer(app.fmtStore);
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    client = new Client({ name: 'review', version: '1.0.0' });
+    await Promise.all([server.connect(a), client.connect(b)]);
+  });
+  afterAll(async () => {
+    await client.close();
+    await app.close();
+  });
+
+  const EIN = { id: 'K1', absicht: 'suche', angaben: { handlung: 'act.explain' } };
+
+  it('K1: umfang voll mit limit kürzt liste wie REST ?limit= und nennt liste_gesamt', async () => {
+    const { fehler, json } = await rufe('fmt3_search', { ...EIN, umfang: 'voll', limit: 5 });
+    expect(fehler).toBe(false);
+    const r = (await rest(EIN, '?limit=5')).json();
+    expect(json).toEqual(r);
+    expect((json.liste as unknown[]).length).toBe(5);
+    expect(json.liste_gesamt).toBeGreaterThan(5);
+  });
+
+  it('K1: umfang voll ohne limit bleibt die ungekürzte Rohantwort wie REST ohne limit', async () => {
+    const { json } = await rufe('fmt3_search', { ...EIN, umfang: 'voll' });
+    expect(json).toEqual((await rest(EIN)).json());
+    expect(json).not.toHaveProperty('liste_gesamt');
+  });
+
+  it('K2: ungültige absicht ergibt dasselbe Fehlerobjekt wie REST (isError, kein zod-Text)', async () => {
+    const ein = { ...EIN, absicht: 'planung' };
+    const r = await rest(ein);
+    expect(r.statusCode).toBe(422);
+    const { fehler, json } = await rufe('fmt3_search', ein);
+    expect(fehler).toBe(true);
+    expect(json).toEqual(r.json());
+    expect(json.fehler).toBe('EingabeFehler');
+  });
+
+  it('K2: unbekanntes Argument ergibt dasselbe Fehlerobjekt wie REST, statt still verworfen zu werden', async () => {
+    const ein = { ...EIN, gruppe: 'x' };
+    const r = await rest(ein);
+    expect(r.statusCode).toBe(422);
+    const { fehler, json } = await rufe('fmt3_search', ein);
+    expect(fehler).toBe(true);
+    expect(json).toEqual(r.json());
+  });
+
+  it('K2: absicht ohne Zeichenkette (Zahl) ebenso', async () => {
+    const ein = { ...EIN, absicht: 5 };
+    const r = await rest(ein);
+    const { fehler, json } = await rufe('fmt3_search', ein);
+    expect(fehler).toBe(true);
+    expect(json).toEqual(r.json());
+  });
+
+  it('K2: die Werkzeugbeschreibung nennt die zulässigen Absichten weiterhin', async () => {
+    const { tools } = await client.listTools();
+    const t = tools.find((x) => x.name === 'fmt3_search')!;
+    const props = t.inputSchema.properties as Record<string, { description?: string; enum?: string[] }>;
+    expect(JSON.stringify(props.absicht)).toMatch(/zielpassung/);
+    expect(JSON.stringify(props.absicht)).toMatch(/suche/);
   });
 });

@@ -1092,24 +1092,39 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
   const vokabularIds = f3.data.vokabulare.map((v) => v.id) as [string, ...string[]];
 
   // 16. fmt3_search
-  server.tool(
+  // Die Felder der Anfrage (id, text, absicht, angaben und unbekannte weitere) prüft der Kern nach dem Eingabevertrag wie bei
+  // REST, damit MCP dasselbe Fehlerobjekt liefert: absicht ist daher nur beschrieben (kein enum), und das Objekt lässt
+  // unbekannte Argumente durch (looseObject), statt sie still zu verwerfen. Nur umfang und limit gehören dem Werkzeug.
+  server.registerTool(
     'fmt3_search',
-    `Methodensuche FMT 3.0 (Stufe 1) nach dem Eingabevertrag: prüft jede Methode des Katalogs und ordnet sie in eine Zusageklasse ein (gestützt, gestützt mit Vorbehalt, zu klären, Idee, Konflikt). Gleiche Prüfung wie REST POST /api/v3/suche. Den Vertrag (Kategorien, Werte, Lernhandlungen) liefert fmt3_contract; Merkmale und Vokabulare fmt3_features; die Aussagen einer Methode fmt3_method. Ohne Lernhandlung (angaben.handlung) und mit absicht zielpassung antwortet die Suche mit einer Rückfrage. Antwort kompakt: ergebnis, naechste_frage, zusagegrenzen, katalogstand (modus, varianten), hinweise und je Eintrag (die ersten limit) Kennung, Name, Klasse mit Erklärung, Datengrundlage, offene Punkte als Rückfrage und Vorbehalte nach Ursache; umfang voll liefert die Rohantwort mit Entscheidungsnachweis. Hinweise für deine Antwort:\n${fmt3.FMT3_KI_HINWEISE.map((h) => `- ${h}`).join('\n')}`,
     {
-      id: z.string().max(80).optional().describe('Kennung der Anfrage (A–Z a–z 0–9 . _ : -); ohne Angabe „mcp“'),
-      text: z.string().max(MAX_TEXT_CHARS).optional().describe('Text der Anfrage (höchstens 4000 Zeichen); Angaben gehen vor dem Text, eine Lernhandlung wird nie aus dem Text erzeugt'),
-      absicht: z.enum(['suche', 'zielpassung']).optional().describe('zielpassung (Standard): verbindliche Planung mit Zielpassung; suche: Ideensuche ohne Eignungszusage'),
-      angaben: z
-        .preprocess((v, ctx) => {
-          // Die Schemaprüfung würde einen eigenen Schlüssel „__proto__“ (stdio, JSON.parse) still verwerfen: lieber ablehnen.
-          if (typeof v === 'object' && v !== null && Object.prototype.hasOwnProperty.call(v, '__proto__')) {
-            ctx.addIssue({ code: 'custom', message: 'angaben: unbekannte Kategorie __proto__; der Vertrag ist geschlossen' });
-          }
-          return v;
-        }, z.record(z.string().max(80), z.unknown()))
-        .describe('Angaben nach dem Eingabevertrag (fmt3_contract), z. B. { "handlung": "act.explain", "anzahl": 26, "zeit": 15, "raum": ["schreibplatz"] }; unbekannte Kategorien und Werte sind Eingabefehler'),
-      umfang: z.enum(['kompakt', 'voll']).optional().default('kompakt').describe('kompakt (Standard) oder voll (Rohantwort des Kerns wie REST, mit Nachweisen)'),
-      limit: z.number().int().min(1).max(SUCHE_LIMIT_MAX).optional().default(10).describe('Einträge in der kompakten Antwort (Standard 10); liste_gesamt nennt alle')
+      description:
+        `Methodensuche FMT 3.0 (Stufe 1) nach dem Eingabevertrag: prüft jede Methode des Katalogs und ordnet sie in eine Zusageklasse ein (gestützt, gestützt mit Vorbehalt, zu klären, Idee, Konflikt). Gleiche Prüfung wie REST POST /api/v3/suche. Den Vertrag (Kategorien, Werte, Lernhandlungen) liefert fmt3_contract; Merkmale und Vokabulare fmt3_features; die Aussagen einer Methode fmt3_method. Ohne Lernhandlung (angaben.handlung) und mit absicht zielpassung antwortet die Suche mit einer Rückfrage. Antwort kompakt: ergebnis, naechste_frage, zusagegrenzen, katalogstand (modus, varianten), hinweise und je Eintrag (die ersten limit) Kennung, Name, Klasse mit Erklärung, Datengrundlage, offene Punkte als Rückfrage und Vorbehalte nach Ursache; umfang voll liefert die Rohantwort mit Entscheidungsnachweis (mit limit wie REST gekürzt, liste_gesamt nennt dann die Anzahl davor). Unbekannte Argumente und unzulässige Werte sind Eingabefehler wie bei REST. Hinweise für deine Antwort:\n${fmt3.FMT3_KI_HINWEISE.map((h) => `- ${h}`).join('\n')}`,
+      inputSchema: z.looseObject({
+        id: z.string().max(80).optional().describe('Kennung der Anfrage (A–Z a–z 0–9 . _ : -); ohne Angabe „mcp“'),
+        text: z.string().max(MAX_TEXT_CHARS).optional().describe('Text der Anfrage (höchstens 4000 Zeichen); Angaben gehen vor dem Text, eine Lernhandlung wird nie aus dem Text erzeugt'),
+        absicht: z
+          .unknown()
+          .optional()
+          .describe('Arbeitsabsicht, eine von: zielpassung (Standard): verbindliche Planung mit Zielpassung; suche: Ideensuche ohne Eignungszusage. Andere Werte sind Eingabefehler'),
+        angaben: z
+          .preprocess((v, ctx) => {
+            // Die Schemaprüfung würde einen eigenen Schlüssel „__proto__“ (stdio, JSON.parse) still verwerfen: lieber ablehnen.
+            if (typeof v === 'object' && v !== null && Object.prototype.hasOwnProperty.call(v, '__proto__')) {
+              ctx.addIssue({ code: 'custom', message: 'angaben: unbekannte Kategorie __proto__; der Vertrag ist geschlossen' });
+            }
+            return v;
+          }, z.record(z.string().max(80), z.unknown()))
+          .describe('Angaben nach dem Eingabevertrag (fmt3_contract), z. B. { "handlung": "act.explain", "anzahl": 26, "zeit": 15, "raum": ["schreibplatz"] }; unbekannte Kategorien und Werte sind Eingabefehler'),
+        umfang: z.enum(['kompakt', 'voll']).optional().default('kompakt').describe('kompakt (Standard) oder voll (Rohantwort des Kerns wie REST, mit Nachweisen)'),
+        limit: z
+          .number()
+          .int()
+          .min(1)
+          .max(SUCHE_LIMIT_MAX)
+          .optional()
+          .describe('Einträge in der Liste; kompakt: Standard 10, voll: ohne Angabe ungekürzt (wie REST ?limit=); liste_gesamt nennt dann die Anzahl vor dem Kürzen')
+      })
     },
     async ({ umfang, limit, id, ...rest }) => {
       let antwort: fmt3.Fmt3Antwort;
@@ -1119,7 +1134,10 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
         if (e instanceof fmt3.Fmt3EingabeFehler) return fmt3Fehler(fmt3.fehlerAntwort(e));
         return fmt3Intern(e);
       }
-      return textResult(umfang === 'voll' ? antwort : fmt3SucheKompakt(f3, antwort, limit));
+      if (umfang !== 'voll') return textResult(fmt3SucheKompakt(f3, antwort, limit ?? 10));
+      // Wie REST POST /api/v3/suche?limit=: nur liste wird gekürzt, liste_gesamt nennt die Anzahl davor.
+      if (limit !== undefined) return textResult({ ...antwort, liste: antwort.liste.slice(0, limit), liste_gesamt: antwort.liste.length });
+      return textResult(antwort);
     }
   );
 
