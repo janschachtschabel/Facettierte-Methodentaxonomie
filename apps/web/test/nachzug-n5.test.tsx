@@ -14,6 +14,7 @@ import { SystematikPage, zuordnungsStufen } from '../src/pages/SystematikPage.js
 import { ApiMcpPage } from '../src/pages/ApiMcpPage.js';
 import { Layout } from '../src/components/Layout.js';
 import { filterAusUrl, filterInUrl } from '../src/data/katalogFilter.js';
+import { MitFmt3 } from './fmt3-hilfe.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const BUNDLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8')) as CatalogBundle;
@@ -321,9 +322,9 @@ describe('Systematik: Zuordnungsstufen und Eintragsart Hilfe (App-Nachzug N5)', 
     expect(stufen[4].join(' ')).toMatch(/Begleitziel ordnet nur innerhalb der Toleranz/);
 
     render(
-      <MemoryRouter>
+      <MitFmt3>
         <SystematikPage />
-      </MemoryRouter>
+      </MitFmt3>
     );
     expect(screen.getByRole('heading', { name: 'Eintragsart Hilfe' })).toBeTruthy();
     const liste = screen.getByRole('list', { name: 'Hilfen im Katalog' });

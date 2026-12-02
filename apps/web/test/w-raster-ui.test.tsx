@@ -11,6 +11,7 @@ import { MethodDetailPage } from '../src/pages/MethodDetailPage.js';
 import { ApiMcpPage } from '../src/pages/ApiMcpPage.js';
 import { CatalogPage } from '../src/pages/CatalogPage.js';
 import { RAUM_EIGENSCHAFT_KLARTEXT } from '../src/planner/rahmen.js';
+import { MitFmt3 } from './fmt3-hilfe.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const BUNDLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8')) as CatalogBundle;
@@ -41,24 +42,19 @@ afterEach(() => cleanup());
 const sectionOf = (heading: string) => screen.getByRole('heading', { name: heading }).closest('section') as HTMLElement;
 
 describe('W-Raster in der Oberfläche', () => {
-  it('Systematik zeigt das W-Raster mit neun W-Feldern, fünf Arten, Raumtypen und Zielarten', () => {
+  it('Systematik (FMT 3.0) ersetzt das W-Raster durch die sechs Sichten; Zielarten stehen bei der Ablaufplanung', () => {
     render(
-      <MemoryRouter>
+      <MitFmt3>
         <SystematikPage />
-      </MemoryRouter>
+      </MitFmt3>
     );
-    const sec = sectionOf('Das W-Raster: neun Fragen, fünf Arten von Aussagen');
-    const raster = within(sec).getByRole('table', { name: 'W-Raster' });
-    const zeilen = within(raster).getAllByRole('row').slice(1);
-    expect(zeilen.length).toBe(9);
-    for (const w of BUNDLE.wfelder!) expect(within(raster).getByText(w.frage)).toBeTruthy();
-    for (const a of BUNDLE.arten!) expect(within(raster).getByRole('columnheader', { name: a.name })).toBeTruthy();
-    for (const feld of ['raumbedarf', 'schriftbedarf', 'termineMin', 'fachbereichUngeeignet']) expect(within(raster).getByText(feld)).toBeTruthy();
+    // Das W-Raster der FMT 2.0 und die Raumtypen sind durch Sichten und Merkmale abgelöst.
+    expect(screen.queryByRole('table', { name: 'W-Raster' })).toBeNull();
+    expect(screen.queryByRole('table', { name: 'Raumtypen' })).toBeNull();
+    const sichten = screen.getByRole('heading', { name: 'Sechs Sichten und die W-Fragen' }).closest('section') as HTMLElement;
+    expect(within(sichten).getAllByRole('button', { name: /Merkmale$/ }).length).toBe(6);
 
-    const raeume = within(sec).getByRole('table', { name: 'Raumtypen' });
-    expect(within(raeume).getAllByRole('row').slice(1).length).toBe(12);
-    expect(within(raeume).getByText('Hörsaal')).toBeTruthy();
-
+    const sec = sectionOf('Ablaufplanung: ungeprüfte Ablaufvorlagen aus FMT 2.0/2.1');
     const ziele = within(sec).getByRole('table', { name: 'Zielarten' });
     expect(within(ziele).getAllByRole('row').slice(1).length).toBe(9);
     expect(within(ziele).getByText(/Urteilsbildung/)).toBeTruthy();
@@ -74,9 +70,9 @@ describe('W-Raster in der Oberfläche', () => {
 
   it('Systematik zeigt die Kette vollständige Handlung mit ihrer Grundlage (Paket D, D5)', () => {
     render(
-      <MemoryRouter>
+      <MitFmt3>
         <SystematikPage />
-      </MemoryRouter>
+      </MitFmt3>
     );
     const tabelle = screen.getByRole('table', { name: 'Funktionsketten' });
     expect(within(tabelle).getAllByRole('row').slice(1).length).toBe(BUNDLE.ketten.length);
@@ -90,9 +86,9 @@ describe('W-Raster in der Oberfläche', () => {
 
   it('Systematik zeigt die Passungsregeln aus den Daten neben den 13 Kompositionsregeln (Task B4)', () => {
     render(
-      <MemoryRouter>
+      <MitFmt3>
         <SystematikPage />
-      </MemoryRouter>
+      </MitFmt3>
     );
     const sec = sectionOf('Passungsregeln');
     const tabelle = within(sec).getByRole('table', { name: 'Passungsregeln' });
@@ -277,9 +273,9 @@ describe('Lesarten und Evidenzbezug in der Oberfläche (Paket D, D4)', () => {
 
   it('Systematik zeigt die Tabelle der Lesarten: zwölf Lernstände, fünf Lesarten, Strich als Label', () => {
     render(
-      <MemoryRouter>
+      <MitFmt3>
         <SystematikPage />
-      </MemoryRouter>
+      </MitFmt3>
     );
     const tabelle = screen.getByRole('table', { name: 'Lesarten der Lernstände' });
     const zeilen = within(tabelle).getAllByRole('row').slice(1);
@@ -297,9 +293,9 @@ describe('Lesarten und Evidenzbezug in der Oberfläche (Paket D, D4)', () => {
 describe('Systematik nach FMT 2.0 (Paket D, D7)', () => {
   const zeige = () =>
     render(
-      <MemoryRouter>
+      <MitFmt3>
         <SystematikPage />
-      </MemoryRouter>
+      </MitFmt3>
     );
 
   it('Tabelle „Tausch oder Hilfe“: jede Zeile aus teilgruppen.json mit Antwort, Grundlage und Quelle, dazu sonst und gesperrt', () => {
@@ -342,11 +338,13 @@ describe('Systematik nach FMT 2.0 (Paket D, D7)', () => {
     expect(screen.getByText(/wählt nie die Kette/)).toBeTruthy();
   });
 
-  it('Grenzen: die offenen Punkte aus dem Design stehen auf der Seite', () => {
+  it('Grenzen: die offenen Punkte von FMT 3.0 stehen auf der Seite, die Grenzen der FMT 2.0 sind abgelöst', () => {
     zeige();
-    const sec = sectionOf('Grenzen der FMT 2.0');
-    for (const t of [/Bindung ist gezählt/, /Was ein Raumtyp bietet, ist gesetzt/, /Lesarten sind gesetzt/, /zwei unabhängige Kodierende/i, /Nutzen für das Lernen/])
-      expect(within(sec).getByText(t)).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Grenzen der FMT 2.0' })).toBeNull();
+    const sec = sectionOf('Grenzen und offene Punkte von FMT 3.0.0');
+    const liste = within(sec).getByRole('list', { name: 'Grenzen' });
+    for (const t of [/Aussagen der Methodendatenbank sind ungeprüft/, /Kuration steht aus/, /unabhängige Validierung/, /Komposition \(Stufe 2, Regeln K1–K9\)/, /Lernwirksamkeit/])
+      expect(within(liste).getAllByText(t).length, String(t)).toBeGreaterThan(0);
   });
 });
 
@@ -384,9 +382,9 @@ describe('Zahlen des Katalogs: Methoden und Hilfen getrennt (Fix-Welle D)', () =
   };
   it('Systematik, API-Seite und Katalog zählen Hilfen nicht als Methoden', () => {
     render(
-      <MemoryRouter>
+      <MitFmt3>
         <SystematikPage />
-      </MemoryRouter>
+      </MitFmt3>
     );
     pruefe(document.body.textContent || '', 'Systematik');
     // Binding word rule: the heading names no "Anforderungen".
