@@ -89,17 +89,50 @@ describe('MCP FMT 3.0', () => {
       for (const t of offen) expect(Object.values(UI.rueckfragen).includes(t) || t.startsWith('Noch offen: ')).toBe(true);
     });
 
-    it('verlangte Tätigkeit: je Eintrag steht, ob der Katalog sie nennt; die Abdeckung wird einmal gesagt', async () => {
+    it('verlangte Tätigkeit: je Eintrag steht, ob der Katalog genau diese Tätigkeit nennt; die Abdeckung wird einmal gesagt', async () => {
+      type E = { kennung: string; taetigkeit: string; offen: string[] };
       const { json } = await rufe('fmt3_search', { id: 'M1t', angaben: { handlung: 'act.explain', anzahl: 26 }, limit: 400 });
-      const mit = json.liste.filter((e: { taetigkeit: string }) => e.taetigkeit.startsWith('Der Katalog nennt'));
-      const ohne = json.liste.filter((e: { taetigkeit: string }) => e.taetigkeit.startsWith('Zur verlangten Tätigkeit trägt der Katalog'));
-      expect(mit.map((e: { kennung: string }) => e.kennung)).toContain('tps');
-      expect(ohne.map((e: { kennung: string }) => e.kennung)).toContain('ampelabfrage');
-      expect(mit.length + ohne.length).toBe(json.liste.length);
+      const liste = json.liste as E[];
+      const mit = liste.filter((e) => e.taetigkeit.includes('Der Katalog nennt diese Tätigkeit'));
+      const andere = liste.filter((e) => e.taetigkeit.includes('Der Katalog nennt sie für die Methode nicht'));
+      const ohne = liste.filter((e) => e.taetigkeit.includes('keine Angabe'));
+      expect(mit.map((e) => e.kennung)).toContain('tps');
+      expect(ohne.map((e) => e.kennung)).toContain('ampelabfrage');
+      expect(andere.length).toBeGreaterThan(0);
+      expect(mit.length + andere.length + ohne.length).toBe(liste.length);
+      expect(json.katalogabdeckung).toContain(`Nur für ${mit.length} von ${json.liste_gesamt} Einträgen nennt der Katalog die verlangte Tätigkeit`);
+      for (const e of ohne) expect(e.offen.some((t) => t.includes('die Katalogangabe der Methode fehlt'))).toBe(true);
+      for (const e of mit) expect(e.offen.some((t) => t.includes('die Katalogangabe der Methode ist ungeprüft)'))).toBe(true);
+      for (const e of andere) expect(e.offen.some((t) => t.includes('nennt eine andere Tätigkeit und ist ungeprüft)'))).toBe(true);
+      for (const e of [...andere, ...ohne]) expect(e.taetigkeit).toContain('Der Platz in der Liste sagt nichts über die Tätigkeit.');
+    });
+
+    it('verlangte Tätigkeit: eine Methode mit anderer Katalogtätigkeit gilt nicht als genannt', async () => {
+      type E = { kennung: string; taetigkeit: string };
+      // cocktail-party trägt im Katalog nur „erklären“.
+      const { json } = await rufe('fmt3_search', { id: 'M1v', angaben: { handlung: 'act.perform_movement', anzahl: 26 }, limit: 400 });
+      const liste = json.liste as E[];
+      const cp = liste.find((e) => e.kennung === 'cocktail-party')!;
+      expect(cp.taetigkeit).toContain('Der Katalog nennt sie für die Methode nicht');
+      expect(cp.taetigkeit).not.toContain('Der Katalog nennt diese Tätigkeit');
+      const mit = liste.filter((e) => e.taetigkeit.includes('Der Katalog nennt diese Tätigkeit'));
+      expect(mit.length).toBeLessThan(20);
       expect(json.katalogabdeckung).toContain(`Nur für ${mit.length} von ${json.liste_gesamt} Einträgen`);
-      for (const e of ohne) expect(e.offen.some((t: string) => t.includes('die Katalogangabe der Methode fehlt'))).toBe(true);
-      for (const e of mit) expect(e.offen.some((t: string) => t.includes('die Katalogangabe der Methode ist ungeprüft)'))).toBe(true);
-      // Ohne verlangte Tätigkeit: kein Feld, kein Satz.
+    });
+
+    it('mehrere verlangte Tätigkeiten: je Tätigkeit ein Satz, zu Hause ohne Katalogangabe', async () => {
+      type E = { kennung: string; taetigkeit: string };
+      const angaben = { handlung: 'act.explain', handlung2: 'act.compare', handlung_zuhause: 'act.read', zeit_zuhause: 20, anzahl: 26 };
+      const { json } = await rufe('fmt3_search', { id: 'M1w', angaben, limit: 400 });
+      const tps = (json.liste as E[]).find((e) => e.kennung === 'tps')!;
+      expect(tps.taetigkeit.match(/Verlangt /g)).toHaveLength(3);
+      expect(tps.taetigkeit).toContain('Der Katalog nennt diese Tätigkeit');
+      expect(tps.taetigkeit).toContain('Der Katalog nennt sie für die Methode nicht');
+      expect(tps.taetigkeit).toContain('(zu Hause): Der Katalog trägt dazu für die Methode keine Angabe.');
+      expect(json.katalogabdeckung).toMatch(/Nur für 0 von \d+ Einträgen nennt der Katalog alle verlangten Tätigkeiten \(ungeprüft\), für \d+ weitere einen Teil davon/);
+    });
+
+    it('ohne verlangte Tätigkeit: kein Feld, kein Satz', async () => {
       const ohneHandlung = await rufe('fmt3_search', { id: 'M1u', angaben: { anzahl: 26 }, limit: 5 });
       expect(ohneHandlung.json).not.toHaveProperty('katalogabdeckung');
       for (const e of ohneHandlung.json.liste ?? []) expect(e).not.toHaveProperty('taetigkeit');

@@ -64,7 +64,10 @@ function offenText(f3: Fmt3Store, ui: Ui, e: Eintrag): string[] {
     if (gegeben) {
       const zusatz = angabe !== undefined ? `Angabe der Anfrage ${angabe}; ` : '';
       // Bei einer Anforderung der Anfrage zeigt fakt_quelle, ob der Katalog zur Methode überhaupt eine Angabe trägt.
-      const stand = n?.herkunft !== 'request' ? 'ist ungeprüft oder fehlt' : n.fakt_quelle?.length ? 'ist ungeprüft' : 'fehlt';
+      // Bei einer verlangten Tätigkeit zählt der Wert: Nennt der Katalog nur andere Tätigkeiten, steht das da.
+      const andere = n?.merkmal === 'actions' && taetigkeitImKatalog(f3, e).some((b) => b.stand === 'andere' && angabe?.startsWith(`${b.kategorie}: `));
+      const stand =
+        n?.herkunft !== 'request' ? 'ist ungeprüft oder fehlt' : andere ? 'nennt eine andere Tätigkeit und ist ungeprüft' : n.fakt_quelle?.length ? 'ist ungeprüft' : 'fehlt';
       return vorlage(ui.ursachen.offen.vorlage, { bedingung: `${schluesselName(merkmal)} (${zusatz}die Katalogangabe der Methode ${stand})` });
     }
     // Eine Bedingung mit Geltung (z. B. Zeitfenster zu Hause) fragt nicht nach der allgemeinen Angabe, die ui_texte erfragt.
@@ -87,18 +90,68 @@ function vorbehalte(f3: Fmt3Store, ui: Ui, e: Eintrag) {
   ];
 }
 
-/** Hat die Anfrage eine Tätigkeit verlangt: trägt der Katalog zu diesem Eintrag eine Angabe dazu (auch ungeprüft)? Sonst undefined. */
-export function taetigkeitImKatalog(e: Eintrag): boolean | undefined {
-  const verlangt = e.nachweise.filter((n) => n.merkmal === 'actions' && n.herkunft === 'request');
-  return verlangt.length ? verlangt.every((n) => (n.fakt_quelle ?? []).length > 0) : undefined;
+/** Stand einer verlangten Tätigkeit im Katalog: genannt, nur andere Tätigkeiten genannt, oder keine anwendbare Angabe. */
+export type TaetigkeitStand = 'genannt' | 'andere' | 'keine_angabe';
+export interface TaetigkeitBefund {
+  kategorie: string;
+  verlangt: string;
+  stand: TaetigkeitStand;
+  /** Tätigkeiten, die der Katalog für die Variante nennt (ungeprüft). */
+  katalog: string[];
 }
 
+/**
+ * Je verlangter Tätigkeit der Lernenden (handlung, handlung2, handlung_zuhause): Nennt der Katalog für diese Variante
+ * genau diese Tätigkeit? Verglichen wird der Wert, nicht das bloße Vorhandensein einer Angabe. `fakt_quelle` des
+ * Nachweises zeigt, ob überhaupt eine für die Anforderung geltende Katalogangabe vorliegt (zu Hause meist keine).
+ * Ohne verlangte Tätigkeit: leere Liste.
+ */
+export function taetigkeitImKatalog(f3: Fmt3Store, e: Eintrag): TaetigkeitBefund[] {
+  const fakten = (f3.variantenById.get(e.variant_id)?.variante.facts ?? []).filter((f) => f.key === 'actions');
+  const katalog = [
+    ...new Set(
+      fakten.flatMap((f) => (Array.isArray(f.value) ? f.value : [])).flatMap((w) => {
+        const a = (w as { actor?: unknown; action?: unknown } | null) ?? {};
+        return a.actor === 'learners' && typeof a.action === 'string' ? [a.action] : [];
+      })
+    )
+  ];
+  return e.entscheidungsnachweis
+    .filter((s) => s.kategorie.startsWith('handlung') && typeof s.wert === 'string')
+    .flatMap((s) => {
+      const n = e.nachweise.find((x) => s.ziele.includes(x.anforderung) && x.merkmal === 'actions' && x.herkunft === 'request');
+      if (!n) return [];
+      const anwendbar = (n.fakt_quelle ?? []).length > 0;
+      const stand: TaetigkeitStand = !anwendbar ? 'keine_angabe' : katalog.includes(s.wert as string) ? 'genannt' : 'andere';
+      return [{ kategorie: s.kategorie, verlangt: s.wert as string, stand, katalog: anwendbar ? katalog : [] }];
+    });
+}
+
+const TAETIGKEIT_ORT: Record<string, string> = { handlung_zuhause: ' (zu Hause)' };
+
 export const TAETIGKEIT_TEXTE = {
-  mit: 'Der Katalog nennt die verlangte Tätigkeit für diese Methode (ungeprüfte Angabe).',
-  ohne: 'Zur verlangten Tätigkeit trägt der Katalog für diese Methode keine Angabe; der Platz in der Liste sagt nichts über die Tätigkeit.',
-  abdeckung: (mit: number, gesamt: number) =>
-    `Nur für ${mit} von ${gesamt} Einträgen nennt der Katalog die verlangte Tätigkeit (ungeprüft), erkennbar am Feld taetigkeit. Alle übrigen sind nach Durchführbarkeit und Vorbereitungszeit gereiht, nicht nach der Tätigkeit. Für Ideen nach Stichwort: absicht "suche" mit text.`
+  genannt: (t: string) => `Verlangt ${t}: Der Katalog nennt diese Tätigkeit für die Methode (ungeprüfte Angabe).`,
+  andere: (t: string, katalog: string) =>
+    `Verlangt ${t}: Der Katalog nennt sie für die Methode nicht; er nennt ${katalog} (ungeprüfte Angabe).`,
+  keine_angabe: (t: string) => `Verlangt ${t}: Der Katalog trägt dazu für die Methode keine Angabe.`,
+  ohneBezug: 'Der Platz in der Liste sagt nichts über die Tätigkeit.',
+  abdeckung: (alle: number, teil: number, gesamt: number, mehrere: boolean) =>
+    `Nur für ${alle} von ${gesamt} Einträgen nennt der Katalog ${mehrere ? 'alle verlangten Tätigkeiten' : 'die verlangte Tätigkeit'} (ungeprüft)` +
+    (mehrere ? `, für ${teil} weitere einen Teil davon` : '') +
+    `; erkennbar am Feld taetigkeit. Alle übrigen sind nach Durchführbarkeit und Vorbereitungszeit gereiht, nicht nach der Tätigkeit. Für Ideen nach Stichwort: absicht "suche" mit text.`
 } as const;
+
+/** Satz je verlangter Tätigkeit; nennt der Katalog keine davon, folgt der Hinweis zum Listenplatz. */
+function taetigkeitText(f3: Fmt3Store, befunde: TaetigkeitBefund[]): string {
+  const saetze = befunde.map((b) => {
+    const t = `${wertText(f3, b.verlangt)}${TAETIGKEIT_ORT[b.kategorie] ?? ''}`;
+    if (b.stand === 'genannt') return TAETIGKEIT_TEXTE.genannt(t);
+    if (b.stand === 'andere') return TAETIGKEIT_TEXTE.andere(t, wertText(f3, b.katalog));
+    return TAETIGKEIT_TEXTE.keine_angabe(t);
+  });
+  if (!befunde.some((b) => b.stand === 'genannt')) saetze.push(TAETIGKEIT_TEXTE.ohneBezug);
+  return saetze.join(' ');
+}
 
 /** Kompakte Antwort der Methodensuche für fmt3_search (die ersten `limit` Einträge). */
 export function fmt3SucheKompakt(f3: Fmt3Store, antwort: fmt3.Fmt3Antwort, limit: number) {
@@ -107,6 +160,16 @@ export function fmt3SucheKompakt(f3: Fmt3Store, antwort: fmt3.Fmt3Antwort, limit
   if (antwort.ergebnis === 'rueckfrage') {
     return { ergebnis: antwort.ergebnis, frage: antwort.frage, anfrage: antwort.anfrage, hinweise };
   }
+  const befunde = antwort.liste.map((e) => taetigkeitImKatalog(f3, e));
+  const mitFrage = befunde.filter((b) => b.length);
+  const abdeckung = mitFrage.length
+    ? TAETIGKEIT_TEXTE.abdeckung(
+        mitFrage.filter((b) => b.every((x) => x.stand === 'genannt')).length,
+        mitFrage.filter((b) => b.some((x) => x.stand === 'genannt') && !b.every((x) => x.stand === 'genannt')).length,
+        antwort.liste.length,
+        mitFrage.some((b) => b.length > 1)
+      )
+    : undefined;
   return {
     ergebnis: antwort.ergebnis,
     anfrage: antwort.anfrage,
@@ -115,10 +178,8 @@ export function fmt3SucheKompakt(f3: Fmt3Store, antwort: fmt3.Fmt3Antwort, limit
     zusagegrenzen: antwort.zusagegrenzen,
     katalogstand: { modus: antwort.katalogstand.modus, varianten: antwort.katalogstand.varianten },
     liste_gesamt: antwort.liste.length,
-    ...(antwort.liste.some((e) => taetigkeitImKatalog(e) !== undefined)
-      ? { katalogabdeckung: TAETIGKEIT_TEXTE.abdeckung(antwort.liste.filter((e) => taetigkeitImKatalog(e)).length, antwort.liste.length) }
-      : {}),
-    liste: antwort.liste.slice(0, limit).map((e) => {
+    ...(abdeckung ? { katalogabdeckung: abdeckung } : {}),
+    liste: antwort.liste.slice(0, limit).map((e, i) => {
       const v = f3.variantenById.get(e.variant_id);
       const klasse = ui.klassen[e.klasse];
       return {
@@ -128,7 +189,7 @@ export function fmt3SucheKompakt(f3: Fmt3Store, antwort: fmt3.Fmt3Antwort, limit
         ...(v && v.variante.label !== v.methode.name ? { variante: v.variante.label } : {}),
         klasse: { name: e.klasse, label: klasse?.label ?? e.klasse, erklaerung: klasse?.erklaerung ?? '' },
         datengrundlage: ui.datengrundlage[e.datengrundlage] ?? e.datengrundlage,
-        ...(taetigkeitImKatalog(e) === undefined ? {} : { taetigkeit: taetigkeitImKatalog(e) ? TAETIGKEIT_TEXTE.mit : TAETIGKEIT_TEXTE.ohne }),
+        ...(befunde[i].length ? { taetigkeit: taetigkeitText(f3, befunde[i]) } : {}),
         offen: offenText(f3, ui, e),
         vorbehalte: vorbehalte(f3, ui, e)
       };

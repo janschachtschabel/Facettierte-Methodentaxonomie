@@ -150,7 +150,10 @@ export const ADAPTER_TEXTE = {
   unbekannt: 'Ob die Methode diesen Bedarf berührt, ist im Katalog nicht angegeben.',
   nichtVerlangt: 'Im Katalog ist nicht angegeben, dass die Methode das verlangt; die Katalogangaben sind ungeprüft.',
   setzung: 'Welcher Bedarf zu einer Teilgruppe gehört und welche Hilfe ihn deckt, hat die App zugeordnet; diese Zuordnung ist fachlich nicht geprüft.',
-  hilfeOhneBezug: (h: string) => `${h}: Für diese Hilfe ist nicht zugeordnet, welchen Bedarf sie deckt; sie bleibt ein ungeprüfter didaktischer Hinweis.`,
+  hilfeOhneBezug: (h: string, hatZuordnung = false) =>
+    hatZuordnung
+      ? `${h}: Diese Hilfe deckt laut Zuordnung nicht den hier geprüften Bedarf; sie bleibt ein ungeprüfter didaktischer Hinweis.`
+      : `${h}: Für diese Hilfe ist nicht zugeordnet, welchen Bedarf sie deckt; sie bleibt ein ungeprüfter didaktischer Hinweis.`,
   keineHandlung: 'Für die Lerngruppe ist keine Tätigkeit der Lernenden angegeben; ob eine Anpassung das Ziel erhält, ist daher offen.',
   zielaenderung: 'Mit dieser Anpassung führt die Teilgruppe die verlangte Tätigkeit nicht selbst aus; das ist nur mit Ihrer ausdrücklichen Zustimmung möglich.',
   groesseTeilgruppe: 'Die Größe der Teilgruppe fehlt; die 3.0-Prüfung verlangt eine ganze Zahl ≥ 1.',
@@ -251,7 +254,7 @@ export function baueDifferenzierungspruefungFuerPlan(e: PlanPruefungEingabe): Pl
         const eintrag = T.hilfen.eintraege[h.id];
         if (!eintrag) throw new AdapterFehler(ADAPTER_TEXTE.hilfeFehlt(h.id));
         const bezug = hilfeDeckt(h.id, eintrag);
-        if (!deckt.some((b) => bezug.includes(b))) ohneBezug.push(ADAPTER_TEXTE.hilfeOhneBezug(h.name));
+        if (!deckt.some((b) => bezug.includes(b))) ohneBezug.push(ADAPTER_TEXTE.hilfeOhneBezug(h.name, bezug.length > 0));
         for (const b of deckt) {
           if (!bezug.includes(b)) continue;
           const id = kennung(h.id, b);

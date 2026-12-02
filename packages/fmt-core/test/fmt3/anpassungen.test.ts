@@ -274,6 +274,16 @@ describe('baueDifferenzierungspruefungFuerPlan mit Antworten aus teilgruppenAntw
     expect(t.texte).not.toContain(UI.hilfe_unzulaessig);
   });
 
+  it('eine Hilfe, die Sehen oder Hören decken soll und nichts übernimmt, trägt einen Prüfvermerk (Zielwirkung bleibt offen)', () => {
+    // Großdruck, „barrierefrei“ und gute Beleuchtung ersetzen Sehen oder Hören nicht, z. B. bei einer blinden Person.
+    const eintraege = T.hilfen.eintraege as Record<string, { deckt?: string[]; uebernimmt?: string[]; pruefen?: string }>;
+    const sinn = Object.entries(eintraege).filter(
+      ([, h]) => (h.deckt ?? []).some((b) => b === 'cap.see_visual' || b === 'cap.hear_spoken') && !(h.uebernimmt ?? []).length
+    );
+    expect(sinn.map(([id]) => id)).toEqual(expect.arrayContaining(['zugaenglichkeit-grossdruck', 'zugaenglichkeit-barrierefrei', 'lernumgebung-akustisch-visuell']));
+    for (const [id, h] of sinn) expect(h.pruefen, id).toBeTruthy();
+  });
+
   it('Hörbeeinträchtigung bei einer Methode ohne Aussage dazu: Hilfe mit Zugang, nie Zusage', () => {
     expect(M3.get('tps')!.merkmale.some((m) => m.wert === 'cap.hear_spoken')).toBe(false);
     const p = pruefe('tps', { gruppen: [G.hoeren], handlungen: ['act.explain'] });
