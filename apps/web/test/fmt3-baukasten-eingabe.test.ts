@@ -181,6 +181,50 @@ describe('abbildungFmt3: Angaben für die Prüfung nach FMT 3.0', () => {
   });
 });
 
+describe('abbildungFmt3: Befunde K10 (Zeit, Prototyp-Schlüssel, unbekannte Ja/Nein-Werte)', () => {
+  it('ungültiges Zeitbudget (0 oder keine ganze Zahl) und gültige ergänzte Zeit: die gültige Zeit geht mit, das Budget wird genannt', () => {
+    for (const zeitMin of [0, 12.5, -3]) {
+      const a = gueltig({ zeitMin, zeitErgaenzt: '30' });
+      expect(a.eingabe.angaben, String(zeitMin)).toEqual({ zeit: 30 });
+      expect(a.uebertragen.find((u) => u.kategorie === 'zeit')!.feld).toBe('Zeit');
+      expect(a.nichtTeil).toEqual([expect.objectContaining({ feld: 'Zeitbudget' })]);
+    }
+  });
+
+  it('gültiges Zeitbudget und ungültige ergänzte Zeit: das Budget geht mit, die ergänzte Zeit wird genannt (nicht still verworfen)', () => {
+    const a = gueltig({ zeitMin: 45, zeitErgaenzt: 'abc' });
+    expect(a.eingabe.angaben).toEqual({ zeit: 45 });
+    expect(a.nichtTeil).toEqual([expect.objectContaining({ feld: 'Zeit' })]);
+  });
+
+  it('Schlüssel aus dem Prototyp (constructor, toString, __proto__) gelten nicht als bekannte Werte', () => {
+    for (const x of ['constructor', 'toString', '__proto__', 'hasOwnProperty']) {
+      const a = gueltig({ technik: x, bildungsstufe: x, pruef: { vorwissen: x } });
+      expect(a.eingabe.angaben, x).toEqual({});
+      const gruende = Object.fromEntries(a.nichtTeil.map((n) => [n.feld, n.grund]));
+      expect(gruende['Verfügbare Technik'], x).toMatch(/ohne Anzahl der Geräte/);
+      expect(gruende['Bildungsstufe'], x).toBe('nicht Teil der 3.0-Prüfung');
+      expect(gruende['Vorwissen'], x).toMatch(/unbekannter Wert/);
+      // Mit Klassenstufe: kein angeblicher Widerspruch zur unbekannten Bildungsstufe.
+      expect(gueltig({ bildungsstufe: x, pruef: { stufe: 'sek1-7' } }).eingabe.angaben, x).toEqual({ stufe: 'sek1-7' });
+      // Raum: eine unbekannte Eigenschaft heißt wie ihr Code, nicht wie eine Funktion des Prototyps.
+      const r = gueltig({ raum: 'klassenraum', raumBietet: [x, 'schreibplatz'] });
+      expect(r.nichtTeil.map((n) => n.feld), x).toEqual([`Raum: ${x}`]);
+    }
+  });
+
+  it('unbekannte Ja/Nein-Werte (JA, yes, 1) fallen nicht still weg, sondern stehen in nichtTeil', () => {
+    const a = gueltig({ pruef: { netz: 'JA', lesen: 'yes', schreiben: '1' } });
+    expect(a.eingabe.angaben).toEqual({});
+    expect(a.nichtTeil.map((n) => n.feld)).toEqual(['Internetzugang', 'Alle können lesen', 'Alle können schreiben']);
+    expect(a.nichtTeil.every((n) => /unbekannter Wert/.test(n.grund))).toBe(true);
+    // Mit Häkchen „ohne Internet“ gilt das Häkchen; der unbekannte Wert wird trotzdem genannt.
+    const h = gueltig({ ohneInternet: true, pruef: { netz: 'JA' } });
+    expect(h.eingabe.angaben).toEqual({ netz: false });
+    expect(h.nichtTeil.map((n) => n.feld)).toEqual(['Internetzugang']);
+  });
+});
+
 describe('Sprungziele der Rückfragen', () => {
   it('jede Rückfrage der Oberflächentexte hat ein Feld in Schritt 1, außer den Sicherheitsvoraussetzungen', () => {
     const fragen = Object.keys(FMT3.uiTexte.rueckfragen);

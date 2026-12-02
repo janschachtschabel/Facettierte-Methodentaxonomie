@@ -198,6 +198,10 @@ const ganzzahl = (v: unknown, min: number, max: number): number | null => {
 
 const gesetzt = (v: unknown) => v !== undefined && v !== null && v !== '';
 
+/** Eigener Eintrag einer Tabelle; Schlüssel des Prototyps (constructor, toString, __proto__) zählen nicht. */
+const eigen = <T>(tabelle: Record<string, T>, schluessel: string): T | undefined =>
+  Object.hasOwn(tabelle, schluessel) ? tabelle[schluessel] : undefined;
+
 export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
   const angaben: Record<string, unknown> = {};
   const uebertragen: Fmt3Uebertragen[] = [];
@@ -219,7 +223,7 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
   if (gesetzt(r.handlung2)) {
     const label = k.aktionen.get(r.handlung2!);
     if (!label) nicht('Zweite Lernhandlung', 'unbekannte Lernhandlung; nicht übertragen');
-    else if (!('handlung' in angaben)) nicht('Zweite Lernhandlung', 'ohne erste Lernhandlung nicht übertragen');
+    else if (!Object.hasOwn(angaben, 'handlung')) nicht('Zweite Lernhandlung', 'ohne erste Lernhandlung nicht übertragen');
     else if (r.handlung2 === r.handlung) nicht('Zweite Lernhandlung', 'gleich der ersten Lernhandlung; nicht übertragen');
     else setze('handlung2', r.handlung2, 'Zweite Lernhandlung', label);
   }
@@ -230,18 +234,17 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
     if (Number.isNaN(anzahl)) nicht('Klassengröße', ungueltig('von 1 bis 100000'));
     else setze('anzahl', anzahl, 'Klassengröße', `${anzahl} Lernende`);
   }
+  // Zwei Zeitfelder: Ungültiges wird je Feld genannt; gilt nur eines, geht es mit; zwei verschiedene gültige widersprechen sich.
   const zeitA = ganzzahl(r.zeitMin, 1, 100000);
   const zeitB = ganzzahl(r.zeitErgaenzt, 1, 100000);
-  if (zeitA !== null && zeitB !== null && !Number.isNaN(zeitA) && !Number.isNaN(zeitB) && zeitA !== zeitB) {
-    nicht('Zeit', widerspruch(`Zeitbudget ${zeitA} Minuten`, `Zeit ${zeitB} Minuten`));
-  } else {
-    const zeit = zeitA ?? zeitB;
-    const feld = zeitA !== null ? 'Zeitbudget' : 'Zeit';
-    if (zeit !== null) {
-      if (Number.isNaN(zeit)) nicht(feld, ungueltig('von 1 bis 100000'));
-      else setze('zeit', zeit, feld, `${zeit} Minuten`);
-    }
-  }
+  if (zeitA !== null && Number.isNaN(zeitA)) nicht('Zeitbudget', ungueltig('von 1 bis 100000'));
+  if (zeitB !== null && Number.isNaN(zeitB)) nicht('Zeit', ungueltig('von 1 bis 100000'));
+  const zeitBudget = zeitA !== null && !Number.isNaN(zeitA) ? zeitA : null;
+  const zeitErgaenzt = zeitB !== null && !Number.isNaN(zeitB) ? zeitB : null;
+  if (zeitBudget !== null && zeitErgaenzt !== null && zeitBudget !== zeitErgaenzt) {
+    nicht('Zeit', widerspruch(`Zeitbudget ${zeitBudget} Minuten`, `Zeit ${zeitErgaenzt} Minuten`));
+  } else if (zeitBudget !== null) setze('zeit', zeitBudget, 'Zeitbudget', `${zeitBudget} Minuten`);
+  else if (zeitErgaenzt !== null) setze('zeit', zeitErgaenzt, 'Zeit', `${zeitErgaenzt} Minuten`);
   const termine = ganzzahl(r.termine, 1, 1000);
   if (termine !== null) {
     if (Number.isNaN(termine)) nicht('Termine', ungueltig('von 1 bis 1000'));
@@ -257,7 +260,7 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
   if (gesetzt(r.raum)) {
     const bietet = r.raumBietet ?? [];
     const bekannt = RAUM_3.filter((x) => bietet.includes(x));
-    for (const x of bietet.filter((y) => !RAUM_3.includes(y))) nicht(`Raum: ${r.raumLabel ? r.raumLabel(x) : (RAUM_EIGENSCHAFT_KLARTEXT[x] ?? x)}`, NICHT_TEIL);
+    for (const x of bietet.filter((y) => !RAUM_3.includes(y))) nicht(`Raum: ${r.raumLabel ? r.raumLabel(x) : (eigen(RAUM_EIGENSCHAFT_KLARTEXT, x) ?? x)}`, NICHT_TEIL);
     if (bekannt.length) setze('raum', bekannt, 'Raum', bekannt.map((x) => RAUM_KLARTEXT[x]).join(', '));
     else nicht('Raum', 'ohne Schreibplätze, Stellfläche oder Fachausstattung: keine Raumangabe für die 3.0-Prüfung');
   }
@@ -265,7 +268,7 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
   const p = r.pruef ?? {};
 
   // Geräte: Technik 2.x (nur eindeutige Stufen) und Anzahl der Geräte.
-  const technik = gesetzt(r.technik) ? (r.technik! in TECHNIK_3 ? TECHNIK_3[r.technik!] : undefined) : null;
+  const technik = gesetzt(r.technik) ? eigen(TECHNIK_3, r.technik!) : null;
   if (technik === undefined) nicht('Verfügbare Technik', 'ohne Anzahl der Geräte für die Lernenden; bitte unter „Geräte für die Lernenden“ angeben');
   let geraete: number | 'je_person' | null = null;
   if (gesetzt(p.geraete)) {
@@ -282,9 +285,11 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
   } else if (geraete !== null) setze('geraete', geraete, 'Geräte für die Lernenden', geraeteText(geraete));
   else if (technik !== null && technik !== undefined) setze('geraete', technik, 'Verfügbare Technik', geraeteText(technik));
 
-  // Ja/Nein-Angaben: ein Häkchen „ohne …“ ist ein Nein; das Prüffeld kann Ja oder Nein sagen.
+  // Ja/Nein-Angaben: ein Häkchen „ohne …“ ist ein Nein; das Prüffeld kann Ja oder Nein sagen. Ein anderer Wert (z. B. „JA“)
+  // wird nicht gedeutet, sondern genannt; ein Häkchen gilt dann allein.
   const janein = (kategorie: string, feld: string, hakenFeld: string, haken: boolean, wert: string | undefined, ja: string, nein: string) => {
     const aus = wert === 'ja' ? true : wert === 'nein' ? false : null;
+    if (aus === null && gesetzt(wert)) nicht(feld, 'unbekannter Wert (zulässig: ja, nein); nicht übertragen');
     if (haken && aus === true) return nicht(feld, widerspruch(hakenFeld, `${feld}: ja`));
     const v = aus ?? (haken ? false : null);
     if (v !== null) setze(kategorie, v, aus !== null ? feld : hakenFeld, v ? ja : nein);
@@ -296,7 +301,7 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
   if (r.ohneKI) setze('ki', false, 'Ohne KI-Methoden im Unterricht', 'kein KI-Einsatz');
 
   // Stufe: Klassenstufe aus dem Prüffeld; aus der Bildungsstufe 2.x nur eindeutige Bereiche.
-  const bereich2x = gesetzt(r.bildungsstufe) ? STUFE_AUS_2X[r.bildungsstufe!] : undefined;
+  const bereich2x = gesetzt(r.bildungsstufe) ? eigen(STUFE_AUS_2X, r.bildungsstufe!) : undefined;
   if (gesetzt(p.stufe)) {
     if (!STUFEN_3.includes(p.stufe!)) nicht('Klassenstufe', 'unbekannte Stufe; nicht übertragen');
     else if (bereich2x && bereich2x !== bereichVon(p.stufe!)) nicht('Klassenstufe', widerspruch('Bildungsstufe', 'Klassenstufe'));
@@ -309,7 +314,8 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
 
   // Vorwissen: eigene Skala in 3.0 (keins, solide); die Skala aus 2.x geht nicht mit.
   if (gesetzt(p.vorwissen)) {
-    if (p.vorwissen! in VORWISSEN_3) setze('vorwissen', p.vorwissen, 'Vorwissen', VORWISSEN_3[p.vorwissen!]);
+    const vorwissen = eigen(VORWISSEN_3, p.vorwissen!);
+    if (vorwissen !== undefined) setze('vorwissen', p.vorwissen, 'Vorwissen', vorwissen);
     else nicht('Vorwissen', 'unbekannter Wert; nicht übertragen');
   }
   if (gesetzt(r.vorwissen)) nicht('Vorwissen (FMT 2.x)', 'andere Skala als in FMT 3.0; nicht übertragen, bitte unter „Vorwissen“ (3.0) angeben');
@@ -326,11 +332,12 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
   const text = r.text?.trim() ? r.text : undefined;
   if (text !== undefined && text.length > TEXT_MAX) nicht('Beschreibung', `länger als ${TEXT_MAX} Zeichen; nicht übertragen (nicht gekürzt)`);
 
-  // Reihenfolge der Angaben wie im Vertrag (die Reihenfolge der Paare ist Teil der Antwort).
+  // Reihenfolge der Angaben: die der Felder in Schritt 1 (Reihenfolge der setze-Aufrufe oben), nicht die der Kategorien im
+  // Vertrag. Sie ist die Reihenfolge der Paare und geht so in die Antwort ein (original_input).
   return {
     eingabe: { id: 'baukasten', ...(text !== undefined && text.length <= TEXT_MAX ? { text } : {}), angaben },
     uebertragen,
     nichtTeil,
-    hatHandlung: 'handlung' in angaben
+    hatHandlung: Object.hasOwn(angaben, 'handlung')
   };
 }
