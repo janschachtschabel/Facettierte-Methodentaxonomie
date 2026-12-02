@@ -2,14 +2,18 @@
  * Paket 7, Logik hinter der Zeitleiste: Breiten und Lineal, Teilgruppen-Spur (nur Abweichungen), Ablauf nach Rollen,
  * andere Zusammenstellungen (höchstens drei, verschieden), Tauschkandidaten (nur im Rahmen der Phase), eine Rückfrage.
  */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
+import { createMatcher, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
 import type { Arrangement, Baustein, MatchResult, PhasenAntwort, ReplacementCandidate } from '@fmt/core';
 import { linealMarken, naechsterIndex, spaltenVorlage, zeitleistenModell } from '../src/planner/zeitleiste.js';
 import { ablehnSchluessel, teilgruppenSpur, zellenAn } from '../src/planner/teilgruppenSpur.js';
 import { ablaufNachRollen, BEGLEITUNG_LEHRKRAFT, rolleVonSchritt, rollenZeilen, schritteNachRollen } from '../src/planner/ablaufRollen.js';
 import { ablaufSchritte, andereZusammenstellungen, unterschiede } from '../src/planner/alternativen.js';
 import { tauschKandidaten } from '../src/planner/tauschKandidaten.js';
-import { eineRueckfrage, klassenUebersicht } from '../src/planner/rueckfrage.js';
+import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht } from '../src/planner/rueckfrage.js';
 import type { ScenarioPhaseRow } from '../src/planner/scenarioModel.js';
 import { hilfeAlsMaterial } from '../src/planner/differentiationFlow.js';
 
@@ -298,5 +302,37 @@ describe('Eine Rückfrage zur Zeit', () => {
     expect(klassenUebersicht(['zu klären', 'Konflikt', 'zu klären'])).toMatchObject({ haeufigste: 'zu klären', alleGleich: false });
     expect(klassenUebersicht(['zu klären', undefined]).alleGleich).toBe(false);
     expect(klassenUebersicht([])).toEqual({ alleGleich: false, geprueft: 0 });
+  });
+});
+
+describe('Aus dem Text übernehmen: nur, was der Text wirklich nennt (W4)', () => {
+  const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+
+  it('angenommene oder fehlende Werte werden nicht angeboten', () => {
+    const res = {
+      kriterien: { gruppe: 26, zeitMin: 45 },
+      pflichtangaben: { fehlt: [], angenommen: [{ feld: 'zeit', wert: 45, grund: 'Keine Zeitangabe: 45 Minuten angenommen' }] }
+    };
+    expect(ausTextWerte(res)).toEqual({ gruppe: 26 });
+    expect(ausTextWerte({ kriterien: { gruppe: 26, zeitMin: 90 }, pflichtangaben: { fehlt: ['anzahl'], angenommen: [] } })).toEqual({ zeitMin: 90 });
+    expect(ausTextWerte({ kriterien: { gruppe: 26, zeitMin: 90 }, pflichtangaben: { fehlt: [], angenommen: [] } })).toEqual({ gruppe: 26, zeitMin: 90 });
+    expect(ausTextWerte({ kriterien: { gruppe: 0, zeitMin: 'x' } })).toEqual({});
+    expect(ausTextWerte(null)).toEqual({});
+  });
+
+  it('mit dem Kern: „Klasse 9 Mathe Satz des Pythagoras einführen und üben“ bietet keine 45 Minuten an', () => {
+    const bundle = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8')) as CatalogBundle;
+    const data = { ...bundle, VERSION: bundle.version } as unknown as FmtData;
+    const matcher = createMatcher(data, createValidator(data));
+    const res = matcher.zuordnen({ text: 'Klasse 9 Mathe Satz des Pythagoras einführen und üben' });
+    expect(res.kriterien?.zeitMin).toBe(45);
+    expect(ausTextWerte(res).zeitMin).toBeUndefined();
+  });
+
+  it('das Angebot ersetzt „Jetzt angeben“ nur bei Rückfragen zu Teilnehmerzahl oder Zeit', () => {
+    expect(angebotStattSprung('participants')).toBe(true);
+    expect(angebotStattSprung('available_time_seconds')).toBe(true);
+    expect(angebotStattSprung('devices')).toBe(false);
+    expect(angebotStattSprung('resource_capabilities')).toBe(false);
   });
 });

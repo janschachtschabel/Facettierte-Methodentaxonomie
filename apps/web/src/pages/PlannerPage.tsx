@@ -48,7 +48,7 @@ import { Zeitleiste, type SpurEintrag } from '../components/baukasten/Zeitleiste
 import { useSchmal } from '../components/baukasten/useSchmal.js';
 import { ablaufNachRollen, rollenZeilen } from '../planner/ablaufRollen.js';
 import { andereZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
-import { eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
+import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
 import { tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
 import { ablehnSchluessel, teilgruppenSpur, zellenAn, type SpurZelle } from '../planner/teilgruppenSpur.js';
 import { zeitleistenModell } from '../planner/zeitleiste.js';
@@ -1445,12 +1445,13 @@ export function PlannerPage() {
   // Minuten, um die der Ablauf das angegebene Zeitbudget überschreitet.
   const ueberZeit = Math.max(0, (validation?.dauerMin ?? 0) - (arrangement.kontext?.zeitbudgetMin || Infinity));
   // Zahlen, die der Vorschlag im Freitext erkannt hat und die noch in keinem Feld stehen (Angebot zum Übernehmen).
+  // Nur, was der Text wirklich nennt: ein vom Kern angenommener Wert (pflichtangaben.angenommen) oder ein fehlender
+  // (pflichtangaben.fehlt) wird nicht angeboten.
   const ausTextAngebot: Array<{ label: string; setzen: () => void }> = [];
   {
-    const g = Number(matchResult?.kriterien?.gruppe);
-    const z = Number(matchResult?.kriterien?.zeitMin);
-    if (!gruppeSize && Number.isInteger(g) && g > 0) ausTextAngebot.push({ label: `${g} Lernende`, setzen: () => setGruppeSize(String(g)) });
-    if (!zeitErg && !mehr.zeitMin && Number.isInteger(z) && z > 0) ausTextAngebot.push({ label: `${z} Minuten`, setzen: () => setZeitErg(String(z)) });
+    const { gruppe: g, zeitMin: z } = ausTextWerte(matchResult);
+    if (!gruppeSize && g) ausTextAngebot.push({ label: `${g} Lernende`, setzen: () => setGruppeSize(String(g)) });
+    if (!zeitErg && !mehr.zeitMin && z) ausTextAngebot.push({ label: `${z} Minuten`, setzen: () => setZeitErg(String(z)) });
   }
   // Draft (step 5): planning profile from the core answer, room, size, unit, proof and the plan's notes.
   const angenommenRaum = angaben?.raumAngenommen;
@@ -2648,8 +2649,9 @@ export function PlannerPage() {
                     <p>
                       <strong>Rückfrage:</strong> {rueckfrage.frage}
                     </p>
-                    {ausTextAngebot.length ? (
-                      // Die Prüfung liest nichts aus dem Freitext; Zahlen aus dem Text gehen erst auf Klick in die Felder.
+                    {/* Die Prüfung liest nichts aus dem Freitext; Zahlen aus dem Text gehen erst auf Klick in die Felder. Das Angebot
+                        steht anstelle von „Jetzt angeben“ nur, wenn die Rückfrage Teilnehmerzahl oder Zeit betrifft. */}
+                    {ausTextAngebot.length > 0 && (
                       <button
                         type="button"
                         className="bk-btn bk-btn--klein"
@@ -2659,7 +2661,8 @@ export function PlannerPage() {
                       >
                         Aus deinem Text übernehmen: {ausTextAngebot.map((a) => a.label).join(' · ')}
                       </button>
-                    ) : SPRUNGZIEL[rueckfrage.merkmal] ? (
+                    )}
+                    {ausTextAngebot.length > 0 && angebotStattSprung(rueckfrage.merkmal) ? null : SPRUNGZIEL[rueckfrage.merkmal] ? (
                       <button type="button" className="bk-btn bk-btn--klein" onClick={() => springeZuFeld(SPRUNGZIEL[rueckfrage.merkmal]!)}>
                         Jetzt angeben
                       </button>
