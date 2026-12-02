@@ -75,6 +75,7 @@ describe('API-Seite: FMT 3.0 oben, Ablaufplanung darunter', () => {
       'GET /api/v3/methoden',
       'GET /api/v3/methoden/:kennung',
       'GET /api/v3/katalog',
+      'GET /api/v3/version',
       'GET /api/v3/beispiele',
       'GET /api/v3/openapi',
       'POST /api/v3/differenzierung/pruefen',
@@ -92,6 +93,37 @@ describe('API-Seite: FMT 3.0 oben, Ablaufplanung darunter', () => {
     for (const w of FMT3.eingabevertrag.absicht.werte) expect(vertrag, w).toContain(w);
     expect(vertrag).toMatch(/Eingabefehler/);
     expect(vertrag).toContain(FMT3_RUECKFRAGE_HANDLUNG);
+  });
+
+  it('die Endpunkt-Tabelle deckt sich mit der OpenAPI-Beschreibung des Servers; Parameter, 413 und 422 sind genannt', async () => {
+    const { openapiV3 } = await import('../../server/src/routes/openapi-v3.js');
+    const beschrieben = Object.entries(openapiV3({}, []).paths as Record<string, Record<string, unknown>>)
+      .flatMap(([p, ops]) => Object.keys(ops).map((m) => `${m.toUpperCase()} ${p.replace(/\{(\w+)\}/g, ':$1')}`))
+      .sort();
+    zeige();
+    const tabelle = within(teilFmt3()).getByRole('table', { name: 'Endpunkte FMT 3.0' });
+    const pfade = within(tabelle)
+      .getAllByRole('row')
+      .slice(1)
+      .map((z) => z.querySelector('td > code')?.textContent ?? '');
+    expect([...pfade].sort()).toEqual(beschrieben);
+    const suche = within(tabelle).getByText('POST /api/v3/suche').closest('tr')!.textContent || '';
+    for (const w of ['modus', 'streng', 'kuratiert', 'limit', '400', 'liste_gesamt']) expect(suche, w).toContain(w);
+    const fehler = screen.getByLabelText('Fehler FMT 3.0').textContent || '';
+    expect(fehler).toContain('413');
+    expect(fehler).toContain('100 kB');
+  });
+
+  it('nennt den Stand von FMT 3.0 mit den Zahlen der Daten und 20 MCP-Werkzeugen (15 + 5)', () => {
+    zeige();
+    const stand = screen.getByLabelText('Stand FMT 3.0').textContent || '';
+    const sichten = new Set(FMT3.sichten.assignments.map((z: { default_view: string }) => z.default_view)).size;
+    expect(stand).toContain(`${FMT3.merkmale.length} Merkmale in sechs Sichten`);
+    expect(sichten).toBe(6);
+    expect(stand).toContain(`${FMT3.vokabulare.length} Vokabulare`);
+    expect(stand).toContain('311 Einträge (307 Methoden, 4 Hilfen)');
+    expect(stand).toMatch(/20 Werkzeuge: 15 für die Ablaufplanung und 5 für FMT 3\.0/);
+    expect(document.body.textContent).not.toMatch(/\(15 Tools/);
   });
 
   it('nennt die fünf MCP-Werkzeuge von FMT 3.0 mit je einem Satz', () => {
