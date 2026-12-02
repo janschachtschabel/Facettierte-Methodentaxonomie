@@ -153,3 +153,46 @@ describe('MCP fmt3_* wie REST /api/v3 (K1, K2)', () => {
     expect(JSON.stringify(props.absicht)).toMatch(/suche/);
   });
 });
+
+describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
+  let app: FastifyInstance;
+  beforeAll(async () => {
+    app = await baue(100000);
+    await app.ready();
+  });
+  afterAll(async () => {
+    await app.close();
+  });
+  const get = (url: string, headers: Record<string, string> = {}) => app.inject({ method: 'GET', url, headers });
+
+  it('K4: /beispiele ist in OpenAPI als Referenzantwort des Pakets (Pilotkatalog, 23 Varianten) beschrieben', async () => {
+    const o = (await get('/api/v3/openapi')).json();
+    const b = o.paths['/api/v3/beispiele'].get;
+    const text = `${b.summary} ${b.description ?? ''}`;
+    expect(text).toMatch(/Referenzantwort des Pakets/);
+    expect(text).toMatch(/Pilotkatalog mit 23 Varianten/);
+    expect(text).toMatch(/Antwort dieses Servers auf dieselbe Eingabe kann abweichen/);
+  });
+
+  it('K4: jedes Beispiel trägt ein kurzes Hinweisfeld; die Liste bleibt eine Liste mit id, name, eingabe, antwort', async () => {
+    const b = (await get('/api/v3/beispiele')).json() as Array<Record<string, unknown>>;
+    expect(Array.isArray(b)).toBe(true);
+    for (const x of b) {
+      expect(Object.keys(x)).toEqual(expect.arrayContaining(['id', 'name', 'eingabe', 'antwort', 'hinweis']));
+      expect(x.hinweis).toMatch(/Referenzantwort des Pakets.*kann abweichen/);
+    }
+  });
+
+  it('K4: limit nur als kanonische ganze Zahl (01, +1, 1.0 sind 422; 1 und 400 gehen)', async () => {
+    const ein = { id: 'L1', absicht: 'suche', angaben: { handlung: 'act.explain' } };
+    for (const l of ['01', '+1', '1.0', '0400', '00']) {
+      const r = await app.inject({ method: 'POST', url: `/api/v3/suche?limit=${encodeURIComponent(l)}`, payload: ein });
+      expect(r.statusCode, l).toBe(422);
+      expect(r.json().kategorie).toBe('limit');
+    }
+    for (const l of ['1', '400']) {
+      const r = await app.inject({ method: 'POST', url: `/api/v3/suche?limit=${l}`, payload: ein });
+      expect(r.statusCode, l).toBe(200);
+    }
+  });
+});

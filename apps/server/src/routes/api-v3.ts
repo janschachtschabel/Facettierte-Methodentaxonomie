@@ -2,7 +2,7 @@ import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from
 import { fmt3 } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import { fmt3InterneMeldung } from '../fmt3-antworten.js';
-import { openapiV3, SUCHE_LIMIT_MAX, V3_KOERPER_MAX } from './openapi-v3.js';
+import { beispieleHinweis, openapiV3, SUCHE_LIMIT_MAX, V3_KOERPER_MAX } from './openapi-v3.js';
 
 /** Fehlerobjekt nach fehler_3.0.schema.json. */
 type V3Fehler = { fehler: 'EingabeFehler'; meldung: string; kategorie?: string };
@@ -96,9 +96,15 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     return m;
   });
 
-  app.get('/api/v3/beispiele', async () => f3.data.beispiele);
+  // Die Referenzantworten stammen vom Pilotkatalog des Pakets (katalogstand.varianten), nicht von diesem Server.
+  const pilotVarianten = [
+    ...new Set(f3.data.beispiele.map((b) => (b.antwort as { katalogstand?: { varianten?: unknown } }).katalogstand?.varianten).filter((v) => typeof v === 'number'))
+  ] as number[];
+  const beispielHinweis = beispieleHinweis(pilotVarianten);
+  const beispiele = f3.data.beispiele.map((b) => ({ ...b, hinweis: beispielHinweis }));
+  app.get('/api/v3/beispiele', async () => beispiele);
 
-  const openapi = openapiV3(f3.data.schemas, [...vokabulare.keys()]);
+  const openapi = openapiV3(f3.data.schemas, [...vokabulare.keys()], beispielHinweis);
   app.get('/api/v3/openapi', async () => openapi);
 
   app.post(
@@ -115,7 +121,8 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
       }
       let limit: number | undefined;
       if (q.limit !== undefined) {
-        limit = typeof q.limit === 'string' && /^\d{1,4}$/.test(q.limit) ? Number(q.limit) : NaN;
+        // Nur die kanonische Schreibweise einer ganzen Zahl (keine führende Null, kein Vorzeichen).
+        limit = typeof q.limit === 'string' && /^[1-9]\d{0,3}$/.test(q.limit) ? Number(q.limit) : NaN;
         if (!(limit >= 1 && limit <= SUCHE_LIMIT_MAX)) {
           return reply.code(422).send(eingabeFehler(`limit muss eine ganze Zahl von 1 bis ${SUCHE_LIMIT_MAX} sein`, 'limit'));
         }

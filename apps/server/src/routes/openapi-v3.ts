@@ -21,6 +21,15 @@ const fehler429 = {
 };
 const ok = (description: string, schema: Schema = { type: 'object' }) => ({ '200': { description, content: json(schema) } });
 
+/**
+ * Hinweis zu GET /api/v3/beispiele (in OpenAPI und an jedem Beispiel): Die Antworten sind die des Pakets, berechnet auf dessen
+ * Pilotkatalog; dieser Server sucht im vollständigen Katalog.
+ */
+export function beispieleHinweis(pilotVarianten: number[]): string {
+  const umfang = pilotVarianten.length === 1 ? `Pilotkatalog mit ${pilotVarianten[0]} Varianten` : 'Pilotkatalog';
+  return `Referenzantwort des Pakets (${umfang}); die Antwort dieses Servers auf dieselbe Eingabe kann abweichen.`;
+}
+
 /** Schema des Pakets ohne $schema und $id, damit es als Komponente eingebettet werden kann. */
 function komponente(schema: Schema | undefined): Schema {
   if (!schema) return { type: 'object' };
@@ -28,7 +37,7 @@ function komponente(schema: Schema | undefined): Schema {
   return rest;
 }
 
-export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[]) {
+export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[], beispielHinweis = beispieleHinweis([])) {
   return {
     openapi: '3.1.0',
     info: {
@@ -56,7 +65,7 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[])
               name: 'limit',
               in: 'query',
               required: false,
-              description: `Kürzt nur liste auf die ersten n Einträge (1…${SUCHE_LIMIT_MAX}); die Antwort nennt dann liste_gesamt (Anzahl vor dem Kürzen).`,
+              description: `Kürzt nur liste auf die ersten n Einträge (1…${SUCHE_LIMIT_MAX}, ganze Zahl ohne führende Null); die Antwort nennt dann liste_gesamt (Anzahl vor dem Kürzen).`,
               schema: { type: 'integer', minimum: 1, maximum: SUCHE_LIMIT_MAX }
             }
           ],
@@ -106,7 +115,13 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[])
           }
         }
       },
-      '/api/v3/beispiele': { get: { summary: 'Die sieben Beispielanfragen des Pakets mit Referenzantwort', responses: ok('Liste {id, name, eingabe, antwort}', { type: 'array' }) } },
+      '/api/v3/beispiele': {
+        get: {
+          summary: 'Die sieben Beispielanfragen des Pakets mit Referenzantwort',
+          description: `${beispielHinweis} Jedes Beispiel nennt das im Feld hinweis.`,
+          responses: ok('Liste {id, name, eingabe, antwort, hinweis}', { type: 'array' })
+        }
+      },
       '/api/v3/katalog': {
         get: {
           summary: 'Bündel FMT 3.0 für die Web-App (ohne operative Projektion); ETag, mit ?v=<Hash> unveränderlich',
