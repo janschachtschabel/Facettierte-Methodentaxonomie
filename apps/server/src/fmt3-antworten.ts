@@ -6,37 +6,10 @@ import type { Fmt3Store } from './catalog-store.js';
  * Klartext. Alle Texte zu Klassen, Ursachen, Datengrundlage und Rückfragen kommen wörtlich aus ui_texte_3.0.json.
  */
 
-/** Namen der operativen Merkmale (Schlüssel der Bedingungen) für „Noch offen: {bedingung}“ und Vorbehalte. */
-const SCHLUESSEL_NAME: Record<string, string> = {
-  actions: 'Lernhandlung',
-  methods: 'Methode oder Darstellungsform',
-  evidence_channels: 'Nachweis',
-  choice_options: 'Wahlmöglichkeit',
-  grouping: 'Sozialform',
-  granularity: 'Angebotsgröße',
-  participants: 'Anzahl der Lernenden',
-  available_time_seconds: 'Zeit',
-  resource_capabilities: 'Raumausstattung',
-  devices: 'Geräte',
-  network: 'Internetzugang',
-  supports_writing: 'Schreiben',
-  supports_reading: 'Lesen',
-  supports_hearing: 'Hören',
-  supports_movement: 'Bewegung',
-  safety_cleared: 'Sicherheitsvoraussetzungen',
-  supervisors: 'Lehrende oder Aufsicht',
-  prior_knowledge: 'Vorwissen',
-  education_context: 'Stufe oder Bildungsbereich',
-  ai_use: 'KI-Einsatz',
-  allowed_contexts: 'Teilnahme nach Zeit und Ort',
-  material_types: 'Materialart',
-  'system:catalog_scope_coverage': 'Abdeckung des Katalogs für diese Anfrage'
-};
-
 const OPERATOR: Record<string, string> = { ne: 'nicht', eq: 'gleich', ge: 'mindestens', le: 'höchstens', contains: 'enthält' };
 const WERT_KLARTEXT: Record<string, string> = { none: 'kein Vorwissen', solid: 'solides Vorwissen', primar: 'Primarstufe' };
 
-const schluesselName = (k: string) => SCHLUESSEL_NAME[k] ?? k.replace(/^ext:/, '');
+const schluesselName = fmt3.merkmalKlartext;
 
 type Ui = fmt3.UiTexte;
 type Eintrag = fmt3.Fmt3Listeneintrag;
