@@ -1,7 +1,7 @@
 import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { fmt3 } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
-import { fmt3InterneMeldung } from '../fmt3-antworten.js';
+import { fmt3InterneMeldung, fmt3KennungHinweis } from '../fmt3-antworten.js';
 import { beispieleHinweis, openapiV3, SUCHE_LIMIT_MAX, V3_KOERPER_MAX } from './openapi-v3.js';
 
 /** Fehlerobjekt nach fehler_3.0.schema.json. */
@@ -37,6 +37,16 @@ function v3Fehlerbehandlung(err: FastifyError, req: FastifyRequest, reply: Fasti
   return reply.code(422).send(eingabeFehler(`Eingabe: Körper ist kein gültiges JSON-Objekt (${err.message})`));
 }
 
+/**
+ * If-None-Match nach RFC 9110 (13.1.2): schwacher Vergleich, also W/"x" wie "x"; mehrere Werte durch Komma getrennt; * passt immer.
+ */
+export function etagPasst(kopf: string | string[] | undefined, etag: string): boolean {
+  if (kopf === undefined) return false;
+  const werte = ([] as string[]).concat(kopf).flatMap((k) => k.split(','));
+  const ohneW = (t: string) => t.trim().replace(/^W\//, '');
+  return werte.some((w) => w.trim() === '*' || ohneW(w) === ohneW(etag));
+}
+
 /** Gemeinsame Optionen der POST-Endpunkte: 100 kB Körper und Fehler im 3.0-Format. */
 const POST_OPTIONEN = { bodyLimit: V3_KOERPER_MAX, errorHandler: v3Fehlerbehandlung };
 
@@ -64,7 +74,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     reply.header('ETag', f3.etag);
     const passt = typeof req.query?.v === 'string' && req.query.v === f3.versionHash;
     reply.header('Cache-Control', passt ? 'public, max-age=31536000, immutable' : 'public, no-cache');
-    if (req.headers['if-none-match'] === f3.etag) return reply.code(304).send();
+    if (etagPasst(req.headers['if-none-match'], f3.etag)) return reply.code(304).send();
     return reply.type('application/json; charset=utf-8').send(f3.bundleJson);
   });
 
@@ -93,7 +103,8 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   app.get('/api/v3/methoden/:kennung', async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
     const m = f3.methodenById.get(req.params.kennung);
     if (!m) return reply.code(404).send({ fehler: `Unbekannte Methode „${req.params.kennung}“.` });
-    return m;
+    // Frühere Kennung (aufgegangen oder umbenannt): Zielmethode mit angefragt und hinweis_kennung wie fmt3_method.
+    return m.kennung === req.params.kennung ? m : { ...m, ...fmt3KennungHinweis(m, req.params.kennung) };
   });
 
   // Die Referenzantworten stammen vom Pilotkatalog des Pakets (katalogstand.varianten), nicht von diesem Server.

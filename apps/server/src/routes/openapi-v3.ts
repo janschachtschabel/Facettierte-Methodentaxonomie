@@ -126,7 +126,7 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
         get: {
           summary: 'Bündel FMT 3.0 für die Web-App (ohne operative Projektion); ETag, mit ?v=<Hash> unveränderlich',
           parameters: [{ name: 'v', in: 'query', required: false, schema: { type: 'string' } }],
-          responses: { ...ok('Bündel'), '304': { description: 'unverändert (If-None-Match)' } }
+          responses: { ...ok('Bündel'), '304': { description: 'unverändert (If-None-Match, schwacher Vergleich: W/"…" zählt wie "…")' } }
         }
       },
       '/api/v3/version': {
@@ -152,7 +152,17 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
         get: {
           summary: 'Eine Methode mit ihren 3.0-Aussagen; frühere Kennungen führen zur aktuellen Methode',
           parameters: [{ name: 'kennung', in: 'path', required: true, schema: { type: 'string' } }],
-          responses: { ...ok('methoden/<kennung>.json'), '404': { description: 'unbekannte Methode' } }
+          responses: {
+            ...ok('methoden/<kennung>.json; bei einer früheren Kennung zusätzlich angefragt (die angefragte Kennung) und hinweis_kennung (Klartext)', {
+              type: 'object',
+              properties: {
+                kennung: { type: 'string' },
+                angefragt: { type: 'string', description: 'nur bei einer früheren Kennung: die angefragte Kennung' },
+                hinweis_kennung: { type: 'string', description: 'nur bei einer früheren Kennung: „<angefragt>“ ist in „<kennung>“ aufgegangen oder umbenannt.' }
+              }
+            }),
+            '404': { description: 'unbekannte Methode' }
+          }
         }
       },
       '/api/v3/openapi': { get: { summary: 'Diese Beschreibung', responses: ok('OpenAPI 3.1') } }

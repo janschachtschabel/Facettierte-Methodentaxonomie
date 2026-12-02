@@ -183,6 +183,31 @@ describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
     }
   });
 
+  it('K8: GET /methoden/<aufgegangene Kennung> liefert die Zielmethode mit angefragt und hinweis_kennung wie fmt3_method', async () => {
+    const r = await get('/api/v3/methoden/kopfstandmethode');
+    expect(r.statusCode).toBe(200);
+    const m = r.json();
+    expect(m.kennung).not.toBe('kopfstandmethode');
+    expect(m.angefragt).toBe('kopfstandmethode');
+    expect(m.hinweis_kennung).toBe(`„kopfstandmethode“ ist in „${m.kennung}“ aufgegangen oder umbenannt.`);
+    const direkt = (await get(`/api/v3/methoden/${m.kennung}`)).json();
+    expect(direkt).not.toHaveProperty('hinweis_kennung');
+    expect(direkt).not.toHaveProperty('angefragt');
+    const { angefragt: _a, hinweis_kennung: _h, ...rest } = m;
+    expect(rest).toEqual(direkt);
+    const o = (await get('/api/v3/openapi')).json();
+    expect(JSON.stringify(o.paths['/api/v3/methoden/{kennung}'])).toMatch(/hinweis_kennung/);
+  });
+
+  it('K5: schwaches ETag in If-None-Match (W/"…", auch in einer Liste oder *) ergibt 304 auf /katalog', async () => {
+    const etag = (await get('/api/v3/katalog')).headers.etag as string;
+    expect((await get('/api/v3/katalog', { 'if-none-match': `W/${etag}` })).statusCode).toBe(304);
+    expect((await get('/api/v3/katalog', { 'if-none-match': `"anders", W/${etag}` })).statusCode).toBe(304);
+    expect((await get('/api/v3/katalog', { 'if-none-match': '*' })).statusCode).toBe(304);
+    expect((await get('/api/v3/katalog', { 'if-none-match': 'W/"anders"' })).statusCode).toBe(200);
+    expect((await get('/api/v3/katalog', { 'if-none-match': etag.slice(1, -1) })).statusCode).toBe(200);
+  });
+
   it('K4: limit nur als kanonische ganze Zahl (01, +1, 1.0 sind 422; 1 und 400 gehen)', async () => {
     const ein = { id: 'L1', absicht: 'suche', angaben: { handlung: 'act.explain' } };
     for (const l of ['01', '+1', '1.0', '0400', '00']) {
