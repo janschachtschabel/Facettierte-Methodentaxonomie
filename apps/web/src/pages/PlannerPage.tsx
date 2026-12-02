@@ -22,6 +22,19 @@ import { VerlaufsplanView } from '../components/VerlaufsplanView.js';
 import { ScenarioStudioPanel, type StudioTab } from '../components/ScenarioStudioPanel.js';
 import { TimelineBandSvg } from '../components/TimelineBandSvg.js';
 import { TeilgruppenEntscheidung } from '../components/TeilgruppenEntscheidung.js';
+import { useFmt3 } from '../data/Fmt3Context.js';
+import {
+  Fmt3AblaufHinweis,
+  Fmt3BaukastenPruefung,
+  Fmt3Datenschutz,
+  Fmt3KlassenEtikett,
+  Fmt3Schritt1,
+  Fmt3Teilgruppen,
+  type Fmt3Schritt1Werte
+} from '../components/fmt3/Baukasten3.js';
+import { useFmt3Suche } from '../components/fmt3/baukastenSuche.js';
+import { abbildungFmt3, FELD } from '../planner/fmt3Eingabe.js';
+import { pruefeTeilgruppen3 } from '../planner/fmt3Teilgruppen.js';
 import { buildServerByokHeaders, isUserLlmConfigured, runDirectTranslate } from '../lib/directLlm.js';
 import {
   appendBlockToArrangement,
@@ -279,6 +292,9 @@ export function PlannerPage() {
   const [showJsonImport, setShowJsonImport] = useState(false);
   const [jsonImportDraft, setJsonImportDraft] = useState('');
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
+  // FMT 3.0 in step 1: nothing preselected; a jump from a question of step 2 targets one field.
+  const [fmt3Werte, setFmt3Werte] = useState<Fmt3Schritt1Werte>({ handlung: '', handlung2: '', pruef: {} });
+  const [fmt3Sprung, setFmt3Sprung] = useState<string | null>(null);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -403,9 +419,15 @@ export function PlannerPage() {
       ohneKI,
       arrangement,
       groups,
-      ...(matchResult?.kriterien ? { anfrage: matchResult.kriterien as MatchRequest } : {})
+      ...(matchResult?.kriterien ? { anfrage: matchResult.kriterien as MatchRequest } : {}),
+      // FMT 3.0: only what step 1 states explicitly (learning action, class size, teachers) for the subgroup check.
+      fmt3: {
+        handlungen: [fmt3Werte.handlung, fmt3Werte.handlung2].filter(Boolean),
+        ...(Number(gruppeSize) > 0 && Number.isInteger(Number(gruppeSize)) ? { anzahl: Number(gruppeSize) } : {}),
+        ...(mehr.lehrende ? { lehrende: mehr.lehrende } : {})
+      }
     });
-  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult]);
+  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, fmt3Werte, gruppeSize, mehr.lehrende]);
 
   useEffect(() => {
     if (matchAuftrag) runMatchRef.current?.(matchAuftrag);
@@ -477,9 +499,82 @@ export function PlannerPage() {
     if (step !== 3 && gesperrtHinweis === 'gezeigt') setGesperrtHinweis(null);
   }, [step, gesperrtHinweis]);
 
+  // FMT 3.0 (D8): Lernhandlung und Prüfangaben aus Schritt 1, ihre Abbildung auf den Eingabevertrag und die Suche.
+  const f3 = useFmt3();
+  const fmt3Aktionen = useMemo(
+    () => new Map((f3.fmt3?.vokabulare.find((v) => v.id === 'actions')?.terms ?? []).map((t) => [t.id, t.pref_label_de] as const)),
+    [f3.fmt3]
+  );
+  const fmt3Abbildung = useMemo(() => {
+    const raumAngebot = valuesOf('raumtyp').find((w) => w.id === raum)?.bietet || [];
+    const sonstige = [
+      { feld: 'Fach', wert: fach },
+      { feld: 'Thema', wert: thema },
+      { feld: 'Didaktischer Ansatz', wert: didaktischerAnsatzLabel },
+      { feld: 'Lernziele', wert: lernziele },
+      { feld: 'Ausgangslage', wert: problemstellung },
+      { feld: 'Lehrkraft / Begleitung', wert: lehrkraefteInfo.trim() === '1 Lehrkraft' ? '' : lehrkraefteInfo },
+      { feld: 'Komplexität des Inhalts', wert: mehr.komplexitaet || '' },
+      { feld: 'Funktionskette', wert: mehr.zieltyp || '' },
+      { feld: 'Nachweis', wert: mehr.nachweis || '' },
+      { feld: 'Bewertung', wert: mehr.bewertet === undefined ? '' : String(mehr.bewertet) },
+      { feld: 'Übergeordnete Einheit', wert: mehr.einheit || '' },
+      { feld: 'Planungsprofil', wert: mehr.planungsprofil || '' },
+      { feld: 'Art der Fachausstattung', wert: mehr.fachausstattungArt || '' },
+      { feld: 'Raum-Zeit-Modus', wert: raumzeitFilter },
+      { feld: 'Begleitziele', wert: begleitziele.join(',') }
+    ];
+    return abbildungFmt3(
+      {
+        text: scenarioText,
+        handlung: fmt3Werte.handlung,
+        handlung2: fmt3Werte.handlung2,
+        klassengroesse: gruppeSize,
+        zeitMin: mehr.zeitMin,
+        zeitErgaenzt: zeitErg,
+        termine,
+        lehrende: mehr.lehrende,
+        raum,
+        raumBietet: raum ? (raumBietet ?? raumAngebot) : undefined,
+        raumLabel: (c) => raumEigenschaftLabel(c, labelOf),
+        ohneInternet,
+        ohneKI,
+        ohneSchrift,
+        technik: maxTechnik,
+        bildungsstufe: mehr.bildungsstufe,
+        sprachniveau: mehr.sprachniveau,
+        vorwissen: mehr.vorwissen,
+        pruef: fmt3Werte.pruef,
+        sonstige
+      },
+      { aktionen: fmt3Aktionen }
+    );
+  }, [
+    fmt3Werte, scenarioText, gruppeSize, mehr, zeitErg, termine, raum, raumBietet, ohneInternet, ohneKI, ohneSchrift, maxTechnik,
+    fach, thema, didaktischerAnsatzLabel, lernziele, problemstellung, lehrkraefteInfo, raumzeitFilter, begleitziele, fmt3Aktionen,
+    valuesOf, labelOf
+  ]);
+  const fmt3Suche = useFmt3Suche(fmt3Abbildung.eingabe, Boolean(f3.fmt3) && (step === 2 || step === 3));
+
+  // Sprung aus einer Rückfrage zum Feld in Schritt 1: aufgeklappt, sichtbar und fokussiert.
+  useEffect(() => {
+    if (step !== 1 || !fmt3Sprung) return;
+    const el = document.getElementById(fmt3Sprung);
+    setFmt3Sprung(null);
+    if (!el) return;
+    for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
+    el.scrollIntoView?.({ block: 'center' });
+    el.focus();
+  }, [step, fmt3Sprung]);
+
   if (!bundle || !validator || !search || !matcher || !arrangement || !validation) {
     return <div className="page-section">Lade Szenario-Baukasten…</div>;
   }
+
+  const springeZuFeld = (feld: string) => {
+    setStep(1);
+    setFmt3Sprung(feld);
+  };
 
   const byokHeaders = (): Record<string, string> => buildServerByokHeaders(byok);
 
@@ -1358,6 +1453,25 @@ export function PlannerPage() {
   const lehrendeZeile = lehrendeInfo(lehrkraefteInfo, entwurfMeta, arrangement.kontext?.bildungsstufe);
   const step2Groups = mainGroupOnly(groups, classSize);
   const adjustmentStale = adjustedFor !== null && adjustedFor !== groupSignature;
+  // Step 3 after FMT 3.0 (D7): the answers of the last check through the adapter, only for the subgroups the teacher
+  // set up, with group size and learning action only as stated in step 1.
+  const fmt3Handlungen = fmt3Abbildung.uebertragen.filter((u) => u.kategorie === 'handlung' || u.kategorie === 'handlung2').map((u) => String(u.wert));
+  const fmt3Teilgruppen =
+    step === 3 && f3.fmt3 && pruefung && !adjustmentStale
+      ? pruefeTeilgruppen3({
+          bundle: f3.fmt3,
+          regelsatz: bundle.teilgruppen,
+          phasen: adjustmentPhases(scenarioRows),
+          gruppen: adjustmentGroups(groups).map((g) => ({ ...g, anzahl: groups.find((x) => x.id === g.id)?.count })),
+          antworten: pruefung.antworten,
+          baustein: (k) => blocksById.get(k),
+          anzahl: Number(gruppeSize) > 0 ? Number(gruppeSize) : undefined,
+          handlungen: fmt3Handlungen,
+          lehrende: mehr.lehrende,
+          gestuetzt: (k) =>
+            fmt3Suche.art === 'liste' && fmt3Suche.antwort.liste.some((e) => e.variant_id.split(':')[0] === k && e.klasse === 'gestützt')
+        })
+      : null;
   // In step 2 another proposal is only offered while it cannot discard own work:
   // the flow is still the proposed one and nothing has been built on it yet.
   const otherProposalSafe =
@@ -1689,6 +1803,7 @@ export function PlannerPage() {
             </p>
 
             <textarea
+              id={FELD.text}
               aria-label="Unterrichtsvorhaben beschreiben"
               rows={3}
               style={{ width: '100%' }}
@@ -1696,12 +1811,14 @@ export function PlannerPage() {
               onChange={(e) => handleScenarioTextChange(e.target.value)}
               placeholder="z. B. Mathematik Klasse 6, Brüche addieren, Doppelstunde mit 90 Minuten, 26 Lernende"
             />
+            <Fmt3Datenschutz />
 
             {/* Room: a required detail, visible in step 1 (spec §8), with the properties it offers. */}
             <div className="planner-raum" style={{ marginTop: 10, maxWidth: 640 }}>
               <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)', maxWidth: 360 }}>
                 Raum
                 <select
+                  id={FELD.raum}
                   aria-label="Raum"
                   style={{ width: '100%' }}
                   value={raum}
@@ -1750,6 +1867,8 @@ export function PlannerPage() {
                 </p>
               )}
             </div>
+
+            <Fmt3Schritt1 werte={fmt3Werte} onChange={setFmt3Werte} abbildung={fmt3Abbildung} />
 
             {verstanden && (
               <section aria-label="Verstanden und fehlt noch" className="planner-verstanden" style={{ marginTop: 8, fontSize: 14 }}>
@@ -2155,6 +2274,7 @@ export function PlannerPage() {
                   <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
                     Sprachniveau
                     <select
+                      id={FELD.sprachniveau}
                       style={{ width: '100%' }}
                       value={mehr.sprachniveau || ''}
                       onChange={(e) => {
@@ -2191,6 +2311,7 @@ export function PlannerPage() {
                   <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
                     Zeitbudget (Min.)
                     <input
+                      id={FELD.zeit}
                       type="number"
                       style={{ width: '100%' }}
                       min={0}
@@ -2306,6 +2427,7 @@ export function PlannerPage() {
                   <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
                     Klassengröße (optional, Personen)
                     <input
+                      id={FELD.klassengroesse}
                       type="number"
                       style={{ width: '100%' }}
                       min={1}
@@ -2335,6 +2457,7 @@ export function PlannerPage() {
                   <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
                     Anzahl Lehrende
                     <input
+                      id={FELD.lehrende}
                       type="number"
                       style={{ width: '100%' }}
                       min={1}
@@ -2396,6 +2519,7 @@ export function PlannerPage() {
                   <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
                     Termine
                     <input
+                      id={FELD.termine}
                       aria-label="Termine"
                       type="number"
                       style={{ width: '100%' }}
@@ -2442,6 +2566,7 @@ export function PlannerPage() {
                   </label>
                   <label style={{ display: 'inline-flex', alignItems: 'center', gap: 7, cursor: 'pointer' }}>
                     <input
+                      id={FELD.ki}
                       type="checkbox"
                       checked={ohneKI}
                       onChange={(e) => {
@@ -2825,10 +2950,12 @@ export function PlannerPage() {
             </div>
           )}
 
+          {hasFlow && <Fmt3AblaufHinweis />}
           {viewMode === 'verlaufsplan' && hasFlow ? (
             <VerlaufsplanView
               rows={scenarioRows}
               groups={step2Groups}
+              etikett={f3.fmt3 ? (kennung) => <Fmt3KlassenEtikett zustand={fmt3Suche} kennung={kennung} /> : undefined}
               lehrkraefteInfo={lehrendeZeile}
               spalten={verlaufSpalten}
               allBlocks={bundle.bausteine}
@@ -2861,6 +2988,14 @@ export function PlannerPage() {
               kandidaten={kandidatenRahmen}
             />
           )}
+          {f3.fmt3 || f3.loading || f3.error ? (
+            <Fmt3BaukastenPruefung
+              zustand={fmt3Suche}
+              abbildung={fmt3Abbildung}
+              geplant={hasFlow ? scenarioRows.filter((r) => r.methodId).map((r) => ({ methodId: r.methodId, methodName: r.methodName, orderLabel: r.orderLabel })) : []}
+              onSprung={springeZuFeld}
+            />
+          ) : null}
         </section>
       )}
 
@@ -3024,10 +3159,23 @@ export function PlannerPage() {
                     </div>
                   </section>
 
+                  {f3.fmt3 && (
+                    <Fmt3Teilgruppen
+                      pruefung={fmt3Teilgruppen}
+                      phaseLabel={phaseLabelIn(scenarioRows)}
+                      hinweis={
+                        adjustmentStale
+                          ? 'Teilgruppen, Ablauf oder Rahmen haben sich geändert. Nach „Erneut prüfen“ steht hier die Prüfung nach FMT 3.0.'
+                          : undefined
+                      }
+                    />
+                  )}
+
                   <section className="planner-stage" aria-labelledby="planner-stage-updated">
                     <strong id="planner-stage-updated" className="planner-stage-title">
                       ③ Dein aktualisierter Ablauf
                     </strong>
+                    <Fmt3AblaufHinweis />
                     <div style={{ marginTop: 8 }}>
                       <TimelineBandSvg
                         arrangement={arrangement}
