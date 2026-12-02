@@ -1,5 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { CatalogProvider } from './data/CatalogContext.js';
+import { Fmt3Provider } from './data/Fmt3Context.js';
 import { Layout } from './components/Layout.js';
 import { CatalogPage } from './pages/CatalogPage.js';
 import { MethodDetailPage } from './pages/MethodDetailPage.js';
@@ -15,6 +16,7 @@ import { NutzungsbedingungenPage } from './pages/NutzungsbedingungenPage.js';
 export function App() {
   return (
     <CatalogProvider>
+      <Fmt3Provider>
       <BrowserRouter>
         <Layout>
           <Routes>
@@ -31,6 +33,7 @@ export function App() {
           </Routes>
         </Layout>
       </BrowserRouter>
+      </Fmt3Provider>
     </CatalogProvider>
   );
 }
