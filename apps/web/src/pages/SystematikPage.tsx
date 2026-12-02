@@ -672,7 +672,11 @@ export function SystematikPage() {
             Die Komposition (Stufe 2, Regeln K1–K9) ist spezifiziert, aber nicht umgesetzt. Es gibt keine Planzusage; Abläufe sind
             ungeprüfte Vorlagen.
           </li>
-          <li>Zusammenführungen doppelter Einträge (Z1–Z4) und ein Fachurteil zu sieben strittigen Zusagen liegen bei der Produktverantwortung.</li>
+          <li>
+            Die Zusammenführungen doppelter Einträge Z1–Z3 sind entschieden und umgesetzt; die alten Kennungen leiten zur behaltenen
+            Methode weiter. Die Cocktail-Party (Z4) bleibt eine eigene Methode. Ein Fachurteil zu sieben strittigen Zusagen liegt bei
+            der Produktverantwortung.
+          </li>
           <li>Die Lizenz der Vokabulare und Schemas ist noch nicht entschieden.</li>
           <li>Eine Lernhandlung wird nie aus freiem Text erzeugt; ein Freitextleser nach dem Goldsatz ist ein möglicher Folgeschritt.</li>
           {(bk.zusagegrenzen?.darf_nicht ?? []).length > 0 && (

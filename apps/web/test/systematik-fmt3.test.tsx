@@ -143,6 +143,16 @@ describe('Systematik nach FMT 3.0', () => {
     expect(sec.textContent).toContain(`Stufe 2 ist in FMT ${FMT3.version} spezifiziert, aber nicht abgenommen`);
   });
 
+  it('Grenzen: Z1–Z3 sind entschieden und umgesetzt (alte Kennungen leiten weiter), Z4 (Cocktail-Party) bleibt eigene Methode (K12)', () => {
+    zeige();
+    const sec = document.getElementById('grenzen')!;
+    const t = (sec.textContent ?? '').replace(/\s+/g, ' ');
+    expect(t).not.toMatch(/Zusammenführungen doppelter Einträge \(Z1–Z4\)/);
+    expect(t).toMatch(/Z1–Z3 sind entschieden und umgesetzt/);
+    expect(t).toMatch(/alten Kennungen leiten zur behaltenen Methode weiter/);
+    expect(t).toMatch(/Cocktail-Party \(Z4\) bleibt eine eigene Methode/);
+  });
+
   it('Klick auf eine Sicht wechselt die Liste der Merkmale darunter', () => {
     zeige();
     const wer = FMT3.sichten.views.participants;
