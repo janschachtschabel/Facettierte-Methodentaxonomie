@@ -208,7 +208,7 @@ Erlaubte Werte stehen als Enum im Tool-Schema. `match_scenario` liefert im Modus
 19. `fmt3_method` – 3.0-Aussagen einer Methode im Klartext nach Sichten, mit Suchfähigkeit und offenen Kurationspunkten (alle Aussagen ungeprüft)
 20. `fmt3_check_differentiation` – Binnendifferenzierung E50/F50 wie `POST /api/v3/differenzierung/pruefen`
 
-Die Planungswerkzeuge (`match_scenario` im Modus `ablauf`, `build_scenario_plan`, `elaborate_scenario`, `adapt_scenario`) nennen in Beschreibung und Antwort (`ablaufvorlage`): Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche ist `fmt3_search` da.
+Die Planungswerkzeuge (`match_scenario` im Modus `ablauf`, `build_scenario_plan`, `elaborate_scenario`, `adapt_scenario`) nennen in Beschreibung und Antwort (`ablaufvorlage`): Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche ist `fmt3_search` da. Die REST-Gegenstücke unter `/api/v1` (`match` im Modus `ablauf`, auch `GET` und `/zuordnung`, `plan`, `assistant/elaborate`, `adapt`) tragen dasselbe Feld `ablaufvorlage` mit demselben Satz; Fehlerantworten und Vorschläge für eine einzelne Phase (`match` im Modus `phase`) tragen es nicht.
 
 ### Remote MCP (`Streamable HTTP` – z. B. hinter Hostinger HTTPS)
 

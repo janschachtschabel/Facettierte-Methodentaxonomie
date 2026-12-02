@@ -403,9 +403,8 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
     },
     async ({ limit, ...args }) => {
       try {
-        // Same answer as REST /match (shared builder); a sequence is an unchecked template (rule K9).
-        const res = zuordnungsAntwort(store, args as MatchRequest, limit);
-        return textResult(res.modus === 'phase' ? res : { ...res, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS });
+        // Same answer as REST /match (shared builder, which names a sequence an unchecked template, rule K9).
+        return textResult(zuordnungsAntwort(store, args as MatchRequest, limit));
       } catch (e) {
         return errorResult(e instanceof Error ? e.message : 'Ungültige Anfrage.');
       }
