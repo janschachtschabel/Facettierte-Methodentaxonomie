@@ -234,6 +234,20 @@ describe('Review W5: weitere Wendungen für ohne Schrift', () => {
   });
 });
 
+describe('Review a: Gesamtdauer vor Teilzeiten', () => {
+  it('„insgesamt/gesamt/zusammen N Minuten“ hat Vorrang vor einer früheren Minutenangabe', () => {
+    const faelle: Array<[string, number]> = [
+      ['Mathe Klasse 5, Brüche, nach 20 Minuten Wiederholung, insgesamt 45 Minuten', 45],
+      ['Einstieg 10 Minuten, dann Erarbeitung, insgesamt 45 Minuten', 45],
+      ['Englisch Klasse 7, Einstieg 5 Minuten, Gesamtdauer 90 Minuten', 90],
+      ['Deutsch Klasse 6, Lesen 15 Minuten und Schreiben 30 Minuten, zusammen 45 Minuten', 45]
+    ];
+    for (const [text, min] of faelle) expect(M.lesen(text).kriterien.zeitMin, text).toBe(min);
+    // Ohne Gesamtangabe gilt weiter die erste Minutenangabe.
+    expect(M.lesen('Mathe Klasse 5, 45 Minuten, Brüche').kriterien.zeitMin).toBe(45);
+  });
+});
+
 describe('B2: Raumwörter', () => {
   const raum = (text: string) => M.lesen(text).kriterien.raum;
 

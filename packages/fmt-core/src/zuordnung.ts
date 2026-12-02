@@ -606,6 +606,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const LESEN_UNSICHER =
     /\bnicht\s+(?:so\s+|sehr\s+|ganz\s+)?(?:gut|sicher|flussig|richtig)\s+lesen\b|\b(?:lesen|liest)\s+(?:noch\s+)?nicht\s+(?:so\s+|sehr\s+|ganz\s+)?(?:gut|sicher|flussig|richtig)\b/;
   const RULES: Array<[string, RegExp, (m: RegExpExecArray) => unknown]> = [
+    // Eine Gesamtdauer („insgesamt 45 Minuten“, „Gesamtdauer 90 Minuten“, „zusammen 45 Minuten“) hat Vorrang vor
+    // früheren Teilzeiten („nach 20 Minuten Wiederholung“, „Einstieg 10 Minuten“); „insgesamt“ vor „zusammen“.
+    ['zeitMin', /\b(?:insgesamt|gesamt|gesamtdauer|gesamtzeit)\s*:?\s*(?:(?:ca\.?|etwa|rund)\s+)?(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
+    ['zeitMin', /\bzusammen\s*:?\s*(?:(?:ca\.?|etwa|rund)\s+)?(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
     // Multiplicative durations first (e.g. "2 x 45 Minuten", "3 × 45 min")
     ['zeitMin', /(\d{1,2})\s*[x×]\s*(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1]) * Number(m[2])],
     ['zeitMin', /(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
