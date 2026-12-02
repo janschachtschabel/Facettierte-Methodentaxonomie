@@ -1,6 +1,6 @@
 import { useMemo, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { istHilfe, type EvidenceGrade, type SearchCriteria } from '@fmt/core';
+import { gruppenspanne, istHilfe, type EvidenceGrade, type SearchCriteria } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { MethodPictogram } from '../components/MethodPictogram.js';
 import { MethodCardDiagram } from '../components/MethodCardDiagram.js';
@@ -551,7 +551,7 @@ export function CatalogPage() {
                     <span>
                       ⏱ {b.dauerMin}–{b.dauerMax} min
                     </span>
-                    <span>👥 {b.gruppeMin}–{b.gruppeMax}</span>
+                    <span>👥 {gruppenspanne(b)}</span>
                     <EvidenceBadge grade={grade} />
                   </div>
                   <div style={{ display: 'flex', gap: 6 }}>

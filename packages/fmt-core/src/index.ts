@@ -18,6 +18,7 @@ export { createSubjectDetector, oehDisciplinesForFachbereich } from './fach.js';
 export type { DetectedSubject, FmtSubjectDetector, OehSubject, OehSubjectCrosswalk } from './fach.js';
 export * from './kennung.js';
 export * from './technik.js';
+export * from './gruppe.js';
 export { raumBietet, raumFehlt, nutztRaum, schriftFehlt, setztKiEin, ungedeckterBedarf, mehrTechnikAls } from './bedarf.js';
 export type { BedarfLuecke } from './bedarf.js';
 export * from './zielart.js';

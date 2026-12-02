@@ -1,4 +1,4 @@
-import type { Baustein, CatalogBundle } from '@fmt/core';
+import { personenspanne, type Baustein, type CatalogBundle } from '@fmt/core';
 import { raumEigenschaftLabel } from './rahmen.js';
 
 type LabelOf = (scheme: string, code: string) => string;
@@ -10,7 +10,7 @@ const spanne = (min: number | undefined, max: number | undefined, einheit: strin
 function zeile(feld: string, b: Baustein, labelOf: LabelOf): string | null {
   switch (feld) {
     case 'gruppeMin':
-      return `Gruppengröße: ${spanne(b.gruppeMin, b.gruppeMax, 'Personen')}`;
+      return `Gruppengröße: ${personenspanne(b.gruppeMin, b.gruppeMax)}`;
     case 'teamMin':
       return b.teamMin != null || b.teamMax != null ? `Teams: ${spanne(b.teamMin, b.teamMax, 'Personen')}` : null;
     case 'vorbedingung':

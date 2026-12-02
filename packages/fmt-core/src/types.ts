@@ -392,7 +392,8 @@ export interface Baustein {
   /** Free-text note on supervision (second adult, constant supervision, safety briefing). */
   betreuungshinweis?: string;
   gruppeMin: number;
-  gruppeMax: number;
+  /** Obergrenze der Gruppengröße; null heißt keine Obergrenze (FMT 3.0, Datenkorrektur 25). */
+  gruppeMax: number | null;
   teamMin?: number;
   teamMax?: number;
   vorbereitungMin: number;

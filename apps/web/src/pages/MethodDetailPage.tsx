@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
-import { istHilfe, type FacetMeta } from '@fmt/core';
+import { gruppenspanne, istHilfe, type FacetMeta } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { MethodPictogram } from '../components/MethodPictogram.js';
 import { ProfileRadarSvg } from '../components/ProfileRadarSvg.js';
@@ -177,7 +177,7 @@ export function MethodDetailPage() {
             </div>
             <div>
               <div className="muted" style={{ fontSize: 12.5 }}>LERNGRUPPE</div>
-              <strong>{b.gruppeMin}–{b.gruppeMax} Pers.</strong>
+              <strong>{gruppenspanne(b, 'Pers.')}</strong>
             </div>
             <div>
               <div className="muted" style={{ fontSize: 12.5 }}>TECHNIK</div>

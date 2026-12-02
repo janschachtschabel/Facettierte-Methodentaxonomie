@@ -1,6 +1,7 @@
 import type { Baustein, FmtData, MatchRequest, VocabValue } from './types.js';
 import type { Situation } from './situation.js';
 import { TECH_RANK } from './technik.js';
+import { ueberObergrenze } from './gruppe.js';
 
 const valuesOf = (data: Pick<FmtData, 'schemes'>, scheme: string): VocabValue[] => {
   const s = data.schemes.find((x) => x.id === scheme);
@@ -73,7 +74,7 @@ export function ungedeckterBedarf(
   const rank = new Map(valuesOf(data, 'technikbedarf').map((w) => [w.id, w.rang ?? 0]));
   if (given(a.zeitMin) && b.dauerMin > Number(a.zeitMin)) return { merkmal: 'dauerMin', grund: `braucht mindestens ${b.dauerMin} min` };
   if (given(a.gruppe) && Number(a.gruppe) < b.gruppeMin) return { merkmal: 'gruppeMin', grund: `erst ab ${b.gruppeMin} Personen` };
-  if (given(a.gruppe) && Number(a.gruppe) > b.gruppeMax) return { merkmal: 'gruppeMax', grund: `höchstens ${b.gruppeMax} Personen` };
+  if (given(a.gruppe) && ueberObergrenze(b, Number(a.gruppe))) return { merkmal: 'gruppeMax', grund: `höchstens ${b.gruppeMax} Personen` };
   if (given(a.maxTechnik) && (rank.get(b.technik) ?? 0) > (rank.get(String(a.maxTechnik)) ?? 0)) {
     return { merkmal: 'technik', grund: `braucht: ${labelOf(data, 'technikbedarf', b.technik)}` };
   }
