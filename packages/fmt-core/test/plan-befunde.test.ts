@@ -75,3 +75,46 @@ describe('B1: ohne Schrift für die ganze Lerngruppe', () => {
     expect(r.hinweise).toContainEqual(expect.stringMatching(/^Keine Methode übrig: \d+ Methoden? scheide[nt] aus, weil sie Lesen oder Schreiben verlang/));
   });
 });
+
+describe('B2: Raumwörter', () => {
+  const raum = (text: string) => M.lesen(text).kriterien.raum;
+
+  it('Werkstatt direkt nach der Zeit („90 Minuten Werkstatt“) ist der Raum, nicht „Klassenraum angenommen“', () => {
+    const text = 'Berufsschule Kfz-Mechatronik, 16 Auszubildende, 90 Minuten Werkstatt, Fehlersuche an der Bordelektrik';
+    expect(raum(text)).toBe('werkraum');
+    const r = M.zuordnen({ text });
+    expect(r.pflichtangaben?.fehlt).not.toContain('raum');
+    expect((r.pflichtangaben?.angenommen || []).some((x) => x.feld === 'raum')).toBe(false);
+  });
+
+  it('naheliegende Formen bilden auf die vorhandenen Raumwerte ab', () => {
+    const faelle: Array<[string, string]> = [
+      ['Kfz-Mechatronik, 90 Minuten in der Lehrwerkstatt', 'werkraum'],
+      ['Metalltechnik, 16 Auszubildende, Werkstatt, 90 Minuten', 'werkraum'],
+      ['Chemie Klasse 9, 45 Minuten Labor, Titration', 'fachraum-nawi'],
+      ['Sport Klasse 5, Turnhalle, 45 Minuten', 'bewegungsraum'],
+      ['Sport Klasse 5, 45 Minuten Sporthalle', 'bewegungsraum'],
+      ['Musik Klasse 7, Bodypercussion, Aula, 45 Minuten', 'bewegungsraum'],
+      ['Musik Klasse 7, Bodypercussion in der Aula, 45 Minuten', 'bewegungsraum'],
+      ['Klasse 10, Vortrag zur Berufswahl in der Aula mit fester Bestuhlung, 120 Lernende', 'hoersaal'],
+      ['Sachunterricht Klasse 4, Schulhof, 45 Minuten, Schatten messen', 'draussen'],
+      ['Sachunterricht Klasse 4, 45 Minuten draußen, Schatten messen', 'draussen'],
+      ['Hauswirtschaft Klasse 8, Küche, 90 Minuten, Hefeteig', 'lehrkueche'],
+      ['Hauswirtschaft Klasse 8, 90 Minuten Lehrküche, Hefeteig', 'lehrkueche'],
+      ['Informatik Klasse 9, 45 Minuten Computerraum, Schleifen', 'computerraum']
+    ];
+    for (const [text, code] of faelle) expect(raum(text), text).toBe(code);
+  });
+
+  it('ein Raumwort im Thema oder als Methode bleibt kein Raum', () => {
+    for (const text of [
+      'Englisch Klasse 5, Wortschatz in der Küche, 45 Minuten',
+      'Deutsch Klasse 6, Schreibwerkstatt zu Fabeln, 45 Minuten',
+      'Mathe Klasse 5, Lernwerkstatt Brüche, 90 Minuten',
+      'Kunst Klasse 4, unseren Schulhof gestalten, 45 Minuten',
+      'Deutsch Klasse 9, 45 Minuten Werkstattunterricht zu Kurzgeschichten'
+    ]) {
+      expect(raum(text), text).toBeUndefined();
+    }
+  });
+});

@@ -12,20 +12,24 @@ export const RAUM_REGELN: ReadonlyArray<readonly [string, RegExp]> = [
     'klassenraum',
     /\b(?:im|in\s+einem|in\s+dem)\s+(?:klassen(?:raum|zimmer)|seminarraum)\b(?!-)|(?:^|[,;:]\s*)(?:klassen(?:raum|zimmer)|seminarraum)\s*(?:[,;.]|$)|\bsporttheorie\b|\btheoriestunde\b/
   ],
-  ['hoersaal', /\bhorsaal\w*|(?<!\bzur\s)\bvorlesung\b(?!\s+(?:vor|nach)\w*)/],
-  ['bewegungsraum', /\b(?:turn|sport|gymnastik)halle\b|\bin\s+der\s+halle\b|\bsportplatz\b|\bgymnastikraum\b/],
+  // A room word right after the time ("90 Minuten Werkstatt") names the place of the lesson as well.
+  ['hoersaal', /\bhorsaal\w*|(?<!\bzur\s)\bvorlesung\b(?!\s+(?:vor|nach)\w*)|\baula\s+mit\s+fester?\s+bestuhlung\b/],
+  [
+    'bewegungsraum',
+    /\b(?:turn|sport|gymnastik)halle\b|\bin\s+der\s+halle\b|\bsportplatz\b|\bgymnastikraum\b|\bin\s+der\s+aula\b|(?:^|[,;:]\s*)aula\s*(?:[,;.]|$)|\bminuten\s+(?:in\s+der\s+)?aula\b/
+  ],
   // Named special rooms first, also hyphenated ("Biologie-Fachraum", "Physik-Raum"); a bare room word counts only as its
   // own list item ("…, Werkstatt, 180 Minuten").
   [
     'fachraum-nawi',
-    /\b(?:im|ins)\s+(?:chemie|physik|bio(?:logie)?|schul|fach)?labor\b|\blaborpraktikum\b|\bschulerlabor\b|\b(?:chemie|physik|bio(?:logie)?|nawi)-?(?:raum|saal|fachraum)\b|(?:^|[,;:]\s*)labor\s*(?:[,;.]|$)/
+    /\b(?:im|ins)\s+(?:chemie|physik|bio(?:logie)?|schul|fach)?labor\b|\blaborpraktikum\b|\bschulerlabor\b|\b(?:chemie|physik|bio(?:logie)?|nawi)-?(?:raum|saal|fachraum)\b|(?:^|[,;:]\s*)labor\s*(?:[,;.]|$)|\bminuten\s+(?:im\s+)?labor\b/
   ],
   ['musikraum', /\bmusik(?:raum|saal)\b/],
   [
     'werkraum',
-    /\b(?:werk|kunst|technik)-?raum\b|\bin\s+der\s+(?:lehr|schul|ubungs)?werkstatt\b|\b(?:lehr|ubungs)werkstatt\b|(?:^|[,;:]\s*)werkstatt\s*(?:[,;.]|$)/
+    /\b(?:werk|kunst|technik)-?raum\b|\bin\s+der\s+(?:lehr|schul|ubungs)?werkstatt\b|\b(?:lehr|ubungs)werkstatt\b|(?:^|[,;:]\s*)werkstatt\s*(?:[,;.]|$)|\bminuten\s+(?:in\s+der\s+)?werkstatt\b/
   ],
-  ['lehrkueche', /\b(?:lehr|schul)kuche\b/],
+  ['lehrkueche', /\b(?:lehr|schul)kuche\b|(?:^|[,;:]\s*)kuche\s*(?:[,;.]|$)|\bminuten\s+(?:in\s+der\s+)?kuche\b/],
   ['computerraum', /\b(?:computer|pc|rechner|edv)-?raum\b/],
   [
     'fachraum',
@@ -33,7 +37,7 @@ export const RAUM_REGELN: ReadonlyArray<readonly [string, RegExp]> = [
   ],
   [
     'draussen',
-    /\bdraussen\b(?!\s+und\s+drinnen)|\bauf\s+dem\s+schulhof\b|\bim\s+freien\b|\bim\s+schulgarten\b|\bunterrichtsgang\b|\b(?:auf|bei)\s+(?:der|einer)\s+exkursion\b/
+    /\bdraussen\b(?!\s+und\s+drinnen)|\bauf\s+dem\s+schulhof\b|(?:^|[,;:]\s*)schulhof\s*(?:[,;.]|$)|\bminuten\s+(?:auf\s+dem\s+)?schulhof\b|\bim\s+freien\b|\bim\s+schulgarten\b|\bunterrichtsgang\b|\b(?:auf|bei)\s+(?:der|einer)\s+exkursion\b/
   ],
   [
     'ausserschulisch',
