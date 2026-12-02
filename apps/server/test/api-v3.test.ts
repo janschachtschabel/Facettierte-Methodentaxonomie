@@ -1,0 +1,126 @@
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import type { FastifyInstance } from 'fastify';
+import { buildApp } from '../src/app.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const DIST_DATA = path.join(ROOT, 'dist-data');
+const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt3', rel), 'utf8'));
+
+describe('REST /api/v3: statische 3.0-Endpunkte', () => {
+  let app: FastifyInstance;
+  const get = (url: string, headers: Record<string, string> = {}) => app.inject({ method: 'GET', url, headers });
+
+  beforeAll(async () => {
+    app = await buildApp({
+      distDataDir: DIST_DATA,
+      config: {
+        port: 0,
+        host: '127.0.0.1',
+        corsOrigin: '*',
+        llmBaseUrl: '',
+        llmModel: '',
+        llmApiKey: '',
+        llmAllowByok: false,
+        llmRateLimitPerMin: 1000,
+        llmTimeoutMs: 5000,
+        llmCacheMax: 100,
+        llmCacheTtlMs: 60000
+      }
+    });
+    await app.ready();
+  });
+  afterAll(async () => {
+    await app.close();
+  });
+
+  it('GET /api/v3/katalog: Bündel ohne operativ, mit ETag und Cache-Headern wie /api/v1/catalog', async () => {
+    const r = await get('/api/v3/katalog');
+    expect(r.statusCode).toBe(200);
+    expect(r.headers['content-type']).toMatch(/application\/json/);
+    expect(r.headers['cache-control']).toBe('public, no-cache');
+    const etag = r.headers.etag as string;
+    expect(etag).toMatch(/^"[0-9a-f]{64}"$/);
+    const b = r.json();
+    expect(b.version).toBe('3.0.0');
+    expect(b.methoden.length).toBe(314);
+    expect(b.methoden.some((m: object) => 'operativ' in m)).toBe(false);
+    expect(b.merkmale.length).toBe(55);
+    expect(b.vokabulare.length).toBe(36);
+
+    const nicht = await get('/api/v3/katalog', { 'if-none-match': etag });
+    expect(nicht.statusCode).toBe(304);
+    const fest = await get(`/api/v3/katalog?v=${etag.slice(1, -1)}`);
+    expect(fest.headers['cache-control']).toBe('public, max-age=31536000, immutable');
+  });
+
+  it('GET /api/v3/vertrag liefert den Eingabevertrag', async () => {
+    const r = await get('/api/v3/vertrag');
+    expect(r.statusCode).toBe(200);
+    expect(r.json()).toEqual(roh('regeln/eingabevertrag_3.0.json'));
+  });
+
+  it('GET /api/v3/merkmale und /api/v3/sichten', async () => {
+    const m = (await get('/api/v3/merkmale')).json();
+    expect(m.map((x: { id: string }) => x.id)).toEqual(roh('taxonomie/merkmale_3.0.json').attributes.map((x: { id: string }) => x.id));
+    expect(m[13]).toMatchObject({ id: 'F14', label_de: 'Anzahl der bezeichneten Menge' });
+    const s = (await get('/api/v3/sichten')).json();
+    expect(s).toEqual(roh('taxonomie/sichten_3.0.json'));
+  });
+
+  it('GET /api/v3/vokabulare: Kennungen mit Label; /api/v3/vokabulare/:id ganz; 404 bei unbekannter Kennung', async () => {
+    const liste = (await get('/api/v3/vokabulare')).json();
+    expect(liste.length).toBe(36);
+    expect(liste.find((v: { id: string }) => v.id === 'actions')).toEqual({
+      id: 'actions',
+      label_de: 'Handlungen: erster fachübergreifender Bestand',
+      begriffe: 22
+    });
+    const actions = await get('/api/v3/vokabulare/actions');
+    expect(actions.statusCode).toBe(200);
+    expect(actions.json()).toEqual(roh('vokabulare/actions_3.0.json'));
+    const fehlt = await get('/api/v3/vokabulare/gibtsnicht');
+    expect(fehlt.statusCode).toBe(404);
+    expect(fehlt.json().fehler).toMatch(/gibtsnicht/);
+  });
+
+  it('GET /api/v3/texte liefert die Oberflächentexte', async () => {
+    expect((await get('/api/v3/texte')).json()).toEqual(roh('regeln/ui_texte_3.0.json'));
+  });
+
+  it('GET /api/v3/methoden: Liste mit Kennung, Name, Suchfähigkeit, Lernhandlungen und Zahlen', async () => {
+    const r = await get('/api/v3/methoden');
+    expect(r.statusCode).toBe(200);
+    const liste = r.json();
+    expect(liste.length).toBe(314);
+    const pf = liste.find((x: { kennung: string }) => x.kennung === 'productive-failure');
+    const datei = roh('methoden/productive-failure.json');
+    expect(pf).toEqual({
+      kennung: 'productive-failure',
+      name: 'Productive Failure',
+      suchfaehig: 'pilot',
+      lernhandlungen: [{ handlung: 'act.investigate', label: 'Untersuchung durchführen', status: 'setzung' }],
+      aussagen: datei.merkmale.length,
+      kuration_offen: datei.kuration_offen.length
+    });
+    const z = { pilot: 0, vorschlag: 0, nein: 0 } as Record<string, number>;
+    for (const x of liste) z[x.suchfaehig]++;
+    expect(z).toEqual({ pilot: 22, vorschlag: 50, nein: 242 });
+    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(6011);
+  });
+
+  it('GET /api/v3/methoden/:kennung: ganze 3.0-Datei, frühere Kennung aufgelöst, sonst 404', async () => {
+    const r = await get('/api/v3/methoden/ki-tutor');
+    expect(r.statusCode).toBe(200);
+    expect(r.json()).toEqual(roh('methoden/ki-tutor.json'));
+    // Frühere Kennung (data/weiterleitungen.json) führt zur aktuellen Methode.
+    const alt = await get('/api/v3/methoden/dreischritt-interview');
+    expect(alt.statusCode).toBe(200);
+    expect(alt.json().kennung).toBe('drei-schritt-interview');
+    const fehlt = await get('/api/v3/methoden/gibtsnicht');
+    expect(fehlt.statusCode).toBe(404);
+    expect(fehlt.json()).toEqual({ fehler: 'Unbekannte Methode „gibtsnicht“.' });
+  });
+});

@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
+import { loadFmt3Data } from '../src/fmt3/laden.js';
 import { createValidator } from '../src/validate.js';
 import { createMatcher } from '../src/zuordnung.js';
 import { FMT_RULES } from '../src/rules.js';
@@ -754,6 +755,8 @@ export function buildAllArtefacts(rootDir: string) {
     weiterleitungen: D.weiterleitungen
   };
   write('catalog.bundle.json', json(bundle));
+  // FMT 3.0 (data/fmt3) für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.
+  write('fmt3.data.json', JSON.stringify(loadFmt3Data(dataDir)));
   return { version: D.VERSION, versionHash, blocks: D.bausteine.length, schemes: D.schemes.length + 1 };
 }
 
