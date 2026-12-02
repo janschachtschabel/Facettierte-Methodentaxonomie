@@ -1099,7 +1099,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
     'fmt3_search',
     {
       description:
-        `Methodensuche FMT 3.0 (Stufe 1) nach dem Eingabevertrag: prüft jede Methode des Katalogs und ordnet sie in eine Zusageklasse ein (gestützt, gestützt mit Vorbehalt, zu klären, Idee, Konflikt). Gleiche Prüfung wie REST POST /api/v3/suche. Den Vertrag (Kategorien, Werte, Lernhandlungen) liefert fmt3_contract; Merkmale und Vokabulare fmt3_features; die Aussagen einer Methode fmt3_method. Ohne Lernhandlung (angaben.handlung) und mit absicht zielpassung antwortet die Suche mit einer Rückfrage. Antwort kompakt: ergebnis, naechste_frage, zusagegrenzen, katalogstand (modus, varianten), hinweise und je Eintrag (die ersten limit) Kennung, Name, Klasse mit Erklärung, Datengrundlage, offene Punkte als Rückfrage und Vorbehalte nach Ursache; umfang voll liefert die Rohantwort mit Entscheidungsnachweis (mit limit wie REST gekürzt, liste_gesamt nennt dann die Anzahl davor). Unbekannte Argumente und unzulässige Werte sind Eingabefehler wie bei REST. Hinweise für deine Antwort:\n${fmt3.FMT3_KI_HINWEISE.map((h) => `- ${h}`).join('\n')}`,
+        `Methodensuche FMT 3.0 (Stufe 1) nach dem Eingabevertrag: prüft jede Methode des Katalogs und ordnet sie in eine Zusageklasse ein (gestützt, gestützt mit Vorbehalt, zu klären, Idee, Konflikt). Gleiche Prüfung wie REST POST /api/v3/suche. Den Vertrag (Kategorien, Werte, Lernhandlungen) liefert fmt3_contract; Merkmale und Vokabulare fmt3_features; die Aussagen einer Methode fmt3_method. Ohne Lernhandlung (angaben.handlung) und mit absicht zielpassung antwortet die Suche mit einer Rückfrage. Antwort kompakt: ergebnis, naechste_frage, zusagegrenzen, katalogstand (modus, varianten), hinweise und je Eintrag (die ersten limit) Kennung, Name, Klasse mit Erklärung, Datengrundlage, offene Punkte als Rückfrage und Vorbehalte nach Ursache; umfang voll liefert die Rohantwort mit Entscheidungsnachweis (mit limit wie REST gekürzt, liste_gesamt nennt dann die Anzahl davor). Unbekannte Argumente und unzulässige Werte sind Eingabefehler wie bei REST. Hinweise für deine Antwort:\n${fmt3.fmt3KiHinweise(f3.alleUngeprueft).map((h) => `- ${h}`).join('\n')}`,
       inputSchema: z.looseObject({
         id: z.string().max(80).optional().describe('Kennung der Anfrage (A–Z a–z 0–9 . _ : -); ohne Angabe „mcp“'),
         text: z.string().max(MAX_TEXT_CHARS).optional().describe('Text der Anfrage (höchstens 4000 Zeichen); Angaben gehen vor dem Text, eine Lernhandlung wird nie aus dem Text erzeugt'),
@@ -1171,7 +1171,9 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
   // 19. fmt3_method
   server.tool(
     'fmt3_method',
-    'Die Aussagen einer Methode nach FMT 3.0 im Klartext, nach den sechs Sichten gruppiert (Wert, Rolle, Kraft, Prüfstand, Herkunft), mit Suchfähigkeit, Lernhandlungen, offenen Kurationspunkten und Evidenz (vorgeschlagene Richtung). Alle Aussagen sind derzeit ungeprüft. Frühere Kennungen führen zur aktuellen Methode. Durchführung und Quellen nennt get_method.',
+    'Die Aussagen einer Methode nach FMT 3.0 im Klartext, nach den sechs Sichten gruppiert (Wert, Rolle, Kraft, Prüfstand, Herkunft), mit Suchfähigkeit, Lernhandlungen, offenen Kurationspunkten und Evidenz (vorgeschlagene Richtung). ' +
+      (f3.alleUngeprueft ? 'Alle Aussagen sind derzeit ungeprüft. ' : 'Den Prüfstand nennt jede Aussage. ') +
+      'Frühere Kennungen führen zur aktuellen Methode. Durchführung und Quellen nennt get_method.',
     { kennung: z.string().max(200).describe('Kennung der Methode, z. B. abc-liste (Kennung der Treffer von fmt3_search vor dem Doppelpunkt)') },
     async ({ kennung }) => {
       const k = kennung.split(':')[0];

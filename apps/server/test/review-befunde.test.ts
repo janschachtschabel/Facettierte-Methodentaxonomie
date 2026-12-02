@@ -8,6 +8,8 @@ import { buildApp } from '../src/app.js';
 import type { CatalogStore } from '../src/catalog-store.js';
 import { loadConfig } from '../src/config.js';
 import { createFmtMcpServer } from '../src/mcp/server.js';
+import { fmt3 } from '@fmt/core';
+import { openapiV3 } from '../src/routes/openapi-v3.js';
 
 // Befunde aus dem Review von /api/v3 und den fmt3_*-Werkzeugen (W5, K1–K8): je Befund ein Block.
 
@@ -219,5 +221,75 @@ describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
       const r = await app.inject({ method: 'POST', url: `/api/v3/suche?limit=${l}`, payload: ein });
       expect(r.statusCode, l).toBe(200);
     }
+  });
+});
+
+describe('K6: „alles ungeprüft“ nur, solange es stimmt (aus den Daten abgeleitet)', () => {
+  let app: FastifyInstance & { fmtStore: CatalogStore };
+  beforeAll(async () => {
+    app = (await baue(100000)) as FastifyInstance & { fmtStore: CatalogStore };
+    await app.ready();
+  });
+  afterAll(async () => {
+    await app.close();
+  });
+
+  const verbinde = async (store: CatalogStore) => {
+    const server = createFmtMcpServer(store);
+    const [a, b] = InMemoryTransport.createLinkedPair();
+    const c = new Client({ name: 'k6', version: '1.0.0' });
+    await Promise.all([server.connect(a), c.connect(b)]);
+    return c;
+  };
+  const text = (r: unknown) => JSON.parse((r as Ergebnis).content[0].text);
+
+  /** Store, in dem eine Aussage von abc-liste geprüft ist. */
+  const teilsGeprueft = (): CatalogStore => {
+    const store = app.fmtStore;
+    const m0 = store.fmt3.methodenById.get('abc-liste')!;
+    const geprueft = { ...m0, merkmale: m0.merkmale.map((a, i) => (i === 0 ? { ...a, review: 'reviewed' as const } : a)) };
+    const methoden = store.fmt3.data.methoden.map((m) => (m.kennung === 'abc-liste' ? geprueft : m));
+    return {
+      ...store,
+      fmt3: {
+        ...store.fmt3,
+        data: { ...store.fmt3.data, methoden },
+        alleUngeprueft: fmt3.katalogAlleUngeprueft({ methoden }),
+        methodenById: new Map([['abc-liste', geprueft]])
+      }
+    } as CatalogStore;
+  };
+
+  it('heute (keine geprüfte Aussage): der Satz steht in fmt3_search (Beschreibung, hinweise), fmt3_method und OpenAPI', async () => {
+    expect(app.fmtStore.fmt3.alleUngeprueft).toBe(true);
+    const c = await verbinde(app.fmtStore);
+    const { tools } = await c.listTools();
+    expect(tools.find((t) => t.name === 'fmt3_search')!.description).toContain(fmt3.FMT3_KI_UNGEPRUEFT);
+    expect(tools.find((t) => t.name === 'fmt3_method')!.description).toMatch(/Alle Aussagen sind derzeit ungeprüft/);
+    const s = text(await c.callTool({ name: 'fmt3_search', arguments: { id: 'U1', angaben: { handlung: 'act.explain' } } }));
+    expect(s.hinweise).toEqual(fmt3.fmt3KiHinweise(true));
+    expect(text(await c.callTool({ name: 'fmt3_method', arguments: { kennung: 'abc-liste' } })).hinweis).toMatch(/Alle Aussagen sind ungeprüft/);
+    const o = (await app.inject({ method: 'GET', url: '/api/v3/openapi' })).json();
+    expect(o.info.description).toMatch(/alle Katalogangaben sind derzeit ungeprüft/);
+    await c.close();
+  });
+
+  it('mit einer geprüften Aussage: kein „alles ungeprüft“ mehr, statt dessen der Hinweis auf den Prüfstand je Angabe', async () => {
+    const store = teilsGeprueft();
+    expect(store.fmt3.alleUngeprueft).toBe(false);
+    const c = await verbinde(store);
+    const { tools } = await c.listTools();
+    const sucheText = tools.find((t) => t.name === 'fmt3_search')!.description!;
+    expect(sucheText).not.toContain(fmt3.FMT3_KI_UNGEPRUEFT);
+    expect(sucheText).toContain(fmt3.FMT3_KI_TEILWEISE_GEPRUEFT);
+    expect(tools.find((t) => t.name === 'fmt3_method')!.description).not.toMatch(/ungeprüft/);
+    const s = text(await c.callTool({ name: 'fmt3_search', arguments: { id: 'U2', angaben: { handlung: 'act.explain' } } }));
+    expect(s.hinweise).toEqual(fmt3.fmt3KiHinweise(false));
+    const m = text(await c.callTool({ name: 'fmt3_method', arguments: { kennung: 'abc-liste' } }));
+    expect(m.hinweis).not.toMatch(/Alle Aussagen sind ungeprüft/);
+    expect(m.hinweis).toMatch(/Prüfstand/);
+    const o = openapiV3(store.fmt3.data.schemas, [], undefined, false);
+    expect(o.info.description).not.toMatch(/ungeprüft/);
+    await c.close();
   });
 });

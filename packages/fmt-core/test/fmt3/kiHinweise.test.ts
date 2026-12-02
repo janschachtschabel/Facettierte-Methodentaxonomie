@@ -13,13 +13,44 @@ const UI = JSON.parse(fs.readFileSync(path.resolve(HIER, '..', '..', '..', '..',
   nicht_gestuetzt_verboten: string[];
 };
 
-describe('FMT3_KI_HINWEISE', () => {
-  const alle = fmt3.FMT3_KI_HINWEISE;
+describe('fmt3KiHinweise', () => {
+  // Stand heute: keine geprüfte Aussage, daher mit dem Satz „alles ungeprüft“.
+  const alle = fmt3.fmt3KiHinweise(true);
   const ganz = alle.join('\n');
 
   it('ist eine Liste von Sätzen aus Regeln und der Aufzählung des zu Vermeidenden', () => {
-    expect(alle).toEqual([...fmt3.FMT3_KI_REGELN, ...fmt3.FMT3_KI_ZU_VERMEIDEN]);
-    expect(fmt3.FMT3_KI_REGELN.length).toBeGreaterThanOrEqual(7);
+    expect(alle).toEqual([...fmt3.fmt3KiRegeln(true), ...fmt3.FMT3_KI_ZU_VERMEIDEN]);
+    expect(fmt3.fmt3KiRegeln(true).length).toBeGreaterThanOrEqual(7);
+  });
+
+  it('der Satz „alle Katalogangaben ungeprüft“ steht nur, solange er stimmt (K6)', () => {
+    expect(alle).toContain(fmt3.FMT3_KI_UNGEPRUEFT);
+    const teils = fmt3.fmt3KiHinweise(false);
+    expect(teils).not.toContain(fmt3.FMT3_KI_UNGEPRUEFT);
+    expect(teils.join('\n')).not.toMatch(/Alle Katalogangaben sind derzeit ungeprüft/);
+    expect(teils).toContain(fmt3.FMT3_KI_TEILWEISE_GEPRUEFT);
+    expect(teils.length).toBe(alle.length);
+  });
+
+  it('katalogAlleUngeprueft und methodeAlleUngeprueft leiten den Prüfstand aus den Daten ab', () => {
+    const m = {
+      kennung: 'x',
+      merkmale: [{ review: 'unreviewed', status: 'migriert' }],
+      evidenz: [{ review: 'unreviewed' }],
+      operativ: []
+    } as unknown as fmt3.Methode3;
+    expect(fmt3.methodeAlleUngeprueft(m)).toBe(true);
+    const geprueft = { ...m, merkmale: [{ review: 'reviewed', status: 'migriert' }] } as unknown as fmt3.Methode3;
+    expect(fmt3.methodeAlleUngeprueft(geprueft)).toBe(false);
+    // Ein Vorschlag bleibt ungeprüft, auch wenn review gesetzt wäre.
+    const vorschlag = { ...m, merkmale: [{ review: 'reviewed', status: 'vorschlag' }] } as unknown as fmt3.Methode3;
+    expect(fmt3.methodeAlleUngeprueft(vorschlag)).toBe(true);
+    const kur = { katalogrevision: 1, assertions: [{ scope: { variant_ref: 'x:a' }, attribute_id: 'F03', value: 1, review: { status: 'reviewed' } }] };
+    expect(fmt3.methodeAlleUngeprueft(m, kur)).toBe(false);
+    expect(fmt3.methodeAlleUngeprueft({ ...m, kennung: 'y' } as fmt3.Methode3, kur)).toBe(true);
+    expect(fmt3.katalogAlleUngeprueft({ methoden: [m] })).toBe(true);
+    expect(fmt3.katalogAlleUngeprueft({ methoden: [m, geprueft] })).toBe(false);
+    expect(fmt3.katalogAlleUngeprueft({ methoden: [m], kuratiert: kur })).toBe(false);
   });
 
   it('nennt alle verlangten Punkte', () => {
@@ -41,7 +72,7 @@ describe('FMT3_KI_HINWEISE', () => {
 
   it('die übrigen Sätze enthalten keine verbotene Wendung und kein Passungswort (außer den erlaubten Ausnahmen)', () => {
     const verboten = [...UI.verbotene_wendungen, ...UI.nicht_gestuetzt_verboten];
-    for (const satz of fmt3.FMT3_KI_REGELN) {
+    for (const satz of [...fmt3.fmt3KiRegeln(true), fmt3.FMT3_KI_TEILWEISE_GEPRUEFT]) {
       let rest = satz;
       for (const a of UI.erlaubte_ausnahmen) rest = rest.split(a).join('');
       const klein = rest.toLowerCase();

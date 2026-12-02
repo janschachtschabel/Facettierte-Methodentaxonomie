@@ -115,7 +115,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   const beispiele = f3.data.beispiele.map((b) => ({ ...b, hinweis: beispielHinweis }));
   app.get('/api/v3/beispiele', async () => beispiele);
 
-  const openapi = openapiV3(f3.data.schemas, [...vokabulare.keys()], beispielHinweis);
+  const openapi = openapiV3(f3.data.schemas, [...vokabulare.keys()], beispielHinweis, f3.alleUngeprueft);
   app.get('/api/v3/openapi', async () => openapi);
 
   app.post(

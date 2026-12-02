@@ -88,7 +88,7 @@ function vorbehalte(f3: Fmt3Store, ui: Ui, e: Eintrag) {
 /** Kompakte Antwort der Methodensuche für fmt3_search (die ersten `limit` Einträge). */
 export function fmt3SucheKompakt(f3: Fmt3Store, antwort: fmt3.Fmt3Antwort, limit: number) {
   const ui = f3.data.uiTexte;
-  const hinweise = fmt3.FMT3_KI_HINWEISE;
+  const hinweise = fmt3.fmt3KiHinweise(f3.alleUngeprueft);
   if (antwort.ergebnis === 'rueckfrage') {
     return { ergebnis: antwort.ergebnis, frage: antwort.frage, anfrage: antwort.anfrage, hinweise };
   }
@@ -198,6 +198,7 @@ export function fmt3Vokabular(f3: Fmt3Store, id: string) {
 
 const ALLE_UNGEPRUEFT =
   'Alle Aussagen sind ungeprüft (Prüfstand „ungeprüft“ oder „Vorschlag“); sie sind Katalogangaben vor der Kuration, keine Aussage über Lernwirksamkeit.';
+const TEILS_GEPRUEFT = 'Die Aussagen sind nur zum Teil geprüft; der Prüfstand steht bei jeder Aussage. Keine Aussage über Lernwirksamkeit.';
 
 /** Hinweis, wenn eine frühere Kennung angefragt wurde (REST GET /api/v3/methoden/:kennung und fmt3_method gleich). */
 export function fmt3KennungHinweis(m: fmt3.Methode3, angefragt: string): { angefragt?: string; hinweis_kennung?: string } {
@@ -215,7 +216,8 @@ export function fmt3Methode(f3: Fmt3Store, m: fmt3.Methode3, angefragt: string) 
     kurzbeschreibung: m.kurzbeschreibung,
     suchfaehig: { wert: m.suchfaehig, text: fmt3.suchfaehigKlartext(m.suchfaehig) },
     lernhandlungen: fmt3.lernhandlungen(m).map((l) => ({ id: l.handlung, label: fmt3.begriffLabel(l.handlung, d), status: l.status })),
-    hinweis: ALLE_UNGEPRUEFT,
+    // Aus den Daten der Methode abgeleitet: „alle ungeprüft“ nur, solange keine ihrer Angaben geprüft ist.
+    hinweis: fmt3.methodeAlleUngeprueft(m, d.kuratiert) ? ALLE_UNGEPRUEFT : TEILS_GEPRUEFT,
     sichten: fmt3.aussagenNachSicht(m, d).map((s) => ({
       sicht: s.sicht,
       label: s.label,

@@ -88,6 +88,8 @@ export interface Fmt3Store {
   suche: fmt3.Fmt3Suche;
   /** Standardmodus der Suche: kuratiert, sobald die Kuration geprüfte Aussagen enthält, sonst streng. */
   modusStandard: fmt3.Fmt3Modus;
+  /** Ob alle Katalogangaben ungeprüft sind (aus den Daten abgeleitet); nur dann sagen Texte „alles ungeprüft“. */
+  alleUngeprueft: boolean;
   /** Binnendifferenzierung (E50/F50) mit den Vokabularen actions und capabilities. */
   differenzierung: fmt3.Differenzierungspruefung;
   /** Operative Varianten nach variant_id mit ihrer Methode (Namen in der kompakten Suchantwort). */
@@ -132,6 +134,7 @@ export function loadFmt3Store(
     ),
     suche: fmt3.erstelleSuche(fmt3.suchdatenAusFmt3(data, (k) => bausteinById.get(k))),
     modusStandard: fmt3.hatGepruefteAussagen(data.kuratiert) ? 'kuratiert' : 'streng',
+    alleUngeprueft: fmt3.katalogAlleUngeprueft(data),
     differenzierung: fmt3.erstelleDifferenzierungspruefung({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities') }),
     variantenById,
     bedingungen

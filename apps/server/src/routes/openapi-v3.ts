@@ -37,7 +37,7 @@ function komponente(schema: Schema | undefined): Schema {
   return rest;
 }
 
-export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[], beispielHinweis = beispieleHinweis([])) {
+export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[], beispielHinweis = beispieleHinweis([]), alleUngeprueft = true) {
   return {
     openapi: '3.1.0',
     info: {
@@ -46,8 +46,9 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
       description:
         'Suche (Stufe 1) mit Zusageklassen nach dem Eingabevertrag 3.0, Binnendifferenzierung (E50/F50) und die Daten der ' +
         'Taxonomie. Stufe 2 (Komposition) ist spezifiziert (regeln/baukasten_regeln_3.0.json), aber nicht umgesetzt; ' +
-        'POST /api/v3/baukasten/pruefen antwortet bis dahin mit 501. Keine Aussage über Lernwirksamkeit; alle Katalogangaben ' +
-        'sind derzeit ungeprüft. Eingabefehler: HTTP 422 mit Fehlerobjekt.'
+        'POST /api/v3/baukasten/pruefen antwortet bis dahin mit 501. Keine Aussage über Lernwirksamkeit; ' +
+        (alleUngeprueft ? 'alle Katalogangaben sind derzeit ungeprüft. ' : 'den Prüfstand der Katalogangaben nennt jeder Eintrag (datengrundlage). ') +
+        'Eingabefehler: HTTP 422 mit Fehlerobjekt.'
     },
     paths: {
       '/api/v3/suche': {

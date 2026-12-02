@@ -48,7 +48,8 @@ describe('MCP FMT 3.0', () => {
     const namen = tools.map((t) => t.name);
     for (const n of ['fmt3_search', 'fmt3_contract', 'fmt3_features', 'fmt3_method', 'fmt3_check_differentiation']) expect(namen).toContain(n);
     const suche = tools.find((t) => t.name === 'fmt3_search')!;
-    for (const h of fmt3.FMT3_KI_HINWEISE) expect(suche.description).toContain(h);
+    // Heute ist keine Katalogangabe geprüft: die Hinweise mit dem Satz „alle Katalogangaben ungeprüft“ (K6).
+    for (const h of fmt3.fmt3KiHinweise(true)) expect(suche.description).toContain(h);
   });
 
   describe('fmt3_search', () => {
@@ -56,7 +57,7 @@ describe('MCP FMT 3.0', () => {
       const { fehler, json } = await rufe('fmt3_search', B01);
       expect(fehler).toBe(false);
       expect(json.ergebnis).toBe('liste');
-      expect(json.hinweise).toEqual([...fmt3.FMT3_KI_HINWEISE]);
+      expect(json.hinweise).toEqual(fmt3.fmt3KiHinweise(true));
       expect(json.zusagegrenzen).toEqual(UI.zusagegrenzen);
       expect(Object.keys(json.katalogstand).sort()).toEqual(['modus', 'varianten']);
       expect(json.katalogstand.modus).toBe('streng');
@@ -131,7 +132,7 @@ describe('MCP FMT 3.0', () => {
       expect(fehler).toBe(false);
       expect(json.ergebnis).toBe('rueckfrage');
       expect(json.frage).toBe(UI.rueckfragen.actions);
-      expect(json.hinweise).toEqual([...fmt3.FMT3_KI_HINWEISE]);
+      expect(json.hinweise).toEqual(fmt3.fmt3KiHinweise(true));
     });
 
     it('umfang voll liefert die Rohantwort des Kerns wie REST', async () => {
