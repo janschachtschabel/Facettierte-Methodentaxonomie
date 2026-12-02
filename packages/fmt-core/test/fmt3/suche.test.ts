@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { ladeSuche, ladeSuchdaten } from '../../src/fmt3/suche-laden.js';
+import { suchdatenAusFmt3 } from '../../src/fmt3/suche-daten.js';
 import { erstelleSuche, type Fmt3Suche } from '../../src/fmt3/suche.js';
 import { Fmt3EingabeFehler, fehlerAntwort, pruefeEingabe } from '../../src/fmt3/vertrag.js';
 
@@ -141,5 +142,44 @@ describe('Modi und Laufzeit', () => {
       angaben: { handlung: 'act.negotiate', handlung2: 'act.justify', anzahl: 28, zeit: 45, raum: ['schreibplatz', 'stellflaeche'], funktion: 'transfer' }
     });
     expect(performance.now() - t0).toBeLessThan(2000);
+  });
+});
+
+describe('Namen aufgegangener Methoden im Suchdokument der behaltenen (K7)', () => {
+  type Liste = { liste: { variant_id: string; rang: { textnaehe_negativ: number } }[] };
+  const platz = (s: Fmt3Suche, text: string, kennung: string) => {
+    const a = s.beantworten({ id: 'K7', absicht: 'suche', text, angaben: { anzahl: 20 } }) as unknown as Liste;
+    const i = a.liste.findIndex((e) => e.variant_id.split(':')[0] === kennung);
+    return { platz: i + 1, textnaehe: -a.liste[i].rang.textnaehe_negativ };
+  };
+
+  for (const [text, ziel] of [
+    ['Partnerinterview', 'drei-schritt-interview'],
+    ['Kopfstandmethode', 'reverse-brainstorming'],
+    ['Umkehrmethode', 'reverse-brainstorming']
+  ]) {
+    it(`Ideensuche „${text}“ findet ${ziel} mit Textnähe auf Platz 1`, () => {
+      const p = platz(suche, text, ziel);
+      expect(p.textnaehe).toBeGreaterThan(0);
+      expect(p.platz).toBe(1);
+    });
+  }
+
+  it('die Namen stehen nur im produktiven Aufbau, nicht im Aufbau mit den aufgegangenen Methoden (Goldtest)', () => {
+    const prod = ladeSuchdaten(DATA);
+    expect(prod.dokumente['drei-schritt-interview']).toMatch(/Partnerinterview/);
+    expect(prod.dokumente['quellenkritik-faktencheck']).toMatch(/Kriteriengeleitete Quellen- & Informationsprüfung/);
+    // Der Goldaufbau (mitAufgegangenen) führt die aufgegangenen Methoden selbst; ihre Dokumente bleiben die der Referenz.
+    const quelle = {
+      eingabevertrag: suche.vertrag,
+      vokabulare: [{ id: 'actions', terms: [] }],
+      methoden: [
+        { kennung: 'alt', name: 'Altname', aufgegangenIn: 'neu', operativ: [{ variant_id: 'alt', label: 'Alt' }] },
+        { kennung: 'neu', name: 'Neu', operativ: [{ variant_id: 'neu', label: 'Neu' }] }
+      ]
+    };
+    const baustein = () => ({ kurzbeschreibung: 'k', durchfuehrung: 'd' });
+    expect(suchdatenAusFmt3(quelle, baustein).dokumente).toEqual({ neu: 'Neu k d Altname' });
+    expect(suchdatenAusFmt3(quelle, baustein, { mitAufgegangenen: true }).dokumente).toEqual({ alt: 'Alt k d', neu: 'Neu k d' });
   });
 });

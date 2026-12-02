@@ -46,6 +46,8 @@ beforeAll(() => {
   // Die Goldantworten stammen vom vollständigen gelieferten Katalog (315 Varianten): die Abnahme läuft daher ausdrücklich
   // mit den Varianten der in Z1–Z3 aufgegangenen Methoden, die die App sonst nicht mehr führt.
   // Ihre Bausteine sind gelöscht; Kurzbeschreibung und Durchführung (Textnähe) kommen aus aufgegangen_texte.json.
+  // Mit mitAufgegangenen nimmt suchdatenAusFmt3 die Namen der aufgegangenen Methoden NICHT in die Dokumente der behaltenen
+  // auf (K7, nur im produktiven Aufbau): Die Dokumente bleiben genau die der Referenz, die Goldantworten unverändert.
   const ersatz = (JSON.parse(fs.readFileSync(path.join(HERE, 'aufgegangen_texte.json'), 'utf8')) as {
     bausteine: Record<string, { kurzbeschreibung: string; durchfuehrung: unknown }>;
   }).bausteine;

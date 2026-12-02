@@ -4,7 +4,10 @@
  * `ladeSuchdaten` aus data/. So kommen beide aus derselben Funktion.
  * - Vertrag: `eingabevertrag`; Aktionen: Vokabular `actions`
  * - Katalog: Feld `operativ` der Methoden in ihrer Reihenfolge
- * - Textnähe: Label der operativen Variante + Kurzbeschreibung + Durchführung des Bausteins `basis(variant_id)`
+ * - Textnähe: Label der operativen Variante + Kurzbeschreibung + Durchführung des Bausteins `basis(variant_id)`; im
+ *   produktiven Aufbau dazu Name und Alternativnamen der in die Methode aufgegangenen Methoden (`aufgegangenIn`), damit die
+ *   Suche die behaltene Methode auch unter dem alten Namen findet. Nicht mit `mitAufgegangenen` (Goldtest): Dort stehen die
+ *   aufgegangenen Methoden selbst im Katalog, und die Dokumente bleiben genau die der Referenz.
  * - Kuration (Modus kuratiert): `kuratiert`, falls vorhanden
  */
 import { basis, dokumentText, type Fmt3Kuration, type Fmt3Suchdaten, type Fmt3Variante } from './suche.js';
@@ -13,7 +16,7 @@ import type { Fmt3Eingabevertrag } from './vertrag.js';
 export interface Fmt3SuchdatenQuelle {
   eingabevertrag: unknown;
   vokabulare: { id: string; terms: { id: string }[] }[];
-  methoden: { kennung: string; operativ?: unknown[]; aufgegangenIn?: string }[];
+  methoden: { kennung: string; name?: string; alternativnamen?: string[]; operativ?: unknown[]; aufgegangenIn?: string }[];
   kuratiert?: Partial<Fmt3Kuration> | null;
 }
 
@@ -36,15 +39,22 @@ export function suchdatenAusFmt3(
   const aktionen = quelle.vokabulare.find((v) => v.id === 'actions');
   if (!aktionen) throw new Error('FMT 3.0: Vokabular actions fehlt');
   const katalog: Fmt3Variante[] = [];
+  /** Je behaltener Methode die Namen der in sie aufgegangenen (nur im produktiven Aufbau). */
+  const alteNamen = new Map<string, string[]>();
   for (const m of quelle.methoden) {
-    if (m.aufgegangenIn && !optionen.mitAufgegangenen) continue;
+    if (m.aufgegangenIn && !optionen.mitAufgegangenen) {
+      const namen = [m.name, ...(m.alternativnamen ?? [])].filter((n): n is string => typeof n === 'string' && n.length > 0);
+      alteNamen.set(m.aufgegangenIn, [...(alteNamen.get(m.aufgegangenIn) ?? []), ...namen]);
+      continue;
+    }
     katalog.push(...((m.operativ ?? []) as Fmt3Variante[]));
   }
   const dokumente: Record<string, string> = {};
   for (const c of katalog) {
     const b = baustein(basis(c.variant_id));
     if (!b) throw new Error(`FMT 3.0: Baustein ${basis(c.variant_id)} zur Variante ${c.variant_id} fehlt`);
-    dokumente[c.variant_id] = dokumentText(c.label, b);
+    const namen = alteNamen.get(basis(c.variant_id));
+    dokumente[c.variant_id] = namen?.length ? `${dokumentText(c.label, b)} ${namen.join(' ')}` : dokumentText(c.label, b);
   }
   const k = quelle.kuratiert;
   return {
