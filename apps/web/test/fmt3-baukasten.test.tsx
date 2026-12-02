@@ -282,9 +282,9 @@ describe('Schritt 3: Anpassungen nach FMT 3.0', () => {
     // Texte des Adapters: Stand, Bedarfe, Hinweise.
     expect(karte.textContent).toContain(t.anzeige!.stand);
     for (const b of t.anzeige!.bedarfe) expect(karte.textContent).toContain(b.texte[0]);
-    // E50: Zugang und Unterstützung vor dem Methodenwechsel.
+    // E50: Zugang und Unterstützung vor dem Methodenwechsel. Sachfremde Hilfen sind keine Anpassungen, sondern Hinweise.
     const arten = [...within(karte).getByLabelText('Zielwirkung (F50)').querySelectorAll('.fmt3-bk-art')].map((x) => x.textContent);
-    expect(arten.length).toBeGreaterThan(1);
+    expect(arten.length).toBeGreaterThan(0);
     const rang = (a: string | null) => ['Zugang', 'Unterstützung', 'Rolle', 'Methodenwechsel'].indexOf(a!);
     expect(arten.map(rang)).toEqual([...arten.map(rang)].sort((a, b) => a - b));
     expect(within(karte).getByLabelText('Zielwirkung (F50)').textContent).toMatch(/Zielwirkung (erhalten|verändert|unbekannt)/);

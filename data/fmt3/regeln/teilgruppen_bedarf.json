@@ -1,6 +1,6 @@
 {
   "id": "teilgruppen_bedarf",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "stand": "2026-12-02",
   "status": "Setzung der App-Umsetzung, ungeprüft",
   "bedeutung": "Zuordnung zwischen der vorhandenen Binnendifferenzierung der App (data/teilgruppen.json, Binnendifferenzierungsmatrix, eigene Angaben der Gruppe) und der Prüfung der Binnendifferenzierung in FMT 3.0 (Entscheidung D7). Setzung der App-Umsetzung, ungeprüft: nicht Teil des Referenzpakets, nicht fachlich kuratiert. Einträge mit „pruefen“ sind vorsichtig eingestuft und zur fachlichen Durchsicht vorgemerkt.",
@@ -393,7 +393,7 @@
     ]
   },
   "hilfen": {
-    "bedeutung": "Je Hilfe, die die App vorschlagen kann (Zeilenhilfen teilgruppe:<Zeile> und alle Maßnahmen der Matrix): Art nach E50 (zugang: gleiche Handlung über anderen Kanal, anderes Medium oder anderen Zugang; unterstuetzung: Hilfe, die die Handlung ermöglicht), Hilfetyp F21 (typ) und was die Hilfe der Person abnimmt (uebernimmt, cap.* oder act.*). aendert_ziel: die Maßnahme legt Ziel, Anspruch oder Gegenstand fest; was die Teilgruppe danach selbst tut, gilt als nicht angegeben (handlung_nachher null). Wo die Einstufung unsicher ist, steht die vorsichtigere (unterstuetzung, uebernimmt leer) mit dem Grund unter pruefen.",
+    "bedeutung": "Je Hilfe, die die App vorschlagen kann (Zeilenhilfen teilgruppe:<Zeile> und alle Maßnahmen der Matrix): Art nach E50 (zugang: gleiche Handlung über anderen Kanal, anderes Medium oder anderen Zugang; unterstuetzung: Hilfe, die die Handlung ermöglicht), Hilfetyp F21 (typ) und was die Hilfe der Person abnimmt (uebernimmt, cap.* oder act.*). aendert_ziel: die Maßnahme legt Ziel, Anspruch oder Gegenstand fest; was die Teilgruppe danach selbst tut, gilt als nicht angegeben (handlung_nachher null). Wo die Einstufung unsicher ist, steht die vorsichtigere (unterstuetzung, uebernimmt leer) mit dem Grund unter pruefen. deckt: Bedarf (cap.*), auf den sich die Hilfe bezieht; nur dafür geht sie als Anpassung in die 3.0-Prüfung. Ohne deckt gilt bei Zeilenhilfen (teilgruppe:<Zeile>) der Bedarf der Zeile; alle anderen Hilfen bleiben ungeprüfte didaktische Hinweise. Steht pruefen bei leerem uebernimmt, gilt als nicht angegeben, was die Teilgruppe danach selbst tut (handlung_nachher null).",
     "eintraege": {
       "teilgruppe:vorwissen-gering": {
         "name": "mehr Anleitung, Lösungsbeispiele; oder Entdecken mit Stütze",
@@ -911,14 +911,20 @@
         "art": "zugang",
         "typ": "support.access",
         "uebernimmt": [],
-        "pruefen": "anderes Medienformat als Zugang eingestuft; ob es im Einzelfall eine Handlung übernimmt, hängt am Material"
+        "pruefen": "anderes Medienformat als Zugang eingestuft; ob es im Einzelfall eine Handlung übernimmt, hängt am Material",
+        "deckt": [
+          "cap.hear_spoken"
+        ]
       },
       "medienformate-visuell": {
         "name": "Visuelle Medien (Bilder, Grafiken, Diagramme)",
         "art": "zugang",
         "typ": "support.access",
         "uebernimmt": [],
-        "pruefen": "anderes Medienformat als Zugang eingestuft; ob es im Einzelfall eine Handlung übernimmt, hängt am Material"
+        "pruefen": "anderes Medienformat als Zugang eingestuft; ob es im Einzelfall eine Handlung übernimmt, hängt am Material",
+        "deckt": [
+          "cap.hear_spoken"
+        ]
       },
       "medienformate-audiovisuell": {
         "name": "Audiovisuelle Medien (Videos, Animationen)",
@@ -939,7 +945,10 @@
         "art": "zugang",
         "typ": "support.access",
         "uebernimmt": [],
-        "pruefen": "anderes Medienformat als Zugang eingestuft; ob es im Einzelfall eine Handlung übernimmt, hängt am Material"
+        "pruefen": "anderes Medienformat als Zugang eingestuft; ob es im Einzelfall eine Handlung übernimmt, hängt am Material",
+        "deckt": [
+          "cap.see_visual"
+        ]
       },
       "komplexitaet-struktur-einfach": {
         "name": "Einfache Materialien mit klarer Gliederung",
@@ -1006,7 +1015,10 @@
         "name": "Materialien in Großdruck oder mit visuellen Hilfen",
         "art": "zugang",
         "typ": "support.access",
-        "uebernimmt": []
+        "uebernimmt": [],
+        "deckt": [
+          "cap.see_visual"
+        ]
       },
       "zugaenglichkeit-audio": {
         "name": "Audioversionen für Lernende mit Leseschwierigkeiten",
@@ -1016,7 +1028,11 @@
           "cap.read_content",
           "act.read"
         ],
-        "pruefen": "Vorlesefunktion: übernimmt das eigene Lesen (act.read, cap.read_content)"
+        "pruefen": "Vorlesefunktion: übernimmt das eigene Lesen (act.read, cap.read_content)",
+        "deckt": [
+          "cap.read_content",
+          "cap.see_visual"
+        ]
       },
       "zugaenglichkeit-mehrsprachig": {
         "name": "Mehrsprachige Materialien",
@@ -1028,7 +1044,11 @@
         "name": "Barrierefreie Materialien (auch digital)",
         "art": "zugang",
         "typ": "support.access",
-        "uebernimmt": []
+        "uebernimmt": [],
+        "deckt": [
+          "cap.hear_spoken",
+          "cap.see_visual"
+        ]
       },
       "struktur-lehrersteuerung-stark": {
         "name": "Stark strukturierte, lehrerzentrierte Methoden (z. B. Frontalunterricht)",
@@ -1427,7 +1447,11 @@
           "cap.read_content",
           "act.read"
         ],
-        "pruefen": "Screenreader übernimmt das eigene Lesen; für „Tablets mit Hilfsapps“ ist offen, was sie übernehmen"
+        "pruefen": "Screenreader übernimmt das eigene Lesen; für „Tablets mit Hilfsapps“ ist offen, was sie übernehmen",
+        "deckt": [
+          "cap.read_content",
+          "cap.see_visual"
+        ]
       },
       "lernwerkzeuge-lernwerkstaetten": {
         "name": "Lernwerkstätten / außerschulische Lernorte",
@@ -1593,7 +1617,10 @@
         "art": "zugang",
         "typ": "support.access",
         "uebernimmt": [],
-        "pruefen": "mündlicher statt schriftlicher Nachweis: anderer Kanal; ob dabei verlangtes Schreiben entfällt, hängt am Ziel"
+        "pruefen": "mündlicher statt schriftlicher Nachweis: anderer Kanal; ob dabei verlangtes Schreiben entfällt, hängt am Ziel",
+        "deckt": [
+          "cap.create_text"
+        ]
       },
       "pruefungsformate-praktisch": {
         "name": "Praktische Leistungsnachweise (Experimente, Aufführungen)",
@@ -1621,7 +1648,10 @@
         "art": "zugang",
         "typ": "support.access",
         "uebernimmt": [],
-        "pruefen": "flexible Raumgestaltung als Zugang eingestuft (z. B. Wege für Lernende, die sich nicht frei bewegen können)"
+        "pruefen": "flexible Raumgestaltung als Zugang eingestuft (z. B. Wege für Lernende, die sich nicht frei bewegen können)",
+        "deckt": [
+          "cap.relocate"
+        ]
       },
       "lernumgebung-medienvielfalt": {
         "name": "Medien- und Materialvielfalt (Computer, Tablets, Bastelmaterial)",
@@ -1634,7 +1664,11 @@
         "name": "Akustische und visuelle Rahmenbedingungen (ruhige Ecken, gute Beleuchtung)",
         "art": "zugang",
         "typ": "support.access",
-        "uebernimmt": []
+        "uebernimmt": [],
+        "deckt": [
+          "cap.hear_spoken",
+          "cap.see_visual"
+        ]
       },
       "lernumgebung-ausserschulisch": {
         "name": "Anreicherung mit außerschulischen Lernorten (Museen, Betriebe, Lernwerkstätten)",

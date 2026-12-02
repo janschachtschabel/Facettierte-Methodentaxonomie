@@ -325,7 +325,9 @@ export interface HilfeEintrag {
   uebernimmt: string[];
   /** Die Maßnahme legt Ziel, Anspruch oder Gegenstand fest: was die Teilgruppe danach selbst tut, gilt als nicht angegeben. */
   aendert_ziel?: boolean;
-  /** Unsichere Einstufung, zur fachlichen Durchsicht vorgemerkt (mit Grund). */
+  /** Bedarf (cap.*), den die Hilfe deckt; ohne Angabe gilt bei Zeilenhilfen der Bedarf der Zeile, sonst keiner. */
+  deckt?: string[];
+  /** Unsichere Einstufung, zur fachlichen Durchsicht vorgemerkt (mit Grund): was die Teilgruppe danach selbst tut, gilt als nicht angegeben. */
   pruefen?: string;
 }
 

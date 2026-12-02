@@ -12,6 +12,7 @@ import {
   type MethodAdjustmentGroup
 } from '../../src/index.js';
 import {
+  ADAPTER_TEXTE,
   baueDifferenzierungspruefungFuerPlan,
   type PlanPhase,
   type PlanPruefung,
@@ -65,6 +66,7 @@ interface Lauf {
   lehrende?: number;
   zustimmungen?: Set<string>;
   beleg?: (a: { id: string }, standard: DiffBeleg) => DiffBeleg;
+  tabelle?: typeof T;
 }
 
 const alleErgebnisse: PlanPruefung[] = [];
@@ -73,7 +75,7 @@ function pruefe(kennung: string, lauf: Lauf): PlanPruefung {
   const phasen: PlanPhase[] = [{ key: 's1', label: 'Erarbeitung', block: block(kennung), durationMin: 20 }];
   const antworten = teilgruppenAntworten(D.bausteine, phasen, [MAIN, ...lauf.gruppen], lauf.lehrende ? { lehrende: lauf.lehrende } : {}, R);
   const p = baueDifferenzierungspruefungFuerPlan({
-    tabelle: T,
+    tabelle: lauf.tabelle ?? T,
     uiTexte: F3.uiTexte,
     vokabulare: F3.vokabulare,
     regelsatz: D.teilgruppen,
@@ -182,6 +184,22 @@ describe('Zuordnungstabelle teilgruppen_bedarf.json (Setzung der App-Umsetzung)'
 });
 
 describe('baueDifferenzierungspruefungFuerPlan mit Antworten aus teilgruppenAntworten', () => {
+  it('Ersatzmethode, deren F03 nur ein Vorschlag ist: Zielwirkung bleibt offen', () => {
+    const p = pruefe('ki-simulationsdialog', { gruppen: [{ id: 'schreiben', label: 'Kann nicht schreiben', ohneSchrift: ['schreiben'], anzahl: 2 }], handlungen: ['act.create'] });
+    const t = von(p, 'schreiben');
+    const wechsel = t.eingabe?.anpassungen.filter((a) => a.art === 'methodenwechsel') ?? [];
+    expect(wechsel.length).toBeGreaterThan(0);
+    for (const w of wechsel) {
+      expect(w.handlung_nachher).toBeNull();
+      expect(t.ergebnis!.anpassungen[w.id].zielwirkung).not.toBe('erhalten');
+    }
+  });
+
+  it('fehlende Katalogaussage wird nicht als „verlangt die Methode nicht“ ausgegeben', () => {
+    const p = pruefe('abc-liste', { gruppen: [G.lesen], handlungen: ['act.explain'] });
+    for (const x of von(p, 'lesen').texte) expect(x).not.toMatch(/verlangt die Methode das nicht/);
+  });
+
   it('kann nicht frei bewegen (2 von 24), Methode mit Stellfläche: Tausch wird Methodenwechsel, nie gestützt', () => {
     const p = pruefe('gruppenpuzzle', { gruppen: [G.bewegung], handlungen: ['act.explain'] });
     const t = von(p, 'bewegung');
@@ -197,7 +215,11 @@ describe('baueDifferenzierungspruefungFuerPlan mit Antworten aus teilgruppenAntw
     expect(wechsel.beleg).toEqual({ review: 'unreviewed', quelle: 'App-Vorschlag' });
     expect(wechsel.zustimmung_lehrkraft).toBe(false);
     // Die Hilfen für den Fall, dass die Lehrkraft die Methode behält, werden mitgeprüft (E50: Zugang/Unterstützung vor Wechsel).
-    expect(ein.anpassungen.filter((a) => a.art !== 'methodenwechsel').length).toBeGreaterThan(0);
+    // Nur Hilfen, denen die Tabelle diesen Bedarf zuordnet, werden als Anpassung mitgeprüft; sachfremde bleiben Hinweise.
+    for (const a of ein.anpassungen) expect(a.deckt).toBe('cap.relocate');
+    expect(ein.anpassungen.some((a) => /Screenreader|Audiovisuelle/.test(a.mittel ?? ''))).toBe(false);
+    expect(t.texte.some((x) => x.endsWith('sie bleibt ein ungeprüfter didaktischer Hinweis.'))).toBe(true);
+    expect(t.texte).toContain(ADAPTER_TEXTE.setzung);
     for (const a of ein.anpassungen) expect(a.beleg!.review).toBe('unreviewed');
     expect(t.ergebnis!.stand).not.toBe('gestützt');
     expect(t.ergebnis!.fachliche_eignung).toBe('unbelegt');
@@ -357,11 +379,15 @@ describe('baueDifferenzierungspruefungFuerPlan mit Antworten aus teilgruppenAntw
   });
 
   it('mit (nur im Test) geprüftem Beleg wird die Teilgruppe gestützt: der Weg zur Zusage nach Kuration ist offen', () => {
-    const p = pruefe('tps', {
-      gruppen: [G.hoeren],
-      handlungen: ['act.explain'],
-      beleg: (_a, standard) => ({ ...standard, review: 'reviewed' })
-    });
+    const lauf = { gruppen: [G.hoeren], handlungen: ['act.explain'], beleg: (_a: unknown, standard: DiffBeleg) => ({ ...standard, review: 'reviewed' as const }) };
+    // Solange die Einstufung der Hilfe zur Durchsicht vorgemerkt ist (pruefen), bleibt die Zielwirkung offen: keine Zusage.
+    const offen = von(pruefe('tps', lauf), 'hoeren');
+    expect(offen.ergebnis!.stand).not.toBe('gestützt');
+    for (const a of offen.eingabe!.anpassungen) expect(a.handlung_nachher).toBeNull();
+    // Kuratierte Tabelle (nur im Test): die Vormerkungen sind aufgelöst.
+    const kuratiert = structuredClone(T);
+    for (const h of Object.values(kuratiert.hilfen.eintraege)) delete h.pruefen;
+    const p = pruefe('tps', { ...lauf, tabelle: kuratiert });
     const t = von(p, 'hoeren');
     expect(t.ergebnis!.stand).toBe('gestützt');
     expect(t.texte).toContain(UI.stand['gestützt']);

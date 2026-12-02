@@ -8,7 +8,7 @@
  *   Teilgruppe        Angaben und genannte Werte → Bedarf cap.* (oder ausdrücklich außerhalb der 3.0-Prüfung)
  *   geplante Methode  Variante: handlungen = F03, braucht = F15/F40 nach Tabelle; dazu jeder Bedarf, wegen dessen die
  *                     App in dieser Phase für eine Teilgruppe Hilfe oder Tausch antwortet
- *   Hilfe             zugang | unterstuetzung mit uebernimmt aus der Tabelle; handlung_nachher = verlangte Handlungen
+ *   Hilfe             nur für den Bedarf, den die Tabelle ihr zuordnet (deckt, sonst Zeile); sonst Hinweis. zugang | unterstuetzung mit uebernimmt aus der Tabelle; handlung_nachher = verlangte Handlungen
  *                     ohne die übernommenen; Beleg immer 'unreviewed' (belegt erst nach Kuration)
  *   Tausch            methodenwechsel zur Ersatzmethode (handlung_nachher = F03 der Ersatzmethode oder null), Ressource
  *                     Lehrkraft, wenn die Ersatzmethode sie bindet; die Hilfen für den Fall, dass die Lehrkraft die
@@ -148,7 +148,9 @@ export const ADAPTER_TEXTE = {
   antwortAusserhalb: 'Der Vorschlag der App in dieser Phase betrifft ein Merkmal ohne prüfbaren Bedarf und ist ein ungeprüfter didaktischer Hinweis.',
   keineAnpassung: 'Die App schlägt für diese Teilgruppe in dieser Phase keine Anpassung vor.',
   unbekannt: 'Ob die Methode diesen Bedarf berührt, ist im Katalog nicht angegeben.',
-  nichtVerlangt: 'Laut Katalog verlangt die Methode das nicht (ungeprüfte Katalogangabe).',
+  nichtVerlangt: 'Im Katalog ist nicht angegeben, dass die Methode das verlangt; die Katalogangaben sind ungeprüft.',
+  setzung: 'Welcher Bedarf zu einer Teilgruppe gehört und welche Hilfe ihn deckt, hat die App zugeordnet; diese Zuordnung ist fachlich nicht geprüft.',
+  hilfeOhneBezug: (h: string) => `${h}: Für diese Hilfe ist nicht zugeordnet, welchen Bedarf sie deckt; sie bleibt ein ungeprüfter didaktischer Hinweis.`,
   keineHandlung: 'Für die Lerngruppe ist keine Tätigkeit der Lernenden angegeben; ob eine Anpassung das Ziel erhält, ist daher offen.',
   zielaenderung: 'Mit dieser Anpassung führt die Teilgruppe die verlangte Tätigkeit nicht selbst aus; das ist nur mit Ihrer ausdrücklichen Zustimmung möglich.',
   groesseTeilgruppe: 'Die Größe der Teilgruppe fehlt; die 3.0-Prüfung verlangt eine ganze Zahl ≥ 1.',
@@ -192,8 +194,21 @@ export function baueDifferenzierungspruefungFuerPlan(e: PlanPruefungEingabe): Pl
   const ohneAussage = new Set(T.braucht.ohne_aussage);
   const neutral = new Set(e.regelsatz.neutral ?? []);
 
-  const f03 = (m: Pick<Methode3, 'merkmale'>) =>
-    ohneDoppelte(m.merkmale.filter((a) => a.merkmal === 'F03' && typeof a.wert === 'string' && aktionen.has(a.wert)).map((a) => a.wert as string));
+  const f03Aussagen = (m: Pick<Methode3, 'merkmale'>) => m.merkmale.filter((a) => a.merkmal === 'F03' && typeof a.wert === 'string' && aktionen.has(a.wert));
+  const f03 = (m: Pick<Methode3, 'merkmale'>) => ohneDoppelte(f03Aussagen(m).map((a) => a.wert as string));
+  /** F03 einer Ersatzmethode als Ziel nach dem Wechsel: nur, wenn keine der Aussagen bloß ein Vorschlag ist; sonst unbekannt. */
+  const f03Gesichert = (m: Pick<Methode3, 'merkmale'>): string[] | null => {
+    const aussagen = f03Aussagen(m);
+    if (!aussagen.length || aussagen.some((a) => a.status === 'vorschlag')) return null;
+    return ohneDoppelte(aussagen.map((a) => a.wert as string));
+  };
+  /** Bedarf, den eine Hilfe laut Tabelle deckt: Feld deckt, sonst bei Zeilenhilfen der Bedarf der Zeile; Matrixhilfen ohne Feld: keiner. */
+  const hilfeDeckt = (id: string, eintrag: TeilgruppenBedarfTabelle['hilfen']['eintraege'][string]): string[] => {
+    if (eintrag.deckt) return eintrag.deckt;
+    if (!id.startsWith('teilgruppe:')) return [];
+    const zeile = T.bedarf.zeilen[id.slice('teilgruppe:'.length)];
+    return zeile && !('ausserhalb' in zeile) ? zeile.bedarf : [];
+  };
   const brauchtLautKatalog = (m: Pick<Methode3, 'merkmale'>) =>
     new Set(m.merkmale.flatMap((a) => T.braucht.regeln.filter((r) => r.merkmal === a.merkmal && r.wert === a.wert).map((r) => r.bedarf)));
 
@@ -228,14 +243,17 @@ export function baueDifferenzierungspruefungFuerPlan(e: PlanPruefungEingabe): Pl
   }
 
   /** Anpassungen einer Teilgruppe aus der Antwort der App. */
-  function anpassungenAus(a: PhasenAntwort, phase: PlanPhase, tgId: string, deckt: string[], zeit: { von: number; bis: number }): DiffAnpassung[] {
+  function anpassungenAus(a: PhasenAntwort, phase: PlanPhase, tgId: string, deckt: string[], zeit: { von: number; bis: number }, ohneBezug: string[]): DiffAnpassung[] {
     const aus: DiffAnpassung[] = [];
     const kennung = (mittel: string, b: string) => (deckt.length > 1 ? `${tgId}:${mittel}|${b}` : `${tgId}:${mittel}`);
     const hilfen = (liste: Hilfe[]) => {
       for (const h of liste) {
         const eintrag = T.hilfen.eintraege[h.id];
         if (!eintrag) throw new AdapterFehler(ADAPTER_TEXTE.hilfeFehlt(h.id));
+        const bezug = hilfeDeckt(h.id, eintrag);
+        if (!deckt.some((b) => bezug.includes(b))) ohneBezug.push(ADAPTER_TEXTE.hilfeOhneBezug(h.name));
         for (const b of deckt) {
+          if (!bezug.includes(b)) continue;
           const id = kennung(h.id, b);
           if (aus.some((x) => x.id === id)) continue;
           aus.push({
@@ -245,7 +263,7 @@ export function baueDifferenzierungspruefungFuerPlan(e: PlanPruefungEingabe): Pl
             deckt: b,
             mittel: h.name,
             uebernimmt: [...eintrag.uebernimmt],
-            handlung_nachher: verlangt === undefined || eintrag.aendert_ziel ? null : verlangt.filter((x) => !eintrag.uebernimmt.includes(x)),
+            handlung_nachher: verlangt === undefined || eintrag.aendert_ziel || (eintrag.pruefen && !eintrag.uebernimmt.length) ? null : verlangt.filter((x) => !eintrag.uebernimmt.includes(x)),
             zustimmung_lehrkraft: zustimmungen.has(id),
             beleg: standardBeleg(id, eintrag.art, h.name, h.quelle)
           });
@@ -259,7 +277,7 @@ export function baueDifferenzierungspruefungFuerPlan(e: PlanPruefungEingabe): Pl
         const ersatz = e.baustein(zu.kennung);
         if (!ersatz) throw new AdapterFehler(ADAPTER_TEXTE.ersatzFehlt(zu.kennung));
         const ersatz3 = e.methode3(zu.kennung);
-        const nachher = ersatz3 ? f03(ersatz3) : [];
+        const nachher = ersatz3 ? f03Gesichert(ersatz3) : null;
         const ressourcen: DiffRessource[] = lehrkraftGebunden(ersatz) ? [{ id: 'lehrkraft', phase: phase.key, von: zeit.von, bis: zeit.bis }] : [];
         for (const b of deckt) {
           const id = kennung(zu.kennung, b);
@@ -270,7 +288,7 @@ export function baueDifferenzierungspruefungFuerPlan(e: PlanPruefungEingabe): Pl
             deckt: b,
             mittel: zu.name,
             uebernimmt: [],
-            handlung_nachher: verlangt === undefined || !nachher.length ? null : nachher,
+            handlung_nachher: verlangt === undefined ? null : nachher,
             zustimmung_lehrkraft: zustimmungen.has(id),
             beleg: standardBeleg(id, 'methodenwechsel', zu.name, a.quelle),
             ressourcen
@@ -365,7 +383,7 @@ export function baueDifferenzierungspruefungFuerPlan(e: PlanPruefungEingabe): Pl
       }
       let anpassungen: DiffAnpassung[];
       try {
-        anpassungen = anpassungenAus(a, phase, tgId, ab.bedarf.filter((b) => relevant.includes(b)), zeit);
+        anpassungen = anpassungenAus(a, phase, tgId, ab.bedarf.filter((b) => relevant.includes(b)), zeit, hinweise);
       } catch (fehler) {
         if (!(fehler instanceof AdapterFehler)) throw fehler;
         nichtPruefbar(fehler.message);
@@ -444,7 +462,8 @@ export function baueDifferenzierungspruefungFuerPlan(e: PlanPruefungEingabe): Pl
         ...bedarfe.flatMap((b) => b.texte),
         ...anzeigeAnpassungen.flatMap((x) => x.texte),
         ...schluss,
-        ...k.hinweise
+        ...k.hinweise,
+        ADAPTER_TEXTE.setzung
       ]);
       ergebnisse.push({
         ...k.basis,
