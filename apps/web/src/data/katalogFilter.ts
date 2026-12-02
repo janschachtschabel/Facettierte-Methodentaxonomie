@@ -22,8 +22,14 @@ const TEXTE = [
   'maxTechnik',
   'raum',
   'raumbedarf',
-  'ohneRaumbedarf'
+  'ohneRaumbedarf',
+  // FMT 3.0 (not core search criteria; the catalogue applies them to the 3.0 data, see FMT3_FILTER_SCHLUESSEL)
+  'lernhandlung',
+  'stand3'
 ] as const;
+
+/** Filters of the catalogue that read the FMT 3.0 data (F03 Lernhandlung, Suchfähigkeit) instead of the core search. */
+export const FMT3_FILTER_SCHLUESSEL = ['lernhandlung', 'stand3'] as const;
 
 export const KATALOG_FILTER_SCHLUESSEL: readonly string[] = [...TEXTE, ...ZAHLEN, ...SCHALTER, ...LISTEN];
 

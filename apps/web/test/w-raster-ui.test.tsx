@@ -128,7 +128,9 @@ describe('W-Raster in der Oberfläche', () => {
         </Routes>
       </MemoryRouter>
     );
-    const sec = sectionOf('Was die Methode braucht');
+    // Since FMT 3.0 the W-Raster stands folded under „Weitere Angaben aus FMT 2.1 (Altbestand)“.
+    const sec = sectionOf('Was die Methode braucht (W-Raster)');
+    expect(sec.closest('details')!.textContent).toContain('Weitere Angaben aus FMT 2.1 (Altbestand)');
     expect(within(sec).getByText('Lernumgebung')).toBeTruthy();
     expect(within(sec).getByText('Zeit')).toBeTruthy();
     expect(within(sec).getByText(RAUM_EIGENSCHAFT_KLARTEXT[b.raumbedarf![0]], { exact: false })).toBeTruthy();
@@ -143,7 +145,7 @@ describe('W-Raster in der Oberfläche', () => {
         </Routes>
       </MemoryRouter>
     );
-    expect(within(sectionOf('Was die Methode braucht')).getByText(`mindestens ${t.termineMin} Termine`, { exact: false })).toBeTruthy();
+    expect(within(sectionOf('Was die Methode braucht (W-Raster)')).getByText(`mindestens ${t.termineMin} Termine`, { exact: false })).toBeTruthy();
   });
 
   it('Methodendetail zeigt einen Eintrag ohne OEH-Kategorie und kennzeichnet den Status entwurf als Ersterfassung (D7)', () => {
@@ -243,10 +245,10 @@ describe('Lesarten und Evidenzbezug in der Oberfläche (Paket D, D4)', () => {
   it('Methodendetail nennt den Bezug jeder Evidenzaussage mit den drei Wendungen', () => {
     const mit = (bezug: string) => BUNDLE.bausteine.find((b) => b.evidenz.some((e) => e.evidenzBezug === bezug))!;
     zeigeMethode(mit('methode').kennung);
-    expect(within(sectionOf('Q4 Evidenzlage (stets unter Bedingungen)')).getAllByText(/gilt der Methode/).length).toBeGreaterThan(0);
+    expect(within(sectionOf('Evidenz (ungeprüft)')).getAllByText(/gilt der Methode/).length).toBeGreaterThan(0);
     cleanup();
     zeigeMethode(mit('prinzip').kennung);
-    expect(within(sectionOf('Q4 Evidenzlage (stets unter Bedingungen)')).getAllByText(/gilt dem Wirkprinzip/).length).toBeGreaterThan(0);
+    expect(within(sectionOf('Evidenz (ungeprüft)')).getAllByText(/gilt dem Wirkprinzip/).length).toBeGreaterThan(0);
     cleanup();
     // No method carries programm yet (Tor D3); the phrase is shown once a finding does.
     const b = mit('methode');
@@ -257,7 +259,7 @@ describe('Lesarten und Evidenzbezug in der Oberfläche (Paket D, D4)', () => {
     BUNDLE.bausteine[idx] = geaendert;
     try {
       zeigeMethode(b.kennung);
-      expect(within(sectionOf('Q4 Evidenzlage (stets unter Bedingungen)')).getAllByText(/gilt ganzen Programmen, nicht der einzelnen Phase/).length).toBeGreaterThan(0);
+      expect(within(sectionOf('Evidenz (ungeprüft)')).getAllByText(/gilt ganzen Programmen, nicht der einzelnen Phase/).length).toBeGreaterThan(0);
     } finally {
       CATALOG.blocksById.set(b.kennung, vorher);
       BUNDLE.bausteine[idx] = vorher;
@@ -268,7 +270,7 @@ describe('Lesarten und Evidenzbezug in der Oberfläche (Paket D, D4)', () => {
     const satz = 'Begründet mit dem Eigenwert; ein Transfer auf andere Leistungen ist nicht belegt (Sala & Gobet 2020).';
     const aesth = BUNDLE.bausteine.find((b) => (b.fachbereich || []).includes('aesthetik'))!;
     zeigeMethode(aesth.kennung);
-    expect(within(sectionOf('Q4 Evidenzlage (stets unter Bedingungen)')).getByText(satz)).toBeTruthy();
+    expect(within(sectionOf('Evidenz (ungeprüft)')).getByText(satz)).toBeTruthy();
     cleanup();
     const andere = BUNDLE.bausteine.find((b) => !(b.fachbereich || []).includes('aesthetik'))!;
     zeigeMethode(andere.kennung);
