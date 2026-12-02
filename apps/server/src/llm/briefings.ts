@@ -13,6 +13,7 @@ import {
   proposeMethodAdjustments,
   regelmeldungenFuerEntwurf,
   scoreDifferentiationMatrix,
+  teilgruppenStichworte,
   type AdaptScenarioInput,
   type Arrangement,
   type MatchRequest,
@@ -649,6 +650,32 @@ export function subgroupsFromText(text: string, groupSize?: number): PlanGroup[]
   ];
 }
 
+/**
+ * Notes on subgroups the text names when the caller passes no gruppen (Task B5): the plan never says nothing about them.
+ * Only the word of the text is repeated. A group the text reading created and checked (geprueft) without a parallel
+ * method (mitMethoden) is said to be read from the text only; any other named subgroup did not go into the plan.
+ */
+export function teilgruppenHinweise(
+  args: Pick<ScenarioPlanArgs, 'text' | 'gruppen'>,
+  geprueft: ReadonlySet<string> = new Set(),
+  mitMethoden: ReadonlySet<string> = new Set()
+): string[] {
+  if (args.gruppen?.length) return [];
+  const out: string[] = [];
+  for (const { stichwort, gruppe } of teilgruppenStichworte(args.text)) {
+    if (gruppe && geprueft.has(gruppe)) {
+      if (!mitMethoden.has(gruppe)) {
+        out.push(
+          `Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nur aus dem Text gelesen, die Prüfung der Methoden ergab für sie keinen Tausch und keine Hilfe. Für Anzahl und genaue Angaben als Teilgruppe im Feld gruppen angeben.`
+        );
+      }
+      continue;
+    }
+    out.push(`Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nicht in die Planung eingegangen. Als Teilgruppe im Feld gruppen angeben.`);
+  }
+  return out;
+}
+
 /** Room code the request states (raum or its former name lernort), or undefined. */
 function raumCode(kriterien: Record<string, unknown>): string | undefined {
   const genannt = kriterien.raum || kriterien.lernort;
@@ -730,9 +757,13 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   if (matched.modus === 'ablauf' && budget != null && (matched.pruefung?.dauerMin ?? 0) > budget) {
     const phase = store.matcher.zuordnen({ ...matchReq, modus: 'phase' });
     if (phase.modus === 'phase' && phase.vorschlaege.length) {
+      // Without a stated time the budget is the assumed lesson: say so, never present it as the request's time.
+      const zeitAngenommen = (matched.pflichtangaben?.angenommen || []).some((x) => x.feld === 'zeit');
       return {
         modus: 'phase' as const,
-        hinweis: `${budget} Minuten reichen nicht für einen vollständigen Ablauf (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
+        hinweis: zeitAngenommen
+          ? `Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${matched.pruefung?.dauerMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
+          : `${budget} Minuten reichen nicht für einen vollständigen Ablauf (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
         // The core's detector first, the topic guess of thema.ts last (an assumed subject stands in pflichtangaben).
         fach: args.fach?.trim() || phase.fach?.label || extracted.fach || undefined,
         thema,
@@ -741,7 +772,8 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
         ...(phase.pflichtangaben ? { pflichtangaben: phase.pflichtangaben } : {}),
         vorschlaege: phase.vorschlaege.slice(0, 10),
         vorschlaegeGesamt: phase.vorschlaege.length,
-        hinweise: phase.hinweise || [],
+        // A single phase plans no subgroups: a subgroup the text names did not go into it.
+        hinweise: [...(phase.hinweise || []), ...teilgruppenHinweise(args)],
         dauerMs: Math.round(Number(process.hrtime.bigint() - t0) / 1e4) / 100,
         leitplanken: FMT_GUARDRAILS
       };
@@ -994,7 +1026,15 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     // Accompanying strand per accompanying goal: a proposal to take over, not part of the plan (D3).
     ...(matched.modus === 'ablauf' && matched.begleitstrang?.length ? { begleitstrang: matched.begleitstrang } : {}),
     annahmen: matched.annahmen || [],
-    hinweise: matched.hinweise || [],
+    // Subgroups the text names: read from the text and checked, or not in the plan (Task B5).
+    hinweise: [
+      ...(matched.hinweise || []),
+      ...teilgruppenHinweise(
+        args,
+        new Set(fromText ? namedGroups.map((g) => g.id) : []),
+        new Set(teilgruppenMethoden.map((t) => t.groupId))
+      )
+    ],
     pflichtangaben: matched.pflichtangaben,
     // Each rule message with rule, effect, basis, source and text (and the method it speaks about, if any).
     regelmeldungen: (matched.regelmeldungen || []).map((m) => ({

@@ -592,6 +592,66 @@ export function detectLearnerGroupsFromText(text: string): {
   return { groups, signalsByGroupId };
 }
 
+/** A part of the group named by a quantifier ("zwei", "einige", "ein Kind", "3 Lernende"). */
+const TEIL_ZAHLWORT = String.raw`einige|manche|wenige|ein|eine|einer|zwei|drei|vier|f[uü]nf|sechs|sieben|acht|neun|zehn|elf|zw[oö]lf`;
+const PERSONEN = String.raw`kinder|kind|sch[uü]ler\w*|lernende\w*|teilnehmende\w*|jugendliche\w*|erwachsene\w*|studierende\w*|azubis?|auszubildende\w*|sus`;
+const SCHRIFT_TEIL = new RegExp(
+  String.raw`\b(?:(${TEIL_ZAHLWORT})|(\d{1,3}))\s+(?:(?:der|von\s+ihnen|davon)\s+)?(?:(?:${PERSONEN})\s+)?((?:k[oö]nnen|kann)\s+(?:noch\s+)?nicht\s+(?:lesen|schreiben)(?:\s+(?:und|oder)\s+(?:lesen|schreiben))?)`,
+  'i'
+);
+const KOPFZAHL = new RegExp(String.raw`\b(\d{1,3})\s*(?:${PERSONEN})\b`, 'gi');
+
+/**
+ * The literacy statement of a part of the group ("zwei Kinder können noch nicht lesen"), as the text words it from
+ * the verb on; null when the statement speaks of the whole group ("die Kinder können noch nicht lesen"). A number
+ * counts as a part only when the text names a larger headcount elsewhere ("22 Kinder, …, 3 Kinder können …").
+ * Works on the original and on the folded text.
+ */
+export function teilgruppeOhneSchrift(text: string): string | null {
+  const m = SCHRIFT_TEIL.exec(text || '');
+  if (!m) return null;
+  if (m[2] != null) {
+    const n = Number(m[2]);
+    const andere = [...(text || '').matchAll(KOPFZAHL)].filter((k) => k.index !== m.index).map((k) => Number(k[1]));
+    if (!andere.some((k) => k > n)) return null;
+  }
+  return m[3];
+}
+
+/** Groups of the text whose naming the plan reports when the caller passes no gruppen (Task B5). */
+const STICHWORT_GRUPPEN = ['hoeren', 'sehen', 'motorik', 'daz', 'foerder-lernen'];
+/** Subgroup words without a group of their own; they count only after a quantifier ("drei Lernende mit Förderbedarf"). */
+const TEIL_STICHWORTE: Array<{ ohne: string[]; re: RegExp }> = [
+  { ohne: ['motorik'], re: /\bmobilit[aä]t\b|\bgehbehindert\w*/i },
+  { ohne: ['daz'], re: /\bsprachstand\w*/i },
+  { ohne: ['foerder-lernen', 'motorik'], re: /\bf[oö]rderbedarf\w*/i }
+];
+const NACH_TEIL = new RegExp(String.raw`\b(?:${TEIL_ZAHLWORT}|\d{1,3})\s+(?:\S+\s+){0,4}?$`, 'i');
+
+/**
+ * Subgroups the text names (hearing or sight impairment, wheelchair or mobility, a part of the group that cannot read
+ * or write, German as a second language or language level, special needs): only the word of the text, never a statement
+ * about a person. gruppe is set when the text reading also creates that group (detectLearnerGroupsFromText).
+ */
+export function teilgruppenStichworte(text: string): Array<{ stichwort: string; gruppe?: string }> {
+  const raw = text || '';
+  const erkannt = new Set(detectLearnerGroupsFromText(raw).groups.map((g) => g.id));
+  const out: Array<{ stichwort: string; gruppe?: string }> = [];
+  for (const id of STICHWORT_GRUPPEN) {
+    const pat = SUBGROUP_PATTERNS.find((p) => p.id === id);
+    const m = erkannt.has(id) && pat ? pat.re.exec(raw) : null;
+    if (m) out.push({ stichwort: m[0].trim(), gruppe: id });
+  }
+  const schrift = teilgruppeOhneSchrift(raw);
+  if (schrift) out.push({ stichwort: schrift });
+  for (const { ohne, re } of TEIL_STICHWORTE) {
+    if (ohne.some((id) => erkannt.has(id))) continue;
+    const m = re.exec(raw);
+    if (m && NACH_TEIL.test(raw.slice(0, m.index))) out.push({ stichwort: m[0] });
+  }
+  return out;
+}
+
 function conflictResolutionFor(oberKategorieId: string, kategorieId: string): string {
   if (oberKategorieId === 'aufgaben' || kategorieId === 'offenheit' || kategorieId === 'komplexitaet') {
     return 'Parallele Lernwege / gestufte Aufgabenkarten (★ Basis mit Schrittfolge vs. ★★★ offene Transfer-Aufgabe) am selben Kernthema anbieten.';
