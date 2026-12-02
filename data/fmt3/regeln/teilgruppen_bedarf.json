@@ -1,0 +1,1648 @@
+{
+  "id": "teilgruppen_bedarf",
+  "version": "1.0.0",
+  "stand": "2026-12-02",
+  "status": "Setzung der App-Umsetzung, ungeprüft",
+  "bedeutung": "Zuordnung zwischen der vorhandenen Binnendifferenzierung der App (data/teilgruppen.json, Binnendifferenzierungsmatrix, eigene Angaben der Gruppe) und der Prüfung der Binnendifferenzierung in FMT 3.0 (Entscheidung D7). Setzung der App-Umsetzung, ungeprüft: nicht Teil des Referenzpakets, nicht fachlich kuratiert. Einträge mit „pruefen“ sind vorsichtig eingestuft und zur fachlichen Durchsicht vorgemerkt.",
+  "ausserhalb": "Für dieses Merkmal kennt das Vokabular capabilities keinen Bedarf; die 3.0-Prüfung kann darüber nichts zusagen. Der Vorschlag der App bleibt ein ungeprüfter didaktischer Hinweis.",
+  "bedarf": {
+    "bedeutung": "Welche Angaben einer Teilgruppe welchen Bedarf (cap.*, nur Personenfähigkeiten) ergeben. angaben: eigene Angaben der Gruppe; zeilen: Zeile der Tabelle teilgruppen.json (und die Merkmale, die entscheideTeilgruppe für eigene Angaben nennt), nach der die App antwortet; werte: genannte Werte der Matrix. Neutrale Werte (teilgruppen.json, neutral) und gesperrte Kategorien (gesperrt) ergeben nie einen Bedarf und stehen nicht in werte.",
+    "angaben": {
+      "ohneSchrift:lesen": [
+        "cap.read_content"
+      ],
+      "ohneSchrift:schreiben": [
+        "cap.create_text"
+      ],
+      "ohneBewegung": [
+        "cap.relocate"
+      ]
+    },
+    "zeilen": {
+      "vorwissen-gering": {
+        "ausserhalb": true,
+        "grund": "Vorwissen und Leistungsstand"
+      },
+      "vorwissen-hoch": {
+        "ausserhalb": true,
+        "grund": "Vorwissen und Leistungsstand"
+      },
+      "lernschwierigkeiten": {
+        "ausserhalb": true,
+        "grund": "Lernschwierigkeiten"
+      },
+      "sprachstand": {
+        "ausserhalb": true,
+        "grund": "Sprachstand"
+      },
+      "sehen-hoeren": {
+        "bedarf": [
+          "cap.hear_spoken",
+          "cap.see_visual"
+        ]
+      },
+      "arbeitsgedaechtnis": {
+        "ausserhalb": true,
+        "grund": "Arbeitsgedächtnis und Verarbeitungstempo"
+      },
+      "motivation-interesse": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "emotional-sozial": {
+        "ausserhalb": true,
+        "grund": "emotional-sozial"
+      },
+      "selbstregulation-gering": {
+        "ausserhalb": true,
+        "grund": "Selbstregulation"
+      },
+      "kann-sich-nicht-frei-bewegen": {
+        "bedarf": [
+          "cap.relocate"
+        ]
+      },
+      "sonst": {
+        "ausserhalb": true,
+        "grund": "Merkmal ohne eigene Zeile der Tabelle"
+      },
+      "kann-nicht-lesen": {
+        "bedarf": [
+          "cap.read_content"
+        ],
+        "eigene_angabe": "ohneSchrift: lesen"
+      },
+      "kann-nicht-schreiben": {
+        "bedarf": [
+          "cap.create_text"
+        ],
+        "eigene_angabe": "ohneSchrift: schreiben"
+      },
+      "kann-sich-nicht-bewegen": {
+        "bedarf": [
+          "cap.relocate"
+        ],
+        "eigene_angabe": "ohneBewegung"
+      }
+    },
+    "werte": {
+      "vorwissen-gering": {
+        "ausserhalb": true,
+        "grund": "Vorwissen"
+      },
+      "vorwissen-hoch": {
+        "ausserhalb": true,
+        "grund": "Vorwissen"
+      },
+      "leistungsniveau-gering": {
+        "ausserhalb": true,
+        "grund": "Leistungsstand"
+      },
+      "leistungsniveau-hoch": {
+        "ausserhalb": true,
+        "grund": "Leistungsstand"
+      },
+      "metakognitive-gering": {
+        "ausserhalb": true,
+        "grund": "Selbstregulation"
+      },
+      "lernstrategien-kaum": {
+        "ausserhalb": true,
+        "grund": "Selbstregulation"
+      },
+      "lernstrategien-gelegentlich": {
+        "ausserhalb": true,
+        "grund": "Selbstregulation"
+      },
+      "denkverarbeitung-langsam": {
+        "ausserhalb": true,
+        "grund": "Arbeitsgedächtnis und Verarbeitungstempo"
+      },
+      "arbeitsformen-einzel": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "arbeitsformen-partner": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "arbeitsformen-gruppe": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "arbeitsformen-projekt": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "arbeitsformen-wettbewerb": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "strukturierung-stark": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "strukturierung-moderat": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "strukturierung-offen": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "methoden-direkt": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "methoden-entdeckend": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "methoden-diskussion": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "methoden-praesentation": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "methoden-spielerisch": {
+        "ausserhalb": true,
+        "grund": "Lernpräferenz"
+      },
+      "interessen-fachspezifisch": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "interessen-thematisch": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "interessen-situativ": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "interessen-desinteresse": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "werte-leistung": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "werte-kompetenz": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "werte-sozial": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "werte-vermeidung": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "engagement-gering": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "relevanz-gering": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "relevanz-extrinsisch": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "selbstwirksamkeit-gering": {
+        "ausserhalb": true,
+        "grund": "Motivation und Interesse"
+      },
+      "soziale-kompetenzen-eingeschraenkt": {
+        "ausserhalb": true,
+        "grund": "emotional-sozial"
+      },
+      "resilienz-gering": {
+        "ausserhalb": true,
+        "grund": "emotional-sozial"
+      },
+      "emotionale-stabilitaet-schwankend": {
+        "ausserhalb": true,
+        "grund": "emotional-sozial"
+      },
+      "herausforderungen-vermeidend": {
+        "ausserhalb": true,
+        "grund": "emotional-sozial"
+      },
+      "sprachkompetenz-gering": {
+        "ausserhalb": true,
+        "grund": "Sprachstand"
+      },
+      "sprachkompetenz-mittel": {
+        "ausserhalb": true,
+        "grund": "Sprachstand"
+      },
+      "ausdrucksfaehigkeit-eingeschraenkt": {
+        "ausserhalb": true,
+        "grund": "Sprachstand"
+      },
+      "kultureller-hintergrund-neu": {
+        "ausserhalb": true,
+        "grund": "kultureller Hintergrund"
+      },
+      "kultureller-hintergrund-teilweise": {
+        "ausserhalb": true,
+        "grund": "kultureller Hintergrund"
+      },
+      "soziooekonomisch-gering": {
+        "ausserhalb": true,
+        "grund": "organisatorische Lage"
+      },
+      "zeitliche-verfuegbarkeit-eingeschraenkt": {
+        "ausserhalb": true,
+        "grund": "organisatorische Lage"
+      },
+      "lernressourcen-begrenzt": {
+        "ausserhalb": true,
+        "grund": "organisatorische Lage"
+      },
+      "tech-kompetenz-gering": {
+        "ausserhalb": true,
+        "grund": "Technik- und Methodenkompetenz"
+      },
+      "methodenkompetenz-gering": {
+        "ausserhalb": true,
+        "grund": "Technik- und Methodenkompetenz"
+      },
+      "gesundheitsstatus-gelegentlich": {
+        "ausserhalb": true,
+        "grund": "Gesundheit"
+      },
+      "gesundheitsstatus-chronisch": {
+        "ausserhalb": true,
+        "grund": "Gesundheit"
+      },
+      "psychische-gesundheit-gelegentlich": {
+        "ausserhalb": true,
+        "grund": "Gesundheit"
+      },
+      "psychische-gesundheit-haeufig": {
+        "ausserhalb": true,
+        "grund": "Gesundheit"
+      },
+      "foerderbedarf-lernen-leicht": {
+        "ausserhalb": true,
+        "grund": "Lernschwierigkeiten"
+      },
+      "foerderbedarf-lernen-umfassend": {
+        "ausserhalb": true,
+        "grund": "Lernschwierigkeiten"
+      },
+      "foerderbedarf-sprache-gelegentlich": {
+        "ausserhalb": true,
+        "grund": "Sprachstand"
+      },
+      "foerderbedarf-sprache-erheblich": {
+        "ausserhalb": true,
+        "grund": "Sprachstand"
+      },
+      "foerderbedarf-emotional-sozial-gelegentlich": {
+        "ausserhalb": true,
+        "grund": "emotional-sozial"
+      },
+      "foerderbedarf-emotional-sozial-deutlich": {
+        "ausserhalb": true,
+        "grund": "emotional-sozial"
+      },
+      "foerderbedarf-geistig-leicht": {
+        "ausserhalb": true,
+        "grund": "geistige Entwicklung"
+      },
+      "foerderbedarf-geistig-deutlich": {
+        "ausserhalb": true,
+        "grund": "geistige Entwicklung"
+      },
+      "foerderbedarf-koerperlich-leicht": {
+        "ausserhalb": true,
+        "grund": "körperliche Beeinträchtigung ohne Angabe, dass ein Ortswechsel nicht möglich ist"
+      },
+      "foerderbedarf-koerperlich-deutlich": {
+        "bedarf": [
+          "cap.relocate"
+        ]
+      },
+      "foerderbedarf-hoeren-beeintraechtigung": {
+        "bedarf": [
+          "cap.hear_spoken"
+        ]
+      },
+      "foerderbedarf-hoeren-taub": {
+        "bedarf": [
+          "cap.hear_spoken"
+        ]
+      },
+      "foerderbedarf-sehen-leicht": {
+        "bedarf": [
+          "cap.see_visual"
+        ]
+      },
+      "foerderbedarf-sehen-deutlich": {
+        "bedarf": [
+          "cap.see_visual"
+        ]
+      },
+      "foerderbedarf-autismus-leicht": {
+        "ausserhalb": true,
+        "grund": "Autismus"
+      },
+      "foerderbedarf-autismus-deutlich": {
+        "ausserhalb": true,
+        "grund": "Autismus"
+      }
+    }
+  },
+  "braucht": {
+    "bedeutung": "Welche Aussagen der Methodendatenbank 3.0 welchen Bedarf der Methode ergeben. F15 direkt; F40 Stell- oder Bewegungsfläche als Setzung: die Methode verlangt Ortswechsel oder Bewegung. Für die Bedarfe unter ohne_aussage trägt die Datenbank keine Aussage: ob die Methode sie berührt, ist unbekannt.",
+    "regeln": [
+      {
+        "merkmal": "F15",
+        "wert": "cap.create_text",
+        "bedarf": "cap.create_text"
+      },
+      {
+        "merkmal": "F15",
+        "wert": "cap.read_content",
+        "bedarf": "cap.read_content"
+      },
+      {
+        "merkmal": "F40",
+        "wert": "cap.standing_surface",
+        "bedarf": "cap.relocate",
+        "setzung": "Methode verlangt Ortswechsel"
+      },
+      {
+        "merkmal": "F40",
+        "wert": "cap.movement_space",
+        "bedarf": "cap.relocate",
+        "setzung": "Methode verlangt Bewegung im Raum"
+      }
+    ],
+    "ohne_aussage": [
+      "cap.hear_spoken",
+      "cap.see_visual"
+    ]
+  },
+  "hilfen": {
+    "bedeutung": "Je Hilfe, die die App vorschlagen kann (Zeilenhilfen teilgruppe:<Zeile> und alle Maßnahmen der Matrix): Art nach E50 (zugang: gleiche Handlung über anderen Kanal, anderes Medium oder anderen Zugang; unterstuetzung: Hilfe, die die Handlung ermöglicht), Hilfetyp F21 (typ) und was die Hilfe der Person abnimmt (uebernimmt, cap.* oder act.*). aendert_ziel: die Maßnahme legt Ziel, Anspruch oder Gegenstand fest; was die Teilgruppe danach selbst tut, gilt als nicht angegeben (handlung_nachher null). Wo die Einstufung unsicher ist, steht die vorsichtigere (unterstuetzung, uebernimmt leer) mit dem Grund unter pruefen.",
+    "eintraege": {
+      "teilgruppe:vorwissen-gering": {
+        "name": "mehr Anleitung, Lösungsbeispiele; oder Entdecken mit Stütze",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "teilgruppe:vorwissen-hoch": {
+        "name": "weniger Anleitung; Anspruch erhöhen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Anspruch erhöhen ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "teilgruppe:lernschwierigkeiten": {
+        "name": "explizite Instruktion mit Strategievermittlung; zieldifferent nur bei amtlicher Feststellung",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "teilgruppe:sprachstand": {
+        "name": "sprachliches Gerüst, dieselbe Methode",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": []
+      },
+      "teilgruppe:sehen-hoeren": {
+        "name": "Medienanpassung, Nachteilsausgleich, gleiches Ziel",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "Medienanpassung als Zugang; was die Anpassung im Einzelfall übernimmt, hängt am Medium"
+      },
+      "teilgruppe:motivation-interesse": {
+        "name": "zwei bis vier Wahlmöglichkeiten in derselben Methode",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Wahlmöglichkeiten sind kein Hilfetyp im engeren Sinn; vorsichtig als Anleitung eingestuft"
+      },
+      "zieltypen-minimal": {
+        "name": "Minimalziele",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zieltypen-standard": {
+        "name": "Standardziele",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zieltypen-erweitert": {
+        "name": "Erweiterte Ziele",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zieltypen-wahlpflicht": {
+        "name": "Wahlpflichtziele",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zieltypen-individuell": {
+        "name": "Individuell vereinbarte Ziele",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zielniveau-grundlegend": {
+        "name": "Grundlegende Anforderungen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zielniveau-mittel": {
+        "name": "Mittlere Anforderungen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zielniveau-hoch": {
+        "name": "Hohe Anforderungen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zielniveau-gestuft": {
+        "name": "Gestufte Anforderungen (leicht, mittel, schwer)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zielniveau-individuell": {
+        "name": "Individuelle Anforderungsprofile",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zielbestimmung-lehrkraft": {
+        "name": "Lehrkraft-definierte Ziele",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zielbestimmung-lehrplan": {
+        "name": "Ziele aus Lehrplan abgeleitet",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zielbestimmung-dialog": {
+        "name": "Ziele im Dialog mit Lernenden festgelegt",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zielbestimmung-selbst": {
+        "name": "Selbstgewählte Ziele der Lernenden",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "zielbestimmung-analyse": {
+        "name": "Ziele basierend auf individueller Lernstandsanalyse",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "kompetenzfokus-fachlich-fachwissen": {
+        "name": "Fachwissen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "kompetenzfokus-fachlich-anwendung": {
+        "name": "Anwendung und Problemlösung",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "kompetenzfokus-fachlich-kommunikation": {
+        "name": "Kommunikation und Präsentation",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "kompetenzfokus-fachlich-selbststaendig": {
+        "name": "Selbstständiges Lernen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "kompetenzfokus-fachlich-sozial": {
+        "name": "Soziale Kompetenzen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "kompetenzfokus-kognitiv-reproduktion": {
+        "name": "Reproduktion (Wiedergabe von Wissen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "kompetenzfokus-kognitiv-reorganisation": {
+        "name": "Reorganisation (Umstrukturieren, Ordnen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "kompetenzfokus-kognitiv-transfer": {
+        "name": "Transfer (Übertragen auf neue Kontexte)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "kompetenzfokus-kognitiv-problemloesung": {
+        "name": "Problemlösung (Entwicklung eigener Lösungswege)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "kompetenzfokus-kognitiv-kreation": {
+        "name": "Kreation/Synthese (Eigene Ideen entwickeln, Neues schaffen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "themenwahl-kern": {
+        "name": "Kernthemen (verbindlich für alle)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "themenwahl-erweiterung": {
+        "name": "Erweiterungsthemen zur Auswahl",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "themenwahl-individuell": {
+        "name": "Individuelle Themenwahl nach Interesse",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "themenwahl-faecheruebergreifend": {
+        "name": "Fächerübergreifende Themenauswahl",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "themenwahl-aktuell": {
+        "name": "Aktuelle gesellschaftliche Fragestellungen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "schwerpunkte-grundlagen": {
+        "name": "Grundlagen verstehen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "schwerpunkte-vertiefung": {
+        "name": "Vertiefung in bestimmten Bereichen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "schwerpunkte-spezial": {
+        "name": "Spezialgebiete für interessierte Lernende",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "schwerpunkte-praktisch": {
+        "name": "Fokus auf praktische Anwendungen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "schwerpunkte-theoretisch": {
+        "name": "Fokus auf theoretische Grundlagen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "tiefe-breite-ueberblick": {
+        "name": "Überblick über viele Themen (breites Basiswissen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "tiefe-breite-tief": {
+        "name": "Tiefere Einblicke in wenige Themen (intensive Auseinandersetzung)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "tiefe-breite-theorie-praxis": {
+        "name": "Verbindung von Theorie und Praxis",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "tiefe-breite-schluesselkonzepte": {
+        "name": "Fokus auf Schlüsselkonzepte",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "tiefe-breite-umfassend": {
+        "name": "Umfassende Behandlung eines Themas",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "interessengeleitet-lebenswelt": {
+        "name": "Themen mit Bezug zur Lebenswelt der Schüler",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "interessengeleitet-persoenlich": {
+        "name": "Wahlmöglichkeiten für persönlich relevante Themen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "interessengeleitet-gesellschaft": {
+        "name": "Einbinden aktueller gesellschaftlicher Themen in den Lernstoff",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt Ziel, Anspruch oder Gegenstand fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "komplexitaet-grundlegend": {
+        "name": "Aufgaben mit grundlegenden Anforderungen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "senkt möglicherweise den Anspruch; vorsichtig als Unterstützung ohne Übernahme eingestuft"
+      },
+      "komplexitaet-mittel": {
+        "name": "Aufgaben mit mittleren Anforderungen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "komplexitaet-hoch": {
+        "name": "Aufgaben mit hohen Anforderungen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "komplexitaet-gestuft": {
+        "name": "Gestufte Aufgaben (leicht, mittel, schwer)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "umfang-reduziert": {
+        "name": "reduzierte Aufgabenzahl/-umfang",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "senkt möglicherweise den Anspruch; vorsichtig als Unterstützung ohne Übernahme eingestuft"
+      },
+      "umfang-regulaer": {
+        "name": "reguläre Aufgabenzahl/-umfang",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "umfang-erweitert": {
+        "name": "zusätzliche/erweiterte Aufgaben/-umfang",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "offenheit-detailliert": {
+        "name": "Aufgaben mit detaillierten Arbeitsanweisungen (stark gelenkt)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "offenheit-halboffen": {
+        "name": "Halboffene Aufgaben mit Wahlmöglichkeiten",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "offenheit-offen": {
+        "name": "Offene Aufgaben mit selbstständiger Planung",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "offenheit-frei": {
+        "name": "Freigebende Aufgaben (hohe Eigenverantwortung, z. B. Projekt)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "aufgabentypen-reproduktion": {
+        "name": "Reproduktionsaufgaben",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "ändert die Art der kognitiven Anforderung; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "aufgabentypen-reorganisation": {
+        "name": "Reorganisationsaufgaben",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "ändert die Art der kognitiven Anforderung; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "aufgabentypen-transfer": {
+        "name": "Transferaufgaben",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "ändert die Art der kognitiven Anforderung; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "aufgabentypen-problemloesung": {
+        "name": "Problemlöseaufgaben",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "ändert die Art der kognitiven Anforderung; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "aufgabentypen-kreativ": {
+        "name": "Kreative Aufgaben",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "ändert die Art der kognitiven Anforderung; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "modifikation-erwartungen": {
+        "name": "Gleiche Aufgabe mit unterschiedlichen Erwartungen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "unterschiedliche Erwartungen ändern den Anspruch; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "modifikation-unterschiedlich": {
+        "name": "Unterschiedliche Aufgaben zum gleichen Lernziel",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "modifikation-hilfe": {
+        "name": "Gestufte Hilfestellungen",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": []
+      },
+      "medienformate-text": {
+        "name": "Textbasierte Materialien (Bücher, Arbeitsblätter)",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "anderes Medienformat als Zugang eingestuft; ob es im Einzelfall eine Handlung übernimmt, hängt am Material"
+      },
+      "medienformate-visuell": {
+        "name": "Visuelle Medien (Bilder, Grafiken, Diagramme)",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "anderes Medienformat als Zugang eingestuft; ob es im Einzelfall eine Handlung übernimmt, hängt am Material"
+      },
+      "medienformate-audiovisuell": {
+        "name": "Audiovisuelle Medien (Videos, Animationen)",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "anderes Medienformat als Zugang eingestuft; ob es im Einzelfall eine Handlung übernimmt, hängt am Material"
+      },
+      "medienformate-interaktiv": {
+        "name": "Interaktive digitale Medien (Apps, Lernspiele)",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "anderes Medienformat als Zugang eingestuft; ob es im Einzelfall eine Handlung übernimmt, hängt am Material"
+      },
+      "medienformate-haptisch": {
+        "name": "Haptische Materialien (Modelle, Experimentiermaterial)",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "anderes Medienformat als Zugang eingestuft; ob es im Einzelfall eine Handlung übernimmt, hängt am Material"
+      },
+      "komplexitaet-struktur-einfach": {
+        "name": "Einfache Materialien mit klarer Gliederung",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "komplexitaet-struktur-mittel": {
+        "name": "Mittlere Komplexität mit unterstützenden Elementen",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": []
+      },
+      "komplexitaet-struktur-anspruchsvoll": {
+        "name": "Anspruchsvolle Materialien ohne zusätzliche Hilfen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "komplexitaet-struktur-schritt": {
+        "name": "Materialien mit Schritt-für-Schritt-Anleitungen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "komplexitaet-struktur-offen": {
+        "name": "Materialien mit offenen Aufgaben und wenig Struktur",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "authentizitaet-original": {
+        "name": "Originalmaterialien (z. B. Zeitungstexte)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "authentizitaet-vereinfacht": {
+        "name": "Leicht vereinfachte Originalmaterialien",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": [],
+        "pruefen": "vereinfachter Text könnte auch als Zugang gelten; vorsichtig als Unterstützung eingestuft"
+      },
+      "authentizitaet-didaktisch": {
+        "name": "Didaktisch aufbereitete Lernmaterialien",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": []
+      },
+      "authentizitaet-simuliert": {
+        "name": "Simulierte Beispiele (z. B. Rollenspiele)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "authentizitaet-standard": {
+        "name": "Standardmaterialien",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "zugaenglichkeit-grossdruck": {
+        "name": "Materialien in Großdruck oder mit visuellen Hilfen",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": []
+      },
+      "zugaenglichkeit-audio": {
+        "name": "Audioversionen für Lernende mit Leseschwierigkeiten",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [
+          "cap.read_content",
+          "act.read"
+        ],
+        "pruefen": "Vorlesefunktion: übernimmt das eigene Lesen (act.read, cap.read_content)"
+      },
+      "zugaenglichkeit-mehrsprachig": {
+        "name": "Mehrsprachige Materialien",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": []
+      },
+      "zugaenglichkeit-barrierefrei": {
+        "name": "Barrierefreie Materialien (auch digital)",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": []
+      },
+      "struktur-lehrersteuerung-stark": {
+        "name": "Stark strukturierte, lehrerzentrierte Methoden (z. B. Frontalunterricht)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "struktur-lehrersteuerung-teilweise": {
+        "name": "Teilweise strukturierte Methoden (gelenktes Unterrichtsgespräch, Stationenlernen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "struktur-lehrersteuerung-offen": {
+        "name": "Offene, schülerzentrierte Methoden (Projektarbeit, Werkstattunterricht)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "struktur-lehrersteuerung-selbst": {
+        "name": "Selbstorganisiertes Lernen (Wochenplan, Lernjobs)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "aktivitaetsgrad-rezeptiv": {
+        "name": "Rezeptive Methoden (Vortrag, Zuhören)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "rezeptive Rolle (zuhören) statt eigener Tätigkeit; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "aktivitaetsgrad-teilaktiv": {
+        "name": "Teilaktive Methoden (Unterrichtsgespräch)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "aktivitaetsgrad-aktiv": {
+        "name": "Aktive Methoden (Experimente, Rollenspiele)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "aktivitaetsgrad-produktiv": {
+        "name": "Produktive Methoden (eigene Präsentationen, Portfolios)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "methodik-lernprozess-kooperativ": {
+        "name": "Kooperative Lernformen (Think-Pair-Share, Gruppenpuzzle)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "methodik-lernprozess-handlungsorientiert": {
+        "name": "Handlungsorientierte Methoden (Planspiele, Fallstudien)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "methodik-lernprozess-digital": {
+        "name": "Digitale Methoden (Webquests, Online-Kollaboration)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "methodik-lernprozess-fachspezifisch": {
+        "name": "Fachspezifische Methoden (Textanalyse, Experimente, Feldstudien)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "methodische-varianten-direkt": {
+        "name": "Direkte Instruktion",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "methodische-varianten-entdeckend": {
+        "name": "Entdeckendes Lernen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "methodische-varianten-problembasiert": {
+        "name": "Problembasiertes Lernen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "methodische-varianten-projektbasiert": {
+        "name": "Projektbasiertes Lernen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "methodische-varianten-simulationsbasiert": {
+        "name": "Simulationsbasiertes Lernen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Methodenform, keine Hilfe im engeren Sinn; vorsichtig als Unterstützung eingestuft"
+      },
+      "sozialform-einzel": {
+        "name": "Einzelarbeit/Stillarbeit",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": [],
+        "pruefen": "Sozialform als Unterstützung durch Mitlernende eingestuft"
+      },
+      "sozialform-partner": {
+        "name": "Partnerarbeit",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": [],
+        "pruefen": "Sozialform als Unterstützung durch Mitlernende eingestuft"
+      },
+      "sozialform-gruppe": {
+        "name": "Gruppenarbeit (unterschiedliche Gruppengrößen)",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": [],
+        "pruefen": "Sozialform als Unterstützung durch Mitlernende eingestuft"
+      },
+      "sozialform-misch": {
+        "name": "Mischformen",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": [],
+        "pruefen": "Sozialform als Unterstützung durch Mitlernende eingestuft"
+      },
+      "sozialform-plenum": {
+        "name": "Plenum/Frontalunterricht",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": [],
+        "pruefen": "Sozialform als Unterstützung durch Mitlernende eingestuft"
+      },
+      "zeitstrukturen-flexibel": {
+        "name": "flexible Lernzeiten (z. B. Gleitzeitmodelle, variable Anfangszeiten, offene Lernphasen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "zeitstrukturen-verlaengert": {
+        "name": "Verlängerte Unterrichtszeiten (z. B. Blockunterricht, Doppelstunden)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "zeitstrukturen-kurz": {
+        "name": "kurze, fokussierte Lernblöcke (z. B. 20–30-Minuten-Takte mit klaren Pausen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "zeitstrukturen-projekt": {
+        "name": "Projektphasen mit selbstgesteuerten Zeitanteilen (z. B. offene Projektwochen, Werkstattarbeit)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "bearbeitungszeit-langsam": {
+        "name": "Langsameres Bearbeiten (Extra-Zeit) (z. B. Nachteilsausgleich, individuelle Fristverlängerung)",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "Zeitzugabe (Nachteilsausgleich) als Zugang eingestuft"
+      },
+      "bearbeitungszeit-beschleunigt": {
+        "name": "Beschleunigte Lernwege (Schnelleres Voranschreiten) (z. B. Enrichment- oder Akzelerationsprogramme, Überspringen von Inhalten)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "bearbeitungszeit-individuell": {
+        "name": "Individuelles Arbeitstempo (z. B. Wochenplan, Checklisten, personalisierte Deadlines)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "bearbeitungszeit-selbststaendig": {
+        "name": "Selbstständige Zeiteinteilung (z. B. Lernverträge, selbst gesteuerte Lernintervalle, freie Einteilung von Pausen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "lernrhythmus-wechsel": {
+        "name": "Wechsel zwischen Konzentrations- und Entspannungsphasen (z. B. aktive Pausen, Bewegungsphasen, Entspannungsübungen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "lernrhythmus-biorhythmen": {
+        "name": "Berücksichtigung individueller Biorhythmen (z. B. Morgenmenschen vs. Spättypen, Lernphasen anpassen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "lernrhythmus-anpassbar": {
+        "name": "Anpassbare Fachzeitanteile (z. B. mehr Unterrichtszeit für schwächere Fächer, flexible Schwerpunktsetzung)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "unterstuetzungsintensitaet-basis": {
+        "name": "Basisunterstützung für alle (z. B. Scaffolding im Klassenunterricht)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "unterstuetzungsintensitaet-moderat": {
+        "name": "Moderate individuelle Förderung",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "unterstuetzungsintensitaet-intensiv": {
+        "name": "Intensive Einzelförderung (z. B. sonderpädagogische Unterstützung)",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": []
+      },
+      "unterstuetzungsintensitaet-temporaer": {
+        "name": "Temporäre Kleingruppenförderung",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "unterstuetzungsintensitaet-kontinuierlich": {
+        "name": "Kontinuierliche sonderpädagogische Unterstützung",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "unterstuetzungsart-fachlich": {
+        "name": "Fachliche Hilfestellung (Inhalt, Methodik)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "unterstuetzungsart-sprachlich": {
+        "name": "Sprachliche Förderung (Wortschatzhilfen, Sprachsensibler Fachunterricht)",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": []
+      },
+      "unterstuetzungsart-sozial": {
+        "name": "Sozial-emotionale Begleitung (Coaching, Gespräche)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "unterstuetzungsart-technisch": {
+        "name": "Technologische Hilfsmittel (Assistive Technologien, Lern-Apps)",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "Assistive Technik und Lern-Apps: ob sie eine Handlung übernehmen, ist nicht angegeben; vorsichtig ohne Übernahme eingestuft"
+      },
+      "unterstuetzungsakteure-lehrkraft": {
+        "name": "Klassenlehrkraft / Fachlehrkräfte",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "unterstuetzungsakteure-sonderpaed": {
+        "name": "Sonderpädagogen / Schulpsychologen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "unterstuetzungsakteure-lernbegleiter": {
+        "name": "Lernbegleiter / Mentoren",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "unterstuetzungsakteure-peer": {
+        "name": "Peer-Tutoring (Mitschüler als Lernhelfer)",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": [],
+        "pruefen": "Peer-Tutoring kann Teilhandlungen übernehmen; vorsichtig ohne Übernahme eingestuft"
+      },
+      "unterstuetzungsformate-zusatzstunden": {
+        "name": "Zusätzliche Förderstunden (inner- oder außerschulisch)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "unterstuetzungsformate-beratung": {
+        "name": "Individuelle Lernberatung",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "unterstuetzungsformate-online": {
+        "name": "Online-Lernplattformen (z. B. Foren, Chats, Tutorials)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "unterstuetzungsformate-nachhilfe": {
+        "name": "Nachhilfegruppen oder Hausaufgabenbetreuung",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "unterstuetzungsanpassung-flexibel": {
+        "name": "Flexible Intensität (punktuell vs. kontinuierlich)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "unterstuetzungsanpassung-schrittweise": {
+        "name": "Schrittweise Reduktion der Hilfestellung (Förderung der Autonomie)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "unterstuetzungsanpassung-kontinuierlich": {
+        "name": "Kontinuierliche Evaluation (regelmäßige Lernstandsdiagnosen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "sprachliche-unterstuetzung-wortschatz": {
+        "name": "Bereitstellung von Wortschatzlisten und Formulierungshilfen",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": []
+      },
+      "sprachliche-unterstuetzung-fachunterricht": {
+        "name": "Sprachsensibler Fachunterricht",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": []
+      },
+      "sprachliche-unterstuetzung-zusatz": {
+        "name": "Zusätzlicher Sprachförderunterricht",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "sprachliche-unterstuetzung-mehrsprachig": {
+        "name": "Mehrsprachige Unterrichtsmaterialien",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": []
+      },
+      "lernwerkzeuge-digital": {
+        "name": "Digitale Lernplattformen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "lernwerkzeuge-assistiv": {
+        "name": "Assistive Technologien (Screenreader, Tablets mit Hilfsapps)",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [
+          "cap.read_content",
+          "act.read"
+        ],
+        "pruefen": "Screenreader übernimmt das eigene Lesen; für „Tablets mit Hilfsapps“ ist offen, was sie übernehmen"
+      },
+      "lernwerkzeuge-lernwerkstaetten": {
+        "name": "Lernwerkstätten / außerschulische Lernorte",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "feedbackformen-muendlich": {
+        "name": "Mündliches Feedback im Unterricht (direkt, spontan)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "feedbackformen-schriftlich": {
+        "name": "Schriftliche Rückmeldungen (Korrekturen, Kommentare)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "feedbackformen-selbst": {
+        "name": "Selbstevaluation durch Lernende (Checklisten, Lerntagebuch)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "feedbackformen-peer": {
+        "name": "Peer-Feedback (gegenseitige Rückmeldung)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "feedbackfrequenz-haeufig": {
+        "name": "Häufiges, formatives Feedback",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "feedbackfrequenz-standard": {
+        "name": "Standardbewertung",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "feedbackfrequenz-gering": {
+        "name": "Geringe Frequenz (selten, aber ggf. ausführlich)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "feedbackfrequenz-individuell": {
+        "name": "Individuell angepasste Intensität (je nach Bedarf)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "leistungserfassung-kontinuierlich": {
+        "name": "Kontinuierliche Beobachtung und Dokumentation",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Leistungserfassung ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "leistungserfassung-digital": {
+        "name": "Einsatz digitaler Bewertungstools (Online-Tests, E-Portfolios)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Leistungserfassung ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "leistungserfassung-kombination": {
+        "name": "Kombination verschiedener Leistungsnachweise (mündlich, schriftlich, praktisch)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Leistungserfassung ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "leistungserfassung-ueberfachlich": {
+        "name": "Berücksichtigung überfachlicher Kompetenzen (Teamwork, Selbstorganisation)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Leistungserfassung ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "bewertungsformen-noten": {
+        "name": "Notenvergabe",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Bewertungsform ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "bewertungsformen-punkte": {
+        "name": "Punktesysteme",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Bewertungsform ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "bewertungsformen-verbal": {
+        "name": "Verbale Beurteilungen / Entwicklungsberichte",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Bewertungsform ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "bewertungsformen-kompetenzraster": {
+        "name": "Kompetenzraster",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Bewertungsform ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "bewertungsformen-selbst-peer": {
+        "name": "Selbst- und Peer-Bewertungen (Mischformen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Bewertungsform ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "bewertungskriterien-transparent": {
+        "name": "Transparente und einheitliche Bewertungsmaßstäbe",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "bewertungskriterien-kompetenzorientiert": {
+        "name": "Kompetenzorientierte Beurteilung",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "bewertungskriterien-individuell": {
+        "name": "Individuelle Lernfortschritte (differenzierte Maßstäbe)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "differenzierte Maßstäbe ändern den Anspruch; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "pruefungsformate-klausuren": {
+        "name": "Klausuren mit offenen Fragen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Prüfungsformat ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "pruefungsformate-mc": {
+        "name": "Multiple-Choice-Tests",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Prüfungsformat ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "pruefungsformate-hausarbeiten": {
+        "name": "Hausarbeiten / Projektarbeiten",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Prüfungsformat ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "pruefungsformate-muendlich": {
+        "name": "Mündliche Prüfungen / Referate",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "mündlicher statt schriftlicher Nachweis: anderer Kanal; ob dabei verlangtes Schreiben entfällt, hängt am Ziel"
+      },
+      "pruefungsformate-praktisch": {
+        "name": "Praktische Leistungsnachweise (Experimente, Aufführungen)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Prüfungsformat ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "pruefungsformate-portfolios": {
+        "name": "Portfolios (Langzeitnachweise)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Prüfungsformat ist keine Hilfe zur Handlung; vorsichtig als Unterstützung eingestuft"
+      },
+      "lernumgebung-differenziert": {
+        "name": "Differenzierte Lernorte (z. B. Fachräume, Lerninsel, Bibliothek)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "lernumgebung-flexibel": {
+        "name": "Flexible Raumgestaltung (variable Sitzordnung, Gruppeninseln)",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "flexible Raumgestaltung als Zugang eingestuft (z. B. Wege für Lernende, die sich nicht frei bewegen können)"
+      },
+      "lernumgebung-medienvielfalt": {
+        "name": "Medien- und Materialvielfalt (Computer, Tablets, Bastelmaterial)",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "Medienvielfalt als Zugang eingestuft"
+      },
+      "lernumgebung-akustisch-visuell": {
+        "name": "Akustische und visuelle Rahmenbedingungen (ruhige Ecken, gute Beleuchtung)",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": []
+      },
+      "lernumgebung-ausserschulisch": {
+        "name": "Anreicherung mit außerschulischen Lernorten (Museen, Betriebe, Lernwerkstätten)",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      }
+    }
+  }
+}

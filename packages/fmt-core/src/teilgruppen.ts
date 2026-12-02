@@ -281,7 +281,7 @@ function huelle(data: Pick<FmtData, 'schemes'>, zustaende: string[]): Set<string
 }
 
 /** The teacher is bound throughout: she leads the learning path or instructs (organising alone does not bind her). */
-const lehrkraftGebunden = (b: Baustein) => b.steuerung?.lernweg === 'lehrkraft' || (b.rolle || []).includes('instrukteur');
+export const lehrkraftGebunden = (b: Pick<Baustein, 'steuerung' | 'rolle'>) => b.steuerung?.lernweg === 'lehrkraft' || (b.rolle || []).includes('instrukteur');
 const RAHMEN_TEXT = { technik: 'mehr Technik', internet: 'Internet', ki: 'KI' } as const;
 
 /** Situation the fit rules read for the subgroup: the request, with the prior knowledge from the profile. */

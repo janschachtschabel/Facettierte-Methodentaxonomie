@@ -15,6 +15,7 @@ import type {
   MethodendatenbankKopf,
   Regeldatei,
   Sichten,
+  TeilgruppenBedarfTabelle,
   UiTexte,
   Vokabular
 } from './typen.js';
@@ -74,7 +75,8 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
       differenzierungFaelle: lies<Regeldatei>('regeln/differenzierung_faelle_3.0.json'),
       konformitaet: lies<Regeldatei>('regeln/konformitaet_3.0.json'),
       gegenproben: lies<Regeldatei>('regeln/gegenproben_3.0.json'),
-      kuration: lies<Regeldatei>('regeln/kurationsregeln_3.0.json')
+      kuration: lies<Regeldatei>('regeln/kurationsregeln_3.0.json'),
+      teilgruppenBedarf: lies<TeilgruppenBedarfTabelle>('regeln/teilgruppen_bedarf.json')
     },
     katalog: {
       datenkorrekturen: lies<Regeldatei>('katalog/datenkorrekturen_3.0.json'),
