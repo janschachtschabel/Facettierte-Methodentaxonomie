@@ -1,6 +1,7 @@
 import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { fmt3 } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
+import { fmt3InterneMeldung } from '../fmt3-antworten.js';
 import { openapiV3, SUCHE_LIMIT_MAX, V3_KOERPER_MAX } from './openapi-v3.js';
 
 /** Fehlerobjekt nach fehler_3.0.schema.json. */
@@ -17,8 +18,9 @@ const istObjekt = (v: unknown): v is Record<string, unknown> => typeof v === 'ob
 function v3Fehlerbehandlung(err: FastifyError, req: FastifyRequest, reply: FastifyReply) {
   const status = err.statusCode ?? 500;
   if (status >= 500) {
-    req.log.error(err);
-    return reply.code(500).send({ fehler: 'Interner Fehler.' });
+    // Kurations- und Prüferfehler und alles Unerwartete: Einzelheiten nur ins Log, nach außen eine neutrale Meldung.
+    req.log.error({ err }, 'FMT 3.0: interner Fehler');
+    return reply.code(500).send({ fehler: 'Interner Fehler.', meldung: fmt3InterneMeldung(err) });
   }
   if (status === 413) return reply.code(413).send(eingabeFehler(`Eingabe: Körper zu groß (höchstens ${V3_KOERPER_MAX / 1024} kB)`));
   if (status === 415) return reply.code(415).send(eingabeFehler('Eingabe: erwartet wird application/json'));
@@ -54,6 +56,13 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     reply.header('Cache-Control', passt ? 'public, max-age=31536000, immutable' : 'public, no-cache');
     if (req.headers['if-none-match'] === f3.etag) return reply.code(304).send();
     return reply.type('application/json; charset=utf-8').send(f3.bundleJson);
+  });
+
+  // Klein und immer frisch: die Web-App holt hier die Prüfsumme und lädt das Bündel dann mit ?v=<Hash> (immutable).
+  const version = { version: f3.bundle.version, versionHash: f3.versionHash, katalog: `/api/v3/katalog?v=${f3.versionHash}` };
+  app.get('/api/v3/version', async (_req, reply) => {
+    reply.header('Cache-Control', 'no-cache');
+    return version;
   });
 
   app.get('/api/v3/vertrag', async () => f3.data.eingabevertrag);

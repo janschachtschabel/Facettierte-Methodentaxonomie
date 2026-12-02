@@ -13,7 +13,8 @@ import {
   type MeasureLevel,
   type SearchCriteria,
   type ZahlGrenze,
-  ZAHL_GRENZEN
+  ZAHL_GRENZEN,
+  fmt3
 } from '@fmt/core';
 import { differenzierungsMerkmale, merkmalsEntscheidungenFuerAnfrage, schemeValues, type CatalogStore } from '../catalog-store.js';
 import type { ServerConfig } from '../config.js';
@@ -357,12 +358,14 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     if (badGroup) return reply.code(400).send({ fehler: badGroup });
     if (b.bewertet != null && typeof b.bewertet !== 'boolean') return reply.code(400).send({ fehler: 'Feld „bewertet“: erwartet wird wahr oder falsch.' });
     try {
-      return await buildScenarioPlanZeroLlm(store, {
+      const plan = await buildScenarioPlanZeroLlm(store, {
         ...(body as ScenarioPlanArgs),
         text,
         includeWloOer: Boolean(body?.includeWloOer),
         umfang: body?.umfang === 'kompakt' ? 'kompakt' : 'voll'
       });
+      // As build_scenario_plan: the sequence is an unchecked template (rule K9, D5); no note on a failed match.
+      return 'fehler' in plan && typeof plan.fehler === 'string' ? plan : { ...plan, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS };
     } catch (e) {
       // Only requests the caller can fix become 400; anything else stays a server error.
       if (e instanceof FmtRequestError) return reply.code(400).send({ fehler: e.message });
@@ -403,7 +406,8 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     const anfrage = anpassungsAnfrage(body as Record<string, unknown>);
     const badSituation = situationFehler(store, anfrage) || bausteinFehler(store, body.baustein);
     if (badSituation) return reply.code(400).send(badSituation);
-    return buildAdaptScenarioZeroLlm(store, { ...body, ...(anfrage ? { anfrage } : {}) });
+    // As adapt_scenario: the sequence is an unchecked template (rule K9, D5).
+    return { ...buildAdaptScenarioZeroLlm(store, { ...body, ...(anfrage ? { anfrage } : {}) }), ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS };
   });
 
   app.post('/api/v1/differentiation/score', async (req, reply) => {

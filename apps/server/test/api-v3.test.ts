@@ -57,6 +57,19 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     expect(fest.headers['cache-control']).toBe('public, max-age=31536000, immutable');
   });
 
+  it('GET /api/v3/version: Version und Prüfsumme des Bündels (wie ETag), immer nachfragen; damit lädt die App ?v=<Hash>', async () => {
+    const r = await get('/api/v3/version');
+    expect(r.statusCode).toBe(200);
+    expect(r.headers['cache-control']).toBe('no-cache');
+    const v = r.json();
+    const etag = (await get('/api/v3/katalog')).headers.etag as string;
+    expect(v).toEqual({ version: '3.0.0', versionHash: etag.slice(1, -1), katalog: `/api/v3/katalog?v=${etag.slice(1, -1)}` });
+    expect(r.body.length).toBeLessThan(300);
+    const fest = await get(v.katalog);
+    expect(fest.statusCode).toBe(200);
+    expect(fest.headers['cache-control']).toBe('public, max-age=31536000, immutable');
+  });
+
   it('GET /api/v3/vertrag liefert den Eingabevertrag', async () => {
     const r = await get('/api/v3/vertrag');
     expect(r.statusCode).toBe(200);

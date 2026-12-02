@@ -153,10 +153,9 @@ describe('Gleiche Eingaben: REST und MCP (Task A3, Lücken R22, R23, R24)', () =
       const rest = (await post('/api/v1/adapt', args)).json();
       const mcp = await call('adapt_scenario', args);
       expect(mcp.isError).toBe(false);
-      // MCP nennt zusätzlich die ungeprüfte Ablaufvorlage (Regel K9); sonst dieselbe Antwort wie REST.
-      const { ablaufvorlage, ...mcpRest } = mcp.json();
-      expect(ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
-      expect(ohneZeit(mcpRest)).toEqual(ohneZeit(rest));
+      // Beide nennen die ungeprüfte Ablaufvorlage (Regel K9, D5); sonst dieselbe Antwort.
+      expect(rest.ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+      expect(ohneZeit(mcp.json())).toEqual(ohneZeit(rest));
       // lernort is checked as raum, with the same message.
       const badArgs = { baustein: 'gruppenpuzzle', lerngruppenText: '24 Kinder, 4 DaZ', lernort: 'mond' };
       const badRest = await post('/api/v1/adapt', badArgs);
@@ -189,10 +188,9 @@ describe('Gleiche Eingaben: REST und MCP (Task A3, Lücken R22, R23, R24)', () =
       const rest = (await post('/api/v1/plan', args)).json();
       const mcp = await call('build_scenario_plan', args);
       expect(mcp.isError).toBe(false);
-      // MCP nennt zusätzlich die ungeprüfte Ablaufvorlage (Regel K9); sonst dieselbe Antwort wie REST.
-      const { ablaufvorlage, ...mcpPlan } = mcp.json();
-      expect(ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
-      expect(ohneZeit(mcpPlan)).toEqual(ohneZeit(rest));
+      // Beide nennen die ungeprüfte Ablaufvorlage (Regel K9, D5); sonst dieselbe Antwort.
+      expect(rest.ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+      expect(ohneZeit(mcp.json())).toEqual(ohneZeit(rest));
       expect(tool('build_scenario_plan').inputSchema.properties!.gruppen).toBeTruthy();
       expect(JSON.stringify(tool('build_scenario_plan').inputSchema.properties!.gruppen)).toContain('genannt');
     });
@@ -200,6 +198,52 @@ describe('Gleiche Eingaben: REST und MCP (Task A3, Lücken R22, R23, R24)', () =
     it('der andere Standard von umfang (REST voll, MCP kompakt) steht in der Beschreibung', () => {
       const umfang = tool('build_scenario_plan').inputSchema.properties!.umfang.description || '';
       expect(umfang).toMatch(/REST \/plan.*voll/);
+    });
+  });
+
+  describe('Ungeprüfte Ablaufvorlage (Regel K9) in REST /api/v1 wie im MCP (D5)', () => {
+    const text = 'Klasse 7 Englisch, Vokabeln wiederholen, 45 Minuten, 26 Lernende, Klassenraum';
+
+    it('match im Modus ablauf (POST, GET und Alias /zuordnung) trägt ablaufvorlage und gleicht match_scenario', async () => {
+      const rest = (await post('/api/v1/match', { text, modus: 'ablauf' })).json();
+      expect(rest.modus).toBe('ablauf');
+      expect(rest.ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+      const mcp = await call('match_scenario', { text, modus: 'ablauf' });
+      expect(ohneZeit(mcp.json())).toEqual(ohneZeit(rest));
+      const viaGet = (await get(`/api/v1/match?text=${encodeURIComponent(text)}&modus=ablauf`)).json();
+      expect(viaGet.ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+      expect((await post('/zuordnung', { text, modus: 'ablauf' })).json().ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+    });
+
+    it('match im Modus phase trägt keine ablaufvorlage (kein Ablauf), wie match_scenario', async () => {
+      const rest = (await post('/api/v1/match', { text, modus: 'phase', limit: 10 })).json();
+      expect(rest.modus).toBe('phase');
+      expect(rest).not.toHaveProperty('ablaufvorlage');
+      const mcp = await call('match_scenario', { text, modus: 'phase', limit: 10 });
+      expect(ohneZeit(mcp.json())).toEqual(ohneZeit(rest));
+    });
+
+    it('plan (voll und kompakt) trägt ablaufvorlage und gleicht build_scenario_plan', async () => {
+      for (const umfang of ['voll', 'kompakt']) {
+        const rest = (await post('/api/v1/plan', { text, umfang })).json();
+        expect(rest.ablaufvorlage, umfang).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+        const mcp = await call('build_scenario_plan', { text, umfang });
+        expect(ohneZeit(mcp.json()), umfang).toEqual(ohneZeit(rest));
+      }
+    });
+
+    it('elaborate (briefing) trägt ablaufvorlage wie elaborate_scenario', async () => {
+      const rest = (await post('/api/v1/assistant/elaborate', { mode: 'briefing', arrangement: dichte })).json();
+      expect(rest.ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+      const mcp = (await call('elaborate_scenario', { arrangement: dichte })).json();
+      expect(mcp.ablaufvorlage).toBe(rest.ablaufvorlage);
+      expect(mcp.entwurf).toEqual(rest.entwurf);
+    });
+
+    it('Fehlerantworten tragen keine ablaufvorlage', async () => {
+      const res = await post('/api/v1/adapt', { baustein: 'gruppenpuzzle', lerngruppenText: '24 Kinder', lernort: 'mond' });
+      expect(res.statusCode).toBe(400);
+      expect(res.json()).not.toHaveProperty('ablaufvorlage');
     });
   });
 

@@ -27,6 +27,8 @@ export interface BuildAppOptions {
   webDistDir?: string;
   config?: ServerConfig;
   logger?: boolean;
+  /** Ziel der Logzeilen (Standard: stdout); z. B. für Tests. */
+  logStream?: NodeJS.WritableStream;
 }
 
 export async function buildApp(options: BuildAppOptions): Promise<FastifyInstance & { fmtStore: CatalogStore }> {
@@ -40,7 +42,9 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
 
   const app = Fastify({
     // Request logs without IP address, port or headers (data minimisation, see the privacy page).
-    logger: options.logger ? { serializers: { req: requestLogFields } } : false,
+    logger: options.logger
+      ? { serializers: { req: requestLogFields }, ...(options.logStream ? { stream: options.logStream } : {}) }
+      : false,
     trustProxy,
     bodyLimit: 128 * 1024
   }) as unknown as FastifyInstance & { fmtStore: CatalogStore };

@@ -6,7 +6,7 @@ Dieser Leitfaden beschreibt alle Betriebsarten der **FMT Methodendatenbank** –
 
 ## 1. Übersicht der Betriebsarten
 
-| Szenario | Empfohlener Weg | Benötigte Infrastruktur |
+| Szenario | Weg | Benötigte Infrastruktur |
 |---|---|---|
 | **Hostinger VPS (Docker Manager)** | `docker-compose.yml` per **Compose from URL** | Hostinger VPS mit vorinstalliertem Traefik |
 | **Eigener Server mit Docker** | `docker run` oder `docker-compose.yml` / `docker-compose.build.yml` | Docker Engine + Compose |
@@ -153,7 +153,7 @@ sudo systemctl status fmt-methodendatenbank
 
 ### Modus A: Zero-LLM-Modus (Standard, 0 €)
 - Aktiv, solange `LLM_API_KEY` leer ist.
-- Alle Kernfunktionen laufen deterministisch in **< 5 ms**: Suche, 5-Stufen-Zuordnung, 13-Regeln-Validator, Binnendifferenzierungsmatrix, Freitext-Klassifikation (`POST /api/v1/classify`), Szenario-Vorfilterung (`POST /api/v1/plan`), 7 druckfertige Material-Vorlagen und alle 15 MCP-Tools.
+- Alle Kernfunktionen laufen deterministisch in **< 5 ms**: Suche, 5-Stufen-Zuordnung, 13-Regeln-Validator, Binnendifferenzierungsmatrix, Freitext-Klassifikation (`POST /api/v1/classify`), Szenario-Vorfilterung (`POST /api/v1/plan`), 7 druckfertige Material-Vorlagen, die Methodensuche und Binnendifferenzierung von FMT 3.0 (`/api/v3`) und alle 20 MCP-Tools (15 für die Ablaufplanung, 5 `fmt3_*`).
 - Komplexe Endpunkte (`POST /api/v1/plan`, `POST /api/v1/assistant/briefing`, MCP `build_scenario_plan` / `elaborate_scenario` / `generate_phase_material`) liefern ein fertiges **`llmBriefing`** (`systemPrompt`, `userPrompt`, Katalogfakten, Leitplanken) mit, das der Endnutzer direkt in seinem eigenen LLM weiterverarbeitet.
 
 ### Modus B: Eigene OpenAI-kompatible KI in den App-Einstellungen (`⚙ KI-Einstellungen`)
@@ -224,7 +224,7 @@ Für eine noch stärkere rein semantische Freitext-zu-Filter-Klassifikation ohne
 | `LLM_REASONING_EFFORT` | `low` / `medium` / `high` | `low` | Server | Parameter für OpenAI GPT-5/GPT-6/o-Serie |
 | `LLM_ALLOW_BYOK` | `true` / `false` | `true` | Server | Aktiviert/deaktiviert Server-Proxy-BYOK (Allowlist) |
 | `LLM_RATE_LIMIT_PER_MIN` | Integer | `20` | Server | Rate-Limit pro IP und Minute auf `/api/v1/assistant/*` |
-| `API_RATE_LIMIT_PER_MIN` | Integer | `300` | Server | Rate-Limit pro IP und Minute auf die Rechen-Endpunkte ohne LLM (`/api/v1/match`, `/plan`, `/adapt` …) |
+| `API_RATE_LIMIT_PER_MIN` | Integer | `300` | Server | Rate-Limit pro IP und Minute auf die Rechen-Endpunkte ohne LLM (`/api/v1/match`, `/plan`, `/adapt` …, alle `POST /api/v3/*`) |
 | `LLM_TIMEOUT_MS` | Integer (ms) | `90000` | Server | Timeout für LLM-Upstream-Anfragen |
 | `LLM_CACHE_MAX` | Integer | `500` | Server | Maximale LRU-Cache-Größe für Server-LLM-Antworten |
 | `LLM_CACHE_TTL_MS` | Integer (ms) | `3600000` | Server | Cache-Lebensdauer in ms (1 Stunde) |
@@ -235,6 +235,38 @@ Für eine noch stärkere rein semantische Freitext-zu-Filter-Klassifikation ohne
 ---
 
 ## 7. Praxisbeispiele: REST-API & MCP
+
+### Methodensuche FMT 3.0 (`POST /api/v3/suche`)
+
+```bash
+curl -s -X POST http://localhost:8080/api/v3/suche \
+  -H "Content-Type: application/json" \
+  -d '{"id":"B01","absicht":"zielpassung","angaben":{"handlung":"act.explain","austausch":"exchange","stufe":"sek1-7","anzahl":26,"zeit":15,"raum":["schreibplatz"]}}'
+```
+
+Liefert `ergebnis` (`liste` oder `rueckfrage`), je Methode `klasse`, `achsen`, `datengrundlage`, `offen` und Nachweise, dazu `naechste_frage`, `zusagegrenzen` und `katalogstand`. Alle Katalogaussagen sind ungeprüft; die Antwort sagt nichts über einzelne Lernende.
+
+| Endpunkt | Zweck |
+|---|---|
+| `POST /api/v3/suche` | Methodensuche nach dem Eingabevertrag mit Zusageklassen (`liste` oder `rueckfrage`). Query: `modus=streng\|kuratiert` (Standard `streng`, solange keine Aussage geprüft ist; ein anderer Wert ist ein Eingabefehler mit `kategorie: "modus"`), `limit=1…400` (kürzt nur `liste`, dann mit `liste_gesamt`) |
+| `POST /api/v3/differenzierung/pruefen` | Binnendifferenzierung E50/F50: Körper `anfrage`, `variante`, `anpassungen`, optional `verfuegbar`; andere Felder sind Eingabefehler |
+| `POST /api/v3/baukasten/pruefen` | HTTP `501`: Stufe 2 (Komposition, K1–K9) ist spezifiziert, aber nicht umgesetzt |
+| `GET /api/v3/vertrag` | Eingabevertrag 3.0 |
+| `GET /api/v3/merkmale` | Merkmale F01–F55 |
+| `GET /api/v3/sichten` | Sechs Sichten mit W-Fragen und Zuordnung der Merkmale |
+| `GET /api/v3/vokabulare` | Übersicht der 36 Vokabulare |
+| `GET /api/v3/vokabulare/:id` | Ein Vokabular (unbekannte Kennung: 404) |
+| `GET /api/v3/texte` | Verbindliche Oberflächentexte (`ui_texte_3.0.json`) |
+| `GET /api/v3/methoden` | Methodendatenbank 3.0 in Kurzform |
+| `GET /api/v3/methoden/:kennung` | Eine Methode mit ihren 3.0-Aussagen; frühere Kennungen führen zur aktuellen |
+| `GET /api/v3/katalog` | Bündel der Web-App mit `ETag`; mit `?v=<sha256>` unveränderlich zwischenspeicherbar (`immutable`) |
+| `GET /api/v3/version` | `version`, `versionHash` und `katalog` (Pfad mit `?v=`); die Web-App lädt das Bündel darüber |
+| `GET /api/v3/beispiele` | Die sieben Beispielanfragen mit Referenzantwort |
+| `GET /api/v3/openapi` | OpenAPI-3.1-Beschreibung von `/api/v3` |
+
+Die POST-Endpunkte nehmen höchstens 100 kB an (größer: HTTP `413`). Eingabefehler ergeben HTTP `422` mit `{ fehler: "EingabeFehler", meldung, kategorie? }` (`fehler_3.0.schema.json`); nichts wird still korrigiert. Fehler auf dem Server (z. B. fehlerhafte Kurationsdaten) ergeben HTTP `500` mit einer neutralen `meldung`; Einzelheiten stehen nur im Log. Die Werkzeuge `fmt3_*` antworten in diesen Fällen mit `isError: true` und derselben Meldung.
+
+Beim Betrieb hinter einem Proxy: Das Bündel `/api/v3/katalog?v=<sha256>` (gut 2 MB) trägt `Cache-Control: public, max-age=31536000, immutable`; `/api/v3/version` und `/api/v3/katalog` ohne `v` tragen `no-cache`. Ein vorgeschalteter Cache darf diese Header nicht überschreiben.
 
 ### Schnelle Zero-LLM-Vorfilterung inkl. `llmBriefing` (`POST /api/v1/plan`)
 
@@ -280,7 +312,9 @@ curl -s -X POST http://localhost:8080/api/v1/assistant/briefing \
   }'
 ```
 
-### Übersicht aller 15 MCP-Tools (`/mcp` & `stdio`)
+### Übersicht aller 20 MCP-Tools (`/mcp` & `stdio`)
+
+1–15 bedienen die Ablaufplanung; was sie als Ablauf liefern, ist eine ungeprüfte Ablaufvorlage (Regel K9, Feld `ablaufvorlage`, ebenso in den REST-Antworten von `/api/v1/match` im Modus `ablauf`, `/plan`, `/assistant/elaborate` und `/adapt`). 16–20 sind die Werkzeuge von FMT 3.0.
 
 1. `search_methods` – Facettierte Suche im Katalog (307 Methoden und 4 Hilfen): Freitext, 13 Facetten, Fach bzw. Fachbereich, Zeit, Gruppengröße, Technik, Evidenzgrad, Bedarf, Eintragsart sowie Kette (`zieltyp`) und Kettenschritt (`kettenschritt`); Treffer mit Bedarf, Eignung, Evidenzbezug und `einordnung`
 2. `get_method` – Vollständiger Eintrag einer Methode oder Hilfe: 13-Facetten-Profil, Durchführung, Schnittstellen, Kernkomponenten, Risiken, Bedarf, Eignung, Evidenz mit Geltung und Evidenzbezug, Quellen und `einordnung` (Kettenschritte)
@@ -297,5 +331,10 @@ curl -s -X POST http://localhost:8080/api/v1/assistant/briefing \
 13. `classify_scenario_text` – Freitext-Klassifikation ohne LLM (Regeln, BM25/Trigram, optional Model2Vec) auf Filterskalen, Fach/Thema, Methoden und Matrix-Merkmale; `pflichtangaben` nennt, was fehlt und was angenommen würde
 14. `adapt_scenario` – Anpassung eines freien Szenarios, einer Methode (`baustein`) oder eines Arrangements an Lernvoraussetzungen: UDL-Basis, Zielkonflikte, Maßnahmen, `teilgruppenImpulse`, `teilgruppenMethoden`, `zusatzphasen`, `gesperrt` und `regelmeldungen` (auch als `POST /api/v1/adapt`)
 15. `list_differentiation_options` – Alle Lernvoraussetzungs-Merkmale (36 Variablen mit 115 Ausprägungen), 8 Schnellprofile, Personas und Handlungsebenen; je Ausprägung, ob die Tabelle Tausch oder Hilfe vorsieht; gesperrte Kategorien unter `gesperrteKategorien`
+16. `fmt3_search` – Methodensuche FMT 3.0 wie `POST /api/v3/suche`, kompakt mit Zusageklasse, offenen Punkten (Rückfrage nur für fehlende Angaben), Vorbehalten, `naechste_frage` und `zusagegrenzen`; `umfang: "voll"` liefert die Rohantwort mit Entscheidungsnachweis
+17. `fmt3_contract` – Eingabevertrag 3.0 mit Kategorien, Werten und Lernhandlungen
+18. `fmt3_features` – Merkmale F01–F55 nach Sicht oder Kennung, oder ein Vokabular
+19. `fmt3_method` – 3.0-Aussagen einer Methode nach Sichten (alle ungeprüft)
+20. `fmt3_check_differentiation` – Binnendifferenzierung E50/F50 wie `POST /api/v3/differenzierung/pruefen`
 
 **Fehler:** Eigene Fehler der Tools kommen mit `isError: true` und demselben deutschen Text wie REST (HTTP 400 `{ fehler, erlaubt? }`). Fehler aus der Schemaprüfung des MCP-SDK (z. B. ein Wert außerhalb eines Enums: `match_scenario { raum: "mondbasis" }`) kommen dagegen als englischer SDK-Text („MCP error -32602: Input validation error … Invalid option: expected one of …“), ebenfalls mit `isError: true`; die erlaubten Werte stehen in diesem Text und als Enum im Tool-Schema.

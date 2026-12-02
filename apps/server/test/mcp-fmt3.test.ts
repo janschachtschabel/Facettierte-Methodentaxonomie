@@ -88,6 +88,32 @@ describe('MCP FMT 3.0', () => {
       for (const t of offen) expect(Object.values(UI.rueckfragen).includes(t) || t.startsWith('Noch offen: ')).toBe(true);
     });
 
+    it('keine Rückfrage nach Angaben, die die Anfrage schon macht (handlung, anzahl, zeit); offen bleibt die Katalogangabe', async () => {
+      const angaben = { handlung: 'act.explain', anzahl: 26, zeit: 15 };
+      const { json } = await rufe('fmt3_search', { id: 'M1b', angaben, limit: 400 });
+      const offen = json.liste.flatMap((e: { offen: string[] }) => e.offen) as string[];
+      expect(offen.length).toBeGreaterThan(0);
+      for (const merkmal of ['actions', 'participants', 'available_time_seconds']) expect(offen, merkmal).not.toContain(UI.rueckfragen[merkmal]);
+      // Was wirklich fehlt, wird weiter erfragt (wie naechste_frage).
+      expect(offen).toContain(UI.rueckfragen[json.naechste_frage.merkmal]);
+      expect(offen).toContain(UI.rueckfragen.supports_writing);
+      // Die gemachte Angabe ist offen, weil die Katalogangabe der Methode ungeprüft ist oder fehlt; das sagt der Text.
+      const anzahl = offen.find((t) => t.startsWith('Noch offen: Anzahl der Lernenden'));
+      expect(anzahl).toBeDefined();
+      expect(anzahl).toContain('26');
+      expect(anzahl).toMatch(/Katalogangabe der Methode ist ungeprüft oder fehlt/);
+      expect(offen.some((t) => t.startsWith('Noch offen: Zeit') && t.includes('15'))).toBe(true);
+      expect(offen.some((t) => t.startsWith('Noch offen: Lernhandlung'))).toBe(true);
+      for (const t of offen) expect(Object.values(UI.rueckfragen).includes(t) || t.startsWith('Noch offen: ')).toBe(true);
+      for (const t of offen) for (const w of UI.verbotene_wendungen as string[]) expect(t.toLowerCase(), t).not.toContain(w);
+      // Ohne anzahl und zeit stehen die Rückfragen danach wieder da.
+      const ohne = (await rufe('fmt3_search', { id: 'M1c', angaben: { handlung: 'act.explain' }, limit: 400 })).json;
+      const offenOhne = ohne.liste.flatMap((e: { offen: string[] }) => e.offen) as string[];
+      expect(offenOhne).toContain(UI.rueckfragen.participants);
+      expect(offenOhne).toContain(UI.rueckfragen.available_time_seconds);
+      expect(offenOhne).not.toContain(UI.rueckfragen.actions);
+    });
+
     it('Vorbehalte nach Ursache im Klartext (Wunsch nicht erfüllt / Hinweis aus dem Methodenkatalog)', async () => {
       const { json } = await rufe('fmt3_search', {
         id: 'M2',

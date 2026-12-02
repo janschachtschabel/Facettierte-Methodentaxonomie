@@ -11,7 +11,8 @@ const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
 async function main() {
   const distDataDir = process.env.FMT_DATA_DIR || path.join(ROOT, 'dist-data');
   const store = loadCatalogStore(distDataDir);
-  const server = createFmtMcpServer(store);
+  // stdout belongs to the protocol; errors of the tools go to stderr.
+  const server = createFmtMcpServer(store, undefined, { log: { error: (obj, msg) => console.error(msg ?? '', obj) } });
   const transport = new StdioServerTransport();
   await server.connect(transport);
 }

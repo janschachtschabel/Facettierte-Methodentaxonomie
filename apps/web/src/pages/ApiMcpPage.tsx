@@ -143,7 +143,10 @@ export const FMT3_ENDPUNKTE: Array<[string, ReactNode]> = [
     <>
       Methodensuche nach dem Eingabevertrag. <code>ergebnis</code> ist <code>liste</code> oder <code>rueckfrage</code>; je
       Methode stehen <code>klasse</code>, drei <code>achsen</code>, <code>datengrundlage</code>, <code>offen</code> und die
-      Nachweise, dazu <code>naechste_frage</code>, <code>zusagegrenzen</code> und <code>katalogstand</code>.
+      Nachweise, dazu <code>naechste_frage</code>, <code>zusagegrenzen</code> und <code>katalogstand</code>. Parameter:{' '}
+      <code>?modus=streng</code> oder <code>kuratiert</code> (Standard <code>streng</code>, solange keine Aussage geprüft ist;
+      ein anderer Wert ist ein Eingabefehler mit <code>kategorie: "modus"</code>) und <code>?limit=1…400</code> (kürzt nur{' '}
+      <code>liste</code>; <code>liste_gesamt</code> nennt dann alle Einträge).
     </>
   ],
   ['GET /api/v3/vertrag', 'Der Eingabevertrag: Absichten, Kategorien mit Typ und erlaubten Werten, Widersprüche.'],
@@ -161,11 +164,22 @@ export const FMT3_ENDPUNKTE: Array<[string, ReactNode]> = [
       zwischenspeicherbar.
     </>
   ],
+  [
+    'GET /api/v3/version',
+    <>
+      Version und <code>versionHash</code> (sha256) des Bündels, dazu der Pfad <code>katalog</code> mit <code>?v=</code>; die
+      Web-App lädt das Bündel darüber.
+    </>
+  ],
   ['GET /api/v3/beispiele', 'Die sieben Beispielanfragen mit ihren Antworten.'],
   ['GET /api/v3/openapi', 'Die OpenAPI-Beschreibung von /api/v3.'],
   [
     'POST /api/v3/differenzierung/pruefen',
-    'Prüft Anpassungen für Teilgruppen in der Reihenfolge E50 mit drei getrennten Befunden; eine Zusage gibt es nur, wenn alle drei gegeben sind.'
+    <>
+      Prüft Anpassungen für Teilgruppen in der Reihenfolge E50 mit drei getrennten Befunden; eine Zusage gibt es nur, wenn
+      alle drei gegeben sind. Körper: <code>anfrage</code>, <code>variante</code>, <code>anpassungen</code>, optional{' '}
+      <code>verfuegbar</code>; andere Felder sind Eingabefehler.
+    </>
   ],
   [
     'POST /api/v3/baukasten/pruefen',
@@ -203,6 +217,11 @@ function Fmt3Teil({ origin }: { origin: string }) {
         kein Sprachmodell. REST steht unter <code>/api/v3</code>; über MCP sind die Werkzeuge mit dem Präfix{' '}
         <code>fmt3_</code> auf demselben Server erreichbar (Adressen im Abschnitt Ablaufplanung).
       </p>
+      <p style={{ maxWidth: '76ch' }} aria-label="Stand FMT 3.0">
+        Stand: 55 Merkmale in sechs Sichten, 36 Vokabulare und 311 Einträge (307 Methoden, 4 Hilfen). Der MCP-Server bietet
+        20 Werkzeuge: 15 für die Ablaufplanung und 5 für FMT 3.0 (<code>fmt3_*</code>). Alle Katalogaussagen sind ungeprüft,
+        bis die Kuration läuft.
+      </p>
 
       <div className="card" style={{ padding: 18, marginTop: 16 }}>
         <h3 style={{ marginTop: 0 }}>REST unter /api/v3</h3>
@@ -228,7 +247,10 @@ function Fmt3Teil({ origin }: { origin: string }) {
         </div>
         <p style={{ fontSize: 15 }} aria-label="Fehler FMT 3.0">
           <strong>Fehler:</strong> Ein Verstoß gegen den Eingabevertrag ergibt HTTP <code>422</code> mit <code>fehler</code> und{' '}
-          <code>meldung</code>, etwa <code>{JSON.stringify(FMT3_BEISPIEL_FEHLER)}</code>. Nichts wird still korrigiert.
+          <code>meldung</code>, etwa <code>{JSON.stringify(FMT3_BEISPIEL_FEHLER)}</code>. Nichts wird still korrigiert. Ein
+          Körper über 100 kB ergibt HTTP <code>413</code> im selben Format. Ein Fehler auf dem Server (etwa fehlerhafte
+          Kurationsdaten) ergibt HTTP <code>500</code> mit einer neutralen <code>meldung</code>; Einzelheiten stehen nur im
+          Protokoll des Servers.
         </p>
       </div>
 
@@ -342,6 +364,8 @@ export function ApiMcpPage() {
       <p style={{ maxWidth: '76ch' }}>
         <code>/api/v1</code> und die folgenden MCP-Werkzeuge bedienen den Ablaufplaner aus FMT 2.0/2.1. Was sie als Ablauf
         liefern, ist eine ungeprüfte Ablaufvorlage (Regel K9): Stufe 2 ist in FMT 3.0 spezifiziert, aber nicht abgenommen.
+        Die Antworten von <code>match</code> (Modus <code>ablauf</code>), <code>plan</code>, <code>assistant/elaborate</code>{' '}
+        und <code>adapt</code> und der gleichnamigen MCP-Werkzeuge sagen das im Feld <code>ablaufvorlage</code>.
       </p>
       <p className="muted" style={{ maxWidth: '72ch' }}>
         {bundle ? `Alle ${katalogZahlenText(bundle.bausteine)}` : 'Alle Unterrichtsmethoden'},{' '}
@@ -365,7 +389,7 @@ export function ApiMcpPage() {
         </div>
 
         <div className="card" style={{ padding: 18 }}>
-          <h3>MCP-Tools &amp; Resources der Ablaufplanung (15 Tools · ohne LLM zuerst)</h3>
+          <h3>MCP-Tools &amp; Resources der Ablaufplanung (15 von 20 Tools · ohne LLM zuerst)</h3>
           <p className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>
             Alle MCP-Tools antworten standardmäßig <strong>ohne Server-LLM in &lt;5 ms</strong> (Vorfilterung, Regelprüfung,
             Matrix-Scoring &amp; Klassifikation) und liefern bei komplexen Aufgaben ein fertiges <code>llmBriefing</code> für
