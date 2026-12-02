@@ -74,8 +74,8 @@ export function Vorschau({
                   <div className="muted bk-klein" data-katalogtext>
                     {p.nr} · {p.phaseLabel}
                   </div>
-                  {grp.map((g) => (
-                    <span key={g.gruppe} className="bk-grp bk-klein">
+                  {grp.map((g, j) => (
+                    <span key={`${g.gruppe}-${j}`} className="bk-grp bk-klein">
                       {g.gruppe}: {g.text}
                     </span>
                   ))}

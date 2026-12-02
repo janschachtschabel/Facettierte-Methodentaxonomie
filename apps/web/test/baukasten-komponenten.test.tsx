@@ -115,6 +115,36 @@ describe('Zeitleiste', () => {
     expect(screen.getByText('1 Abweichung, 1 offen')).toBeTruthy();
   });
 
+  it('gebündelte Zelle: mehrere Abweichungen an einer Phase, Klick öffnet die Details der Phase (W2)', () => {
+    const onZelle = vi.fn();
+    const teile = [
+      { stepKey: 'step-2', art: 'hilfe' as const, text: 'Hilfe: Wortliste', status: 'uebernommen' as const },
+      { stepKey: 'step-2-slot-a', art: 'tausch' as const, text: 'Andere Methode: Y', status: 'offen' as const, ort: 'Eingebettet: A' }
+    ];
+    const spur = {
+      groupId: 'daz',
+      geprueft: true,
+      abweichungen: 3,
+      offen: 2,
+      alle: [...teile, { stepKey: 'wiederkehr', art: 'hilfe', text: 'Hilfe: Satzanfänge', status: 'offen' }],
+      zellen: [
+        { stepKey: 'step-1', art: 'gleich', text: 'wie alle', status: 'uebernommen' },
+        { stepKey: 'step-2', art: 'mehrere', text: '2 Abweichungen', status: 'offen', teile },
+        { stepKey: 'step-3', art: 'gleich', text: 'wie alle', status: 'uebernommen' }
+      ]
+    } as Spur;
+    const modell = zeitleistenModell([...ROWS, zeile('wiederkehr', 0, { orderLabel: '◆', methodName: 'Wochenrückblick' })]);
+    zeitleiste({ modell, spuren: [{ gruppe: gruppe('daz', 'DaZ'), spur }], onZelle });
+    const knopf = within(screen.getByRole('group', { name: 'Abweichungen von DaZ' })).getByRole('button');
+    expect(knopf.getAttribute('aria-label')).toBe('DaZ, Phase 2: 2 Abweichungen, Entscheidung offen');
+    expect(knopf.textContent).toContain('2 Abweichungen');
+    fireEvent.click(knopf);
+    expect(onZelle).toHaveBeenCalledWith('step-2', 'daz');
+    // Der Zähler zählt auch die Wiederkehr; sie nennt die Gruppe unter „Außerhalb des Hauptablaufs“.
+    expect(screen.getByText('3 Abweichungen, 2 offen')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Wochenrückblick/ }).textContent).toContain('anders für DaZ');
+  });
+
   it('Schalter je Spur (role="switch") und Anzahl der Lernenden mit sichtbarem Label', () => {
     const onSchalten = vi.fn();
     const onAnzahl = vi.fn();
@@ -207,16 +237,40 @@ describe('Seitenleiste', () => {
   it('Teilgruppen: Übernehmen und Nicht übernehmen nennen Hilfe und Gruppe; nach der Entscheidung „zurücknehmen“', () => {
     const g = gruppe('daz', 'DaZ');
     const zelle = { stepKey: 'step-1', art: 'hilfe' as const, text: 'Hilfe: Wortliste', status: 'offen' as const };
-    const fns = seitenleiste({ gruppen: [{ gruppe: g, zelle }] });
+    const fns = seitenleiste({ gruppen: [{ gruppe: g, geprueft: true, zellen: [zelle] }] });
     fireEvent.click(screen.getByRole('button', { name: 'Hilfe: Wortliste für DaZ übernehmen' }));
     expect(fns.onUebernehmen).toHaveBeenCalledWith(zelle, g);
     fireEvent.click(screen.getByRole('button', { name: 'Hilfe: Wortliste für DaZ nicht übernehmen' }));
     expect(fns.onNichtUebernehmen).toHaveBeenCalledWith(zelle, g);
     cleanup();
-    seitenleiste({ gruppen: [{ gruppe: g, zelle: { ...zelle, status: 'uebernommen' } }] });
+    seitenleiste({ gruppen: [{ gruppe: g, geprueft: true, zellen: [{ ...zelle, status: 'uebernommen' }] }] });
     expect(screen.getByRole('button', { name: 'Entscheidung zu Hilfe: Wortliste für DaZ zurücknehmen' })).toBeTruthy();
     // Die Hilfe steht genau einmal in der Seitenleiste.
     expect(screen.getAllByText(/Hilfe: Wortliste/)).toHaveLength(1);
+  });
+
+  it('mehrere Stellen einer Phase (eingebettet, Zweig): jede einzeln mit Ort und eigener Entscheidung (W2)', () => {
+    const g = gruppe('daz', 'DaZ');
+    const zellen = [
+      { stepKey: 'step-1', art: 'hilfe' as const, text: 'Hilfe: Wortliste', status: 'offen' as const },
+      { stepKey: 'step-1-slot-a', art: 'hilfe' as const, text: 'Hilfe: Bildkarten', status: 'offen' as const, ort: 'Eingebettet: Sicherung' }
+    ];
+    const fns = seitenleiste({ gruppen: [{ gruppe: g, geprueft: true, zellen }] });
+    const teil = screen.getByRole('region', { name: 'Teilgruppen in dieser Phase' });
+    expect(teil.textContent).toContain('Eingebettet: Sicherung: Hilfe: Bildkarten');
+    expect(teil.textContent).not.toContain('Noch nicht geprüft');
+    fireEvent.click(screen.getByRole('button', { name: 'Eingebettet: Sicherung: Hilfe: Bildkarten für DaZ übernehmen' }));
+    expect(fns.onUebernehmen).toHaveBeenCalledWith(zellen[1], g);
+    expect(screen.getAllByRole('button', { name: /übernehmen$/ }).filter((b) => !/nicht übernehmen$/.test(b.getAttribute('aria-label') || ''))).toHaveLength(2);
+  });
+
+  it('geprüft ohne Abweichung: „Arbeitet wie alle.“; ungeprüft: „Noch nicht geprüft.“ (W2)', () => {
+    const g = gruppe('daz', 'DaZ');
+    seitenleiste({ gruppen: [{ gruppe: g, geprueft: true, zellen: [{ stepKey: 'wiederkehr', art: 'gleich', text: 'wie alle', status: 'uebernommen' }] }] });
+    expect(screen.getByText('Arbeitet wie alle.')).toBeTruthy();
+    cleanup();
+    seitenleiste({ gruppen: [{ gruppe: g, geprueft: false, zellen: [] }] });
+    expect(screen.getByText('Noch nicht geprüft.')).toBeTruthy();
   });
 
   it('Methode tauschen: aria-expanded, nur die übergebenen passenden Kandidaten, Einsetzen nennt die Methode', () => {

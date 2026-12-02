@@ -50,7 +50,7 @@ import { ablaufNachRollen, rollenZeilen } from '../planner/ablaufRollen.js';
 import { andereZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
 import { eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
 import { tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
-import { ablehnSchluessel, teilgruppenSpur, type SpurZelle } from '../planner/teilgruppenSpur.js';
+import { ablehnSchluessel, teilgruppenSpur, zellenAn, type SpurZelle } from '../planner/teilgruppenSpur.js';
 import { zeitleistenModell } from '../planner/zeitleiste.js';
 import '../styles/baukasten.css';
 import { pruefeTeilgruppen3 } from '../planner/fmt3Teilgruppen.js';
@@ -1574,6 +1574,14 @@ export function PlannerPage() {
   const methodName = (k: string) => blocksById.get(k)?.name ?? k;
   const pruefungJetzt = adjustmentStale ? null : pruefung;
   const phasenKeys = zeitModell.haupt.map((p) => p.key);
+  // Eingebettete Methoden und weitere Zweige stehen gebündelt an ihrer Phase; Begleitstrang und Wiederkehr zählen mit.
+  const unterKeys = Object.fromEntries(zeitModell.haupt.map((p) => [p.key, [...p.eingebettet, ...p.zweige]]));
+  const nebenKeys = zeitModell.neben.map((n) => n.key);
+  const ortName = (k: string) => {
+    const r = scenarioRows.find((x) => x.key === k);
+    if (!r || phasenKeys.includes(k) || nebenKeys.includes(k)) return undefined;
+    return r.isNestedSlot ? `Eingebettet: ${r.methodName}` : `Zweig: ${r.methodName}`;
+  };
   const ohneProfil = new Set(uncheckedSubgroups.map((g) => g.id));
   const spuren: SpurEintrag[] = groups
     .filter((g) => !isMainGroup(g))
@@ -1587,6 +1595,9 @@ export function PlannerPage() {
         spur: teilgruppenSpur({
           groupId: g.id,
           phasen: phasenKeys,
+          unter: unterKeys,
+          neben: nebenKeys,
+          ortName,
           pruefung: geprueft ? pruefungJetzt : null,
           subgroupMethods,
           generatedMaterials,
@@ -1600,7 +1611,9 @@ export function PlannerPage() {
         .filter((s) => s.spur)
         .map((s) => ({
           gruppe: s.gruppe,
-          zelle: s.spur!.geprueft ? s.spur!.zellen.find((z) => z.stepKey === ausgewaehlteRow.key) : undefined,
+          // Über alle Prüfantworten: auch eingebettete Methoden, Zweige, Begleitstrang und Wiederkehr.
+          geprueft: s.spur!.geprueft,
+          zellen: zellenAn(s.spur!, ausgewaehlteRow.key),
           befund: fmt3Teilgruppen?.teilgruppen.find((t) => t.stepKey === ausgewaehlteRow.key && t.groupId === s.gruppe.id)
         }))
     : [];
@@ -1738,10 +1751,11 @@ export function PlannerPage() {
   const gruppenZeilen = (stepKey: string) =>
     spuren
       .filter((s) => s.spur)
-      .flatMap((s) => {
-        const z = s.spur!.zellen.find((x) => x.stepKey === stepKey);
-        return z && z.art !== 'gleich' && z.status === 'uebernommen' ? [{ gruppe: s.gruppe.label, text: z.text }] : [];
-      });
+      .flatMap((s) =>
+        zellenAn(s.spur!, stepKey)
+          .filter((z) => z.art !== 'gleich' && z.status === 'uebernommen')
+          .map((z) => ({ gruppe: s.gruppe.label, text: z.ort ? `${z.ort}: ${z.text}` : z.text }))
+      );
   rollenFuerDruck.current = () => ({
     rollenAblauf: zeitModell.haupt.map((p) => {
       const b = blocksById.get(p.methodId);
@@ -1756,7 +1770,12 @@ export function PlannerPage() {
         )
       };
     }),
-    teilgruppenAnpassungen: zeitModell.haupt.flatMap((p) => gruppenZeilen(p.key).map((g) => `Phase ${p.nr} · ${p.name}: ${g.gruppe}: ${g.text}`))
+    teilgruppenAnpassungen: [
+      ...zeitModell.haupt.flatMap((p) => gruppenZeilen(p.key).map((g) => `Phase ${p.nr} · ${p.name}: ${g.gruppe}: ${g.text}`)),
+      ...zeitModell.neben.flatMap((n) =>
+        gruppenZeilen(n.key).map((g) => `${n.art === 'wiederkehr' ? 'Wiederkehr' : 'Begleitstrang'} · ${n.name}: ${g.gruppe}: ${g.text}`)
+      )
+    ]
   });
 
   /** Eine Änderung aus Schritt 1 löst die Verbindung zur geladenen Vorlage (wie bisher an jedem Feld). */

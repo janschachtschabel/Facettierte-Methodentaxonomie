@@ -5,7 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import type { Arrangement, Baustein, MatchResult, PhasenAntwort, ReplacementCandidate } from '@fmt/core';
 import { linealMarken, naechsterIndex, spaltenVorlage, zeitleistenModell } from '../src/planner/zeitleiste.js';
-import { ablehnSchluessel, teilgruppenSpur } from '../src/planner/teilgruppenSpur.js';
+import { ablehnSchluessel, teilgruppenSpur, zellenAn } from '../src/planner/teilgruppenSpur.js';
 import { ablaufNachRollen, BEGLEITUNG_LEHRKRAFT, rolleVonSchritt, rollenZeilen, schritteNachRollen } from '../src/planner/ablaufRollen.js';
 import { ablaufSchritte, andereZusammenstellungen, unterschiede } from '../src/planner/alternativen.js';
 import { tauschKandidaten } from '../src/planner/tauschKandidaten.js';
@@ -94,6 +94,69 @@ describe('Teilgruppen-Spur: nur Abweichungen', () => {
     const s = teilgruppenSpur({ ...basis, pruefung: null });
     expect(s.geprueft).toBe(false);
     expect(s.zellen.every((z) => z.art === 'gleich')).toBe(true);
+  });
+});
+
+describe('Teilgruppen-Spur: eingebettete Methoden, Zweige und Phasen außerhalb des Hauptablaufs (W2)', () => {
+  const p = (antworten: PhasenAntwort[], vorschlaege: unknown[] = []) => ({ antworten, vorschlaege, hinweise: {} }) as never;
+  const basis = {
+    groupId: 'daz',
+    phasen: ['step-0', 'step-1', 'step-2-alt-0'],
+    unter: { 'step-1': ['step-1-slot-sicherung'], 'step-2-alt-0': ['step-2-alt-1'] },
+    neben: ['parallel-0', 'wiederkehr'],
+    ortName: (k: string) => (k.includes('slot') ? 'Eingebettet: Sicherung' : k.includes('alt-1') ? 'Zweig: Zweite' : undefined),
+    subgroupMethods: {},
+    generatedMaterials: [],
+    abgelehnt: new Set<string>(),
+    methodName: (k: string) => k.toUpperCase()
+  };
+
+  it('eine Abweichung nur in der eingebetteten Methode steht an der Elternphase; „wie alle“ gilt dann nicht', () => {
+    const s = teilgruppenSpur({ ...basis, pruefung: p([antwort('step-0', 'passt'), antwort('step-1', 'passt'), antwort('step-1-slot-sicherung', 'hilfe', ['Wortliste'])]) });
+    expect(s.zellen.map((z) => z.stepKey)).toEqual(['step-0', 'step-1', 'step-2-alt-0']);
+    expect(s.zellen[1]).toMatchObject({ art: 'hilfe', text: 'Hilfe: Wortliste', status: 'offen' });
+    expect(s.zellen[1].teile?.map((t) => t.stepKey)).toEqual(['step-1-slot-sicherung']);
+    expect(s.zellen[1].teile?.[0].ort).toBe('Eingebettet: Sicherung');
+    expect(s.abweichungen).toBe(1);
+    expect(s.offen).toBe(1);
+  });
+
+  it('mehrere Abweichungen an einer Stelle: die Zelle nennt die Zahl, alle Teile bleiben einzeln entscheidbar', () => {
+    const s = teilgruppenSpur({
+      ...basis,
+      pruefung: p(
+        [antwort('step-2-alt-0', 'hilfe', ['Bildkarten']), antwort('step-2-alt-1', 'tausch')],
+        [{ stepKey: 'step-2-alt-1', groupId: 'daz', vonKennung: 'x', vonName: 'X', zuKennung: 'y', zuName: 'Ypsilon' }]
+      ),
+      abgelehnt: new Set([ablehnSchluessel('step-2-alt-0', 'daz')])
+    });
+    const z = s.zellen[2];
+    expect(z.art).toBe('mehrere');
+    expect(z.text).toBe('2 Abweichungen');
+    expect(z.status).toBe('offen');
+    expect(z.teile?.map((t) => [t.stepKey, t.art, t.status])).toEqual([
+      ['step-2-alt-0', 'hilfe', 'abgelehnt'],
+      ['step-2-alt-1', 'tausch', 'offen']
+    ]);
+    expect(zellenAn(s, 'step-2-alt-0').map((t) => t.stepKey)).toEqual(['step-2-alt-0', 'step-2-alt-1']);
+    expect(s.abweichungen).toBe(2);
+    expect(s.offen).toBe(1);
+  });
+
+  it('Begleitstrang und Wiederkehr zählen mit und sind über ihren Schlüssel zu finden', () => {
+    const s = teilgruppenSpur({ ...basis, pruefung: p([antwort('step-0', 'passt'), antwort('wiederkehr', 'hilfe', ['Satzanfänge'])]) });
+    expect(s.zellen.every((z) => z.art === 'gleich')).toBe(true);
+    expect(s.abweichungen).toBe(1);
+    expect(s.offen).toBe(1);
+    expect(zellenAn(s, 'wiederkehr')).toMatchObject([{ stepKey: 'wiederkehr', art: 'hilfe', status: 'offen' }]);
+    // Geprüft, ohne Abweichung: die Nebenphase arbeitet wie alle (nicht „Noch nicht geprüft“).
+    expect(zellenAn(s, 'parallel-0')).toMatchObject([{ stepKey: 'parallel-0', art: 'gleich' }]);
+  });
+
+  it('„wie alle“ nur, wenn wirklich keine Antwort abweicht', () => {
+    const s = teilgruppenSpur({ ...basis, pruefung: p([antwort('step-0', 'passt'), antwort('step-1-slot-sicherung', 'passt'), antwort('wiederkehr', 'passt')]) });
+    expect(s.abweichungen).toBe(0);
+    expect(zellenAn(s, 'step-1')).toMatchObject([{ stepKey: 'step-1', art: 'gleich' }]);
   });
 });
 

@@ -19,9 +19,9 @@ export interface SpurEintrag {
   hinweis?: string;
 }
 
-const ZELL_ART: Record<SpurZelle['art'], string> = { gleich: 'wie alle', hilfe: 'Hilfe', tausch: 'andere Methode', eigen: 'eigene Methode' };
+const ZELL_ART: Record<SpurZelle['art'], string> = { gleich: 'wie alle', hilfe: 'Hilfe', tausch: 'andere Methode', eigen: 'eigene Methode', mehrere: 'mehrere Abweichungen' };
 const STATUS: Record<SpurZelle['status'], string> = { offen: 'Entscheidung offen', uebernommen: 'übernommen', abgelehnt: 'nicht übernommen' };
-const ZELL_KOPF: Record<SpurZelle['art'], string> = { gleich: 'Wie alle', hilfe: 'Hilfe', tausch: 'Andere Methode', eigen: 'Eigene Methode' };
+const ZELL_KOPF: Record<SpurZelle['art'], string> = { gleich: 'Wie alle', hilfe: 'Hilfe', tausch: 'Andere Methode', eigen: 'Eigene Methode', mehrere: 'Abweichungen' };
 /** Der Inhalt einer Zelle ohne die vorangestellte Art („Hilfe: …“ wird zu „…“). */
 const zellInhalt = (text: string) => text.replace(/^(Hilfe|Andere Methode|Eigene Methode):\s*/, '');
 
@@ -186,6 +186,11 @@ export function Zeitleiste({
                         </span>
                       );
                     const aktiv = zelleAktiv?.stepKey === z.stepKey && zelleAktiv.groupId === gruppe.id;
+                    // Gebündelt: mehrere Abweichungen an dieser Phase (samt eingebetteter Methoden und Zweige).
+                    const mehrere = z.art === 'mehrere' ? (z.teile?.length ?? 0) : 0;
+                    const kopf = mehrere ? `${mehrere} Abweichungen` : ZELL_KOPF[z.art];
+                    const inhalt = mehrere ? (z.teile ?? []).map((t) => ZELL_ART[t.art]).join(', ') : zellInhalt(z.text);
+                    const art = mehrere ? `${mehrere} Abweichungen` : `${ZELL_ART[z.art]}${z.ort ? ` (${z.ort})` : ''}`;
                     return (
                       <button
                         key={z.stepKey}
@@ -193,13 +198,13 @@ export function Zeitleiste({
                         className="bk-zelle bk-zelle--diff"
                         data-status={z.status}
                         aria-pressed={aktiv}
-                        aria-label={`${gruppe.label}, Phase ${phase?.nr}: ${ZELL_ART[z.art]}, ${STATUS[z.status]}`}
+                        aria-label={`${gruppe.label}, Phase ${phase?.nr}: ${art}, ${STATUS[z.status]}`}
                         onClick={() => onZelle(z.stepKey, gruppe.id)}
                       >
                         {/* Kurz in der Spur: Art und höchstens zwei Zeilen Inhalt; der volle Text steht in der Seitenleiste. */}
-                        <b>{ZELL_KOPF[z.art]}</b>
+                        <b>{kopf}</b>
                         <span className="bk-zelle-text" aria-hidden="true">
-                          {zellInhalt(z.text)}
+                          {inhalt}
                         </span>
                         <small aria-hidden="true">{STATUS[z.status]}</small>
                       </button>
@@ -241,7 +246,12 @@ export function Zeitleiste({
       {modell.neben.length > 0 && (
         <div className="bk-neben" aria-label="Außerhalb des Hauptablaufs">
           <span className="muted bk-klein">Außerhalb des Hauptablaufs:</span>
-          {modell.neben.map((n) => (
+          {modell.neben.map((n) => {
+            // Teilgruppen, die hier anders arbeiten (nur nach einer aktuellen Prüfung oder wenn etwas übernommen ist).
+            const anders = spuren.filter(
+              ({ spur }) => spur && (spur.geprueft ? !veraltet : true) && spur.alle.some((z) => z.stepKey === n.key && z.art !== 'gleich')
+            );
+            return (
             <button
               key={n.key}
               type="button"
@@ -252,8 +262,10 @@ export function Zeitleiste({
             >
               <span data-katalogtext>{n.name}</span>
               <span className="muted">· {n.art === 'wiederkehr' ? 'Wiederkehr' : 'Begleitstrang'}</span>
+              {anders.length ? <span className="muted">· anders für {anders.map((a) => a.gruppe.label).join(', ')}</span> : null}
             </button>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>
