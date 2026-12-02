@@ -13,10 +13,20 @@ const istObjekt = (v: unknown): v is Record<string, unknown> => typeof v === 'ob
 
 /**
  * Fehler vor dem Handler (Körper kein JSON, leer, __proto__-Schlüssel, zu groß) in der Form von fehler_3.0.schema.json:
- * 413 bleibt 413, alles andere, was der Aufrufer beheben kann (4xx), wird 422 wie jeder Eingabefehler.
+ * 413 bleibt 413, 415 bleibt 415, alles andere, was der Aufrufer beheben kann (4xx), wird 422 wie jeder Eingabefehler.
+ * Ausnahme 429: Das Ratenlimit ist kein Eingabefehler; Status und retry-after (vom Plugin gesetzt) bleiben, der Körper
+ * hat die Form {fehler, meldung} wie die übrigen Nicht-Eingabefehler (500, 501).
  */
 function v3Fehlerbehandlung(err: FastifyError, req: FastifyRequest, reply: FastifyReply) {
   const status = err.statusCode ?? 500;
+  if (status === 429) {
+    // errorResponseBuilder in app.ts liefert {statusCode, fehler: 'Zu viele Anfragen – bitte in … erneut versuchen.'}.
+    const text = (err as unknown as { fehler?: unknown }).fehler;
+    return reply.code(429).send({
+      fehler: 'Zu viele Anfragen.',
+      meldung: typeof text === 'string' ? text : 'Zu viele Anfragen – bitte später erneut versuchen.'
+    });
+  }
   if (status >= 500) {
     // Kurations- und Prüferfehler und alles Unerwartete: Einzelheiten nur ins Log, nach außen eine neutrale Meldung.
     req.log.error({ err }, 'FMT 3.0: interner Fehler');

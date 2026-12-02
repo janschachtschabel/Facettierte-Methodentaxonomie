@@ -14,6 +14,11 @@ const json = (schema: Schema) => ({ 'application/json': { schema } });
 const ref = (name: string) => ({ $ref: `#/components/schemas/${name}` });
 const fehler422 = { description: 'Eingabefehler (geschlossener Vertrag)', content: json(ref('Fehler')) };
 const fehler413 = { description: `Körper größer als ${V3_KOERPER_MAX / 1024} kB`, content: json(ref('Fehler')) };
+const fehler415 = { description: 'Content-Type ist nicht application/json', content: json(ref('Fehler')) };
+const fehler429 = {
+  description: 'Zu viele Anfragen (Ratenlimit je Adresse und Minute); Header retry-after nennt die Wartezeit',
+  content: json({ type: 'object', required: ['fehler', 'meldung'], properties: { fehler: { type: 'string' }, meldung: { type: 'string' } } })
+};
 const ok = (description: string, schema: Schema = { type: 'object' }) => ({ '200': { description, content: json(schema) } });
 
 /** Schema des Pakets ohne $schema und $id, damit es als Komponente eingebettet werden kann. */
@@ -59,7 +64,9 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[])
           responses: {
             ...ok('Liste oder Rückfrage (Antwort des Kerns unverändert; mit limit zusätzlich liste_gesamt)', ref('Antwort')),
             '413': fehler413,
-            '422': fehler422
+            '415': fehler415,
+            '422': fehler422,
+            '429': fehler429
           }
         }
       },
@@ -82,7 +89,9 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[])
           responses: {
             ...ok('Befunde je Anpassung und Teilgruppe, Ressourcenkonflikte und Zusagegrenze'),
             '413': fehler413,
-            '422': fehler422
+            '415': fehler415,
+            '422': fehler422,
+            '429': fehler429
           }
         }
       },
