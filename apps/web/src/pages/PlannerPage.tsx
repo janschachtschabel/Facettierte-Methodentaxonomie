@@ -820,7 +820,7 @@ export function PlannerPage() {
     setGeneratedMaterials((prev) => [...prev.filter((x) => !(x.materialType === 'hilfe' && x.stepKey === a.stepKey && x.groupId === a.groupId)), m]);
   };
 
-  const undoSupport = (a: PhasenAntwort) => {
+  const undoSupport = (a: Pick<PhasenAntwort, 'stepKey' | 'groupId'>) => {
     setGeneratedMaterials((prev) => prev.filter((x) => !(x.materialType === 'hilfe' && x.stepKey === a.stepKey && x.groupId === a.groupId)));
   };
 
@@ -1659,6 +1659,11 @@ export function PlannerPage() {
     if (schmal) setDetailBlatt(true);
   };
 
+  /** Eingeschaltete Spuren nach einer Änderung des Ablaufs gleich neu prüfen (nach dem Rendern, wie beim Einschalten). */
+  const spurenNeuPruefen = () => {
+    if (subgroups.length) setAutoPruefen((n) => n + 1);
+  };
+
   /** „Methode tauschen“: Ersatzkandidaten des Kerns, nur die, die in den Rahmen dieser Phase gehen. */
   const tauschPfad = (row: typeof ausgewaehlteRow) => {
     const m = row ? /^step-(\d+)$/.exec(row.key) : null;
@@ -1692,6 +1697,7 @@ export function PlannerPage() {
     setArrangement(replaceNodeAtPath(arrangement, pfad, k.baustein, k.dauerMin));
     setTauschFuer(null);
     setMatchNotice(`${k.name} statt ${ausgewaehlteRow.methodName} in Phase ${ausgewaehlteRow.orderLabel} eingesetzt, ${k.dauerMin} Minuten.`);
+    spurenNeuPruefen();
     fokusAufPhase();
   };
 
@@ -1712,6 +1718,7 @@ export function PlannerPage() {
     setAlternativen(null);
     setFocusedStepKey(null);
     setMatchNotice(`Andere Zusammenstellung übernommen (Variante ${z.variante + 1}) für dieselben Angaben.`);
+    spurenNeuPruefen();
     fokusAufPhase();
   };
 
@@ -1735,7 +1742,8 @@ export function PlannerPage() {
       });
       return;
     }
-    if (z.art === 'hilfe' && z.antwort) undoSupport(z.antwort);
+    // Auch ohne aktuelle Prüfung (Hilfe nur aus dem übernommenen Material bekannt) lässt sich die Hilfe zurücknehmen.
+    if (z.art === 'hilfe') undoSupport({ stepKey: z.stepKey, groupId: g.id });
     if (z.art === 'tausch' && z.vorschlag) undoAdjustments([z.vorschlag]);
     if (z.art === 'eigen') handleSubgroupMethodChange(z.stepKey, g.id, null);
   };
@@ -1747,7 +1755,8 @@ export function PlannerPage() {
 
   const offeneGruppenVorschlaege = spuren.reduce((n, s) => n + (s.spur?.offen ?? 0), 0);
   // Vorschau und Druck: nur, was für eine Teilgruppe entschieden ist (übernommen oder von Hand eingetragen); offene
-  // Vorschläge bleiben auf der Arbeitsfläche, bis die Lehrkraft entscheidet.
+  // Vorschläge bleiben auf der Arbeitsfläche, bis die Lehrkraft entscheidet. Übernommene Hilfen stehen auch ohne
+  // aktuelle Prüfung darin (die Spur liest sie dann aus dem übernommenen Material).
   const gruppenZeilen = (stepKey: string) =>
     spuren
       .filter((s) => s.spur)

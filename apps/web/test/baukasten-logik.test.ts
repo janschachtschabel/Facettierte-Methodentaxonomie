@@ -11,6 +11,7 @@ import { ablaufSchritte, andereZusammenstellungen, unterschiede } from '../src/p
 import { tauschKandidaten } from '../src/planner/tauschKandidaten.js';
 import { eineRueckfrage, klassenUebersicht } from '../src/planner/rueckfrage.js';
 import type { ScenarioPhaseRow } from '../src/planner/scenarioModel.js';
+import { hilfeAlsMaterial } from '../src/planner/differentiationFlow.js';
 
 const zeile = (key: string, min: number, extra: Partial<ScenarioPhaseRow> = {}): ScenarioPhaseRow =>
   ({ key, orderLabel: key.replace('step-', ''), stepIndex: 0, isNestedSlot: false, phaseLabel: `Phase ${key}`, durationMin: min, methodId: `m-${key}`, methodName: `Methode ${key}`, ...extra }) as ScenarioPhaseRow;
@@ -94,6 +95,25 @@ describe('Teilgruppen-Spur: nur Abweichungen', () => {
     const s = teilgruppenSpur({ ...basis, pruefung: null });
     expect(s.geprueft).toBe(false);
     expect(s.zellen.every((z) => z.art === 'gleich')).toBe(true);
+  });
+
+  it('ohne Prüfung bleiben übernommene Hilfen sichtbar, aus dem übernommenen Material (W3)', () => {
+    const material = hilfeAlsMaterial({ ...antwort('b', 'hilfe', ['Wortliste', 'Satzanfänge']), groupLabel: 'DaZ: Anfang' }, 'B · Methode');
+    const s = teilgruppenSpur({
+      ...basis,
+      pruefung: null,
+      generatedMaterials: [material, { ...material, id: 'x', groupId: 'andere', stepKey: 'a' }],
+      subgroupMethods: { c: { daz: 'y' } }
+    });
+    expect(s.geprueft).toBe(false);
+    expect(s.zellen.map((z) => [z.art, z.status])).toEqual([
+      ['gleich', 'uebernommen'],
+      ['hilfe', 'uebernommen'],
+      ['eigen', 'uebernommen']
+    ]);
+    expect(s.zellen[1].text).toBe('Hilfe: Wortliste, Satzanfänge');
+    // Nichts Offenes ohne Prüfung: offen sind nur Vorschläge einer Prüfung.
+    expect(s.offen).toBe(0);
   });
 });
 

@@ -45,6 +45,14 @@ export interface Spur {
 /** Schlüssel einer abgelehnten Abweichung („Nicht übernehmen“). */
 export const ablehnSchluessel = (stepKey: string, groupId: string) => `${stepKey}|${groupId}`;
 
+/** Namen der Hilfen aus einem übernommenen Hilfe-Material (Zeilen „- **Name**“), sonst aus dem Titel. */
+function hilfeNamenAusMaterial(m: GeneratedMaterialItem): string {
+  const namen = [...m.content.matchAll(/^- \*\*(.+?)\*\*\s*$/gm)].map((x) => x[1]);
+  if (namen.length) return namen.join(', ');
+  const i = m.title.lastIndexOf(': ');
+  return i >= 0 ? m.title.slice(i + 2) : m.title;
+}
+
 const gesamtStatus = (teile: SpurZelle[]): ZellStatus =>
   teile.some((t) => t.status === 'offen') ? 'offen' : teile.every((t) => t.status === 'abgelehnt') ? 'abgelehnt' : 'uebernommen';
 
@@ -91,6 +99,10 @@ export function teilgruppenSpur(opts: {
         antwort: a
       };
     }
+    // Ohne aktuelle Prüfung (nach dem Laden, nach einem Tausch, nach Änderungen an Ablauf oder Gruppen) bleibt eine
+    // übernommene Hilfe sichtbar: Sie steht als Material der Phase fest, auch für Vorschau und Druck.
+    const material = !a ? generatedMaterials.find((m) => m.materialType === 'hilfe' && m.stepKey === stepKey && m.groupId === groupId) : undefined;
+    if (material) return { stepKey, art: 'hilfe', text: `Hilfe: ${hilfeNamenAusMaterial(material)}`, status: 'uebernommen', ...mitOrt };
     return { stepKey, art: 'gleich', text: 'wie alle', status: 'uebernommen', ...mitOrt, ...(a ? { antwort: a } : {}) };
   };
 

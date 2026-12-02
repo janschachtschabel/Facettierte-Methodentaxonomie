@@ -1265,3 +1265,51 @@ describe('Beispiele, Kettenwahl und Schritt 2 über den Kern (App-Nachzug N4)', 
     spy.mockRestore();
   });
 });
+
+describe('Arbeitsfläche: Prüfung der Teilgruppen nach Laden und Tausch (W3)', () => {
+  const N08 = 'Biologie Klasse 7, Fotosynthese, 45 Minuten, Teilgruppe: 4 Lernende DaZ Niveau A2';
+
+  it('ein geladenes Szenario zeigt übernommene Hilfen in der Vorschau, auch ohne neue Prüfung', () => {
+    const arrangement = createChainPreset('konzeptaufbau', BUNDLE);
+    const groups = [
+      { id: 'regel', label: 'Regelgruppe', profile: '', focus: 'regel', active: true },
+      { id: 'daz', label: 'DaZ', profile: '', focus: 'custom', active: true, personaId: 'daz' }
+    ];
+    const hilfe = {
+      id: 'hilfe-step-0-daz',
+      stepKey: 'step-0',
+      groupId: 'daz',
+      title: 'Hilfe für DaZ: Wortliste mit Bildern',
+      materialType: 'hilfe',
+      content: '# Hilfe für DaZ\n\nPhase: 1 · X\n\n- **Wortliste mit Bildern**\n  Wann die Hilfe entfällt: später',
+      createdAt: '2026-01-01T00:00:00Z'
+    };
+    window.localStorage.setItem(
+      SAVED_SCENARIOS_KEY,
+      JSON.stringify([
+        { id: 'sc_h', savedAt: '2026-01-01T00:00:00Z', title: 'Mit Hilfe', fach: 'Physik', thema: 'Dichte', hinweise: '', arrangement, groups, aiDiffByStep: {}, oerByStep: {}, generatedMaterials: [hilfe], elaboration: null }
+      ])
+    );
+    renderPlanner();
+    fireEvent.click(screen.getByRole('button', { name: /Gespeichert \(1\)/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
+    // Noch nicht neu geprüft …
+    expect(screen.getByRole('button', { name: 'Abweichungen prüfen' })).toBeTruthy();
+    // … und doch steht die übernommene Hilfe in Vorschau und Druckfassung.
+    fireEvent.click(station(3));
+    expect(within(screen.getByRole('table', { name: 'Verlaufsplan' })).getByText('DaZ: Hilfe: Wortliste mit Bildern')).toBeTruthy();
+  });
+
+  it('nach „Methode tauschen“ prüft der Baukasten eingeschaltete Spuren gleich neu', async () => {
+    renderPlanner();
+    propose(N08);
+    fireEvent.click(screen.getByRole('button', { name: 'Abweichungen prüfen' }));
+    expect(screen.queryByRole('button', { name: /Abweichungen (neu )?prüfen/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Methode tauschen' }));
+    const einsetzen = screen.getAllByRole('button', { name: / einsetzen$/ });
+    fireEvent.click(einsetzen[0]);
+    expect(screen.getByText(/ eingesetzt, \d+ Minuten\./)).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole('button', { name: /Abweichungen (neu )?prüfen/ })).toBeNull());
+    expect(screen.queryByText('noch nicht geprüft')).toBeNull();
+  });
+});
