@@ -165,7 +165,7 @@
   "material": [
     "Gestufte Übungsaufgaben"
   ],
-  "gruppeMin": 5,
+  "gruppeMin": 1,
   "gruppeMax": 35,
   "vorbereitungMin": 60,
   "technik": "t-keine",

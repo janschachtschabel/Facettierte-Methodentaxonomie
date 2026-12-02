@@ -1,0 +1,73 @@
+{
+ "id": "fmt-migrationspruefung",
+ "version": "3.0.0",
+ "modus": "abnahme",
+ "methoden": 314,
+ "methoden_referenz": 314,
+ "strukturfehler": [],
+ "unbekannte_werte": {},
+ "unterschiede_zum_referenzstand": {
+  "neu": [],
+  "entfernt": [],
+  "geaendert": {}
+ },
+ "migration": {
+  "muster": 314,
+  "aussagen": 4444,
+  "je_merkmal": {
+   "F47": 2113,
+   "F37": 628,
+   "F24": 500,
+   "F48": 432,
+   "F26": 416,
+   "F27": 355
+  },
+  "referenz": {
+   "muster": 314,
+   "aussagen": 4444,
+   "je_merkmal": {
+    "F47": 2113,
+    "F37": 628,
+    "F24": 500,
+    "F48": 432,
+    "F26": 416,
+    "F27": 355
+   }
+  }
+ },
+ "datenkorrekturen": {
+  "angewendet": 0,
+  "bereits_umgesetzt": 25,
+  "nicht_anwendbar": [],
+  "zustand_je_korrektur": {
+   "1": "umgesetzt",
+   "2": "umgesetzt",
+   "3": "umgesetzt",
+   "4": "umgesetzt",
+   "5": "umgesetzt",
+   "6": "umgesetzt",
+   "7": "umgesetzt",
+   "8": "umgesetzt",
+   "9": "umgesetzt",
+   "10": "umgesetzt",
+   "11": "umgesetzt",
+   "12": "umgesetzt",
+   "13": "umgesetzt",
+   "14": "umgesetzt",
+   "15": "umgesetzt",
+   "16": "umgesetzt",
+   "17": "umgesetzt",
+   "18": "umgesetzt",
+   "19": "umgesetzt",
+   "20": "umgesetzt",
+   "21": "umgesetzt",
+   "22": "umgesetzt",
+   "23": "umgesetzt",
+   "24": "umgesetzt",
+   "25": "umgesetzt"
+  },
+  "kollisionen": {}
+ },
+ "ungeklaerte_abweichungen": [],
+ "angenommen": true
+}
