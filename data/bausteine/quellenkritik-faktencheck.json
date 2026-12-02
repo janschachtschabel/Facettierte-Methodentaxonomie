@@ -6,7 +6,11 @@
   "alternativname": [
     "Lateral Reading",
     "Website-Check",
-    "Fake-News-Prüfung"
+    "Fake-News-Prüfung",
+    "Kriteriengeleitete Quellen- & Informationsprüfung",
+    "Website- & Quellencheck",
+    "Informationsbewertung",
+    "Faktencheck-Methode"
   ],
   "piktogramm": "forschen",
   "ansatz": [
@@ -141,7 +145,7 @@
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-3"
   ],
-  "hinweis": "Empirisch deutlich wirksamer als statische Merklisten, die nur auf der Webseite selbst bleiben.",
+  "hinweis": "Empirisch deutlich wirksamer als statische Merklisten, die nur auf der Webseite selbst bleiben. Das Verlassen der zu prüfenden Seite („Lateral Reading“) ausdrücklich vormachen – reine Checklisten auf der Seite selbst täuschen oft bei professionell aufgemachten Falschinformationen.",
   "qualitaetsrisiko": [
     "Verharren auf der zu prüfenden Seite statt externer Gegenrecherche"
   ],

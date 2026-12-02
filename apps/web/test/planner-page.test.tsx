@@ -159,6 +159,26 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     expect((screen.getByLabelText('Die Lernenden können noch nicht schreiben') as HTMLInputElement).checked).toBe(true);
   });
 
+  it('lädt ein vor den Zusammenführungen Z1–Z3 gespeichertes Szenario mit den behaltenen Methoden', () => {
+    const vorlage = createChainPreset('konzeptaufbau', BUNDLE);
+    // Eine Methode des Ablaufs wird durch eine in Z1–Z3 aufgegangene Kennung ersetzt, wie sie ein alter Speicherstand enthält.
+    expect(JSON.stringify(vorlage)).not.toContain('drei-schritt-interview');
+    const erste = JSON.stringify(vorlage).match(/"baustein":"([^"]+)"/)![1];
+    const arrangement = JSON.parse(JSON.stringify(vorlage).split(`"baustein":"${erste}"`).join('"baustein":"partnerinterview"'));
+    window.localStorage.setItem(
+      SAVED_SCENARIOS_KEY,
+      JSON.stringify([
+        { id: 'sc_z1', savedAt: '2026-11-30T00:00:00Z', title: 'Vor Z1', fach: 'Deutsch', thema: 'Kennenlernen', hinweise: '', arrangement, groups: [], aiDiffByStep: {}, oerByStep: {}, elaboration: null }
+      ])
+    );
+    renderPlanner();
+    fireEvent.click(screen.getByRole('button', { name: /Gespeichert \(1\)/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
+    expect(BUNDLE.bausteine.some((b) => b.kennung === 'partnerinterview')).toBe(false);
+    expect(screen.getAllByText(/Drei-Schritt-Interview/).length).toBeGreaterThan(0);
+    expect(screen.queryByText(/partnerinterview/)).toBeNull();
+  });
+
   it('zeigt in Schritt 2 nur die Regelgruppe, auch wenn der Text Teilgruppen nennt', () => {
     renderPlanner();
     propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende, davon 5 DaZ-Kinder');

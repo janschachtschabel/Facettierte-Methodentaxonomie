@@ -1,6 +1,6 @@
 # Facettierte Methodentaxonomie (FMT) – Methodendatenbank, Web-App, REST-API & MCP-Server
 
-Eine offene, maschinenlesbare **Datenbank für 310 Unterrichtsmethoden und 4 Hilfen** im deutschsprachigen Bildungsraum auf Basis der **Facettierten Methodentaxonomie (FMT)** – für Lehrkräfte, Didaktiker:innen und KI-Agents.
+Eine offene, maschinenlesbare **Datenbank für 307 Unterrichtsmethoden und 4 Hilfen** im deutschsprachigen Bildungsraum auf Basis der **Facettierten Methodentaxonomie (FMT)** – für Lehrkräfte, Didaktiker:innen und KI-Agents.
 
 - **Autor (Inhalte, Taxonomie & Grafiken):** Jan Schachtschabel
 - **Inhalts- & Datenlizenz:** [CC BY 4.0](LICENSE-CONTENT.md) (`https://creativecommons.org/licenses/by/4.0/`)
@@ -11,7 +11,7 @@ Eine offene, maschinenlesbare **Datenbank für 310 Unterrichtsmethoden und 4 Hil
 
 ## Funktionsumfang
 
-- **Methodenkatalog (310 Methoden, 4 Hilfen, 36 SKOS-Vokabulare):** Kuratierte Kernbausteine + breit gestreute Ersterfassungen über alle 12 didaktischen Ansätze, Granularitätsebenen (`R1`–`R4`) und Facetten – jeweils mit vollständigem 13-Facetten-Profil, 5-Achsen-Steuerungsprofil, Durchführungsschritten, Kernkomponenten, Qualitätsrisiken, Evidenzgrad (mit Geltung & Gegenposition), Piktogramm, Mini-Ablaufgrafik und geprüften freien Quellen.
+- **Methodenkatalog (307 Methoden, 4 Hilfen, 36 SKOS-Vokabulare):** Kuratierte Kernbausteine + breit gestreute Ersterfassungen über alle 12 didaktischen Ansätze, Granularitätsebenen (`R1`–`R4`) und Facetten – jeweils mit vollständigem 13-Facetten-Profil, 5-Achsen-Steuerungsprofil, Durchführungsschritten, Kernkomponenten, Qualitätsrisiken, Evidenzgrad (mit Geltung & Gegenposition), Piktogramm, Mini-Ablaufgrafik und geprüften freien Quellen.
 - **Zero-LLM-First (`< 5 ms`, 0 € Betriebskosten):**
   - Facettierte Suche, 5-Stufen-Zuordnung (`lesen()` + `zuordnen()`), 13-Regeln-Validator (`R-00`–`R-12`), Binnendifferenzierungsmatrix (115 Variablen × 172 Maßnahmen), 7 druckfertige Material-Strukturvorlagen und hybride Freitext-Klassifikation (`POST /api/v1/classify`, `POST /api/v1/plan`) laufen **komplett ohne Sprachmodell**.
   - Optionales statisches deutsches Bildungs-Embedding (**`JanSchachtschabel/m2v-qwen3-4b-256-edu`**, Apache-2.0) direkt in reinem Node.js ohne Python/ONNX nachladbar (`npm run download:m2v`).
@@ -21,7 +21,7 @@ Eine offene, maschinenlesbare **Datenbank für 310 Unterrichtsmethoden und 4 Hil
   1. **Zero-LLM-Standard:** Server läuft ohne API-Key; API & MCP liefern bei komplexen Aufgaben fertige `llmBriefing`-Pakete für das eigene Enduser-LLM.
   2. **Eigene KI in den App-Einstellungen (`⚙ KI-Einstellungen`):** Endnutzer können direkt im Browser jede OpenAI-kompatible Anbindung eintragen (OpenAI, Google Gemini, Mistral AI, OpenRouter, GWDG Academic Cloud, Groq, **lokales Ollama / LM Studio** oder eigene LiteLLM/vLLM-Endpunkte – inkl. Browser-Direktmodus ohne Weitergabe des Keys an den FMT-Server).
   3. **Optionales Server-LLM per ENV:** Strikt opt-in über `LLM_API_KEY`.
-- **MCP-Server (15 Tools) & Linked Data:** Remote-MCP (`/mcp` via Streamable HTTP) + lokaler `stdio`-Start (inkl. eigenständiger Differenzierungs-Tools `list_differentiation_options`, `adapt_scenario` auch für Einzelmethoden & freie Chat-Entwürfe und `score_differentiation_matrix`), REST-API (`/api/v1/*`, `/api/v1/adapt`, `/api/v1/differentiation/meta` + v0.7.0-Aliase), 36 SKOS-Vokabulare (`.ttl`: 35 Schemata aus `data/vocab.json` und die Funktionsketten), JSON-LD, JSON Schema und `w3id.org/fmt/`-Content-Negotiation.
+- **MCP-Server (20 Tools, davon 5 für FMT 3.0) & Linked Data:** Remote-MCP (`/mcp` via Streamable HTTP) + lokaler `stdio`-Start (inkl. eigenständiger Differenzierungs-Tools `list_differentiation_options`, `adapt_scenario` auch für Einzelmethoden & freie Chat-Entwürfe und `score_differentiation_matrix`), REST-API (`/api/v1/*`, `/api/v1/adapt`, `/api/v1/differentiation/meta` + v0.7.0-Aliase), 36 SKOS-Vokabulare (`.ttl`: 35 Schemata aus `data/vocab.json` und die Funktionsketten), JSON-LD, JSON Schema und `w3id.org/fmt/`-Content-Negotiation.
 
 ---
 
@@ -92,7 +92,7 @@ git clone https://github.com/janschachtschabel/Facettierte-Methodentaxonomie.git
 cd Facettierte-Methodentaxonomie
 
 npm ci
-npm run build      # baut @fmt/core, dist-data/ (314 Einträge: 310 Methoden und 4 Hilfen, 36 SKOS-Vokabulare), @fmt/web und @fmt/server
+npm run build      # baut @fmt/core, dist-data/ (311 Einträge: 307 Methoden und 4 Hilfen, 36 SKOS-Vokabulare), @fmt/web und @fmt/server
 npm test           # führt alle 1067 automatisierten Tests aus (Kern 638, Server 203, Web 226)
 
 # Optional: lokale Konfiguration anlegen (wird beim Start automatisch aus ./.env geladen)
@@ -177,7 +177,7 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 
 ---
 
-## MCP-Server (15 Zero-LLM-Tools für KI-Clients)
+## MCP-Server (20 Zero-LLM-Tools für KI-Clients)
 
 Alle MCP-Tools antworten standardmäßig **ohne Server-LLM in `< 5 ms`** (Suche, 5-Stufen-Zuordnung, Regelprüfung, Binnendifferenzierungsmatrix, hybride Freitext-Klassifikation) und liefern bei komplexen Aufgaben ein fertiges **`llmBriefing`** für das aufrufende Enduser-LLM.
 
@@ -185,9 +185,9 @@ Erlaubte Werte stehen als Enum im Tool-Schema. `match_scenario` liefert im Modus
 
 **Fehler:** Eigene Fehler der Tools kommen mit `isError: true` und demselben deutschen Text wie REST (HTTP 400 `{ fehler, erlaubt? }`). Fehler aus der Schemaprüfung des MCP-SDK (z. B. ein Wert außerhalb eines Enums: `match_scenario { raum: "mondbasis" }`) kommen dagegen als englischer SDK-Text („MCP error -32602: Input validation error … Invalid option: expected one of …“), ebenfalls mit `isError: true`; die erlaubten Werte stehen in diesem Text und als Enum im Tool-Schema.
 
-**Die 15 Tools** (`/mcp` und `stdio`):
+**Die 20 Tools** (`/mcp` und `stdio`):
 
-1. `search_methods` – Facettierte Suche im Katalog (310 Methoden und 4 Hilfen): Freitext, 13 Facetten, Fach bzw. Fachbereich, Zeit, Gruppengröße, Technik, Evidenzgrad, Bedarf, Eintragsart sowie Kette (`zieltyp`) und Kettenschritt (`kettenschritt`); Treffer mit Bedarf, Eignung, Evidenzbezug und `einordnung`
+1. `search_methods` – Facettierte Suche im Katalog (307 Methoden und 4 Hilfen): Freitext, 13 Facetten, Fach bzw. Fachbereich, Zeit, Gruppengröße, Technik, Evidenzgrad, Bedarf, Eintragsart sowie Kette (`zieltyp`) und Kettenschritt (`kettenschritt`); Treffer mit Bedarf, Eignung, Evidenzbezug und `einordnung`
 2. `get_method` – Vollständiger Eintrag einer Methode oder Hilfe: 13-Facetten-Profil, Durchführung, Schnittstellen, Kernkomponenten, Risiken, Bedarf, Eignung, Evidenz mit Geltung und Evidenzbezug, Quellen und `einordnung` (Kettenschritte)
 3. `compare_methods` – Vergleicht zwei Einträge Facette für Facette, dazu Eintragsart, Bedarf, Eignung und Evidenzbezug (`unterschiede`, `verglichen`)
 4. `match_scenario` – Deterministische 5-Stufen-Zuordnung für eine Phase oder einen geprüften Ablauf mit `pflichtangaben`, `regelmeldungen`, `begleitstrang` und `planungsprofil`
@@ -202,6 +202,13 @@ Erlaubte Werte stehen als Enum im Tool-Schema. `match_scenario` liefert im Modus
 13. `classify_scenario_text` – Freitext-Klassifikation ohne LLM (Regeln, BM25/Trigram, optional Model2Vec) auf Filterskalen, Fach/Thema, Methoden und Matrix-Merkmale; `pflichtangaben` nennt, was fehlt und was angenommen würde
 14. `adapt_scenario` – Anpassung eines freien Szenarios, einer Methode (`baustein`) oder eines Arrangements an Lernvoraussetzungen: UDL-Basis, Zielkonflikte, Maßnahmen, `teilgruppenImpulse`, `teilgruppenMethoden`, `zusatzphasen`, `gesperrt` und `regelmeldungen` (auch als `POST /api/v1/adapt`)
 15. `list_differentiation_options` – Alle Lernvoraussetzungs-Merkmale (36 Variablen mit 115 Ausprägungen), 8 Schnellprofile, Personas und Handlungsebenen; je Ausprägung, ob die Tabelle Tausch oder Hilfe vorsieht; gesperrte Kategorien unter `gesperrteKategorien`
+16. `fmt3_search` – Methodensuche FMT 3.0 nach dem Eingabevertrag (wie `POST /api/v3/suche`): kompakt Zusageklasse mit Erklärung, Datengrundlage, offene Punkte als Rückfrage, Vorbehalte nach Ursache, `naechste_frage`, `zusagegrenzen`, `katalogstand` und `hinweise` für KI-Clients (`FMT3_KI_HINWEISE`); `umfang: "voll"` liefert die Rohantwort mit Entscheidungsnachweis
+17. `fmt3_contract` – Eingabevertrag 3.0: Kategorien mit Typ, Werten und Hinweis, Lernhandlungen mit Label und Definition, Beispielanfrage
+18. `fmt3_features` – Merkmale F01–F55 kompakt (Sicht, W-Fragen, Träger, Definition), Filter `sicht`/`id`, oder ein Vokabular (`vokabular`)
+19. `fmt3_method` – 3.0-Aussagen einer Methode im Klartext nach Sichten, mit Suchfähigkeit und offenen Kurationspunkten (alle Aussagen ungeprüft)
+20. `fmt3_check_differentiation` – Binnendifferenzierung E50/F50 wie `POST /api/v3/differenzierung/pruefen`
+
+Die Planungswerkzeuge (`match_scenario` im Modus `ablauf`, `build_scenario_plan`, `elaborate_scenario`, `adapt_scenario`) nennen in Beschreibung und Antwort (`ablaufvorlage`): Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche ist `fmt3_search` da.
 
 ### Remote MCP (`Streamable HTTP` – z. B. hinter Hostinger HTTPS)
 
@@ -232,7 +239,7 @@ Erlaubte Werte stehen als Enum im Tool-Schema. `match_scenario` liefert im Modus
 
 ## Architektur, Verzeichnisse & Skripte
 
-- `data/` – Single Source of Truth unter **CC BY 4.0** (`meta.json`, `vocab.json`, `ketten.json`, `crosswalk/`, `beispiele/`, `bausteine/*.json` mit **314 Einträgen**: 310 Methoden und 4 Hilfen), dazu die Regelsätze `regeln.json` (Passungsregeln), `teilgruppen.json` (Tausch oder Hilfe), `planungsprofile.json` und `weiterleitungen.json`
+- `data/` – Single Source of Truth unter **CC BY 4.0** (`meta.json`, `vocab.json`, `ketten.json`, `crosswalk/`, `beispiele/`, `bausteine/*.json` mit **311 Einträgen**: 307 Methoden und 4 Hilfen), dazu die Regelsätze `regeln.json` (Passungsregeln), `teilgruppen.json` (Tausch oder Hilfe), `planungsprofile.json` und `weiterleitungen.json`
 - `data/crosswalk/oeh-faecher.json` – Erkennungsschicht: 70 OEH-Schulfächer und 344 Hochschulfächer (Destatis) mit Zuordnung zu den acht FMT-Fachbereichen. Ein im Text genanntes Fach liefert Fachbereich und OEH-Kennung; an Methoden hängen keine Einzelfächer.
 - `packages/fmt-core/` – Abhängigkeitsfreier TypeScript-Kern (`validate`, `suche`, `zuordnung`, `semantic`, `differentiationMatrix`) & Artefakt-Generator (`dist-data/`)
 - `apps/server/` – Fastify-Server (Static SPA, REST API inkl. `/api/v1/classify`, `/api/v1/plan`, `/api/v1/assistant/briefing`, Linked Data + `w3id.org`, MCP Streamable HTTP + `stdio`, optionales Model2Vec & OpenAI-kompatibles LLM)

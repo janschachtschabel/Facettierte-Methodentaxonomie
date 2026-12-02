@@ -7,3 +7,4 @@ export * from './anzeige.js';
 export * from './suche-index.js';
 export * from './differenzierung.js';
 export * from './anpassungen.js';
+export * from './kiHinweise.js';

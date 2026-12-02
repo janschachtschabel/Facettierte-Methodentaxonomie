@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import type { FastifyInstance } from 'fastify';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
+import { fmt3 } from '@fmt/core';
 import { buildApp } from '../src/app.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -152,7 +153,10 @@ describe('Gleiche Eingaben: REST und MCP (Task A3, Lücken R22, R23, R24)', () =
       const rest = (await post('/api/v1/adapt', args)).json();
       const mcp = await call('adapt_scenario', args);
       expect(mcp.isError).toBe(false);
-      expect(ohneZeit(mcp.json())).toEqual(ohneZeit(rest));
+      // MCP nennt zusätzlich die ungeprüfte Ablaufvorlage (Regel K9); sonst dieselbe Antwort wie REST.
+      const { ablaufvorlage, ...mcpRest } = mcp.json();
+      expect(ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+      expect(ohneZeit(mcpRest)).toEqual(ohneZeit(rest));
       // lernort is checked as raum, with the same message.
       const badArgs = { baustein: 'gruppenpuzzle', lerngruppenText: '24 Kinder, 4 DaZ', lernort: 'mond' };
       const badRest = await post('/api/v1/adapt', badArgs);
@@ -185,7 +189,10 @@ describe('Gleiche Eingaben: REST und MCP (Task A3, Lücken R22, R23, R24)', () =
       const rest = (await post('/api/v1/plan', args)).json();
       const mcp = await call('build_scenario_plan', args);
       expect(mcp.isError).toBe(false);
-      expect(ohneZeit(mcp.json())).toEqual(ohneZeit(rest));
+      // MCP nennt zusätzlich die ungeprüfte Ablaufvorlage (Regel K9); sonst dieselbe Antwort wie REST.
+      const { ablaufvorlage, ...mcpPlan } = mcp.json();
+      expect(ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+      expect(ohneZeit(mcpPlan)).toEqual(ohneZeit(rest));
       expect(tool('build_scenario_plan').inputSchema.properties!.gruppen).toBeTruthy();
       expect(JSON.stringify(tool('build_scenario_plan').inputSchema.properties!.gruppen)).toContain('genannt');
     });

@@ -230,6 +230,11 @@ export interface Methode3 {
   evidenz: Evidenz3[];
   operativ: OperativeVariante[];
   kuration_offen: string[];
+  /**
+   * Nur vom Lader gesetzt, nicht Teil der gelieferten Datei: die Kennung steht in data/weiterleitungen.json, die Methode
+   * ist in einer anderen aufgegangen (Zusammenführung Z1–Z3). Bündel, REST, MCP und Suche der App führen sie nicht mehr.
+   */
+  aufgegangenIn?: string;
 }
 
 /** Methode ohne operative Projektion (für die Web-App). */
@@ -397,13 +402,36 @@ export interface Fmt3Data {
   /** JSON-Schemas des Pakets, nach Dateiname. */
   schemas: Record<string, Record<string, unknown>>;
   kopf: MethodendatenbankKopf;
-  /** Die 314 Methoden in der Reihenfolge des Kopfs. */
+  /** Die 314 gelieferten Methoden in der Reihenfolge des Kopfs; aufgegangene tragen `aufgegangenIn`. */
   methoden: Methode3[];
   altwerte: Altwerte;
+  /** Die sieben Beispielanfragen des Pakets mit Referenzantwort (data/fmt3/beispiele), sortiert nach Dateiname. */
+  beispiele: Fmt3Beispiel[];
+  /** Kuration für den Modus kuratiert (data/fmt3/kuratiert.json), nur wenn die Datei existiert. */
+  kuratiert?: { katalogrevision: number | null; assertions: Fmt3Kurationsaussage[] };
+}
+
+/** Eine Beispielanfrage (`<name>.eingabe.json`) mit der Referenzantwort des Pakets (`<name>.antwort.json`). */
+export interface Fmt3Beispiel {
+  /** Kennung der Anfrage (Feld id der Eingabe). */
+  id: string;
+  /** Dateiname ohne Endung, z. B. 01_suche_zielpassung. */
+  name: string;
+  eingabe: Record<string, unknown>;
+  antwort: Record<string, unknown>;
+}
+
+/** Aussage der Kuration (wie Fmt3Aussage der Suche). */
+export interface Fmt3Kurationsaussage {
+  scope: { variant_ref?: string; [k: string]: unknown };
+  attribute_id: string;
+  value: unknown;
+  review?: { status?: string; [k: string]: unknown };
+  [k: string]: unknown;
 }
 
 /** Alles für die Web-App, ohne die operative Projektion der Methoden. */
-export interface Fmt3Bundle extends Omit<Fmt3Data, 'methoden'> {
+export interface Fmt3Bundle extends Omit<Fmt3Data, 'methoden' | 'kuratiert'> {
   methoden: Methode3Anzeige[];
 }
 

@@ -14,7 +14,9 @@
   "alternativname": [
     "Three-Step-Interview",
     "Dreischritt-Interview",
-    "Partner-Team-Interview"
+    "Partner-Team-Interview",
+    "Partnerinterview",
+    "Wechselseitiges Interview"
   ],
   "reichweite": "r1",
   "dauerMin": 10,
@@ -37,7 +39,9 @@
   "technik": "t-keine",
   "internet": false,
   "vorbereitungMin": 5,
-  "variante": [],
+  "variante": [
+    "Kennenlern-Interview zu Kursbeginn"
+  ],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
@@ -108,7 +112,7 @@
     "Abkürzen zu bloßem Nacherzählen der eigenen Meinung",
     "Ohne klare Zeitansage und Notizpflicht geraten die Interviewphasen aus dem Gleichgewicht."
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen. Fördert aktives Zuhören durch die Verpflichtung zur späteren Wiedergabe.",
   "evidenz": [
     {
       "grad": "B",
@@ -131,6 +135,10 @@
       "url": "https://en.wikipedia.org/wiki/Cooperative_learning",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Kagan (1994): Cooperative Learning",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

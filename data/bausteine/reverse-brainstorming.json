@@ -12,7 +12,11 @@
   "kurzbeschreibung": "Statt nach Lösungen zu suchen, überlegt die Gruppe, wie man das Problem gezielt verschlimmern könnte, und kehrt die Ergebnisse dann konstruktiv um.",
   "alternativname": [
     "Umgekehrtes Brainstorming",
-    "Negativ-Brainstorming"
+    "Negativ-Brainstorming",
+    "Kopfstandmethode (Umkehrtechnik)",
+    "Kopfstandmethode",
+    "Umkehrmethode",
+    "Flip-Flop-Technik"
   ],
   "reichweite": "r1",
   "dauerMin": 10,
@@ -33,7 +37,9 @@
   "technik": "t-keine",
   "internet": false,
   "vorbereitungMin": 5,
-  "variante": [],
+  "variante": [
+    "Zur Erarbeitung von Kriterienrastern vor Präsentationen oder Gruppenarbeiten"
+  ],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
@@ -115,6 +121,12 @@
       "url": "https://de.wikipedia.org/wiki/Reverse_Brainstorming",
       "lizenz": "CC BY-SA 4.0",
       "quelltyp": "wikipedia"
+    },
+    {
+      "titel": "Wikipedia: Kopfstandtechnik",
+      "url": "https://de.wikipedia.org/wiki/Kopfstandtechnik",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

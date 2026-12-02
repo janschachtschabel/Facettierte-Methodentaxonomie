@@ -1,15 +1,44 @@
-import type { FastifyInstance, FastifyRequest } from 'fastify';
+import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { fmt3 } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
+import { openapiV3, SUCHE_LIMIT_MAX, V3_KOERPER_MAX } from './openapi-v3.js';
+
+/** Fehlerobjekt nach fehler_3.0.schema.json. */
+type V3Fehler = { fehler: 'EingabeFehler'; meldung: string; kategorie?: string };
+const eingabeFehler = (meldung: string, kategorie?: string): V3Fehler =>
+  kategorie !== undefined ? { fehler: 'EingabeFehler', meldung, kategorie } : { fehler: 'EingabeFehler', meldung };
+
+const istObjekt = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
 /**
- * Statische Endpunkte von FMT 3.0 (D5): Katalogbündel, Eingabevertrag, Merkmale, Sichten, Vokabulare, Oberflächentexte
- * und die Methodendatenbank. Suche und Differenzierung kommen in eigenen Routen hinzu.
+ * Fehler vor dem Handler (Körper kein JSON, leer, __proto__-Schlüssel, zu groß) in der Form von fehler_3.0.schema.json:
+ * 413 bleibt 413, alles andere, was der Aufrufer beheben kann (4xx), wird 422 wie jeder Eingabefehler.
+ */
+function v3Fehlerbehandlung(err: FastifyError, req: FastifyRequest, reply: FastifyReply) {
+  const status = err.statusCode ?? 500;
+  if (status >= 500) {
+    req.log.error(err);
+    return reply.code(500).send({ fehler: 'Interner Fehler.' });
+  }
+  if (status === 413) return reply.code(413).send(eingabeFehler(`Eingabe: Körper zu groß (höchstens ${V3_KOERPER_MAX / 1024} kB)`));
+  if (status === 415) return reply.code(415).send(eingabeFehler('Eingabe: erwartet wird application/json'));
+  return reply.code(422).send(eingabeFehler(`Eingabe: Körper ist kein gültiges JSON-Objekt (${err.message})`));
+}
+
+/** Gemeinsame Optionen der POST-Endpunkte: 100 kB Körper und Fehler im 3.0-Format. */
+const POST_OPTIONEN = { bodyLimit: V3_KOERPER_MAX, errorHandler: v3Fehlerbehandlung };
+
+const DIFF_FELDER = ['anfrage', 'variante', 'anpassungen', 'verfuegbar'];
+
+/**
+ * Endpunkte von FMT 3.0 (D5): Katalogbündel, Eingabevertrag, Merkmale, Sichten, Vokabulare, Oberflächentexte, die
+ * Methodendatenbank, Beispiele und OpenAPI; dazu Suche (POST /suche), Binnendifferenzierung (POST /differenzierung/pruefen)
+ * und der Baukasten (501, Stufe 2 nicht umgesetzt). Eingabefehler: HTTP 422 mit Fehlerobjekt nach fehler_3.0.schema.json.
  */
 export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   const f3 = store.fmt3;
   const vokabulare = new Map(f3.data.vokabulare.map((v) => [v.id, v]));
-  const methodenListe = f3.data.methoden.map((m) => ({
+  const methodenListe = f3.data.methoden.filter((m) => !m.aufgegangenIn).map((m) => ({
     kennung: m.kennung,
     name: m.name,
     suchfaehig: m.suchfaehig,
@@ -47,4 +76,65 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     if (!m) return reply.code(404).send({ fehler: `Unbekannte Methode „${req.params.kennung}“.` });
     return m;
   });
+
+  app.get('/api/v3/beispiele', async () => f3.data.beispiele);
+
+  const openapi = openapiV3(f3.data.schemas, [...vokabulare.keys()]);
+  app.get('/api/v3/openapi', async () => openapi);
+
+  app.post(
+    '/api/v3/suche',
+    POST_OPTIONEN,
+    async (req: FastifyRequest<{ Querystring: { modus?: unknown; limit?: unknown } }>, reply) => {
+      const q = req.query ?? {};
+      let modus: fmt3.Fmt3Modus = f3.modusStandard;
+      if (q.modus !== undefined) {
+        if (q.modus !== 'streng' && q.modus !== 'kuratiert') {
+          return reply.code(422).send(eingabeFehler(`Modus ${String(q.modus)} wird nicht angeboten (zulässig: streng, kuratiert)`, 'modus'));
+        }
+        modus = q.modus;
+      }
+      let limit: number | undefined;
+      if (q.limit !== undefined) {
+        limit = typeof q.limit === 'string' && /^\d{1,4}$/.test(q.limit) ? Number(q.limit) : NaN;
+        if (!(limit >= 1 && limit <= SUCHE_LIMIT_MAX)) {
+          return reply.code(422).send(eingabeFehler(`limit muss eine ganze Zahl von 1 bis ${SUCHE_LIMIT_MAX} sein`, 'limit'));
+        }
+      }
+      let antwort: fmt3.Fmt3Antwort;
+      try {
+        antwort = f3.suche.beantworten(req.body as fmt3.Fmt3Eingabe, modus);
+      } catch (e) {
+        if (e instanceof fmt3.Fmt3EingabeFehler) return reply.code(422).send(fmt3.fehlerAntwort(e));
+        throw e;
+      }
+      // Das Antwortschema erlaubt weitere Felder auf oberster Ebene (kein additionalProperties: false), nicht aber in den Einträgen.
+      if (limit !== undefined) return { ...antwort, liste: antwort.liste.slice(0, limit), liste_gesamt: antwort.liste.length };
+      return antwort;
+    }
+  );
+
+  app.post('/api/v3/differenzierung/pruefen', POST_OPTIONEN, async (req, reply) => {
+    const b = req.body;
+    if (!istObjekt(b)) return reply.code(422).send(eingabeFehler('Eingabe: Körper muss ein Objekt mit anfrage, variante und anpassungen sein'));
+    const fremd = Object.keys(b).filter((k) => !DIFF_FELDER.includes(k));
+    if (fremd.length) return reply.code(422).send(eingabeFehler(`Eingabe: unbekannte Felder ${fremd.join(', ')} (erlaubt: ${DIFF_FELDER.join(', ')})`));
+    const fehlt = DIFF_FELDER.slice(0, 3).filter((k) => b[k] === undefined);
+    if (fehlt.length) return reply.code(422).send(eingabeFehler(`Eingabe: es fehlt ${fehlt.join(', ')}`, fehlt[0]));
+    try {
+      return f3.differenzierung.pruefe(b.anfrage as never, b.variante as never, b.anpassungen as never, (b.verfuegbar ?? null) as never);
+    } catch (e) {
+      if (e instanceof fmt3.Fmt3DifferenzierungFehler) return reply.code(422).send(eingabeFehler(e.message));
+      throw e;
+    }
+  });
+
+  app.post('/api/v3/baukasten/pruefen', POST_OPTIONEN, async (_req, reply) =>
+    reply.code(501).send({
+      fehler: 'nicht umgesetzt',
+      meldung:
+        'Stufe 2 (Komposition) ist spezifiziert (regeln/baukasten_regeln_3.0.json), aber nicht umgesetzt; es gibt keine Planzusage. ' +
+        'Anpassungen je Teilgruppe prüft POST /api/v3/differenzierung/pruefen.'
+    })
+  );
 }

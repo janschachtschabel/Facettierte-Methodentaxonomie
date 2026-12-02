@@ -40,4 +40,5 @@ export {
   type Fmt3Variante
 } from './suche.js';
 export { pythonJson, MAX_TIEFE as FMT3_MAX_TIEFE, MAX_MELDUNG as FMT3_MAX_MELDUNG } from './pythonform.js';
+export { suchdatenAusFmt3, hatGepruefteAussagen, type Fmt3SuchdatenQuelle, type Fmt3SuchdatenOptionen } from './suche-daten.js';
 export { sha256Hex } from './sha256.js';

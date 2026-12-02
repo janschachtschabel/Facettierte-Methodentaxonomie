@@ -4,10 +4,12 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { resolveKennung } from '../kennung.js';
 import type {
   Altwerte,
   Eingabevertrag,
   Eingabevokabulare,
+  Fmt3Beispiel,
   Fmt3Bundle,
   Fmt3Data,
   MerkmaleDatei,
@@ -38,7 +40,16 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
     .map((v) => lies<Vokabular>(`vokabulare/${v.id}_3.0.json`))
     .sort((a, b) => a.id.localeCompare(b.id));
   const kopf = lies<MethodendatenbankKopf>('methodendatenbank.kopf.json');
-  const methoden = kopf.reihenfolge.map((k) => lies<Methode3>(`methoden/${k}.json`));
+  // Methoden, deren Kennung in data/weiterleitungen.json steht, sind in einer anderen aufgegangen (Zusammenführungen):
+  // Die gelieferten Dateien bleiben unverändert (Prüfsumme der Lieferung), der Lader markiert sie.
+  const weiterleitungenPfad = path.join(dataDir, 'weiterleitungen.json');
+  const weiterleitungen = fs.existsSync(weiterleitungenPfad)
+    ? (JSON.parse(fs.readFileSync(weiterleitungenPfad, 'utf8')) as Record<string, string>)
+    : {};
+  const methoden = kopf.reihenfolge.map((k) => {
+    const m = lies<Methode3>(`methoden/${k}.json`);
+    return Object.hasOwn(weiterleitungen, k) ? { ...m, aufgegangenIn: resolveKennung(k, weiterleitungen) } : m;
+  });
   const schemas = Object.fromEntries(
     fs
       .readdirSync(path.join(basis, 'schemas'))
@@ -56,6 +67,18 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
     if (!s) throw new Error(`vocab.json: Schema ${id} fehlt`);
     altwerte[id] = { titel: s.titel, werte: Object.fromEntries((s.werte || (s.gruppen || []).flatMap((g) => g.werte)).map((w) => [w.id, w.label])) };
   }
+
+  const beispiele: Fmt3Beispiel[] = fs
+    .readdirSync(path.join(basis, 'beispiele'))
+    .filter((f) => f.endsWith('.eingabe.json'))
+    .sort()
+    .map((f) => {
+      const name = f.slice(0, -'.eingabe.json'.length);
+      const eingabe = lies<Record<string, unknown>>(`beispiele/${f}`);
+      return { id: String(eingabe.id), name, eingabe, antwort: lies<Record<string, unknown>>(`beispiele/${name}.antwort.json`) };
+    });
+  const kurationsPfad = path.join(basis, 'kuratiert.json');
+  const kuratiertRoh = fs.existsSync(kurationsPfad) ? lies<Partial<NonNullable<Fmt3Data['kuratiert']>>>('kuratiert.json') : undefined;
 
   return {
     version: text('VERSION').trim(),
@@ -89,14 +112,20 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
     schemas,
     kopf,
     methoden,
-    altwerte
+    altwerte,
+    beispiele,
+    ...(kuratiertRoh ? { kuratiert: { katalogrevision: kuratiertRoh.katalogrevision ?? null, assertions: kuratiertRoh.assertions ?? [] } } : {})
   };
 }
 
-/** Bündel für die Web-App: alles außer der operativen Projektion der Methoden (die liest nur die Suche im Server). */
+/**
+ * Bündel für die Web-App: alles außer der operativen Projektion der Methoden und der Kuration (beides liest nur die Suche
+ * im Server) und ohne aufgegangene Methoden (Zusammenführungen).
+ */
 export function baueFmt3Bundle(data: Fmt3Data): Fmt3Bundle {
+  const { kuratiert: _kuratiert, ...rest } = data;
   return {
-    ...data,
-    methoden: data.methoden.map(({ operativ: _operativ, ...rest }) => rest)
+    ...rest,
+    methoden: rest.methoden.filter((m) => !m.aufgegangenIn).map(({ operativ: _operativ, ...anzeige }) => anzeige)
   };
 }

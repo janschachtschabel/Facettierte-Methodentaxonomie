@@ -58,8 +58,9 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   // Compute endpoints without their own (LLM) limit get a generous per-IP limit. Must be added before the
   // rate-limit plugin so that the plugin's own onRoute hook already sees the injected config.
   const isComputeRoute = (url: string, methods: string[]) =>
-    (url.startsWith('/api/v1/') || url === '/zuordnung') &&
-    (methods.includes('POST') || url === '/api/v1/match' || url === '/zuordnung');
+    ((url.startsWith('/api/v1/') || url === '/zuordnung') &&
+      (methods.includes('POST') || url === '/api/v1/match' || url === '/zuordnung')) ||
+    (url.startsWith('/api/v3/') && methods.includes('POST'));
   app.addHook('onRoute', (route) => {
     const methods = ([] as string[]).concat(route.method as string | string[]);
     const cfg = (route.config ?? {}) as { rateLimit?: unknown };
@@ -80,7 +81,10 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   app.addHook('preHandler', async (req, reply) => {
     if (req.method !== 'POST' || !(req.url.startsWith('/api/') || req.url.startsWith('/zuordnung'))) return;
     const field = findTooLongString(req.body);
-    if (field) return reply.code(400).send({ fehler: tooLongMessage(field) });
+    if (!field) return;
+    // FMT 3.0: jeder Eingabefehler ist 422 mit Fehlerobjekt nach fehler_3.0.schema.json.
+    if (req.url.startsWith('/api/v3/')) return reply.code(422).send({ fehler: 'EingabeFehler', meldung: tooLongMessage(field) });
+    return reply.code(400).send({ fehler: tooLongMessage(field) });
   });
 
   registerApiRoutes(app, store, config);

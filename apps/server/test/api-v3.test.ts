@@ -45,7 +45,8 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     expect(etag).toMatch(/^"[0-9a-f]{64}"$/);
     const b = r.json();
     expect(b.version).toBe('3.0.0');
-    expect(b.methoden.length).toBe(314);
+    // 314 gelieferte Methoden, davon 3 in Z1–Z3 aufgegangen.
+    expect(b.methoden.length).toBe(311);
     expect(b.methoden.some((m: object) => 'operativ' in m)).toBe(false);
     expect(b.merkmale.length).toBe(55);
     expect(b.vokabulare.length).toBe(36);
@@ -94,7 +95,10 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     const r = await get('/api/v3/methoden');
     expect(r.statusCode).toBe(200);
     const liste = r.json();
-    expect(liste.length).toBe(314);
+    // 314 gelieferte Methoden ohne die 3 in Z1–Z3 aufgegangenen (partnerinterview: vorschlag, 19 Aussagen;
+    // quellenkritik-check: vorschlag, 27; kopfstandmethode: nein, 18).
+    expect(liste.length).toBe(311);
+    for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode']) expect(liste.some((x: { kennung: string }) => x.kennung === k), k).toBe(false);
     const pf = liste.find((x: { kennung: string }) => x.kennung === 'productive-failure');
     const datei = roh('methoden/productive-failure.json');
     expect(pf).toEqual({
@@ -107,8 +111,8 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     });
     const z = { pilot: 0, vorschlag: 0, nein: 0 } as Record<string, number>;
     for (const x of liste) z[x.suchfaehig]++;
-    expect(z).toEqual({ pilot: 22, vorschlag: 50, nein: 242 });
-    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(6011);
+    expect(z).toEqual({ pilot: 22, vorschlag: 48, nein: 241 });
+    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(6011 - 19 - 27 - 18);
   });
 
   it('GET /api/v3/methoden/:kennung: ganze 3.0-Datei, frühere Kennung aufgelöst, sonst 404', async () => {
@@ -119,6 +123,16 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     const alt = await get('/api/v3/methoden/dreischritt-interview');
     expect(alt.statusCode).toBe(200);
     expect(alt.json().kennung).toBe('drei-schritt-interview');
+    // Zusammenführungen Z1–Z3: die aufgegangenen Kennungen führen zur behaltenen Methode.
+    for (const [k, ziel] of [
+      ['partnerinterview', 'drei-schritt-interview'],
+      ['quellenkritik-check', 'quellenkritik-faktencheck'],
+      ['kopfstandmethode', 'reverse-brainstorming']
+    ]) {
+      const r = await get(`/api/v3/methoden/${k}`);
+      expect(r.statusCode, k).toBe(200);
+      expect(r.json().kennung, k).toBe(ziel);
+    }
     const fehlt = await get('/api/v3/methoden/gibtsnicht');
     expect(fehlt.statusCode).toBe(404);
     expect(fehlt.json()).toEqual({ fehler: 'Unbekannte Methode „gibtsnicht“.' });

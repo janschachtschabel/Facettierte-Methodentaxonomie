@@ -1,0 +1,31 @@
+{
+ "zweck": "Kurzbeschreibung und Durchführung der in Z1–Z3 aufgegangenen Bausteine (Stand vor der Zusammenführung, Commit 216efb4). Nur für den Goldtest der Suche, der gegen den vollständigen gelieferten Katalog (315 Varianten) läuft: die Textnähe braucht die Dokumenttexte aller Varianten.",
+ "bausteine": {
+  "partnerinterview": {
+   "kurzbeschreibung": "Zwei Personen befragen sich wechselseitig zu einem Thema und stellen anschließend die Position ihres Gegenübers in einer Vierergruppe vor.",
+   "durchfuehrung": [
+    "Leitfragen ausgeben und Paare bilden",
+    "A interviewt B und macht Notizen (3 min)",
+    "Rollenwechsel: B interviewt A (3 min)",
+    "Zwei Paare bilden eine Vierergruppe; jeder stellt kurz die Antworten des Partners vor"
+   ]
+  },
+  "quellenkritik-check": {
+   "kurzbeschreibung": "Lernende überprüfen Websites, Medienbeiträge oder KI-Ausgaben systematisch anhand transparenter Gütekriterien (Urheberschaft, Belege, Interessen, Aktualität, Gegenprüfung im Netz).",
+   "durchfuehrung": [
+    "Zwei bis drei kontrastierende Quellen (z. B. seriöser Fachartikel, interessengeleitete Lobbyseite, Wikipedia-Eintrag oder KI-Antwort) vorgeben",
+    "Prüfraster einführen: Wer steckt dahinter? Welche Belege werden genannt? Was sagen unabhängige Drittquellen (Lateral Reading)?",
+    "Paare oder Kleingruppen prüfen je eine Quelle und halten Befunde samt Beleg-Links im Prüfprotokoll fest",
+    "Urteile im Plenum vergleichen, typische Täuschungsmerkmale herausarbeiten und eine kompakte Klassen-Checkliste sichern"
+   ]
+  },
+  "kopfstandmethode": {
+   "kurzbeschreibung": "Ein Problem wird absichtlich ins Gegenteil verkehrt („Wie scheitert man garantiert?“), um Denkblockaden zu lösen und die Antworten anschließend in konstruktive Lösungen umzukehren.",
+   "durchfuehrung": [
+    "Ausgangsfrage ins Gegenteil verkehren („Wie hält man garantiert das schlechteste Referat?“)",
+    "5 min lang konkrete Sabotage-Ideen sammeln",
+    "Jeden Punkt gezielt in ein konstruktives Qualitätskriterium umkehren und ordnen"
+   ]
+  }
+ }
+}

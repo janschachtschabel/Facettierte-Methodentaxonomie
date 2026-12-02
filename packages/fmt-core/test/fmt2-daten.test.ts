@@ -37,7 +37,10 @@ describe('FMT 2.0: Daten nach Durchsicht 1', () => {
     const mit = D.bausteine.filter((b) => 'lernort' in roh(b) || 'raum' in roh(b)).map((b) => b.kennung);
     expect(mit).toEqual([]);
     // The room texts survive as raumhinweis.
-    const hinweise = Object.entries(ALT).filter(([, a]) => a.raum).map(([k]) => k);
+    // Die Vorlage stammt von vor den Zusammenführungen Z1–Z3; aufgegangene Methoden (weiterleitungen.json) fehlen im Bestand.
+    const hinweise = Object.entries(ALT)
+      .filter(([k, a]) => a.raum && !D.weiterleitungen?.[k])
+      .map(([k]) => k);
     expect(hinweise.length).toBeGreaterThan(100);
     for (const k of hinweise) expect(D.bausteine.find((b) => b.kennung === k)!.raumhinweis, k).toBe(ALT[k].raum);
     expect(werte('lernort').size).toBe(0);
