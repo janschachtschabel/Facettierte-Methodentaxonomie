@@ -1,6 +1,7 @@
 import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { fmt3 } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
+import { fmt3InterneMeldung } from '../fmt3-antworten.js';
 import { openapiV3, SUCHE_LIMIT_MAX, V3_KOERPER_MAX } from './openapi-v3.js';
 
 /** Fehlerobjekt nach fehler_3.0.schema.json. */
@@ -17,8 +18,9 @@ const istObjekt = (v: unknown): v is Record<string, unknown> => typeof v === 'ob
 function v3Fehlerbehandlung(err: FastifyError, req: FastifyRequest, reply: FastifyReply) {
   const status = err.statusCode ?? 500;
   if (status >= 500) {
-    req.log.error(err);
-    return reply.code(500).send({ fehler: 'Interner Fehler.' });
+    // Kurations- und Prüferfehler und alles Unerwartete: Einzelheiten nur ins Log, nach außen eine neutrale Meldung.
+    req.log.error({ err }, 'FMT 3.0: interner Fehler');
+    return reply.code(500).send({ fehler: 'Interner Fehler.', meldung: fmt3InterneMeldung(err) });
   }
   if (status === 413) return reply.code(413).send(eingabeFehler(`Eingabe: Körper zu groß (höchstens ${V3_KOERPER_MAX / 1024} kB)`));
   if (status === 415) return reply.code(415).send(eingabeFehler('Eingabe: erwartet wird application/json'));

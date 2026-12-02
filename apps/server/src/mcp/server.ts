@@ -61,7 +61,7 @@ import {
 } from '../llm/briefings.js';
 import { LLM_BUDGET_EXCEEDED, serverLlmBudget } from '../llm/budget.js';
 import { MAX_TEXT_CHARS } from '../routes/validation.js';
-import { fmt3Merkmale, fmt3Methode, fmt3SucheKompakt, fmt3Vertrag, fmt3Vokabular } from '../fmt3-antworten.js';
+import { fmt3InterneMeldung, fmt3Merkmale, fmt3Methode, fmt3SucheKompakt, fmt3Vertrag, fmt3Vokabular } from '../fmt3-antworten.js';
 import { SUCHE_LIMIT_MAX } from '../routes/openapi-v3.js';
 import { applySubjectFilter } from '../routes/api.js';
 
@@ -78,7 +78,12 @@ const RUECKFRAGE = 'Lies pflichtangaben.fehlt und frage nach (eine kurze Frage, 
 /** Server instructions for the calling AI; the text lives in the core so ApiMcpPage shows the same. */
 export { MCP_HINWEISE };
 
-export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): McpServer {
+/** Log of the MCP server (pino-like: object first); in HTTP the request log, in stdio stderr. */
+export interface McpLog {
+  error: (obj: Record<string, unknown>, msg?: string) => void;
+}
+
+export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, optionen: { log?: McpLog } = {}): McpServer {
   const effectiveConfig = config ?? loadConfig();
   // The WLO search reads subjects and subject areas from the catalogue; set here so the stdio server has them too.
   setWloSubjectLookup((name) => store.subjects.schulfachUri(name));
@@ -1079,6 +1084,11 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
     content: [{ type: 'text' as const, text: JSON.stringify(fehler) }],
     isError: true
   });
+  /** Kein Eingabefehler (Kuration, Prüfer, Unerwartetes): Einzelheiten ins Log, nach außen eine neutrale Meldung. */
+  const fmt3Intern = (e: unknown) => {
+    optionen.log?.error({ err: e }, 'FMT 3.0: interner Fehler');
+    return errorResult(fmt3InterneMeldung(e));
+  };
   const vokabularIds = f3.data.vokabulare.map((v) => v.id) as [string, ...string[]];
 
   // 16. fmt3_search
@@ -1107,7 +1117,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
         antwort = f3.suche.beantworten({ id: id ?? 'mcp', ...rest } as fmt3.Fmt3Eingabe, f3.modusStandard);
       } catch (e) {
         if (e instanceof fmt3.Fmt3EingabeFehler) return fmt3Fehler(fmt3.fehlerAntwort(e));
-        return errorResult(e instanceof Error ? e.message : 'Suche fehlgeschlagen.');
+        return fmt3Intern(e);
       }
       return textResult(umfang === 'voll' ? antwort : fmt3SucheKompakt(f3, antwort, limit));
     }
@@ -1168,7 +1178,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig): 
         return textResult(f3.differenzierung.pruefe(anfrage as never, variante as never, anpassungen as never, (verfuegbar ?? null) as never));
       } catch (e) {
         if (e instanceof fmt3.Fmt3DifferenzierungFehler) return fmt3Fehler({ fehler: 'EingabeFehler', meldung: e.message });
-        return errorResult(e instanceof Error ? e.message : 'Prüfung fehlgeschlagen.');
+        return fmt3Intern(e);
       }
     }
   );

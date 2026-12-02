@@ -117,6 +117,16 @@ export function fmt3SucheKompakt(f3: Fmt3Store, antwort: fmt3.Fmt3Antwort, limit
   };
 }
 
+/**
+ * Neutrale Meldung für Fehler, die nicht an der Eingabe liegen (REST 500, MCP isError). Ihr Text verrät keine internen
+ * Details (Kurationsaussage, Pfade, Prüferzeilen); die liegen nur im Log.
+ */
+export function fmt3InterneMeldung(e: unknown): string {
+  if (e instanceof fmt3.Fmt3KurationFehler) return 'Die Kurationsdaten des Katalogs sind fehlerhaft; die Suche ist derzeit nicht möglich. Der Fehler ist protokolliert.';
+  if (e instanceof fmt3.Fmt3PrueferFehler) return 'Die Prüfung der Anfrage ist intern fehlgeschlagen; die Anfrage selbst ist gültig. Der Fehler ist protokolliert.';
+  return 'Die Anfrage konnte wegen eines internen Fehlers nicht bearbeitet werden. Der Fehler ist protokolliert.';
+}
+
 /** Eingabevertrag für fmt3_contract: Kategorien mit Typ, Werten, Hinweis; Lernhandlungen mit Label und Definition. */
 export function fmt3Vertrag(f3: Fmt3Store) {
   const v = f3.data.eingabevertrag;
