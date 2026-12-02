@@ -8,6 +8,7 @@ import type { Fmt3Store } from './catalog-store.js';
 
 const OPERATOR: Record<string, string> = { ne: 'nicht', eq: 'gleich', ge: 'mindestens', le: 'höchstens', contains: 'enthält' };
 const WERT_KLARTEXT: Record<string, string> = { none: 'kein Vorwissen', solid: 'solides Vorwissen', primar: 'Primarstufe' };
+const GELTUNG_KLARTEXT: Record<string, string> = { 'phase:zuhause': 'Zeitfenster zu Hause', 'phase:praesenz': 'Zeitfenster in Präsenz' };
 
 const schluesselName = fmt3.merkmalKlartext;
 
@@ -40,11 +41,35 @@ function katalogHinweis(f3: Fmt3Store, e: Eintrag, anforderung: string): string 
 
 const vorlage = (text: string, werte: Record<string, string>) => text.replace(/\{(\w+)\}/g, (_, k: string) => werte[k] ?? `{${k}}`);
 
-/** Offene Punkte eines Eintrags im Klartext: Rückfragetext je Merkmal aus ui_texte, sonst „Noch offen: …“. */
+/**
+ * Die Angabe der Anfrage, die eine Anforderung stellt oder in ihre Prüfung eingeht („kategorie: wert“), sonst undefined.
+ * Grundlage ist der Entscheidungsnachweis des Kerns (Ziele und Befunde je Angabe).
+ */
+function angabeZu(f3: Fmt3Store, e: Eintrag, id: string): string | undefined {
+  const schritt = e.entscheidungsnachweis.find((s) => s.ziele.includes(id) || s.befunde.some((b) => b.befund === id));
+  return schritt ? `${schritt.kategorie}: ${wertText(f3, schritt.wert)}` : undefined;
+}
+
+/**
+ * Offene Punkte eines Eintrags im Klartext. Hat die Anfrage die Angabe gemacht, ist der Punkt offen, weil die
+ * Katalogangabe der Methode ungeprüft ist oder fehlt: „Noch offen: …“ mit der Angabe, keine Rückfrage. Nur wenn die
+ * Angabe fehlt, steht der Rückfragetext je Merkmal aus ui_texte (wie naechste_frage, die nur Ungenanntes erfragt).
+ */
 function offenText(f3: Fmt3Store, ui: Ui, e: Eintrag): string[] {
   const texte = e.offen.map((id) => {
     const n = e.nachweise.find((x) => x.anforderung === id);
     const merkmal = n?.merkmal ?? id;
+    const angabe = angabeZu(f3, e, id);
+    const gegeben = angabe !== undefined || n?.herkunft === 'request' || (n?.fakt_quelle ?? []).some((q) => q.startsWith('scenario:'));
+    if (gegeben) {
+      const zusatz = angabe !== undefined ? `Angabe der Anfrage ${angabe}; ` : '';
+      return vorlage(ui.ursachen.offen.vorlage, { bedingung: `${schluesselName(merkmal)} (${zusatz}die Katalogangabe der Methode ist ungeprüft oder fehlt)` });
+    }
+    // Eine Bedingung mit Geltung (z. B. Zeitfenster zu Hause) fragt nicht nach der allgemeinen Angabe, die ui_texte erfragt.
+    const geltung = Object.values(f3.bedingungen.get(id)?.scope ?? {}).filter((g): g is string => typeof g === 'string');
+    if (geltung.length) {
+      return vorlage(ui.ursachen.offen.vorlage, { bedingung: `${schluesselName(merkmal)} (Geltung: ${geltung.map((g) => GELTUNG_KLARTEXT[g] ?? g).join(', ')})` });
+    }
     return ui.rueckfragen[merkmal] ?? vorlage(ui.ursachen.offen.vorlage, { bedingung: schluesselName(merkmal) });
   });
   return [...new Set(texte)];
