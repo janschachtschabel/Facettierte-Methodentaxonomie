@@ -89,6 +89,22 @@ describe('MCP FMT 3.0', () => {
       for (const t of offen) expect(Object.values(UI.rueckfragen).includes(t) || t.startsWith('Noch offen: ')).toBe(true);
     });
 
+    it('verlangte Tätigkeit: je Eintrag steht, ob der Katalog sie nennt; die Abdeckung wird einmal gesagt', async () => {
+      const { json } = await rufe('fmt3_search', { id: 'M1t', angaben: { handlung: 'act.explain', anzahl: 26 }, limit: 400 });
+      const mit = json.liste.filter((e: { taetigkeit: string }) => e.taetigkeit.startsWith('Der Katalog nennt'));
+      const ohne = json.liste.filter((e: { taetigkeit: string }) => e.taetigkeit.startsWith('Zur verlangten Tätigkeit trägt der Katalog'));
+      expect(mit.map((e: { kennung: string }) => e.kennung)).toContain('tps');
+      expect(ohne.map((e: { kennung: string }) => e.kennung)).toContain('ampelabfrage');
+      expect(mit.length + ohne.length).toBe(json.liste.length);
+      expect(json.katalogabdeckung).toContain(`Nur für ${mit.length} von ${json.liste_gesamt} Einträgen`);
+      for (const e of ohne) expect(e.offen.some((t: string) => t.includes('die Katalogangabe der Methode fehlt'))).toBe(true);
+      for (const e of mit) expect(e.offen.some((t: string) => t.includes('die Katalogangabe der Methode ist ungeprüft)'))).toBe(true);
+      // Ohne verlangte Tätigkeit: kein Feld, kein Satz.
+      const ohneHandlung = await rufe('fmt3_search', { id: 'M1u', angaben: { anzahl: 26 }, limit: 5 });
+      expect(ohneHandlung.json).not.toHaveProperty('katalogabdeckung');
+      for (const e of ohneHandlung.json.liste ?? []) expect(e).not.toHaveProperty('taetigkeit');
+    });
+
     it('keine Rückfrage nach Angaben, die die Anfrage schon macht (handlung, anzahl, zeit); offen bleibt die Katalogangabe', async () => {
       const angaben = { handlung: 'act.explain', anzahl: 26, zeit: 15 };
       const { json } = await rufe('fmt3_search', { id: 'M1b', angaben, limit: 400 });
