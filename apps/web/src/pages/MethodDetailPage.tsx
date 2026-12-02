@@ -352,7 +352,10 @@ export function MethodDetailPage() {
       {!istHilfe(b) && (
         <section style={{ marginTop: 32 }}>
           <h2>Schnittstelle &amp; Anschlussfähigkeit</h2>
-          <InterfaceFlow baustein={b} allBlocks={bundle.bausteine} labelOf={labelOf} />
+          {/* On narrow screens the flow scrolls sideways instead of widening the page. */}
+          <div className="scroll" style={{ marginTop: 0 }}>
+            <InterfaceFlow baustein={b} allBlocks={bundle.bausteine} labelOf={labelOf} />
+          </div>
         </section>
       )}
 

@@ -303,6 +303,11 @@
   margin: 0;
 }
 
+/* A grid item may shrink below the width of its one-line texts (otherwise a single column overflows on phones). */
+.catalog-grid > .method-card {
+  min-width: 0;
+}
+
 .method-card-lh {
   font-family: var(--display);
   font-size: 13px;
@@ -321,7 +326,16 @@
 
 .filter-gruppen {
   display: grid;
-  gap: 12px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 12px 24px;
+}
+
+.filter-gruppen .filter-grid {
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+}
+
+.filter-gruppe label:has(> input[type='checkbox']) {
+  white-space: nowrap;
 }
 
 .filter-gruppe {
