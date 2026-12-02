@@ -398,7 +398,8 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   {
     id: 'daz',
     label: 'DaZ & Sprachsensibel',
-    re: /\b(?:daz|deutsch als zweitsprache|sprachsensib\w*|sprachf[oö]rder\w*|wenig\s+deutsch|mehrsprachig\w*|nicht-?muttersprach\w*)/i,
+    // „Sprachförderung als Thema“, „zum Thema Sprachförderung“ oder „über Sprachförderung“ ist ein Inhalt, keine Gruppe.
+    re: /\b(?:daz|deutsch als zweitsprache|sprachsensib\w*|(?<!(?:^|[^a-zäöüß])(?:[uü]ber|thema)\s+)sprachf[oö]rder(?!\w*\s+als\s+thema)\w*|wenig\s+deutsch|mehrsprachig\w*|nicht-?muttersprach\w*)/i,
     countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:daz|deutsch als zweitsprache|sprachf[oö]rder\w*)/i,
     selectedValues: {
       sprachkompetenz: 'sprachkompetenz-gering',
@@ -530,7 +531,8 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   {
     id: 'sehen',
     label: 'Sehbeeinträchtigung (Kontrast & Audio)',
-    re: /\b(?:sehbeeintr[aä]cht\w*|sehbehindert\w*|blind\w*|sehschw[aä]ch\w*)/i,
+    // „der blinde Fleck“ (Biologie) ist keine Sehbeeinträchtigung.
+    re: /\b(?:sehbeeintr[aä]cht\w*|sehbehindert\w*|blind(?!e[nrs]?\s+fleck)\w*|sehschw[aä]ch\w*)/i,
     countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:sehbeeintr[aä]cht\w*|sehbehindert\w*)/i,
     selectedValues: {
       'foerderbedarf-sehen': 'foerderbedarf-sehen-deutlich'
@@ -640,7 +642,10 @@ const STICHWORT_GRUPPEN = ['hoeren', 'sehen', 'motorik', 'daz', 'foerder-lernen'
 const TEIL_STICHWORTE: Array<{ ohne: string[]; re: RegExp }> = [
   { ohne: ['motorik'], re: /\bmobilit[aä]t\b|\bgehbehindert\w*/i },
   { ohne: ['daz'], re: /\bsprachstand\w*/i },
-  { ohne: ['foerder-lernen', 'motorik'], re: /\bf[oö]rderbedarf\w*/i }
+  { ohne: ['foerder-lernen', 'motorik'], re: /\bf[oö]rderbedarf\w*/i },
+  // Nur Hinweis, keine Planung: ein Hörgerät oder fehlende Deutschkenntnisse nach einem Zahlwort.
+  { ohne: ['hoeren'], re: /\bh[oö]rger[aä]t\w*/i },
+  { ohne: ['daz'], re: /\b(?:ohne|keine)\s+deutschkenntnis\w*/i }
 ];
 const NACH_TEIL = new RegExp(String.raw`\b(?:${TEIL_ZAHLWORT}|\d{1,3})\s+(?:\S+\s+){0,4}?$`, 'i');
 

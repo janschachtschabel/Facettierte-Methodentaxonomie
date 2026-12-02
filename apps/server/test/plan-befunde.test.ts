@@ -144,6 +144,27 @@ describe('Szenariotest /plan: Befunde B1–B5 (REST und MCP)', () => {
     }
   });
 
+  it('Review b/c: kein Teilgruppenhinweis für „blinder Fleck“ und „Sprachförderung als Thema“; Hörgerät und ohne Deutschkenntnisse geben einen', async () => {
+    for (const text of [
+      'Biologie Klasse 9, 26 Lernende, 45 Minuten, Auge, der blinde Fleck',
+      'Deutsch Klasse 11, 24 Lernende, 90 Minuten, Erörterung, Sprachförderung als Thema einer Erörterung'
+    ]) {
+      const p = await rest({ text });
+      expect((p.hinweise as string[]).some((x) => x.startsWith('Im Text ist eine Teilgruppe genannt')), text).toBe(false);
+    }
+    const faelle: Array<[string, string]> = [
+      ['Englisch Klasse 6, 25 Lernende, ein Kind mit Hörgerät, 45 Minuten Vokabeln wiederholen', 'Hörgerät'],
+      ['Englisch Klasse 6, 25 Lernende, zwei Kinder ohne Deutschkenntnisse, 45 Minuten Vokabeln wiederholen', 'ohne Deutschkenntnisse']
+    ];
+    for (const [text, stichwort] of faelle) {
+      for (const p of [await rest({ text }), await mcp({ text })]) {
+        expect(p.hinweise, text).toContain(
+          `Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nicht in die Planung eingegangen. Als Teilgruppe im Feld gruppen angeben.`
+        );
+      }
+    }
+  });
+
   it('B3: mit genannter Zeit bleibt der bisherige Hinweis', async () => {
     const p = await rest({ text: 'Deutsch Klasse 1, 22 Kinder, 20 Minuten, Bildergeschichte beschreiben' });
     expect(p.modus).toBe('phase');

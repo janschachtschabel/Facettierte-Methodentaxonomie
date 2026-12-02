@@ -248,6 +248,32 @@ describe('Review a: Gesamtdauer vor Teilzeiten', () => {
   });
 });
 
+describe('Review b/c: Teilgruppen-Stichworte', () => {
+  it('b) „der blinde Fleck“ und „Sprachförderung als Thema“ sind keine Teilgruppe', () => {
+    for (const text of [
+      'Biologie Klasse 9, 45 Minuten, Auge, der blinde Fleck',
+      'Biologie Klasse 9, 45 Minuten, Versuch zum blinden Fleck',
+      'Deutsch Klasse 11, 90 Minuten, Erörterung, Sprachförderung als Thema einer Erörterung',
+      'Deutsch Klasse 11, 90 Minuten, Erörterung zum Thema Sprachförderung',
+      'Politik Klasse 10, 45 Minuten, Debatte über Sprachförderung in Kitas'
+    ]) {
+      expect(teilgruppenStichworte(text), text).toEqual([]);
+    }
+    // Gegenproben: die Teilgruppe bleibt.
+    expect(teilgruppenStichworte('Englisch Klasse 6, 26 Lernende, 45 Minuten, ein blinder Schüler')).toEqual([{ stichwort: 'blinder', gruppe: 'sehen' }]);
+    expect(teilgruppenStichworte('Mathe Klasse 5, 24 Kinder, 45 Minuten, drei Kinder mit Sprachförderung')).toEqual([
+      { stichwort: 'Sprachförderung', gruppe: 'daz' }
+    ]);
+  });
+
+  it('c) „Hörgerät“ und „ohne Deutschkenntnisse“ nach einem Zahlwort werden als Stichwort genannt', () => {
+    expect(teilgruppenStichworte('Englisch Klasse 6, 25 Lernende, ein Kind mit Hörgerät, 45 Minuten Vokabeln')).toEqual([{ stichwort: 'Hörgerät' }]);
+    expect(teilgruppenStichworte('Englisch Klasse 6, 25 Lernende, zwei Kinder ohne Deutschkenntnisse, 45 Minuten Vokabeln')).toEqual([
+      { stichwort: 'ohne Deutschkenntnisse' }
+    ]);
+  });
+});
+
 describe('B2: Raumwörter', () => {
   const raum = (text: string) => M.lesen(text).kriterien.raum;
 
