@@ -154,6 +154,45 @@ describe('B5: Teilgruppen im Text', () => {
   });
 });
 
+describe('Review W1: ganze Lerngruppe mit Zahlwort ist keine Teilgruppe', () => {
+  const GANZE_GRUPPE = [
+    'Förderschule, meine sechs Schüler können noch nicht lesen, 45 Minuten Sachunterricht Haustiere',
+    'Alphabetisierungskurs, die acht Teilnehmenden können nicht lesen und schreiben, 60 Minuten, Thema Einkaufen',
+    'Alle zehn Kinder können nicht lesen, Klasse 1, 45 Minuten, Thema Herbst'
+  ];
+
+  it('Artikel, Possessiv oder „alle“ vor dem Zahlwort: ohneSchrift bleibt, kein Teilgruppen-Stichwort', () => {
+    for (const text of GANZE_GRUPPE) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toEqual(['lesen', 'schreiben']);
+      expect(teilgruppenStichworte(text), text).toEqual([]);
+    }
+  });
+
+  it('ein Zahlwort ohne größere Kopfzahl im Text ist die ganze Gruppe', () => {
+    const text = 'Förderschule, sechs Schüler können noch nicht lesen, 45 Minuten Sachunterricht Haustiere';
+    expect(M.lesen(text).kriterien.ohneSchrift).toEqual(['lesen', 'schreiben']);
+    expect(teilgruppenStichworte(text)).toEqual([]);
+  });
+
+  it('Gegenproben: Zahlwort oder Ziffer mit größerer Kopfzahl bleibt Teilgruppe', () => {
+    for (const text of [
+      'Deutsch Klasse 1, 22 Kinder, 45 Minuten, Bildergeschichte, 3 Kinder können nicht lesen',
+      'Klasse 3, 24 Kinder, zwei können noch nicht lesen',
+      'Klasse 3, 24 Kinder, 45 Minuten, davon zwei können noch nicht lesen'
+    ]) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toBeUndefined();
+      expect(teilgruppenStichworte(text).length, text).toBe(1);
+    }
+    for (const text of [
+      'Klasse 1, 22 Kinder können noch nicht lesen, 45 Minuten',
+      'Klasse 1, 45 Minuten, die Kinder können noch nicht lesen',
+      'Klasse 1, 45 Minuten, die Hälfte der Klasse kann noch nicht lesen'
+    ]) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toEqual(['lesen', 'schreiben']);
+    }
+  });
+});
+
 describe('B2: Raumwörter', () => {
   const raum = (text: string) => M.lesen(text).kriterien.raum;
 

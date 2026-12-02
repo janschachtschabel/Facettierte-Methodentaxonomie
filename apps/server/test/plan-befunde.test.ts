@@ -119,6 +119,23 @@ describe('Szenariotest /plan: Befunde B1–B5 (REST und MCP)', () => {
     }
   });
 
+  it('Review W1: ganze Lerngruppe mit Zahlwort behält ohneSchrift und bekommt keinen Teilgruppenhinweis, REST wie MCP', async () => {
+    for (const text of [
+      'Förderschule, meine sechs Schüler können noch nicht lesen, 45 Minuten Sachunterricht Haustiere',
+      'Alphabetisierungskurs, die acht Teilnehmenden können nicht lesen und schreiben, 60 Minuten, Thema Einkaufen',
+      'Alle zehn Kinder können nicht lesen, Klasse 1, 45 Minuten, Thema Herbst'
+    ]) {
+      for (const p of [await rest({ text }), await mcp({ text })]) {
+        expect(p.erkannteKriterien.ohneSchrift, text).toEqual(['lesen', 'schreiben']);
+        expect((p.hinweise as string[]).some((x) => x.startsWith('Im Text ist eine Teilgruppe genannt')), text).toBe(false);
+      }
+    }
+    // Gegenprobe: Zahlwort mit größerer Kopfzahl bleibt Teilgruppe.
+    const teil = await rest({ text: 'Deutsch Klasse 3, 24 Kinder, 45 Minuten, Thema Herbst, zwei können noch nicht lesen' });
+    expect(teil.erkannteKriterien.ohneSchrift).toBeUndefined();
+    expect((teil.hinweise as string[]).some((x) => x.startsWith('Im Text ist eine Teilgruppe genannt'))).toBe(true);
+  });
+
   it('B3: mit genannter Zeit bleibt der bisherige Hinweis', async () => {
     const p = await rest({ text: 'Deutsch Klasse 1, 22 Kinder, 20 Minuten, Bildergeschichte beschreiben' });
     expect(p.modus).toBe('phase');
