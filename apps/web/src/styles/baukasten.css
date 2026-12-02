@@ -609,8 +609,13 @@ textarea.bk-feld {
   min-width: 0;
   white-space: nowrap;
 }
+.bk-lineal {
+  position: relative;
+}
 .bk-lineal-ende {
-  text-align: right;
+  position: absolute;
+  right: 0;
+  top: 0;
 }
 .bk-block {
   min-width: 0;

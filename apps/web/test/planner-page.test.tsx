@@ -50,8 +50,24 @@ const renderPlanner = () =>
       <PlannerPage />
     </MemoryRouter>
   );
-const stepButton = (n: number) =>
-  within(screen.getByRole('navigation', { name: 'Planungsschritte' })).getAllByRole('button')[n - 1] as HTMLButtonElement;
+/** Station der Schrittleiste (1 Vorhaben, 2 Ablauf, 3 Szenario); auch erreichbar, während ein Blatt offen ist. */
+const station = (n: 1 | 2 | 3) =>
+  within(screen.getByRole('navigation', { name: 'Planungsschritte', hidden: true })).getAllByRole('button', { hidden: true })[n - 1] as HTMLButtonElement;
+const blattSchliessen = () => {
+  const blatt = screen.queryByRole('dialog');
+  if (blatt) fireEvent.click(within(blatt).getByRole('button', { name: 'Schließen' }));
+};
+/**
+ * Die früheren fünf Schritte auf den drei Stationen (Paket 7): 1 Vorhaben, 2 Ablauf, 3 Teilgruppen als Blatt auf der
+ * Arbeitsfläche, 4 Material und 5 Entwurf in der Station „Szenario“.
+ */
+const zuSchritt = (n: 1 | 2 | 3 | 4 | 5) => {
+  blattSchliessen();
+  if (n === 1) fireEvent.click(station(1));
+  else if (n === 2 || n === 3) fireEvent.click(station(2));
+  else fireEvent.click(station(3));
+  if (n === 3) fireEvent.click(screen.getAllByRole('button', { name: /^Teilgruppen (einrichten|bearbeiten)$/ })[0]);
+};
 const propose = (text: string) => {
   fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: text } });
   fireEvent.click(screen.getByRole('button', { name: /Ablauf vorschlagen/ }));
@@ -66,8 +82,8 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     expect(chips.every((c) => c.getAttribute('aria-pressed') === 'false')).toBe(true);
     expect(screen.getByText(/Nichts ausgewählt/)).toBeTruthy();
     expect((screen.getByRole('button', { name: /Ablauf vorschlagen/ }) as HTMLButtonElement).disabled).toBe(true);
-    expect([3, 4, 5].every((n) => stepButton(n).disabled)).toBe(true);
-    expect(stepButton(2).disabled).toBe(false);
+    expect(station(3).disabled).toBe(true);
+    expect(station(2).disabled).toBe(false);
   });
 
   it('Raum hat keine Vorauswahl; Eigenschaften erscheinen erst nach der Wahl', () => {
@@ -95,7 +111,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     expect(req.raumBietet).toBeUndefined();
     expect(req.ohneSchrift).toBeUndefined();
 
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     fireEvent.click(screen.getByLabelText('Wand oder Tafel'));
     fireEvent.click(screen.getByLabelText('Die Lernenden können noch nicht lesen'));
     fireEvent.change(screen.getByLabelText('Termine'), { target: { value: '3' } });
@@ -106,7 +122,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     expect(req.ohneSchrift).toEqual(['lesen']);
     expect(req.termine).toBe(3);
 
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     fireEvent.click(screen.getByLabelText('Die Lernenden können noch nicht schreiben'));
     propose('Statistik Hypothesentests, 90 Minuten');
     expect(spy.mock.calls.at(-1)![0]!.ohneSchrift).toEqual(['lesen', 'schreiben']);
@@ -116,7 +132,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
   it('zeigt in Schritt 2, was angenommen wurde, mit einem Weg zurück zu Schritt 1', () => {
     renderPlanner();
     propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende');
-    expect(stepButton(2).getAttribute('aria-current')).toBe('step');
+    expect(station(2).getAttribute('aria-current')).toBe('step');
     const box = screen.getByRole('region', { name: 'Angenommen' });
     expect(within(box).getByText('Raum nicht angegeben: Klassenraum angenommen.')).toBeTruthy();
     // Only what was assumed for a missing detail stands under "Angenommen"; other notes on the plan stand apart.
@@ -124,7 +140,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     const hinweise = screen.getByRole('region', { name: 'Hinweise zum Ablauf' });
     expect(within(hinweise).getByText(/Keine Angabe zur Ausstattung/)).toBeTruthy();
     fireEvent.click(within(box).getByRole('button', { name: /Angaben in Schritt 1 ändern/ }));
-    expect(stepButton(1).getAttribute('aria-current')).toBe('step');
+    expect(station(1).getAttribute('aria-current')).toBe('step');
   });
 
   it('Hinweis zum Raum nennt die Sporthalle im Fach Sport', () => {
@@ -153,7 +169,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     renderPlanner();
     fireEvent.click(screen.getByRole('button', { name: /Gespeichert \(1\)/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     expect((screen.getByLabelText('Raum') as HTMLSelectElement).value).toBe('bewegungsraum');
     expect((screen.getByLabelText('Die Lernenden können noch nicht lesen') as HTMLInputElement).checked).toBe(true);
     expect((screen.getByLabelText('Die Lernenden können noch nicht schreiben') as HTMLInputElement).checked).toBe(true);
@@ -182,12 +198,13 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
   it('zeigt in Schritt 2 nur die Regelgruppe, auch wenn der Text Teilgruppen nennt', () => {
     renderPlanner();
     propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende, davon 5 DaZ-Kinder');
-    expect(stepButton(2).getAttribute('aria-current')).toBe('step');
+    expect(station(2).getAttribute('aria-current')).toBe('step');
     const table = screen.getByRole('table');
     expect(within(table).getByText(/Regelgruppe \(ganze Klasse\)/)).toBeTruthy();
     expect(within(table).queryByText(/DaZ & Sprachsensibel/)).toBeNull();
     expect(screen.getByText(/sind vorgemerkt/)).toBeTruthy();
-    expect(stepButton(3).disabled).toBe(false);
+    expect(station(3).disabled).toBe(false);
+    expect(screen.getAllByRole('button', { name: /^Teilgruppen (einrichten|bearbeiten)$/ }).length).toBeGreaterThan(0);
   });
 
   it('passt in Schritt 3 das Vorgehen an, zeigt den aktualisierten Ablauf und nimmt Anpassungen zurück', () => {
@@ -196,7 +213,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     // for a weak matrix fit: DaZ and ADHS in the guided Brüche plan keep their methods and get helps. The class test
     // (klassenarbeit-summativ, only explicit and uniform) sets off the swap for high performers.
     propose('Mathematik Klasse 6, Brüche, Klassenarbeit, 90 Minuten, 26 Lernende');
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     // Without subgroups there is nothing to adjust yet.
     expect(screen.queryByRole('button', { name: 'Vorgehen an die Teilgruppen anpassen' })).toBeNull();
 
@@ -214,21 +231,21 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     // The updated plan shows every subgroup and the method entered for it.
     expect(screen.getByText('Ablauf mit allen Teilgruppen')).toBeTruthy();
     expect(screen.getAllByText(/Eigene Methode für diese Gruppe/).length).toBe(undo.length);
-    expect(stepButton(3).textContent).toMatch(/2 Teilgruppen · \d+ Methoden? angepasst/);
+    expect(station(2).textContent).toMatch(/2 Teilgruppen · \d+ Methoden? angepasst/);
 
     fireEvent.click(screen.getByRole('button', { name: 'Alle Anpassungen zurücknehmen' }));
     expect(screen.queryByText(/Eigene Methode für diese Gruppe/)).toBeNull();
     expect(screen.getByText(/Alle Anpassungen sind zurückgenommen/)).toBeTruthy();
 
     // Step 2 still shows the plan for the whole class only.
-    fireEvent.click(stepButton(2));
+    zuSchritt(2);
     expect(within(screen.getByRole('table')).queryByText(/Leistungsstark/)).toBeNull();
   });
 
   it('tauscht in Schritt 3 nicht mehr allein wegen schwacher Matrix-Passung', () => {
     renderPlanner();
     propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende');
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     fireEvent.click(screen.getByRole('button', { name: /DaZ \/ Sprachförderung/ }));
     fireEvent.click(screen.getByRole('button', { name: /ADHS \/ Fokusstruktur/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Vorgehen an die Teilgruppen anpassen' }));
@@ -239,9 +256,9 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
   it('schlägt in Schritt 3 zusätzliche Phasen für alle vor, fügt sie ein und nimmt sie wieder heraus', () => {
     renderPlanner();
     propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende');
-    fireEvent.click(stepButton(2));
+    zuSchritt(2);
     const rowsBefore = within(screen.getByRole('table')).getAllByRole('row').length;
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     fireEvent.click(screen.getByRole('button', { name: /DaZ \/ Sprachförderung/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Vorgehen an die Teilgruppen anpassen' }));
 
@@ -259,27 +276,27 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     expect(screen.queryByText(/Klicke auf „Erneut prüfen“/)).toBeNull();
     expect(screen.queryAllByRole('button', { name: /hinzufügen$/ }).length).toBe(add.length - 1);
     expect(screen.queryAllByText(/Eigene Methode für diese Gruppe/).length).toBe(0);
-    fireEvent.click(stepButton(2));
+    zuSchritt(2);
     expect(within(screen.getByRole('table')).getAllByRole('row').length).toBe(rowsBefore + 1);
 
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     fireEvent.click(screen.getByRole('button', { name: /wieder entfernen$/ }));
     expect(screen.queryByText(/Phase hinzugefügt:/)).toBeNull();
     expect(screen.getAllByRole('button', { name: /hinzufügen$/ }).length).toBe(add.length);
-    fireEvent.click(stepButton(2));
+    zuSchritt(2);
     expect(within(screen.getByRole('table')).getAllByRole('row').length).toBe(rowsBefore);
   });
 
-  it('ein Musterablauf ersetzt den vorherigen Vorschlag samt Hinweis und „Anderer Vorschlag“', () => {
+  it('ein Musterablauf ersetzt den vorherigen Vorschlag samt Hinweis und „Andere Zusammenstellungen“', () => {
     renderPlanner();
     propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten');
     expect(screen.getByText(/Vorschlag für deinen Ablauf/)).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Anderer Vorschlag/ })).toBeTruthy();
-    fireEvent.click(stepButton(1));
+    expect(screen.getByRole('button', { name: /Andere Zusammenstellungen zeigen/ })).toBeTruthy();
+    zuSchritt(1);
     fireEvent.click(screen.getAllByRole('button', { name: /^Musterablauf:/ })[0]);
-    expect(stepButton(2).getAttribute('aria-current')).toBe('step');
+    expect(station(2).getAttribute('aria-current')).toBe('step');
     expect(screen.queryByText(/Vorschlag für deinen Ablauf/)).toBeNull();
-    expect(screen.queryByRole('button', { name: /Anderer Vorschlag/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Andere Zusammenstellungen zeigen/ })).toBeNull();
   });
 
   it('kehrt aus „Differenzierung“ mit dem eigenen Ablauf in Schritt 3 zurück', () => {
@@ -290,16 +307,18 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     );
     window.sessionStorage.setItem(DIFF_HANDOFF_KEY, JSON.stringify({ returnToStep3: true }));
     renderPlanner();
-    expect(stepButton(3).getAttribute('aria-current')).toBe('step');
-    expect(stepButton(3).disabled).toBe(false);
-    expect(stepButton(2).textContent).toMatch(/\d+ Phasen für die ganze Klasse/);
+    // Schritt 3 von früher: die Teilgruppen, als Blatt über der Arbeitsfläche.
+    expect(screen.getByRole('dialog', { name: 'Teilgruppen' })).toBeTruthy();
+    expect(station(2).getAttribute('aria-current')).toBe('step');
+    expect(station(3).disabled).toBe(false);
+    expect(station(2).textContent).toMatch(/\d+ Phasen für die ganze Klasse/);
     expect(screen.getByText('Physik: Dichte')).toBeTruthy();
   });
 
   it('fällt ohne gespeicherten Ablauf bei der Rückkehr auf Schritt 1 zurück', () => {
     window.sessionStorage.setItem(DIFF_HANDOFF_KEY, JSON.stringify({ returnToStep3: true }));
     renderPlanner();
-    expect(stepButton(1).getAttribute('aria-current')).toBe('step');
+    expect(station(1).getAttribute('aria-current')).toBe('step');
   });
 
   it('Schritt 1: nach dem Vorschlag „Verstanden“ und „Fehlt noch“, jede Lücke direkt ergänzbar, nichts vorbelegt (Task B4)', () => {
@@ -308,7 +327,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     expect(screen.queryByRole('region', { name: 'Verstanden und fehlt noch' })).toBeNull();
     propose('Einstieg für Ethik Klasse 10, Gerechtigkeit, 30 Lernende im Hörsaal');
     // A single phase stays in step 1.
-    expect(stepButton(1).getAttribute('aria-current')).toBe('step');
+    expect(station(1).getAttribute('aria-current')).toBe('step');
     const zeile = screen.getByRole('region', { name: 'Verstanden und fehlt noch' });
     expect(zeile.textContent).toContain('Verstanden: Ethik · Klasse 10 · 30 Lernende · Hörsaal · Ziel: Orientierung');
     expect(within(zeile).getByText(/Fehlt noch:/).parentElement!.textContent).toBe('Fehlt noch: Zeit');
@@ -318,7 +337,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     propose('Einstieg für Ethik Klasse 10, Gerechtigkeit, 30 Lernende im Hörsaal');
     expect(spy.mock.calls.at(-1)![0]!.zeitMin).toBe(45);
     spy.mockRestore();
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     const neu = screen.getByRole('region', { name: 'Verstanden und fehlt noch' });
     expect(neu.textContent).toContain('45 Minuten');
     expect(within(neu).queryByLabelText('Zeit in Minuten ergänzen')).toBeNull();
@@ -329,7 +348,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     renderPlanner();
     propose('Ethik Klasse 10, Gerechtigkeit, 30 Lernende im Hörsaal');
     // Without time the text still becomes a plan (W13); back to step 1 to correct the guess.
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     const zeile = screen.getByRole('region', { name: 'Verstanden und fehlt noch' });
     // The plan assumes the goal kind (Ethik → Urteilen); the line names it as assumed, not the guessed function.
     expect(zeile.textContent).toContain('Ziel (angenommen): Urteilen');
@@ -354,7 +373,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     const spy = vi.spyOn(CATALOG.matcher, 'zuordnen');
     renderPlanner();
     propose('etwas über Pflanzen');
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     const zeile = screen.getByRole('region', { name: 'Verstanden und fehlt noch' });
     const felder = ['Ziel ergänzen', 'Fach ergänzen', 'Bildungsstufe ergänzen', 'Anzahl der Lernenden ergänzen', 'Raum ergänzen', 'Zeit in Minuten ergänzen'];
     // All six details are missing for this text (the topic "Pflanzen" is read, the subject is not): every control is there and empty.
@@ -381,17 +400,17 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
   it('Schritt 2 nennt, was noch fehlt, mit einem Weg zurück zu Schritt 1 (Task B4)', () => {
     renderPlanner();
     propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende');
-    expect(stepButton(2).getAttribute('aria-current')).toBe('step');
+    expect(station(2).getAttribute('aria-current')).toBe('step');
     const fehlt = screen.getByText(/^Fehlt noch: Raum/);
     fireEvent.click(within(fehlt.closest('p')!).getByRole('button', { name: /In Schritt 1 ergänzen/ }));
-    expect(stepButton(1).getAttribute('aria-current')).toBe('step');
+    expect(station(1).getAttribute('aria-current')).toBe('step');
     expect((screen.getByLabelText('Raum ergänzen') as HTMLSelectElement).value).toBe('');
   });
 
   it('Schritt 2: je Warnung der Satz und darunter Regel und Grundlage; „Ablauf stimmig“ ohne Wertung (Task B4)', () => {
     renderPlanner();
     propose('VHS Integrationskurs Deutsch A2: beim Arzt, 90 Minuten, 15 Teilnehmende');
-    expect(stepButton(2).getAttribute('aria-current')).toBe('step');
+    expect(station(2).getAttribute('aria-current')).toBe('step');
     const tabelle = screen.getByRole('table');
     const warnung = within(tabelle).getAllByText(/verlangt Lesen oder Schreiben, das Sprachniveau ist aber niedrig/)[0];
     const zeile = warnung.closest('li')!;
@@ -420,7 +439,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     const spy = vi.spyOn(CATALOG.matcher, 'zuordnen');
     renderPlanner();
     propose('Ethik Klasse 10, Gerechtigkeit, 30 Lernende im Hörsaal');
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     const zeit = screen.getByLabelText('Zeit in Minuten ergänzen') as HTMLInputElement;
     fireEvent.change(zeit, { target: { value: '45' } });
     // Typing in the text keeps the completion; the gap-only check lets the time in the text win.
@@ -433,12 +452,12 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     expect((spy.mock.results.at(-1)!.value as { kriterien: { zeitMin?: number } }).kriterien.zeitMin).toBe(90);
 
     // A completion from before a loaded example is gone.
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     propose('etwas über Pflanzen');
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     fireEvent.change(screen.getByLabelText('Bildungsstufe ergänzen'), { target: { value: 'primar' } });
     fireEvent.click(screen.getAllByRole('button', { name: /Bruchrechnen/ })[0]);
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     propose('etwas über Tiere');
     expect(spy.mock.calls.at(-1)![0]!.bildungsstufe).toBeUndefined();
     spy.mockRestore();
@@ -448,7 +467,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     const spy = vi.spyOn(CATALOG.matcher, 'zuordnen');
     renderPlanner();
     propose('etwas über Pflanzen');
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     fireEvent.change(screen.getByLabelText('Bildungsstufe ergänzen'), { target: { value: 'primar' } });
     propose('etwas über Pflanzen und Tiere');
     expect(spy.mock.calls.at(-1)![0]!.bildungsstufe).toBe('primar');
@@ -461,10 +480,10 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     propose('Einstieg Chemie Klasse 8 Säuren');
     const vorschlag = (name: RegExp) => screen.getAllByRole('button').find((b) => /^\+ /.test(b.textContent || '') && name.test(b.textContent || ''))!;
     fireEvent.click(vorschlag(/Daily Review|Rosenshine/));
-    expect(stepButton(2).getAttribute('aria-current')).toBe('step');
+    expect(station(2).getAttribute('aria-current')).toBe('step');
     expect(document.body.textContent).not.toMatch(/praktisch gearbeitet/);
     // Taken into the flow, the method shows its message at its row; removed again, the message is gone.
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     fireEvent.click(vorschlag(/Soziometrische Aufstellung/));
     expect(screen.getByRole('list', { name: /Hinweise zu Soziometrische Aufstellung/ }).textContent).toMatch(/praktisch gearbeitet/);
     fireEvent.click(screen.getByRole('button', { name: /Methoden tauschen und umstellen/ }));
@@ -482,7 +501,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     propose('Einstieg Chemie Klasse 8 Säuren');
     const vorschlag = (name: RegExp) => screen.getAllByRole('button').find((b) => /^\+ /.test(b.textContent || '') && name.test(b.textContent || ''))!;
     fireEvent.click(vorschlag(/Soziometrische Aufstellung/));
-    expect(stepButton(2).getAttribute('aria-current')).toBe('step');
+    expect(station(2).getAttribute('aria-current')).toBe('step');
     const zeile = screen.getByRole('list', { name: /Hinweise zu Soziometrische Aufstellung/ });
     expect(zeile.textContent).toContain('Im Ablauf wird praktisch gearbeitet (z. B. Soziometrische Aufstellung (Lebendige Statistik)). Kläre vorher Sicherheit und Aufsicht.');
     expect(document.body.textContent).not.toMatch(/Unter den Vorschlägen|Stummer Impuls/);
@@ -505,7 +524,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     renderPlanner();
     fireEvent.change(screen.getByLabelText('Raum'), { target: { value: 'klassenraum' } });
     propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende');
-    expect(stepButton(2).getAttribute('aria-current')).toBe('step');
+    expect(station(2).getAttribute('aria-current')).toBe('step');
     const hinweis = screen.getByRole('region', { name: 'Verstanden' });
     expect(hinweis.textContent).toMatch(/^Verstanden: Mathematik · Klasse 6 · 26 Lernende · Klassen- oder Seminarraum · 90 Minuten · Ziel: /);
     expect(hinweis.textContent).not.toMatch(/Fehlt noch|vermutet/);
@@ -524,7 +543,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
   it('Thema leeren leert das Thema (B4-Fix 8)', () => {
     renderPlanner();
     propose('Biologie Klasse 7');
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     const feld = screen.getByLabelText('Thema ergänzen');
     const thema = screen.getByLabelText('Thema') as HTMLInputElement;
     fireEvent.change(feld, { target: { value: 'Fotosynthese' } });
@@ -543,7 +562,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
   it('je Teilgruppe drei Kästchen ohne Vorauswahl; eine Änderung verlangt erneutes Prüfen', () => {
     renderPlanner();
     propose(N08);
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     const [g] = gruppen();
     const lesen = within(g).getByLabelText('kann noch nicht lesen') as HTMLInputElement;
     const schreiben = within(g).getByLabelText('kann noch nicht schreiben') as HTMLInputElement;
@@ -558,7 +577,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
   it('n08: je Phase eine Karte; DaZ bekommt „Hilfe in dieser Methode“ mit „Wann die Hilfe entfällt“ und Beleg, keinen Tausch', () => {
     renderPlanner();
     propose(N08);
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     pruefen();
     const [g] = gruppen();
     const karten = within(g).getAllByRole('listitem').filter((li) => li.classList.contains('tg-karte'));
@@ -580,16 +599,16 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
   it('n08: eine übernommene Hilfe geht als Material in Schritt 4 und lässt sich zurücknehmen', () => {
     renderPlanner();
     propose(N08);
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     pruefen();
     const [knopf] = within(gruppen()[0]).getAllByRole('button', { name: /^Hilfe für .* übernehmen$/ });
     fireEvent.click(knopf);
     expect(within(gruppen()[0]).getAllByRole('button', { name: /^Hilfe für .* zurücknehmen$/ }).length).toBe(1);
-    fireEvent.click(stepButton(4));
+    zuSchritt(4);
     fireEvent.click(screen.getByRole('button', { name: /Material per KI erstellen/ }));
     expect(screen.getByText(/angehängte Materialien \(1\)/)).toBeTruthy();
     expect(screen.getAllByText(/^Hilfe für /).length).toBeGreaterThan(0);
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     fireEvent.click(within(gruppen()[0]).getByRole('button', { name: /^Hilfe für .* zurücknehmen$/ }));
     expect(within(gruppen()[0]).queryByRole('button', { name: /^Hilfe für .* zurücknehmen$/ })).toBeNull();
   });
@@ -597,7 +616,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
   it('n07: „Andere Methode für diese Gruppe“ mit Beleg; nichts ist eingetragen, bis du „Übernehmen“ klickst, und es ist umkehrbar', () => {
     renderPlanner();
     propose(N07);
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     pruefen();
     const g = gruppen()[0];
     const tausch = within(g).getAllByText('Andere Methode für diese Gruppe');
@@ -608,7 +627,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
     expect(screen.queryByText(/Eigene Methode für diese Gruppe/)).toBeNull();
     fireEvent.click(within(karte).getByRole('button', { name: /übernehmen$/ }));
     expect(screen.getAllByText(/Eigene Methode für diese Gruppe/).length).toBe(1);
-    expect(stepButton(3).textContent).toMatch(/1 Methode angepasst/);
+    expect(station(2).textContent).toMatch(/1 Methode angepasst/);
     fireEvent.click(within(gruppen()[0]).getByRole('button', { name: /^Andere Methode für .* zurücknehmen$/ }));
     expect(screen.queryByText(/Eigene Methode für diese Gruppe/)).toBeNull();
   });
@@ -616,7 +635,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
   it('Fix C5/C6: erneutes Prüfen nimmt eine übernommene Hilfe zurück, die nicht mehr gilt, und sagt es in einer Zeile', () => {
     renderPlanner();
     propose(N08);
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     pruefen();
     for (const knopf of within(gruppen()[0]).getAllByRole('button', { name: /^Hilfe für .* übernehmen$/ })) fireEvent.click(knopf);
     const vorher = within(gruppen()[0]).getAllByRole('button', { name: /^Hilfe für .* zurücknehmen$/ }).length;
@@ -632,7 +651,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
   it('Fix C7: eine eingefügte Phase verschiebt eine übernommene Hilfe und prüft sie wie „Erneut prüfen“', () => {
     renderPlanner();
     propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende');
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     fireEvent.click(screen.getByRole('button', { name: /DaZ \/ Sprachförderung/ }));
     pruefen();
     const [knopf] = within(gruppen()[0]).getAllByRole('button', { name: /^Hilfe für .* übernehmen$/ });
@@ -651,7 +670,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
     renderPlanner();
     // A cooperative small-group method with a group of low prior knowledge: leistungsschwache-nicht-unter-sich.
     propose('Mathematik Klasse 8, lineare Funktionen, 90 Minuten, Gruppenpuzzle, Teilgruppe: 6 Lernende mit geringem Vorwissen');
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     pruefen();
     const g = gruppen()[0];
     const hinweise = within(g).getByRole('list', { name: /^Hinweise zu / });
@@ -675,10 +694,10 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
     renderPlanner();
     fireEvent.click(screen.getByRole('button', { name: /Gespeichert \(1\)/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     expect(screen.getAllByText(BUNDLE.teilgruppen.gesperrtText!)).toHaveLength(1);
-    fireEvent.click(stepButton(2));
-    fireEvent.click(stepButton(3));
+    zuSchritt(2);
+    zuSchritt(3);
     expect(screen.queryByText(BUNDLE.teilgruppen.gesperrtText!)).toBeNull();
   });
 });
@@ -694,7 +713,7 @@ describe('Schritt 5: Entwurf mit sieben Kernfeldern nach Planungsprofil (Paket D
     expect(boxen.every((b) => !b.checked)).toBe(true);
     propose('Physik Klasse 8, Stromkreis, 45 Minuten');
     expect(spy.mock.calls.at(-1)![0]!.begleitziel).toBeUndefined();
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     fireEvent.click(within(screen.getByRole('group', { name: 'Was soll nebenbei gefördert werden?' })).getByLabelText('Soziales Lernen'));
     propose('Physik Klasse 8, Stromkreis, 45 Minuten, Lernstrategien');
     // The field and the text together: what the text names is not lost.
@@ -717,13 +736,13 @@ describe('Schritt 5: Entwurf mit sieben Kernfeldern nach Planungsprofil (Paket D
     fireEvent.click(within(screen.getByRole('region', { name: 'Begleitziele' })).getByRole('button', { name: `${strang.name} wieder entfernen` }));
     expect(rows()).toBe(vorher);
 
-    fireEvent.click(stepButton(4));
+    zuSchritt(4);
     const mat = screen.getByRole('region', { name: 'Begleitstrang für Begleitziele' });
     expect(within(mat).getAllByText(new RegExp(strang.name)).length).toBeGreaterThan(0);
     fireEvent.click(within(mat).getByRole('button', { name: `${strang.name} als Material anhängen` }));
     expect(within(screen.getByRole('region', { name: 'Begleitstrang für Begleitziele' })).getByRole('button', { name: `Material zu ${strang.name} zurücknehmen` })).toBeTruthy();
 
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     const text = document.body.textContent || '';
     expect(text).toContain('Soziales Lernen');
     expect(text).toContain(`Begleitstrang (Vorschlag): ${strang.name}, ${strang.dauerMin} min am Ende (Soziales Lernen)`);
@@ -738,19 +757,19 @@ describe('Schritt 5: Entwurf mit sieben Kernfeldern nach Planungsprofil (Paket D
     expect(a.baustein).not.toBe(b.baustein);
     const box = () => screen.getByRole('region', { name: 'Begleitziele' });
     // Attach a as material first, then take it into the flow: the material goes, it is a phase now.
-    fireEvent.click(stepButton(4));
+    zuSchritt(4);
     fireEvent.click(within(screen.getByRole('region', { name: 'Begleitstrang für Begleitziele' })).getByRole('button', { name: `${a.name} als Material anhängen` }));
-    fireEvent.click(stepButton(2));
+    zuSchritt(2);
     fireEvent.click(within(box()).getByRole('button', { name: `${a.name} am Ende übernehmen` }));
     expect(within(box()).getByRole('button', { name: `${a.name} wieder entfernen` })).toBeTruthy();
     expect(within(box()).getByRole('button', { name: `${b.name} am Ende übernehmen` })).toBeTruthy();
-    fireEvent.click(stepButton(4));
+    zuSchritt(4);
     const mat = screen.getByRole('region', { name: 'Begleitstrang für Begleitziele' });
     expect(within(mat).queryByRole('button', { name: `${a.name} als Material anhängen` })).toBeNull();
     expect(within(mat).queryByRole('button', { name: `Material zu ${a.name} zurücknehmen` })).toBeNull();
     expect(within(mat).getByText((t) => t.startsWith(`${a.name} steht als letzte Phase im Ablauf`))).toBeTruthy();
     expect(within(mat).getByRole('button', { name: `${b.name} als Material anhängen` })).toBeTruthy();
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     const text = document.body.textContent || '';
     expect(text).not.toContain(`Begleitstrang (${'Soziales Lernen'}): ${a.name}`);
   });
@@ -759,7 +778,7 @@ describe('Schritt 5: Entwurf mit sieben Kernfeldern nach Planungsprofil (Paket D
     const text = 'Berufsschule, Unterweisung im Betrieb: Bohrmaschine sicher bedienen, Einheit Lernfeld 3, 45 Minuten, Lernstand prüfen, soziales Lernen stärken';
     renderPlanner();
     propose(text);
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     const vorher = document.body.textContent || '';
     const erwartet = ['Konzept zur Ausbildungssituation', 'Lernfeld 3', 'Begleitstrang (Vorschlag)', 'Tätigkeit der Ausbilderin oder des Ausbilders'];
     for (const t of erwartet) expect(vorher, t).toContain(t);
@@ -771,7 +790,7 @@ describe('Schritt 5: Entwurf mit sieben Kernfeldern nach Planungsprofil (Paket D
     renderPlanner();
     fireEvent.click(screen.getByRole('button', { name: /Gespeichert \(1\)/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     const nachher = document.body.textContent || '';
     for (const t of erwartet) expect(nachher, t).toContain(t);
     expect(nachher).not.toContain('Unterrichtsentwurf mit Lernsituation');
@@ -795,7 +814,7 @@ describe('Schritt 5: Entwurf mit sieben Kernfeldern nach Planungsprofil (Paket D
     renderPlanner();
     propose('Hochschule, Seminar Statistik, 90 Minuten, 25 Studierende, Prüfungsform Klausur');
     expect(screen.getAllByText(/Tätigkeit der Lehrenden/).length).toBeGreaterThan(0);
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     const text = document.body.textContent || '';
     for (const t of ['Ablaufplan der Sitzung', 'Lernvoraussetzungen der Studierenden', 'Einordnung in das Modul', 'Verlaufsplan der Sitzung', 'Sicherung und Kontrolle des Lernerfolgs', 'Reflexion und Evaluation', 'Prüfungsform']) {
       expect(text, t).toContain(t);
@@ -838,7 +857,7 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
     const leer = spy.mock.calls.at(-1)![0]!;
     for (const f of ['vorwissen', 'sprachniveau', 'komplexitaet', 'nachweis', 'einheit', 'bewertet', 'planungsprofil', 'lehrende', 'fachausstattungArt']) expect(leer[f], f).toBeUndefined();
 
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     waehle('Bildungsstufe', 'sek2');
     waehle('Vorwissen', 'hoch');
     waehle('Sprachniveau', 'b1');
@@ -885,7 +904,7 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
       renderPlanner();
       fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: 'etwas über Pflanzen' } });
       fireEvent.click(screen.getByRole('button', { name: 'Ohne KI vorschlagen' }));
-      fireEvent.click(stepButton(1));
+      zuSchritt(1);
       const zeile = screen.getByRole('region', { name: 'Verstanden und fehlt noch' });
       fireEvent.change(within(zeile).getByLabelText('Bildungsstufe ergänzen'), { target: { value: 'primar' } });
       fireEvent.change(within(zeile).getByLabelText('Zeit in Minuten ergänzen'), { target: { value: '45' } });
@@ -903,17 +922,17 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
   it('Schritt 5: Planungsprofil wählbar (derselbe Zustand wie in Schritt 1); leer folgt es wieder aus der Stufe', () => {
     renderPlanner();
     propose('Biologie Klasse 7, Fotosynthese, 45 Minuten');
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     expect(document.body.textContent).toContain('Unterrichtsentwurf');
     const profil = screen.getByLabelText('Planungsprofil') as HTMLSelectElement;
     expect(profil.value).toBe('');
     fireEvent.change(profil, { target: { value: 'hochschule' } });
     expect(document.body.textContent).toContain('Ablaufplan der Sitzung');
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     expect((within(mehrAngaben()).getByLabelText('Planungsprofil') as HTMLSelectElement).value).toBe('hochschule');
     // Proposed again with the profile chosen, then cleared in step 5: derived from the Stufe again.
     propose('Biologie Klasse 7, Fotosynthese, 45 Minuten');
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     expect(document.body.textContent).toContain('Ablaufplan der Sitzung');
     fireEvent.change(screen.getByLabelText('Planungsprofil'), { target: { value: '' } });
     expect(document.body.textContent).not.toContain('Ablaufplan der Sitzung');
@@ -926,7 +945,7 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
     waehle('Wird die Stunde bewertet?', 'ja');
     waehle('Vorwissen', 'gering');
     propose('Biologie Klasse 7, Fotosynthese, 45 Minuten');
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     const vorher = document.body.textContent || '';
     expect(vorher).toContain('Reihe Ökologie');
     expect(vorher).toContain('wird bewertet');
@@ -939,11 +958,11 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
     renderPlanner();
     fireEvent.click(screen.getByRole('button', { name: /Gespeichert \(1\)/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     const nachher = document.body.textContent || '';
     expect(nachher).toContain('Reihe Ökologie');
     expect(nachher).toContain('wird bewertet');
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     expect((within(mehrAngaben()).getByLabelText('Wird die Stunde bewertet?') as HTMLSelectElement).value).toBe('ja');
     expect((within(mehrAngaben()).getByLabelText('Vorwissen') as HTMLSelectElement).value).toBe('gering');
   });
@@ -960,16 +979,16 @@ describe('N3-Fix I1: Geleertes gilt sofort im Entwurf; das Planungsprofil findet
     waehle('Nachweis', 'produkt');
     const text = 'Biologie Klasse 7, Fotosynthese, 45 Minuten, Einheit Lernfeld 3';
     propose(text);
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     const vorher = document.body.textContent || '';
     expect(vorher).toContain('Reihe Ökologie');
     expect(vorher).toContain('wird bewertet');
     expect(vorher).toContain(`Nachweis: ${CATALOG.labelOf('nachweisform', 'produkt')}`);
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     waehle('Übergeordnete Einheit', '');
     waehle('Wird die Stunde bewertet?', '');
     waehle('Nachweis', '');
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     const nachher = document.body.textContent || '';
     expect(nachher).not.toContain('Reihe Ökologie');
     expect(nachher).toContain('Lernfeld 3');
@@ -985,12 +1004,12 @@ describe('N3-Fix I1: Geleertes gilt sofort im Entwurf; das Planungsprofil findet
     waehle('Sprachniveau', 'a1');
     const text = 'Biologie Klasse 7, Fotosynthese, 45 Minuten, 24 Lernende';
     propose(text);
-    fireEvent.click(stepButton(2));
+    zuSchritt(2);
     const satz = /verlangt Lesen oder Schreiben, das Sprachniveau ist aber niedrig/;
     expect(screen.queryAllByText(satz).length).toBeGreaterThan(0);
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     waehle('Sprachniveau', '');
-    fireEvent.click(stepButton(2));
+    zuSchritt(2);
     expect(screen.queryAllByText(satz)).toEqual([]);
     // The core's answer for the request without the field says nothing about the language level either.
     const kern = CATALOG.matcher.zuordnen({ text });
@@ -1002,12 +1021,12 @@ describe('N3-Fix I1: Geleertes gilt sofort im Entwurf; das Planungsprofil findet
     waehle('Bildungsstufe', 'primar');
     const text = 'Biologie Klasse 9, Fotosynthese, 45 Minuten, 24 Lernende';
     propose(text);
-    fireEvent.click(stepButton(2));
+    zuSchritt(2);
     const lageSatz = /^Problemlösen vor Instruktion in der Grundschule: Methoden, für die das gilt/;
     expect(screen.queryAllByText(lageSatz).length).toBeGreaterThan(0);
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     waehle('Bildungsstufe', '');
-    fireEvent.click(stepButton(2));
+    zuSchritt(2);
     expect(screen.queryAllByText(lageSatz)).toEqual([]);
     expect(screen.queryAllByText(/passt weniger zur Bildungsstufe „Primar/)).toEqual([]);
   });
@@ -1022,11 +1041,11 @@ describe('N3-Fix I1: Geleertes gilt sofort im Entwurf; das Planungsprofil findet
       fireEvent.click(begleitBox('Soziales Lernen'));
       fireEvent.change(screen.getByLabelText('Termine'), { target: { value: '1' } });
       propose(text);
-      fireEvent.click(stepButton(2));
+      zuSchritt(2);
       expect(screen.queryAllByText(satz).length).toBeGreaterThan(0);
-      fireEvent.click(stepButton(1));
+      zuSchritt(1);
       fireEvent.change(screen.getByLabelText('Termine'), { target: { value: '4' } });
-      fireEvent.click(stepButton(2));
+      zuSchritt(2);
       expect(screen.queryAllByText(satz)).toEqual([]);
     });
 
@@ -1035,11 +1054,11 @@ describe('N3-Fix I1: Geleertes gilt sofort im Entwurf; das Planungsprofil findet
       fireEvent.click(begleitBox('Soziales Lernen'));
       fireEvent.change(screen.getByLabelText('Termine'), { target: { value: '4' } });
       propose(text);
-      fireEvent.click(stepButton(2));
+      zuSchritt(2);
       expect(screen.queryAllByText(satz)).toEqual([]);
-      fireEvent.click(stepButton(1));
+      zuSchritt(1);
       fireEvent.change(screen.getByLabelText('Termine'), { target: { value: '' } });
-      fireEvent.click(stepButton(2));
+      zuSchritt(2);
       expect(screen.queryAllByText(satz).length).toBeGreaterThan(0);
       const kern = CATALOG.matcher.zuordnen({ text, begleitziel: ['sozial'] });
       expect((kern.regelmeldungen || []).some((m) => m.regel === 'begleitziel-braucht-termine')).toBe(true);
@@ -1049,11 +1068,11 @@ describe('N3-Fix I1: Geleertes gilt sofort im Entwurf; das Planungsprofil findet
       renderPlanner();
       fireEvent.click(begleitBox('Soziales Lernen'));
       propose(text);
-      fireEvent.click(stepButton(2));
+      zuSchritt(2);
       expect(screen.queryAllByText(satz).length).toBeGreaterThan(0);
-      fireEvent.click(stepButton(1));
+      zuSchritt(1);
       fireEvent.click(begleitBox('Soziales Lernen'));
-      fireEvent.click(stepButton(2));
+      zuSchritt(2);
       expect(screen.queryAllByText(satz)).toEqual([]);
     });
   });
@@ -1062,7 +1081,7 @@ describe('N3-Fix I1: Geleertes gilt sofort im Entwurf; das Planungsprofil findet
     renderPlanner();
     waehle('Planungsprofil', 'hochschule');
     propose('Berufsschule, Elektrotechnik, Stromkreise, 45 Minuten');
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     expect(document.body.textContent).toContain('Ablaufplan der Sitzung');
     fireEvent.change(screen.getByLabelText('Planungsprofil'), { target: { value: '' } });
     expect(document.body.textContent).toContain('Unterrichtsentwurf mit Lernsituation');
@@ -1072,12 +1091,12 @@ describe('N3-Fix I1: Geleertes gilt sofort im Entwurf; das Planungsprofil findet
   it('Planungsprofil leeren: eine Stufe aus „Fehlt noch“ bestimmt es wieder (Erwachsenenbildung)', () => {
     renderPlanner();
     propose('etwas über Pflanzen');
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     const zeile = screen.getByRole('region', { name: 'Verstanden und fehlt noch' });
     fireEvent.change(within(zeile).getByLabelText('Bildungsstufe ergänzen'), { target: { value: 'erwachsenenbildung' } });
     waehle('Planungsprofil', 'hochschule');
     propose('etwas über Pflanzen');
-    fireEvent.click(stepButton(5));
+    zuSchritt(5);
     expect(document.body.textContent).toContain('Ablaufplan der Sitzung');
     fireEvent.change(screen.getByLabelText('Planungsprofil'), { target: { value: '' } });
     expect(document.body.textContent).toContain('Kursverlaufsplan');
@@ -1104,7 +1123,7 @@ describe('Beispiele, Kettenwahl und Schritt 2 über den Kern (App-Nachzug N4)', 
     expect(res.modus).toBe('ablauf');
     expect(screen.getByText(/Beispiel „Mathe · Bruchrechnen \(90 min\)“ geladen/)).toBeTruthy();
     // The proposal of the core, with its line "Verstanden" (not a fixed flow without an answer).
-    fireEvent.click(stepButton(2));
+    zuSchritt(2);
     expect(screen.getByRole('region', { name: 'Verstanden' })).toBeTruthy();
     const schritte = res.modus === 'ablauf' ? res.schritte || [] : [];
     expect(schritte.length).toBeGreaterThan(0);
@@ -1135,7 +1154,7 @@ describe('Beispiele, Kettenwahl und Schritt 2 über den Kern (App-Nachzug N4)', 
     renderPlanner();
     fireEvent.change(screen.getByLabelText('Raum'), { target: { value: 'fachraum' } });
     propose('Elektrotechnik Klasse 11, Schaltungen aufbauen, 90 Minuten');
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     const vorher = spy.mock.calls.length;
     fireEvent.change(feld('Funktionskette / Zieltyp'), { target: { value: 'vollstaendige-handlung' } });
     expect(spy.mock.calls.length).toBeGreaterThan(vorher);
@@ -1149,7 +1168,7 @@ describe('Beispiele, Kettenwahl und Schritt 2 über den Kern (App-Nachzug N4)', 
     // A new proposal keeps the chosen chain; "aus der Zielart" takes it out of the request again.
     propose('Elektrotechnik Klasse 11, Schaltungen aufbauen, 90 Minuten');
     expect(spy.mock.calls.at(-1)![0]!.zieltyp).toBe('vollstaendige-handlung');
-    fireEvent.click(stepButton(1));
+    zuSchritt(1);
     fireEvent.change(feld('Funktionskette / Zieltyp'), { target: { value: '' } });
     expect(spy.mock.calls.at(-1)![0]!.zieltyp).toBeUndefined();
     spy.mockRestore();
@@ -1164,7 +1183,7 @@ describe('Beispiele, Kettenwahl und Schritt 2 über den Kern (App-Nachzug N4)', 
     expect(box.textContent).toContain('Merkmal: Raumbedarf · W-Feld: Lernumgebung (Wo wird gelernt?)');
     const hilfen = screen.getByRole('region', { name: 'Genannte Hilfen' });
     expect(hilfen.textContent).toContain('Satzmuster und Redemittel');
-    expect(hilfen.textContent).toMatch(/keine eigene Phase.*Schritt 3/);
+    expect(hilfen.textContent).toMatch(/keine eigene Phase.*Teilgruppen/);
   });
 
   it('Schritt 2 zeigt neben dem Grad, worauf sich der Befund bezieht', () => {
@@ -1205,7 +1224,7 @@ describe('Beispiele, Kettenwahl und Schritt 2 über den Kern (App-Nachzug N4)', 
     fireEvent.change(screen.getByLabelText('Raum'), { target: { value: 'hoersaal' } });
     propose('Biologie Klasse 7, Fotosynthese, 45 Minuten, Teilgruppe: 4 Lernende DaZ Niveau A2');
     const kriterien = (spy.mock.results.at(-1)!.value as ReturnType<typeof CATALOG.matcher.zuordnen>).kriterien;
-    fireEvent.click(stepButton(3));
+    zuSchritt(3);
     fireEvent.click(screen.getByRole('button', { name: '✏ Hinweise und Methoden bearbeiten' }));
     const selects = screen.getAllByLabelText(/^Alternative Methode für /) as HTMLSelectElement[];
     expect(selects.length).toBeGreaterThan(0);

@@ -478,6 +478,10 @@ export interface ExportOptions {
     materialsAndOer: string;
   }>;
   generatedMaterials?: Array<{ stepKey: string; title: string; materialType: string; content: string }>;
+  /** Volle Druckfassung: je Phase die Katalogschritte nach Rollen (ablaufRollen.rollenZeilen). */
+  rollenAblauf?: Array<{ titel: string; zeilen: string[] }>;
+  /** Volle Druckfassung: was Teilgruppen anders tun, je eine Zeile. */
+  teilgruppenAnpassungen?: string[];
   separateMaterialPagesInHtml?: boolean;
   scenarioRows?: Array<{
     key?: string;
@@ -724,6 +728,18 @@ export function exportArrangementMarkdown(
 
   if (options.kiAusarbeitung && options.kiAusarbeitung.trim()) {
     lines.push('', '## 2. Ausformulierte Stunden- / Reihenbeschreibung', '', options.kiAusarbeitung.trim());
+  }
+
+  if (options.rollenAblauf?.length) {
+    lines.push('', '## Ablauf Schritt für Schritt nach Rollen');
+    for (const p of options.rollenAblauf) {
+      lines.push('', `### ${p.titel}`, '');
+      for (const z of p.zeilen) lines.push(/^\d+\.\s/.test(z) ? z : `- ${z}`);
+    }
+  }
+  if (options.teilgruppenAnpassungen?.length) {
+    lines.push('', '## Anpassungen für Teilgruppen', '');
+    for (const z of options.teilgruppenAnpassungen) lines.push(`- ${z}`);
   }
 
   if (options.generatedMaterials && options.generatedMaterials.length && !options.separateMaterialPagesInHtml) {

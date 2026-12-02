@@ -24,6 +24,7 @@ import { TimelineBandSvg } from '../components/TimelineBandSvg.js';
 import { TeilgruppenEntscheidung } from '../components/TeilgruppenEntscheidung.js';
 import { useFmt3 } from '../data/Fmt3Context.js';
 import {
+  ABLAUF_TITEL,
   Fmt3AblaufHinweis,
   Fmt3BaukastenPruefung,
   Fmt3Datenschutz,
@@ -32,17 +33,35 @@ import {
   Fmt3Teilgruppen,
   type Fmt3Schritt1Werte
 } from '../components/fmt3/Baukasten3.js';
-import { useFmt3Suche } from '../components/fmt3/baukastenSuche.js';
-import { abbildungFmt3, FELD } from '../planner/fmt3Eingabe.js';
+import { methodeVon, useFmt3Suche } from '../components/fmt3/baukastenSuche.js';
+import { abbildungFmt3, FELD, SPRUNGZIEL } from '../planner/fmt3Eingabe.js';
+import { Abschnitt } from '../components/baukasten/Abschnitt.js';
+import { Alternativen } from '../components/baukasten/Alternativen.js';
+import { Blatt } from '../components/baukasten/Blatt.js';
+import { KlassenMarke } from '../components/baukasten/KlassenMarke.js';
+import { MethodenPruefung3 } from '../components/baukasten/MethodenPruefung3.js';
+import { Schrittleiste, type Station } from '../components/baukasten/Schrittleiste.js';
+import { Seitenleiste, type PhasenGruppe, type TauschZustand } from '../components/baukasten/Seitenleiste.js';
+import { Vorschau } from '../components/baukasten/Vorschau.js';
+import { Zeitleiste, type SpurEintrag } from '../components/baukasten/Zeitleiste.js';
+import { useSchmal } from '../components/baukasten/useSchmal.js';
+import { ablaufNachRollen, rollenZeilen } from '../planner/ablaufRollen.js';
+import { andereZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
+import { eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
+import { tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
+import { ablehnSchluessel, teilgruppenSpur, type SpurZelle } from '../planner/teilgruppenSpur.js';
+import { zeitleistenModell } from '../planner/zeitleiste.js';
+import '../styles/baukasten.css';
 import { pruefeTeilgruppen3 } from '../planner/fmt3Teilgruppen.js';
 import { buildServerByokHeaders, isUserLlmConfigured, runDirectTranslate } from '../lib/directLlm.js';
 import {
   appendBlockToArrangement,
   collectUsedBlocks,
   createEmptyArrangement,
-  findNextVariant,
   exportArrangementHtmlHandout,
-  exportArrangementOnePageSheet
+  exportArrangementOnePageSheet,
+  getMainSequence,
+  replaceNodeAtPath
 } from '../planner/arrangementOps.js';
 import { explainValidationMessage } from '../planner/validationHelpers.js';
 import { addExtraPhase, removeExtraPhase, shiftAdjustmentKeys, shiftStepKeys, type AddedPhase } from '../planner/extraPhases.js';
@@ -55,6 +74,7 @@ import {
   adjustmentsInForce,
   applyAdjustments,
   hilfeAlsMaterial,
+  isMainGroup,
   mainGroupOnly,
   nachErneuterPruefung,
   outdatedAdjustments,
@@ -108,7 +128,8 @@ import { ausschlussZeilen, genannteHilfenNamen } from '../planner/ausschluesse.j
 import { evidenzBezugBeiGrad } from '../planner/evidenz.js';
 import { situationsAnfrage, type KandidatenRahmen } from '../planner/kandidaten.js';
 
-type PlannerStep = 1 | 2 | 3 | 4 | 5;
+/** Drei Stationen: 1 Vorhaben, 2 Ablauf (Arbeitsfläche mit Teilgruppen), 3 Szenario (Vorschau, Material, Entwurf). */
+type PlannerStep = 1 | 2 | 3;
 
 interface DidacticApproachOption {
   id: string;
@@ -201,7 +222,7 @@ export function PlannerPage() {
   const [matchResult, setMatchResult] = useState<MatchResult | null>(null);
   const [matchNotice, setMatchNotice] = useState<string | null>(null);
   // Counter behind „Anderer Vorschlag“: 0 is the first proposal for the current text.
-  const [variante, setVariante] = useState(0);
+  const [, setVariante] = useState(0);
   // A proposal asked for by an example or the chain select: it runs once the fields of step 1 are set (next render).
   const [matchAuftrag, setMatchAuftrag] = useState<MatchAuftrag | null>(null);
   const runMatchRef = useRef<((a: MatchAuftrag) => void) | null>(null);
@@ -303,8 +324,21 @@ export function PlannerPage() {
   const templateFlowRef = useRef<string | null>(null);
   // Core answer for the current request, kept while the request is unchanged (draft parts after a cleared choice).
   const aktuelleAntwortRef = useRef<{ key: string; angaben: EntwurfAngaben } | null>(null);
-  // Request for which `variante` counts; a changed request starts again at the first proposal.
-  const variantKeyRef = useRef<string | null>(null);
+  // Arbeitsfläche (Paket 7): Blätter, Auswahl, Alternativen, Tausch und Entscheidungen zu Abweichungen.
+  const [teilgruppenOffen, setTeilgruppenOffen] = useState(false);
+  const [detailBlatt, setDetailBlatt] = useState(false);
+  const schmal = useSchmal();
+  const [alternativen, setAlternativen] = useState<Zusammenstellung[] | null>(null);
+  const [tauschFuer, setTauschFuer] = useState<string | null>(null);
+  const [zelleAktiv, setZelleAktiv] = useState<{ stepKey: string; groupId: string } | null>(null);
+  const [abgelehnt, setAbgelehnt] = useState<Set<string>>(() => new Set());
+  const [neueSpur, setNeueSpur] = useState<string | null>(null);
+  const [materialAuf, setMaterialAuf] = useState(false);
+  // Eine eingeschaltete Spur wird gleich geprüft (nach dem Rendern mit den neuen Gruppen).
+  const [autoPruefen, setAutoPruefen] = useState(0);
+  const pruefRef = useRef<(() => void) | null>(null);
+  // Volle Druckfassung: Ablauf nach Rollen und Anpassungen der Teilgruppen, aus dem letzten Rendern.
+  const rollenFuerDruck = useRef<(() => { rollenAblauf: Array<{ titel: string; zeilen: string[] }>; teilgruppenAnpassungen: string[] }) | null>(null);
 
   useEffect(() => {
     if (!bundle) return;
@@ -387,7 +421,8 @@ export function PlannerPage() {
           setThema(draft.thema || '');
           setScenarioText(draft.scenarioText || '');
           clearErgaenzungen();
-          setStep(3);
+          setStep(2);
+          setTeilgruppenOffen(true);
           setResourceTab('diff');
           setMatchNotice('Aktualisierte Teilgruppen & Rahmenbedingungen aus „Differenzierung“ in Schritt 3 übernommen.');
         } else {
@@ -432,6 +467,10 @@ export function PlannerPage() {
   useEffect(() => {
     if (matchAuftrag) runMatchRef.current?.(matchAuftrag);
   }, [matchAuftrag]);
+
+  useEffect(() => {
+    if (autoPruefen) pruefRef.current?.();
+  }, [autoPruefen]);
 
   const validation = useMemo(() => {
     if (!validator || !arrangement) return null;
@@ -493,11 +532,11 @@ export function PlannerPage() {
     if (stale.length > 0) setSubgroupMethods((prev) => applyAdjustments(prev, stale, []));
   }, [scenarioRows, subgroupMethods, autoAdjustments]);
 
-  // The note on a removed blocked trait stands in step 3 until the teacher leaves it once.
+  // The note on a removed blocked trait stands with the subgroups until the teacher closes them once.
   useEffect(() => {
-    if (step === 3 && gesperrtHinweis === 'offen') setGesperrtHinweis('gezeigt');
-    if (step !== 3 && gesperrtHinweis === 'gezeigt') setGesperrtHinweis(null);
-  }, [step, gesperrtHinweis]);
+    if (teilgruppenOffen && gesperrtHinweis === 'offen') setGesperrtHinweis('gezeigt');
+    if (!teilgruppenOffen && gesperrtHinweis === 'gezeigt') setGesperrtHinweis(null);
+  }, [teilgruppenOffen, gesperrtHinweis]);
 
   // FMT 3.0 (D8): Lernhandlung und Prüfangaben aus Schritt 1, ihre Abbildung auf den Eingabevertrag und die Suche.
   const f3 = useFmt3();
@@ -554,7 +593,7 @@ export function PlannerPage() {
     fach, thema, didaktischerAnsatzLabel, lernziele, problemstellung, lehrkraefteInfo, raumzeitFilter, begleitziele, fmt3Aktionen,
     valuesOf, labelOf
   ]);
-  const fmt3Suche = useFmt3Suche(fmt3Abbildung.eingabe, Boolean(f3.fmt3) && (step === 2 || step === 3));
+  const fmt3Suche = useFmt3Suche(fmt3Abbildung.eingabe, Boolean(f3.fmt3) && step === 2);
 
   // Sprung aus einer Rückfrage zum Feld in Schritt 1: aufgeklappt, sichtbar und fokussiert.
   useEffect(() => {
@@ -635,6 +674,9 @@ export function PlannerPage() {
     setAddedPhases([]);
     setBegleitPhasen([]);
     setGeladeneAngaben(null);
+    setAbgelehnt(new Set());
+    setTauschFuer(null);
+    setZelleAktiv(null);
   };
 
   const subgroups = activeSubgroups(groups);
@@ -685,6 +727,7 @@ export function PlannerPage() {
     setExtraProposals(proposeAdditionalPhases(bundle.bausteine, phases, adjustmentGroups(groups), checkConstraints));
     setAdjustedFor(signatureOf(scenarioRows));
   };
+  pruefRef.current = runMethodAdjustment;
 
   /**
    * A phase was inserted (delta 1) or removed (delta -1) at `index`: everything stored per phase moves with it.
@@ -986,24 +1029,6 @@ export function PlannerPage() {
 
   runMatchRef.current = runDeterministicMatch;
 
-  /** Next equally suitable flow for the same text; the matcher stays deterministic per variant number. */
-  const runOtherProposal = () => {
-    const request = buildStructuredMatchRequest();
-    const key = JSON.stringify(request);
-    const from = variantKeyRef.current === key ? variante : 0;
-    variantKeyRef.current = key;
-    const next = findNextVariant((v) => matcher.zuordnen({ ...request, variante: v }), arrangement, from);
-    if (!next) {
-      setMatchNotice('Für diese Angaben gibt es keinen weiteren gleichwertigen Vorschlag. Ändere Text, Ansatz oder Zeit für andere Abläufe.');
-      return;
-    }
-    setVariante(next.variante);
-    setMatchResult(next.result);
-    setArrangement(next.arrangement);
-    resetFlowDerived();
-    setMatchNotice(`Anderer Vorschlag (Variante ${next.variante + 1}) für dieselben Angaben.`);
-  };
-
   const runAiTranslate = async () => {
     setBusyAi(true);
     setMatchNotice(null);
@@ -1095,11 +1120,15 @@ export function PlannerPage() {
 
   const jumpToResources = (tab: StudioTab, stepKey: string) => {
     setFocusedStepKey(stepKey);
+    setDetailBlatt(false);
     if (tab === 'diff') {
-      setStep(3);
+      setStep(2);
+      setTeilgruppenOffen(true);
     } else {
+      setTeilgruppenOffen(false);
       setResourceTab(tab);
-      setStep(4);
+      setMaterialAuf(true);
+      setStep(3);
     }
   };
 
@@ -1177,6 +1206,7 @@ export function PlannerPage() {
       thematicRows: effThematic,
       generatedMaterials,
       scenarioRows,
+      ...(rollenFuerDruck.current?.() ?? {}),
       machineReadableJson: JSON.stringify(sc, null, 2)
     });
     printHtmlDocument(html);
@@ -1306,7 +1336,7 @@ export function PlannerPage() {
     setShowSavedDrawer(false);
     setShowJsonImport(false);
     // Open directly on Step 4 if a finished thematic scenario was imported, else Step 2
-    setStep(p.elaboration || (p.thematicRows && p.thematicRows.length > 0) ? 5 : 2);
+    setStep(p.elaboration || (p.thematicRows && p.thematicRows.length > 0) ? 3 : 2);
     setSaveNotice(label);
     setTimeout(() => setSaveNotice(null), 4000);
   };
@@ -1457,7 +1487,7 @@ export function PlannerPage() {
   // set up, with group size and learning action only as stated in step 1.
   const fmt3Handlungen = fmt3Abbildung.uebertragen.filter((u) => u.kategorie === 'handlung' || u.kategorie === 'handlung2').map((u) => String(u.wert));
   const fmt3Teilgruppen =
-    step === 3 && f3.fmt3 && pruefung && !adjustmentStale
+    step === 2 && f3.fmt3 && pruefung && !adjustmentStale
       ? pruefeTeilgruppen3({
           bundle: f3.fmt3,
           regelsatz: bundle.teilgruppen,
@@ -1523,353 +1553,541 @@ export function PlannerPage() {
       </section>
     ) : null;
 
-  const steps: Array<{ id: PlannerStep; label: string; sub: string; needsFlow: boolean }> = [
-    { id: 1, label: 'Vorhaben', sub: 'Beschreiben, was du unterrichten willst', needsFlow: false },
+  // ------------------------------------------------------------------ Arbeitsfläche (Paket 7)
+  const zeitModell = zeitleistenModell(scenarioRows);
+  const ausgewaehlterKey =
+    focusedStepKey && scenarioRows.some((r) => r.key === focusedStepKey) ? focusedStepKey : (zeitModell.haupt[0]?.key ?? scenarioRows[0]?.key ?? null);
+  const ausgewaehlteRow = scenarioRows.find((r) => r.key === ausgewaehlterKey) ?? null;
+  const ausgewaehlterBlock = ausgewaehlteRow ? blocksById.get(ausgewaehlteRow.methodId) : undefined;
+  const begriffe = { lehrende: exportProfil?.lehrende || 'Lehrkraft', lernende: exportProfil?.lernende || 'Lernende' };
+  const methodName = (k: string) => blocksById.get(k)?.name ?? k;
+  const pruefungJetzt = adjustmentStale ? null : pruefung;
+  const phasenKeys = zeitModell.haupt.map((p) => p.key);
+  const ohneProfil = new Set(uncheckedSubgroups.map((g) => g.id));
+  const spuren: SpurEintrag[] = groups
+    .filter((g) => !isMainGroup(g))
+    .map((g) => {
+      if (!g.active) return { gruppe: g, spur: null };
+      const geprueft = Boolean(pruefungJetzt?.antworten.some((a) => a.groupId === g.id));
+      return {
+        gruppe: g,
+        neu: g.id === neueSpur || undefined,
+        ...(ohneProfil.has(g.id) ? { hinweis: 'Für diese Teilgruppe fehlt ein Profil; ohne Profil gibt es nichts zu prüfen.' } : {}),
+        spur: teilgruppenSpur({
+          groupId: g.id,
+          phasen: phasenKeys,
+          pruefung: geprueft ? pruefungJetzt : null,
+          subgroupMethods,
+          generatedMaterials,
+          abgelehnt,
+          methodName
+        })
+      };
+    });
+  const phasenGruppen: PhasenGruppe[] = ausgewaehlteRow
+    ? spuren
+        .filter((s) => s.spur)
+        .map((s) => ({
+          gruppe: s.gruppe,
+          zelle: s.spur!.geprueft ? s.spur!.zellen.find((z) => z.stepKey === ausgewaehlteRow.key) : undefined,
+          befund: fmt3Teilgruppen?.teilgruppen.find((t) => t.stepKey === ausgewaehlteRow.key && t.groupId === s.gruppe.id)
+        }))
+    : [];
+  const klasseVon = (k: string) => (fmt3Suche.art === 'liste' ? fmt3Suche.antwort.liste.find((e) => methodeVon(e.variant_id) === k)?.klasse : undefined);
+  const klassenLabel = (k: string) => f3.fmt3?.uiTexte.klassen[k]?.label ?? k;
+  const klassen = klassenUebersicht(zeitModell.haupt.map((p) => klasseVon(p.methodId)));
+  const markeVon = (m: string) => {
+    const k = klasseVon(m);
+    return k && klassen.haeufigste && k !== klassen.haeufigste ? <KlassenMarke klasse={k} label={klassenLabel(k)} /> : null;
+  };
+  const rueckfrage =
+    step === 2
+      ? eineRueckfrage({
+          fmt3: Boolean(f3.fmt3),
+          handlung: fmt3Werte.handlung,
+          handlungsFrage: f3.fmt3?.uiTexte.rueckfragen.actions ?? '',
+          suche: fmt3Suche as SucheKurz,
+          fehlt: verstanden?.fehlt ?? []
+        })
+      : null;
+  const fmt3Aktionsliste = f3.fmt3?.vokabulare.find((v) => v.id === 'actions')?.terms ?? [];
+  const planTitel = thema ? `${fach ? `${fach}: ` : ''}${thema}` : arrangement.name;
+  const materialZahl = (k: string) => (oerByStep[k]?.length || 0) + generatedMaterials.filter((m) => m.stepKey === k).length;
+  // Was die Lehrkraft sofort angehen sollte: Fehler im Ablauf und offene Schritte (Hinweiszeile).
+  const offenePunkte = nErr + offeneSchritte.length;
+  const zeigeAngaben = () => {
+    const d = document.getElementById('bk-angaben') as HTMLDetailsElement | null;
+    if (!d) return;
+    d.open = true;
+    d.scrollIntoView?.({ block: 'start' });
+    d.querySelector<HTMLElement>('summary')?.focus();
+  };
+  /** Nach Tausch oder Übernahme bleibt der Fokus in der Zeitleiste: auf der gewählten Phase, sonst auf der ersten. */
+  const fokusAufPhase = () => {
+    requestAnimationFrame(() => {
+      (document.querySelector<HTMLElement>('.bk-strecke .bk-block[aria-pressed="true"]') ?? document.querySelector<HTMLElement>('.bk-strecke .bk-block'))?.focus();
+    });
+  };
+  const waehlePhase = (key: string) => {
+    setFocusedStepKey(key);
+    setZelleAktiv(null);
+    if (tauschFuer && tauschFuer !== key) setTauschFuer(null);
+    if (schmal) setDetailBlatt(true);
+  };
+
+  /** „Methode tauschen“: Ersatzkandidaten des Kerns, nur die, die in den Rahmen dieser Phase gehen. */
+  const tauschPfad = (row: typeof ausgewaehlteRow) => {
+    const m = row ? /^step-(\d+)$/.exec(row.key) : null;
+    return m ? `${getMainSequence(arrangement).prefix}/teile/${m[1]}` : null;
+  };
+  const tauschZustand: TauschZustand = (() => {
+    if (!ausgewaehlteRow) return { offen: false, kandidaten: null };
+    if (!tauschPfad(ausgewaehlteRow))
+      return {
+        offen: false,
+        kandidaten: null,
+        nichtHier: 'Diese Methode ist eingebettet, ein Zweig oder läuft neben dem Hauptablauf. Tauschen kannst du sie unter „Ablauf als Tabelle und Methoden umstellen“.'
+      };
+    if (tauschFuer !== ausgewaehlteRow.key) return { offen: false, kandidaten: null };
+    let roh: ReturnType<typeof search.ersatz> = [];
+    try {
+      roh = search.ersatz(arrangement, tauschPfad(ausgewaehlteRow)!, exampleRegistry, situationsAnfrage(kandidatenRahmen.constraints));
+    } catch {
+      roh = [];
+    }
+    return {
+      offen: true,
+      kandidaten: ausgewaehlterBlock
+        ? tauschKandidaten(roh, { aktuell: ausgewaehlterBlock, blocksById, dauerMin: ausgewaehlteRow.durationMin, klassengroesse: classSize, klasseVon })
+        : []
+    };
+  })();
+  const tausche = (k: TauschKandidat) => {
+    const pfad = tauschPfad(ausgewaehlteRow);
+    if (!pfad || !ausgewaehlteRow) return;
+    setArrangement(replaceNodeAtPath(arrangement, pfad, k.baustein, k.dauerMin));
+    setTauschFuer(null);
+    setMatchNotice(`${k.name} statt ${ausgewaehlteRow.methodName} in Phase ${ausgewaehlteRow.orderLabel} eingesetzt, ${k.dauerMin} Minuten.`);
+    fokusAufPhase();
+  };
+
+  /** Andere Zusammenstellungen: bis zu drei verschiedene Abläufe des Kerns für dieselben Angaben. */
+  const zeigeAlternativen = () => {
+    if (alternativen) {
+      setAlternativen(null);
+      return;
+    }
+    const request = buildStructuredMatchRequest();
+    setAlternativen(andereZusammenstellungen((v) => matcher.zuordnen({ ...request, variante: v }), arrangement));
+  };
+  const uebernimmZusammenstellung = (z: Zusammenstellung) => {
+    setVariante(z.variante);
+    setMatchResult(z.result);
+    setArrangement(z.arrangement);
+    resetFlowDerived();
+    setAlternativen(null);
+    setFocusedStepKey(null);
+    setMatchNotice(`Andere Zusammenstellung übernommen (Variante ${z.variante + 1}) für dieselben Angaben.`);
+    fokusAufPhase();
+  };
+
+  /** Entscheidungen zu einer Abweichung in der Seitenleiste. */
+  const abweichungUebernehmen = (z: SpurZelle, g: LearnerGroup) => {
+    setAbgelehnt((prev) => {
+      const n = new Set(prev);
+      n.delete(ablehnSchluessel(z.stepKey, g.id));
+      return n;
+    });
+    if (z.art === 'hilfe' && z.antwort) takeOverSupport(z.antwort, phaseLabelIn(scenarioRows)(z.stepKey));
+    if (z.art === 'tausch' && z.vorschlag) takeOverAdjustment(z.vorschlag);
+  };
+  const abweichungAblehnen = (z: SpurZelle, g: LearnerGroup) => setAbgelehnt((prev) => new Set(prev).add(ablehnSchluessel(z.stepKey, g.id)));
+  const abweichungZuruecknehmen = (z: SpurZelle, g: LearnerGroup) => {
+    if (z.status === 'abgelehnt') {
+      setAbgelehnt((prev) => {
+        const n = new Set(prev);
+        n.delete(ablehnSchluessel(z.stepKey, g.id));
+        return n;
+      });
+      return;
+    }
+    if (z.art === 'hilfe' && z.antwort) undoSupport(z.antwort);
+    if (z.art === 'tausch' && z.vorschlag) undoAdjustments([z.vorschlag]);
+    if (z.art === 'eigen') handleSubgroupMethodChange(z.stepKey, g.id, null);
+  };
+  const spurSchalten = (id: string, an: boolean) => {
+    updateGroup(id, { active: an });
+    setNeueSpur(an ? id : null);
+    if (an && hasFlow) setAutoPruefen((n) => n + 1);
+  };
+
+  // Druck: volle Fassung mit Ablauf nach Rollen und den Anpassungen der Teilgruppen.
+  const gruppenZeilen = (stepKey: string) =>
+    spuren
+      .filter((s) => s.spur?.geprueft)
+      .flatMap((s) => {
+        const z = s.spur!.zellen.find((x) => x.stepKey === stepKey);
+        return z && z.art !== 'gleich' && z.status !== 'abgelehnt'
+          ? [{ gruppe: s.gruppe.label, text: `${z.text}${z.status === 'offen' ? ' (Vorschlag, nicht übernommen)' : ''}` }]
+          : [];
+      });
+  rollenFuerDruck.current = () => ({
+    rollenAblauf: zeitModell.haupt.map((p) => {
+      const b = blocksById.get(p.methodId);
+      return {
+        titel: `${p.nr} · ${p.phaseLabel}: ${p.name} (${p.minuten} min)`,
+        zeilen: rollenZeilen(
+          ablaufNachRollen(
+            b?.durchfuehrung,
+            gruppenZeilen(p.key).map((g) => ({ gruppe: g.gruppe, art: 'eigen' as const, text: g.text, uebernommen: true }))
+          ),
+          begriffe
+        )
+      };
+    }),
+    teilgruppenAnpassungen: zeitModell.haupt.flatMap((p) => gruppenZeilen(p.key).map((g) => `Phase ${p.nr} · ${p.name}: ${g.gruppe}: ${g.text}`))
+  });
+
+  const stationen: Station[] = [
+    { id: 1, label: 'Vorhaben', sub: 'Beschreiben, was du unterrichten willst' },
     {
       id: 2,
-      label: 'Methodisches Konzept',
-      sub: hasFlow ? `${scenarioRows.length} Phasen für die ganze Klasse` : 'Ablauf für die ganze Klasse',
-      needsFlow: false
+      label: 'Ablauf',
+      sub: hasFlow
+        ? `${scenarioRows.length} Phasen für die ganze Klasse${
+            subgroups.length
+              ? ` · ${subgroups.length} ${subgroups.length === 1 ? 'Teilgruppe' : 'Teilgruppen'}${adjustmentsNow.length ? ` · ${adjustmentsNow.length} ${adjustmentsNow.length === 1 ? 'Methode' : 'Methoden'} angepasst` : ''}`
+              : ''
+          }`
+        : 'Ablauf für die ganze Klasse'
     },
     {
       id: 3,
-      label: 'Binnendifferenzierung',
-      sub: subgroups.length
-        ? `${subgroups.length} ${subgroups.length === 1 ? 'Teilgruppe' : 'Teilgruppen'}${adjustmentsNow.length ? ` · ${adjustmentsNow.length} ${adjustmentsNow.length === 1 ? 'Methode' : 'Methoden'} angepasst` : ''}`
-        : 'Freiwillig: Teilgruppen berücksichtigen',
-      needsFlow: true
-    },
-    {
-      id: 4,
-      label: 'Material',
-      sub:
-        totalAttachedOer + generatedMaterials.length > 0
-          ? `${totalAttachedOer} freie Materialien · ${generatedMaterials.length} eigene`
-          : 'Freie Materialien finden, eigene erstellen',
-      needsFlow: true
-    },
-    { id: 5, label: 'Fertiges Szenario', sub: 'Ausformulieren, drucken, exportieren', needsFlow: true }
+      label: 'Szenario',
+      sub: 'Vorschau, Material, Druck',
+      ...(hasFlow ? {} : { gesperrt: 'Erst in Schritt 1 einen Ablauf vorschlagen lassen' })
+    }
   ];
+  const zuStation = (id: 1 | 2 | 3) => {
+    setTeilgruppenOffen(false);
+    setDetailBlatt(false);
+    setStep(id);
+  };
+  const blattOffen = teilgruppenOffen || detailBlatt;
+
+  /** Gemeinsame Angaben für die Studio-Teile (Teilgruppen, Material, Entwurf). */
+  const studioProps = {
+    onResourceTabChange: setResourceTab,
+    focusedStepKey: focusedStepKey || scenarioRows[0]?.key || null,
+    arrangement,
+    allBlocks: bundle.bausteine,
+    blocksById,
+    usedBlocks,
+    validation,
+    scenarioRows,
+    labelOf,
+    fach,
+    fachbereich: planFachbereich,
+    thema,
+    didaktischerAnsatz: didaktischerAnsatzLabel,
+    lehrkraefteInfo,
+    lernziele,
+    problemstellung,
+    hinweise,
+    onFachChange: setFach,
+    onThemaChange: setThema,
+    onHinweiseChange: setHinweise,
+    groups,
+    onGroupsChange: setGroups,
+    aiDiffByStep,
+    onAiDiffChange: setAiDiffByStep,
+    onEditDiffMeasure: handleEditDiffMeasure,
+    subgroupMethods,
+    onSubgroupMethodChange: handleSubgroupMethodChange,
+    oerByStep,
+    onOerByStepChange: setOerByStep,
+    generatedMaterials,
+    onGeneratedMaterialsChange: setGeneratedMaterials,
+    thematicRows,
+    onThematicRowsChange: setThematicRows,
+    elaboration,
+    onElaborationChange: setElaboration,
+    onPrintPdf: handlePrintPdf,
+    onPrintOnePage: handlePrintOnePage,
+    onSaveBrowser: () => handleSaveBrowser(false),
+    onDownloadProject: handleDownloadProjectFile,
+    getTimelineSvg: resolveTimelineSvgString,
+    byok,
+    byokHeaders,
+    llmAvailable,
+    maxTechnik: maxTechnik || undefined,
+    ohneInternet,
+    ohneKI,
+    entwurfMeta
+  };
+
+  const seitenleiste = (
+    <Seitenleiste
+      row={ausgewaehlteRow}
+      block={ausgewaehlterBlock}
+      begriffe={begriffe}
+      blocksById={blocksById}
+      pruefung3={
+        ausgewaehlteRow ? <MethodenPruefung3 zustand={fmt3Suche} kennung={ausgewaehlteRow.methodId} abbildung={fmt3Abbildung} onSprung={springeZuFeld} /> : null
+      }
+      gruppen={phasenGruppen}
+      materialZahl={ausgewaehlteRow ? materialZahl(ausgewaehlteRow.key) : 0}
+      tausch={tauschZustand}
+      onTauschOeffnen={() => setTauschFuer((t) => (t === ausgewaehlteRow?.key ? null : (ausgewaehlteRow?.key ?? null)))}
+      onTauschen={tausche}
+      onUebernehmen={abweichungUebernehmen}
+      onNichtUebernehmen={abweichungAblehnen}
+      onZuruecknehmen={abweichungZuruecknehmen}
+      onMaterial={() => ausgewaehlteRow && jumpToResources('oer', ausgewaehlteRow.key)}
+      onTeilgruppen={() => setTeilgruppenOffen(true)}
+      klassenLabel={klassenLabel}
+    />
+  );
 
   return (
-    <div className="page-section">
-      {/* Compact Header + Global Save / Print Bar */}
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 14, flexWrap: 'wrap' }}>
-        <div>
-          <h1 style={{ marginBottom: 4 }}>Szenario-Baukasten</h1>
-          {hasFlow ? (
-            <div style={{ display: 'flex', gap: 10, alignItems: 'center', flexWrap: 'wrap', fontFamily: 'var(--display)', fontSize: 14 }}>
-              <strong>{thema ? `${fach ? `${fach}: ` : ''}${thema}` : arrangement.name}</strong>
-              <span className="muted">·</span>
-              <span>
-                ⏱ {validation.dauerMin} min{arrangement.kontext?.zeitbudgetMin ? ` / ${arrangement.kontext.zeitbudgetMin} min` : ''}
-              </span>
-              <span className="muted">·</span>
-              <span style={{ fontWeight: 700, color: validation.gueltig ? 'var(--dC)' : 'var(--err)' }}>
-                {validation.gueltig ? '✓ Ablauf stimmig' : `✕ ${nErr} ${nErr === 1 ? 'Stelle' : 'Stellen'} zu prüfen`}
-                {nWarn > 0 ? ` (${nWarn} Hinweise)` : ''}
-              </span>
-            </div>
-          ) : (
-            <p className="muted" style={{ margin: 0, fontSize: 15 }}>
-              In fünf Schritten von der Idee zum fertigen Unterrichtsszenario.
-            </p>
-          )}
-        </div>
-
-        <div className="no-print" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'flex-start' }}>
-          <button type="button" className="btn btn-sm" disabled={!hasFlow} onClick={() => handleSaveBrowser(false)}>
-            💾 Speichern
-          </button>
-          <button type="button" className="btn btn-sm" onClick={() => setShowSavedDrawer((s) => !s)}>
-            📂 Gespeichert ({savedScenarios.length})
-          </button>
-          <details className="planner-more">
-            <summary className="btn btn-sm">Mehr ▾</summary>
-            <div className="planner-more-menu">
-              <button type="button" className="btn btn-sm" disabled={!hasFlow} onClick={handlePrintPdf}>
-                🖨 Als PDF drucken
-              </button>
-              <button
-                type="button"
-                className="btn btn-sm"
-                disabled={!hasFlow}
-                onClick={handlePrintOnePage}
-                title="Kompakte Pultvorlage auf höchstens einer A4-Seite (Querformat)"
-              >
-                📄 Kurzablauf auf einer Seite
-              </button>
-              <button
-                type="button"
-                className="btn btn-sm"
-                disabled={!hasFlow}
-                onClick={handleDownloadProjectFile}
-                title="Vollständiges Szenario als Datei sichern (.fmt.json, wieder importierbar)"
-              >
-                ⬇ Als Datei sichern
-              </button>
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => fileInputRef.current?.click()}
-                title="Gesicherte .fmt.json, API/MCP-Plan-JSON, JSON-LD oder HTML-Handout laden"
-              >
-                ⬆ Datei laden
-              </button>
-              <button
-                type="button"
-                className="btn btn-sm"
-                onClick={() => setShowJsonImport((v) => !v)}
-                title="Maschinenlesbares Szenario-JSON (z. B. aus MCP, API oder .fmt.json) direkt einfügen"
-              >
-                📋 JSON einfügen
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => setLlmSettingsOpen(true)}>
-                {userLlmActive ? `🔑 KI (${byok.model || byok.provider})` : '⚙ KI verbinden'}
-              </button>
-            </div>
-          </details>
-          <input
-            ref={fileInputRef}
-            type="file"
-            accept=".json,.jsonld,.html,.htm"
-            style={{ display: 'none' }}
-            onChange={(e) => {
-              const f = e.target.files?.[0];
-              if (f) handleUploadProjectFile(f);
-              e.target.value = '';
-            }}
-          />
-        </div>
-      </div>
-
-      {saveNotice && (
-        <div
-          className="card no-print"
-          style={{ padding: '8px 14px', marginTop: 10, borderLeft: '4px solid var(--dC)', fontFamily: 'var(--display)', fontWeight: 600, fontSize: 14 }}
-        >
-          ✓ {saveNotice}
-        </div>
-      )}
-
-      {showJsonImport && (
-        <div className="card no-print" style={{ padding: 14, marginTop: 10, borderLeft: '4px solid var(--dA)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
-            <strong style={{ fontFamily: 'var(--display)' }}>
-              📋 Maschinenlesbares Szenario einfügen (.fmt.json, API-/MCP-Antwort, JSON-LD oder HTML-Handout)
-            </strong>
-            <button type="button" className="btn btn-sm btn-ghost" onClick={() => setShowJsonImport(false)}>
-              Schließen
+    <div className="page-section bk">
+      <div aria-hidden={blattOffen || undefined} inert={blattOffen || undefined}>
+        <div className="bk-kopfzeile">
+          <h1 style={{ margin: 0 }}>Szenario-Baukasten</h1>
+          <div className="bk-werkzeuge no-print">
+            <button type="button" className="bk-btn bk-btn--klein" disabled={!hasFlow} onClick={() => handleSaveBrowser(false)}>
+              Speichern
             </button>
-          </div>
-          <textarea
-            rows={5}
-            style={{ width: '100%', fontFamily: 'var(--mono)', fontSize: 12.5 }}
-            value={jsonImportDraft}
-            onChange={(e) => setJsonImportDraft(e.target.value)}
-            placeholder='{"@type":"FmtScenarioProject", ...} oder Ausgabe aus POST /api/v1/plan bzw. MCP build_scenario_plan hier einfügen…'
-          />
-          <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
-            <button
-              type="button"
-              className="btn btn-sm btn-primary"
-              disabled={!jsonImportDraft.trim()}
-              onClick={() => handleImportRawProject(jsonImportDraft, 'Eingefügtes JSON')}
-            >
-              ✓ Szenario laden &amp; anzeigen
+            <button type="button" className="bk-btn bk-btn--klein" aria-expanded={showSavedDrawer} onClick={() => setShowSavedDrawer((s) => !s)}>
+              Gespeichert ({savedScenarios.length})
             </button>
-            <button type="button" className="btn btn-sm" onClick={() => fileInputRef.current?.click()}>
-              ⬆ Stattdessen Datei wählen (.fmt.json / .html)
-            </button>
+            <details className="bk-mehr">
+              <summary className="bk-btn bk-btn--klein">Mehr</summary>
+              <div className="bk-mehr-menue">
+                <button type="button" className="bk-btn bk-btn--klein" disabled={!hasFlow} onClick={handlePrintPdf}>
+                  Als PDF drucken (vollständig)
+                </button>
+                <button
+                  type="button"
+                  className="bk-btn bk-btn--klein"
+                  disabled={!hasFlow}
+                  onClick={handlePrintOnePage}
+                  title="Kompakte Pultvorlage auf höchstens einer A4-Seite (Querformat)"
+                >
+                  Kurzablauf auf einer Seite
+                </button>
+                <button
+                  type="button"
+                  className="bk-btn bk-btn--klein"
+                  disabled={!hasFlow}
+                  onClick={handleDownloadProjectFile}
+                  title="Vollständiges Szenario als Datei sichern (.fmt.json, wieder importierbar)"
+                >
+                  Als Datei sichern
+                </button>
+                <button
+                  type="button"
+                  className="bk-btn bk-btn--klein"
+                  onClick={() => fileInputRef.current?.click()}
+                  title="Gesicherte .fmt.json, API/MCP-Plan-JSON, JSON-LD oder HTML-Handout laden"
+                >
+                  Datei laden
+                </button>
+                <button
+                  type="button"
+                  className="bk-btn bk-btn--klein"
+                  onClick={() => setShowJsonImport((v) => !v)}
+                  title="Maschinenlesbares Szenario-JSON (z. B. aus MCP, API oder .fmt.json) direkt einfügen"
+                >
+                  JSON einfügen
+                </button>
+                <button type="button" className="bk-btn bk-btn--klein" onClick={() => setLlmSettingsOpen(true)}>
+                  {userLlmActive ? `KI (${byok.model || byok.provider})` : 'KI verbinden'}
+                </button>
+              </div>
+            </details>
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept=".json,.jsonld,.html,.htm"
+              style={{ display: 'none' }}
+              onChange={(e) => {
+                const f = e.target.files?.[0];
+                if (f) handleUploadProjectFile(f);
+                e.target.value = '';
+              }}
+            />
           </div>
         </div>
-      )}
 
-      {showSavedDrawer && (
-        <section className="card no-print" style={{ padding: 16, marginTop: 12, borderLeft: '4px solid var(--dA)' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 10 }}>
-            <strong style={{ fontFamily: 'var(--display)', fontSize: 16 }}>
-              📂 Meine gespeicherten Szenarien ({savedScenarios.length})
-            </strong>
-            <div style={{ display: 'flex', gap: 6 }}>
-              <button type="button" className="btn btn-sm btn-primary" onClick={() => handleSaveBrowser(true)}>
-                + Als Kopie speichern
-              </button>
-              <button type="button" className="btn btn-sm" onClick={() => setShowSavedDrawer(false)}>
+        {saveNotice && (
+          <p className="bk-meldung no-print" role="status">
+            ✓ {saveNotice}
+          </p>
+        )}
+
+        {showJsonImport && (
+          <section className="card no-print" style={{ padding: 'var(--s4)', marginTop: 'var(--s3)' }} aria-label="JSON einfügen">
+            <div className="bk-kopfzeile">
+              <strong>Maschinenlesbares Szenario einfügen (.fmt.json, API-/MCP-Antwort, JSON-LD oder HTML-Handout)</strong>
+              <button type="button" className="bk-btn bk-btn--klein" onClick={() => setShowJsonImport(false)}>
                 Schließen
               </button>
             </div>
-          </div>
-          {savedScenarios.length === 0 ? (
-            <p className="muted" style={{ margin: 0, fontSize: 14 }}>
-              Noch keine Szenarien im Browser gespeichert. Klicke oben auf <strong>„💾 Speichern“</strong>.
-            </p>
-          ) : (
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(250px, 1fr))', gap: 10 }}>
-              {savedScenarios.map((sc) => (
-                <div
-                  key={sc.id}
-                  style={{
-                    padding: 10,
-                    borderRadius: 6,
-                    background: 'var(--paper)',
-                    border: `1px solid ${activeSavedId === sc.id ? 'var(--dA)' : 'var(--grid)'}`,
-                    display: 'flex',
-                    flexDirection: 'column',
-                    gap: 4
-                  }}
-                >
-                  <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>{sc.title}</strong>
-                  <div className="muted" style={{ fontSize: 12 }}>
-                    {new Date(sc.savedAt).toLocaleString('de-DE')}
-                    {sc.elaboration ? ' · inkl. KI-Entwurf' : ''}
-                  </div>
-                  <div style={{ display: 'flex', gap: 6, marginTop: 4 }}>
-                    <button type="button" className="btn btn-sm btn-primary" onClick={() => handleLoadSaved(sc)}>
-                      Laden
-                    </button>
-                    <button
-                      type="button"
-                      className="btn btn-sm"
-                      onClick={() => {
-                        setSavedScenarios(deleteSavedScenario(sc.id));
-                        if (activeSavedId === sc.id) setActiveSavedId(null);
-                      }}
-                    >
-                      Löschen
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </section>
-      )}
-
-      {/* Five guided steps; steps that need a flow stay locked until one exists */}
-      <nav className="card no-print planner-steps" aria-label="Planungsschritte">
-        {steps.map((s) => {
-          const active = step === s.id;
-          const locked = s.needsFlow && !hasFlow;
-          return (
-            <button
-              key={s.id}
-              type="button"
-              className={`planner-step ${active ? 'is-active' : ''}`}
-              aria-current={active ? 'step' : undefined}
-              disabled={locked}
-              title={locked ? 'Erst in Schritt 1 einen Ablauf vorschlagen lassen' : undefined}
-              onClick={() => setStep(s.id)}
-            >
-              <span className="planner-step-no" aria-hidden="true">
-                {s.id}
-              </span>
-              <span>
-                <span className="planner-step-label">
-                  <span className="sr-only">Schritt {s.id}: </span>
-                  {s.label}
-                </span>
-                <span className="planner-step-sub">{s.sub}</span>
-              </span>
-            </button>
-          );
-        })}
-      </nav>
-
-      {/* =================================================================== */}
-      {/* SCHRITT 1: SZENARIO, STARTER-VORLAGEN & OPTIONALER LERNPFAD-KONTEXT */}
-      {/* =================================================================== */}
-      {step === 1 && (
-        <section style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <div className="card" style={{ padding: 20 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 8 }}>
-              <h2 style={{ margin: 0, fontSize: 21 }}>Was möchtest du unterrichten?</h2>
+            <textarea
+              rows={5}
+              className="bk-feld"
+              style={{ fontFamily: 'var(--mono)', fontSize: 14, marginTop: 'var(--s2)' }}
+              aria-label="Szenario-JSON"
+              value={jsonImportDraft}
+              onChange={(e) => setJsonImportDraft(e.target.value)}
+              placeholder='{"@type":"FmtScenarioProject", ...} oder Ausgabe aus POST /api/v1/plan bzw. MCP build_scenario_plan hier einfügen…'
+            />
+            <div className="bk-aktionen">
               <button
                 type="button"
-                className="status-badge"
-                style={{ cursor: 'pointer' }}
-                onClick={() => setLlmSettingsOpen(true)}
-                title="KI-Einstellungen öffnen. Der Baukasten funktioniert auch ganz ohne KI."
+                className="bk-btn bk-btn--klein"
+                disabled={!jsonImportDraft.trim()}
+                onClick={() => handleImportRawProject(jsonImportDraft, 'Eingefügtes JSON')}
               >
-                {llmAvailable
-                  ? `✨ KI aktiv (${userLlmActive ? byok.model || byok.provider : meta?.llmModel || 'Server'})`
-                  : 'Arbeitet ohne KI · KI verbinden ⚙'}
+                Szenario laden und anzeigen
+              </button>
+              <button type="button" className="bk-btn bk-btn--klein" onClick={() => fileInputRef.current?.click()}>
+                Stattdessen Datei wählen (.fmt.json / .html)
               </button>
             </div>
+          </section>
+        )}
 
-            <p className="muted" style={{ fontSize: 14.5, marginTop: 0, marginBottom: 10, maxWidth: 760 }}>
-              Beschreibe dein Vorhaben in ein bis zwei Sätzen. Fach, Thema, Klasse und Zeit reichen schon. Daraus schlägt
-              dir der Baukasten einen Ablauf mit passenden Methoden vor.
+        {showSavedDrawer && (
+          <section className="card no-print" style={{ padding: 'var(--s4)', marginTop: 'var(--s3)' }} aria-label="Gespeicherte Szenarien">
+            <div className="bk-kopfzeile">
+              <strong>Meine gespeicherten Szenarien ({savedScenarios.length})</strong>
+              <div className="bk-werkzeuge">
+                <button type="button" className="bk-btn bk-btn--klein" onClick={() => handleSaveBrowser(true)}>
+                  Als Kopie speichern
+                </button>
+                <button type="button" className="bk-btn bk-btn--klein" onClick={() => setShowSavedDrawer(false)}>
+                  Schließen
+                </button>
+              </div>
+            </div>
+            {savedScenarios.length === 0 ? (
+              <p className="muted" style={{ marginTop: 'var(--s2)' }}>
+                Noch keine Szenarien im Browser gespeichert. Klicke oben auf „Speichern“.
+              </p>
+            ) : (
+              <ul className="bk-kandidaten">
+                {savedScenarios.map((sc) => (
+                  <li key={sc.id}>
+                    <span>
+                      <strong>{sc.title}</strong>
+                      {activeSavedId === sc.id ? <span className="muted"> · geöffnet</span> : null}
+                      <small>
+                        {new Date(sc.savedAt).toLocaleString('de-DE')}
+                        {sc.elaboration ? ' · mit KI-Entwurf' : ''}
+                      </small>
+                    </span>
+                    <span className="bk-werkzeuge">
+                      <button type="button" className="bk-btn bk-btn--klein" onClick={() => handleLoadSaved(sc)}>
+                        Laden
+                      </button>
+                      <button
+                        type="button"
+                        className="bk-btn bk-btn--klein"
+                        aria-label={`${sc.title} löschen`}
+                        onClick={() => {
+                          setSavedScenarios(deleteSavedScenario(sc.id));
+                          if (activeSavedId === sc.id) setActiveSavedId(null);
+                        }}
+                      >
+                        Löschen
+                      </button>
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
+        )}
+
+        <Schrittleiste stationen={stationen} aktuell={step} onWahl={zuStation} />
+
+        {hasFlow && (
+          <div style={{ position: 'absolute', left: -9999, top: -9999, width: 1000, pointerEvents: 'none' }} aria-hidden="true">
+            <TimelineBandSvg arrangement={arrangement} blocksById={blocksById} svgRef={svgRef} groups={groups} subgroupMethods={subgroupMethods} ketten={bundle.ketten} />
+          </div>
+        )}
+
+        {/* ================================================================ 1 · VORHABEN (Einstieg) */}
+        {step === 1 && (
+          <section className="bk-einstieg" aria-labelledby="bk-einstieg-titel">
+            <h2 id="bk-einstieg-titel">Was möchtest du unterrichten?</h2>
+            <p className="muted bk-measure" style={{ margin: 'var(--s2) 0 var(--s4)' }}>
+              Beschreibe dein Vorhaben in ein bis zwei Sätzen. Fach, Thema, Klasse und Zeit reichen schon. Daraus schlägt dir der Baukasten
+              einen Ablauf mit Methoden vor.
             </p>
-
             <textarea
               id={FELD.text}
+              className="bk-feld"
               aria-label="Unterrichtsvorhaben beschreiben"
               rows={3}
-              style={{ width: '100%' }}
               value={scenarioText}
               onChange={(e) => handleScenarioTextChange(e.target.value)}
               placeholder="z. B. Mathematik Klasse 6, Brüche addieren, Doppelstunde mit 90 Minuten, 26 Lernende"
             />
             <Fmt3Datenschutz />
 
-            {/* Room: a required detail, visible in step 1 (spec §8), with the properties it offers. */}
-            <div className="planner-raum" style={{ marginTop: 10, maxWidth: 640 }}>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)', maxWidth: 360 }}>
-                Raum
-                <select
-                  id={FELD.raum}
-                  aria-label="Raum"
-                  style={{ width: '100%' }}
-                  value={raum}
-                  onChange={(e) => {
-                    setPresetContextSource(null);
-                    setRaum(e.target.value);
-                    setRaumBietet(null);
-                  }}
-                >
-                  <option value="">nicht angegeben</option>
-                  {valuesOf('raumtyp').map((w) => (
-                    <option key={w.id} value={w.id}>
-                      {w.label}
-                    </option>
-                  ))}
-                </select>
-              </label>
-              {raum ? (
-                <fieldset style={{ border: 0, padding: 0, margin: '8px 0 0' }}>
-                  <legend className="muted" style={{ fontSize: 13, padding: 0, marginBottom: 4 }}>
-                    Was der Raum bietet (nimm weg, was fehlt):
-                  </legend>
-                  <div style={{ display: 'flex', gap: '6px 18px', flexWrap: 'wrap', fontSize: 14 }}>
-                    {Object.keys(RAUM_EIGENSCHAFT_KLARTEXT).map((code) => {
-                      const offered = valuesOf('raumtyp').find((w) => w.id === raum)?.bietet || [];
-                      const checked = (raumBietet ?? offered).includes(code);
-                      return (
-                        <label key={code} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
-                          <input
-                            type="checkbox"
-                            checked={checked}
-                            onChange={(e) => {
-                              setPresetContextSource(null);
-                              setRaumBietet(toggleRaumEigenschaft(raumBietet, offered, code, e.target.checked));
-                            }}
-                          />
-                          {raumEigenschaftLabel(code, labelOf)}
-                        </label>
-                      );
-                    })}
-                  </div>
-                </fieldset>
+            <div className="bk-einstieg-aktionen">
+              {llmAvailable ? (
+                <>
+                  <button type="button" className="bk-btn bk-btn--haupt" disabled={busyAi || !canPropose} onClick={() => void runAiTranslate()}>
+                    {busyAi ? 'Vorschlag wird erstellt…' : '✨ Ablauf vorschlagen'}
+                  </button>
+                  <button
+                    type="button"
+                    className="bk-btn"
+                    disabled={!canPropose}
+                    onClick={() => runDeterministicMatch()}
+                    title="Nutzt nur die festen Regeln der Methodendatenbank, ohne KI"
+                  >
+                    Ohne KI vorschlagen
+                  </button>
+                </>
               ) : (
-                <p className="muted" style={{ fontSize: 13, margin: '4px 0 0' }}>
-                  Steht der Raum nicht im Text, nimmt der Baukasten einen Raum an (meist den Klassenraum, im Fach Sport die Sporthalle) und sagt es dir.
-                </p>
+                <button type="button" className="bk-btn bk-btn--haupt" disabled={!canPropose} onClick={() => runDeterministicMatch()}>
+                  Ablauf vorschlagen
+                </button>
+              )}
+              <button type="button" className="bk-btn bk-btn--klein" aria-pressed={listening} onClick={toggleDictation}>
+                {listening ? 'Aufnahme läuft …' : 'Diktieren'}
+              </button>
+              <button
+                type="button"
+                className="bk-link bk-klein"
+                onClick={() => setLlmSettingsOpen(true)}
+                title="KI-Einstellungen öffnen. Der Baukasten funktioniert auch ganz ohne KI."
+              >
+                {llmAvailable ? `KI aktiv (${userLlmActive ? byok.model || byok.provider : meta?.llmModel || 'Server'})` : 'Arbeitet ohne KI · KI verbinden'}
+              </button>
+              {hasFlow && (
+                <button type="button" className="bk-link" style={{ marginLeft: 'auto' }} onClick={() => setStep(2)}>
+                  Weiter zum Ablauf
+                </button>
               )}
             </div>
+            {!canPropose && !hasFlow && (
+              <p className="muted bk-klein" style={{ marginTop: 'var(--s2)' }}>
+                Schreib zuerst kurz, was du vorhast, oder starte unten mit einem Beispiel.
+              </p>
+            )}
+            {matchNotice && (
+              <p className="bk-meldung" role="status">
+                {matchNotice}
+              </p>
+            )}
 
-            <Fmt3Schritt1 werte={fmt3Werte} onChange={setFmt3Werte} abbildung={fmt3Abbildung} />
-
+            <div className="bk-einstieg-block">
             {verstanden && (
               <section aria-label="Verstanden und fehlt noch" className="planner-verstanden" style={{ marginTop: 8, fontSize: 14 }}>
                 <p style={{ margin: 0 }}>
@@ -2004,65 +2222,6 @@ export function PlannerPage() {
                 )}
               </section>
             )}
-
-
-            <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', marginTop: 12, alignItems: 'center' }}>
-              {llmAvailable ? (
-                <>
-                  <button
-                    type="button"
-                    className="btn btn-primary"
-                    disabled={busyAi || !canPropose}
-                    onClick={() => void runAiTranslate()}
-                  >
-                    {busyAi ? 'Vorschlag wird erstellt…' : '✨ Ablauf vorschlagen'}
-                  </button>
-                  <button
-                    type="button"
-                    className="btn"
-                    disabled={!canPropose}
-                    onClick={() => runDeterministicMatch()}
-                    title="Nutzt nur die festen Regeln der Methodendatenbank, ohne KI"
-                  >
-                    Ohne KI vorschlagen
-                  </button>
-                </>
-              ) : (
-                <button type="button" className="btn btn-primary" disabled={!canPropose} onClick={() => runDeterministicMatch()}>
-                  Ablauf vorschlagen →
-                </button>
-              )}
-              {matchResult?.modus === 'ablauf' && matchResult.arrangement && (
-                <button
-                  type="button"
-                  className="btn"
-                  onClick={runOtherProposal}
-                  title="Liefert für denselben Text einen anderen, gleichwertig passenden Ablauf"
-                >
-                  🔀 Anderer Vorschlag
-                </button>
-              )}
-              <button type="button" className="btn btn-sm" onClick={toggleDictation}>
-                {listening ? '🔴 Aufnahme läuft…' : '🎤 Diktieren'}
-              </button>
-              {hasFlow && (
-                <button type="button" className="btn btn-sm btn-ghost" style={{ marginLeft: 'auto' }} onClick={() => setStep(2)}>
-                  Weiter zum Methodischen Konzept →
-                </button>
-              )}
-            </div>
-            {!canPropose && !hasFlow && (
-              <p className="muted" style={{ fontSize: 13, margin: '8px 0 0' }}>
-                Schreib zuerst kurz, was du vorhast, oder starte unten mit einem Beispiel.
-              </p>
-            )}
-
-            {matchNotice && (
-              <p style={{ marginTop: 10, marginBottom: 0, fontFamily: 'var(--display)', fontWeight: 600, color: 'var(--dA)' }}>
-                {matchNotice}
-              </p>
-            )}
-
             {matchResult && matchResult.modus === 'phase' && matchResult.vorschlaege.length > 0 && (
               <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--grid)' }}>
                 <div style={{ fontFamily: 'var(--display)', fontSize: 14, fontWeight: 700, marginBottom: 6 }}>
@@ -2099,19 +2258,105 @@ export function PlannerPage() {
                 {ausschlussBlock()}
               </div>
             )}
+            </div>
 
-            {/* Didactic approach: optional, nothing preselected */}
-            <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 6 }}>
-                <span style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 13.5 }}>
-                  Didaktischer Ansatz (freiwillig)
-                </span>
-                <button type="button" className="diff-preset-link" onClick={() => setShowAllApproaches((s) => !s)}>
-                  {showAllApproaches
-                    ? 'Weniger Ansätze anzeigen ▲'
-                    : `+ ${DIDACTIC_APPROACH_OPTIONS.filter((o) => !o.featured).length} weitere Ansätze anzeigen ▾`}
-                </button>
+            <Fmt3Schritt1 werte={fmt3Werte} onChange={setFmt3Werte} abbildung={fmt3Abbildung} />
+            {/* Room: a required detail, visible in step 1 (spec §8), with the properties it offers. */}
+            <div className="planner-raum" style={{ marginTop: 10, maxWidth: 640 }}>
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)', maxWidth: 360 }}>
+                Raum
+                <select
+                  id={FELD.raum}
+                  aria-label="Raum"
+                  style={{ width: '100%' }}
+                  value={raum}
+                  onChange={(e) => {
+                    setPresetContextSource(null);
+                    setRaum(e.target.value);
+                    setRaumBietet(null);
+                  }}
+                >
+                  <option value="">nicht angegeben</option>
+                  {valuesOf('raumtyp').map((w) => (
+                    <option key={w.id} value={w.id}>
+                      {w.label}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              {raum ? (
+                <fieldset style={{ border: 0, padding: 0, margin: '8px 0 0' }}>
+                  <legend className="muted" style={{ fontSize: 13, padding: 0, marginBottom: 4 }}>
+                    Was der Raum bietet (nimm weg, was fehlt):
+                  </legend>
+                  <div style={{ display: 'flex', gap: '6px 18px', flexWrap: 'wrap', fontSize: 14 }}>
+                    {Object.keys(RAUM_EIGENSCHAFT_KLARTEXT).map((code) => {
+                      const offered = valuesOf('raumtyp').find((w) => w.id === raum)?.bietet || [];
+                      const checked = (raumBietet ?? offered).includes(code);
+                      return (
+                        <label key={code} style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
+                          <input
+                            type="checkbox"
+                            checked={checked}
+                            onChange={(e) => {
+                              setPresetContextSource(null);
+                              setRaumBietet(toggleRaumEigenschaft(raumBietet, offered, code, e.target.checked));
+                            }}
+                          />
+                          {raumEigenschaftLabel(code, labelOf)}
+                        </label>
+                      );
+                    })}
+                  </div>
+                </fieldset>
+              ) : (
+                <p className="muted" style={{ fontSize: 13, margin: '4px 0 0' }}>
+                  Steht der Raum nicht im Text, nimmt der Baukasten einen Raum an (meist den Klassenraum, im Fach Sport die Sporthalle) und sagt es dir.
+                </p>
+              )}
+            </div>
+
+            <div className="bk-einstieg-gruppen">
+              <details className="bk-auf">
+                <summary>Mit einem Beispiel starten</summary>
+                <div className="bk-auf-inhalt">
+              <p className="muted" style={{ fontSize: 13, margin: '0 0 8px' }}>
+                Ein Beispiel füllt die Angaben oben aus. Den Ablauf schlägt der Baukasten dann so vor wie für deine eigene
+                Beschreibung.
+              </p>
+              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                {BEISPIEL_ANFRAGEN.map((ex) => (
+                  <button key={ex.id} type="button" className="btn btn-sm" onClick={() => applyBeispiel(ex)}>
+                    {ex.label}
+                  </button>
+                ))}
+                {bundle.beispiele.map((ex) => {
+                  const slug = ex['@id']?.split('/').pop() || ex.name;
+                  return (
+                    <button
+                      key={slug}
+                      type="button"
+                      className="btn btn-sm btn-ghost"
+                      onClick={() => {
+                        setArrangement(JSON.parse(JSON.stringify(ex)) as Arrangement);
+                        templateFlowRef.current = null;
+                        setMatchResult(null);
+                        clearErgaenzungen();
+                        setMatchNotice(null);
+                        resetFlowDerived();
+                        setStep(2);
+                      }}
+                    >
+                      Musterablauf: {ex.name}
+                    </button>
+                  );
+                })}
               </div>
+                </div>
+              </details>
+              <details className="bk-auf">
+                <summary>Didaktischer Ansatz (freiwillig){ansatzCodes.length ? <small>{ansatzCodes.length} gewählt</small> : null}</summary>
+                <div className="bk-auf-inhalt">
               <p className="muted" style={{ fontSize: 13, margin: '0 0 8px' }}>
                 {ansatzCodes.length === 0 && !customAnsatzText.trim()
                   ? 'Nichts ausgewählt: Der Baukasten wählt die Methoden allein nach deiner Beschreibung. Klicke einen Ansatz an, wenn du eine Richtung vorgeben möchtest.'
@@ -2147,53 +2392,21 @@ export function PlannerPage() {
                   placeholder="Eigener Ansatz (z. B. Service Learning, Flipped Classroom, Montessori)"
                 />
               )}
-            </div>
-
-            {/* Examples */}
-            <div style={{ marginTop: 16, paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
-              <div style={{ fontFamily: 'var(--display)', fontSize: 13.5, fontWeight: 700, marginBottom: 8 }}>
-                Oder mit einem Beispiel starten
-              </div>
-              <p className="muted" style={{ fontSize: 13, margin: '0 0 8px' }}>
-                Ein Beispiel füllt die Angaben oben aus. Den Ablauf schlägt der Baukasten dann so vor wie für deine eigene
-                Beschreibung.
-              </p>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                {BEISPIEL_ANFRAGEN.map((ex) => (
-                  <button key={ex.id} type="button" className="btn btn-sm" onClick={() => applyBeispiel(ex)}>
-                    {ex.label}
-                  </button>
-                ))}
-                {bundle.beispiele.map((ex) => {
-                  const slug = ex['@id']?.split('/').pop() || ex.name;
-                  return (
-                    <button
-                      key={slug}
-                      type="button"
-                      className="btn btn-sm btn-ghost"
-                      onClick={() => {
-                        setArrangement(JSON.parse(JSON.stringify(ex)) as Arrangement);
-                        templateFlowRef.current = null;
-                        setMatchResult(null);
-                        clearErgaenzungen();
-                        setMatchNotice(null);
-                        resetFlowDerived();
-                        setStep(2);
-                      }}
-                    >
-                      Musterablauf: {ex.name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          </div>
-
+                <button type="button" className="diff-preset-link" onClick={() => setShowAllApproaches((s) => !s)}>
+                  {showAllApproaches
+                    ? 'Weniger Ansätze anzeigen ▲'
+                    : `+ ${DIDACTIC_APPROACH_OPTIONS.filter((o) => !o.featured).length} weitere Ansätze anzeigen ▾`}
+                </button>
+                </div>
+              </details>
           {/* Optional Expandable Structured Inputs */}
-          <details className="card" style={{ padding: 18 }}>
-            <summary style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 16, cursor: 'pointer', color: 'var(--dA)' }}>
-              Mehr Angaben (freiwillig): Fach, Stufe, Vorwissen, Sprachniveau, Komplexität, Funktionskette, Lernziele, Klassengröße, Lehrende,
-              Fachausstattung, Technik, Lesen und Schreiben, Termine, Nachweis, Bewertung, Einheit, Planungsprofil, Begleitziel
+          <details className="bk-auf">
+            <summary>
+              Mehr Angaben (freiwillig)
+              <small>
+                : Fach, Stufe, Vorwissen, Sprachniveau, Komplexität, Funktionskette, Lernziele, Klassengröße, Lehrende, Fachausstattung, Technik,
+                Lesen und Schreiben, Termine, Nachweis, Bewertung, Einheit, Planungsprofil, Begleitziel
+              </small>
             </summary>
 
             <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 14 }}>
@@ -2650,7 +2863,7 @@ export function PlannerPage() {
                   </label>
                 </div>
                 <p className="muted" style={{ fontSize: 13, margin: '8px 0 0' }}>
-                  Das Planungsprofil bestimmt Begriffe und Aufbau des Entwurfs in Schritt 5. Du kannst es dort noch ändern.
+                  Das Planungsprofil bestimmt Begriffe und Aufbau des Entwurfs in Schritt 3 (Szenario). Du kannst es dort noch ändern.
                 </p>
               </div>
 
@@ -2679,345 +2892,599 @@ export function PlannerPage() {
               </div>
             </div>
           </details>
-        </section>
-      )}
-
-      {/* =================================================================== */}
-      {/* SCHRITT 2: METHODISCHES KONZEPT, ROLLEN, PARTITUR & LIVE-PRÜFUNG    */}
-      {/* =================================================================== */}
-      {step === 2 && (
-        <section style={{ marginTop: 16 }}>
-          <p className="planner-step-intro">
-            {hasFlow ? (
-              <>
-                <strong>So läuft dein Unterricht für die ganze Klasse ab.</strong> Prüfe die Phasen und Methoden und passe sie
-                bei Bedarf an. Teilgruppen kommen erst im nächsten Schritt dazu.
-              </>
-            ) : (
-              <>
-                <strong>Noch kein Ablauf.</strong> Lass dir in Schritt 1 einen vorschlagen oder stelle unten selbst Methoden
-                zusammen.
-              </>
-            )}
-          </p>
-          <div className="card no-print" style={{ padding: 12, display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
-            <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-              <button
-                type="button"
-                className={`btn btn-sm ${viewMode === 'verlaufsplan' && hasFlow ? 'btn-primary' : ''}`}
-                disabled={!hasFlow}
-                onClick={() => setViewMode('verlaufsplan')}
-              >
-                📋 Übersicht
-              </button>
-              <button
-                type="button"
-                className={`btn btn-sm ${viewMode === 'partitur' || !hasFlow ? 'btn-primary' : ''}`}
-                onClick={() => setViewMode('partitur')}
-              >
-                🧩 Methoden tauschen und umstellen
-              </button>
-              {otherProposalSafe && (
-                <button
-                  type="button"
-                  className="btn btn-sm"
-                  onClick={runOtherProposal}
-                  title="Liefert für dieselben Angaben einen anderen, gleichwertig passenden Ablauf"
-                >
-                  🔀 Anderer Vorschlag
-                </button>
-              )}
-              {hasFlow && (
-                <button type="button" className="btn btn-sm btn-ghost" onClick={() => setShowLiveBand((s) => !s)}>
-                  {showLiveBand ? '▲ Zeitband ausblenden' : '▼ Zeitband einblenden'}
-                </button>
-              )}
-              {hasFlow && showLiveBand && (
-                <button type="button" className="btn btn-sm btn-ghost" onClick={exportSvg}>
-                  ⬇ SVG
-                </button>
-              )}
             </div>
+          </section>
+        )}
+
+        {/* ================================================================ 2 · ABLAUF (Arbeitsfläche) */}
+        {step === 2 && (
+          <section aria-labelledby="bk-ablauf-titel">
+            <div className="bk-arbeitskopf">
+              <div className="bk-arbeitskopf-titel">
+                <h2 id="bk-ablauf-titel">{hasFlow ? planTitel : 'Noch kein Ablauf'}</h2>
+                <div className="bk-kernzeile">
+                  {verstanden && (
+                    <section aria-label="Verstanden">
+                      <p>Verstanden: {verstanden.verstanden.length ? verstanden.verstanden.join(' · ') : 'noch nichts'}</p>
+                    </section>
+                  )}
+                  {hasFlow && (
+                    <span className="bk-num">
+                      {validation.dauerMin} min{arrangement.kontext?.zeitbudgetMin ? ` von ${arrangement.kontext.zeitbudgetMin} min` : ''}
+                    </span>
+                  )}
+                  {hasFlow && (
+                    <span className="bk-stempel" title="Der Ablauf ist eine Vorlage; seine Methoden sind einzeln geprüft, der Ablauf als Ganzes nicht.">
+                      {ABLAUF_TITEL}
+                    </span>
+                  )}
+                </div>
+              </div>
+              <div className="bk-kopffelder no-print">
+                <label>
+                  <span className="bk-lbl">Lernende gesamt</span>
+                  <input
+                    className="bk-feld bk-feld--zahl bk-num"
+                    type="number"
+                    min={1}
+                    inputMode="numeric"
+                    placeholder="–"
+                    value={gruppeSize}
+                    onChange={(e) => setGruppeSize(e.target.value)}
+                  />
+                </label>
+                {f3.fmt3 && fmt3Werte.handlung && (
+                  <label>
+                    <span className="bk-lbl">Lernhandlung</span>
+                    <select
+                      className="bk-feld"
+                      value={fmt3Werte.handlung}
+                      onChange={(e) => setFmt3Werte({ ...fmt3Werte, handlung: e.target.value, handlung2: e.target.value === fmt3Werte.handlung2 ? '' : fmt3Werte.handlung2 })}
+                    >
+                      <option value="">nicht angegeben</option>
+                      {fmt3Aktionsliste.map((t) => (
+                        <option key={t.id} value={t.id}>
+                          {t.pref_label_de}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                <button type="button" className="bk-btn bk-btn--haupt" disabled={!hasFlow} onClick={() => zuStation(3)}>
+                  Zur Vorschau
+                </button>
+              </div>
+            </div>
+
+            {matchNotice && (
+              <p className="bk-meldung" role="status">
+                {matchNotice}
+              </p>
+            )}
+
+            {rueckfrage && (
+              <section className="bk-zeile-rueckfrage" aria-label="Offene Rückfrage" data-fmt3-bereich="rueckfrage">
+                {rueckfrage.art === 'pflicht' ? (
+                  <p>
+                    Fehlt noch: {verstanden?.fehlt.map((f) => f.label).join(', ')}.{' '}
+                    <button type="button" className="bk-link" onClick={() => zuStation(1)}>
+                      In Schritt 1 ergänzen
+                    </button>
+                  </p>
+                ) : rueckfrage.art === 'handlung' ? (
+                  <>
+                    <p>
+                      <strong>Rückfrage:</strong> {rueckfrage.frage}
+                    </p>
+                    <label className="bk-antwort">
+                      <span className="bk-lbl" style={{ margin: 0 }}>
+                        Lernhandlung
+                      </span>
+                      <select className="bk-feld" style={{ width: 'auto' }} value="" onChange={(e) => setFmt3Werte({ ...fmt3Werte, handlung: e.target.value })}>
+                        <option value="">bitte wählen</option>
+                        {fmt3Aktionsliste.map((t) => (
+                          <option key={t.id} value={t.id}>
+                            {t.pref_label_de}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      <strong>Rückfrage:</strong> {rueckfrage.frage}
+                      {rueckfrage.haeltOffen !== undefined ? (
+                        <span className="muted">
+                          {' '}
+                          (hält bei {rueckfrage.haeltOffen} {rueckfrage.haeltOffen === 1 ? 'Methode' : 'Methoden'} einen Punkt offen)
+                        </span>
+                      ) : null}
+                    </p>
+                    {SPRUNGZIEL[rueckfrage.merkmal] ? (
+                      <button type="button" className="bk-btn bk-btn--klein" onClick={() => springeZuFeld(SPRUNGZIEL[rueckfrage.merkmal]!)}>
+                        Jetzt angeben
+                      </button>
+                    ) : (
+                      <span className="muted bk-klein">Für diese Rückfrage gibt es kein Feld; sie bleibt bei den betroffenen Methoden offen.</span>
+                    )}
+                  </>
+                )}
+              </section>
+            )}
 
             {hasFlow && (
-              <div style={{ display: 'flex', gap: 6, alignItems: 'center', flexWrap: 'wrap' }}>
-                <button
-                  type="button"
-                  className="btn btn-sm"
-                  style={{
-                    borderColor: validation.gueltig ? 'var(--dC)' : 'var(--err)',
-                    color: validation.gueltig ? 'var(--dC)' : 'var(--err)'
-                  }}
-                  onClick={() => setShowValidationDetails((s) => !s)}
-                >
-                  {validation.gueltig ? '✓ Ablauf stimmig' : `✕ ${nErr} zu prüfen`}
-                  {nWarn > 0 ? ` · ${nWarn} Hinweise` : ''} {showValidationDetails ? '▲' : '▼'}
-                </button>
-                <button type="button" className="btn btn-sm btn-primary" onClick={() => setStep(3)}>
-                  Weiter zur Binnendifferenzierung →
-                </button>
+              <div className="bk-hinweiszeile no-print">
+                <div className="bk-hinweiszeile-kopf">
+                  <button
+                    type="button"
+                    className="bk-btn bk-btn--klein"
+                    aria-expanded={showValidationDetails || nErr > 0}
+                    style={{ color: validation.gueltig ? 'var(--dC)' : 'var(--err)' }}
+                    onClick={() => setShowValidationDetails((s) => !s)}
+                  >
+                    {validation.gueltig ? '✓ Ablauf stimmig' : `✕ ${nErr} zu prüfen`}
+                    {nWarn > 0 ? ` · ${nWarn} Hinweise` : ''}
+                  </button>
+                  {offenePunkte > 0 && (
+                    <>
+                      <span>
+                        {offenePunkte} {offenePunkte === 1 ? 'Punkt braucht' : 'Punkte brauchen'} deine Entscheidung
+                        {offeneSchritte.length ? ` · ${offeneSchritte.length} ${offeneSchritte.length === 1 ? 'Schritt bleibt' : 'Schritte bleiben'} offen` : ''}
+                      </span>
+                      <button type="button" className="bk-link bk-klein" onClick={zeigeAngaben}>
+                        Anzeigen
+                      </button>
+                    </>
+                  )}
+                </div>
+                {(showValidationDetails || nErr > 0) && explainedMessages.length > 0 && (
+                  <div style={{ marginTop: 'var(--s3)' }}>
+                    <strong>
+                      Live-Prüfung (R-00 bis R-12): {nErr} Fehler, {nWarn} Hinweise
+                    </strong>
+                    <ul className="msgs" style={{ margin: 'var(--s2) 0 0' }}>
+                      {explainedMessages.map((em, i) => (
+                        <li key={i} className={em.raw.schwere === 'Fehler' ? 'err' : ''}>
+                          <div className="bk-kopfzeile">
+                            <div>
+                              <span className="basis-tag">
+                                {em.raw.regel} · {em.raw.grundlage === 'formal' ? 'formal' : `[${em.raw.grundlage}]`}
+                              </span>{' '}
+                              <strong>{em.location}:</strong> {em.raw.meldung}
+                            </div>
+                            {em.quickFix && (
+                              <button type="button" className="bk-btn bk-btn--klein no-print" onClick={() => setArrangement(em.quickFix!.apply(arrangement))}>
+                                {em.quickFix.label}
+                              </button>
+                            )}
+                          </div>
+                          <div className="muted bk-klein">
+                            <strong>Behebung:</strong> {em.howToFix}
+                          </div>
+                        </li>
+                      ))}
+                    </ul>
+                    <details className="guardrails" style={{ marginTop: 'var(--s2)' }}>
+                      <summary>Die 4 FMT-Leitplanken</summary>
+                      <ul>
+                        {FMT_GUARDRAILS.map((g, i) => (
+                          <li key={i}>{g}</li>
+                        ))}
+                      </ul>
+                    </details>
+                  </div>
+                )}
               </div>
             )}
-          </div>
 
-          {matchNotice && (
-            <p className="planner-notice" role="status">
-              {matchNotice}
-            </p>
-          )}
-          {verstanden && (
-            <section aria-label="Verstanden" className="planner-notice" style={{ marginTop: 10 }}>
-              <p style={{ margin: 0 }}>
-                Verstanden: {verstanden.verstanden.length ? verstanden.verstanden.join(' · ') : 'noch nichts'}
-              </p>
-              {verstanden.fehlt.length > 0 && (
-                <p style={{ margin: '2px 0 0' }}>
-                  Fehlt noch: {verstanden.fehlt.map((f) => f.label).join(', ')}.{' '}
-                  <button type="button" className="diff-preset-link" onClick={() => setStep(1)}>
-                    In Schritt 1 ergänzen
-                  </button>
-                </p>
-              )}
-            </section>
-          )}
-          {annahmenListe.length > 0 && (
-            <section aria-label="Angenommen" className="card planner-annahmen" style={{ padding: '10px 14px', marginTop: 10, borderLeft: '4px solid var(--dB)' }}>
-              <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>Angenommen, weil die Angabe fehlte</strong>
-              <ul style={{ margin: '4px 0 6px', paddingLeft: 20, fontSize: 14 }}>
-                {annahmenListe.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-              <button type="button" className="diff-preset-link" onClick={() => setStep(1)}>
-                ← Angaben in Schritt 1 ändern
-              </button>
-            </section>
-          )}
-          {(ablaufHinweise.length > 0 || ablaufRegelmeldungen.length > 0) && (
-            <section aria-label="Hinweise zum Ablauf" className="card planner-ablauf-hinweise" style={{ padding: '10px 14px', marginTop: 10, borderLeft: '4px solid var(--grid)' }}>
-              <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>Hinweise zum Ablauf</strong>
-              <ul style={{ margin: '4px 0 6px', paddingLeft: 20, fontSize: 14 }}>
-                {ablaufRegelmeldungen.map((m, i) => (
-                  <li key={`r${i}`}>
-                    {m.text}
-                    <div className="muted" style={{ fontSize: 12 }}>
-                      {regelZeile(m, bundle?.regeln)}
-                    </div>
-                  </li>
-                ))}
-                {ablaufHinweise.map((t) => (
-                  <li key={t}>{t}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {hasFlow && (begleitstraenge.length > 0 || begleitHinweise.length > 0) && (
-            <section aria-label="Begleitziele" className="card" style={{ padding: '10px 14px', marginTop: 10, borderLeft: '4px solid var(--dB)' }}>
-              <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>
-                Begleitziele: {begleitzielCodes.map((c) => labelOf('begleitziel', c)).join(', ')}
-              </strong>
-              <ul className="planner-adjust-list" style={{ margin: '6px 0 0' }}>
-                {begleitstraenge.map((st) => {
-                  const drin = begleitImAblauf(st);
-                  return (
-                    <li key={st.begleitziel}>
-                      <div>
-                        <div>
-                          <strong>
-                            Vorschlag: {st.name}, {st.dauerMin} min am Ende
-                          </strong>{' '}
-                          <span className="muted">({labelOf('begleitziel', st.begleitziel)})</span>
-                        </div>
-                        <div className="muted" style={{ fontSize: 13 }}>
-                          {drin ? `${st.name} steht jetzt als letzte Phase im Ablauf.` : st.grund}
-                        </div>
-                      </div>
-                      {drin ? (
-                        <button type="button" className="btn btn-sm" aria-label={`${st.name} wieder entfernen`} onClick={() => removeBegleitstrang(drin)}>
-                          Wieder entfernen
-                        </button>
+            {hasFlow ? (
+              <div className="bk-flaeche">
+                <div style={{ minWidth: 0 }}>
+                  <div className="bk-katalogzeile" data-fmt3-bereich="katalog">
+                    {f3.fmt3 ? (
+                      fmt3Suche.art === 'liste' ? (
+                        <span>
+                          Katalogangaben ungeprüft:{' '}
+                          {klassen.haeufigste
+                            ? klassen.alleGleich
+                              ? `alle Methoden ${klassenLabel(klassen.haeufigste)}`
+                              : `die meisten Methoden ${klassenLabel(klassen.haeufigste)}; Abweichungen stehen am Block`
+                            : 'keine Methode des Ablaufs ist in der Methodensuche'}
+                          .
+                        </span>
+                      ) : fmt3Suche.art === 'leer' || fmt3Suche.art === 'rueckfrage' ? (
+                        <span>Prüfung nach FMT 3.0: wartet auf die Lernhandlung.</span>
+                      ) : fmt3Suche.art === 'fehler' || fmt3Suche.art === 'eingabefehler' ? (
+                        <span>Prüfung nach FMT 3.0: gerade nicht erreichbar; der Ablauf bleibt ungeprüft.</span>
                       ) : (
-                        <button type="button" className="btn btn-sm" aria-label={`${st.name} am Ende übernehmen`} onClick={() => takeOverBegleitstrang(st)}>
-                          Übernehmen
-                        </button>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-              {begleitHinweise.map((h) => (
-                <p key={h} style={{ fontSize: 14, margin: '6px 0 0' }}>
-                  {h}
-                </p>
-              ))}
-            </section>
-          )}
-          {offeneSchritte.length > 0 && (
-            <section aria-label="Offene Schritte" className="card" style={{ padding: '10px 14px', marginTop: 10, borderLeft: '4px solid var(--err)' }}>
-              <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>
-                {offeneSchritte.length === 1 ? 'Ein Schritt bleibt offen' : `${offeneSchritte.length} Schritte bleiben offen`}
-              </strong>
-              <ul style={{ margin: '4px 0 0', paddingLeft: 20, fontSize: 14 }}>
-                {offeneSchritte.map((o) => (
-                  <li key={o.schritt}>
-                    <strong>{o.label}:</strong> {o.grund}
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {ausschlussBlock()}
-          {hilfenNamen.length > 0 && (
-            <section aria-label="Genannte Hilfen" className="card" style={{ padding: '10px 14px', marginTop: 10, borderLeft: '4px solid var(--dB)' }}>
-              <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>Genannte Hilfen: {hilfenNamen.join(', ')}</strong>
-              <p style={{ fontSize: 14, margin: '4px 0 0' }}>
-                Eine Hilfe ist keine eigene Phase. Du ordnest sie in Schritt 3 den Phasen zu, für die ganze Klasse oder für eine
-                Teilgruppe.
-              </p>
-            </section>
-          )}
-          {subgroups.length > 0 && hasFlow && (
-            <p className="planner-notice" role="status">
-              Teilgruppen ({subgroups.map((g) => g.label).join(', ')}) sind vorgemerkt. Hier siehst du den Ablauf für die
-              Regelgruppe, die Anpassungen für die Teilgruppen folgen in Schritt 3.
-            </p>
-          )}
-
-          {(showValidationDetails || nErr > 0) && explainedMessages.length > 0 && (
-            <div
-              className="card"
-              style={{
-                padding: 14,
-                marginTop: 10,
-                borderLeft: `4px solid ${nErr > 0 ? 'var(--err)' : 'var(--dB)'}`
-              }}
-            >
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
-                <strong style={{ fontFamily: 'var(--display)', fontSize: 15 }}>
-                  Live-Prüfung (R-00 bis R-12): {nErr} Fehler, {nWarn} Hinweise
-                </strong>
-                <button type="button" className="btn btn-sm btn-ghost" onClick={() => setShowValidationDetails(false)}>
-                  Einklappen
-                </button>
+                        <span role="status">Prüfung nach FMT 3.0 läuft …</span>
+                      )
+                    ) : null}
+                  </div>
+                  <Zeitleiste
+                    modell={zeitModell}
+                    ausgewaehlt={ausgewaehlterKey}
+                    onWahl={waehlePhase}
+                    markeVon={f3.fmt3 ? markeVon : undefined}
+                    spuren={spuren}
+                    veraltet={adjustmentStale}
+                    onSchalten={spurSchalten}
+                    onAnzahl={(id, n) => updateGroup(id, { count: n })}
+                    onZelle={(stepKey, groupId) => {
+                      setFocusedStepKey(stepKey);
+                      setZelleAktiv({ stepKey, groupId });
+                      if (schmal) setDetailBlatt(true);
+                    }}
+                    onPruefen={runMethodAdjustment}
+                    onEinrichten={() => setTeilgruppenOffen(true)}
+                    zelleAktiv={zelleAktiv}
+                  />
+                  {subgroups.length > 0 && !pruefungJetzt && (
+                    <p className="muted bk-klein" style={{ marginTop: 'var(--s3)' }}>
+                      Teilgruppen ({subgroups.map((g) => g.label).join(', ')}) sind vorgemerkt. Ihre Spuren zeigen nach der Prüfung nur, wo sie anders arbeiten als alle.
+                    </p>
+                  )}
+                  {matchResult?.modus === 'ablauf' && (
+                    <div className="bk-aktionen" style={{ marginTop: 'var(--s5)' }}>
+                      <button type="button" className="bk-btn bk-btn--klein" aria-expanded={Boolean(alternativen)} onClick={zeigeAlternativen}>
+                        Andere Zusammenstellungen zeigen
+                      </button>
+                    </div>
+                  )}
+                  {alternativen && (
+                    <Alternativen
+                      aktuell={arrangement}
+                      liste={alternativen}
+                      name={methodName}
+                      verwirft={!otherProposalSafe}
+                      onUebernehmen={uebernimmZusammenstellung}
+                      onSchliessen={() => setAlternativen(null)}
+                    />
+                  )}
+                </div>
+                {schmal ? (
+                  <p className="muted bk-klein">Tippe eine Phase an: Ablauf nach Rollen, Prüfung und Teilgruppen öffnen sich als Blatt.</p>
+                ) : (
+                  seitenleiste
+                )}
               </div>
-              <ul className="msgs" style={{ margin: 0 }}>
-                {explainedMessages.map((em, i) => (
-                  <li key={i} className={em.raw.schwere === 'Fehler' ? 'err' : ''}>
-                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
-                      <div>
-                        <span className="basis-tag">
-                          {em.raw.regel} · {em.raw.grundlage === 'formal' ? 'formal' : `[${em.raw.grundlage}]`}
-                        </span>{' '}
-                        <strong>{em.location}:</strong> {em.raw.meldung}
-                      </div>
-                      {em.quickFix && (
-                        <button
-                          type="button"
-                          className="btn btn-sm btn-primary no-print"
-                          onClick={() => setArrangement(em.quickFix!.apply(arrangement))}
-                        >
-                          ✦ {em.quickFix.label}
-                        </button>
-                      )}
-                    </div>
-                    <div className="muted" style={{ fontSize: 12.5, marginTop: 3 }}>
-                      <strong>Behebung:</strong> {em.howToFix}
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              <details className="guardrails" style={{ marginTop: 10 }}>
-                <summary>Die 4 FMT-Leitplanken</summary>
-                <ul>
-                  {FMT_GUARDRAILS.map((g, i) => (
-                    <li key={i}>{g}</li>
-                  ))}
-                </ul>
-              </details>
-            </div>
-          )}
+            ) : (
+              <p className="bk-measure" style={{ marginTop: 'var(--s5)' }}>
+                Lass dir in Schritt 1 einen Ablauf vorschlagen oder stelle unten unter „Ablauf als Tabelle und Methoden umstellen“ selbst Methoden zusammen.
+              </p>
+            )}
 
-          {hasFlow && showLiveBand && (
-            <div className="card" style={{ padding: 14, marginTop: 10 }}>
-              <TimelineBandSvg
-                arrangement={arrangement}
-                blocksById={blocksById}
-                svgRef={svgRef}
-                groups={step2Groups}
-                subgroupMethods={{}}
-                ketten={bundle.ketten}
-              />
+            <div style={{ marginTop: 'var(--s7)' }}>
+              <Abschnitt titel="Ablauf als Tabelle und Methoden umstellen" zusatz="Übersicht, Rollen, Hinweise je Phase, Methoden ersetzen und verschieben" offen={!hasFlow}>
+                <div className="bk-werkzeuge no-print" style={{ marginBottom: 'var(--s3)' }}>
+                  <button type="button" className="bk-btn bk-btn--klein" aria-pressed={viewMode === 'verlaufsplan' && hasFlow} disabled={!hasFlow} onClick={() => setViewMode('verlaufsplan')}>
+                    Übersicht
+                  </button>
+                  <button type="button" className="bk-btn bk-btn--klein" aria-pressed={viewMode === 'partitur' || !hasFlow} onClick={() => setViewMode('partitur')}>
+                    Methoden tauschen und umstellen
+                  </button>
+                </div>
+                {viewMode === 'verlaufsplan' && hasFlow ? (
+                  <VerlaufsplanView
+                    rows={scenarioRows}
+                    groups={step2Groups}
+                    etikett={f3.fmt3 ? (kennung) => <Fmt3KlassenEtikett zustand={fmt3Suche} kennung={kennung} /> : undefined}
+                    lehrkraefteInfo={lehrendeZeile}
+                    spalten={verlaufSpalten}
+                    allBlocks={bundle.bausteine}
+                    regelmeldungen={regelmeldungen}
+                    regeln={bundle.regeln}
+                    schemes={bundle.schemes}
+                    zielart={zielCode}
+                    kandidaten={kandidatenRahmen}
+                    subgroupMethods={{}}
+                    onSubgroupMethodChange={handleSubgroupMethodChange}
+                    onEditDiffMeasure={handleEditDiffMeasure}
+                    onOpenResourcesForStep={(tab, k) => jumpToResources(tab, k)}
+                    maxTechnik={maxTechnik || undefined}
+                    ohneInternet={ohneInternet}
+                    ohneKI={ohneKI}
+                  />
+                ) : (
+                  <PartiturView
+                    arrangement={arrangement}
+                    onChange={setArrangement}
+                    bundle={bundle}
+                    blocksById={blocksById}
+                    search={search}
+                    registry={exampleRegistry}
+                    labelOf={labelOf}
+                    explainedMessages={explainedMessages}
+                    onOpenOerForStep={(k) => jumpToResources('oer', k)}
+                    onOpenMaterialForStep={(k) => jumpToResources('material', k)}
+                    situation={situationsAnfrage(kandidatenRahmen.constraints)}
+                    kandidaten={kandidatenRahmen}
+                  />
+                )}
+              </Abschnitt>
+              {hasFlow && (
+                <Abschnitt titel="Zeitband" zusatz="Grafik des Ablaufs, als SVG speicherbar" spaet>
+                  <TimelineBandSvg
+                    arrangement={arrangement}
+                    blocksById={blocksById}
+                    groups={groups}
+                    subgroupMethods={subgroupMethods}
+                    ketten={bundle.ketten}
+                    selectedStepKey={ausgewaehlterKey}
+                    onSelectStep={(k) => setFocusedStepKey(k)}
+                  />
+                  <div className="bk-aktionen">
+                    <button type="button" className="bk-btn bk-btn--klein" onClick={exportSvg}>
+                      Zeitband als SVG speichern
+                    </button>
+                  </div>
+                </Abschnitt>
+              )}
+              {f3.fmt3 || f3.loading || f3.error ? (
+                <Abschnitt titel="Prüfung nach FMT 3.0 für alle Methoden" zusatz="Zusageklassen, offene Punkte, Zusagegrenzen">
+                  {hasFlow && <Fmt3AblaufHinweis />}
+                  <Fmt3BaukastenPruefung
+                    zustand={fmt3Suche}
+                    abbildung={fmt3Abbildung}
+                    geplant={hasFlow ? scenarioRows.filter((r) => r.methodId).map((r) => ({ methodId: r.methodId, methodName: r.methodName, orderLabel: r.orderLabel })) : []}
+                    onSprung={springeZuFeld}
+                  />
+                </Abschnitt>
+              ) : null}
+              <Abschnitt
+                id="bk-angaben"
+                titel="Angaben und Hinweise"
+                zusatz={[
+                  annahmenListe.length ? `${annahmenListe.length} angenommen` : '',
+                  ablaufHinweise.length + ablaufRegelmeldungen.length ? `${ablaufHinweise.length + ablaufRegelmeldungen.length} Hinweise` : '',
+                  offeneSchritte.length ? `${offeneSchritte.length} offen` : '',
+                  begleitstraenge.length ? 'Begleitziele' : ''
+                ]
+                  .filter(Boolean)
+                  .join(' · ')}
+              >
+                {annahmenListe.length > 0 && (
+                  <section aria-label="Angenommen" className="bk-hinweis" style={{ marginBottom: 'var(--s4)' }}>
+                    <strong>Angenommen, weil die Angabe fehlte</strong>
+                    <ul style={{ margin: 'var(--s1) 0 var(--s2)', paddingLeft: '1.2em' }}>
+                      {annahmenListe.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                    <button type="button" className="bk-link bk-klein" onClick={() => zuStation(1)}>
+                      ← Angaben in Schritt 1 ändern
+                    </button>
+                  </section>
+                )}
+                {(ablaufHinweise.length > 0 || ablaufRegelmeldungen.length > 0) && (
+                  <section aria-label="Hinweise zum Ablauf" style={{ marginBottom: 'var(--s4)' }}>
+                    <strong>Hinweise zum Ablauf</strong>
+                    <ul style={{ margin: 'var(--s1) 0 0', paddingLeft: '1.2em' }}>
+                      {ablaufRegelmeldungen.map((m, i) => (
+                        <li key={`r${i}`}>
+                          {m.text}
+                          <div className="muted bk-klein">{regelZeile(m, bundle?.regeln)}</div>
+                        </li>
+                      ))}
+                      {ablaufHinweise.map((t) => (
+                        <li key={t}>{t}</li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {hasFlow && (begleitstraenge.length > 0 || begleitHinweise.length > 0) && (
+                  <section aria-label="Begleitziele" style={{ marginBottom: 'var(--s4)' }}>
+                    <strong>Begleitziele: {begleitzielCodes.map((c) => labelOf('begleitziel', c)).join(', ')}</strong>
+                    <ul className="planner-adjust-list" style={{ margin: 'var(--s2) 0 0' }}>
+                      {begleitstraenge.map((st) => {
+                        const drin = begleitImAblauf(st);
+                        return (
+                          <li key={st.begleitziel}>
+                            <div>
+                              <div>
+                                <strong>
+                                  Vorschlag: {st.name}, {st.dauerMin} min am Ende
+                                </strong>{' '}
+                                <span className="muted">({labelOf('begleitziel', st.begleitziel)})</span>
+                              </div>
+                              <div className="muted bk-klein">{drin ? `${st.name} steht jetzt als letzte Phase im Ablauf.` : st.grund}</div>
+                            </div>
+                            {drin ? (
+                              <button type="button" className="bk-btn bk-btn--klein" aria-label={`${st.name} wieder entfernen`} onClick={() => removeBegleitstrang(drin)}>
+                                Wieder entfernen
+                              </button>
+                            ) : (
+                              <button type="button" className="bk-btn bk-btn--klein" aria-label={`${st.name} am Ende übernehmen`} onClick={() => takeOverBegleitstrang(st)}>
+                                Übernehmen
+                              </button>
+                            )}
+                          </li>
+                        );
+                      })}
+                    </ul>
+                    {begleitHinweise.map((h) => (
+                      <p key={h} className="bk-klein" style={{ marginTop: 'var(--s2)' }}>
+                        {h}
+                      </p>
+                    ))}
+                  </section>
+                )}
+                {offeneSchritte.length > 0 && (
+                  <section aria-label="Offene Schritte" style={{ marginBottom: 'var(--s4)' }}>
+                    <strong>{offeneSchritte.length === 1 ? 'Ein Schritt bleibt offen' : `${offeneSchritte.length} Schritte bleiben offen`}</strong>
+                    <ul style={{ margin: 'var(--s1) 0 0', paddingLeft: '1.2em' }}>
+                      {offeneSchritte.map((o) => (
+                        <li key={o.schritt}>
+                          <strong>{o.label}:</strong> {o.grund}
+                        </li>
+                      ))}
+                    </ul>
+                  </section>
+                )}
+                {ausschlussBlock()}
+                {hilfenNamen.length > 0 && (
+                  <section aria-label="Genannte Hilfen" style={{ marginTop: 'var(--s4)' }}>
+                    <strong>Genannte Hilfen: {hilfenNamen.join(', ')}</strong>
+                    <p className="bk-klein" style={{ marginTop: 'var(--s1)' }}>
+                      Eine Hilfe ist keine eigene Phase. Du ordnest sie bei den Teilgruppen den Phasen zu (Schritt 3 der bisherigen Planung), für die ganze Klasse oder für eine Teilgruppe.
+                    </p>
+                  </section>
+                )}
+                {!annahmenListe.length && !ablaufHinweise.length && !ablaufRegelmeldungen.length && !offeneSchritte.length && !ausschluesse.length && !hilfenNamen.length && !begleitstraenge.length && (
+                  <p className="muted">Keine Annahmen und keine Hinweise zu diesem Ablauf.</p>
+                )}
+              </Abschnitt>
             </div>
-          )}
+          </section>
+        )}
 
-          {hasFlow && <Fmt3AblaufHinweis />}
-          {viewMode === 'verlaufsplan' && hasFlow ? (
-            <VerlaufsplanView
+        {/* ================================================================ 3 · SZENARIO (Vorschau, Material, Entwurf) */}
+        {step === 3 && (
+          <section>
+            <Vorschau
+              titel={planTitel}
+              kernzeile={
+                <>
+                  <span className="bk-num">{validation.dauerMin} min</span>
+                  <span>
+                    {zeitModell.haupt.length} Phasen{subgroups.length ? ` · ${subgroups.length} ${subgroups.length === 1 ? 'Teilgruppe' : 'Teilgruppen'}` : ''}
+                  </span>
+                  <span className="bk-stempel">{ABLAUF_TITEL}</span>
+                </>
+              }
               rows={scenarioRows}
-              groups={step2Groups}
-              etikett={f3.fmt3 ? (kennung) => <Fmt3KlassenEtikett zustand={fmt3Suche} kennung={kennung} /> : undefined}
-              lehrkraefteInfo={lehrendeZeile}
-              spalten={verlaufSpalten}
-              allBlocks={bundle.bausteine}
-              regelmeldungen={regelmeldungen}
-              regeln={bundle.regeln}
-              schemes={bundle.schemes}
-              zielart={zielCode}
-              kandidaten={kandidatenRahmen}
-              subgroupMethods={{}}
-              onSubgroupMethodChange={handleSubgroupMethodChange}
-              onEditDiffMeasure={handleEditDiffMeasure}
-              onOpenResourcesForStep={(tab, k) => jumpToResources(tab, k)}
-              maxTechnik={maxTechnik || undefined}
-              ohneInternet={ohneInternet}
-              ohneKI={ohneKI}
+              spalten={verlaufSpalten || { lehrende: `Tätigkeit ${begriffe.lehrende}`, lernende: `Tätigkeit ${begriffe.lernende}` }}
+              gruppenZeilen={gruppenZeilen}
+              onKurz={handlePrintOnePage}
+              onVoll={handlePrintPdf}
+              material={
+                <>
+                  <Abschnitt titel="Material und freie Inhalte für die Phasen" zusatz={`${totalAttachedOer} freie Materialien · ${generatedMaterials.length} eigene`} offen={materialAuf}>
+                    <div className="no-print" style={{ marginBottom: 'var(--s4)' }}>
+                      <p className="bk-klein" style={{ marginBottom: 'var(--s2)' }}>
+                        Für welche Phase suchst du Material? Klicke sie im Zeitband an.
+                        {(() => {
+                          const activeRow = scenarioRows.find((r) => r.key === (focusedStepKey || scenarioRows[0]?.key));
+                          return activeRow ? (
+                            <span className="muted">
+                              {' '}
+                              Aktiv: {activeRow.orderLabel} · {activeRow.methodName} ({activeRow.durationMin} min)
+                            </span>
+                          ) : null;
+                        })()}
+                      </p>
+                      <TimelineBandSvg
+                        arrangement={arrangement}
+                        blocksById={blocksById}
+                        groups={groups}
+                        subgroupMethods={subgroupMethods}
+                        ketten={bundle.ketten}
+                        selectedStepKey={focusedStepKey || scenarioRows[0]?.key || null}
+                        onSelectStep={(k) => setFocusedStepKey(k)}
+                        oerByStep={oerByStep}
+                        generatedMaterials={generatedMaterials}
+                      />
+                    </div>
+                    {begleitstraenge.length > 0 && (
+                      <section aria-label="Begleitstrang für Begleitziele" className="no-print" style={{ marginBottom: 'var(--s4)' }}>
+                        <strong>Begleitstrang für Begleitziele</strong>
+                        <ul className="planner-adjust-list" style={{ margin: 'var(--s2) 0 0' }}>
+                          {begleitstraenge.map((st) => {
+                            const ziel = labelOf('begleitziel', st.begleitziel);
+                            const angehaengt = generatedMaterials.some((m) => m.id === begleitstrangMaterialId(st));
+                            const letzte = scenarioRows[scenarioRows.length - 1]?.key;
+                            const imAblauf = !!begleitImAblauf(st);
+                            return (
+                              <li key={st.begleitziel}>
+                                <div>
+                                  <div>
+                                    <strong>{st.name}</strong> ({ziel}, {st.dauerMin} min am Ende)
+                                  </div>
+                                  <div className="muted bk-klein">{imAblauf ? `${st.name} steht als letzte Phase im Ablauf; als Material entfällt er.` : st.grund}</div>
+                                </div>
+                                {imAblauf ? null : angehaengt ? (
+                                  <button
+                                    type="button"
+                                    className="bk-btn bk-btn--klein"
+                                    aria-label={`Material zu ${st.name} zurücknehmen`}
+                                    onClick={() => setGeneratedMaterials((prev) => prev.filter((m) => m.id !== begleitstrangMaterialId(st)))}
+                                  >
+                                    Zurücknehmen
+                                  </button>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    className="bk-btn bk-btn--klein"
+                                    aria-label={`${st.name} als Material anhängen`}
+                                    disabled={!letzte}
+                                    onClick={() =>
+                                      letzte &&
+                                      setGeneratedMaterials((prev) => [...prev.filter((m) => m.id !== begleitstrangMaterialId(st)), begleitstrangAlsMaterial(st, ziel, letzte)])
+                                    }
+                                  >
+                                    Als Material anhängen
+                                  </button>
+                                )}
+                              </li>
+                            );
+                          })}
+                        </ul>
+                      </section>
+                    )}
+                    <ScenarioStudioPanel
+                      mode="resources"
+                      activeResourceTab={resourceTab === 'material' ? 'material' : 'oer'}
+                      onSelectStepKey={(k) => setFocusedStepKey(k)}
+                      {...studioProps}
+                    />
+                  </Abschnitt>
+                  <Abschnitt titel="Entwurf ausformulieren und exportieren" zusatz="Planungsprofil, ausführlicher Entwurf, Word, Moodle, JSON">
+                    <div className="no-print bk-aktionen" style={{ marginBottom: 'var(--s4)' }}>
+                      <label>
+                        <span className="bk-lbl">Planungsprofil</span>
+                        <select className="bk-feld" style={{ width: 'auto' }} value={mehr.planungsprofil || ''} onChange={(e) => setMehrFeld('planungsprofil', e.target.value || undefined)}>
+                          <option value="">aus der Bildungsstufe</option>
+                          {werteVon('planungsprofil').map((w) => (
+                            <option key={w.code} value={w.code}>
+                              {w.label}
+                            </option>
+                          ))}
+                        </select>
+                      </label>
+                      <span className="muted bk-klein">
+                        {(() => {
+                          const p = bundle.planungsprofile?.profile?.find((x) => x.id === entwurfMeta.planungsprofil);
+                          return p ? `Der Entwurf folgt dem Profil „${labelOf('planungsprofil', p.id)}“: ${p.dokument}.` : 'Der Entwurf folgt der Bildungsstufe.';
+                        })()}
+                      </span>
+                    </div>
+                    <ScenarioStudioPanel mode="export" activeResourceTab={resourceTab} {...studioProps} focusedStepKey={focusedStepKey} />
+                  </Abschnitt>
+                </>
+              }
             />
-          ) : (
-            <PartiturView
-              arrangement={arrangement}
-              onChange={setArrangement}
-              bundle={bundle}
-              blocksById={blocksById}
-              search={search}
-              registry={exampleRegistry}
-              labelOf={labelOf}
-              explainedMessages={explainedMessages}
-              onOpenOerForStep={(k) => jumpToResources('oer', k)}
-              onOpenMaterialForStep={(k) => jumpToResources('material', k)}
-              situation={situationsAnfrage(kandidatenRahmen.constraints)}
-              kandidaten={kandidatenRahmen}
-            />
-          )}
-          {f3.fmt3 || f3.loading || f3.error ? (
-            <Fmt3BaukastenPruefung
-              zustand={fmt3Suche}
-              abbildung={fmt3Abbildung}
-              geplant={hasFlow ? scenarioRows.filter((r) => r.methodId).map((r) => ({ methodId: r.methodId, methodName: r.methodName, orderLabel: r.orderLabel })) : []}
-              onSprung={springeZuFeld}
-            />
-          ) : null}
-        </section>
-      )}
+          </section>
+        )}
+      </div>
 
-      {/* =================================================================== */}
-      {/* SCHRITT 3: BINNENDIFFERENZIERUNG (OPTIONAL, NACH METHODENKONZEPT)   */}
-      {/* =================================================================== */}
-      {step === 3 && (
-        <section style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <p className="planner-step-intro">
-            <strong>Braucht ein Teil deiner Lerngruppe etwas anderes?</strong> Wähle die Teilgruppen aus, lass das Vorgehen
-            daran anpassen und sieh dir den aktualisierten Ablauf an. Wenn alle gleich arbeiten, geh einfach weiter.
-          </p>
-          {gesperrtHinweis && bundle.teilgruppen.gesperrtText && (
-            <p className="planner-notice" role="status">
-              {bundle.teilgruppen.gesperrtText}
+      {teilgruppenOffen && (
+        <Blatt titel="Teilgruppen" onSchliessen={() => setTeilgruppenOffen(false)}>
+          <section style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s4)' }}>
+            <p className="bk-measure">
+              <strong>Braucht ein Teil deiner Lerngruppe etwas anderes?</strong> Wähle die Teilgruppen aus, lass das Vorgehen daran anpassen und
+              entscheide je Phase. In der Zeitleiste zeigt jede Teilgruppe danach nur, wo sie anders arbeitet als alle.
             </p>
-          )}
-          <ScenarioStudioPanel
-            mode="diff"
-            kandidaten={kandidatenRahmen}
-            diffMiddleSlot={
-              subgroups.length > 0 ? (
+            {gesperrtHinweis && bundle.teilgruppen.gesperrtText && (
+              <p className="bk-hinweis" role="status">
+                {bundle.teilgruppen.gesperrtText}
+              </p>
+            )}
+            <ScenarioStudioPanel
+              mode="diff"
+              kandidaten={kandidatenRahmen}
+              diffMiddleSlot={
+                subgroups.length > 0 ? (
                 <>
                   <section className="planner-stage" aria-labelledby="planner-stage-adjust">
                     <strong id="planner-stage-adjust" className="planner-stage-title">
@@ -3180,7 +3647,6 @@ export function PlannerPage() {
                       <TimelineBandSvg
                         arrangement={arrangement}
                         blocksById={blocksById}
-                        svgRef={svgRef}
                         groups={groups}
                         subgroupMethods={subgroupMethods}
                         ketten={bundle.ketten}
@@ -3210,304 +3676,26 @@ export function PlannerPage() {
                     />
                   </section>
                 </>
-              ) : undefined
-            }
-            activeResourceTab={resourceTab}
-            onResourceTabChange={setResourceTab}
-            totalClassSize={classSize}
-            focusedStepKey={focusedStepKey || scenarioRows[0]?.key || null}
-            onSelectStepKey={(k) => setFocusedStepKey(k)}
-            arrangement={arrangement}
-            allBlocks={bundle.bausteine}
-            blocksById={blocksById}
-            usedBlocks={usedBlocks}
-            validation={validation}
-            scenarioRows={scenarioRows}
-            labelOf={labelOf}
-            fach={fach}
-            fachbereich={planFachbereich}
-            thema={thema}
-            didaktischerAnsatz={didaktischerAnsatzLabel}
-            lehrkraefteInfo={lehrkraefteInfo}
-            lernziele={lernziele}
-            problemstellung={problemstellung}
-            hinweise={hinweise}
-            onFachChange={setFach}
-            onThemaChange={setThema}
-            onHinweiseChange={setHinweise}
-            groups={groups}
-            onGroupsChange={setGroups}
-            aiDiffByStep={aiDiffByStep}
-            onAiDiffChange={setAiDiffByStep}
-            onEditDiffMeasure={handleEditDiffMeasure}
-            subgroupMethods={subgroupMethods}
-            onSubgroupMethodChange={handleSubgroupMethodChange}
-            oerByStep={oerByStep}
-            onOerByStepChange={setOerByStep}
-            generatedMaterials={generatedMaterials}
-            onGeneratedMaterialsChange={setGeneratedMaterials}
-            thematicRows={thematicRows}
-            onThematicRowsChange={setThematicRows}
-            elaboration={elaboration}
-            onElaborationChange={setElaboration}
-            onPrintPdf={handlePrintPdf}
-            onPrintOnePage={handlePrintOnePage}
-            onNextStep={() => setStep(4)}
-            onSaveBrowser={() => handleSaveBrowser(false)}
-            onDownloadProject={handleDownloadProjectFile}
-            getTimelineSvg={resolveTimelineSvgString}
-            byok={byok}
-            byokHeaders={byokHeaders}
-            llmAvailable={llmAvailable}
-            maxTechnik={maxTechnik || undefined}
-            ohneInternet={ohneInternet}
-            ohneKI={ohneKI}
-            entwurfMeta={entwurfMeta}
-          />
-          <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6 }}>
-            <button type="button" className="btn" onClick={() => setStep(2)}>
-              ← Zurück zum Methodischen Konzept
-            </button>
-          </div>
-        </section>
+                ) : undefined
+              }
+              activeResourceTab={resourceTab}
+              totalClassSize={classSize}
+              onSelectStepKey={(k) => setFocusedStepKey(k)}
+              onNextStep={() => {
+                setTeilgruppenOffen(false);
+                setMaterialAuf(true);
+                setStep(3);
+              }}
+              {...studioProps}
+            />
+          </section>
+        </Blatt>
       )}
 
-      {/* =================================================================== */}
-      {/* SCHRITT 4: WLO-OER-KACHELN & KI-MATERIAL                            */}
-      {/* =================================================================== */}
-      {step === 4 && (
-        <section style={{ marginTop: 16, display: 'flex', flexDirection: 'column', gap: 12 }}>
-          <div className="card no-print" style={{ padding: 14 }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 10, flexWrap: 'wrap', marginBottom: 6 }}>
-              <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>
-                Für welche Phase suchst du Material? Klicke sie im Zeitband an.
-              </strong>
-              {(() => {
-                const activeRow = scenarioRows.find((r) => r.key === (focusedStepKey || scenarioRows[0]?.key));
-                return activeRow ? (
-                  <span className="status-badge" style={{ borderColor: 'var(--dA)', color: 'var(--dA)' }}>
-                    Aktiv: {activeRow.orderLabel} · {activeRow.methodName} ({activeRow.durationMin} min)
-                  </span>
-                ) : null;
-              })()}
-            </div>
-            <TimelineBandSvg
-              arrangement={arrangement}
-              blocksById={blocksById}
-              svgRef={svgRef}
-              groups={groups}
-              subgroupMethods={subgroupMethods}
-              ketten={bundle.ketten}
-              selectedStepKey={focusedStepKey || scenarioRows[0]?.key || null}
-              onSelectStep={(k) => setFocusedStepKey(k)}
-              oerByStep={oerByStep}
-              generatedMaterials={generatedMaterials}
-            />
-          </div>
-
-          {begleitstraenge.length > 0 && (
-            <section aria-label="Begleitstrang für Begleitziele" className="card no-print" style={{ padding: 14 }}>
-              <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>Begleitstrang für Begleitziele</strong>
-              <ul className="planner-adjust-list" style={{ margin: '6px 0 0' }}>
-                {begleitstraenge.map((st) => {
-                  const ziel = labelOf('begleitziel', st.begleitziel);
-                  const angehaengt = generatedMaterials.some((m) => m.id === begleitstrangMaterialId(st));
-                  const letzte = scenarioRows[scenarioRows.length - 1]?.key;
-                  const imAblauf = !!begleitImAblauf(st);
-                  return (
-                    <li key={st.begleitziel}>
-                      <div>
-                        <div>
-                          <strong>{st.name}</strong> ({ziel}, {st.dauerMin} min am Ende)
-                        </div>
-                        <div className="muted" style={{ fontSize: 13 }}>
-                          {imAblauf ? `${st.name} steht als letzte Phase im Ablauf; als Material entfällt er.` : st.grund}
-                        </div>
-                      </div>
-                      {imAblauf ? null : angehaengt ? (
-                        <button
-                          type="button"
-                          className="btn btn-sm"
-                          aria-label={`Material zu ${st.name} zurücknehmen`}
-                          onClick={() => setGeneratedMaterials((prev) => prev.filter((m) => m.id !== begleitstrangMaterialId(st)))}
-                        >
-                          Zurücknehmen
-                        </button>
-                      ) : (
-                        <button
-                          type="button"
-                          className="btn btn-sm"
-                          aria-label={`${st.name} als Material anhängen`}
-                          disabled={!letzte}
-                          onClick={() => letzte && setGeneratedMaterials((prev) => [...prev.filter((m) => m.id !== begleitstrangMaterialId(st)), begleitstrangAlsMaterial(st, ziel, letzte)])}
-                        >
-                          Als Material anhängen
-                        </button>
-                      )}
-                    </li>
-                  );
-                })}
-              </ul>
-            </section>
-          )}
-
-          <ScenarioStudioPanel
-            mode="resources"
-            activeResourceTab={resourceTab === 'material' ? 'material' : 'oer'}
-            onResourceTabChange={setResourceTab}
-            focusedStepKey={focusedStepKey || scenarioRows[0]?.key || null}
-            onSelectStepKey={(k) => setFocusedStepKey(k)}
-            arrangement={arrangement}
-            allBlocks={bundle.bausteine}
-            blocksById={blocksById}
-            usedBlocks={usedBlocks}
-            validation={validation}
-            scenarioRows={scenarioRows}
-            labelOf={labelOf}
-            fach={fach}
-            fachbereich={planFachbereich}
-            thema={thema}
-            didaktischerAnsatz={didaktischerAnsatzLabel}
-            lehrkraefteInfo={lehrkraefteInfo}
-            lernziele={lernziele}
-            problemstellung={problemstellung}
-            hinweise={hinweise}
-            onFachChange={setFach}
-            onThemaChange={setThema}
-            onHinweiseChange={setHinweise}
-            groups={groups}
-            onGroupsChange={setGroups}
-            aiDiffByStep={aiDiffByStep}
-            onAiDiffChange={setAiDiffByStep}
-            onEditDiffMeasure={handleEditDiffMeasure}
-            subgroupMethods={subgroupMethods}
-            onSubgroupMethodChange={handleSubgroupMethodChange}
-            oerByStep={oerByStep}
-            onOerByStepChange={setOerByStep}
-            generatedMaterials={generatedMaterials}
-            onGeneratedMaterialsChange={setGeneratedMaterials}
-            thematicRows={thematicRows}
-            onThematicRowsChange={setThematicRows}
-            elaboration={elaboration}
-            onElaborationChange={setElaboration}
-            onPrintPdf={handlePrintPdf}
-            onPrintOnePage={handlePrintOnePage}
-            onNextStep={() => setStep(5)}
-            onSaveBrowser={() => handleSaveBrowser(false)}
-            onDownloadProject={handleDownloadProjectFile}
-            getTimelineSvg={resolveTimelineSvgString}
-            byok={byok}
-            byokHeaders={byokHeaders}
-            llmAvailable={llmAvailable}
-            maxTechnik={maxTechnik || undefined}
-            ohneInternet={ohneInternet}
-            ohneKI={ohneKI}
-            entwurfMeta={entwurfMeta}
-          />
-          <div className="no-print" style={{ display: 'flex', justifyContent: 'space-between', marginTop: 6 }}>
-            <button type="button" className="btn" onClick={() => setStep(3)}>
-              ← Zurück zur Binnendifferenzierung
-            </button>
-            <button type="button" className="btn btn-primary" onClick={() => setStep(5)}>
-              Weiter zum fertigen Szenario →
-            </button>
-          </div>
-        </section>
-      )}
-
-      {/* =================================================================== */}
-      {/* SCHRITT 5: FERTIGES THEMATISCHES SZENARIO (TABELLE + TEXT + EXPORT) */}
-      {/* =================================================================== */}
-      {step === 5 && (
-        <section style={{ marginTop: 16 }}>
-          <div style={{ position: 'absolute', left: -9999, top: -9999, width: 1000, pointerEvents: 'none' }} aria-hidden="true">
-            <TimelineBandSvg
-              arrangement={arrangement}
-              blocksById={blocksById}
-              svgRef={svgRef}
-              groups={groups}
-              subgroupMethods={subgroupMethods}
-              ketten={bundle.ketten}
-            />
-          </div>
-          {/* Planning profile of the draft: the same choice as in step 1 ("Mehr Angaben"); empty: from the Bildungsstufe. */}
-          <div className="no-print card" style={{ padding: '12px 16px', marginBottom: 12, display: 'flex', gap: 12, alignItems: 'center', flexWrap: 'wrap' }}>
-            <label style={{ display: 'inline-flex', gap: 8, alignItems: 'center', fontSize: 14, fontWeight: 600, fontFamily: 'var(--display)' }}>
-              Planungsprofil
-              <select value={mehr.planungsprofil || ''} onChange={(e) => setMehrFeld('planungsprofil', e.target.value || undefined)}>
-                <option value="">aus der Bildungsstufe</option>
-                {werteVon('planungsprofil').map((w) => (
-                  <option key={w.code} value={w.code}>
-                    {w.label}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <span className="muted" style={{ fontSize: 13 }}>
-              {(() => {
-                const p = bundle.planungsprofile?.profile?.find((x) => x.id === entwurfMeta.planungsprofil);
-                return p ? `Der Entwurf folgt dem Profil „${labelOf('planungsprofil', p.id)}“: ${p.dokument}.` : 'Der Entwurf folgt der Bildungsstufe.';
-              })()}
-            </span>
-          </div>
-          <ScenarioStudioPanel
-            mode="export"
-            activeResourceTab={resourceTab}
-            onResourceTabChange={setResourceTab}
-            focusedStepKey={focusedStepKey}
-            arrangement={arrangement}
-            allBlocks={bundle.bausteine}
-            blocksById={blocksById}
-            usedBlocks={usedBlocks}
-            validation={validation}
-            scenarioRows={scenarioRows}
-            labelOf={labelOf}
-            fach={fach}
-            fachbereich={planFachbereich}
-            thema={thema}
-            didaktischerAnsatz={didaktischerAnsatzLabel}
-            lehrkraefteInfo={lehrkraefteInfo}
-            lernziele={lernziele}
-            problemstellung={problemstellung}
-            hinweise={hinweise}
-            onFachChange={setFach}
-            onThemaChange={setThema}
-            onHinweiseChange={setHinweise}
-            groups={groups}
-            onGroupsChange={setGroups}
-            aiDiffByStep={aiDiffByStep}
-            onAiDiffChange={setAiDiffByStep}
-            onEditDiffMeasure={handleEditDiffMeasure}
-            subgroupMethods={subgroupMethods}
-            onSubgroupMethodChange={handleSubgroupMethodChange}
-            oerByStep={oerByStep}
-            onOerByStepChange={setOerByStep}
-            generatedMaterials={generatedMaterials}
-            onGeneratedMaterialsChange={setGeneratedMaterials}
-            thematicRows={thematicRows}
-            onThematicRowsChange={setThematicRows}
-            elaboration={elaboration}
-            onElaborationChange={setElaboration}
-            onPrintPdf={handlePrintPdf}
-            onPrintOnePage={handlePrintOnePage}
-            onNextStep={() => setStep(5)}
-            onSaveBrowser={() => handleSaveBrowser(false)}
-            onDownloadProject={handleDownloadProjectFile}
-            getTimelineSvg={resolveTimelineSvgString}
-            byok={byok}
-            byokHeaders={byokHeaders}
-            llmAvailable={llmAvailable}
-            maxTechnik={maxTechnik || undefined}
-            ohneInternet={ohneInternet}
-            ohneKI={ohneKI}
-            entwurfMeta={entwurfMeta}
-          />
-          <div className="no-print" style={{ display: 'flex', justifyContent: 'flex-start', marginTop: 14 }}>
-            <button type="button" className="btn" onClick={() => setStep(4)}>
-              ← Zurück zu Material
-            </button>
-          </div>
-        </section>
+      {detailBlatt && schmal && ausgewaehlteRow && !teilgruppenOffen && (
+        <Blatt titel={`Phase ${ausgewaehlteRow.orderLabel}`} onSchliessen={() => setDetailBlatt(false)}>
+          {seitenleiste}
+        </Blatt>
       )}
     </div>
   );

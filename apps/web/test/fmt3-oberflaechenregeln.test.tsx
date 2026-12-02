@@ -270,8 +270,24 @@ describe('Oberflächenregeln FMT 3.0 im Baukasten', () => {
     expect(screen.getAllByText(/Ablaufvorlage, ungeprüft\./).length).toBeGreaterThan(0);
     expect(document.querySelectorAll('[data-fmt3-bereich="etikett"]').length).toBeGreaterThan(0);
     expect(pruefeBereiche('Schritt 2')).toEqual([]);
-    fireEvent.click(schritt(3));
+    // Arbeitsfläche (Paket 7): Katalogzeile, Prüfung der gewählten Methode und „Methode tauschen“ sind 3.0-Bereiche.
+    expect(document.querySelector('[data-fmt3-bereich="katalog"]')?.textContent).toMatch(/Katalogangaben ungeprüft/);
+    expect(document.querySelector('[data-fmt3-bereich="methode"]')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Methode tauschen' }));
+    expect(document.querySelector('[data-fmt3-bereich="tausch"]')).toBeTruthy();
+    expect(pruefeBereiche('Arbeitsfläche')).toEqual([]);
+    expect(pruefe('Arbeitsfläche')).toEqual([]);
+    // Teilgruppen als Blatt (früher Schritt 3), mit einer eingeschalteten Spur und den Befunden je Phase.
+    fireEvent.click(screen.getAllByRole('button', { name: /^Teilgruppen (einrichten|bearbeiten)$/ })[0]);
+    fireEvent.click(screen.getByRole('button', { name: /DaZ \/ Sprachförderung/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Vorgehen an die Teilgruppen anpassen' }));
     expect(pruefeBereiche('Schritt 3')).toEqual([]);
+    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Schließen' }));
+    expect(document.querySelector('[data-fmt3-bereich="rueckfrage"], [data-fmt3-bereich="katalog"]')).toBeTruthy();
+    expect(pruefeBereiche('Arbeitsfläche mit Teilgruppe')).toEqual([]);
+    // Szenario: Vorschau und Entwurf.
+    fireEvent.click(schritt(3));
+    expect(pruefeBereiche('Szenario')).toEqual([]);
     vi.unstubAllGlobals();
   }, 60_000);
 
