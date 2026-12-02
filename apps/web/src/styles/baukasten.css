@@ -287,6 +287,66 @@ textarea.bk-feld {
   padding: 0 0 var(--s5);
 }
 
+/* „Mehr Angaben“: Gruppen mit Trennlinie, Felder im Raster, Beschriftung über dem Feld */
+.bk-angaben {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s5);
+  margin: var(--s3) 0 var(--s5);
+}
+.bk-angabe-gruppe {
+  padding-top: var(--s4);
+  border-top: 1px solid var(--rule);
+}
+.bk-angabe-titel {
+  font: 600 16px/1.3 var(--display);
+}
+.bk-angabe-raster {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(216px, 1fr));
+  gap: var(--s3) var(--s4);
+  margin-top: var(--s2);
+  align-items: end;
+}
+.bk-angabe-raster--breit {
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  margin-top: var(--s3);
+}
+.bk-angabe-raster--schmal {
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  max-width: 640px;
+}
+.bk-angabe-feld {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s1);
+  font: 600 14px/1.3 var(--display);
+}
+.bk-angabe-feld > input,
+.bk-angabe-feld > select,
+.bk-angabe-feld > textarea {
+  width: 100%;
+}
+.bk-angabe-kreuze {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2) var(--s5);
+  align-items: center;
+  margin-top: var(--s3);
+}
+.bk-angabe-kreuz {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s2);
+  min-height: 44px;
+  cursor: pointer;
+}
+.bk-angabe-hinweis {
+  margin: var(--s2) 0 0;
+  max-width: 62ch;
+  font-size: 15px;
+}
+
 /* ------------------------------------------------------------------ Kopf und Schrittleiste */
 
 .bk-kopfzeile {
@@ -546,6 +606,13 @@ textarea.bk-feld {
 }
 
 /* Zeitleiste */
+.bk-spuren-rolle {
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  /* Platz für den Fokusrahmen der Blöcke */
+  padding: 3px;
+  margin: -3px;
+}
 .bk-spuren {
   display: grid;
   gap: var(--s2);
@@ -632,10 +699,13 @@ textarea.bk-feld {
 .bk-lineal {
   position: relative;
 }
+/* Das Ende deckt die letzte Marke ab, wenn die letzte Phase kurz ist. */
 .bk-lineal-ende {
   position: absolute;
   right: 0;
   top: 0;
+  padding-left: var(--s2);
+  background: var(--paper);
 }
 .bk-block {
   min-width: 0;
@@ -774,6 +844,9 @@ textarea.bk-feld {
 }
 
 @media (max-width: 760px) {
+  .bk-spuren {
+    min-width: 0 !important;
+  }
   .bk-spur {
     grid-template-columns: 1fr;
     gap: var(--s2);

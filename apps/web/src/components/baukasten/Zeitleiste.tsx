@@ -73,7 +73,9 @@ export function Zeitleiste({
 
   return (
     <div className="bk-zeitleiste">
-      <div className="bk-spuren">
+      {/* Viele kurze Phasen passen nicht in die Breite: dann rollt die Zeitleiste waagrecht, statt in die Seitenleiste zu laufen. */}
+      <div className="bk-spuren-rolle">
+      <div className="bk-spuren" style={{ minWidth: `calc(180px + var(--s4) + ${haupt.length} * var(--bk-block-min) + ${Math.max(0, haupt.length - 1) * 3}px)` }}>
         <div className="bk-spur" aria-hidden="true">
           <span />
           <div className="bk-strecke bk-lineal" style={{ gridTemplateColumns: spalten }}>
@@ -226,6 +228,7 @@ export function Zeitleiste({
             </div>
           );
         })}
+      </div>
       </div>
 
       <div className="bk-zuschalten">

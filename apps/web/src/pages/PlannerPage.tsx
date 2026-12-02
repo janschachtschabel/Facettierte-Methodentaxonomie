@@ -38,6 +38,7 @@ import { abbildungFmt3, FELD, SPRUNGZIEL } from '../planner/fmt3Eingabe.js';
 import { Abschnitt } from '../components/baukasten/Abschnitt.js';
 import { Alternativen } from '../components/baukasten/Alternativen.js';
 import { Blatt } from '../components/baukasten/Blatt.js';
+import { MehrAngabenFelder } from '../components/baukasten/MehrAngabenFelder.js';
 import { KlassenMarke } from '../components/baukasten/KlassenMarke.js';
 import { MethodenPruefung3 } from '../components/baukasten/MethodenPruefung3.js';
 import { Schrittleiste, type Station } from '../components/baukasten/Schrittleiste.js';
@@ -1721,15 +1722,15 @@ export function PlannerPage() {
     if (an && hasFlow) setAutoPruefen((n) => n + 1);
   };
 
-  // Druck: volle Fassung mit Ablauf nach Rollen und den Anpassungen der Teilgruppen.
+  const offeneGruppenVorschlaege = spuren.reduce((n, s) => n + (s.spur?.offen ?? 0), 0);
+  // Vorschau und Druck: nur, was für eine Teilgruppe entschieden ist (übernommen oder von Hand eingetragen); offene
+  // Vorschläge bleiben auf der Arbeitsfläche, bis die Lehrkraft entscheidet.
   const gruppenZeilen = (stepKey: string) =>
     spuren
-      .filter((s) => s.spur?.geprueft)
+      .filter((s) => s.spur)
       .flatMap((s) => {
         const z = s.spur!.zellen.find((x) => x.stepKey === stepKey);
-        return z && z.art !== 'gleich' && z.status !== 'abgelehnt'
-          ? [{ gruppe: s.gruppe.label, text: `${z.text}${z.status === 'offen' ? ' (Vorschlag, noch nicht entschieden)' : ''}` }]
-          : [];
+        return z && z.art !== 'gleich' && z.status === 'uebernommen' ? [{ gruppe: s.gruppe.label, text: z.text }] : [];
       });
   rollenFuerDruck.current = () => ({
     rollenAblauf: zeitModell.haupt.map((p) => {
@@ -1747,6 +1748,37 @@ export function PlannerPage() {
     }),
     teilgruppenAnpassungen: zeitModell.haupt.flatMap((p) => gruppenZeilen(p.key).map((g) => `Phase ${p.nr} · ${p.name}: ${g.gruppe}: ${g.text}`))
   });
+
+  /** Eine Änderung aus Schritt 1 löst die Verbindung zur geladenen Vorlage (wie bisher an jedem Feld). */
+  const mitVorlage =
+    <T,>(setze: (v: T) => void) =>
+    (v: T) => {
+      setPresetContextSource(null);
+      setze(v);
+    };
+  /** „Funktionskette / Zieltyp“ in „Mehr Angaben“: unverändert aus der früheren Auswahl übernommen. */
+  const waehleKette = (v: string) => {
+    if (v === FREIER_ABLAUF) {
+      // Only takes the chain off the current flow; no method is chosen or changed.
+      setMehrFeld('zieltyp', undefined);
+      setArrangement({ ...arrangement, zieltyp: undefined, name: 'Freier Ablauf' });
+      return;
+    }
+    // The chain goes into the request; the core proposes again with everything else of step 1.
+    setMehrFeld('zieltyp', v || undefined);
+    const label = bundle.ketten.find((k) => k.id === v)?.label || 'aus der Zielart';
+    // Same rule as "Anderer Vorschlag": a new proposal must not discard own work (hand edits,
+    // subgroup methods, OER, materials, elaboration). Then the wish waits for the next proposal.
+    if (hasFlow && !otherProposalSafe) {
+      setMatchNotice(
+        v
+          ? `Die Kette „${label}“ gilt beim nächsten Vorschlag („Ablauf vorschlagen“). Dein Ablauf mit deinen Änderungen bleibt bis dahin, wie er ist.`
+          : 'Die Kette aus der Zielart gilt beim nächsten Vorschlag („Ablauf vorschlagen“). Dein Ablauf mit deinen Änderungen bleibt bis dahin, wie er ist.'
+      );
+      return;
+    }
+    if (v || canPropose || matchResult) setMatchAuftrag({ nr: Date.now(), art: 'kette', label });
+  };
 
   const stationen: Station[] = [
     { id: 1, label: 'Vorhaben', sub: 'Beschreiben, was du unterrichten willst' },
@@ -2409,488 +2441,71 @@ export function PlannerPage() {
               </small>
             </summary>
 
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 18, marginTop: 14 }}>
-              {/* Group A: Didaktische Grundlagen */}
-              <div>
-                <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>1. Didaktischer Rahmen &amp; Ziele</strong>
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))',
-                    gap: '10px 14px',
-                    marginTop: 8,
-                    alignItems: 'end'
-                  }}
-                >
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Fach
-                    <input
-                      type="text"
-                      style={{ width: '100%' }}
-                      value={fach}
-                      onChange={(e) => {
-                        setPresetContextSource(null);
-                        setFach(e.target.value);
-                      }}
-                      placeholder="z. B. Mathematik, Physik, Deutsch"
-                    />
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Thema
-                    <input
-                      type="text"
-                      style={{ width: '100%' }}
-                      value={thema}
-                      onChange={(e) => {
-                        setPresetContextSource(null);
-                        setThema(e.target.value);
-                      }}
-                      placeholder="z. B. Bruchrechnen, Dichte"
-                    />
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Bildungsstufe
-                    <select
-                      style={{ width: '100%' }}
-                      value={mehr.bildungsstufe || ''}
-                      onChange={(e) => {
-                        setMehrFeld('bildungsstufe', e.target.value || undefined);
-                        setArrangement({ ...arrangement, kontext: mitKontext(arrangement.kontext, 'bildungsstufe', e.target.value || undefined) });
-                      }}
-                    >
-                      <option value="">nicht angegeben</option>
-                      {werteVon('bildungsstufe').map((w) => (
-                        <option key={w.code} value={w.code}>
-                          {w.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Vorwissen
-                    <select
-                      style={{ width: '100%' }}
-                      value={mehr.vorwissen || ''}
-                      onChange={(e) => {
-                        setMehrFeld('vorwissen', e.target.value || undefined);
-                        setArrangement({ ...arrangement, kontext: mitKontext(arrangement.kontext, 'vorwissen', e.target.value || undefined) });
-                      }}
-                    >
-                      <option value="">nicht angegeben</option>
-                      {werteVon('vorwissen').map((w) => (
-                        <option key={w.code} value={w.code}>
-                          {w.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Sprachniveau
-                    <select
-                      id={FELD.sprachniveau}
-                      style={{ width: '100%' }}
-                      value={mehr.sprachniveau || ''}
-                      onChange={(e) => {
-                        setMehrFeld('sprachniveau', e.target.value || undefined);
-                        setArrangement({ ...arrangement, kontext: mitKontext(arrangement.kontext, 'sprachniveau', e.target.value || undefined) });
-                      }}
-                    >
-                      <option value="">nicht angegeben</option>
-                      {werteVon('sprachniveau').map((w) => (
-                        <option key={w.code} value={w.code}>
-                          {w.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Komplexität des Inhalts
-                    <select
-                      style={{ width: '100%' }}
-                      value={mehr.komplexitaet || ''}
-                      onChange={(e) => {
-                        setMehrFeld('komplexitaet', e.target.value || undefined);
-                        setArrangement({ ...arrangement, kontext: mitKontext(arrangement.kontext, 'komplexitaet', e.target.value || undefined) });
-                      }}
-                    >
-                      <option value="">nicht angegeben</option>
-                      {werteVon('komplexitaet').map((w) => (
-                        <option key={w.code} value={w.code}>
-                          {w.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Zeitbudget (Min.)
-                    <input
-                      id={FELD.zeit}
-                      type="number"
-                      style={{ width: '100%' }}
-                      min={0}
-                      placeholder="nicht angegeben"
-                      value={mehr.zeitMin ?? ''}
-                      onChange={(e) => {
-                        const min = Math.max(0, Number(e.target.value) || 0);
-                        setMehrFeld('zeitMin', min > 0 ? min : undefined);
-                        setArrangement({ ...arrangement, kontext: mitKontext(arrangement.kontext, 'zeitbudgetMin', min > 0 ? min : undefined) });
-                      }}
-                    />
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Funktionskette / Zieltyp
-                    <select
-                      style={{ width: '100%' }}
-                      value={mehr.zieltyp || (!arrangement.zieltyp && hasFlow ? FREIER_ABLAUF : '')}
-                      onChange={(e) => {
-                        const v = e.target.value;
-                        if (v === FREIER_ABLAUF) {
-                          // Only takes the chain off the current flow; no method is chosen or changed.
-                          setMehrFeld('zieltyp', undefined);
-                          setArrangement({ ...arrangement, zieltyp: undefined, name: 'Freier Ablauf' });
-                          return;
-                        }
-                        // The chain goes into the request; the core proposes again with everything else of step 1.
-                        setMehrFeld('zieltyp', v || undefined);
-                        const label = bundle.ketten.find((k) => k.id === v)?.label || 'aus der Zielart';
-                        // Same rule as "Anderer Vorschlag": a new proposal must not discard own work (hand edits,
-                        // subgroup methods, OER, materials, elaboration). Then the wish waits for the next proposal.
-                        if (hasFlow && !otherProposalSafe) {
-                          setMatchNotice(
-                            v
-                              ? `Die Kette „${label}“ gilt beim nächsten Vorschlag („Ablauf vorschlagen“). Dein Ablauf mit deinen Änderungen bleibt bis dahin, wie er ist.`
-                              : 'Die Kette aus der Zielart gilt beim nächsten Vorschlag („Ablauf vorschlagen“). Dein Ablauf mit deinen Änderungen bleibt bis dahin, wie er ist.'
-                          );
-                          return;
-                        }
-                        if (v || canPropose || matchResult) setMatchAuftrag({ nr: Date.now(), art: 'kette', label });
-                      }}
-                    >
-                      <option value="">Aus der Zielart (Vorschlag des Baukastens)</option>
-                      <option value={FREIER_ABLAUF}>Freier Ablauf (ohne Kette)</option>
-                      {bundle.ketten.map((k) => (
-                        <option key={k.id} value={k.id}>
-                          {k.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Granularität / Rahmen
-                    <select
-                      style={{ width: '100%' }}
-                      value={arrangement.reichweite}
-                      onChange={(e) => {
-                        setPresetContextSource(null);
-                        setArrangement({ ...arrangement, reichweite: e.target.value });
-                      }}
-                    >
-                      <option value="r2">Szenario / Einzelstunde (R2)</option>
-                      <option value="r3">Reihe / Ensemble (R3)</option>
-                      <option value="r4">Modul / Kurs (R4)</option>
-                    </select>
-                  </label>
-                </div>
-
-                <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: 12, marginTop: 12 }}>
-                  <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                    Lernziele (optional)
-                    <textarea
-                      rows={2}
-                      style={{ width: '100%' }}
-                      value={lernziele}
-                      onChange={(e) => {
-                        setPresetContextSource(null);
-                        setLernziele(e.target.value);
-                      }}
-                      placeholder="Was sollen die Lernenden am Ende können?"
-                    />
-                  </label>
-                  <label style={{ fontFamily: 'var(--display)', fontWeight: 600, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 4 }}>
-                    Ausgangslage / typische Hürden (optional)
-                    <textarea
-                      rows={2}
-                      style={{ width: '100%' }}
-                      value={problemstellung}
-                      onChange={(e) => {
-                        setPresetContextSource(null);
-                        setProblemstellung(e.target.value);
-                      }}
-                      placeholder="z. B. Fehlvorstellungen, geringe Motivation, heterogene Vorkenntnisse"
-                    />
-                  </label>
-                </div>
-              </div>
-
-              {/* Group B: Akteure & Personenanzahl */}
-              <div style={{ paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
-                <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>
-                  2. Lerngruppe &amp; Begleitung
-                </strong>
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-                    gap: '10px 14px',
-                    marginTop: 8,
-                    alignItems: 'end',
-                    maxWidth: 640
-                  }}
-                >
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Klassengröße (optional, Personen)
-                    <input
-                      id={FELD.klassengroesse}
-                      type="number"
-                      style={{ width: '100%' }}
-                      min={1}
-                      max={300}
-                      value={gruppeSize}
-                      placeholder="aus Text oder offen (z. B. 26)"
-                      onChange={(e) => {
-                        setPresetContextSource(null);
-                        setGruppeSize(e.target.value);
-                        const num = Number(e.target.value);
-                        if (groups.length === 1 && groups[0].id === 'regel') {
-                          setGroups([{ ...groups[0], count: num > 0 ? num : undefined }]);
-                        }
-                      }}
-                    />
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Lehrkraft / Begleitung
-                    <input
-                      type="text"
-                      style={{ width: '100%' }}
-                      value={lehrkraefteInfo}
-                      onChange={(e) => setLehrkraefteInfo(e.target.value)}
-                      placeholder="z. B. 1 Lehrkraft, Co-Teaching + Sonderpädagogik"
-                    />
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Anzahl Lehrende
-                    <input
-                      id={FELD.lehrende}
-                      type="number"
-                      style={{ width: '100%' }}
-                      min={1}
-                      max={10}
-                      value={mehr.lehrende ?? ''}
-                      placeholder="nicht angegeben (z. B. 2 beim Teamteaching)"
-                      onChange={(e) => setMehrFeld('lehrende', Number(e.target.value) > 0 ? Math.round(Number(e.target.value)) : undefined)}
-                    />
-                  </label>
-                </div>
-                <p className="muted" style={{ fontSize: 13, margin: '8px 0 0' }}>
-                  Bleibt die Klassengröße leer, übernimmt der Baukasten Zahlen aus deinem Text (z. B. „6 Kinder“ oder „120 Studierende“). Teilgruppen für die Binnendifferenzierung legst du erst in <strong>Schritt 3</strong> an.
-                </p>
-              </div>
-
-              {/* Group C: Technik & Raum */}
-              <div style={{ paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
-                <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>
-                  3. Rahmen (Fachausstattung, Technik, Lesen und Schreiben, Termine – filtert Methoden direkt)
-                </strong>
-                <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)', maxWidth: 360, marginTop: 10 }}>
-                  Art der Fachausstattung
-                  <select style={{ width: '100%' }} value={mehr.fachausstattungArt || ''} onChange={(e) => setMehrFeld('fachausstattungArt', e.target.value || undefined)}>
-                    <option value="">nicht angegeben</option>
-                    {werteVon('fachausstattungArt').map((w) => (
-                      <option key={w.code} value={w.code}>
-                        {w.label}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-                    gap: '10px 14px',
-                    marginTop: 8,
-                    maxWidth: 640
-                  }}
-                >
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Verfügbare Technik (max.)
-                    <select
-                      style={{ width: '100%' }}
-                      value={maxTechnik}
-                      onChange={(e) => {
-                        setPresetContextSource(null);
-                        setMaxTechnik(e.target.value);
-                      }}
-                    >
-                      <option value="">beliebig</option>
-                      {valuesOf('technikbedarf').map((w) => (
-                        <option key={w.id} value={w.id}>
-                          {w.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Termine
-                    <input
-                      id={FELD.termine}
-                      aria-label="Termine"
-                      type="number"
-                      style={{ width: '100%' }}
-                      min={1}
-                      max={60}
-                      value={termine}
-                      placeholder="Anzahl der Termine, z. B. 3"
-                      onChange={(e) => {
-                        setPresetContextSource(null);
-                        setTermine(e.target.value);
-                      }}
-                    />
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Raum-Zeit-Modus
-                    <select
-                      style={{ width: '100%' }}
-                      value={raumzeitFilter}
-                      onChange={(e) => {
-                        setPresetContextSource(null);
-                        setRaumzeitFilter(e.target.value);
-                      }}
-                    >
-                      <option value="">beliebig</option>
-                      {valuesOf('raumzeit').map((w) => (
-                        <option key={w.id} value={w.id}>
-                          {w.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                </div>
-                <div style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'center', marginTop: 12, fontSize: 14 }}>
-                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: 7, cursor: 'pointer' }}>
-                    <input
-                      type="checkbox"
-                      checked={ohneInternet}
-                      onChange={(e) => {
-                        setPresetContextSource(null);
-                        setOhneInternet(e.target.checked);
-                      }}
-                    />
-                    Ohne Internet / Offline
-                  </label>
-                  <label style={{ display: 'inline-flex', alignItems: 'center', gap: 7, cursor: 'pointer' }}>
-                    <input
-                      id={FELD.ki}
-                      type="checkbox"
-                      checked={ohneKI}
-                      onChange={(e) => {
-                        setPresetContextSource(null);
-                        setOhneKI(e.target.checked);
-                      }}
-                    />
-                    Ohne KI-Methoden im Unterricht
-                  </label>
-                  {SCHRIFT_ORDER.map((was) => (
-                    <label key={was} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, cursor: 'pointer' }}>
-                      <input
-                        type="checkbox"
-                        checked={ohneSchrift.includes(was)}
-                        onChange={(e) => {
-                          setPresetContextSource(null);
-                          setOhneSchrift((prev) => (e.target.checked ? [...prev.filter((x) => x !== was), was] : prev.filter((x) => x !== was)));
-                        }}
-                      />
-                      Die Lernenden können noch nicht {was}
-                    </label>
-                  ))}
-                </div>
-              </div>
-
-              {/* Group D: proof, grading, unit and planning profile; they reach the matcher and the draft of step 5. */}
-              <div style={{ paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
-                <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>4. Nachweis, Bewertung und Entwurf</strong>
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(215px, 1fr))',
-                    gap: '10px 14px',
-                    marginTop: 8,
-                    alignItems: 'end'
-                  }}
-                >
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Nachweis
-                    <select style={{ width: '100%' }} value={mehr.nachweis || ''} onChange={(e) => setMehrFeld('nachweis', e.target.value || undefined)}>
-                      <option value="">nicht angegeben</option>
-                      {werteVon('nachweis').map((w) => (
-                        <option key={w.code} value={w.code}>
-                          {w.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Wird die Stunde bewertet?
-                    <select
-                      style={{ width: '100%' }}
-                      value={mehr.bewertet === undefined ? '' : mehr.bewertet ? 'ja' : 'nein'}
-                      onChange={(e) => setMehrFeld('bewertet', e.target.value === '' ? undefined : e.target.value === 'ja')}
-                    >
-                      <option value="">nicht angegeben</option>
-                      <option value="ja">ja</option>
-                      <option value="nein">nein</option>
-                    </select>
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Übergeordnete Einheit
-                    <input
-                      type="text"
-                      style={{ width: '100%' }}
-                      value={mehr.einheit ?? ''}
-                      placeholder="z. B. Lernfeld 3, Reihe Ökologie"
-                      onChange={(e) => setMehrFeld('einheit', e.target.value || undefined)}
-                    />
-                  </label>
-                  <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                    Planungsprofil
-                    <select style={{ width: '100%' }} value={mehr.planungsprofil || ''} onChange={(e) => setMehrFeld('planungsprofil', e.target.value || undefined)}>
-                      <option value="">aus der Bildungsstufe</option>
-                      {werteVon('planungsprofil').map((w) => (
-                        <option key={w.code} value={w.code}>
-                          {w.label}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                </div>
-                <p className="muted" style={{ fontSize: 13, margin: '8px 0 0' }}>
-                  Das Planungsprofil bestimmt Begriffe und Aufbau des Entwurfs in Schritt 3 (Szenario). Du kannst es dort noch ändern.
-                </p>
-              </div>
-
-              {/* Group E: accompanying goals (D3): nothing preselected, nothing blocks. */}
-              <div style={{ paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
-                <strong style={{ fontFamily: 'var(--display)', fontSize: 14.5 }}>Was soll nebenbei gefördert werden?</strong>
-                <div role="group" aria-label="Was soll nebenbei gefördert werden?" style={{ display: 'flex', gap: 20, flexWrap: 'wrap', alignItems: 'center', marginTop: 8, fontSize: 14 }}>
-                  {valuesOf('begleitziel').map((w) => (
-                    <label key={w.id} style={{ display: 'inline-flex', alignItems: 'center', gap: 7, cursor: 'pointer' }}>
-                      <input
-                        type="checkbox"
-                        checked={begleitziele.includes(w.id)}
-                        onChange={(e) => {
-                          setPresetContextSource(null);
-                          setBegleitziele((prev) => (e.target.checked ? [...prev.filter((x) => x !== w.id), w.id] : prev.filter((x) => x !== w.id)));
-                        }}
-                      />
-                      {w.label}
-                    </label>
-                  ))}
-                </div>
-                <p className="muted" style={{ fontSize: 13, margin: '8px 0 0' }}>
-                  Ein Begleitziel wählt nie den Ablauf. Unter gleichwertigen Methoden kommt eine passende nach vorn, und du bekommst einen
-                  kurzen Begleitstrang am Ende als Vorschlag. Wirkungen sind für Programme über mehrere Wochen belegt.
-                </p>
-              </div>
-            </div>
+            <MehrAngabenFelder
+              werte={{
+                fach,
+                thema,
+                mehr,
+                kette: mehr.zieltyp || (!arrangement.zieltyp && hasFlow ? FREIER_ABLAUF : ''),
+                reichweite: arrangement.reichweite,
+                lernziele,
+                problemstellung,
+                gruppeSize,
+                lehrkraefteInfo,
+                maxTechnik,
+                termine,
+                raumzeitFilter,
+                ohneInternet,
+                ohneKI,
+                ohneSchrift,
+                begleitziele
+              }}
+              aendern={{
+                fach: mitVorlage(setFach),
+                thema: mitVorlage(setThema),
+                kontext: (feld, v) => {
+                  setMehrFeld(feld, v);
+                  setArrangement({ ...arrangement, kontext: mitKontext(arrangement.kontext, feld, v) });
+                },
+                zeit: (min) => {
+                  setMehrFeld('zeitMin', min);
+                  setArrangement({ ...arrangement, kontext: mitKontext(arrangement.kontext, 'zeitbudgetMin', min) });
+                },
+                kette: waehleKette,
+                reichweite: (v) => {
+                  setPresetContextSource(null);
+                  setArrangement({ ...arrangement, reichweite: v });
+                },
+                lernziele: mitVorlage(setLernziele),
+                problemstellung: mitVorlage(setProblemstellung),
+                gruppeSize: (v) => {
+                  setPresetContextSource(null);
+                  setGruppeSize(v);
+                  const num = Number(v);
+                  if (groups.length === 1 && groups[0].id === 'regel') setGroups([{ ...groups[0], count: num > 0 ? num : undefined }]);
+                },
+                lehrkraefteInfo: setLehrkraefteInfo,
+                mehr: setMehrFeld,
+                maxTechnik: mitVorlage(setMaxTechnik),
+                termine: mitVorlage(setTermine),
+                raumzeit: mitVorlage(setRaumzeitFilter),
+                ohneInternet: mitVorlage(setOhneInternet),
+                ohneKI: mitVorlage(setOhneKI),
+                ohneSchrift: (was, an) => {
+                  setPresetContextSource(null);
+                  setOhneSchrift((prev) => (an ? [...prev.filter((x) => x !== was), was] : prev.filter((x) => x !== was)));
+                },
+                begleitziel: (id, an) => {
+                  setPresetContextSource(null);
+                  setBegleitziele((prev) => (an ? [...prev.filter((x) => x !== id), id] : prev.filter((x) => x !== id)));
+                }
+              }}
+              werteVon={werteVon}
+              valuesOf={valuesOf}
+              ketten={bundle.ketten}
+              freierAblauf={FREIER_ABLAUF}
+              felder={{ sprachniveau: FELD.sprachniveau, zeit: FELD.zeit, klassengroesse: FELD.klassengroesse, lehrende: FELD.lehrende, termine: FELD.termine, ki: FELD.ki }}
+            />
           </details>
             </div>
           </section>
@@ -3356,6 +2971,14 @@ export function PlannerPage() {
                     {zeitModell.haupt.length} Phasen{subgroups.length ? ` · ${subgroups.length} ${subgroups.length === 1 ? 'Teilgruppe' : 'Teilgruppen'}` : ''}
                   </span>
                   <span className="bk-stempel">{ABLAUF_TITEL}</span>
+                  {offeneGruppenVorschlaege > 0 && (
+                    <span>
+                      {offeneGruppenVorschlaege} {offeneGruppenVorschlaege === 1 ? 'Vorschlag' : 'Vorschläge'} für Teilgruppen noch offen ·{' '}
+                      <button type="button" className="bk-link" onClick={() => zuStation(2)}>
+                        Auf der Arbeitsfläche entscheiden
+                      </button>
+                    </span>
+                  )}
                 </>
               }
               rows={scenarioRows}
