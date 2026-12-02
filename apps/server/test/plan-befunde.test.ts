@@ -119,6 +119,52 @@ describe('Szenariotest /plan: Befunde B1–B5 (REST und MCP)', () => {
     }
   });
 
+  it('Review W1: ganze Lerngruppe mit Zahlwort behält ohneSchrift und bekommt keinen Teilgruppenhinweis, REST wie MCP', async () => {
+    for (const text of [
+      'Förderschule, meine sechs Schüler können noch nicht lesen, 45 Minuten Sachunterricht Haustiere',
+      'Alphabetisierungskurs, die acht Teilnehmenden können nicht lesen und schreiben, 60 Minuten, Thema Einkaufen',
+      'Alle zehn Kinder können nicht lesen, Klasse 1, 45 Minuten, Thema Herbst'
+    ]) {
+      for (const p of [await rest({ text }), await mcp({ text })]) {
+        expect(p.erkannteKriterien.ohneSchrift, text).toEqual(['lesen', 'schreiben']);
+        expect((p.hinweise as string[]).some((x) => x.startsWith('Im Text ist eine Teilgruppe genannt')), text).toBe(false);
+      }
+    }
+    // Gegenprobe: Zahlwort mit größerer Kopfzahl bleibt Teilgruppe.
+    const teil = await rest({ text: 'Deutsch Klasse 3, 24 Kinder, 45 Minuten, Thema Herbst, zwei können noch nicht lesen' });
+    expect(teil.erkannteKriterien.ohneSchrift).toBeUndefined();
+    expect((teil.hinweise as string[]).some((x) => x.startsWith('Im Text ist eine Teilgruppe genannt'))).toBe(true);
+  });
+
+  it('Review W5: unsicheres Lesen gibt einen Hinweis, aber kein ohneSchrift, REST wie MCP', async () => {
+    const text = 'Deutsch Klasse 3, 24 Kinder, 45 Minuten, Thema Herbst, die Kinder können noch nicht gut lesen';
+    for (const p of [await rest({ text }), await mcp({ text })]) {
+      expect(p.erkannteKriterien.ohneSchrift).toBeUndefined();
+      expect(p.hinweise).toContainEqual(expect.stringMatching(/Lesen ist laut Text noch unsicher/));
+    }
+  });
+
+  it('Review b/c: kein Teilgruppenhinweis für „blinder Fleck“ und „Sprachförderung als Thema“; Hörgerät und ohne Deutschkenntnisse geben einen', async () => {
+    for (const text of [
+      'Biologie Klasse 9, 26 Lernende, 45 Minuten, Auge, der blinde Fleck',
+      'Deutsch Klasse 11, 24 Lernende, 90 Minuten, Erörterung, Sprachförderung als Thema einer Erörterung'
+    ]) {
+      const p = await rest({ text });
+      expect((p.hinweise as string[]).some((x) => x.startsWith('Im Text ist eine Teilgruppe genannt')), text).toBe(false);
+    }
+    const faelle: Array<[string, string]> = [
+      ['Englisch Klasse 6, 25 Lernende, ein Kind mit Hörgerät, 45 Minuten Vokabeln wiederholen', 'Hörgerät'],
+      ['Englisch Klasse 6, 25 Lernende, zwei Kinder ohne Deutschkenntnisse, 45 Minuten Vokabeln wiederholen', 'ohne Deutschkenntnisse']
+    ];
+    for (const [text, stichwort] of faelle) {
+      for (const p of [await rest({ text }), await mcp({ text })]) {
+        expect(p.hinweise, text).toContain(
+          `Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nicht in die Planung eingegangen. Als Teilgruppe im Feld gruppen angeben.`
+        );
+      }
+    }
+  });
+
   it('B3: mit genannter Zeit bleibt der bisherige Hinweis', async () => {
     const p = await rest({ text: 'Deutsch Klasse 1, 22 Kinder, 20 Minuten, Bildergeschichte beschreiben' });
     expect(p.modus).toBe('phase');

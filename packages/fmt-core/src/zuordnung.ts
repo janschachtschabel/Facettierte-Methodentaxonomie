@@ -597,7 +597,19 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const NICHT_NACH_VORBEREITUNG = String.raw`(?<!\b(?:vorbereitung|vorbereiten|nachbesprechung|besprechung|ruckgabe|berichtigung|korrektur|wiederholung|nach|vor)\s+(?:(?:auf|fur|der|des|die|den|das|dem|einer|eine|zur|zum)\s+){0,2})`;
   /** Nor is one that is to be prepared, discussed or practised ("Klausur vorbereiten"). */
   const NICHT_VOR_VORBEREITUNG = String.raw`(?!\s+(?:(?:vor|nach)bereit\w*|(?:nach)?besprechen|uben))`;
+  /**
+   * „niemand/keiner/keines der Kinder/kein Kind kann (schon) …“ (gefalteter Text): höchstens drei Wörter ohne Satzzeichen
+   * zwischen dem Mengenwort und „kann“, damit „kein Problem, die Kinder können lesen“ nicht zählt.
+   */
+  const NIEMAND_KANN = String.raw`\b(?:niemand|kein(?:e[rsn]?)?)\b(?:\s+[\w-]+){0,3}?\s+(?:kann|konnen)\s+(?:(?:schon|bisher|richtig)\s+)?`;
+  /** Lesen ist laut Text noch unsicher („nicht gut/sicher/flüssig lesen“): kein ohneSchrift, nur ein Hinweis. */
+  const LESEN_UNSICHER =
+    /\bnicht\s+(?:so\s+|sehr\s+|ganz\s+)?(?:gut|sicher|flussig|richtig)\s+lesen\b|\b(?:lesen|liest)\s+(?:noch\s+)?nicht\s+(?:so\s+|sehr\s+|ganz\s+)?(?:gut|sicher|flussig|richtig)\b/;
   const RULES: Array<[string, RegExp, (m: RegExpExecArray) => unknown]> = [
+    // Eine Gesamtdauer („insgesamt 45 Minuten“, „Gesamtdauer 90 Minuten“, „zusammen 45 Minuten“) hat Vorrang vor
+    // früheren Teilzeiten („nach 20 Minuten Wiederholung“, „Einstieg 10 Minuten“); „insgesamt“ vor „zusammen“.
+    ['zeitMin', /\b(?:insgesamt|gesamt|gesamtdauer|gesamtzeit)\s*:?\s*(?:(?:ca\.?|etwa|rund)\s+)?(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
+    ['zeitMin', /\bzusammen\s*:?\s*(?:(?:ca\.?|etwa|rund)\s+)?(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
     // Multiplicative durations first (e.g. "2 x 45 Minuten", "3 × 45 min")
     ['zeitMin', /(\d{1,2})\s*[x×]\s*(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1]) * Number(m[2])],
     ['zeitMin', /(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
@@ -724,12 +736,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['nachweis', /\bpraktisch\w*\s+(?:prufung|abfrage|lernkontrolle|leistungskontrolle|uberprufung)/, () => 'praktisch'],
     ['nachweis', /\b(?:produkt|werkstuck|portfolio)\w*\s+(?:\w+\s+)?abgeben\b|\babgabe\s+(?:eines|des|der)\s+(?:produkt|werkstuck|portfolio)\w*/, () => 'produkt'],
     // Learners who cannot read yet cannot write either; "kann nicht schreiben" alone keeps reading.
+    // Auch „niemand/keiner/kein Kind kann lesen“ und ein Alphabetisierungskurs; „kann keine Noten lesen“ nicht.
     [
       'ohneSchrift',
-      /(?:konnen|kann)\s+(?:noch\s+)?nicht\s+lesen|\bnichtleser\w*|\bleseanfanger\w*|\bnicht\s+alphabetisiert\b|\bvor\s+dem\s+schriftspracherwerb\b|\banalphabet\w*/,
+      new RegExp(
+        String.raw`(?:konnen|kann)\s+(?:noch\s+)?nicht\s+lesen|${NIEMAND_KANN}lesen\b|\bnichtleser\w*|\bleseanfanger\w*|\bnicht\s+alphabetisiert\b|\balphabetisierung\w*|\bvor\s+dem\s+schriftspracherwerb\b|\banalphabet\w*`
+      ),
       () => ['lesen', 'schreiben']
     ],
-    ['ohneSchrift', /(?:konnen|kann)\s+(?:noch\s+)?nicht\s+schreiben/, () => ['schreiben']],
+    ['ohneSchrift', new RegExp(String.raw`(?:konnen|kann)\s+(?:noch\s+)?nicht\s+schreiben|${NIEMAND_KANN}schreiben\b`), () => ['schreiben']],
     ['anleitung', /\b(?:offen-?entdeckend\w*|offen\w*\s+entdeck\w*|frei\s+erkund\w*|ohne\s+vorgaben)\b/, () => ['offen']],
     ['anleitung', /\b(?:explizit\w*|kleinschrittig\w*|stark\s+gefuhrt\w*|direkt\s+angeleitet\w*)\b/, () => ['explizit']],
     ['anleitung', /\b(?:geleitet\w*|mit\s+hilfekarten|scaffolding|mit\s+leitfragen)\b/, () => ['geleitet']],
@@ -839,7 +854,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const PRODUKT_TUN = /\b(?:planen|plant|gestalt\w*|entwerf\w*|entwirf\w*|entwickeln|herstell\w*|bauen|baut)\b/;
   /** Words that do name reflection, diagnosis or an opening; with them a guess of that kind stays. */
   const REFLEXION_WORT = /\breflekt\w*|\breflexion\w*|\blernweg\w*|\blernprozess\w*|\beigene[nms]?\s+lernen\w*|\bselbsteinsch\w*|\blerntagebuch\w*|\bruckblick\w*|\bnachdenk\w*/;
-  const DIAGNOSE_WORT = /\bdiagnos\w*|\blernstand\w*|\bvorwissen\w*|\bfehlvorstell\w*|\btest\w*|\babfrag\w*|\bkontroll\w*|\bfeedback\w*|\bruckmeld\w*/;
+  /** „diagnose“ (auch „Fehlerdiagnose“) direkt vor „am/an“: Diagnose an einer Sache (gefalteter Text). */
+  const TECHNISCHE_DIAGNOSE = /\b\w*diagnose\s+(?=(?:am|an)\b)/g;
+  const DIAGNOSE_WORT =/\bdiagnos\w*|\blernstand\w*|\bvorwissen\w*|\bfehlvorstell\w*|\btest\w*|\babfrag\w*|\bkontroll\w*|\bfeedback\w*|\bruckmeld\w*/;
   const ORIENTIERUNG_WORT = /\beinstieg\w*|\bmotivier\w*|\bneugier\w*|\bvorwissen\w*|\baktivier\w*|\bhinfuhr\w*|\binteresse\w*|\bankommen\b|\buberblick\w*/;
   /**
    * A goal or approach guessed from the wording only (semantic reading) is dropped when the text names an activity of
@@ -880,7 +897,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     };
     if (begleit.codes.length) take('begleitziel', begleit.codes, begleit.belege.join(', '));
     // "keine Gruppenarbeit" or "ohne Experimente" rules something out: such a phrase must not select it.
-    const tPos = withoutNegated(t);
+    // „(Fehler-)Diagnose am Fahrzeug / an der Bordelektrik“ ist eine technische Diagnose, keine Lerndiagnose: das Wort
+    // fällt für Ansatz, Lernfunktion und die semantische Lesart weg.
+    const tPos = withoutNegated(t).replace(TECHNISCHE_DIAGNOSE, ' ');
     RULES.forEach(([feld, re, fn]) => {
       const m = re.exec(NEGATION_AWARE.has(feld) ? t : tPos);
       if (m) take(feld, fn(m), m[0].trim());
@@ -2061,7 +2080,20 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
 
   function zuordnen(anfrage: MatchRequest = {}): MatchResult {
     const r = mitRegelmeldungen(planen(anfrage), { raum: lastRoom, area: lastArea, mentions: lastMentions, situation: lastSituation });
-    return mitPruefmeldungen(mitSchrifthinweis(mitHilfen(mitBegleitzielen(r, lastSituation), lastNamedHelps), lastSituation));
+    return mitLesehinweis(mitPruefmeldungen(mitSchrifthinweis(mitHilfen(mitBegleitzielen(r, lastSituation), lastNamedHelps), lastSituation)), anfrage.text, lastSituation);
+  }
+
+  /**
+   * Der Text sagt, dass Lesen noch unsicher ist („können noch nicht gut lesen“), ohne dass Lesen ganz ausgeschlossen
+   * ist (ohneSchrift ohne „lesen“): kein Filter, nur ein schlichter Hinweis, die Lesemethoden zu prüfen.
+   */
+  function mitLesehinweis(r: MatchResult, text: unknown, situation: Situation): MatchResult {
+    if (typeof text !== 'string' || !LESEN_UNSICHER.test(fold(text)) || situation.ohneSchrift.includes('lesen')) return r;
+    const h = 'Lesen ist laut Text noch unsicher; prüfe bei den gewählten Methoden, ob sie Lesen verlangen und ob die Lerngruppe das schafft.';
+    const neu = [...(r.hinweise || [])];
+    if (!neu.includes(h)) neu.push(h);
+    r.hinweise = neu;
+    return r;
   }
 
   /**

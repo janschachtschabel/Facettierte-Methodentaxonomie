@@ -154,6 +154,141 @@ describe('B5: Teilgruppen im Text', () => {
   });
 });
 
+describe('Review W1: ganze Lerngruppe mit Zahlwort ist keine Teilgruppe', () => {
+  const GANZE_GRUPPE = [
+    'Förderschule, meine sechs Schüler können noch nicht lesen, 45 Minuten Sachunterricht Haustiere',
+    'Alphabetisierungskurs, die acht Teilnehmenden können nicht lesen und schreiben, 60 Minuten, Thema Einkaufen',
+    'Alle zehn Kinder können nicht lesen, Klasse 1, 45 Minuten, Thema Herbst'
+  ];
+
+  it('Artikel, Possessiv oder „alle“ vor dem Zahlwort: ohneSchrift bleibt, kein Teilgruppen-Stichwort', () => {
+    for (const text of GANZE_GRUPPE) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toEqual(['lesen', 'schreiben']);
+      expect(teilgruppenStichworte(text), text).toEqual([]);
+    }
+  });
+
+  it('ein Zahlwort ohne größere Kopfzahl im Text ist die ganze Gruppe', () => {
+    const text = 'Förderschule, sechs Schüler können noch nicht lesen, 45 Minuten Sachunterricht Haustiere';
+    expect(M.lesen(text).kriterien.ohneSchrift).toEqual(['lesen', 'schreiben']);
+    expect(teilgruppenStichworte(text)).toEqual([]);
+  });
+
+  it('Gegenproben: Zahlwort oder Ziffer mit größerer Kopfzahl bleibt Teilgruppe', () => {
+    for (const text of [
+      'Deutsch Klasse 1, 22 Kinder, 45 Minuten, Bildergeschichte, 3 Kinder können nicht lesen',
+      'Klasse 3, 24 Kinder, zwei können noch nicht lesen',
+      'Klasse 3, 24 Kinder, 45 Minuten, davon zwei können noch nicht lesen'
+    ]) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toBeUndefined();
+      expect(teilgruppenStichworte(text).length, text).toBe(1);
+    }
+    for (const text of [
+      'Klasse 1, 22 Kinder können noch nicht lesen, 45 Minuten',
+      'Klasse 1, 45 Minuten, die Kinder können noch nicht lesen',
+      'Klasse 1, 45 Minuten, die Hälfte der Klasse kann noch nicht lesen'
+    ]) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toEqual(['lesen', 'schreiben']);
+    }
+  });
+});
+
+describe('Review W5: weitere Wendungen für ohne Schrift', () => {
+  it('„niemand/keiner/kein Kind kann lesen“ setzt ohneSchrift', () => {
+    for (const text of [
+      'Klasse 1, 45 Minuten, Thema Herbst, niemand kann lesen',
+      'Klasse 1, 45 Minuten, Thema Herbst, keiner kann lesen oder schreiben',
+      'Klasse 1, 45 Minuten, Thema Herbst, keines der Kinder kann lesen',
+      'Klasse 1, 45 Minuten, Thema Herbst, kein Kind kann lesen'
+    ]) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toEqual(['lesen', 'schreiben']);
+    }
+    expect(M.lesen('Kunst Klasse 1, 45 Minuten, keiner kann schreiben').kriterien.ohneSchrift).toEqual(['schreiben']);
+  });
+
+  it('„Alphabetisierung(skurs)“ setzt ohneSchrift', () => {
+    for (const text of ['Alphabetisierungskurs, 60 Minuten, Thema Einkaufen', 'Erwachsenenbildung, Alphabetisierung, 90 Minuten, Thema Arztbesuch']) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toEqual(['lesen', 'schreiben']);
+    }
+  });
+
+  it('„nicht gut/sicher/flüssig lesen“ setzt kein ohneSchrift, aber einen Hinweis', () => {
+    for (const text of [
+      'Deutsch Klasse 3, 24 Kinder, 45 Minuten, Thema Herbst, die Kinder können noch nicht gut lesen',
+      'Deutsch Klasse 3, 24 Kinder, 45 Minuten, Thema Herbst, viele können nicht sicher lesen',
+      'Deutsch Klasse 3, 24 Kinder, 45 Minuten, Thema Herbst, die Kinder lesen nicht flüssig'
+    ]) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toBeUndefined();
+      const h = (M.zuordnen({ text }).hinweise || []).find((x) => /Lesen ist laut Text noch unsicher/.test(x));
+      expect(h, text).toBeTruthy();
+      expect(h).toMatch(/prüfe/);
+      expect(h).not.toMatch(/geeignet|empfohlen|wirksam/);
+    }
+    // Ohne solche Wendung kein Hinweis.
+    const ohne = M.zuordnen({ text: 'Deutsch Klasse 3, 24 Kinder, 45 Minuten, Thema Herbst' });
+    expect((ohne.hinweise || []).some((x) => /Lesen ist laut Text noch unsicher/.test(x))).toBe(false);
+  });
+
+  it('„kann keine Noten lesen“ bleibt ohne ohneSchrift', () => {
+    expect(M.lesen('Musik Klasse 5, 45 Minuten, die Klasse kann keine Noten lesen').kriterien.ohneSchrift).toBeUndefined();
+  });
+});
+
+describe('Review a: Gesamtdauer vor Teilzeiten', () => {
+  it('„insgesamt/gesamt/zusammen N Minuten“ hat Vorrang vor einer früheren Minutenangabe', () => {
+    const faelle: Array<[string, number]> = [
+      ['Mathe Klasse 5, Brüche, nach 20 Minuten Wiederholung, insgesamt 45 Minuten', 45],
+      ['Einstieg 10 Minuten, dann Erarbeitung, insgesamt 45 Minuten', 45],
+      ['Englisch Klasse 7, Einstieg 5 Minuten, Gesamtdauer 90 Minuten', 90],
+      ['Deutsch Klasse 6, Lesen 15 Minuten und Schreiben 30 Minuten, zusammen 45 Minuten', 45]
+    ];
+    for (const [text, min] of faelle) expect(M.lesen(text).kriterien.zeitMin, text).toBe(min);
+    // Ohne Gesamtangabe gilt weiter die erste Minutenangabe.
+    expect(M.lesen('Mathe Klasse 5, 45 Minuten, Brüche').kriterien.zeitMin).toBe(45);
+  });
+});
+
+describe('Review b/c: Teilgruppen-Stichworte', () => {
+  it('b) „der blinde Fleck“ und „Sprachförderung als Thema“ sind keine Teilgruppe', () => {
+    for (const text of [
+      'Biologie Klasse 9, 45 Minuten, Auge, der blinde Fleck',
+      'Biologie Klasse 9, 45 Minuten, Versuch zum blinden Fleck',
+      'Deutsch Klasse 11, 90 Minuten, Erörterung, Sprachförderung als Thema einer Erörterung',
+      'Deutsch Klasse 11, 90 Minuten, Erörterung zum Thema Sprachförderung',
+      'Politik Klasse 10, 45 Minuten, Debatte über Sprachförderung in Kitas'
+    ]) {
+      expect(teilgruppenStichworte(text), text).toEqual([]);
+    }
+    // Gegenproben: die Teilgruppe bleibt.
+    expect(teilgruppenStichworte('Englisch Klasse 6, 26 Lernende, 45 Minuten, ein blinder Schüler')).toEqual([{ stichwort: 'blinder', gruppe: 'sehen' }]);
+    expect(teilgruppenStichworte('Mathe Klasse 5, 24 Kinder, 45 Minuten, drei Kinder mit Sprachförderung')).toEqual([
+      { stichwort: 'Sprachförderung', gruppe: 'daz' }
+    ]);
+  });
+
+  it('c) „Hörgerät“ und „ohne Deutschkenntnisse“ nach einem Zahlwort werden als Stichwort genannt', () => {
+    expect(teilgruppenStichworte('Englisch Klasse 6, 25 Lernende, ein Kind mit Hörgerät, 45 Minuten Vokabeln')).toEqual([{ stichwort: 'Hörgerät' }]);
+    expect(teilgruppenStichworte('Englisch Klasse 6, 25 Lernende, zwei Kinder ohne Deutschkenntnisse, 45 Minuten Vokabeln')).toEqual([
+      { stichwort: 'ohne Deutschkenntnisse' }
+    ]);
+  });
+});
+
+describe('Review e: technische Diagnose ist keine Lerndiagnose', () => {
+  it('„Diagnose am/an …“ ist kein Ansatz Diagnose und keine Lernfunktion Diagnose', () => {
+    for (const text of [
+      'Berufsschule Kfz, 16 Auszubildende, Fehlerdiagnose am Fahrzeug, 90 Minuten Werkstatt',
+      'Berufsschule Kfz, 16 Auszubildende, Diagnose an der Bordelektrik, 90 Minuten'
+    ]) {
+      const k = M.lesen(text).kriterien;
+      expect(k.ansatz || [], text).not.toContain('diagnose-feedback');
+      expect(k.lernfunktion || [], text).not.toContain('diagnose');
+    }
+    // Gegenprobe: Lernstandsdiagnose bleibt.
+    expect(M.lesen('Mathe Klasse 8, 45 Minuten, Diagnose des Lernstands zu Brüchen').kriterien.ansatz).toContain('diagnose-feedback');
+  });
+});
+
 describe('B2: Raumwörter', () => {
   const raum = (text: string) => M.lesen(text).kriterien.raum;
 

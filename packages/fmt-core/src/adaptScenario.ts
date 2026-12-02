@@ -398,7 +398,8 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   {
     id: 'daz',
     label: 'DaZ & Sprachsensibel',
-    re: /\b(?:daz|deutsch als zweitsprache|sprachsensib\w*|sprachf[oö]rder\w*|wenig\s+deutsch|mehrsprachig\w*|nicht-?muttersprach\w*)/i,
+    // „Sprachförderung als Thema“, „zum Thema Sprachförderung“ oder „über Sprachförderung“ ist ein Inhalt, keine Gruppe.
+    re: /\b(?:daz|deutsch als zweitsprache|sprachsensib\w*|(?<!(?:^|[^a-zäöüß])(?:[uü]ber|thema)\s+)sprachf[oö]rder(?!\w*\s+als\s+thema)\w*|wenig\s+deutsch|mehrsprachig\w*|nicht-?muttersprach\w*)/i,
     countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:daz|deutsch als zweitsprache|sprachf[oö]rder\w*)/i,
     selectedValues: {
       sprachkompetenz: 'sprachkompetenz-gering',
@@ -530,7 +531,8 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   {
     id: 'sehen',
     label: 'Sehbeeinträchtigung (Kontrast & Audio)',
-    re: /\b(?:sehbeeintr[aä]cht\w*|sehbehindert\w*|blind\w*|sehschw[aä]ch\w*)/i,
+    // „der blinde Fleck“ (Biologie) ist keine Sehbeeinträchtigung.
+    re: /\b(?:sehbeeintr[aä]cht\w*|sehbehindert\w*|blind(?!e[nrs]?\s+fleck)\w*|sehschw[aä]ch\w*)/i,
     countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:sehbeeintr[aä]cht\w*|sehbehindert\w*)/i,
     selectedValues: {
       'foerderbedarf-sehen': 'foerderbedarf-sehen-deutlich'
@@ -599,20 +601,36 @@ const SCHRIFT_TEIL = new RegExp(
   String.raw`\b(?:(${TEIL_ZAHLWORT})|(\d{1,3}))\s+(?:(?:der|von\s+ihnen|davon)\s+)?(?:(?:${PERSONEN})\s+)?((?:k[oö]nnen|kann)\s+(?:noch\s+)?nicht\s+(?:lesen|schreiben)(?:\s+(?:und|oder)\s+(?:lesen|schreiben))?)`,
   'i'
 );
-const KOPFZAHL = new RegExp(String.raw`\b(\d{1,3})\s*(?:${PERSONEN})\b`, 'gi');
+/** Zahlwörter mit ihrem Wert (Original- und gefaltete Schreibung). */
+const ZAHLWERT: Record<string, number> = {
+  zwei: 2, drei: 3, vier: 4, fünf: 5, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, zwolf: 12
+};
+const KOPFZAHL = new RegExp(String.raw`\b(\d{1,3}|${Object.keys(ZAHLWERT).join('|')})\s*(?:${PERSONEN})\b`, 'gi');
+/**
+ * Artikel, Possessiv, Demonstrativ oder „alle“ direkt vor dem Zahlwort: dann spricht der Text von der ganzen Gruppe
+ * („meine sechs Schüler“, „die acht Teilnehmenden“, „alle zehn Kinder“).
+ */
+const BESTIMMT_DAVOR = /\b(?:der|die|das|den|dem|des|alle|allen|samtliche|sämtliche|diese[nrsm]?|meine[nrsm]?|deine[nrsm]?|seine[nrsm]?|ihre[nrsm]?|unsere[nrsm]?|eure[nrsm]?)\s+$/i;
+/** Unbestimmte Mengenwörter („einige“, „ein Kind“) nennen immer nur einen Teil der Gruppe. */
+const UNBESTIMMT = /^(?:einige|manche|wenige|ein|eine|einer)$/i;
 
 /**
  * The literacy statement of a part of the group ("zwei Kinder können noch nicht lesen"), as the text words it from
- * the verb on; null when the statement speaks of the whole group ("die Kinder können noch nicht lesen"). A number
- * counts as a part only when the text names a larger headcount elsewhere ("22 Kinder, …, 3 Kinder können …").
+ * the verb on; null when the statement speaks of the whole group ("die Kinder können noch nicht lesen").
+ * Ein Zahlwort oder eine Ziffer zählt nur als Teil, wenn kein Artikel, Possessiv oder „alle“ direkt davorsteht und
+ * der Text an anderer Stelle eine größere Kopfzahl nennt („22 Kinder, …, 3 Kinder können …“). Im Zweifel ganze Gruppe.
  * Works on the original and on the folded text.
  */
 export function teilgruppeOhneSchrift(text: string): string | null {
-  const m = SCHRIFT_TEIL.exec(text || '');
+  const raw = text || '';
+  const m = SCHRIFT_TEIL.exec(raw);
   if (!m) return null;
-  if (m[2] != null) {
-    const n = Number(m[2]);
-    const andere = [...(text || '').matchAll(KOPFZAHL)].filter((k) => k.index !== m.index).map((k) => Number(k[1]));
+  if (BESTIMMT_DAVOR.test(raw.slice(0, m.index))) return null;
+  if (m[2] != null || !UNBESTIMMT.test(m[1])) {
+    const n = m[2] != null ? Number(m[2]) : ZAHLWERT[m[1].toLowerCase()];
+    const andere = [...raw.matchAll(KOPFZAHL)]
+      .filter((k) => k.index !== m.index)
+      .map((k) => (/^\d/.test(k[1]) ? Number(k[1]) : ZAHLWERT[k[1].toLowerCase()]));
     if (!andere.some((k) => k > n)) return null;
   }
   return m[3];
@@ -624,7 +642,10 @@ const STICHWORT_GRUPPEN = ['hoeren', 'sehen', 'motorik', 'daz', 'foerder-lernen'
 const TEIL_STICHWORTE: Array<{ ohne: string[]; re: RegExp }> = [
   { ohne: ['motorik'], re: /\bmobilit[aä]t\b|\bgehbehindert\w*/i },
   { ohne: ['daz'], re: /\bsprachstand\w*/i },
-  { ohne: ['foerder-lernen', 'motorik'], re: /\bf[oö]rderbedarf\w*/i }
+  { ohne: ['foerder-lernen', 'motorik'], re: /\bf[oö]rderbedarf\w*/i },
+  // Nur Hinweis, keine Planung: ein Hörgerät oder fehlende Deutschkenntnisse nach einem Zahlwort.
+  { ohne: ['hoeren'], re: /\bh[oö]rger[aä]t\w*/i },
+  { ohne: ['daz'], re: /\b(?:ohne|keine)\s+deutschkenntnis\w*/i }
 ];
 const NACH_TEIL = new RegExp(String.raw`\b(?:${TEIL_ZAHLWORT}|\d{1,3})\s+(?:\S+\s+){0,4}?$`, 'i');
 
