@@ -135,6 +135,16 @@ describe('MCP fmt3_* wie REST /api/v3 (K1, K2)', () => {
     expect(json).toEqual(r.json());
   });
 
+  it('K3: angaben in Paarform: REST 422, MCP dasselbe Fehlerobjekt (nur die Objektform nach Schema)', async () => {
+    const ein = { id: 'K3', angaben: [['handlung', 'act.explain']] };
+    const r = await rest(ein);
+    expect(r.statusCode).toBe(422);
+    expect(r.json()).toEqual({ fehler: 'EingabeFehler', meldung: 'K3: angaben muss ein Objekt sein' });
+    const { fehler, json } = await rufe('fmt3_search', ein);
+    expect(fehler).toBe(true);
+    expect(json).toEqual(r.json());
+  });
+
   it('K2: die Werkzeugbeschreibung nennt die zulässigen Absichten weiterhin', async () => {
     const { tools } = await client.listTools();
     const t = tools.find((x) => x.name === 'fmt3_search')!;

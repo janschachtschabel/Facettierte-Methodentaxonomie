@@ -38,6 +38,9 @@ function wirkungen(e: Eintrag): unknown[] {
   return (e.entscheidungsnachweis as { wirkung: unknown }[]).map((x) => x.wirkung);
 }
 
+/** Die Goldfälle sind in Paarform (Form des Referenzkerns); von außen gilt nur die Objektform. */
+const PAARFORM = { paarform: true };
+
 let suche: Fmt3Suche;
 beforeAll(() => {
   // Die Goldantworten stammen vom vollständigen gelieferten Katalog (315 Varianten): die Abnahme läuft daher ausdrücklich
@@ -71,7 +74,7 @@ describe('Methodensuche FMT 3.0: Goldfälle des Referenzkerns', () => {
       if (fall.fehler !== undefined) {
         let fehler: unknown;
         try {
-          suche.beantworten(fall.eingabe);
+          suche.beantworten(fall.eingabe, 'streng', PAARFORM);
         } catch (e) {
           fehler = e;
         }
@@ -80,7 +83,7 @@ describe('Methodensuche FMT 3.0: Goldfälle des Referenzkerns', () => {
         return;
       }
       const soll = fall.antwort!;
-      const ist = suche.beantworten(fall.eingabe) as unknown as Antwort;
+      const ist = suche.beantworten(fall.eingabe, 'streng', PAARFORM) as unknown as Antwort;
       expect(ist.ergebnis).toBe(soll.ergebnis);
       for (const k of ['anfrage', 'anfrage_ref', 'original_input', 'version']) expect(ist[k], k).toEqual(soll[k]);
       if (soll.ergebnis === 'rueckfrage') {

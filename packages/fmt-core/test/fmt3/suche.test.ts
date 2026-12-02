@@ -81,9 +81,17 @@ describe('Schema-Vorprüfung der Eingabeform (geschlossener Vertrag)', () => {
       ['handlung', 'act.explain']
     ]);
   });
-  it('Paarform: Kategorie mehrfach', () => {
-    const e = fehlerVon(() => suche.beantworten({ id: 'T5', angaben: [['anzahl', 2], ['anzahl', 3]] }));
+  it('Paarform: Kategorie mehrfach (nur mit der internen Option paarform)', () => {
+    const e = fehlerVon(() => suche.beantworten({ id: 'T5', angaben: [['anzahl', 2], ['anzahl', 3]] }, 'streng', { paarform: true }));
     expect(e.message).toBe('T5: Kategorie anzahl mehrfach angegeben; mehrere Lernhandlungen über handlung2 oder handlung_zuhause');
+  });
+  it('Paarform ohne Option (Aufruf von außen, REST und MCP): angaben muss ein Objekt sein wie im Schema', () => {
+    const e = fehlerVon(() => suche.beantworten({ id: 'T7', angaben: [['handlung', 'act.explain']] }));
+    expect(e.message).toBe('T7: angaben muss ein Objekt sein');
+    expect(() => pruefeEingabe({ id: 'T7', angaben: [['handlung', 'act.explain']] }, suche.vertrag, suche.aktionen)).toThrow(/muss ein Objekt sein/);
+    expect(pruefeEingabe({ id: 'T7', angaben: [['handlung', 'act.explain']] }, suche.vertrag, suche.aktionen, { paarform: true }).paare).toEqual([
+      ['handlung', 'act.explain']
+    ]);
   });
   it('fehlerAntwort nach fehler_3.0', () => {
     const e = fehlerVon(() => suche.beantworten({ id: 'T6', angaben: { anzahl: true } } as never));

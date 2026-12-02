@@ -1114,8 +1114,8 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
               ctx.addIssue({ code: 'custom', message: 'angaben: unbekannte Kategorie __proto__; der Vertrag ist geschlossen' });
             }
             return v;
-          }, z.record(z.string().max(80), z.unknown()))
-          .describe('Angaben nach dem Eingabevertrag (fmt3_contract), z. B. { "handlung": "act.explain", "anzahl": 26, "zeit": 15, "raum": ["schreibplatz"] }; unbekannte Kategorien und Werte sind Eingabefehler'),
+          }, z.unknown()) // Form (nur Objekt) und Inhalt (Kategorien, Werte) prüft der Kern wie bei REST.
+          .describe('Objekt mit Angaben nach dem Eingabevertrag (fmt3_contract), z. B. { "handlung": "act.explain", "anzahl": 26, "zeit": 15, "raum": ["schreibplatz"] }; andere Formen, unbekannte Kategorien und Werte sind Eingabefehler'),
         umfang: z.enum(['kompakt', 'voll']).optional().default('kompakt').describe('kompakt (Standard) oder voll (Rohantwort des Kerns wie REST, mit Nachweisen)'),
         limit: z
           .number()

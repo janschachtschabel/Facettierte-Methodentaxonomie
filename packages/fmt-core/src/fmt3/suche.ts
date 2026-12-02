@@ -6,7 +6,15 @@
  * Abweichungen von der Referenz nur in der Technik, nie im Ergebnis: Nachschlagen über Maps statt linearer Suche,
  * kein globaler Zustand (Kurationsmengen je Suche), Schlüssel je Kandidat einmal berechnet.
  */
-import { Fmt3EingabeFehler, pruefeEingabe, type Fmt3Eingabe, type Fmt3Eingabevertrag, type Fmt3GepruefteEingabe, type Fmt3Paar } from './vertrag.js';
+import {
+  Fmt3EingabeFehler,
+  pruefeEingabe,
+  type Fmt3Eingabe,
+  type Fmt3Eingabevertrag,
+  type Fmt3GepruefteEingabe,
+  type Fmt3Paar,
+  type Fmt3PruefOptionen
+} from './vertrag.js';
 import {
   aggregate,
   check,
@@ -30,7 +38,7 @@ export type Fmt3Modus = 'streng' | 'kuratiert';
 export type Fmt3Klasse = 'gestützt' | 'zu klären' | 'gestützt mit Vorbehalt' | 'Idee' | 'Konflikt';
 const KLASSEN: Fmt3Klasse[] = ['gestützt', 'zu klären', 'gestützt mit Vorbehalt', 'Idee', 'Konflikt'];
 
-/** Eingabe in Paarform (intern, Goldtests). */
+/** Eingabe in Paarform (intern, Goldtests); nur mit der Option `paarform: true` zulässig. */
 export interface Fmt3Paareingabe {
   id: string;
   text?: string;
@@ -163,7 +171,8 @@ export type Fmt3Antwort = Fmt3Rueckfrage | Fmt3Liste;
 export interface Fmt3Suche {
   readonly vertrag: Fmt3Eingabevertrag;
   readonly aktionen: ReadonlySet<string>;
-  beantworten(eingabe: Fmt3Eingabe | Fmt3Paareingabe, modus?: Fmt3Modus): Fmt3Antwort;
+  /** Von außen (REST, MCP) ohne Optionen: nur die Objektform nach eingabe_3.0.schema.json. */
+  beantworten(eingabe: Fmt3Eingabe | Fmt3Paareingabe, modus?: Fmt3Modus, optionen?: Fmt3PruefOptionen): Fmt3Antwort;
 }
 
 // ------------------------------------------------------------------ Konstanten der Referenz
@@ -766,9 +775,9 @@ export function erstelleSuche(daten: Fmt3Suchdaten): Fmt3Suche {
     return e;
   };
 
-  function beantworten(eingabe: Fmt3Eingabe | Fmt3Paareingabe, modus: Fmt3Modus = 'streng'): Fmt3Antwort {
+  function beantworten(eingabe: Fmt3Eingabe | Fmt3Paareingabe, modus: Fmt3Modus = 'streng', optionen: Fmt3PruefOptionen = {}): Fmt3Antwort {
     if (modus !== 'streng' && modus !== 'kuratiert') throw new Fmt3EingabeFehler(`Modus ${String(modus)} wird nicht angeboten (zulässig: streng, kuratiert); pilot gibt es nur in Tests der Referenz`, 'modus');
-    const geprueft = pruefeEingabe(eingabe, vertrag, aktionen);
+    const geprueft = pruefeEingabe(eingabe, vertrag, aktionen, optionen);
     const a = anfrage(geprueft, vertrag);
     const handlung = hatHandlung(a);
     if (!handlung && a._absicht === 'zielpassung') {

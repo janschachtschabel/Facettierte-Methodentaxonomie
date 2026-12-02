@@ -7,6 +7,8 @@
  * - App/Schema (`eingabe_3.0.schema.json`): `{ id, text?, absicht?, angaben: { kategorie: wert, … } }`; die Reihenfolge der
  *   Schlüssel in `angaben` ist die Reihenfolge der Paare.
  * - Paarform (intern, Goldtests): `angaben: [[kategorie, wert], …]`; nur so lässt sich „Kategorie mehrfach“ ausdrücken.
+ *   Sie ist die Form des Referenzkerns (kern30.beantworten nimmt Paare), aber nicht Teil des Schemas: Von außen (REST, MCP)
+ *   gilt nur die Objektform; die Paarform nimmt die Prüfung nur mit der Option `paarform: true` an.
  */
 import { kuerzeMeldung, MAX_TIEFE, pyGleich, pyIstInt, pyRepr, pyStr, pyTypname, pyVergleich, zuTief } from './pythonform.js';
 
@@ -31,7 +33,7 @@ export interface Fmt3Eingabevertrag {
 
 export type Fmt3Paar = [string, unknown];
 
-/** Eingabe nach Schema (Objektform) oder in Paarform. */
+/** Eingabe nach Schema (Objektform) oder, nur mit der Option `paarform`, in Paarform. */
 export interface Fmt3Eingabe {
   id: string;
   text?: string;
@@ -68,8 +70,14 @@ const ID_MUSTER = /^[A-Za-z0-9._:-]{1,80}$/;
 
 const istObjekt = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
 
+/** Optionen der Eingabeprüfung. */
+export interface Fmt3PruefOptionen {
+  /** Paarform `angaben: [[kategorie, wert], …]` zulassen (intern, Goldtests); ohne sie gilt nur die Objektform des Schemas. */
+  paarform?: boolean;
+}
+
 /** Vorprüfung nach dem Eingabeschema (oberste Ebene) und Umformung in Paare. */
-function formPruefen(eingabe: unknown): { id: string; text: string; absicht: unknown; absichtGenannt: boolean; paare: Fmt3Paar[] } {
+function formPruefen(eingabe: unknown, optionen: Fmt3PruefOptionen): { id: string; text: string; absicht: unknown; absichtGenannt: boolean; paare: Fmt3Paar[] } {
   if (!istObjekt(eingabe)) throw new Fmt3EingabeFehler('Eingabe: Anfrage muss ein Objekt sein');
   const id = eingabe.id;
   if (typeof id !== 'string' || !ID_MUSTER.test(id)) throw new Fmt3EingabeFehler('Eingabe: id fehlt oder ist ungültig', 'id');
@@ -81,7 +89,7 @@ function formPruefen(eingabe: unknown): { id: string; text: string; absicht: unk
   if (!('angaben' in eingabe) || eingabe.angaben === undefined) throw new Fmt3EingabeFehler(`${id}: angaben fehlt`);
   const angaben = eingabe.angaben;
   let paare: Fmt3Paar[];
-  if (Array.isArray(angaben)) {
+  if (Array.isArray(angaben) && optionen.paarform === true) {
     paare = angaben.map((p, i) => {
       if (!Array.isArray(p) || p.length !== 2 || typeof p[0] !== 'string') {
         throw new Fmt3EingabeFehler(`${id}: angaben[${i}] ist kein Paar [kategorie, wert]`);
@@ -177,9 +185,14 @@ export function pruefeStruktur(sid: string, paare: Fmt3Paar[], absicht: unknown,
  * Vollständige Prüfung einer Eingabe gegen den geschlossenen Vertrag: Form (Schema, oberste Ebene), Struktur, Werte.
  * Liefert die Paare in genannter Reihenfolge; wirft `Fmt3EingabeFehler`.
  */
-export function pruefeEingabe(eingabe: unknown, vertrag: Fmt3Eingabevertrag, aktionen: ReadonlySet<string>): Fmt3GepruefteEingabe {
+export function pruefeEingabe(
+  eingabe: unknown,
+  vertrag: Fmt3Eingabevertrag,
+  aktionen: ReadonlySet<string>,
+  optionen: Fmt3PruefOptionen = {}
+): Fmt3GepruefteEingabe {
   if (zuTief(eingabe)) throw new Fmt3EingabeFehler(`Eingabe ist tiefer als ${MAX_TIEFE} Ebenen geschachtelt; der Vertrag kennt nur einfache Werte und flache Listen`);
-  const form = formPruefen(eingabe);
+  const form = formPruefen(eingabe, optionen);
   const absicht = form.absichtGenannt ? form.absicht : vertrag.absicht.standard;
   pruefeStruktur(form.id, form.paare, absicht, vertrag);
   for (const [k, w] of form.paare) pruefeWert(form.id, k, w, vertrag.kategorien[k], aktionen);
