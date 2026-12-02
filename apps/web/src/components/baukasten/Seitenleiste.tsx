@@ -116,15 +116,10 @@ export function Seitenleiste({
                         <dd data-katalogtext>{s.text}</dd>
                       </>
                     ) : (
+                      // Nur die Rolle, die laut Katalog handelt; die allgemeine Begleitung der anderen steht einmal darunter.
                       <>
-                        <dt>{begriffe.lehrende}</dt>
-                        <dd data-ergaenzt={s.ergaenzt === 'lehrkraft' || undefined} {...(s.ergaenzt === 'lehrkraft' ? {} : { 'data-katalogtext': true })}>
-                          {s.lehrkraft}
-                        </dd>
-                        <dt>{begriffe.lernende}</dt>
-                        <dd data-ergaenzt={s.ergaenzt === 'lernende' || undefined} {...(s.ergaenzt === 'lernende' ? {} : { 'data-katalogtext': true })}>
-                          {s.lernende}
-                        </dd>
+                        <dt>{s.wer === 'lehrkraft' ? begriffe.lehrende : begriffe.lernende}</dt>
+                        <dd data-katalogtext>{s.text}</dd>
                       </>
                     )}
                   </dl>

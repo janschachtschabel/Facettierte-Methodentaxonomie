@@ -1442,6 +1442,14 @@ export function PlannerPage() {
   const zeilenMethoden = new Set(scenarioRows.map((r) => r.methodId));
   const ablaufRegelmeldungen = regelmeldungen.filter((m) => !m.baustein || !zeilenMethoden.has(m.baustein));
   const classSize = Number(gruppeSize) || Number(matchResult?.kriterien?.gruppe) || undefined;
+  // Zahlen, die der Vorschlag im Freitext erkannt hat und die noch in keinem Feld stehen (Angebot zum Übernehmen).
+  const ausTextAngebot: Array<{ label: string; setzen: () => void }> = [];
+  {
+    const g = Number(matchResult?.kriterien?.gruppe);
+    const z = Number(matchResult?.kriterien?.zeitMin);
+    if (!gruppeSize && Number.isInteger(g) && g > 0) ausTextAngebot.push({ label: `${g} Lernende`, setzen: () => setGruppeSize(String(g)) });
+    if (!zeitErg && !mehr.zeitMin && Number.isInteger(z) && z > 0) ausTextAngebot.push({ label: `${z} Minuten`, setzen: () => setZeitErg(String(z)) });
+  }
   // Draft (step 5): planning profile from the core answer, room, size, unit, proof and the plan's notes.
   const angenommenRaum = angaben?.raumAngenommen;
   const raumCode = raum || angaben?.raum || angenommenRaum || '';
@@ -2609,17 +2617,17 @@ export function PlannerPage() {
                   <>
                     <p>
                       <strong>Rückfrage:</strong> {rueckfrage.frage}
-                      {rueckfrage.haeltOffen !== undefined ? (
-                        <span className="muted">
-                          {' '}
-                          (hält bei {rueckfrage.haeltOffen} {rueckfrage.haeltOffen === 1 ? 'Methode' : 'Methoden'} einen Punkt offen)
-                        </span>
-                      ) : null}
                     </p>
-                    {rueckfrage.merkmal === 'participants' && !gruppeSize && Number(matchResult?.kriterien?.gruppe) > 0 ? (
-                      // Die Prüfung liest nichts aus dem Freitext; die Zahl aus dem Text geht erst auf Klick in das Feld.
-                      <button type="button" className="bk-btn bk-btn--klein" onClick={() => setGruppeSize(String(Number(matchResult?.kriterien?.gruppe)))}>
-                        {Number(matchResult?.kriterien?.gruppe)} Lernende aus deinem Text übernehmen
+                    {ausTextAngebot.length ? (
+                      // Die Prüfung liest nichts aus dem Freitext; Zahlen aus dem Text gehen erst auf Klick in die Felder.
+                      <button
+                        type="button"
+                        className="bk-btn bk-btn--klein"
+                        onClick={() => {
+                          for (const a of ausTextAngebot) a.setzen();
+                        }}
+                      >
+                        Aus deinem Text übernehmen: {ausTextAngebot.map((a) => a.label).join(' · ')}
                       </button>
                     ) : SPRUNGZIEL[rueckfrage.merkmal] ? (
                       <button type="button" className="bk-btn bk-btn--klein" onClick={() => springeZuFeld(SPRUNGZIEL[rueckfrage.merkmal]!)}>

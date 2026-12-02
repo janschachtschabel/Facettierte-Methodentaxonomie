@@ -374,7 +374,7 @@ describe('Baukasten-Seite mit FMT 3.0', () => {
     await waitFor(() => expect(frage.textContent).toContain(UI.rueckfragen.participants as string), { timeout: 5000 });
     // Nichts aus dem Freitext ist übertragen, bis die Lehrkraft es bestätigt.
     expect((screen.getByLabelText('Lernende gesamt') as HTMLInputElement).value).toBe('');
-    fireEvent.click(within(frage).getByRole('button', { name: '26 Lernende aus deinem Text übernehmen' }));
+    fireEvent.click(within(frage).getByRole('button', { name: /^Aus deinem Text übernehmen: 26 Lernende/ }));
     expect((screen.getByLabelText('Lernende gesamt') as HTMLInputElement).value).toBe('26');
     await waitFor(() => expect(screen.queryByRole('region', { name: 'Offene Rückfrage' })?.textContent ?? '').not.toContain(UI.rueckfragen.participants as string), {
       timeout: 5000

@@ -116,7 +116,8 @@ describe('Ablauf nach Rollen', () => {
 
   it('Druckzeilen nennen Rollen und Teilgruppen', () => {
     const a = ablaufNachRollen(['Expertengruppen erarbeiten je ein Teilthema'], [{ gruppe: 'DaZ', art: 'hilfe', text: 'Wortliste', uebernommen: true }]);
-    expect(rollenZeilen(a)).toEqual(['1. Lernende: Expertengruppen erarbeiten je ein Teilthema · Lehrkraft: ' + BEGLEITUNG_LEHRKRAFT, 'DaZ: Wortliste']);
+    // Die allgemeine Begleitung der anderen Rolle steht nicht in jeder Zeile.
+    expect(rollenZeilen(a)).toEqual(['1. Lernende: Expertengruppen erarbeiten je ein Teilthema', 'DaZ: Wortliste']);
   });
 });
 

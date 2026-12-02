@@ -192,14 +192,16 @@ const seitenleiste = (props: Partial<Parameters<typeof Seitenleiste>[0]> = {}) =
 };
 
 describe('Seitenleiste', () => {
-  it('ist ein aside mit Überschrift und zeigt den Ablauf nach Rollen; Ergänztes ist markiert', () => {
+  it('ist ein aside mit Überschrift und zeigt den Ablauf nach Rollen; je Schritt die handelnde Rolle', () => {
     seitenleiste();
     const aside = screen.getByRole('complementary', { name: 'Methode step-1' });
     const ablauf = within(aside).getByRole('region', { name: 'So läuft die Methode ab' });
     const dts = [...ablauf.querySelectorAll('dt')].map((d) => d.textContent);
-    expect(dts).toEqual(['Lehrkraft', 'Lernende', 'Lehrkraft', 'Lernende']);
+    // Je Schritt nur die Rolle, die laut Katalog handelt; keine wiederholte Begleitformel.
+    expect(dts).toEqual(['Lehrkraft', 'Lernende']);
     expect(ablauf.querySelector('[data-katalogtext]')?.textContent).toBe('Lehrkraft erklärt die Regel');
-    expect(ablauf.querySelectorAll('[data-ergaenzt]')).toHaveLength(2);
+    expect(ablauf.querySelectorAll('[data-ergaenzt]')).toHaveLength(0);
+    expect(ablauf.textContent).toContain('begleitet die Lehrkraft');
   });
 
   it('Teilgruppen: Übernehmen und Nicht übernehmen nennen Hilfe und Gruppe; nach der Entscheidung „zurücknehmen“', () => {

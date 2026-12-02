@@ -1,3 +1,4 @@
+import { abstandInWorten } from './ablaufRollen.js';
 import {
   computeMultiGroupSynthesis,
   locate,
@@ -587,7 +588,7 @@ export function exportArrangementMarkdown(
       } else if (node.typ === 'Wiederkehr') {
         const b = blocksById.get(node.baustein);
         lines.push(
-          `${idx + 1}. **Verteilte Wiederkehr:** ${b?.name || node.baustein} (${node.anzahl}×, Abstand ${node.abstand || 'P2D'}, je ${node.dauerMin ?? '?'} min${node.ausserhalbBudget ? ', in Folgestunden' : ''})`
+          `${idx + 1}. **Verteilte Wiederkehr:** ${b?.name || node.baustein} (${node.anzahl}×, Abstand ${abstandInWorten(node.abstand)}, je ${node.dauerMin ?? '?'} min${node.ausserhalbBudget ? ', in Folgestunden' : ''})`
         );
       } else if (node.typ === 'Verweis') {
         lines.push(`${idx + 1}. **Verweis:** ${node.arrangement}`);

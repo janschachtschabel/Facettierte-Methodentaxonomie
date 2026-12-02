@@ -41,7 +41,7 @@ export interface AblaufNachRollen {
 /** Allgemeine Begleitformeln für die jeweils andere Rolle. */
 export const BEGLEITUNG_LEHRKRAFT = 'Begleitet, beobachtet und hilft bei Bedarf.';
 export const BEGLEITUNG_LERNENDE = 'Hören zu und fragen nach.';
-export const HINWEIS_ROLLEN = 'Wer handelt, ist aus dem Wortlaut der Katalogschritte abgeleitet; graue Zeilen sind allgemeine Begleitung.';
+export const HINWEIS_ROLLEN = 'Wer handelt, ist aus dem Wortlaut der Katalogschritte abgeleitet. Wo die Lernenden arbeiten, begleitet die Lehrkraft und hilft bei Bedarf.';
 
 /** Ausdrückliche Satzgegenstände: Wer so beginnt, handelt selbst. */
 const LERNENDE_SUBJEKT = /^(die\s+)?(lernende\w*|alle\b|jede[rsn]?\b|jedes\b|schüler\w*|studierende\w*|teilnehmende\w*|kinder\b|azubis?\b|auszubildende\w*|beide\b|zuhörende\w*|falleinbringer\S*)/i;
@@ -99,11 +99,19 @@ export function rollenZeilen(a: AblaufNachRollen, begriffe: { lehrende: string; 
   for (const s of a.schritte) {
     if (s.wer === 'gemeinsam') out.push(`${s.nr}. Gemeinsam: ${s.text}`);
     else if (s.wer === 'vorbereitung') out.push(`${s.nr}. Vorbereitung (${begriffe.lehrende}): ${s.text}`);
-    else if (s.wer === 'lehrkraft') out.push(`${s.nr}. ${begriffe.lehrende}: ${s.text} · ${begriffe.lernende}: ${s.lernende}`);
-    else out.push(`${s.nr}. ${begriffe.lernende}: ${s.text} · ${begriffe.lehrende}: ${s.lehrkraft}`);
+    else if (s.wer === 'lehrkraft') out.push(`${s.nr}. ${begriffe.lehrende}: ${s.text}`);
+    else out.push(`${s.nr}. ${begriffe.lernende}: ${s.text}`);
   }
   for (const g of a.teilgruppen) {
     out.push(`${g.gruppe}${g.uebernommen ? '' : ' (Vorschlag, nicht übernommen)'}: ${g.text}${g.schritte?.length ? ` (${g.schritte.join(' → ')})` : ''}`);
   }
   return out;
+}
+
+/** ISO-Abstand der verteilten Wiederkehr (P2D, P1W) in Worten; Unbekanntes bleibt wörtlich. */
+export function abstandInWorten(iso: string | undefined): string {
+  const m = /^P(\d+)([DW])$/.exec(iso || 'P2D');
+  if (!m) return iso || '';
+  const n = Number(m[1]);
+  return m[2] === 'D' ? (n === 1 ? '1 Tag' : `${n} Tage`) : n === 1 ? '1 Woche' : `${n} Wochen`;
 }
