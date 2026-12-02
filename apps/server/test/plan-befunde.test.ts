@@ -136,6 +136,14 @@ describe('Szenariotest /plan: Befunde B1–B5 (REST und MCP)', () => {
     expect((teil.hinweise as string[]).some((x) => x.startsWith('Im Text ist eine Teilgruppe genannt'))).toBe(true);
   });
 
+  it('Review W5: unsicheres Lesen gibt einen Hinweis, aber kein ohneSchrift, REST wie MCP', async () => {
+    const text = 'Deutsch Klasse 3, 24 Kinder, 45 Minuten, Thema Herbst, die Kinder können noch nicht gut lesen';
+    for (const p of [await rest({ text }), await mcp({ text })]) {
+      expect(p.erkannteKriterien.ohneSchrift).toBeUndefined();
+      expect(p.hinweise).toContainEqual(expect.stringMatching(/Lesen ist laut Text noch unsicher/));
+    }
+  });
+
   it('B3: mit genannter Zeit bleibt der bisherige Hinweis', async () => {
     const p = await rest({ text: 'Deutsch Klasse 1, 22 Kinder, 20 Minuten, Bildergeschichte beschreiben' });
     expect(p.modus).toBe('phase');

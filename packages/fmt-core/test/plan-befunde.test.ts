@@ -193,6 +193,47 @@ describe('Review W1: ganze Lerngruppe mit Zahlwort ist keine Teilgruppe', () => 
   });
 });
 
+describe('Review W5: weitere Wendungen für ohne Schrift', () => {
+  it('„niemand/keiner/kein Kind kann lesen“ setzt ohneSchrift', () => {
+    for (const text of [
+      'Klasse 1, 45 Minuten, Thema Herbst, niemand kann lesen',
+      'Klasse 1, 45 Minuten, Thema Herbst, keiner kann lesen oder schreiben',
+      'Klasse 1, 45 Minuten, Thema Herbst, keines der Kinder kann lesen',
+      'Klasse 1, 45 Minuten, Thema Herbst, kein Kind kann lesen'
+    ]) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toEqual(['lesen', 'schreiben']);
+    }
+    expect(M.lesen('Kunst Klasse 1, 45 Minuten, keiner kann schreiben').kriterien.ohneSchrift).toEqual(['schreiben']);
+  });
+
+  it('„Alphabetisierung(skurs)“ setzt ohneSchrift', () => {
+    for (const text of ['Alphabetisierungskurs, 60 Minuten, Thema Einkaufen', 'Erwachsenenbildung, Alphabetisierung, 90 Minuten, Thema Arztbesuch']) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toEqual(['lesen', 'schreiben']);
+    }
+  });
+
+  it('„nicht gut/sicher/flüssig lesen“ setzt kein ohneSchrift, aber einen Hinweis', () => {
+    for (const text of [
+      'Deutsch Klasse 3, 24 Kinder, 45 Minuten, Thema Herbst, die Kinder können noch nicht gut lesen',
+      'Deutsch Klasse 3, 24 Kinder, 45 Minuten, Thema Herbst, viele können nicht sicher lesen',
+      'Deutsch Klasse 3, 24 Kinder, 45 Minuten, Thema Herbst, die Kinder lesen nicht flüssig'
+    ]) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toBeUndefined();
+      const h = (M.zuordnen({ text }).hinweise || []).find((x) => /Lesen ist laut Text noch unsicher/.test(x));
+      expect(h, text).toBeTruthy();
+      expect(h).toMatch(/prüfe/);
+      expect(h).not.toMatch(/geeignet|empfohlen|wirksam/);
+    }
+    // Ohne solche Wendung kein Hinweis.
+    const ohne = M.zuordnen({ text: 'Deutsch Klasse 3, 24 Kinder, 45 Minuten, Thema Herbst' });
+    expect((ohne.hinweise || []).some((x) => /Lesen ist laut Text noch unsicher/.test(x))).toBe(false);
+  });
+
+  it('„kann keine Noten lesen“ bleibt ohne ohneSchrift', () => {
+    expect(M.lesen('Musik Klasse 5, 45 Minuten, die Klasse kann keine Noten lesen').kriterien.ohneSchrift).toBeUndefined();
+  });
+});
+
 describe('B2: Raumwörter', () => {
   const raum = (text: string) => M.lesen(text).kriterien.raum;
 
