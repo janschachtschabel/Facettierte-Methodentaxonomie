@@ -2026,7 +2026,44 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
 
   function zuordnen(anfrage: MatchRequest = {}): MatchResult {
     const r = mitRegelmeldungen(planen(anfrage), { raum: lastRoom, area: lastArea, mentions: lastMentions, situation: lastSituation });
-    return mitPruefmeldungen(mitHilfen(mitBegleitzielen(r, lastSituation), lastNamedHelps));
+    return mitPruefmeldungen(mitSchrifthinweis(mitHilfen(mitBegleitzielen(r, lastSituation), lastNamedHelps), lastSituation));
+  }
+
+  /**
+   * The whole group cannot read or write (ohneSchrift of the request): methods whose schriftbedarf asks for it are
+   * already left out (rahmen). The data state a literacy need for only part of the methods, so the answer says
+   * - that the chosen methods without a stated need still have to be checked by the teacher, and
+   * - clearly when the filter leaves no proposal at all.
+   */
+  function mitSchrifthinweis(r: MatchResult, situation: Situation): MatchResult {
+    const ohne = situation.ohneSchrift.filter((x) => x === 'lesen' || x === 'schreiben');
+    if (!ohne.length) return r;
+    const kannNicht = ohne.length === 2 ? 'lesen und schreiben' : ohne[0];
+    const verlangt = ohne.length === 2 ? 'Lesen oder Schreiben' : ohne[0] === 'lesen' ? 'Lesen' : 'Schreiben';
+    const ohneWas = ohne.length === 2 ? 'Lesen und Schreiben' : verlangt;
+    const neu = [...(r.hinweise || [])];
+    const add = (h: string) => {
+      if (!neu.includes(h)) neu.push(h);
+    };
+    if (r.modus === 'phase' && !r.vorschlaege.length) {
+      const n = r.ausgeschlossen.rahmen.filter((x) => x.merkmal === 'schriftbedarf').length;
+      if (n) {
+        add(
+          `Keine Methode übrig: ${n} ${n === 1 ? 'Methode scheidet' : 'Methoden scheiden'} aus, weil sie ${verlangt} verlang${n === 1 ? 't' : 'en'} und die Lerngruppe nicht ${kannNicht} kann.`
+        );
+      }
+    }
+    const ohneAngabe = [...new Set(chosenBlocks(r))].filter((id) => {
+      const b = blocks.get(id);
+      return b && !(b.schriftbedarf || []).length;
+    });
+    if (ohneAngabe.length) {
+      add(
+        `Die Lerngruppe kann nicht ${kannNicht}: Methoden, die laut Daten ${verlangt} verlangen, sind ausgeschlossen. Für die übrigen Methoden ist kein Schriftbedarf angegeben; prüfe vor dem Einsatz, ob sie ohne ${ohneWas} auskommen.`
+      );
+    }
+    if (neu.length) r.hinweise = neu;
+    return r;
   }
 
   /** Name of an accompanying goal inside a sentence ("soziales Lernen"). */
