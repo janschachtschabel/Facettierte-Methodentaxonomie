@@ -1,0 +1,396 @@
+/* FMT 3.0: Methodendetail, Katalog und Vergleich (Merkmale nach Sichten, Stand, Vorschläge, Evidenz). */
+
+.fmt3-hinweis {
+  margin: 8px 0 0;
+}
+
+.fmt3-klein {
+  font-size: 14px;
+  margin-top: 3px;
+}
+
+/* Stand im Modell */
+.fmt3-stand {
+  padding: 16px 18px;
+  border-left: 4px solid var(--dB);
+}
+
+.fmt3-ungeprueft {
+  font-family: var(--display);
+  font-size: 15px;
+  background: var(--dB-soft);
+  border-radius: 6px;
+  padding: 4px 10px;
+  display: inline-block;
+  margin: 2px 0 10px;
+}
+
+.fmt3-stand-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 15px;
+  display: grid;
+  gap: 4px;
+}
+
+/* Sichten */
+.fmt3-intro {
+  font-size: 14.5px;
+  max-width: 78ch;
+}
+
+.fmt3-sichten {
+  display: grid;
+  gap: 14px;
+}
+
+.fmt3-sicht {
+  padding: 14px 18px 8px;
+}
+
+.fmt3-sicht h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--grid);
+}
+
+.fmt3-w {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.fmt3-leer {
+  font-size: 14.5px;
+  margin: 6px 0 8px;
+}
+
+.fmt3-merkmal {
+  display: grid;
+  grid-template-columns: minmax(180px, 30%) 1fr;
+  gap: 4px 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--grid);
+}
+
+.fmt3-merkmal:last-child {
+  border-bottom: 0;
+}
+
+.fmt3-merkmal-kopf {
+  font-family: var(--display);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.fmt3-kennung {
+  font-family: var(--mono);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--dA);
+}
+
+.fmt3-aussagen {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.fmt3-aussage {
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.fmt3-wert {
+  margin-right: 8px;
+  overflow-wrap: anywhere;
+}
+
+.fmt3-etiketten {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  vertical-align: 1px;
+}
+
+.fmt3-rolle,
+.fmt3-tag {
+  font-family: var(--display);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 0 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.fmt3-rolle {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.fmt3-rolle-bedingung {
+  background: var(--dB-soft);
+}
+.fmt3-rolle-angebot {
+  background: var(--dA-soft);
+}
+.fmt3-rolle-hinweis {
+  background: var(--dC-soft);
+}
+.fmt3-rolle-interpretation {
+  background: var(--surface-2);
+}
+
+.fmt3-tag {
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+
+.fmt3-tag-vorschlag {
+  border-style: dashed;
+  border-color: var(--dD);
+  color: var(--dD);
+}
+
+.fmt3-herkunft {
+  font-size: 13.5px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+.fmt3-herkunft summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-weight: 600;
+  width: fit-content;
+}
+
+.fmt3-herkunft code {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  overflow-wrap: anywhere;
+}
+
+/* F47: interpretierende Altwerte, optisch nachrangig */
+.fmt3-nachrangig {
+  color: var(--ink-2);
+  border-top: 1px dashed var(--rule);
+  margin-top: 4px;
+}
+
+.fmt3-nachrangig .fmt3-merkmal-kopf {
+  font-weight: 500;
+}
+
+.fmt3-altwert-titel {
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.fmt3-altwerte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.fmt3-altwerte li {
+  font-family: var(--display);
+  font-size: 13.5px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--grid);
+}
+
+/* Vorschläge, Evidenz, Kuration */
+.fmt3-tabelle td,
+.fmt3-tabelle th {
+  font-size: 14.5px;
+}
+
+.fmt3-feld {
+  font-family: var(--display);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.fmt3-abweichung {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--dB);
+}
+
+.fmt3-evidenz {
+  display: grid;
+  gap: 12px;
+}
+
+.fmt3-evidenz-eintrag {
+  padding: 14px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.fmt3-kuration {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.fmt3-kuration li {
+  margin-bottom: 4px;
+}
+
+/* Altbestand FMT 2.1 */
+.fmt3-altbestand {
+  margin-top: 32px;
+}
+
+.fmt3-altbestand > summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: clamp(20px, 2.4vw, 26px);
+  font-weight: 600;
+  padding: 10px 0;
+}
+
+.fmt3-altbestand > summary .muted {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.fmt3-altbestand section {
+  margin-top: 20px;
+}
+
+/* Katalog */
+.fmt3-zahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.fmt3-zahl {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--display);
+  font-size: 13.5px;
+  color: var(--ink-2);
+  line-height: 1.25;
+}
+
+.fmt3-zahl strong {
+  font-size: 24px;
+  color: var(--ink);
+}
+
+.fmt3-bestand {
+  padding: 14px 18px;
+  margin-top: 18px;
+}
+
+.fmt3-bestand h2 {
+  font-size: 20px;
+  margin: 0;
+}
+
+/* A grid item may shrink below the width of its one-line texts (otherwise a single column overflows on phones). */
+.catalog-grid > .method-card {
+  min-width: 0;
+}
+
+.method-card-lh {
+  font-family: var(--display);
+  font-size: 13px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 1.5em;
+  line-height: 1.5;
+}
+
+.method-card-lh strong {
+  color: var(--dC);
+  font-weight: 600;
+}
+
+.filter-gruppen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 12px 24px;
+}
+
+.filter-gruppen .filter-grid {
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+}
+
+.filter-gruppe label:has(> input[type='checkbox']) {
+  white-space: nowrap;
+}
+
+.filter-gruppe {
+  border: 0;
+  border-top: 1px solid var(--grid);
+  margin: 0;
+  padding: 10px 0 0;
+  min-width: 0;
+}
+
+.filter-gruppe > legend {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+  padding: 0 8px 0 0;
+}
+
+.filter-gruppe > legend .muted {
+  font-weight: 500;
+}
+
+.filter-hinweis {
+  font-size: 13.5px;
+  margin: 8px 0 0;
+  max-width: 90ch;
+}
+
+.filter-alt {
+  font-weight: 500;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+
+/* Vergleich */
+.fmt3-vergleich td ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.fmt3-vergleich td {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .fmt3-merkmal {
+    grid-template-columns: 1fr;
+  }
+  .fmt3-sicht {
+    padding: 12px 12px 6px;
+  }
+  .fmt3-evidenz-eintrag {
+    padding: 12px;
+    gap: 10px;
+  }
+  .fmt3-feld {
+    white-space: normal;
+  }
+}

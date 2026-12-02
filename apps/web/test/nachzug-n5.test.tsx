@@ -14,6 +14,8 @@ import { SystematikPage, zuordnungsStufen } from '../src/pages/SystematikPage.js
 import { ApiMcpPage } from '../src/pages/ApiMcpPage.js';
 import { Layout } from '../src/components/Layout.js';
 import { filterAusUrl, filterInUrl } from '../src/data/katalogFilter.js';
+import { Fmt3Provider } from '../src/data/Fmt3Context.js';
+import { FMT3 } from './katalogMock.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const BUNDLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8')) as CatalogBundle;
@@ -62,7 +64,9 @@ describe('Methodendetail nach W-Raster (App-Nachzug N5)', () => {
   it('Block „Eignung“ nennt Vorwissen, Stufe und Fachbereich mit Grund und Grundlage; kein „Q2 Bedingungen“ mehr', () => {
     const f = methode('fehleranalyse');
     zeige(f.kennung);
-    const sec = sectionOf('Eignung');
+    // Since FMT 3.0 the block stands folded under „Weitere Angaben aus FMT 2.1 (Altbestand)“.
+    const sec = sectionOf('Eignung (W-Raster)');
+    expect(sec.closest('details')).toBeTruthy();
     const tab = within(sec).getByRole('table', { name: 'Eignung nach W-Feld' });
     // W-field of the data (vocab.merkmale: ungeeignetBeiVorwissen → lernende).
     expect(within(tab).getByText('Lernende')).toBeTruthy();
@@ -76,13 +80,13 @@ describe('Methodendetail nach W-Raster (App-Nachzug N5)', () => {
     cleanup();
 
     zeige('dual-praxismodul');
-    const st = within(sectionOf('Eignung')).getByRole('table', { name: 'Eignung nach W-Feld' });
+    const st = within(sectionOf('Eignung (W-Raster)')).getByRole('table', { name: 'Eignung nach W-Feld' });
     expect(st.textContent).toContain('Bildungsstufe:');
     expect(st.textContent).toContain('Grundlage: gefolgert');
     cleanup();
 
     zeige('bestimmungsuebung');
-    const fb = within(sectionOf('Eignung')).getByRole('table', { name: 'Eignung nach W-Feld' });
+    const fb = within(sectionOf('Eignung (W-Raster)')).getByRole('table', { name: 'Eignung nach W-Feld' });
     expect(within(fb).getByText('Lerninhalte')).toBeTruthy();
     expect(fb.textContent).toContain('Fachbereich:');
     for (const c of methode('bestimmungsuebung').fachbereichUngeeignet!) expect(fb.textContent).toContain(labels.get(`fachbereich:${c}`)!);
@@ -91,8 +95,9 @@ describe('Methodendetail nach W-Raster (App-Nachzug N5)', () => {
   it('Block „Einordnung“ nennt Ketten und Schritte mit gebundener Wissensart und die Lernstände in der Lesart der Zielart', () => {
     const b = methode('abc-liste');
     zeige(b.kennung);
-    const sec = sectionOf('Einordnung');
-    const tab = within(sec).getByRole('table', { name: 'Einordnung in Funktionsketten' });
+    // Since FMT 3.0: the chains are a main section, the W-Raster tables stand folded in the legacy section.
+    const sec = sectionOf('Einordnung (W-Raster)');
+    const tab = within(sectionOf('Einordnung in Funktionsketten')).getByRole('table', { name: 'Einordnung in Funktionsketten' });
     // Independent expectation from ketten.json: steps that ask for a learning function of the method and either bind
     // no knowledge type (edge) or one the method carries (D1).
     const erwartet = BUNDLE.ketten.flatMap((k) =>
@@ -131,25 +136,45 @@ describe('Methodendetail nach W-Raster (App-Nachzug N5)', () => {
     const box = screen.getByRole('region', { name: 'Was die Hilfe stützt' });
     expect(box.textContent).toContain(HILFE_ERKLAERUNG);
     for (const f of h.lernfunktion) expect(box.textContent).toContain(labels.get(`lernfunktion:${f}`)!);
-    expect(within(sectionOf('Einordnung')).getByText(/füllt keinen Kettenschritt/)).toBeTruthy();
+    expect(within(sectionOf('Einordnung in Funktionsketten')).getByText(/füllt keinen Kettenschritt/)).toBeTruthy();
   });
 });
 
 describe('Vergleich (App-Nachzug N5)', () => {
   it('hat Zeilen für Eintragsart, Raumbedarf, Schriftbedarf, Termine, Fachbereich, Eignung und Evidenzbezug; Hilfen sind gekennzeichnet', () => {
     render(
-      <MemoryRouter>
-        <ComparePage />
-      </MemoryRouter>
+      <Fmt3Provider initial={FMT3}>
+        <MemoryRouter>
+          <ComparePage />
+        </MemoryRouter>
+      </Fmt3Provider>
     );
-    const tabelle = screen.getAllByRole('table').at(-1)!;
+    // Since FMT 3.0: room, writing and dates are the features F40, F15 and F39 of the comparison by views.
+    const merkmale = screen.getByRole('table', { name: 'Merkmale im Vergleich' });
+    for (const [id, feld] of [
+      ['F40', 'raumbedarf'],
+      ['F15', 'schriftbedarf'],
+      ['F39', 'termineMin']
+    ] as const) {
+      const traegt = ['fehleranalyse', 'scaffolding-hilfen'].some((k) => FMT3.methoden.find((m) => m.kennung === k)!.merkmale.some((a) => a.merkmal === id));
+      const bestand = ['fehleranalyse', 'scaffolding-hilfen'].some((k) => {
+        const v = methode(k)[feld];
+        return Array.isArray(v) ? v.length > 0 : v != null && v > 1;
+      });
+      expect(traegt, id).toBe(bestand);
+      if (traegt) expect(within(merkmale).getByTestId(`vergleich-${id}`)).toBeTruthy();
+    }
+    expect(within(merkmale).getByTestId('vergleich-F14')).toBeTruthy();
+    expect(within(merkmale).getByTestId('vergleich-F37')).toBeTruthy();
+    // What 3.0 does not carry stays in the legacy table.
+    const tabelle = within(sectionOf('Weitere Angaben (Altbestand)')).getByRole('table');
     const zeile = (label: string) => within(tabelle).getByText(label).closest('tr') as HTMLElement;
     expect(zeile('Eintragsart').textContent).toContain('Methode');
     expect(zeile('Eintragsart').textContent).toContain('Hilfe');
-    for (const l of ['Raumbedarf', 'Schriftbedarf (Lernende …)', 'Termine', 'Fachbereich', 'Fachbereich ungeeignet', 'Evidenzbezug']) expect(zeile(l)).toBeTruthy();
+    for (const l of ['Fachbereich', 'Fachbereich ungeeignet', 'Evidenzbezug']) expect(zeile(l)).toBeTruthy();
     expect(zeile('Bildungsstufe und Vorwissen').textContent).toContain('Grundlage: belegt');
     expect(zeile('Bildungsstufe und Vorwissen').textContent).toContain('keine Einschränkung erfasst');
-    for (const g of ['Einordnung', 'Bedarf', 'Eignung', 'Beitrag und Evidenz']) expect(within(tabelle).getByRole('columnheader', { name: g })).toBeTruthy();
+    for (const g of ['Einordnung', 'Planung', 'Eignung', 'Evidenz (ungeprüft)']) expect(within(tabelle).getByRole('columnheader', { name: g })).toBeTruthy();
     const hilfen = BUNDLE.bausteine.filter((b) => b.eintragsart === 'hilfe');
     const optionen = screen.getAllByRole('option').map((o) => o.textContent);
     for (const h of hilfen) expect(optionen).toContain(`${h.name} (Hilfe)`);

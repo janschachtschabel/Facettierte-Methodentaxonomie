@@ -2,11 +2,20 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { gruppenspanne, istHilfe, type FacetMeta } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
+import { useFmt3 } from '../data/Fmt3Context.js';
 import { MethodPictogram } from '../components/MethodPictogram.js';
-import { ProfileRadarSvg } from '../components/ProfileRadarSvg.js';
 import { ControlBars } from '../components/ControlBars.js';
 import { InterfaceFlow } from '../components/InterfaceFlow.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
+import {
+  EvidenzListe,
+  Fmt3Stand,
+  Fmt3Zustand,
+  KurationOffen,
+  MerkmaleNachSichten,
+  Vorschlaege22,
+  type EvidenzEintrag
+} from '../components/fmt3/MethodeFmt3.js';
 import { bedarfNachWFeld } from '../planner/bedarfAnzeige.js';
 import { beitragNachWFeld, eignungNachWFeld, einordnungNachWFeld, kettenPlaetze, type RasterZeile } from '../planner/methodeRaster.js';
 import { EVIDENZBEZUG_TEXT } from '../planner/evidenz.js';
@@ -45,7 +54,7 @@ function RasterTabelle({ label, zeilen }: { label: string; zeilen: RasterZeile[]
   );
 }
 
-/** What a help supports, for the place of the radar on a help's page (a help has no phase). */
+/** What a help supports, shown in the head of a help's page (a help has no phase). */
 export const HILFE_ERKLAERUNG =
   'Eine Hilfe ist keine eigene Phase und steht in keinem Kettenschritt: Sie stützt Lernende innerhalb einer Methode. Im Baukasten schlägt Schritt 3 sie einer Teilgruppe vor, wenn die Tabelle „Tausch oder Hilfe“ für deren Merkmal eine Hilfe vorsieht; dort ordnest du sie der Phase zu.';
 
@@ -53,7 +62,7 @@ export function MethodDetailPage() {
   const { kennung } = useParams();
   const navigate = useNavigate();
   const { bundle, blocksById, search, labelOf, setComparePair, comparePair, queueBlockForPlanner } = useCatalog();
-  const [selectedFacet, setSelectedFacet] = useState<FacetMeta | null>(null);
+  const f3 = useFmt3();
   const [copied, setCopied] = useState(false);
 
   if (!bundle || !search) return <div className="page-section">Lade…</div>;
@@ -72,12 +81,23 @@ export function MethodDetailPage() {
     );
   }
 
-  const activeFacet = selectedFacet || bundle.facetten[0];
+  const m3 = f3.methode(b.kennung);
   const beitrag = beitragNachWFeld(b, bundle, labelOf);
   const eignung = eignungNachWFeld(b, bundle, labelOf);
   const einordnung = einordnungNachWFeld(b, bundle, labelOf);
   const plaetze = kettenPlaetze(b, bundle, labelOf);
   const grade = search.bestGrade(b);
+
+  // Evidence: the 3.0 entries (with proposed direction) when loaded, else those of 2.1; reference and counter-position
+  // exist only in 2.1 and are joined by the finding's text.
+  const alt21 = new Map((b.evidenz || []).map((e) => [e.befund, e]));
+  const zu21 = (befund: string) => {
+    const e = alt21.get(befund);
+    return { bezug: e?.evidenzBezug ? EVIDENZBEZUG_TEXT[e.evidenzBezug] : undefined, umstritten: e?.umstritten };
+  };
+  const evidenz: EvidenzEintrag[] = m3
+    ? m3.evidenz.map((e) => ({ grad: e.grad, befund: e.befund, geltung: e.geltung, quelle: e.quelle, richtung_vorschlag: e.richtung_vorschlag, ...zu21(e.befund) }))
+    : (b.evidenz || []).map((e) => ({ grad: e.grad, befund: e.befund, geltung: e.geltung, quelle: e.quelle, ...zu21(e.befund) }));
 
   const renderFacetVal = (f: FacetMeta) => {
     const val = b[f.feld];
@@ -124,20 +144,22 @@ export function MethodDetailPage() {
               {istHilfe(b) && <span className="status-badge">Hilfe</span>}
               {b.komposit && <span className="status-badge">Kompositbaustein</span>}
               {b.ki && <span className="status-badge">KI-Beteiligung</span>}
-              <span className={`status-badge ${b.status === 'kuratiert' ? 'status-kuratiert' : ''}`}>
+              <span className={`status-badge ${b.status === 'kuratiert' ? 'status-kuratiert' : ''}`} title="Redaktionsstatus in FMT 2.1">
                 {b.status === 'kuratiert' ? 'Kuratiert' : 'Ersterfassung'}
               </span>
               <EvidenceBadge grade={grade} />
             </div>
           </div>
 
-          <h1>{b.name}</h1>
+          <h1 data-katalogtext>{b.name}</h1>
           {b.alternativname.length > 0 && (
             <p className="muted" style={{ fontFamily: 'var(--display)', fontSize: 16, marginTop: 4 }}>
-              Auch bekannt als: {b.alternativname.join(' · ')}
+              Auch bekannt als: <span data-katalogtext>{b.alternativname.join(' · ')}</span>
             </p>
           )}
-          <p style={{ fontSize: 18, marginTop: 10 }}>{b.kurzbeschreibung}</p>
+          <p style={{ fontSize: 18, marginTop: 10 }} data-katalogtext>
+            {b.kurzbeschreibung}
+          </p>
 
           <ul className="chips" style={{ margin: '12px 0 18px' }}>
             {b.ansatz.map((a) => (
@@ -146,7 +168,7 @@ export function MethodDetailPage() {
               </li>
             ))}
             {b.lernfunktion.map((f) => (
-              <li key={f} className="chip chip-a">
+              <li key={f} className="chip chip-a" title="Lernfunktion (Altwert aus FMT 2.1)">
                 {labelOf('lernfunktion', f)}
               </li>
             ))}
@@ -221,125 +243,125 @@ export function MethodDetailPage() {
           </div>
         </div>
 
-        {/* A help has no phase: instead of the 13-facet radar the page says what it supports. */}
-        {istHilfe(b) ? (
-          <div className="card" style={{ padding: 18 }} role="region" aria-label="Was die Hilfe stützt">
-            <h3>Was die Hilfe stützt</h3>
-            <p style={{ fontSize: 15 }}>{HILFE_ERKLAERUNG}</p>
-            {b.lernfunktion.length > 0 && (
-              <p style={{ fontSize: 15 }}>
-                <strong>Stützt Lernende in Phasen mit der Funktion:</strong>{' '}
-                {b.lernfunktion.map((f) => labelOf('lernfunktion', f)).join(', ')}
-              </p>
-            )}
-            {b.problem && (
-              <p style={{ fontSize: 15, marginBottom: 0 }}>
-                <strong>Wobei sie hilft:</strong> {b.problem}
-              </p>
-            )}
-          </div>
-        ) : (
-          <div className="card" style={{ padding: 18 }}>
-            <h3 style={{ textAlign: 'center', marginBottom: 4 }}>13-Facetten-Profil</h3>
-            <p className="muted" style={{ fontSize: 13.5, textAlign: 'center', marginBottom: 10 }}>
-              Facette anklicken für Ausprägung, Leitfrage &amp; Kodiersicherheit
-            </p>
-            <ProfileRadarSvg
-              baustein={b}
-              facetten={bundle.facetten}
-              mode="full"
-              selectedFacetId={activeFacet.id}
-              onSelectFacet={setSelectedFacet}
-            />
-            <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--grid)', fontSize: 14.5 }}>
-              <div style={{ fontFamily: 'var(--display)', fontWeight: 700 }}>
-                {activeFacet.id} {activeFacet.name}{' '}
-                <span className="status-badge">Inferenz: {activeFacet.inferenz}</span>
-              </div>
-              <p className="muted" style={{ fontSize: 13.5, margin: '4px 0' }}>
-                {activeFacet.leitfrage}
-              </p>
-              <div>
-                <strong>Ausprägung:</strong> {renderFacetVal(activeFacet)}
-              </div>
+        {/* Right column: the state in the FMT 3.0 model; a help also says what it supports (it has no phase). */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+          {m3 && f3.fmt3 ? (
+            <Fmt3Stand methode={m3} data={f3.fmt3} />
+          ) : (
+            <div className="card fmt3-stand" role="region" aria-label="Stand im Modell FMT 3.0">
+              <h3>Stand im Modell FMT 3.0</h3>
+              <Fmt3Zustand state={f3} methode={m3} />
             </div>
-          </div>
-        )}
+          )}
+          {istHilfe(b) && (
+            <div className="card" style={{ padding: 18 }} role="region" aria-label="Was die Hilfe stützt">
+              <h3>Was die Hilfe stützt</h3>
+              <p style={{ fontSize: 15 }}>{HILFE_ERKLAERUNG}</p>
+              {b.lernfunktion.length > 0 && (
+                <p style={{ fontSize: 15 }}>
+                  <strong>Stützt Lernende in Phasen mit der Funktion:</strong>{' '}
+                  {b.lernfunktion.map((f) => labelOf('lernfunktion', f)).join(', ')}
+                </p>
+              )}
+              {b.problem && (
+                <p style={{ fontSize: 15, marginBottom: 0 }}>
+                  <strong>Wobei sie hilft:</strong> <span data-katalogtext>{b.problem}</span>
+                </p>
+              )}
+            </div>
+          )}
+        </div>
       </div>
+
+      {/* FMT 3.0 leads: the statements of the method by the six views (D10) */}
+      <section style={{ marginTop: 32 }} data-fmt3-bereich>
+        <h2>Merkmale nach FMT 3.0</h2>
+        <p className="muted fmt3-intro">
+          Die Aussagen der Methode, geordnet nach den sechs Sichten des Modells. Jede Aussage nennt ihren Wert, ihre Rolle
+          (Bedingung, Angebot, Interpretation oder Hinweis), ihren Status und ihren Prüfstand. Noch ist keine Aussage
+          fachlich geprüft.
+        </p>
+        {m3 && f3.fmt3 ? <MerkmaleNachSichten methode={m3} data={f3.fmt3} /> : <Fmt3Zustand state={f3} methode={m3} />}
+      </section>
+
+      {/* Practice */}
+      <section style={{ marginTop: 32 }}>
+        <div className="card" style={{ padding: 18 }}>
+          <h2>Durchführung &amp; Praxis</h2>
+          {b.problem && (
+            <p>
+              <strong>Didaktisches Problem:</strong> <span data-katalogtext>{b.problem}</span>
+            </p>
+          )}
+          <ol style={{ paddingLeft: 20 }}>
+            {b.durchfuehrung.map((step, i) => (
+              <li key={i} style={{ marginBottom: 6 }} data-katalogtext>
+                {step}
+              </li>
+            ))}
+          </ol>
+          <p style={{ fontSize: 15 }}>
+            <strong>Material:</strong> <span data-katalogtext>{b.material.join(', ')}</span>
+          </p>
+          {b.variante && b.variante.length > 0 && (
+            <p style={{ fontSize: 15 }}>
+              <strong>Varianten:</strong> <span data-katalogtext>{b.variante.join(' · ')}</span>
+            </p>
+          )}
+          {b.hinweis && (
+            <p style={{ fontSize: 15, marginBottom: 0 }}>
+              <strong>Hinweis zum Einsatz:</strong> <span data-katalogtext>{b.hinweis}</span>
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* Suggestions of the FMT 2.2 check list: shown, never filtering */}
+      <section style={{ marginTop: 32 }} data-fmt3-bereich>
+        <h2>Vorschläge aus FMT 2.2 (ungeprüft)</h2>
+        <p className="muted fmt3-intro">
+          Feldvorschläge der Prüfliste aus FMT 2.2. Sie stehen hier als Arbeitsstand für die Kuration: Vorschläge filtern
+          nie und wirken nie als Bedingung, weder im Katalog noch in der Methodensuche.
+        </p>
+        {m3 && f3.fmt3 ? <Vorschlaege22 methode={m3} bestand={b} labelOf={labelOf} /> : <Fmt3Zustand state={f3} methode={m3} />}
+      </section>
+
+      {/* Evidence as unreviewed catalogue statements (replaces Q4) */}
+      <section style={{ marginTop: 32 }} data-fmt3-bereich>
+        <h2>Evidenz (ungeprüft)</h2>
+        <p className="muted fmt3-intro">
+          Jeder Eintrag ist eine ungeprüfte Angabe aus dem Katalog: Befund, Geltung und Quelle stehen wörtlich so, wie der
+          Katalog sie führt. Die App prüft und gewichtet sie nicht; Grad und Richtung sind Vorschläge für die Kuration.{' '}
+          {f3.fmt3?.uiTexte.zusagegrenzen.lernwirksamkeit ?? 'Keine Aussage über Lernwirksamkeit.'}
+        </p>
+        <EvidenzListe eintraege={evidenz} />
+        {(b.fachbereich || []).includes('aesthetik') && (
+          <p className="muted" style={{ fontSize: 14.5, marginTop: 10 }}>
+            {AESTHETIK_EIGENWERT}
+          </p>
+        )}
+      </section>
+
+      {/* Work list of the curation */}
+      <section style={{ marginTop: 32 }} data-fmt3-bereich>
+        <h2>Offene Kurationspunkte</h2>
+        {m3 && f3.fmt3 ? <KurationOffen methode={m3} /> : <Fmt3Zustand state={f3} methode={m3} />}
+      </section>
 
       {/* Interface Flow (a help has no phase, so no neighbours) */}
       {!istHilfe(b) && (
         <section style={{ marginTop: 32 }}>
           <h2>Schnittstelle &amp; Anschlussfähigkeit</h2>
-          <InterfaceFlow baustein={b} allBlocks={bundle.bausteine} labelOf={labelOf} />
-        </section>
-      )}
-
-      {/* Contribution of the method, grouped by W-field (W-Raster, kind "Beitrag") */}
-      {beitrag.length > 0 && (
-        <section style={{ marginTop: 32 }}>
-          <h2>Was die Methode beiträgt</h2>
-          <RasterTabelle label="Beitrag nach W-Feld" zeilen={beitrag} />
-        </section>
-      )}
-
-      {/* Need of the method, grouped by W-field (W-Raster, kind "Bedarf") */}
-      <section style={{ marginTop: 32 }}>
-        <h2>Was die Methode braucht</h2>
-        <p className="muted" style={{ fontSize: 14, maxWidth: '76ch' }}>
-          Der Bedarf der Methode, geordnet nach den Fragen des W-Rasters. Nennt dein Szenario das Gegenstück (etwa einen
-          Raum ohne freie Fläche), scheidet die Methode im Baukasten aus.
-        </p>
-        <RasterTabelle label="Bedarf nach W-Feld" zeilen={bedarfNachWFeld(b, bundle, labelOf)} />
-      </section>
-
-      {/* Suitability, grouped by W-field (kind "Eignung"), each statement with its reason and basis */}
-      <section style={{ marginTop: 32 }}>
-        <h2>Eignung</h2>
-        <p className="muted" style={{ fontSize: 14, maxWidth: '76ch' }}>
-          Für wen die Methode weniger passt. Nennt dein Szenario eine solche Stufe, ein solches Vorwissen oder einen solchen
-          Fachbereich, bleibt die Methode wählbar, trägt aber einen Hinweis mit dieser Grundlage.
-        </p>
-        {eignung.length === 0 ? (
-          <p>Keine Einschränkung nach Bildungsstufe, Vorwissen oder Fachbereich erfasst.</p>
-        ) : (
-          <div className="card" style={{ padding: 0 }}>
-            <table aria-label="Eignung nach W-Feld" style={{ margin: 0 }}>
-              <tbody>
-                {eignung.map((row) => (
-                  <tr key={row.wfeld}>
-                    <th scope="row" style={{ width: '24%', verticalAlign: 'top' }}>
-                      {row.name}
-                      <div className="muted" style={{ fontSize: 12.5, fontWeight: 400 }}>
-                        {row.frage}
-                      </div>
-                    </th>
-                    <td>
-                      <ul style={{ margin: 0, paddingLeft: 18 }}>
-                        {row.zeilen.map((e) => (
-                          <li key={e.art}>
-                            <strong>{e.merkmal}:</strong> {e.aussage}
-                            {e.grund && <div>{e.grund}</div>}
-                            <div className="muted" style={{ fontSize: 13 }}>
-                              Grundlage: {e.grundlage}
-                            </div>
-                          </li>
-                        ))}
-                      </ul>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
+          {/* On narrow screens the flow scrolls sideways instead of widening the page. */}
+          <div className="scroll" style={{ marginTop: 0 }}>
+            <InterfaceFlow baustein={b} allBlocks={bundle.bausteine} labelOf={labelOf} />
           </div>
-        )}
-      </section>
+        </section>
+      )}
 
-      {/* Place in the catalogue and in the chains (kind "Einordnung") */}
+      {/* Place in the chains */}
       <section style={{ marginTop: 32 }}>
-        <h2>Einordnung</h2>
-        <RasterTabelle label="Einordnung nach W-Feld" zeilen={einordnung} />
-        <h3 style={{ marginTop: 18 }}>In Funktionsketten</h3>
+        <h2>Einordnung in Funktionsketten</h2>
         {istHilfe(b) ? (
           <p>Eine Hilfe füllt keinen Kettenschritt; sie gehört zu der Methode, in der sie Lernende stützt.</p>
         ) : plaetze.length === 0 ? (
@@ -387,119 +409,126 @@ export function MethodDetailPage() {
         )}
       </section>
 
-      {/* Practice & Steering */}
-      <section className="split-2" style={{ marginTop: 32 }}>
-        <div className="card" style={{ padding: 18 }}>
-          <h2>Durchführung &amp; Praxis</h2>
-          <p>
-            <strong>Didaktisches Problem:</strong> {b.problem}
-          </p>
-          <ol style={{ paddingLeft: 20 }}>
-            {b.durchfuehrung.map((step, i) => (
-              <li key={i} style={{ marginBottom: 6 }}>
-                {step}
-              </li>
-            ))}
-          </ol>
-          <p style={{ fontSize: 15 }}>
-            <strong>Material:</strong> {b.material.join(', ')}
-          </p>
-          {b.variante && b.variante.length > 0 && (
-            <p style={{ fontSize: 15 }}>
-              <strong>Varianten:</strong> {b.variante.join(' · ')}
-            </p>
-          )}
-        </div>
+      {/* FMT 2.1: what 3.0 does not carry, folded; nothing is lost, but 3.0 leads */}
+      <details className="fmt3-altbestand">
+        <summary>
+          <span>Weitere Angaben aus FMT 2.1 (Altbestand)</span>{' '}
+          <span className="muted">13 Facetten, W-Raster, Steuerungsort, Kernkomponenten</span>
+        </summary>
+        <p className="muted fmt3-intro">
+          Diese Angaben stammen aus dem Bestand von FMT 2.1. Der Ablaufplaner liest sie weiter; die Ordnung nach FMT 3.0
+          oben geht vor.
+        </p>
 
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <section>
+          <h3>Profil nach den 13 Facetten</h3>
+          <div className="scroll">
+            <table aria-label="13 Facetten">
+              <thead>
+                <tr>
+                  <th>Facette</th>
+                  <th>Ausprägung</th>
+                  <th>Kodierung</th>
+                </tr>
+              </thead>
+              <tbody>
+                {bundle.facetten.map((f) => (
+                  <tr key={f.id}>
+                    <td style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>
+                      {f.id} {f.name}
+                    </td>
+                    <td>{renderFacetVal(f)}</td>
+                    <td>
+                      <span className="status-badge">{f.inferenz}-inferent</span>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        {beitrag.length > 0 && (
+          <section>
+            <h3>Was die Methode beiträgt (W-Raster)</h3>
+            <RasterTabelle label="Beitrag nach W-Feld" zeilen={beitrag} />
+          </section>
+        )}
+
+        <section>
+          <h3>Was die Methode braucht (W-Raster)</h3>
+          <p className="muted" style={{ fontSize: 14, maxWidth: '76ch' }}>
+            Der Bedarf der Methode, geordnet nach den Fragen des W-Rasters. Nennt dein Szenario das Gegenstück (etwa einen
+            Raum ohne freie Fläche), scheidet die Methode im Baukasten aus.
+          </p>
+          <RasterTabelle label="Bedarf nach W-Feld" zeilen={bedarfNachWFeld(b, bundle, labelOf)} />
+        </section>
+
+        <section>
+          <h3>Eignung (W-Raster)</h3>
+          <p className="muted" style={{ fontSize: 14, maxWidth: '76ch' }}>
+            Für wen die Methode weniger passt. Nennt dein Szenario eine solche Stufe, ein solches Vorwissen oder einen solchen
+            Fachbereich, bleibt die Methode wählbar, trägt aber einen Hinweis mit dieser Grundlage.
+          </p>
+          {eignung.length === 0 ? (
+            <p>Keine Einschränkung nach Bildungsstufe, Vorwissen oder Fachbereich erfasst.</p>
+          ) : (
+            <div className="card" style={{ padding: 0 }}>
+              <table aria-label="Eignung nach W-Feld" style={{ margin: 0 }}>
+                <tbody>
+                  {eignung.map((row) => (
+                    <tr key={row.wfeld}>
+                      <th scope="row" style={{ width: '24%', verticalAlign: 'top' }}>
+                        {row.name}
+                        <div className="muted" style={{ fontSize: 12.5, fontWeight: 400 }}>
+                          {row.frage}
+                        </div>
+                      </th>
+                      <td>
+                        <ul style={{ margin: 0, paddingLeft: 18 }}>
+                          {row.zeilen.map((e) => (
+                            <li key={e.art}>
+                              <strong>{e.merkmal}:</strong> {e.aussage}
+                              {e.grund && <div data-katalogtext>{e.grund}</div>}
+                              <div className="muted" style={{ fontSize: 13 }}>
+                                Grundlage: {e.grundlage}
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          )}
+        </section>
+
+        <section>
+          <h3>Einordnung (W-Raster)</h3>
+          <RasterTabelle label="Einordnung nach W-Feld" zeilen={einordnung} />
+        </section>
+
+        <section className="split-2">
           <div className="card" style={{ padding: 18 }}>
             <h3>B2 Steuerungsort (in Anlehnung an Peschel)</h3>
             <ControlBars steuerung={b.steuerung} />
           </div>
-
           <div className="card" style={{ padding: 18 }}>
-            <h3>Kernkomponenten, Hinweise &amp; Risiken</h3>
+            <h3>Kernkomponenten &amp; Risiken</h3>
             <p style={{ fontSize: 15 }}>
               <strong>Q1 Kernkomponenten (Regel R-10):</strong>{' '}
-              {b.kernkomponente.length ? b.kernkomponente.map((k) => k.name).join(' · ') : 'Keine (Kontrast-Baustein)'}
+              {b.kernkomponente.length ? <span data-katalogtext>{b.kernkomponente.map((k) => k.name).join(' · ')}</span> : 'Keine (Kontrast-Baustein)'}
             </p>
-            {b.hinweis && (
-              <p style={{ fontSize: 15 }}>
-                <strong>Hinweis zum Einsatz:</strong> {b.hinweis}
-              </p>
-            )}
             {b.qualitaetsrisiko && b.qualitaetsrisiko.length > 0 && (
               <p style={{ fontSize: 15, marginBottom: 0 }}>
-                <strong>Q3 Qualitätsrisiken:</strong> {b.qualitaetsrisiko.join(' · ')}
+                <strong>Q3 Qualitätsrisiken:</strong> <span data-katalogtext>{b.qualitaetsrisiko.join(' · ')}</span>
               </p>
             )}
           </div>
-        </div>
-      </section>
-
-      {/* Evidence */}
-      <section style={{ marginTop: 32 }}>
-        <h2>Q4 Evidenzlage (stets unter Bedingungen)</h2>
-        <div style={{ display: 'grid', gap: 12 }}>
-          {b.evidenz.map((e, i) => (
-            <div key={i} className="card" style={{ padding: 14, display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-              <EvidenceBadge grade={e.grad} />
-              <div>
-                <div>
-                  <strong>{e.befund}</strong> ({e.quelle})
-                </div>
-                <div className="muted" style={{ fontSize: 14, marginTop: 3 }}>
-                  <strong>Geltung:</strong> {e.geltung}
-                </div>
-                {e.evidenzBezug && (
-                  <div className="muted" style={{ fontSize: 14, marginTop: 3 }}>
-                    <strong>Bezug:</strong> Der Befund {EVIDENZBEZUG_TEXT[e.evidenzBezug]}.
-                  </div>
-                )}
-                {e.umstritten && (
-                  <div style={{ fontSize: 14, marginTop: 3, color: 'var(--dB)' }}>
-                    <strong>Gegenposition / Einordnung:</strong> {e.umstritten}
-                  </div>
-                )}
-              </div>
-            </div>
-          ))}
-        </div>
-        {(b.fachbereich || []).includes('aesthetik') && (
-          <p className="muted" style={{ fontSize: 14.5, marginTop: 10 }}>
-            {AESTHETIK_EIGENWERT}
-          </p>
-        )}
-      </section>
-
-      {/* Complete 13-Facet Table */}
-      <section style={{ marginTop: 32 }}>
-        <h2>Vollständiges 13-Facetten-Profil</h2>
-        <div className="scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>Facette</th>
-                <th>Ausprägung</th>
-                <th>Kodierung</th>
-              </tr>
-            </thead>
-            <tbody>
-              {bundle.facetten.map((f) => (
-                <tr key={f.id}>
-                  <td style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>
-                    {f.id} {f.name}
-                  </td>
-                  <td>{renderFacetVal(f)}</td>
-                  <td>
-                    <span className="status-badge">{f.inferenz}-inferent</span>
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
+        </section>
+      </details>
 
       {/* Sources & CC-BY Attribution */}
       <section style={{ marginTop: 32 }} className="card">
@@ -508,13 +537,15 @@ export function MethodDetailPage() {
           <ul style={{ paddingLeft: 20 }}>
             {b.quellen.map((q, i) => (
               <li key={i} style={{ marginBottom: 4 }}>
-                {q.url ? (
-                  <a href={q.url} target="_blank" rel="noreferrer">
-                    {q.titel}
-                  </a>
-                ) : (
-                  q.titel
-                )}{' '}
+                <span data-katalogtext>
+                  {q.url ? (
+                    <a href={q.url} target="_blank" rel="noreferrer">
+                      {q.titel}
+                    </a>
+                  ) : (
+                    q.titel
+                  )}
+                </span>{' '}
                 <span className="status-badge">{q.quelltyp}</span>
                 {q.lizenz && <span className="muted" style={{ fontSize: 13 }}> ({q.lizenz})</span>}
               </li>
@@ -522,7 +553,7 @@ export function MethodDetailPage() {
           </ul>
           <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--grid)', fontSize: 14 }}>
             <div style={{ marginBottom: 6 }}>
-              <strong>Zitierhinweis (CC BY 4.0):</strong> {citation}
+              <strong>Zitierhinweis (CC BY 4.0):</strong> <span data-katalogtext>{citation}</span>
             </div>
             <button type="button" className="btn btn-sm" onClick={copyCitation}>
               {copied ? '✓ Zitierhinweis kopiert' : 'Zitierhinweis kopieren'}
