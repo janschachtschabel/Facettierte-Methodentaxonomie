@@ -280,6 +280,7 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
         '/api/v3/sichten',
         '/api/v3/suche',
         '/api/v3/texte',
+        '/api/v3/version',
         '/api/v3/vertrag',
         '/api/v3/vokabulare',
         '/api/v3/vokabulare/{id}'

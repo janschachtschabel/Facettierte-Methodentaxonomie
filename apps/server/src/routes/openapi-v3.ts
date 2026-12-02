@@ -105,6 +105,12 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[])
           responses: { ...ok('Bündel'), '304': { description: 'unverändert (If-None-Match)' } }
         }
       },
+      '/api/v3/version': {
+        get: {
+          summary: 'Version und Prüfsumme (SHA-256) des Bündels; mit katalog (Pfad mit ?v=<Hash>, unveränderlich zwischenspeicherbar)',
+          responses: ok('{version, versionHash, katalog}')
+        }
+      },
       '/api/v3/vertrag': { get: { summary: 'Eingabevertrag 3.0', responses: ok('regeln/eingabevertrag_3.0.json') } },
       '/api/v3/merkmale': { get: { summary: 'Merkmale F01–F55', responses: ok('taxonomie/merkmale_3.0.json (attributes)', { type: 'array' }) } },
       '/api/v3/sichten': { get: { summary: 'Sechs Sichten mit W-Fragen und Zuordnung der Merkmale', responses: ok('taxonomie/sichten_3.0.json') } },

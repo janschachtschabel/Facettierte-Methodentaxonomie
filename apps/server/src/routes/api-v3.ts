@@ -58,6 +58,13 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     return reply.type('application/json; charset=utf-8').send(f3.bundleJson);
   });
 
+  // Klein und immer frisch: die Web-App holt hier die Prüfsumme und lädt das Bündel dann mit ?v=<Hash> (immutable).
+  const version = { version: f3.bundle.version, versionHash: f3.versionHash, katalog: `/api/v3/katalog?v=${f3.versionHash}` };
+  app.get('/api/v3/version', async (_req, reply) => {
+    reply.header('Cache-Control', 'no-cache');
+    return version;
+  });
+
   app.get('/api/v3/vertrag', async () => f3.data.eingabevertrag);
   app.get('/api/v3/merkmale', async () => f3.data.merkmale);
   app.get('/api/v3/sichten', async () => f3.data.sichten);
