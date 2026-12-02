@@ -274,6 +274,21 @@ describe('Review b/c: Teilgruppen-Stichworte', () => {
   });
 });
 
+describe('Review e: technische Diagnose ist keine Lerndiagnose', () => {
+  it('„Diagnose am/an …“ ist kein Ansatz Diagnose und keine Lernfunktion Diagnose', () => {
+    for (const text of [
+      'Berufsschule Kfz, 16 Auszubildende, Fehlerdiagnose am Fahrzeug, 90 Minuten Werkstatt',
+      'Berufsschule Kfz, 16 Auszubildende, Diagnose an der Bordelektrik, 90 Minuten'
+    ]) {
+      const k = M.lesen(text).kriterien;
+      expect(k.ansatz || [], text).not.toContain('diagnose-feedback');
+      expect(k.lernfunktion || [], text).not.toContain('diagnose');
+    }
+    // Gegenprobe: Lernstandsdiagnose bleibt.
+    expect(M.lesen('Mathe Klasse 8, 45 Minuten, Diagnose des Lernstands zu Brüchen').kriterien.ansatz).toContain('diagnose-feedback');
+  });
+});
+
 describe('B2: Raumwörter', () => {
   const raum = (text: string) => M.lesen(text).kriterien.raum;
 

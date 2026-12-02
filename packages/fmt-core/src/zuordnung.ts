@@ -854,7 +854,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const PRODUKT_TUN = /\b(?:planen|plant|gestalt\w*|entwerf\w*|entwirf\w*|entwickeln|herstell\w*|bauen|baut)\b/;
   /** Words that do name reflection, diagnosis or an opening; with them a guess of that kind stays. */
   const REFLEXION_WORT = /\breflekt\w*|\breflexion\w*|\blernweg\w*|\blernprozess\w*|\beigene[nms]?\s+lernen\w*|\bselbsteinsch\w*|\blerntagebuch\w*|\bruckblick\w*|\bnachdenk\w*/;
-  const DIAGNOSE_WORT = /\bdiagnos\w*|\blernstand\w*|\bvorwissen\w*|\bfehlvorstell\w*|\btest\w*|\babfrag\w*|\bkontroll\w*|\bfeedback\w*|\bruckmeld\w*/;
+  /** „diagnose“ (auch „Fehlerdiagnose“) direkt vor „am/an“: Diagnose an einer Sache (gefalteter Text). */
+  const TECHNISCHE_DIAGNOSE = /\b\w*diagnose\s+(?=(?:am|an)\b)/g;
+  const DIAGNOSE_WORT =/\bdiagnos\w*|\blernstand\w*|\bvorwissen\w*|\bfehlvorstell\w*|\btest\w*|\babfrag\w*|\bkontroll\w*|\bfeedback\w*|\bruckmeld\w*/;
   const ORIENTIERUNG_WORT = /\beinstieg\w*|\bmotivier\w*|\bneugier\w*|\bvorwissen\w*|\baktivier\w*|\bhinfuhr\w*|\binteresse\w*|\bankommen\b|\buberblick\w*/;
   /**
    * A goal or approach guessed from the wording only (semantic reading) is dropped when the text names an activity of
@@ -895,7 +897,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     };
     if (begleit.codes.length) take('begleitziel', begleit.codes, begleit.belege.join(', '));
     // "keine Gruppenarbeit" or "ohne Experimente" rules something out: such a phrase must not select it.
-    const tPos = withoutNegated(t);
+    // „(Fehler-)Diagnose am Fahrzeug / an der Bordelektrik“ ist eine technische Diagnose, keine Lerndiagnose: das Wort
+    // fällt für Ansatz, Lernfunktion und die semantische Lesart weg.
+    const tPos = withoutNegated(t).replace(TECHNISCHE_DIAGNOSE, ' ');
     RULES.forEach(([feld, re, fn]) => {
       const m = re.exec(NEGATION_AWARE.has(feld) ? t : tPos);
       if (m) take(feld, fn(m), m[0].trim());
