@@ -305,6 +305,57 @@ export interface UiTexte {
   [k: string]: unknown;
 }
 
+/* ---------- Zuordnung der App-Differenzierung zur 3.0-Prüfung (Setzung der App-Umsetzung) ---------- */
+
+/** Bedarf (cap.*, nur Personenfähigkeiten) einer Angabe, oder ausdrücklich außerhalb dessen, was die 3.0-Prüfung kennt. */
+export type BedarfEintrag = { bedarf: string[]; eigene_angabe?: string } | { ausserhalb: true; grund: string };
+
+/** Einstufung einer Hilfe der App: Art nach E50, Hilfetyp F21 und was sie der Person abnimmt. */
+export interface HilfeEintrag {
+  name: string;
+  art: 'zugang' | 'unterstuetzung';
+  /** support.access | support.guidance | support.scaffold | support.delegation */
+  typ: string;
+  /** cap.* oder act.*, die die Hilfe der Person abnimmt. */
+  uebernimmt: string[];
+  /** Die Maßnahme legt Ziel, Anspruch oder Gegenstand fest: was die Teilgruppe danach selbst tut, gilt als nicht angegeben. */
+  aendert_ziel?: boolean;
+  /** Unsichere Einstufung, zur fachlichen Durchsicht vorgemerkt (mit Grund). */
+  pruefen?: string;
+}
+
+/** Regel: welche Aussage einer Methode welchen Bedarf der Methode ergibt. */
+export interface BrauchtRegel {
+  merkmal: string;
+  wert: string;
+  bedarf: string;
+  setzung?: string;
+}
+
+/**
+ * data/fmt3/regeln/teilgruppen_bedarf.json: Zuordnung zwischen der vorhandenen Binnendifferenzierung der App und der
+ * Prüfung der Binnendifferenzierung in FMT 3.0 (D7). App-eigene Datei, Setzung der App-Umsetzung, ungeprüft.
+ */
+export interface TeilgruppenBedarfTabelle {
+  id: string;
+  version: string;
+  stand: string;
+  status: string;
+  bedeutung: string;
+  ausserhalb: string;
+  bedarf: {
+    bedeutung: string;
+    /** Eigene Angaben der Gruppe: 'ohneSchrift:lesen', 'ohneSchrift:schreiben', 'ohneBewegung'. */
+    angaben: Record<string, string[]>;
+    /** Zeilen der Tabelle teilgruppen.json (und Merkmale eigener Angaben), nach denen die App antwortet. */
+    zeilen: Record<string, BedarfEintrag>;
+    /** Genannte Werte der Matrix (ohne neutrale Werte und gesperrte Kategorien). */
+    werte: Record<string, BedarfEintrag>;
+  };
+  braucht: { bedeutung: string; regeln: BrauchtRegel[]; ohne_aussage: string[] };
+  hilfen: { bedeutung: string; eintraege: Record<string, HilfeEintrag> };
+}
+
 /** Eine Regeldatei, deren Inhalt die App (noch) nicht im Einzelnen typisiert. */
 export type Regeldatei = { id?: string; version: string; [k: string]: unknown };
 
@@ -338,6 +389,8 @@ export interface Fmt3Data {
     konformitaet: Regeldatei;
     gegenproben: Regeldatei;
     kuration: Regeldatei;
+    /** App-eigene Zuordnung der vorhandenen Differenzierung zur 3.0-Prüfung (Setzung, ungeprüft). */
+    teilgruppenBedarf: TeilgruppenBedarfTabelle;
   };
   katalog: { datenkorrekturen: Regeldatei; katalogstand: Regeldatei };
   taxonomie: { kennungenHistorie: Regeldatei; kompatibilitaet: Regeldatei };
