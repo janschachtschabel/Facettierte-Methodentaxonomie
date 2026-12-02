@@ -1,0 +1,96 @@
+{
+ "id": "fmt-abweichungsentscheidungen",
+ "version": "3.0.0",
+ "zweck": "Dokumentierte Entscheidungen zu Abweichungen des App-Bestands (data/bausteine) vom Referenzstand 633e460 für die Migrationsabnahme (werkzeuge/migration_pruefen.py --entscheidungen). Grundlage: Entscheidung von Jan Schachtschabel am 2026-12-02, die Zusammenführungen Z1–Z3 umzusetzen; Z4 (cocktail-party) bleibt eigene Methode.",
+ "entscheidungen": [
+  {
+   "art": "entfernt",
+   "methode": "partnerinterview",
+   "begruendung": "Zusammenführung Z1 laut Datenprüfung 3.0 (katalog/datenkorrekturen_3.0.json, zusammenfuehrungen): gleiche Methode: wechselseitiges Interview in Paaren, Vorstellung in der Vierergruppe. Die Methode geht in drei-schritt-interview auf; data/weiterleitungen.json leitet die Kennung dorthin.",
+   "freigegeben_von": "Jan Schachtschabel",
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "entfernt",
+   "methode": "quellenkritik-check",
+   "begruendung": "Zusammenführung Z2 laut Datenprüfung 3.0 (katalog/datenkorrekturen_3.0.json, zusammenfuehrungen): gleiche Methode: kriteriengeleitete Quellenprüfung mit Gegenrecherche. Die Methode geht in quellenkritik-faktencheck auf; data/weiterleitungen.json leitet die Kennung dorthin.",
+   "freigegeben_von": "Jan Schachtschabel",
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "entfernt",
+   "methode": "kopfstandmethode",
+   "begruendung": "Zusammenführung Z3 laut Datenprüfung 3.0 (katalog/datenkorrekturen_3.0.json, zusammenfuehrungen): gleiche Technik: Problem umkehren, Antworten konstruktiv zurückwenden. Die Methode geht in reverse-brainstorming auf; data/weiterleitungen.json leitet die Kennung dorthin.",
+   "freigegeben_von": "Jan Schachtschabel",
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "geaendert",
+   "methode": "drei-schritt-interview",
+   "felder": [
+    "alternativname",
+    "hinweis",
+    "quellen",
+    "variante"
+   ],
+   "begruendung": "Zusammenführung Z1 laut Datenprüfung 3.0: drei-schritt-interview nimmt partnerinterview auf. Name und Alias von partnerinterview als Alternativnamen ('Partnerinterview', 'Wechselseitiges Interview'); übernommen: Quelle Kagan (1994), Variante 'Kennenlern-Interview zu Kursbeginn', Hinweis zur Verpflichtung zur Wiedergabe.",
+   "freigegeben_von": "Jan Schachtschabel",
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "geaendert",
+   "methode": "quellenkritik-faktencheck",
+   "felder": [
+    "alternativname",
+    "hinweis"
+   ],
+   "begruendung": "Zusammenführung Z2 laut Datenprüfung 3.0: quellenkritik-faktencheck nimmt quellenkritik-check auf. Name und Aliase von quellenkritik-check als Alternativnamen ('Kriteriengeleitete Quellen- & Informationsprüfung', 'Website- & Quellencheck', 'Informationsbewertung', 'Faktencheck-Methode'); übernommen: Hinweis, Lateral Reading ausdrücklich vorzumachen.",
+   "freigegeben_von": "Jan Schachtschabel",
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "geaendert",
+   "methode": "reverse-brainstorming",
+   "felder": [
+    "alternativname",
+    "quellen",
+    "variante"
+   ],
+   "begruendung": "Zusammenführung Z3 laut Datenprüfung 3.0: reverse-brainstorming nimmt kopfstandmethode auf. Name und Aliase von kopfstandmethode als Alternativnamen ('Kopfstandmethode (Umkehrtechnik)', 'Kopfstandmethode', 'Umkehrmethode', 'Flip-Flop-Technik'); übernommen: Quelle Wikipedia Kopfstandtechnik, Variante zur Erarbeitung von Kriterienrastern.",
+   "freigegeben_von": "Jan Schachtschabel",
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "korrektur_nicht_anwendbar",
+   "methode": "partnerinterview",
+   "korrektur": 1,
+   "begruendung": "Zusammenführung Z1 laut Datenprüfung 3.0: partnerinterview ist in drei-schritt-interview aufgegangen, die Korrektur 1 ist damit gegenstandslos (im Bestand vor der Zusammenführung umgesetzt).",
+   "freigegeben_von": "Jan Schachtschabel",
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "korrektur_nicht_anwendbar",
+   "methode": "partnerinterview",
+   "korrektur": 2,
+   "begruendung": "Zusammenführung Z1 laut Datenprüfung 3.0: partnerinterview ist in drei-schritt-interview aufgegangen, die Korrektur 2 ist damit gegenstandslos (im Bestand vor der Zusammenführung umgesetzt).",
+   "freigegeben_von": "Jan Schachtschabel",
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "korrektur_nicht_anwendbar",
+   "methode": "quellenkritik-check",
+   "korrektur": 6,
+   "begruendung": "Zusammenführung Z2 laut Datenprüfung 3.0: quellenkritik-check ist in quellenkritik-faktencheck aufgegangen, die Korrektur 6 ist damit gegenstandslos (im Bestand vor der Zusammenführung umgesetzt).",
+   "freigegeben_von": "Jan Schachtschabel",
+   "datum": "2026-12-02"
+  },
+  {
+   "art": "korrektur_nicht_anwendbar",
+   "methode": "kopfstandmethode",
+   "korrektur": 19,
+   "begruendung": "Zusammenführung Z3 laut Datenprüfung 3.0: kopfstandmethode ist in reverse-brainstorming aufgegangen, die Korrektur 19 ist damit gegenstandslos (im Bestand vor der Zusammenführung umgesetzt).",
+   "freigegeben_von": "Jan Schachtschabel",
+   "datum": "2026-12-02"
+  }
+ ]
+}
