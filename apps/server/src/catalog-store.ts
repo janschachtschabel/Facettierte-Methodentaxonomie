@@ -125,8 +125,9 @@ export function loadFmt3Store(
     bundleJson,
     versionHash,
     etag: `"${versionHash}"`,
+    // Aufgegangene Methoden (Zusammenführungen) stehen nicht im Index; ihre Kennung führt über weiterleitungen zur behaltenen.
     methodenById: new KennungIndex(
-      data.methoden.map((m) => [m.kennung, m] as const),
+      data.methoden.filter((m) => !m.aufgegangenIn).map((m) => [m.kennung, m] as const),
       weiterleitungen
     ),
     suche: fmt3.erstelleSuche(fmt3.suchdatenAusFmt3(data, (k) => bausteinById.get(k))),

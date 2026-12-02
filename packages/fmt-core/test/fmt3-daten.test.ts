@@ -25,12 +25,28 @@ describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
     );
   });
 
-  it('314 Methodendateien = 314 Bausteine mit gleichen Kennungen; Reihenfolge wie im Kopf', () => {
+  // Zusammenführungen Z1–Z3 (entschieden von Jan Schachtschabel am 2026-12-02; Z4 Cocktail-Party bleibt eigene Methode):
+  // die gelieferten Methodendateien bleiben unverändert, der Lader markiert die aufgegangenen mit aufgegangenIn.
+  const AUFGEGANGEN = { partnerinterview: 'drei-schritt-interview', 'quellenkritik-check': 'quellenkritik-faktencheck', kopfstandmethode: 'reverse-brainstorming' };
+
+  it('314 gelieferte Methodendateien, davon 3 aufgegangen, 311 Bausteine mit gleichen Kennungen; Reihenfolge wie im Kopf', () => {
     const dateien = fs.readdirSync(path.join(DATA, 'fmt3', 'methoden')).filter((f) => f.endsWith('.json'));
     expect(dateien.length).toBe(314);
     expect(F3.methoden.length).toBe(314);
-    expect(F3.methoden.map((m) => m.kennung).sort()).toEqual(D.bausteine.map((b) => b.kennung).sort());
+    const aufgegangen = F3.methoden.filter((m) => m.aufgegangenIn);
+    expect(Object.fromEntries(aufgegangen.map((m) => [m.kennung, m.aufgegangenIn]))).toEqual(AUFGEGANGEN);
+    expect(D.bausteine.length).toBe(311);
+    expect(F3.methoden.filter((m) => !m.aufgegangenIn).map((m) => m.kennung).sort()).toEqual(D.bausteine.map((b) => b.kennung).sort());
     expect(F3.methoden.map((m) => m.kennung)).toEqual(F3.kopf.reihenfolge);
+  });
+
+  it('aufgegangenIn nur für Kennungen aus weiterleitungen.json; die Zusammenführung der Lieferung stimmt damit überein', () => {
+    for (const m of F3.methoden) {
+      if (m.aufgegangenIn) {
+        expect(D.weiterleitungen?.[m.kennung], m.kennung).toBe(m.aufgegangenIn);
+        expect(m.zusammenfuehrung?.behalten, m.kennung).toBe(m.aufgegangenIn);
+      } else expect(D.weiterleitungen?.[m.kennung], m.kennung).toBeUndefined();
+    }
   });
 
   it('zusammengesetzt ergibt die gelieferte Methodendatenbank (sha256 der Lieferung)', () => {
@@ -113,9 +129,11 @@ describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
 
   it('Bündel für die Web-App: alles außer operativ', () => {
     const b = baueFmt3Bundle(F3);
-    expect(b.methoden.length).toBe(314);
+    // Aufgegangene Methoden führt die App nicht mehr.
+    expect(b.methoden.length).toBe(311);
+    expect(b.methoden.some((m) => m.kennung in AUFGEGANGEN)).toBe(false);
     expect(b.methoden.every((m) => !('operativ' in m))).toBe(true);
-    expect(b.methoden[0].merkmale).toEqual(F3.methoden[0].merkmale);
+    expect(b.methoden[0].merkmale).toEqual(F3.methoden.find((m) => m.kennung === b.methoden[0].kennung)!.merkmale);
     expect(b.merkmale).toBe(F3.merkmale);
     // Das Original bleibt unverändert.
     expect(F3.methoden.every((m) => Array.isArray(m.operativ) && m.operativ.length > 0)).toBe(true);

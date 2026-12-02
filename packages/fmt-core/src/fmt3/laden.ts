@@ -4,6 +4,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
+import { resolveKennung } from '../kennung.js';
 import type {
   Altwerte,
   Eingabevertrag,
@@ -38,7 +39,16 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
     .map((v) => lies<Vokabular>(`vokabulare/${v.id}_3.0.json`))
     .sort((a, b) => a.id.localeCompare(b.id));
   const kopf = lies<MethodendatenbankKopf>('methodendatenbank.kopf.json');
-  const methoden = kopf.reihenfolge.map((k) => lies<Methode3>(`methoden/${k}.json`));
+  // Methoden, deren Kennung in data/weiterleitungen.json steht, sind in einer anderen aufgegangen (Zusammenführungen):
+  // Die gelieferten Dateien bleiben unverändert (Prüfsumme der Lieferung), der Lader markiert sie.
+  const weiterleitungenPfad = path.join(dataDir, 'weiterleitungen.json');
+  const weiterleitungen = fs.existsSync(weiterleitungenPfad)
+    ? (JSON.parse(fs.readFileSync(weiterleitungenPfad, 'utf8')) as Record<string, string>)
+    : {};
+  const methoden = kopf.reihenfolge.map((k) => {
+    const m = lies<Methode3>(`methoden/${k}.json`);
+    return Object.hasOwn(weiterleitungen, k) ? { ...m, aufgegangenIn: resolveKennung(k, weiterleitungen) } : m;
+  });
   const schemas = Object.fromEntries(
     fs
       .readdirSync(path.join(basis, 'schemas'))
@@ -106,11 +116,14 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
   };
 }
 
-/** Bündel für die Web-App: alles außer der operativen Projektion der Methoden und der Kuration (beides liest nur die Suche im Server). */
+/**
+ * Bündel für die Web-App: alles außer der operativen Projektion der Methoden und der Kuration (beides liest nur die Suche
+ * im Server) und ohne aufgegangene Methoden (Zusammenführungen).
+ */
 export function baueFmt3Bundle(data: Fmt3Data): Fmt3Bundle {
   const { kuratiert: _kuratiert, ...rest } = data;
   return {
     ...rest,
-    methoden: rest.methoden.map(({ operativ: _operativ, ...anzeige }) => anzeige)
+    methoden: rest.methoden.filter((m) => !m.aufgegangenIn).map(({ operativ: _operativ, ...anzeige }) => anzeige)
   };
 }

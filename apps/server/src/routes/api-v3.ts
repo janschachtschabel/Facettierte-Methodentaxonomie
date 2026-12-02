@@ -38,7 +38,7 @@ const DIFF_FELDER = ['anfrage', 'variante', 'anpassungen', 'verfuegbar'];
 export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   const f3 = store.fmt3;
   const vokabulare = new Map(f3.data.vokabulare.map((v) => [v.id, v]));
-  const methodenListe = f3.data.methoden.map((m) => ({
+  const methodenListe = f3.data.methoden.filter((m) => !m.aufgegangenIn).map((m) => ({
     kennung: m.kennung,
     name: m.name,
     suchfaehig: m.suchfaehig,

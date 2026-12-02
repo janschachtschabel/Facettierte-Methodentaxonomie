@@ -89,6 +89,8 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
           return;
         }
         expect(ist.katalogstand.modus).toBe('streng');
+        // 315 gelieferte Varianten ohne die der drei in Z1–Z3 aufgegangenen Methoden.
+        expect(ist.katalogstand.varianten).toBe(312);
         const gold = new Map(soll.liste.map((e) => [e.variant_id, e]));
         // Aufgegangene Methoden (Zusammenführung) führt die App nicht mehr; alle übrigen Varianten sind dabei.
         expect(ist.liste.length).toBe(ist.katalogstand.varianten);

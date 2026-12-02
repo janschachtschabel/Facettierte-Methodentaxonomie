@@ -185,6 +185,35 @@ describe('Frühere Kennungen', () => {
     expect(JSON.stringify({ ...alt, dauerMs: 0 }).length).toBe(JSON.stringify({ ...neu, dauerMs: 0 }).length);
   });
 
+  it('Z1–Z3: die aufgegangenen Methoden leiten auf die behaltenen um; gespeicherte Abläufe bleiben lesbar', () => {
+    const z = { partnerinterview: 'drei-schritt-interview', 'quellenkritik-check': 'quellenkritik-faktencheck', kopfstandmethode: 'reverse-brainstorming' };
+    for (const [alt, neu] of Object.entries(z)) {
+      expect(D.weiterleitungen?.[alt]).toBe(neu);
+      expect(D.bausteine.some((b) => b.kennung === alt), alt).toBe(false);
+    }
+    const index = new KennungIndex(D.bausteine.map((b) => [b.kennung, b] as const), D.weiterleitungen);
+    expect(index.get('kopfstandmethode')?.name).toBe('Reverse Brainstorming (Problemumkehr)');
+    // Ein vor der Zusammenführung gespeicherter Ablauf (wie im Browser gespeichert) wird beim Laden umgeschrieben und
+    // prüft wie derselbe Ablauf mit den behaltenen Methoden.
+    const gespeichert = {
+      typ: 'Arrangement',
+      name: 'Vor Z1–Z3',
+      reichweite: 'r3',
+      ablauf: {
+        typ: 'Sequenz',
+        teile: [
+          { typ: 'Einsatz', baustein: 'partnerinterview', dauerMin: 15 },
+          { typ: 'Einsatz', baustein: 'kopfstandmethode', dauerMin: 15 },
+          { typ: 'Alternative', optionen: [{ typ: 'Einsatz', baustein: 'quellenkritik-check', dauerMin: 20 }] }
+        ]
+      }
+    };
+    const neu = migrateKennungen(gespeichert, D.weiterleitungen);
+    for (const alt of Object.keys(z)) expect(JSON.stringify(neu)).not.toContain(`"${alt}"`);
+    const v = createValidator(D);
+    expect(v.validate(gespeichert as never, {})).toEqual(v.validate(neu as never, {}));
+  });
+
   it('zeigt nur auf vorhandene Methoden und nie von einer vorhandenen weg', () => {
     const ids = new Set(D.bausteine.map((b) => b.kennung));
     for (const [alt, neu] of Object.entries(D.weiterleitungen || {})) {

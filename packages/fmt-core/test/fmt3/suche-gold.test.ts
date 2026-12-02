@@ -8,6 +8,9 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { ladeSuche } from '../../src/fmt3/suche-laden.js';
+import { loadFmt3Data } from '../../src/fmt3/laden.js';
+import { suchdatenAusFmt3 } from '../../src/fmt3/suche-daten.js';
+import { erstelleSuche } from '../../src/fmt3/suche.js';
 import { Fmt3EingabeFehler } from '../../src/fmt3/vertrag.js';
 import type { Fmt3Suche, Fmt3Paareingabe } from '../../src/fmt3/suche.js';
 
@@ -41,12 +44,30 @@ function wirkungen(e: Eintrag): unknown[] {
 
 let suche: Fmt3Suche;
 beforeAll(() => {
-  suche = ladeSuche(DATA);
+  // Die Goldantworten stammen vom vollständigen gelieferten Katalog (315 Varianten): die Abnahme läuft daher ausdrücklich
+  // mit den Varianten der in Z1–Z3 aufgegangenen Methoden, die die App sonst nicht mehr führt.
+  // Ihre Bausteine sind gelöscht; Kurzbeschreibung und Durchführung (Textnähe) kommen aus aufgegangen_texte.json.
+  const ersatz = (JSON.parse(fs.readFileSync(path.join(HERE, 'aufgegangen_texte.json'), 'utf8')) as {
+    bausteine: Record<string, { kurzbeschreibung: string; durchfuehrung: unknown }>;
+  }).bausteine;
+  const baustein = (k: string) =>
+    ersatz[k] ?? (JSON.parse(fs.readFileSync(path.join(DATA, 'bausteine', `${k}.json`), 'utf8')) as { kurzbeschreibung?: unknown; durchfuehrung?: unknown });
+  suche = erstelleSuche(suchdatenAusFmt3(loadFmt3Data(DATA), baustein, { mitAufgegangenen: true }));
 });
 
 describe('Methodensuche FMT 3.0: Goldfälle des Referenzkerns', () => {
   it('enthält 120 Fälle', () => {
     expect(GOLD.faelle).toHaveLength(120);
+  });
+
+  it('mit Aufgegangenen 315 Varianten wie die Goldantworten, ohne (Standard der App) 312', () => {
+    const ein = { id: 'Z0', angaben: { handlung: 'act.recall' } };
+    const stand = (s: Fmt3Suche) => (s.beantworten(ein) as unknown as { katalogstand: { varianten: number } }).katalogstand.varianten;
+    expect(stand(suche)).toBe(315);
+    const app = ladeSuche(DATA);
+    expect(stand(app)).toBe(312);
+    const ids = (app.beantworten(ein) as unknown as Antwort).liste.map((e) => e.variant_id.split(':')[0]);
+    for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode']) expect(ids).not.toContain(k);
   });
 
   for (const fall of GOLD.faelle) {

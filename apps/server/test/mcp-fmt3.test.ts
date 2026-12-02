@@ -194,6 +194,13 @@ describe('MCP FMT 3.0', () => {
       expect(aussagen.every((a: { wert: unknown }) => typeof a.wert === 'string')).toBe(true);
       expect(aussagen.every((a: { pruefstand: string }) => /ungeprüft/i.test(a.pruefstand))).toBe(true);
     });
+    it('eine in Z1–Z3 aufgegangene Kennung führt zur behaltenen Methode und sagt das', async () => {
+      const { json } = await rufe('fmt3_method', { kennung: 'partnerinterview' });
+      expect(json.kennung).toBe('drei-schritt-interview');
+      expect(json.angefragt).toBe('partnerinterview');
+      expect(json.hinweis_kennung).toMatch(/aufgegangen/);
+    });
+
     it('unbekannte Kennung: Fehler', async () => {
       expect((await rufe('fmt3_method', { kennung: 'gibtsnicht' })).fehler).toBe(true);
     });
