@@ -3,6 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
+import { loadFmt3Data } from '../src/fmt3/laden.js';
 import { createValidator } from '../src/validate.js';
 import { createMatcher } from '../src/zuordnung.js';
 import { FMT_RULES } from '../src/rules.js';
@@ -230,7 +231,9 @@ export function ontologyTtl(D: FmtData): string {
     ['betreuungshinweis', 'xsd:string']
   ];
   literalProps.forEach(([p, t]) => {
-    out += `fmt:${p} a rdf:Property ;\n  rdfs:domain fmt:Baustein ;\n  rdfs:range ${t}${wfeld(p)} .\n\n`;
+    // gruppeMax null (keine Obergrenze) ergibt im JSON-LD keine Aussage; der Kommentar sagt das.
+    const kommentar = p === 'gruppeMax' ? ` ;\n  rdfs:comment ${lit('Obergrenze der Gruppengröße; fehlt sie (null), gibt es keine Obergrenze')}@de` : '';
+    out += `fmt:${p} a rdf:Property ;\n  rdfs:domain fmt:Baustein ;\n  rdfs:range ${t}${kommentar}${wfeld(p)} .\n\n`;
   });
   STEUERUNG_DIMS.forEach((d) => {
     out += `fmt:steuerung_${d} a rdf:Property ;\n  rdfs:domain fmt:Steuerungsprofil ;\n  rdfs:range skos:Concept ;\n  rdfs:label ${lit('Steuerung ' + d)}@de .\n\n`;
@@ -472,7 +475,7 @@ export function buildSchema(D: FmtData) {
       teamMin: { type: 'integer', minimum: 1 },
       teamMax: { type: 'integer', minimum: 1 },
       gruppeMin: { type: 'integer', minimum: 1 },
-      gruppeMax: { type: 'integer', minimum: 1 },
+      gruppeMax: { type: ['integer', 'null'], minimum: 1, description: 'null: keine Obergrenze der Gruppengröße' },
       vorbereitungMin: { type: 'integer', minimum: 0 },
       ungeeignetBeiStufe: vocabProp.ungeeignetBeiStufe,
       ungeeignetBeiVorwissen: vocabProp.ungeeignetBeiVorwissen,
@@ -752,6 +755,8 @@ export function buildAllArtefacts(rootDir: string) {
     weiterleitungen: D.weiterleitungen
   };
   write('catalog.bundle.json', json(bundle));
+  // FMT 3.0 (data/fmt3) für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.
+  write('fmt3.data.json', JSON.stringify(loadFmt3Data(dataDir)));
   return { version: D.VERSION, versionHash, blocks: D.bausteine.length, schemes: D.schemes.length + 1 };
 }
 

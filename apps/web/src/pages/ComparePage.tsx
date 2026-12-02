@@ -2,7 +2,7 @@ import { useCatalog } from '../data/CatalogContext.js';
 import { ProfileRadarSvg } from '../components/ProfileRadarSvg.js';
 import { ControlBars } from '../components/ControlBars.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
-import { istHilfe, type Baustein, type FacetMeta } from '@fmt/core';
+import { gruppenspanne, istHilfe, type Baustein, type FacetMeta } from '@fmt/core';
 import { raumEigenschaftLabel } from '../planner/rahmen.js';
 import { eignungNachWFeld } from '../planner/methodeRaster.js';
 import { EVIDENZBEZUG_KURZ } from '../planner/evidenz.js';
@@ -60,7 +60,7 @@ export function ComparePage() {
     { label: 'Dauer', va: `${a.dauerMin}–${a.dauerMax} min`, vb: `${b.dauerMin}–${b.dauerMax} min` },
     zeile('Termine', (x) => (x.termineMin != null ? `mindestens ${x.termineMin}` : 'ein Termin genügt')),
     { label: 'Vorbereitung', va: `${a.vorbereitungMin} min`, vb: `${b.vorbereitungMin} min` },
-    { label: 'Lerngruppe', va: `${a.gruppeMin}–${a.gruppeMax} Pers.`, vb: `${b.gruppeMin}–${b.gruppeMax} Pers.` },
+    { label: 'Lerngruppe', va: gruppenspanne(a, 'Pers.'), vb: gruppenspanne(b, 'Pers.') },
     zeile('Raumbedarf', raumbedarf),
     zeile('Schriftbedarf (Lernende …)', schriftbedarf),
     { label: 'Technik', va: `${labelOf('technikbedarf', a.technik)}${a.internet ? ', Internet' : ''}`, vb: `${labelOf('technikbedarf', b.technik)}${b.internet ? ', Internet' : ''}` },

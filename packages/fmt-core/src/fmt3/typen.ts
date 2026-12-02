@@ -1,0 +1,358 @@
+/**
+ * Typen der FMT-3.0-Daten unter data/fmt3 (Entwicklerpaket 3.0.0, unverändert übernommen).
+ * Die Felder heißen wie in den Paketdateien; wo die Dateien mehr tragen als die App liest, bleibt der Rest offen
+ * (Indexsignatur), damit nichts still verloren geht.
+ */
+
+/* ---------- Taxonomie: Merkmale F01–F55 und Sichten ---------- */
+
+/** Wertetyp eines Merkmals (merkmale_3.0.json, value_type). */
+export interface Wertetyp {
+  kind: 'text' | 'term_ref' | 'count' | 'record' | string;
+  vocabulary_id?: string;
+  record_type?: string;
+  permitted_term_ids?: string[];
+  local_term_kind?: string;
+  permitted_term_ids_scope?: string;
+  [k: string]: unknown;
+}
+
+/** Ein Merkmal der Taxonomie (F01–F55). */
+export interface Merkmal3 {
+  id: string;
+  canonical_predicate: string;
+  label_de: string;
+  subject_types: string[];
+  scope_de?: string;
+  value_type: Wertetyp;
+  unit: string | null;
+  definition_de: string;
+  required_when_de?: string;
+  multiple_value_logic_de?: string;
+  source_review_policy?: string;
+  source_refs?: string[];
+  decision_effect_de?: string;
+  missing_value_policy?: string;
+  coding_example_de: string;
+  counterexample_de: string;
+  legacy_facet_ids: string[];
+  validation_rules_de?: string[];
+  definition_review_status?: string;
+  value_schema?: unknown;
+  canonical_owner_area?: string;
+  canonical_owner_label_de?: string;
+  value_schema_note?: string;
+  eingabekategorien_3_0?: string[];
+  [k: string]: unknown;
+}
+
+/** Datei merkmale_3.0.json. */
+export interface MerkmaleDatei {
+  version: string;
+  registry_sha256: string;
+  attributes: Merkmal3[];
+}
+
+/** Kennungen der sechs Sichten in ihrer festen Reihenfolge. */
+export const SICHT_REIHENFOLGE = ['goals_contents', 'participants', 'activities', 'resources', 'time', 'feedback'] as const;
+export type SichtId = (typeof SICHT_REIHENFOLGE)[number];
+
+/** Eine Sicht mit Label und W-Fragen. */
+export interface Sicht {
+  label: string;
+  w: string[];
+}
+
+/** Zuordnung eines Merkmals zu seiner Standardsicht und weiteren Sichten. */
+export interface SichtZuordnung {
+  attribute_id: string;
+  default_view: SichtId;
+  additional_views: SichtId[];
+  display_rule?: string;
+}
+
+/** Datei sichten_3.0.json. */
+export interface Sichten {
+  version: string;
+  views: Record<SichtId, Sicht>;
+  assignments: SichtZuordnung[];
+  [k: string]: unknown;
+}
+
+/* ---------- Vokabulare ---------- */
+
+export interface Begriff {
+  id: string;
+  pref_label_de: string;
+  definition_de: string;
+  counterexample_de?: string;
+  aliases?: Array<{ label_de: string; type: string; automatic_label_normalization?: boolean }>;
+  distinctions_de?: string;
+  review_status?: string;
+  source_refs?: string[];
+  [k: string]: unknown;
+}
+
+/** Ein Vokabular (vokabulare/<id>_3.0.json); 36 Stück, wie im Register vokabulare_3.0.json. */
+export interface Vokabular {
+  id: string;
+  version: string;
+  label_de: string;
+  closure?: string;
+  max_terms_in_this_release?: number;
+  default_decision_use?: string;
+  notes_de?: string;
+  terms: Begriff[];
+  [k: string]: unknown;
+}
+
+/** Wertebereiche des Eingabevertrags (eingabevokabulare_3.0.json). */
+export interface Eingabevokabulare {
+  id: string;
+  version: string;
+  hinweis?: string;
+  absicht: Record<string, unknown>;
+  kategorien: Record<string, Record<string, unknown>>;
+  [k: string]: unknown;
+}
+
+/* ---------- Methodendatenbank ---------- */
+
+export type Rolle3 = 'bedingung' | 'angebot' | 'interpretation' | 'hinweis';
+export type AussageStatus = 'migriert' | 'korrigiert' | 'abgeleitet' | 'setzung (Pilot)' | 'vorschlag';
+export type Review3 = 'unreviewed' | 'reviewed';
+export type Suchfaehig = 'pilot' | 'vorschlag' | 'nein';
+
+/** Werte, die in den Methodendateien vorkommen (je Merkmal eine Form; siehe anzeige.ts). */
+export type AussageWert =
+  | string
+  | { min: number; max: number | null }
+  | { art: string; min_s: number; max_s: number }
+  | { termine_min: number }
+  | { ressource: string; je: string }
+  | { bedingung: string; wert: unknown }
+  | { granularitaet: string; reichweite_2_1: string }
+  | { vokabular: string; wert_2_1: string }
+  | Record<string, unknown>;
+
+/** Eine qualifizierte Aussage einer Methode zu einem Merkmal. */
+export interface Aussage {
+  merkmal: string;
+  wert: AussageWert;
+  rolle: Rolle3;
+  /** Nur bei Bedingungen: hart oder weich. */
+  kraft?: 'hart' | 'weich' | string;
+  review: Review3;
+  status: AussageStatus;
+  quelle: string;
+  hinweis?: string;
+}
+
+export interface Zusammenfuehrung {
+  id: string;
+  behalten?: string;
+  nimmt_auf?: string;
+  empfehlung: string;
+}
+
+/** Feldvorschläge der FMT-2.2-Prüfliste; wirken nie als Bedingung. */
+export interface Vorschlaege22 {
+  werte: Record<string, string>;
+  pruefstatus: Record<string, string>;
+  harte_filter_freigegeben: boolean;
+  pruefreihenfolge?: string;
+  pruefgruende?: string;
+  abweichung_zum_bestand: string[];
+  quelle: string;
+}
+
+export interface Evidenz3 {
+  grad: string;
+  befund: string;
+  geltung: string;
+  quelle: string;
+  richtung_vorschlag: string;
+  review: Review3;
+}
+
+/* ---------- Operative Projektion (liest die Suche) ---------- */
+
+export type Geltungsbereich = { time_window_ref?: string; [k: string]: unknown };
+
+/** Ein Fakt einer operativen Variante (Format des Pilotkatalogs). */
+export interface OperativerFakt {
+  key: string;
+  value: unknown;
+  scope: Geltungsbereich;
+  state: 'known' | string;
+  review: Review3;
+  source_refs: string[];
+  coverage: 'complete' | string;
+}
+
+/** Eine Bedingung einer operativen Variante. */
+export interface OperativeBedingung {
+  id: string;
+  key: string;
+  operator: 'ge' | 'le' | 'eq' | 'ne' | 'contains' | string;
+  expected: unknown;
+  force: 'hard' | 'soft';
+  scope: Geltungsbereich;
+  subject: 'context' | string;
+  source_refs: string[];
+}
+
+export interface OperativeVariante {
+  variant_id: string;
+  pattern_id: string;
+  granularity: 'activity' | 'sequence' | 'programme';
+  source_refs: string[];
+  label: string;
+  facts: OperativerFakt[];
+  requirements: OperativeBedingung[];
+  coverage: OperativerFakt;
+  _vorbereitung?: number;
+  [k: string]: unknown;
+}
+
+/** Eine Methode der Methodendatenbank 3.0 (data/fmt3/methoden/<kennung>.json). */
+export interface Methode3 {
+  kennung: string;
+  name: string;
+  alternativnamen: string[];
+  kurzbeschreibung: string;
+  status_2_1: string;
+  suchfaehig: Suchfaehig;
+  korrekturen: number[];
+  zusammenfuehrung: Zusammenfuehrung | null;
+  merkmale: Aussage[];
+  vorschlaege_2_2: Vorschlaege22 | null;
+  evidenz: Evidenz3[];
+  operativ: OperativeVariante[];
+  kuration_offen: string[];
+}
+
+/** Methode ohne operative Projektion (für die Web-App). */
+export type Methode3Anzeige = Omit<Methode3, 'operativ'>;
+
+/** Kopf der Methodendatenbank (methodendatenbank.kopf.json). */
+export interface MethodendatenbankKopf {
+  id: string;
+  version: string;
+  stand: string;
+  taxonomie: string;
+  quelle: string;
+  bedeutung: string;
+  zaehlung: { methoden: number; suchfaehig: Record<Suchfaehig, number>; aussagen: number };
+  reihenfolge: string[];
+  lieferung: { datei: string; sha256: string };
+  [k: string]: unknown;
+}
+
+/* ---------- Regeln: Eingabevertrag und Oberflächentexte ---------- */
+
+/** Eine Kategorie des Eingabevertrags. */
+export interface EingabeKategorie {
+  typ: 'aufzaehlung' | 'ganzzahl' | 'wahrheitswert' | 'liste' | 'text' | string;
+  werte?: string | Array<string | number>;
+  min?: number;
+  max?: number;
+  min_elemente?: number;
+  einheit?: string;
+  muster?: string;
+  merkmal: string;
+  schluessel: string;
+  rolle?: string;
+  akteur?: string;
+  kraft?: string;
+  geltung?: string;
+  benoetigt?: string;
+  hinweis?: string;
+  fmt_begriffe?: unknown;
+  [k: string]: unknown;
+}
+
+/** Eingabevertrag (regeln/eingabevertrag_3.0.json). */
+export interface Eingabevertrag {
+  id: string;
+  version: string;
+  stand: string;
+  zweck: string;
+  grundsaetze: string[];
+  absicht: { typ: string; werte: string[]; standard: string; labels: Record<string, string> };
+  kategorien: Record<string, EingabeKategorie>;
+  widersprueche: string[];
+  [k: string]: unknown;
+}
+
+/** Verbindliche Oberflächentexte (regeln/ui_texte_3.0.json). */
+export interface UiTexte {
+  id: string;
+  version: string;
+  stand: string;
+  zweck: string;
+  regel: string[];
+  klassen: Record<string, { label: string; erklaerung: string }>;
+  ursachen: Record<string, { label: string; vorlage: string }>;
+  datengrundlage: Record<string, string>;
+  zusagegrenzen: Record<string, string>;
+  rueckfragen: Record<string, string>;
+  verbotene_wendungen: string[];
+  erlaubte_ausnahmen: string[];
+  nicht_gestuetzt_verboten: string[];
+  differenzierung: Record<string, unknown>;
+  datenschutz: Record<string, unknown>;
+  [k: string]: unknown;
+}
+
+/** Eine Regeldatei, deren Inhalt die App (noch) nicht im Einzelnen typisiert. */
+export type Regeldatei = { id?: string; version: string; [k: string]: unknown };
+
+/* ---------- Alles zusammen ---------- */
+
+/**
+ * Klartexte der 2.1-Altwerte, die FMT 3.0 als F47-Klassifikation oder F46-Reichweite aufbewahrt
+ * (data/vocab.json, schemes): Schema-Kennung → Titel des Schemas und Wert → Label.
+ */
+export type Altwerte = Record<string, { titel: string; werte: Record<string, string> }>;
+
+export interface Fmt3Data {
+  /** Paketversion (data/fmt3/VERSION). */
+  version: string;
+  /** Prüfsumme des Referenzpakets (data/fmt3/REFERENZ.sha256, Übergabe Schritt 8). */
+  referenzSha256: string;
+  merkmale: Merkmal3[];
+  merkmaleRegisterSha256: string;
+  sichten: Sichten;
+  /** Die 36 Vokabulare, sortiert nach Kennung. */
+  vokabulare: Vokabular[];
+  vokabulareRegisterSha256: string;
+  eingabevokabulare: Eingabevokabulare;
+  eingabevertrag: Eingabevertrag;
+  uiTexte: UiTexte;
+  regeln: {
+    suche: Regeldatei;
+    projektion: Regeldatei;
+    baukasten: Regeldatei;
+    differenzierungFaelle: Regeldatei;
+    konformitaet: Regeldatei;
+    gegenproben: Regeldatei;
+    kuration: Regeldatei;
+  };
+  katalog: { datenkorrekturen: Regeldatei; katalogstand: Regeldatei };
+  taxonomie: { kennungenHistorie: Regeldatei; kompatibilitaet: Regeldatei };
+  /** JSON-Schemas des Pakets, nach Dateiname. */
+  schemas: Record<string, Record<string, unknown>>;
+  kopf: MethodendatenbankKopf;
+  /** Die 314 Methoden in der Reihenfolge des Kopfs. */
+  methoden: Methode3[];
+  altwerte: Altwerte;
+}
+
+/** Alles für die Web-App, ohne die operative Projektion der Methoden. */
+export interface Fmt3Bundle extends Omit<Fmt3Data, 'methoden'> {
+  methoden: Methode3Anzeige[];
+}
+
+/** Was die Anzeigehelfer brauchen (Fmt3Data oder Fmt3Bundle). */
+export type Fmt3Anzeigedaten = Pick<Fmt3Data, 'merkmale' | 'sichten' | 'vokabulare' | 'altwerte'>;

@@ -10,6 +10,7 @@ import type {
   SearchCriteria
 } from './types.js';
 import { raumFehlt, schriftFehlt } from './bedarf.js';
+import { passtGruppe } from './gruppe.js';
 import { ausschlussInSituation, kettenSchritt } from './alternativen.js';
 import { baueSituation } from './situation.js';
 import { erstelleRegeln } from './regeln.js';
@@ -186,7 +187,7 @@ export function createSearch(data: FmtData, validator?: FmtValidator): FmtSearch
         const gives = closure(b.nachbedingung || []);
         if (!want.every((z) => gives.has(z))) return false;
       }
-      if (given(k.gruppe) && (Number(k.gruppe) < b.gruppeMin || Number(k.gruppe) > b.gruppeMax)) return false;
+      if (given(k.gruppe) && !passtGruppe(b, Number(k.gruppe))) return false;
       if (given(k.maxVorbereitung) && b.vorbereitungMin > Number(k.maxVorbereitung)) return false;
       if (given(k.maxTechnik) && (techRank.get(b.technik) ?? 0) > (techRank.get(String(k.maxTechnik)) ?? 0)) return false;
       if (k.ohneInternet && b.internet) return false;

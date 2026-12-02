@@ -1,10 +1,9 @@
 {
   "status": "entwurf",
   "kennung": "werkstattunterricht",
-  "name": "Werkstattunterricht (Lernwerkstatt)",
+  "name": "Werkstattunterricht",
   "kurzbeschreibung": "Handlungsorientierte, thematisch gebündelte Lernumgebung mit vielfältigen Experimentier-, Gestaltungs- und Forschungsaufträgen rund um ein Oberthema.",
   "alternativname": [
-    "Lernwerkstatt",
     "Werkstattarbeit"
   ],
   "piktogramm": "projekt",

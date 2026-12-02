@@ -12,6 +12,10 @@
     "./load-data": {
       "types": "./dist/src/load-data.d.ts",
       "import": "./dist/src/load-data.js"
+    },
+    "./fmt3-laden": {
+      "types": "./dist/src/fmt3/laden.d.ts",
+      "import": "./dist/src/fmt3/laden.js"
     }
   },
   "scripts": {

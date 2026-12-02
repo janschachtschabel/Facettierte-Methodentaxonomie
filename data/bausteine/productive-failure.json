@@ -131,7 +131,7 @@
   "material": [
     "Reichhaltiges Problem mit mehreren Lösungswegen"
   ],
-  "gruppeMin": 6,
+  "gruppeMin": 1,
   "gruppeMax": 35,
   "vorbereitungMin": 90,
   "technik": "t-keine",
@@ -140,7 +140,7 @@
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-2",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
   ],
-  "hinweis": "Konzeptuelles Wissen; genug Vorwissen für eigene Lösungsansätze. Für Klassen 2 bis 5 und für fachübergreifende Fähigkeiten nicht belegt.",
+  "hinweis": "Konzeptuelles Wissen; genug Vorwissen für eigene Lösungsansätze. Für Klassen 2 bis 5 und für fachübergreifende Fähigkeiten nicht belegt. Bei sehr kleinen Gruppen typische Lösungsversuche vorbereitet einbringen: Die Konsolidierung lebt vom Vergleich mehrerer Ansätze.",
   "qualitaetsrisiko": [
     "Ohne Konsolidierung bleibt bloßes Scheitern"
   ],

@@ -124,7 +124,7 @@
     "KI-System mit Leitplanken und hinterlegtem Kursmaterial"
   ],
   "gruppeMin": 1,
-  "gruppeMax": 35,
+  "gruppeMax": null,
   "vorbereitungMin": 60,
   "technik": "t-einzeln",
   "internet": true,

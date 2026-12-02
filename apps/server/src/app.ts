@@ -8,6 +8,7 @@ import fastifyStatic from '@fastify/static';
 import { loadCatalogStore, type CatalogStore } from './catalog-store.js';
 import { loadConfig, type ServerConfig } from './config.js';
 import { registerApiRoutes } from './routes/api.js';
+import { registerApiV3Routes } from './routes/api-v3.js';
 import { registerLinkedDataRoutes } from './routes/linked-data.js';
 import { registerAssistantRoutes } from './routes/assistant.js';
 import { oehDisciplinesForFachbereich } from '@fmt/core';
@@ -83,6 +84,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   });
 
   registerApiRoutes(app, store, config);
+  registerApiV3Routes(app, store);
   registerLinkedDataRoutes(app, store);
   registerAssistantRoutes(app, store, config);
   setWloSubjectLookup((name) => store.subjects.schulfachUri(name));

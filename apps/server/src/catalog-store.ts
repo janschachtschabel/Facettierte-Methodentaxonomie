@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -24,7 +25,8 @@ import {
   type FmtSubjectDetector,
   createSubjectDetector
 } from '@fmt/core';
-import { KennungIndex } from '@fmt/core';
+import { KennungIndex, type fmt3 } from '@fmt/core';
+import { baueFmt3Bundle } from '@fmt/core/fmt3-laden';
 import { loadModel2VecClassifier, type Model2VecClassifier } from './embeddings/model2vec.js';
 
 export interface HybridTextClassification {
@@ -65,6 +67,39 @@ export interface CatalogStore {
   katalogJsonld: string;
   bausteineJsonld: Map<string, string>;
   beispieleJsonld: Map<string, string>;
+  /** FMT 3.0 (data/fmt3), einmal beim Start aus dist-data/fmt3.data.json geladen. */
+  fmt3: Fmt3Store;
+}
+
+export interface Fmt3Store {
+  data: fmt3.Fmt3Data;
+  /** Bündel für die Web-App (ohne operativ) und seine JSON-Form für GET /api/v3/katalog. */
+  bundle: fmt3.Fmt3Bundle;
+  bundleJson: string;
+  /** sha256 des Bündels; ETag und Versionsparameter v von /api/v3/katalog. */
+  versionHash: string;
+  etag: string;
+  /** Methoden nach Kennung; frühere Kennungen (weiterleitungen.json) führen zur aktuellen Methode. */
+  methodenById: Map<string, fmt3.Methode3>;
+}
+
+/** Lädt FMT 3.0 aus dist-data/fmt3.data.json (geschrieben von build-artefacts aus data/fmt3). */
+export function loadFmt3Store(distDataDir: string, weiterleitungen?: Record<string, string>): Fmt3Store {
+  const data = JSON.parse(fs.readFileSync(path.join(distDataDir, 'fmt3.data.json'), 'utf8')) as fmt3.Fmt3Data;
+  const bundle = baueFmt3Bundle(data);
+  const bundleJson = JSON.stringify(bundle);
+  const versionHash = crypto.createHash('sha256').update(bundleJson).digest('hex');
+  return {
+    data,
+    bundle,
+    bundleJson,
+    versionHash,
+    etag: `"${versionHash}"`,
+    methodenById: new KennungIndex(
+      data.methoden.map((m) => [m.kennung, m] as const),
+      weiterleitungen
+    )
+  };
 }
 
 /** Codes and labels of one vocabulary (flat or grouped), as /api/v1/meta and the MCP tool list_vocabularies give them. */
@@ -328,6 +363,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     anfrageSchemaJson,
     anfrageSchemaObj: JSON.parse(anfrageSchemaJson) as Record<string, unknown>,
     katalogJsonld: read(path.join('bausteine', 'katalog.jsonld')),
+    fmt3: loadFmt3Store(distDataDir, bundle.weiterleitungen),
     bausteineJsonld,
     beispieleJsonld
   };

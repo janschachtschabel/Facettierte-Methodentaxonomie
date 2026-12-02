@@ -18,6 +18,7 @@ export { createSubjectDetector, oehDisciplinesForFachbereich } from './fach.js';
 export type { DetectedSubject, FmtSubjectDetector, OehSubject, OehSubjectCrosswalk } from './fach.js';
 export * from './kennung.js';
 export * from './technik.js';
+export * from './gruppe.js';
 export { raumBietet, raumFehlt, nutztRaum, schriftFehlt, setztKiEin, ungedeckterBedarf, mehrTechnikAls } from './bedarf.js';
 export type { BedarfLuecke } from './bedarf.js';
 export * from './zielart.js';
@@ -55,3 +56,5 @@ export {
 } from './alternativen.js';
 export type { AlternativenKontext, AlternativenPruefung, GepruefteAlternative, KandidatAusschluss, TeilgruppenAlternative } from './alternativen.js';
 export { KI_OPTIONALE_ANGABEN, KI_PFLICHTANGABEN, MCP_HINWEISE, PFLICHTANGABEN_NAMEN } from './kiHinweise.js';
+// FMT 3.0 als Namensraum: der Name Merkmal ist im Bestand für das W-Raster aus 2.0 vergeben.
+export * as fmt3 from './fmt3/index.js';

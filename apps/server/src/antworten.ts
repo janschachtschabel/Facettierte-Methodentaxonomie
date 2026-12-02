@@ -1,4 +1,5 @@
 import {
+  personenspanne,
   DIFF_MATRIX_PERSONAS,
   FMT_GUARDRAILS,
   PFLICHTANGABEN_NAMEN,
@@ -38,6 +39,8 @@ export function methodenTreffer(store: CatalogStore, b: Baustein) {
     dauerMax: b.dauerMax,
     gruppeMin: b.gruppeMin,
     gruppeMax: b.gruppeMax,
+    /** Gruppengröße im Klartext; gruppeMax null heißt keine Obergrenze. */
+    gruppengroesse: personenspanne(b.gruppeMin, b.gruppeMax),
     technik: b.technik,
     lernfunktion: b.lernfunktion,
     anleitung: b.anleitung,
@@ -64,6 +67,7 @@ export function methodenDetail(store: CatalogStore, b: Baustein) {
   return {
     ...b,
     eintragsart: b.eintragsart || 'methode',
+    gruppengroesse: personenspanne(b.gruppeMin, b.gruppeMax),
     evidenzgrad: store.search.bestGrade(b),
     einordnung: einordnungInKetten(b, store.bundle.ketten),
     creator: store.bundle.creator,

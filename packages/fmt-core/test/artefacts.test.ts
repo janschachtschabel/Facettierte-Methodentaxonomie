@@ -7,6 +7,7 @@ import { Parser } from 'n3';
 import Ajv2020 from 'ajv/dist/2020.js';
 import jsonld from 'jsonld';
 import { loadFmtData } from '../src/load-data.js';
+import { loadFmt3Data } from '../src/fmt3/laden.js';
 import { VOCAB_PROPS } from '../scripts/build-artefacts.js';
 import type { CatalogBundle } from '../src/types.js';
 
@@ -239,5 +240,9 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
         expect(b.plot!.y, `${b.kennung} plot.y out of [0,3]`).toBeLessThanOrEqual(3);
       }
     }
+  });
+
+  it('dist-data/fmt3.data.json enthält die FMT-3.0-Daten wie loadFmt3Data (für den Server, der data/ nicht mitbringt)', () => {
+    expect(readJson('fmt3.data.json')).toEqual(JSON.parse(JSON.stringify(loadFmt3Data(DATA_DIR))));
   });
 });

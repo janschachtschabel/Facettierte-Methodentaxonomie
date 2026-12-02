@@ -1,11 +1,9 @@
 {
   "status": "entwurf",
   "kennung": "partnerinterview",
-  "name": "Partnerinterview (Drei-Schritt-Interview)",
+  "name": "Partnerinterview",
   "kurzbeschreibung": "Zwei Personen befragen sich wechselseitig zu einem Thema und stellen anschließend die Position ihres Gegenübers in einer Vierergruppe vor.",
   "alternativname": [
-    "Drei-Schritt-Interview",
-    "Three-Step Interview",
     "Wechselseitiges Interview"
   ],
   "piktogramm": "dialog",
