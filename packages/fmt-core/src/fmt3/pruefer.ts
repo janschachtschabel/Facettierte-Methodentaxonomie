@@ -11,6 +11,7 @@ const TRUSTED = new Set(['reviewed', 'user_stated']);
 const OPS = new Set(['eq', 'ne', 'contains', 'not_contains', 'in', 'not_in', 'ge', 'le']);
 /** Projektionsschlüssel (keine neuen F-Merkmale) und ihre Werttypen. */
 export const KEYS: Record<string, string> = {
+  // Zugriff nur über hatKey(): geerbte Namen wie toString sind keine Prüfschlüssel.
   actions: 'actions', participants: 'positive_integer',
   devices: 'nonnegative_integer', network: 'boolean',
   available_time_seconds: 'positive_number',
@@ -30,6 +31,7 @@ export const KEYS: Record<string, string> = {
   supervisors: 'nonnegative_integer', prior_knowledge: 'string',
   guidance: 'string', criteria: 'strings', methods: 'strings'
 };
+const hatKey = (k: unknown): k is string => typeof k === 'string' && Object.hasOwn(KEYS, k);
 const SCOPE_KEYS = new Set([
   'activity_ref', 'participant_set_ref', 'time_window_ref', 'material_ref', 'path_ref', 'location_ref',
   'plan_ref', 'plan_revision', 'pattern_ref', 'variant_ref', 'pattern_occurrence_ref',
@@ -188,7 +190,7 @@ function endlich(v: unknown): boolean {
 
 function gueltigerWert(key: unknown, v: unknown): boolean {
   if (typeof key !== 'string') return false;
-  const t = KEYS[key];
+  const t = hatKey(key) ? KEYS[key] : undefined;
   if (t === undefined) return true; // mitgeführte Erweiterung, nie als bekannte Prüfung ausgeführt
   switch (t) {
     case 'boolean':
@@ -281,7 +283,7 @@ function pruefeEingabeIntern(request: unknown, catalog: unknown): string[] {
     const k = r.key as string;
     const op = r.operator;
     const v = r.expected;
-    if (typeof k === 'string' && k in KEYS) {
+    if (typeof k === 'string' && hatKey(k)) {
       let good: boolean;
       if (op === 'contains' || op === 'not_contains') good = (KEYS[k] === 'strings' || KEYS[k] === 'actions') && gueltigerWert(k, [v]);
       else if (op === 'in' || op === 'not_in') good = Array.isArray(v) && v.length > 0 && v.every((x) => gueltigerWert(k, x));
@@ -371,7 +373,7 @@ export function evaluate(req: Anforderung, facts: Fakt[]): Befund {
     out.reason = 'Context metadata retained; it is not an eligibility constraint.';
     return out;
   }
-  if (!(req.key in KEYS)) {
+  if (!hatKey(req.key)) {
     out.reason = 'No implemented checker for this requirement; preserved unchanged.';
     return out;
   }

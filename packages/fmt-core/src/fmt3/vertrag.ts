@@ -8,7 +8,7 @@
  *   Schlüssel in `angaben` ist die Reihenfolge der Paare.
  * - Paarform (intern, Goldtests): `angaben: [[kategorie, wert], …]`; nur so lässt sich „Kategorie mehrfach“ ausdrücken.
  */
-import { pyGleich, pyIstInt, pyRepr, pyStr, pyTypname, pyVergleich } from './pythonform.js';
+import { kuerzeMeldung, MAX_TIEFE, pyGleich, pyIstInt, pyRepr, pyStr, pyTypname, pyVergleich, zuTief } from './pythonform.js';
 
 export interface Fmt3Kategorie {
   typ: string;
@@ -50,7 +50,7 @@ export interface Fmt3GepruefteEingabe {
 export class Fmt3EingabeFehler extends Error {
   readonly kategorie?: string;
   constructor(meldung: string, kategorie?: string) {
-    super(meldung);
+    super(kuerzeMeldung(meldung));
     this.name = 'Fmt3EingabeFehler';
     if (kategorie !== undefined) this.kategorie = kategorie;
   }
@@ -104,11 +104,13 @@ function zahl(sid: string, kategorie: string, w: unknown, lo: number, hi: number
   }
 }
 
-/** Python re.match mit `$`: verankert am Anfang; `$` passt auch vor einem abschließenden Zeilenumbruch. */
+/**
+ * Musterprüfung wie im Eingabeschema: verankert am Anfang, `$` nur am Ende des Textes.
+ * Bewusste Abweichung von der Referenz: Pythons `$` ließe einen abschließenden Zeilenumbruch durch ("mathe\n").
+ */
 function pyMatch(muster: string, w: string): boolean {
   const re = new RegExp(muster);
-  if (re.test(w) && w.search(re) === 0) return true;
-  return w.endsWith('\n') && muster.endsWith('$') && new RegExp(muster).test(w.slice(0, -1));
+  return re.test(w) && w.search(re) === 0;
 }
 
 /** Prüft einen genannten Wert gegen den Vertrag (Referenz `pruefe_wert`). Wirft; repariert nie. */
@@ -176,6 +178,7 @@ export function pruefeStruktur(sid: string, paare: Fmt3Paar[], absicht: unknown,
  * Liefert die Paare in genannter Reihenfolge; wirft `Fmt3EingabeFehler`.
  */
 export function pruefeEingabe(eingabe: unknown, vertrag: Fmt3Eingabevertrag, aktionen: ReadonlySet<string>): Fmt3GepruefteEingabe {
+  if (zuTief(eingabe)) throw new Fmt3EingabeFehler(`Eingabe ist tiefer als ${MAX_TIEFE} Ebenen geschachtelt; der Vertrag kennt nur einfache Werte und flache Listen`);
   const form = formPruefen(eingabe);
   const absicht = form.absichtGenannt ? form.absicht : vertrag.absicht.standard;
   pruefeStruktur(form.id, form.paare, absicht, vertrag);

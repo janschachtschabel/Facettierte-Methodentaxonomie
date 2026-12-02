@@ -1,6 +1,6 @@
 /**
  * Abnahme der TypeScript-Portierung der Methodensuche FMT 3.0 (Entscheidung D4) gegen die Goldantworten des
- * Referenzkerns (kern30.beantworten, Modus streng, Gesamtkatalog). Keine Toleranz außer bei der Textnähe (0.0011).
+ * Referenzkerns (kern30.beantworten, Modus streng, Gesamtkatalog). Keine Toleranz, auch nicht bei der Textnähe.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
 import fs from 'node:fs';
@@ -27,11 +27,7 @@ const VERDICHTET = ['variant_id', 'status', 'klasse', 'achsen', 'datengrundlage'
 function vergleicheRang(ist: Record<string, unknown>, soll: Record<string, unknown>, wo: string) {
   expect(Object.keys(ist), wo).toEqual(Object.keys(soll));
   for (const [k, w] of Object.entries(soll)) {
-    if (k === 'textnaehe_negativ') {
-      expect(Math.abs((ist[k] as number) - (w as number)), `${wo} ${k}: ${ist[k]} statt ${w}`).toBeLessThanOrEqual(0.0011);
-    } else {
-      expect(ist[k], `${wo} ${k}`).toEqual(w);
-    }
+    expect(ist[k], `${wo} ${k}`).toEqual(w);
   }
 }
 

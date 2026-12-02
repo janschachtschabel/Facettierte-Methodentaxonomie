@@ -109,6 +109,28 @@ function strRepr(s: string): string {
   return out + q;
 }
 
+/** Meldungen geben Eingaben wörtlich wieder; sehr große Eingaben werden dabei gekürzt (keine Megabyte-Antworten). */
+export const MAX_MELDUNG = 2000;
+export const kuerzeMeldung = (m: string): string => (m.length > MAX_MELDUNG ? m.slice(0, MAX_MELDUNG) + ' … (gekürzt)' : m);
+
+/** Größte Schachtelungstiefe, die eine Eingabe haben darf (Listen und Objekte zusammen). */
+export const MAX_TIEFE = 32;
+
+/** true, wenn ein JSON-Wert tiefer als `max` geschachtelt ist; ohne Rekursion, damit kein Stapelüberlauf möglich ist. */
+export function zuTief(v: unknown, max = MAX_TIEFE): boolean {
+  let ebene: unknown[] = [v];
+  for (let tiefe = 0; ebene.length; tiefe++) {
+    const naechste: unknown[] = [];
+    for (const x of ebene) {
+      if (typeof x !== 'object' || x === null) continue;
+      if (tiefe >= max) return true;
+      for (const y of Array.isArray(x) ? x : Object.values(x)) if (typeof y === 'object' && y !== null) naechste.push(y);
+    }
+    ebene = naechste;
+  }
+  return false;
+}
+
 /** repr() eines JSON-Werts wie in Python-Meldungen: 'text', True, None, [..], {'k': v}. */
 export function pyRepr(v: unknown): string {
   if (v === null || v === undefined) return 'None';

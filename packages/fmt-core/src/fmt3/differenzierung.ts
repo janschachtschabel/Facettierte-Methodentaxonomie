@@ -17,12 +17,14 @@
  * Nichts hier beurteilt Lernwirksamkeit oder Eignung für einzelne Lernende.
  */
 
+import { kuerzeMeldung, MAX_TIEFE, zuTief } from './pythonform.js';
+
 export const E50 = ['zugang', 'unterstuetzung', 'rolle', 'methodenwechsel'] as const;
 export type DiffArt = (typeof E50)[number];
 
 export class Fmt3DifferenzierungFehler extends Error {
   constructor(meldung: string) {
-    super(meldung);
+    super(kuerzeMeldung(meldung));
     this.name = 'Fmt3DifferenzierungFehler';
   }
 }
@@ -224,10 +226,28 @@ const sortiert = (xs: Iterable<string>): string[] => [...new Set(xs)].sort(vergl
 
 /** Elemente, die mehrfach vorkommen, je einmal, nach str sortiert (wie sorted({...}, key=str)). */
 function mehrfache(xs: unknown[]): unknown[] {
+  // Zählung über Schlüssel statt paarweisem Vergleich (linear). Der Schlüssel folgt == der Referenz:
+  // True == 1 und 1.0 == 1 fallen zusammen, Objekte sind unabhängig von der Schlüsselreihenfolge gleich.
+  const schluessel = (x: unknown): string => {
+    if (typeof x === 'boolean' || typeof x === 'number') return 'n' + Number(x);
+    if (typeof x === 'string') return 's' + x;
+    if (Array.isArray(x)) return '[' + x.map(schluessel).join('\u0001') + ']';
+    if (typeof x === 'object' && x !== null) {
+      return '{' + Object.keys(x).sort().map((k) => k + '\u0002' + schluessel((x as Obj)[k])).join('\u0001') + '}';
+    }
+    return 'N';
+  };
+  const zahl = new Map<string, number>();
+  const ks = xs.map(schluessel);
+  for (const k of ks) zahl.set(k, (zahl.get(k) ?? 0) + 1);
+  const gemeldet = new Set<string>();
   const doppelt: unknown[] = [];
-  for (const x of xs) {
-    if (xs.filter((y) => pyEq(x, y)).length > 1 && !doppelt.some((d) => pyEq(d, x))) doppelt.push(x);
-  }
+  xs.forEach((x, i) => {
+    if (zahl.get(ks[i])! > 1 && !gemeldet.has(ks[i])) {
+      gemeldet.add(ks[i]);
+      doppelt.push(x);
+    }
+  });
   return doppelt.sort((a, b) => vergleicheText(pyStr(a), pyStr(b)));
 }
 
@@ -284,6 +304,9 @@ export function erstelleDifferenzierungspruefung(vokabular: {
 
   /** Strenge Eingabeprüfung wie validiere() der Referenz; liefert die geprüften Daten in fester Form. */
   function validiere(anfrageRoh: unknown, varianteRoh: unknown, anpassungenRoh: unknown, verfuegbarRoh: unknown): Normiert {
+    if ([anfrageRoh, varianteRoh, anpassungenRoh, verfuegbarRoh].some((v) => zuTief(v))) {
+      throw new Fmt3DifferenzierungFehler(`Eingabe ist tiefer als ${MAX_TIEFE} Ebenen geschachtelt`);
+    }
     const f: string[] = [];
     /** Listenfeld mit Standardwert [] wie dict.get(k, []); ein anderer Typ ist ein Eingabefehler. */
     const liste = (o: Obj, k: string, name: string): unknown[] => {

@@ -6,7 +6,7 @@
  * Abweichungen von der Referenz nur in der Technik, nie im Ergebnis: Nachschlagen über Maps statt linearer Suche,
  * kein globaler Zustand (Kurationsmengen je Suche), Schlüssel je Kandidat einmal berechnet.
  */
-import { pruefeEingabe, type Fmt3Eingabe, type Fmt3Eingabevertrag, type Fmt3GepruefteEingabe, type Fmt3Paar } from './vertrag.js';
+import { Fmt3EingabeFehler, pruefeEingabe, type Fmt3Eingabe, type Fmt3Eingabevertrag, type Fmt3GepruefteEingabe, type Fmt3Paar } from './vertrag.js';
 import {
   aggregate,
   check,
@@ -534,6 +534,58 @@ interface Kurationsstand {
   eignungIds: Set<string>;
 }
 
+/** Eine geprüfte Kurationsaussage hat nicht die Form, die ihr Merkmal verlangt. Sie wird nie still umgedeutet. */
+export class Fmt3KurationFehler extends Error {
+  constructor(meldung: string) {
+    super(meldung);
+    this.name = 'Fmt3KurationFehler';
+  }
+}
+
+const VARIANT_REF = /^variant:[^:]+:[^:]+$/;
+
+/**
+ * Formprüfung einer geprüften Aussage vor der Anwendung. Die Referenz bricht bei solchen Aussagen mit einem
+ * Laufzeitfehler ab; hier ist es ein benannter Fehler, damit nie eine Aussage in einen falschen Zweig fällt.
+ */
+function pruefeKurationsaussage(a: Fmt3Aussage, i: number): void {
+  const wo = `Kurationsaussage ${i + 1} (${String(a?.attribute_id)})`;
+  const istObj = (v: unknown): v is Record<string, unknown> => typeof v === 'object' && v !== null && !Array.isArray(v);
+  const fehler = (m: string): never => {
+    throw new Fmt3KurationFehler(`${wo}: ${m}`);
+  };
+  if (!istObj(a.scope) || typeof a.scope.variant_ref !== 'string' || !VARIANT_REF.test(a.scope.variant_ref)) {
+    fehler('scope.variant_ref muss die Form variant:<methode>:<variante> haben');
+  }
+  const w = a.value;
+  switch (a.attribute_id) {
+    case 'F03':
+      if (typeof w !== 'string') fehler('Wert muss die Kennung einer Lernhandlung sein');
+      break;
+    case 'F05':
+      if (typeof w !== 'string' || !w.includes(':')) fehler('Wert muss eine Kennung der Form <vokabular>:<begriff> sein');
+      break;
+    case 'F44': {
+      if (!istObj(w) || !istObj(w.left) || typeof w.left.attribute_id !== 'string') fehler('Wert muss eine Beziehung mit left.attribute_id sein');
+      const links = ((w as Record<string, unknown>).left as Record<string, unknown>).attribute_id as string;
+      if (['F14', 'F37'].includes(links) && (!istObj((w as Record<string, unknown>).right) || !('literal' in ((w as Record<string, unknown>).right as object)))) {
+        fehler('Beziehung zu F14 oder F37 braucht right.literal');
+      }
+      break;
+    }
+    case 'F40':
+      if (typeof w === 'string') {
+        if (!Object.hasOwn(RAUM_VON, w)) fehler(`unbekannter Raumbegriff ${JSON.stringify(w)}`);
+      } else if (!istObj(w) || typeof w.local_term_ref !== 'string') fehler('Wert muss ein Raumbegriff oder ein Objekt mit local_term_ref sein');
+      break;
+    case 'F15':
+      if (!istObj(w) || typeof w.capability !== 'string') fehler('Wert muss ein Objekt mit capability sein');
+      break;
+    default:
+      break;
+  }
+}
+
 /** Wendet geprüfte Aussagen auf den (ungeprüften) Katalog an (Referenz `kuration_anwenden`). */
 export function kurationAnwenden(katalog: Fmt3Variante[], assertions: Fmt3Aussage[]): Kurationsstand {
   const kat = kopie(katalog);
@@ -541,6 +593,7 @@ export function kurationAnwenden(katalog: Fmt3Variante[], assertions: Fmt3Aussag
   const eignungIds = new Set<string>();
   const aussagen = assertions.filter((a) => a.review?.status === 'reviewed'); // ungeprüfte Daten heben nie hoch
   const jeVariante = new Map<string, Fmt3Aussage[]>();
+  aussagen.forEach(pruefeKurationsaussage);
   for (const a of aussagen) {
     const vref = (a.scope.variant_ref as string | undefined) ?? '';
     const teile = vref.split(':');
@@ -596,7 +649,14 @@ export function kurationAnwenden(katalog: Fmt3Variante[], assertions: Fmt3Aussag
 }
 
 // ------------------------------------------------------------------ Prüfen (ein Einstieg, symmetrisches Vertrauen)
-class PruefFehler extends Error {}
+/** Der Prüfer weist die aus Anfrage und Katalog gebaute Eingabe ab: ein Fehler in den Katalogdaten, kein Eingabefehler. */
+export class Fmt3PrueferFehler extends Error {
+  constructor(meldung: string) {
+    super(meldung);
+    this.name = 'Fmt3PrueferFehler';
+  }
+}
+const PruefFehler = Fmt3PrueferFehler;
 
 function pruefen(a: Anfrage, kandidaten: Kandidat[], modus: Fmt3Modus, kuratiertIds: Set<string>): Kandidatenergebnis[] {
   const res = check(sauber(a), kandidaten);
@@ -707,7 +767,7 @@ export function erstelleSuche(daten: Fmt3Suchdaten): Fmt3Suche {
   };
 
   function beantworten(eingabe: Fmt3Eingabe | Fmt3Paareingabe, modus: Fmt3Modus = 'streng'): Fmt3Antwort {
-    if (modus !== 'streng' && modus !== 'kuratiert') throw new Error(`Modus ${String(modus)} wird nicht angeboten (zulässig: streng, kuratiert); pilot gibt es nur in Tests der Referenz`);
+    if (modus !== 'streng' && modus !== 'kuratiert') throw new Fmt3EingabeFehler(`Modus ${String(modus)} wird nicht angeboten (zulässig: streng, kuratiert); pilot gibt es nur in Tests der Referenz`, 'modus');
     const geprueft = pruefeEingabe(eingabe, vertrag, aktionen);
     const a = anfrage(geprueft, vertrag);
     const handlung = hatHandlung(a);

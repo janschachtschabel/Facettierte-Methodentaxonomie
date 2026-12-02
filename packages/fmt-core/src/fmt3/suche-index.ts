@@ -20,6 +20,8 @@ export {
   erstelleSuche,
   dokumentText,
   kurationAnwenden,
+  Fmt3KurationFehler,
+  Fmt3PrueferFehler,
   FMT3_VERSION,
   ZUSAGEGRENZEN as FMT3_ZUSAGEGRENZEN,
   type Fmt3Antwort,
@@ -37,5 +39,5 @@ export {
   type Fmt3Suche,
   type Fmt3Variante
 } from './suche.js';
-export { pythonJson } from './pythonform.js';
+export { pythonJson, MAX_TIEFE as FMT3_MAX_TIEFE, MAX_MELDUNG as FMT3_MAX_MELDUNG } from './pythonform.js';
 export { sha256Hex } from './sha256.js';
