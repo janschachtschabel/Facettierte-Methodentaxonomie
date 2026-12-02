@@ -1,0 +1,92 @@
+/**
+ * Abnahme der TypeScript-Portierung der Methodensuche FMT 3.0 (Entscheidung D4) gegen die Goldantworten des
+ * Referenzkerns (kern30.beantworten, Modus streng, Gesamtkatalog). Keine Toleranz außer bei der Textnähe (0.0011).
+ */
+import { describe, it, expect, beforeAll } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import zlib from 'node:zlib';
+import { fileURLToPath } from 'node:url';
+import { ladeSuche } from '../../src/fmt3/suche-laden.js';
+import { Fmt3EingabeFehler } from '../../src/fmt3/vertrag.js';
+import type { Fmt3Suche, Fmt3Paareingabe } from '../../src/fmt3/suche.js';
+
+const HERE = path.dirname(fileURLToPath(import.meta.url));
+const DATA = path.resolve(HERE, '..', '..', '..', '..', 'data');
+
+type Eintrag = Record<string, unknown> & { variant_id: string; rang: Record<string, unknown> };
+type Antwort = Record<string, unknown> & { ergebnis: string; liste: Eintrag[] };
+type Fall = { satz: string; eingabe: Fmt3Paareingabe; antwort?: Antwort; fehler?: string };
+
+const GOLD = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(HERE, 'suche_gold.json.gz'))).toString('utf8')) as {
+  faelle: Fall[];
+};
+
+const VERDICHTET = ['variant_id', 'status', 'klasse', 'achsen', 'datengrundlage', 'praeferenzkonflikte', 'katalogvorbehalte', 'wuensche_unbelegt', 'offen'];
+
+function vergleicheRang(ist: Record<string, unknown>, soll: Record<string, unknown>, wo: string) {
+  expect(Object.keys(ist), wo).toEqual(Object.keys(soll));
+  for (const [k, w] of Object.entries(soll)) {
+    if (k === 'textnaehe_negativ') {
+      expect(Math.abs((ist[k] as number) - (w as number)), `${wo} ${k}: ${ist[k]} statt ${w}`).toBeLessThanOrEqual(0.0011);
+    } else {
+      expect(ist[k], `${wo} ${k}`).toEqual(w);
+    }
+  }
+}
+
+function wirkungen(e: Eintrag): unknown[] {
+  return (e.entscheidungsnachweis as { wirkung: unknown }[]).map((x) => x.wirkung);
+}
+
+let suche: Fmt3Suche;
+beforeAll(() => {
+  suche = ladeSuche(DATA);
+});
+
+describe('Methodensuche FMT 3.0: Goldfälle des Referenzkerns', () => {
+  it('enthält 120 Fälle', () => {
+    expect(GOLD.faelle).toHaveLength(120);
+  });
+
+  for (const fall of GOLD.faelle) {
+    it(`${fall.satz} ${fall.eingabe.id}`, () => {
+      if (fall.fehler !== undefined) {
+        let fehler: unknown;
+        try {
+          suche.beantworten(fall.eingabe);
+        } catch (e) {
+          fehler = e;
+        }
+        expect(fehler).toBeInstanceOf(Fmt3EingabeFehler);
+        expect((fehler as Error).message).toBe(fall.fehler);
+        return;
+      }
+      const soll = fall.antwort!;
+      const ist = suche.beantworten(fall.eingabe) as unknown as Antwort;
+      expect(ist.ergebnis).toBe(soll.ergebnis);
+      for (const k of ['anfrage', 'anfrage_ref', 'original_input', 'version']) expect(ist[k], k).toEqual(soll[k]);
+      if (soll.ergebnis === 'rueckfrage') {
+        expect(ist).toEqual(soll);
+        return;
+      }
+      expect(ist.katalogstand).toEqual(soll.katalogstand);
+      expect(ist.zusagegrenzen).toEqual(soll.zusagegrenzen);
+      expect(ist.naechste_frage).toEqual(soll.naechste_frage);
+      expect(ist.liste.map((e) => e.variant_id)).toEqual(soll.liste.map((e) => e.variant_id));
+      soll.liste.forEach((s, i) => {
+        const e = ist.liste[i];
+        const wo = `${fall.eingabe.id} #${i} ${s.variant_id}`;
+        for (const k of VERDICHTET) expect(e[k], `${wo} ${k}`).toEqual(s[k]);
+        vergleicheRang(e.rang, s.rang, wo);
+        if (i < 3) {
+          expect(e.nachweise, `${wo} nachweise`).toEqual(s.nachweise);
+          expect(e.entscheidungsnachweis, `${wo} entscheidungsnachweis`).toEqual(s.entscheidungsnachweis);
+        } else {
+          expect((e.nachweise as unknown[]).length, `${wo} n_nachweise`).toBe(s.n_nachweise);
+          expect(wirkungen(e), `${wo} wirkungen`).toEqual(s.wirkungen);
+        }
+      });
+    });
+  }
+});
