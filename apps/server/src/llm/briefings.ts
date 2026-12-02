@@ -730,9 +730,13 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   if (matched.modus === 'ablauf' && budget != null && (matched.pruefung?.dauerMin ?? 0) > budget) {
     const phase = store.matcher.zuordnen({ ...matchReq, modus: 'phase' });
     if (phase.modus === 'phase' && phase.vorschlaege.length) {
+      // Without a stated time the budget is the assumed lesson: say so, never present it as the request's time.
+      const zeitAngenommen = (matched.pflichtangaben?.angenommen || []).some((x) => x.feld === 'zeit');
       return {
         modus: 'phase' as const,
-        hinweis: `${budget} Minuten reichen nicht für einen vollständigen Ablauf (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
+        hinweis: zeitAngenommen
+          ? `Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${matched.pruefung?.dauerMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
+          : `${budget} Minuten reichen nicht für einen vollständigen Ablauf (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
         // The core's detector first, the topic guess of thema.ts last (an assumed subject stands in pflichtangaben).
         fach: args.fach?.trim() || phase.fach?.label || extracted.fach || undefined,
         thema,

@@ -66,4 +66,22 @@ describe('Szenariotest /plan: Befunde B1–B5 (REST und MCP)', () => {
     });
     expect((p.hinweise || []).some((h: string) => /kein Schriftbedarf angegeben/.test(h))).toBe(false);
   });
+
+  it('B3: ohne Zeitangabe stellt der Phasenhinweis keine erfundene Dauer als Angabe dar', async () => {
+    const text = 'Online-Seminar Erwachsenenbildung, 30 Teilnehmende verteilt, asynchron über eine Woche, Peer-Feedback zu Projektskizzen';
+    for (const p of [await rest({ text }), await mcp({ text })]) {
+      expect(p.modus).toBe('phase');
+      expect(p.erkannteKriterien.zeitMin).toBeUndefined();
+      expect(p.pflichtangaben.fehlt).toContain('zeit');
+      expect(p.hinweis).not.toMatch(/^\d+ Minuten reichen nicht/);
+      expect(p.hinweis).toMatch(/^Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von 45 Minuten angenommen; der kürzeste Ablauf braucht \d+ min\./);
+      expect(p.hinweis).toMatch(/Dauer angeben/);
+    }
+  });
+
+  it('B3: mit genannter Zeit bleibt der bisherige Hinweis', async () => {
+    const p = await rest({ text: 'Deutsch Klasse 1, 22 Kinder, 20 Minuten, Bildergeschichte beschreiben' });
+    expect(p.modus).toBe('phase');
+    expect(p.hinweis).toMatch(/^20 Minuten reichen nicht für einen vollständigen Ablauf/);
+  });
 });
