@@ -1442,6 +1442,8 @@ export function PlannerPage() {
   const zeilenMethoden = new Set(scenarioRows.map((r) => r.methodId));
   const ablaufRegelmeldungen = regelmeldungen.filter((m) => !m.baustein || !zeilenMethoden.has(m.baustein));
   const classSize = Number(gruppeSize) || Number(matchResult?.kriterien?.gruppe) || undefined;
+  // Minuten, um die der Ablauf das angegebene Zeitbudget überschreitet.
+  const ueberZeit = Math.max(0, (validation?.dauerMin ?? 0) - (arrangement.kontext?.zeitbudgetMin || Infinity));
   // Zahlen, die der Vorschlag im Freitext erkannt hat und die noch in keinem Feld stehen (Angebot zum Übernehmen).
   const ausTextAngebot: Array<{ label: string; setzen: () => void }> = [];
   {
@@ -2652,8 +2654,13 @@ export function PlannerPage() {
                     onClick={() => setShowValidationDetails((s) => !s)}
                   >
                     {validation.gueltig ? '✓ Ablauf stimmig' : `✕ ${nErr} zu prüfen`}
-                    {nWarn > 0 ? ` · ${nWarn} Hinweise` : ''}
+                    {nWarn > 0 ? ` · ${nWarn} ${nWarn === 1 ? 'Hinweis' : 'Hinweise'}` : ''}
                   </button>
+                  {ueberZeit > 0 && (
+                    <span role="status" style={{ color: 'var(--err)' }}>
+                      Der Ablauf braucht {validation.dauerMin} Minuten, angegeben sind {arrangement.kontext?.zeitbudgetMin}. Phasen kürzen oder streichen, oder mehr Zeit angeben.
+                    </span>
+                  )}
                   {offenePunkte > 0 && (
                     <>
                       <span>

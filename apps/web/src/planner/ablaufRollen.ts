@@ -59,7 +59,8 @@ export function rolleVonSchritt(text: string): Rolle {
   const t = text.trim().replace(/^(stufe|schritt|phase|runde|station)\s*\d+\s*(\([^)]*\))?\s*:\s*/i, '');
   // Für das Verb am Ende zählt der Hauptsatz: ohne Erläuterung nach dem Doppelpunkt und ohne Klammern am Schluss.
   const kern = t.replace(/:\s.*$/, '').replace(/\s*\([^)]*\)\s*\.?$/, '').replace(/\.$/, '');
-  const endetMit = (re: RegExp) => re.test(kern) || kern.split(/\s+(?:oder|und)\s+/).some((teil) => re.test(teil));
+  // Auch der erste Teilsatz vor einem Komma zählt („Frage zeigen, Ablenker aus …“).
+  const endetMit = (re: RegExp) => re.test(kern) || re.test(kern.split(',')[0]) || kern.split(/\s+(?:oder|und)\s+/).some((teil) => re.test(teil));
   if (LERNENDE_SUBJEKT.test(t)) return LEHRKRAFT_WORT.test(t) ? 'gemeinsam' : 'lernende';
   if (/^(die\s+)?(lehrkraft|lehrende|lehrperson)\b/i.test(t)) return 'lehrkraft';
   if (LEHRKRAFT_WORT.test(t)) return /\blernende\b/i.test(t) ? 'gemeinsam' : 'lehrkraft';

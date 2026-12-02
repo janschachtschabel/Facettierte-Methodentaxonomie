@@ -55,7 +55,7 @@ export function MethodenPruefung3({
                   </li>
                 ))}
               </ul>
-              {t.offen.length > 3 && <p className="bk-klein muted">Dazu {t.offen.length - 3} weitere offene Punkte (unten aufklappbar).</p>}
+              {t.offen.length > 3 && <p className="bk-klein muted">Dazu {t.offen.length - 3 === 1 ? "1 weiterer offener Punkt" : `${t.offen.length - 3} weitere offene Punkte`} (unten aufklappbar).</p>}
             </div>
           )}
           <p className="bk-klein" style={{ marginTop: 'var(--s3)' }}>
