@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
-import { createMatcher, createValidator } from '../src/index.js';
+import { createMatcher, createValidator, teilgruppenStichworte } from '../src/index.js';
 import type { MatchResult } from '../src/types.js';
 
 /**
@@ -110,6 +110,47 @@ describe('B4: Fehllesungen des Ziels', () => {
     expect(M.lesen('Irgendwas Aktivierendes zum Thema Klimawandel').kriterien.lernfunktion).toEqual(['orientierung']);
     expect(M.lesen('Mathe Klasse 8, 45 Minuten, Lernstand zu linearen Funktionen feststellen').kriterien.lernfunktion).toContain('diagnose');
     expect(M.lesen('Klasse 9, 45 Minuten, das eigene Lernen planen und reflektieren').kriterien.lernfunktion).toContain('metakognition');
+  });
+});
+
+describe('B5: Teilgruppen im Text', () => {
+  it('„zwei/einige Kinder können nicht lesen“ ist eine Teilgruppe, nicht die ganze Lerngruppe', () => {
+    for (const text of [
+      'Deutsch Klasse 1, 22 Kinder, 45 Minuten, Bildergeschichte, zwei Kinder können noch nicht lesen',
+      'Deutsch Klasse 1, 22 Kinder, 45 Minuten, Bildergeschichte, einige können noch nicht schreiben',
+      'Kunst Klasse 1, 20 Kinder, 45 Minuten, ein Kind kann noch nicht lesen',
+      'Deutsch Klasse 1, 22 Kinder, 45 Minuten, Bildergeschichte, 3 Kinder können noch nicht lesen'
+    ]) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toBeUndefined();
+    }
+    for (const text of [
+      'Deutsch Klasse 1, 22 Kinder, 20 Minuten, Bildergeschichte beschreiben, die Kinder können noch nicht lesen und schreiben',
+      'Klasse 1 Sachunterricht Pflanzen, 20 Kinder können noch nicht lesen, 45 Minuten',
+      'Sachunterricht Klasse 1, Jahreszeiten, Kinder können noch nicht lesen'
+    ]) {
+      expect(M.lesen(text).kriterien.ohneSchrift, text).toEqual(['lesen', 'schreiben']);
+    }
+  });
+
+  it('teilgruppenStichworte nennt nur das Stichwort aus dem Text, mit der Gruppe, wenn der Text sie anlegt', () => {
+    expect(
+      teilgruppenStichworte('Mathematik Klasse 8, 28 Lernende, Doppelstunde 90 Minuten, lineare Funktionen erklären und anwenden, zwei Lernende mit Hörbeeinträchtigung')
+    ).toEqual([{ stichwort: 'Hörbeeinträchtigung', gruppe: 'hoeren' }]);
+    expect(teilgruppenStichworte('Englisch Klasse 6, 26 Lernende, 45 Minuten, Vokabeln wiederholen und sichern, eine Schülerin im Rollstuhl')).toEqual([
+      { stichwort: 'im Rollstuhl', gruppe: 'motorik' }
+    ]);
+    expect(teilgruppenStichworte('Mathe Klasse 7, 45 Minuten Bruchrechnen, 26 Kinder, davon 5 DaZ-Kinder')).toEqual([{ stichwort: 'DaZ', gruppe: 'daz' }]);
+    expect(teilgruppenStichworte('Deutsch Klasse 1, 22 Kinder, 45 Minuten, zwei Kinder können noch nicht lesen')).toEqual([{ stichwort: 'können noch nicht lesen' }]);
+    expect(teilgruppenStichworte('Biologie Klasse 7, 45 Minuten, drei Lernende mit Förderbedarf')).toEqual([{ stichwort: 'Förderbedarf' }]);
+    expect(teilgruppenStichworte('Geschichte Klasse 8, 45 Minuten, einige mit geringem Sprachstand')).toEqual([{ stichwort: 'Sprachstand' }]);
+    expect(teilgruppenStichworte('Sport Klasse 6, 45 Minuten, ein Kind mit eingeschränkter Mobilität')).toEqual([{ stichwort: 'Mobilität' }]);
+    for (const text of [
+      'Mathe Klasse 7, 45 Minuten Brüche',
+      'Pflegeausbildung 2. Lehrjahr: Transfer vom Bett in den Rollstuhl üben, Skills Lab, 90 Minuten, 16 Auszubildende',
+      'Deutsch Klasse 1, 22 Kinder, die Kinder können noch nicht lesen'
+    ]) {
+      expect(teilgruppenStichworte(text), text).toEqual([]);
+    }
   });
 });
 

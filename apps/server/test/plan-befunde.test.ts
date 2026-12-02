@@ -79,6 +79,46 @@ describe('Szenariotest /plan: Befunde B1–B5 (REST und MCP)', () => {
     }
   });
 
+  it('B5: eine im Text genannte Teilgruppe bekommt einen Eintrag in hinweise, REST wie MCP', async () => {
+    const faelle: Array<[string, string]> = [
+      ['Mathematik Klasse 8, 28 Lernende, Doppelstunde 90 Minuten, lineare Funktionen erklären und anwenden, zwei Lernende mit Hörbeeinträchtigung', 'Hörbeeinträchtigung'],
+      ['Englisch Klasse 6, 26 Lernende, 45 Minuten, Vokabeln wiederholen und sichern, eine Schülerin im Rollstuhl', 'im Rollstuhl']
+    ];
+    for (const [text, stichwort] of faelle) {
+      for (const p of [await rest({ text }), await mcp({ text })]) {
+        const h = (p.hinweise as string[]).find((x) => x.startsWith('Im Text ist eine Teilgruppe genannt'));
+        expect(h, text).toBeTruthy();
+        expect(h).toContain(`(${stichwort})`);
+        expect(h).toMatch(/als Teilgruppe im Feld gruppen angeben\.$/i);
+        expect(h).not.toMatch(/geeignet|empfohlen|wirksam/);
+      }
+    }
+  });
+
+  it('B5: eine Teilgruppe, die der Text nicht anlegt, ist nicht in die Planung eingegangen', async () => {
+    const text = 'Deutsch Klasse 1, 22 Kinder, 45 Minuten, Bildergeschichte beschreiben, zwei Kinder können noch nicht lesen';
+    for (const p of [await rest({ text }), await mcp({ text })]) {
+      expect(p.erkannteKriterien.ohneSchrift).toBeUndefined();
+      expect(p.hinweise).toContain(
+        'Im Text ist eine Teilgruppe genannt (können noch nicht lesen); sie ist nicht in die Planung eingegangen. Als Teilgruppe im Feld gruppen angeben.'
+      );
+    }
+  });
+
+  it('B5: kein Eintrag, wenn gruppen übergeben ist oder der Text keine Teilgruppe nennt', async () => {
+    const mitGruppen = await rest({
+      text: 'Englisch Klasse 6, 26 Lernende, 45 Minuten, Vokabeln wiederholen und sichern, eine Schülerin im Rollstuhl',
+      gruppen: [
+        { id: 'regel', label: 'Klasse', count: 25 },
+        { id: 'motorik', label: 'Rollstuhl', count: 1, ohneBewegung: true }
+      ]
+    });
+    const ohne = await rest({ text: 'Englisch Klasse 6, 26 Lernende, 45 Minuten, Vokabeln wiederholen und sichern' });
+    for (const p of [mitGruppen, ohne]) {
+      expect((p.hinweise as string[]).some((x) => x.startsWith('Im Text ist eine Teilgruppe genannt'))).toBe(false);
+    }
+  });
+
   it('B3: mit genannter Zeit bleibt der bisherige Hinweis', async () => {
     const p = await rest({ text: 'Deutsch Klasse 1, 22 Kinder, 20 Minuten, Bildergeschichte beschreiben' });
     expect(p.modus).toBe('phase');

@@ -25,6 +25,7 @@ import type { FmtValidator } from './validate.js';
 import { begleitzielRegelmeldung, erstelleRegeln, lageRegelmeldungen, nachweisRegelmeldung, regelLageAus, sicherheitsRegelmeldung } from './regeln.js';
 import { createSemanticClassifier } from './semantic.js';
 import { detectMatrixTraitsFromText } from './differentiationMatrix.js';
+import { teilgruppeOhneSchrift } from './adaptScenario.js';
 import { createMentionDetector } from './mentions.js';
 import { createSubjectDetector, type DetectedSubject } from './fach.js';
 import { pickOrder, rankingGrade, softScore } from './ranking.js';
@@ -884,6 +885,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const m = re.exec(NEGATION_AWARE.has(feld) ? t : tPos);
       if (m) take(feld, fn(m), m[0].trim());
     });
+    // "zwei Kinder können noch nicht lesen" names a subgroup, not the whole group: it is no ohneSchrift of the request
+    // (subgroups come with the field gruppen; the plan notes the subgroup, Task B5).
+    const os = erkannt.findIndex((e) => e.feld === 'ohneSchrift');
+    if (os >= 0 && teilgruppeOhneSchrift(t)?.includes(erkannt[os].beleg)) {
+      delete kriterien.ohneSchrift;
+      erkannt.splice(os, 1);
+    }
     // A learning situation of vocational education (Paket D, D5) names the goal kind handlung, but only at the stage
     // berufsbildung (stated, or read from the text) and only when no goal kind or chain was read above and no action
     // verb names one ("Lernfeld 3: Netzwerk planen" stays a project): those are more specific and win.
