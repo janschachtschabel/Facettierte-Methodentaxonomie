@@ -14,6 +14,7 @@ import { fmt3 } from '@fmt/core';
 import { useFmt3 } from '../../data/Fmt3Context.js';
 import { FELD, SPRUNGZIEL, STUFEN_3, VORWISSEN_3, stufeLabel, type Fmt3Abbildung, type Fmt3Pruefangaben } from '../../planner/fmt3Eingabe.js';
 import { eintragTexte, klassenSchluessel, methodeVon, type SucheZustand } from './baukastenSuche.js';
+import { InfoKnopf } from '../InfoKnopf.js';
 import '../../styles/fmt3-baukasten.css';
 
 type Ui = fmt3.UiTexte;
@@ -45,12 +46,23 @@ export function Fmt3Datenschutz() {
 }
 
 /** Was in die 3.0-Prüfung eingeht und was nicht (nichts davon wird still verändert). */
-export function Fmt3Uebertragung({ abbildung, kompakt }: { abbildung: Fmt3Abbildung; kompakt?: boolean }) {
+export function Fmt3Uebertragung({ abbildung, kompakt, knapp }: { abbildung: Fmt3Abbildung; kompakt?: boolean; knapp?: boolean }) {
   const { uebertragen, nichtTeil } = abbildung;
+  const textHinweis = 'Aus der Beschreibung liest die Prüfung nichts ab; sie ordnet mit dem Text nur Methoden gleicher Klasse (Textnähe).';
+  const liste = (
+    <ul className="fmt3-bk-liste" aria-label="Nicht Teil der 3.0-Prüfung">
+      {nichtTeil.map((n, i) => (
+        <li key={`${n.feld}-${i}`}>
+          {n.feld}: <span className="muted">{n.grund}</span>
+        </li>
+      ))}
+    </ul>
+  );
   return (
     <div className="fmt3-bk-uebertragung" data-fmt3-bereich="uebertragung">
       <p className="fmt3-bk-zeile">
-        <strong>In die Prüfung nach FMT 3.0 gehen ein:</strong>{' '}
+        <strong>In die Prüfung nach FMT 3.0 gehen ein:</strong>
+        {knapp ? <InfoKnopf thema="Was in die Prüfung eingeht">{textHinweis}</InfoKnopf> : null}{' '}
         {uebertragen.length ? (
           <span>{uebertragen.map((u) => `${u.feld}: ${u.klartext}`).join(' · ')}</span>
         ) : (
@@ -58,25 +70,22 @@ export function Fmt3Uebertragung({ abbildung, kompakt }: { abbildung: Fmt3Abbild
         )}
       </p>
       {nichtTeil.length > 0 &&
-        (kompakt ? (
+        (knapp ? (
+          <details className="fmt3-bk-nichtteil">
+            <summary>Nicht Teil der 3.0-Prüfung ({nichtTeil.length})</summary>
+            {liste}
+          </details>
+        ) : kompakt ? (
           <p className="fmt3-bk-zeile muted">
             <strong>Nicht Teil der 3.0-Prüfung:</strong> {nichtTeil.map((n) => n.feld).join(' · ')}
           </p>
         ) : (
           <div className="fmt3-bk-zeile">
             <strong>Nicht Teil der 3.0-Prüfung:</strong>
-            <ul className="fmt3-bk-liste" aria-label="Nicht Teil der 3.0-Prüfung">
-              {nichtTeil.map((n, i) => (
-                <li key={`${n.feld}-${i}`}>
-                  {n.feld}: <span className="muted">{n.grund}</span>
-                </li>
-              ))}
-            </ul>
+            {liste}
           </div>
         ))}
-      <p className="fmt3-bk-zeile muted fmt3-bk-klein">
-        Aus der Beschreibung liest die Prüfung nichts ab; sie ordnet mit dem Text nur Methoden gleicher Klasse (Textnähe).
-      </p>
+      {knapp ? null : <p className="fmt3-bk-zeile muted fmt3-bk-klein">{textHinweis}</p>}
     </div>
   );
 }
@@ -113,12 +122,17 @@ export function Fmt3Schritt1({
     <fieldset className="fmt3-bk-schritt1" data-fmt3-bereich="lernhandlung">
       <legend>Was sollen die Lernenden selbst tun?</legend>
       <p className="muted fmt3-bk-klein" style={{ margin: '0 0 8px' }}>
-        Die Lernhandlung ist die Grundlage der Prüfung nach FMT 3.0. Sie wird nie aus deiner Beschreibung abgeleitet; ohne
-        sie prüft die Methodensuche keine Methode, sondern fragt nach.
+        Einzige Pflichtangabe für die Prüfung nach FMT 3.0.
       </p>
       <div className="fmt3-bk-felder">
-        <label className="fmt3-bk-feld">
-          Lernhandlung
+        <div className="fmt3-bk-feld">
+          <span className="fmt3-bk-feldkopf">
+            <label htmlFor={FELD.handlung}>Lernhandlung</label>
+            <InfoKnopf thema="Lernhandlung">
+              Die Lernhandlung ist die Grundlage der Prüfung nach FMT 3.0. Sie wird nie aus deiner Beschreibung abgeleitet; ohne sie prüft die
+              Methodensuche keine Methode, sondern fragt nach.
+            </InfoKnopf>
+          </span>
           <select
             id={FELD.handlung}
             value={werte.handlung}
@@ -131,7 +145,7 @@ export function Fmt3Schritt1({
               </option>
             ))}
           </select>
-        </label>
+        </div>
         <label className="fmt3-bk-feld">
           Zweite Lernhandlung (freiwillig)
           <select id={FELD.handlung2} value={werte.handlung2} disabled={!werte.handlung} onChange={(e) => onChange({ ...werte, handlung2: e.target.value })}>
@@ -213,11 +227,14 @@ export function Fmt3Schritt1({
           ))}
         </div>
         <p className="muted fmt3-bk-klein" style={{ margin: '6px 0 0' }}>
-          Diese Felder gibt es, weil die Skalen aus FMT 2.x (etwa Vorwissen gering, mittel, hoch) nicht eindeutig auf den
-          Eingabevertrag 3.0 passen. Leer heißt: nicht angegeben.
+          Leer heißt: nicht angegeben.
+          <InfoKnopf thema="Weitere Angaben">
+            Diese Felder gibt es, weil die Skalen aus FMT 2.x (etwa Vorwissen gering, mittel, hoch) nicht eindeutig auf den Eingabevertrag 3.0
+            passen.
+          </InfoKnopf>
         </p>
       </details>
-      <Fmt3Uebertragung abbildung={abbildung} />
+      <Fmt3Uebertragung abbildung={abbildung} knapp />
     </fieldset>
   );
 }

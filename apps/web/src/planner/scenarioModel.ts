@@ -142,7 +142,7 @@ export interface MaterialTypeOption {
 }
 
 export const MATERIAL_TYPES: MaterialTypeOption[] = [
-  { id: 'auto', label: 'Automatisch (passend zur FMT-Methode)', description: 'Wählt den optimalen Materialtyp aus Lernfunktion & Methode' },
+  { id: 'auto', label: 'Automatisch (nach der Methode der Phase)', description: 'Wählt den optimalen Materialtyp aus Lernfunktion & Methode' },
   { id: 'arbeitsblatt', label: 'Gestuftes Arbeitsblatt', description: 'Aufgaben in Basis-, Regel- und Vertiefungsniveau inkl. Lösungshinweisen' },
   { id: 'infoblatt', label: 'Strukturiertes Infoblatt', description: 'Kompakte Kernkonzepte, Beispiele & Leitfragen' },
   { id: 'quiz', label: 'Kurz-Quiz / Abruftest (ohne Notendruck)', description: 'Abruf- und Diagnosefragen inkl. Musterlösung & häufigen Fehlvorstellungen' },

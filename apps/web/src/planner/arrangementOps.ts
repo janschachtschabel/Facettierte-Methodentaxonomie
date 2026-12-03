@@ -483,6 +483,10 @@ export interface ExportOptions {
   rollenAblauf?: Array<{ titel: string; zeilen: string[] }>;
   /** Volle Druckfassung: was Teilgruppen anders tun, je eine Zeile. */
   teilgruppenAnpassungen?: string[];
+  /** Volle Druckfassung: der Plan „Wer macht was in welcher Phase“ als fertiges HTML (planTabelle.planModellHtml). */
+  planHtml?: string;
+  /** Volle Druckfassung: die nummerierten Anlagen als fertiges HTML, am Ende des Plans. */
+  anlagenHtml?: string;
   separateMaterialPagesInHtml?: boolean;
   scenarioRows?: Array<{
     key?: string;
@@ -827,6 +831,16 @@ function markdownToCleanHtml(md: string): string {
   return markdownToHtml(md, { mathOutput: 'mathml' });
 }
 
+/** Der Plan „Wer macht was“ steht vor dem thematischen Verlaufsplan (nach Titel und Rahmen), sonst nach dem Titel. */
+function mitPlan(htmlBody: string, planHtml: string | undefined): string {
+  if (!planHtml) return htmlBody;
+  const block = `<section class="plan-wer-box">${planHtml}</section>`;
+  const vor = htmlBody.search(/<h2[^>]*>\s*1\. Thematischer Verlaufsplan/);
+  if (vor >= 0) return `${htmlBody.slice(0, vor)}${block}${htmlBody.slice(vor)}`;
+  const nachTitel = htmlBody.indexOf('</h1>');
+  return nachTitel >= 0 ? `${htmlBody.slice(0, nachTitel + 5)}${block}${htmlBody.slice(nachTitel + 5)}` : `${block}${htmlBody}`;
+}
+
 export function exportArrangementHtmlHandout(
   arr: Arrangement,
   blocksById: Map<string, Baustein>,
@@ -903,6 +917,18 @@ export function exportArrangementHtmlHandout(
     .math-inline math { font-size: 1.04em; }
     .md-task-item { list-style: none; margin-left: -14px; }
     hr { border: none; border-top: 1px solid #C6D0C9; margin: 18px 0; }
+    .plan-wer caption { font-family: "Barlow Semi Condensed", Arial, sans-serif; font-weight: 700; font-size: 13.5pt; color: #2C5D8A; text-align: left; padding-bottom: 6px; }
+    .plan-wer th[scope="row"] { background: #fff; font-weight: 400; }
+    .plan-wer td ol { margin: 4px 0 0; padding-left: 16px; }
+    .plan-wer .ruhig { color: #4A5864; }
+    .plan-wer td:first-child { white-space: nowrap; }
+    .plan-phase { break-inside: avoid; page-break-inside: avoid; border-top: 1px solid #C6D0C9; padding-top: 4px; }
+    .plan-phase dl { display: grid; grid-template-columns: 9em 1fr; gap: 4px 12px; margin: 4px 0 10px; }
+    .plan-phase dt { font-family: "Barlow Semi Condensed", Arial, sans-serif; font-weight: 700; }
+    .plan-phase dd { margin: 0; }
+    .plan-phase dd ol { margin: 2px 0 0; padding-left: 16px; }
+    .anlagen-box { break-before: page; page-break-before: always; }
+    .anlagen li { margin: 6px 0; overflow-wrap: anywhere; }
     @media print {
       body { margin: 0; padding: 0; max-width: none; }
       a { color: #14212E; }
@@ -912,7 +938,8 @@ export function exportArrangementHtmlHandout(
 </head>
 <body>
 ${svgSection}
-${htmlBody}
+${mitPlan(htmlBody, options.planHtml)}
+${options.anlagenHtml ? `<section class="anlagen-box">${options.anlagenHtml}</section>` : ''}
 ${materialPagesHtml}
 </body>
 </html>`;

@@ -1,5 +1,5 @@
 /**
- * Andere Zusammenstellungen für dieselben Angaben (Paket 7). Der Kern liefert je Variantennummer einen Ablauf
+ * Alternative Zusammenstellungen für dieselben Angaben (Paket 7). Der Kern liefert je Variantennummer einen Ablauf
  * („Anderer Vorschlag“); hier werden daraus bis zu drei verschiedene gesammelt, Doppelte und der aktuelle Ablauf fallen
  * weg. Nichts wird übernommen, bis die Lehrkraft eine Zusammenstellung wählt.
  */
@@ -16,7 +16,7 @@ export interface Zusammenstellung {
 export const ablaufSchluessel = (a: Arrangement) => JSON.stringify(a.ablauf);
 
 /** Bis zu `max` verschiedene Abläufe außer dem aktuellen, in der Reihenfolge der Varianten des Kerns. */
-export function andereZusammenstellungen(
+export function alternativeZusammenstellungen(
   zuordnen: (variante: number) => MatchResult,
   aktuell: Arrangement,
   opts: { max?: number; versuche?: number } = {}

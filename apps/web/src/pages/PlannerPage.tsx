@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   detectLearnerGroupsFromText,
   detectMatrixTraitsFromText,
@@ -41,18 +41,22 @@ import { Blatt } from '../components/baukasten/Blatt.js';
 import { MehrAngabenFelder } from '../components/baukasten/MehrAngabenFelder.js';
 import { KlassenMarke } from '../components/baukasten/KlassenMarke.js';
 import { MethodenPruefung3 } from '../components/baukasten/MethodenPruefung3.js';
-import { Schrittleiste, type Station } from '../components/baukasten/Schrittleiste.js';
-import { Seitenleiste, type PhasenGruppe, type TauschZustand } from '../components/baukasten/Seitenleiste.js';
+import { Schrittleiste, type Station, type StationId } from '../components/baukasten/Schrittleiste.js';
+import { MaterialSchritt, type MaterialPhase } from '../components/baukasten/MaterialSchritt.js';
+import { AnlagenListe, PlanTabelle } from '../components/baukasten/PlanTabelle.js';
+import { InfoKnopf } from '../components/InfoKnopf.js';
+import { Seitenleiste, type TauschZustand } from '../components/baukasten/Seitenleiste.js';
 import { Vorschau } from '../components/baukasten/Vorschau.js';
 import { Zeitleiste, type SpurEintrag } from '../components/baukasten/Zeitleiste.js';
 import { TeilgruppenBahnen } from '../components/baukasten/TeilgruppenBahnen.js';
 import { useSchmal } from '../components/baukasten/useSchmal.js';
 import { ablaufNachRollen, rollenZeilen } from '../planner/ablaufRollen.js';
-import { andereZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
+import { alternativeZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
 import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
 import { tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
 import { ablehnSchluessel, teilgruppenSpur, zellenAn, type SpurZelle } from '../planner/teilgruppenSpur.js';
 import { zeitleistenModell, zeitSummen } from '../planner/zeitleiste.js';
+import { planModell, planModellHtml } from '../planner/planTabelle.js';
 import '../styles/baukasten.css';
 import { pruefeTeilgruppen3 } from '../planner/fmt3Teilgruppen.js';
 import { buildServerByokHeaders, isUserLlmConfigured, runDirectTranslate } from '../lib/directLlm.js';
@@ -94,6 +98,7 @@ import {
   buildScenarioRows,
   buildStructuredLessonText,
   extractSubjectAndTopic,
+  getOerWwwUrl,
   STANDARD_LEARNER_GROUPS,
   type GeneratedMaterialItem,
   type LearnerGroup,
@@ -130,8 +135,8 @@ import { ausschlussZeilen, genannteHilfenNamen } from '../planner/ausschluesse.j
 import { evidenzBezugBeiGrad } from '../planner/evidenz.js';
 import { situationsAnfrage, type KandidatenRahmen } from '../planner/kandidaten.js';
 
-/** Drei Stationen: 1 Vorhaben, 2 Ablauf (Arbeitsfläche mit Teilgruppen), 3 Szenario (Vorschau, Material, Entwurf). */
-type PlannerStep = 1 | 2 | 3 | 4;
+/** Fünf Stationen, je eine Aufgabe: 1 Vorhaben, 2 Methoden, 3 Teilgruppen, 4 Material, 5 Szenario. */
+type PlannerStep = StationId;
 
 interface DidacticApproachOption {
   id: string;
@@ -334,13 +339,14 @@ export function PlannerPage() {
   const [zelleAktiv, setZelleAktiv] = useState<{ stepKey: string; groupId: string } | null>(null);
   const [abgelehnt, setAbgelehnt] = useState<Set<string>>(() => new Set());
   const [neueSpur, setNeueSpur] = useState<string | null>(null);
-  const [materialAuf, setMaterialAuf] = useState(false);
   const [entwurfAuf, setEntwurfAuf] = useState(false);
   // Eine eingeschaltete Spur wird gleich geprüft (nach dem Rendern mit den neuen Gruppen).
   const [autoPruefen, setAutoPruefen] = useState(0);
   const pruefRef = useRef<(() => void) | null>(null);
   // Volle Druckfassung: Ablauf nach Rollen und Anpassungen der Teilgruppen, aus dem letzten Rendern.
-  const rollenFuerDruck = useRef<(() => { rollenAblauf: Array<{ titel: string; zeilen: string[] }>; teilgruppenAnpassungen: string[] }) | null>(null);
+  const rollenFuerDruck = useRef<
+    (() => { planHtml: string; anlagenHtml: string; rollenAblauf: Array<{ titel: string; zeilen: string[] }>; teilgruppenAnpassungen: string[] }) | null
+  >(null);
 
   useEffect(() => {
     if (!bundle) return;
@@ -607,7 +613,7 @@ export function PlannerPage() {
     fach, thema, didaktischerAnsatzLabel, lernziele, problemstellung, lehrkraefteInfo, raumzeitFilter, begleitziele, fmt3Aktionen,
     valuesOf, labelOf
   ]);
-  const fmt3Suche = useFmt3Suche(fmt3Abbildung.eingabe, Boolean(f3.fmt3) && step === 2);
+  const fmt3Suche = useFmt3Suche(fmt3Abbildung.eingabe, Boolean(f3.fmt3) && (step === 2 || step === 3));
 
   // Sprung aus einer Rückfrage zum Feld in Schritt 1: aufgeklappt, sichtbar und fokussiert.
   useEffect(() => {
@@ -1016,7 +1022,7 @@ export function PlannerPage() {
     setMatchResult(res);
     // Detected subgroups get their own notice in step 2; only the single-phase result mentions them here.
     const matrixHint = detectedMatrixTriggers.length
-      ? ` Erkannte Teilgruppen (${[...new Set(detectedMatrixTriggers)].join(', ')}) kommen im Ablauf bei den Teilgruppen dazu.`
+      ? ` Erkannte Teilgruppen (${[...new Set(detectedMatrixTriggers)].join(', ')}) kommen im Schritt Teilgruppen dazu.`
       : '';
     if (res.modus === 'ablauf' && res.arrangement) {
       setArrangement(res.arrangement);
@@ -1025,10 +1031,10 @@ export function PlannerPage() {
       templateFlowRef.current = auftrag?.art === 'beispiel' ? JSON.stringify(res.arrangement) : null;
       if (auftrag?.art === 'beispiel') {
         setMatchNotice(
-          `Beispiel „${auftrag.label}“ geladen: Vorschlag für deinen Ablauf: ${res.kette?.label}. Sieh ihn dir in Schritt 2 an oder überschreibe den Text mit deinem eigenen Vorhaben.`
+          `Beispiel „${auftrag.label}“ geladen: Vorschlag für deinen Ablauf: ${res.kette?.label}. Sieh ihn dir im Schritt Methoden an oder überschreibe den Text mit deinem eigenen Vorhaben.`
         );
       } else if (auftrag?.art === 'kette') {
-        setMatchNotice(`Neuer Vorschlag mit der Kette ${res.kette?.label}. Deine Angaben bleiben; sieh dir den Ablauf in Schritt 2 an.`);
+        setMatchNotice(`Neuer Vorschlag mit der Kette ${res.kette?.label}. Deine Angaben bleiben; sieh dir den Ablauf im Schritt Methoden an.`);
       } else {
         setMatchNotice(`Vorschlag für deinen Ablauf: ${res.kette?.label}. Du kannst ihn hier ansehen und anpassen.`);
         setStep(2);
@@ -1137,7 +1143,6 @@ export function PlannerPage() {
       setStep(3);
     } else {
       setResourceTab(tab);
-      setMaterialAuf(true);
       setStep(4);
     }
   };
@@ -1345,8 +1350,8 @@ export function PlannerPage() {
     setActiveSavedId(savedId);
     setShowSavedDrawer(false);
     setShowJsonImport(false);
-    // Open directly on Step 4 if a finished thematic scenario was imported, else Step 2
-    setStep(p.elaboration || (p.thematicRows && p.thematicRows.length > 0) ? 4 : 2);
+    // A finished thematic scenario opens on the step „Szenario“, everything else on „Methoden“.
+    setStep(p.elaboration || (p.thematicRows && p.thematicRows.length > 0) ? 5 : 2);
     setSaveNotice(label);
     setTimeout(() => setSaveNotice(null), 4000);
   };
@@ -1513,7 +1518,7 @@ export function PlannerPage() {
   // set up, with group size and learning action only as stated in step 1.
   const fmt3Handlungen = fmt3Abbildung.uebertragen.filter((u) => u.kategorie === 'handlung' || u.kategorie === 'handlung2').map((u) => String(u.wert));
   const fmt3Teilgruppen =
-    step === 2 && f3.fmt3 && pruefung && !adjustmentStale
+    step === 3 && f3.fmt3 && pruefung && !adjustmentStale
       ? pruefeTeilgruppen3({
           bundle: f3.fmt3,
           regelsatz: bundle.teilgruppen,
@@ -1623,17 +1628,6 @@ export function PlannerPage() {
         })
       };
     });
-  const phasenGruppen: PhasenGruppe[] = ausgewaehlteRow
-    ? spuren
-        .filter((s) => s.spur)
-        .map((s) => ({
-          gruppe: s.gruppe,
-          // Über alle Prüfantworten: auch eingebettete Methoden, Zweige, Begleitstrang und Wiederkehr.
-          geprueft: s.spur!.geprueft,
-          zellen: zellenAn(s.spur!, ausgewaehlteRow.key),
-          befund: fmt3Teilgruppen?.teilgruppen.find((t) => t.stepKey === ausgewaehlteRow.key && t.groupId === s.gruppe.id)
-        }))
-    : [];
   const klasseVon = (k: string) => (fmt3Suche.art === 'liste' ? fmt3Suche.antwort.liste.find((e) => methodeVon(e.variant_id) === k)?.klasse : undefined);
   const klassenLabel = (k: string) => f3.fmt3?.uiTexte.klassen[k]?.label ?? k;
   const klassen = klassenUebersicht(zeitModell.haupt.map((p) => klasseVon(p.methodId)));
@@ -1736,14 +1730,14 @@ export function PlannerPage() {
     fokusAufPhase();
   };
 
-  /** Andere Zusammenstellungen: bis zu drei verschiedene Abläufe des Kerns für dieselben Angaben. */
+  /** Alternative Zusammenstellungen: bis zu drei verschiedene Abläufe des Kerns für dieselben Angaben. */
   const zeigeAlternativen = () => {
     if (alternativen) {
       setAlternativen(null);
       return;
     }
     const request = buildStructuredMatchRequest();
-    setAlternativen(andereZusammenstellungen((v) => matcher.zuordnen({ ...request, variante: v }), arrangement));
+    setAlternativen(alternativeZusammenstellungen((v) => matcher.zuordnen({ ...request, variante: v }), arrangement));
   };
   const uebernimmZusammenstellung = (z: Zusammenstellung) => {
     setMatchResult(z.result);
@@ -1751,7 +1745,7 @@ export function PlannerPage() {
     resetFlowDerived();
     setAlternativen(null);
     setFocusedStepKey(null);
-    setMatchNotice(`Andere Zusammenstellung übernommen (Variante ${z.variante + 1}) für dieselben Angaben.`);
+    setMatchNotice(`Alternative Zusammenstellung übernommen (Variante ${z.variante + 1}) für dieselben Angaben.`);
     spurenNeuPruefen();
     fokusAufPhase();
   };
@@ -1781,11 +1775,7 @@ export function PlannerPage() {
     if (z.art === 'tausch' && z.vorschlag) undoAdjustments([z.vorschlag]);
     if (z.art === 'eigen') handleSubgroupMethodChange(z.stepKey, g.id, null);
   };
-  const spurSchalten = (id: string, an: boolean) => {
-    updateGroup(id, { active: an });
-    setNeueSpur(an ? id : null);
-    if (an && hasFlow) setAutoPruefen((n) => n + 1);
-  };
+
 
   const offeneGruppenVorschlaege = spuren.reduce((n, s) => n + (s.spur?.offen ?? 0), 0);
   /** „Alle offenen Vorschläge übernehmen“: jede offene Hilfe und jeden offenen Tausch der aktuellen Prüfung. */
@@ -1806,7 +1796,24 @@ export function PlannerPage() {
           .filter((z) => z.art !== 'gleich' && z.status === 'uebernommen')
           .map((z) => ({ gruppe: s.gruppe.label, text: z.ort ? `${z.ort}: ${z.text}` : z.text }))
       );
+  // Der fertige Plan „Wer macht was in welcher Phase“ (Schritt Szenario, volle Druckfassung) samt Anlagen.
+  const plan = planModell({
+    haupt: zeitModell.haupt,
+    neben: zeitModell.neben,
+    rows: scenarioRows,
+    bahnen: spuren,
+    subgroupMethods,
+    blocksById,
+    oerByStep,
+    generatedMaterials,
+    begriffe
+  });
+  const planSpalten = { lehrende: begriffe.lehrende, lernende: `${begriffe.lernende === 'Lernende' ? 'Lerngruppe' : begriffe.lernende} (alle)` };
   rollenFuerDruck.current = () => ({
+    ...(() => {
+      const h = planModellHtml(plan, planSpalten);
+      return { planHtml: h.plan, anlagenHtml: h.anlagen };
+    })(),
     rollenAblauf: zeitModell.haupt.map((p) => {
       const b = blocksById.get(p.methodId);
       return {
@@ -1859,38 +1866,70 @@ export function PlannerPage() {
     if (v || canPropose || matchResult) setMatchAuftrag({ nr: Date.now(), art: 'kette', label });
   };
 
+  // Schritt Material: je Phase des Hauptablaufs (mit eingebetteten Methoden und Zweigen) und außerhalb davon eine Zeile.
+  const materialPhasen: MaterialPhase[] = plan.zeilen.map((z) => {
+    const p = zeitModell.haupt.find((x) => x.key === z.key);
+    return {
+      key: z.key,
+      nr: z.nr,
+      phaseLabel: z.phaseLabel,
+      methode: z.methode,
+      minuten: z.minuten,
+      unter: p ? [...p.eingebettet, ...p.zweige] : [],
+      ...(z.neben ? { neben: true } : {}),
+      gruppen: plan.gruppen.flatMap((g) =>
+        (z.gruppen[g.id] || []).filter((e) => e.art === 'methode' && !e.offen).map((e) => `${g.label}: ${e.ort ? `${e.ort}: ` : ''}${e.titel}`)
+      )
+    };
+  });
+  const materialAktiv =
+    materialPhasen.find((p) => focusedStepKey && (p.key === focusedStepKey || p.unter.includes(focusedStepKey)))?.key ?? materialPhasen[0]?.key ?? null;
+  const materialZiel = focusedStepKey && scenarioRows.some((r) => r.key === focusedStepKey) ? focusedStepKey : materialAktiv;
+  const gesperrt = hasFlow ? {} : { gesperrt: 'Erst im Schritt Vorhaben einen Ablauf vorschlagen lassen' };
+  const materialGesamt = totalAttachedOer + generatedMaterials.length;
   const stationen: Station[] = [
-    { id: 1, label: 'Vorhaben', sub: 'Beschreiben, was du unterrichten willst' },
+    { id: 1, label: 'Vorhaben', sub: 'Was du unterrichten willst' },
     {
       id: 2,
-      label: 'Ablauf',
-      sub: hasFlow
-        ? `${zeitModell.haupt.length} ${zeitModell.haupt.length === 1 ? 'Phase' : 'Phasen'} für die ganze Klasse${
-            subgroups.length
-              ? ` · ${subgroups.length} ${subgroups.length === 1 ? 'Teilgruppe' : 'Teilgruppen'}${adjustmentsNow.length ? ` · ${adjustmentsNow.length} ${adjustmentsNow.length === 1 ? 'Methode' : 'Methoden'} angepasst` : ''}`
-              : ''
-          }`
-        : 'Ablauf für die ganze Klasse'
+      label: 'Methoden',
+      sub: hasFlow ? `${zeitModell.haupt.length} ${zeitModell.haupt.length === 1 ? 'Phase' : 'Phasen'} für die ganze Klasse` : 'Ablauf für die ganze Klasse'
     },
     {
       id: 3,
       label: 'Teilgruppen',
       sub: subgroups.length
-        ? `${subgroups.length} ${subgroups.length === 1 ? 'Teilgruppe' : 'Teilgruppen'}${offeneGruppenVorschlaege ? ` · ${offeneGruppenVorschlaege} offen` : ''}`
-        : 'Freiwillig: wer braucht etwas anderes?',
-      ...(hasFlow ? {} : { gesperrt: 'Erst in Schritt 1 einen Ablauf vorschlagen lassen' })
+        ? `${subgroups.length} ${subgroups.length === 1 ? 'Teilgruppe' : 'Teilgruppen'}${
+            adjustmentsNow.length ? ` · ${adjustmentsNow.length} ${adjustmentsNow.length === 1 ? 'Methode' : 'Methoden'} angepasst` : ''
+          }${offeneGruppenVorschlaege ? ` · ${offeneGruppenVorschlaege} offen` : ''}`
+        : 'Freiwillig',
+      ...gesperrt
     },
-    {
-      id: 4,
-      label: 'Szenario',
-      sub: 'Vorschau, KI-Feinschliff, Material, Druck',
-      ...(hasFlow ? {} : { gesperrt: 'Erst in Schritt 1 einen Ablauf vorschlagen lassen' })
-    }
+    { id: 4, label: 'Material', sub: materialGesamt ? `${materialGesamt} zugeordnet` : 'Je Phase zuordnen', ...gesperrt },
+    { id: 5, label: 'Szenario', sub: 'Plan, Anlagen, Druck', ...gesperrt }
   ];
-  const zuStation = (id: 1 | 2 | 3 | 4) => {
+  const zuStation = (id: StationId) => {
     setDetailBlatt(false);
     setStep(id);
+    // Ein neuer Schritt beginnt oben (nicht in jsdom, das scrollTo nicht kennt).
+    if (typeof window !== 'undefined' && !/jsdom/.test(navigator.userAgent)) window.scrollTo({ top: 0 });
   };
+  /** Fuß jedes Schritts: rechts genau ein Hauptknopf zum nächsten Schritt, davor ein ruhiges „Zurück“. */
+  const schrittFuss = (opts: { zurueck?: StationId; weiter?: { zu: StationId; text: string; gesperrt?: boolean }; neben?: ReactNode }) => (
+    <div className="bk-fuss no-print">
+      {opts.zurueck ? (
+        <button type="button" className="bk-btn" onClick={() => zuStation(opts.zurueck!)}>
+          Zurück
+        </button>
+      ) : null}
+      <span className="bk-fuss-luecke" />
+      {opts.neben}
+      {opts.weiter ? (
+        <button type="button" className="bk-btn bk-btn--haupt" disabled={opts.weiter.gesperrt} onClick={() => zuStation(opts.weiter!.zu)}>
+          {opts.weiter.text}
+        </button>
+      ) : null}
+    </div>
+  );
   const blattOffen = detailBlatt;
 
   /** Gemeinsame Angaben für die Studio-Teile (Teilgruppen, Material, Entwurf). */
@@ -1953,7 +1992,8 @@ export function PlannerPage() {
       pruefung3={
         ausgewaehlteRow ? <MethodenPruefung3 zustand={fmt3Suche} kennung={ausgewaehlteRow.methodId} abbildung={fmt3Abbildung} onSprung={springeZuFeld} /> : null
       }
-      gruppen={phasenGruppen}
+      gruppen={[]}
+      nurKlasse
       materialZahl={ausgewaehlteRow ? materialZahl(ausgewaehlteRow.key) : 0}
       tausch={tauschZustand}
       onTauschOeffnen={() => setTauschFuer((t) => (t === ausgewaehlteRow?.key ? null : (ausgewaehlteRow?.key ?? null)))}
@@ -1963,7 +2003,6 @@ export function PlannerPage() {
       onZuruecknehmen={abweichungZuruecknehmen}
       onMaterial={() => ausgewaehlteRow && jumpToResources('oer', ausgewaehlteRow.key)}
       onTeilgruppen={() => zuStation(3)}
-      teilgruppenZuerst={Boolean(zelleAktiv && zelleAktiv.stepKey === ausgewaehlteRow?.key)}
       klassenLabel={klassenLabel}
     />
   );
@@ -2145,8 +2184,7 @@ export function PlannerPage() {
             <div className="bk-einstieg-haupt">
             <h2 id="bk-einstieg-titel">Was möchtest du unterrichten?</h2>
             <p className="muted bk-measure" style={{ margin: 'var(--s2) 0 var(--s4)' }}>
-              Beschreibe dein Vorhaben in ein bis zwei Sätzen. Fach, Thema, Klasse und Zeit reichen schon. Daraus schlägt dir der Baukasten
-              einen Ablauf mit Methoden vor.
+              Ein bis zwei Sätze mit Fach, Thema, Klasse und Zeit reichen. Daraus schlägt dir der Baukasten einen Ablauf mit Methoden vor.
             </p>
             <textarea
               id={FELD.text}
@@ -2159,10 +2197,50 @@ export function PlannerPage() {
             />
             <Fmt3Datenschutz />
 
+            <fieldset className="bk-ansatz">
+              <legend>
+                Didaktischer Ansatz <span className="muted">(freiwillig{ansatzCodes.length ? `, ${ansatzCodes.length} gewählt` : ''})</span>
+              </legend>
+              <p className="muted bk-klein">
+                {ansatzCodes.length === 0 && !customAnsatzText.trim()
+                  ? 'Nichts ausgewählt: Die Methoden folgen allein deiner Beschreibung.'
+                  : 'Deine Auswahl lenkt die Methodenwahl in diese Richtung. Ein weiterer Klick nimmt sie heraus.'}
+              </p>
+              <div className="bk-marken">
+                <div className="bk-marken-gruppe" role="group" aria-label="Didaktische Ansätze auswählen">
+                {DIDACTIC_APPROACH_OPTIONS.filter((opt) => showAllApproaches || opt.featured || ansatzCodes.includes(opt.id)).map((opt) => {
+                  const active = ansatzCodes.includes(opt.id);
+                  return (
+                    <button key={opt.id} type="button" aria-pressed={active} className="bk-marke" onClick={() => toggleAnsatzCode(opt.id)}>
+                      <span aria-hidden="true">{active ? '✓' : '+'}</span>
+                      {opt.label}
+                    </button>
+                  );
+                })}
+                </div>
+                <button type="button" className="bk-link bk-klein bk-marken-mehr" aria-expanded={showAllApproaches} onClick={() => setShowAllApproaches((x) => !x)}>
+                  {showAllApproaches ? 'Weniger Ansätze' : `${DIDACTIC_APPROACH_OPTIONS.filter((o) => !o.featured).length} weitere Ansätze`}
+                </button>
+              </div>
+              {showAllApproaches && (
+                <input
+                  type="text"
+                  className="bk-feld bk-ansatz-eigen"
+                  aria-label="Optional eigener didaktischer Ansatz"
+                  value={customAnsatzText}
+                  onChange={(e) => {
+                    setPresetContextSource(null);
+                    setCustomAnsatzText(e.target.value);
+                  }}
+                  placeholder="Eigener Ansatz (z. B. Service Learning, Flipped Classroom, Montessori)"
+                />
+              )}
+            </fieldset>
+
             <div className="bk-einstieg-aktionen">
               {llmAvailable ? (
                 <>
-                  <button type="button" className="bk-btn bk-btn--haupt" disabled={busyAi || !canPropose} onClick={() => void runAiTranslate()}>
+                  <button type="button" className={hasFlow ? 'bk-btn' : 'bk-btn bk-btn--haupt'} disabled={busyAi || !canPropose} onClick={() => void runAiTranslate()}>
                     {busyAi ? 'Vorschlag wird erstellt…' : '✨ Ablauf vorschlagen'}
                   </button>
                   <button
@@ -2176,7 +2254,7 @@ export function PlannerPage() {
                   </button>
                 </>
               ) : (
-                <button type="button" className="bk-btn bk-btn--haupt" disabled={!canPropose} onClick={() => runDeterministicMatch()}>
+                <button type="button" className={hasFlow ? 'bk-btn' : 'bk-btn bk-btn--haupt'} disabled={!canPropose} onClick={() => runDeterministicMatch()}>
                   Ablauf vorschlagen
                 </button>
               )}
@@ -2191,11 +2269,6 @@ export function PlannerPage() {
               >
                 {llmAvailable ? `KI aktiv (${userLlmActive ? byok.model || byok.provider : meta?.llmModel || 'Server'})` : 'Arbeitet ohne KI · KI verbinden'}
               </button>
-              {hasFlow && (
-                <button type="button" className="bk-link" style={{ marginLeft: 'auto' }} onClick={() => setStep(2)}>
-                  Weiter zum Ablauf
-                </button>
-              )}
             </div>
             {!canPropose && !hasFlow && (
               <p className="muted bk-klein" style={{ marginTop: 'var(--s2)' }}>
@@ -2386,11 +2459,17 @@ export function PlannerPage() {
             <Fmt3Schritt1 werte={fmt3Werte} onChange={setFmt3Werte} abbildung={fmt3Abbildung} />
             {/* Room: a required detail, visible in step 1 (spec §8), with the properties it offers. */}
             <div className="planner-raum bk-einstieg-raum">
-              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
-                Raum
+              <span className="bk-feldkopf">
+                <label htmlFor={FELD.raum}>Raum</label>
+                {!raum && (
+                  <InfoKnopf thema="Raum" rechts>
+                    Steht der Raum nicht im Text, nimmt der Baukasten einen Raum an (meist den Klassenraum, im Fach Sport die Sporthalle) und sagt es dir.
+                  </InfoKnopf>
+                )}
+              </span>
                 <select
                   id={FELD.raum}
-                  aria-label="Raum"
+                  className="bk-feld"
                   style={{ width: '100%' }}
                   value={raum}
                   onChange={(e) => {
@@ -2406,7 +2485,6 @@ export function PlannerPage() {
                     </option>
                   ))}
                 </select>
-              </label>
               {raum ? (
                 <fieldset style={{ border: 0, padding: 0, margin: '8px 0 0' }}>
                   <legend className="muted" style={{ fontSize: 13, padding: 0, marginBottom: 4 }}>
@@ -2432,11 +2510,7 @@ export function PlannerPage() {
                     })}
                   </div>
                 </fieldset>
-              ) : (
-                <p className="muted" style={{ fontSize: 13, margin: '4px 0 0' }}>
-                  Steht der Raum nicht im Text, nimmt der Baukasten einen Raum an (meist den Klassenraum, im Fach Sport die Sporthalle) und sagt es dir.
-                </p>
-              )}
+              ) : null}
             </div>
             </aside>
             </div>
@@ -2477,51 +2551,6 @@ export function PlannerPage() {
                   );
                 })}
               </div>
-                </div>
-              </details>
-              <details className="bk-auf">
-                <summary>Didaktischer Ansatz (freiwillig){ansatzCodes.length ? <small>{ansatzCodes.length} gewählt</small> : null}</summary>
-                <div className="bk-auf-inhalt">
-              <p className="muted" style={{ fontSize: 13, margin: '0 0 8px' }}>
-                {ansatzCodes.length === 0 && !customAnsatzText.trim()
-                  ? 'Nichts ausgewählt: Der Baukasten wählt die Methoden allein nach deiner Beschreibung. Klicke einen Ansatz an, wenn du eine Richtung vorgeben möchtest.'
-                  : 'Deine Auswahl lenkt die Methodenwahl in diese Richtung. Ein weiterer Klick nimmt sie wieder heraus.'}
-              </p>
-              <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }} role="group" aria-label="Didaktische Ansätze auswählen">
-                {DIDACTIC_APPROACH_OPTIONS.filter((opt) => showAllApproaches || opt.featured || ansatzCodes.includes(opt.id)).map((opt) => {
-                  const active = ansatzCodes.includes(opt.id);
-                  return (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      aria-pressed={active}
-                      className={`diff-chip-toggle ${active ? 'is-active' : ''}`}
-                      onClick={() => toggleAnsatzCode(opt.id)}
-                    >
-                      <span>{active ? '✓' : '+'}</span>
-                      {opt.label}
-                    </button>
-                  );
-                })}
-              </div>
-              {showAllApproaches && (
-                <input
-                  type="text"
-                  aria-label="Optional eigener didaktischer Ansatz"
-                  style={{ width: '100%', marginTop: 8, fontSize: 13.5 }}
-                  value={customAnsatzText}
-                  onChange={(e) => {
-                    setPresetContextSource(null);
-                    setCustomAnsatzText(e.target.value);
-                  }}
-                  placeholder="Eigener Ansatz (z. B. Service Learning, Flipped Classroom, Montessori)"
-                />
-              )}
-                <button type="button" className="diff-preset-link" onClick={() => setShowAllApproaches((s) => !s)}>
-                  {showAllApproaches
-                    ? 'Weniger Ansätze anzeigen ▲'
-                    : `+ ${DIDACTIC_APPROACH_OPTIONS.filter((o) => !o.featured).length} weitere Ansätze anzeigen ▾`}
-                </button>
                 </div>
               </details>
           {/* Optional Expandable Structured Inputs */}
@@ -2601,10 +2630,11 @@ export function PlannerPage() {
             />
           </details>
             </div>
+            {hasFlow ? schrittFuss({ weiter: { zu: 2, text: 'Weiter zu Methoden' } }) : null}
           </section>
         )}
 
-        {/* ================================================================ 2 · ABLAUF (Arbeitsfläche) */}
+        {/* ================================================================ 2 · METHODEN (Ablauf für die ganze Klasse) */}
         {step === 2 && (
           <section aria-labelledby="bk-ablauf-titel">
             <div className="bk-arbeitskopf">
@@ -2659,9 +2689,6 @@ export function PlannerPage() {
                     </select>
                   </label>
                 )}
-                <button type="button" className="bk-btn bk-btn--haupt" disabled={!hasFlow} onClick={() => zuStation(4)}>
-                  Zur Vorschau
-                </button>
               </div>
             </div>
 
@@ -2684,7 +2711,7 @@ export function PlannerPage() {
                   <p>
                     Fehlt noch: {verstanden?.fehlt.map((f) => f.label).join(', ')}.{' '}
                     <button type="button" className="bk-link" onClick={() => zuStation(1)}>
-                      In Schritt 1 ergänzen
+                      Im Schritt Vorhaben ergänzen
                     </button>
                   </p>
                 ) : rueckfrage.art === 'handlung' ? (
@@ -2844,28 +2871,17 @@ export function PlannerPage() {
                     onWahl={waehlePhase}
                     onBewegen={bewegePhase}
                     markeVon={f3.fmt3 ? markeVon : undefined}
-                    spuren={spuren}
-                    veraltet={adjustmentStale}
-                    onSchalten={spurSchalten}
-                    onAnzahl={(id, n) => updateGroup(id, { count: n })}
-                    onZelle={(stepKey, groupId) => {
-                      setFocusedStepKey(stepKey);
-                      setZelleAktiv({ stepKey, groupId });
-                      if (schmal) setDetailBlatt(true);
-                    }}
-                    onPruefen={runMethodAdjustment}
-                    onEinrichten={() => zuStation(3)}
-                    zelleAktiv={zelleAktiv}
+                    spuren={[]}
+                    veraltet={false}
+                    onSchalten={() => {}}
+                    onAnzahl={() => {}}
+                    onZelle={() => {}}
+                    onPruefen={() => {}}
                   />
-                  {subgroups.length > 0 && !pruefungJetzt && (
-                    <p className="muted bk-klein" style={{ marginTop: 'var(--s3)' }}>
-                      Teilgruppen ({subgroups.map((g) => g.label).join(', ')}) sind vorgemerkt. Ihre Spuren zeigen nach der Prüfung nur, wo sie anders arbeiten als alle.
-                    </p>
-                  )}
                   {matchResult?.modus === 'ablauf' && (
                     <div className="bk-aktionen" style={{ marginTop: 'var(--s5)' }}>
                       <button type="button" className="bk-btn bk-btn--klein" aria-expanded={Boolean(alternativen)} onClick={zeigeAlternativen}>
-                        Andere Zusammenstellungen zeigen
+                        Alternative Zusammenstellungen zeigen
                       </button>
                     </div>
                   )}
@@ -2881,14 +2897,14 @@ export function PlannerPage() {
                   )}
                 </div>
                 {schmal ? (
-                  <p className="muted bk-klein">Tippe eine Phase an: Ablauf nach Rollen, Prüfung und Teilgruppen öffnen sich als Blatt.</p>
+                  <p className="muted bk-klein">Tippe eine Phase an: Ablauf nach Rollen, Prüfung und „Methode tauschen“ öffnen sich als Blatt.</p>
                 ) : (
                   seitenleiste
                 )}
               </div>
             ) : (
               <p className="bk-measure" style={{ marginTop: 'var(--s5)' }}>
-                Lass dir in Schritt 1 einen Ablauf vorschlagen oder stelle unten unter „Ablauf als Tabelle und Methoden umstellen“ selbst Methoden zusammen.
+                Lass dir im Schritt Vorhaben einen Ablauf vorschlagen oder stelle unten unter „Ablauf als Tabelle und Methoden umstellen“ selbst Methoden zusammen.
               </p>
             )}
 
@@ -2990,7 +3006,7 @@ export function PlannerPage() {
                       ))}
                     </ul>
                     <button type="button" className="bk-link bk-klein" onClick={() => zuStation(1)}>
-                      ← Angaben in Schritt 1 ändern
+                      ← Angaben im Schritt Vorhaben ändern
                     </button>
                   </section>
                 )}
@@ -3064,7 +3080,7 @@ export function PlannerPage() {
                   <section aria-label="Genannte Hilfen" style={{ marginTop: 'var(--s4)' }}>
                     <strong>Genannte Hilfen: {hilfenNamen.join(', ')}</strong>
                     <p className="bk-klein" style={{ marginTop: 'var(--s1)' }}>
-                      Eine Hilfe ist keine eigene Phase. Du ordnest sie im Ablauf bei den Teilgruppen den Phasen zu, für die ganze Klasse oder für eine Teilgruppe.
+                      Eine Hilfe ist keine eigene Phase. Du ordnest sie im Schritt Teilgruppen den Phasen zu, für die ganze Klasse oder für eine Teilgruppe.
                     </p>
                   </section>
                 )}
@@ -3073,6 +3089,11 @@ export function PlannerPage() {
                 )}
               </Abschnitt>
             </div>
+            {schrittFuss({
+              zurueck: 1,
+              weiter: { zu: 3, text: 'Weiter zu Teilgruppen', gesperrt: !hasFlow },
+              neben: hasFlow ? <p className="muted bk-fuss-satz">Braucht ein Teil der Klasse etwas anderes? Das legst du im nächsten Schritt fest.</p> : null
+            })}
           </section>
         )}
 
@@ -3087,21 +3108,6 @@ export function PlannerPage() {
                   Gruppe wie alle arbeitet, eine Hilfe in derselben Methode bekommt oder eine andere Methode parallel zur Klasse. In jeder Bahn
                   wählst du aus der Liste, was gilt. Arbeiten alle gleich, geh einfach weiter.
                 </p>
-              </div>
-              <div className="bk-aktionen no-print">
-                <button type="button" className="bk-btn" onClick={() => zuStation(2)}>
-                  Zurück zum Ablauf
-                </button>
-                <button
-                  type="button"
-                  className="bk-btn bk-btn--haupt"
-                  onClick={() => {
-                    setMaterialAuf(true);
-                    zuStation(4);
-                  }}
-                >
-                  {subgroups.length ? 'Weiter zum Szenario' : 'Ohne Teilgruppen weiter zum Szenario'}
-                </button>
               </div>
             </div>
             {gesperrtHinweis && bundle.teilgruppen.gesperrtText && (
@@ -3334,11 +3340,110 @@ export function PlannerPage() {
               onSelectStepKey={(k) => setFocusedStepKey(k)}
               {...studioProps}
             />
+            {schrittFuss({ zurueck: 2, weiter: { zu: 4, text: subgroups.length ? 'Weiter zu Material' : 'Ohne Teilgruppen weiter' } })}
           </section>
         )}
 
-        {/* ================================================================ 4 · SZENARIO (Vorschau, Material, Entwurf) */}
+        {/* ================================================================ 4 · MATERIAL (je Phase zuordnen) */}
         {step === 4 && (
+          <section className="bk-material" aria-labelledby="bk-mat-titel">
+            <div className="bk-schrittkopf">
+              <h2 id="bk-mat-titel">Material</h2>
+              <p className="muted bk-measure">
+                Ordne jeder Phase freies Material von WirLernenOnline oder eigenes Material zu. Es erscheint im Szenario als Anlage des Plans.
+              </p>
+            </div>
+            <MaterialSchritt
+              phasen={materialPhasen}
+              aktiv={materialAktiv}
+              art={resourceTab === 'material' ? 'material' : 'oer'}
+              oerByStep={oerByStep}
+              generatedMaterials={generatedMaterials}
+              gruppeVon={(id) => groups.find((g) => g.id === id)?.label}
+              onWahl={(k, art) => {
+                setFocusedStepKey(k);
+                setResourceTab(art);
+              }}
+              onOerEntfernen={(k, href) => setOerByStep((prev) => ({ ...prev, [k]: (prev[k] || []).filter((x) => getOerWwwUrl(x) !== href) }))}
+              onMaterialEntfernen={(id) => setGeneratedMaterials((prev) => prev.filter((m) => m.id !== id))}
+              schmal={schmal}
+              panel={
+                <ScenarioStudioPanel
+                  mode="resources"
+                  activeResourceTab={resourceTab === 'material' ? 'material' : 'oer'}
+                  onSelectStepKey={(k) => setFocusedStepKey(k)}
+                  {...studioProps}
+                  focusedStepKey={materialZiel}
+                />
+              }
+            />
+            {begleitstraenge.length > 0 && (
+              <section aria-label="Begleitstrang für Begleitziele" className="bk-mat-begleit no-print">
+                <h3>Begleitstrang für Begleitziele</h3>
+                <ul className="planner-adjust-list" style={{ margin: 'var(--s2) 0 0' }}>
+                  {begleitstraenge.map((st) => {
+                    const ziel = labelOf('begleitziel', st.begleitziel);
+                    const angehaengt = generatedMaterials.some((m) => m.id === begleitstrangMaterialId(st));
+                    const letzte = scenarioRows[scenarioRows.length - 1]?.key;
+                    const imAblauf = !!begleitImAblauf(st);
+                    return (
+                      <li key={st.begleitziel}>
+                        <div>
+                          <div>
+                            <strong>{st.name}</strong> ({ziel}, {st.dauerMin} min am Ende)
+                          </div>
+                          <div className="muted bk-klein">{imAblauf ? `${st.name} steht als letzte Phase im Ablauf; als Material entfällt er.` : st.grund}</div>
+                        </div>
+                        {imAblauf ? null : angehaengt ? (
+                          <button
+                            type="button"
+                            className="bk-btn bk-btn--klein"
+                            aria-label={`Material zu ${st.name} zurücknehmen`}
+                            onClick={() => setGeneratedMaterials((prev) => prev.filter((m) => m.id !== begleitstrangMaterialId(st)))}
+                          >
+                            Zurücknehmen
+                          </button>
+                        ) : (
+                          <button
+                            type="button"
+                            className="bk-btn bk-btn--klein"
+                            aria-label={`${st.name} als Material anhängen`}
+                            disabled={!letzte}
+                            onClick={() =>
+                              letzte &&
+                              setGeneratedMaterials((prev) => [...prev.filter((m) => m.id !== begleitstrangMaterialId(st)), begleitstrangAlsMaterial(st, ziel, letzte)])
+                            }
+                          >
+                            Als Material anhängen
+                          </button>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+            {hasFlow && (
+              <Abschnitt titel="Zeitband mit Material" zusatz="Grafik des Ablaufs; Phasen mit Material sind markiert" spaet>
+                <TimelineBandSvg
+                  arrangement={arrangement}
+                  blocksById={blocksById}
+                  groups={groups}
+                  subgroupMethods={subgroupMethods}
+                  ketten={bundle.ketten}
+                  selectedStepKey={materialZiel}
+                  onSelectStep={(k) => setFocusedStepKey(k)}
+                  oerByStep={oerByStep}
+                  generatedMaterials={generatedMaterials}
+                />
+              </Abschnitt>
+            )}
+            {schrittFuss({ zurueck: 3, weiter: { zu: 5, text: 'Weiter zum Szenario' } })}
+          </section>
+        )}
+
+        {/* ================================================================ 5 · SZENARIO (Plan, Anlagen, Druck, Export) */}
+        {step === 5 && (
           <section>
             <section className="bk-ki-karte no-print" aria-labelledby="bk-ki-titel">
               <div>
@@ -3368,8 +3473,7 @@ export function PlannerPage() {
                       className="bk-btn"
                       onClick={() => {
                         setResourceTab('material');
-                        setMaterialAuf(true);
-                        requestAnimationFrame(() => document.getElementById('bk-material')?.scrollIntoView?.({ block: 'start' }));
+                        zuStation(4);
                       }}
                     >
                       Material erstellen
@@ -3381,7 +3485,8 @@ export function PlannerPage() {
                   </button>
                 )}
               </div>
-            </section>            <Vorschau
+            </section>
+            <Vorschau
               titel={planTitel}
               kernzeile={
                 <>
@@ -3394,7 +3499,7 @@ export function PlannerPage() {
                     <span>
                       {offeneGruppenVorschlaege} {offeneGruppenVorschlaege === 1 ? 'Vorschlag' : 'Vorschläge'} für Teilgruppen noch offen ·{' '}
                       <button type="button" className="bk-link" onClick={() => zuStation(3)}>
-                        Im Schritt „Teilgruppen“ entscheiden
+                        Im Schritt Teilgruppen entscheiden
                       </button>
                     </span>
                   )}
@@ -3405,87 +3510,23 @@ export function PlannerPage() {
               gruppenZeilen={gruppenZeilen}
               onKurz={handlePrintOnePage}
               onVoll={handlePrintPdf}
+              plan={
+                <>
+                  {subgroups.length > 0 && !pruefungJetzt && (
+                    <p className="bk-hinweis bk-klein" role="note">
+                      Für {subgroups.map((g) => g.label).join(', ')} gibt es noch keine aktuelle Prüfung. Die Spalten zeigen nur, was du schon übernommen
+                      hast.{' '}
+                      <button type="button" className="bk-link bk-klein" onClick={() => zuStation(3)}>
+                        Vorschläge im Schritt Teilgruppen holen
+                      </button>
+                    </p>
+                  )}
+                  <PlanTabelle modell={plan} begriffe={{ lehrende: planSpalten.lehrende, lernende: begriffe.lernende }} schmal={schmal} onTeilgruppen={() => zuStation(3)} />
+                  <AnlagenListe anlagen={plan.anlagen} onMaterial={() => zuStation(4)} />
+                </>
+              }
               material={
                 <>
-                  <Abschnitt id="bk-material" titel="Material und freie Inhalte für die Phasen" zusatz={`${totalAttachedOer} freie Materialien · ${generatedMaterials.length} eigene`} offen={materialAuf} spaet>
-                    <div className="no-print" style={{ marginBottom: 'var(--s4)' }}>
-                      <p className="bk-klein" style={{ marginBottom: 'var(--s2)' }}>
-                        Für welche Phase suchst du Material? Klicke sie im Zeitband an.
-                        {(() => {
-                          const activeRow = scenarioRows.find((r) => r.key === (focusedStepKey || scenarioRows[0]?.key));
-                          return activeRow ? (
-                            <span className="muted">
-                              {' '}
-                              Aktiv: {activeRow.orderLabel} · {activeRow.methodName} ({activeRow.durationMin} min)
-                            </span>
-                          ) : null;
-                        })()}
-                      </p>
-                      <TimelineBandSvg
-                        arrangement={arrangement}
-                        blocksById={blocksById}
-                        groups={groups}
-                        subgroupMethods={subgroupMethods}
-                        ketten={bundle.ketten}
-                        selectedStepKey={focusedStepKey || scenarioRows[0]?.key || null}
-                        onSelectStep={(k) => setFocusedStepKey(k)}
-                        oerByStep={oerByStep}
-                        generatedMaterials={generatedMaterials}
-                      />
-                    </div>
-                    {begleitstraenge.length > 0 && (
-                      <section aria-label="Begleitstrang für Begleitziele" className="no-print" style={{ marginBottom: 'var(--s4)' }}>
-                        <strong>Begleitstrang für Begleitziele</strong>
-                        <ul className="planner-adjust-list" style={{ margin: 'var(--s2) 0 0' }}>
-                          {begleitstraenge.map((st) => {
-                            const ziel = labelOf('begleitziel', st.begleitziel);
-                            const angehaengt = generatedMaterials.some((m) => m.id === begleitstrangMaterialId(st));
-                            const letzte = scenarioRows[scenarioRows.length - 1]?.key;
-                            const imAblauf = !!begleitImAblauf(st);
-                            return (
-                              <li key={st.begleitziel}>
-                                <div>
-                                  <div>
-                                    <strong>{st.name}</strong> ({ziel}, {st.dauerMin} min am Ende)
-                                  </div>
-                                  <div className="muted bk-klein">{imAblauf ? `${st.name} steht als letzte Phase im Ablauf; als Material entfällt er.` : st.grund}</div>
-                                </div>
-                                {imAblauf ? null : angehaengt ? (
-                                  <button
-                                    type="button"
-                                    className="bk-btn bk-btn--klein"
-                                    aria-label={`Material zu ${st.name} zurücknehmen`}
-                                    onClick={() => setGeneratedMaterials((prev) => prev.filter((m) => m.id !== begleitstrangMaterialId(st)))}
-                                  >
-                                    Zurücknehmen
-                                  </button>
-                                ) : (
-                                  <button
-                                    type="button"
-                                    className="bk-btn bk-btn--klein"
-                                    aria-label={`${st.name} als Material anhängen`}
-                                    disabled={!letzte}
-                                    onClick={() =>
-                                      letzte &&
-                                      setGeneratedMaterials((prev) => [...prev.filter((m) => m.id !== begleitstrangMaterialId(st)), begleitstrangAlsMaterial(st, ziel, letzte)])
-                                    }
-                                  >
-                                    Als Material anhängen
-                                  </button>
-                                )}
-                              </li>
-                            );
-                          })}
-                        </ul>
-                      </section>
-                    )}
-                    <ScenarioStudioPanel
-                      mode="resources"
-                      activeResourceTab={resourceTab === 'material' ? 'material' : 'oer'}
-                      onSelectStepKey={(k) => setFocusedStepKey(k)}
-                      {...studioProps}
-                    />
-                  </Abschnitt>
                   <Abschnitt id="bk-entwurf" titel="KI-Ausarbeitung, Entwurf und Export" zusatz="Phasen inhaltlich ausarbeiten (KI), Planungsprofil, ausführlicher Entwurf, Word, Moodle, JSON" offen={entwurfAuf}>
                     <div className="no-print bk-aktionen" style={{ marginBottom: 'var(--s4)' }}>
                       <label>
@@ -3511,6 +3552,7 @@ export function PlannerPage() {
                 </>
               }
             />
+            {schrittFuss({ zurueck: 4 })}
           </section>
         )}
       </div>

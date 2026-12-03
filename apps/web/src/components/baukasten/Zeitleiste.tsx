@@ -55,7 +55,8 @@ export function Zeitleiste({
   onAnzahl: (groupId: string, anzahl: number | undefined) => void;
   onZelle: (stepKey: string, groupId: string) => void;
   onPruefen: () => void;
-  onEinrichten: () => void;
+  /** Ohne ihn (Schritt „Methoden“) gibt es keinen Knopf zum Einrichten der Teilgruppen. */
+  onEinrichten?: () => void;
   zelleAktiv?: { stepKey: string; groupId: string } | null;
 }) {
   const strecke = useRef<HTMLDivElement | null>(null);
@@ -223,7 +224,7 @@ export function Zeitleiste({
               ) : an && hinweis ? (
                 <div className="bk-spur-leer">
                   <span>{hinweis}</span>
-                  <button type="button" className="bk-btn bk-btn--klein" onClick={onEinrichten}>
+                  <button type="button" className="bk-btn bk-btn--klein" onClick={onEinrichten ?? onPruefen}>
                     Profil wählen
                   </button>
                 </div>
@@ -245,12 +246,14 @@ export function Zeitleiste({
       </div>
       </div>
 
-      <div className="bk-zuschalten">
-        <button type="button" className="bk-btn bk-btn--klein" onClick={onEinrichten}>
-          {spuren.length ? 'Teilgruppen bearbeiten' : 'Teilgruppen einrichten'}
-        </button>
-        {!spuren.length && <span className="muted bk-klein">Nur nötig, wenn ein Teil der Klasse etwas anderes braucht.</span>}
-      </div>
+      {onEinrichten && (
+        <div className="bk-zuschalten">
+          <button type="button" className="bk-btn bk-btn--klein" onClick={onEinrichten}>
+            {spuren.length ? 'Teilgruppen bearbeiten' : 'Teilgruppen einrichten'}
+          </button>
+          {!spuren.length && <span className="muted bk-klein">Nur nötig, wenn ein Teil der Klasse etwas anderes braucht.</span>}
+        </div>
+      )}
 
       {modell.neben.length > 0 && (
         <div className="bk-neben" aria-label="Außerhalb des Hauptablaufs">
