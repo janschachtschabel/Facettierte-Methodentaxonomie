@@ -1356,3 +1356,89 @@ describe('Methode tauschen: Rückweg (Kleinigkeit 9)', () => {
     expect(screen.queryByRole('button', { name: 'Tausch zurücknehmen' })).toBeNull();
   });
 });
+
+describe('Fünf Schritte: Vorhaben, Methoden, Teilgruppen, Material, Szenario (Runde 3)', () => {
+  it('die Schrittleiste hat fünf Stationen; Teilgruppen, Material und Szenario sind gesperrt, bis ein Ablauf steht', () => {
+    renderPlanner();
+    const namen = within(screen.getByRole('navigation', { name: 'Planungsschritte' }))
+      .getAllByRole('button')
+      .map((b) => b.textContent || '');
+    expect(namen).toHaveLength(5);
+    ['Vorhaben', 'Methoden', 'Teilgruppen', 'Material', 'Szenario'].forEach((n, i) => expect(namen[i]).toContain(n));
+    for (const n of [3, 4, 5] as const) expect(station(n).disabled).toBe(true);
+    expect(screen.queryByRole('button', { name: 'Weiter zu Methoden' })).toBeNull();
+    propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende');
+    for (const n of [1, 2, 3, 4, 5] as const) expect(station(n).disabled).toBe(false);
+    zuSchritt(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter zu Methoden' }));
+    expect(station(2).getAttribute('aria-current')).toBe('step');
+  });
+
+  it('führt mit „Weiter zu …“ und „Zurück“ durch alle Schritte', () => {
+    renderPlanner();
+    propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende');
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter zu Teilgruppen' }));
+    expect(station(3).getAttribute('aria-current')).toBe('step');
+    fireEvent.click(screen.getByRole('button', { name: 'Ohne Teilgruppen weiter' }));
+    expect(station(4).getAttribute('aria-current')).toBe('step');
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter zum Szenario' }));
+    expect(station(5).getAttribute('aria-current')).toBe('step');
+    fireEvent.click(screen.getByRole('button', { name: 'Zurück' }));
+    expect(station(4).getAttribute('aria-current')).toBe('step');
+    fireEvent.click(screen.getByRole('button', { name: 'Zurück' }));
+    expect(station(3).getAttribute('aria-current')).toBe('step');
+  });
+
+  it('Material: je Phase eine Zeile; die Suche erscheint daneben für die gewählte Phase, eigene Quellen stehen bei ihrer Phase und als Anlage im Szenario', () => {
+    renderPlanner();
+    propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende');
+    zuSchritt(4);
+    const liste = screen.getByRole('list', { name: 'Material je Phase' });
+    const zeilen = within(liste).getAllByRole('listitem').filter((li) => li.classList.contains('bk-mat-zeile'));
+    expect(zeilen.length).toBeGreaterThan(1);
+    expect(within(zeilen[0]).getByText('Noch kein Material.')).toBeTruthy();
+    const methode = within(zeilen[0]).getByRole('heading', { level: 3 }).textContent!;
+    // Ohne Wahl gilt die erste Phase; die Seitenleiste ist sofort bedienbar.
+    expect(screen.getByRole('heading', { name: `Freies Material für ${methode}` })).toBeTruthy();
+    const anlegen = within(zeilen[1]).getByRole('button', { name: /^Eigenes Material anlegen für / });
+    fireEvent.click(anlegen);
+    expect(anlegen.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('heading', { name: /^Eigenes Material für / })).toBeTruthy();
+    const suchen = within(zeilen[0]).getByRole('button', { name: `Freies Material suchen für ${methode}` });
+    fireEvent.click(suchen);
+    expect(suchen.getAttribute('aria-pressed')).toBe('true');
+    expect(screen.getByRole('heading', { name: `Freies Material für ${methode}` })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: '+ Eigenen OER-Link ergänzen' }));
+    fireEvent.change(screen.getByLabelText('Titel', { exact: true }), { target: { value: 'Brüche addieren (Erklärvideo)' } });
+    fireEvent.change(screen.getByLabelText('Direkt-URL (wwwurl)'), { target: { value: 'https://example.org/brueche' } });
+    fireEvent.click(screen.getByRole('button', { name: '+ An gewählte Phase anhängen' }));
+    const zeile = within(screen.getByRole('list', { name: 'Material je Phase' })).getAllByRole('listitem').find((li) => li.classList.contains('bk-mat-zeile'))!;
+    expect(within(zeile).getByRole('link', { name: 'Brüche addieren (Erklärvideo)' }).getAttribute('href')).toBe('https://example.org/brueche');
+    expect(within(zeile).getByText(/Eigene Quelle/)).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter zum Szenario' }));
+    const anlagen = screen.getByRole('list', { name: 'Anlagen' });
+    expect(within(anlagen).getByText('Brüche addieren (Erklärvideo)')).toBeTruthy();
+    const plan = screen.getByRole('table', { name: 'Wer macht was in welcher Phase' });
+    expect(within(plan).getByRole('link', { name: 'Anlage 1' }).getAttribute('href')).toBe('#bk-anlage-1');
+    // Entfernen im Schritt Material nimmt die Anlage wieder heraus.
+    zuSchritt(4);
+    fireEvent.click(screen.getByRole('button', { name: 'Brüche addieren (Erklärvideo) entfernen' }));
+    zuSchritt(5);
+    expect(screen.queryByRole('list', { name: 'Anlagen' })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Material ordnest du im Schritt Material zu' })).toBeTruthy();
+  });
+
+  it('Szenario ohne Teilgruppen: Plan mit Zeit, Phase und Methode, Lehrkraft, Lerngruppe und Womit', () => {
+    renderPlanner();
+    propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende');
+    zuSchritt(5);
+    const plan = screen.getByRole('table', { name: 'Wer macht was in welcher Phase' });
+    const koepfe = within(plan).getAllByRole('columnheader').map((th) => th.textContent);
+    expect(koepfe[0]).toBe('Zeit');
+    expect(koepfe[1]).toBe('Phase und Methode');
+    expect(koepfe.filter((k) => / \(alle\)$/.test(k || ''))).toHaveLength(1);
+    expect(koepfe.at(-1)).toBe('Womit');
+    expect(within(plan).getAllByRole('rowheader').length).toBeGreaterThan(1);
+    expect(screen.getByText(/Alle arbeiten gleich/)).toBeTruthy();
+  });
+});
