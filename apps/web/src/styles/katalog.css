@@ -46,49 +46,42 @@
   flex-wrap: wrap;
 }
 
-/* ------------------------------------------------------------------ Stand der Datenbank 3.0: eine Zeile */
+/* ------------------------------------------------------------------ Stand der Datenbank 3.0: eine schlanke Zeile im Kopf */
 
 .kat .fmt3-bestand {
   display: flex;
   flex-wrap: wrap;
-  align-items: baseline;
-  gap: var(--s2) var(--s5);
-  margin-top: var(--s5);
-  padding: var(--s3) var(--s4);
-  box-shadow: none;
-}
-/* Der Kopf der Übersicht (Titel und Kennzeichen) steht als Inline-Flex im Bestand; hier lösen wir ihn auf, damit
-   Titel, Zahlen und Kennzeichen eine Zeile bilden. */
-.kat .fmt3-bestand > div:first-child {
-  display: contents !important;
+  align-items: center;
+  gap: var(--s1) var(--s3);
+  margin: var(--s3) 0 0;
+  padding: 0;
+  font: 500 15px/1.4 var(--display);
+  color: var(--ink-2);
 }
 .kat .fmt3-bestand h2 {
-  font-size: 17px;
-  font-weight: 700;
   margin: 0;
-}
-.kat .fmt3-bestand .fmt3-ungeprueft {
-  order: 3;
-  margin-left: auto !important;
-  font-size: 14px;
-  padding: 2px 10px;
-}
-.kat .fmt3-zahlen {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--s1) var(--s4);
-  margin: 0;
+  font: 600 15px/1.4 var(--display);
+  color: var(--ink-2);
 }
 .kat .fmt3-zahl {
-  flex-direction: row;
-  align-items: baseline;
-  gap: 5px;
-  font-size: 14px;
+  display: inline;
+  font-size: 15px;
   white-space: nowrap;
 }
 .kat .fmt3-zahl strong {
-  font-size: 17px;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
+}
+.kat .fmt3-bestand-marke {
+  display: inline-flex;
+  align-items: center;
+}
+.kat .fmt3-bestand .fmt3-ungeprueft {
+  margin: 0;
+  padding: 2px 10px;
+  font-size: 14px;
 }
 
 /* ------------------------------------------------------------------ Such- und Filterleiste */
@@ -126,7 +119,7 @@
   color: var(--ink-2);
   pointer-events: none;
 }
-.kat .kat-sucheingabe {
+.kat-suche input.bk-feld.kat-sucheingabe {
   min-height: 52px;
   padding-left: 44px;
   font-size: 18px;
@@ -156,11 +149,13 @@
   color: var(--ink);
 }
 
-/* Typ und Ansätze in einer Zeile; die Ansätze rollen waagrecht, statt zwei Zeilen zu belegen. */
+/* Typ oben, darunter die Ansätze: ohne Scrollbalken in höchstens zwei Zeilen (schmal: eine), der Rest hinter
+   „weitere Ansätze (n)“ (AnsatzLeiste misst, wie viele Marken passen). */
 .kat-artzeile {
   display: flex;
-  align-items: center;
-  gap: var(--s3) var(--s5);
+  flex-direction: column;
+  align-items: flex-start;
+  gap: var(--s3);
   min-width: 0;
 }
 .kat-segment {
@@ -191,42 +186,71 @@
   color: var(--ink);
   font-weight: 600;
 }
+.kat-artkopf {
+  display: flex;
+  align-items: center;
+  gap: var(--s1);
+  max-width: 100%;
+}
 .kat-anzahl {
   font-variant-numeric: tabular-nums;
   color: var(--ink-2);
   font-weight: 500;
 }
 
-.kat-ansaetze {
-  display: flex;
-  align-items: center;
+.kat-ansatzzeile {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
   gap: var(--s3);
-  flex: 1;
+  align-self: stretch;
   min-width: 0;
 }
 .kat-ansatz-titel {
   flex: none;
+  /* auf die Mitte der ersten Markenzeile (36 px hoch) */
+  padding-top: 9px;
   font: 600 14px/1.3 var(--display);
   color: var(--ink-2);
 }
+.kat-ansaetze {
+  position: relative;
+  min-width: 0;
+}
 .kat-chipleiste {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--s2);
-  flex: 1;
   min-width: 0;
   margin: 0;
-  /* Platz für Fokusring und Schatten innerhalb der rollenden Leiste */
-  padding: 4px 32px 6px 4px;
+  padding: 0;
   list-style: none;
-  overflow-x: auto;
-  scrollbar-width: thin;
-  /* Ein Knopf, der den Fokus bekommt, rollt ganz aus der ausgeblendeten Kante heraus. */
-  scroll-padding-inline: 8px 56px;
-  /* Der rechte Rand blendet aus: ein Hinweis, dass die Leiste weitergeht. */
-  mask-image: linear-gradient(to right, #000 calc(100% - 32px), transparent);
 }
 .kat-chipleiste > li {
   flex: none;
+  max-width: 100%;
+}
+/* Messzeile der AnsatzLeiste: gleiche Marken in einer Zeile, unsichtbar, ohne Platz zu belegen. */
+.kat-chipmessung {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  gap: var(--s2);
+  height: 0;
+  overflow: hidden;
+  visibility: hidden;
+  pointer-events: none;
+}
+.kat-chipmessung .kat-chip {
+  font-weight: 600;
+}
+.kat-chip--mehr {
+  border-style: dashed;
+  color: var(--ink-2);
+}
+.kat-chip--mehr[aria-expanded='true'] {
+  border-style: solid;
 }
 
 .kat-chip {
@@ -284,6 +308,31 @@
 .kat-feld .bk-feld {
   min-width: 0;
 }
+/*
+ * Alle Felder der Suchmaske sehen gleich aus: Zahlen- und Suchfelder bekamen sonst über input[type=…] aus global.css
+ * (spezifischer als .bk-feld) den blassen Rand --rule, Radius 6 und weniger Polster. Hier gelten für input und select
+ * dieselben Werte wie bei .bk-feld: Rand 3:1, Höhe 44, Fläche, Fokusring.
+ */
+.kat-suche input.bk-feld,
+.kat-suche select.bk-feld {
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--kat-rand);
+  border-radius: var(--kat-r);
+  background: var(--surface);
+  color: var(--ink);
+  font: 400 16px/1.4 var(--text);
+}
+.kat-suche input.bk-feld:focus,
+.kat-suche select.bk-feld:focus {
+  outline: 0;
+  border-color: var(--dA);
+  box-shadow: 0 0 0 3px var(--dA-soft);
+}
+.kat-suche input.bk-feld::placeholder {
+  color: var(--ink-2);
+  opacity: 1;
+}
 .kat-kennz {
   display: inline-block;
   flex: none;
@@ -293,7 +342,6 @@
   font: 500 13px/1.3 var(--display);
   color: var(--ink-2);
   white-space: nowrap;
-  cursor: help;
 }
 
 .kat-weitere-knopf,
@@ -373,9 +421,6 @@
   font-size: 14px;
   line-height: 1.6;
   color: var(--ink-2);
-}
-.kat-fussnote .kat-kennz {
-  cursor: default;
 }
 .kat-suche .filter-hinweis {
   margin: calc(-1 * var(--s1)) 0 0;
@@ -493,13 +538,6 @@
 /* ------------------------------------------------------------------ Schmale Fenster */
 
 @media (max-width: 1180px) {
-  .kat-artzeile {
-    flex-direction: column;
-    align-items: stretch;
-  }
-  .kat-segment {
-    align-self: flex-start;
-  }
   .kat-hauptfilter {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -536,40 +574,32 @@
   .kat-segment > li {
     flex: 1;
   }
+  .kat-artkopf {
+    align-self: stretch;
+  }
+  .kat-artkopf .kat-segment {
+    flex: 1;
+    min-width: 0;
+  }
   .kat-segment button {
     width: 100%;
     min-height: 44px;
     padding: 0 var(--s2);
   }
-  .kat-ansaetze {
-    flex-direction: column;
-    align-items: stretch;
+  .kat-ansatzzeile {
+    grid-template-columns: minmax(0, 1fr);
     gap: var(--s1);
+  }
+  .kat-ansatz-titel {
+    padding-top: 0;
   }
   .kat-chip {
     min-height: 44px;
   }
-  .kat-chipleiste {
-    margin: 0 calc(-1 * var(--s4));
-    padding-left: var(--s4);
-  }
   .kat-weitere-knopf {
     justify-self: stretch;
   }
-  .kat .fmt3-bestand .fmt3-ungeprueft {
-    margin-left: 0 !important;
-  }
-  .kat .fmt3-zahlen {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--s2) var(--s4);
-    flex-basis: 100%;
-  }
-  .kat .fmt3-zahl {
-    white-space: normal;
-    line-height: 1.25;
-  }
-  .kat .kat-sucheingabe {
+  .kat-suche input.bk-feld.kat-sucheingabe {
     font-size: 16px;
   }
 }

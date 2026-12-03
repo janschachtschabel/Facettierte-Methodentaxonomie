@@ -1,6 +1,7 @@
 import { fmt3 } from '@fmt/core';
 import type { Fmt3ContextValue } from '../../data/Fmt3Context.js';
 import { EvidenceBadge } from '../EvidenceBadge.js';
+import { InfoKnopf } from '../InfoKnopf.js';
 import { lernhandlungText, richtungKlartext, sichtenDerMethode, vorschlagZeilen, wFragen, type SichtAnsicht } from './fmt3Ansicht.js';
 import '../../styles/fmt3-anzeige.css';
 
@@ -79,6 +80,12 @@ function AussageZeile({ a, data }: { a: fmt3.Aussage; data: Bundle }) {
   );
 }
 
+/** Stand der Altwerte (Status und Prüfung) in einem Satz; früher je Zeile als title. */
+export function altwertStand(aussagen: Array<{ status: string; review: string }>): string {
+  const staende = [...new Set(aussagen.map((a) => `${fmt3.statusKlartext(a.status)}, ${fmt3.reviewKlartext(a.review)}`))];
+  return `Stand dieser Altwerte: ${staende.join('; ')}.`;
+}
+
 function SichtKasten({ s, data }: { s: SichtAnsicht; data: Bundle }) {
   const id = `sicht-${s.sicht}`;
   return (
@@ -104,11 +111,14 @@ function SichtKasten({ s, data }: { s: SichtAnsicht; data: Bundle }) {
         <div className="fmt3-merkmal fmt3-nachrangig" data-testid={`merkmal-${s.altwerte.id}`}>
           <div className="fmt3-merkmal-kopf">
             <span className="fmt3-kennung">{s.altwerte.id}</span> <span>{s.altwerte.label}</span>
-            <div className="fmt3-altwert-titel">Interpretation (Altwert aus FMT 2.1)</div>
+            <div className="fmt3-altwert-titel">
+              Interpretation (Altwert aus FMT 2.1)
+              <InfoKnopf thema="Stand der Altwerte">{altwertStand(s.altwerte.aussagen)}</InfoKnopf>
+            </div>
           </div>
           <ul className="fmt3-aussagen fmt3-altwerte">
             {s.altwerte.aussagen.map((a, i) => (
-              <li key={i} data-aussage={a.merkmal} title={`${fmt3.statusKlartext(a.status)}, ${fmt3.reviewKlartext(a.review)}`}>
+              <li key={i} data-aussage={a.merkmal}>
                 {fmt3.wertKlartext(a, data).replace(' (Altwert aus FMT 2.1)', '')}
               </li>
             ))}

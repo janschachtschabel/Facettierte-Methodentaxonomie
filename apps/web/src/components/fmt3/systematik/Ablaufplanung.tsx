@@ -214,9 +214,15 @@ export function Ablaufplanung() {
           </p>
           <ul className="chips">
             {lernzustaende.map((z) => (
-              <li key={z.id} className="chip chip-c" title={z.impliziert?.length ? `Impliziert: ${z.impliziert.map((x) => labelOf('lernzustand', x)).join(', ')}` : undefined}>
+              <li key={z.id} className="chip chip-c">
                 {z.label}
-                {z.impliziert?.length ? ` (⊃ ${z.impliziert.map((x) => labelOf('lernzustand', x)).join(', ')})` : ''}
+                {z.impliziert?.length ? (
+                  <>
+                    {' ('}
+                    <span aria-hidden="true">⊃</span>
+                    <span className="sr-only">impliziert</span> {z.impliziert.map((x) => labelOf('lernzustand', x)).join(', ')})
+                  </>
+                ) : null}
               </li>
             ))}
           </ul>
@@ -365,7 +371,6 @@ export function Ablaufplanung() {
                           <li
                             key={st.id}
                             className={`chip ${st.rolle === 'haupt' ? 'chip-a' : st.rolle === 'sicherung' ? 'chip-b' : ''}`}
-                            title={`Rolle: ${ROLE_LABEL[st.rolle || ''] || 'ohne Angabe'}`}
                           >
                             {st.label} · {ROLE_LABEL[st.rolle || ''] || 'ohne Rolle'}
                             {st.zeitanteil && total ? ` · ${Math.round((st.zeitanteil / total) * 100)} %` : ''}

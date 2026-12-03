@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { MCP_HINWEISE } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { katalogZahlenText } from '../data/katalogZahlen.js';
+import { InfoKnopf } from '../components/InfoKnopf.js';
 
 /** Request and answer fields added by FMT 2.0 (where they are read or returned). */
 const FMT2_FELDER: Array<[string, string, ReactNode]> = [
@@ -317,6 +318,10 @@ function Fmt3Teil({ origin }: { origin: string }) {
   );
 }
 
+/** Welche Anbieter die eigene KI-Anbindung kennt (früher als langer Satz vor dem Knopf). */
+export const KI_ANBINDUNG_INFO =
+  'Jede OpenAI-kompatible Schnittstelle, zum Beispiel OpenAI, Mistral, Gemini, GWDG Academic Cloud, Ollama, LM Studio oder LiteLLM.';
+
 export function ApiMcpPage() {
   const { bundle, meta, setLlmSettingsOpen } = useCatalog();
   const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:8080';
@@ -560,12 +565,13 @@ export function ApiMcpPage() {
   -H "Content-Type: application/json" \\
   -d '{"text":"Kooperatives Lernen 2 x 45 Minuten Klasse 7 mit DaZ-Kindern zum Thema Nachhaltigkeit"}'`}</pre>
         <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 14 }}>
-          <span className="muted">
-            Eigene OpenAI-kompatible KI-Anbindung (OpenAI, Mistral, Gemini, GWDG Academic Cloud, Ollama, LM Studio, LiteLLM) direkt in der App nutzen:
-          </span>
+          <span className="muted">Eigene KI-Anbindung direkt in der App nutzen:</span>
           <button type="button" className="btn btn-sm" onClick={() => setLlmSettingsOpen(true)}>
             ⚙ KI-Einstellungen öffnen
           </button>
+          <InfoKnopf thema="Eigene KI-Anbindung" rechts>
+            {KI_ANBINDUNG_INFO}
+          </InfoKnopf>
         </div>
       </section>
 

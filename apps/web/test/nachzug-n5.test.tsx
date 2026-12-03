@@ -18,6 +18,10 @@ import { Fmt3Provider } from '../src/data/Fmt3Context.js';
 import { FMT3 } from './katalogMock.js';
 import { MitFmt3 } from './fmt3-hilfe.js';
 
+/** Öffnet auf der Seite „Binnendifferenzierungsmatrix“ den Aufklapper der bisherigen Funktion (Szenario prüfen). */
+const oeffneSzenarioPruefung = () => fireEvent.click(screen.getByText('Szenario prüfen (bisherige Funktion)'));
+
+
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const BUNDLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8')) as CatalogBundle;
 const DATA = { ...BUNDLE, VERSION: BUNDLE.version } as unknown as FmtData;
@@ -252,6 +256,7 @@ describe('Binnendifferenzierung zeigt passt, Hilfe oder Tausch (App-Nachzug N5)'
         <DifferentiationPage />
       </MemoryRouter>
     );
+    oeffneSzenarioPruefung();
     fireEvent.click(screen.getByRole('tab', { name: /Nach Phase/ }));
     const block = screen.getByRole('region', { name: 'Passt, Hilfe oder andere Methode' });
     expect(within(block).getByText(OHNE_METHODE_TEXT)).toBeTruthy();

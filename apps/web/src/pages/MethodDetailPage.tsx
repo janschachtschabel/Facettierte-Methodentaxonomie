@@ -7,6 +7,7 @@ import { MethodPictogram } from '../components/MethodPictogram.js';
 import { ControlBars } from '../components/ControlBars.js';
 import { InterfaceFlow } from '../components/InterfaceFlow.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
+import { InfoKnopf } from '../components/InfoKnopf.js';
 import {
   EvidenzListe,
   Fmt3Stand,
@@ -57,6 +58,12 @@ function RasterTabelle({ label, zeilen }: { label: string; zeilen: RasterZeile[]
 /** What a help supports, shown in the head of a help's page (a help has no phase). */
 export const HILFE_ERKLAERUNG =
   'Eine Hilfe ist keine eigene Phase und steht in keinem Kettenschritt: Sie stützt Lernende innerhalb einer Methode. Im Baukasten schlägt Schritt 3 sie einer Teilgruppe vor, wenn die Tabelle „Tausch oder Hilfe“ für deren Merkmal eine Hilfe vorsieht; dort ordnest du sie der Phase zu.';
+
+/** Klartext des Redaktionsstatus (früher nur als title an der Marke). */
+export const REDAKTIONSSTATUS_INFO =
+  'Redaktionsstatus aus FMT 2.1: „Kuratiert“ oder „Ersterfassung“. Er sagt nichts über eine fachliche Prüfung der Angaben.';
+/** Was die Farben der Marken unter der Kurzbeschreibung bedeuten (früher je Marke als title). */
+export const MARKEN_INFO = 'Lila: didaktischer Ansatz. Blau: Lernfunktion (Altwert aus FMT 2.1). Grau mit Rand: Fachbereich.';
 
 export function MethodDetailPage() {
   const { kennung } = useParams();
@@ -144,9 +151,10 @@ export function MethodDetailPage() {
               {istHilfe(b) && <span className="status-badge">Hilfe</span>}
               {b.komposit && <span className="status-badge">Kompositbaustein</span>}
               {b.ki && <span className="status-badge">KI-Beteiligung</span>}
-              <span className={`status-badge ${b.status === 'kuratiert' ? 'status-kuratiert' : ''}`} title="Redaktionsstatus in FMT 2.1">
+              <span className={`status-badge ${b.status === 'kuratiert' ? 'status-kuratiert' : ''}`}>
                 {b.status === 'kuratiert' ? 'Kuratiert' : 'Ersterfassung'}
               </span>
+              <InfoKnopf thema="Redaktionsstatus">{REDAKTIONSSTATUS_INFO}</InfoKnopf>
               <EvidenceBadge grade={grade} />
             </div>
           </div>
@@ -164,19 +172,25 @@ export function MethodDetailPage() {
           <ul className="chips" style={{ margin: '12px 0 18px' }}>
             {b.ansatz.map((a) => (
               <li key={a} className="chip chip-d">
+                <span className="sr-only">Ansatz: </span>
                 {labelOf('ansatz', a)}
               </li>
             ))}
             {b.lernfunktion.map((f) => (
-              <li key={f} className="chip chip-a" title="Lernfunktion (Altwert aus FMT 2.1)">
+              <li key={f} className="chip chip-a">
+                <span className="sr-only">Lernfunktion (Altwert aus FMT 2.1): </span>
                 {labelOf('lernfunktion', f)}
               </li>
             ))}
             {(b.fachbereich || []).map((f) => (
-              <li key={`fb-${f}`} className="chip" title="Fachbereich">
+              <li key={`fb-${f}`} className="chip">
+                <span className="sr-only">Fachbereich: </span>
                 {labelOf('fachbereich', f)}
               </li>
             ))}
+            <li className="chip-info">
+              <InfoKnopf thema="Marken">{MARKEN_INFO}</InfoKnopf>
+            </li>
           </ul>
           {/* Practical Quick-Facts */}
           <div

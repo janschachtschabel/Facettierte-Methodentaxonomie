@@ -1,7 +1,15 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { cleanup, render } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { ApiMcpPage } from '../src/pages/ApiMcpPage.js';
+
+/** Öffnet den Info-Knopf „Info: <thema>“ und gibt den Text seiner Karte zurück. */
+function infoText(thema: string, wurzel: HTMLElement = document.body): string {
+  const knopf = within(wurzel).getAllByRole('button', { name: `Info: ${thema}` })[0];
+  fireEvent.click(knopf);
+  return document.getElementById(knopf.getAttribute('aria-controls')!)!.textContent ?? '';
+}
+
 
 // The page needs only the catalogue counts and the meta answer; without a bundle it shows its fallback texts.
 vi.mock('../src/data/CatalogContext.js', () => ({ useCatalog: () => ({ bundle: null, meta: null, setLlmSettingsOpen: () => {} }) }));
@@ -43,5 +51,19 @@ describe('API-Seite: neue Wege nach außen (Task A4, Lücken R08, R19)', () => {
     const li = (name: string) => [...document.querySelectorAll('li')].find((l) => l.querySelector('code')?.textContent === name)!.textContent || '';
     expect(li('search_methods')).toContain('zieltyp');
     expect(li('validate_arrangement')).toContain('situation');
+  });
+});
+
+describe('Info-Knopf auf der API-Seite (Runde 3, Aufgabe 2)', () => {
+  it('die Anbieterliste der eigenen KI-Anbindung steht hinter „Info: Eigene KI-Anbindung“', async () => {
+    const { KI_ANBINDUNG_INFO } = await import('../src/pages/ApiMcpPage.js');
+    render(
+      <MemoryRouter>
+        <ApiMcpPage />
+      </MemoryRouter>
+    );
+    expect(screen.queryByText(/GWDG Academic Cloud/)).toBeNull();
+    expect(infoText('Eigene KI-Anbindung')).toBe(KI_ANBINDUNG_INFO);
+    expect(KI_ANBINDUNG_INFO).toContain('GWDG Academic Cloud');
   });
 });

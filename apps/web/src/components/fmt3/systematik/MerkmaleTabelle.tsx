@@ -1,7 +1,12 @@
 import { Fragment, useMemo, useState } from 'react';
 import { fmt3 } from '@fmt/core';
 import { SichtMarke } from '../grafik/gemeinsam.js';
+import { InfoKnopf } from '../../InfoKnopf.js';
 import { TRAEGER_GRUPPEN, aussagenJeMerkmal, nummer, sichtVon, traegerKlartext, werttypKlartext } from './daten.js';
+
+/** Was der Filter „Träger“ meint (Bedienhilfe, kein Text aus den Daten). */
+export const TRAEGER_INFO =
+  'Träger ist das, woran ein Merkmal hängt: zum Beispiel ein Ziel, eine Aufgabe, ein Material oder die beteiligten Personen.';
 
 /**
  * Alle 55 Merkmale als durchsuchbare und filterbare Tabelle. Je Zeile aufklappbar: Beispiel, Gegenbeispiel,
@@ -63,9 +68,12 @@ export function MerkmaleTabelle({ fmt3: b }: { fmt3: fmt3.Fmt3Bundle }) {
             ))}
           </select>
         </label>
-        <label style={{ display: 'flex', flexDirection: 'column', fontSize: 14, gap: 4 }}>
-          Träger
-          <select value={traeger} onChange={(e) => setTraeger(e.target.value)}>
+        <div style={{ display: 'flex', flexDirection: 'column', fontSize: 14, gap: 4 }}>
+          <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+            <label htmlFor="fmt3-merkmale-traeger">Träger</label>
+            <InfoKnopf thema="Träger">{TRAEGER_INFO}</InfoKnopf>
+          </span>
+          <select id="fmt3-merkmale-traeger" value={traeger} onChange={(e) => setTraeger(e.target.value)}>
             <option value="">alle Träger</option>
             {TRAEGER_GRUPPEN.map((g) => (
               <option key={g.id} value={g.id}>
@@ -73,7 +81,7 @@ export function MerkmaleTabelle({ fmt3: b }: { fmt3: fmt3.Fmt3Bundle }) {
               </option>
             ))}
           </select>
-        </label>
+        </div>
         <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 14 }}>
           <input type="checkbox" checked={nurMitAussagen} onChange={(e) => setNurMitAussagen(e.target.checked)} />
           nur Merkmale mit Aussagen in der Methodendatenbank
