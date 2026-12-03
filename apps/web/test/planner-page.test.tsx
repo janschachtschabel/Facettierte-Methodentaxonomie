@@ -292,16 +292,16 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     expect(within(screen.getByRole('table')).getAllByRole('row').length).toBe(rowsBefore);
   });
 
-  it('ein Musterablauf ersetzt den vorherigen Vorschlag samt Hinweis und „Andere Zusammenstellungen“', () => {
+  it('ein Musterablauf ersetzt den vorherigen Vorschlag samt Hinweis und „Alternative Zusammenstellungen“', () => {
     renderPlanner();
     propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten');
     expect(screen.getByText(/Vorschlag für deinen Ablauf/)).toBeTruthy();
-    expect(screen.getByRole('button', { name: /Andere Zusammenstellungen zeigen/ })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Alternative Zusammenstellungen zeigen/ })).toBeTruthy();
     zuSchritt(1);
     fireEvent.click(screen.getAllByRole('button', { name: /^Musterablauf:/ })[0]);
     expect(station(2).getAttribute('aria-current')).toBe('step');
     expect(screen.queryByText(/Vorschlag für deinen Ablauf/)).toBeNull();
-    expect(screen.queryByRole('button', { name: /Andere Zusammenstellungen zeigen/ })).toBeNull();
+    expect(screen.queryByRole('button', { name: /Alternative Zusammenstellungen zeigen/ })).toBeNull();
   });
 
   it('kehrt aus „Differenzierung“ mit dem eigenen Ablauf in Schritt 3 zurück', () => {

@@ -1,6 +1,6 @@
 /**
  * Paket 7, Logik hinter der Zeitleiste: Breiten und Lineal, Teilgruppen-Spur (nur Abweichungen), Ablauf nach Rollen,
- * andere Zusammenstellungen (höchstens drei, verschieden), Tauschkandidaten (nur im Rahmen der Phase), eine Rückfrage.
+ * alternative Zusammenstellungen (höchstens drei, verschieden), Tauschkandidaten (nur im Rahmen der Phase), eine Rückfrage.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -11,7 +11,7 @@ import type { Arrangement, Baustein, MatchResult, PhasenAntwort, ReplacementCand
 import { linealMarken, naechsterIndex, spaltenVorlage, zeitleistenModell, zeitSummen } from '../src/planner/zeitleiste.js';
 import { ablehnSchluessel, teilgruppenSpur, zellenAn } from '../src/planner/teilgruppenSpur.js';
 import { ablaufNachRollen, BEGLEITUNG_LEHRKRAFT, rolleVonSchritt, rollenZeilen, schritteNachRollen } from '../src/planner/ablaufRollen.js';
-import { ablaufSchritte, andereZusammenstellungen, unterschiede } from '../src/planner/alternativen.js';
+import { ablaufSchritte, alternativeZusammenstellungen, unterschiede } from '../src/planner/alternativen.js';
 import { tauschKandidaten } from '../src/planner/tauschKandidaten.js';
 import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht } from '../src/planner/rueckfrage.js';
 import type { ScenarioPhaseRow } from '../src/planner/scenarioModel.js';
@@ -228,11 +228,11 @@ const arr = (teile: Array<[string, number]>): Arrangement =>
   ({ typ: 'Arrangement', name: 'x', reichweite: 'r2', ablauf: { typ: 'Sequenz', teile: teile.map(([b, d]) => ({ typ: 'Einsatz', baustein: b, dauerMin: d })) } }) as Arrangement;
 const ergebnis = (a: Arrangement) => ({ modus: 'ablauf', arrangement: a }) as MatchResult;
 
-describe('Andere Zusammenstellungen', () => {
+describe('Alternative Zusammenstellungen', () => {
   it('höchstens drei, verschieden, ohne den aktuellen Ablauf', () => {
     const aktuell = arr([['a', 10], ['b', 20]]);
     const folge = [aktuell, arr([['a', 10], ['c', 20]]), arr([['a', 10], ['c', 20]]), arr([['d', 10], ['b', 20]]), arr([['e', 30]]), arr([['f', 30]])];
-    const z = andereZusammenstellungen((v) => ergebnis(folge[v % folge.length]), aktuell);
+    const z = alternativeZusammenstellungen((v) => ergebnis(folge[v % folge.length]), aktuell);
     expect(z).toHaveLength(3);
     expect(z.map((x) => x.variante)).toEqual([1, 3, 4]);
     expect(new Set(z.map((x) => JSON.stringify(x.arrangement.ablauf))).size).toBe(3);
@@ -240,7 +240,7 @@ describe('Andere Zusammenstellungen', () => {
 
   it('weniger, wenn der Kern nicht mehr liefert', () => {
     const aktuell = arr([['a', 10]]);
-    expect(andereZusammenstellungen(() => ergebnis(aktuell), aktuell)).toEqual([]);
+    expect(alternativeZusammenstellungen(() => ergebnis(aktuell), aktuell)).toEqual([]);
   });
 
   it('Unterschied in Sätzen', () => {

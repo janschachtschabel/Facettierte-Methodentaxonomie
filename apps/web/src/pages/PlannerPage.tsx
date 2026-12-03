@@ -48,7 +48,7 @@ import { Zeitleiste, type SpurEintrag } from '../components/baukasten/Zeitleiste
 import { TeilgruppenBahnen } from '../components/baukasten/TeilgruppenBahnen.js';
 import { useSchmal } from '../components/baukasten/useSchmal.js';
 import { ablaufNachRollen, rollenZeilen } from '../planner/ablaufRollen.js';
-import { andereZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
+import { alternativeZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
 import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
 import { tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
 import { ablehnSchluessel, teilgruppenSpur, zellenAn, type SpurZelle } from '../planner/teilgruppenSpur.js';
@@ -1736,14 +1736,14 @@ export function PlannerPage() {
     fokusAufPhase();
   };
 
-  /** Andere Zusammenstellungen: bis zu drei verschiedene Abläufe des Kerns für dieselben Angaben. */
+  /** Alternative Zusammenstellungen: bis zu drei verschiedene Abläufe des Kerns für dieselben Angaben. */
   const zeigeAlternativen = () => {
     if (alternativen) {
       setAlternativen(null);
       return;
     }
     const request = buildStructuredMatchRequest();
-    setAlternativen(andereZusammenstellungen((v) => matcher.zuordnen({ ...request, variante: v }), arrangement));
+    setAlternativen(alternativeZusammenstellungen((v) => matcher.zuordnen({ ...request, variante: v }), arrangement));
   };
   const uebernimmZusammenstellung = (z: Zusammenstellung) => {
     setMatchResult(z.result);
@@ -1751,7 +1751,7 @@ export function PlannerPage() {
     resetFlowDerived();
     setAlternativen(null);
     setFocusedStepKey(null);
-    setMatchNotice(`Andere Zusammenstellung übernommen (Variante ${z.variante + 1}) für dieselben Angaben.`);
+    setMatchNotice(`Alternative Zusammenstellung übernommen (Variante ${z.variante + 1}) für dieselben Angaben.`);
     spurenNeuPruefen();
     fokusAufPhase();
   };
@@ -2865,7 +2865,7 @@ export function PlannerPage() {
                   {matchResult?.modus === 'ablauf' && (
                     <div className="bk-aktionen" style={{ marginTop: 'var(--s5)' }}>
                       <button type="button" className="bk-btn bk-btn--klein" aria-expanded={Boolean(alternativen)} onClick={zeigeAlternativen}>
-                        Andere Zusammenstellungen zeigen
+                        Alternative Zusammenstellungen zeigen
                       </button>
                     </div>
                   )}
