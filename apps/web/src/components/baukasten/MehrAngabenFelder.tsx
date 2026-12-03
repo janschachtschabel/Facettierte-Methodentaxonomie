@@ -274,7 +274,7 @@ export function MehrAngabenFelder({
           ))}
         </div>
         <p className="muted bk-angabe-hinweis">
-          Ein Begleitziel wählt nie den Ablauf. Unter gleichwertigen Methoden kommt eine passende nach vorn, und du bekommst einen kurzen Begleitstrang
+          Ein Begleitziel wählt nie den Ablauf. Unter gleichwertigen Methoden rückt eine nach vorn, deren Katalogangaben zum Begleitziel gehören, und du bekommst einen kurzen Begleitstrang
           am Ende als Vorschlag. Wirkungen sind für Programme über mehrere Wochen belegt.
         </p>
       </div>

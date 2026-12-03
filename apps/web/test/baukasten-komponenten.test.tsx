@@ -12,7 +12,7 @@ import { Zeitleiste, type SpurEintrag } from '../src/components/baukasten/Zeitle
 import { Seitenleiste, type TauschZustand } from '../src/components/baukasten/Seitenleiste.js';
 import { Alternativen } from '../src/components/baukasten/Alternativen.js';
 import { Vorschau } from '../src/components/baukasten/Vorschau.js';
-import { Blatt } from '../src/components/baukasten/Blatt.js';
+import { Blatt, fokusZiele, naechstesZiel } from '../src/components/baukasten/Blatt.js';
 import { TeilgruppenEntscheidung } from '../src/components/TeilgruppenEntscheidung.js';
 import { zeitleistenModell } from '../src/planner/zeitleiste.js';
 import type { LearnerGroup, ScenarioPhaseRow } from '../src/planner/scenarioModel.js';
@@ -90,6 +90,19 @@ describe('Zeitleiste', () => {
     expect(onWahl).not.toHaveBeenCalled();
   });
 
+  it('mit onBewegen: Pfeiltasten, Pos1 und Ende bewegen nur Auswahl und Fokus; Klick (auch Enter/Leertaste) wählt (W7)', () => {
+    const onBewegen = vi.fn();
+    const { onWahl } = zeitleiste({ ausgewaehlt: 'step-1', onBewegen });
+    const bloecke = within(screen.getByRole('group', { name: 'Phasen für alle' })).getAllByRole('button');
+    fireEvent.keyDown(bloecke[0], { key: 'ArrowRight' });
+    fireEvent.keyDown(bloecke[0], { key: 'End' });
+    expect(onBewegen.mock.calls).toEqual([['step-2'], ['step-3']]);
+    expect(document.activeElement).toBe(bloecke[2]);
+    expect(onWahl).not.toHaveBeenCalled();
+    fireEvent.click(bloecke[2]);
+    expect(onWahl).toHaveBeenCalledWith('step-3');
+  });
+
   it('Teilgruppen-Spur zeigt nur Abweichungen: „wie alle“ ist kein Knopf, eine Hilfe ist eine wählbare Zelle', () => {
     const onZelle = vi.fn();
     const spur: Spur = {
@@ -115,21 +128,55 @@ describe('Zeitleiste', () => {
     expect(screen.getByText('1 Abweichung, 1 offen')).toBeTruthy();
   });
 
-  it('Schalter je Spur (role="switch") und Anzahl der Lernenden mit sichtbarem Label', () => {
+  it('gebündelte Zelle: mehrere Abweichungen an einer Phase, Klick öffnet die Details der Phase (W2)', () => {
+    const onZelle = vi.fn();
+    const teile = [
+      { stepKey: 'step-2', art: 'hilfe' as const, text: 'Hilfe: Wortliste', status: 'uebernommen' as const },
+      { stepKey: 'step-2-slot-a', art: 'tausch' as const, text: 'Andere Methode: Y', status: 'offen' as const, ort: 'Eingebettet: A' }
+    ];
+    const spur = {
+      groupId: 'daz',
+      geprueft: true,
+      abweichungen: 3,
+      offen: 2,
+      alle: [...teile, { stepKey: 'wiederkehr', art: 'hilfe', text: 'Hilfe: Satzanfänge', status: 'offen' }],
+      zellen: [
+        { stepKey: 'step-1', art: 'gleich', text: 'wie alle', status: 'uebernommen' },
+        { stepKey: 'step-2', art: 'mehrere', text: '2 Abweichungen', status: 'offen', teile },
+        { stepKey: 'step-3', art: 'gleich', text: 'wie alle', status: 'uebernommen' }
+      ]
+    } as Spur;
+    const modell = zeitleistenModell([...ROWS, zeile('wiederkehr', 0, { orderLabel: '◆', methodName: 'Wochenrückblick' })]);
+    zeitleiste({ modell, spuren: [{ gruppe: gruppe('daz', 'DaZ'), spur }], onZelle });
+    const knopf = within(screen.getByRole('group', { name: 'Abweichungen von DaZ' })).getByRole('button');
+    expect(knopf.getAttribute('aria-label')).toBe('DaZ, Phase 2: 2 Abweichungen, Entscheidung offen');
+    expect(knopf.textContent).toContain('2 Abweichungen');
+    fireEvent.click(knopf);
+    expect(onZelle).toHaveBeenCalledWith('step-2', 'daz');
+    // Der Zähler zählt auch die Wiederkehr; sie nennt die Gruppe unter „Außerhalb des Hauptablaufs“.
+    expect(screen.getByText('3 Abweichungen, 2 offen')).toBeTruthy();
+    expect(screen.getByRole('button', { name: /Wochenrückblick/ }).textContent).toContain('anders für DaZ');
+    // Mit Phasen außerhalb des Hauptablaufs sagt die Spur „Alle“, welche Summe sie zeigt (Kleinigkeit 8).
+    expect(screen.getByText('3 Phasen · 43 min im Hauptablauf')).toBeTruthy();
+  });
+
+  it('Schalter je Spur (role="switch", fester Name, Zustand in aria-checked) und Anzahl der Lernenden mit Gruppennamen', () => {
     const onSchalten = vi.fn();
     const onAnzahl = vi.fn();
     const eintrag: SpurEintrag = { gruppe: gruppe('adhs', 'ADHS'), spur: null };
     zeitleiste({ spuren: [eintrag], onSchalten, onAnzahl });
-    const schalter = screen.getByRole('switch', { name: 'Spur ADHS einschalten' });
+    const schalter = screen.getByRole('switch', { name: 'Spur ADHS' });
     expect(schalter.getAttribute('aria-checked')).toBe('false');
     expect(screen.getByText('Ausgeschaltet: die Gruppe arbeitet wie alle.')).toBeTruthy();
     fireEvent.click(schalter);
     expect(onSchalten).toHaveBeenCalledWith('adhs', true);
-    fireEvent.change(screen.getByLabelText('Lernende'), { target: { value: '3' } });
+    fireEvent.change(screen.getByLabelText('Lernende in ADHS'), { target: { value: '3' } });
     expect(onAnzahl).toHaveBeenLastCalledWith('adhs', 3);
     cleanup();
-    zeitleiste({ spuren: [{ gruppe: gruppe('adhs', 'ADHS', 3), spur: null }], onAnzahl });
-    const anzahl = screen.getByLabelText('Lernende') as HTMLInputElement;
+    const spur = { groupId: 'adhs', geprueft: false, abweichungen: 0, offen: 0, zellen: [], alle: [] } as Spur;
+    zeitleiste({ spuren: [{ gruppe: gruppe('adhs', 'ADHS', 3), spur }], onAnzahl });
+    expect(screen.getByRole('switch', { name: 'Spur ADHS' }).getAttribute('aria-checked')).toBe('true');
+    const anzahl = screen.getByLabelText('Lernende in ADHS') as HTMLInputElement;
     expect(anzahl.value).toBe('3');
     fireEvent.change(anzahl, { target: { value: '' } });
     expect(onAnzahl).toHaveBeenLastCalledWith('adhs', undefined);
@@ -207,16 +254,40 @@ describe('Seitenleiste', () => {
   it('Teilgruppen: Übernehmen und Nicht übernehmen nennen Hilfe und Gruppe; nach der Entscheidung „zurücknehmen“', () => {
     const g = gruppe('daz', 'DaZ');
     const zelle = { stepKey: 'step-1', art: 'hilfe' as const, text: 'Hilfe: Wortliste', status: 'offen' as const };
-    const fns = seitenleiste({ gruppen: [{ gruppe: g, zelle }] });
+    const fns = seitenleiste({ gruppen: [{ gruppe: g, geprueft: true, zellen: [zelle] }] });
     fireEvent.click(screen.getByRole('button', { name: 'Hilfe: Wortliste für DaZ übernehmen' }));
     expect(fns.onUebernehmen).toHaveBeenCalledWith(zelle, g);
     fireEvent.click(screen.getByRole('button', { name: 'Hilfe: Wortliste für DaZ nicht übernehmen' }));
     expect(fns.onNichtUebernehmen).toHaveBeenCalledWith(zelle, g);
     cleanup();
-    seitenleiste({ gruppen: [{ gruppe: g, zelle: { ...zelle, status: 'uebernommen' } }] });
+    seitenleiste({ gruppen: [{ gruppe: g, geprueft: true, zellen: [{ ...zelle, status: 'uebernommen' }] }] });
     expect(screen.getByRole('button', { name: 'Entscheidung zu Hilfe: Wortliste für DaZ zurücknehmen' })).toBeTruthy();
     // Die Hilfe steht genau einmal in der Seitenleiste.
     expect(screen.getAllByText(/Hilfe: Wortliste/)).toHaveLength(1);
+  });
+
+  it('mehrere Stellen einer Phase (eingebettet, Zweig): jede einzeln mit Ort und eigener Entscheidung (W2)', () => {
+    const g = gruppe('daz', 'DaZ');
+    const zellen = [
+      { stepKey: 'step-1', art: 'hilfe' as const, text: 'Hilfe: Wortliste', status: 'offen' as const },
+      { stepKey: 'step-1-slot-a', art: 'hilfe' as const, text: 'Hilfe: Bildkarten', status: 'offen' as const, ort: 'Eingebettet: Sicherung' }
+    ];
+    const fns = seitenleiste({ gruppen: [{ gruppe: g, geprueft: true, zellen }] });
+    const teil = screen.getByRole('region', { name: 'Teilgruppen in dieser Phase' });
+    expect(teil.textContent).toContain('Eingebettet: Sicherung: Hilfe: Bildkarten');
+    expect(teil.textContent).not.toContain('Noch nicht geprüft');
+    fireEvent.click(screen.getByRole('button', { name: 'Eingebettet: Sicherung: Hilfe: Bildkarten für DaZ übernehmen' }));
+    expect(fns.onUebernehmen).toHaveBeenCalledWith(zellen[1], g);
+    expect(screen.getAllByRole('button', { name: /übernehmen$/ }).filter((b) => !/nicht übernehmen$/.test(b.getAttribute('aria-label') || ''))).toHaveLength(2);
+  });
+
+  it('geprüft ohne Abweichung: „Arbeitet wie alle.“; ungeprüft: „Noch nicht geprüft.“ (W2)', () => {
+    const g = gruppe('daz', 'DaZ');
+    seitenleiste({ gruppen: [{ gruppe: g, geprueft: true, zellen: [{ stepKey: 'wiederkehr', art: 'gleich', text: 'wie alle', status: 'uebernommen' }] }] });
+    expect(screen.getByText('Arbeitet wie alle.')).toBeTruthy();
+    cleanup();
+    seitenleiste({ gruppen: [{ gruppe: g, geprueft: false, zellen: [] }] });
+    expect(screen.getByText('Noch nicht geprüft.')).toBeTruthy();
   });
 
   it('Methode tauschen: aria-expanded, nur die übergebenen passenden Kandidaten, Einsetzen nennt die Methode', () => {
@@ -326,6 +397,82 @@ describe('Blatt', () => {
     fireEvent.keyDown(blatt, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(document.activeElement).toBe(ausloeser);
+  });
+
+  const mitZielen = (onSchliessen = () => {}) =>
+    render(
+      <>
+        <button type="button">Draußen</button>
+        <Blatt titel="Phase" onSchliessen={onSchliessen}>
+          <button type="button">Erstes</button>
+          <details>
+            <summary>Zu</summary>
+            <button type="button">Im geschlossenen Teil</button>
+          </details>
+          <details open>
+            <summary>Auf</summary>
+            <input aria-label="Im offenen Teil" />
+          </details>
+          <button type="button" hidden>
+            Versteckt
+          </button>
+          <button type="button" disabled>
+            Gesperrt
+          </button>
+          <button type="button">Letztes</button>
+        </Blatt>
+      </>
+    );
+
+  it('nur sichtbare Ziele zählen: nichts aus geschlossenem details außer seiner summary, nichts Verstecktes oder Gesperrtes (W7)', () => {
+    mitZielen();
+    const blatt = screen.getByRole('dialog', { name: 'Phase' });
+    expect(fokusZiele(blatt).map((el) => el.textContent || el.getAttribute('aria-label'))).toEqual(['Schließen', 'Erstes', 'Zu', 'Auf', 'Im offenen Teil', 'Letztes']);
+  });
+
+  it('Tab und Umschalt+Tab bleiben im Blatt: von der Überschrift aufs erste bzw. letzte Ziel, am Rand zyklisch (W7)', () => {
+    mitZielen();
+    const blatt = screen.getByRole('dialog', { name: 'Phase' });
+    expect(document.activeElement).toBe(within(blatt).getByRole('heading', { name: 'Phase' }));
+    fireEvent.keyDown(document.activeElement!, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement?.textContent).toBe('Letztes');
+    fireEvent.keyDown(document.activeElement!, { key: 'Tab' });
+    expect(document.activeElement?.textContent).toBe('Schließen');
+    fireEvent.keyDown(document.activeElement!, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement?.textContent).toBe('Letztes');
+    // Mitten im Blatt: das nächste sichtbare Ziel, über den geschlossenen Teil hinweg.
+    (screen.getByText('Erstes') as HTMLElement).focus();
+    fireEvent.keyDown(document.activeElement!, { key: 'Tab' });
+    expect(document.activeElement?.textContent).toBe('Zu');
+    fireEvent.keyDown(document.activeElement!, { key: 'Tab' });
+    expect(document.activeElement?.textContent).toBe('Auf');
+  });
+
+  it('liegt der Fokus außerhalb, holt Tab ihn ins Blatt; Escape wirkt auch dort (W7)', () => {
+    const onSchliessen = vi.fn();
+    mitZielen(onSchliessen);
+    const draussen = screen.getByText('Draußen');
+    draussen.focus();
+    fireEvent.keyDown(draussen, { key: 'Tab' });
+    expect(document.activeElement?.textContent).toBe('Schließen');
+    draussen.focus();
+    fireEvent.keyDown(draussen, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement?.textContent).toBe('Letztes');
+    draussen.focus();
+    fireEvent.keyDown(draussen, { key: 'Escape' });
+    expect(onSchliessen).toHaveBeenCalledTimes(1);
+  });
+
+  it('naechstesZiel: vorwärts und rückwärts zyklisch, von außerhalb aufs erste bzw. letzte (W7)', () => {
+    const a = document.createElement('button');
+    const b = document.createElement('button');
+    const c = document.createElement('button');
+    expect(naechstesZiel([a, b, c], null, false)).toBe(a);
+    expect(naechstesZiel([a, b, c], null, true)).toBe(c);
+    expect(naechstesZiel([a, b, c], c, false)).toBe(a);
+    expect(naechstesZiel([a, b, c], a, true)).toBe(c);
+    expect(naechstesZiel([a, b, c], b, false)).toBe(c);
+    expect(naechstesZiel([], a, false)).toBeNull();
   });
 });
 

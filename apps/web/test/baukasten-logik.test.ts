@@ -2,15 +2,20 @@
  * Paket 7, Logik hinter der Zeitleiste: Breiten und Lineal, Teilgruppen-Spur (nur Abweichungen), Ablauf nach Rollen,
  * andere Zusammenstellungen (höchstens drei, verschieden), Tauschkandidaten (nur im Rahmen der Phase), eine Rückfrage.
  */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
+import { createMatcher, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
 import type { Arrangement, Baustein, MatchResult, PhasenAntwort, ReplacementCandidate } from '@fmt/core';
-import { linealMarken, naechsterIndex, spaltenVorlage, zeitleistenModell } from '../src/planner/zeitleiste.js';
-import { ablehnSchluessel, teilgruppenSpur } from '../src/planner/teilgruppenSpur.js';
+import { linealMarken, naechsterIndex, spaltenVorlage, zeitleistenModell, zeitSummen } from '../src/planner/zeitleiste.js';
+import { ablehnSchluessel, teilgruppenSpur, zellenAn } from '../src/planner/teilgruppenSpur.js';
 import { ablaufNachRollen, BEGLEITUNG_LEHRKRAFT, rolleVonSchritt, rollenZeilen, schritteNachRollen } from '../src/planner/ablaufRollen.js';
 import { ablaufSchritte, andereZusammenstellungen, unterschiede } from '../src/planner/alternativen.js';
 import { tauschKandidaten } from '../src/planner/tauschKandidaten.js';
-import { eineRueckfrage, klassenUebersicht } from '../src/planner/rueckfrage.js';
+import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht } from '../src/planner/rueckfrage.js';
 import type { ScenarioPhaseRow } from '../src/planner/scenarioModel.js';
+import { hilfeAlsMaterial } from '../src/planner/differentiationFlow.js';
 
 const zeile = (key: string, min: number, extra: Partial<ScenarioPhaseRow> = {}): ScenarioPhaseRow =>
   ({ key, orderLabel: key.replace('step-', ''), stepIndex: 0, isNestedSlot: false, phaseLabel: `Phase ${key}`, durationMin: min, methodId: `m-${key}`, methodName: `Methode ${key}`, ...extra }) as ScenarioPhaseRow;
@@ -40,6 +45,22 @@ describe('Zeitleiste: Strecke, Breiten, Lineal, Tastatur', () => {
     expect(m.haupt[2].zweige).toEqual(['step-2-alt-1']);
     expect(m.neben.map((n) => n.art)).toEqual(['begleit', 'wiederkehr']);
     expect(m.gesamt).toBe(45);
+  });
+
+  it('zwei Zeitsummen: beschriftet, wo Hauptablauf und Gesamtdauer abweichen (Kleinigkeit 8)', () => {
+    const mitNeben = zeitleistenModell([zeile('step-0', 100), zeile('step-1', 115), zeile('parallel-0', 20, { orderLabel: '═' }), zeile('wiederkehr', 18, { orderLabel: '◆' })]);
+    expect(zeitSummen(mitNeben, 253)).toEqual({
+      gleich: false,
+      haupt: 215,
+      gesamt: 253,
+      zusatz: 'Begleitstrang und Wiederkehr',
+      text: 'Hauptablauf 215 min, mit Begleitstrang und Wiederkehr 253 min'
+    });
+    const ohne = zeitleistenModell([zeile('step-0', 10), zeile('step-1', 20)]);
+    expect(zeitSummen(ohne, 30)).toMatchObject({ gleich: true, text: '30 min' });
+    // Ohne Nebenphase und doch verschieden (etwa Zweige): neutral „insgesamt“.
+    expect(zeitSummen(ohne, 40).text).toBe('Hauptablauf 30 min, insgesamt 40 min');
+    expect(zeitSummen(zeitleistenModell([zeile('step-0', 10), zeile('wiederkehr', 6, { orderLabel: '◆' })]), 16).zusatz).toBe('Wiederkehr');
   });
 
   it('Pfeiltasten wandern, am Rand bleibt die Auswahl', () => {
@@ -94,6 +115,88 @@ describe('Teilgruppen-Spur: nur Abweichungen', () => {
     const s = teilgruppenSpur({ ...basis, pruefung: null });
     expect(s.geprueft).toBe(false);
     expect(s.zellen.every((z) => z.art === 'gleich')).toBe(true);
+  });
+
+  it('ohne Prüfung bleiben übernommene Hilfen sichtbar, aus dem übernommenen Material (W3)', () => {
+    const material = hilfeAlsMaterial({ ...antwort('b', 'hilfe', ['Wortliste', 'Satzanfänge']), groupLabel: 'DaZ: Anfang' }, 'B · Methode');
+    const s = teilgruppenSpur({
+      ...basis,
+      pruefung: null,
+      generatedMaterials: [material, { ...material, id: 'x', groupId: 'andere', stepKey: 'a' }],
+      subgroupMethods: { c: { daz: 'y' } }
+    });
+    expect(s.geprueft).toBe(false);
+    expect(s.zellen.map((z) => [z.art, z.status])).toEqual([
+      ['gleich', 'uebernommen'],
+      ['hilfe', 'uebernommen'],
+      ['eigen', 'uebernommen']
+    ]);
+    expect(s.zellen[1].text).toBe('Hilfe: Wortliste, Satzanfänge');
+    // Nichts Offenes ohne Prüfung: offen sind nur Vorschläge einer Prüfung.
+    expect(s.offen).toBe(0);
+  });
+});
+
+describe('Teilgruppen-Spur: eingebettete Methoden, Zweige und Phasen außerhalb des Hauptablaufs (W2)', () => {
+  const p = (antworten: PhasenAntwort[], vorschlaege: unknown[] = []) => ({ antworten, vorschlaege, hinweise: {} }) as never;
+  const basis = {
+    groupId: 'daz',
+    phasen: ['step-0', 'step-1', 'step-2-alt-0'],
+    unter: { 'step-1': ['step-1-slot-sicherung'], 'step-2-alt-0': ['step-2-alt-1'] },
+    neben: ['parallel-0', 'wiederkehr'],
+    ortName: (k: string) => (k.includes('slot') ? 'Eingebettet: Sicherung' : k.includes('alt-1') ? 'Zweig: Zweite' : undefined),
+    subgroupMethods: {},
+    generatedMaterials: [],
+    abgelehnt: new Set<string>(),
+    methodName: (k: string) => k.toUpperCase()
+  };
+
+  it('eine Abweichung nur in der eingebetteten Methode steht an der Elternphase; „wie alle“ gilt dann nicht', () => {
+    const s = teilgruppenSpur({ ...basis, pruefung: p([antwort('step-0', 'passt'), antwort('step-1', 'passt'), antwort('step-1-slot-sicherung', 'hilfe', ['Wortliste'])]) });
+    expect(s.zellen.map((z) => z.stepKey)).toEqual(['step-0', 'step-1', 'step-2-alt-0']);
+    expect(s.zellen[1]).toMatchObject({ art: 'hilfe', text: 'Hilfe: Wortliste', status: 'offen' });
+    expect(s.zellen[1].teile?.map((t) => t.stepKey)).toEqual(['step-1-slot-sicherung']);
+    expect(s.zellen[1].teile?.[0].ort).toBe('Eingebettet: Sicherung');
+    expect(s.abweichungen).toBe(1);
+    expect(s.offen).toBe(1);
+  });
+
+  it('mehrere Abweichungen an einer Stelle: die Zelle nennt die Zahl, alle Teile bleiben einzeln entscheidbar', () => {
+    const s = teilgruppenSpur({
+      ...basis,
+      pruefung: p(
+        [antwort('step-2-alt-0', 'hilfe', ['Bildkarten']), antwort('step-2-alt-1', 'tausch')],
+        [{ stepKey: 'step-2-alt-1', groupId: 'daz', vonKennung: 'x', vonName: 'X', zuKennung: 'y', zuName: 'Ypsilon' }]
+      ),
+      abgelehnt: new Set([ablehnSchluessel('step-2-alt-0', 'daz')])
+    });
+    const z = s.zellen[2];
+    expect(z.art).toBe('mehrere');
+    expect(z.text).toBe('2 Abweichungen');
+    expect(z.status).toBe('offen');
+    expect(z.teile?.map((t) => [t.stepKey, t.art, t.status])).toEqual([
+      ['step-2-alt-0', 'hilfe', 'abgelehnt'],
+      ['step-2-alt-1', 'tausch', 'offen']
+    ]);
+    expect(zellenAn(s, 'step-2-alt-0').map((t) => t.stepKey)).toEqual(['step-2-alt-0', 'step-2-alt-1']);
+    expect(s.abweichungen).toBe(2);
+    expect(s.offen).toBe(1);
+  });
+
+  it('Begleitstrang und Wiederkehr zählen mit und sind über ihren Schlüssel zu finden', () => {
+    const s = teilgruppenSpur({ ...basis, pruefung: p([antwort('step-0', 'passt'), antwort('wiederkehr', 'hilfe', ['Satzanfänge'])]) });
+    expect(s.zellen.every((z) => z.art === 'gleich')).toBe(true);
+    expect(s.abweichungen).toBe(1);
+    expect(s.offen).toBe(1);
+    expect(zellenAn(s, 'wiederkehr')).toMatchObject([{ stepKey: 'wiederkehr', art: 'hilfe', status: 'offen' }]);
+    // Geprüft, ohne Abweichung: die Nebenphase arbeitet wie alle (nicht „Noch nicht geprüft“).
+    expect(zellenAn(s, 'parallel-0')).toMatchObject([{ stepKey: 'parallel-0', art: 'gleich' }]);
+  });
+
+  it('„wie alle“ nur, wenn wirklich keine Antwort abweicht', () => {
+    const s = teilgruppenSpur({ ...basis, pruefung: p([antwort('step-0', 'passt'), antwort('step-1-slot-sicherung', 'passt'), antwort('wiederkehr', 'passt')]) });
+    expect(s.abweichungen).toBe(0);
+    expect(zellenAn(s, 'step-1')).toMatchObject([{ stepKey: 'step-1', art: 'gleich' }]);
   });
 });
 
@@ -215,5 +318,37 @@ describe('Eine Rückfrage zur Zeit', () => {
     expect(klassenUebersicht(['zu klären', 'Konflikt', 'zu klären'])).toMatchObject({ haeufigste: 'zu klären', alleGleich: false });
     expect(klassenUebersicht(['zu klären', undefined]).alleGleich).toBe(false);
     expect(klassenUebersicht([])).toEqual({ alleGleich: false, geprueft: 0 });
+  });
+});
+
+describe('Aus dem Text übernehmen: nur, was der Text wirklich nennt (W4)', () => {
+  const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+
+  it('angenommene oder fehlende Werte werden nicht angeboten', () => {
+    const res = {
+      kriterien: { gruppe: 26, zeitMin: 45 },
+      pflichtangaben: { fehlt: [], angenommen: [{ feld: 'zeit', wert: 45, grund: 'Keine Zeitangabe: 45 Minuten angenommen' }] }
+    };
+    expect(ausTextWerte(res)).toEqual({ gruppe: 26 });
+    expect(ausTextWerte({ kriterien: { gruppe: 26, zeitMin: 90 }, pflichtangaben: { fehlt: ['anzahl'], angenommen: [] } })).toEqual({ zeitMin: 90 });
+    expect(ausTextWerte({ kriterien: { gruppe: 26, zeitMin: 90 }, pflichtangaben: { fehlt: [], angenommen: [] } })).toEqual({ gruppe: 26, zeitMin: 90 });
+    expect(ausTextWerte({ kriterien: { gruppe: 0, zeitMin: 'x' } })).toEqual({});
+    expect(ausTextWerte(null)).toEqual({});
+  });
+
+  it('mit dem Kern: „Klasse 9 Mathe Satz des Pythagoras einführen und üben“ bietet keine 45 Minuten an', () => {
+    const bundle = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8')) as CatalogBundle;
+    const data = { ...bundle, VERSION: bundle.version } as unknown as FmtData;
+    const matcher = createMatcher(data, createValidator(data));
+    const res = matcher.zuordnen({ text: 'Klasse 9 Mathe Satz des Pythagoras einführen und üben' });
+    expect(res.kriterien?.zeitMin).toBe(45);
+    expect(ausTextWerte(res).zeitMin).toBeUndefined();
+  });
+
+  it('das Angebot ersetzt „Jetzt angeben“ nur bei Rückfragen zu Teilnehmerzahl oder Zeit', () => {
+    expect(angebotStattSprung('participants')).toBe(true);
+    expect(angebotStattSprung('available_time_seconds')).toBe(true);
+    expect(angebotStattSprung('devices')).toBe(false);
+    expect(angebotStattSprung('resource_capabilities')).toBe(false);
   });
 });

@@ -45,3 +45,27 @@ export function klassenUebersicht(klassen: Array<string | undefined>): { haeufig
   const [haeufigste] = [...zahl.entries()].sort((a, b) => b[1] - a[1])[0];
   return { haeufigste, alleGleich: zahl.size === 1 && da.length === klassen.length, geprueft: da.length };
 }
+
+/** Die Teile einer Planantwort, aus denen das Angebot „Aus deinem Text übernehmen“ liest. */
+export interface AusTextQuelle {
+  kriterien?: Record<string, unknown>;
+  pflichtangaben?: { fehlt: readonly string[]; angenommen: ReadonlyArray<{ feld: string }> };
+}
+
+/**
+ * Zahlen, die der Text wirklich nennt: Klassengröße und Zeit aus den Kriterien der Planantwort, aber nur, wenn das Feld
+ * weder unter pflichtangaben.fehlt noch unter pflichtangaben.angenommen steht (eine angenommene Zeit wie „Keine
+ * Zeitangabe: 45 Minuten angenommen“ ist keine Angabe aus dem Text).
+ */
+export function ausTextWerte(res: AusTextQuelle | null | undefined): { gruppe?: number; zeitMin?: number } {
+  if (!res) return {};
+  const offen = new Set([...(res.pflichtangaben?.fehlt ?? []), ...(res.pflichtangaben?.angenommen ?? []).map((a) => a.feld)]);
+  const zahl = (v: unknown) => (typeof v === 'number' && Number.isInteger(v) && v > 0 ? v : undefined);
+  const gruppe = offen.has('anzahl') || offen.has('gruppe') ? undefined : zahl(res.kriterien?.gruppe);
+  const zeitMin = offen.has('zeit') || offen.has('zeitMin') ? undefined : zahl(res.kriterien?.zeitMin);
+  return { ...(gruppe ? { gruppe } : {}), ...(zeitMin ? { zeitMin } : {}) };
+}
+
+/** Rückfragen nach Teilnehmerzahl oder Zeit: nur dort steht das Angebot aus dem Text anstelle von „Jetzt angeben“. */
+const ANGEBOT_MERKMALE = new Set(['participants', 'available_time_seconds', 'anzahl', 'zeit']);
+export const angebotStattSprung = (merkmal: string) => ANGEBOT_MERKMALE.has(merkmal);

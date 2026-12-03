@@ -302,12 +302,12 @@ export function DifferentiationMatrixPanel({
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, flexWrap: 'wrap' }}>
         <div>
           <strong style={{ fontFamily: 'var(--display)', fontSize: 19 }}>
-            ① Wer in deiner Lerngruppe braucht etwas anderes?
+            Wer in deiner Lerngruppe braucht etwas anderes?
           </strong>
           <p className="muted" style={{ fontSize: 14, margin: '4px 0 0', maxWidth: 740 }}>
             {isStandardOnly
               ? 'Bisher gilt dein Ablauf für die ganze Klasse. Wähle hier Teilgruppen aus, wenn du differenzieren möchtest. Der Schritt ist freiwillig.'
-              : 'Für jede Teilgruppe bekommst du Hinweise je Phase. Alles fließt in Material (Schritt 4) und das fertige Szenario (Schritt 5) ein.'}
+              : 'Für jede Teilgruppe bekommst du Hinweise je Phase. Alles fließt in Material und das fertige Szenario (Station „Szenario“) ein.'}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>

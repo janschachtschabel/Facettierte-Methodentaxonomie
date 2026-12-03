@@ -1265,3 +1265,92 @@ describe('Beispiele, Kettenwahl und Schritt 2 über den Kern (App-Nachzug N4)', 
     spy.mockRestore();
   });
 });
+
+describe('Arbeitsfläche: Prüfung der Teilgruppen nach Laden und Tausch (W3)', () => {
+  const N08 = 'Biologie Klasse 7, Fotosynthese, 45 Minuten, Teilgruppe: 4 Lernende DaZ Niveau A2';
+
+  it('ein geladenes Szenario zeigt übernommene Hilfen in der Vorschau, auch ohne neue Prüfung', () => {
+    const arrangement = createChainPreset('konzeptaufbau', BUNDLE);
+    const groups = [
+      { id: 'regel', label: 'Regelgruppe', profile: '', focus: 'regel', active: true },
+      { id: 'daz', label: 'DaZ', profile: '', focus: 'custom', active: true, personaId: 'daz' }
+    ];
+    const hilfe = {
+      id: 'hilfe-step-0-daz',
+      stepKey: 'step-0',
+      groupId: 'daz',
+      title: 'Hilfe für DaZ: Wortliste mit Bildern',
+      materialType: 'hilfe',
+      content: '# Hilfe für DaZ\n\nPhase: 1 · X\n\n- **Wortliste mit Bildern**\n  Wann die Hilfe entfällt: später',
+      createdAt: '2026-01-01T00:00:00Z'
+    };
+    window.localStorage.setItem(
+      SAVED_SCENARIOS_KEY,
+      JSON.stringify([
+        { id: 'sc_h', savedAt: '2026-01-01T00:00:00Z', title: 'Mit Hilfe', fach: 'Physik', thema: 'Dichte', hinweise: '', arrangement, groups, aiDiffByStep: {}, oerByStep: {}, generatedMaterials: [hilfe], elaboration: null }
+      ])
+    );
+    renderPlanner();
+    fireEvent.click(screen.getByRole('button', { name: /Gespeichert \(1\)/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
+    // Noch nicht neu geprüft …
+    expect(screen.getByRole('button', { name: 'Abweichungen prüfen' })).toBeTruthy();
+    // … und doch steht die übernommene Hilfe in Vorschau und Druckfassung.
+    fireEvent.click(station(3));
+    expect(within(screen.getByRole('table', { name: 'Verlaufsplan' })).getByText('DaZ: Hilfe: Wortliste mit Bildern')).toBeTruthy();
+  });
+
+  it('nach „Methode tauschen“ prüft der Baukasten eingeschaltete Spuren gleich neu', async () => {
+    renderPlanner();
+    propose(N08);
+    fireEvent.click(screen.getByRole('button', { name: 'Abweichungen prüfen' }));
+    expect(screen.queryByRole('button', { name: /Abweichungen (neu )?prüfen/ })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Methode tauschen' }));
+    const einsetzen = screen.getAllByRole('button', { name: / einsetzen$/ });
+    fireEvent.click(einsetzen[0]);
+    expect(screen.getByText(/ eingesetzt, \d+ Minuten\./)).toBeTruthy();
+    await waitFor(() => expect(screen.queryByRole('button', { name: /Abweichungen (neu )?prüfen/ })).toBeNull());
+    expect(screen.queryByText('noch nicht geprüft')).toBeNull();
+  });
+});
+
+describe('Hinweiszeile: Live-Prüfung auf- und zuklappen (Kleinigkeit 7)', () => {
+  it('bei Fehlern zunächst offen; der Knopf klappt wirklich zu und wieder auf', () => {
+    const arrangement = createChainPreset('konzeptaufbau', BUNDLE) as unknown as { ablauf: { haupt: { teile: unknown[] } } };
+    // Nur die erste Phase: die Kette ist nicht gedeckt, ein Fehler der Live-Prüfung (R-04).
+    arrangement.ablauf.haupt.teile = arrangement.ablauf.haupt.teile.slice(0, 1);
+    window.localStorage.setItem(
+      SAVED_SCENARIOS_KEY,
+      JSON.stringify([{ id: 'sc_f', savedAt: '2026-01-01T00:00:00Z', title: 'Fehler', fach: 'Physik', thema: 'Dichte', hinweise: '', arrangement, groups: [], aiDiffByStep: {}, oerByStep: {}, elaboration: null }])
+    );
+    renderPlanner();
+    fireEvent.click(screen.getByRole('button', { name: /Gespeichert \(1\)/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
+    const knopf = screen.getByRole('button', { name: /✕ \d+ zu prüfen/ });
+    expect(knopf.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByText(/^Live-Prüfung/)).toBeTruthy();
+    fireEvent.click(knopf);
+    expect(knopf.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByText(/^Live-Prüfung/)).toBeNull();
+    fireEvent.click(knopf);
+    expect(knopf.getAttribute('aria-expanded')).toBe('true');
+    expect(document.getElementById(knopf.getAttribute('aria-controls')!)).toBeTruthy();
+  });
+});
+
+describe('Methode tauschen: Rückweg (Kleinigkeit 9)', () => {
+  it('nach „Einsetzen“ nimmt „Tausch zurücknehmen“ den letzten Tausch zurück, bis zur nächsten Änderung', () => {
+    renderPlanner();
+    propose('Biologie Klasse 7, Fotosynthese, 45 Minuten');
+    const erster = () => within(screen.getByRole('group', { name: 'Phasen für alle' })).getAllByRole('button')[0].getAttribute('aria-label');
+    const vorher = erster();
+    expect(screen.queryByRole('button', { name: 'Tausch zurücknehmen' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Methode tauschen' }));
+    fireEvent.click(screen.getAllByRole('button', { name: / einsetzen$/ })[0]);
+    expect(erster()).not.toBe(vorher);
+    fireEvent.click(screen.getByRole('button', { name: 'Tausch zurücknehmen' }));
+    expect(erster()).toBe(vorher);
+    expect(screen.getByText(/^Tausch zurückgenommen:/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Tausch zurücknehmen' })).toBeNull();
+  });
+});

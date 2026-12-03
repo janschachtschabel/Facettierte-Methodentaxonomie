@@ -113,7 +113,7 @@ export function Fmt3Schritt1({
     <fieldset className="fmt3-bk-schritt1" data-fmt3-bereich="lernhandlung">
       <legend>Was sollen die Lernenden selbst tun?</legend>
       <p className="muted fmt3-bk-klein" style={{ margin: '0 0 8px' }}>
-        Die Lernhandlung ist die Grundlage der Prüfung nach FMT 3.0. Sie wird nie aus Ihrer Beschreibung abgeleitet; ohne
+        Die Lernhandlung ist die Grundlage der Prüfung nach FMT 3.0. Sie wird nie aus deiner Beschreibung abgeleitet; ohne
         sie prüft die Methodensuche keine Methode, sondern fragt nach.
       </p>
       <div className="fmt3-bk-felder">
@@ -420,7 +420,7 @@ export function Fmt3BaukastenPruefung({
   switch (zustand.art) {
     case 'aus':
     case 'laedt':
-      inhalt = <p role="status">Die Methodensuche prüft Ihre Angaben …</p>;
+      inhalt = <p role="status">Die Methodensuche prüft deine Angaben …</p>;
       break;
     case 'fehler':
       inhalt = (
@@ -497,7 +497,7 @@ export function Fmt3BaukastenPruefung({
           </p>
           {geplant.length > 0 && (
             <>
-              <h4 className="fmt3-bk-h4">Methoden Ihrer Ablaufvorlage</h4>
+              <h4 className="fmt3-bk-h4">Methoden deiner Ablaufvorlage</h4>
               <div className="fmt3-bk-eintraege">
                 {geplanteEintraege.map(({ g, e }) =>
                   e ? (
@@ -536,7 +536,7 @@ export function Fmt3BaukastenPruefung({
     <section className="card fmt3-bk-pruefung" data-fmt3-bereich="pruefung" aria-labelledby="fmt3-bk-pruefung-titel">
       <h3 id="fmt3-bk-pruefung-titel">Prüfung nach FMT 3.0</h3>
       <p className="muted fmt3-bk-klein" style={{ marginTop: 0 }}>
-        {zusagegrenzen(ui).profil} für Ihre Angaben aus Schritt 1, gegen die ungeprüften Katalogangaben. Der Ablauf unten bleibt
+        {zusagegrenzen(ui).profil} für deine Angaben unter „Vorhaben“, gegen die ungeprüften Katalogangaben. Der Ablauf unten bleibt
         davon unberührt.
       </p>
       <Fmt3Uebertragung abbildung={abbildung} kompakt />
@@ -690,7 +690,7 @@ export function Fmt3Teilgruppen({
         (Zielwirkung F50), gibt es Ressourcenkonflikte. {E50_TEXT}.
       </p>
       {!pruefung || pruefung.teilgruppen.length === 0 ? (
-        <p role="status">{hinweis ?? 'Noch keine Prüfung: Legen Sie Teilgruppen an und lassen Sie das Vorgehen anpassen.'}</p>
+        <p role="status">{hinweis ?? 'Noch keine Prüfung: Lege Teilgruppen an und lass das Vorgehen anpassen.'}</p>
       ) : (
         <>
           <p className="fmt3-bk-zeile">

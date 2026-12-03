@@ -2,7 +2,8 @@
  * Zeitleiste des Baukastens (Paket 7): die Spur „Alle“ mit den Phasen als Blöcken (Breite nach Dauer, Mindestbreite),
  * darüber das Minutenlineal, darunter je Teilgruppe eine Spur, die nur zeigt, wo die Gruppe anders arbeitet. Phasen
  * außerhalb des Hauptablaufs (Wiederkehr, Begleitstrang) stehen leise darunter. Die Blöcke sind Knöpfe; Pfeiltasten,
- * Pos1 und Ende wechseln die Phase ohne Animation.
+ * Pos1 und Ende bewegen Auswahl und Fokus ohne Animation (onBewegen); Klick, Enter oder Leertaste wählen die Phase
+ * (onWahl, in der schmalen Ansicht öffnet das das Blatt).
  */
 import { useRef, type KeyboardEvent, type ReactNode } from 'react';
 import type { LearnerGroup } from '../../planner/scenarioModel.js';
@@ -19,9 +20,9 @@ export interface SpurEintrag {
   hinweis?: string;
 }
 
-const ZELL_ART: Record<SpurZelle['art'], string> = { gleich: 'wie alle', hilfe: 'Hilfe', tausch: 'andere Methode', eigen: 'eigene Methode' };
+const ZELL_ART: Record<SpurZelle['art'], string> = { gleich: 'wie alle', hilfe: 'Hilfe', tausch: 'andere Methode', eigen: 'eigene Methode', mehrere: 'mehrere Abweichungen' };
 const STATUS: Record<SpurZelle['status'], string> = { offen: 'Entscheidung offen', uebernommen: 'übernommen', abgelehnt: 'nicht übernommen' };
-const ZELL_KOPF: Record<SpurZelle['art'], string> = { gleich: 'Wie alle', hilfe: 'Hilfe', tausch: 'Andere Methode', eigen: 'Eigene Methode' };
+const ZELL_KOPF: Record<SpurZelle['art'], string> = { gleich: 'Wie alle', hilfe: 'Hilfe', tausch: 'Andere Methode', eigen: 'Eigene Methode', mehrere: 'Abweichungen' };
 /** Der Inhalt einer Zelle ohne die vorangestellte Art („Hilfe: …“ wird zu „…“). */
 const zellInhalt = (text: string) => text.replace(/^(Hilfe|Andere Methode|Eigene Methode):\s*/, '');
 
@@ -29,6 +30,7 @@ export function Zeitleiste({
   modell,
   ausgewaehlt,
   onWahl,
+  onBewegen,
   markeVon,
   spuren,
   veraltet,
@@ -42,6 +44,8 @@ export function Zeitleiste({
   modell: ZeitleisteModell;
   ausgewaehlt: string | null;
   onWahl: (key: string) => void;
+  /** Pfeiltasten, Pos1 und Ende: nur Auswahl und Fokus bewegen (ohne sie gilt onWahl). */
+  onBewegen?: (key: string) => void;
   /** Kleine Marke am Block (z. B. eine abweichende Zusageklasse); ohne sie bleibt der Block ruhig. */
   markeVon?: (methodId: string) => ReactNode;
   spuren: SpurEintrag[];
@@ -65,7 +69,7 @@ export function Zeitleiste({
     const ziel = naechsterIndex(index, e.key, haupt.length);
     if (ziel === index || ziel < 0 || !['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
     e.preventDefault();
-    onWahl(haupt[ziel].key);
+    (onBewegen ?? onWahl)(haupt[ziel].key);
     strecke.current?.querySelectorAll<HTMLButtonElement>('.bk-block')[ziel]?.focus();
   };
 
@@ -92,7 +96,9 @@ export function Zeitleiste({
           <div className="bk-spurname">
             <span>
               Alle
-              <small>{haupt.length === 1 ? '1 Phase' : `${haupt.length} Phasen`} · {modell.gesamt} min</small>
+              <small>
+                {haupt.length === 1 ? '1 Phase' : `${haupt.length} Phasen`} · {modell.gesamt} min{modell.neben.length ? ' im Hauptablauf' : ''}
+              </small>
             </span>
           </div>
           <div
@@ -152,11 +158,14 @@ export function Zeitleiste({
                     role="switch"
                     className="bk-schalter"
                     aria-checked={an}
-                    aria-label={`Spur ${gruppe.label} ${an ? 'ausschalten' : 'einschalten'}`}
+                    // Fester Name; der Zustand steht in aria-checked.
+                    aria-label={`Spur ${gruppe.label}`}
                     onClick={() => onSchalten(gruppe.id, !an)}
                   />
                   <span className="bk-spur-anzahl">
-                    <label htmlFor={`bk-anzahl-${gruppe.id}`}>Lernende</label>
+                    <label htmlFor={`bk-anzahl-${gruppe.id}`}>
+                      Lernende<span className="sr-only"> in {gruppe.label}</span>
+                    </label>
                     <input
                       id={`bk-anzahl-${gruppe.id}`}
                       className="bk-feld bk-num"
@@ -186,6 +195,11 @@ export function Zeitleiste({
                         </span>
                       );
                     const aktiv = zelleAktiv?.stepKey === z.stepKey && zelleAktiv.groupId === gruppe.id;
+                    // Gebündelt: mehrere Abweichungen an dieser Phase (samt eingebetteter Methoden und Zweige).
+                    const mehrere = z.art === 'mehrere' ? (z.teile?.length ?? 0) : 0;
+                    const kopf = mehrere ? `${mehrere} Abweichungen` : ZELL_KOPF[z.art];
+                    const inhalt = mehrere ? (z.teile ?? []).map((t) => ZELL_ART[t.art]).join(', ') : zellInhalt(z.text);
+                    const art = mehrere ? `${mehrere} Abweichungen` : `${ZELL_ART[z.art]}${z.ort ? ` (${z.ort})` : ''}`;
                     return (
                       <button
                         key={z.stepKey}
@@ -193,13 +207,13 @@ export function Zeitleiste({
                         className="bk-zelle bk-zelle--diff"
                         data-status={z.status}
                         aria-pressed={aktiv}
-                        aria-label={`${gruppe.label}, Phase ${phase?.nr}: ${ZELL_ART[z.art]}, ${STATUS[z.status]}`}
+                        aria-label={`${gruppe.label}, Phase ${phase?.nr}: ${art}, ${STATUS[z.status]}`}
                         onClick={() => onZelle(z.stepKey, gruppe.id)}
                       >
                         {/* Kurz in der Spur: Art und höchstens zwei Zeilen Inhalt; der volle Text steht in der Seitenleiste. */}
-                        <b>{ZELL_KOPF[z.art]}</b>
+                        <b>{kopf}</b>
                         <span className="bk-zelle-text" aria-hidden="true">
-                          {zellInhalt(z.text)}
+                          {inhalt}
                         </span>
                         <small aria-hidden="true">{STATUS[z.status]}</small>
                       </button>
@@ -241,7 +255,12 @@ export function Zeitleiste({
       {modell.neben.length > 0 && (
         <div className="bk-neben" aria-label="Außerhalb des Hauptablaufs">
           <span className="muted bk-klein">Außerhalb des Hauptablaufs:</span>
-          {modell.neben.map((n) => (
+          {modell.neben.map((n) => {
+            // Teilgruppen, die hier anders arbeiten (nur nach einer aktuellen Prüfung oder wenn etwas übernommen ist).
+            const anders = spuren.filter(
+              ({ spur }) => spur && (spur.geprueft ? !veraltet : true) && spur.alle.some((z) => z.stepKey === n.key && z.art !== 'gleich')
+            );
+            return (
             <button
               key={n.key}
               type="button"
@@ -251,9 +270,14 @@ export function Zeitleiste({
               onClick={() => onWahl(n.key)}
             >
               <span data-katalogtext>{n.name}</span>
-              <span className="muted">· {n.art === 'wiederkehr' ? 'Wiederkehr' : 'Begleitstrang'}</span>
+              <span className="muted">
+                · {n.art === 'wiederkehr' ? 'Wiederkehr' : 'Begleitstrang'}
+                {n.minuten > 0 ? <span className="bk-num">, {n.minuten} min</span> : null}
+              </span>
+              {anders.length ? <span className="muted">· anders für {anders.map((a) => a.gruppe.label).join(', ')}</span> : null}
             </button>
-          ))}
+            );
+          })}
         </div>
       )}
     </div>

@@ -17,7 +17,13 @@ import { KlassenMarke } from './KlassenMarke.js';
 
 export interface PhasenGruppe {
   gruppe: LearnerGroup;
-  zelle?: SpurZelle;
+  /** Es gibt eine aktuelle Prüfung für diese Gruppe. */
+  geprueft: boolean;
+  /**
+   * Die Stellen dieser Phase für die Gruppe (zellenAn): an einer Phase des Hauptablaufs auch eingebettete Methoden und
+   * Zweige. Ohne Prüfung nur, was übernommen oder von Hand eingetragen ist.
+   */
+  zellen: SpurZelle[];
   /** Befunde des Adapters nach FMT 3.0 für diese Phase und Gruppe. */
   befund?: fmt3.TeilgruppenPruefung;
 }
@@ -77,7 +83,11 @@ export function Seitenleiste({
   }
   const schritte = schritteNachRollen(block?.durchfuehrung || []);
   // Im Ablauf stehen nur Gruppen, die eine andere Methode mit eigenen Schritten haben; Hilfen stehen einmal, unter „Teilgruppen in dieser Phase“.
-  const abweichend = gruppen.filter((g) => g.zelle && (g.zelle.art === 'tausch' || g.zelle.art === 'eigen'));
+  const abweichend = gruppen.flatMap(({ gruppe, zellen }) =>
+    zellen.filter((z) => z.stepKey === row.key && (z.art === 'tausch' || z.art === 'eigen')).map((zelle) => ({ gruppe, zelle }))
+  );
+  /** Text einer Stelle samt Ort, wenn sie in einer eingebetteten Methode oder einem Zweig liegt. */
+  const mitOrt = (z: SpurZelle) => (z.ort ? `${z.ort}: ${z.text}` : z.text);
   const schritteVon = (k?: string) => (k ? blocksById.get(k)?.durchfuehrung || [] : []);
 
   return (
@@ -137,12 +147,12 @@ export function Seitenleiste({
           <div key={gruppe.id} className="bk-abweichung">
             <strong>{gruppe.label}</strong>
             <p>
-              {zelle!.text}
-              {zelle!.status === 'offen' ? ' (Vorschlag, noch nicht entschieden)' : zelle!.status === 'abgelehnt' ? ' (nicht übernommen)' : ''}
+              {zelle.text}
+              {zelle.status === 'offen' ? ' (Vorschlag, noch nicht entschieden)' : zelle.status === 'abgelehnt' ? ' (nicht übernommen)' : ''}
             </p>
-            {zelle!.art === 'tausch' && zelle!.vorschlag && (
+            {zelle.art === 'tausch' && zelle.vorschlag && (
               <ol className="bk-klein" style={{ margin: 'var(--s1) 0 0', paddingLeft: '1.2em' }}>
-                {schritteVon(zelle!.vorschlag.zuKennung).map((t) => (
+                {schritteVon(zelle.vorschlag.zuKennung).map((t) => (
                   <li key={t} data-katalogtext>
                     {t}
                   </li>
@@ -185,31 +195,42 @@ export function Seitenleiste({
             </button>
           </p>
         ) : (
-          gruppen.map(({ gruppe, zelle, befund }) => (
+          gruppen.map(({ gruppe, geprueft, zellen, befund }) => {
+            const abw = zellen.filter((z) => z.art !== 'gleich');
+            return (
             <div key={gruppe.id} className="bk-abweichung">
               <strong>{gruppe.label}</strong>
-              <p className="bk-klein">
-                {!zelle ? 'Noch nicht geprüft.' : zelle.art === 'gleich' ? 'Arbeitet wie alle.' : zelle.text}
-                {zelle && zelle.art !== 'gleich' && zelle.status !== 'offen' ? ` (${zelle.status === 'uebernommen' ? 'übernommen' : 'nicht übernommen'})` : ''}
-              </p>
-              {zelle && (zelle.art === 'hilfe' || zelle.art === 'tausch') && (
-                <div className="bk-aktionen">
-                  {zelle.status === 'offen' ? (
-                    <>
-                      <button type="button" className="bk-btn bk-btn--klein" aria-label={`${zelle.text} für ${gruppe.label} übernehmen`} onClick={() => onUebernehmen(zelle, gruppe)}>
-                        Übernehmen
-                      </button>
-                      <button type="button" className="bk-btn bk-btn--klein" aria-label={`${zelle.text} für ${gruppe.label} nicht übernehmen`} onClick={() => onNichtUebernehmen(zelle, gruppe)}>
-                        Nicht übernehmen
-                      </button>
-                    </>
-                  ) : (
-                    <button type="button" className="bk-btn bk-btn--klein" aria-label={`Entscheidung zu ${zelle.text} für ${gruppe.label} zurücknehmen`} onClick={() => onZuruecknehmen(zelle, gruppe)}>
-                      Entscheidung zurücknehmen
-                    </button>
+              {!geprueft ? (
+                <p className="bk-klein">{abw.length ? 'Noch nicht geprüft. Bisher übernommen:' : 'Noch nicht geprüft.'}</p>
+              ) : !abw.length ? (
+                <p className="bk-klein">Arbeitet wie alle.</p>
+              ) : null}
+              {abw.map((zelle) => (
+                <div key={zelle.stepKey}>
+                  <p className="bk-klein">
+                    {mitOrt(zelle)}
+                    {zelle.status !== 'offen' ? ` (${zelle.status === 'uebernommen' ? 'übernommen' : 'nicht übernommen'})` : ''}
+                  </p>
+                  {(zelle.art === 'hilfe' || zelle.art === 'tausch') && (
+                    <div className="bk-aktionen">
+                      {zelle.status === 'offen' ? (
+                        <>
+                          <button type="button" className="bk-btn bk-btn--klein" aria-label={`${mitOrt(zelle)} für ${gruppe.label} übernehmen`} onClick={() => onUebernehmen(zelle, gruppe)}>
+                            Übernehmen
+                          </button>
+                          <button type="button" className="bk-btn bk-btn--klein" aria-label={`${mitOrt(zelle)} für ${gruppe.label} nicht übernehmen`} onClick={() => onNichtUebernehmen(zelle, gruppe)}>
+                            Nicht übernehmen
+                          </button>
+                        </>
+                      ) : (
+                        <button type="button" className="bk-btn bk-btn--klein" aria-label={`Entscheidung zu ${mitOrt(zelle)} für ${gruppe.label} zurücknehmen`} onClick={() => onZuruecknehmen(zelle, gruppe)}>
+                          Entscheidung zurücknehmen
+                        </button>
+                      )}
+                    </div>
                   )}
                 </div>
-              )}
+              ))}
               {befund && b3 && (
                 <details className="bk-auf" style={{ marginTop: 'var(--s2)' }}>
                   <summary>Befunde nach FMT 3.0</summary>
@@ -219,7 +240,8 @@ export function Seitenleiste({
                 </details>
               )}
             </div>
-          ))
+            );
+          })
         )}
       </section>
 

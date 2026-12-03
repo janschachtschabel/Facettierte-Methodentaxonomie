@@ -48,10 +48,10 @@ import { Zeitleiste, type SpurEintrag } from '../components/baukasten/Zeitleiste
 import { useSchmal } from '../components/baukasten/useSchmal.js';
 import { ablaufNachRollen, rollenZeilen } from '../planner/ablaufRollen.js';
 import { andereZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
-import { eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
+import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
 import { tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
-import { ablehnSchluessel, teilgruppenSpur, type SpurZelle } from '../planner/teilgruppenSpur.js';
-import { zeitleistenModell } from '../planner/zeitleiste.js';
+import { ablehnSchluessel, teilgruppenSpur, zellenAn, type SpurZelle } from '../planner/teilgruppenSpur.js';
+import { zeitleistenModell, zeitSummen } from '../planner/zeitleiste.js';
 import '../styles/baukasten.css';
 import { pruefeTeilgruppen3 } from '../planner/fmt3Teilgruppen.js';
 import { buildServerByokHeaders, isUserLlmConfigured, runDirectTranslate } from '../lib/directLlm.js';
@@ -212,8 +212,8 @@ export function PlannerPage() {
 
   const [step, setStep] = useState<PlannerStep>(1);
   const [arrangement, setArrangement] = useState<Arrangement | null>(null);
-  const [showLiveBand, setShowLiveBand] = useState(true);
-  const [showValidationDetails, setShowValidationDetails] = useState(false);
+  // Details der Live-Prüfung: null heißt „von selbst“ (offen, solange es Fehler gibt); ein Klick legt es fest.
+  const [showValidationDetails, setShowValidationDetails] = useState<boolean | null>(null);
   const [viewMode, setViewMode] = useState<'verlaufsplan' | 'partitur'>('verlaufsplan');
   const [resourceTab, setResourceTab] = useState<StudioTab>('oer');
   const [focusedStepKey, setFocusedStepKey] = useState<string | null>(null);
@@ -222,8 +222,6 @@ export function PlannerPage() {
   const [scenarioText, setScenarioText] = useState('');
   const [matchResult, setMatchResult] = useState<MatchResult | null>(null);
   const [matchNotice, setMatchNotice] = useState<string | null>(null);
-  // Counter behind „Anderer Vorschlag“: 0 is the first proposal for the current text.
-  const [, setVariante] = useState(0);
   // A proposal asked for by an example or the chain select: it runs once the fields of step 1 are set (next render).
   const [matchAuftrag, setMatchAuftrag] = useState<MatchAuftrag | null>(null);
   const runMatchRef = useRef<((a: MatchAuftrag) => void) | null>(null);
@@ -331,6 +329,8 @@ export function PlannerPage() {
   const schmal = useSchmal();
   const [alternativen, setAlternativen] = useState<Zusammenstellung[] | null>(null);
   const [tauschFuer, setTauschFuer] = useState<string | null>(null);
+  // Der letzte Tausch über „Methode tauschen“: zurücknehmbar, solange der Ablauf genau der nach dem Tausch ist.
+  const [letzterTausch, setLetzterTausch] = useState<{ vorher: Arrangement; nachher: Arrangement; text: string } | null>(null);
   const [zelleAktiv, setZelleAktiv] = useState<{ stepKey: string; groupId: string } | null>(null);
   const [abgelehnt, setAbgelehnt] = useState<Set<string>>(() => new Set());
   const [neueSpur, setNeueSpur] = useState<string | null>(null);
@@ -425,7 +425,7 @@ export function PlannerPage() {
           setStep(2);
           setTeilgruppenOffen(true);
           setResourceTab('diff');
-          setMatchNotice('Aktualisierte Teilgruppen & Rahmenbedingungen aus „Differenzierung“ in Schritt 3 übernommen.');
+          setMatchNotice('Aktualisierte Teilgruppen & Rahmenbedingungen aus „Differenzierung“ übernommen; du findest sie unter „Teilgruppen“ im Ablauf.');
         } else {
           setStep(1);
         }
@@ -820,7 +820,7 @@ export function PlannerPage() {
     setGeneratedMaterials((prev) => [...prev.filter((x) => !(x.materialType === 'hilfe' && x.stepKey === a.stepKey && x.groupId === a.groupId)), m]);
   };
 
-  const undoSupport = (a: PhasenAntwort) => {
+  const undoSupport = (a: Pick<PhasenAntwort, 'stepKey' | 'groupId'>) => {
     setGeneratedMaterials((prev) => prev.filter((x) => !(x.materialType === 'hilfe' && x.stepKey === a.stepKey && x.groupId === a.groupId)));
   };
 
@@ -1000,11 +1000,10 @@ export function PlannerPage() {
     setMatchNotice(null);
     const detectedMatrixTriggers = syncTopicFromScenarioText(undefined, undefined, auftrag?.art === 'beispiel');
     const res = matcher.zuordnen(buildStructuredMatchRequest());
-    setVariante(0);
     setMatchResult(res);
     // Detected subgroups get their own notice in step 2; only the single-phase result mentions them here.
     const matrixHint = detectedMatrixTriggers.length
-      ? ` Erkannte Teilgruppen (${[...new Set(detectedMatrixTriggers)].join(', ')}) kommen in Schritt 3 dazu.`
+      ? ` Erkannte Teilgruppen (${[...new Set(detectedMatrixTriggers)].join(', ')}) kommen im Ablauf bei den Teilgruppen dazu.`
       : '';
     if (res.modus === 'ablauf' && res.arrangement) {
       setArrangement(res.arrangement);
@@ -1023,7 +1022,7 @@ export function PlannerPage() {
       }
     } else if (res.modus === 'phase') {
       setMatchNotice(
-        `Das klingt nach einer einzelnen Phase: ${res.vorschlaege.length} passende Methoden gefunden. Klicke unten eine an, um sie zu übernehmen.${matrixHint}`
+        `Das klingt nach einer einzelnen Phase: ${res.vorschlaege.length} ${res.vorschlaege.length === 1 ? 'Methode' : 'Methoden'} gefunden. Klicke unten eine an, um sie zu übernehmen.${matrixHint}`
       );
     }
   };
@@ -1060,7 +1059,6 @@ export function PlannerPage() {
         }
       }
       syncTopicFromScenarioText(json.erkanntesFach, json.erkanntesThema);
-      setVariante(0);
       if (json.ergebnis) setMatchResult(json.ergebnis);
       if (json.ergebnis?.modus === 'ablauf' && json.ergebnis?.arrangement) {
         setArrangement(json.ergebnis.arrangement as Arrangement);
@@ -1369,6 +1367,8 @@ export function PlannerPage() {
 
   const nErr = validation.meldungen.filter((m) => m.schwere === 'Fehler').length;
   const nWarn = validation.meldungen.length - nErr;
+  const pruefDetailsOffen = (showValidationDetails ?? nErr > 0) && explainedMessages.length > 0;
+  const pruefZeile = `${validation.gueltig ? '✓ Ablauf stimmig' : `✕ ${nErr} zu prüfen`}${nWarn > 0 ? ` · ${nWarn} ${nWarn === 1 ? 'Hinweis' : 'Hinweise'}` : ''}`;
   const userLlmActive = isUserLlmConfigured(byok);
   const llmAvailable = Boolean(meta?.llmConfigured || userLlmActive);
   const totalAttachedOer = Object.values(oerByStep).reduce((s, list) => s + list.length, 0);
@@ -1445,12 +1445,13 @@ export function PlannerPage() {
   // Minuten, um die der Ablauf das angegebene Zeitbudget überschreitet.
   const ueberZeit = Math.max(0, (validation?.dauerMin ?? 0) - (arrangement.kontext?.zeitbudgetMin || Infinity));
   // Zahlen, die der Vorschlag im Freitext erkannt hat und die noch in keinem Feld stehen (Angebot zum Übernehmen).
+  // Nur, was der Text wirklich nennt: ein vom Kern angenommener Wert (pflichtangaben.angenommen) oder ein fehlender
+  // (pflichtangaben.fehlt) wird nicht angeboten.
   const ausTextAngebot: Array<{ label: string; setzen: () => void }> = [];
   {
-    const g = Number(matchResult?.kriterien?.gruppe);
-    const z = Number(matchResult?.kriterien?.zeitMin);
-    if (!gruppeSize && Number.isInteger(g) && g > 0) ausTextAngebot.push({ label: `${g} Lernende`, setzen: () => setGruppeSize(String(g)) });
-    if (!zeitErg && !mehr.zeitMin && Number.isInteger(z) && z > 0) ausTextAngebot.push({ label: `${z} Minuten`, setzen: () => setZeitErg(String(z)) });
+    const { gruppe: g, zeitMin: z } = ausTextWerte(matchResult);
+    if (!gruppeSize && g) ausTextAngebot.push({ label: `${g} Lernende`, setzen: () => setGruppeSize(String(g)) });
+    if (!zeitErg && !mehr.zeitMin && z) ausTextAngebot.push({ label: `${z} Minuten`, setzen: () => setZeitErg(String(z)) });
   }
   // Draft (step 5): planning profile from the core answer, room, size, unit, proof and the plan's notes.
   const angenommenRaum = angaben?.raumAngenommen;
@@ -1566,6 +1567,8 @@ export function PlannerPage() {
 
   // ------------------------------------------------------------------ Arbeitsfläche (Paket 7)
   const zeitModell = zeitleistenModell(scenarioRows);
+  // Kopfzeile und Prüfung zählen Begleitstrang und Wiederkehr mit, Spur, Lineal und Vorschau den Hauptablauf: beschriftet.
+  const summen = zeitSummen(zeitModell, validation.dauerMin);
   const ausgewaehlterKey =
     focusedStepKey && scenarioRows.some((r) => r.key === focusedStepKey) ? focusedStepKey : (zeitModell.haupt[0]?.key ?? scenarioRows[0]?.key ?? null);
   const ausgewaehlteRow = scenarioRows.find((r) => r.key === ausgewaehlterKey) ?? null;
@@ -1574,6 +1577,14 @@ export function PlannerPage() {
   const methodName = (k: string) => blocksById.get(k)?.name ?? k;
   const pruefungJetzt = adjustmentStale ? null : pruefung;
   const phasenKeys = zeitModell.haupt.map((p) => p.key);
+  // Eingebettete Methoden und weitere Zweige stehen gebündelt an ihrer Phase; Begleitstrang und Wiederkehr zählen mit.
+  const unterKeys = Object.fromEntries(zeitModell.haupt.map((p) => [p.key, [...p.eingebettet, ...p.zweige]]));
+  const nebenKeys = zeitModell.neben.map((n) => n.key);
+  const ortName = (k: string) => {
+    const r = scenarioRows.find((x) => x.key === k);
+    if (!r || phasenKeys.includes(k) || nebenKeys.includes(k)) return undefined;
+    return r.isNestedSlot ? `Eingebettet: ${r.methodName}` : `Zweig: ${r.methodName}`;
+  };
   const ohneProfil = new Set(uncheckedSubgroups.map((g) => g.id));
   const spuren: SpurEintrag[] = groups
     .filter((g) => !isMainGroup(g))
@@ -1587,6 +1598,9 @@ export function PlannerPage() {
         spur: teilgruppenSpur({
           groupId: g.id,
           phasen: phasenKeys,
+          unter: unterKeys,
+          neben: nebenKeys,
+          ortName,
           pruefung: geprueft ? pruefungJetzt : null,
           subgroupMethods,
           generatedMaterials,
@@ -1600,7 +1614,9 @@ export function PlannerPage() {
         .filter((s) => s.spur)
         .map((s) => ({
           gruppe: s.gruppe,
-          zelle: s.spur!.geprueft ? s.spur!.zellen.find((z) => z.stepKey === ausgewaehlteRow.key) : undefined,
+          // Über alle Prüfantworten: auch eingebettete Methoden, Zweige, Begleitstrang und Wiederkehr.
+          geprueft: s.spur!.geprueft,
+          zellen: zellenAn(s.spur!, ausgewaehlteRow.key),
           befund: fmt3Teilgruppen?.teilgruppen.find((t) => t.stepKey === ausgewaehlteRow.key && t.groupId === s.gruppe.id)
         }))
     : [];
@@ -1639,11 +1655,21 @@ export function PlannerPage() {
       (document.querySelector<HTMLElement>('.bk-strecke .bk-block[aria-pressed="true"]') ?? document.querySelector<HTMLElement>('.bk-strecke .bk-block'))?.focus();
     });
   };
-  const waehlePhase = (key: string) => {
+  /** Auswahl bewegen (Pfeiltasten, Pos1, Ende): öffnet in der schmalen Ansicht kein Blatt. */
+  const bewegePhase = (key: string) => {
     setFocusedStepKey(key);
     setZelleAktiv(null);
     if (tauschFuer && tauschFuer !== key) setTauschFuer(null);
+  };
+  /** Phase wählen (Klick, Enter, Leertaste): in der schmalen Ansicht öffnet sich das Blatt. */
+  const waehlePhase = (key: string) => {
+    bewegePhase(key);
     if (schmal) setDetailBlatt(true);
+  };
+
+  /** Eingeschaltete Spuren nach einer Änderung des Ablaufs gleich neu prüfen (nach dem Rendern, wie beim Einschalten). */
+  const spurenNeuPruefen = () => {
+    if (subgroups.length) setAutoPruefen((n) => n + 1);
   };
 
   /** „Methode tauschen“: Ersatzkandidaten des Kerns, nur die, die in den Rahmen dieser Phase gehen. */
@@ -1676,9 +1702,23 @@ export function PlannerPage() {
   const tausche = (k: TauschKandidat) => {
     const pfad = tauschPfad(ausgewaehlteRow);
     if (!pfad || !ausgewaehlteRow) return;
-    setArrangement(replaceNodeAtPath(arrangement, pfad, k.baustein, k.dauerMin));
+    const nachher = replaceNodeAtPath(arrangement, pfad, k.baustein, k.dauerMin);
+    setArrangement(nachher);
+    setLetzterTausch({ vorher: arrangement, nachher, text: `${ausgewaehlteRow.methodName} wieder in Phase ${ausgewaehlteRow.orderLabel}` });
     setTauschFuer(null);
     setMatchNotice(`${k.name} statt ${ausgewaehlteRow.methodName} in Phase ${ausgewaehlteRow.orderLabel} eingesetzt, ${k.dauerMin} Minuten.`);
+    spurenNeuPruefen();
+    fokusAufPhase();
+  };
+
+  /** Rückweg für den letzten Tausch, bis zur nächsten Änderung des Ablaufs (dann ist der Ablauf ein anderer). */
+  const tauschRueckweg = letzterTausch && letzterTausch.nachher === arrangement ? letzterTausch : null;
+  const tauschZuruecknehmen = () => {
+    if (!tauschRueckweg) return;
+    setArrangement(tauschRueckweg.vorher);
+    setLetzterTausch(null);
+    setMatchNotice(`Tausch zurückgenommen: ${tauschRueckweg.text}.`);
+    spurenNeuPruefen();
     fokusAufPhase();
   };
 
@@ -1692,13 +1732,13 @@ export function PlannerPage() {
     setAlternativen(andereZusammenstellungen((v) => matcher.zuordnen({ ...request, variante: v }), arrangement));
   };
   const uebernimmZusammenstellung = (z: Zusammenstellung) => {
-    setVariante(z.variante);
     setMatchResult(z.result);
     setArrangement(z.arrangement);
     resetFlowDerived();
     setAlternativen(null);
     setFocusedStepKey(null);
     setMatchNotice(`Andere Zusammenstellung übernommen (Variante ${z.variante + 1}) für dieselben Angaben.`);
+    spurenNeuPruefen();
     fokusAufPhase();
   };
 
@@ -1722,7 +1762,8 @@ export function PlannerPage() {
       });
       return;
     }
-    if (z.art === 'hilfe' && z.antwort) undoSupport(z.antwort);
+    // Auch ohne aktuelle Prüfung (Hilfe nur aus dem übernommenen Material bekannt) lässt sich die Hilfe zurücknehmen.
+    if (z.art === 'hilfe') undoSupport({ stepKey: z.stepKey, groupId: g.id });
     if (z.art === 'tausch' && z.vorschlag) undoAdjustments([z.vorschlag]);
     if (z.art === 'eigen') handleSubgroupMethodChange(z.stepKey, g.id, null);
   };
@@ -1734,14 +1775,16 @@ export function PlannerPage() {
 
   const offeneGruppenVorschlaege = spuren.reduce((n, s) => n + (s.spur?.offen ?? 0), 0);
   // Vorschau und Druck: nur, was für eine Teilgruppe entschieden ist (übernommen oder von Hand eingetragen); offene
-  // Vorschläge bleiben auf der Arbeitsfläche, bis die Lehrkraft entscheidet.
+  // Vorschläge bleiben auf der Arbeitsfläche, bis die Lehrkraft entscheidet. Übernommene Hilfen stehen auch ohne
+  // aktuelle Prüfung darin (die Spur liest sie dann aus dem übernommenen Material).
   const gruppenZeilen = (stepKey: string) =>
     spuren
       .filter((s) => s.spur)
-      .flatMap((s) => {
-        const z = s.spur!.zellen.find((x) => x.stepKey === stepKey);
-        return z && z.art !== 'gleich' && z.status === 'uebernommen' ? [{ gruppe: s.gruppe.label, text: z.text }] : [];
-      });
+      .flatMap((s) =>
+        zellenAn(s.spur!, stepKey)
+          .filter((z) => z.art !== 'gleich' && z.status === 'uebernommen')
+          .map((z) => ({ gruppe: s.gruppe.label, text: z.ort ? `${z.ort}: ${z.text}` : z.text }))
+      );
   rollenFuerDruck.current = () => ({
     rollenAblauf: zeitModell.haupt.map((p) => {
       const b = blocksById.get(p.methodId);
@@ -1756,7 +1799,12 @@ export function PlannerPage() {
         )
       };
     }),
-    teilgruppenAnpassungen: zeitModell.haupt.flatMap((p) => gruppenZeilen(p.key).map((g) => `Phase ${p.nr} · ${p.name}: ${g.gruppe}: ${g.text}`))
+    teilgruppenAnpassungen: [
+      ...zeitModell.haupt.flatMap((p) => gruppenZeilen(p.key).map((g) => `Phase ${p.nr} · ${p.name}: ${g.gruppe}: ${g.text}`)),
+      ...zeitModell.neben.flatMap((n) =>
+        gruppenZeilen(n.key).map((g) => `${n.art === 'wiederkehr' ? 'Wiederkehr' : 'Begleitstrang'} · ${n.name}: ${g.gruppe}: ${g.text}`)
+      )
+    ]
   });
 
   /** Eine Änderung aus Schritt 1 löst die Verbindung zur geladenen Vorlage (wie bisher an jedem Feld). */
@@ -2267,7 +2315,7 @@ export function PlannerPage() {
             {matchResult && matchResult.modus === 'phase' && matchResult.vorschlaege.length > 0 && (
               <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--grid)' }}>
                 <div style={{ fontFamily: 'var(--display)', fontSize: 14, fontWeight: 700, marginBottom: 6 }}>
-                  Passende Methoden für diese Phase (Klick übernimmt sie in den Ablauf):
+                  Methoden für diese Phase (Klick übernimmt sie in den Ablauf):
                 </div>
                 {annahmenListe.length > 0 && (
                   <p className="muted" style={{ fontSize: 13, margin: '0 0 6px' }}>
@@ -2535,7 +2583,8 @@ export function PlannerPage() {
                   )}
                   {hasFlow && (
                     <span className="bk-num">
-                      {validation.dauerMin} min{arrangement.kontext?.zeitbudgetMin ? ` von ${arrangement.kontext.zeitbudgetMin} min` : ''}
+                      {summen.text}
+                      {arrangement.kontext?.zeitbudgetMin ? ` (angegeben: ${arrangement.kontext.zeitbudgetMin} min)` : ''}
                     </span>
                   )}
                   {hasFlow && (
@@ -2586,6 +2635,13 @@ export function PlannerPage() {
                 {matchNotice}
               </p>
             )}
+            {tauschRueckweg && (
+              <div className="bk-aktionen no-print">
+                <button type="button" className="bk-btn bk-btn--klein" onClick={tauschZuruecknehmen}>
+                  Tausch zurücknehmen
+                </button>
+              </div>
+            )}
 
             {rueckfrage && (
               <section className="bk-zeile-rueckfrage" aria-label="Offene Rückfrage" data-fmt3-bereich="rueckfrage">
@@ -2620,8 +2676,9 @@ export function PlannerPage() {
                     <p>
                       <strong>Rückfrage:</strong> {rueckfrage.frage}
                     </p>
-                    {ausTextAngebot.length ? (
-                      // Die Prüfung liest nichts aus dem Freitext; Zahlen aus dem Text gehen erst auf Klick in die Felder.
+                    {/* Die Prüfung liest nichts aus dem Freitext; Zahlen aus dem Text gehen erst auf Klick in die Felder. Das Angebot
+                        steht anstelle von „Jetzt angeben“ nur, wenn die Rückfrage Teilnehmerzahl oder Zeit betrifft. */}
+                    {ausTextAngebot.length > 0 && (
                       <button
                         type="button"
                         className="bk-btn bk-btn--klein"
@@ -2631,7 +2688,8 @@ export function PlannerPage() {
                       >
                         Aus deinem Text übernehmen: {ausTextAngebot.map((a) => a.label).join(' · ')}
                       </button>
-                    ) : SPRUNGZIEL[rueckfrage.merkmal] ? (
+                    )}
+                    {ausTextAngebot.length > 0 && angebotStattSprung(rueckfrage.merkmal) ? null : SPRUNGZIEL[rueckfrage.merkmal] ? (
                       <button type="button" className="bk-btn bk-btn--klein" onClick={() => springeZuFeld(SPRUNGZIEL[rueckfrage.merkmal]!)}>
                         Jetzt angeben
                       </button>
@@ -2646,19 +2704,27 @@ export function PlannerPage() {
             {hasFlow && (
               <div className="bk-hinweiszeile no-print">
                 <div className="bk-hinweiszeile-kopf">
-                  <button
-                    type="button"
-                    className="bk-btn bk-btn--klein"
-                    aria-expanded={showValidationDetails || nErr > 0}
-                    style={{ color: validation.gueltig ? 'var(--dC)' : 'var(--err)' }}
-                    onClick={() => setShowValidationDetails((s) => !s)}
-                  >
-                    {validation.gueltig ? '✓ Ablauf stimmig' : `✕ ${nErr} zu prüfen`}
-                    {nWarn > 0 ? ` · ${nWarn} ${nWarn === 1 ? 'Hinweis' : 'Hinweise'}` : ''}
-                  </button>
+                  {explainedMessages.length > 0 ? (
+                    // Echtes Auf- und Zuklappen: bei Fehlern zunächst offen, ein Klick klappt zu und wieder auf.
+                    <button
+                      type="button"
+                      className="bk-btn bk-btn--klein"
+                      aria-expanded={pruefDetailsOffen}
+                      aria-controls="bk-pruefdetails"
+                      style={{ color: validation.gueltig ? 'var(--dC)' : 'var(--err)' }}
+                      onClick={() => setShowValidationDetails(!pruefDetailsOffen)}
+                    >
+                      {pruefZeile}
+                    </button>
+                  ) : (
+                    <span className="bk-status" style={{ color: validation.gueltig ? 'var(--dC)' : 'var(--err)' }}>
+                      {pruefZeile}
+                    </span>
+                  )}
                   {ueberZeit > 0 && (
                     <span role="status" style={{ color: 'var(--err)' }}>
-                      Der Ablauf braucht {validation.dauerMin} Minuten, angegeben sind {arrangement.kontext?.zeitbudgetMin}. Phasen kürzen oder streichen, oder mehr Zeit angeben.
+                      Der Ablauf braucht {summen.gleich ? '' : summen.zusatz ? `mit ${summen.zusatz} ` : 'insgesamt '}
+                      {validation.dauerMin} Minuten, angegeben sind {arrangement.kontext?.zeitbudgetMin}. Phasen kürzen oder streichen, oder mehr Zeit angeben.
                     </span>
                   )}
                   {offenePunkte > 0 && (
@@ -2673,8 +2739,8 @@ export function PlannerPage() {
                     </>
                   )}
                 </div>
-                {(showValidationDetails || nErr > 0) && explainedMessages.length > 0 && (
-                  <div style={{ marginTop: 'var(--s3)' }}>
+                {pruefDetailsOffen && (
+                  <div id="bk-pruefdetails" style={{ marginTop: 'var(--s3)' }}>
                     <strong>
                       Live-Prüfung (R-00 bis R-12): {nErr} Fehler, {nWarn} Hinweise
                     </strong>
@@ -2741,6 +2807,7 @@ export function PlannerPage() {
                     modell={zeitModell}
                     ausgewaehlt={ausgewaehlterKey}
                     onWahl={waehlePhase}
+                    onBewegen={bewegePhase}
                     markeVon={f3.fmt3 ? markeVon : undefined}
                     spuren={spuren}
                     veraltet={adjustmentStale}
@@ -2962,7 +3029,7 @@ export function PlannerPage() {
                   <section aria-label="Genannte Hilfen" style={{ marginTop: 'var(--s4)' }}>
                     <strong>Genannte Hilfen: {hilfenNamen.join(', ')}</strong>
                     <p className="bk-klein" style={{ marginTop: 'var(--s1)' }}>
-                      Eine Hilfe ist keine eigene Phase. Du ordnest sie bei den Teilgruppen den Phasen zu (Schritt 3 der bisherigen Planung), für die ganze Klasse oder für eine Teilgruppe.
+                      Eine Hilfe ist keine eigene Phase. Du ordnest sie im Ablauf bei den Teilgruppen den Phasen zu, für die ganze Klasse oder für eine Teilgruppe.
                     </p>
                   </section>
                 )}
@@ -2981,7 +3048,7 @@ export function PlannerPage() {
               titel={planTitel}
               kernzeile={
                 <>
-                  <span className="bk-num">{validation.dauerMin} min</span>
+                  <span className="bk-num">{summen.text}</span>
                   <span>
                     {zeitModell.haupt.length} Phasen{subgroups.length ? ` · ${subgroups.length} ${subgroups.length === 1 ? 'Teilgruppe' : 'Teilgruppen'}` : ''}
                   </span>
@@ -3131,7 +3198,7 @@ export function PlannerPage() {
                 <>
                   <section className="planner-stage" aria-labelledby="planner-stage-adjust">
                     <strong id="planner-stage-adjust" className="planner-stage-title">
-                      ② Methodisches Vorgehen anpassen
+                      Methodisches Vorgehen anpassen
                     </strong>
                     <p className="muted" style={{ fontSize: 14, margin: '4px 0 10px', maxWidth: 760 }}>
                       Der Baukasten prüft jede Phase für jede Teilgruppe: Passt die Methode so, reicht eine Hilfe in derselben
@@ -3283,7 +3350,7 @@ export function PlannerPage() {
 
                   <section className="planner-stage" aria-labelledby="planner-stage-updated">
                     <strong id="planner-stage-updated" className="planner-stage-title">
-                      ③ Dein aktualisierter Ablauf
+                      Dein aktualisierter Ablauf
                     </strong>
                     <Fmt3AblaufHinweis />
                     <div style={{ marginTop: 8 }}>

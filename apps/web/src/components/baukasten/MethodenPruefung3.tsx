@@ -80,7 +80,7 @@ export function MethodenPruefung3({
   } else if (zustand.art === 'fehler' || zustand.art === 'eingabefehler') {
     inhalt = <p>Die Methodensuche ist gerade nicht erreichbar; die Methode bleibt ungeprüft.</p>;
   } else {
-    inhalt = <p role="status">Die Methodensuche prüft Ihre Angaben …</p>;
+    inhalt = <p role="status">Die Methodensuche prüft deine Angaben …</p>;
   }
   return (
     <div className="bk-pruefplatz" data-fmt3-bereich="methode">
