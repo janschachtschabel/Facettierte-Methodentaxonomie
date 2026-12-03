@@ -12,6 +12,10 @@ import { buildScenarioRows, STANDARD_LEARNER_GROUPS, type LearnerGroup } from '.
 import { createChainPreset } from './kettenVorlage.js';
 import { useState } from 'react';
 
+/** Öffnet auf der Seite „Binnendifferenzierungsmatrix“ den Aufklapper der bisherigen Funktion (Szenario prüfen). */
+const oeffneSzenarioPruefung = () => fireEvent.click(screen.getByText('Szenario prüfen (bisherige Funktion)'));
+
+
 /** Öffnet den Info-Knopf „Info: <thema>“ und gibt den Text seiner Karte zurück. */
 function infoText(thema: string, wurzel: HTMLElement = document.body): string {
   const knopf = within(wurzel).getAllByRole('button', { name: `Info: ${thema}` })[0];
@@ -44,7 +48,10 @@ describe('DifferentiationPage (/differenzierung)', () => {
       </MemoryRouter>
     );
 
-    expect(screen.getByText(/Binnendifferenzierung & Szenario-Anpassung/i)).toBeTruthy();
+    // Die bisherige Funktion steht auf der Seite „Binnendifferenzierungsmatrix“ hinter einem Aufklapper.
+    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Binnendifferenzierungsmatrix');
+    expect(screen.queryByText(/1\. Gemeinsame Basis für alle/i)).toBeNull();
+    oeffneSzenarioPruefung();
     // Focused default tab shows 1. Basis für alle (UDL) without overwhelming with all 4 sections at once
     expect(screen.getByText(/1\. Gemeinsame Basis für alle \(UDL/i)).toBeTruthy();
     expect(screen.queryByText(/2\. Zielkonflikte zwischen Teilgruppen/i)).toBeNull();
@@ -88,6 +95,7 @@ describe('DifferentiationPage (/differenzierung)', () => {
         <DifferentiationPage />
       </MemoryRouter>
     );
+    oeffneSzenarioPruefung();
     expect(screen.queryByText(/Passung ≥/)).toBeNull();
     const marken = screen.getAllByText(/^Matrixwert ≥ \+\d+ %$/);
     expect(marken.length).toBeGreaterThan(0);

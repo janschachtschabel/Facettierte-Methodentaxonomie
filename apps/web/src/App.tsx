@@ -25,6 +25,7 @@ export function App() {
             <Route path="/vergleich" element={<ComparePage />} />
             <Route path="/planer" element={<PlannerPage />} />
             <Route path="/differenzierung" element={<DifferentiationPage />} />
+            <Route path="/matrix" element={<DifferentiationPage />} />
             <Route path="/systematik" element={<SystematikPage />} />
             <Route path="/api-mcp" element={<ApiMcpPage />} />
             <Route path="/impressum" element={<ImpressumPage />} />

@@ -24,6 +24,10 @@ import { abbildungFmt3, FELD, SPRUNGZIEL, type Fmt3Abbildung } from '../src/plan
 import { FMT3 } from './katalogMock.js';
 import { AUFRUFE, PLANNER_CATALOG, abrufWieApi, antwortFuer, teilgruppenBeispiel } from './fmt3Baukasten.fixtures.js';
 
+/** Öffnet auf der Seite „Binnendifferenzierungsmatrix“ den Aufklapper der bisherigen Funktion (Szenario prüfen). */
+const oeffneSzenarioPruefung = () => fireEvent.click(screen.getByText('Szenario prüfen (bisherige Funktion)'));
+
+
 vi.mock('../src/data/CatalogContext.js', async () => {
   const { PLANNER_CATALOG: C } = await import('./fmt3Baukasten.fixtures.js');
   return { useCatalog: () => C };
@@ -394,6 +398,7 @@ describe('Differenzierungsseite mit FMT 3.0', () => {
         </MemoryRouter>
       </Fmt3Provider>
     );
+    if (!eintrag.includes('source=planner')) oeffneSzenarioPruefung();
     fireEvent.click(screen.getByRole('tab', { name: /Gesamtansicht/i }));
   };
 
@@ -512,6 +517,7 @@ describe('Differenzierungsseite mit FMT 3.0', () => {
         </MemoryRouter>
       </Fmt3Provider>
     );
+    oeffneSzenarioPruefung();
     expect(screen.getAllByRole('tab')[0].getAttribute('aria-selected')).toBe('true');
     const kurz = screen.getByRole('region', { name: 'Stand nach FMT 3.0 je Teilgruppe' });
     expect(kurz.textContent).toContain('Noch keine Prüfung');

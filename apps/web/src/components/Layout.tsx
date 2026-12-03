@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useCatalog } from '../data/CatalogContext.js';
 import { ByokModal } from './ByokModal.js';
 import { isUserLlmConfigured } from '../lib/directLlm.js';
@@ -8,6 +8,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
   const { bundle, meta, error, fromCache, refreshNotice, byok, setByok, llmSettingsOpen, setLlmSettingsOpen } =
     useCatalog();
   const userLlmActive = isUserLlmConfigured(byok);
+  const ort = useLocation();
   const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>(() => {
     try {
       return (localStorage.getItem('fmt_theme') as 'auto' | 'light' | 'dark') || 'auto';
@@ -52,7 +53,9 @@ export function Layout({ children }: { children: React.ReactNode }) {
               Katalog ({bundle ? bundle.bausteine.length : '…'})
             </NavLink>
             <NavLink to="/planer">Szenario-Baukasten</NavLink>
-            <NavLink to="/differenzierung">Differenzierung</NavLink>
+            <NavLink to="/differenzierung" className={({ isActive }) => (isActive || ort.pathname === '/matrix' ? 'active' : undefined)}>
+              Binnendifferenzierungsmatrix
+            </NavLink>
             <NavLink to="/vergleich">Vergleich</NavLink>
             <NavLink to="/systematik">Systematik</NavLink>
             <NavLink to="/api-mcp">API &amp; MCP</NavLink>
