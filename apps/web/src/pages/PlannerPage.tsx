@@ -425,7 +425,7 @@ export function PlannerPage() {
           setStep(2);
           setTeilgruppenOffen(true);
           setResourceTab('diff');
-          setMatchNotice('Aktualisierte Teilgruppen & Rahmenbedingungen aus „Differenzierung“ in Schritt 3 übernommen.');
+          setMatchNotice('Aktualisierte Teilgruppen & Rahmenbedingungen aus „Differenzierung“ übernommen; du findest sie unter „Teilgruppen“ im Ablauf.');
         } else {
           setStep(1);
         }
@@ -1004,7 +1004,7 @@ export function PlannerPage() {
     setMatchResult(res);
     // Detected subgroups get their own notice in step 2; only the single-phase result mentions them here.
     const matrixHint = detectedMatrixTriggers.length
-      ? ` Erkannte Teilgruppen (${[...new Set(detectedMatrixTriggers)].join(', ')}) kommen in Schritt 3 dazu.`
+      ? ` Erkannte Teilgruppen (${[...new Set(detectedMatrixTriggers)].join(', ')}) kommen im Ablauf bei den Teilgruppen dazu.`
       : '';
     if (res.modus === 'ablauf' && res.arrangement) {
       setArrangement(res.arrangement);
@@ -2999,7 +2999,7 @@ export function PlannerPage() {
                   <section aria-label="Genannte Hilfen" style={{ marginTop: 'var(--s4)' }}>
                     <strong>Genannte Hilfen: {hilfenNamen.join(', ')}</strong>
                     <p className="bk-klein" style={{ marginTop: 'var(--s1)' }}>
-                      Eine Hilfe ist keine eigene Phase. Du ordnest sie bei den Teilgruppen den Phasen zu (Schritt 3 der bisherigen Planung), für die ganze Klasse oder für eine Teilgruppe.
+                      Eine Hilfe ist keine eigene Phase. Du ordnest sie im Ablauf bei den Teilgruppen den Phasen zu, für die ganze Klasse oder für eine Teilgruppe.
                     </p>
                   </section>
                 )}
@@ -3168,7 +3168,7 @@ export function PlannerPage() {
                 <>
                   <section className="planner-stage" aria-labelledby="planner-stage-adjust">
                     <strong id="planner-stage-adjust" className="planner-stage-title">
-                      ② Methodisches Vorgehen anpassen
+                      Methodisches Vorgehen anpassen
                     </strong>
                     <p className="muted" style={{ fontSize: 14, margin: '4px 0 10px', maxWidth: 760 }}>
                       Der Baukasten prüft jede Phase für jede Teilgruppe: Passt die Methode so, reicht eine Hilfe in derselben
@@ -3320,7 +3320,7 @@ export function PlannerPage() {
 
                   <section className="planner-stage" aria-labelledby="planner-stage-updated">
                     <strong id="planner-stage-updated" className="planner-stage-title">
-                      ③ Dein aktualisierter Ablauf
+                      Dein aktualisierter Ablauf
                     </strong>
                     <Fmt3AblaufHinweis />
                     <div style={{ marginTop: 8 }}>
