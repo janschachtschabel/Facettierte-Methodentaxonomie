@@ -164,10 +164,14 @@ function pruefeBereiche(seite: string) {
 
 const AKTIONEN = new Map(FMT3.vokabulare.find((v) => v.id === 'actions')!.terms.map((t) => [t.id, t.pref_label_de]));
 
-/** Alle Einträge sichtbar machen (die Liste zeigt sie schrittweise). */
+/**
+ * Alle Einträge sichtbar machen (die Liste zeigt sie schrittweise).
+ * Sucht den Knopf über den Text statt über queryByRole: die Rollenabfrage berechnet bei jedem Klick
+ * die Namen des ganzen, wachsenden Baums neu und brauchte so bis zu 60 s je Fall (CI-Zeitüberschreitung).
+ */
 function alleEintraege() {
   for (let i = 0; i < 100; i++) {
-    const mehr = screen.queryByRole('button', { name: /^Weitere \d+ von/ });
+    const mehr = [...document.querySelectorAll('button')].find((b) => /^Weitere \d+ von/.test(b.textContent?.trim() ?? ''));
     if (!mehr) return;
     fireEvent.click(mehr);
   }
