@@ -146,3 +146,27 @@ export function traegtBegleitziel(
   if (ziel === 'sprache') return (b.schriftbedarf || []).length > 0 || inter.some((x) => SPRACHHANDLUNG.includes(x));
   return false;
 }
+
+/**
+ * Goal kind (and approach) a learning action of FMT 3.0 (F03, vocabulary actions) stands for (Szenariotest Runde 2,
+ * Vorschlag 1). Used when the request states a learning action but no goal kind: the action then chooses the chain.
+ * Actions without an entry (ask, give_feedback, explain, read, listen_watch, monitor_adjust) fit any chain; so does
+ * justify, which means a proof in mathematics or an expert opinion in law as much as a judgement in ethics.
+ */
+export const ZIELART_NACH_HANDLUNG: Record<string, { zielart: string; ansatz?: string[]; label: string }> = {
+  'act.execute_procedure': { zielart: 'prozeduren', ansatz: ['uebung'], label: 'Verfahren ausführen' },
+  'act.perform_movement': { zielart: 'bewegung', label: 'Bewegung ausführen' },
+  'act.recall': { zielart: 'fakten', label: 'Abrufen' },
+  'act.investigate': { zielart: 'konzepte', ansatz: ['forschend'], label: 'Untersuchung durchführen' },
+  'act.observe': { zielart: 'konzepte', ansatz: ['forschend'], label: 'Beobachten' },
+  'act.explore': { zielart: 'konzepte', ansatz: ['forschend'], label: 'Offen erkunden' },
+  'act.describe': { zielart: 'konzepte', label: 'Beschreiben' },
+  'act.compare': { zielart: 'konzepte', label: 'Vergleichen' },
+  'act.analyse': { zielart: 'konzepte', label: 'Analysieren' },
+  'act.judge': { zielart: 'urteilen', label: 'Beurteilen' },
+  'act.negotiate': { zielart: 'urteilen', label: 'Aushandeln' },
+  'act.create': { zielart: 'gestalten', label: 'Ergebnis gestalten oder herstellen' },
+  'act.perform_artistic': { zielart: 'gestalten', label: 'Künstlerisch ausführen' },
+  'act.present': { zielart: 'gestalten', label: 'Präsentieren' },
+  'act.plan': { zielart: 'gestalten', ansatz: ['offen'], label: 'Planen' }
+};

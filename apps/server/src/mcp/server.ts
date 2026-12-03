@@ -643,7 +643,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
       maxTechnik: code('maxTechnik').optional(),
       maxVorbereitung: zahl('maxVorbereitung').optional(),
       variante: zahl('variante').optional().describe('0 = erster Vorschlag; 1, 2, … liefern den nächsten gleichwertigen Vorschlag zum selben Text'),
-      handlung: z.string().optional().describe('Lernhandlung aus FMT 3.0 (Vokabular actions, act.*, siehe fmt3_contract): Methoden mit passender Lernhandlung stehen je Schritt vorn; schließt nichts aus'),
+      handlung: z.string().optional().describe('Lernhandlung aus FMT 3.0 (Vokabular actions, act.*, siehe fmt3_contract): ohne Zielart wählt sie den Ablauf (z. B. Verfahren ausführen → Prozeduren üben), im ersten Hauptschritt steht eine Methode mit passender Lernhandlung vorn, wenn sie dort passt; schließt nichts aus'),
       handlung2: z.string().optional().describe('Zweite Lernhandlung (act.*), nur zusammen mit handlung'),
       ohneInternet: z.boolean().optional(),
       ohneKI: z.boolean().optional(),

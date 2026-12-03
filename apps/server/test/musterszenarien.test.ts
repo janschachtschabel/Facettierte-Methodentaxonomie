@@ -24,11 +24,17 @@ describe('Musterszenarien 2026-12-03 (Server)', () => {
     return { status: r.statusCode, json: r.json() as Record<string, any> };
   };
 
-  it('M7: eine genannte Methode, die nicht passt, steht mit Grund in den Hinweisen (Planspiel in 180 min)', async () => {
-    const { json } = await plan({ text: 'Planspiel Gesetzgebung: Wie entsteht ein Gesetz?', fach: 'Politik', bildungsstufe: 'sek1', zeitMin: 180, gruppe: 28, raum: 'klassenraum' });
+  it('M7: eine genannte Methode, die nicht passt, steht mit Grund in den Hinweisen (Planspiel in 90 min)', async () => {
+    const { json } = await plan({ text: 'Planspiel Gesetzgebung: Wie entsteht ein Gesetz?', fach: 'Politik', bildungsstufe: 'sek1', zeitMin: 90, gruppe: 28, raum: 'klassenraum' });
     expect(json.nichtVerankert.map((n: { baustein: string }) => n.baustein)).toContain('planspiel');
     const h = (json.hinweise as string[]).find((x) => x.includes('Planspiel'));
-    expect(h).toMatch(/^Genannt, aber nicht eingeplant: „Planspiel[^“]*“ – Zeitbudget reicht nicht/);
+    expect(h).toMatch(/^Genannt, aber nicht eingeplant: „Planspiel[^“]*“ – braucht mindestens 180 min/);
+  });
+
+  it('Runde 2, Vorschlag 4: ein Planspiel, das die ganzen 180 min braucht, wird die Hauptphase statt wegzufallen', async () => {
+    const { json } = await plan({ text: 'Planspiel Gesetzgebung: Wie entsteht ein Gesetz?', fach: 'Politik', bildungsstufe: 'sek1', zeitMin: 180, gruppe: 28, raum: 'klassenraum' });
+    expect(json.verankert.map((n: { baustein: string }) => n.baustein)).toContain('planspiel');
+    expect((json.annahmen as string[]).join(' ')).toMatch(/Planspiel.*Hauptphase/);
   });
 
   it('M7: „Stationenlernen“ im Text ist eine genannte Methode', async () => {

@@ -746,6 +746,14 @@ export function bevorzugtNachHandlung(store: CatalogStore, args: Pick<ScenarioPl
   return fmt3.bevorzugtAusSuche(f3.suche.beantworten({ id: 'plan', angaben } as never, 'streng'));
 }
 
+/** Phase words that, opening the text with a colon ("Einstieg: …", "Abschluss: …"), ask for one phase. */
+const PHASE_AM_ANFANG = /^\s*((?:Stunden)?einstieg|Eröffnung|Warm-?up|Aufwärmen|Sicherung|Abschluss|Ausstieg|Stundenabschluss|Reflexion)\s*:/i;
+
+/** The chain was named by the text (e.g. "Projektarbeit" → Projektlernen), not only assumed. */
+function zieltypAusText(matched: { erkannt?: Array<{ feld: string }> }): boolean {
+  return (matched.erkannt || []).some((e) => e.feld === 'zieltyp');
+}
+
 export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: ScenarioPlanArgs) {
   const t0 = process.hrtime.bigint();
   // Ein unlesbarer Wert für wlo ist ein Fehler der Anfrage (REST 400, MCP isError), bevor gerechnet wird.
@@ -794,16 +802,23 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   // A frame too short for any lesson plan ("Abschlussreflexion, 10 Minuten") gets methods for one phase,
   // like the Baukasten, instead of a plan that overruns the time.
   const budget = typeof matched.kriterien.zeitMin === 'number' ? matched.kriterien.zeitMin : undefined;
-  if (matched.modus === 'ablauf' && budget != null && (matched.pruefung?.dauerMin ?? 0) > budget) {
+  // Runde 2, Vorschlag 6: a text that opens with a phase word and a colon ("Einstieg: …") asks for that phase only.
+  const phaseWort = PHASE_AM_ANFANG.exec(args.text)?.[1];
+  const zuKurz = matched.modus === 'ablauf' && budget != null && (matched.pruefung?.dauerMin ?? 0) > budget;
+  if (matched.modus === 'ablauf' && (zuKurz || phaseWort)) {
     const phase = store.matcher.zuordnen({ ...matchReq, modus: 'phase' });
     if (phase.modus === 'phase' && phase.vorschlaege.length) {
       // Without a stated time the budget is the assumed lesson: say so, never present it as the request's time.
       const zeitAngenommen = (matched.pflichtangaben?.angenommen || []).some((x) => x.feld === 'zeit');
       return {
         modus: 'phase' as const,
-        hinweis: zeitAngenommen
-          ? `Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${matched.pruefung?.dauerMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
-          : `${budget} Minuten reichen nicht für einen vollständigen Ablauf (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
+        hinweis: !zuKurz
+          ? `Der Text fragt nach einer Phase („${phaseWort}“): Vorschläge für diese Phase, kein ganzer Ablauf.`
+          : zeitAngenommen
+            ? `Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${matched.pruefung?.dauerMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
+            : `${budget} Minuten reichen nicht für einen vollständigen Ablauf${
+                zieltypAusText(matched) ? ` „${matched.kette?.label}“` : ''
+              } (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
         // The core's detector first, the topic guess of thema.ts last (an assumed subject stands in pflichtangaben).
         fach: args.fach?.trim() || phase.fach?.label || extracted.fach || undefined,
         thema,
