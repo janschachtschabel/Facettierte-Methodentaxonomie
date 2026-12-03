@@ -236,7 +236,7 @@ describe('Katalog: Filter über die Kernsuche, alle im Link (App-Nachzug N5)', (
     expect(anzahl()).toBe(erwartet);
     expect((screen.getByLabelText('ohne Lesen') as HTMLInputElement).checked).toBe(true);
     expect((screen.getByLabelText('Raum') as HTMLSelectElement).value).toBe('klassenraum');
-    fireEvent.click(screen.getByRole('button', { name: /Alle Facetten/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Weitere Filter/ }));
     expect((screen.getByLabelText('Ohne Bedarf an') as HTMLSelectElement).value).toBe('bewegungsflaeche');
     expect((screen.getByLabelText('Termine verfügbar') as HTMLInputElement).value).toBe('1');
     fireEvent.change(screen.getByLabelText('Braucht im Raum'), { target: { value: 'stellflaeche' } });
