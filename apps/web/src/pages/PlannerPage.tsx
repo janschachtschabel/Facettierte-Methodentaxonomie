@@ -14,7 +14,8 @@ import {
   type MatchRequest,
   type MatchResult,
   type PhasenAntwort,
-  waehlePlanungsprofil
+  waehlePlanungsprofil,
+  fmt3
 } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { PartiturView } from '../components/PartiturView.js';
@@ -33,7 +34,7 @@ import {
   Fmt3Teilgruppen,
   type Fmt3Schritt1Werte
 } from '../components/fmt3/Baukasten3.js';
-import { methodeVon, useFmt3Suche } from '../components/fmt3/baukastenSuche.js';
+import { methodeVon, SUCHE_URL, useFmt3Suche } from '../components/fmt3/baukastenSuche.js';
 import { abbildungFmt3, FELD, SPRUNGZIEL } from '../planner/fmt3Eingabe.js';
 import { Abschnitt } from '../components/baukasten/Abschnitt.js';
 import { Alternativen } from '../components/baukasten/Alternativen.js';
@@ -320,6 +321,22 @@ export function PlannerPage() {
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
   // FMT 3.0 in step 1: nothing preselected; a jump from a question of step 2 targets one field.
   const [fmt3Werte, setFmt3Werte] = useState<Fmt3Schritt1Werte>({ handlung: '', handlung2: '', pruef: {} });
+  // M1 (Musterszenarien 2026-12-03): methods whose learning action fits (FMT 3.0) come first in each step of the flow.
+  const [bevorzugt, setBevorzugt] = useState<string[]>([]);
+  useEffect(() => {
+    if (!fmt3Werte.handlung) {
+      setBevorzugt([]);
+      return;
+    }
+    const ctrl = new AbortController();
+    const angaben: Record<string, string> = { handlung: fmt3Werte.handlung };
+    if (fmt3Werte.handlung2 && fmt3Werte.handlung2 !== fmt3Werte.handlung) angaben.handlung2 = fmt3Werte.handlung2;
+    fetch(SUCHE_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: 'baukasten-ablauf', angaben }), signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((j) => setBevorzugt(fmt3.bevorzugtAusSuche(j)))
+      .catch(() => {});
+    return () => ctrl.abort();
+  }, [fmt3Werte.handlung, fmt3Werte.handlung2]);
   const [fmt3Sprung, setFmt3Sprung] = useState<string | null>(null);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
@@ -604,14 +621,15 @@ export function PlannerPage() {
         sprachniveau: mehr.sprachniveau,
         vorwissen: mehr.vorwissen,
         pruef: fmt3Werte.pruef,
-        sonstige
+        sonstige,
+        ausText: ausTextWerte(matchResult)
       },
       { aktionen: fmt3Aktionen }
     );
   }, [
     fmt3Werte, scenarioText, gruppeSize, mehr, zeitErg, termine, raum, raumBietet, ohneInternet, ohneKI, ohneSchrift, maxTechnik,
     fach, thema, didaktischerAnsatzLabel, lernziele, problemstellung, lehrkraefteInfo, raumzeitFilter, begleitziele, fmt3Aktionen,
-    valuesOf, labelOf
+    valuesOf, labelOf, matchResult
   ]);
   const fmt3Suche = useFmt3Suche(fmt3Abbildung.eingabe, Boolean(f3.fmt3) && (step === 2 || step === 3));
 
@@ -902,6 +920,7 @@ export function PlannerPage() {
     if (raum && raumBietet) req.raumBietet = raumBietet;
     if (ohneSchrift.length) req.ohneSchrift = SCHRIFT_ORDER.filter((x) => ohneSchrift.includes(x));
     if (Number(termine) > 0) req.termine = Number(termine);
+    if (bevorzugt.length) req.bevorzugt = bevorzugt;
     // A completion only fills a gap: what the text itself states wins (explicit fields would beat the text).
     const ausText = matcher ? matcher.lesen(scenarioText).kriterien : {};
     // Accompanying goals: the boxes of step 1 together with those the text names (the field alone would drop them).

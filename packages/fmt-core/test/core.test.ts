@@ -871,8 +871,10 @@ describe('Pflichtangaben und Regelmeldungen in der Antwort (Task B3)', () => {
     const ersterGewarnt = p.vorschlaege.findIndex((v) => v.warnungen.length > 0);
     expect(ersterGewarnt).toBeGreaterThan(0);
     expect(p.vorschlaege.slice(ersterGewarnt).every((v) => v.warnungen.length > 0)).toBe(true);
-    const a = M.zuordnen({ text });
-    expect((a.regelmeldungen || []).some((m) => m.regel === 'wenig-anleitung-komplexer-inhalt')).toBe(true);
+    // In a plan the rule speaks only when a chosen method is concerned (M4, Musterszenarien 2026-12-03).
+    const a = M.zuordnen({ text }) as AblaufMatchResult;
+    const offenImPlan = (a.schritte || []).some((st) => D.bausteine.find((b) => b.kennung === st.baustein)?.anleitung.every((x) => x === 'offen'));
+    expect((a.regelmeldungen || []).some((m) => m.regel === 'wenig-anleitung-komplexer-inhalt')).toBe(offenImPlan);
   });
 
   it('ein begründeter Eintrag „ungeeignet im Fach“ warnt und steht in der Rangstufe der Warnungen', () => {
@@ -929,14 +931,15 @@ describe('Pflichtangaben und Regelmeldungen in der Antwort (Task B3)', () => {
     const r = M.zuordnen({ text: 'Mathematik Klasse 7, Brüche, 45 Minuten, 25 Lernende', vorwissen: 'gering' }) as AblaufMatchResult;
     expect(r.kriterien.vorwissen).toBe('gering');
     const lage = (r.regelmeldungen || []).filter((m) => m.regel === 'wenig-anleitung-geringes-vorwissen' && !m.baustein);
-    expect(lage).toHaveLength(1);
-    expect(lage[0].wirkung).toBe('warnt');
-    expect(lage[0].grundlage).toBe('E');
-    expect(lage[0].text).toMatch(/stehen weiter hinten – nicht aber eine Methode, die du selbst genannt hast\.$/);
+    // M4 (Musterszenarien 2026-12-03): in a plan the situation rule speaks only when a method of the plan is concerned.
+    const betroffen = (r.schritte || []).some((st) => D.bausteine.find((b) => b.kennung === st.baustein)?.anleitung.every((x) => x === 'offen'));
+    expect(lage).toHaveLength(betroffen ? 1 : 0);
     const p = M.zuordnen({ modus: 'phase', lernfunktion: ['erwerb'], vorwissen: 'gering' }) as PhaseMatchResult;
     const pl = (p.regelmeldungen || []).find((m) => m.regel === 'wenig-anleitung-geringes-vorwissen' && !m.baustein)!;
     expect(pl).toBeDefined();
     expect(pl.wirkung).toBe('warnt');
+    expect(pl.grundlage).toBe('E');
+    expect(pl.text).toMatch(/stehen weiter hinten – nicht aber eine Methode, die du selbst genannt hast\.$/);
     // The situation-level reading stays in the notes of a single phase (method warnings stand at each proposal).
     expect((p.hinweise || []).some((h) => h.startsWith(pl.text))).toBe(true);
     expect((p.regelmeldungen || []).every((m) => m.wirkung !== 'ordnet' || m.regel === 'nachweis-passt-zum-ziel')).toBe(true);

@@ -1,6 +1,7 @@
 import {
   ENTWURF_LEITPLANKEN,
   FMT_GUARDRAILS,
+  fmt3,
   adaptScenario,
   entwurfMarkdown,
   istPruefschritt,
@@ -590,6 +591,12 @@ export interface ScenarioPlanArgs {
   vorhanden?: string | string[];
   /** 0 = first proposal; higher values give the next equally suitable combination. */
   variante?: number;
+  /** Learning action (FMT 3.0 vocabulary actions, act.*): methods whose learning action fits come first in each step. */
+  handlung?: string;
+  /** Second learning action (act.*), only with handlung. */
+  handlung2?: string;
+  /** Method ids in an outside order; set from handlung when missing. */
+  bevorzugt?: string[];
   includeWloOer?: boolean;
   /** WLO-Inhalte je Phase im Kachel-Format (true oder { proPhase: 1..6 }); Voreinstellung aus. */
   wlo?: WloParameter;
@@ -718,6 +725,27 @@ export function compactScenarioPlan<T extends Record<string, unknown>>(plan: T):
  * validated FMT arrangement matching, deterministic thematic table, optional WLO OER,
  * and a ready-to-use LLM briefing packet for the caller's own LLM.
  */
+/**
+ * Methods whose learning action (FMT 3.0, F03) fits the stated one, in the order of the 3.0 search; empty without a
+ * learning action. An unknown action is an input error. Only methods with zielpassung erfüllt count: the data names a
+ * learning action for few methods, the others are not moved.
+ */
+export function bevorzugtNachHandlung(store: CatalogStore, args: Pick<ScenarioPlanArgs, 'handlung' | 'handlung2'>): string[] {
+  const f3 = store.fmt3;
+  for (const [feld, wert] of [['handlung', args.handlung], ['handlung2', args.handlung2]] as const) {
+    if (wert != null && (typeof wert !== 'string' || !f3.suche.aktionen.has(wert))) {
+      throw new FmtRequestError(`Feld „${feld}“: unbekannte Lernhandlung „${String(wert)}“. Erlaubt sind die Kennungen des Vokabulars actions (act.*), siehe fmt3_contract.`);
+    }
+  }
+  if (!args.handlung) {
+    if (args.handlung2) throw new FmtRequestError('Feld „handlung2“: nur zusammen mit „handlung“.');
+    return [];
+  }
+  const angaben: Record<string, unknown> = { handlung: args.handlung };
+  if (args.handlung2 && args.handlung2 !== args.handlung) angaben.handlung2 = args.handlung2;
+  return fmt3.bevorzugtAusSuche(f3.suche.beantworten({ id: 'plan', angaben } as never, 'streng'));
+}
+
 export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: ScenarioPlanArgs) {
   const t0 = process.hrtime.bigint();
   // Ein unlesbarer Wert für wlo ist ein Fehler der Anfrage (REST 400, MCP isError), bevor gerechnet wird.
@@ -743,6 +771,11 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   // Subject words the vocabulary does not hold (e.g. "Naturwissenschaften") still reach the text rules.
   const fachbereich = args.fachbereich || fachbereichAusFach(store, args.fach, stufe);
   if (fachbereich) matchReq.fachbereich = fachbereich;
+  // M1 (Musterszenarien 2026-12-03): the learning action of FMT 3.0 orders the methods of each chain step.
+  if (!matchReq.bevorzugt?.length) {
+    const bevorzugt = bevorzugtNachHandlung(store, args);
+    if (bevorzugt.length) matchReq.bevorzugt = bevorzugt;
+  }
   let matched = store.matcher.zuordnen(matchReq);
   let angenommenerZieltyp: string | null = null;
   if (matched.modus !== 'ablauf' || !matched.arrangement) {
@@ -911,7 +944,12 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   };
   const regelsatz = { teilgruppen: store.bundle.teilgruppen, regeln: store.bundle.regeln, schemes: store.bundle.schemes };
   const teilgruppenMethoden = proposeMethodAdjustments(store.bundle.bausteine, adjustmentPhases, adjustmentGroups, adjustmentConstraints, regelsatz);
-  const zusatzphasen = proposeAdditionalPhases(store.bundle.bausteine, adjustmentPhases, adjustmentGroups, adjustmentConstraints);
+  // M4 (Musterszenarien 2026-12-03): extra phases for everyone only for subgroups the request names (field or text), not
+  // for the assumed standard groups (Basis, Regel, Vertiefung), which put the same Daily Review into almost every plan.
+  const nurAngenommeneGruppen = activeGroups === defaultGroups;
+  const zusatzphasen = nurAngenommeneGruppen
+    ? []
+    : proposeAdditionalPhases(store.bundle.bausteine, adjustmentPhases, adjustmentGroups, adjustmentConstraints);
 
   // Older plan-level list (includeWloOer): the former fields stay, the tile fields come with them.
   let oerHits: Array<WloKachel & { wloRenderUrl: string | null; medientyp: string | null }> = [];

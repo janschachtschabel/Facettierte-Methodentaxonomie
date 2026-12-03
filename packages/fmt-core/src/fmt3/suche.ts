@@ -163,6 +163,8 @@ export interface Fmt3Liste extends Fmt3AntwortKopf {
   naechste_frage: Fmt3NaechsteFrage | null;
   katalogstand: Fmt3Katalogstand;
   zusagegrenzen: typeof ZUSAGEGRENZEN;
+  /** Nur mit optionen.vorlaeufig: Merkmale vorläufig verletzter harter Pflichten je Methode. */
+  vorlaeufig_verletzt?: Record<string, string[]>;
   liste: Fmt3Listeneintrag[];
 }
 
@@ -797,6 +799,8 @@ export function erstelleSuche(daten: Fmt3Suchdaten): Fmt3Suche {
     for (const [vid, c] of gebunden) katReqs.set(vid, new Map(c.requirements.map((r) => [r.id, r])));
     const tq = textnaehe.anfrage(a._text);
 
+    /** Merkmale vorläufig verletzter harter Pflichten je Methode (nur mit optionen.vorlaeufig ausgegeben). */
+    const verletzt = new Map<string, string[]>();
     // Ordnungsschlüssel (Referenz `schluessel`, Variante 'klassen'), je Kandidat einmal
     const schluesselVon = (c: Kandidatenergebnis): (number | string)[] => {
       const cand = gebunden.get(c.variant_id)!;
@@ -824,7 +828,12 @@ export function erstelleSuche(daten: Fmt3Suchdaten): Fmt3Suche {
         if (!src) continue; // zählt als offen; die Zahl der offenen geht nicht in den Schlüssel ein
         const facts = src.subject === 'candidate' ? cand.facts : a.facts;
         const res = evaluate(src, alsGeprueft(facts)).result;
-        if (res === 'fail') vFail += 1;
+        if (res === 'fail') {
+          vFail += 1;
+          const liste = verletzt.get(c.variant_id) ?? [];
+          if (!liste.includes(r.key)) liste.push(r.key);
+          verletzt.set(c.variant_id, liste);
+        }
         else if (res === 'pass') vPass += 1;
         else {
           const ident = `${r.key}\u0000${src.subject}\u0000${geltungsText(src.scope)}`;
@@ -879,6 +888,7 @@ export function erstelleSuche(daten: Fmt3Suchdaten): Fmt3Suche {
       naechste_frage: frage,
       katalogstand: { ...stand },
       zusagegrenzen: { ...ZUSAGEGRENZEN },
+      ...(optionen.vorlaeufig ? { vorlaeufig_verletzt: Object.fromEntries([...verletzt].sort(([x], [y]) => pyVergleich(x, y))) } : {}),
       liste: liste.map((c) => {
         const u = ursachen(c);
         const t = schluessel.get(c.variant_id)!;

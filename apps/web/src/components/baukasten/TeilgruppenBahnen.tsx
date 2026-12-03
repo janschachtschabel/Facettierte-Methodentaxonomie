@@ -5,7 +5,7 @@
  * Methode für genau diese Teilgruppe. Die Bahnen tragen selbst nichts ein; jede Wahl geht über die Handler der Seite.
  */
 import { useMemo } from 'react';
-import { HILFE_ALLGEMEIN, scoreDifferentiationMatrix, type Baustein } from '@fmt/core';
+import { HILFE_ALLGEMEIN, HILFE_METHODE, hilfenGeltung, scoreDifferentiationMatrix, type Baustein, type Hilfe } from '@fmt/core';
 import { InfoKnopf } from '../InfoKnopf.js';
 import type { LearnerGroup, ScenarioPhaseRow, SubgroupMethodMap } from '../../planner/scenarioModel.js';
 import type { Spur, SpurZelle } from '../../planner/teilgruppenSpur.js';
@@ -55,6 +55,21 @@ const inhalt = (text: string) => text.replace(/^(Hilfe|Andere Methode|Eigene Met
 export function hilfeGrenze(methode?: string): string {
   if (!methode) return HILFE_ALLGEMEIN;
   return `Diese Hilfe ist allgemein: Sie kommt aus der Binnendifferenzierungsmatrix, ist für die Teilgruppe in jeder Methode gleich und nicht für „${methode}“ ausgearbeitet. Geprüft ist nur, dass sie der Sozialform der Methode nicht widerspricht. Du kannst sie annehmen und selbst an die Methode anpassen oder unten eine andere Methode für die Gruppe wählen.`;
+}
+
+/** Etikett und Info-Text der Hilfen einer Zelle: für die Methode abgeleitet, allgemein oder beides. */
+export function hilfeEtikett(hilfen: readonly Hilfe[], methode?: string): { etikett: string; thema: string; text: string } {
+  const g = hilfenGeltung(hilfen);
+  if (g === 'methode') return { etikett: 'für diese Methode', thema: 'Hilfe für diese Methode', text: HILFE_METHODE };
+  if (g === 'gemischt') {
+    const eigen = hilfen.filter((h) => h.bezug === 'methode').length;
+    return {
+      etikett: 'teils allgemein',
+      thema: 'Hilfen für diese Methode und allgemeine Hilfen',
+      text: `${eigen === 1 ? 'Eine der Hilfen ist' : `${eigen} der Hilfen sind`} für diese Methode abgeleitet. ${HILFE_METHODE} Die übrigen sind allgemein. ${hilfeGrenze(methode)}`
+    };
+  }
+  return { etikett: 'allgemein', thema: 'Allgemeine Hilfe', text: hilfeGrenze(methode) };
 }
 
 /** Die Zelle der Phase selbst (nicht eingebettete Methoden oder Zweige). */
@@ -240,10 +255,14 @@ export function TeilgruppenBahnen({
                         {z.art === 'hilfe' && (
                           <>
                             {' '}
-                            <span className="bk-klein muted">· allgemein</span>{' '}
-                            <InfoKnopf thema="Allgemeine Hilfe">
-                              {hilfeGrenze(rowByKey.get(z.stepKey)?.methodName || p?.name)}
-                            </InfoKnopf>
+                            {(() => {
+                              const h = hilfeEtikett(z.antwort?.hilfen ?? [], rowByKey.get(z.stepKey)?.methodName || p?.name);
+                              return (
+                                <>
+                                  <span className="bk-klein muted">· {h.etikett}</span> <InfoKnopf thema={h.thema}>{h.text}</InfoKnopf>
+                                </>
+                              );
+                            })()}
                           </>
                         )}
                       </span>

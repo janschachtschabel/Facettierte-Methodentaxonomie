@@ -1,5 +1,6 @@
-import { HILFE_ALLGEMEIN, type MethodAdjustment, type Passungsregel, type PhasenAntwort } from '@fmt/core';
+import { type MethodAdjustment, type Passungsregel, type PhasenAntwort } from '@fmt/core';
 import { InfoKnopf } from './InfoKnopf.js';
+import { hilfeEtikett } from './baukasten/TeilgruppenBahnen.js';
 import { belegOhneQuelle, belegZeile, hilfeUebernommen, sichtbareHilfen, type TeilgruppenPruefung } from '../planner/differentiationFlow.js';
 import { nenntMerkmale } from '../planner/gruppen.js';
 import { regelZeile } from '../planner/regelmeldung.js';
@@ -133,7 +134,10 @@ export function TeilgruppenEntscheidung({
                         {a.antwort === 'hilfe' && a.hilfen.length > 0 && (
                           <>
                             {' '}
-                            <InfoKnopf thema="Allgemeine Hilfe">{HILFE_ALLGEMEIN}</InfoKnopf>
+                            {(() => {
+                              const h = hilfeEtikett(a.hilfen, row?.methodName);
+                              return <InfoKnopf thema={h.thema}>{h.text}</InfoKnopf>;
+                            })()}
                           </>
                         )}
                       </strong>

@@ -230,20 +230,39 @@ export const QUICK_LEARNER_GROUP_PROFILES: QuickLearnerGroupProfile[] = [
     },
     kern: ['soziale-kompetenzen-eingeschraenkt', 'selbstwirksamkeit-gering']
   },
+  // M6 (Musterszenarien 2026-12-03): Sehen, Hören und Motorik als drei Vorlagen; zusammen löste nur Sehen eine Hilfe aus.
   {
-    id: 'barriere',
-    label: 'Sehen / Hören / Motorik',
-    chipLabel: 'Sehen / Hören / Motorik',
-    snippet: 'Seh-, Hör- oder motorische Einschränkung',
-    profile: 'Barrierearme Darstellung, multimodale Zugänge, Kontrast/Audio und angepasste Bearbeitungszeit',
+    id: 'sehen',
+    label: 'Sehbeeinträchtigung',
+    chipLabel: 'Sehen',
+    snippet: 'Seheinschränkung',
+    profile: 'Vergrößerte und kontrastreiche Materialien, Vorlesen, Platz nah an Tafel und Material',
     focus: 'basis',
-    defaultCount: 2,
-    selectedValues: {
-      'foerderbedarf-sehen': 'foerderbedarf-sehen-leicht',
-      'foerderbedarf-hoeren': 'foerderbedarf-hoeren-beeintraechtigung',
-      'foerderbedarf-koerperlich': 'foerderbedarf-koerperlich-leicht'
-    },
-    kern: ['foerderbedarf-sehen-leicht', 'foerderbedarf-hoeren-beeintraechtigung', 'foerderbedarf-koerperlich-leicht']
+    defaultCount: 1,
+    selectedValues: { 'foerderbedarf-sehen': 'foerderbedarf-sehen-leicht' },
+    kern: ['foerderbedarf-sehen-leicht']
+  },
+  {
+    id: 'hoeren',
+    label: 'Hörbeeinträchtigung',
+    chipLabel: 'Hören',
+    snippet: 'Höreinschränkung',
+    profile: 'Sicht auf Sprechende, Wichtiges zusätzlich schriftlich oder visuell, ruhige Gesprächsregeln',
+    focus: 'basis',
+    defaultCount: 1,
+    selectedValues: { 'foerderbedarf-hoeren': 'foerderbedarf-hoeren-beeintraechtigung' },
+    kern: ['foerderbedarf-hoeren-beeintraechtigung']
+  },
+  {
+    id: 'motorik',
+    label: 'Motorische Einschränkung',
+    chipLabel: 'Motorik',
+    snippet: 'motorische Einschränkung',
+    profile: 'Freie Wege, Arbeiten im Sitzen, angepasste Bearbeitungszeit und Hilfsmittel',
+    focus: 'basis',
+    defaultCount: 1,
+    selectedValues: { 'foerderbedarf-koerperlich': 'foerderbedarf-koerperlich-leicht' },
+    kern: ['foerderbedarf-koerperlich-leicht']
   }
 ];
 

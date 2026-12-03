@@ -1,6 +1,7 @@
 import { istMethode } from './eintragsart.js';
 import type { Baustein, Grundlage, MatchRequest, Passungsregel, Regelmeldung, Scheme, TeilgruppenRegelsatz } from './types.js';
 import { TECH_RANK } from './technik.js';
+import { methodenHilfen } from './methodenHilfen.js';
 import { mehrTechnikAls, setztKiEin } from './bedarf.js';
 import {
   getPersonaValues,
@@ -56,6 +57,8 @@ export interface Hilfe {
   abbau: string;
   grundlage?: Grundlage;
   quelle?: string;
+  /** 'methode': derived from what this method asks for (methodenHilfen); otherwise a general help of the matrix. */
+  bezug?: 'methode';
 }
 
 export interface MethodAdjustmentConstraints {
@@ -104,9 +107,24 @@ export interface SupportProposal {
   quelle?: string;
   /** The row's own help (E, A, Recht) and measures of the matrix; each says when it is no longer needed. */
   hilfen: Hilfe[];
-  /** Helps are general: the same for the group in every method, not worked out for this one (see HILFE_ALLGEMEIN). */
-  geltung: 'allgemein';
+  /**
+   * allgemein: the same for the group in every method (HILFE_ALLGEMEIN); methode: derived from what this method asks
+   * for (HILFE_METHODE); gemischt: both kinds, each help says it in `bezug`.
+   */
+  geltung: HilfenGeltung;
 }
+
+export type HilfenGeltung = 'allgemein' | 'methode' | 'gemischt';
+
+/** Whether a list of helps is general, derived from the method, or both. */
+export function hilfenGeltung(hilfen: readonly Pick<Hilfe, 'bezug'>[]): HilfenGeltung {
+  const methode = hilfen.filter((h) => h.bezug === 'methode').length;
+  return methode === 0 ? 'allgemein' : methode === hilfen.length ? 'methode' : 'gemischt';
+}
+
+/** Limit of a help derived from the method (M6, Musterszenarien 2026-12-03). */
+export const HILFE_METHODE =
+  'Hilfe für diese Methode: Die App leitet sie aus dem ab, was die Methode verlangt (Lesen, Schreiben, Gespräch, Plenum, Tafel, Bewegung, Dauer), und aus dem Bedarf der Teilgruppe. Setzung der App, ungeprüft: vor dem Einsatz prüfen, ob sie zur Gruppe passt.';
 
 /**
  * Limit of every help: the helps come from the group's table row and the differentiation matrix and are the same in
@@ -345,10 +363,16 @@ export function teilgruppenAntworten(
       };
       const basis = { stepKey: p.key, groupId: g.id, groupLabel: g.label, ...beleg };
       if (e.antwort === 'passt') {
+        // M6: a high-achieving group the method fits gets a deepening in the same method instead of „wie alle“.
+        const vertiefung = methodenHilfen(p.block, genannteWerte(profil).filter((w) => STARKE.includes(w)), p.durationMin);
+        if (vertiefung.length) {
+          out.push({ ...basis, antwort: 'hilfe', grund: `${e.grund} Vertiefung in derselben Methode, damit die Gruppe gefordert bleibt.`, hilfen: vertiefung, alternativen: [] });
+          continue;
+        }
         out.push({ ...basis, antwort: 'passt', grund: e.grund, hilfen: [], alternativen: [] });
         continue;
       }
-      const hilfen = hilfenDerEntscheidung(p.block, e, profil, t, constraints);
+      const hilfen = hilfenDerEntscheidung(p.block, e, profil, t, constraints, p.durationMin);
       if (e.antwort === 'tausch') {
         const { kandidaten, abgelehnt } = p.locked
           ? { kandidaten: [], abgelehnt: [] }
@@ -356,7 +380,9 @@ export function teilgruppenAntworten(
         const frei = kandidaten.filter((c) => !planned.has(c.kennung) && !usedForGroup.has(c.kennung));
         if (frei.length) {
           usedForGroup.add(frei[0].kennung);
-          out.push({ ...basis, antwort: 'tausch', grund: e.grund, hilfen: [], sonstHilfen: hilfen, alternativen: frei.slice(0, 3) });
+          // The helps for keeping the method stay the general ones: the swap is the answer, helps derived from the
+          // replaced method would compete with it in the 3.0 check.
+          out.push({ ...basis, antwort: 'tausch', grund: e.grund, hilfen: [], sonstHilfen: hilfen.filter((h) => h.bezug !== 'methode'), alternativen: frei.slice(0, 3) });
           continue;
         }
         const vergeben = kandidaten.map((c) => c.name);
@@ -414,6 +440,9 @@ export function proposeMethodAdjustments(
 }
 
 const MAX_HILFEN = 3;
+
+/** Values of a high-achieving group (M6: deepening in the same method). */
+const STARKE = ['vorwissen-hoch', 'leistungsniveau-hoch'];
 
 /** Words of the table rows that name no kind of help (the method itself, hedges). */
 const KEINE_HILFE = new Set(['method', 'dersel', 'diesel', 'vorsch', 'belegt', 'grenze', 'dafuer', 'gleich']);
@@ -509,12 +538,23 @@ export function hilfenDerEntscheidung(
   e: Pick<TeilgruppenEntscheidung, 'merkmal' | 'werte'>,
   profil: Pick<TeilgruppenProfil, 'selectedValues'>,
   t: TeilgruppenRegelsatz,
-  constraints: MethodAdjustmentConstraints = {}
+  constraints: MethodAdjustmentConstraints = {},
+  dauerMin?: number
 ): Hilfe[] {
   const erste = zeilenHilfe(e, t);
   const werte = new Set(e.werte || []);
+  // M6 (Musterszenarien 2026-12-03): helps derived from what the method asks for come first.
+  // Formal needs (cannot read, write, move) carry no matrix value; their direction counts as a need of its own.
+  const formal = { 'kann-nicht-lesen': 'ohne-lesen', 'kann-nicht-schreiben': 'ohne-schreiben', 'kann-sich-nicht-bewegen': 'ohne-bewegung' } as Record<string, string>;
+  const richtung = (e.merkmal && (t.merkmale.find((m) => m.id === e.merkmal)?.richtung ?? formal[e.merkmal])) || '';
+  const eigene = block ? methodenHilfen(block, richtung.startsWith('ohne-') ? [...werte, richtung] : werte, dauerMin) : [];
+  // The row's own help (with its source) stays first; then the helps for this method, then the matrix.
+  const mitEigenen = (allgemein: Hilfe[]) => {
+    const zeile = erste && allgemein[0]?.id === erste.id ? [allgemein[0]] : [];
+    return [...zeile, ...eigene, ...allgemein.slice(zeile.length)].slice(0, Math.max(MAX_HILFEN, zeile.length + eigene.length));
+  };
   const selectedValues = Object.fromEntries(Object.entries(profil.selectedValues || {}).filter(([, w]) => werte.has(w)));
-  if (!Object.keys(selectedValues).length) return erste ? [erste] : [];
+  if (!Object.keys(selectedValues).length) return mitEigenen(erste ? [erste] : []);
   const matrix = scoreDifferentiationMatrix({
     selectedValues,
     gesperrt: t.gesperrt,
@@ -524,7 +564,7 @@ export function hilfenDerEntscheidung(
     limit: 50
   });
   const foerderbedarf = [...werte].some((w) => STARKER_FOERDERBEDARF.has(w));
-  return hilfenFuer(block, matrix, t, wohinVon(e, t), erste, foerderbedarf ? undefined : NUR_BEI_FOERDERBEDARF);
+  return mitEigenen(hilfenFuer(block, matrix, t, wohinVon(e, t), erste, foerderbedarf ? undefined : NUR_BEI_FOERDERBEDARF));
 }
 
 /** The table row's `wohin` behind a decision (for the order of the helps). */
@@ -564,7 +604,7 @@ export function proposeSupports(
       ...(a.grundlage ? { grundlage: a.grundlage } : {}),
       ...(a.quelle ? { quelle: a.quelle } : {}),
       hilfen: a.hilfen,
-      geltung: 'allgemein' as const
+      geltung: hilfenGeltung(a.hilfen)
     }));
 }
 

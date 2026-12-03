@@ -276,3 +276,21 @@ export const MERKMAL_KLARTEXT: Record<string, string> = {
 
 /** Klartext eines operativen Merkmals; unbekannte ohne Präfix ext:. */
 export const merkmalKlartext = (k: string): string => MERKMAL_KLARTEXT[k] ?? k.replace(/^ext:/, '');
+
+/**
+ * Methods of a 3.0 answer asked only for a learning action whose action fits (zielpassung erfüllt, or the duty met
+ * preliminarily while the data is unreviewed), in the order of the answer: the outside order `bevorzugt` of the
+ * planner (Musterszenarien 2026-12-03, M1). Empty for a question back or an answer without list.
+ */
+export function bevorzugtAusSuche(antwort: unknown): string[] {
+  const liste = (antwort as { liste?: unknown } | null)?.liste;
+  if (!Array.isArray(liste)) return [];
+  const ids: string[] = [];
+  for (const e of liste as Array<{ variant_id?: string; achsen?: { zielpassung?: string }; rang?: { vorlaeufig_erfuellte_pflichten_negativ?: number } }>) {
+    if (typeof e.variant_id !== 'string') continue;
+    const k = e.variant_id.split(':')[0];
+    const passt = e.achsen?.zielpassung === 'erfüllt' || (e.rang?.vorlaeufig_erfuellte_pflichten_negativ ?? 0) < 0;
+    if (passt && !ids.includes(k)) ids.push(k);
+  }
+  return ids;
+}

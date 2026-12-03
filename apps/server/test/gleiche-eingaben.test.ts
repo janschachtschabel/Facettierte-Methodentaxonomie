@@ -61,7 +61,8 @@ describe('Gleiche Eingaben: REST und MCP (Task A3, Lücken R22, R23, R24)', () =
   const reflexion = (r: { entwurf: { kernfelder: Array<{ id: string; inhalt: string }> } }) => r.entwurf.kernfelder.find((k) => k.id === 'reflexion')!.inhalt;
 
   describe('Regelmeldungen im Entwurf (R22)', () => {
-    const planText = 'Klasse 1 Sachunterricht Pflanzen, 20 Kinder können noch nicht lesen, 45 Minuten';
+    // M4 (Musterszenarien 2026-12-03): messages only where the flow is affected; an experiment always gets the safety note.
+    const planText = 'Chemie Klasse 8: Schülerexperiment zu Säuren und Laugen, 90 Minuten, 20 Lernende';
     let plan: { arrangement: Record<string, unknown>; regelmeldungen: Array<{ regel: string; text: string; quelle?: string }>; hinweise: string[] };
     beforeAll(async () => {
       const voll = (await post('/api/v1/plan', { text: planText })).json();

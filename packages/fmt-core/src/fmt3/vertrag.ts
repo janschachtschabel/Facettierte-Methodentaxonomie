@@ -74,6 +74,11 @@ const istObjekt = (v: unknown): v is Record<string, unknown> => typeof v === 'ob
 export interface Fmt3PruefOptionen {
   /** Paarform `angaben: [[kategorie, wert], …]` zulassen (intern, Goldtests); ohne sie gilt nur die Objektform des Schemas. */
   paarform?: boolean;
+  /**
+   * Antwort nennt auf oberster Ebene `vorlaeufig_verletzt`: je Methode die Merkmale harter Pflichten, die mit den
+   * ungeprüften Daten vorläufig nicht erfüllt wären (Musterszenarien 2026-12-03, M3). Ändert weder Klasse noch Rang.
+   */
+  vorlaeufig?: boolean;
 }
 
 /** Vorprüfung nach dem Eingabeschema (oberste Ebene) und Umformung in Paare. */

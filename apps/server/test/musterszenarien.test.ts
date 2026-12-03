@@ -53,4 +53,21 @@ describe('Musterszenarien 2026-12-03 (Server)', () => {
     expect(status).toBe(400);
     expect(json.fehler).toMatch(/zeitMin.*ab 1/);
   });
+  it('M1: die Lernhandlung (FMT 3.0) ordnet die Methoden je Schritt; unbekannte Lernhandlung ist ein Eingabefehler', async () => {
+    const { bevorzugtNachHandlung } = await import('../src/llm/briefings.js');
+    const anfrage = { text: 'Mathematik Klasse 3: Rechnen mit Geld, Einkaufen im Klassen-Kaufladen', bildungsstufe: 'primar', zeitMin: 45, gruppe: 22 };
+    const mit = await plan({ ...anfrage, handlung: 'act.execute_procedure' });
+    expect(mit.status).toBe(200);
+    const ids = (mit.json.thematischeTabelle as Array<{ methodId: string }>).map((r) => r.methodId);
+    const r = await app.inject({ method: 'POST', url: '/api/v3/suche?modus=streng', payload: { id: 't', angaben: { handlung: 'act.execute_procedure' } } });
+    const passend = (r.json().liste as Array<{ variant_id: string; rang: { vorlaeufig_erfuellte_pflichten_negativ: number } }>)
+      .filter((e) => e.rang.vorlaeufig_erfuellte_pflichten_negativ < 0)
+      .map((e) => e.variant_id.split(':')[0]);
+    expect(passend.length).toBeGreaterThan(0);
+    expect(ids.some((x) => passend.includes(x))).toBe(true);
+    expect(typeof bevorzugtNachHandlung).toBe('function');
+    const falsch = await plan({ ...anfrage, handlung: 'act.gibt-es-nicht' });
+    expect(falsch.status).toBe(400);
+    expect(falsch.json.fehler).toMatch(/handlung/);
+  });
 });

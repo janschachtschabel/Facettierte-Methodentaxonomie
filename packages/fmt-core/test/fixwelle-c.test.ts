@@ -116,7 +116,7 @@ describe('Fix wave Paket C, 1b–1e: Hilfen aus der entscheidenden Zeile', () =>
     const erlaubt = new Set(nurZeile.topRecommendations.filter((m) => m.relevanz === 'kern').map((m) => m.id));
     const a = teilgruppenAntworten(D.bausteine, phasen('kooperatives-skript'), [g], {}, R)[0];
     expect(a).toMatchObject({ antwort: 'hilfe', merkmal: 'sprachstand' });
-    for (const h of a.hilfen.filter((x) => !x.id.startsWith('teilgruppe:'))) expect(erlaubt.has(h.id), h.name).toBe(true);
+    for (const h of a.hilfen.filter((x) => !x.id.startsWith('methode:') && !x.id.startsWith('teilgruppe:'))) expect(erlaubt.has(h.id), h.name).toBe(true);
   });
 
   it('1c: die erste Hilfe ist das „wohin“ der E-Zeile, mit Quelle', () => {

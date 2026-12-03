@@ -21,17 +21,17 @@ describe('Fix wave Paket B', () => {
     const genannt = s[0].text.match(/z\. B\. (.+)\)\./)![1].split(/, | und /);
     expect(genannt.length).toBeGreaterThanOrEqual(1);
     expect(genannt.length).toBeLessThanOrEqual(3);
-    expect(genannt[0]).toBe(name(s[0].baustein!));
+    // Each method with the source of danger (M7, Musterszenarien 2026-12-03): „Experiment mit Fachausstattung“.
+    expect(genannt[0]).toMatch(new RegExp(`^${name(s[0].baustein!).replace(/[()]/g, '\\$&')} (?:mit Fachausstattung|mit Bewegung|draußen|im Fachraum)$`));
     expect((chemie.hinweise || []).filter((h) => /Sicherheit und Aufsicht/.test(h)).length).toBe(1);
     // Round 2: the message names every hands-on method of the answer, the attached one first.
     expect(s[0].bausteine?.[0]).toBe(s[0].baustein);
     expect(s[0].bausteine!.length).toBeGreaterThanOrEqual(genannt.length);
     const phase = M.zuordnen({ text: 'Einstieg Chemie Klasse 8 Säuren' });
     const p = (phase.regelmeldungen || []).filter((m) => m.regel === 'sicherheitshinweis');
-    expect(p.length).toBe(1);
-    expect(p[0].bausteine).toEqual(expect.arrayContaining(['soziometrie-aufstellung']));
-    // Gate V2: the silent impulse is shown, not handled, so it is no hands-on method.
-    expect(p[0].bausteine).not.toContain('stummer-impuls');
+    // M7 (Musterszenarien 2026-12-03): lining up in the classroom (Soziometrie) is no source of danger, so an opening in
+    // Chemie without equipment, movement or a practical room gets no safety note (before: one, for the line-up).
+    expect(p).toEqual([]);
   });
 
   it('9: keine Kennungen BD/EG mehr in den Beschreibungen des Vokabulars (W2)', () => {

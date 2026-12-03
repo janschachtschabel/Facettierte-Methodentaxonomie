@@ -12,7 +12,8 @@ import { useEffect, useState } from 'react';
 import { fmt3 } from '@fmt/core';
 import type { Fmt3Abbildung } from '../../planner/fmt3Eingabe.js';
 
-export const SUCHE_URL = '/api/v3/suche?modus=streng';
+// vorlaeufig=1: die Antwort nennt je Methode, welche Bedingungen vorläufig verletzt wären (Musterszenarien 2026-12-03, M3).
+export const SUCHE_URL = '/api/v3/suche?modus=streng&vorlaeufig=1';
 
 export type SucheZustand =
   | { art: 'aus' }
@@ -101,6 +102,8 @@ export interface EintragTexte {
   nichtErfuellt: string[];
   /** Verbindliche Bedingungen, die nach ungeprüften Katalogangaben nicht erfüllt wären (rang.vorlaeufig_verletzte_pflichten). */
   vorlaeufigVerletzt: number;
+  /** Welche Bedingungen vorläufig verletzt wären, im Klartext (nur wenn die Antwort vorlaeufig_verletzt nennt). */
+  vorlaeufigNamen: string[];
   vorbehalte: { ursache: string; text: string }[];
 }
 
@@ -115,7 +118,12 @@ function angabeZu(e: Eintrag, id: string, angabeText: (kategorie: string) => str
  * gemacht, ist der Punkt offen, weil die Katalogangabe der Methode ungeprüft ist oder fehlt; fehlt die Angabe, steht
  * die Rückfrage aus ui_texte (mit Sprung zum Feld).
  */
-export function eintragTexte(e: Eintrag, ui: Ui, angabeText: (kategorie: string) => string | undefined): EintragTexte {
+export function eintragTexte(
+  e: Eintrag,
+  ui: Ui,
+  angabeText: (kategorie: string) => string | undefined,
+  verletzt: readonly string[] = []
+): EintragTexte {
   const name = (merkmal: string) => fmt3.merkmalKlartext(merkmal);
   const offen: OffenerPunkt[] = [];
   const gesehen = new Set<string>();
@@ -162,7 +170,16 @@ export function eintragTexte(e: Eintrag, ui: Ui, angabeText: (kategorie: string)
     ...e.wuensche_unbelegt.map((id) => ({ ursache: u.wuensche_unbelegt.label, text: vorlage(u.wuensche_unbelegt.vorlage, { wunsch: wunsch(id) }) }))
   ];
   const v = Number(e.rang?.vorlaeufig_verletzte_pflichten);
-  return { offen, nichtErfuellt, vorlaeufigVerletzt: Number.isFinite(v) && v > 0 ? v : 0, vorbehalte };
+  const vorlaeufigNamen = [
+    ...new Set(
+      verletzt.map((merkmal) => {
+        const n = e.nachweise.find((x) => x.merkmal === merkmal);
+        const angabe = n ? angabeZu(e, n.anforderung, angabeText) : undefined;
+        return `${name(merkmal)}${angabe !== undefined ? ` (Ihre Angabe: ${angabe})` : ''}`;
+      })
+    )
+  ];
+  return { offen, nichtErfuellt, vorlaeufigVerletzt: Number.isFinite(v) && v > 0 ? v : 0, vorlaeufigNamen, vorbehalte };
 }
 
 /** CSS-Klasse einer Zusageklasse (ohne Leer- und Sonderzeichen). */

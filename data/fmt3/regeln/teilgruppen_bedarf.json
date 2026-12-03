@@ -1,7 +1,7 @@
 {
   "id": "teilgruppen_bedarf",
-  "version": "1.1.1",
-  "stand": "2026-12-02",
+  "version": "1.2.0",
+  "stand": "2026-12-03",
   "status": "Setzung der App-Umsetzung, ungeprüft",
   "bedeutung": "Zuordnung zwischen der vorhandenen Binnendifferenzierung der App (data/teilgruppen.json, Binnendifferenzierungsmatrix, eigene Angaben der Gruppe) und der Prüfung der Binnendifferenzierung in FMT 3.0 (Entscheidung D7). Setzung der App-Umsetzung, ungeprüft: nicht Teil des Referenzpakets, nicht fachlich kuratiert. Einträge mit „pruefen“ sind vorsichtig eingestuft und zur fachlichen Durchsicht vorgemerkt.",
   "ausserhalb": "Für dieses Merkmal kennt das Vokabular capabilities keinen Bedarf; die 3.0-Prüfung kann darüber nichts zusagen. Der Vorschlag der App bleibt ein ungeprüfter didaktischer Hinweis.",
@@ -393,7 +393,7 @@
     ]
   },
   "hilfen": {
-    "bedeutung": "Je Hilfe, die die App vorschlagen kann (Zeilenhilfen teilgruppe:<Zeile> und alle Maßnahmen der Matrix): Art nach E50 (zugang: gleiche Handlung über anderen Kanal, anderes Medium oder anderen Zugang; unterstuetzung: Hilfe, die die Handlung ermöglicht), Hilfetyp F21 (typ) und was die Hilfe der Person abnimmt (uebernimmt, cap.* oder act.*). aendert_ziel: die Maßnahme legt Ziel, Anspruch oder Gegenstand fest; was die Teilgruppe danach selbst tut, gilt als nicht angegeben (handlung_nachher null). Wo die Einstufung unsicher ist, steht die vorsichtigere (unterstuetzung, uebernimmt leer) mit dem Grund unter pruefen. deckt: Bedarf (cap.*), auf den sich die Hilfe bezieht; nur dafür geht sie als Anpassung in die 3.0-Prüfung. Ohne deckt gilt bei Zeilenhilfen (teilgruppe:<Zeile>) der Bedarf der Zeile; alle anderen Hilfen bleiben ungeprüfte didaktische Hinweise. Steht pruefen bei leerem uebernimmt, gilt als nicht angegeben, was die Teilgruppe danach selbst tut (handlung_nachher null).",
+    "bedeutung": "Je Hilfe, die die App vorschlagen kann (Zeilenhilfen teilgruppe:<Zeile>, alle Maßnahmen der Matrix und die Hilfen aus dem Bedarf der Methode methode:<Hilfe>, deren Name je Methode die Methode nennt): Art nach E50 (zugang: gleiche Handlung über anderen Kanal, anderes Medium oder anderen Zugang; unterstuetzung: Hilfe, die die Handlung ermöglicht), Hilfetyp F21 (typ) und was die Hilfe der Person abnimmt (uebernimmt, cap.* oder act.*). aendert_ziel: die Maßnahme legt Ziel, Anspruch oder Gegenstand fest; was die Teilgruppe danach selbst tut, gilt als nicht angegeben (handlung_nachher null). Wo die Einstufung unsicher ist, steht die vorsichtigere (unterstuetzung, uebernimmt leer) mit dem Grund unter pruefen. deckt: Bedarf (cap.*), auf den sich die Hilfe bezieht; nur dafür geht sie als Anpassung in die 3.0-Prüfung. Ohne deckt gilt bei Zeilenhilfen (teilgruppe:<Zeile>) der Bedarf der Zeile; alle anderen Hilfen bleiben ungeprüfte didaktische Hinweise. Steht pruefen bei leerem uebernimmt, gilt als nicht angegeben, was die Teilgruppe danach selbst tut (handlung_nachher null).",
     "eintraege": {
       "teilgruppe:vorwissen-gering": {
         "name": "mehr Anleitung, Lösungsbeispiele; oder Entdecken mit Stütze",
@@ -1679,6 +1679,129 @@
         "typ": "support.guidance",
         "uebernimmt": [],
         "pruefen": "Maßnahme der Schulorganisation; vorsichtig als Unterstützung eingestuft"
+      },
+      "methode:vorlesen": {
+        "name": "Text zur Methode vorlesen oder als Audio, Schlüsselwörter markiert",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [
+          "cap.read_content",
+          "act.read"
+        ],
+        "pruefen": "Vorlesen übernimmt das eigene Lesen (act.read, cap.read_content)",
+        "deckt": [
+          "cap.read_content",
+          "cap.see_visual"
+        ]
+      },
+      "methode:schreibhilfe": {
+        "name": "Satzanfänge und Wortgeländer zum Schreiben; Antwort auch mündlich",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": [],
+        "pruefen": "mündliche Antwort ist ein anderer Kanal; ob verlangtes Schreiben entfällt, hängt am Ziel; vorsichtig als Unterstützung eingestuft",
+        "deckt": [
+          "cap.create_text"
+        ]
+      },
+      "methode:redemittel": {
+        "name": "Redemittel-Karte mit Satzmustern für das Gespräch",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": []
+      },
+      "methode:wortspeicher": {
+        "name": "Wortspeicher mit den Fachbegriffen sichtbar",
+        "art": "unterstuetzung",
+        "typ": "support.scaffold",
+        "uebernimmt": []
+      },
+      "methode:vergroessert": {
+        "name": "Material vergrößert oder digital mit Vorlesefunktion",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "Vergrößerung hilft nur bei vorhandenem Sehvermögen; ob die Vorlesefunktion das Lesen übernimmt, hängt am Material",
+        "deckt": [
+          "cap.see_visual"
+        ]
+      },
+      "methode:mitsprechen": {
+        "name": "Was an Tafel oder Wand steht, laut mitsprechen; Platz nah an der Tafel",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "deckt": [
+          "cap.see_visual"
+        ],
+        "pruefen": "Mitsprechen ersetzt das Sehen der Tafel nur für das Gesprochene; ob die Teilgruppe damit alles Nötige erfasst, ist im Einzelfall zu klären"
+      },
+      "methode:sicht": {
+        "name": "Sitzplatz mit Blick auf Sprechende; wichtige Aussagen zusätzlich schriftlich oder visuell",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "schriftliche oder visuelle Doppelung als Zugang; ob sie das Hören ersetzt, ist im Einzelfall zu klären",
+        "deckt": [
+          "cap.hear_spoken"
+        ]
+      },
+      "methode:wege": {
+        "name": "Wege freihalten; Aufgabe auch im Sitzen oder mit Partnerhilfe",
+        "art": "zugang",
+        "typ": "support.access",
+        "uebernimmt": [],
+        "pruefen": "Partnerhilfe kann Wege übernehmen; vorsichtig ohne Übernahme eingestuft",
+        "deckt": [
+          "cap.relocate"
+        ]
+      },
+      "methode:takten": {
+        "name": "Methode in Abschnitte mit Zwischenzielen teilen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "methode:rolle": {
+        "name": "Feste Rolle mit klarem Auftrag",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "methode:vorab-partner": {
+        "name": "Vor dem Plenum erst mit einem Partner austauschen",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "methode:teilschritte": {
+        "name": "Auftrag in Teilschritte zerlegen, mit Lösungsbeispiel für den ersten",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": []
+      },
+      "methode:tandem": {
+        "name": "Mit einem stärkeren Partner arbeiten, der erklärt",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "pruefen": "ob der Partner Handlungen der Teilgruppe übernimmt, hängt an der Absprache; vorsichtig ohne Übernahme eingestuft"
+      },
+      "methode:vertiefung": {
+        "name": "Vertiefung: Transfer- oder Begründungsfrage am selben Inhalt",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt einen höheren Anspruch fest statt die Handlung zu stützen; Zielwirkung daher offen (aendert_ziel)"
+      },
+      "methode:experten": {
+        "name": "Als Experten erklären oder die Gruppe moderieren",
+        "art": "unterstuetzung",
+        "typ": "support.guidance",
+        "uebernimmt": [],
+        "aendert_ziel": true,
+        "pruefen": "legt eine andere Aufgabe fest; Zielwirkung daher offen (aendert_ziel)"
       }
     }
   }

@@ -750,7 +750,8 @@ describe('Entwurf mit sieben Kernfeldern und Begriffen des Planungsprofils (Pake
   };
 
   it('A3/R22: Regelmeldungen des Plans stehen unter Reflexion mit Regel, Wirkung und Grundlage, ihr Text nur einmal', () => {
-    const text = 'Klasse 1 Sachunterricht Pflanzen, 20 Kinder können noch nicht lesen, 45 Minuten';
+    // M4 (Musterszenarien 2026-12-03): messages only where the flow is affected; an experiment always gets the safety note.
+    const text = 'Chemie Klasse 8: Schülerexperiment zu Säuren und Laugen, 90 Minuten, 20 Lernende';
     const r0 = matcher.zuordnen({ text });
     expect(r0.regelmeldungen?.length).toBeGreaterThan(0);
     const { sc } = entwurfFuer(text, { regelmeldungen: r0.regelmeldungen, regeln: BUNDLE.regeln });

@@ -20,6 +20,7 @@ import {
   type TeilgruppenPruefung
 } from '../../src/fmt3/anpassungen.js';
 import type { DiffBeleg } from '../../src/fmt3/differenzierung.js';
+import { METHODEN_HILFE_IDS } from '../../src/methodenHilfen.js';
 
 // Adapter zwischen der vorhandenen Binnendifferenzierung der App (teilgruppenAntworten) und der Prüfung der
 // Binnendifferenzierung in FMT 3.0 (Entscheidung D7). Alle Szenarien laufen über die echten Daten: Antworten der App aus
@@ -67,13 +68,19 @@ interface Lauf {
   zustimmungen?: Set<string>;
   beleg?: (a: { id: string }, standard: DiffBeleg) => DiffBeleg;
   tabelle?: typeof T;
+  /** Replace the helps of every 'hilfe' answer by these entries of the table (to test one help on its own). */
+  nurHilfen?: string[];
 }
 
 const alleErgebnisse: PlanPruefung[] = [];
 
 function pruefe(kennung: string, lauf: Lauf): PlanPruefung {
   const phasen: PlanPhase[] = [{ key: 's1', label: 'Erarbeitung', block: block(kennung), durationMin: 20 }];
-  const antworten = teilgruppenAntworten(D.bausteine, phasen, [MAIN, ...lauf.gruppen], lauf.lehrende ? { lehrende: lauf.lehrende } : {}, R);
+  const alle = teilgruppenAntworten(D.bausteine, phasen, [MAIN, ...lauf.gruppen], lauf.lehrende ? { lehrende: lauf.lehrende } : {}, R);
+  const nur = lauf.nurHilfen;
+  const antworten = nur
+    ? alle.map((a) => (a.antwort === 'hilfe' ? { ...a, hilfen: nur.map((id) => ({ id, name: T.hilfen.eintraege[id].name, abbau: '' })) } : a))
+    : alle;
   const p = baueDifferenzierungspruefungFuerPlan({
     tabelle: lauf.tabelle ?? T,
     uiTexte: F3.uiTexte,
@@ -154,7 +161,7 @@ describe('Zuordnungstabelle teilgruppen_bedarf.json (Setzung der App-Umsetzung)'
   it('jede Hilfe, die die App liefern kann, hat genau einen Eintrag (Zeilenhilfen und alle Maßnahmen der Matrix)', () => {
     const zeilen = D.teilgruppen.merkmale.map((m) => zeilenHilfe({ merkmal: m.id }, D.teilgruppen)).filter((h) => h !== undefined);
     const massnahmen = DIFF_MATRIX_MEASURES.flatMap((o) => o.kategorien.flatMap((k) => k.auspraegungen));
-    const soll = [...zeilen.map((h) => h!.id), ...massnahmen.map((m) => m.id)];
+    const soll = [...zeilen.map((h) => h!.id), ...massnahmen.map((m) => m.id), ...METHODEN_HILFE_IDS];
     expect(new Set(soll).size).toBe(soll.length);
     expect(Object.keys(T.hilfen.eintraege).sort()).toEqual([...soll].sort());
     for (const m of massnahmen) expect(T.hilfen.eintraege[m.id].name).toBe(m.name);
@@ -247,7 +254,7 @@ describe('baueDifferenzierungspruefungFuerPlan mit Antworten aus teilgruppenAntw
   });
 
   it('Vorlesefunktion (Screenreader) bei verlangter Handlung act.read ist unzulässig (F22)', () => {
-    const p = pruefe('reziprokes-lesen', { gruppen: [G.sehen], handlungen: ['act.read'] });
+    const p = pruefe('reziprokes-lesen', { gruppen: [G.sehen], handlungen: ['act.read'], nurHilfen: ['lernwerkzeuge-assistiv'] });
     const t = von(p, 'sehen');
     expect(t.status).toBe('geprueft');
     const id = 's1:sehen:lernwerkzeuge-assistiv';
@@ -260,7 +267,7 @@ describe('baueDifferenzierungspruefungFuerPlan mit Antworten aus teilgruppenAntw
   });
 
   it('dieselbe Hilfe bei verlangter Handlung act.explain: zulässig, Zielwirkung erhalten, zu klären nur wegen unbelegter Eignung', () => {
-    const p = pruefe('reziprokes-lesen', { gruppen: [G.sehen], handlungen: ['act.explain'] });
+    const p = pruefe('reziprokes-lesen', { gruppen: [G.sehen], handlungen: ['act.explain'], nurHilfen: ['lernwerkzeuge-assistiv'] });
     const t = von(p, 'sehen');
     const id = 's1:sehen:lernwerkzeuge-assistiv';
     expect(t.eingabe!.anpassungen.find((x) => x.id === id)!.handlung_nachher).toEqual(['act.explain']);

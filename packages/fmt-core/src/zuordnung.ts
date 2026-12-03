@@ -344,6 +344,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       bedeutung: 'Nummer eines gleichwertigen alternativen Vorschlags (0 = Standard, 1 = nächster Vorschlag usw.)'
     },
     {
+      feld: 'bevorzugt',
+      typ: 'codes',
+      bedeutung:
+        'Kennungen von Methoden in einer Rangfolge von außen (z. B. FMT 3.0 nach Lernhandlung): bei ähnlicher Eignung steht eine frühere Methode vorn; schließt nichts aus'
+    },
+    {
       feld: 'maxTechnik',
       typ: 'code',
       stufe: 2,
@@ -468,7 +474,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const codes = f.werte ? f.werte.map((w) => w.code) : null;
       const base =
         f.typ === 'codes'
-          ? { type: 'array', items: { enum: codes }, uniqueItems: true }
+          ? { type: 'array', items: codes ? { enum: codes } : { type: 'string' }, uniqueItems: true }
           : f.typ === 'code'
             ? { enum: codes }
             : f.typ === 'integer'
@@ -1281,9 +1287,17 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         ohnePraxisImHauptschritt: (currentStepRole === 'haupt' || currentStepIndex < 0) && raumBesonders().length > 0 && !praxisMethode(b),
         // A named method gets its bonus at the step reserved for it, not at an earlier step it could also serve.
         mentioned: genanntHier,
-        begleitziel
+        begleitziel,
+        bevorzugt: bevorzugtRang(a, b.kennung)
       })
     };
+  }
+
+  /** Place of the method in the outside order (1 = first, falling to 0 at the end; 0 when not listed). */
+  function bevorzugtRang(a: MatchRequest, kennung: string): number {
+    const liste = list(a.bevorzugt);
+    const i = liste.indexOf(kennung);
+    return i < 0 ? 0 : 1 - i / Math.max(liste.length, 1);
   }
 
   /** Text of a rule message for the text lists: the message plus its source in brackets. */
@@ -2014,8 +2028,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   /**
    * Rule messages of the answer, and the text list of notes filled from them ("Text (Quelle)"):
    * - genannter-wunsch-bleibt for a named method in the result that a warning or an assumed room speaks against;
-   * - each fit rule whose situation part holds and that sets back methods of the catalogue (not keinTausch), without a
-   *   method: it says why the plan prefers other methods, also when no chosen method carries the warning (n20);
+   * - each fit rule whose situation part holds and that sets back methods (not keinTausch), without a method: among the
+   *   proposals of a single phase for the catalogue (why the order moved, n20), in a plan only when a chosen method is
+   *   concerned (M4, Musterszenarien 2026-12-03);
    * - the warnings of the chosen methods (in a single phase they stand at each proposal, so the notes leave them out);
    * - nachweis-passt-zum-ziel when the plan's check step yields none of the wanted forms of proof (W5: said, not relaxed);
    * - one sicherheitshinweis per answer when methods work hands-on in a practical room or subject: it stands at the first
@@ -2037,8 +2052,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
     }
     // The builders are shared with regelmeldungenNeuPruefen (regeln.ts), which checks an answer again after a change.
-    const sicherheit = sicherheitsRegelmeldung(regeln, chosen, lage.raum, lage.area, r.modus);
-    const lageMeldungen = lageRegelmeldungen(regeln, methoden, regelLage(a));
+    // Runde 2 (Musterszenarien 2026-12-03): an assumed room is no source of danger; only the room the request names counts.
+    const sicherheit = sicherheitsRegelmeldung(regeln, chosen, lage.situation.raumGenannt ? lage.raum : '', lage.area, r.modus);
+    // M4 (Musterszenarien 2026-12-03): in a plan a situation rule speaks only when a chosen method is concerned; among the
+    // proposals of a single phase it says why the catalogue order moved.
+    const lageMeldungen = lageRegelmeldungen(regeln, r.modus === 'ablauf' ? chosen : methoden, regelLage(a));
     const pruefung = r.modus === 'ablauf' && r.arrangement ? pruefBaustein.get(r.arrangement) : undefined;
     const nachweisMeldung =
       r.modus === 'ablauf' ? nachweisRegelmeldung(regeln, pruefung ? blocks.get(pruefung) : undefined, r.nachweis?.formen || [], label) : [];

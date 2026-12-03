@@ -58,7 +58,7 @@ describe('Abruf der Methodensuche', () => {
     AUFRUFE.length = 0;
     const a = abbildung({ handlung: 'act.explain', klassengroesse: 26, zeitMin: 15 });
     const z = await frageSuche(a.eingabe, abrufWieApi);
-    expect(SUCHE_URL).toBe('/api/v3/suche?modus=streng');
+    expect(SUCHE_URL).toBe('/api/v3/suche?modus=streng&vorlaeufig=1');
     expect(AUFRUFE).toEqual([{ url: SUCHE_URL, body: a.eingabe }]);
     expect(z.art).toBe('liste');
     expect(z.art === 'liste' && z.antwort).toEqual(JSON.parse(JSON.stringify(antwortFuer({ handlung: 'act.explain', anzahl: 26, zeit: 15 }))));
@@ -234,7 +234,11 @@ describe('Schritt 2: Prüfung nach FMT 3.0', () => {
     const tps = screen.getByRole('article', { name: 'Think-Pair-Share' });
     const e = antwort.liste.find((x) => x.variant_id === 'tps')!;
     expect(Number(e.rang.vorlaeufig_verletzte_pflichten)).toBeGreaterThan(0);
-    expect(tps.textContent).toMatch(/vorläufig nicht erfüllt: (eine verbindliche Bedingung|\d+ verbindliche Bedingungen)/);
+    // Vorschlag 2 (Musterszenarien 2026-12-03): die verletzten Bedingungen stehen mit Namen da, nicht nur als Zahl.
+    const namen = antwort.vorlaeufig_verletzt?.[e.variant_id] ?? [];
+    expect(namen.length).toBeGreaterThan(0);
+    expect(tps.textContent).toMatch(/Vorläufig nicht erfüllt \(Katalogangaben ungeprüft\): \S/);
+    expect(tps.textContent).not.toMatch(/Welche, nennt die Suche erst/);
     const raum = within(tps).queryByText(UI.rueckfragen.resource_capabilities);
     if (raum) {
       fireEvent.click(within(raum.closest('li')!).getByRole('button', { name: 'Angeben' }));
@@ -368,21 +372,17 @@ describe('Baukasten-Seite mit FMT 3.0', () => {
     expect(fokus.closest('details')?.open ?? true).toBe(true);
   });
 
-  it('Arbeitsfläche: höchstens eine Rückfrage; die Zahl aus dem Text geht erst auf Klick in die Prüfung (Paket 7)', async () => {
+  it('Arbeitsfläche: höchstens eine Rückfrage; die Zahl aus dem Text geht gekennzeichnet in die Prüfung (Paket 7, M8)', async () => {
     await renderPlanner();
     fireEvent.change(screen.getByLabelText('Lernhandlung'), { target: { value: 'act.explain' } });
     fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: 'Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende' } });
     fireEvent.click(screen.getAllByRole('button', { name: /Ablauf vorschlagen/ })[0]);
-    const frage = await screen.findByRole('region', { name: 'Offene Rückfrage' }, { timeout: 5000 });
-    expect(screen.getAllByRole('region', { name: 'Offene Rückfrage' })).toHaveLength(1);
-    await waitFor(() => expect(frage.textContent).toContain(UI.rueckfragen.participants as string), { timeout: 5000 });
-    // Nichts aus dem Freitext ist übertragen, bis die Lehrkraft es bestätigt.
+    // M8 (Musterszenarien 2026-12-03): Teilnehmerzahl und Zeit aus dem Text gehen ohne Klick in die Prüfung, mit „aus deinem Text“.
+    await waitFor(() => expect(document.body.textContent).toContain('26 Lernende (aus deinem Text)'), { timeout: 5000 });
+    expect(screen.queryAllByRole('region', { name: 'Offene Rückfrage' }).length).toBeLessThanOrEqual(1);
+    expect(screen.queryByRole('region', { name: 'Offene Rückfrage' })?.textContent ?? '').not.toContain(UI.rueckfragen.participants as string);
+    // Das Feld selbst bleibt leer: übernommen wird nur für die Prüfung, gekennzeichnet.
     expect((screen.getByLabelText('Lernende gesamt') as HTMLInputElement).value).toBe('');
-    fireEvent.click(within(frage).getByRole('button', { name: /^Aus deinem Text übernehmen: 26 Lernende/ }));
-    expect((screen.getByLabelText('Lernende gesamt') as HTMLInputElement).value).toBe('26');
-    await waitFor(() => expect(screen.queryByRole('region', { name: 'Offene Rückfrage' })?.textContent ?? '').not.toContain(UI.rueckfragen.participants as string), {
-      timeout: 5000
-    });
   });
 });
 

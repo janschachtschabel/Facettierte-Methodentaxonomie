@@ -1510,3 +1510,35 @@ code {
     --prosa: 104ch;
   }
 }
+
+/* Einstellungen je Teilgruppe im Schritt Teilgruppen (Musterszenarien 2026-12-03) */
+.diff-gruppen-einstellungen {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.diff-gruppen-einstellungen li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 13.5px;
+}
+.diff-gruppen-einstellungen strong {
+  min-width: 12rem;
+}
+.diff-gruppen-einstellungen label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.diff-gruppen-einstellungen .diff-anzahl {
+  width: 4.2em;
+}

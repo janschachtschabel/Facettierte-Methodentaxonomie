@@ -78,3 +78,36 @@ describe('Hilfe als Material', () => {
     expect(m.content).toMatch(/an die Methode anpassen/);
   });
 });
+
+describe('Hilfen für die Methode und allgemeine Hilfen (M6, Musterszenarien 2026-12-03)', () => {
+  it('nur Hilfen für die Methode: Etikett „für diese Methode“, kein „allgemein“', async () => {
+    const { hilfeEtikett } = await import('../src/components/baukasten/TeilgruppenBahnen.js');
+    const h = hilfeEtikett([{ id: 'methode:redemittel', name: 'Redemittel', abbau: 'x', bezug: 'methode' }], 'Kugellager');
+    expect(h.etikett).toBe('für diese Methode');
+    expect(h.text).toMatch(/aus dem ab, was die Methode verlangt/);
+    expect(h.text).not.toMatch(/in jeder Methode gleich/);
+  });
+
+  it('gemischt: nennt beide Arten; nur allgemeine Hilfen: wie bisher', async () => {
+    const { hilfeEtikett } = await import('../src/components/baukasten/TeilgruppenBahnen.js');
+    const g = hilfeEtikett(
+      [
+        { id: 'methode:redemittel', name: 'Redemittel', abbau: 'x', bezug: 'methode' },
+        { id: 'teilgruppe:sprachstand', name: 'Gerüst', abbau: 'y' }
+      ],
+      'Kugellager'
+    );
+    expect(g.etikett).toBe('teils allgemein');
+    expect(g.text).toMatch(/Eine der Hilfen ist für diese Methode abgeleitet/);
+    expect(g.text).toMatch(/nicht für „Kugellager“ ausgearbeitet/);
+    expect(hilfeEtikett([{ id: 'a', name: 'A', abbau: 'z' }], 'Kugellager').etikett).toBe('allgemein');
+  });
+
+  it('Material einer Hilfe für die Methode nennt die Herkunft statt „allgemein“', async () => {
+    const { hilfeAlsMaterial } = await import('../src/planner/differentiationFlow.js');
+    const m = hilfeAlsMaterial({ stepKey: 's1', groupId: 'g1', groupLabel: 'DaZ', antwort: 'hilfe', grund: 'g', hilfen: [{ id: 'methode:redemittel', name: 'Redemittel-Karte', abbau: 'später', bezug: 'methode' }], alternativen: [] } as never, 'Kugellager');
+    expect(m.content).toMatch(/Redemittel-Karte\*\* \(für diese Methode\)/);
+    expect(m.content).toMatch(/Hilfe für diese Methode/);
+    expect(m.content).not.toMatch(/Allgemeine Hilfe/);
+  });
+});

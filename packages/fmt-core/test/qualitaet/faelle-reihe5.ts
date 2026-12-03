@@ -52,7 +52,7 @@ export const REIHE5: Qualitaetsfall[] = [
       regelnNicht: ['problemloesen-vor-instruktion-primar'],
       hinweisNicht: ['RiSU']
     },
-    bekannt: { regelNicht: Q4, hinweis: Q4 }
+    bekannt: { hinweis: Q4 }
   },
   {
     id: 'gs4-musik-bodypercussion',
@@ -64,8 +64,7 @@ export const REIHE5: Qualitaetsfall[] = [
     id: 'gs3-kunst-drucken-90',
     text: 'Kartoffeldruck: Muster gestalten',
     anfrage: { fachbereich: 'aesthetik', bildungsstufe: 'primar', zeitMin: 90, gruppe: 23, raum: 'werkraum', zielart: 'gestalten', nachweis: 'produkt' },
-    erwartet: { kette: 'produktion', nachweisform: 'produkt', regeln: ['sicherheitshinweis'], regelnNicht: ['problemloesen-vor-instruktion-primar'] },
-    bekannt: { regelNicht: Q4 }
+    erwartet: { kette: 'produktion', nachweisform: 'produkt', regeln: ['sicherheitshinweis'], regelnNicht: ['problemloesen-vor-instruktion-primar'] }
   },
   {
     id: 'gs2-religion-samariter',
@@ -253,7 +252,7 @@ export const REIHE5: Qualitaetsfall[] = [
     id: 'bs-einzelhandel-reklamation',
     text: 'Berufsschule Einzelhandel: Reklamationsgespräch führen, Rollenspiel, 45 Minuten, 24 Azubis',
     erwartet: { enthaelt: 'rollenspiel', angenommenWert: { zielart: 'gestalten' }, regelnNicht: ['sicherheitshinweis'] },
-    bekannt: { pflichtangaben: Q3, regelNicht: Q4 }
+    bekannt: { pflichtangaben: Q3 }
   },
   {
     id: 'bs-gastro-saucen',

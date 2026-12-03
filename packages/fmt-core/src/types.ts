@@ -641,6 +641,8 @@ export interface MatchRequest {
   gruppe?: number;
   /** Index of an equivalent alternative proposal (0 = default). */
   variante?: number;
+  /** Method ids in an outside order (FMT 3.0 ranking): orders nearly equivalent methods, excludes nothing. */
+  bevorzugt?: string[];
   maxTechnik?: string;
   ohneInternet?: boolean;
   ohneKI?: boolean;

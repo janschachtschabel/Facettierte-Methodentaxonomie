@@ -288,6 +288,19 @@ export function lageRegelmeldungen(maschine: Regelmaschine, katalog: Baustein[],
 }
 
 /**
+ * What makes a hands-on method need safety and supervision, or null: subject equipment, movement, a place outside, or
+ * the practical room it works in (Werkraum, Labor, Lehrküche, Halle, draußen).
+ */
+export function gefahrQuelle(b: Baustein, klasse = ''): string | null {
+  const raum = b.raumbedarf || [];
+  if (raum.includes('fachausstattung') || b.fachausstattungArt) return 'mit Fachausstattung';
+  if (raum.includes('aussenort') || klasse === 'draussen') return 'draußen';
+  if (raum.includes('bewegungsflaeche') || (b.aufgabe || []).includes('psychomotorik') || klasse === 'bewegungsraum') return 'mit Bewegung';
+  if (klasse === 'fachraum') return 'im Fachraum';
+  return null;
+}
+
+/**
  * One sicherheitshinweis per answer when methods work hands-on (enaktiv) in a practical room class or subject area: it
  * stands at the first such method, names up to two others and lists all of them in bausteine.
  */
@@ -300,10 +313,12 @@ export function sicherheitsRegelmeldung(
 ): Regelmeldung[] {
   const regel = maschine.regel('sicherheitshinweis');
   if (!regel || !(PRAKTISCHE_RAEUME.has(klasse) || PRAKTISCHE_FACHBEREICHE.has(fachbereich))) return [];
-  const praktisch = methoden.filter((b) => (b.repraesentation || []).includes('enaktiv'));
+  // M7 (Musterszenarien 2026-12-03): only hands-on work with a source of danger: subject equipment (devices, substances,
+  // tools), movement or a place outside the building. The note names that source for each method.
+  const praktisch = methoden.filter((b) => (b.repraesentation || []).includes('enaktiv') && gefahrQuelle(b, klasse));
   if (!praktisch.length) return [];
   const text = regel.text
-    .replace(/\{methode\}/g, undListe(praktisch.slice(0, 3).map((b) => b.name)))
+    .replace(/\{methode\}/g, undListe(praktisch.slice(0, 3).map((b) => `${b.name} ${gefahrQuelle(b, klasse)}`)))
     .replace(/^Im Ablauf/, modus === 'phase' ? 'Unter den Vorschlägen' : 'Im Ablauf');
   // All hands-on methods go along, so a view of the plan can keep the note while any of them stays.
   return [{ ...maschine.meldung(regel.id, praktisch[0], text)!, bausteine: praktisch.map((b) => b.kennung) }];
@@ -393,7 +408,8 @@ export function regelmeldungenNeuPruefen(
       else nachweis.push(...nachweisRegelmeldung(maschine, einmal.find((b) => b.kennung === m.baustein), optionen.nachweis, label));
     } else andere.push(m);
   }
-  return [...wunsch, ...lageRegelmeldungen(maschine, nurMethoden(data.bausteine), lage), ...warnungen, ...nachweis, ...sicherheit, ...begleitziel, ...andere];
+  // M4: in a plan a situation rule speaks only when a method of the plan is concerned (single phase: the catalogue).
+  return [...wunsch, ...lageRegelmeldungen(maschine, optionen.modus === 'phase' ? nurMethoden(data.bausteine) : einmal, lage), ...warnungen, ...nachweis, ...sicherheit, ...begleitziel, ...andere];
 }
 
 /**

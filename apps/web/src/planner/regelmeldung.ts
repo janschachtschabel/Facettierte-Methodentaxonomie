@@ -21,8 +21,17 @@ export function meldungenImAblauf(meldungen: Regelmeldung[], imAblauf: Baustein[
     if (m.bausteine?.length) {
       const vorhanden = imAblauf.filter((b) => m.bausteine!.includes(b.kennung));
       if (!vorhanden.length) return [];
+      // All named methods still there: the message is current (the core built it for this flow, M7 names the source of danger).
+      if (vorhanden.length === m.bausteine.length) return [{ ...m, baustein: vorhanden[0].kennung }];
       const vorlage = regeln.find((r) => r.id === m.regel)?.text;
-      const namen = vorhanden.slice(0, 3).map((b) => b.name);
+      // Keep what the core said after each name (e.g. „mit Fachausstattung“, M7).
+      const zusatz = (name: string) => {
+        const i = m.text.indexOf(name);
+        const rest = i < 0 ? '' : m.text.slice(i + name.length);
+        const z = /^ (mit Fachausstattung|draußen|mit Bewegung|im Fachraum)\b/.exec(rest);
+        return z ? ` ${z[1]}` : '';
+      };
+      const namen = vorhanden.slice(0, 3).map((b) => `${b.name}${zusatz(b.name)}`);
       const aufzaehlung = namen.length > 1 ? `${namen.slice(0, -1).join(', ')} und ${namen[namen.length - 1]}` : namen[0];
       const text = vorlage && vorlage.includes('{methode}') ? vorlage.replace(/\{methode\}/g, aufzaehlung) : m.text;
       return [{ ...m, baustein: vorhanden[0].kennung, bausteine: vorhanden.map((b) => b.kennung), text }];

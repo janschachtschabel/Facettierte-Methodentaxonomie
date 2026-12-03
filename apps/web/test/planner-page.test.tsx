@@ -474,40 +474,27 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     spy.mockRestore();
   });
 
-  it('Schritt 2 zeigt nur Meldungen zu Methoden im Ablauf (Fix-Welle B, Punkt 3)', () => {
+  it('Schritt 2 zeigt nur Meldungen zu Methoden im Ablauf; Aufstellen im Klassenraum ist keine Gefahrenquelle (Fix-Welle B, Punkt 3; M7)', () => {
     renderPlanner();
-    // A single phase: the safety note stands at a hands-on proposal (Soziometrische Aufstellung) the teacher may not take.
     propose('Einstieg Chemie Klasse 8 Säuren');
     const vorschlag = (name: RegExp) => screen.getAllByRole('button').find((b) => /^\+ /.test(b.textContent || '') && name.test(b.textContent || ''))!;
     fireEvent.click(vorschlag(/Daily Review|Rosenshine/));
     expect(station(2).getAttribute('aria-current')).toBe('step');
     expect(document.body.textContent).not.toMatch(/praktisch gearbeitet/);
-    // Taken into the flow, the method shows its message at its row; removed again, the message is gone.
+    // M7 (Musterszenarien 2026-12-03): before, Soziometrische Aufstellung got the safety note; lining up needs no safety check.
     zuSchritt(1);
     fireEvent.click(vorschlag(/Soziometrische Aufstellung/));
-    expect(screen.getByRole('list', { name: /Hinweise zu Soziometrische Aufstellung/ }).textContent).toMatch(/praktisch gearbeitet/);
-    fireEvent.click(screen.getByRole('button', { name: /Methoden tauschen und umstellen/ }));
-    const entfernen = screen.getAllByRole('button', { name: 'Schritt entfernen' });
-    fireEvent.click(entfernen[entfernen.length - 1]);
-    expect(document.body.textContent).not.toMatch(/praktisch gearbeitet/);
-    fireEvent.click(screen.getByRole('button', { name: /Übersicht/ }));
-    expect(screen.queryByRole('list', { name: /Hinweise zu Soziometrische Aufstellung/ })).toBeNull();
     expect(document.body.textContent).not.toMatch(/praktisch gearbeitet/);
   });
 
-  it('Der Sicherheitshinweis bleibt, solange eine praktische Methode im Ablauf steht, und nennt nur diese (Runde 2, Punkt 1)', () => {
+  it('Der Sicherheitshinweis nennt die praktische Methode mit ihrer Gefahrenquelle (Runde 2, Punkt 1; M7)', () => {
     renderPlanner();
-    // Single phase: the note names Soziometrische Aufstellung (Stummer Impuls is no hands-on method since gate V2); taking it keeps the note.
-    propose('Einstieg Chemie Klasse 8 Säuren');
-    const vorschlag = (name: RegExp) => screen.getAllByRole('button').find((b) => /^\+ /.test(b.textContent || '') && name.test(b.textContent || ''))!;
-    fireEvent.click(vorschlag(/Soziometrische Aufstellung/));
-    expect(station(2).getAttribute('aria-current')).toBe('step');
-    const zeile = screen.getByRole('list', { name: /Hinweise zu Soziometrische Aufstellung/ });
-    expect(zeile.textContent).toContain('Im Ablauf wird praktisch gearbeitet (z. B. Soziometrische Aufstellung (Lebendige Statistik)). Kläre vorher Sicherheit und Aufsicht.');
-    expect(document.body.textContent).not.toMatch(/Unter den Vorschlägen|Stummer Impuls/);
+    propose('Chemie Klasse 8: Schülerexperiment zu Säuren und Laugen, 90 Minuten');
+    const zeile = screen.getByRole('list', { name: /Hinweise zu Geleitetes Experiment/ });
+    expect(zeile.textContent).toContain('Im Ablauf wird praktisch gearbeitet (z. B. Geleitetes Experiment in Kleingruppen mit Fachausstattung). Kläre vorher Sicherheit und Aufsicht.');
   });
 
-  it('Ohne die erste praktische Methode bleibt der Sicherheitshinweis an der nächsten (Runde 2, Punkt 1)', () => {
+  it('Ohne die praktische Methode mit Gefahrenquelle verschwindet der Sicherheitshinweis (Runde 2, Punkt 1; M7)', () => {
     renderPlanner();
     propose('Chemie Klasse 8: Schülerexperiment zu Säuren und Laugen, 90 Minuten');
     expect(screen.getByRole('list', { name: /Hinweise zu Geleitetes Experiment/ }).textContent).toMatch(/praktisch gearbeitet/);
@@ -515,9 +502,8 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     fireEvent.click(screen.getAllByRole('button', { name: 'Schritt entfernen' })[1]);
     fireEvent.click(screen.getByRole('button', { name: /Übersicht/ }));
     expect(screen.queryByRole('list', { name: /Hinweise zu Geleitetes Experiment/ })).toBeNull();
-    const rest = screen.getByRole('list', { name: /Hinweise zu Interaktive Computersimulation/ });
-    expect(rest.textContent).toContain('Im Ablauf wird praktisch gearbeitet (z. B. Interaktive Computersimulation / Virtuelles Labor). Kläre vorher Sicherheit und Aufsicht.');
-    expect(document.body.textContent).not.toMatch(/z\. B\. Geleitetes Experiment/);
+    // The virtual lab that stays has no source of danger (M7).
+    expect(document.body.textContent).not.toMatch(/praktisch gearbeitet/);
   });
 
   it('Schritt 2 zeigt „Verstanden“ auch, wenn nichts fehlt (B4-Fix 2)', () => {
@@ -1023,7 +1009,9 @@ describe('N3-Fix I1: Geleertes gilt sofort im Entwurf; das Planungsprofil findet
     propose(text);
     zuSchritt(2);
     const lageSatz = /^Problemlösen vor Instruktion in der Grundschule: Methoden, für die das gilt/;
-    expect(screen.queryAllByText(lageSatz).length).toBeGreaterThan(0);
+    // M4 (Musterszenarien 2026-12-03): the situation rule speaks only for a method of the flow; the Grundschul flow
+    // chosen here has none (before, the sentence stood for the whole catalogue).
+    expect(screen.queryAllByText(lageSatz)).toEqual([]);
     zuSchritt(1);
     waehle('Bildungsstufe', '');
     zuSchritt(2);

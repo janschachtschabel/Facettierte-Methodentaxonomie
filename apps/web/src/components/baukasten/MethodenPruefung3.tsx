@@ -31,7 +31,8 @@ export function MethodenPruefung3({
       inhalt = <p>Nicht in der Methodensuche: Für diese Methode gibt es keine operative Variante im Katalog 3.0.</p>;
     } else {
       const k = ui.klassen[e.klasse];
-      const t = eintragTexte(e, ui, angabeText);
+      const verletzt = zustand.antwort.vorlaeufig_verletzt?.[e.variant_id] ?? [];
+      const t = eintragTexte(e, ui, angabeText, verletzt);
       inhalt = (
         <>
           <p>
@@ -40,6 +41,11 @@ export function MethodenPruefung3({
           <p className="bk-klein muted" style={{ marginTop: 'var(--s2)' }}>
             {k?.erklaerung}
           </p>
+          {t.vorlaeufigNamen.length > 0 && (
+            <p className="bk-klein bk-vorlaeufig-verletzt" style={{ marginTop: 'var(--s3)' }}>
+              <strong>Vorläufig nicht erfüllt</strong> (Katalogangaben ungeprüft): {t.vorlaeufigNamen.join(', ')}
+            </p>
+          )}
           {t.offen.length > 0 && (
             <div style={{ marginTop: 'var(--s3)' }}>
               <strong className="bk-klein">Offene Punkte</strong>
@@ -63,7 +69,7 @@ export function MethodenPruefung3({
           </p>
           <details className="bk-auf" style={{ marginTop: 'var(--s2)' }}>
             <summary>Alle Angaben der Prüfung</summary>
-            <EintragKarte e={e} ui={ui} name={(x) => methode(x)?.name ?? x} angabeText={angabeText} onSprung={onSprung} offen />
+            <EintragKarte e={e} ui={ui} name={(x) => methode(x)?.name ?? x} angabeText={angabeText} onSprung={onSprung} offen verletzt={verletzt} />
           </details>
         </>
       );

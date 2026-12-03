@@ -40,6 +40,8 @@ export interface SoftScoreParts {
    * tolerance, so it only reorders methods that are nearly equivalent and never chooses the chain.
    */
   begleitziel?: boolean;
+  /** Place in an outside order (1 = first, 0 = not listed). */
+  bevorzugt?: number;
 }
 
 export const SOFT_WEIGHTS = {
@@ -62,7 +64,8 @@ export const SOFT_WEIGHTS = {
   raumUngenutztHaupt: 4,
   raumUngenutztRand: 1.5,
   ohnePraxisImHauptschritt: 1.5,
-  begleitziel: -0.5
+  begleitziel: -0.5,
+  bevorzugt: -5
 } as const;
 
 /**
@@ -99,7 +102,8 @@ export function softScore(p: SoftScoreParts): number {
     (p.mentioned ? w.mentioned : 0) +
     (p.raumUngenutzt === 'haupt' ? w.raumUngenutztHaupt : p.raumUngenutzt === 'rand' ? w.raumUngenutztRand : 0) +
     (p.ohnePraxisImHauptschritt ? w.ohnePraxisImHauptschritt : 0) +
-    (p.begleitziel ? w.begleitziel : 0)
+    (p.begleitziel ? w.begleitziel : 0) +
+    (p.bevorzugt ?? 0) * w.bevorzugt
   );
 }
 

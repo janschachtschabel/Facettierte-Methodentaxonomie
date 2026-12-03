@@ -232,3 +232,21 @@ describe('Sprungziele der Rückfragen', () => {
     expect(ohne).toEqual(['safety_cleared']);
   });
 });
+
+describe('abbildungFmt3: Zahlen aus dem Text (M8, Musterszenarien 2026-12-03)', () => {
+  it('Teilnehmerzahl und Zeit, die der Vorschlag im Text las, gehen mit leeren Feldern in die Prüfung, mit „aus deinem Text“', () => {
+    const a = gueltig({ text: '26 Lernende, 15 Minuten', ausText: { gruppe: 26, zeitMin: 15 } });
+    expect(a.eingabe.angaben).toEqual({ anzahl: 26, zeit: 15 });
+    expect(a.uebertragen).toEqual([
+      { kategorie: 'anzahl', wert: 26, feld: 'Aus deinem Text', klartext: '26 Lernende (aus deinem Text)' },
+      { kategorie: 'zeit', wert: 15, feld: 'Aus deinem Text', klartext: '15 Minuten (aus deinem Text)' }
+    ]);
+  });
+
+  it('ein Feld geht vor; auch ein ungültiges Feld wird nicht still durch den Text ersetzt', () => {
+    const a = gueltig({ klassengroesse: 30, zeitMin: 90, ausText: { gruppe: 26, zeitMin: 15 } });
+    expect(a.eingabe.angaben).toEqual({ anzahl: 30, zeit: 90 });
+    const b = gueltig({ klassengroesse: 'viele', zeitErgaenzt: 'x', ausText: { gruppe: 26, zeitMin: 15 } });
+    expect(b.eingabe.angaben).toEqual({});
+  });
+});

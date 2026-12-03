@@ -310,7 +310,8 @@ export function EintragKarte({
   name,
   angabeText,
   onSprung,
-  offen
+  offen,
+  verletzt = []
 }: {
   e: fmt3.Fmt3Listeneintrag;
   ui: Ui;
@@ -318,9 +319,11 @@ export function EintragKarte({
   angabeText: (kategorie: string) => string | undefined;
   onSprung: (feld: string) => void;
   offen?: boolean;
+  /** Keys of the duties the catalog data provisionally violate (search option vorlaeufig). */
+  verletzt?: readonly string[];
 }) {
   const k = ui.klassen[e.klasse];
-  const t = eintragTexte(e, ui, angabeText);
+  const t = eintragTexte(e, ui, angabeText, verletzt);
   const kennung = methodeVon(e.variant_id);
   const kopf = (
     <>
@@ -362,7 +365,10 @@ export function EintragKarte({
             {t.nichtErfuellt.map((x) => (
               <li key={x}>Nicht erfüllt: {x}</li>
             ))}
-            {t.vorlaeufigVerletzt > 0 && (
+            {t.vorlaeufigVerletzt > 0 && t.vorlaeufigNamen.length > 0 && (
+              <li>Vorläufig nicht erfüllt (Katalogangaben ungeprüft): {t.vorlaeufigNamen.join(', ')}</li>
+            )}
+            {t.vorlaeufigVerletzt > 0 && t.vorlaeufigNamen.length === 0 && (
               <li>
                 Nach ungeprüften Katalogangaben vorläufig nicht erfüllt:{' '}
                 {t.vorlaeufigVerletzt === 1 ? 'eine verbindliche Bedingung' : `${t.vorlaeufigVerletzt} verbindliche Bedingungen`}. Welche, nennt die
@@ -518,7 +524,7 @@ export function Fmt3BaukastenPruefung({
               <div className="fmt3-bk-eintraege">
                 {geplanteEintraege.map(({ g, e }) =>
                   e ? (
-                    <EintragKarte key={g.methodId} e={e} ui={ui} name={name} angabeText={angabeText} onSprung={onSprung} offen />
+                    <EintragKarte key={g.methodId} e={e} ui={ui} name={name} angabeText={angabeText} onSprung={onSprung} offen verletzt={a.vorlaeufig_verletzt?.[e.variant_id]} />
                   ) : (
                     <p key={g.methodId} className="fmt3-bk-eintrag">
                       <span data-katalogtext>{g.methodName}</span>: nicht in der Methodensuche (keine operative Variante im Katalog 3.0).
@@ -535,7 +541,7 @@ export function Fmt3BaukastenPruefung({
           </p>
           <div className="fmt3-bk-eintraege">
             {rest.slice(0, anzahl).map((e) => (
-              <EintragKarte key={e.variant_id} e={e} ui={ui} name={name} angabeText={angabeText} onSprung={onSprung} />
+              <EintragKarte key={e.variant_id} e={e} ui={ui} name={name} angabeText={angabeText} onSprung={onSprung} verletzt={a.vorlaeufig_verletzt?.[e.variant_id]} />
             ))}
           </div>
           {rest.length > anzahl && (
