@@ -1048,6 +1048,11 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     // Subgroups the text names: read from the text and checked, or not in the plan (Task B5).
     hinweise: [
       ...(matched.hinweise || []),
+      // Named methods the flow could not take, with the reason: the web shows them as „Genannt, aber nicht eingeplant“,
+      // REST and MCP clients read them here (Musterszenarien 2026-12-03, M7).
+      ...(matched.nichtVerankert || []).map(
+        (n) => `Genannt, aber nicht eingeplant: „${store.blocksById.get(n.baustein)?.name || n.baustein}“ – ${n.grund}.`
+      ),
       ...teilgruppenHinweise(
         args,
         new Set(fromText ? namedGroups.map((g) => g.id) : []),

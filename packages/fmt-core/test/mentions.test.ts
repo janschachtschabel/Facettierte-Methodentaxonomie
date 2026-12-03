@@ -25,6 +25,17 @@ describe('Methodennennungen im Freitext', () => {
     expect(ids('Einstieg mit einem Demonstrationsexperiment')).toEqual(['demonstrationsexperiment']);
   });
 
+  it('erkennt den Kern eines Namens mit vorangestelltem Eigenschaftswort (Musterszenarien 2026-12-03)', () => {
+    // „Offenes Stationenlernen“ heißt im Unterricht meist nur „Stationenlernen“.
+    expect(ids('Stationenlernen Klimazonen der Erde, 90 Minuten')).toEqual(['stationenlernen']);
+    // Kurze Kerne bleiben Alltagswörter („Kooperatives Lernen“ macht „Lernen“ nicht zur Nennung).
+    expect(ids('Lernen mit Bildern, Klasse 5')).toEqual([]);
+    expect(ids('Abruf am Stundenbeginn')).toEqual([]);
+    // Sozialformen bleiben Alltagswörter.
+    expect(ids('Gruppenarbeit zur Fotosynthese')).toEqual([]);
+    expect(ids('Einzelarbeit, dann Vergleich')).toEqual([]);
+  });
+
   it('hält die Reihenfolge im Text und nennt jede Methode einmal', () => {
     expect(ids('Erst Placemat, dann Gruppenpuzzle, am Ende noch ein Placemat')).toEqual(['placemat', 'gruppenpuzzle']);
   });

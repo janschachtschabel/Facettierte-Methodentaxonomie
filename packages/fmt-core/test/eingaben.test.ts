@@ -15,12 +15,12 @@ describe('Eingaben prüfen: eine Quelle für Codes und Zahlgrenzen (Lücken R03,
       .map((f) => f.feld)
       .sort();
     expect(Object.keys(ZAHL_GRENZEN).sort()).toEqual(zahlFelder);
-    // The core accepts 0 everywhere today; zeitMin has the budget limit.
-    for (const g of Object.values(ZAHL_GRENZEN)) expect(g.min).toBe(0);
+    // The core accepts 0 everywhere but in zeitMin (0 minutes is no plan, Musterszenarien 2026-12-03); zeitMin has the budget limit.
+    for (const [feld, g] of Object.entries(ZAHL_GRENZEN)) expect(g.min).toBe(feld === 'zeitMin' ? 1 : 0);
     expect(ZAHL_GRENZEN.zeitMin.max).toBe(20000);
     // The JSON schema of the request reads the same bounds.
     const props = M.schema().properties as Record<string, { minimum?: number; maximum?: number }>;
-    expect(props.zeitMin).toMatchObject({ minimum: 0, maximum: 20000 });
+    expect(props.zeitMin).toMatchObject({ minimum: 1, maximum: 20000 });
     expect(props.gruppe).toMatchObject({ minimum: 0 });
   });
 

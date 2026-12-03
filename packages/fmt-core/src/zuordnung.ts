@@ -70,11 +70,11 @@ export interface ZahlGrenze {
 }
 
 /**
- * Bounds of the integer request fields as the matcher accepts them: every field from 0, zeitMin up to the budget
+ * Bounds of the integer request fields as the matcher accepts them: every field from 0, zeitMin from 1 up to the budget
  * limit. REST checks and the MCP tool schemas read them, so both sides accept the same numbers as the core.
  */
 export const ZAHL_GRENZEN = {
-  zeitMin: { min: 0, max: MAX_BUDGET_MIN },
+  zeitMin: { min: 1, max: MAX_BUDGET_MIN },
   gruppe: { min: 0 },
   variante: { min: 0 },
   maxVorbereitung: { min: 0 },
@@ -495,12 +495,26 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     }
     if (!f.werte) return null;
     const erlaubt = f.werte.map((w) => w.code);
-    const falsch = list(wert).find((v) => !erlaubt.includes(v));
+    const falsch = list(wert).find((v) => !erlaubt.includes(v) && !(typeof v === 'string' && erlaubt.some((c) => c.toLowerCase() === v.trim().toLowerCase())));
     return falsch === undefined ? null : { fehler: unbekannterWert(key, falsch, erlaubt), erlaubt };
   }
 
+  /** Code values given in another letter case („A2“ for „a2“) are taken as the code. */
+  function ohneGrossschreibung(a: MatchRequest): MatchRequest {
+    const out: Record<string, unknown> = { ...a };
+    for (const [key, wert] of Object.entries(a)) {
+      const f = FIELDS.find((x) => x.feld === (key === 'lernort' ? 'raum' : key));
+      if (!f?.werte) continue;
+      const codes = f.werte.map((w) => w.code);
+      const norm = (v: unknown) => (typeof v === 'string' && !codes.includes(v) ? codes.find((c) => c.toLowerCase() === v.trim().toLowerCase()) ?? v : v);
+      out[key] = Array.isArray(wert) ? wert.map(norm) : norm(wert);
+    }
+    return out as MatchRequest;
+  }
+
   /** Validates a request and returns it with old zielart codes normalised; the former field lernort is checked as raum. */
-  function check(a: MatchRequest): MatchRequest {
+  function check(input: MatchRequest): MatchRequest {
+    const a = ohneGrossschreibung(input);
     Object.keys(a).forEach((key) => {
       const f = FIELDS.find((x) => x.feld === (key === 'lernort' ? 'raum' : key));
       if (!f) throw new FmtRequestError(`Unbekanntes Feld „${key}“. Erlaubt: ${FIELDS.map((x) => x.feld).join(', ')}.`);
