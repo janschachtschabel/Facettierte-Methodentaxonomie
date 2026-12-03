@@ -405,10 +405,10 @@ export function ApiMcpPage() {
             <li><code>suggest_replacements</code> – Ersatzkandidaten an einem Knotenpfad: nur Methoden, Bedarf in der Situation, Wissensart des Kettenschritts</li>
             <li><code>list_vocabularies</code> – Kontrollierte Codes, W-Felder, Arten, Merkmale, Funktionsketten mit Wissensart je Schritt, Passungsregeln, Raumtypen, Zielarten, Planungsprofile und Differenzierungs-Personas</li>
             <li><code>list_differentiation_options</code> – <strong>Eigenständiger Katalog</strong> der Lernvoraussetzungs-Merkmale, Schnellprofile, Personas &amp; Handlungsebenen, mit Tausch oder Hilfe je Merkmal und ohne gesperrte Merkmale (<code>GET /api/v1/differentiation/meta</code>)</li>
-            <li><code>search_wlo_oer</code> – Live-OER-Suche auf WLO Prod (<code>redaktion.openeduhub.net</code>) inkl. <code>wwwurl</code>, gefiltert nach Fach oder Fachbereich</li>
+            <li><code>search_wlo_oer</code> – Live-OER-Suche auf WLO Prod (<code>redaktion.openeduhub.net</code>), gefiltert nach Fach oder Fachbereich; jeder Treffer im Kachel-Format (siehe „WLO-Inhalte im Kachel-Format“)</li>
             <li><code>score_differentiation_matrix</code> – Normalisierte Binnendifferenzierungsmatrix (−100..+100 %, <code>quickProfileId</code>, Ebenen-/Technikfilter) mit Tausch oder Hilfe je Merkmal</li>
             <li><code>adapt_scenario</code> – <strong>Eigenständige Szenario- &amp; Methoden-Anpassung</strong>: je Phase und Teilgruppe passt, Hilfe oder Tausch mit <code>beleg</code> und <code>abbau</code>, <code>gesperrt</code>, <code>regelmeldungen</code>, dazu UDL-Basis, Zielkonflikte, <code>teilgruppenMethoden</code> und <code>zusatzphasen</code> wie Schritt 3 des Baukastens (<code>POST /api/v1/adapt</code>)</li>
-            <li><code>build_scenario_plan</code> – Kompletter Szenario-Plan ohne LLM (&lt;5 ms) mit <code>pflichtangaben</code>, <code>regelmeldungen</code>, Begleitstrang, parallelen Methoden für Teilgruppen und opt. WLO-OER; mit <code>umfang: "voll"</code> zusätzlich der <code>entwurf</code>, <code>llmBriefing</code> und JSON-LD; ohne Angabe antwortet das Tool <code>kompakt</code> (REST <code>/plan</code> dagegen <code>voll</code>)</li>
+            <li><code>build_scenario_plan</code> – Kompletter Szenario-Plan ohne LLM (&lt;5 ms) mit <code>pflichtangaben</code>, <code>regelmeldungen</code>, Begleitstrang, parallelen Methoden für Teilgruppen; mit <code>wlo: true</code> oder <code>wlo: {'{ proPhase: n }'}</code> je Phase bis zu n WLO-Inhalte im Kachel-Format (<code>methodenDetails[].wloTreffer</code>); mit <code>umfang: "voll"</code> zusätzlich der <code>entwurf</code>, <code>llmBriefing</code> und JSON-LD; ohne Angabe antwortet das Tool <code>kompakt</code> (REST <code>/plan</code> dagegen <code>voll</code>)</li>
             <li><code>elaborate_scenario</code> – Entwurf mit den sieben Kernfeldern in den Begriffen des Planungsprofils, Verlaufstabelle und <code>llmBriefing</code> für das Enduser-LLM; <code>regelmeldungen</code> des Plans stehen mit Regel, Wirkung und Grundlage unter Reflexion</li>
             <li><code>generate_phase_material</code> – Druckfertige Material-Strukturvorlage + <code>llmBriefing</code></li>
           </ul>
@@ -460,7 +460,7 @@ export function ApiMcpPage() {
               </tr>
               <tr>
                 <td><code>POST /api/v1/plan</code></td>
-                <td>Plan ohne LLM (&lt;5 ms) mit allen Anfragefeldern: Arrangement, <code>pflichtangaben</code>, <code>regelmeldungen</code>, <code>begleitstrang</code>, <code>teilgruppenMethoden</code>, <code>zusatzphasen</code>; mit <code>umfang: "voll"</code> der <code>entwurf</code> und ein fertiges <code>llmBriefing</code>; ohne Angabe von <code>umfang</code> antwortet <code>/plan</code> voll (das MCP-Tool kompakt)</td>
+                <td>Plan ohne LLM (&lt;5 ms) mit allen Anfragefeldern: Arrangement, <code>pflichtangaben</code>, <code>regelmeldungen</code>, <code>begleitstrang</code>, <code>teilgruppenMethoden</code>, <code>zusatzphasen</code>; mit <code>umfang: "voll"</code> der <code>entwurf</code> und ein fertiges <code>llmBriefing</code>; ohne Angabe von <code>umfang</code> antwortet <code>/plan</code> voll (das MCP-Tool kompakt); mit <code>wlo</code> zusätzlich WLO-Inhalte je Phase im Kachel-Format</td>
               </tr>
               <tr>
                 <td><code>POST /api/v1/assistant/briefing</code></td>
@@ -537,9 +537,16 @@ export function ApiMcpPage() {
               <tr>
                 <td><code>POST /api/v1/oer/wlo-search</code></td>
                 <td>
-                  Live-OER-Suche auf WirLernenOnline Prod (<code>redaktion.openeduhub.net</code>) inkl. <code>wwwurl</code>.
-                  Filter: <code>fach</code>, sonst <code>fachbereich</code> (alle OEH-Fächer des Bereichs), dazu{' '}
-                  <code>bildungsstufe</code> und <code>inhaltstyp</code>
+                  Live-OER-Suche auf WirLernenOnline Prod (<code>redaktion.openeduhub.net</code>); Treffer im Kachel-Format
+                  und mit den bisherigen Feldern. Filter: <code>fach</code>, sonst <code>fachbereich</code> (alle OEH-Fächer
+                  des Bereichs), dazu <code>bildungsstufe</code> und <code>inhaltstyp</code>
+                </td>
+              </tr>
+              <tr>
+                <td><code>GET /api/v1/openapi</code></td>
+                <td>
+                  OpenAPI-Teilbeschreibung von <code>/api/v1</code>: WLO-Suche, Kachel-Schema <code>WloKachel</code>, Block{' '}
+                  <code>WloPlanBlock</code> und Parameter <code>wlo</code> von <code>/plan</code>
                 </td>
               </tr>
               <tr>
@@ -560,6 +567,50 @@ export function ApiMcpPage() {
             ⚙ KI-Einstellungen öffnen
           </button>
         </div>
+      </section>
+
+      <section className="card" style={{ padding: 18, marginTop: 24 }} aria-label="WLO-Inhalte im Kachel-Format">
+        <h3>WLO-Inhalte im Kachel-Format</h3>
+        <p style={{ fontSize: 15, maxWidth: '76ch' }}>
+          Jeder Treffer von WirLernenOnline – aus <code>POST /api/v1/oer/wlo-search</code>, <code>search_wlo_oer</code> und
+          je Phase eines Plans – trägt dieselben Felder für eine Kachelanzeige: <code>id</code>, <code>titel</code>,{' '}
+          <code>beschreibung</code> (ohne HTML, höchstens 400 Zeichen), <code>vorschaubild</code> (https-Link),{' '}
+          <code>schlagworte</code>, <code>inhaltstyp</code>, <code>fach</code>, <code>bildungsstufe</code>,{' '}
+          <code>lizenz</code> (z. B. „CC BY-SA 4.0“), <code>wwwurl</code> und <code>quelle</code>. Fehlt ein Wert in WLO,
+          steht <code>null</code> bzw. eine leere Liste. Jede Antwort nennt einmal die <code>einordnung</code>: „Treffer der
+          WLO-Suche zu Thema, Fach und Bildungsstufe; nicht fachlich auf die Methode geprüft.“
+        </p>
+        <p style={{ fontSize: 15, maxWidth: '76ch' }}>
+          <code>POST /api/v1/plan</code> und <code>build_scenario_plan</code> nehmen dafür den freiwilligen Parameter{' '}
+          <code>wlo</code> an (Voreinstellung aus): <code>true</code> oder <code>{'{ "proPhase": n }'}</code> (Voreinstellung 3,
+          höchstens 6). Dann trägt jede Zeile von <code>methodenDetails</code> das Feld <code>wloTreffer</code>, gesucht mit
+          Thema, Fach und Bildungsstufe des Plans und einem Inhaltstyp nach der Funktion der Phase; der Block{' '}
+          <code>wlo</code> nennt die <code>suchangaben</code>. Ist WLO nicht erreichbar oder zu langsam, kommt der Plan
+          trotzdem, mit <code>wlo.fehler</code> statt Treffern. Die Binnendifferenzierung bleibt davon unberührt und
+          eigenständig nutzbar (<code>score_differentiation_matrix</code>, <code>adapt_scenario</code>,{' '}
+          <code>list_differentiation_options</code>, <code>fmt3_check_differentiation</code>).
+        </p>
+        <pre aria-label="Beispiel WLO-Inhalte je Phase">{`curl -s -X POST ${origin}/api/v1/plan \\
+  -H "Content-Type: application/json" \\
+  -d '{"text":"Mathematik Klasse 6, Bruchrechnung, 45 Minuten","umfang":"kompakt","wlo":{"proPhase":2}}'
+
+# Auszug der Antwort
+"methodenDetails": [{ "phase": "Konzept generieren oder darbieten und sichern", "kennung": "sos-modell",
+  "wloTreffer": [{
+    "id": "5b1d0c2e-1f4a-4c55-9a51-3e0f6f7c2a10",
+    "titel": "Brüche addieren und subtrahieren",
+    "beschreibung": "Arbeitsblatt mit Aufgaben zum Addieren und Subtrahieren von Brüchen, mit Lösungen.",
+    "vorschaubild": "https://redaktion.openeduhub.net/edu-sharing/preview?nodeId=5b1d0c2e-…",
+    "schlagworte": ["Bruchrechnung", "Addition"],
+    "inhaltstyp": "Arbeitsblatt",
+    "fach": ["Mathematik"],
+    "bildungsstufe": ["Sekundarstufe I"],
+    "lizenz": "CC BY-SA 4.0",
+    "wwwurl": "https://example.org/brueche-addieren",
+    "quelle": "WirLernenOnline"
+  }] }],
+"wlo": { "quelle": "WirLernenOnline", "einordnung": "Treffer der WLO-Suche …",
+  "suchangaben": { "suchbegriff": "Bruchrechnung", "fach": "Mathematik", "bildungsstufe": "sek1", "proPhase": 2 } }`}</pre>
       </section>
 
       <section className="card" style={{ padding: 18, marginTop: 24 }}>
