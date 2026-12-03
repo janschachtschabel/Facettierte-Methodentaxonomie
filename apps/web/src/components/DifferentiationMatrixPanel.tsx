@@ -307,7 +307,7 @@ export function DifferentiationMatrixPanel({
           <p className="muted" style={{ fontSize: 14, margin: '4px 0 0', maxWidth: 740 }}>
             {isStandardOnly
               ? 'Bisher gilt dein Ablauf für die ganze Klasse. Wähle hier Teilgruppen aus, wenn du differenzieren möchtest. Der Schritt ist freiwillig.'
-              : 'Für jede Teilgruppe bekommst du Hinweise je Phase. Alles fließt in Material und das fertige Szenario (Station „Szenario“) ein.'}
+              : 'Für jede Teilgruppe bekommst du Hinweise je Phase. Alles fließt in die Schritte Material und Szenario ein.'}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
