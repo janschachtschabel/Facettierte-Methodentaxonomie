@@ -1,4 +1,4 @@
-import { useMemo, useState, type KeyboardEvent } from 'react';
+import { useEffect, useMemo, useState, type KeyboardEvent } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   QUICK_LEARNER_GROUP_PROFILES,
@@ -17,6 +17,9 @@ import { pruefungAusAnpassung } from '../planner/differentiationFlow.js';
 import { useFmt3 } from '../data/Fmt3Context.js';
 import { Fmt3Teilgruppen } from '../components/fmt3/Baukasten3.js';
 import { pruefeTeilgruppen3 } from '../planner/fmt3Teilgruppen.js';
+import { klassenSchluessel } from '../components/fmt3/baukastenSuche.js';
+import type { fmt3 } from '@fmt/core';
+import '../styles/differenzierung.css';
 import { regelZeile } from '../planner/regelmeldung.js';
 import { exportMarkdownToPrintableHtml } from '../planner/arrangementOps.js';
 import {
@@ -31,7 +34,7 @@ import {
 export { DIFF_HANDOFF_KEY };
 
 type InputMode = 'planner' | 'free' | 'saved';
-type ResultTab = 'udl' | 'konflikte' | 'teilgruppen' | 'phasen' | 'alle';
+type ResultTab = 'fmt3' | 'udl' | 'konflikte' | 'teilgruppen' | 'phasen' | 'alle';
 
 interface QuickPreset {
   id: string;
@@ -171,7 +174,44 @@ function formatTechSummary(maxTechnik: string, ohneInternet: boolean, ohneKI: bo
 
 /** FMT 3.0 prüft nur ausdrücklich genannte Teilgruppen (E10), nie die drei Standardgruppen. */
 export const STANDARDGRUPPEN_3 =
-  'Keine Teilgruppe ausdrücklich genannt. Die drei Standardgruppen oben sind ein Vorschlag der App; FMT 3.0 prüft nur Teilgruppen, die Sie nennen (mit Anzahl und Bedarf).';
+  'Keine Teilgruppe ausdrücklich genannt. Die drei Standardgruppen oben sind ein Vorschlag der App; FMT 3.0 prüft nur Teilgruppen, die du nennst (mit Anzahl und Bedarf).';
+
+/** Ohne Ablauf mit Methoden gibt es nichts, was FMT 3.0 je Teilgruppe prüfen könnte. */
+export const OHNE_PLAN_3 = 'Die Prüfung nach FMT 3.0 braucht einen Ablauf mit Methoden je Phase.';
+
+/** Einordnung der Prozentwerte: einmal je Abschnitt und im Export. */
+export const MATRIX_HINWEIS =
+  'Die Prozentwerte stammen aus der Differenzierungsmatrix der Version 2. Sie sind keine geprüfte Eignung.';
+
+/** Erklärtext der Marke „Matrixwert“ (title). */
+export const MATRIX_TITEL =
+  'Normalisierter Passungswert aus der Differenzierungsmatrix (-100 % bis +100 %), keine empirische Effektstärke.';
+
+/** Wortlaut des Stands einer Teilgruppe in einer Phase, wie ihn die Karte der 3.0-Prüfung nennt. */
+export function standWort(t: fmt3.TeilgruppenPruefung): string {
+  if (t.anzeige && t.ergebnis) return t.ergebnis.stand;
+  return t.status === 'ausserhalb' ? 'außerhalb der 3.0-Prüfung' : t.status === 'keine_anpassung' ? 'keine Anpassung vorgeschlagen' : 'nicht prüfbar';
+}
+
+export interface StandJeTeilgruppe {
+  groupId: string;
+  groupLabel: string;
+  staende: Array<{ wort: string; schluessel: string; phasen: number }>;
+}
+
+/** Je Teilgruppe (in der Reihenfolge des ersten Auftretens) die Stände über alle Phasen, mit Zahl der Phasen. */
+export function standJeTeilgruppe(p: fmt3.PlanPruefung): StandJeTeilgruppe[] {
+  const je = new Map<string, { groupId: string; groupLabel: string; staende: Map<string, StandJeTeilgruppe['staende'][number]> }>();
+  for (const t of p.teilgruppen) {
+    const g = je.get(t.groupId) ?? { groupId: t.groupId, groupLabel: t.groupLabel, staende: new Map() };
+    je.set(t.groupId, g);
+    const wort = standWort(t);
+    const st = g.staende.get(wort) ?? { wort, schluessel: t.anzeige && t.ergebnis ? klassenSchluessel(wort) : 'offen', phasen: 0 };
+    st.phasen++;
+    g.staende.set(wort, st);
+  }
+  return [...je.values()].map((g) => ({ groupId: g.groupId, groupLabel: g.groupLabel, staende: [...g.staende.values()] }));
+}
 
 /** Shown instead of the decision cards while no method is planned (the core flags these answers ohneMethode). */
 export const OHNE_METHODE_TEXT =
@@ -181,7 +221,7 @@ export const OHNE_METHODE_TEXT =
 const antwortKurz = (ti: { antwort: 'passt' | 'hilfe' | 'tausch'; ohneMethode?: true }) =>
   ti.ohneMethode ? 'Noch keine Methode geplant' : ANTWORT_TITEL[ti.antwort];
 
-function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string): string {
+function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string, pruefung3?: fmt3.PlanPruefung | null): string {
   const lines: string[] = [
     '# Binnendifferenzierungs- & Anpassungsplan',
     '',
@@ -192,13 +232,20 @@ function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string):
   if (scenarioText.trim()) {
     lines.push('## Ausgangsszenario', scenarioText.trim(), '');
   }
-  lines.push('## 1. Gemeinsame Basis für alle (UDL)');
+  if (pruefung3 && pruefung3.teilgruppen.length) {
+    lines.push('## Prüfung nach FMT 3.0 je Teilgruppe');
+    for (const g of standJeTeilgruppe(pruefung3)) {
+      lines.push(`- **${g.groupLabel}:** ${g.staende.map((st) => `${st.wort} (${st.phasen} ${st.phasen === 1 ? 'Phase' : 'Phasen'})`).join(', ')}`);
+    }
+    lines.push('');
+  }
+  lines.push('## 1. Gemeinsame Basis für alle (UDL)', `*${MATRIX_HINWEIS}*`);
   for (const u of res.udlBasis) {
-    lines.push(`- **${u.name}** (Passung ≥ +${u.minNormalizedScore} %, ${formatEffortLabel(u.meta.aufwand)}): ${u.meta.umsetzungsimpuls}`);
+    lines.push(`- **${u.name}** (Matrixwert ≥ +${u.minNormalizedScore} %, ${formatEffortLabel(u.meta.aufwand)}): ${u.meta.umsetzungsimpuls}`);
   }
   lines.push('');
   if (res.konflikte.length) {
-    lines.push('## 2. Zielkonflikte & Auflösungsstrategien');
+    lines.push('## 2. Zielkonflikte & Auflösungsstrategien', `*${MATRIX_HINWEIS}*`);
     for (const k of res.konflikte) {
       lines.push(
         `- **${k.measureName}** (hilft: ${k.staerkendFuer.map((x) => `${x.label} +${x.normalizedScore}%`).join(', ')} · hemmt: ${k.hemmendFuer.map((x) => `${x.label} ${x.normalizedScore}%`).join(', ')})  \n  → *Lösung:* ${k.aufloesungsstrategie}`
@@ -206,7 +253,7 @@ function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string):
     }
     lines.push('');
   }
-  lines.push('## 3. Teilgruppen-Anpassungen');
+  lines.push('## 3. Teilgruppen-Anpassungen', `*${MATRIX_HINWEIS}*`);
   for (const tg of res.teilgruppen) {
     lines.push(`### ${tg.label}${tg.count ? ` (${tg.count})` : ''}`);
     for (const m of tg.spezifischeMassnahmen) {
@@ -217,11 +264,11 @@ function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string):
     }
     lines.push('');
   }
-  lines.push('## 4. Phasen-Anpassungen');
+  lines.push('## 4. Phasen-Anpassungen', `*${MATRIX_HINWEIS}*`);
   for (const p of res.phasenAnpassungen) {
     lines.push(`### ${p.orderLabel}. ${p.phaseLabel}${p.durationMin ? ` (${p.durationMin} min)` : ''}${p.bausteinName ? ` – ${p.bausteinName}` : ''}`);
     if (p.passendeFmtMethoden.length) {
-      lines.push(`- **Passende FMT-Methoden:** ${p.passendeFmtMethoden.map((m) => `${m.name} (${m.dauerMin}–${m.dauerMax} min${m.evidenzgrad ? `, Grad ${m.evidenzgrad}` : ''})`).join(' · ')}`);
+      lines.push(`- **Methoden mit dieser Lernfunktion (Version 2, ungeprüft):** ${p.passendeFmtMethoden.map((m) => `${m.name} (${m.dauerMin}–${m.dauerMax} min${m.evidenzgrad ? `, Grad ${m.evidenzgrad}` : ''})`).join(' · ')}`);
     }
     for (const ti of p.teilgruppenImpulse) {
       const hilfen = ti.hilfen.length ? ` Hilfen: ${ti.hilfen.map((h) => `${h.name} (entfällt: ${h.abbau})`).join('; ')}.` : '';
@@ -282,7 +329,8 @@ export function DifferentiationPage() {
   const [maxAufwand, setMaxAufwand] = useState<MeasureEffort | ''>('');
   const [includeSystemMeasures, setIncludeSystemMeasures] = useState(false);
   const [selectedSavedId, setSelectedSavedId] = useState<string>('');
-  const [activeTab, setActiveTab] = useState<ResultTab>('udl');
+  const [gewaehlterTab, setActiveTab] = useState<ResultTab>('fmt3');
+  const [sprungZiel, setSprungZiel] = useState<string | null>(null);
   const [copyNotice, setCopyNotice] = useState<string | null>(null);
 
   const activeSaved = useMemo(
@@ -434,6 +482,31 @@ export function DifferentiationPage() {
     };
   }, [f3.fmt3, bundle, result, anpassungsEingabe, entscheidung, inputMode, livePlannerDraft]);
 
+  // Ohne FMT-3.0-Daten gibt es den Reiter der Prüfung nicht; dann öffnet die Basis für alle.
+  const activeTab: ResultTab = gewaehlterTab === 'fmt3' && !teilgruppen3 ? 'udl' : gewaehlterTab;
+  const staende3 = useMemo(() => (teilgruppen3?.pruefung ? standJeTeilgruppe(teilgruppen3.pruefung) : []), [teilgruppen3]);
+
+  // Sprung zu den Befunden einer Teilgruppe: erst den Reiter zeigen, dann zur ersten Karte der Gruppe.
+  useEffect(() => {
+    if (!sprungZiel) return;
+    const bereich = document.querySelector<HTMLElement>('[data-fmt3-bereich="teilgruppen"]');
+    const karte = bereich
+      ? [...bereich.querySelectorAll<HTMLElement>('article[aria-label]')].find((a) => a.getAttribute('aria-label')?.startsWith(`${sprungZiel}, `))
+      : undefined;
+    const ziel = karte ?? bereich;
+    if (ziel) {
+      ziel.setAttribute('tabindex', '-1');
+      ziel.scrollIntoView?.({ block: 'start' });
+      ziel.focus({ preventScroll: true });
+    }
+    setSprungZiel(null);
+  }, [sprungZiel]);
+
+  const zuDenBefunden = (groupLabel: string) => {
+    if (activeTab !== 'alle') setActiveTab('fmt3');
+    setSprungZiel(groupLabel);
+  };
+
   const applyPreset = (p: QuickPreset) => {
     setInputMode('free');
     setActivePresetId(p.id);
@@ -468,7 +541,7 @@ export function DifferentiationPage() {
 
   const handleCopyMarkdown = async () => {
     if (!result) return;
-    const md = buildMarkdownChecklist(result, activeScenarioTitle);
+    const md = buildMarkdownChecklist(result, activeScenarioTitle, teilgruppen3?.pruefung);
     try {
       await navigator.clipboard.writeText(md);
       setCopyNotice('Checkliste als Markdown kopiert.');
@@ -491,7 +564,7 @@ export function DifferentiationPage() {
 
   const handlePrintPdf = () => {
     if (!result) return;
-    const md = buildMarkdownChecklist(result, activeScenarioTitle);
+    const md = buildMarkdownChecklist(result, activeScenarioTitle, teilgruppen3?.pruefung);
     const html = exportMarkdownToPrintableHtml(
       `Binnendifferenzierungsplan · ${result.kontext.thema || activeScenarioTitle || 'Szenario'}`,
       md
@@ -547,6 +620,7 @@ export function DifferentiationPage() {
   };
 
   const showSection = (tab: Exclude<ResultTab, 'alle'>) => activeTab === 'alle' || activeTab === tab;
+  const tabOrder: ResultTab[] = teilgruppen3 ? ['fmt3', 'udl', 'konflikte', 'teilgruppen', 'phasen', 'alle'] : ['udl', 'konflikte', 'teilgruppen', 'phasen', 'alle'];
 
   const filterSummary = [
     formatStageLabel(bildungsstufe),
@@ -559,15 +633,13 @@ export function DifferentiationPage() {
     .join(' · ');
 
   return (
-    <div className="diff-wrap">
-      {/* Compact Header */}
-      <header style={{ marginBottom: 18 }}>
-        <h1 style={{ margin: 0, fontSize: 30, fontFamily: 'var(--display)' }}>
-          Binnendifferenzierung &amp; Szenario-Anpassung
-        </h1>
-        <p className="muted" style={{ margin: '6px 0 0', maxWidth: 820, fontSize: 15.5 }}>
-          Überprüfe einen Unterrichtsentwurf oder dein laufendes Baukasten-Szenario auf heterogene Lernvoraussetzungen:
-          gemeinsame Basis (UDL), Zielkonflikte mit Lösungen, je Teilgruppe und Phase „passt“, „Hilfe“ oder „andere Methode“ mit Beleg und passende FMT-Methoden.
+    <div className="page-section diff-seite">
+      <header className="diff-kopf">
+        <h1>Binnendifferenzierung &amp; Szenario-Anpassung</h1>
+        <p className="diff-einleitung">
+          Hier legst du für einen Unterrichtsentwurf oder dein Szenario aus dem Baukasten die Teilgruppen deiner Lerngruppe
+          fest und bekommst je Teilgruppe und Phase Hinweise aus der Differenzierungsmatrix der Version 2. Die Prüfung nach
+          FMT 3.0 sagt dazu je Teilgruppe, ob eine Anpassung geprüft, zu klären oder nicht gedeckt ist, und nennt die Gründe.
         </p>
       </header>
 
@@ -825,7 +897,7 @@ export function DifferentiationPage() {
             <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
               <button type="button" className="btn btn-primary" onClick={handleSendToPlanner}>
                 {inputMode === 'planner' && livePlannerDraft
-                  ? 'In Baukasten übernehmen (Schritt 3) →'
+                  ? 'In Baukasten übernehmen (Ablauf, Teilgruppen) →'
                   : 'Im Szenario-Baukasten weiterplanen →'}
               </button>
               <button type="button" className="btn" onClick={handlePrintPdf}>
@@ -840,6 +912,48 @@ export function DifferentiationPage() {
             </div>
           </div>
 
+          {teilgruppen3 && (
+            <div className="diff-fmt3-stand" data-fmt3-bereich="stand-kurz" role="region" aria-label="Stand nach FMT 3.0 je Teilgruppe">
+              <h3 className="diff-fmt3-stand-titel">Prüfung nach FMT 3.0 je Teilgruppe</h3>
+              {staende3.length === 0 ? (
+                <p className="diff-fmt3-stand-leer">
+                  {teilgruppen3.hinweis ? (
+                    'Keine Teilgruppe ausdrücklich genannt; FMT 3.0 prüft nur Teilgruppen mit Anzahl und Bedarf.'
+                  ) : (
+                    <>
+                      <strong>Noch keine Prüfung</strong> für {result.teilgruppen.map((tg) => tg.label).join(', ')}: {OHNE_PLAN_3}{' '}
+                      <button type="button" className="diff-link-btn" onClick={handleSendToPlanner}>
+                        Ablauf im Baukasten planen
+                      </button>
+                    </>
+                  )}
+                </p>
+              ) : (
+                <ul className="diff-fmt3-stand-liste">
+                  {staende3.map((g) => (
+                    <li key={g.groupId}>
+                      <span className="diff-fmt3-stand-name">{g.groupLabel}</span>
+                      <span className="diff-fmt3-stand-marken">
+                        {g.staende.map((st) => (
+                          <span key={st.wort} className={`fmt3-bk-klasse fmt3-klasse-${st.schluessel}`}>
+                            {st.wort}
+                            <span className="diff-fmt3-stand-zahl">
+                              {' '}
+                              · {st.phasen} {st.phasen === 1 ? 'Phase' : 'Phasen'}
+                            </span>
+                          </span>
+                        ))}
+                      </span>
+                      <button type="button" className="diff-link-btn" onClick={() => zuDenBefunden(g.groupLabel)}>
+                        Befunde ansehen<span className="sr-only"> für {g.groupLabel}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          )}
+
           {copyNotice && (
             <div className="diff-pill diff-pill-pos" style={{ marginBottom: 12 }}>
               {copyNotice}
@@ -852,7 +966,7 @@ export function DifferentiationPage() {
             role="tablist"
             aria-label="Bereiche des Anpassungsplans"
             onKeyDown={(e: KeyboardEvent<HTMLDivElement>) => {
-              const order: ResultTab[] = ['udl', 'konflikte', 'teilgruppen', 'phasen', 'alle'];
+              const order = tabOrder;
               const idx = order.indexOf(activeTab);
               if (e.key === 'ArrowRight') {
                 e.preventDefault();
@@ -863,6 +977,19 @@ export function DifferentiationPage() {
               }
             }}
           >
+            {teilgruppen3 && (
+              <button
+                id="diff-tab-fmt3"
+                type="button"
+                role="tab"
+                aria-selected={activeTab === 'fmt3'}
+                aria-controls="diff-panel-content"
+                className={`diff-tab ${activeTab === 'fmt3' ? 'is-active' : ''}`}
+                onClick={() => setActiveTab('fmt3')}
+              >
+                Prüfung nach FMT 3.0{staende3.length ? ` (${staende3.length})` : ''}
+              </button>
+            )}
             <button
               id="diff-tab-udl"
               type="button"
@@ -926,6 +1053,18 @@ export function DifferentiationPage() {
             aria-labelledby={`diff-tab-${activeTab}`}
             style={{ display: 'flex', flexDirection: 'column', gap: 26 }}
           >
+            {/* Prüfung nach FMT 3.0 je Teilgruppe (D7) */}
+            {teilgruppen3 && showSection('fmt3') && (
+              <Fmt3Teilgruppen
+                pruefung={teilgruppen3.pruefung}
+                hinweis={teilgruppen3.hinweis ?? (staende3.length ? undefined : OHNE_PLAN_3)}
+                phaseLabel={(k) => {
+                  const p = result.phasenAnpassungen.find((x) => x.key === k);
+                  return p ? `${p.orderLabel}. ${p.phaseLabel}${p.bausteinName ? ` – ${p.bausteinName}` : ''}` : k;
+                }}
+              />
+            )}
+
             {/* 1. UDL Basis */}
             {showSection('udl') && (
               <div>
@@ -933,8 +1072,9 @@ export function DifferentiationPage() {
                   1. Gemeinsame Basis für alle (UDL – Universal Design for Learning)
                 </h3>
                 <p className="diff-section-lead">
-                  Hilft allen {result.kontext.anzahlTeilgruppen} Teilgruppen gleichzeitig – einmal einplanen, für die ganze Klasse wirksam.
+                  Laut Matrix für alle {result.kontext.anzahlTeilgruppen} Teilgruppen zugleich hilfreich – einmal einplanen, gilt für die ganze Klasse.
                 </p>
+                <p className="diff-matrix-hinweis">{MATRIX_HINWEIS}</p>
 
                 {result.udlBasis.length === 0 ? (
                   <p className="muted" style={{ marginTop: 12 }}>
@@ -946,11 +1086,8 @@ export function DifferentiationPage() {
                       <article key={u.id} className="diff-item-card">
                         <div className="diff-item-head">
                           <strong style={{ fontSize: 15.5, lineHeight: 1.3 }}>{u.name}</strong>
-                          <span
-                            className="diff-pill diff-pill-pos"
-                            title="Normalisierter Passungswert aus der Differenzierungsmatrix (-100 % bis +100 %), keine empirische Effektstärke."
-                          >
-                            Passung ≥ +{u.minNormalizedScore} %
+                          <span className="diff-pill" title={MATRIX_TITEL}>
+                            Matrixwert ≥ +{u.minNormalizedScore} %
                           </span>
                         </div>
                         <div className="muted" style={{ fontSize: 12.5 }}>
@@ -973,6 +1110,7 @@ export function DifferentiationPage() {
                 <p className="diff-section-lead">
                   Wo dieselbe Maßnahme einer Gruppe hilft, aber eine andere bremst – mit konkretem Vorschlag, wie beides im selben Unterricht klappt.
                 </p>
+                <p className="diff-matrix-hinweis">{MATRIX_HINWEIS}</p>
 
                 {result.konflikte.length === 0 ? (
                   <p className="muted" style={{ marginTop: 12 }}>
@@ -1014,8 +1152,9 @@ export function DifferentiationPage() {
                   3. Gezielte Anpassungen pro Teilgruppe
                 </h3>
                 <p className="diff-section-lead">
-                  Was jede Teilgruppe zusätzlich zur gemeinsamen Basis braucht – und was du für diese Gruppe gezielt weglassen solltest.
+                  Was jede Teilgruppe laut Matrix zusätzlich zur gemeinsamen Basis braucht – und was du für diese Gruppe eher weglässt.
                 </p>
+                <p className="diff-matrix-hinweis">{MATRIX_HINWEIS}</p>
 
                 <div className="diff-grid-2">
                   {result.teilgruppen.map((tg) => (
@@ -1058,18 +1197,19 @@ export function DifferentiationPage() {
             {showSection('phasen') && (
               <div>
                 <h3 style={{ margin: 0, fontSize: 19, fontFamily: 'var(--display)' }}>
-                  4. Phasen-Anpassungen &amp; passende FMT-Methoden
+                  4. Phasen-Anpassungen &amp; Methoden mit derselben Lernfunktion
                 </h3>
                 <p className="diff-section-lead">
                   Konkrete Umsetzung entlang der Unterrichtsphasen – mit direkt verlinkten FMT-Methodenbausteinen.
                 </p>
+                <p className="diff-matrix-hinweis">{MATRIX_HINWEIS}</p>
 
                 <div role="region" aria-label="Passt, Hilfe oder andere Methode" style={{ marginTop: 14 }}>
                   <h4 style={{ margin: '0 0 4px', fontFamily: 'var(--display)' }}>Passt, Hilfe oder andere Methode</h4>
                   <p className="muted" style={{ margin: '0 0 10px', fontSize: 13.5, maxWidth: '76ch' }}>
                     Je Teilgruppe und Phase entscheidet der Kern nach der Tabelle „Tausch oder Hilfe“: zuerst passt die
                     Methode, sonst eine Hilfe in derselben Methode, nur mit Beleg eine andere Methode. Jede Hilfe sagt, wann
-                    sie entfällt. Übernehmen kannst du im Baukasten, Schritt 3.
+                    sie entfällt. Übernehmen kannst du im Baukasten unter „Ablauf“ im Bereich „Teilgruppen“.
                   </p>
                   {result.gesperrt.length > 0 && (
                     <ul className="tg-hinweise" aria-label="Nicht ausgewertete Merkmale">
@@ -1124,16 +1264,6 @@ export function DifferentiationPage() {
                   ) : entscheidung && entscheidung.ohneMethode.length > 0 ? null : (
                     <p className="muted">Keine Teilgruppe mit eigener Entscheidung erkannt.</p>
                   )}
-                  {teilgruppen3 && result && (
-                    <Fmt3Teilgruppen
-                      pruefung={teilgruppen3.pruefung}
-                      hinweis={teilgruppen3.hinweis}
-                      phaseLabel={(k) => {
-                        const p = result.phasenAnpassungen.find((x) => x.key === k);
-                        return p ? `${p.orderLabel}. ${p.phaseLabel}${p.bausteinName ? ` – ${p.bausteinName}` : ''}` : k;
-                      }}
-                    />
-                  )}
                 </div>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 14, marginTop: 14 }}>
@@ -1167,7 +1297,7 @@ export function DifferentiationPage() {
 
                       {p.passendeFmtMethoden.length > 0 && (
                         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', fontSize: 13 }}>
-                          <span className="muted" style={{ fontWeight: 600 }}>Passende FMT-Methoden:</span>
+                          <span className="muted" style={{ fontWeight: 600 }}>Methoden mit dieser Lernfunktion (Version 2, ungeprüft):</span>
                           {p.passendeFmtMethoden.map((m) => (
                             <Link
                               key={m.kennung}

@@ -71,6 +71,26 @@ describe('DifferentiationPage (/differenzierung)', () => {
     expect(sysCheckbox.checked).toBe(true);
   });
 
+  it('Matrixwert statt „Passung“: neutrale Marke mit Erklärtext, Herkunft einmal je Abschnitt, keine „passenden FMT-Methoden“', async () => {
+    const { MATRIX_HINWEIS, MATRIX_TITEL } = await import('../src/pages/DifferentiationPage.js');
+    render(
+      <MemoryRouter initialEntries={['/differenzierung']}>
+        <DifferentiationPage />
+      </MemoryRouter>
+    );
+    expect(screen.queryByText(/Passung ≥/)).toBeNull();
+    const marken = screen.getAllByText(/^Matrixwert ≥ \+\d+ %$/);
+    expect(marken.length).toBeGreaterThan(0);
+    for (const m of marken) expect(m.getAttribute('title')).toBe(MATRIX_TITEL);
+    expect(screen.getAllByText(MATRIX_HINWEIS).length).toBe(1);
+    fireEvent.click(screen.getByRole('tab', { name: /Gesamtansicht/i }));
+    // je Abschnitt (Basis, Zielkonflikte, Teilgruppen, Phasen) genau einmal
+    expect(screen.getAllByText(MATRIX_HINWEIS).length).toBe(4);
+    const text = document.body.textContent ?? '';
+    expect(text).not.toMatch(/passende FMT-Methoden/i);
+    expect(text).not.toMatch(/Schritt 3/);
+  });
+
   it('auto-loads the active Baukasten draft when opened via ?source=planner', () => {
     window.sessionStorage.setItem(
       ACTIVE_PLANNER_DRAFT_KEY,
@@ -112,7 +132,7 @@ describe('DifferentiationPage (/differenzierung)', () => {
 
     expect(screen.getByText(/Aktuelles Baukasten-Szenario/i)).toBeTruthy();
     expect(screen.getByText(/Physik · Dichte von Stoffen/i)).toBeTruthy();
-    expect(screen.getByText(/In Baukasten übernehmen \(Schritt 3\)/i)).toBeTruthy();
+    expect(screen.getByText(/In Baukasten übernehmen \(Ablauf, Teilgruppen\)/i)).toBeTruthy();
   });
 
   it('DifferentiationMatrixPanel in Baukasten Step 3 starts with the Regelgruppe and unlocks UDL/conflicts on chip click', () => {
@@ -269,7 +289,7 @@ describe('Differenzierung reicht die Angaben der Teilgruppe weiter (Task C6)', (
         <DifferentiationPage />
       </MemoryRouter>
     );
-    fireEvent.click(screen.getByRole('button', { name: /In Baukasten übernehmen \(Schritt 3\)/i }));
+    fireEvent.click(screen.getByRole('button', { name: /In Baukasten übernehmen \(Ablauf, Teilgruppen\)/i }));
     const h = JSON.parse(window.sessionStorage.getItem(DIFF_HANDOFF_KEY) || '{}');
     const x = h.groups.find((g: { id: string }) => g.id === 'x');
     expect(x.ohneSchrift).toEqual(['lesen']);

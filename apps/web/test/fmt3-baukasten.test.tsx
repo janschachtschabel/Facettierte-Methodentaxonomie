@@ -435,6 +435,91 @@ describe('Differenzierungsseite mit FMT 3.0', () => {
     expect(bereich.textContent).not.toContain(fmt3.ADAPTER_TEXTE.keineHandlung);
   });
 
+  it('Prüfung nach FMT 3.0 ist vorn: erster Reiter, offen beim Start, Stand je Teilgruppe im Kopf des Plans mit Sprung', async () => {
+    const { DifferentiationPage, standJeTeilgruppe } = await import('../src/pages/DifferentiationPage.js');
+    const { ACTIVE_PLANNER_DRAFT_KEY } = await import('../src/planner/scenarioStorage.js');
+    window.sessionStorage.setItem(
+      ACTIVE_PLANNER_DRAFT_KEY,
+      JSON.stringify({
+        updatedAt: new Date().toISOString(),
+        title: 'Physik · Dichte',
+        scenarioText: 'Physik Klasse 7 Dichte',
+        maxTechnik: '',
+        ohneInternet: false,
+        ohneKI: false,
+        arrangement: {
+          typ: 'Arrangement',
+          name: 'Dichte',
+          kontext: { bildungsstufe: 'sek1', zeitbudgetMin: 45 },
+          ablauf: { typ: 'Sequenz', teile: [{ typ: 'Einsatz', baustein: 'gruppenpuzzle', dauerMin: 20 }, { typ: 'Einsatz', baustein: 'partnerarbeit', dauerMin: 15 }] }
+        },
+        groups: [
+          { id: 'regel', label: 'Regelgruppe', profile: '', focus: 'regel', active: true },
+          { id: 'x', label: 'Gruppe X', profile: '', focus: 'custom', active: true, count: 2, ohneBewegung: true, ohneSchrift: ['lesen'] },
+          { id: 'y', label: 'Gruppe Y', profile: '', focus: 'custom', active: true, count: 3, ohneSchrift: ['schreiben'] }
+        ],
+        fmt3: { handlungen: ['act.explain'], anzahl: 24 }
+      })
+    );
+    render(
+      <Fmt3Provider initial={FMT3}>
+        <MemoryRouter initialEntries={['/differenzierung?source=planner']}>
+          <DifferentiationPage />
+        </MemoryRouter>
+      </Fmt3Provider>
+    );
+    const reiter = screen.getAllByRole('tab');
+    expect(reiter[0].textContent).toMatch(/^Prüfung nach FMT 3\.0/);
+    expect(reiter[0].getAttribute('aria-selected')).toBe('true');
+    const bereich = screen.getByRole('region', { name: 'Prüfung der Anpassungen nach FMT 3.0' });
+    const karten = within(bereich).getAllByRole('article');
+    expect(karten.length).toBeGreaterThan(0);
+    // Die übrigen Reiter bleiben
+    for (const n of [/1\. Basis für alle/, /2\. Zielkonflikte/, /3\. Nach Teilgruppe/, /4\. Nach Phase/, /Gesamtansicht/]) expect(screen.getByRole('tab', { name: n })).toBeTruthy();
+
+    const kurz = screen.getByRole('region', { name: 'Stand nach FMT 3.0 je Teilgruppe' });
+    const zeilen = within(kurz).getAllByRole('listitem');
+    // Je Teilgruppe eine Zeile, der Stand in den Worten der Karten
+    const labels = [...new Set(karten.map((k) => k.getAttribute('aria-label')!.split(', ')[0]))];
+    expect(zeilen.length).toBe(labels.length);
+    for (const k of karten) {
+      const wort = within(k).getAllByText(/./, { selector: '.fmt3-bk-eintrag-kopf .fmt3-bk-klasse' })[0].textContent!;
+      const zeile = zeilen.find((z) => z.textContent!.startsWith(k.getAttribute('aria-label')!.split(', ')[0]))!;
+      expect(zeile.textContent).toContain(wort);
+    }
+    // Zahl der Phasen je Stand summiert sich zur Zahl der Karten
+    const n = zeilen.reduce((s, z) => s + [...z.textContent!.matchAll(/· (\d+) Phasen?/g)].reduce((t, m) => t + Number(m[1]), 0), 0);
+    expect(n).toBe(karten.length);
+    expect(typeof standJeTeilgruppe).toBe('function');
+
+    // Sprung aus der Gesamtansicht und aus einem anderen Reiter
+    fireEvent.click(screen.getByRole('tab', { name: /2\. Zielkonflikte/ }));
+    expect(screen.queryByRole('region', { name: 'Prüfung der Anpassungen nach FMT 3.0' })).toBeNull();
+    fireEvent.click(within(zeilen[0]).getByRole('button', { name: /Befunde ansehen/ }));
+    expect(screen.getAllByRole('tab')[0].getAttribute('aria-selected')).toBe('true');
+    const ziel = document.activeElement as HTMLElement;
+    expect(ziel.tagName).toBe('ARTICLE');
+    expect(ziel.getAttribute('aria-label')!.startsWith(labels[0])).toBe(true);
+    window.sessionStorage.clear();
+  });
+
+  it('Beispiel ohne geplante Methoden: der Kopf nennt die Teilgruppen als noch nicht geprüft und warum', async () => {
+    const { DifferentiationPage, OHNE_PLAN_3 } = await import('../src/pages/DifferentiationPage.js');
+    render(
+      <Fmt3Provider initial={FMT3}>
+        <MemoryRouter initialEntries={['/differenzierung']}>
+          <DifferentiationPage />
+        </MemoryRouter>
+      </Fmt3Provider>
+    );
+    expect(screen.getAllByRole('tab')[0].getAttribute('aria-selected')).toBe('true');
+    const kurz = screen.getByRole('region', { name: 'Stand nach FMT 3.0 je Teilgruppe' });
+    expect(kurz.textContent).toContain('Noch keine Prüfung');
+    expect(kurz.textContent).toContain(OHNE_PLAN_3);
+    expect(kurz.textContent).toMatch(/DaZ/);
+    expect(within(kurz).getByRole('button', { name: 'Ablauf im Baukasten planen' })).toBeTruthy();
+  });
+
   it('nur die Standardgruppen der App: Hinweis statt Prüfung', async () => {
     const { STANDARDGRUPPEN_3 } = await import('../src/pages/DifferentiationPage.js');
     await renderDiff('/differenzierung');
