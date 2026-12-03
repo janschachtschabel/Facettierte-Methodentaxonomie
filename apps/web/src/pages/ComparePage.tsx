@@ -10,6 +10,7 @@ import { eignungNachWFeld } from '../planner/methodeRaster.js';
 import { EVIDENZBEZUG_KURZ } from '../planner/evidenz.js';
 import '../styles/fmt3-anzeige.css';
 import { InfoKnopf } from '../components/InfoKnopf.js';
+import { ProfilVergleichGrafik } from '../components/fmt3/grafik/ProfilVergleichGrafik.js';
 
 /** Empty view in the comparison: named honestly, not hidden. */
 export const SICHT_OHNE_AUSSAGE_BEIDE = 'Für diese Sicht gibt es an beiden Methoden noch keine Aussage.';
@@ -141,6 +142,12 @@ export function ComparePage() {
           </select>
         </label>
       </div>
+
+      {a3 && b3 && f3.fmt3 && (
+        <section style={{ marginBottom: 32 }}>
+          <ProfilVergleichGrafik a={a3} b={b3} nameA={a.name} nameB={b.name} data={f3.fmt3} />
+        </section>
+      )}
 
       <section data-fmt3-bereich>
         <h2>Merkmale nach FMT 3.0</h2>
