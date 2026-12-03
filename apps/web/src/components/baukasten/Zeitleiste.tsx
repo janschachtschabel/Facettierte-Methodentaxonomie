@@ -156,11 +156,14 @@ export function Zeitleiste({
                     role="switch"
                     className="bk-schalter"
                     aria-checked={an}
-                    aria-label={`Spur ${gruppe.label} ${an ? 'ausschalten' : 'einschalten'}`}
+                    // Fester Name; der Zustand steht in aria-checked.
+                    aria-label={`Spur ${gruppe.label}`}
                     onClick={() => onSchalten(gruppe.id, !an)}
                   />
                   <span className="bk-spur-anzahl">
-                    <label htmlFor={`bk-anzahl-${gruppe.id}`}>Lernende</label>
+                    <label htmlFor={`bk-anzahl-${gruppe.id}`}>
+                      Lernende<span className="sr-only"> in {gruppe.label}</span>
+                    </label>
                     <input
                       id={`bk-anzahl-${gruppe.id}`}
                       className="bk-feld bk-num"

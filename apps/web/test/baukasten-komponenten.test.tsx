@@ -158,21 +158,23 @@ describe('Zeitleiste', () => {
     expect(screen.getByRole('button', { name: /Wochenrückblick/ }).textContent).toContain('anders für DaZ');
   });
 
-  it('Schalter je Spur (role="switch") und Anzahl der Lernenden mit sichtbarem Label', () => {
+  it('Schalter je Spur (role="switch", fester Name, Zustand in aria-checked) und Anzahl der Lernenden mit Gruppennamen', () => {
     const onSchalten = vi.fn();
     const onAnzahl = vi.fn();
     const eintrag: SpurEintrag = { gruppe: gruppe('adhs', 'ADHS'), spur: null };
     zeitleiste({ spuren: [eintrag], onSchalten, onAnzahl });
-    const schalter = screen.getByRole('switch', { name: 'Spur ADHS einschalten' });
+    const schalter = screen.getByRole('switch', { name: 'Spur ADHS' });
     expect(schalter.getAttribute('aria-checked')).toBe('false');
     expect(screen.getByText('Ausgeschaltet: die Gruppe arbeitet wie alle.')).toBeTruthy();
     fireEvent.click(schalter);
     expect(onSchalten).toHaveBeenCalledWith('adhs', true);
-    fireEvent.change(screen.getByLabelText('Lernende'), { target: { value: '3' } });
+    fireEvent.change(screen.getByLabelText('Lernende in ADHS'), { target: { value: '3' } });
     expect(onAnzahl).toHaveBeenLastCalledWith('adhs', 3);
     cleanup();
-    zeitleiste({ spuren: [{ gruppe: gruppe('adhs', 'ADHS', 3), spur: null }], onAnzahl });
-    const anzahl = screen.getByLabelText('Lernende') as HTMLInputElement;
+    const spur = { groupId: 'adhs', geprueft: false, abweichungen: 0, offen: 0, zellen: [], alle: [] } as Spur;
+    zeitleiste({ spuren: [{ gruppe: gruppe('adhs', 'ADHS', 3), spur }], onAnzahl });
+    expect(screen.getByRole('switch', { name: 'Spur ADHS' }).getAttribute('aria-checked')).toBe('true');
+    const anzahl = screen.getByLabelText('Lernende in ADHS') as HTMLInputElement;
     expect(anzahl.value).toBe('3');
     fireEvent.change(anzahl, { target: { value: '' } });
     expect(onAnzahl).toHaveBeenLastCalledWith('adhs', undefined);
