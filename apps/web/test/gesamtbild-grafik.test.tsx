@@ -34,6 +34,15 @@ describe('Gesamtbild der Systematik', () => {
     expect(figur.querySelector('figcaption')?.textContent).toMatch(/zusammenhängen/);
   });
 
+  it('der Kasten „Ablaufvorlagen“ nennt Ketten und Lernzustände ohne Versionsangabe und bleibt ungeprüft', () => {
+    render(<GesamtbildGrafik daten={{ ...daten(), ketten: 14, lernzustaende: 12 }} />);
+    const figur = screen.getByRole('figure', { name: 'Grafik: FMT auf einen Blick' });
+    const vorlagen = within(figur).getAllByRole('link').find((a) => a.getAttribute('href') === '#ablaufplanung')!;
+    expect(vorlagen.getAttribute('aria-label')).toBe('Ablaufvorlagen: 14 Funktionsketten, 12 Lernzustände ungeprüft; Komposition K1–K9 nicht umgesetzt');
+    expect(figur.textContent).not.toMatch(/FMT 2/);
+    expect(figur.querySelector('desc')?.textContent).toContain('ungeprüfte Ablaufvorlagen; eine Planzusage gibt es nicht');
+  });
+
   it('jeder Kasten führt zu einem Abschnitt der Seite und hat einen Namen', () => {
     render(<GesamtbildGrafik daten={daten()} />);
     const figur = screen.getByRole('figure', { name: 'Grafik: FMT auf einen Blick' });

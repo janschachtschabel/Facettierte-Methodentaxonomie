@@ -190,28 +190,6 @@ export function bestand(b: Pick<Bundle, 'methoden'>): Bestand {
   };
 }
 
-/**
- * Offene Kurationspunkte, nach Art zusammengefasst: Text vor dem ersten Doppelpunkt, ohne die Feldliste
- * („weicht ab bei raumbedarf, …“) und ohne die Nummer der Zusammenführung. Absteigend nach Zahl der Einträge.
- */
-export function kurationsArten(b: Pick<Bundle, 'methoden'>): Array<{ art: string; eintraege: number }> {
-  const je = new Map<string, number>();
-  for (const m of b.methoden) {
-    const arten = new Set(
-      m.kuration_offen.map((k) =>
-        k
-          .split(':')[0]
-          .replace(/\s+bei\s+.*$/, '')
-          .replace(/\s+Z\d+\s+/, ' ')
-          .replace(/\s*\(.*\)\s*$/, '')
-          .trim()
-      )
-    );
-    for (const a of arten) je.set(a, (je.get(a) ?? 0) + 1);
-  }
-  return [...je.entries()].map(([art, eintraege]) => ({ art, eintraege })).sort((x, y) => y.eintraege - x.eintraege || x.art.localeCompare(y.art, 'de'));
-}
-
 /* ---------- Anfrage: Verbindlichkeit der Kategorien ---------- */
 
 export interface Verbindlichkeiten {
@@ -278,52 +256,6 @@ export function werttypKlartext(m: fmt3.Merkmal3, b: Pick<Bundle, 'vokabulare'>)
       return String(vt.kind);
   }
 }
-
-/* ---------- Altbestand: Felder aus FMT 2.1 ---------- */
-
-/**
- * Abbildung der Felder aus FMT 2.1 auf FMT 3.0, wörtlich aus NACHTRAG_METHODENDATENBANK_3.0.md, Abschnitt
- * „Abbildung der Felder aus 2.1“ (die Pakete liefern sie nicht maschinenlesbar).
- */
-export const FELDER_2_1: Array<{ feld: string; merkmal: string; rolle: string }> = [
-  { feld: 'Pilotsetzung bzw. Handlungsart 2.3', merkmal: 'F03 Lernhandlung (Vokabular actions)', rolle: 'Angebot; Setzung oder Vorschlag' },
-  { feld: 'gruppeMin, gruppeMax', merkmal: 'F14 Anzahl (max: null = keine Obergrenze)', rolle: 'Bedingung, hart' },
-  { feld: 'dauerMin, dauerMax', merkmal: 'F37 Dauer (Mindestdauer bindet)', rolle: 'Bedingung, hart' },
-  {
-    feld: 'raumbedarf',
-    merkmal: 'F40 Ressourcenleistung (cap.work_surface, cap.standing_surface, cap.movement_space; Wandfläche, Fachausstattung, Außenort als lokale Begriffe)',
-    rolle: 'Bedingung, hart'
-  },
-  { feld: 'schriftbedarf', merkmal: 'F15 Personenfähigkeit (cap.create_text, cap.read_content)', rolle: 'Bedingung, hart' },
-  { feld: 'technik', merkmal: 'F41 Kapazität (Gerät je Person oder je Gruppe) bzw. F40 cap.visual_output', rolle: 'Bedingung, hart' },
-  { feld: 'internet', merkmal: 'F40 cap.network_access', rolle: 'Bedingung, hart' },
-  { feld: 'ki', merkmal: 'F44 Bedingung KI-Nutzung', rolle: 'Angebot' },
-  { feld: 'termineMin', merkmal: 'F39 Wiederholung', rolle: 'Hinweis' },
-  { feld: 'interaktion', merkmal: 'F18 Gruppierung; F19 Austausch abgeleitet', rolle: 'Angebot' },
-  { feld: 'repraesentation, raumzeit, aufgabe (Wissensart)', merkmal: 'F24, F26, F27, F48', rolle: 'Angebot' },
-  { feld: 'lernfunktion, engagement, weltbezug, anleitung', merkmal: 'F47 Klassifikation (Altwert)', rolle: 'Interpretation' },
-  { feld: 'reichweite', merkmal: 'F46 Granularität (r1, r2 → activity; r3 → sequence; r4 → programme)', rolle: 'abgeleitet' }
-];
-
-/** Merkmale je alter Facette (legacy_facet_ids), Facetten in Sortierfolge A1 … D2. */
-export function facettenZuMerkmalen(b: Pick<Bundle, 'merkmale'>): Array<{ facette: string; merkmale: Array<{ id: string; label: string }> }> {
-  const je = new Map<string, Array<{ id: string; label: string }>>();
-  for (const m of b.merkmale) for (const f of m.legacy_facet_ids) {
-    if (!je.has(f)) je.set(f, []);
-    je.get(f)!.push({ id: m.id, label: m.label_de });
-  }
-  return [...je.entries()].sort(([x], [y]) => x.localeCompare(y)).map(([facette, merkmale]) => ({ facette, merkmale }));
-}
-
-/* ---------- Kuration: was als Nächstes kommt ---------- */
-
-/** Reihenfolge der Kuration, wörtlich aus UEBERGABE_APP.md, Abschnitt 5. */
-export const KURATION_REIHENFOLGE = [
-  'Engpass-Prüfliste',
-  'Lernhandlung, Gruppengröße, Dauer, Raum, Geräte, Lese- und Schreibbedarf je Methode',
-  'Methodenarten, die im Pilot fehlen',
-  'Evidenz, erst danach prüfbar (Q-K06)'
-];
 
 /* ---------- Oberflächenregeln ---------- */
 

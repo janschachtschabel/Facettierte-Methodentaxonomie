@@ -188,12 +188,6 @@ export function MerkmaleTabelle({ fmt3: b }: { fmt3: fmt3.Fmt3Bundle }) {
                               </dd>
                             </>
                           )}
-                          {m.legacy_facet_ids.length > 0 && (
-                            <>
-                              <dt>Frühere Facetten (FMT 2.0)</dt>
-                              <dd style={{ margin: 0 }}>{m.legacy_facet_ids.join(', ')}</dd>
-                            </>
-                          )}
                           <dt>Prädikat</dt>
                           <dd style={{ margin: 0 }}>
                             <code>{m.canonical_predicate}</code>
