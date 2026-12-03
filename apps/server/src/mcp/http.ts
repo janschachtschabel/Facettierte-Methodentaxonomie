@@ -12,7 +12,7 @@ export function registerMcpHttpRoutes(app: FastifyInstance, store: CatalogStore,
     if (req.method !== 'POST' && req.method !== 'GET' && req.method !== 'DELETE') {
       return reply.code(405).send({ fehler: 'Methode nicht erlaubt.' });
     }
-    const mcpServer = createFmtMcpServer(store, config);
+    const mcpServer = createFmtMcpServer(store, config, { log: req.log });
     const transport = new StreamableHTTPServerTransport({
       sessionIdGenerator: undefined
     });

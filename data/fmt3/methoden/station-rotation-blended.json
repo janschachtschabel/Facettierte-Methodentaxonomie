@@ -1,0 +1,477 @@
+{
+ "kennung": "station-rotation-blended",
+ "name": "Station-Rotation-Modell",
+ "alternativnamen": [
+  "Blended Station Rotation",
+  "Rotationsmodell Blended Learning"
+ ],
+ "kurzbeschreibung": "Zeitlich getakteter Wechsel zwischen drei Lernstationen: kleingruppenorientierte Lehrkraft-Instruktion, kollaborative Anwendung und adaptives digitales Online-Lernen.",
+ "status_2_1": "entwurf",
+ "suchfaehig": "nein",
+ "korrekturen": [
+  18
+ ],
+ "zusammenfuehrung": null,
+ "merkmale": [
+  {
+   "merkmal": "F14",
+   "wert": {
+    "min": 9,
+    "max": 36
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#gruppeMin/gruppeMax",
+   "kraft": "hart",
+   "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)"
+  },
+  {
+   "merkmal": "F37",
+   "wert": {
+    "art": "duration.active",
+    "min_s": 3600,
+    "max_s": 8100
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#dauerMin/dauerMax",
+   "kraft": "hart",
+   "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+  },
+  {
+   "merkmal": "F41",
+   "wert": {
+    "ressource": "geraet",
+    "je": "gruppe"
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#technik",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F40",
+   "wert": "cap.network_access",
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#internet",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "kleingruppe (kooperativ)",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#interaktion"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "einzeln",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#interaktion"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "plenum (lehrergeleitet)",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#interaktion"
+  },
+  {
+   "merkmal": "F19",
+   "wert": "austausch",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#interaktion",
+   "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.iconic",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#repraesentation"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.symbolic",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#repraesentation"
+  },
+  {
+   "merkmal": "F26",
+   "wert": "space.co_located",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#raumzeit"
+  },
+  {
+   "merkmal": "F27",
+   "wert": "timing.simultaneous",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#raumzeit"
+  },
+  {
+   "merkmal": "F48",
+   "wert": "knowledge.conceptual",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#aufgabe"
+  },
+  {
+   "merkmal": "F48",
+   "wert": "knowledge.procedural",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#aufgabe"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "erwerb"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "konsolidierung"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "anwendung"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "konstruktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "interaktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "aktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "world_reference",
+    "wert_2_1": "gegenstand"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#weltbezug",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "world_reference",
+    "wert_2_1": "andere"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#weltbezug",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "guidance_profile",
+    "wert_2_1": "explizit"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#anleitung",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "guidance_profile",
+    "wert_2_1": "geleitet"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#anleitung",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F46",
+   "wert": {
+    "granularitaet": "sequence",
+    "reichweite_2_1": "r3"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "abgeleitet",
+   "quelle": "app-2.1@633e460:station-rotation-blended.json#reichweite"
+  }
+ ],
+ "vorschlaege_2_2": {
+  "werte": {
+   "wissensart_d1": "konzepte|prozeduren",
+   "vorwissen_alt": "gering|mittel|hoch"
+  },
+  "pruefstatus": {
+   "raum_pruefstatus": "unknown",
+   "schrift_pruefstatus": "unknown",
+   "termine_pruefstatus": "unknown",
+   "fachausstattung_pruefstatus": "unknown",
+   "d1_pruefstatus": "unreviewed"
+  },
+  "harte_filter_freigegeben": false,
+  "pruefreihenfolge": "strukturelle_pruefanlaesse",
+  "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt.",
+  "abweichung_zum_bestand": [],
+  "quelle": "FMT 2.2 Prüfliste 303"
+ },
+ "evidenz": [
+  {
+   "grad": "B",
+   "befund": "Blended-Learning-Rotationsmodelle zeigen gegenüber rein analogem Unterricht kleine bis mittlere Leistungsgewinne bei besserer Individualisierung.",
+   "geltung": "Primar- und Sekundarstufe; bereits mit einem Drittel-Gerätesatz umsetzbar.",
+   "quelle": "Means et al. (2013); Christensen Institute Blended Learning Taxonomy",
+   "richtung_vorschlag": "unklar",
+   "review": "unreviewed"
+  }
+ ],
+ "operativ": [
+  {
+   "variant_id": "station-rotation-blended",
+   "pattern_id": "station-rotation-blended",
+   "granularity": "sequence",
+   "source_refs": [
+    "repo:station-rotation-blended.json"
+   ],
+   "label": "Station-Rotation-Modell",
+   "facts": [
+    {
+     "key": "grouping",
+     "value": [
+      "austausch",
+      "einzel",
+      "kleingruppe-kooperativ",
+      "plenum-lehrergeleitet"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:station-rotation-blended.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "allowed_contexts",
+     "value": [
+      "praesenz",
+      "synchron"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:station-rotation-blended.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "methods",
+     "value": [
+      "funktion:erwerb",
+      "funktion:konsolidierung",
+      "funktion:anwendung",
+      "darstellung:ikonisch",
+      "darstellung:symbolisch"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:station-rotation-blended.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "choice_options",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:station-rotation-blended.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "ai_use",
+     "value": false,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:station-rotation-blended.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "evidence_channels",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:station-rotation-blended.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "scope_complete",
+     "value": true,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:station-rotation-blended.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "material_types",
+     "value": [
+      "geraet"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:station-rotation-blended.json"
+     ],
+     "coverage": "complete"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "station-rotation-blended:zeit",
+     "key": "available_time_seconds",
+     "operator": "ge",
+     "expected": 3600,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:station-rotation-blended.json"
+     ]
+    },
+    {
+     "id": "station-rotation-blended:gruppe-max",
+     "key": "participants",
+     "operator": "le",
+     "expected": 36,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:station-rotation-blended.json"
+     ]
+    },
+    {
+     "id": "station-rotation-blended:netz",
+     "key": "network",
+     "operator": "eq",
+     "expected": true,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:station-rotation-blended.json"
+     ]
+    }
+   ],
+   "coverage": {
+    "key": "scope_complete",
+    "value": true,
+    "scope": {},
+    "state": "known",
+    "review": "unreviewed",
+    "source_refs": [
+     "methodendatenbank:3.0"
+    ],
+    "coverage": "complete"
+   },
+   "_vorbereitung": 30
+  }
+ ],
+ "kuration_offen": [
+  "F03 setzen: keine Lernhandlung vorhanden",
+  "F14 Obergrenze prüfen (Verdacht Standardwert)",
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
+ ]
+}

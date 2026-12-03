@@ -4,6 +4,7 @@ import {
   DIFF_MATRIX_MEASURES,
   MEASURE_EFFORT_ORDER,
   MEASURE_LEVEL_ORDER,
+  ROLLSTUHL_LERNENDE,
   detectMatrixTraitsFromText,
   scoreDifferentiationMatrix,
   scoreMethodAgainstFmtBridges,
@@ -12,7 +13,7 @@ import {
   type MeasureEffort,
   type MeasureLevel
 } from './differentiationMatrix.js';
-import type { Arrangement, Baustein, FmtData, Grundlage, MatchRequest, Regelmeldung } from './types.js';
+import type { Arrangement, Baustein, FmtData, Grundlage, MatchRequest, Regelmeldung, WiederkehrNode } from './types.js';
 import { KennungIndex } from './kennung.js';
 import { TECH_RANK, techLimitRank } from './technik.js';
 import {
@@ -34,6 +35,7 @@ import {
   type TeilgruppenRegelwerk
 } from './methodAdjustments.js';
 import { bereinigeProfil, type TeilgruppenEntscheidung } from './teilgruppen.js';
+import { wiederkehrZeile } from './wiederkehr.js';
 
 export interface AdaptGroupInput {
   id: string;
@@ -396,7 +398,8 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   {
     id: 'daz',
     label: 'DaZ & Sprachsensibel',
-    re: /\b(?:daz|deutsch als zweitsprache|sprachsensib\w*|sprachf[oö]rder\w*|wenig\s+deutsch|mehrsprachig\w*|nicht-?muttersprach\w*)/i,
+    // „Sprachförderung als Thema“, „zum Thema Sprachförderung“ oder „über Sprachförderung“ ist ein Inhalt, keine Gruppe.
+    re: /\b(?:daz|deutsch als zweitsprache|sprachsensib\w*|(?<!(?:^|[^a-zäöüß])(?:[uü]ber|thema)\s+)sprachf[oö]rder(?!\w*\s+als\s+thema)\w*|wenig\s+deutsch|mehrsprachig\w*|nicht-?muttersprach\w*)/i,
     countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:daz|deutsch als zweitsprache|sprachf[oö]rder\w*)/i,
     selectedValues: {
       sprachkompetenz: 'sprachkompetenz-gering',
@@ -505,7 +508,7 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   {
     id: 'motorik',
     label: 'Körperlich-motorische Unterstützung',
-    re: /\b(?:motorisch\w*|feinmotorik|k[oö]rperlich\w*\s+(?:beeintr[aä]cht\w*|einschr[aä]nk\w*|f[oö]rderbedarf)|rollstuhl|schreibmotorik)/i,
+    re: new RegExp(String.raw`\b(?:motorisch\w*|feinmotorik|k[oö]rperlich\w*\s+(?:beeintr[aä]cht\w*|einschr[aä]nk\w*|f[oö]rderbedarf)|schreibmotorik)|${ROLLSTUHL_LERNENDE}`, 'i'),
     countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:motorisch\w*|k[oö]rperlich\w*)/i,
     selectedValues: {
       'foerderbedarf-koerperlich': 'foerderbedarf-koerperlich-deutlich',
@@ -528,7 +531,8 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   {
     id: 'sehen',
     label: 'Sehbeeinträchtigung (Kontrast & Audio)',
-    re: /\b(?:sehbeeintr[aä]cht\w*|sehbehindert\w*|blind\w*|sehschw[aä]ch\w*)/i,
+    // „der blinde Fleck“ (Biologie) ist keine Sehbeeinträchtigung.
+    re: /\b(?:sehbeeintr[aä]cht\w*|sehbehindert\w*|blind(?!e[nrs]?\s+fleck)\w*|sehschw[aä]ch\w*)/i,
     countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:sehbeeintr[aä]cht\w*|sehbehindert\w*)/i,
     selectedValues: {
       'foerderbedarf-sehen': 'foerderbedarf-sehen-deutlich'
@@ -588,6 +592,85 @@ export function detectLearnerGroupsFromText(text: string): {
   }
 
   return { groups, signalsByGroupId };
+}
+
+/** A part of the group named by a quantifier ("zwei", "einige", "ein Kind", "3 Lernende"). */
+const TEIL_ZAHLWORT = String.raw`einige|manche|wenige|ein|eine|einer|zwei|drei|vier|f[uü]nf|sechs|sieben|acht|neun|zehn|elf|zw[oö]lf`;
+const PERSONEN = String.raw`kinder|kind|sch[uü]ler\w*|lernende\w*|teilnehmende\w*|jugendliche\w*|erwachsene\w*|studierende\w*|azubis?|auszubildende\w*|sus`;
+const SCHRIFT_TEIL = new RegExp(
+  String.raw`\b(?:(${TEIL_ZAHLWORT})|(\d{1,3}))\s+(?:(?:der|von\s+ihnen|davon)\s+)?(?:(?:${PERSONEN})\s+)?((?:k[oö]nnen|kann)\s+(?:noch\s+)?nicht\s+(?:lesen|schreiben)(?:\s+(?:und|oder)\s+(?:lesen|schreiben))?)`,
+  'i'
+);
+/** Zahlwörter mit ihrem Wert (Original- und gefaltete Schreibung). */
+const ZAHLWERT: Record<string, number> = {
+  zwei: 2, drei: 3, vier: 4, fünf: 5, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwölf: 12, zwolf: 12
+};
+const KOPFZAHL = new RegExp(String.raw`\b(\d{1,3}|${Object.keys(ZAHLWERT).join('|')})\s*(?:${PERSONEN})\b`, 'gi');
+/**
+ * Artikel, Possessiv, Demonstrativ oder „alle“ direkt vor dem Zahlwort: dann spricht der Text von der ganzen Gruppe
+ * („meine sechs Schüler“, „die acht Teilnehmenden“, „alle zehn Kinder“).
+ */
+const BESTIMMT_DAVOR = /\b(?:der|die|das|den|dem|des|alle|allen|samtliche|sämtliche|diese[nrsm]?|meine[nrsm]?|deine[nrsm]?|seine[nrsm]?|ihre[nrsm]?|unsere[nrsm]?|eure[nrsm]?)\s+$/i;
+/** Unbestimmte Mengenwörter („einige“, „ein Kind“) nennen immer nur einen Teil der Gruppe. */
+const UNBESTIMMT = /^(?:einige|manche|wenige|ein|eine|einer)$/i;
+
+/**
+ * The literacy statement of a part of the group ("zwei Kinder können noch nicht lesen"), as the text words it from
+ * the verb on; null when the statement speaks of the whole group ("die Kinder können noch nicht lesen").
+ * Ein Zahlwort oder eine Ziffer zählt nur als Teil, wenn kein Artikel, Possessiv oder „alle“ direkt davorsteht und
+ * der Text an anderer Stelle eine größere Kopfzahl nennt („22 Kinder, …, 3 Kinder können …“). Im Zweifel ganze Gruppe.
+ * Works on the original and on the folded text.
+ */
+export function teilgruppeOhneSchrift(text: string): string | null {
+  const raw = text || '';
+  const m = SCHRIFT_TEIL.exec(raw);
+  if (!m) return null;
+  if (BESTIMMT_DAVOR.test(raw.slice(0, m.index))) return null;
+  if (m[2] != null || !UNBESTIMMT.test(m[1])) {
+    const n = m[2] != null ? Number(m[2]) : ZAHLWERT[m[1].toLowerCase()];
+    const andere = [...raw.matchAll(KOPFZAHL)]
+      .filter((k) => k.index !== m.index)
+      .map((k) => (/^\d/.test(k[1]) ? Number(k[1]) : ZAHLWERT[k[1].toLowerCase()]));
+    if (!andere.some((k) => k > n)) return null;
+  }
+  return m[3];
+}
+
+/** Groups of the text whose naming the plan reports when the caller passes no gruppen (Task B5). */
+const STICHWORT_GRUPPEN = ['hoeren', 'sehen', 'motorik', 'daz', 'foerder-lernen'];
+/** Subgroup words without a group of their own; they count only after a quantifier ("drei Lernende mit Förderbedarf"). */
+const TEIL_STICHWORTE: Array<{ ohne: string[]; re: RegExp }> = [
+  { ohne: ['motorik'], re: /\bmobilit[aä]t\b|\bgehbehindert\w*/i },
+  { ohne: ['daz'], re: /\bsprachstand\w*/i },
+  { ohne: ['foerder-lernen', 'motorik'], re: /\bf[oö]rderbedarf\w*/i },
+  // Nur Hinweis, keine Planung: ein Hörgerät oder fehlende Deutschkenntnisse nach einem Zahlwort.
+  { ohne: ['hoeren'], re: /\bh[oö]rger[aä]t\w*/i },
+  { ohne: ['daz'], re: /\b(?:ohne|keine)\s+deutschkenntnis\w*/i }
+];
+const NACH_TEIL = new RegExp(String.raw`\b(?:${TEIL_ZAHLWORT}|\d{1,3})\s+(?:\S+\s+){0,4}?$`, 'i');
+
+/**
+ * Subgroups the text names (hearing or sight impairment, wheelchair or mobility, a part of the group that cannot read
+ * or write, German as a second language or language level, special needs): only the word of the text, never a statement
+ * about a person. gruppe is set when the text reading also creates that group (detectLearnerGroupsFromText).
+ */
+export function teilgruppenStichworte(text: string): Array<{ stichwort: string; gruppe?: string }> {
+  const raw = text || '';
+  const erkannt = new Set(detectLearnerGroupsFromText(raw).groups.map((g) => g.id));
+  const out: Array<{ stichwort: string; gruppe?: string }> = [];
+  for (const id of STICHWORT_GRUPPEN) {
+    const pat = SUBGROUP_PATTERNS.find((p) => p.id === id);
+    const m = erkannt.has(id) && pat ? pat.re.exec(raw) : null;
+    if (m) out.push({ stichwort: m[0].trim(), gruppe: id });
+  }
+  const schrift = teilgruppeOhneSchrift(raw);
+  if (schrift) out.push({ stichwort: schrift });
+  for (const { ohne, re } of TEIL_STICHWORTE) {
+    if (ohne.some((id) => erkannt.has(id))) continue;
+    const m = re.exec(raw);
+    if (m && NACH_TEIL.test(raw.slice(0, m.index))) out.push({ stichwort: m[0] });
+  }
+  return out;
 }
 
 function conflictResolutionFor(oberKategorieId: string, kategorieId: string): string {
@@ -794,13 +877,11 @@ function extractPhasesFromArrangement(data: Pick<FmtData, 'bausteine' | 'ketten'
       return;
     }
     if (n.typ === 'Wiederkehr' && typeof n.baustein === 'string') {
-      const b = blocksById.get(n.baustein);
-      const single = typeof n.dauerMin === 'number' ? n.dauerMin : (b?.dauerMin ?? 10);
-      const count = typeof n.anzahl === 'number' && n.anzahl > 0 ? n.anzahl : 1;
+      const zeile = wiederkehrZeile(n as unknown as WiederkehrNode, blocksById.get(n.baustein));
       out.push({
         key: `step-${out.length}`,
-        phaseLabel: n.ausserhalbBudget ? `Wiederkehr in Folgestunden (${count}× à ${single} min)` : `Wiederkehr (${count}× à ${single} min)`,
-        durationMin: n.ausserhalbBudget ? 0 : single * count,
+        phaseLabel: zeile.phaseLabel,
+        durationMin: zeile.durationMin,
         baustein: n.baustein,
         lernfunktion: 'konsolidierung',
         locked: true
@@ -956,6 +1037,78 @@ function contextualizeMeasureForBlock(
 }
 
 /**
+ * Learner groups of an adaptation: the given ones ('explizit'), those read from the text ('erkannt', with the rest of
+ * the class as 'erkannt+regelniveau') or, without any, three standard groups ('standard-heterogenitaet').
+ */
+export function gruppenAufloesen(input: Pick<AdaptScenarioInput, 'gruppen' | 'lerngruppenText' | 'scenarioText'>): {
+  resolvedGroups: AdaptGroupInput[];
+  signalsByGroupId: Record<string, string[]>;
+  gruppenQuelle: AdaptScenarioResult['kontext']['gruppenQuelle'];
+} {
+  // Resolve learner groups cleanly without attaching unrelated clinical persona traits to detected subgroups
+  if (input.gruppen && input.gruppen.length > 0) return { resolvedGroups: input.gruppen, signalsByGroupId: {}, gruppenQuelle: 'explizit' };
+  const detected = detectLearnerGroupsFromText(input.lerngruppenText || input.scenarioText || '');
+  const signalsByGroupId = detected.signalsByGroupId;
+  if (detected.groups.length >= 2) return { resolvedGroups: detected.groups, signalsByGroupId, gruppenQuelle: 'erkannt' };
+  if (detected.groups.length === 1) {
+    return {
+      resolvedGroups: [detected.groups[0], { id: 'regel', label: 'Regelgruppe (übrige Klasse)', personaId: 'average' }],
+      signalsByGroupId,
+      gruppenQuelle: 'erkannt+regelniveau'
+    };
+  }
+  return {
+    resolvedGroups: [
+      {
+        id: 'basis',
+        label: 'Basisunterstützung & Strukturbedarf',
+        selectedValues: {
+          vorwissen: 'vorwissen-gering',
+          strukturierung: 'strukturierung-stark',
+          sprachkompetenz: 'sprachkompetenz-mittel',
+          denkverarbeitung: 'denkverarbeitung-langsam'
+        }
+      },
+      { id: 'regel', label: 'Regelgruppe', personaId: 'average' },
+      { id: 'vertiefung', label: 'Vertiefung & Leistungsstark', personaId: 'highPerforming' }
+    ],
+    signalsByGroupId,
+    gruppenQuelle: 'standard-heterogenitaet'
+  };
+}
+
+/**
+ * Groups of the subgroup decision (teilgruppen.json): profile per group from its values and the traits read from its
+ * text; blocked traits are reported per group.
+ */
+export function anpassungsgruppen(
+  teilgruppen: FmtData['teilgruppen'],
+  resolvedGroups: AdaptGroupInput[]
+): { gruppen: MethodAdjustmentGroup[]; gesperrt: AdaptScenarioResult['gesperrt'] } {
+  const gesperrt: AdaptScenarioResult['gesperrt'] = [];
+  const gruppen: MethodAdjustmentGroup[] = resolvedGroups.map((g) => {
+    const det = g.text ? detectMatrixTraitsFromText(g.text, { gesperrt: teilgruppen.gesperrt }) : null;
+    const selectedValues = { ...(det?.selectedValues || {}), ...(g.selectedValues || {}) };
+    const isMain = isRegularGroupId(g.id);
+    const gesperrtGenannt = bereinigeProfil({ id: g.id, label: g.label, selectedValues }, teilgruppen).gesperrt;
+    if (!isMain && (gesperrtGenannt.length || det?.gesperrt.length)) gesperrt.push({ gruppe: g.label, text: teilgruppen.gesperrtText });
+    // Traits read from the group's text are named; with a core list, they join it.
+    const genannt = g.genannt ? [...g.genannt, ...Object.values(det?.selectedValues || {})] : undefined;
+    return {
+      id: g.id,
+      label: g.label,
+      isMain,
+      personaId: g.personaId,
+      ...(Object.keys(selectedValues).length ? { selectedValues } : {}),
+      ...(genannt ? { genannt } : {}),
+      ...(g.ohneSchrift?.length ? { ohneSchrift: g.ohneSchrift } : {}),
+      ...(g.ohneBewegung ? { ohneBewegung: true } : {})
+    };
+  });
+  return { gruppen, gesperrt };
+}
+
+/**
  * Zero-LLM end-to-end scenario differentiation & adaptation engine (< 5 ms).
  * Works seamlessly for BOTH standalone free-text scenarios (chat / MCP / API / /differenzierung),
  * direct single-method adaptation (`baustein`), AND structured FMT arrangements from the Baukasten.
@@ -982,44 +1135,7 @@ export function adaptScenario(
       ? ['unterricht-sofort', 'material-planung', 'organisation-system']
       : [...DEFAULT_CLASSROOM_LEVELS];
 
-  // Resolve learner groups cleanly without attaching unrelated clinical persona traits to detected subgroups
-  let resolvedGroups: AdaptGroupInput[] = [];
-  let signalsByGroupId: Record<string, string[]> = {};
-  let gruppenQuelle: AdaptScenarioResult['kontext']['gruppenQuelle'] = 'standard-heterogenitaet';
-
-  if (input.gruppen && input.gruppen.length > 0) {
-    resolvedGroups = input.gruppen;
-    gruppenQuelle = 'explizit';
-  } else {
-    const detected = detectLearnerGroupsFromText(input.lerngruppenText || input.scenarioText || '');
-    signalsByGroupId = detected.signalsByGroupId;
-    if (detected.groups.length >= 2) {
-      resolvedGroups = detected.groups;
-      gruppenQuelle = 'erkannt';
-    } else if (detected.groups.length === 1) {
-      resolvedGroups = [
-        detected.groups[0],
-        { id: 'regel', label: 'Regelgruppe (übrige Klasse)', personaId: 'average' }
-      ];
-      gruppenQuelle = 'erkannt+regelniveau';
-    } else {
-      resolvedGroups = [
-        {
-          id: 'basis',
-          label: 'Basisunterstützung & Strukturbedarf',
-          selectedValues: {
-            vorwissen: 'vorwissen-gering',
-            strukturierung: 'strukturierung-stark',
-            sprachkompetenz: 'sprachkompetenz-mittel',
-            denkverarbeitung: 'denkverarbeitung-langsam'
-          }
-        },
-        { id: 'regel', label: 'Regelgruppe', personaId: 'average' },
-        { id: 'vertiefung', label: 'Vertiefung & Leistungsstark', personaId: 'highPerforming' }
-      ];
-      gruppenQuelle = 'standard-heterogenitaet';
-    }
-  }
+  const { resolvedGroups, signalsByGroupId, gruppenQuelle } = gruppenAufloesen(input);
 
   const constraints = {
     ebenen: aktiveEbenen,
@@ -1085,26 +1201,7 @@ export function adaptScenario(
 
   // Subgroup decision (teilgruppen.json): profile per group from its values and the traits read from its text.
   const regelsatz: TeilgruppenRegelwerk = { teilgruppen: data.teilgruppen, regeln: data.regeln, schemes: data.schemes };
-  const gesperrt: AdaptScenarioResult['gesperrt'] = [];
-  const adjustmentGroups: MethodAdjustmentGroup[] = resolvedGroups.map((g) => {
-    const det = g.text ? detectMatrixTraitsFromText(g.text, { gesperrt: data.teilgruppen.gesperrt }) : null;
-    const selectedValues = { ...(det?.selectedValues || {}), ...(g.selectedValues || {}) };
-    const isMain = isRegularGroupId(g.id);
-    const gesperrtGenannt = bereinigeProfil({ id: g.id, label: g.label, selectedValues }, data.teilgruppen).gesperrt;
-    if (!isMain && (gesperrtGenannt.length || det?.gesperrt.length)) gesperrt.push({ gruppe: g.label, text: data.teilgruppen.gesperrtText });
-    // Traits read from the group's text are named; with a core list, they join it.
-    const genannt = g.genannt ? [...g.genannt, ...Object.values(det?.selectedValues || {})] : undefined;
-    return {
-      id: g.id,
-      label: g.label,
-      isMain,
-      personaId: g.personaId,
-      ...(Object.keys(selectedValues).length ? { selectedValues } : {}),
-      ...(genannt ? { genannt } : {}),
-      ...(g.ohneSchrift?.length ? { ohneSchrift: g.ohneSchrift } : {}),
-      ...(g.ohneBewegung ? { ohneBewegung: true } : {})
-    };
-  });
+  const { gruppen: adjustmentGroups, gesperrt } = anpassungsgruppen(data.teilgruppen, resolvedGroups);
   const adjustmentConstraints = {
     maxTechnik,
     ohneInternet,

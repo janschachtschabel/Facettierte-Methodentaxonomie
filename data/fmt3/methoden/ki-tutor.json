@@ -1,0 +1,474 @@
+{
+ "kennung": "ki-tutor",
+ "name": "KI-Tutor mit sokratischen Leitplanken",
+ "alternativnamen": [
+  "Sokratischer KI-Tutor",
+  "KI-Lernbegleiter"
+ ],
+ "kurzbeschreibung": "Dialogische Einzelübung mit einem KI-System, das über Leitplanken gestufte Hinweise und Rückfragen statt fertiger Lösungen gibt.",
+ "status_2_1": "kuratiert",
+ "suchfaehig": "pilot",
+ "korrekturen": [
+  25
+ ],
+ "zusammenfuehrung": null,
+ "merkmale": [
+  {
+   "merkmal": "F03",
+   "wert": "act.execute_procedure",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "setzung (Pilot)",
+   "quelle": "setzung:fmt07-pilot"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.recall",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "setzung (Pilot)",
+   "quelle": "setzung:fmt07-pilot"
+  },
+  {
+   "merkmal": "F14",
+   "wert": {
+    "min": 1,
+    "max": null
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "korrigiert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#gruppeMin/gruppeMax",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F37",
+   "wert": {
+    "art": "duration.active",
+    "min_s": 900,
+    "max_s": 2700
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#dauerMin/dauerMax",
+   "kraft": "hart",
+   "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+  },
+  {
+   "merkmal": "F41",
+   "wert": {
+    "ressource": "geraet",
+    "je": "person"
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#technik",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F40",
+   "wert": "cap.network_access",
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#internet",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F44",
+   "wert": {
+    "bedingung": "ki_nutzung",
+    "wert": true
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#ki"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "einzeln",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#interaktion"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.symbolic",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#repraesentation"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.iconic",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#repraesentation"
+  },
+  {
+   "merkmal": "F26",
+   "wert": "space.distributed",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#raumzeit"
+  },
+  {
+   "merkmal": "F27",
+   "wert": "timing.simultaneous",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#raumzeit"
+  },
+  {
+   "merkmal": "F27",
+   "wert": "timing.independent",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#raumzeit"
+  },
+  {
+   "merkmal": "F48",
+   "wert": "knowledge.conceptual",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#aufgabe"
+  },
+  {
+   "merkmal": "F48",
+   "wert": "knowledge.procedural",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#aufgabe"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "verstehen"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "konsolidierung"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "interaktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "world_reference",
+    "wert_2_1": "gegenstand"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#weltbezug",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "guidance_profile",
+    "wert_2_1": "geleitet"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:ki-tutor.json#anleitung",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F46",
+   "wert": {
+    "granularitaet": "activity",
+    "reichweite_2_1": "r2"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "abgeleitet",
+   "quelle": "app-2.1@633e460:ki-tutor.json#reichweite"
+  }
+ ],
+ "vorschlaege_2_2": {
+  "werte": {
+   "wissensart_d1": "konzepte|prozeduren"
+  },
+  "pruefstatus": {
+   "raum_pruefstatus": "unknown",
+   "schrift_pruefstatus": "unknown",
+   "termine_pruefstatus": "unknown",
+   "fachausstattung_pruefstatus": "unknown",
+   "d1_pruefstatus": "unreviewed"
+  },
+  "harte_filter_freigegeben": false,
+  "pruefreihenfolge": "strukturelle_pruefanlaesse",
+  "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt.",
+  "abweichung_zum_bestand": [],
+  "quelle": "FMT 2.2 Prüfliste 303"
+ },
+ "evidenz": [
+  {
+   "grad": "C",
+   "befund": "Gut gestalteter KI-Tutor übertraf aktives Lernen im Präsenzkurs",
+   "geltung": "Hochschulphysik, N = 194, ein Standort",
+   "quelle": "Kestin et al. 2025",
+   "richtung_vorschlag": "unklar",
+   "review": "unreviewed"
+  },
+  {
+   "grad": "C",
+   "befund": "Tutor mit Leitplanken: Übungsleistung +127 %, in der Prüfung ohne KI kein Unterschied zur Kontrollgruppe",
+   "geltung": "Mathematik, Sekundarstufe, Türkei",
+   "quelle": "Bastani et al. 2025",
+   "richtung_vorschlag": "kein Unterschied",
+   "review": "unreviewed"
+  }
+ ],
+ "operativ": [
+  {
+   "variant_id": "ki-tutor",
+   "pattern_id": "ki-tutor",
+   "granularity": "activity",
+   "source_refs": [
+    "repo:ki-tutor.json"
+   ],
+   "label": "KI-Tutor mit sokratischen Leitplanken",
+   "facts": [
+    {
+     "key": "actions",
+     "value": [
+      {
+       "actor": "learners",
+       "action": "act.execute_procedure",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.recall",
+       "object": "param:gegenstand"
+      }
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "ai_use",
+     "value": true,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "grouping",
+     "value": [
+      "einzel"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "allowed_contexts",
+     "value": [
+      "asynchron",
+      "distanz",
+      "synchron"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "methods",
+     "value": [
+      "funktion:verstehen",
+      "funktion:konsolidierung",
+      "darstellung:symbolisch",
+      "darstellung:ikonisch"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "choice_options",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "ai_use",
+     "value": true,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "evidence_channels",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "scope_complete",
+     "value": true,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "material_types",
+     "value": [
+      "geraet"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ],
+     "coverage": "complete"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "ki-tutor:zeit",
+     "key": "available_time_seconds",
+     "operator": "ge",
+     "expected": 900,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ]
+    },
+    {
+     "id": "ki-tutor:gruppe-max",
+     "key": "participants",
+     "operator": "le",
+     "expected": 10000,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ]
+    },
+    {
+     "id": "ki-tutor:geraete",
+     "key": "devices",
+     "operator": "ge",
+     "expected": "param:teilnehmende",
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ]
+    },
+    {
+     "id": "ki-tutor:netz",
+     "key": "network",
+     "operator": "eq",
+     "expected": true,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:ki-tutor.json"
+     ]
+    }
+   ],
+   "coverage": {
+    "key": "scope_complete",
+    "value": true,
+    "scope": {},
+    "state": "known",
+    "review": "unreviewed",
+    "source_refs": [
+     "curation:fmt07"
+    ],
+    "coverage": "complete"
+   },
+   "_vorbereitung": 60
+  }
+ ],
+ "kuration_offen": [
+  "F03 fachlich bestätigen (Pilotsetzung, ungeprüft)",
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
+ ]
+}

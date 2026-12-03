@@ -1,0 +1,25 @@
+{
+ "id": "fmt-gegenproben",
+ "version": "3.0.0",
+ "regel": "Eine Gegenprobe wird vor ihrem ersten Lauf eingefroren (Prüfsumme und Zeitpunkt). Nach dem ersten Lauf gilt sie als verbraucht und bleibt als Regression im Prüfsatz; Zahlen auf ihr sind Entwicklungsmessungen, keine Validierung (Q-G08, Q-G09, Q-N26).",
+ "saetze": [
+  {
+   "satz": "holdout",
+   "datei": "fmt092/holdout092.py",
+   "sha256": "fbfd616a22c703a03418152f70866cb46865f2ca0bc46200440c65756c575a43",
+   "eingefroren": "2026-11-30T15:56:26Z",
+   "erster_lauf": "FMT 0.9.2",
+   "status": "verbraucht, Regression"
+  },
+  {
+   "satz": "holdout093",
+   "datei": "fmt093/holdout093.py",
+   "sha256": "c27087f7f0ebba7fdbc3ec09240e345347690ec8a668778ca330b848e854ecf1",
+   "eingefroren": "2026-11-30T21:27:20Z",
+   "erster_lauf": "FMT 0.9.3",
+   "status": "verbraucht, Regression"
+  }
+ ],
+ "unverbraucht": [],
+ "naechster_satz": "Für G6 schreibt eine nicht beteiligte Fachperson einen neuen Satz nach fmt30/regeln/validierungssatz_vorgabe_3.0.json; er wird vor dem ersten Lauf hier mit Prüfsumme eingetragen."
+}

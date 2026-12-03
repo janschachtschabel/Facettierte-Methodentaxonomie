@@ -1,0 +1,475 @@
+{
+ "kennung": "mooc-kursformat",
+ "name": "Offener Online-Kurs (MOOC / Selbstlernkurs)",
+ "alternativnamen": [
+  "MOOC",
+  "Online-Selbstlernmodul"
+ ],
+ "kurzbeschreibung": "Modularer, zeit- und ortsunabhängiger Online-Kurs aus kurzen Erklärvideos, automatisierten Selbsttests, Diskussionsforen und Peer-Aufgaben.",
+ "status_2_1": "entwurf",
+ "suchfaehig": "nein",
+ "korrekturen": [],
+ "zusammenfuehrung": null,
+ "merkmale": [
+  {
+   "merkmal": "F14",
+   "wert": {
+    "min": 1,
+    "max": 500
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#gruppeMin/gruppeMax",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F37",
+   "wert": {
+    "art": "duration.active",
+    "min_s": 18000,
+    "max_s": 108000
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#dauerMin/dauerMax",
+   "kraft": "hart",
+   "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+  },
+  {
+   "merkmal": "F15",
+   "wert": "cap.read_content",
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#schriftbedarf",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F41",
+   "wert": {
+    "ressource": "geraet",
+    "je": "person"
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#technik",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F40",
+   "wert": "cap.network_access",
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#internet",
+   "kraft": "hart"
+  },
+  {
+   "merkmal": "F39",
+   "wert": {
+    "termine_min": 2
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#termineMin",
+   "hinweis": "Mindestzahl der Termine; ein notwendiger Abstand ist nicht belegt"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "einzeln",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#interaktion"
+  },
+  {
+   "merkmal": "F18",
+   "wert": "kleingruppe (ohne Struktur)",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#interaktion"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.iconic",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#repraesentation"
+  },
+  {
+   "merkmal": "F24",
+   "wert": "repr.symbolic",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#repraesentation"
+  },
+  {
+   "merkmal": "F26",
+   "wert": "space.distributed",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#raumzeit"
+  },
+  {
+   "merkmal": "F27",
+   "wert": "timing.independent",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#raumzeit"
+  },
+  {
+   "merkmal": "F48",
+   "wert": "knowledge.factual",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#aufgabe"
+  },
+  {
+   "merkmal": "F48",
+   "wert": "knowledge.conceptual",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#aufgabe"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "erwerb"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "konsolidierung"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "legacy_learning_functions",
+    "wert_2_1": "diagnose"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#lernfunktion",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "aktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "icap",
+    "wert_2_1": "konstruktiv"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#engagement",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "world_reference",
+    "wert_2_1": "gegenstand"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#weltbezug",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "guidance_profile",
+    "wert_2_1": "explizit"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#anleitung",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "guidance_profile",
+    "wert_2_1": "geleitet"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#anleitung",
+   "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+  },
+  {
+   "merkmal": "F46",
+   "wert": {
+    "granularitaet": "programme",
+    "reichweite_2_1": "r4"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "abgeleitet",
+   "quelle": "app-2.1@633e460:mooc-kursformat.json#reichweite"
+  }
+ ],
+ "vorschlaege_2_2": {
+  "werte": {
+   "schriftbedarf_vorschlag": "liest",
+   "termineMin_vorschlag": "2",
+   "wissensart_d1": "fakten|konzepte"
+  },
+  "pruefstatus": {
+   "raum_pruefstatus": "unknown",
+   "schrift_pruefstatus": "unreviewed",
+   "termine_pruefstatus": "unreviewed",
+   "fachausstattung_pruefstatus": "unknown",
+   "d1_pruefstatus": "unreviewed"
+  },
+  "harte_filter_freigegeben": false,
+  "pruefreihenfolge": "strukturelle_pruefanlaesse",
+  "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | termineMin stammt aus Reichweite/Dauer-Heuristik; ein notwendiger Abstand zwischen Terminen ist dadurch nicht belegt.",
+  "abweichung_zum_bestand": [],
+  "quelle": "FMT 2.2 Prüfliste 303"
+ },
+ "evidenz": [
+  {
+   "grad": "C",
+   "befund": "Etablierte Praxisform zur Schließung unterrepräsentierter FMT-Dimensionen; spezifische Meta-Analysen fehlen.",
+   "geltung": "Deutschsprachiger Schul-, Berufs- und Hochschulbereich",
+   "quelle": "Meyer 1987; Mühlhausen 2023",
+   "richtung_vorschlag": "unklar",
+   "review": "unreviewed"
+  }
+ ],
+ "operativ": [
+  {
+   "variant_id": "mooc-kursformat",
+   "pattern_id": "mooc-kursformat",
+   "granularity": "programme",
+   "source_refs": [
+    "repo:mooc-kursformat.json"
+   ],
+   "label": "Offener Online-Kurs (MOOC / Selbstlernkurs)",
+   "facts": [
+    {
+     "key": "grouping",
+     "value": [
+      "einzel",
+      "kleingruppe-unstrukturiert"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "allowed_contexts",
+     "value": [
+      "asynchron",
+      "distanz"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "methods",
+     "value": [
+      "funktion:erwerb",
+      "funktion:konsolidierung",
+      "funktion:diagnose",
+      "darstellung:ikonisch",
+      "darstellung:symbolisch"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "choice_options",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "ai_use",
+     "value": false,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "evidence_channels",
+     "value": [],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "scope_complete",
+     "value": true,
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "material_types",
+     "value": [
+      "geraet"
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ],
+     "coverage": "complete"
+    }
+   ],
+   "requirements": [
+    {
+     "id": "mooc-kursformat:zeit",
+     "key": "available_time_seconds",
+     "operator": "ge",
+     "expected": 18000,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ]
+    },
+    {
+     "id": "mooc-kursformat:gruppe-max",
+     "key": "participants",
+     "operator": "le",
+     "expected": 500,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ]
+    },
+    {
+     "id": "mooc-kursformat:lesen",
+     "key": "supports_reading",
+     "operator": "eq",
+     "expected": true,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ]
+    },
+    {
+     "id": "mooc-kursformat:geraete",
+     "key": "devices",
+     "operator": "ge",
+     "expected": "param:teilnehmende",
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ]
+    },
+    {
+     "id": "mooc-kursformat:netz",
+     "key": "network",
+     "operator": "eq",
+     "expected": true,
+     "force": "hard",
+     "scope": {},
+     "subject": "context",
+     "source_refs": [
+      "repo:mooc-kursformat.json"
+     ]
+    }
+   ],
+   "coverage": {
+    "key": "scope_complete",
+    "value": true,
+    "scope": {},
+    "state": "known",
+    "review": "unreviewed",
+    "source_refs": [
+     "methodendatenbank:3.0"
+    ],
+    "coverage": "complete"
+   },
+   "_vorbereitung": 120
+  }
+ ],
+ "kuration_offen": [
+  "F03 setzen: keine Lernhandlung vorhanden",
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
+ ]
+}

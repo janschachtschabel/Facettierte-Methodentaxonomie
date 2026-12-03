@@ -1,0 +1,68 @@
+{
+ "id": "representation_forms",
+ "version": "3.0.0",
+ "label_de": "Form der Darstellung",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "repr.enactive",
+   "pref_label_de": "Enaktiv",
+   "definition_de": "Der Gegenstand wird durch eigenes oder nachvollzogenes Handeln repräsentiert.",
+   "counterexample_de": "Ein Bild einer Handlung ist allein keine enaktive Darstellung.",
+   "aliases": [
+    {
+     "label_de": "handelnd",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Nicht jede Bewegung repräsentiert den fachlichen Gegenstand; konkrete Beziehung benennen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture",
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "repr.iconic",
+   "pref_label_de": "Ikonisch",
+   "definition_de": "Darstellung über bildhafte oder strukturelle Ähnlichkeit, etwa Zeichnung, Diagramm oder Modellansicht.",
+   "counterexample_de": "Ein rein konventionelles Buchstabenkürzel wird allein durch seine Sichtbarkeit nicht ikonisch.",
+   "aliases": [
+    {
+     "label_de": "bildlich",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Eine Darstellung kann zusätzlich symbolische Elemente enthalten; daraus folgt keine bestimmte Zugänglichkeit.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture",
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "repr.symbolic",
+   "pref_label_de": "Symbolisch",
+   "definition_de": "Darstellung durch konventionelle Zeichen oder Sprache.",
+   "counterexample_de": "Ein Modell wird allein wegen seiner Materialität als symbolischer Text behandelt.",
+   "aliases": [
+    {
+     "label_de": "zeichenbasiert",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Kann gesprochen, geschrieben oder taktil vermittelt werden; kein automatischer Lese-/Schreibbedarf.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture",
+    "legacy_facets"
+   ]
+  }
+ ]
+}

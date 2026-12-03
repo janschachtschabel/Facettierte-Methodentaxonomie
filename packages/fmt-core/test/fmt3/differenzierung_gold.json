@@ -1,0 +1,4151 @@
+{
+ "hinweis": "Erzeugt mit python3 -I aus differenzierung30.py (Referenz, MUT leer); nie von Hand ändern.",
+ "faelle": [
+  {
+   "id": "B2",
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A2": {
+      "art": "methodenwechsel",
+      "teilgruppe": "tg:hoeren",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     },
+     "A1": {
+      "art": "zugang",
+      "teilgruppe": "tg:hoeren",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:hoeren": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "A1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "B2u",
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A2": {
+      "art": "methodenwechsel",
+      "teilgruppe": "tg:hoeren",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     },
+     "A1": {
+      "art": "zugang",
+      "teilgruppe": "tg:hoeren",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:hoeren": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "A1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "unbelegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "B5",
+   "ergebnis": {
+    "personen_mit_bedarf": 3,
+    "zaehlung": "exakt",
+    "anpassungen": {},
+    "teilgruppen": {
+     "tg:bewegung": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     },
+     "tg:hoeren": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "B5b",
+   "ergebnis": {
+    "personen_mit_bedarf": 2,
+    "zaehlung": "exakt",
+    "anpassungen": {},
+    "teilgruppen": {
+     "tg:bewegung": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     },
+     "tg:hoeren": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "B5c",
+   "fehler": "Überlappung ['tg:bewegung', 'tg:hoeren'] größer als eine ihrer Teilgruppen"
+  },
+  {
+   "id": "B6",
+   "ergebnis": {
+    "personen_mit_bedarf": 3,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:lesen",
+      "deckt": "cap.read_content",
+      "zulaessig": false,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Übernimmt ['cap.read_content'], das selbst Lernziel oder Prüfgegenstand ist (F22).",
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:lesen": {
+      "bedarfe": {
+       "cap.read_content": {
+        "vorrang": null,
+        "status": "nicht gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": null
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "offen",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "nicht gedeckt",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben.",
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "B6b",
+   "ergebnis": {
+    "personen_mit_bedarf": 3,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:lesen",
+      "deckt": "cap.read_content",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:lesen": {
+      "bedarfe": {
+       "cap.read_content": {
+        "vorrang": "A1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "B7",
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "rolle",
+      "teilgruppe": "tg:bewegung",
+      "deckt": "cap.relocate",
+      "zulaessig": false,
+      "zielwirkung": "verändert",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Passive oder andere Rolle: verlangte Handlung ['act.investigate'] wird nicht selbst ausgeführt. Nur mit ausdrücklicher Zustimmung der Lehrkraft (F50, D6).",
+       "Passive oder andere Rolle: verlangte Handlung ['act.investigate'] wird nicht selbst ausgeführt."
+      ]
+     },
+     "A2": {
+      "art": "zugang",
+      "teilgruppe": "tg:bewegung",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:bewegung": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A2",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "B7b",
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "rolle",
+      "teilgruppe": "tg:bewegung",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "verändert",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Passive oder andere Rolle: verlangte Handlung ['act.investigate'] wird nicht selbst ausgeführt."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:bewegung": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A1",
+        "status": "gedeckt mit Zieländerung (Zustimmung)",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "unbelegt"
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben.",
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "B8",
+   "ergebnis": {
+    "personen_mit_bedarf": 2,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:a",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": false,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe.",
+       "Ressourcenkonflikt mit einer gleichzeitigen Anpassung (D5)."
+      ]
+     },
+     "A2": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:b",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": false,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe.",
+       "Ressourcenkonflikt mit einer gleichzeitigen Anpassung (D5)."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:a": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "konflikt",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Ressourcenkonflikt: Durchführbarkeit nicht gegeben (D5)."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     },
+     "tg:b": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "A2",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "konflikt",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Ressourcenkonflikt: Durchführbarkeit nicht gegeben (D5)."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [
+     {
+      "ressource": "aufsicht:zweitkraft",
+      "phase": "phase:praesenz",
+      "anpassungen": [
+       "A1",
+       "A2"
+      ],
+      "kapazitaet": 1
+     }
+    ],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "B8b",
+   "ergebnis": {
+    "personen_mit_bedarf": 2,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:a",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     },
+     "A2": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:b",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:a": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     },
+     "tg:b": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "A2",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "B9",
+   "ergebnis": {
+    "personen_mit_bedarf": 2,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:s",
+      "deckt": "cap.create_text",
+      "zulaessig": false,
+      "zielwirkung": "verändert",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "verlangte Handlung ['act.justify'] wird nicht selbst ausgeführt. Nur mit ausdrücklicher Zustimmung der Lehrkraft (F50, D6).",
+       "verlangte Handlung ['act.justify'] wird nicht selbst ausgeführt."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:s": {
+      "bedarfe": {
+       "cap.create_text": {
+        "vorrang": null,
+        "status": "nicht gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": null
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "offen",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "nicht gedeckt",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben.",
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "B9b",
+   "ergebnis": {
+    "personen_mit_bedarf": 2,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:s",
+      "deckt": "cap.create_text",
+      "zulaessig": true,
+      "zielwirkung": "verändert",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "verlangte Handlung ['act.justify'] wird nicht selbst ausgeführt."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:s": {
+      "bedarfe": {
+       "cap.create_text": {
+        "vorrang": "A1",
+        "status": "gedeckt mit Zieländerung (Zustimmung)",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "unbelegt"
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben.",
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "D1",
+   "fehler": "Teilgruppe tg:x größer als die Lerngruppe"
+  },
+  {
+   "id": "D3",
+   "fehler": "A1: Art muss eine von ['zugang', 'unterstuetzung', 'rolle', 'methodenwechsel'] sein (D3)"
+  },
+  {
+   "id": "D7",
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {},
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": null,
+        "status": "nicht gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": null
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "offen",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "nicht gedeckt",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben.",
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "D7b",
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {},
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "E50a",
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     },
+     "A2": {
+      "art": "zugang",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "A2",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "unbelegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "E50b",
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "rolle",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.relocate",
+      "zulaessig": false,
+      "zielwirkung": "verändert",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Passive oder andere Rolle: verlangte Handlung ['act.investigate'] wird nicht selbst ausgeführt. Nur mit ausdrücklicher Zustimmung der Lehrkraft (F50, D6).",
+       "Passive oder andere Rolle: verlangte Handlung ['act.investigate'] wird nicht selbst ausgeführt."
+      ]
+     },
+     "A2": {
+      "art": "methodenwechsel",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A2",
+        "status": "gedeckt",
+        "hinweise": [
+         "Methodenwechsel nur, weil keine zulässige Anpassung 1–3 vorliegt."
+        ],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "unbelegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "F50",
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "zugang",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "unbekannt",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Was die Teilgruppe nach der Anpassung selbst tut, ist nicht angegeben."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "A1",
+        "status": "offen",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "unbelegt"
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben.",
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "N18",
+   "ergebnis": {
+    "personen_mit_bedarf": 4,
+    "zaehlung": "untere Schranke",
+    "anpassungen": {},
+    "teilgruppen": {
+     "tg:a": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     },
+     "tg:b": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     },
+     "tg:c": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "R1",
+   "ergebnis": {
+    "personen_mit_bedarf": 2,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "a1": {
+      "art": "zugang",
+      "teilgruppe": "g1",
+      "deckt": "cap.see_visual",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": false,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe.",
+       "Ressourcenkonflikt mit einer gleichzeitigen Anpassung (D5)."
+      ]
+     },
+     "a2": {
+      "art": "zugang",
+      "teilgruppe": "g2",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": false,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe.",
+       "Ressourcenkonflikt mit einer gleichzeitigen Anpassung (D5)."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "g1": {
+      "bedarfe": {
+       "cap.see_visual": {
+        "vorrang": "a1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "konflikt",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Ressourcenkonflikt: Durchführbarkeit nicht gegeben (D5)."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     },
+     "g2": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "a2",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "konflikt",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Ressourcenkonflikt: Durchführbarkeit nicht gegeben (D5)."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [
+     {
+      "ressource": "screen",
+      "phase": "phase:praesenz",
+      "anpassungen": [
+       "a1",
+       "a2"
+      ],
+      "kapazitaet": 1
+     }
+    ],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "V1",
+   "fehler": "Teilgruppenkennung 'tg:x' mehrfach"
+  },
+  {
+   "id": "V2",
+   "fehler": "Anpassungskennung 'A1' mehrfach"
+  },
+  {
+   "id": "V3",
+   "fehler": "Teilgruppe tg:x: anzahl muss eine ganze Zahl ≥ 1 sein"
+  },
+  {
+   "id": "V4",
+   "fehler": "anzahl muss eine ganze Zahl ≥ 1 sein"
+  },
+  {
+   "id": "V5",
+   "fehler": "A1: Zeitintervall der Ressource aufsicht ungültig (von < bis verlangt)"
+  },
+  {
+   "id": "V6",
+   "fehler": "A1: Zeitintervall der Ressource aufsicht ungültig (von < bis verlangt)"
+  },
+  {
+   "id": "V7",
+   "fehler": "unbekannte Handlung 'act.erfunden'"
+  },
+  {
+   "id": "V8",
+   "fehler": "A1: unbekannte Handlung 'act.zuschauen'"
+  },
+  {
+   "id": "V9",
+   "fehler": "Teilgruppe tg:x: unbekannter Bedarf 'cap.lesen'"
+  },
+  {
+   "id": "V10",
+   "fehler": "A1: beleg braucht review (reviewed | unreviewed) und quelle"
+  },
+  {
+   "id": "V11",
+   "fehler": "verfuegbar aufsicht: Kapazität muss eine ganze Zahl ≥ 0 sein"
+  }
+ ],
+ "zusatz": [
+  {
+   "id": "Z01",
+   "fall": "Überlappung größer als die kleinere, aber nicht als die größere Teilgruppe",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 5,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      },
+      {
+       "id": "b",
+       "anzahl": 2,
+       "bedarf": [
+        "cap.hear_spoken"
+       ]
+      }
+     ],
+     "ueberlappungen": [
+      {
+       "teilgruppen": [
+        "a",
+        "b"
+       ],
+       "anzahl": 3
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": []
+    },
+    "anpassungen": []
+   },
+   "fehler": "Überlappung ['a', 'b'] größer als eine ihrer Teilgruppen"
+  },
+  {
+   "id": "Z02",
+   "fall": "Überlappung mit unbekannter Teilgruppe",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 5,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      }
+     ],
+     "ueberlappungen": [
+      {
+       "teilgruppen": [
+        "a",
+        "zz"
+       ],
+       "anzahl": 1
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": []
+    },
+    "anpassungen": []
+   },
+   "fehler": "Überlappung ['a', 'zz']: genau zwei bekannte Teilgruppen nötig"
+  },
+  {
+   "id": "Z03",
+   "fall": "Überlappung mit drei Teilgruppen statt zwei",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 5,
+       "bedarf": []
+      },
+      {
+       "id": "b",
+       "anzahl": 5,
+       "bedarf": []
+      },
+      {
+       "id": "c",
+       "anzahl": 5,
+       "bedarf": []
+      }
+     ],
+     "ueberlappungen": [
+      {
+       "teilgruppen": [
+        "a",
+        "b",
+        "c"
+       ],
+       "anzahl": 1
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": []
+    },
+    "anpassungen": []
+   },
+   "fehler": "Überlappung ['a', 'b', 'c']: genau zwei bekannte Teilgruppen nötig"
+  },
+  {
+   "id": "Z04",
+   "fall": "Drei Teilgruppen, zwei Überlappungen über dieselbe Teilgruppe: untere Schranke",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 4,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      },
+      {
+       "id": "b",
+       "anzahl": 3,
+       "bedarf": [
+        "cap.hear_spoken"
+       ]
+      },
+      {
+       "id": "c",
+       "anzahl": 2,
+       "bedarf": [
+        "cap.see_visual"
+       ]
+      }
+     ],
+     "ueberlappungen": [
+      {
+       "teilgruppen": [
+        "a",
+        "b"
+       ],
+       "anzahl": 1
+      },
+      {
+       "teilgruppen": [
+        "a",
+        "c"
+       ],
+       "anzahl": 2
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": []
+    },
+    "anpassungen": []
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 6,
+    "zaehlung": "untere Schranke",
+    "anpassungen": {},
+    "teilgruppen": {
+     "a": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     },
+     "b": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     },
+     "c": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z05",
+   "fall": "Zwei disjunkte Überlappungen: exakt",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 4,
+       "bedarf": []
+      },
+      {
+       "id": "b",
+       "anzahl": 3,
+       "bedarf": []
+      },
+      {
+       "id": "c",
+       "anzahl": 2,
+       "bedarf": []
+      },
+      {
+       "id": "d",
+       "anzahl": 2,
+       "bedarf": []
+      }
+     ],
+     "ueberlappungen": [
+      {
+       "teilgruppen": [
+        "a",
+        "b"
+       ],
+       "anzahl": 1
+      },
+      {
+       "teilgruppen": [
+        "c",
+        "d"
+       ],
+       "anzahl": 2
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": []
+    },
+    "anpassungen": []
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 8,
+    "zaehlung": "exakt",
+    "anpassungen": {},
+    "teilgruppen": {
+     "a": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     },
+     "b": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     },
+     "c": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     },
+     "d": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z06",
+   "fall": "Methodenwechsel als Vorrang mit Hinweis, weil die Hilfe das Ziel übernimmt",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:h",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.hear_spoken"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.hear_spoken"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "M1",
+      "teilgruppe": "tg:h",
+      "art": "methodenwechsel",
+      "deckt": "cap.hear_spoken",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     },
+     {
+      "id": "U1",
+      "teilgruppe": "tg:h",
+      "art": "unterstuetzung",
+      "deckt": "cap.hear_spoken",
+      "mittel": "m",
+      "uebernimmt": [
+       "act.describe"
+      ],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "M1": {
+      "art": "methodenwechsel",
+      "teilgruppe": "tg:h",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     },
+     "U1": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:h",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": false,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Übernimmt ['act.describe'], das selbst Lernziel oder Prüfgegenstand ist (F22).",
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:h": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "M1",
+        "status": "gedeckt",
+        "hinweise": [
+         "Methodenwechsel nur, weil keine zulässige Anpassung 1–3 vorliegt."
+        ],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z07",
+   "fall": "Methodenwechsel ohne Alternative: kein Hinweis",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:h",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.hear_spoken"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.hear_spoken"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "M1",
+      "teilgruppe": "tg:h",
+      "art": "methodenwechsel",
+      "deckt": "cap.hear_spoken",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "M1": {
+      "art": "methodenwechsel",
+      "teilgruppe": "tg:h",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:h": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "M1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z08",
+   "fall": "Zwei Bedarfe mit unterschiedlichem Stand (gedeckt, nicht gedeckt) und einer offen",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:m",
+       "anzahl": 2,
+       "bedarf": [
+        "cap.relocate",
+        "cap.hear_spoken",
+        "cap.see_visual"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.relocate",
+      "cap.hear_spoken",
+      "cap.see_visual"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "tg:m",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     },
+     {
+      "id": "A2",
+      "teilgruppe": "tg:m",
+      "art": "zugang",
+      "deckt": "cap.see_visual",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": null,
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 2,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "zugang",
+      "teilgruppe": "tg:m",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     },
+     "A2": {
+      "art": "zugang",
+      "teilgruppe": "tg:m",
+      "deckt": "cap.see_visual",
+      "zulaessig": true,
+      "zielwirkung": "unbekannt",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Was die Teilgruppe nach der Anpassung selbst tut, ist nicht angegeben."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:m": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       },
+       "cap.hear_spoken": {
+        "vorrang": null,
+        "status": "nicht gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": null
+       },
+       "cap.see_visual": {
+        "vorrang": "A2",
+        "status": "offen",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "offen",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "nicht gedeckt",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben.",
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z09",
+   "fall": "Zwei Bedarfe: gedeckt und offen (Handlung nachher unbekannt)",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:m",
+       "anzahl": 2,
+       "bedarf": [
+        "cap.relocate",
+        "cap.see_visual"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.relocate",
+      "cap.see_visual"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "tg:m",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     },
+     {
+      "id": "A2",
+      "teilgruppe": "tg:m",
+      "art": "zugang",
+      "deckt": "cap.see_visual",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": null
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 2,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "zugang",
+      "teilgruppe": "tg:m",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     },
+     "A2": {
+      "art": "zugang",
+      "teilgruppe": "tg:m",
+      "deckt": "cap.see_visual",
+      "zulaessig": true,
+      "zielwirkung": "unbekannt",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Was die Teilgruppe nach der Anpassung selbst tut, ist nicht angegeben."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:m": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       },
+       "cap.see_visual": {
+        "vorrang": "A2",
+        "status": "offen",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "unbelegt"
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben.",
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z10",
+   "fall": "Ressource mit Kapazität 2: drei gleichzeitige Nutzungen im Konflikt, getrennte Phase nicht",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      },
+      {
+       "id": "b",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.hear_spoken"
+       ]
+      },
+      {
+       "id": "c",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.see_visual"
+       ]
+      },
+      {
+       "id": "d",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.read_content"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.relocate",
+      "cap.hear_spoken",
+      "cap.see_visual",
+      "cap.read_content"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A3",
+      "teilgruppe": "c",
+      "art": "unterstuetzung",
+      "deckt": "cap.see_visual",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      },
+      "ressourcen": [
+       {
+        "id": "tablet",
+        "phase": "p1",
+        "von": 5,
+        "bis": 15
+       }
+      ]
+     },
+     {
+      "id": "A1",
+      "teilgruppe": "a",
+      "art": "unterstuetzung",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      },
+      "ressourcen": [
+       {
+        "id": "tablet",
+        "phase": "p1",
+        "von": 0,
+        "bis": 10
+       },
+       {
+        "id": "aufsicht",
+        "phase": "p1",
+        "von": 0,
+        "bis": 5
+       }
+      ]
+     },
+     {
+      "id": "A2",
+      "teilgruppe": "b",
+      "art": "unterstuetzung",
+      "deckt": "cap.hear_spoken",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      },
+      "ressourcen": [
+       {
+        "id": "tablet",
+        "phase": "p1",
+        "von": 8,
+        "bis": 12
+       }
+      ]
+     },
+     {
+      "id": "A4",
+      "teilgruppe": "d",
+      "art": "unterstuetzung",
+      "deckt": "cap.read_content",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      },
+      "ressourcen": [
+       {
+        "id": "tablet",
+        "phase": "p2",
+        "von": 0,
+        "bis": 10
+       },
+       {
+        "id": "aufsicht",
+        "phase": "p1",
+        "von": 5,
+        "bis": 9.5
+       }
+      ]
+     }
+    ],
+    "verfuegbar": {
+     "tablet": 2
+    }
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 4,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A3": {
+      "art": "unterstuetzung",
+      "teilgruppe": "c",
+      "deckt": "cap.see_visual",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": false,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe.",
+       "Ressourcenkonflikt mit einer gleichzeitigen Anpassung (D5)."
+      ]
+     },
+     "A1": {
+      "art": "unterstuetzung",
+      "teilgruppe": "a",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": false,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe.",
+       "Ressourcenkonflikt mit einer gleichzeitigen Anpassung (D5)."
+      ]
+     },
+     "A2": {
+      "art": "unterstuetzung",
+      "teilgruppe": "b",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": false,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe.",
+       "Ressourcenkonflikt mit einer gleichzeitigen Anpassung (D5)."
+      ]
+     },
+     "A4": {
+      "art": "unterstuetzung",
+      "teilgruppe": "d",
+      "deckt": "cap.read_content",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "a": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "konflikt",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Ressourcenkonflikt: Durchführbarkeit nicht gegeben (D5)."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     },
+     "b": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "A2",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "konflikt",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Ressourcenkonflikt: Durchführbarkeit nicht gegeben (D5)."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     },
+     "c": {
+      "bedarfe": {
+       "cap.see_visual": {
+        "vorrang": "A3",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "konflikt",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Ressourcenkonflikt: Durchführbarkeit nicht gegeben (D5)."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     },
+     "d": {
+      "bedarfe": {
+       "cap.read_content": {
+        "vorrang": "A4",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [
+     {
+      "ressource": "tablet",
+      "phase": "p1",
+      "anpassungen": [
+       "A1",
+       "A2",
+       "A3"
+      ],
+      "kapazitaet": 2
+     }
+    ],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z11",
+   "fall": "Ressource mit Kapazität 2: zwei gleichzeitige Nutzungen ohne Konflikt; Kapazität 0 bei einer Nutzung im Konflikt",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      },
+      {
+       "id": "b",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.hear_spoken"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.relocate",
+      "cap.hear_spoken"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "a",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      },
+      "ressourcen": [
+       {
+        "id": "tablet",
+        "phase": "p1",
+        "von": 0,
+        "bis": 10
+       },
+       {
+        "id": "raum",
+        "phase": "p1",
+        "von": 0,
+        "bis": 1
+       }
+      ]
+     },
+     {
+      "id": "A2",
+      "teilgruppe": "b",
+      "art": "zugang",
+      "deckt": "cap.hear_spoken",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      },
+      "ressourcen": [
+       {
+        "id": "tablet",
+        "phase": "p1",
+        "von": 0.5,
+        "bis": 10
+       }
+      ]
+     }
+    ],
+    "verfuegbar": {
+     "tablet": 2,
+     "raum": 0
+    }
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 2,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "zugang",
+      "teilgruppe": "a",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": false,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe.",
+       "Ressourcenkonflikt mit einer gleichzeitigen Anpassung (D5)."
+      ]
+     },
+     "A2": {
+      "art": "zugang",
+      "teilgruppe": "b",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "a": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "konflikt",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Ressourcenkonflikt: Durchführbarkeit nicht gegeben (D5)."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     },
+     "b": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "A2",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [
+     {
+      "ressource": "raum",
+      "phase": "p1",
+      "anpassungen": [
+       "A1"
+      ],
+      "kapazitaet": 0
+     }
+    ],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z12",
+   "fall": "Anpassung mit handlung_nachher null (unbekannt), belegt",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:x",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.read_content"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "tg:x",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": null,
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "zugang",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.read_content",
+      "zulaessig": true,
+      "zielwirkung": "unbekannt",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Was die Teilgruppe nach der Anpassung selbst tut, ist nicht angegeben."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {
+       "cap.read_content": {
+        "vorrang": "A1",
+        "status": "offen",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z13",
+   "fall": "Zieländerung mit Zustimmung über eine Rolle (passiv)",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.investigate",
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:x",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.investigate"
+     ],
+     "braucht": [
+      "cap.relocate"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "tg:x",
+      "art": "rolle",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.observe"
+      ],
+      "zustimmung_lehrkraft": true,
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "rolle",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "verändert",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Passive oder andere Rolle: verlangte Handlung ['act.describe', 'act.investigate'] wird nicht selbst ausgeführt."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A1",
+        "status": "gedeckt mit Zieländerung (Zustimmung)",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z14",
+   "fall": "Zieländerung mit Zustimmung über Unterstützung, unbelegt",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.investigate",
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:x",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.relocate"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "tg:x",
+      "art": "unterstuetzung",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "zustimmung_lehrkraft": true,
+      "beleg": {
+       "review": "unreviewed",
+       "quelle": "x"
+      }
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "verändert",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "verlangte Handlung ['act.investigate'] wird nicht selbst ausgeführt."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A1",
+        "status": "gedeckt mit Zieländerung (Zustimmung)",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "unbelegt"
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben.",
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z15",
+   "fall": "Zieländerung ohne Zustimmung, dazu Prüfbezug übernommen (F22)",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.investigate"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:x",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      }
+     ],
+     "pruefbezug": [
+      "cap.create_text",
+      "act.explain"
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.relocate"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "tg:x",
+      "art": "rolle",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.observe"
+      ],
+      "zustimmung_lehrkraft": false
+     },
+     {
+      "id": "A2",
+      "teilgruppe": "tg:x",
+      "art": "unterstuetzung",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [
+       "act.explain",
+       "cap.create_text",
+       "cap.guidance"
+      ],
+      "handlung_nachher": [
+       "act.investigate"
+      ]
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "rolle",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.relocate",
+      "zulaessig": false,
+      "zielwirkung": "verändert",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Passive oder andere Rolle: verlangte Handlung ['act.investigate'] wird nicht selbst ausgeführt. Nur mit ausdrücklicher Zustimmung der Lehrkraft (F50, D6).",
+       "Passive oder andere Rolle: verlangte Handlung ['act.investigate'] wird nicht selbst ausgeführt."
+      ]
+     },
+     "A2": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.relocate",
+      "zulaessig": false,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Übernimmt ['act.explain', 'cap.create_text'], das selbst Lernziel oder Prüfgegenstand ist (F22).",
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": null,
+        "status": "nicht gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": null
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "offen",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "nicht gedeckt",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben.",
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z16",
+   "fall": "Mehrere gesammelte Fehler in einer Meldung",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 0,
+     "handlungen": [
+      "act.fliegen",
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "b",
+       "anzahl": true,
+       "bedarf": [
+        "cap.lesen"
+       ]
+      },
+      {
+       "id": "a",
+       "anzahl": 1,
+       "bedarf": []
+      },
+      {
+       "id": "b",
+       "anzahl": 1,
+       "bedarf": []
+      },
+      {
+       "id": "a",
+       "anzahl": 2,
+       "bedarf": []
+      }
+     ],
+     "pruefbezug": [
+      "cap.x"
+     ],
+     "ueberlappungen": [
+      {
+       "teilgruppen": [
+        "a",
+        "b"
+       ],
+       "anzahl": 0
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.y"
+     ],
+     "braucht": [
+      "cap.z"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "a",
+      "art": "hilfe",
+      "deckt": "cap.unbekannt",
+      "mittel": "m",
+      "uebernimmt": [
+       "x.y"
+      ],
+      "handlung_nachher": [
+       "act.q"
+      ],
+      "zustimmung_lehrkraft": "ja",
+      "beleg": {
+       "review": "ok"
+      },
+      "ressourcen": [
+       {
+        "id": "r",
+        "phase": 3,
+        "von": 0,
+        "bis": 1
+       },
+       {
+        "id": "s",
+        "phase": "p",
+        "von": 5,
+        "bis": 5
+       }
+      ]
+     },
+     {
+      "id": "A1",
+      "teilgruppe": "zz",
+      "art": "zugang",
+      "deckt": null,
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": null,
+      "ressourcen": [
+       {
+        "id": "t",
+        "phase": "p",
+        "von": true,
+        "bis": 2
+       }
+      ]
+     },
+     {
+      "teilgruppe": "a",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "handlung_nachher": "act.describe"
+     }
+    ],
+    "verfuegbar": {
+     "r": true,
+     "s": 1.5,
+     "t": -1,
+     "u": 0
+    }
+   },
+   "fehler": "anzahl muss eine ganze Zahl ≥ 1 sein; unbekannte Handlung 'act.fliegen'; unbekannter Prüfbezug 'cap.x'; Teilgruppenkennung 'a' mehrfach; Teilgruppenkennung 'b' mehrfach; Teilgruppe b: anzahl muss eine ganze Zahl ≥ 1 sein; Teilgruppe b: unbekannter Bedarf 'cap.lesen'; Überlappung ['a', 'b']: anzahl muss eine ganze Zahl ≥ 1 sein; Variante: unbekannte Handlung 'act.y'; Variante: unbekannter Bedarf 'cap.z'; Anpassungskennung 'A1' mehrfach; A1: Art muss eine von ['zugang', 'unterstuetzung', 'rolle', 'methodenwechsel'] sein (D3); A1: deckt 'cap.unbekannt' ist kein Bedarf aus dem Vokabular; A1: übernimmt unbekannten Begriff 'x.y'; A1: unbekannte Handlung 'act.q'; A1: zustimmung_lehrkraft muss wahr oder falsch sein; A1: beleg braucht review (reviewed | unreviewed) und quelle; A1: Ressource ohne Kennung oder Phase; A1: Zeitintervall der Ressource s ungültig (von < bis verlangt); A1: unbekannte Teilgruppe (D3); A1: deckt None ist kein Bedarf aus dem Vokabular; A1: Zeitintervall der Ressource t ungültig (von < bis verlangt); Anpassung ohne Kennung: {'teilgruppe': 'a', 'art': 'zugang', 'deckt': 'cap.relocate', 'handlung_nachher': 'act.describe'}; None: handlung_nachher muss eine Liste oder null sein; verfuegbar r: Kapazität muss eine ganze Zahl ≥ 0 sein; verfuegbar s: Kapazität muss eine ganze Zahl ≥ 0 sein; verfuegbar t: Kapazität muss eine ganze Zahl ≥ 0 sein"
+  },
+  {
+   "id": "Z17",
+   "fall": "verfuegbar mit ungültiger Kapazität (wahr, Bruch, negativ, Text)",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:x",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.read_content"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "tg:x",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ]
+     }
+    ],
+    "verfuegbar": {
+     "a": true,
+     "b": 2.5,
+     "c": -3,
+     "d": "1",
+     "e": 0
+    }
+   },
+   "fehler": "verfuegbar a: Kapazität muss eine ganze Zahl ≥ 0 sein; verfuegbar b: Kapazität muss eine ganze Zahl ≥ 0 sein; verfuegbar c: Kapazität muss eine ganze Zahl ≥ 0 sein; verfuegbar d: Kapazität muss eine ganze Zahl ≥ 0 sein"
+  },
+  {
+   "id": "Z18",
+   "fall": "Teilgruppe ohne Bedarf in der Variante: nicht nötig",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:x",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.read_content"
+       ]
+      },
+      {
+       "id": "tg:y",
+       "anzahl": 2,
+       "bedarf": []
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.hear_spoken"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "tg:x",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 3,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "zugang",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.read_content",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     },
+     "tg:y": {
+      "bedarfe": {},
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "nicht nötig",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z19",
+   "fall": "Teilgruppe ohne Kennung (Dict-repr mit Apostroph, Umlaut, wahr, null, Zahl) und leere Kennung",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "anzahl": 1,
+       "bedarf": [],
+       "name": "O'Neill äö",
+       "flag": true,
+       "leer": null,
+       "x": 1.5,
+       "liste": [
+        1,
+        "a"
+       ]
+      },
+      {
+       "id": "",
+       "anzahl": 2
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": []
+    },
+    "anpassungen": [
+     {
+      "teilgruppe": "q",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "uebernimmt": [],
+      "notiz": "sagt \"hi\" und 'du'"
+     }
+    ]
+   },
+   "fehler": "Teilgruppe ohne Kennung: {'anzahl': 1, 'bedarf': [], 'name': \"O'Neill äö\", 'flag': True, 'leer': None, 'x': 1.5, 'liste': [1, 'a']}; Teilgruppe ohne Kennung: {'id': '', 'anzahl': 2}; Anpassung ohne Kennung: {'teilgruppe': 'q', 'art': 'zugang', 'deckt': 'cap.relocate', 'uebernimmt': [], 'notiz': 'sagt \"hi\" und \\'du\\''}; None: unbekannte Teilgruppe (D3)"
+  },
+  {
+   "id": "Z20",
+   "fall": "Mehr Personen mit Bedarf als Lernende (D1)",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 5,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 3,
+       "bedarf": []
+      },
+      {
+       "id": "b",
+       "anzahl": 3,
+       "bedarf": []
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": []
+    },
+    "anpassungen": []
+   },
+   "fehler": "Mehr Personen mit Bedarf als Lernende"
+  },
+  {
+   "id": "Z21",
+   "fall": "Teilgruppe größer als Lerngruppe: D1 vor Überlappungsprüfung",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 6,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 9,
+       "bedarf": []
+      },
+      {
+       "id": "b",
+       "anzahl": 7,
+       "bedarf": []
+      }
+     ],
+     "ueberlappungen": [
+      {
+       "teilgruppen": [
+        "a",
+        "q"
+       ],
+       "anzahl": 1
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": []
+    },
+    "anpassungen": []
+   },
+   "fehler": "Teilgruppe a größer als die Lerngruppe; Teilgruppe b größer als die Lerngruppe"
+  },
+  {
+   "id": "Z22",
+   "fall": "Kandidatenreihenfolge: gleiche Art, erhalten vor unbekannt, dann Kennung; unbelegt",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:x",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.see_visual"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.see_visual"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "Z9",
+      "teilgruppe": "tg:x",
+      "art": "unterstuetzung",
+      "deckt": "cap.see_visual",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": null,
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     },
+     {
+      "id": "B2",
+      "teilgruppe": "tg:x",
+      "art": "unterstuetzung",
+      "deckt": "cap.see_visual",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ]
+     },
+     {
+      "id": "B1",
+      "teilgruppe": "tg:x",
+      "art": "unterstuetzung",
+      "deckt": "cap.see_visual",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe",
+       "act.explain"
+      ]
+     },
+     {
+      "id": "A0",
+      "teilgruppe": "tg:x",
+      "art": "rolle",
+      "deckt": "cap.see_visual",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ]
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "Z9": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.see_visual",
+      "zulaessig": true,
+      "zielwirkung": "unbekannt",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Was die Teilgruppe nach der Anpassung selbst tut, ist nicht angegeben."
+      ]
+     },
+     "B2": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.see_visual",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     },
+     "B1": {
+      "art": "unterstuetzung",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.see_visual",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     },
+     "A0": {
+      "art": "rolle",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.see_visual",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {
+       "cap.see_visual": {
+        "vorrang": "B1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "unbelegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z23",
+   "fall": "Doppelte Kennungen sortiert gemeldet; Bedarf doppelt in der Teilgruppe",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:b",
+       "anzahl": 1,
+       "bedarf": []
+      },
+      {
+       "id": "tg:a",
+       "anzahl": 1,
+       "bedarf": []
+      },
+      {
+       "id": "tg:b",
+       "anzahl": 1,
+       "bedarf": []
+      },
+      {
+       "id": "tg:a",
+       "anzahl": 1,
+       "bedarf": []
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": []
+    },
+    "anpassungen": [
+     {
+      "id": "Y",
+      "teilgruppe": "tg:a",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ]
+     },
+     {
+      "id": "X",
+      "teilgruppe": "tg:a",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ]
+     },
+     {
+      "id": "Y",
+      "teilgruppe": "tg:a",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ]
+     },
+     {
+      "id": "X",
+      "teilgruppe": "tg:a",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ]
+     }
+    ]
+   },
+   "fehler": "Teilgruppenkennung 'tg:a' mehrfach; Teilgruppenkennung 'tg:b' mehrfach; Anpassungskennung 'X' mehrfach; Anpassungskennung 'Y' mehrfach"
+  },
+  {
+   "id": "Z24",
+   "fall": "Bedarf doppelt, Anpassung für Bedarf außerhalb der Variante, leere Teilgruppenliste daneben",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:x",
+       "anzahl": 2,
+       "bedarf": [
+        "cap.relocate",
+        "cap.relocate",
+        "cap.guidance"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.relocate"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "tg:x",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     },
+     {
+      "id": "A2",
+      "teilgruppe": "tg:x",
+      "art": "zugang",
+      "deckt": "cap.guidance",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ]
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 2,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "zugang",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     },
+     "A2": {
+      "art": "zugang",
+      "teilgruppe": "tg:x",
+      "deckt": "cap.guidance",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "unbelegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "tg:x": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z25",
+   "fall": "Keine Teilgruppen, keine Anpassungen, Felder fehlen (Standardwerte)",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 3
+    },
+    "variante": {},
+    "anpassungen": []
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 0,
+    "zaehlung": "exakt",
+    "anpassungen": {},
+    "teilgruppen": {},
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z26",
+   "fall": "Ressource ohne Kennung oder Phase und ungültiges Intervall, handlung_nachher keine Liste",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "tg:x",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.relocate"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "tg:x",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "ressourcen": [
+       {
+        "phase": "p",
+        "von": 0,
+        "bis": 1
+       },
+       {
+        "id": "r",
+        "von": 0,
+        "bis": 1
+       },
+       {
+        "id": "r",
+        "phase": "p",
+        "von": 2,
+        "bis": 1
+       },
+       {
+        "id": "r2",
+        "phase": "p",
+        "von": "0",
+        "bis": 1
+       }
+      ]
+     },
+     {
+      "id": "A2",
+      "teilgruppe": "tg:x",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": {
+       "act.describe": 1
+      }
+     },
+     {
+      "id": "A3",
+      "teilgruppe": "tg:x",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": null
+     },
+     {
+      "id": "A4",
+      "teilgruppe": "tg:x",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": ""
+      }
+     },
+     {
+      "id": "A5",
+      "teilgruppe": "tg:x",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "zustimmung_lehrkraft": null
+     }
+    ]
+   },
+   "fehler": "A1: Ressource ohne Kennung oder Phase; A1: Ressource ohne Kennung oder Phase; A1: Zeitintervall der Ressource r ungültig (von < bis verlangt); A1: Zeitintervall der Ressource r2 ungültig (von < bis verlangt); A2: handlung_nachher muss eine Liste oder null sein; A3: beleg braucht review (reviewed | unreviewed) und quelle; A4: beleg braucht review (reviewed | unreviewed) und quelle; A5: zustimmung_lehrkraft muss wahr oder falsch sein"
+  },
+  {
+   "id": "Z27",
+   "fall": "Überlappung mit Anzahl wahr und Teilgruppe ohne Bedarfsfeld; Überlappung mit Anzahl gleich Teilgruppe",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 2
+      },
+      {
+       "id": "b",
+       "anzahl": 2,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      }
+     ],
+     "ueberlappungen": [
+      {
+       "teilgruppen": [
+        "a",
+        "b"
+       ],
+       "anzahl": true
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.relocate"
+     ]
+    },
+    "anpassungen": []
+   },
+   "fehler": "Überlappung ['a', 'b']: anzahl muss eine ganze Zahl ≥ 1 sein"
+  },
+  {
+   "id": "Z28",
+   "fall": "Überlappung gleich groß wie beide Teilgruppen: zulässig, exakt",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 2,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      },
+      {
+       "id": "b",
+       "anzahl": 2,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      }
+     ],
+     "ueberlappungen": [
+      {
+       "teilgruppen": [
+        "b",
+        "a"
+       ],
+       "anzahl": 2
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.relocate"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "a",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     }
+    ],
+    "verfuegbar": {}
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 2,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "zugang",
+      "teilgruppe": "a",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "a": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": true,
+      "stand": "gestützt",
+      "gruende": [],
+      "hinweis": null
+     },
+     "b": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": null,
+        "status": "nicht gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": null
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "offen",
+      "fachliche_eignung": "unbelegt",
+      "zusage": false,
+      "stand": "nicht gedeckt",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben.",
+       "Fachliche Eignung der Anpassung nicht belegt; die Angabe 'deckt' der App allein reicht nicht."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z29",
+   "fall": "Sortierung nach Codepoints: Ressourcen, Phasen und Anpassungskennungen außerhalb von ASCII",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.describe"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      },
+      {
+       "id": "b",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.hear_spoken"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.relocate",
+      "cap.hear_spoken"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "😀",
+      "teilgruppe": "a",
+      "art": "zugang",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      },
+      "ressourcen": [
+       {
+        "id": "�",
+        "phase": "😀",
+        "von": 0,
+        "bis": 1
+       },
+       {
+        "id": "😀",
+        "phase": "b",
+        "von": 0,
+        "bis": 1
+       },
+       {
+        "id": "Z",
+        "phase": "�",
+        "von": 0,
+        "bis": 1
+       },
+       {
+        "id": "ä",
+        "phase": "B",
+        "von": 0,
+        "bis": 1
+       }
+      ]
+     },
+     {
+      "id": "�",
+      "teilgruppe": "b",
+      "art": "zugang",
+      "deckt": "cap.hear_spoken",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      },
+      "ressourcen": [
+       {
+        "id": "�",
+        "phase": "😀",
+        "von": 0,
+        "bis": 1
+       },
+       {
+        "id": "😀",
+        "phase": "b",
+        "von": 0,
+        "bis": 1
+       },
+       {
+        "id": "Z",
+        "phase": "�",
+        "von": 0,
+        "bis": 1
+       },
+       {
+        "id": "ä",
+        "phase": "B",
+        "von": 0,
+        "bis": 1
+       },
+       {
+        "id": "ä",
+        "phase": "a",
+        "von": 0,
+        "bis": 1
+       }
+      ]
+     },
+     {
+      "id": "a1",
+      "teilgruppe": "b",
+      "art": "zugang",
+      "deckt": "cap.hear_spoken",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      },
+      "ressourcen": [
+       {
+        "id": "ä",
+        "phase": "a",
+        "von": 0.5,
+        "bis": 2
+       },
+       {
+        "id": "ä",
+        "phase": "B",
+        "von": 0,
+        "bis": 1
+       }
+      ]
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 2,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "😀": {
+      "art": "zugang",
+      "teilgruppe": "a",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": false,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe.",
+       "Ressourcenkonflikt mit einer gleichzeitigen Anpassung (D5)."
+      ]
+     },
+     "�": {
+      "art": "zugang",
+      "teilgruppe": "b",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": false,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe.",
+       "Ressourcenkonflikt mit einer gleichzeitigen Anpassung (D5)."
+      ]
+     },
+     "a1": {
+      "art": "zugang",
+      "teilgruppe": "b",
+      "deckt": "cap.hear_spoken",
+      "zulaessig": true,
+      "zielwirkung": "erhalten",
+      "durchfuehrbar": false,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Gleiche Handlung, anderer Zugang oder Hilfe.",
+       "Ressourcenkonflikt mit einer gleichzeitigen Anpassung (D5)."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "a": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "😀",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "konflikt",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Ressourcenkonflikt: Durchführbarkeit nicht gegeben (D5)."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     },
+     "b": {
+      "bedarfe": {
+       "cap.hear_spoken": {
+        "vorrang": "a1",
+        "status": "gedeckt",
+        "hinweise": [],
+        "durchfuehrbar": false,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": true,
+      "durchfuehrbarkeit": "konflikt",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Ressourcenkonflikt: Durchführbarkeit nicht gegeben (D5)."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [
+     {
+      "ressource": "Z",
+      "phase": "�",
+      "anpassungen": [
+       "�",
+       "😀"
+      ],
+      "kapazitaet": 1
+     },
+     {
+      "ressource": "ä",
+      "phase": "B",
+      "anpassungen": [
+       "a1",
+       "�",
+       "😀"
+      ],
+      "kapazitaet": 1
+     },
+     {
+      "ressource": "ä",
+      "phase": "a",
+      "anpassungen": [
+       "a1",
+       "�"
+      ],
+      "kapazitaet": 1
+     },
+     {
+      "ressource": "�",
+      "phase": "😀",
+      "anpassungen": [
+       "�",
+       "😀"
+      ],
+      "kapazitaet": 1
+     },
+     {
+      "ressource": "😀",
+      "phase": "b",
+      "anpassungen": [
+       "�",
+       "😀"
+      ],
+      "kapazitaet": 1
+     }
+    ],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  },
+  {
+   "id": "Z30",
+   "fall": "Fehlende Handlungen nach Codepoints sortiert (F50) bei Zieländerung",
+   "eingabe": {
+    "anfrage": {
+     "anzahl": 24,
+     "handlungen": [
+      "act.read",
+      "act.ask",
+      "act.analyse",
+      "act.give_feedback"
+     ],
+     "teilgruppen": [
+      {
+       "id": "a",
+       "anzahl": 1,
+       "bedarf": [
+        "cap.relocate"
+       ]
+      }
+     ]
+    },
+    "variante": {
+     "variant_id": "v",
+     "handlungen": [
+      "act.describe"
+     ],
+     "braucht": [
+      "cap.relocate"
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "a",
+      "art": "rolle",
+      "deckt": "cap.relocate",
+      "mittel": "m",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.ask"
+      ],
+      "zustimmung_lehrkraft": true,
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "kuration:zusatz"
+      }
+     }
+    ]
+   },
+   "ergebnis": {
+    "personen_mit_bedarf": 1,
+    "zaehlung": "exakt",
+    "anpassungen": {
+     "A1": {
+      "art": "rolle",
+      "teilgruppe": "a",
+      "deckt": "cap.relocate",
+      "zulaessig": true,
+      "zielwirkung": "verändert",
+      "durchfuehrbar": true,
+      "fachliche_eignung": "belegt",
+      "gruende": [
+       "Passive oder andere Rolle: verlangte Handlung ['act.analyse', 'act.give_feedback', 'act.read'] wird nicht selbst ausgeführt."
+      ]
+     }
+    },
+    "teilgruppen": {
+     "a": {
+      "bedarfe": {
+       "cap.relocate": {
+        "vorrang": "A1",
+        "status": "gedeckt mit Zieländerung (Zustimmung)",
+        "hinweise": [],
+        "durchfuehrbar": true,
+        "fachliche_eignung": "belegt"
+       }
+      },
+      "zielerhaltung": false,
+      "durchfuehrbarkeit": "ok",
+      "fachliche_eignung": "belegt",
+      "zusage": false,
+      "stand": "zu klären",
+      "gruende": [
+       "Zielerhaltung nicht für alle Bedarfe gegeben."
+      ],
+      "hinweis": "Für diese Teilgruppe gibt es keine Zusage (D7)."
+     }
+    },
+    "ressourcenkonflikte": [],
+    "zusagegrenze": "Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg."
+   }
+  }
+ ]
+}

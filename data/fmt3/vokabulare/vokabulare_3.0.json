@@ -1,0 +1,3322 @@
+{
+ "version": "3.0.0",
+ "registry_sha256": "0d71e3eeac0ad5c57ebc9bd4968f8515f3644d855e43c930d67a7ccd75c46b1d",
+ "vocabularies": [
+  {
+   "id": "actions",
+   "version": "3.0.0",
+   "label_de": "Handlungen: erster fachübergreifender Bestand",
+   "closure": "extensible",
+   "max_terms_in_this_release": 22,
+   "default_decision_use": "descriptive",
+   "notes_de": "Offen erweiterbar. Keine Zielhierarchie. Fachverben wie kalibrieren, improvisieren oder übersetzen bleiben mit eigener Definition erhalten, wenn die Oberbegriffe den Auftrag nicht genau tragen.",
+   "terms": [
+    {
+     "id": "act.explore",
+     "pref_label_de": "Offen erkunden",
+     "definition_de": "Einen bezeichneten Gegenstand, ein Material oder Ausdrucksmöglichkeiten erproben, ohne dass dafür eine vorab bestimmte Antwort oder ein festes Produkt verlangt sein muss.",
+     "counterexample_de": "Ein bereits festgelegtes Versuchsverfahren zur Beantwortung einer konkreten Untersuchungsfrage durchführen.",
+     "aliases": [
+      {
+       "label_de": "erkunden",
+       "type": "near",
+       "automatic_label_normalization": false
+      },
+      {
+       "label_de": "ausprobieren",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Von systematischer Untersuchung mit festgelegter Frage und von der Herstellung eines verlangten Produkts unterscheiden. Das Erkunden selbst kann ein klar beschriebener Zielauftrag sein.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.observe",
+     "pref_label_de": "Beobachten",
+     "definition_de": "Einen bezeichneten Gegenstand gezielt wahrnehmen und relevante Merkmale aufnehmen.",
+     "counterexample_de": "Bloß anwesend sein bestätigt keine Beobachtung.",
+     "aliases": [
+      {
+       "label_de": "anschauen",
+       "type": "input_phrase",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Beobachten ist noch kein Beschreiben, Erklären oder Ausführen des beobachteten Vorgangs.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.recall",
+     "pref_label_de": "Abrufen",
+     "definition_de": "Eine Information oder Vorgehensweise aus dem Gedächtnis verfügbar machen.",
+     "counterexample_de": "Eine Antwort in einer geöffneten Quelle abschreiben ist kein Gedächtnisabruf.",
+     "aliases": [
+      {
+       "label_de": "aus dem Gedächtnis wiedergeben",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Von Nachschlagen und vom bloßen Wiedererkennen abgrenzen; die Aufgabe muss den verlangten Zugriff nennen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.describe",
+     "pref_label_de": "Beschreiben",
+     "definition_de": "Merkmale oder einen Verlauf nachvollziehbar darstellen, ohne notwendigerweise Ursachen zu erklären.",
+     "counterexample_de": "Eine unbegründete Benennung der Ursache erfüllt keine verlangte Beschreibung.",
+     "aliases": [
+      {
+       "label_de": "darstellen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Beschreibung kann Vorstufe einer Erklärung sein, ist aber keine vollständige Erklärung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.explain",
+     "pref_label_de": "Erklären",
+     "definition_de": "Einen Zusammenhang durch nachvollziehbare Beziehungen, Gründe oder Mechanismen verständlich machen.",
+     "counterexample_de": "Die Formel nur nennen oder ein Beispiel ohne Zusammenhang zeigen genügt nicht.",
+     "aliases": [
+      {
+       "label_de": "erläutern",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Nicht mit Präsentieren, Benennen oder dem Lesen einer fremden Erklärung gleichsetzen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.compare",
+     "pref_label_de": "Vergleichen",
+     "definition_de": "Mindestens zwei Gegenstände anhand benannter oder zu entwickelnder Vergleichspunkte gegenüberstellen.",
+     "counterexample_de": "Zwei Texte nacheinander zusammenfassen enthält noch keinen Vergleich.",
+     "aliases": [
+      {
+       "label_de": "gegenüberstellen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Ein Urteil kann folgen, ist aber kein notwendiger Bestandteil jedes Vergleichs.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.analyse",
+     "pref_label_de": "Analysieren",
+     "definition_de": "Einen Gegenstand unter einer Frage in Bestandteile und Beziehungen erschließen.",
+     "counterexample_de": "Einzelne Stichwörter markieren beweist noch keine Analyse.",
+     "aliases": [
+      {
+       "label_de": "untersuchen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Die Leitfrage und der Gegenstand müssen die Breite des Verbs begrenzen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.justify",
+     "pref_label_de": "Begründen",
+     "definition_de": "Eine Behauptung, Entscheidung oder Vorgehensweise durch einschlägige Gründe stützen.",
+     "counterexample_de": "Eine Entscheidung ohne Gründe nennen genügt nicht.",
+     "aliases": [
+      {
+       "label_de": "mit Gründen stützen",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Von Erklären eines Sachverhalts und Bewerten anhand eines Maßstabs unterscheiden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.judge",
+     "pref_label_de": "Beurteilen",
+     "definition_de": "Einen Gegenstand oder Vorschlag anhand expliziter oder zu begründender Maßstäbe einschätzen.",
+     "counterexample_de": "Gefallen äußern ist ohne passenden Maßstab kein fachliches Urteil.",
+     "aliases": [
+      {
+       "label_de": "bewerten",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Bewerten als Lernhandlung ist von einer institutionellen Leistungsentscheidung über Lernende verschieden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.execute_procedure",
+     "pref_label_de": "Verfahren ausführen",
+     "definition_de": "Eine bezeichnete regelhafte Vorgehensweise selbst praktisch oder symbolisch durchführen.",
+     "counterexample_de": "Schritte eines Verfahrens aufsagen bestätigt seine Ausführung nicht.",
+     "aliases": [
+      {
+       "label_de": "anwenden",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Das Verfahren und die Bedingungen müssen referenziert sein; nicht jedes Anwenden ist ein festgelegtes Verfahren.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.perform_movement",
+     "pref_label_de": "Bewegung ausführen",
+     "definition_de": "Eine bezeichnete körperliche Bewegungsfolge selbst ausführen.",
+     "counterexample_de": "Eine Bewegungsfolge erklären oder anschauen ersetzt ihre eigene Ausführung nicht.",
+     "aliases": [
+      {
+       "label_de": "vormachen",
+       "type": "input_phrase",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Vormachen kann von der Lehrperson stammen; die ausführende Person bleibt gesondert gebunden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.investigate",
+     "pref_label_de": "Untersuchung durchführen",
+     "definition_de": "Eine Frage durch eine bezeichnete Untersuchung mit erhobenen oder ausgewerteten Befunden bearbeiten.",
+     "counterexample_de": "Ein Versuchsvideo ansehen ist keine eigene Durchführung des gezeigten Versuchs.",
+     "aliases": [
+      {
+       "label_de": "forschen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Nicht auf naturwissenschaftliche Experimente beschränken; Vorgehen und Befundquelle konkretisieren.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.create",
+     "pref_label_de": "Ergebnis gestalten oder herstellen",
+     "definition_de": "Ein bezeichnetes neues Ergebnis selbst entwerfen, gestalten oder herstellen.",
+     "counterexample_de": "Ein fremdes Produkt auswählen oder konsumieren erfüllt keine eigene Herstellung.",
+     "aliases": [
+      {
+       "label_de": "produzieren",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Material, Gestaltungsanteil und erlaubte Fremdleistung gehören zur konkreten Aufgabe.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.plan",
+     "pref_label_de": "Planen",
+     "definition_de": "Einen begründeten Entwurf für künftige Schritte, Mittel und Bedingungen erstellen.",
+     "counterexample_de": "Einen vorgegebenen Ablauf nur befolgen ist nicht dessen eigene Planung.",
+     "aliases": [
+      {
+       "label_de": "Vorgehen entwerfen",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Planen ist eine Lernhandlung; der Systemplan für den Unterricht ist ein anderer Gegenstand.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.monitor_adjust",
+     "pref_label_de": "Eigenes Vorgehen prüfen und anpassen",
+     "definition_de": "Den eigenen Arbeitsprozess anhand einer Rückmeldung oder eines Maßstabs prüfen und gegebenenfalls verändern.",
+     "counterexample_de": "Eine fremde Korrektur ohne eigene Auseinandersetzung übernehmen zeigt dies nicht.",
+     "aliases": [
+      {
+       "label_de": "selbst regulieren",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Keine globale Persönlichkeitseigenschaft; konkrete Handlung, Maßstab und Änderung benennen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.negotiate",
+     "pref_label_de": "Aushandeln",
+     "definition_de": "Mit anderen Beteiligten unterschiedliche Vorschläge oder Interessen zu einer Regelung bearbeiten.",
+     "counterexample_de": "Ein vorgegebenes Ergebnis nacheinander vorlesen ist kein Aushandeln.",
+     "aliases": [
+      {
+       "label_de": "sich einigen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Einigkeit allein belegt nicht den Aushandlungsprozess; Zustimmung unter Vorgabe kann etwas anderes sein.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.present",
+     "pref_label_de": "Präsentieren",
+     "definition_de": "Ein Ergebnis oder eine Darstellung einem bezeichneten Publikum zugänglich machen.",
+     "counterexample_de": "Ein Text im privaten Entwurf wurde noch nicht präsentiert.",
+     "aliases": [
+      {
+       "label_de": "vorstellen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Die Präsentation verlangt nicht automatisch eigenes Erklären, eigenes Urteilen oder Urheberschaft am Produkt.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "act.read",
+     "pref_label_de": "Lesend erschließen",
+     "definition_de": "Einen bezeichneten Text selbst lesen; Tiefe und Ergebnis werden zusätzlich im Handlungsvertrag bestimmt.",
+     "counterexample_de": "Das Anhören einer fremden Zusammenfassung ist kein Nachweis eigener Leseflüssigkeit.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "act.listen_watch",
+     "pref_label_de": "Eine Darbietung aufnehmen",
+     "definition_de": "Eine bezeichnete Audio- oder Videodarbietung oder einen Vortrag rezipieren; Kanal, eigene Verarbeitung und Ergebnis gesondert beschreiben.",
+     "counterexample_de": "Das Rezipieren allein bestätigt weder Passivität noch konstruktive Verarbeitung.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "act.perform_artistic",
+     "pref_label_de": "Künstlerisch ausführen",
+     "definition_de": "Eine benannte künstlerische Ausführung selbst vollziehen, beispielsweise singen oder darstellen; Improvisation und Neuschöpfung gegebenenfalls zusätzlich binden.",
+     "counterexample_de": "Eine Aufführung betrachten ist keine eigene Ausführung.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "act.give_feedback",
+     "pref_label_de": "Rückmeldung geben",
+     "definition_de": "Einer benannten Person Rückmeldung zu einem benannten Gegenstand geben; Informationsgehalt und geplante Nutzung über F31–F33 beschreiben.",
+     "counterexample_de": "Ein Lob ohne Bezug bestätigt keine begründete konstruktive Rückmeldung.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "act.ask",
+     "pref_label_de": "Fragen stellen",
+     "definition_de": "Eigene Fragen zum bezeichneten Gegenstand stellen; Funktion und Qualität durch Aufgabe und Kriterien konkretisieren.",
+     "counterexample_de": "Eine organisatorische Frage ist kein Beleg für konstruktives fachliches Engagement.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goal_determination",
+   "version": "3.0.0",
+   "label_de": "Bestimmtheit des Ziels",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "contract",
+   "notes_de": "Neue IDs in 0.2.0 ersetzen keine alten Bedeutungen automatisch. Zielbestimmtheit, Entscheidungshoheit und offene Produktlösung sind unterschiedliche Eigenschaften.",
+   "terms": [
+    {
+     "id": "goal.specified",
+     "pref_label_de": "Ziel inhaltlich beschrieben",
+     "definition_de": "Die betreffende Zielanforderung ist inhaltlich beschrieben; die Ausführung oder das Produkt darf dabei weiterhin offen sein.",
+     "counterexample_de": "Ein konkretes Kunstprodukt wird erst im Prozess gefunden, deshalb sei auch das Lernziel unbekannt.",
+     "aliases": [
+      {
+       "label_de": "Ziel beschrieben",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Sagt nichts über Änderungsrecht, Verbindlichkeit oder vollständig messbare Kriterien; diese stehen gesondert.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "goal.option_set",
+     "pref_label_de": "Bewusste Wahl aus Zieloptionen",
+     "definition_de": "Für diese Zielfestlegung sind mehrere inhaltlich beschriebene Zieloptionen vorgesehen, zwischen denen noch gewählt wird.",
+     "counterexample_de": "Es fehlt jede Zielangabe; daraus eine vorhandene Wahlmenge behaupten.",
+     "aliases": [
+      {
+       "label_de": "Zielauswahl",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Die Optionen müssen referenziert oder beschrieben sein. Wer wählen darf, steht in F17.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "goal.emergent",
+     "pref_label_de": "Bewusste Zielentwicklung",
+     "definition_de": "Der Auftrag sieht ausdrücklich vor, konkrete Ziele oder Fragen im Prozess zu entwickeln.",
+     "counterexample_de": "Ein fester Lernanspruch mit offenen künstlerischen Produktlösungen wird als offene Zielentwicklung kodiert.",
+     "aliases": [
+      {
+       "label_de": "Ziele im Prozess entwickeln",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Unbekanntes Ziel ist ein Wissensstatus. Entscheidungsrechte und bindende Rahmenbedingungen bleiben unabhängig.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "participation_mandate",
+   "version": "3.0.0",
+   "label_de": "Auftrag zur Teilnahme oder zum Beitrag",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "contract",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "part.required",
+     "pref_label_de": "Teilnahme verbindlich",
+     "definition_de": "Die bezeichnete Teilnahmehandlung wird im Auftrag verbindlich verlangt.",
+     "counterexample_de": "Anwesenheitspflicht bedeutet nicht automatisch Pflicht zur öffentlichen persönlichen Offenlegung.",
+     "aliases": [
+      {
+       "label_de": "verpflichtend",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Geltung an Handlung und Personen binden; nicht global auf alle Beiträge ausdehnen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "part.optional",
+     "pref_label_de": "Teilnahme oder Beitrag optional",
+     "definition_de": "Die bezeichnete Handlung darf ausgelassen werden. Bei zugesagter weiterer Teilnahme muss deren Fortsetzung geregelt sein; bei einem freiwilligen Gesamtangebot kann ein Ausstieg zulässig sein.",
+     "counterexample_de": "Optionales Gesamtangebot erzeugt automatisch eine verpflichtende Ersatzaufgabe.",
+     "aliases": [
+      {
+       "label_de": "freiwilliger Beitrag",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Beobachten ist eine Handlung und kann selbst freiwillig oder verpflichtend sein. Freiwilligkeit ist kein Motivations- oder Diagnosebefund.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "part.excluded",
+     "pref_label_de": "Teilnahmehandlung ausgeschlossen",
+     "definition_de": "Die bezeichnete Handlung oder Teilnahmeform ist im geltenden Auftrag ausdrücklich ausgeschlossen.",
+     "counterexample_de": "Ein nicht verlangter Beitrag wird ohne ausdrückliche Grenze als verboten behandelt.",
+     "aliases": [
+      {
+       "label_de": "darf nicht teilnehmen",
+       "type": "input_phrase",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Gilt nur für die bezeichnete Handlung und Personenmenge; keine pauschale Personen- oder Fähigkeitsbewertung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assessment_mandate",
+   "version": "3.0.0",
+   "label_de": "Auftrag zur Erhebung und Beurteilung",
+   "closure": "extensible",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "contract",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "assess.none_requested",
+     "pref_label_de": "Nicht beauftragt",
+     "definition_de": "Für den im Scope benannten Vorgang, Erhebung oder Beurteilung, liegt kein Auftrag vor. Dies ist kein ausdrückliches Verbot.",
+     "counterexample_de": "Nicht erwähnt wird als ausdrücklich ausgeschlossen umgedeutet.",
+     "aliases": [
+      {
+       "label_de": "nicht verlangt",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Eine Erhebung kann beauftragt sein, während eine Bewertung nicht beauftragt ist. Scope muss den Vorgang nennen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "assess.offer_only",
+     "pref_label_de": "Nur als Option anbieten",
+     "definition_de": "Der bezeichnete Vorgang darf vorgeschlagen, aber vor Entscheidung nicht verbindlich eingeplant werden.",
+     "counterexample_de": "Ein optional vorgeschlagener Test wird bereits als Pflichtabgabe behandelt.",
+     "aliases": [
+      {
+       "label_de": "bei Bedarf prüfen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Option ist noch keine gewählte Erhebung oder autorisierte Bewertung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "assess.required",
+     "pref_label_de": "Beauftragt",
+     "definition_de": "Der im Scope benannte Erhebungs- oder Beurteilungsvorgang gehört zum Auftrag.",
+     "counterexample_de": "Ein Erhebungsauftrag wird automatisch als Erlaubnis zur Benotung gelesen.",
+     "aliases": [
+      {
+       "label_de": "verlangter Nachweis",
+       "type": "input_phrase",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Bezug, Maßstab und Konsequenzen werden gesondert festgelegt.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "assess.excluded",
+     "pref_label_de": "Ausdrücklich ausgeschlossen",
+     "definition_de": "Der im Scope benannte Erhebungs- oder Beurteilungsvorgang ist ausdrücklich ausgeschlossen.",
+     "counterexample_de": "Ein nicht beauftragter Vorgang wird ohne ausdrückliches Verbot so kodiert.",
+     "aliases": [
+      {
+       "label_de": "keine Bewertung",
+       "type": "input_phrase",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Ein Ausschluss der Bewertung schließt nicht automatisch beobachtende oder informierende Rückmeldung aus; die genaue Grenze erhalten.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "exposure_features",
+   "version": "3.0.0",
+   "label_de": "Situative Teilnahme- und Expositionsmerkmale",
+   "closure": "extensible",
+   "max_terms_in_this_release": 5,
+   "default_decision_use": "participation_conditions",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "exposure.public",
+     "pref_label_de": "Öffentlicher persönlicher Beitrag",
+     "definition_de": "Eine konkrete Person soll vor einem bezeichneten Publikum selbst sprechen, handeln oder ihr Ergebnis zeigen.",
+     "counterexample_de": "Ein anonymes Beispiel still lesen ist kein öffentlicher persönlicher Beitrag.",
+     "aliases": [
+      {
+       "label_de": "vor allen sprechen",
+       "type": "input_phrase",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Publikum und Zuordenbarkeit konkretisieren; keine Eigenschaft wie schüchtern oder motiviert ableiten.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "exposure.personal",
+     "pref_label_de": "Persönliche Erfahrung offenlegen",
+     "definition_de": "Die Tätigkeit verlangt die Mitteilung eigener privater Erfahrungen, Bewertungen oder Erlebnisse.",
+     "counterexample_de": "Einen erfundenen Fall aus einer Rolle bearbeiten verlangt nicht dieselbe Offenlegung.",
+     "aliases": [
+      {
+       "label_de": "von sich erzählen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Von fachlichen Beispielen und freiwilliger eigener Wahl trennen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "exposure.recorded",
+     "pref_label_de": "Beitrag aufzeichnen",
+     "definition_de": "Bild, Ton oder eine zurechenbare Handlung soll gespeichert beziehungsweise weitergegeben werden.",
+     "counterexample_de": "Ein nicht aufgezeichnetes Gespräch hat diese Eigenschaft nicht.",
+     "aliases": [
+      {
+       "label_de": "Aufnahme",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Aufzeichnung und Weitergabe gesondert im konkreten Auftrag begrenzen; keine Rechtsfreigabe aus dem Vokabular ableiten.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "exposure.contact",
+     "pref_label_de": "Körperkontakt vorgesehen",
+     "definition_de": "Die bezeichnete Tätigkeit sieht physischen Kontakt zwischen Personen vor.",
+     "counterexample_de": "Im selben Raum mit Abstand arbeiten ist kein Körperkontakt.",
+     "aliases": [
+      {
+       "label_de": "Berührung",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Die Tätigkeit und zulässige Alternative benennen, keine Diagnose oder allgemeine Vermeidungseigenschaft speichern.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "exposure.ranking",
+     "pref_label_de": "Personenbezogener öffentlicher Vergleich",
+     "definition_de": "Leistungen oder Positionen werden zwischen identifizierbaren Beteiligten vor anderen verglichen.",
+     "counterexample_de": "Eine Person vergleicht privat zwei eigene Arbeitsstände.",
+     "aliases": [
+      {
+       "label_de": "öffentliche Rangliste",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Von sachbezogenem Vergleich und individueller Fortschrittsrückmeldung abgrenzen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "actor_kinds",
+   "version": "3.0.0",
+   "label_de": "Art eines handelnden Akteurs",
+   "closure": "extensible",
+   "max_terms_in_this_release": 2,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "actor.human",
+     "pref_label_de": "Mensch",
+     "definition_de": "Eine Person übernimmt die bezeichnete Handlung.",
+     "counterexample_de": "Ein Computerprogramm wird nicht dadurch menschlicher Akteur, dass seine Ausgabe freundlich formuliert ist.",
+     "aliases": [
+      {
+       "label_de": "Person",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Lehrkraft, Peer und Lernende sind Rollen beziehungsweise Beziehungen, keine Unterarten menschlicher Kognition.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "actor.software",
+     "pref_label_de": "Technisches System",
+     "definition_de": "Ein technisches System führt eine bezeichnete Verarbeitung oder Interaktion aus.",
+     "counterexample_de": "Ein unbenutztes Tablet ist zunächst Ressource, noch kein handelnder Akteur der Aufgabe.",
+     "aliases": [
+      {
+       "label_de": "Softwareagent",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "KI ist eine mögliche technische Ausprägung; Akteursart allein beschreibt weder Erlaubnis noch Qualität.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "role_functions",
+   "version": "3.0.0",
+   "label_de": "Funktion in einer konkreten Aktivität",
+   "closure": "extensible",
+   "max_terms_in_this_release": 7,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "role.learner",
+     "pref_label_de": "Zielhandlung selbst bearbeiten",
+     "definition_de": "Der Akteur führt die im Auftrag gemeinte eigene Lern- oder Nachweishandlung aus.",
+     "counterexample_de": "Eine Person bedient nur das Gerät für die Zielhandlung einer anderen Person.",
+     "aliases": [
+      {
+       "label_de": "Lernende",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Funktion gilt für diese Handlung; dieselbe Person kann an anderer Stelle unterstützen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "role.instructor",
+     "pref_label_de": "Anleiten oder modellieren",
+     "definition_de": "Der Akteur stellt Schritte, Informationen oder ein Modell für das weitere Handeln bereit.",
+     "counterexample_de": "Nur die Anwesenheitsliste führen ist keine Anleitung der Zielhandlung.",
+     "aliases": [
+      {
+       "label_de": "Instrukteur",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Diese Funktion entscheidet nicht automatisch über Inhalt oder Bewertung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "role.facilitator",
+     "pref_label_de": "Zusammenarbeit organisieren",
+     "definition_de": "Der Akteur strukturiert Beiträge, Regeln oder Übergänge der Zusammenarbeit.",
+     "counterexample_de": "Den gesamten fachlichen Lösungstext für andere schreiben.",
+     "aliases": [
+      {
+       "label_de": "Moderator",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Moderation ist von fachlicher Ausführung und formaler Entscheidungshoheit getrennt.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "role.supporter",
+     "pref_label_de": "Unterstützen",
+     "definition_de": "Der Akteur hilft bei einer benannten Tätigkeit, ohne dadurch automatisch deren Zielhandlung zu übernehmen.",
+     "counterexample_de": "Eine persönliche Begründung vollständig statt der geprüften Person verfassen.",
+     "aliases": [
+      {
+       "label_de": "Coach",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Art und Umfang der Hilfe bleiben an der Handlung auszuweisen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "role.feedback_provider",
+     "pref_label_de": "Rückmeldung geben",
+     "definition_de": "Der Akteur gibt auf ein bezeichnetes Handeln oder Ergebnis bezogene Information.",
+     "counterexample_de": "Eine Note ohne bezeichneten Rückmeldungsinhalt garantiert keine nutzbare Rückmeldung.",
+     "aliases": [
+      {
+       "label_de": "Feedbackgeber",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Rückmeldung und verbindliche Bewertungsentscheidung sind unterschiedliche Funktionen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "role.assessor",
+     "pref_label_de": "Beurteilung vornehmen",
+     "definition_de": "Der Akteur trifft eine benannte Einschätzung oder Bewertungsentscheidung nach festgelegtem Auftrag.",
+     "counterexample_de": "Ein Peer schlägt eine Verbesserung vor, besitzt aber keine Zuständigkeit für die Endnote.",
+     "aliases": [
+      {
+       "label_de": "Bewertende",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Entscheidungsrecht und zugrunde liegende Nachweise müssen getrennt geklärt sein.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "role.simulated",
+     "pref_label_de": "Rolle in einer Simulation darstellen",
+     "definition_de": "Der Akteur verkörpert in einer ausdrücklich als Simulation markierten Tätigkeit eine Rolle.",
+     "counterexample_de": "Eine simulierte Kundin wird als reale Auftraggeberin behandelt.",
+     "aliases": [
+      {
+       "label_de": "Simulationsrolle",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Die Simulation ändert weder die reale Akteursart noch die tatsächliche Autorisierung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "decision_domains",
+   "version": "3.0.0",
+   "label_de": "Bereich eines Entscheidungsrechts",
+   "closure": "extensible",
+   "max_terms_in_this_release": 6,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "decision.goals",
+     "pref_label_de": "Ziele und Anliegen",
+     "definition_de": "Wer darf Ziele festlegen, konkretisieren oder ändern?",
+     "counterexample_de": "Eine Materialwahl ist keine automatische Erlaubnis, das Lernziel abzusenken.",
+     "aliases": [
+      {
+       "label_de": "Zielentscheidung",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Neu gegenüber den fünf Legacy-B2-Dimensionen; Zieloffenheit bezeichnet noch keine zuständige Person.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "decision.organization",
+     "pref_label_de": "Organisation",
+     "definition_de": "Wer bestimmt organisatorische Anordnung und Ablauf innerhalb des Auftrags?",
+     "counterexample_de": "Die Sitzordnung bestimmen heißt nicht die Bewertungsnorm bestimmen.",
+     "aliases": [
+      {
+       "label_de": "Organisation",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Zeit- und Ressourcenbedingungen bleiben unabhängig gültig.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "decision.path",
+     "pref_label_de": "Lernweg",
+     "definition_de": "Wer bestimmt Vorgehen, Reihenfolge oder zulässige Bearbeitungswege?",
+     "counterexample_de": "Eine vorgegebene Aufgabe bearbeiten beweist nicht, dass der Weg selbst gewählt wurde.",
+     "aliases": [
+      {
+       "label_de": "Lernweg",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Von Offenheit des sachlich möglichen Lösungswegs unterscheiden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "decision.content",
+     "pref_label_de": "Inhalt",
+     "definition_de": "Wer entscheidet über Gegenstände, Themen oder Aufgabeninhalt?",
+     "counterexample_de": "Ein Thema vorschlagen gibt nicht automatisch das Recht zur endgültigen Auswahl.",
+     "aliases": [
+      {
+       "label_de": "Inhalt",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Vorschlagsrecht und Entscheidungsrecht sind verschieden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "decision.social",
+     "pref_label_de": "Zusammenarbeit",
+     "definition_de": "Wer bestimmt Partnerwahl, Gruppierung oder Regeln sozialer Beziehungen?",
+     "counterexample_de": "In einer Gruppe arbeiten bedeutet keine freie Gruppenwahl.",
+     "aliases": [
+      {
+       "label_de": "Sozialbeziehung",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Organisationsgruppen und Merkmalsmengen nicht gleichsetzen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "decision.assessment",
+     "pref_label_de": "Beurteilung",
+     "definition_de": "Wer entscheidet über Maßstäbe und/oder Folgen einer Beurteilung?",
+     "counterexample_de": "Feedback geben ist nicht die Erlaubnis zur Benotung.",
+     "aliases": [
+      {
+       "label_de": "Bewertung",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Maßstabssetzung und konkrete Endentscheidung nötigenfalls als zwei scoped Rechte führen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "authority_modes",
+   "version": "3.0.0",
+   "label_de": "Ausübung eines Entscheidungsrechts",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "authority.sole",
+     "pref_label_de": "Alleinige Entscheidung",
+     "definition_de": "Ein benannter Akteur oder eine als Einheit handelnde Instanz entscheidet im angegebenen Bereich.",
+     "counterexample_de": "Mehrere Personen werden nur angehört; das ist keine gemeinsame Endentscheidung.",
+     "aliases": [
+      {
+       "label_de": "entscheidet allein",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Von alleiniger Ausführung der Tätigkeit unterscheiden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "authority.joint",
+     "pref_label_de": "Gemeinsame Entscheidung",
+     "definition_de": "Mehrere benannte Beteiligte entscheiden nach einer benannten oder noch offenen gemeinsamen Regel.",
+     "counterexample_de": "Eine Lehrkraft entscheidet nach einer unverbindlichen Abstimmung allein.",
+     "aliases": [
+      {
+       "label_de": "geteilt",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Geteilt ohne Abstimmungsregel bleibt teilbestimmt; nicht automatisch Einstimmigkeit unterstellen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "authority.proposal",
+     "pref_label_de": "Vorschlagsrecht",
+     "definition_de": "Ein Akteur darf Vorschläge einbringen, die Entscheidung liegt ausdrücklich anderswo.",
+     "counterexample_de": "Ein Vorschlag wird als bereits genehmigte Zieländerung übernommen.",
+     "aliases": [
+      {
+       "label_de": "darf vorschlagen",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Vorschlagsrecht ist keine Entscheidungsautorisierung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "interaction_relations",
+   "version": "3.0.0",
+   "label_de": "Beziehung zwischen Beiträgen",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "interact.transmit",
+     "pref_label_de": "Beitrag vermitteln",
+     "definition_de": "Ein Akteur richtet einen bezeichneten Beitrag an andere.",
+     "counterexample_de": "Alle Personen bearbeiten still eigene Aufgaben ohne Austausch.",
+     "aliases": [
+      {
+       "label_de": "vortragen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Der Empfang beweist weder gemeinsames Entwickeln noch eigenes Begründen der Zuhörenden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "interact.exchange",
+     "pref_label_de": "Wechselseitig austauschen",
+     "definition_de": "Beteiligte reagieren mit Beiträgen aufeinander.",
+     "counterexample_de": "Unabhängige Einzelbeiträge werden nur nebeneinander abgelegt.",
+     "aliases": [
+      {
+       "label_de": "Austausch",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Wechselseitigkeit allein bestätigt keine gemeinsame Wissenskonstruktion.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "interact.co_produce",
+     "pref_label_de": "Gemeinsam ein Ergebnis entwickeln",
+     "definition_de": "Beiträge verschiedener Beteiligter sind ausdrücklich in die Entwicklung eines gemeinsamen Ergebnisses eingebunden.",
+     "counterexample_de": "Eine Person erstellt alles; die übrigen stehen nur auf der Abgabe.",
+     "aliases": [
+      {
+       "label_de": "gemeinsam erarbeiten",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Keine automatische individuelle Leistungszuordnung; eigene Beiträge bleiben zu prüfen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "support_types",
+   "version": "3.0.0",
+   "label_de": "Funktion einer konkreten Hilfe",
+   "closure": "extensible",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "support.access",
+     "pref_label_de": "Zugang eröffnen",
+     "definition_de": "Die Hilfe ermöglicht Zugriff oder Ausdruck, während die relevante Zielhandlung bei der Person bleibt.",
+     "counterexample_de": "Eine KI schreibt die zu beurteilende eigene Argumentation vollständig.",
+     "aliases": [
+      {
+       "label_de": "Zugangshilfe",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Ob Zugang erhalten bleibt, hängt am konkreten Ziel ab; ein bestimmtes Gerät ist nicht generell nur Zugangshilfe.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "support.guidance",
+     "pref_label_de": "Vorgehen anleiten",
+     "definition_de": "Die Hilfe liefert Informationen, Hinweise, Beispiele oder Schrittstruktur für die Bearbeitung.",
+     "counterexample_de": "Nur eine größere Schrift ohne fachliche Information anbieten.",
+     "aliases": [
+      {
+       "label_de": "Anleitung",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Von Entscheidungsrecht und globalem Anleitungsgrad unterscheiden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "support.scaffold",
+     "pref_label_de": "Fachliche Bearbeitung stützen",
+     "definition_de": "Die Hilfe übernimmt begrenzte Teilfunktionen oder bietet ein fachliches Gerüst für eine selbst ausgeführte Tätigkeit.",
+     "counterexample_de": "Die gesamte verlangte Leistung wird ersetzt.",
+     "aliases": [
+      {
+       "label_de": "Gerüst",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Die zulässige Unterstützung im Nachweis kann enger sein als in der Übung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "support.delegation",
+     "pref_label_de": "Teilhandlung übertragen",
+     "definition_de": "Eine ausdrücklich bezeichnete Teilhandlung wird einem anderen Akteur übertragen.",
+     "counterexample_de": "Eine übertragene Begründung als eigene Begründungsleistung zählen.",
+     "aliases": [
+      {
+       "label_de": "Aufgabe abgeben",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Kann im Auftrag erlaubt sein; Gleichwertigkeit ist separat am verlangten Eigenanteil zu prüfen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "representation_forms",
+   "version": "3.0.0",
+   "label_de": "Form der Darstellung",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "repr.enactive",
+     "pref_label_de": "Enaktiv",
+     "definition_de": "Der Gegenstand wird durch eigenes oder nachvollzogenes Handeln repräsentiert.",
+     "counterexample_de": "Ein Bild einer Handlung ist allein keine enaktive Darstellung.",
+     "aliases": [
+      {
+       "label_de": "handelnd",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Nicht jede Bewegung repräsentiert den fachlichen Gegenstand; konkrete Beziehung benennen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture",
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "repr.iconic",
+     "pref_label_de": "Ikonisch",
+     "definition_de": "Darstellung über bildhafte oder strukturelle Ähnlichkeit, etwa Zeichnung, Diagramm oder Modellansicht.",
+     "counterexample_de": "Ein rein konventionelles Buchstabenkürzel wird allein durch seine Sichtbarkeit nicht ikonisch.",
+     "aliases": [
+      {
+       "label_de": "bildlich",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Eine Darstellung kann zusätzlich symbolische Elemente enthalten; daraus folgt keine bestimmte Zugänglichkeit.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture",
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "repr.symbolic",
+     "pref_label_de": "Symbolisch",
+     "definition_de": "Darstellung durch konventionelle Zeichen oder Sprache.",
+     "counterexample_de": "Ein Modell wird allein wegen seiner Materialität als symbolischer Text behandelt.",
+     "aliases": [
+      {
+       "label_de": "zeichenbasiert",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Kann gesprochen, geschrieben oder taktil vermittelt werden; kein automatischer Lese-/Schreibbedarf.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture",
+      "legacy_facets"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "channels",
+   "version": "3.0.0",
+   "label_de": "Wahrnehmungs- oder Kommunikationskanal",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "descriptive",
+   "notes_de": "Kein Lernstilvokabular. Andere relevante Kanäle erhalten bei Bedarf eine definierte Erweiterung; sie werden nicht aus Personenkategorien erraten.",
+   "terms": [
+    {
+     "id": "channel.visual",
+     "pref_label_de": "Visuell",
+     "definition_de": "In dieser Variante werden relevante Informationen über Sehen aufgenommen.",
+     "counterexample_de": "Eine nur gehörte Beschreibung ist kein visueller Zugriff auf die Ausgangsgrafik.",
+     "aliases": [
+      {
+       "label_de": "über Sehen",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Nicht mit ikonisch oder einem visuellen Lerntyp gleichsetzen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "channel.auditory",
+     "pref_label_de": "Auditiv",
+     "definition_de": "In dieser Variante werden relevante Informationen über Hören aufgenommen.",
+     "counterexample_de": "Untertitel lesen ist ein anderer Kanal als den Ton hören.",
+     "aliases": [
+      {
+       "label_de": "über Hören",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Ein akustisches Medium kann symbolische Sprache oder nichtsprachliche Information tragen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "channel.tactile",
+     "pref_label_de": "Taktil",
+     "definition_de": "In dieser Variante werden relevante Informationen über Tasten aufgenommen.",
+     "counterexample_de": "Ein Gegenstand wird nur gehalten, ohne dadurch Information zu erfassen.",
+     "aliases": [
+      {
+       "label_de": "über Tasten",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Von der bloßen motorischen Bedienung eines Geräts unterscheiden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "spatial_participation",
+   "version": "3.0.0",
+   "label_de": "Räumliche Relation",
+   "closure": "extensible",
+   "max_terms_in_this_release": 2,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "space.co_located",
+     "pref_label_de": "Am selben relevanten Ort",
+     "definition_de": "Die bezeichneten Beteiligten sind für diese Aktivität am selben relevanten Ort.",
+     "counterexample_de": "Die Lerngruppe sitzt zusammen, ihre externe Partnergruppe aber nicht: nicht alle sind gemeinsam vor Ort.",
+     "aliases": [
+      {
+       "label_de": "Präsenz",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Ort relativ zur benannten Beteiligtenmenge; ein virtueller Raum ist nicht automatisch physische Kopräsenz.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "space.distributed",
+     "pref_label_de": "Räumlich verteilt",
+     "definition_de": "Die bezeichneten Beteiligten führen diese Aktivität an verschiedenen relevanten Orten aus.",
+     "counterexample_de": "An verschiedenen Tischen desselben Raums sitzen bedeutet nicht zwangsläufig Distanzteilnahme.",
+     "aliases": [
+      {
+       "label_de": "Distanz",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Keine Aussage über Gleichzeitigkeit oder digitale Ausstattung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "temporal_participation",
+   "version": "3.0.0",
+   "label_de": "Zeitliche Relation",
+   "closure": "extensible",
+   "max_terms_in_this_release": 2,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "timing.simultaneous",
+     "pref_label_de": "Gemeinsame Gleichzeitigkeit nötig",
+     "definition_de": "Die Tätigkeit erfordert, dass bezeichnete Beteiligte in einem gemeinsamen Zeitfenster interagieren.",
+     "counterexample_de": "Ein Diskussionsbeitrag kann beliebig später beantwortet werden.",
+     "aliases": [
+      {
+       "label_de": "synchron",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Gleicher Abgabetermin allein bedeutet keine synchrone Tätigkeit.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "timing.independent",
+     "pref_label_de": "Bearbeitungszeit individuell wählbar",
+     "definition_de": "Die Tätigkeit erfordert innerhalb gesetzter Grenzen keine gleichzeitige Beteiligung.",
+     "counterexample_de": "Ein Livegespräch wird als unabhängig bearbeitbar ausgegeben.",
+     "aliases": [
+      {
+       "label_de": "asynchron",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Asynchron kann Fristen und Übergabeabhängigkeiten besitzen; nicht mit zeitlich unbeschränkt gleichsetzen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "evidence_methods",
+   "version": "3.0.0",
+   "label_de": "Art einer geplanten Erhebung",
+   "closure": "extensible",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "evidence.work_sample",
+     "pref_label_de": "Arbeitsprodukt erheben",
+     "definition_de": "Ein bezeichnetes Produkt oder ein Ausschnitt wird als möglicher Beleg erhoben.",
+     "counterexample_de": "Ein vorhandenes Gruppenprodukt ohne geklärte Urheberschaft als Einzelbeleg behandeln.",
+     "aliases": [
+      {
+       "label_de": "Produktnachweis",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Erhebungsmaterial und Gültigkeit der Interpretation sind getrennt.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "evidence.performance",
+     "pref_label_de": "Ausführung beobachten",
+     "definition_de": "Eine bezeichnete Tätigkeit wird unter benannten Bedingungen beobachtet.",
+     "counterexample_de": "Nur eine Selbstauskunft über die Ausführung erheben.",
+     "aliases": [
+      {
+       "label_de": "praktischer Nachweis",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Beobachtung benötigt Personenbezug, Zeitpunkt und Kriterien, wenn sie eine präzise Aussage tragen soll.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "evidence.response",
+     "pref_label_de": "Antwort erheben",
+     "definition_de": "Eine Antwort auf eine bezeichnete Aufgabe oder Frage wird erhoben.",
+     "counterexample_de": "Das Anschauen eines Quiz ohne eigene Antwort zählt als Antwortleistung.",
+     "aliases": [
+      {
+       "label_de": "Abfrage",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Antwortformat entscheidet nicht allein über die geprüfte Handlung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "evidence.self_report",
+     "pref_label_de": "Selbstauskunft erheben",
+     "definition_de": "Eine Person berichtet ihre eigene Einschätzung, Erfahrung oder ihr Vorgehen.",
+     "counterexample_de": "Selbstbericht als unmittelbare beobachtete Ausführungsleistung ausgeben.",
+     "aliases": [
+      {
+       "label_de": "Selbsteinschätzung",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Kann ein eigener sinnvoller Gegenstand sein; Reichweite des Befunds offenlegen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feedback_information",
+   "version": "3.0.0",
+   "label_de": "Informationsgehalt einer Rückmeldung",
+   "closure": "extensible",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "feedback.result",
+     "pref_label_de": "Ergebnisinformation",
+     "definition_de": "Die Rückmeldung nennt einen Stand, eine Abweichung oder Richtigkeit ohne notwendigerweise Gründe zu erläutern.",
+     "counterexample_de": "Ein Haken ohne Bezug wird als ausführliche Erklärung dargestellt.",
+     "aliases": [
+      {
+       "label_de": "richtig/falsch",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Ergebnisinformation ist nicht automatisch eine nutzbare Verbesserungsanweisung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "feedback.reason",
+     "pref_label_de": "Erläuterung",
+     "definition_de": "Die Rückmeldung benennt Gründe oder Zusammenhänge für die Einschätzung.",
+     "counterexample_de": "Nur eine Zahl oder Note ausgeben.",
+     "aliases": [
+      {
+       "label_de": "erklärende Rückmeldung",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Eine Erklärung kann ohne konkrete Überarbeitungsentscheidung bleiben.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "feedback.next_step",
+     "pref_label_de": "Konkreter nächster Schritt",
+     "definition_de": "Die Rückmeldung bezeichnet eine bearbeitbare nächste Handlung oder Änderung.",
+     "counterexample_de": "Gut gemacht ohne nächste Handlung als Überarbeitungshinweis zählen.",
+     "aliases": [
+      {
+       "label_de": "Verbesserungshinweis",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Der nächste Schritt muss für den Adressaten und Gegenstand anwendbar sein; seine Durchführung steht separat.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "feedback.prompt",
+     "pref_label_de": "Rückfrage zur Weiterarbeit",
+     "definition_de": "Die Rückmeldung stellt eine auf den Gegenstand bezogene Frage oder einen Denkimpuls.",
+     "counterexample_de": "Eine offene Rückfrage wird als bereits gegebene vollständige Lösung behandelt.",
+     "aliases": [
+      {
+       "label_de": "Denkanstoß",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Frage und direkte Korrektur sind unterschiedliche Hilfen; erlaubte Eigenleistung prüfen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "feedback_focus",
+   "version": "3.0.0",
+   "label_de": "Bezug der Rückmeldung",
+   "closure": "extensible",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "focus.task",
+     "pref_label_de": "Aufgabe oder Ergebnis",
+     "definition_de": "Bezug auf die konkrete bearbeitete Aufgabe oder ihr Ergebnis.",
+     "counterexample_de": "Du bist immer gut in Mathematik beschreibt eine Person, nicht dieses Ergebnis.",
+     "aliases": [
+      {
+       "label_de": "Aufgabenebene",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Konkretes Ergebnis referenzieren; keine pauschale Persönlichkeitsbewertung daraus ableiten.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "focus.process",
+     "pref_label_de": "Vorgehen",
+     "definition_de": "Bezug auf die eingesetzte Strategie oder den Ablauf der Bearbeitung.",
+     "counterexample_de": "Nur eine Endnote nennt noch keine Rückmeldung zum Vorgehen.",
+     "aliases": [
+      {
+       "label_de": "Prozessebene",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Vom tatsächlichen Ergebnis und von der Fähigkeit zur Selbstregulation unterscheiden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "focus.regulation",
+     "pref_label_de": "Eigenes Prüfen und Steuern",
+     "definition_de": "Bezug auf das Überprüfen und Anpassen der eigenen Bearbeitung.",
+     "counterexample_de": "Eine äußere Lehrkraftentscheidung allein ist keine Selbststeuerung.",
+     "aliases": [
+      {
+       "label_de": "Selbstregulation",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Konkreter Vorgang statt globaler Selbstregulationsscore.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "focus.person",
+     "pref_label_de": "Personenbezogene Bewertung",
+     "definition_de": "Die Rückmeldung bewertet die Person oder eine globale Zuschreibung.",
+     "counterexample_de": "Eine präzise Bemerkung zu einem Rechenschritt wird als Personenurteil kodiert.",
+     "aliases": [
+      {
+       "label_de": "Personenebene",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Erfassbar, aber ohne pauschale Wirksamkeitsbewertung; bevorzugte Alternativen sind eine fachliche Entscheidung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "assessment_reference",
+   "version": "3.0.0",
+   "label_de": "Bezugsnorm einer Beurteilung",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "reference.criterion",
+     "pref_label_de": "Kriterienbezogen",
+     "definition_de": "Die Leistung wird auf vorher benannte sachliche Maßstäbe bezogen.",
+     "counterexample_de": "Ein Rangplatz in der Gruppe ohne Sachmaßstab als Kriterium ausgeben.",
+     "aliases": [
+      {
+       "label_de": "kriterial",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Der konkrete Maßstab muss referenziert sein.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "reference.progress",
+     "pref_label_de": "Individueller Fortschritt",
+     "definition_de": "Die Leistung wird mit einem bezeichneten früheren Stand derselben Person verglichen.",
+     "counterexample_de": "Vergleich mit dem Klassendurchschnitt als individueller Fortschritt kodieren.",
+     "aliases": [
+      {
+       "label_de": "individuelle Bezugsnorm",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Ein früherer Stand muss tatsächlich vorliegen; Planerwartung ist kein Ausgangsbefund.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "reference.social",
+     "pref_label_de": "Vergleich mit anderen",
+     "definition_de": "Die Leistung wird mit einer benannten Vergleichsgruppe verglichen.",
+     "counterexample_de": "Zwei eigene Arbeitsstände vergleichen.",
+     "aliases": [
+      {
+       "label_de": "soziale Bezugsnorm",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Vergleichsgruppe und Zeitpunkt nennen; keine universelle Qualitätsrangfolge der Personen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "workflow_operators",
+   "version": "3.0.0",
+   "label_de": "Grundoperatoren eines Ablaufs",
+   "closure": "extensible",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "flow.sequence",
+     "pref_label_de": "Sequenz",
+     "definition_de": "Die bezeichneten Kinder werden in der angegebenen Reihenfolge ausgeführt.",
+     "counterexample_de": "Alternative Wege werden als nacheinander auszuführende Schritte behandelt.",
+     "aliases": [
+      {
+       "label_de": "nacheinander",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Zeitliche Ordnung allein garantiert keinen fachlichen Materialanschluss.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "flow.parallel",
+     "pref_label_de": "Parallelität",
+     "definition_de": "Die bezeichneten Aktivitäten dürfen oder sollen in überlappenden Zeitfenstern stattfinden.",
+     "counterexample_de": "Zwei Schritte stehen nur nebeneinander in der Ansicht, müssen aber dasselbe Gerät exklusiv nutzen.",
+     "aliases": [
+      {
+       "label_de": "gleichzeitig",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Personen- und Ressourcenüberschneidungen zusätzlich prüfen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "flow.choice",
+     "pref_label_de": "Exklusive Auswahl",
+     "definition_de": "Unter den angegebenen Bedingungen wird genau einer der bezeichneten Wege gewählt.",
+     "counterexample_de": "Beide Zweige werden ohne Kennzeichnung zugleich zugesagt.",
+     "aliases": [
+      {
+       "label_de": "entweder oder",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Ungeklärte Auswahl bleibt offen; bei Zusage aller Möglichkeiten jeden Pfad prüfen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "flow.repeat",
+     "pref_label_de": "Begrenzte Wiederholung",
+     "definition_de": "Ein benannter Teil wird nach einer Regel erneut ausgeführt; eine obere Grenze ist für endliche Zeitgarantien nötig.",
+     "counterexample_de": "Wiederhole bis es klappt wird ohne Grenze als sicher endlicher Ablauf berechnet.",
+     "aliases": [
+      {
+       "label_de": "Wiederkehr",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Anzahl und Abstände sind verschiedene Angaben; Label verteilt ersetzt keinen Terminplan.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "duration_kinds",
+   "version": "3.0.0",
+   "label_de": "Bezugsgröße einer Dauer",
+   "closure": "extensible",
+   "max_terms_in_this_release": 6,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "duration.active",
+     "pref_label_de": "Aktive Bearbeitung",
+     "definition_de": "Zeit der eigenen bezeichneten Bearbeitung.",
+     "counterexample_de": "Warten auf ein Gerät als eigene praktische Bearbeitungszeit rechnen.",
+     "aliases": [
+      {
+       "label_de": "aktive Lernzeit",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Ein angebotener Zeitraum ist noch keine gemessene aktive Lernzeit.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "duration.occupancy",
+     "pref_label_de": "Ressourcenbelegung",
+     "definition_de": "Zeit, während der eine Ressource für diese Nutzung gebunden ist.",
+     "counterexample_de": "Die gesamte Unterrichtsstunde ansetzen, obwohl das Gerät nur kurz belegt ist.",
+     "aliases": [
+      {
+       "label_de": "Belegungszeit",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Kann aktive Bearbeitung, Rüsten oder notwendiges Warten umfassen; Bindung konkretisieren.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "duration.supervised",
+     "pref_label_de": "Gebundene Begleitung",
+     "definition_de": "Zeit, in der die bezeichnete Begleitperson mit einer Tätigkeit gebunden ist.",
+     "counterexample_de": "Rolle Coach als volle dauerhafte Bindung zählen.",
+     "aliases": [
+      {
+       "label_de": "Betreuungszeit",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Entscheidungshoheit und bloße Anwesenheit erzeugen diese Bindung nicht automatisch.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "duration.setup",
+     "pref_label_de": "Rüsten und Wechseln",
+     "definition_de": "Für Aufbau, Übergabe, Orts- oder Rollenwechsel benötigte Zeit.",
+     "counterexample_de": "Eine nicht benötigte pauschale Wechselzeit jeder Aktivität aufschlagen.",
+     "aliases": [
+      {
+       "label_de": "Logistikzeit",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Nur anfallende Schritte zählen; gemeinsam nutzbarer Aufbau nicht mehrfach addieren.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "duration.preparation",
+     "pref_label_de": "Vorbereitung außerhalb der Durchführung",
+     "definition_de": "Aufwand vor der konkreten Durchführung für Aufgaben, Material oder Organisation.",
+     "counterexample_de": "Vorbereitungsstunden als Kalenderdauer der Unterrichtsphase summieren.",
+     "aliases": [
+      {
+       "label_de": "Vorbereitungszeit",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Personenaufwand und verstrichene Kalenderzeit bleiben verschieden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "duration.wait",
+     "pref_label_de": "Wartezeit",
+     "definition_de": "Zeit ohne die bezeichnete eigene Bearbeitung, etwa vor einer Ressourcennutzung.",
+     "counterexample_de": "Eine andere sinnvolle Tätigkeit währenddessen ungeprüft als Warten behandeln.",
+     "aliases": [
+      {
+       "label_de": "Warten",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Wenn eine Parallelaufgabe vorgesehen ist, deren eigene Handlung und Belegung erfassen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "condition_force",
+   "version": "3.0.0",
+   "label_de": "Verbindlichkeit einer Bedingung",
+   "closure": "extensible",
+   "max_terms_in_this_release": 2,
+   "default_decision_use": "contract",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "force.binding",
+     "pref_label_de": "Verbindlich",
+     "definition_de": "Eine ausdrücklich gesetzte, anwendbare Vorgabe muss für die zugesagte Erfüllung gelten.",
+     "counterexample_de": "Ein oft günstiger Erfahrungswert wird ohne Autorisierung zum Ausschlusskriterium.",
+     "aliases": [
+      {
+       "label_de": "Muss",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Verbindlichkeit ersetzt weder Quellenprüfung noch die Frage, ob die Bedingung auf diese Variante zutrifft.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "force.preference",
+     "pref_label_de": "Präferenz",
+     "definition_de": "Die Bedingung ordnet unter sonst zulässigen Angeboten oder begründet einen Wunsch.",
+     "counterexample_de": "Eine verletzte harte Vorgabe wird durch viele erfüllte Wünsche kompensiert.",
+     "aliases": [
+      {
+       "label_de": "bevorzugt",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Eine Präferenz ist kein Default. Ein Default ist eine erkennbare Vorbelegung mit eigener Herkunft.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "knowledge_reference",
+   "version": "3.0.0",
+   "label_de": "Wissensbezug als zusätzliche Beschreibung",
+   "closure": "extensible",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "descriptive",
+   "notes_de": "Keine geschlossene universelle Zielarttaxonomie. Psychomotorik wird nicht in dieses Schema übernommen; Einstellungen sind ebenfalls keine Wissensart. Unbekannte D1-Paarungen bleiben unbekannt.",
+   "terms": [
+    {
+     "id": "knowledge.factual",
+     "pref_label_de": "Einzelangaben und Terminologie",
+     "definition_de": "Die Aufgabe bezieht sich auf einzelne Tatsachenangaben, Bezeichnungen oder spezifische Informationen.",
+     "counterexample_de": "Eine Bewegung selbst ausführen wird allein deshalb als Faktenlernen eingeordnet, weil sie benannt werden kann.",
+     "aliases": [
+      {
+       "label_de": "Fakten",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Sagt nichts darüber, ob diese Angaben abgerufen, erklärt, geprüft oder bewertet werden sollen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_rules",
+      "architecture"
+     ]
+    },
+    {
+     "id": "knowledge.conceptual",
+     "pref_label_de": "Begriffe und Zusammenhänge",
+     "definition_de": "Die Aufgabe bezieht sich auf Begriffe, Kategorien, Prinzipien oder ihre Beziehungen.",
+     "counterexample_de": "Konzepte als allgemeiner Standardwert für jede beliebige Methode stehen lassen.",
+     "aliases": [
+      {
+       "label_de": "Konzepte",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Keine Default-Zielart; Bezug muss am Gegenstand begründet sein.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_rules",
+      "architecture"
+     ]
+    },
+    {
+     "id": "knowledge.procedural",
+     "pref_label_de": "Wissen über Verfahren",
+     "definition_de": "Die Aufgabe bezieht sich auf Schritte, Regeln oder Bedingungen einer Vorgehensweise.",
+     "counterexample_de": "Ein Verfahren tatsächlich ausführen wird ohne weitere Prüfung durch bloßes Verfahrenswissen ersetzt.",
+     "aliases": [
+      {
+       "label_de": "Prozeduren",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Wissen über ein Verfahren und selbstständige Verfahrensausführung sind unterschiedliche Zielhandlungen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_rules",
+      "architecture"
+     ]
+    },
+    {
+     "id": "knowledge.metacognitive",
+     "pref_label_de": "Wissen über eigenes Lernen und Bearbeiten",
+     "definition_de": "Die Aufgabe bezieht sich auf Wissen über Strategien, Aufgaben oder das eigene Lernen.",
+     "counterexample_de": "Jede eigene Arbeitsplanung wird automatisch als vorhandenes metakognitives Wissen gewertet.",
+     "aliases": [
+      {
+       "label_de": "metakognitiv",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Von der tatsächlich ausgeführten Selbststeuerung und von einer globalen Personeneigenschaft unterscheiden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_rules",
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "legacy_learning_functions",
+   "version": "3.0.0",
+   "label_de": "A1: beschreibende Lernfunktionen, kompatible Startliste",
+   "closure": "extensible",
+   "max_terms_in_this_release": 8,
+   "default_decision_use": "descriptive",
+   "notes_de": "Absichtlich als Legacy-Suchliste erhalten. Zusammengesetzte Kategorien werden nicht in zwei bestätigte Wirkungen gespalten und nicht als harte Filter eingesetzt.",
+   "terms": [
+    {
+     "id": "function.orientation_motivation",
+     "pref_label_de": "Orientierung und Motivierung",
+     "definition_de": "Breite Legacy-Kategorie für beabsichtigte Orientierung oder das Aufgreifen eines Lernanlasses.",
+     "counterexample_de": "Jeder Einstieg wird automatisch als gelungene Motivierung ausgegeben.",
+     "aliases": [
+      {
+       "label_de": "Einstieg",
+       "type": "input_phrase",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Der alte Sammelwert bestätigt nicht beide Teilfunktionen und keinen tatsächlichen Motivationseffekt.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "function.acquisition",
+     "pref_label_de": "Erwerb",
+     "definition_de": "Beabsichtigte Bereitstellung oder Erarbeitung einer ersten inhaltlichen Grundlage.",
+     "counterexample_de": "Die bloße Bezeichnung Erwerb bestätigt einen individuellen Lernzuwachs.",
+     "aliases": [
+      {
+       "label_de": "Erarbeitung",
+       "type": "input_phrase",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Die konkrete Zielhandlung steht separat.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "function.understanding",
+     "pref_label_de": "Verstehen und Konzeptaufbau",
+     "definition_de": "Beabsichtigte Arbeit an Bedeutungen und Zusammenhängen.",
+     "counterexample_de": "Ein Konzepttag oder ein abgelesener Merksatz beweist bereits Verständnis.",
+     "aliases": [
+      {
+       "label_de": "Verstehen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Funktionsbehauptung ist kein Leistungsnachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "function.problem_transfer",
+     "pref_label_de": "Problemlösen und Transfer",
+     "definition_de": "Breite Legacy-Kategorie für Problembearbeitung oder Übertragung unter geänderten Bedingungen.",
+     "counterexample_de": "Eine bekannte Routine ohne veränderte Anforderung automatisch als Transfer werten.",
+     "aliases": [
+      {
+       "label_de": "Transfer",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Problemlösen und Transfer müssen für eine genaue Zusage getrennt an der Aufgabe beschrieben werden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "function.consolidation",
+     "pref_label_de": "Konsolidierung",
+     "definition_de": "Beabsichtigte Wiederaufnahme oder Festigung eines bezeichneten Gegenstands.",
+     "counterexample_de": "Ein Abschnitt heißt Sicherung; deshalb ist das Können gefestigt.",
+     "aliases": [
+      {
+       "label_de": "Sicherung",
+       "type": "input_phrase",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Gegenstand, Handlung und Wiederholung zählen; ein Phasenname genügt nicht.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "function.application_production",
+     "pref_label_de": "Anwendung und Produktion",
+     "definition_de": "Breite Legacy-Kategorie für Anwenden oder Herstellen eines Ergebnisses.",
+     "counterexample_de": "Ein Produkt ansehen wird allein aufgrund des Themas als eigene Produktion eingeordnet.",
+     "aliases": [
+      {
+       "label_de": "anwenden",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Die ausführende Person und die tatsächliche Handlung bleiben gesondert.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "function.reflection",
+     "pref_label_de": "Metakognition und Reflexion",
+     "definition_de": "Beabsichtigte Betrachtung des eigenen Vorgehens, von Entscheidungen oder Ergebnissen.",
+     "counterexample_de": "Eine Abschlussrunde bestätigt automatisch eine nachhaltige Selbstregulationswirkung.",
+     "aliases": [
+      {
+       "label_de": "Reflexion",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Gegenstand und konkrete Tätigkeit angeben; keine globale Lernstrategiequalität ableiten.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "function.diagnosis",
+     "pref_label_de": "Diagnose",
+     "definition_de": "Beabsichtigte Erhebung von Informationen über einen benannten Stand.",
+     "counterexample_de": "Eine geplante Diagnose wird als bereits bekanntes Diagnoseergebnis behandelt.",
+     "aliases": [
+      {
+       "label_de": "Stand feststellen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Erhebungsauftrag prüfen; Diagnose ist weder automatisch Lernzuwachs noch in jeder Anfrage erforderlich.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "icap",
+   "version": "3.0.0",
+   "label_de": "A2: interpretierende ICAP-Klassifikation",
+   "closure": "extensible",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "descriptive",
+   "notes_de": "Die operationalen Beschreibungen sind Kodierhilfen. Keine neue wissenschaftliche Wirkungsbehauptung; keine numerische Ordnung im Katalog.",
+   "terms": [
+    {
+     "id": "icap.passive",
+     "pref_label_de": "Passiv",
+     "definition_de": "Der vorgesehene Auftrag verlangt in dieser Beschreibung vor allem rezeptive Zuwendung ohne zusätzlich sichtbaren Bearbeitungsauftrag.",
+     "counterexample_de": "Tatsächliche gedankliche Inaktivität einer Person daraus behaupten.",
+     "aliases": [
+      {
+       "label_de": "rezeptiv",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Beschreibt einen Auftrag unter Interpretationsvorbehalt, keinen inneren Zustand.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets",
+      "architecture"
+     ]
+    },
+    {
+     "id": "icap.active",
+     "pref_label_de": "Aktiv",
+     "definition_de": "Der Auftrag verlangt sichtbare Bearbeitung vorliegender Information, ohne dass daraus bereits eine neue inhaltliche Konstruktion folgen muss.",
+     "counterexample_de": "Jede körperliche Bewegung wird unabhängig vom Lerngegenstand als aktives Verarbeiten kodiert.",
+     "aliases": [
+      {
+       "label_de": "bearbeitend",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Nicht als gesicherte Rangstufe über passiv verwenden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets",
+      "architecture"
+     ]
+    },
+    {
+     "id": "icap.constructive",
+     "pref_label_de": "Konstruktiv",
+     "definition_de": "Der Auftrag verlangt eigene inhaltliche Ergänzungen, Schlussfolgerungen oder Darstellungen über das bloß Gegebene hinaus.",
+     "counterexample_de": "Eine vorgegebene Erklärung abschreiben erfüllt das Kriterium allein nicht.",
+     "aliases": [
+      {
+       "label_de": "selbst erzeugend",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Auftragsinhalt und tatsächliche Hervorbringung getrennt kodieren.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets",
+      "architecture"
+     ]
+    },
+    {
+     "id": "icap.interactive",
+     "pref_label_de": "Interaktiv",
+     "definition_de": "Der Auftrag ist auf wechselseitiges Aufgreifen und gemeinsames Weiterentwickeln inhaltlicher Beiträge angelegt.",
+     "counterexample_de": "Zwei Personen arbeiten schweigend nebeneinander oder tauschen nur vorgegebene Antworten.",
+     "aliases": [
+      {
+       "label_de": "ko-konstruktiv",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Partnerarbeit allein genügt nicht. Kein allgemeiner Qualitätsbonus und kein universelles I>C>A>P-Ranking.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets",
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "guidance_profile",
+   "version": "3.0.0",
+   "label_de": "B1: verdichtetes Anleitungsprofil",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "guidance.explicit",
+     "pref_label_de": "Explizit instruiert",
+     "definition_de": "Die beschriebene Variante stellt wesentliche Informationen oder Vorgehensweisen ausdrücklich bereit.",
+     "counterexample_de": "Lehrkraft legt nur den Termin fest und wird deshalb als explizit instruierend kodiert.",
+     "aliases": [
+      {
+       "label_de": "explizit-instruiert",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Entscheidungshoheit, Tätigkeit und Anleitung bleiben getrennt.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "guidance.guided",
+     "pref_label_de": "Geleitet entdeckend",
+     "definition_de": "Die Variante lässt eigene Erschließung zu und beschreibt dafür konkrete Unterstützung.",
+     "counterexample_de": "Offene Aufgabe ohne benannte Hilfen als angeleitet deklarieren.",
+     "aliases": [
+      {
+       "label_de": "geleitet-entdeckend",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Art, Umfang und Zeitpunkt der Hilfen müssen bei entscheidender Verwendung konkretisiert sein.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "guidance.open",
+     "pref_label_de": "Offen entdeckend",
+     "definition_de": "Die Variante lässt die Erschließung weitgehend offen und beschreibt keine wesentliche inhaltliche Führung für den betrachteten Schritt.",
+     "counterexample_de": "Kein ausgefülltes Hilfefeld wird als bestätigte Abwesenheit jeder Unterstützung behandelt.",
+     "aliases": [
+      {
+       "label_de": "offen-entdeckend",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Unbekannte Unterstützung bleibt unbekannt; kein genereller Qualitätswert.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "world_reference",
+   "version": "3.0.0",
+   "label_de": "A3: Bezugsbereich des Gegenstands",
+   "closure": "extensible",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "world.object",
+     "pref_label_de": "Gegenstand und Material",
+     "definition_de": "Die inhaltliche Bezugnahme richtet sich auf einen sachlichen Gegenstand oder Materialzusammenhang.",
+     "counterexample_de": "Das Wort Material wird als Nachweis eines bestimmten Gerätebedarfs behandelt.",
+     "aliases": [
+      {
+       "label_de": "Gegenstand und Material",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Nicht identisch mit eingesetzten Unterrichtsmaterialien.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "world.self",
+     "pref_label_de": "Selbst",
+     "definition_de": "Die inhaltliche Bezugnahme richtet sich auf eigenes Erleben, Handeln oder Selbstverständnis.",
+     "counterexample_de": "Jede Einzelarbeit wird als Selbstbezug kodiert.",
+     "aliases": [
+      {
+       "label_de": "Selbst",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Persönliche Offenlegung bleibt eine gesonderte Teilnahmebedingung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "world.others",
+     "pref_label_de": "Andere",
+     "definition_de": "Die inhaltliche Bezugnahme richtet sich auf andere Personen oder deren Perspektiven.",
+     "counterexample_de": "Jede Partnerarbeit wird wegen der Organisationsform so klassifiziert.",
+     "aliases": [
+      {
+       "label_de": "Andere",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Inhaltsbezug ist keine Interaktionsstruktur.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    },
+    {
+     "id": "world.society",
+     "pref_label_de": "Gesellschaft",
+     "definition_de": "Die inhaltliche Bezugnahme betrifft gesellschaftliche Beziehungen, Strukturen oder Fragen.",
+     "counterexample_de": "Eine große Lerngruppe wird wegen ihrer Größe als Gesellschaftsbezug klassifiziert.",
+     "aliases": [
+      {
+       "label_de": "Gesellschaft",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Mehrfachbezug möglich; keine Ausschließlichkeitsannahme.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "legacy_facets"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "solution_path",
+   "version": "3.0.0",
+   "label_de": "Vorgabe des Bearbeitungswegs",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "path.prescribed",
+     "pref_label_de": "Weg vorgegeben",
+     "definition_de": "Wesentliche Bearbeitungsschritte sind im Auftrag vorgegeben.",
+     "counterexample_de": "Nur das Ergebnis ist vorgegeben; der Weg ist frei.",
+     "aliases": [
+      {
+       "label_de": "Rezept vorgegeben",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Nicht gleichbedeutend mit nur einer richtigen Lösung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "path.selectable",
+     "pref_label_de": "Aus Wegen wählbar",
+     "definition_de": "Mehrere bezeichnete oder begrenzte Wege stehen zur Auswahl.",
+     "counterexample_de": "Völlig freies Entwickeln eines eigenen Vorgehens.",
+     "aliases": [
+      {
+       "label_de": "Wahlweg",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Auswahl und eigenständige Entwicklung sind verschiedene Grade der Wegbestimmung, keine Werteskala.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "path.develop",
+     "pref_label_de": "Weg zu entwickeln",
+     "definition_de": "Die Bearbeitenden sollen einen wesentlichen Teil des Vorgehens selbst entwickeln.",
+     "counterexample_de": "Ein Verfahren wird nur auswendig nachgesprochen.",
+     "aliases": [
+      {
+       "label_de": "offener Lösungsweg",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Ein offener Weg bedeutet weder unklare Ziele noch fehlende Unterstützung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "task_context",
+   "version": "3.0.0",
+   "label_de": "Beziehung des Aufgabenrahmens zu einer Praxis",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "context.abstract",
+     "pref_label_de": "Abstrahierter Gegenstand",
+     "definition_de": "Die Aufgabe behandelt den Gegenstand ohne zugesagte Einbettung in eine konkrete praktische Situation.",
+     "counterexample_de": "Eine Aufgabe als minderwertig einstufen, nur weil sie abstrakt ist.",
+     "aliases": [
+      {
+       "label_de": "abstrakt",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Keine normative Rangfolge der Kontextformen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "context.simulated",
+     "pref_label_de": "Ausdrücklich simulierte Situation",
+     "definition_de": "Die Aufgabe stellt eine bezeichnete Situation zu Lernzwecken nach.",
+     "counterexample_de": "Eine fiktive Bestellung als echten betrieblichen Auftrag ausgeben.",
+     "aliases": [
+      {
+       "label_de": "Simulation",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Realitätsnähe ist zu begründen; Simulation ist keine Gleichsetzung mit tatsächlichen Folgen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "context.actual",
+     "pref_label_de": "Tatsächliche Anwendungssituation",
+     "definition_de": "Die Tätigkeit findet in einer benannten realen Praxis mit den dafür relevanten tatsächlichen Bedingungen statt.",
+     "counterexample_de": "Eine alltagsnahe Textaufgabe allein als reale Praxis kodieren.",
+     "aliases": [
+      {
+       "label_de": "authentisch",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Authentizität ist keine Eigenschaft allein des Methodennamens; Bezugspraktik und Abweichungen nennen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goal_effect",
+   "version": "3.0.0",
+   "label_de": "Verhältnis einer Änderung zum Zielvertrag",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "descriptive",
+   "notes_de": "Die drei fachlichen Kernbedeutungen bleiben erhalten. Ihre Beziehung zur Übernahmeentscheidung wird in F50 gesondert durch decision_state ausgedrückt.",
+   "terms": [
+    {
+     "id": "goal_effect.preserved",
+     "pref_label_de": "Zielvertrag erhalten",
+     "definition_de": "Für die entscheidenden Zielhandlungen, Gegenstände, Bedingungen und Nachweise ist die Gleichwertigkeit der Änderung begründet.",
+     "counterexample_de": "Das Etikett Zugangshilfe allein genügt als Gleichwertigkeitsbeleg.",
+     "aliases": [
+      {
+       "label_de": "zielgleich",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Keine automatische Bestätigung durch gleiche A1- oder D1-Tags.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "goal_effect.changed",
+     "pref_label_de": "Zielvertrag geändert",
+     "definition_de": "Mindestens eine relevante Anforderung wird ausdrücklich verändert.",
+     "counterexample_de": "Eine veränderte Eigenleistung wird ohne Hinweis als gleichwertig ausgegeben.",
+     "aliases": [
+      {
+       "label_de": "zieldifferent",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Eine klare Zieländerung kann vorgeschlagen, übernommen oder abgelehnt sein. Erst ihre Übernahme verlangt den zuständigen Autorisierungsbezug; eine Änderung ist nicht an sich unzulässig.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "goal_effect.unresolved",
+     "pref_label_de": "Zielwirkung der Änderung offen",
+     "definition_de": "Die Auswirkungen der Änderung auf den Zielvertrag sind fachlich noch nicht geklärt.",
+     "counterexample_de": "Ungeklärte Gleichwertigkeit wird als sicherer Verlust oder sicherer Erhalt dargestellt.",
+     "aliases": [
+      {
+       "label_de": "Gleichwertigkeit zu prüfen",
+       "type": "exact",
+       "automatic_label_normalization": true
+      }
+     ],
+     "distinctions_de": "Offen ist eine fachliche Prüfentscheidung, kein automatisch negatives Urteil.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "material_properties",
+   "version": "3.0.0",
+   "label_de": "Entscheidungsrelevante Informationseigenschaften",
+   "closure": "extensible",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "descriptive",
+   "notes_de": "",
+   "terms": [
+    {
+     "id": "material.exact_form",
+     "pref_label_de": "Relevante Originalform erhalten",
+     "definition_de": "Die für die Aufgabe nötige genaue Wort-, Zeichen-, Klang- oder Gestaltform ist im Material vorhanden.",
+     "counterexample_de": "Eine inhaltliche Zusammenfassung ersetzt ohne Prüfung die für Formanalyse nötige Originalgestalt.",
+     "aliases": [
+      {
+       "label_de": "Originalform",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Eine vollständige Originaldatei ist nicht immer nötig; ein geeigneter originalgetreuer Ausschnitt kann genügen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "material.source_trace",
+     "pref_label_de": "Quelle und Herkunft nachvollziehbar",
+     "definition_de": "Die für diese Aufgabe verlangte Herkunft lässt sich anhand identifizierter Quellen nachverfolgen.",
+     "counterexample_de": "Ein unzugeordnetes Zitat ohne belastbare Herkunft als quellenkritisch überprüfbar behandeln.",
+     "aliases": [
+      {
+       "label_de": "Quellennachweis",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Quellenangabe beweist nicht deren Wahrheit oder Qualität.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "material.measure_context",
+     "pref_label_de": "Messkontext erhalten",
+     "definition_de": "Einheiten und für die Auswertung benötigte Erhebungsbedingungen sind verfügbar.",
+     "counterexample_de": "Zwei Zahlen ohne Einheiten als unmittelbar vergleichbare Messungen behandeln.",
+     "aliases": [
+      {
+       "label_de": "Messmetadaten",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Welche Bedingungen nötig sind, entscheidet die konkrete Auswertung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    },
+    {
+     "id": "material.steps_visible",
+     "pref_label_de": "Bearbeitungsschritte sichtbar",
+     "definition_de": "Die für den verlangten Nachweis nötigen Zwischenentscheidungen oder Bearbeitungsschritte sind nachvollziehbar.",
+     "counterexample_de": "Nur das Endergebnis als vollständigen Beleg des Lösungswegs ausgeben.",
+     "aliases": [
+      {
+       "label_de": "Lösungsweg dokumentiert",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Sichtbare Schritte beweisen noch keine individuelle Urheberschaft.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "capabilities",
+   "version": "3.0.0",
+   "label_de": "Kleine Startliste konkreter Fähigkeiten und Ressourcenleistungen",
+   "closure": "extensible",
+   "max_terms_in_this_release": 14,
+   "default_decision_use": "descriptive",
+   "notes_de": "Gemeinsames Begriffsregister mit strikt getrennten zulässigen Trägern: F15 nutzt Personenfähigkeiten, F40 Ressourcenleistungen. Ein Mensch kann zugleich eine Ressource bereitstellen; deren Angebot ist trotzdem keine Eigenschaft eines Gegenstands, der menschlich versteht.",
+   "terms": [
+    {
+     "id": "cap.read_content",
+     "pref_label_de": "Schriftlichen Inhalt erschließen",
+     "definition_de": "Eine Person kann den bezeichneten schriftlichen Inhalt unter den angegebenen Zugangs- und Hilfebedingungen erschließen.",
+     "counterexample_de": "Eine Altersstufe wird als sicherer individueller Lesebefund behandelt.",
+     "aliases": [
+      {
+       "label_de": "liest",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Textanspruch, Sprache und Unterstützung begrenzen die Geltung; kein globaler Lese-Score.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ],
+     "permitted_holder_kinds": [
+      "human_actor",
+      "human_participant_set"
+     ],
+     "permitted_attribute_ids": [
+      "F15"
+     ]
+    },
+    {
+     "id": "cap.create_text",
+     "pref_label_de": "Eigenen sprachlichen Text formulieren",
+     "definition_de": "Eine Person kann unter benannten Bedingungen einen eigenen sprachlichen Text formulieren.",
+     "counterexample_de": "Eine fremdgenerierte Antwort als selbst formulierten Text zählen.",
+     "aliases": [
+      {
+       "label_de": "schreibt",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Eigenständige Formulierung, Handschrift und Bedienung einer Eingabehilfe sind verschieden.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ],
+     "permitted_holder_kinds": [
+      "human_actor",
+      "human_participant_set"
+     ],
+     "permitted_attribute_ids": [
+      "F15"
+     ]
+    },
+    {
+     "id": "cap.spoken_instruction",
+     "pref_label_de": "Gesprochene Anweisung erschließen",
+     "definition_de": "Eine Person kann die bezeichnete gesprochene Anweisung unter den gegebenen Bedingungen verstehen.",
+     "counterexample_de": "Gehörlose Person ohne konkrete Prüfung pauschal als unfähig zur Zielhandlung einstufen.",
+     "aliases": [
+      {
+       "label_de": "mündliche Anweisung verstehen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Kanal und angebotene alternative Darstellung beachten; keine Diagnose ersetzen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ],
+     "permitted_holder_kinds": [
+      "human_actor",
+      "human_participant_set"
+     ],
+     "permitted_attribute_ids": [
+      "F15"
+     ]
+    },
+    {
+     "id": "cap.relocate",
+     "pref_label_de": "Eigenen Ort wechseln",
+     "definition_de": "Eine Person kann den konkret benötigten Ortswechsel unter den benannten Bedingungen durchführen.",
+     "counterexample_de": "Benötigte Bewegung allein aus einem Raumtyp oder Fach ableiten.",
+     "aliases": [
+      {
+       "label_de": "sich bewegen",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Bewegungsumfang und vorhandene Hilfen konkretisieren.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ],
+     "permitted_holder_kinds": [
+      "human_actor",
+      "human_participant_set"
+     ],
+     "permitted_attribute_ids": [
+      "F15"
+     ]
+    },
+    {
+     "id": "cap.visual_output",
+     "pref_label_de": "Visuelle Information bereitstellen",
+     "definition_de": "Eine Ressource kann die für die Aufgabe benötigte visuelle Darstellung bereitstellen.",
+     "counterexample_de": "Ein vorhandenes ausgeschaltetes oder unzugängliches Display als nutzbare Darstellung zählen.",
+     "aliases": [
+      {
+       "label_de": "Anzeige",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Technische Leistung ist kein bestätigter individueller Zugang.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ],
+     "permitted_holder_kinds": [
+      "resource"
+     ],
+     "permitted_attribute_ids": [
+      "F40"
+     ]
+    },
+    {
+     "id": "cap.audio_output",
+     "pref_label_de": "Akustische Information bereitstellen",
+     "definition_de": "Eine Ressource kann die benötigte akustische Darstellung bereitstellen.",
+     "counterexample_de": "Lautsprecher ohne verfügbaren Inhalt oder zulässige Nutzung als vollständigen Zugang behandeln.",
+     "aliases": [
+      {
+       "label_de": "Audioausgabe",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Verfügbarkeit, Lautstärkeumgebung und individuelle Zugriffsmöglichkeit bleiben gesondert.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ],
+     "permitted_holder_kinds": [
+      "resource"
+     ],
+     "permitted_attribute_ids": [
+      "F40"
+     ]
+    },
+    {
+     "id": "cap.work_surface",
+     "pref_label_de": "Geeignete Arbeitsfläche bereitstellen",
+     "definition_de": "Eine Ressource bietet eine für die bezeichnete Tätigkeit passende nutzbare Fläche.",
+     "counterexample_de": "Jeder Raumtyp wird automatisch als für alle Schreib- oder Montageaufgaben geeignet behandelt.",
+     "aliases": [
+      {
+       "label_de": "Schreibplatz",
+       "type": "legacy",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Kapazität und konkrete Tätigkeit zählen; nicht jede Oberfläche erfüllt jeden Bedarf.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ],
+     "permitted_holder_kinds": [
+      "resource"
+     ],
+     "permitted_attribute_ids": [
+      "F40"
+     ]
+    },
+    {
+     "id": "cap.guidance",
+     "pref_label_de": "Gebundene Anleitung bereitstellen",
+     "definition_de": "Eine qualifizierte oder im Auftrag akzeptierte Person kann die bezeichnete Anleitung in der benötigten Zeit anbieten.",
+     "counterexample_de": "Eine Lehrkraft ist gleichzeitig für zwei unvereinbare Tätigkeiten eingeplant.",
+     "aliases": [
+      {
+       "label_de": "Betreuung",
+       "type": "near",
+       "automatic_label_normalization": false
+      }
+     ],
+     "distinctions_de": "Die Fähigkeit ersetzt weder freie Kapazität noch eine konkrete Reservierung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "architecture"
+     ],
+     "permitted_holder_kinds": [
+      "resource"
+     ],
+     "permitted_attribute_ids": [
+      "F40"
+     ]
+    },
+    {
+     "id": "cap.standing_surface",
+     "pref_label_de": "Stellfläche bereitstellen",
+     "definition_de": "Eine Ressource bietet eine für den benannten Gebrauch geeignete Stellfläche; Menge und Zeit bleiben F41/F38/F43.",
+     "counterexample_de": "Der Raumname garantiert weder freie Fläche noch Zugang.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ],
+     "permitted_holder_kinds": [
+      "resource"
+     ],
+     "permitted_attribute_ids": [
+      "F40"
+     ]
+    },
+    {
+     "id": "cap.movement_space",
+     "pref_label_de": "Bewegungsfläche bereitstellen",
+     "definition_de": "Eine Ressource bietet für die konkret beschriebene Bewegung nutzbaren Raum.",
+     "counterexample_de": "Vorhandene Fläche bestätigt keine sichere Durchführung.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ],
+     "permitted_holder_kinds": [
+      "resource"
+     ],
+     "permitted_attribute_ids": [
+      "F40"
+     ]
+    },
+    {
+     "id": "cap.digital_execution",
+     "pref_label_de": "Digitale Bearbeitung bereitstellen",
+     "definition_de": "Eine Ressource ermöglicht die konkret bezeichnete digitale Aufgabe bei benanntem Betriebszustand.",
+     "counterexample_de": "Ein Gerät ist nicht automatisch geeignet, verfügbar oder vernetzt.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ],
+     "permitted_holder_kinds": [
+      "resource"
+     ],
+     "permitted_attribute_ids": [
+      "F40"
+     ]
+    },
+    {
+     "id": "cap.network_access",
+     "pref_label_de": "Netzzugang bereitstellen",
+     "definition_de": "Eine Ressource ermöglicht den benannten Netzzugriff für den betrachteten Ort und Zeitraum.",
+     "counterexample_de": "Internet in der Schule bestätigt keinen Zugang zu Hause.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ],
+     "permitted_holder_kinds": [
+      "resource"
+     ],
+     "permitted_attribute_ids": [
+      "F40"
+     ]
+    },
+    {
+     "id": "cap.hear_spoken",
+     "pref_label_de": "Gesprochenes akustisch wahrnehmen",
+     "definition_de": "Eine Person kann das konkret bezeichnete Sprachsignal unter den genannten Bedingungen wahrnehmen; Sprachverstehen bleibt davon verschieden.",
+     "counterexample_de": "Akustische Wahrnehmung bestätigt kein Verstehen oder Lernen.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ],
+     "permitted_holder_kinds": [
+      "human_actor",
+      "human_participant_set"
+     ],
+     "permitted_attribute_ids": [
+      "F15"
+     ]
+    },
+    {
+     "id": "cap.see_visual",
+     "pref_label_de": "Visuelle Darstellung wahrnehmen",
+     "definition_de": "Eine Person kann die bezeichnete visuelle Darstellung unter den genannten Bedingungen wahrnehmen; Erschließen und Hilfen separat.",
+     "counterexample_de": "Ein Diagnose- oder Alterslabel entscheidet den Zugang nicht.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ],
+     "permitted_holder_kinds": [
+      "human_actor",
+      "human_participant_set"
+     ],
+     "permitted_attribute_ids": [
+      "F15"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "education_sectors",
+   "version": "3.0.0",
+   "label_de": "Überlappende Bildungsbereiche",
+   "closure": "extensible",
+   "max_terms_in_this_release": 6,
+   "default_decision_use": "descriptive",
+   "notes_de": "Mehrfachnennung zulässig; kein exklusiver Baum.",
+   "terms": [
+    {
+     "id": "sector.early",
+     "pref_label_de": "Frühe Bildung",
+     "definition_de": "Deskriptiver Bildungskontext; kann neben weiteren Bereichen zutreffen.",
+     "counterexample_de": "Kein eindeutiger ISCED-Code und kein individueller Lernstand.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "sector.school",
+     "pref_label_de": "Schule",
+     "definition_de": "Deskriptiver Bildungskontext; kann neben weiteren Bereichen zutreffen.",
+     "counterexample_de": "Kein eindeutiger ISCED-Code und kein individueller Lernstand.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "sector.vocational",
+     "pref_label_de": "Berufliche Bildung",
+     "definition_de": "Deskriptiver Bildungskontext; kann neben weiteren Bereichen zutreffen.",
+     "counterexample_de": "Kein eindeutiger ISCED-Code und kein individueller Lernstand.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "sector.higher",
+     "pref_label_de": "Hochschule",
+     "definition_de": "Deskriptiver Bildungskontext; kann neben weiteren Bereichen zutreffen.",
+     "counterexample_de": "Kein eindeutiger ISCED-Code und kein individueller Lernstand.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "sector.adult",
+     "pref_label_de": "Erwachsenenbildung",
+     "definition_de": "Deskriptiver Bildungskontext; kann neben weiteren Bereichen zutreffen.",
+     "counterexample_de": "Kein eindeutiger ISCED-Code und kein individueller Lernstand.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "sector.informal",
+     "pref_label_de": "Informelles Lernen",
+     "definition_de": "Deskriptiver Bildungskontext; kann neben weiteren Bereichen zutreffen.",
+     "counterexample_de": "Kein eindeutiger ISCED-Code und kein individueller Lernstand.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "prior_knowledge_levels",
+   "version": "3.0.0",
+   "label_de": "Bedienbegriffe für inhaltsbezogenes Vorwissen",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "descriptive",
+   "notes_de": "Für entscheidungswirksame Schwellen sind Rubrik, Geltung und Befundgrundlage nötig.",
+   "terms": [
+    {
+     "id": "prior.none",
+     "pref_label_de": "Keine einschlägigen Vorkenntnisse berichtet",
+     "definition_de": "Unter dem genannten Maßstab wurden keine einschlägigen Vorkenntnisse berichtet oder festgestellt.",
+     "counterexample_de": "Fehlende Angabe ist unknown, nicht none.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "prior.basic",
+     "pref_label_de": "Grundlagen berichtet",
+     "definition_de": "Unter dem genannten Maßstab werden Grundlagen für den benannten Inhalt berichtet.",
+     "counterexample_de": "Kein universeller Abstand zu solid.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "prior.solid",
+     "pref_label_de": "Gefestigte Vorkenntnisse berichtet",
+     "definition_de": "Unter dem genannten Maßstab werden gefestigte Kenntnisse für den benannten Inhalt berichtet.",
+     "counterexample_de": "Kein automatischer Expertenstatus in anderen Inhalten.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "goal_profile_kinds",
+   "version": "3.0.0",
+   "label_de": "Deskriptive Zielprofilarten",
+   "closure": "extensible",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "descriptive",
+   "notes_de": "Nur im optionalen Zielprofil-Tag-Vertrag; keine F08-Wirkungsgarantie, keine Klassifikationsautomatik.",
+   "terms": [
+    {
+     "id": "goal.knowledge",
+     "pref_label_de": "Wissen",
+     "definition_de": "Optionale Beschreibung eines Zielprofils; konkrete Handlung, Gegenstand und Kriterien bleiben maßgeblich.",
+     "counterexample_de": "Eine Kategorie ersetzt keinen vollständigen Zielvertrag.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "goal.skill",
+     "pref_label_de": "Können",
+     "definition_de": "Optionale Beschreibung eines Zielprofils; konkrete Handlung, Gegenstand und Kriterien bleiben maßgeblich.",
+     "counterexample_de": "Eine Kategorie ersetzt keinen vollständigen Zielvertrag.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "goal.attitude",
+     "pref_label_de": "Haltung",
+     "definition_de": "Optionale Beschreibung eines Zielprofils; konkrete Handlung, Gegenstand und Kriterien bleiben maßgeblich.",
+     "counterexample_de": "Eine Kategorie ersetzt keinen vollständigen Zielvertrag.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "goal.self_regulation",
+     "pref_label_de": "Selbstregulation",
+     "definition_de": "Optionale Beschreibung eines Zielprofils; konkrete Handlung, Gegenstand und Kriterien bleiben maßgeblich.",
+     "counterexample_de": "Eine Kategorie ersetzt keinen vollständigen Zielvertrag.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "accessibility_features",
+   "version": "3.0.0",
+   "label_de": "Konkrete Zugangsmerkmale",
+   "closure": "extensible",
+   "max_terms_in_this_release": 6,
+   "default_decision_use": "descriptive",
+   "notes_de": "F55-feature_ref referenziert diese Terme. Merkmalsbericht und geprüfte Konformität sind getrennt.",
+   "terms": [
+    {
+     "id": "access.captions",
+     "pref_label_de": "Untertitel",
+     "definition_de": "Für die bezeichnete Materialfassung sind Untertitel vorhanden; Sprache, Richtigkeit und Nutzungskontext gesondert prüfen.",
+     "counterexample_de": "Ein vorhandenes Einzelmerkmal bestätigt keine umfassende Barrierefreiheit oder individuelle Zugänglichkeit.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "access.transcript",
+     "pref_label_de": "Transkript",
+     "definition_de": "Eine textuelle Fassung des bezeichneten gesprochenen Inhalts ist vorhanden.",
+     "counterexample_de": "Ein vorhandenes Einzelmerkmal bestätigt keine umfassende Barrierefreiheit oder individuelle Zugänglichkeit.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "access.text_alternative",
+     "pref_label_de": "Textalternative",
+     "definition_de": "Die bezeichnete nichttextliche Information besitzt eine beschriebene Textalternative.",
+     "counterexample_de": "Ein vorhandenes Einzelmerkmal bestätigt keine umfassende Barrierefreiheit oder individuelle Zugänglichkeit.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "access.keyboard_operation",
+     "pref_label_de": "Tastaturbedienung",
+     "definition_de": "Die bezeichneten Funktionen lassen sich im benannten Prüfkontext mit der Tastatur bedienen.",
+     "counterexample_de": "Ein vorhandenes Einzelmerkmal bestätigt keine umfassende Barrierefreiheit oder individuelle Zugänglichkeit.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "access.screen_reader_structure",
+     "pref_label_de": "Auslesbare Struktur",
+     "definition_de": "Die bezeichnete Materialstruktur ist für die benannte assistive Nutzung beschrieben oder geprüft.",
+     "counterexample_de": "Ein vorhandenes Einzelmerkmal bestätigt keine umfassende Barrierefreiheit oder individuelle Zugänglichkeit.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    },
+    {
+     "id": "access.adjustable_presentation",
+     "pref_label_de": "Anpassbare Darstellung",
+     "definition_de": "Die benannte Darstellung lässt sich für den konkreten Zugang anpassen.",
+     "counterexample_de": "Ein vorhandenes Einzelmerkmal bestätigt keine umfassende Barrierefreiheit oder individuelle Zugänglichkeit.",
+     "aliases": [],
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "feedback_audit_2026_11_29"
+     ]
+    }
+   ]
+  }
+ ]
+}

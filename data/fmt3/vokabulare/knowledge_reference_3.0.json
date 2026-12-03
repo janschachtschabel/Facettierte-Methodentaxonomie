@@ -1,0 +1,87 @@
+{
+ "id": "knowledge_reference",
+ "version": "3.0.0",
+ "label_de": "Wissensbezug als zusätzliche Beschreibung",
+ "closure": "extensible",
+ "max_terms_in_this_release": 4,
+ "default_decision_use": "descriptive",
+ "notes_de": "Keine geschlossene universelle Zielarttaxonomie. Psychomotorik wird nicht in dieses Schema übernommen; Einstellungen sind ebenfalls keine Wissensart. Unbekannte D1-Paarungen bleiben unbekannt.",
+ "terms": [
+  {
+   "id": "knowledge.factual",
+   "pref_label_de": "Einzelangaben und Terminologie",
+   "definition_de": "Die Aufgabe bezieht sich auf einzelne Tatsachenangaben, Bezeichnungen oder spezifische Informationen.",
+   "counterexample_de": "Eine Bewegung selbst ausführen wird allein deshalb als Faktenlernen eingeordnet, weil sie benannt werden kann.",
+   "aliases": [
+    {
+     "label_de": "Fakten",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Sagt nichts darüber, ob diese Angaben abgerufen, erklärt, geprüft oder bewertet werden sollen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_rules",
+    "architecture"
+   ]
+  },
+  {
+   "id": "knowledge.conceptual",
+   "pref_label_de": "Begriffe und Zusammenhänge",
+   "definition_de": "Die Aufgabe bezieht sich auf Begriffe, Kategorien, Prinzipien oder ihre Beziehungen.",
+   "counterexample_de": "Konzepte als allgemeiner Standardwert für jede beliebige Methode stehen lassen.",
+   "aliases": [
+    {
+     "label_de": "Konzepte",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Keine Default-Zielart; Bezug muss am Gegenstand begründet sein.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_rules",
+    "architecture"
+   ]
+  },
+  {
+   "id": "knowledge.procedural",
+   "pref_label_de": "Wissen über Verfahren",
+   "definition_de": "Die Aufgabe bezieht sich auf Schritte, Regeln oder Bedingungen einer Vorgehensweise.",
+   "counterexample_de": "Ein Verfahren tatsächlich ausführen wird ohne weitere Prüfung durch bloßes Verfahrenswissen ersetzt.",
+   "aliases": [
+    {
+     "label_de": "Prozeduren",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Wissen über ein Verfahren und selbstständige Verfahrensausführung sind unterschiedliche Zielhandlungen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_rules",
+    "architecture"
+   ]
+  },
+  {
+   "id": "knowledge.metacognitive",
+   "pref_label_de": "Wissen über eigenes Lernen und Bearbeiten",
+   "definition_de": "Die Aufgabe bezieht sich auf Wissen über Strategien, Aufgaben oder das eigene Lernen.",
+   "counterexample_de": "Jede eigene Arbeitsplanung wird automatisch als vorhandenes metakognitives Wissen gewertet.",
+   "aliases": [
+    {
+     "label_de": "metakognitiv",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Von der tatsächlich ausgeführten Selbststeuerung und von einer globalen Personeneigenschaft unterscheiden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_rules",
+    "architecture"
+   ]
+  }
+ ]
+}

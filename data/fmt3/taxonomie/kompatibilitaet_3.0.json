@@ -1,0 +1,10 @@
+{
+ "version": "3.0.0",
+ "f01_f50_meanings_retained": true,
+ "f51_f55_value_shapes_changed_from_06_proposal": true,
+ "direct_schema_version_restamp_allowed": false,
+ "vocabulary_ids_stable": true,
+ "unchanged_vocabulary_versions_retained": true,
+ "six_views_are_projection_only": true,
+ "unknown_and_not_checked_preserved": true
+}

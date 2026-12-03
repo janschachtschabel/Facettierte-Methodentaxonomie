@@ -1,0 +1,15 @@
+{
+ "id": "B01",
+ "text": "Klasse 7 Englisch, die Lernenden sollen sich gegenseitig neue Wörter erklären, 26 Lernende, 15 Minuten.",
+ "absicht": "zielpassung",
+ "angaben": {
+  "handlung": "act.explain",
+  "austausch": "exchange",
+  "stufe": "sek1-7",
+  "anzahl": 26,
+  "zeit": 15,
+  "raum": [
+   "schreibplatz"
+  ]
+ }
+}

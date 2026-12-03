@@ -1,0 +1,875 @@
+{
+ "id": "fmt-kennungen-historie",
+ "version": "3.0.0",
+ "zweck": "Merkmalskennungen je Fassung mit kanonischem Prädikat und Bezeichnung (Q-T07). Eine Kennung darf nie ein anderes Prädikat bekommen; neue Kennungen werden nur angehängt.",
+ "fassungen": {
+  "0.4": {
+   "F01": {
+    "praedikat": "goal.description",
+    "label_de": "Anliegen oder Ziel in eigenen Worten"
+   },
+   "F02": {
+    "praedikat": "goal.determination",
+    "label_de": "Bestimmtheit des Ziels"
+   },
+   "F03": {
+    "praedikat": "performance.action",
+    "label_de": "Verlangte oder angebotene Handlung"
+   },
+   "F04": {
+    "praedikat": "performance.object",
+    "label_de": "Gegenstand der Handlung"
+   },
+   "F05": {
+    "praedikat": "performance.performer",
+    "label_de": "Ausführende Personen oder Akteure"
+   },
+   "F06": {
+    "praedikat": "participation.mandate",
+    "label_de": "Teilnahmeauftrag"
+   },
+   "F07": {
+    "praedikat": "assessment.mandate",
+    "label_de": "Auftrag zur Erhebung oder Beurteilung"
+   },
+   "F08": {
+    "praedikat": "contribution.binding",
+    "label_de": "Gebundener Zielbeitrag"
+   },
+   "F09": {
+    "praedikat": "material.information_property",
+    "label_de": "Benötigte Informationseigenschaft"
+   },
+   "F10": {
+    "praedikat": "task.solution_path",
+    "label_de": "Vorgabe des Bearbeitungswegs"
+   },
+   "F11": {
+    "praedikat": "participation.exposure_condition",
+    "label_de": "Situative Bedingung für öffentliche oder persönliche Beteiligung"
+   },
+   "F12": {
+    "praedikat": "actor.kind",
+    "label_de": "Akteursart"
+   },
+   "F13": {
+    "praedikat": "participants.membership",
+    "label_de": "Auswertbare Personenmenge"
+   },
+   "F14": {
+    "praedikat": "participants.count",
+    "label_de": "Anzahl der bezeichneten Menge"
+   },
+   "F15": {
+    "praedikat": "participant.capability",
+    "label_de": "Konkrete Personenfähigkeit unter Bedingungen"
+   },
+   "F16": {
+    "praedikat": "actor.role_assignment",
+    "label_de": "Funktion eines Akteurs in einer Tätigkeit"
+   },
+   "F17": {
+    "praedikat": "decision.authority",
+    "label_de": "Entscheidungsrecht nach Bereich"
+   },
+   "F18": {
+    "praedikat": "activity.grouping",
+    "label_de": "Konkrete Arbeitsgruppierung"
+   },
+   "F19": {
+    "praedikat": "interaction.relation",
+    "label_de": "Gerichteter oder gemeinsamer Austausch"
+   },
+   "F20": {
+    "praedikat": "cooperation.condition",
+    "label_de": "Kernbedingung kooperativer Struktur"
+   },
+   "F21": {
+    "praedikat": "support.function",
+    "label_de": "Funktion einer Hilfe"
+   },
+   "F22": {
+    "praedikat": "support.allowed_use",
+    "label_de": "Zulässigkeit einer Hilfe je Handlung"
+   },
+   "F23": {
+    "praedikat": "adaptation.change",
+    "label_de": "Konkrete Anpassung mit Auslöser"
+   },
+   "F24": {
+    "praedikat": "representation.form",
+    "label_de": "Darstellungsform"
+   },
+   "F25": {
+    "praedikat": "representation.channel",
+    "label_de": "Konkreter Zugriffs- oder Kommunikationskanal"
+   },
+   "F26": {
+    "praedikat": "participation.spatial_relation",
+    "label_de": "Räumliche Teilnahmebeziehung"
+   },
+   "F27": {
+    "praedikat": "participation.temporal_relation",
+    "label_de": "Zeitliche Teilnahmebeziehung"
+   },
+   "F28": {
+    "praedikat": "evidence.target",
+    "label_de": "Zielbezug einer Erhebung"
+   },
+   "F29": {
+    "praedikat": "evidence.attribution",
+    "label_de": "Zuordnung eines Nachweises"
+   },
+   "F30": {
+    "praedikat": "evidence.method",
+    "label_de": "Art der Erhebung"
+   },
+   "F31": {
+    "praedikat": "feedback.participants",
+    "label_de": "Quelle, Empfänger und Bezug der Rückmeldung"
+   },
+   "F32": {
+    "praedikat": "feedback.information",
+    "label_de": "Konkreter Informationsgehalt"
+   },
+   "F33": {
+    "praedikat": "feedback.follow_up",
+    "label_de": "Geplante Nutzung der Rückmeldung"
+   },
+   "F34": {
+    "praedikat": "assessment.decision",
+    "label_de": "Beurteilungsentscheidung und Folgen"
+   },
+   "F35": {
+    "praedikat": "workflow.composition",
+    "label_de": "Kompositionsoperator mit Kindern"
+   },
+   "F36": {
+    "praedikat": "workflow.dependency",
+    "label_de": "Vorgänger- oder Materialabhängigkeit"
+   },
+   "F37": {
+    "praedikat": "time.duration",
+    "label_de": "Dauer mit Bezugsgröße"
+   },
+   "F38": {
+    "praedikat": "time.window",
+    "label_de": "Kalenderfenster oder Frist"
+   },
+   "F39": {
+    "praedikat": "workflow.repetition",
+    "label_de": "Grenze und Abstand von Wiederholung"
+   },
+   "F40": {
+    "praedikat": "resource.capability",
+    "label_de": "Leistung einer Ressource"
+   },
+   "F41": {
+    "praedikat": "resource.capacity",
+    "label_de": "Nutzbare Kapazität"
+   },
+   "F42": {
+    "praedikat": "performance.criteria",
+    "label_de": "Maßstab oder Qualitätsbedingung"
+   },
+   "F43": {
+    "praedikat": "resource.reservation",
+    "label_de": "Konkrete Ressourcenbindung"
+   },
+   "F44": {
+    "praedikat": "condition.expression",
+    "label_de": "Prüfbare Bedingung"
+   },
+   "F45": {
+    "praedikat": "condition.force",
+    "label_de": "Verbindlichkeit der Bedingung"
+   },
+   "F46": {
+    "praedikat": "pattern.occurrence_binding",
+    "label_de": "Konkrete Musterverwendung"
+   },
+   "F47": {
+    "praedikat": "classification.profile",
+    "label_de": "Benannte interpretierende oder beschreibende Klassifikation"
+   },
+   "F48": {
+    "praedikat": "content.knowledge_reference",
+    "label_de": "Zusätzlicher Wissensbezug"
+   },
+   "F49": {
+    "praedikat": "task.context_relation",
+    "label_de": "Aufgabenrahmen und Bezugspraktik"
+   },
+   "F50": {
+    "praedikat": "adaptation.goal_effect",
+    "label_de": "Geprüfter Bezug einer Änderung zum Zielvertrag"
+   }
+  },
+  "0.6": {
+   "F01": {
+    "praedikat": "goal.description",
+    "label_de": "Anliegen oder Ziel in eigenen Worten"
+   },
+   "F02": {
+    "praedikat": "goal.determination",
+    "label_de": "Bestimmtheit des Ziels"
+   },
+   "F03": {
+    "praedikat": "performance.action",
+    "label_de": "Verlangte oder angebotene Handlung"
+   },
+   "F04": {
+    "praedikat": "performance.object",
+    "label_de": "Gegenstand der Handlung"
+   },
+   "F05": {
+    "praedikat": "performance.performer",
+    "label_de": "Ausführende Personen oder Akteure"
+   },
+   "F06": {
+    "praedikat": "participation.mandate",
+    "label_de": "Teilnahmeauftrag"
+   },
+   "F07": {
+    "praedikat": "assessment.mandate",
+    "label_de": "Auftrag zur Erhebung oder Beurteilung"
+   },
+   "F08": {
+    "praedikat": "contribution.binding",
+    "label_de": "Gebundener Zielbeitrag"
+   },
+   "F09": {
+    "praedikat": "material.information_property",
+    "label_de": "Benötigte Informationseigenschaft"
+   },
+   "F10": {
+    "praedikat": "task.solution_path",
+    "label_de": "Vorgabe des Bearbeitungswegs"
+   },
+   "F11": {
+    "praedikat": "participation.exposure_condition",
+    "label_de": "Situative Bedingung für öffentliche oder persönliche Beteiligung"
+   },
+   "F12": {
+    "praedikat": "actor.kind",
+    "label_de": "Akteursart"
+   },
+   "F13": {
+    "praedikat": "participants.membership",
+    "label_de": "Auswertbare Personenmenge"
+   },
+   "F14": {
+    "praedikat": "participants.count",
+    "label_de": "Anzahl der bezeichneten Menge"
+   },
+   "F15": {
+    "praedikat": "participant.capability",
+    "label_de": "Konkrete Personenfähigkeit unter Bedingungen"
+   },
+   "F16": {
+    "praedikat": "actor.role_assignment",
+    "label_de": "Funktion eines Akteurs in einer Tätigkeit"
+   },
+   "F17": {
+    "praedikat": "decision.authority",
+    "label_de": "Entscheidungsrecht nach Bereich"
+   },
+   "F18": {
+    "praedikat": "activity.grouping",
+    "label_de": "Konkrete Arbeitsgruppierung"
+   },
+   "F19": {
+    "praedikat": "interaction.relation",
+    "label_de": "Gerichteter oder gemeinsamer Austausch"
+   },
+   "F20": {
+    "praedikat": "cooperation.condition",
+    "label_de": "Kernbedingung kooperativer Struktur"
+   },
+   "F21": {
+    "praedikat": "support.function",
+    "label_de": "Funktion einer Hilfe"
+   },
+   "F22": {
+    "praedikat": "support.allowed_use",
+    "label_de": "Zulässigkeit einer Hilfe je Handlung"
+   },
+   "F23": {
+    "praedikat": "adaptation.change",
+    "label_de": "Konkrete Anpassung mit Auslöser"
+   },
+   "F24": {
+    "praedikat": "representation.form",
+    "label_de": "Darstellungsform"
+   },
+   "F25": {
+    "praedikat": "representation.channel",
+    "label_de": "Konkreter Zugriffs- oder Kommunikationskanal"
+   },
+   "F26": {
+    "praedikat": "participation.spatial_relation",
+    "label_de": "Räumliche Teilnahmebeziehung"
+   },
+   "F27": {
+    "praedikat": "participation.temporal_relation",
+    "label_de": "Zeitliche Teilnahmebeziehung"
+   },
+   "F28": {
+    "praedikat": "evidence.target",
+    "label_de": "Zielbezug einer Erhebung"
+   },
+   "F29": {
+    "praedikat": "evidence.attribution",
+    "label_de": "Zuordnung eines Nachweises"
+   },
+   "F30": {
+    "praedikat": "evidence.method",
+    "label_de": "Art der Erhebung"
+   },
+   "F31": {
+    "praedikat": "feedback.participants",
+    "label_de": "Quelle, Empfänger und Bezug der Rückmeldung"
+   },
+   "F32": {
+    "praedikat": "feedback.information",
+    "label_de": "Konkreter Informationsgehalt"
+   },
+   "F33": {
+    "praedikat": "feedback.follow_up",
+    "label_de": "Geplante Nutzung der Rückmeldung"
+   },
+   "F34": {
+    "praedikat": "assessment.decision",
+    "label_de": "Beurteilungsentscheidung und Folgen"
+   },
+   "F35": {
+    "praedikat": "workflow.composition",
+    "label_de": "Kompositionsoperator mit Kindern"
+   },
+   "F36": {
+    "praedikat": "workflow.dependency",
+    "label_de": "Vorgänger- oder Materialabhängigkeit"
+   },
+   "F37": {
+    "praedikat": "time.duration",
+    "label_de": "Dauer mit Bezugsgröße"
+   },
+   "F38": {
+    "praedikat": "time.window",
+    "label_de": "Kalenderfenster oder Frist"
+   },
+   "F39": {
+    "praedikat": "workflow.repetition",
+    "label_de": "Grenze und Abstand von Wiederholung"
+   },
+   "F40": {
+    "praedikat": "resource.capability",
+    "label_de": "Leistung einer Ressource"
+   },
+   "F41": {
+    "praedikat": "resource.capacity",
+    "label_de": "Nutzbare Kapazität"
+   },
+   "F42": {
+    "praedikat": "performance.criteria",
+    "label_de": "Maßstab oder Qualitätsbedingung"
+   },
+   "F43": {
+    "praedikat": "resource.reservation",
+    "label_de": "Konkrete Ressourcenbindung"
+   },
+   "F44": {
+    "praedikat": "condition.expression",
+    "label_de": "Prüfbare Bedingung"
+   },
+   "F45": {
+    "praedikat": "condition.force",
+    "label_de": "Verbindlichkeit der Bedingung"
+   },
+   "F46": {
+    "praedikat": "pattern.occurrence_binding",
+    "label_de": "Konkrete Musterverwendung"
+   },
+   "F47": {
+    "praedikat": "classification.profile",
+    "label_de": "Benannte interpretierende oder beschreibende Klassifikation"
+   },
+   "F48": {
+    "praedikat": "content.knowledge_reference",
+    "label_de": "Zusätzlicher Wissensbezug"
+   },
+   "F49": {
+    "praedikat": "task.context_relation",
+    "label_de": "Aufgabenrahmen und Bezugspraktik"
+   },
+   "F50": {
+    "praedikat": "adaptation.goal_effect",
+    "label_de": "Geprüfter Bezug einer Änderung zum Zielvertrag"
+   },
+   "F51": {
+    "praedikat": "participant.education_context",
+    "label_de": "Bildungskontext"
+   },
+   "F52": {
+    "praedikat": "content.domain_classification",
+    "label_de": "Fach- oder Themenbereich"
+   },
+   "F53": {
+    "praedikat": "participant.prior_knowledge_for_content",
+    "label_de": "Vorwissen zu einem Inhalt"
+   },
+   "F54": {
+    "praedikat": "delivery.language",
+    "label_de": "Sprache einer Aktivität oder eines Materials"
+   },
+   "F55": {
+    "praedikat": "material.license_or_accessibility_claim",
+    "label_de": "Lizenz- oder Zugänglichkeitsaussage zu Material"
+   }
+  },
+  "0.7": {
+   "F01": {
+    "praedikat": "goal.description",
+    "label_de": "Anliegen oder Ziel in eigenen Worten"
+   },
+   "F02": {
+    "praedikat": "goal.determination",
+    "label_de": "Bestimmtheit des Ziels"
+   },
+   "F03": {
+    "praedikat": "performance.action",
+    "label_de": "Verlangte oder angebotene Handlung"
+   },
+   "F04": {
+    "praedikat": "performance.object",
+    "label_de": "Gegenstand der Handlung"
+   },
+   "F05": {
+    "praedikat": "performance.performer",
+    "label_de": "Ausführende Personen oder Akteure"
+   },
+   "F06": {
+    "praedikat": "participation.mandate",
+    "label_de": "Teilnahmeauftrag"
+   },
+   "F07": {
+    "praedikat": "assessment.mandate",
+    "label_de": "Auftrag zur Erhebung oder Beurteilung"
+   },
+   "F08": {
+    "praedikat": "contribution.binding",
+    "label_de": "Gebundener Zielbeitrag"
+   },
+   "F09": {
+    "praedikat": "material.information_property",
+    "label_de": "Benötigte Informationseigenschaft"
+   },
+   "F10": {
+    "praedikat": "task.solution_path",
+    "label_de": "Vorgabe des Bearbeitungswegs"
+   },
+   "F11": {
+    "praedikat": "participation.exposure_condition",
+    "label_de": "Situative Bedingung für öffentliche oder persönliche Beteiligung"
+   },
+   "F12": {
+    "praedikat": "actor.kind",
+    "label_de": "Akteursart"
+   },
+   "F13": {
+    "praedikat": "participants.membership",
+    "label_de": "Auswertbare Personenmenge"
+   },
+   "F14": {
+    "praedikat": "participants.count",
+    "label_de": "Anzahl der bezeichneten Menge"
+   },
+   "F15": {
+    "praedikat": "participant.capability",
+    "label_de": "Konkrete Personenfähigkeit unter Bedingungen"
+   },
+   "F16": {
+    "praedikat": "actor.role_assignment",
+    "label_de": "Funktion eines Akteurs in einer Tätigkeit"
+   },
+   "F17": {
+    "praedikat": "decision.authority",
+    "label_de": "Entscheidungsrecht nach Bereich"
+   },
+   "F18": {
+    "praedikat": "activity.grouping",
+    "label_de": "Konkrete Arbeitsgruppierung"
+   },
+   "F19": {
+    "praedikat": "interaction.relation",
+    "label_de": "Gerichteter oder gemeinsamer Austausch"
+   },
+   "F20": {
+    "praedikat": "cooperation.condition",
+    "label_de": "Kernbedingung kooperativer Struktur"
+   },
+   "F21": {
+    "praedikat": "support.function",
+    "label_de": "Funktion einer Hilfe"
+   },
+   "F22": {
+    "praedikat": "support.allowed_use",
+    "label_de": "Zulässigkeit einer Hilfe je Handlung"
+   },
+   "F23": {
+    "praedikat": "adaptation.change",
+    "label_de": "Konkrete Anpassung mit Auslöser"
+   },
+   "F24": {
+    "praedikat": "representation.form",
+    "label_de": "Darstellungsform"
+   },
+   "F25": {
+    "praedikat": "representation.channel",
+    "label_de": "Konkreter Zugriffs- oder Kommunikationskanal"
+   },
+   "F26": {
+    "praedikat": "participation.spatial_relation",
+    "label_de": "Räumliche Teilnahmebeziehung"
+   },
+   "F27": {
+    "praedikat": "participation.temporal_relation",
+    "label_de": "Zeitliche Teilnahmebeziehung"
+   },
+   "F28": {
+    "praedikat": "evidence.target",
+    "label_de": "Zielbezug einer Erhebung"
+   },
+   "F29": {
+    "praedikat": "evidence.attribution",
+    "label_de": "Zuordnung eines Nachweises"
+   },
+   "F30": {
+    "praedikat": "evidence.method",
+    "label_de": "Art der Erhebung"
+   },
+   "F31": {
+    "praedikat": "feedback.participants",
+    "label_de": "Quelle, Empfänger und Bezug der Rückmeldung"
+   },
+   "F32": {
+    "praedikat": "feedback.information",
+    "label_de": "Konkreter Informationsgehalt"
+   },
+   "F33": {
+    "praedikat": "feedback.follow_up",
+    "label_de": "Geplante Nutzung der Rückmeldung"
+   },
+   "F34": {
+    "praedikat": "assessment.decision",
+    "label_de": "Beurteilungsentscheidung und Folgen"
+   },
+   "F35": {
+    "praedikat": "workflow.composition",
+    "label_de": "Kompositionsoperator mit Kindern"
+   },
+   "F36": {
+    "praedikat": "workflow.dependency",
+    "label_de": "Vorgänger- oder Materialabhängigkeit"
+   },
+   "F37": {
+    "praedikat": "time.duration",
+    "label_de": "Dauer mit Bezugsgröße"
+   },
+   "F38": {
+    "praedikat": "time.window",
+    "label_de": "Kalenderfenster oder Frist"
+   },
+   "F39": {
+    "praedikat": "workflow.repetition",
+    "label_de": "Grenze und Abstand von Wiederholung"
+   },
+   "F40": {
+    "praedikat": "resource.capability",
+    "label_de": "Leistung einer Ressource"
+   },
+   "F41": {
+    "praedikat": "resource.capacity",
+    "label_de": "Nutzbare Kapazität"
+   },
+   "F42": {
+    "praedikat": "performance.criteria",
+    "label_de": "Maßstab oder Qualitätsbedingung"
+   },
+   "F43": {
+    "praedikat": "resource.reservation",
+    "label_de": "Konkrete Ressourcenbindung"
+   },
+   "F44": {
+    "praedikat": "condition.expression",
+    "label_de": "Prüfbare Bedingung"
+   },
+   "F45": {
+    "praedikat": "condition.force",
+    "label_de": "Verbindlichkeit der Bedingung"
+   },
+   "F46": {
+    "praedikat": "pattern.occurrence_binding",
+    "label_de": "Konkrete Musterverwendung"
+   },
+   "F47": {
+    "praedikat": "classification.profile",
+    "label_de": "Benannte interpretierende oder beschreibende Klassifikation"
+   },
+   "F48": {
+    "praedikat": "content.knowledge_reference",
+    "label_de": "Zusätzlicher Wissensbezug"
+   },
+   "F49": {
+    "praedikat": "task.context_relation",
+    "label_de": "Aufgabenrahmen und Bezugspraktik"
+   },
+   "F50": {
+    "praedikat": "adaptation.goal_effect",
+    "label_de": "Geprüfter Bezug einer Änderung zum Zielvertrag"
+   },
+   "F51": {
+    "praedikat": "participant.education_context",
+    "label_de": "Bildungskontext"
+   },
+   "F52": {
+    "praedikat": "content.domain_classification",
+    "label_de": "Fach- oder Themenbereich"
+   },
+   "F53": {
+    "praedikat": "participant.prior_knowledge_for_content",
+    "label_de": "Vorwissen zu einem Inhalt"
+   },
+   "F54": {
+    "praedikat": "delivery.language",
+    "label_de": "Sprache einer Aktivität oder eines Materials"
+   },
+   "F55": {
+    "praedikat": "material.license_or_accessibility_claim",
+    "label_de": "Lizenz- oder Zugänglichkeitsaussage zu Material"
+   }
+  },
+  "3.0": {
+   "F01": {
+    "praedikat": "goal.description",
+    "label_de": "Anliegen oder Ziel in eigenen Worten"
+   },
+   "F02": {
+    "praedikat": "goal.determination",
+    "label_de": "Bestimmtheit des Ziels"
+   },
+   "F03": {
+    "praedikat": "performance.action",
+    "label_de": "Verlangte oder angebotene Handlung"
+   },
+   "F04": {
+    "praedikat": "performance.object",
+    "label_de": "Gegenstand der Handlung"
+   },
+   "F05": {
+    "praedikat": "performance.performer",
+    "label_de": "Ausführende Personen oder Akteure"
+   },
+   "F06": {
+    "praedikat": "participation.mandate",
+    "label_de": "Teilnahmeauftrag"
+   },
+   "F07": {
+    "praedikat": "assessment.mandate",
+    "label_de": "Auftrag zur Erhebung oder Beurteilung"
+   },
+   "F08": {
+    "praedikat": "contribution.binding",
+    "label_de": "Gebundener Zielbeitrag"
+   },
+   "F09": {
+    "praedikat": "material.information_property",
+    "label_de": "Benötigte Informationseigenschaft"
+   },
+   "F10": {
+    "praedikat": "task.solution_path",
+    "label_de": "Vorgabe des Bearbeitungswegs"
+   },
+   "F11": {
+    "praedikat": "participation.exposure_condition",
+    "label_de": "Situative Bedingung für öffentliche oder persönliche Beteiligung"
+   },
+   "F12": {
+    "praedikat": "actor.kind",
+    "label_de": "Akteursart"
+   },
+   "F13": {
+    "praedikat": "participants.membership",
+    "label_de": "Auswertbare Personenmenge"
+   },
+   "F14": {
+    "praedikat": "participants.count",
+    "label_de": "Anzahl der bezeichneten Menge"
+   },
+   "F15": {
+    "praedikat": "participant.capability",
+    "label_de": "Konkrete Personenfähigkeit unter Bedingungen"
+   },
+   "F16": {
+    "praedikat": "actor.role_assignment",
+    "label_de": "Funktion eines Akteurs in einer Tätigkeit"
+   },
+   "F17": {
+    "praedikat": "decision.authority",
+    "label_de": "Entscheidungsrecht nach Bereich"
+   },
+   "F18": {
+    "praedikat": "activity.grouping",
+    "label_de": "Konkrete Arbeitsgruppierung"
+   },
+   "F19": {
+    "praedikat": "interaction.relation",
+    "label_de": "Gerichteter oder gemeinsamer Austausch"
+   },
+   "F20": {
+    "praedikat": "cooperation.condition",
+    "label_de": "Kernbedingung kooperativer Struktur"
+   },
+   "F21": {
+    "praedikat": "support.function",
+    "label_de": "Funktion einer Hilfe"
+   },
+   "F22": {
+    "praedikat": "support.allowed_use",
+    "label_de": "Zulässigkeit einer Hilfe je Handlung"
+   },
+   "F23": {
+    "praedikat": "adaptation.change",
+    "label_de": "Konkrete Anpassung mit Auslöser"
+   },
+   "F24": {
+    "praedikat": "representation.form",
+    "label_de": "Darstellungsform"
+   },
+   "F25": {
+    "praedikat": "representation.channel",
+    "label_de": "Konkreter Zugriffs- oder Kommunikationskanal"
+   },
+   "F26": {
+    "praedikat": "participation.spatial_relation",
+    "label_de": "Räumliche Teilnahmebeziehung"
+   },
+   "F27": {
+    "praedikat": "participation.temporal_relation",
+    "label_de": "Zeitliche Teilnahmebeziehung"
+   },
+   "F28": {
+    "praedikat": "evidence.target",
+    "label_de": "Zielbezug einer Erhebung"
+   },
+   "F29": {
+    "praedikat": "evidence.attribution",
+    "label_de": "Zuordnung eines Nachweises"
+   },
+   "F30": {
+    "praedikat": "evidence.method",
+    "label_de": "Art der Erhebung"
+   },
+   "F31": {
+    "praedikat": "feedback.participants",
+    "label_de": "Quelle, Empfänger und Bezug der Rückmeldung"
+   },
+   "F32": {
+    "praedikat": "feedback.information",
+    "label_de": "Konkreter Informationsgehalt"
+   },
+   "F33": {
+    "praedikat": "feedback.follow_up",
+    "label_de": "Geplante Nutzung der Rückmeldung"
+   },
+   "F34": {
+    "praedikat": "assessment.decision",
+    "label_de": "Beurteilungsentscheidung und Folgen"
+   },
+   "F35": {
+    "praedikat": "workflow.composition",
+    "label_de": "Kompositionsoperator mit Kindern"
+   },
+   "F36": {
+    "praedikat": "workflow.dependency",
+    "label_de": "Vorgänger- oder Materialabhängigkeit"
+   },
+   "F37": {
+    "praedikat": "time.duration",
+    "label_de": "Dauer mit Bezugsgröße"
+   },
+   "F38": {
+    "praedikat": "time.window",
+    "label_de": "Kalenderfenster oder Frist"
+   },
+   "F39": {
+    "praedikat": "workflow.repetition",
+    "label_de": "Grenze und Abstand von Wiederholung"
+   },
+   "F40": {
+    "praedikat": "resource.capability",
+    "label_de": "Leistung einer Ressource"
+   },
+   "F41": {
+    "praedikat": "resource.capacity",
+    "label_de": "Nutzbare Kapazität"
+   },
+   "F42": {
+    "praedikat": "performance.criteria",
+    "label_de": "Maßstab oder Qualitätsbedingung"
+   },
+   "F43": {
+    "praedikat": "resource.reservation",
+    "label_de": "Konkrete Ressourcenbindung"
+   },
+   "F44": {
+    "praedikat": "condition.expression",
+    "label_de": "Prüfbare Bedingung"
+   },
+   "F45": {
+    "praedikat": "condition.force",
+    "label_de": "Verbindlichkeit der Bedingung"
+   },
+   "F46": {
+    "praedikat": "pattern.occurrence_binding",
+    "label_de": "Konkrete Musterverwendung"
+   },
+   "F47": {
+    "praedikat": "classification.profile",
+    "label_de": "Benannte interpretierende oder beschreibende Klassifikation"
+   },
+   "F48": {
+    "praedikat": "content.knowledge_reference",
+    "label_de": "Zusätzlicher Wissensbezug"
+   },
+   "F49": {
+    "praedikat": "task.context_relation",
+    "label_de": "Aufgabenrahmen und Bezugspraktik"
+   },
+   "F50": {
+    "praedikat": "adaptation.goal_effect",
+    "label_de": "Geprüfter Bezug einer Änderung zum Zielvertrag"
+   },
+   "F51": {
+    "praedikat": "participant.education_context",
+    "label_de": "Bildungskontext"
+   },
+   "F52": {
+    "praedikat": "content.domain_classification",
+    "label_de": "Fach- oder Themenbereich"
+   },
+   "F53": {
+    "praedikat": "participant.prior_knowledge_for_content",
+    "label_de": "Vorwissen zu einem Inhalt"
+   },
+   "F54": {
+    "praedikat": "delivery.language",
+    "label_de": "Sprache einer Aktivität oder eines Materials"
+   },
+   "F55": {
+    "praedikat": "material.license_or_accessibility_claim",
+    "label_de": "Lizenz- oder Zugänglichkeitsaussage zu Material"
+   }
+  }
+ }
+}

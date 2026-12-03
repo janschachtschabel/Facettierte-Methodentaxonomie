@@ -1,0 +1,83 @@
+{
+ "id": "world_reference",
+ "version": "3.0.0",
+ "label_de": "A3: Bezugsbereich des Gegenstands",
+ "closure": "extensible",
+ "max_terms_in_this_release": 4,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "world.object",
+   "pref_label_de": "Gegenstand und Material",
+   "definition_de": "Die inhaltliche Bezugnahme richtet sich auf einen sachlichen Gegenstand oder Materialzusammenhang.",
+   "counterexample_de": "Das Wort Material wird als Nachweis eines bestimmten Gerätebedarfs behandelt.",
+   "aliases": [
+    {
+     "label_de": "Gegenstand und Material",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Nicht identisch mit eingesetzten Unterrichtsmaterialien.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "world.self",
+   "pref_label_de": "Selbst",
+   "definition_de": "Die inhaltliche Bezugnahme richtet sich auf eigenes Erleben, Handeln oder Selbstverständnis.",
+   "counterexample_de": "Jede Einzelarbeit wird als Selbstbezug kodiert.",
+   "aliases": [
+    {
+     "label_de": "Selbst",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Persönliche Offenlegung bleibt eine gesonderte Teilnahmebedingung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "world.others",
+   "pref_label_de": "Andere",
+   "definition_de": "Die inhaltliche Bezugnahme richtet sich auf andere Personen oder deren Perspektiven.",
+   "counterexample_de": "Jede Partnerarbeit wird wegen der Organisationsform so klassifiziert.",
+   "aliases": [
+    {
+     "label_de": "Andere",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Inhaltsbezug ist keine Interaktionsstruktur.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  },
+  {
+   "id": "world.society",
+   "pref_label_de": "Gesellschaft",
+   "definition_de": "Die inhaltliche Bezugnahme betrifft gesellschaftliche Beziehungen, Strukturen oder Fragen.",
+   "counterexample_de": "Eine große Lerngruppe wird wegen ihrer Größe als Gesellschaftsbezug klassifiziert.",
+   "aliases": [
+    {
+     "label_de": "Gesellschaft",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Mehrfachbezug möglich; keine Ausschließlichkeitsannahme.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "legacy_facets"
+   ]
+  }
+ ]
+}

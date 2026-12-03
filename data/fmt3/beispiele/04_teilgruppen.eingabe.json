@@ -1,0 +1,17 @@
+{
+ "id": "B04",
+ "text": "Klasse 9, Lernstationen, zwei Lernende im Rollstuhl, eine Person schwerhörig.",
+ "absicht": "zielpassung",
+ "angaben": {
+  "handlung": "act.execute_procedure",
+  "wahl": "reihenfolge",
+  "anzahl": 24,
+  "zeit": 90,
+  "raum": [
+   "schreibplatz",
+   "stellflaeche"
+  ],
+  "teilgruppe_bewegung": 2,
+  "teilgruppe_hoeren": 1
+ }
+}

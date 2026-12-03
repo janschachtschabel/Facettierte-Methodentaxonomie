@@ -1,0 +1,9 @@
+{
+ "id": "B06",
+ "text": "Raum als Text statt Menge",
+ "absicht": "zielpassung",
+ "angaben": {
+  "handlung": "act.recall",
+  "raum": "labor"
+ }
+}

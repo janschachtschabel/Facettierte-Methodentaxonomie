@@ -1,0 +1,825 @@
+{
+ "anfrage": "B03",
+ "anfrage_ref": "request:B03",
+ "original_input": {
+  "text": "Ideen für die ersten 10 Minuten, Klasse 5.",
+  "angaben": [
+   [
+    "stufe",
+    "sek1-5"
+   ],
+   [
+    "anzahl",
+    25
+   ],
+   [
+    "zeit",
+    10
+   ],
+   [
+    "raum",
+    [
+     "schreibplatz"
+    ]
+   ]
+  ],
+  "absicht": "suche",
+  "vertrag": "3.0.0"
+ },
+ "version": "3.0.0",
+ "ergebnis": "liste",
+ "naechste_frage": {
+  "merkmal": "supports_writing",
+  "geltung": {},
+  "frage": "Können alle Lernenden schreiben?",
+  "haelt_offen": 7,
+  "weitere": [
+   {
+    "merkmal": "devices",
+    "haelt_offen": 2
+   },
+   {
+    "merkmal": "safety_cleared",
+    "haelt_offen": 2
+   },
+   {
+    "merkmal": "supports_reading",
+    "haelt_offen": 2
+   }
+  ]
+ },
+ "katalogstand": {
+  "modus": "streng",
+  "sha256": "db83d8a5edcac5bfeade5d126c7d03f3600ba1d6c9216ebf0d5b5859ec0be841",
+  "varianten": 23,
+  "katalogrevision": null
+ },
+ "zusagegrenzen": {
+  "profil": "Methodensuche (Stufe 1)",
+  "plan": "Es wird kein Ablauf und kein Gesamtplan zugesagt; Ablaufvorlagen sind ungeprüft (Stufe 2).",
+  "teilgruppen": "Zugang je Teilgruppe wird geprüft; Anpassungen und ihre Zielwirkung werden nicht geplant (Stufe 2).",
+  "lernwirksamkeit": "Keine Aussage über Lernwirksamkeit.",
+  "didaktik": "Didaktische Hinweise und Vorbehalte, keine didaktische Eignungsprüfung."
+ },
+ "liste": [
+  {
+   "variant_id": "tps",
+   "status": "conditional",
+   "klasse": "Idee",
+   "achsen": {
+    "zielpassung": "ohne_befund",
+    "durchfuehrbarkeit": "erfüllt",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 3,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 0,
+    "offene_klaerungen_nur_muster": 0,
+    "vorlaeufig_erfuellte_pflichten_negativ": 0,
+    "textnaehe_negativ": -0.0,
+    "vorbereitung": 5,
+    "kennung": "tps"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "stufe",
+     "wert": "sek1-5",
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "anzahl",
+     "wert": 25,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "tps:gruppe-max",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "zeit",
+     "wert": 10,
+     "ziele": [
+      "fact:3"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:3",
+       "befund": "tps:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 3,
+     "kategorie": "raum",
+     "wert": [
+      "schreibplatz"
+     ],
+     "ziele": [
+      "fact:4"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "tps:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:tps.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    },
+    {
+     "anforderung": "tps:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:tps.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "system:catalog_scope_coverage"
+   ]
+  },
+  {
+   "variant_id": "lehrervortrag",
+   "status": "conditional",
+   "klasse": "Idee",
+   "achsen": {
+    "zielpassung": "ohne_befund",
+    "durchfuehrbarkeit": "erfüllt",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 3,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 0,
+    "offene_klaerungen_nur_muster": 0,
+    "vorlaeufig_erfuellte_pflichten_negativ": 0,
+    "textnaehe_negativ": -0.0,
+    "vorbereitung": 30,
+    "kennung": "lehrervortrag"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "stufe",
+     "wert": "sek1-5",
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "anzahl",
+     "wert": 25,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "lehrervortrag:gruppe-max",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      },
+      {
+       "ziel": "fact:2",
+       "befund": "lehrervortrag:gruppe-min",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "zeit",
+     "wert": 10,
+     "ziele": [
+      "fact:3"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:3",
+       "befund": "lehrervortrag:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 3,
+     "kategorie": "raum",
+     "wert": [
+      "schreibplatz"
+     ],
+     "ziele": [
+      "fact:4"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "lehrervortrag:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:lehrervortrag.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    },
+    {
+     "anforderung": "lehrervortrag:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:lehrervortrag.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    },
+    {
+     "anforderung": "lehrervortrag:gruppe-min",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:lehrervortrag.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "system:catalog_scope_coverage"
+   ]
+  },
+  {
+   "variant_id": "exit-ticket",
+   "status": "conditional",
+   "klasse": "Idee",
+   "achsen": {
+    "zielpassung": "ohne_befund",
+    "durchfuehrbarkeit": "offen",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 3,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 0,
+    "offene_klaerungen_nur_muster": 1,
+    "vorlaeufig_erfuellte_pflichten_negativ": 0,
+    "textnaehe_negativ": -0.0,
+    "vorbereitung": 5,
+    "kennung": "exit-ticket"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "stufe",
+     "wert": "sek1-5",
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "anzahl",
+     "wert": 25,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "exit-ticket:gruppe-max",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "zeit",
+     "wert": 10,
+     "ziele": [
+      "fact:3"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:3",
+       "befund": "exit-ticket:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 3,
+     "kategorie": "raum",
+     "wert": [
+      "schreibplatz"
+     ],
+     "ziele": [
+      "fact:4"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:4",
+       "befund": "exit-ticket:raum-schreibplatz",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "exit-ticket:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:exit-ticket.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    },
+    {
+     "anforderung": "exit-ticket:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:exit-ticket.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    },
+    {
+     "anforderung": "exit-ticket:raum-schreibplatz",
+     "merkmal": "resource_capabilities",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:exit-ticket.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    },
+    {
+     "anforderung": "exit-ticket:schreiben",
+     "merkmal": "supports_writing",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:exit-ticket.json"
+     ],
+     "fakt_quelle": []
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "exit-ticket:schreiben",
+    "system:catalog_scope_coverage"
+   ]
+  },
+  {
+   "variant_id": "reflexionsprompt",
+   "status": "conditional",
+   "klasse": "Idee",
+   "achsen": {
+    "zielpassung": "ohne_befund",
+    "durchfuehrbarkeit": "offen",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 3,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 0,
+    "offene_klaerungen_nur_muster": 1,
+    "vorlaeufig_erfuellte_pflichten_negativ": 0,
+    "textnaehe_negativ": -0.0,
+    "vorbereitung": 5,
+    "kennung": "reflexionsprompt"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "stufe",
+     "wert": "sek1-5",
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "anzahl",
+     "wert": 25,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "reflexionsprompt:gruppe-max",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "zeit",
+     "wert": 10,
+     "ziele": [
+      "fact:3"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:3",
+       "befund": "reflexionsprompt:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 3,
+     "kategorie": "raum",
+     "wert": [
+      "schreibplatz"
+     ],
+     "ziele": [
+      "fact:4"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:4",
+       "befund": "reflexionsprompt:raum-schreibplatz",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "reflexionsprompt:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:reflexionsprompt.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    },
+    {
+     "anforderung": "reflexionsprompt:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:reflexionsprompt.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    },
+    {
+     "anforderung": "reflexionsprompt:raum-schreibplatz",
+     "merkmal": "resource_capabilities",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:reflexionsprompt.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    },
+    {
+     "anforderung": "reflexionsprompt:schreiben",
+     "merkmal": "supports_writing",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:reflexionsprompt.json"
+     ],
+     "fakt_quelle": []
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "reflexionsprompt:schreiben",
+    "system:catalog_scope_coverage"
+   ]
+  },
+  {
+   "variant_id": "abrufquiz",
+   "status": "conditional",
+   "klasse": "Idee",
+   "achsen": {
+    "zielpassung": "ohne_befund",
+    "durchfuehrbarkeit": "offen",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 3,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 0,
+    "offene_klaerungen_nur_muster": 1,
+    "vorlaeufig_erfuellte_pflichten_negativ": 0,
+    "textnaehe_negativ": -0.0,
+    "vorbereitung": 15,
+    "kennung": "abrufquiz"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "stufe",
+     "wert": "sek1-5",
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "anzahl",
+     "wert": 25,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "abrufquiz:gruppe-max",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "zeit",
+     "wert": 10,
+     "ziele": [
+      "fact:3"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:3",
+       "befund": "abrufquiz:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 3,
+     "kategorie": "raum",
+     "wert": [
+      "schreibplatz"
+     ],
+     "ziele": [
+      "fact:4"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:4",
+       "befund": "abrufquiz:raum-schreibplatz",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "abrufquiz:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:abrufquiz.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    },
+    {
+     "anforderung": "abrufquiz:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:abrufquiz.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    },
+    {
+     "anforderung": "abrufquiz:raum-schreibplatz",
+     "merkmal": "resource_capabilities",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:abrufquiz.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B03"
+     ]
+    },
+    {
+     "anforderung": "abrufquiz:schreiben",
+     "merkmal": "supports_writing",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:abrufquiz.json"
+     ],
+     "fakt_quelle": []
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "abrufquiz:schreiben",
+    "system:catalog_scope_coverage"
+   ]
+  }
+ ],
+ "_hinweis": "gekürzt auf die ersten 5 Varianten; ungeprüfter Pilotkatalog (Modus streng)"
+}

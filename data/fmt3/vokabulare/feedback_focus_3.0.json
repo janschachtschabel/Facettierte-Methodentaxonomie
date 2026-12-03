@@ -1,0 +1,83 @@
+{
+ "id": "feedback_focus",
+ "version": "3.0.0",
+ "label_de": "Bezug der Rückmeldung",
+ "closure": "extensible",
+ "max_terms_in_this_release": 4,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "focus.task",
+   "pref_label_de": "Aufgabe oder Ergebnis",
+   "definition_de": "Bezug auf die konkrete bearbeitete Aufgabe oder ihr Ergebnis.",
+   "counterexample_de": "Du bist immer gut in Mathematik beschreibt eine Person, nicht dieses Ergebnis.",
+   "aliases": [
+    {
+     "label_de": "Aufgabenebene",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Konkretes Ergebnis referenzieren; keine pauschale Persönlichkeitsbewertung daraus ableiten.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "focus.process",
+   "pref_label_de": "Vorgehen",
+   "definition_de": "Bezug auf die eingesetzte Strategie oder den Ablauf der Bearbeitung.",
+   "counterexample_de": "Nur eine Endnote nennt noch keine Rückmeldung zum Vorgehen.",
+   "aliases": [
+    {
+     "label_de": "Prozessebene",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Vom tatsächlichen Ergebnis und von der Fähigkeit zur Selbstregulation unterscheiden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "focus.regulation",
+   "pref_label_de": "Eigenes Prüfen und Steuern",
+   "definition_de": "Bezug auf das Überprüfen und Anpassen der eigenen Bearbeitung.",
+   "counterexample_de": "Eine äußere Lehrkraftentscheidung allein ist keine Selbststeuerung.",
+   "aliases": [
+    {
+     "label_de": "Selbstregulation",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Konkreter Vorgang statt globaler Selbstregulationsscore.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "focus.person",
+   "pref_label_de": "Personenbezogene Bewertung",
+   "definition_de": "Die Rückmeldung bewertet die Person oder eine globale Zuschreibung.",
+   "counterexample_de": "Eine präzise Bemerkung zu einem Rechenschritt wird als Personenurteil kodiert.",
+   "aliases": [
+    {
+     "label_de": "Personenebene",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Erfassbar, aber ohne pauschale Wirksamkeitsbewertung; bevorzugte Alternativen sind eine fachliche Entscheidung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

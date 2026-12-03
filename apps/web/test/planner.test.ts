@@ -849,3 +849,23 @@ describe('Entwurf mit sieben Kernfeldern und Begriffen des Planungsprofils (Pake
     expect(lehrendeInfo('1 Lehrkraft + Schulbegleitung', meta)).toBe('1 Lehrkraft + Schulbegleitung');
   });
 });
+
+describe('Volle Druckfassung: Ablauf nach Rollen und Teilgruppen (Paket 7)', () => {
+  it('führt je Phase die Schritte nach Rollen und die Anpassungen der Teilgruppen auf', () => {
+    const arr = createChainPreset('konzeptaufbau', BUNDLE);
+    const val = VALIDATOR.validate(arr, REGISTRY);
+    const md = exportArrangementMarkdown(arr, BLOCKS, val, {
+      rollenAblauf: [{ titel: '1 · Einstieg: Blitzlicht (5 min)', zeilen: ['1. Lehrkraft: Frage stellen · Lernende: Hören zu und fragen nach.'] }],
+      teilgruppenAnpassungen: ['Phase 1 · Blitzlicht: DaZ: Hilfe: Wortliste']
+    });
+    expect(md).toContain('Ablauf Schritt für Schritt nach Rollen');
+    expect(md).toContain('### 1 · Einstieg: Blitzlicht (5 min)');
+    expect(md).toContain('1. Lehrkraft: Frage stellen · Lernende: Hören zu und fragen nach.');
+    expect(md).toContain('Anpassungen für Teilgruppen');
+    expect(md).toContain('- Phase 1 · Blitzlicht: DaZ: Hilfe: Wortliste');
+    // Ohne diese Angaben bleibt die Fassung wie bisher.
+    const alt = exportArrangementMarkdown(arr, BLOCKS, val, {});
+    expect(alt).not.toContain('nach Rollen');
+    expect(alt).not.toContain('Anpassungen für Teilgruppen');
+  });
+});

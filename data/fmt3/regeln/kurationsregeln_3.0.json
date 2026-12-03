@@ -1,0 +1,88 @@
+{
+ "id": "fmt-kurationsregeln",
+ "version": "3.0.0",
+ "stand": "2026-12-01",
+ "zweck": "Wann eine Katalogaussage den Status 'reviewed' erhalten darf. Gilt für Auswertung, Katalogübernahme und Referenzkern (Modus kuratiert).",
+ "grundsatz": "Eine Aussage ist geprüft, wenn nachweisbar ist, wer (registrierte, unterschiedliche Identitäten mit berechtigter Rolle) was (genau die angezeigte, unveränderte Fassung) wann (datiert) und auf welchem Pfad geprüft hat. Fehlende Angaben verhindern die Hochstufung; nichts wird ergänzt.",
+ "pfade": {
+  "zwei_fachpersonen": {
+   "bezeichnung": "zwei unabhängige Fachprüfungen",
+   "pruefer": [
+    "mensch",
+    "mensch"
+   ]
+  },
+  "ki_und_fachperson": {
+   "bezeichnung": "fachliche Einzelprüfung mit KI-Vorprüfung",
+   "pruefer": [
+    "ki",
+    "mensch"
+   ]
+  }
+ },
+ "mindestpfad": {
+  "F03": "zwei_fachpersonen",
+  "F04": "zwei_fachpersonen",
+  "F05": "zwei_fachpersonen",
+  "F44 Gruppengröße": "ki_und_fachperson",
+  "F44 Mindestzeit": "ki_und_fachperson",
+  "F40": "ki_und_fachperson",
+  "F41": "ki_und_fachperson",
+  "F15": "ki_und_fachperson",
+  "Art": "ki_und_fachperson"
+ },
+ "mindestpfad_begruendung": "Setzung zur Bestätigung: Die Lernhandlung trägt Gate, Zielpassung, Rang und Zusage und verlangt zwei Fachurteile; Mengen-, Raum- und Zugangsangaben aus Altdaten genügt eine Fachperson mit KI-Vorprüfung.",
+ "prioritaet": {
+  "1": "F03, F04, F05 (Handlung, Gegenstand, Akteur)",
+  "2": "bindende Zugangs- und Ressourcenbedingungen (F15, F40, F41, F44 Gruppengröße)",
+  "3": "ordnende Angaben (F44 Mindestzeit, Art weicher Bedingungen)"
+ },
+ "art_weicher_bedingungen": {
+  "Vorbehalt": {
+   "statement_role": "norm",
+   "wirkung": "stuft nur herab"
+  },
+  "Eignungshinweis": {
+   "statement_role": "offer",
+   "wirkung": "positive Eignungsaussage; erfüllt zählt als Vorzug"
+  },
+  "hinweis": "Die Art wird über die vorhandene Aussagerolle ausgedrückt; kein neues Merkmal."
+ },
+ "gueltigkeit": [
+  "K-1 Jeder Bogen trägt die Prüfsumme des Vorschlagsstands; jede Zeile trägt die Prüfsumme ihres angezeigten Inhalts. Abweichung: Bogen abgewiesen.",
+  "K-2 Jede Prüfperson ist im Prüferregister eingetragen; Art (mensch|ki) und Berechtigung je Merkmal stimmen.",
+  "K-3 Die Prüferkürzel eines Pfads sind verschieden; eine Person kann nicht zwei Prüfungen stellen; die KI zählt nie als Fachperson.",
+  "K-4 Eine Fachperson bestätigt im Blatt 'Erklärung' die unabhängige Prüfung ohne Kenntnis des anderen Bogens.",
+  "K-5 Jede entschiedene Zeile hat Kürzel (gleich dem Kürzel der Erklärung) und Datum (nicht vor dem Vorschlagsstand, nicht in der Zukunft).",
+  "K-6 Korrekturen laufen durch denselben typisierten Prüfer und werden gegen das Aussagenschema 3.0 validiert.",
+  "K-7 Statistik (Übereinstimmung, Kappa) erst nach K-1 bis K-5; je Merkmal maßgeblich; für den Pfad KI und Fachperson als Übereinstimmung KI–Mensch ausgewiesen.",
+  "K-8 Erreicht ein Konsens den Mindestpfad des Merkmals nicht, bleibt die Aussage 'unreviewed' mit dokumentiertem Konsens.",
+  "K-9 Kein Import und keine Migration hebt eine Aussage auf 'reviewed'.",
+  "K-10 Ein KI-Bogen gilt nur, wenn jede Entscheidung, Korrektur und Begründung mit dem KI-Prüfprotokoll übereinstimmt und dessen Prüfsumme dem Anker im Prüferregister entspricht.",
+  "K-11 Der Katalogimport akzeptiert nur einen Freigabenachweis mit gültiger Signatur der im Prüferregister eingetragenen Freigabestelle; selbst erstellte oder bearbeitete Nachweise gelten nicht.",
+  "K-12 Jede importierte Aussage muss in ihrem vollständigen Inhalt (Wert, Geltung, Rolle, Review) der im Nachweis verzeichneten Prüfsumme entsprechen.",
+  "K-13 Jede importierte Aussage wird erneut gegen Aussagenschema und Vokabular geprüft.",
+  "K-14 Import ist alles oder nichts und wiederholbar: Gleiche Aussagen werden nicht verdoppelt; eine bekannte Kennung mit anderem Inhalt wird abgewiesen."
+ ],
+ "ausdrueckbarkeit": {
+  "frage": "Konnte die fachliche Aussage mit den vorhandenen FMT-Merkmalen, Begriffen und Beziehungen eindeutig und ohne Bedeutungsverlust beschrieben werden?",
+  "werte": [
+   "ja",
+   "nein"
+  ],
+  "ursachen": [
+   "unklarer Begriff",
+   "fehlender Begriff",
+   "falscher Träger",
+   "unzureichender Geltungsbereich",
+   "fehlende Beziehung",
+   "unzureichende Methodenbeschreibung"
+  ],
+  "regel": "Bei 'nein' ist eine Ursache Pflicht. Die KI-Vorprüfung beantwortet die Frage nicht."
+ },
+ "versionierung": {
+  "modell": "FMT 3.0.0: Merkmale, Vokabulare, Beziehungen, Austauschverträge. Ändert sich nur durch eine begründete Modellrevision.",
+  "katalog": "Katalogrevision (fortlaufende Nummer mit Datum und Nachweis-Prüfsumme) in katalog/kuratiert_3.0.json; jede Übernahme geprüfter Aussagen erhöht sie, ohne die Modellversion zu ändern."
+ },
+ "lernbericht": "Jede Auswertung schreibt lernbericht.md: je Merkmal Freigaben, Korrekturen, Ablehnungen, Dissens nach Art, nicht ausdrückbare Aussagen nach Ursache. Er ist Grundlage einer späteren Modellrevision, keine Wirksamkeitsaussage."
+}

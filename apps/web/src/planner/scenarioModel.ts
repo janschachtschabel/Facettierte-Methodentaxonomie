@@ -1,3 +1,4 @@
+import { abstandInWorten } from './ablaufRollen.js';
 import {
   QUICK_LEARNER_GROUP_PROFILES,
   baueEntwurf,
@@ -502,8 +503,8 @@ export function buildScenarioRows(
       stepIndex: seq.teile.indexOf(wk),
       isNestedSlot: false,
       phaseLabel: wk.ausserhalbBudget
-        ? `Verteilte Wiederkehr in Folgestunden (${wk.anzahl}× je ${wk.dauerMin ?? b?.dauerMin ?? 6} min, Abstand ${wk.abstand || 'P2D'})`
-        : `Verteilte Wiederkehr (${wk.anzahl}×, Abstand ${wk.abstand || 'P2D'})`,
+        ? `Verteilte Wiederkehr in Folgestunden (${wk.anzahl}× je ${wk.dauerMin ?? b?.dauerMin ?? 6} min, Abstand ${abstandInWorten(wk.abstand)})`
+        : `Verteilte Wiederkehr (${wk.anzahl}×, Abstand ${abstandInWorten(wk.abstand)})`,
       durationMin: wk.ausserhalbBudget ? 0 : (wk.dauerMin ?? b?.dauerMin ?? 6) * wk.anzahl,
       orientationRange: b ? `je ${b.dauerMin}–${b.dauerMax} min` : undefined,
       methodId: wk.baustein,

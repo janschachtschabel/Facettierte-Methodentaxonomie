@@ -3,7 +3,10 @@ import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import {
   QUICK_LEARNER_GROUP_PROFILES,
   adaptScenario,
+  anpassungsgruppen,
   detectLearnerGroupsFromText,
+  gruppenAufloesen,
+  type AdaptScenarioInput,
   type AdaptScenarioResult,
   type MeasureEffort,
   type MeasureLevel
@@ -11,6 +14,9 @@ import {
 import { useCatalog } from '../data/CatalogContext.js';
 import { ANTWORT_TITEL, TeilgruppenEntscheidung } from '../components/TeilgruppenEntscheidung.js';
 import { pruefungAusAnpassung } from '../planner/differentiationFlow.js';
+import { useFmt3 } from '../data/Fmt3Context.js';
+import { Fmt3Teilgruppen } from '../components/fmt3/Baukasten3.js';
+import { pruefeTeilgruppen3 } from '../planner/fmt3Teilgruppen.js';
 import { regelZeile } from '../planner/regelmeldung.js';
 import { exportMarkdownToPrintableHtml } from '../planner/arrangementOps.js';
 import {
@@ -163,6 +169,10 @@ function formatTechSummary(maxTechnik: string, ohneInternet: boolean, ohneKI: bo
   return parts.length ? parts.join(' · ') : 'Technik frei';
 }
 
+/** FMT 3.0 prüft nur ausdrücklich genannte Teilgruppen (E10), nie die drei Standardgruppen. */
+export const STANDARDGRUPPEN_3 =
+  'Keine Teilgruppe ausdrücklich genannt. Die drei Standardgruppen oben sind ein Vorschlag der App; FMT 3.0 prüft nur Teilgruppen, die Sie nennen (mit Anzahl und Bedarf).';
+
 /** Shown instead of the decision cards while no method is planned (the core flags these answers ohneMethode). */
 export const OHNE_METHODE_TEXT =
   'Noch keine Methode geplant: Plane zuerst im Baukasten, dann siehst du hier je Phase, ob die Methode passt, eine Hilfe reicht oder getauscht wird.';
@@ -292,10 +302,11 @@ export function DifferentiationPage() {
     }
   };
 
-  const result: AdaptScenarioResult | null = useMemo(() => {
+  // Input of the adaptation; the result and the check after FMT 3.0 (same groups) both read it.
+  const anpassungsEingabe: AdaptScenarioInput | null = useMemo(() => {
     if (!bundle) return null;
     if (inputMode === 'planner' && livePlannerDraft) {
-      return adaptScenario(bundle, {
+      return {
         arrangement: livePlannerDraft.arrangement,
         scenarioText: livePlannerDraft.scenarioText || livePlannerDraft.title,
         lerngruppenText: lerngruppenText.trim() || undefined,
@@ -323,10 +334,10 @@ export function DifferentiationPage() {
         ohneKI,
         maxAufwand: maxAufwand || undefined,
         includeSystemMeasures
-      });
+      };
     }
     if (inputMode === 'saved' && activeSaved) {
-      return adaptScenario(bundle, {
+      return {
         arrangement: activeSaved.arrangement,
         scenarioText: activeSaved.scenarioText || activeSaved.title,
         lerngruppenText: lerngruppenText.trim() || undefined,
@@ -353,9 +364,9 @@ export function DifferentiationPage() {
         ohneKI,
         maxAufwand: maxAufwand || undefined,
         includeSystemMeasures
-      });
+      };
     }
-    return adaptScenario(bundle, {
+    return {
       scenarioText,
       lerngruppenText,
       bildungsstufe: bildungsstufe || undefined,
@@ -365,7 +376,7 @@ export function DifferentiationPage() {
       ohneKI,
       maxAufwand: maxAufwand || undefined,
       includeSystemMeasures
-    });
+    };
   }, [
     bundle,
     inputMode,
@@ -382,8 +393,46 @@ export function DifferentiationPage() {
     includeSystemMeasures
   ]);
 
+  const result: AdaptScenarioResult | null = useMemo(
+    () => (bundle && anpassungsEingabe ? adaptScenario(bundle, anpassungsEingabe) : null),
+    [bundle, anpassungsEingabe]
+  );
+
   // The same cards as step 3 of the planner (passt, Hilfe, Tausch with Beleg, Grundlage and abbau), read-only here.
   const entscheidung = useMemo(() => (result ? pruefungAusAnpassung(result) : null), [result]);
+
+  // FMT 3.0 (D7): the same answers through the adapter, for the groups of the adaptation; standard groups are not
+  // checked. Learning action, class size and teachers only as step 1 of the planner states them.
+  const f3 = useFmt3();
+  const teilgruppen3 = useMemo(() => {
+    if (!f3.fmt3 || !bundle || !result || !anpassungsEingabe || !entscheidung) return null;
+    const { resolvedGroups, gruppenQuelle } = gruppenAufloesen(anpassungsEingabe);
+    if (gruppenQuelle === 'standard-heterogenitaet') return { pruefung: null, hinweis: STANDARDGRUPPEN_3 };
+    const plan = inputMode === 'planner' ? livePlannerDraft?.fmt3 : undefined;
+    const handlungen = Array.isArray(plan?.handlungen) ? plan.handlungen.filter((h): h is string => typeof h === 'string') : [];
+    const ganz = (n: unknown) => (typeof n === 'number' && Number.isInteger(n) && n > 0 ? n : undefined);
+    const anzahl = new Map(resolvedGroups.map((g) => [g.id, g.count] as const));
+    const bausteine = new Map(bundle.bausteine.map((b) => [b.kennung, b] as const));
+    return {
+      pruefung: pruefeTeilgruppen3({
+        bundle: f3.fmt3,
+        regelsatz: bundle.teilgruppen,
+        phasen: result.phasenAnpassungen.map((p) => ({
+          key: p.key,
+          label: p.phaseLabel,
+          ...(p.baustein && bausteine.get(p.baustein) ? { block: bausteine.get(p.baustein)! } : {}),
+          ...(p.durationMin ? { durationMin: p.durationMin } : {})
+        })),
+        gruppen: anpassungsgruppen(bundle.teilgruppen, resolvedGroups).gruppen.map((g) => ({ ...g, anzahl: anzahl.get(g.id) })),
+        antworten: entscheidung.pruefung.antworten,
+        baustein: (k) => bausteine.get(k),
+        anzahl: ganz(plan?.anzahl),
+        handlungen,
+        lehrende: ganz(plan?.lehrende)
+      }),
+      hinweis: undefined
+    };
+  }, [f3.fmt3, bundle, result, anpassungsEingabe, entscheidung, inputMode, livePlannerDraft]);
 
   const applyPreset = (p: QuickPreset) => {
     setInputMode('free');
@@ -1074,6 +1123,16 @@ export function DifferentiationPage() {
                     />
                   ) : entscheidung && entscheidung.ohneMethode.length > 0 ? null : (
                     <p className="muted">Keine Teilgruppe mit eigener Entscheidung erkannt.</p>
+                  )}
+                  {teilgruppen3 && result && (
+                    <Fmt3Teilgruppen
+                      pruefung={teilgruppen3.pruefung}
+                      hinweis={teilgruppen3.hinweis}
+                      phaseLabel={(k) => {
+                        const p = result.phasenAnpassungen.find((x) => x.key === k);
+                        return p ? `${p.orderLabel}. ${p.phaseLabel}${p.bausteinName ? ` – ${p.bausteinName}` : ''}` : k;
+                      }}
+                    />
                   )}
                 </div>
 

@@ -1,0 +1,755 @@
+{
+ "anfrage": "B07",
+ "anfrage_ref": "request:B07",
+ "original_input": {
+  "text": "Ideen für Klasse 7, 45 Minuten, zwei Lernende im Rollstuhl.",
+  "angaben": [
+   [
+    "stufe",
+    "sek1-7"
+   ],
+   [
+    "zeit",
+    45
+   ],
+   [
+    "teilgruppe_bewegung",
+    2
+   ]
+  ],
+  "absicht": "suche",
+  "vertrag": "3.0.0"
+ },
+ "version": "3.0.0",
+ "ergebnis": "liste",
+ "naechste_frage": {
+  "merkmal": "participants",
+  "geltung": {},
+  "frage": "Wie viele Lernende nehmen teil?",
+  "haelt_offen": 23,
+  "weitere": [
+   {
+    "merkmal": "resource_capabilities",
+    "haelt_offen": 11
+   },
+   {
+    "merkmal": "supports_writing",
+    "haelt_offen": 7
+   },
+   {
+    "merkmal": "devices",
+    "haelt_offen": 2
+   }
+  ]
+ },
+ "katalogstand": {
+  "modus": "streng",
+  "sha256": "db83d8a5edcac5bfeade5d126c7d03f3600ba1d6c9216ebf0d5b5859ec0be841",
+  "varianten": 23,
+  "katalogrevision": null
+ },
+ "zusagegrenzen": {
+  "profil": "Methodensuche (Stufe 1)",
+  "plan": "Es wird kein Ablauf und kein Gesamtplan zugesagt; Ablaufvorlagen sind ungeprüft (Stufe 2).",
+  "teilgruppen": "Zugang je Teilgruppe wird geprüft; Anpassungen und ihre Zielwirkung werden nicht geplant (Stufe 2).",
+  "lernwirksamkeit": "Keine Aussage über Lernwirksamkeit.",
+  "didaktik": "Didaktische Hinweise und Vorbehalte, keine didaktische Eignungsprüfung."
+ },
+ "liste": [
+  {
+   "variant_id": "vortrag-prompts",
+   "status": "conditional",
+   "klasse": "Idee",
+   "achsen": {
+    "zielpassung": "ohne_befund",
+    "durchfuehrbarkeit": "offen",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 3,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 1,
+    "offene_klaerungen_nur_muster": 1,
+    "vorlaeufig_erfuellte_pflichten_negativ": 0,
+    "textnaehe_negativ": -0.038,
+    "vorbereitung": 45,
+    "kennung": "vortrag-prompts"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "stufe",
+     "wert": "sek1-7",
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "zeit",
+     "wert": 45,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "vortrag-prompts:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "teilgruppe_bewegung",
+     "wert": 2,
+     "ziele": [
+      "fact:3",
+      "B07:r1"
+     ],
+     "befunde": [
+      {
+       "ziel": "B07:r1",
+       "befund": "B07:r1",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "B07:r1",
+     "merkmal": "supports_movement",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B07"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "vortrag-prompts:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:vortrag-prompts.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B07"
+     ]
+    },
+    {
+     "anforderung": "vortrag-prompts:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:vortrag-prompts.json"
+     ],
+     "fakt_quelle": []
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "B07:r1",
+    "vortrag-prompts:gruppe-max",
+    "system:catalog_scope_coverage"
+   ]
+  },
+  {
+   "variant_id": "erfindungsaufgabe",
+   "status": "conditional",
+   "klasse": "Idee",
+   "achsen": {
+    "zielpassung": "ohne_befund",
+    "durchfuehrbarkeit": "offen",
+    "didaktik": "offen"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 3,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 1,
+    "offene_klaerungen_nur_muster": 1,
+    "vorlaeufig_erfuellte_pflichten_negativ": 0,
+    "textnaehe_negativ": -0.034,
+    "vorbereitung": 60,
+    "kennung": "erfindungsaufgabe"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "stufe",
+     "wert": "sek1-7",
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:1",
+       "befund": "erfindungsaufgabe:stufe",
+       "herkunft": "catalog",
+       "kraft": "soft",
+       "ergebnis": "pass",
+       "wirkung": "praeferenz_erfuellt"
+      }
+     ],
+     "wirkung": [
+      "praeferenz_erfuellt"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "zeit",
+     "wert": 45,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "erfindungsaufgabe:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "teilgruppe_bewegung",
+     "wert": 2,
+     "ziele": [
+      "fact:3",
+      "B07:r1"
+     ],
+     "befunde": [
+      {
+       "ziel": "B07:r1",
+       "befund": "B07:r1",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "B07:r1",
+     "merkmal": "supports_movement",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B07"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "erfindungsaufgabe:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:erfindungsaufgabe.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B07"
+     ]
+    },
+    {
+     "anforderung": "erfindungsaufgabe:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:erfindungsaufgabe.json"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "erfindungsaufgabe:gruppe-min",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:erfindungsaufgabe.json"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "erfindungsaufgabe:vorwissen",
+     "merkmal": "prior_knowledge",
+     "kraft": "soft",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:erfindungsaufgabe.json"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "erfindungsaufgabe:stufe",
+     "merkmal": "education_context",
+     "kraft": "soft",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:erfindungsaufgabe.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B07"
+     ]
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "B07:r1",
+    "erfindungsaufgabe:gruppe-max",
+    "erfindungsaufgabe:gruppe-min",
+    "system:catalog_scope_coverage"
+   ]
+  },
+  {
+   "variant_id": "tps",
+   "status": "conditional",
+   "klasse": "Idee",
+   "achsen": {
+    "zielpassung": "ohne_befund",
+    "durchfuehrbarkeit": "offen",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 3,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 1,
+    "offene_klaerungen_nur_muster": 1,
+    "vorlaeufig_erfuellte_pflichten_negativ": 0,
+    "textnaehe_negativ": -0.0,
+    "vorbereitung": 5,
+    "kennung": "tps"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "stufe",
+     "wert": "sek1-7",
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "zeit",
+     "wert": 45,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "tps:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "teilgruppe_bewegung",
+     "wert": 2,
+     "ziele": [
+      "fact:3",
+      "B07:r1"
+     ],
+     "befunde": [
+      {
+       "ziel": "B07:r1",
+       "befund": "B07:r1",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "B07:r1",
+     "merkmal": "supports_movement",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B07"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "tps:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:tps.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B07"
+     ]
+    },
+    {
+     "anforderung": "tps:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:tps.json"
+     ],
+     "fakt_quelle": []
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "B07:r1",
+    "tps:gruppe-max",
+    "system:catalog_scope_coverage"
+   ]
+  },
+  {
+   "variant_id": "vergleichende-instruktion",
+   "status": "conditional",
+   "klasse": "Idee",
+   "achsen": {
+    "zielpassung": "ohne_befund",
+    "durchfuehrbarkeit": "offen",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 3,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 1,
+    "offene_klaerungen_nur_muster": 1,
+    "vorlaeufig_erfuellte_pflichten_negativ": 0,
+    "textnaehe_negativ": -0.0,
+    "vorbereitung": 20,
+    "kennung": "vergleichende-instruktion"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "stufe",
+     "wert": "sek1-7",
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "zeit",
+     "wert": 45,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "vergleichende-instruktion:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "teilgruppe_bewegung",
+     "wert": 2,
+     "ziele": [
+      "fact:3",
+      "B07:r1"
+     ],
+     "befunde": [
+      {
+       "ziel": "B07:r1",
+       "befund": "B07:r1",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "B07:r1",
+     "merkmal": "supports_movement",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B07"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "vergleichende-instruktion:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:vergleichende-instruktion.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B07"
+     ]
+    },
+    {
+     "anforderung": "vergleichende-instruktion:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:vergleichende-instruktion.json"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "vergleichende-instruktion:gruppe-min",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:vergleichende-instruktion.json"
+     ],
+     "fakt_quelle": []
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "B07:r1",
+    "vergleichende-instruktion:gruppe-max",
+    "vergleichende-instruktion:gruppe-min",
+    "system:catalog_scope_coverage"
+   ]
+  },
+  {
+   "variant_id": "lehrervortrag",
+   "status": "conditional",
+   "klasse": "Idee",
+   "achsen": {
+    "zielpassung": "ohne_befund",
+    "durchfuehrbarkeit": "offen",
+    "didaktik": "ohne_befund"
+   },
+   "datengrundlage": "ungeprüft",
+   "rang": {
+    "zusageklasse": 3,
+    "konflikte_vorbehalte_und_unbelegte_wuensche": 0,
+    "vorlaeufig_verletzte_pflichten": 0,
+    "erfuellte_praeferenzen_negativ": 0,
+    "offene_klaerungen_anfrage": 1,
+    "offene_klaerungen_nur_muster": 1,
+    "vorlaeufig_erfuellte_pflichten_negativ": 0,
+    "textnaehe_negativ": -0.0,
+    "vorbereitung": 30,
+    "kennung": "lehrervortrag"
+   },
+   "entscheidungsnachweis": [
+    {
+     "angabe": 0,
+     "kategorie": "stufe",
+     "wert": "sek1-7",
+     "ziele": [
+      "fact:1"
+     ],
+     "befunde": [],
+     "wirkung": [
+      "ohne_wirkung"
+     ]
+    },
+    {
+     "angabe": 1,
+     "kategorie": "zeit",
+     "wert": 45,
+     "ziele": [
+      "fact:2"
+     ],
+     "befunde": [
+      {
+       "ziel": "fact:2",
+       "befund": "lehrervortrag:zeit",
+       "herkunft": "catalog",
+       "kraft": "hard",
+       "ergebnis": "pass",
+       "wirkung": "erfuellt"
+      }
+     ],
+     "wirkung": [
+      "erfuellt"
+     ]
+    },
+    {
+     "angabe": 2,
+     "kategorie": "teilgruppe_bewegung",
+     "wert": 2,
+     "ziele": [
+      "fact:3",
+      "B07:r1"
+     ],
+     "befunde": [
+      {
+       "ziel": "B07:r1",
+       "befund": "B07:r1",
+       "herkunft": "request",
+       "kraft": "hard",
+       "ergebnis": "unknown",
+       "wirkung": "haelt_offen"
+      }
+     ],
+     "wirkung": [
+      "haelt_offen"
+     ]
+    }
+   ],
+   "nachweise": [
+    {
+     "anforderung": "B07:r1",
+     "merkmal": "supports_movement",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "request",
+     "quelle": [
+      "scenario:B07"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "lehrervortrag:zeit",
+     "merkmal": "available_time_seconds",
+     "kraft": "hard",
+     "ergebnis": "pass",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:lehrervortrag.json"
+     ],
+     "fakt_quelle": [
+      "scenario:B07"
+     ]
+    },
+    {
+     "anforderung": "lehrervortrag:gruppe-max",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:lehrervortrag.json"
+     ],
+     "fakt_quelle": []
+    },
+    {
+     "anforderung": "lehrervortrag:gruppe-min",
+     "merkmal": "participants",
+     "kraft": "hard",
+     "ergebnis": "unknown",
+     "herkunft": "catalog",
+     "quelle": [
+      "repo:lehrervortrag.json"
+     ],
+     "fakt_quelle": []
+    }
+   ],
+   "praeferenzkonflikte": [],
+   "katalogvorbehalte": [],
+   "wuensche_unbelegt": [],
+   "offen": [
+    "B07:r1",
+    "lehrervortrag:gruppe-max",
+    "lehrervortrag:gruppe-min",
+    "system:catalog_scope_coverage"
+   ]
+  }
+ ],
+ "_hinweis": "gekürzt auf die ersten 5 Varianten; ungeprüfter Pilotkatalog (Modus streng)"
+}

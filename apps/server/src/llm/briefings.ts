@@ -13,6 +13,7 @@ import {
   proposeMethodAdjustments,
   regelmeldungenFuerEntwurf,
   scoreDifferentiationMatrix,
+  teilgruppenStichworte,
   type AdaptScenarioInput,
   type Arrangement,
   type MatchRequest,
@@ -155,6 +156,10 @@ export function buildTranslateBriefing(store: CatalogStore, text: string, festge
   };
 }
 
+/** Time of a table row as text: minutes in the lesson, or the minutes of a repetition in later sessions. */
+const zeitDerZeile = (r: Pick<ThematicTableRow, 'durationMin' | 'dauerAusserhalbMin'>) =>
+  r.dauerAusserhalbMin != null ? `in Folgestunden, ${r.dauerAusserhalbMin} min` : `${r.durationMin} min`;
+
 /**
  * Draft with the seven core fields for an elaboration: profile, terms and modules, from the given table rows
  * (deterministic or merged with LLM rows), as object and as Markdown.
@@ -224,7 +229,7 @@ export function buildEntwurfFuerAusarbeitung(
         '### Durchführung Phase für Phase',
         ...rows.map(
           (r) =>
-            `#### ${r.orderLabel}. ${r.phaseLabel} – ${r.methodName} (${r.durationMin} min)\n- **Methodisches Vorgehen:** ${r.methodProcedure}\n- **${spalten.lehrende}:** ${r.teacherAction}\n- **${spalten.lernende}:** ${r.learnerAction}\n- **Materialien & OER:** ${r.materialsAndOer}`
+            `#### ${r.orderLabel}. ${r.phaseLabel} – ${r.methodName} (${zeitDerZeile(r)})\n- **Methodisches Vorgehen:** ${r.methodProcedure}\n- **${spalten.lehrende}:** ${r.teacherAction}\n- **${spalten.lernende}:** ${r.learnerAction}\n- **Materialien & OER:** ${r.materialsAndOer}`
         )
       ].join('\n')
     })
@@ -283,7 +288,7 @@ export function buildElaborateBriefing(store: CatalogStore, body: ElaboratePaylo
       : '');
 
   const arcOverview = fallbackTable
-    .map((r) => `${r.orderLabel}. ${r.phaseLabel} [${r.methodName}, ${r.durationMin} min]`)
+    .map((r) => `${r.orderLabel}. ${r.phaseLabel} [${r.methodName}, ${zeitDerZeile(r)}]`)
     .join(' → ');
 
   const CHUNK_SIZE = 3;
@@ -645,6 +650,32 @@ export function subgroupsFromText(text: string, groupSize?: number): PlanGroup[]
   ];
 }
 
+/**
+ * Notes on subgroups the text names when the caller passes no gruppen (Task B5): the plan never says nothing about them.
+ * Only the word of the text is repeated. A group the text reading created and checked (geprueft) without a parallel
+ * method (mitMethoden) is said to be read from the text only; any other named subgroup did not go into the plan.
+ */
+export function teilgruppenHinweise(
+  args: Pick<ScenarioPlanArgs, 'text' | 'gruppen'>,
+  geprueft: ReadonlySet<string> = new Set(),
+  mitMethoden: ReadonlySet<string> = new Set()
+): string[] {
+  if (args.gruppen?.length) return [];
+  const out: string[] = [];
+  for (const { stichwort, gruppe } of teilgruppenStichworte(args.text)) {
+    if (gruppe && geprueft.has(gruppe)) {
+      if (!mitMethoden.has(gruppe)) {
+        out.push(
+          `Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nur aus dem Text gelesen, die Prüfung der Methoden ergab für sie keinen Tausch und keine Hilfe. Für Anzahl und genaue Angaben als Teilgruppe im Feld gruppen angeben.`
+        );
+      }
+      continue;
+    }
+    out.push(`Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nicht in die Planung eingegangen. Als Teilgruppe im Feld gruppen angeben.`);
+  }
+  return out;
+}
+
 /** Room code the request states (raum or its former name lernort), or undefined. */
 function raumCode(kriterien: Record<string, unknown>): string | undefined {
   const genannt = kriterien.raum || kriterien.lernort;
@@ -726,15 +757,23 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   if (matched.modus === 'ablauf' && budget != null && (matched.pruefung?.dauerMin ?? 0) > budget) {
     const phase = store.matcher.zuordnen({ ...matchReq, modus: 'phase' });
     if (phase.modus === 'phase' && phase.vorschlaege.length) {
+      // Without a stated time the budget is the assumed lesson: say so, never present it as the request's time.
+      const zeitAngenommen = (matched.pflichtangaben?.angenommen || []).some((x) => x.feld === 'zeit');
       return {
         modus: 'phase' as const,
-        hinweis: `${budget} Minuten reichen nicht für einen vollständigen Ablauf (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
-        fach: args.fach?.trim() || extracted.fach || undefined,
+        hinweis: zeitAngenommen
+          ? `Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${matched.pruefung?.dauerMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
+          : `${budget} Minuten reichen nicht für einen vollständigen Ablauf (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
+        // The core's detector first, the topic guess of thema.ts last (an assumed subject stands in pflichtangaben).
+        fach: args.fach?.trim() || phase.fach?.label || extracted.fach || undefined,
         thema,
         erkannteKriterien: phase.kriterien,
+        // Like /match: what is missing and what was assumed, also for a single phase.
+        ...(phase.pflichtangaben ? { pflichtangaben: phase.pflichtangaben } : {}),
         vorschlaege: phase.vorschlaege.slice(0, 10),
         vorschlaegeGesamt: phase.vorschlaege.length,
-        hinweise: phase.hinweise || [],
+        // A single phase plans no subgroups: a subgroup the text names did not go into it.
+        hinweise: [...(phase.hinweise || []), ...teilgruppenHinweise(args)],
         dauerMs: Math.round(Number(process.hrtime.bigint() - t0) / 1e4) / 100,
         leitplanken: FMT_GUARDRAILS
       };
@@ -752,7 +791,9 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   // Subject with OEH URI: from the own field if given, otherwise as named in the text.
   // A subject field the vocabulary does not know is not replaced by a guess from the text.
   const fachErkannt = args.fach?.trim() ? fachFeld : matched.fach || null;
-  const fach = args.fach?.trim() || extracted.fach || fachErkannt?.label || undefined;
+  // The core's detector first, the topic guess of thema.ts last (a subject only guessed from a topic word is listed under
+  // pflichtangaben.angenommen by the core).
+  const fach = args.fach?.trim() || fachErkannt?.label || extracted.fach || undefined;
 
   const detectedTraits = classification.matrixMerkmale;
   const defaultGroups: PlanGroup[] = [
@@ -931,6 +972,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     return {
       phase: row.phaseLabel,
       dauerMinGeplant: row.durationMin,
+      ...(row.dauerAusserhalbMin != null ? { dauerAusserhalbMin: row.dauerAusserhalbMin } : {}),
       kennung: row.methodId,
       name: row.methodName,
       status: b?.status || 'entwurf',
@@ -949,12 +991,17 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     };
   });
 
+  // Repetitions in later sessions: listed in the table with 0 minutes, outside the time of this lesson.
+  const folgestunden = briefing.fallbackTable.filter((r) => r.dauerAusserhalbMin != null);
   const verbindlicheUmsetzungsregeln = [
     'METHODENTREUE: Setze alle ausgewählten FMT-Methoden aus `methodenDetails` mit Kennung, Status (`kuratiert`/`entwurf`) sowie ihren originalen Durchführungsschritten und Kernkomponenten konkret auf das Thema um. Ersetze sie nicht stillschweigend durch freie Eigenphasen; begründe und markiere eventuelle Abweichungen explizit.',
-    `ZEITKONSISTENZ: Übernimm exakt die geplanten Phasendauern aus \`thematischeTabelle\` (Summe = ${matched.pruefung?.dauerMin ?? briefing.pruefung.dauerMin} min, identisch mit \`pruefung.dauerMin\` und \`maschinenlesbar.arrangement\`).`,
+    `ZEITKONSISTENZ: Übernimm exakt die geplanten Phasendauern aus \`thematischeTabelle\` (Summe der ${briefing.entwurf.planungsprofil.einheit} = ${matched.pruefung?.dauerMin ?? briefing.pruefung.dauerMin} min, identisch mit \`pruefung.dauerMin\` und \`maschinenlesbar.arrangement\`).` +
+      (folgestunden.length
+        ? ` Die Zeile „Wiederkehr in Folgestunden“ (${folgestunden.map((r) => `${r.methodName}, zusammen ${r.dauerAusserhalbMin} min`).join('; ')}) gehört nicht dazu: Sie steht mit 0 min in der Tabelle und findet in späteren Stunden statt.`
+        : ''),
     'TRANSPARENZ (MATRIX, RISIKEN & EVIDENZ): Weise Binnendifferenzierungs-Empfehlungen aus `lerngruppenUndMatrix` mit dem Hinweis aus, dass es sich um Punkte der FMT-Differenzierungsmatrix handelt (keine empirischen Effektstärken), und nenne Qualitätsrisiken sowie Evidenz immer zusammen mit ihrem Geltungsbereich.',
     'TEILGRUPPEN & ZUSATZPHASEN: Die Regelgruppe folgt dem Ablauf. `teilgruppenMethoden` nennt je Phase (`stepKey` = Zeile in `thematischeTabelle`) parallele Methoden für einzelne Teilgruppen mit Grund; `zusatzphasen` sind kurze Phasen für die ganze Klasse (Anfang oder Ende). Beides sind Vorschläge: übernimm sie nur nach Rückfrage und nenne sie als solche.',
-    'BAUKASTEN-IMPORT: Biete bei Bedarf den Block `maschinenlesbar` (`FmtScenarioPlan v1.5`) an, damit die Lehrkraft den Entwurf direkt über „📋 JSON einfügen“ im FMT-Szenario-Baukasten öffnen, grafisch prüfen und exportieren kann.'
+    'BAUKASTEN-IMPORT: Biete bei Bedarf den Block `maschinenlesbar` (`FmtScenarioPlan v1.6`) an, damit die Lehrkraft den Entwurf direkt über „📋 JSON einfügen“ im FMT-Szenario-Baukasten öffnen, grafisch prüfen und exportieren kann.'
   ];
 
   const plan = {
@@ -979,7 +1026,15 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     // Accompanying strand per accompanying goal: a proposal to take over, not part of the plan (D3).
     ...(matched.modus === 'ablauf' && matched.begleitstrang?.length ? { begleitstrang: matched.begleitstrang } : {}),
     annahmen: matched.annahmen || [],
-    hinweise: matched.hinweise || [],
+    // Subgroups the text names: read from the text and checked, or not in the plan (Task B5).
+    hinweise: [
+      ...(matched.hinweise || []),
+      ...teilgruppenHinweise(
+        args,
+        new Set(fromText ? namedGroups.map((g) => g.id) : []),
+        new Set(teilgruppenMethoden.map((t) => t.groupId))
+      )
+    ],
     pflichtangaben: matched.pflichtangaben,
     // Each rule message with rule, effect, basis, source and text (and the method it speaks about, if any).
     regelmeldungen: (matched.regelmeldungen || []).map((m) => ({
@@ -1005,7 +1060,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     llmBriefing: briefing.llmBriefing,
     maschinenlesbar: {
       '@type': 'FmtScenarioPlan',
-      schemaVersion: '1.5',
+      schemaVersion: '1.6',
       license: store.bundle.license,
       title: fach ? `${fach}: ${thema}` : thema,
       fach: fach || null,
@@ -1014,6 +1069,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
       didaktischerAnsatz: args.didaktischerAnsatz || null,
       scenarioText: args.text,
       arrangement: matched.arrangement,
+      // Since 1.6: a repetition in later sessions carries wiederkehr and dauerAusserhalbMin and counts 0 minutes.
       thematicRows: briefing.fallbackTable,
       // Since 1.5: what the Baukasten needs to keep the plan's frame on import (codes; the assumed room stays an assumption).
       begleitziel: (matched.kriterien.begleitziel as string[] | undefined) || [],

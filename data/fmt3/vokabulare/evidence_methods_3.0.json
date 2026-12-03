@@ -1,0 +1,83 @@
+{
+ "id": "evidence_methods",
+ "version": "3.0.0",
+ "label_de": "Art einer geplanten Erhebung",
+ "closure": "extensible",
+ "max_terms_in_this_release": 4,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "evidence.work_sample",
+   "pref_label_de": "Arbeitsprodukt erheben",
+   "definition_de": "Ein bezeichnetes Produkt oder ein Ausschnitt wird als möglicher Beleg erhoben.",
+   "counterexample_de": "Ein vorhandenes Gruppenprodukt ohne geklärte Urheberschaft als Einzelbeleg behandeln.",
+   "aliases": [
+    {
+     "label_de": "Produktnachweis",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Erhebungsmaterial und Gültigkeit der Interpretation sind getrennt.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "evidence.performance",
+   "pref_label_de": "Ausführung beobachten",
+   "definition_de": "Eine bezeichnete Tätigkeit wird unter benannten Bedingungen beobachtet.",
+   "counterexample_de": "Nur eine Selbstauskunft über die Ausführung erheben.",
+   "aliases": [
+    {
+     "label_de": "praktischer Nachweis",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Beobachtung benötigt Personenbezug, Zeitpunkt und Kriterien, wenn sie eine präzise Aussage tragen soll.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "evidence.response",
+   "pref_label_de": "Antwort erheben",
+   "definition_de": "Eine Antwort auf eine bezeichnete Aufgabe oder Frage wird erhoben.",
+   "counterexample_de": "Das Anschauen eines Quiz ohne eigene Antwort zählt als Antwortleistung.",
+   "aliases": [
+    {
+     "label_de": "Abfrage",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Antwortformat entscheidet nicht allein über die geprüfte Handlung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "evidence.self_report",
+   "pref_label_de": "Selbstauskunft erheben",
+   "definition_de": "Eine Person berichtet ihre eigene Einschätzung, Erfahrung oder ihr Vorgehen.",
+   "counterexample_de": "Selbstbericht als unmittelbare beobachtete Ausführungsleistung ausgeben.",
+   "aliases": [
+    {
+     "label_de": "Selbsteinschätzung",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Kann ein eigener sinnvoller Gegenstand sein; Reichweite des Befunds offenlegen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

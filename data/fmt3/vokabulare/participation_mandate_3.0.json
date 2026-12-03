@@ -1,0 +1,65 @@
+{
+ "id": "participation_mandate",
+ "version": "3.0.0",
+ "label_de": "Auftrag zur Teilnahme oder zum Beitrag",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "contract",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "part.required",
+   "pref_label_de": "Teilnahme verbindlich",
+   "definition_de": "Die bezeichnete Teilnahmehandlung wird im Auftrag verbindlich verlangt.",
+   "counterexample_de": "Anwesenheitspflicht bedeutet nicht automatisch Pflicht zur öffentlichen persönlichen Offenlegung.",
+   "aliases": [
+    {
+     "label_de": "verpflichtend",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Geltung an Handlung und Personen binden; nicht global auf alle Beiträge ausdehnen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "part.optional",
+   "pref_label_de": "Teilnahme oder Beitrag optional",
+   "definition_de": "Die bezeichnete Handlung darf ausgelassen werden. Bei zugesagter weiterer Teilnahme muss deren Fortsetzung geregelt sein; bei einem freiwilligen Gesamtangebot kann ein Ausstieg zulässig sein.",
+   "counterexample_de": "Optionales Gesamtangebot erzeugt automatisch eine verpflichtende Ersatzaufgabe.",
+   "aliases": [
+    {
+     "label_de": "freiwilliger Beitrag",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Beobachten ist eine Handlung und kann selbst freiwillig oder verpflichtend sein. Freiwilligkeit ist kein Motivations- oder Diagnosebefund.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "part.excluded",
+   "pref_label_de": "Teilnahmehandlung ausgeschlossen",
+   "definition_de": "Die bezeichnete Handlung oder Teilnahmeform ist im geltenden Auftrag ausdrücklich ausgeschlossen.",
+   "counterexample_de": "Ein nicht verlangter Beitrag wird ohne ausdrückliche Grenze als verboten behandelt.",
+   "aliases": [
+    {
+     "label_de": "darf nicht teilnehmen",
+     "type": "input_phrase",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Gilt nur für die bezeichnete Handlung und Personenmenge; keine pauschale Personen- oder Fähigkeitsbewertung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "id": "role_functions",
+ "version": "3.0.0",
+ "label_de": "Funktion in einer konkreten Aktivität",
+ "closure": "extensible",
+ "max_terms_in_this_release": 7,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "role.learner",
+   "pref_label_de": "Zielhandlung selbst bearbeiten",
+   "definition_de": "Der Akteur führt die im Auftrag gemeinte eigene Lern- oder Nachweishandlung aus.",
+   "counterexample_de": "Eine Person bedient nur das Gerät für die Zielhandlung einer anderen Person.",
+   "aliases": [
+    {
+     "label_de": "Lernende",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Funktion gilt für diese Handlung; dieselbe Person kann an anderer Stelle unterstützen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "role.instructor",
+   "pref_label_de": "Anleiten oder modellieren",
+   "definition_de": "Der Akteur stellt Schritte, Informationen oder ein Modell für das weitere Handeln bereit.",
+   "counterexample_de": "Nur die Anwesenheitsliste führen ist keine Anleitung der Zielhandlung.",
+   "aliases": [
+    {
+     "label_de": "Instrukteur",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Diese Funktion entscheidet nicht automatisch über Inhalt oder Bewertung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "role.facilitator",
+   "pref_label_de": "Zusammenarbeit organisieren",
+   "definition_de": "Der Akteur strukturiert Beiträge, Regeln oder Übergänge der Zusammenarbeit.",
+   "counterexample_de": "Den gesamten fachlichen Lösungstext für andere schreiben.",
+   "aliases": [
+    {
+     "label_de": "Moderator",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Moderation ist von fachlicher Ausführung und formaler Entscheidungshoheit getrennt.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "role.supporter",
+   "pref_label_de": "Unterstützen",
+   "definition_de": "Der Akteur hilft bei einer benannten Tätigkeit, ohne dadurch automatisch deren Zielhandlung zu übernehmen.",
+   "counterexample_de": "Eine persönliche Begründung vollständig statt der geprüften Person verfassen.",
+   "aliases": [
+    {
+     "label_de": "Coach",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Art und Umfang der Hilfe bleiben an der Handlung auszuweisen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "role.feedback_provider",
+   "pref_label_de": "Rückmeldung geben",
+   "definition_de": "Der Akteur gibt auf ein bezeichnetes Handeln oder Ergebnis bezogene Information.",
+   "counterexample_de": "Eine Note ohne bezeichneten Rückmeldungsinhalt garantiert keine nutzbare Rückmeldung.",
+   "aliases": [
+    {
+     "label_de": "Feedbackgeber",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Rückmeldung und verbindliche Bewertungsentscheidung sind unterschiedliche Funktionen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "role.assessor",
+   "pref_label_de": "Beurteilung vornehmen",
+   "definition_de": "Der Akteur trifft eine benannte Einschätzung oder Bewertungsentscheidung nach festgelegtem Auftrag.",
+   "counterexample_de": "Ein Peer schlägt eine Verbesserung vor, besitzt aber keine Zuständigkeit für die Endnote.",
+   "aliases": [
+    {
+     "label_de": "Bewertende",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Entscheidungsrecht und zugrunde liegende Nachweise müssen getrennt geklärt sein.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "role.simulated",
+   "pref_label_de": "Rolle in einer Simulation darstellen",
+   "definition_de": "Der Akteur verkörpert in einer ausdrücklich als Simulation markierten Tätigkeit eine Rolle.",
+   "counterexample_de": "Eine simulierte Kundin wird als reale Auftraggeberin behandelt.",
+   "aliases": [
+    {
+     "label_de": "Simulationsrolle",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Die Simulation ändert weder die reale Akteursart noch die tatsächliche Autorisierung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

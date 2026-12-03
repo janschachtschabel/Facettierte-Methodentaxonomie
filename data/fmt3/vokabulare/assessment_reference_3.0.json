@@ -1,0 +1,65 @@
+{
+ "id": "assessment_reference",
+ "version": "3.0.0",
+ "label_de": "Bezugsnorm einer Beurteilung",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "reference.criterion",
+   "pref_label_de": "Kriterienbezogen",
+   "definition_de": "Die Leistung wird auf vorher benannte sachliche Maßstäbe bezogen.",
+   "counterexample_de": "Ein Rangplatz in der Gruppe ohne Sachmaßstab als Kriterium ausgeben.",
+   "aliases": [
+    {
+     "label_de": "kriterial",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Der konkrete Maßstab muss referenziert sein.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "reference.progress",
+   "pref_label_de": "Individueller Fortschritt",
+   "definition_de": "Die Leistung wird mit einem bezeichneten früheren Stand derselben Person verglichen.",
+   "counterexample_de": "Vergleich mit dem Klassendurchschnitt als individueller Fortschritt kodieren.",
+   "aliases": [
+    {
+     "label_de": "individuelle Bezugsnorm",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Ein früherer Stand muss tatsächlich vorliegen; Planerwartung ist kein Ausgangsbefund.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "reference.social",
+   "pref_label_de": "Vergleich mit anderen",
+   "definition_de": "Die Leistung wird mit einer benannten Vergleichsgruppe verglichen.",
+   "counterexample_de": "Zwei eigene Arbeitsstände vergleichen.",
+   "aliases": [
+    {
+     "label_de": "soziale Bezugsnorm",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Vergleichsgruppe und Zeitpunkt nennen; keine universelle Qualitätsrangfolge der Personen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

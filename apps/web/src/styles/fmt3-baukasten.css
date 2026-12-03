@@ -1,0 +1,304 @@
+/* FMT 3.0 im Baukasten: Lernhandlung (Schritt 1), Prüfung nach FMT 3.0 (Schritt 2), Anpassungen (Schritt 3). */
+
+.fmt3-bk-klein {
+  font-size: 13.5px;
+  line-height: 1.45;
+}
+
+.fmt3-bk-datenschutz {
+  margin: 6px 0 0;
+  font-size: 13px;
+  color: var(--ink-2);
+  max-width: 760px;
+}
+
+/* Schritt 1 */
+.fmt3-bk-schritt1 {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--dA);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.fmt3-bk-schritt1 legend {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15.5px;
+  padding: 0 6px;
+}
+
+.fmt3-bk-felder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px 14px;
+  align-items: start;
+}
+
+.fmt3-bk-feld {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13.5px;
+  font-weight: 600;
+  font-family: var(--display);
+  min-width: 0;
+}
+
+.fmt3-bk-feld select,
+.fmt3-bk-feld input[type='number'] {
+  width: 100%;
+  min-width: 0;
+}
+
+.fmt3-bk-haken {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.fmt3-bk-definition {
+  margin: 8px 0 0;
+  max-width: 760px;
+}
+
+.fmt3-bk-mehr {
+  margin-top: 10px;
+}
+
+.fmt3-bk-mehr > summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 14px;
+  color: var(--dA);
+  margin-bottom: 8px;
+}
+
+.fmt3-bk-uebertragung {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--grid);
+  font-size: 13.5px;
+}
+
+.fmt3-bk-zeile {
+  margin: 4px 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.fmt3-bk-liste {
+  margin: 2px 0 6px;
+  padding-left: 18px;
+  font-size: 13.5px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.fmt3-bk-liste li + li {
+  margin-top: 2px;
+}
+
+/* Schritt 2 */
+.fmt3-bk-ablauf {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--dB);
+  background: var(--dB-soft);
+  border-radius: 6px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+.fmt3-bk-pruefung {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--dA);
+  min-width: 0;
+}
+
+.fmt3-bk-pruefung h3 {
+  margin: 0 0 4px;
+  font-size: 17px;
+  font-family: var(--display);
+}
+
+.fmt3-bk-h4 {
+  margin: 14px 0 6px;
+  font-size: 15px;
+  font-family: var(--display);
+}
+
+.fmt3-bk-rueckfrage {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: var(--dA-soft);
+  border-radius: 6px;
+  font-size: 14px;
+}
+
+.fmt3-bk-fehler {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: var(--err-soft);
+  border-left: 4px solid var(--err);
+  border-radius: 6px;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+
+.fmt3-bk-sprung {
+  margin-top: 4px;
+}
+
+.fmt3-bk-eintraege {
+  display: grid;
+  gap: 6px;
+}
+
+.fmt3-bk-eintrag {
+  border: 1px solid var(--grid);
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.fmt3-bk-eintrag-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  font-family: var(--display);
+  font-size: 15px;
+}
+
+summary.fmt3-bk-eintrag-kopf {
+  cursor: pointer;
+  list-style: none;
+  justify-content: flex-start;
+}
+
+/* Der Pfeil ist ein eigenes Flex-Element: Name links daneben, die Klasse rechts. */
+summary.fmt3-bk-eintrag-kopf > :last-child {
+  margin-left: auto;
+}
+
+/* Lange Namen umbrechen neben dem Pfeil statt in eine eigene Zeile zu rutschen. */
+summary.fmt3-bk-eintrag-kopf {
+  flex-wrap: nowrap;
+}
+
+summary.fmt3-bk-eintrag-kopf .fmt3-bk-name {
+  flex: 1 1 auto;
+}
+
+summary.fmt3-bk-eintrag-kopf > :last-child {
+  flex: none;
+}
+
+summary.fmt3-bk-eintrag-kopf::-webkit-details-marker {
+  display: none;
+}
+
+summary.fmt3-bk-eintrag-kopf::before {
+  content: '▸';
+  margin-right: 6px;
+  color: var(--ink-2);
+}
+
+details[open] > summary.fmt3-bk-eintrag-kopf::before {
+  content: '▾';
+}
+
+.fmt3-bk-name {
+  font-weight: 700;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.fmt3-bk-eintrag-inhalt {
+  margin-top: 4px;
+}
+
+.fmt3-bk-unter {
+  display: block;
+  font-family: var(--display);
+  font-size: 13.5px;
+  margin-top: 6px;
+}
+
+.fmt3-bk-klasse,
+.fmt3-bk-etikett {
+  font-family: var(--display);
+  font-size: 12.5px;
+  font-weight: 600;
+  line-height: 1.6;
+  padding: 0 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.fmt3-bk-etikett {
+  font-size: 11.5px;
+  white-space: normal;
+}
+
+.fmt3-klasse-gestuetzt {
+  background: var(--dC-soft);
+  border-color: var(--dC);
+}
+
+.fmt3-klasse-gestuetzt-mit-vorbehalt,
+.fmt3-klasse-zu-klaeren {
+  background: var(--dB-soft);
+  border-color: var(--dB);
+}
+
+.fmt3-klasse-konflikt,
+.fmt3-klasse-nicht-gedeckt {
+  background: var(--err-soft);
+  border-color: var(--err);
+}
+
+.fmt3-klasse-idee {
+  background: var(--dD-soft);
+  border-color: var(--dD);
+}
+
+.fmt3-bk-grenzen {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--grid);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+
+.fmt3-bk-grenzen ul {
+  margin: 2px 0 0;
+  padding-left: 18px;
+}
+
+/* Schritt 3 */
+.fmt3-bk-befunde {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 4px 14px;
+}
+
+.fmt3-bk-art {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 12.5px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--surface-2);
+}

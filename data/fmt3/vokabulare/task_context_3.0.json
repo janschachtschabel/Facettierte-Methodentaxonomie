@@ -1,0 +1,65 @@
+{
+ "id": "task_context",
+ "version": "3.0.0",
+ "label_de": "Beziehung des Aufgabenrahmens zu einer Praxis",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "context.abstract",
+   "pref_label_de": "Abstrahierter Gegenstand",
+   "definition_de": "Die Aufgabe behandelt den Gegenstand ohne zugesagte Einbettung in eine konkrete praktische Situation.",
+   "counterexample_de": "Eine Aufgabe als minderwertig einstufen, nur weil sie abstrakt ist.",
+   "aliases": [
+    {
+     "label_de": "abstrakt",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Keine normative Rangfolge der Kontextformen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "context.simulated",
+   "pref_label_de": "Ausdrücklich simulierte Situation",
+   "definition_de": "Die Aufgabe stellt eine bezeichnete Situation zu Lernzwecken nach.",
+   "counterexample_de": "Eine fiktive Bestellung als echten betrieblichen Auftrag ausgeben.",
+   "aliases": [
+    {
+     "label_de": "Simulation",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Realitätsnähe ist zu begründen; Simulation ist keine Gleichsetzung mit tatsächlichen Folgen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "context.actual",
+   "pref_label_de": "Tatsächliche Anwendungssituation",
+   "definition_de": "Die Tätigkeit findet in einer benannten realen Praxis mit den dafür relevanten tatsächlichen Bedingungen statt.",
+   "counterexample_de": "Eine alltagsnahe Textaufgabe allein als reale Praxis kodieren.",
+   "aliases": [
+    {
+     "label_de": "authentisch",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Authentizität ist keine Eigenschaft allein des Methodennamens; Bezugspraktik und Abweichungen nennen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

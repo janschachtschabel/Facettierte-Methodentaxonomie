@@ -1,4 +1,5 @@
 import {
+  personenspanne,
   DIFF_MATRIX_PERSONAS,
   FMT_GUARDRAILS,
   PFLICHTANGABEN_NAMEN,
@@ -7,7 +8,8 @@ import {
   passungImArrangement,
   type Arrangement,
   type Baustein,
-  type MatchRequest
+  type MatchRequest,
+  fmt3
 } from '@fmt/core';
 import { kettenUebersicht, schemeValues, type CatalogStore } from './catalog-store.js';
 import { ersatzHinweis, mitFachAufgeloest } from './kandidaten.js';
@@ -38,6 +40,8 @@ export function methodenTreffer(store: CatalogStore, b: Baustein) {
     dauerMax: b.dauerMax,
     gruppeMin: b.gruppeMin,
     gruppeMax: b.gruppeMax,
+    /** Gruppengröße im Klartext; gruppeMax null heißt keine Obergrenze. */
+    gruppengroesse: personenspanne(b.gruppeMin, b.gruppeMax),
     technik: b.technik,
     lernfunktion: b.lernfunktion,
     anleitung: b.anleitung,
@@ -64,6 +68,7 @@ export function methodenDetail(store: CatalogStore, b: Baustein) {
   return {
     ...b,
     eintragsart: b.eintragsart || 'methode',
+    gruppengroesse: personenspanne(b.gruppeMin, b.gruppeMax),
     evidenzgrad: store.search.bestGrade(b),
     einordnung: einordnungInKetten(b, store.bundle.ketten),
     creator: store.bundle.creator,
@@ -128,7 +133,8 @@ export function zuordnungsAntwort(store: CatalogStore, anfrage: MatchRequest, li
       }
     : {};
   const dauerMs = Math.round(Number(process.hrtime.bigint() - t0) / 1e4) / 100;
-  return { ...res, dauerMs, ...extra, leitplanken: FMT_GUARDRAILS };
+  // A sequence is an unchecked template (rule K9, D5); proposals for one phase are no sequence.
+  return { ...res, dauerMs, ...extra, leitplanken: FMT_GUARDRAILS, ...(res.modus === 'phase' ? {} : { ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS }) };
 }
 
 /**

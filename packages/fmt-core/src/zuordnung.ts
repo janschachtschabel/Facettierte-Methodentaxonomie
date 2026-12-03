@@ -18,12 +18,14 @@ import type {
   Regelmeldung,
   RegelSituation,
   Scheme,
+  ValidationMessage,
   VocabValue
 } from './types.js';
 import type { FmtValidator } from './validate.js';
 import { begleitzielRegelmeldung, erstelleRegeln, lageRegelmeldungen, nachweisRegelmeldung, regelLageAus, sicherheitsRegelmeldung } from './regeln.js';
 import { createSemanticClassifier } from './semantic.js';
 import { detectMatrixTraitsFromText } from './differentiationMatrix.js';
+import { teilgruppeOhneSchrift } from './adaptScenario.js';
 import { createMentionDetector } from './mentions.js';
 import { createSubjectDetector, type DetectedSubject } from './fach.js';
 import { pickOrder, rankingGrade, softScore } from './ranking.js';
@@ -31,11 +33,13 @@ import { KennungIndex } from './kennung.js';
 import { raumBietet, raumFehlt, setztKiEin, ungedeckterBedarf, type BedarfLuecke } from './bedarf.js';
 import { baueSituation, raumKlasse, type Annahme, type Situation } from './situation.js';
 import { extractSubjectAndTopic } from './thema.js';
+import { RAUM_REGELN } from './raumwoerter.js';
 import { liesBegleitziele } from './begleitziel.js';
 import { waehlePlanungsprofil } from './planungsprofil.js';
-import { phaseBudgets, stretch } from './zeitverteilung.js';
+import { FUNCTION_SHARE, phaseBudgets, stretch } from './zeitverteilung.js';
 import { bewegungsKette, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, type Kettenwahl } from './zielart.js';
 import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
+import { wiederkehrZeile } from './wiederkehr.js';
 
 const GRADE_ORDER: EvidenceGrade[] = ['A', 'B', 'C'];
 const FRAME_WORDS = new Set(
@@ -47,6 +51,15 @@ const SLOT_CANDIDATES = 8;
 const RECURRENCE = { anzahl: 3, abstand: 'P2D' };
 /** Up to this budget a plan is one session (a double period plus breaks at most). */
 const SINGLE_SESSION_MAX_MIN = 180;
+
+/**
+ * Validator messages a plan under construction carries by design, so the step-by-step choice ignores them: a chain
+ * state not reached yet (R-04 at /ablauf; an open step is reported on its own), an open phase before its securing
+ * step (R-05), consolidation without spaced repetition (R-07), the total time over the budget (R-09 at /kontext).
+ */
+const imAufbauErwartet = (m: ValidationMessage) =>
+  (m.regel === 'R-04' && m.pfad === '/ablauf') || m.regel === 'R-05' || m.regel === 'R-07' || (m.regel === 'R-09' && m.pfad === '/kontext');
+
 /** Upper bound for a time budget (about a school year of one subject); keeps the allocation loops bounded. */
 const MAX_BUDGET_MIN = 20000;
 
@@ -519,7 +532,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     [/\b(?:ausprobier|erkund|untersuch|experimentier)\w*|\b(?:pflanzen|baume|tiere|vogel|gesteine|stoffe)\w*\s+(?:\w+\s+){0,3}bestimmen\b/, { zielart: 'konzepte', ansatz: ['forschend'] }]
   ];
   /** Activity verbs that describe a whole lesson as well as a phase. */
-  const ACTIVITY_WORD = /^(?:uben|ubt|wiederhol|festig|trainier|automatisier)/;
+  const ACTIVITY_WORD = /^(?:uben|ubt|wiederhol|festig|trainier|automatisier|(?:abschluss)?(?:prufungs|klausur)vorbereit)/;
   /** Course stages that end in "-phase" but name no phase of a lesson. */
   const STAGE_PHASE = /\be-?phase\b|einfuhrungsphase|qualifikationsphase/g;
   /**
@@ -530,7 +543,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     /\b(?:eine|einzelne|nur\s+eine)\s+(?:methode|phase|aktivitat)\b|\b(?:methoden?|ideen?|aktivitaten)\s+(?:fur|zu[mr]?)\b|\bein\s+spiel\s+(?:fur|zu[mr]?)\b|\bauflockerung\w*|\bstundenanfang\w*/;
   /** Words that ask for one phase of a lesson. */
   const PHASE_WORD =
-    /\b(?:einstieg\w*|eroffnung|sicherung\w*|abschluss\w*|ausstieg|warm-?up|aufwarm\w*|stundenbeginn|stundenende|\w*phase|zum\s+(?:beginn|ende|schluss)|am\s+(?:anfang|ende|schluss)|zu\s+beginn)\b/;
+    /\b(?:einstieg\w*|eroffnung|sicherung\w*|abschluss(?!prufung)\w*|ausstieg|warm-?up|aufwarm\w*|stundenbeginn|stundenende|\w*phase|zum\s+(?:beginn|ende|schluss)|am\s+(?:anfang|ende|schluss)|zu\s+beginn)\b/;
 
   const semantic = createSemanticClassifier(data);
   /** School subjects (OEH discipline ids) whose lessons without a stated goal assume judging (zielart urteilen). */
@@ -541,6 +554,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   ]);
   /** Lesson length assumed for a plan when the request names no time. */
   const STANDARD_STUNDE_MIN = 45;
+  /** Practical rooms of vocational education. */
+  const PRAXISRAEUME = new Set(['werkraum', 'lehrkueche', 'fachraum']);
   /** Fields whose rules read negations themselves ("ohne Tablets", "ohne Vorbereitung"); all others read the text without negated phrases. */
   const NEGATION_AWARE = new Set(['ohneSchrift', 'maxTechnik', 'ohneInternet', 'ohneKI', 'vorwissen', 'maxVorbereitung', 'anleitung', 'zeitMin', 'gruppe', 'komplexitaet', 'sprachniveau', 'lehrende', 'einheit', 'bewertet']);
   /** Goal kinds of a movement lesson (the old knowledge-type code psychomotorik). */
@@ -559,6 +574,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const form = String(a.nachweis);
       return { formen: [form], quelle: 'anfrage', grund: `Nachweis „${label('nachweisform', form)}“ laut Anfrage.` };
     }
+    // A graded test as the lesson is written; assumed, it only orders the checks.
+    if (benoteterTestAlsStunde(a)) return { formen: ['schriftlich'], quelle: 'annahme', grund: NACHWEIS_ANNAHME };
     const zielarten = given(a.zielart) ? [normZielart(String(a.zielart))!] : kette?.zielart || [];
     for (const z of zielarten) {
       const w = values(scheme('zielart')).find((x) => x.id === z);
@@ -576,7 +593,23 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     zwei: 2, drei: 3, vier: 4, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwolf: 12
   };
   const stageOfGrade = (n: number) => (n <= 4 ? 'primar' : n <= 10 ? 'sek1' : 'sek2');
+  /** A written test after "Vorbereitung auf …", "Besprechung der …" and the like is none in this lesson (folded text). */
+  const NICHT_NACH_VORBEREITUNG = String.raw`(?<!\b(?:vorbereitung|vorbereiten|nachbesprechung|besprechung|ruckgabe|berichtigung|korrektur|wiederholung|nach|vor)\s+(?:(?:auf|fur|der|des|die|den|das|dem|einer|eine|zur|zum)\s+){0,2})`;
+  /** Nor is one that is to be prepared, discussed or practised ("Klausur vorbereiten"). */
+  const NICHT_VOR_VORBEREITUNG = String.raw`(?!\s+(?:(?:vor|nach)bereit\w*|(?:nach)?besprechen|uben))`;
+  /**
+   * „niemand/keiner/keines der Kinder/kein Kind kann (schon) …“ (gefalteter Text): höchstens drei Wörter ohne Satzzeichen
+   * zwischen dem Mengenwort und „kann“, damit „kein Problem, die Kinder können lesen“ nicht zählt.
+   */
+  const NIEMAND_KANN = String.raw`\b(?:niemand|kein(?:e[rsn]?)?)\b(?:\s+[\w-]+){0,3}?\s+(?:kann|konnen)\s+(?:(?:schon|bisher|richtig)\s+)?`;
+  /** Lesen ist laut Text noch unsicher („nicht gut/sicher/flüssig lesen“): kein ohneSchrift, nur ein Hinweis. */
+  const LESEN_UNSICHER =
+    /\bnicht\s+(?:so\s+|sehr\s+|ganz\s+)?(?:gut|sicher|flussig|richtig)\s+lesen\b|\b(?:lesen|liest)\s+(?:noch\s+)?nicht\s+(?:so\s+|sehr\s+|ganz\s+)?(?:gut|sicher|flussig|richtig)\b/;
   const RULES: Array<[string, RegExp, (m: RegExpExecArray) => unknown]> = [
+    // Eine Gesamtdauer („insgesamt 45 Minuten“, „Gesamtdauer 90 Minuten“, „zusammen 45 Minuten“) hat Vorrang vor
+    // früheren Teilzeiten („nach 20 Minuten Wiederholung“, „Einstieg 10 Minuten“); „insgesamt“ vor „zusammen“.
+    ['zeitMin', /\b(?:insgesamt|gesamt|gesamtdauer|gesamtzeit)\s*:?\s*(?:(?:ca\.?|etwa|rund)\s+)?(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
+    ['zeitMin', /\bzusammen\s*:?\s*(?:(?:ca\.?|etwa|rund)\s+)?(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
     // Multiplicative durations first (e.g. "2 x 45 Minuten", "3 × 45 min")
     ['zeitMin', /(\d{1,2})\s*[x×]\s*(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1]) * Number(m[2])],
     ['zeitMin', /(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
@@ -671,12 +704,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // Subject area from the subject named in the text. Order matters: the first rule that matches wins.
     // Subject nouns only: adjectives ("französische Revolution") and everyday words ("Pflege von …") are no subject.
     ['fachbereich', /\bberufsschul\w*|\b(?:lehr|schul)kuche\b|\bberufskolleg\b|\bausbildung\b|\bauszubildende\w*|\bazubis?\b|\blernfeld\w*|\bpflege(?:schule|ausbildung|fachkr\w*|kurs)\b|\bpraxisanleit\w*|\bunterweisung\b|\blehrjahr\b|\w+ausbildung\b|kaufleute|kaufmann|kauffrau|restaurantfach\w*|fachinformatiker|mechatroniker|elektroniker|friseur\w*|\berste[-\s]hilfe\w*|uberbetrieblich\w*/, () => 'beruf-praxis'],
-    ['fachbereich', /\bsport(?:unterricht|stunde)?\b|\bschwimmunterricht\b|\byoga\b|\bpilates\b|\bfitnesskurs\b/, () => 'sport'],
+    ['fachbereich', /\bsport(?:unterricht|stunde|verein)?\b|\bschwimmunterricht\b|\byoga\b|\bpilates\b|\bfitnesskurs\b|\bruckenfit\w*|\bruckenschule\w*|\bfunktionsgymnastik\w*/, () => 'sport'],
     ['fachbereich', /\bkunst(?:unterricht)?\b|\bmusik(?:unterricht)?\b|\bdarstellendes\s+spiel\b|\btheater(?:unterricht|-ag)\b|\bwerkunterricht\b|\btextiles\s+gestalten\b/, () => 'aesthetik'],
     ['fachbereich', /\b(?:deutsch|englisch|franzosisch|spanisch|latein|italienisch|russisch)(?:unterricht|stunde)?\b(?!-)|(?<!\b(?:mit|haben|hat|und|oder|viele|einige|mehrere|wenige|\d+)\s)(?<!,\s)\bda[zf]\b(?!-?\s?(?:kind|schuler|lernend|sus\b|anteil|hintergrund))(?!\s+(?:und|oder)\s)|\bfremdsprach\w*/, () => 'sprachen'],
-    ['fachbereich', /\bmathe(?:matik)?(?:unterricht|stunde)?\b|\binformatik(?:unterricht)?\b|\bgeometrie\b|\balgebra\b|\beinmaleins\b|\banalysis\b|\blineare\s+algebra\b|\bstatistik\b|\bmaths?\b/, () => 'mathe-informatik'],
+    ['fachbereich', /\bmathe(?:matik)?(?:unterricht|stunde)?\b|\binformatik(?:unterricht)?\b|\bgeometrie\b|\balgebra\b|\beinmaleins\b|\banalysis\b|\blineare\s+algebra\b|\bstatistik\b|\bmaths?\b|\bexcel\b|\btabellenkalkulation\w*/, () => 'mathe-informatik'],
     ['fachbereich', /\b(?:physik|chemie|biologie|bio)(?:unterricht|stunde)?\b|\bnaturwissenschaft\w*|\bnawi\b|\bsachunterricht\b|\bastronomie\b|\btechnik\s+klasse\b|\btechnikunterricht\b|\bmedizin(?!ethik)\w*|\btechnische\s+mechanik\b|\bingenieur\w*|\b(?:biology|chemistry|physics|science)\b/, () => 'nawi-technik'],
-    ['fachbereich', /\bgeschichte\b(?!\s+(?:schreiben|erzahlen|lesen))|\bgeschichtsunterricht\b|\bpolitik(?:unterricht)?\b|\bsozialkunde\b|\bgemeinschaftskunde\b|\bgesellschaftslehre\b|\berdkunde\b|\bgeogra(?:f|ph)ie\b|\bwirtschaft(?:slehre|skunde)?\b|\bethik(?:unterricht)?\b|\breligion(?:sunterricht|slehre)?\b|\bphilosophie(?:unterricht)?\b|\bsowi\b|\bjura\b|\brechtswissenschaft\w*|\bbwl\b|\bvwl\b|\bhistory\b/, () => 'gesellschaft'],
+    ['fachbereich', /\bgeschichte\b(?!\s+(?:schreiben|erzahlen|lesen|vom|von|uber|zu[mr]?)\b)|\bgeschichtsunterricht\b|\bpolitik(?:unterricht)?\b|\bsozialkunde\b|\bgemeinschaftskunde\b|\bgesellschaftslehre\b|\berdkunde\b|\bgeogra(?:f|ph)ie\b|\bwirtschaft(?:slehre|skunde)?\b|\bethik(?:unterricht)?\b|\breligion(?:sunterricht|slehre)?\b|\bphilosophie(?:unterricht)?\b|\bsowi\b|\bjura\b|\brechtswissenschaft\w*|\bbwl\b|\bvwl\b|\bhistory\b|\bsoziologie\b|\bpsychologie\b|\bpadagogik\b/, () => 'gesellschaft'],
     ['maxVorbereitung', /ohne\s+vorbereitung|sofort\s+einsetzbar|spontan/, () => 5],
     ['maxVorbereitung', /wenig\s+vorbereitung|kurz\w*\s+vorbereitung/, () => 15],
     ['raumzeit', /asynchron|selbstlernphase/, () => ['asynchron']],
@@ -687,64 +720,31 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       new RegExp(`\\b(?:uber\\s+)?(\\d{1,2}|${Object.keys(ZAHLWORT).join('|')})\\s+(?:termine|sitzungen|doppelstunden)\\b`),
       (m) => ZAHLWORT[m[1]] ?? Number(m[1])
     ],
-    // The room must be named as a place ("im Labor", "auf dem Schulhof"); "Wortschatz in der Küche" or "Tiere im Wald" is a topic.
-    // "im Klassenraum", "in einem Seminarraum" or a bare list item ("…, Klassenraum, 45 Minuten"); "Klassenraumgestaltung" is a topic.
-    [
-      'raum',
-      /\b(?:im|in\s+einem|in\s+dem)\s+(?:klassen(?:raum|zimmer)|seminarraum)\b(?!-)|(?:^|[,;:]\s*)(?:klassen(?:raum|zimmer)|seminarraum)\s*(?:[,;.]|$)|\bsporttheorie\b|\btheoriestunde\b/,
-      () => 'klassenraum'
-    ],
-    ['raum', /\bhorsaal\w*|(?<!\bzur\s)\bvorlesung\b(?!\s+(?:vor|nach)\w*)/, () => 'hoersaal'],
-    ['raum', /\b(?:turn|sport|gymnastik)halle\b|\bin\s+der\s+halle\b|\bsportplatz\b|\bgymnastikraum\b/, () => 'bewegungsraum'],
-    // Named special rooms first; a bare room word counts only as its own list item ("…, Werkstatt, 180 Minuten").
-    [
-      'raum',
-      /\b(?:im|ins)\s+(?:chemie|physik|bio(?:logie)?|schul|fach)?labor\b|\blaborpraktikum\b|\bschulerlabor\b|\b(?:chemie|physik|bio(?:logie)?|nawi)(?:raum|saal|fachraum)\b|(?:^|[,;:]\s*)labor\s*(?:[,;.]|$)/,
-      () => 'fachraum-nawi'
-    ],
-    ['raum', /\bmusik(?:raum|saal)\b/, () => 'musikraum'],
-    [
-      'raum',
-      /\b(?:werk|kunst|technik)raum\b|\bin\s+der\s+(?:lehr|schul|ubungs)?werkstatt\b|\b(?:lehr|ubungs)werkstatt\b|(?:^|[,;:]\s*)werkstatt\s*(?:[,;.]|$)/,
-      () => 'werkraum'
-    ],
-    ['raum', /\b(?:lehr|schul)kuche\b/, () => 'lehrkueche'],
-    ['raum', /\b(?:computer|pc|rechner|edv)-?raum\b/, () => 'computerraum'],
-    [
-      'raum',
-      /\bim\s+(?:fachraum|ubungsraum|praxisraum|makerspace)\b|\bskills?\s*-?lab\b|\ban\s+ubungskopf\w*|\ban\s+der\s+puppe\b/,
-      () => 'fachraum'
-    ],
-    [
-      'raum',
-      /\bdraussen\b(?!\s+und\s+drinnen)|\bauf\s+dem\s+schulhof\b|\bim\s+freien\b|\bim\s+schulgarten\b|\bunterrichtsgang\b|\b(?:auf|bei)\s+(?:der|einer)\s+exkursion\b/,
-      () => 'draussen'
-    ],
-    [
-      'raum',
-      /\b(?:am|an\s+einem|im)\s+ausserschulisch\w*\s+lernort\w*|\bausserschulisch\w*\s+lernort\w*|\bim\s+(?:ausbildungs)?betrieb\b|\bam\s+arbeitsplatz\b|\bim\s+museum\b/,
-      () => 'ausserschulisch'
-    ],
-    // Only when no other room is named (the first raum rule that matches wins); a theatre's seating is a topic.
-    ['raum', /\bfester?\s+bestuhlung\b(?!\s+(?:im|in\s+der|des|der)\s+(?:theater|oper|kino|kirche|konzert)\w*)/, () => 'hoersaal'],
-    ['raum', /\bonline\b|\bvideokonferenz\w*/, () => 'digital'],
+    // Room words (raumwoerter.ts, shared with the topic).
+    ...RAUM_REGELN.map(([code, re]): [string, RegExp, () => unknown] => ['raum', re, () => code]),
     // Form of proof: "Prüfungsform Klausur", "mündliche Prüfung", "praktische Prüfung", "Produkt abgeben".
     // Preparing for a Klausur ("Klausurvorbereitung", "Wiederholung vor der Klausur") is no proof in this lesson.
     [
       'nachweis',
-      /(?<!\b(?:vorbereitung|vorbereiten|nachbesprechung|besprechung|ruckgabe|berichtigung|korrektur|wiederholung|nach|vor)\s+(?:(?:auf|fur|der|des|die|den|das|dem|einer|eine|zur|zum)\s+){0,2})\bklausur(?!vorbereit|nachbesprech|besprech|ruckgabe|berichtigung|korrektur|training|tipps|angst)\w*(?!\s+(?:(?:vor|nach)bereit\w*|(?:nach)?besprechen|uben))|\bschriftlich\w*\s+(?:prufung|abfrage|lernkontrolle|leistungskontrolle|uberprufung)/,
+      new RegExp(
+        `${NICHT_NACH_VORBEREITUNG}\\bklausur(?!vorbereit|nachbesprech|besprech|ruckgabe|berichtigung|korrektur|training|tipps|angst)\\w*${NICHT_VOR_VORBEREITUNG}` +
+          `|${NICHT_NACH_VORBEREITUNG}(?:\\bschriftlich\\w*\\s+(?:prufung|abfrage|lernkontrolle|leistungskontrolle|uberprufung|test|arbeit)\\w*|\\bklassenarbeit\\s+schreiben\\b)${NICHT_VOR_VORBEREITUNG}`
+      ),
       () => 'schriftlich'
     ],
     ['nachweis', /\bmundlich\w*\s+(?:prufung|abfrage|lernkontrolle|leistungskontrolle|uberprufung)/, () => 'muendlich'],
     ['nachweis', /\bpraktisch\w*\s+(?:prufung|abfrage|lernkontrolle|leistungskontrolle|uberprufung)/, () => 'praktisch'],
     ['nachweis', /\b(?:produkt|werkstuck|portfolio)\w*\s+(?:\w+\s+)?abgeben\b|\babgabe\s+(?:eines|des|der)\s+(?:produkt|werkstuck|portfolio)\w*/, () => 'produkt'],
     // Learners who cannot read yet cannot write either; "kann nicht schreiben" alone keeps reading.
+    // Auch „niemand/keiner/kein Kind kann lesen“ und ein Alphabetisierungskurs; „kann keine Noten lesen“ nicht.
     [
       'ohneSchrift',
-      /(?:konnen|kann)\s+(?:noch\s+)?nicht\s+lesen|\bnichtleser\w*|\bleseanfanger\w*|\bnicht\s+alphabetisiert\b|\bvor\s+dem\s+schriftspracherwerb\b|\banalphabet\w*/,
+      new RegExp(
+        String.raw`(?:konnen|kann)\s+(?:noch\s+)?nicht\s+lesen|${NIEMAND_KANN}lesen\b|\bnichtleser\w*|\bleseanfanger\w*|\bnicht\s+alphabetisiert\b|\balphabetisierung\w*|\bvor\s+dem\s+schriftspracherwerb\b|\banalphabet\w*`
+      ),
       () => ['lesen', 'schreiben']
     ],
-    ['ohneSchrift', /(?:konnen|kann)\s+(?:noch\s+)?nicht\s+schreiben/, () => ['schreiben']],
+    ['ohneSchrift', new RegExp(String.raw`(?:konnen|kann)\s+(?:noch\s+)?nicht\s+schreiben|${NIEMAND_KANN}schreiben\b`), () => ['schreiben']],
     ['anleitung', /\b(?:offen-?entdeckend\w*|offen\w*\s+entdeck\w*|frei\s+erkund\w*|ohne\s+vorgaben)\b/, () => ['offen']],
     ['anleitung', /\b(?:explizit\w*|kleinschrittig\w*|stark\s+gefuhrt\w*|direkt\s+angeleitet\w*)\b/, () => ['explizit']],
     ['anleitung', /\b(?:geleitet\w*|mit\s+hilfekarten|scaffolding|mit\s+leitfragen)\b/, () => ['geleitet']],
@@ -773,13 +773,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // Endurance, strength or fitness training follows the training chain, not "demonstrate – practise – apply".
     [
       'zielart',
-      /\b(?:ausdauer|kondition|kraft|fitness|intervall|zirkel)\w*training\b|\bausdauer(?:lauf|leistung|fahigkeit)?\b|\bdauerlauf\w*|\bkondition(?:straining|sschulung)?\b|\bcooper-?test\b|\bfitnesskurs\b/,
+      /\b(?:ausdauer|kondition|kraft|fitness|intervall|zirkel)\w*training\b|\bausdauer(?:lauf|leistung|fahigkeit)?\b|\bdauerlauf\w*|\bkondition(?:straining|sschulung)?\b|\bcooper-?test\b|\bfitnesskurs\b|\bruckenfit\w*|\bruckenschule\w*|\bkraftigung\w*|\bfunktionsgymnastik\w*/,
       () => 'kondition'
     ],
     // A product must be named: "schreiben", "zeichnen" or "gestalten" alone are everyday verbs.
     [
       'zielart',
-      /\b(?:erorterung|aufsatz|aufsatze|essay|kurzgeschichte|gedicht|bericht|brief|text|sachtext|geschichte|zusammenfassung|inhaltsangabe|rezension|kommentar|reportage|leserbrief|bewerbung)\w*\s+(?:schreiben|verfassen)\b|programmier\w*|\blinol(?:schnitt|druck)\w*|\b(?:sieb|hoch|tief)druck(?:verfahren|technik|en)?\b|\bradierung\w*|\b(?:perspektive|portrat|stillleben|bild|comic|skizze|landschaft)\w*\s+(?:zeichnen|malen)\b|\bkomponieren\b|\b(?:plakat|poster|podcast|film|video|collage|website|erklarvideo|flyer|logo|buhnenbild)\w*\s+(?:erstellen|produzieren|drehen|bauen|gestalten|entwerfen)\b|\b(?:collage|erzahlung|fantasiegeschichte|bildergeschichte|portrat|skulptur|plastik|modell|werkstuck|vogelhaus|comment|essay|kommentar)\w*(?:\s+[\w-]+){0,4}?\s+(?:schreiben|verfassen|gestalten|bauen|basteln|formen|malen|zeichnen|entwerfen)\b/,
+      /\b(?:erorterung|aufsatz|aufsatze|essay|kurzgeschichte|gedicht|bericht|brief|text|sachtext|geschichte|zusammenfassung|inhaltsangabe|rezension|kommentar|reportage|leserbrief|bewerbung)\w*\s+(?:schreiben|verfassen)\b|programmier\w*|\blinol(?:schnitt|druck)\w*|\b(?:sieb|hoch|tief)druck(?:verfahren|technik|en)?\b|\bradierung\w*|\b(?:perspektive|portrat|stillleben|bild|comic|skizze|landschaft)\w*\s+(?:zeichnen|malen)\b|\bkomponier\w*|\bsongwriting\b|\bsongs?\s+schreiben\b|\b(?:plakat|poster|podcast|film|video|collage|website|erklarvideo|flyer|logo|buhnenbild)\w*\s+(?:erstellen|produzieren|drehen|bauen|gestalten|entwerfen)\b|\b(?:collage|erzahlung|fantasiegeschichte|bildergeschichte|portrat|skulptur|plastik|modell|werkstuck|vogelhaus|comment|essay|kommentar)\w*(?:\s+[\w-]+){0,4}?\s+(?:schreiben|verfassen|gestalten|bauen|basteln|formen|malen|zeichnen|entwerfen)\b/,
       () => 'gestalten'
     ],
     [
@@ -787,9 +787,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       /\bbewegungs(?:fertigkeit|lernen|aufgabe|schulung)\w*|\b(?:volleyball|basketball|handball|fussball|badminton|tischtennis|turnen|schwimmen|leichtathletik|weitsprung|hochsprung|kugelstossen|sprint|zuspiel|aufschlag|wurftechnik|bewegungsablauf|bewegungsfolge|tanz(?:en|choreografie)?)\b|\b(?:ausdauer|kondition|kraft|fitness|zirkel|lauf|intervall|koordinations|zirkel)training\b|\bausdauer(?:lauf|leistung|fahigkeit)?\b|\bdauerlauf\w*|\bkoordination\w*|\baufwarm\w*|\bkleine\s+spiele\b|\bstaffel(?:lauf|spiele?)?\b|\bzirkeltraining\b|\b(?:klatsch|trommel|musizier)\w*|\bbodypercussion\b|\bsingen\b|\b(?:instrument|gitarre|klavier|flote|blockflote|keyboard)\w*\s+spielen\b|\bhandgriff\w*|\b(?:in\s+der\s+werkstatt|praktisch)\s+uben\b|\bmontier\w*|\bvier-?stufen-?methode\b|\bpflegehandlung\w*|\bblutdruck\s+messen\b|\berste[-\s]hilfe\w*|\breanimation\b|\bhaare\s+schneiden\b|\b(?:zubereiten|backen|loten|feilen|bohren|mikroskopier\w*|servieren|eindecken|einstudieren)\b|\b(?:holz|metall|brett|leiste)\w*\s+(?:\w+\s+)?sagen\b|\bnahmaschine\w*|\b(?:gericht|suppe|rezept|menu)\w*\s+(?:\w+\s+)?kochen\b|\bkoch(?:praxis|kurs|unterricht)\b|\b(?:seitenlage|herzdruckmassage|handedesinfektion|ballgewohnung|yoga|pilates)\b|\b(?:an\s+ubungskopfen|am\s+modell\s+uben|an\s+der\s+puppe)\b|\blied\w*\s+singen\b|\bimprovisation(?:s(?:theater|ubung\w*|spiel\w*))?\b|\bimprotheater\b|\bszenenarbeit\b|\bszenisch\w*\s+(?:spiel|darstell|arbeit|gestalt)\w*|\bschauspiel(?:en|erisch\w*|unterricht|ubung\w*|training)\b|\btheater\s+spielen\b|\b(?:bunsen)?brenner\w*\s+(?:\w+\s+)?(?:anzunden|bedienen|handhaben)\b|\bpipettier\w*|\b\w+perspektive\s+zeichnen\b|\bzeichentechnik\w*|\bschraffier\w*|\btitrier\w*|\btitration\b|\breifen\w*wechsel\w*|\breifen\s+(?:\w+\s+)?wechseln\b|\b(?:smartphone|handy|tablet)s?\b(?:\s+[\w-]+){0,2}?\s+(?:bedienen|bedienung|einrichten)\b|\b(?:smartphone|handy|tablet)s?-?\s*grundlagen\s*(?:,|\.|$|fur|kurs)/,
       () => 'bewegung'
     ],
-    ['zielart', /verfahren|rechnen|fertigkeit|prozedur|algorithmus|schrittfolge|kommasetzung|rechtschreib|\b(?:addier|subtrahier|multiplizier|dividier|vereinfach|umform)en\b|\b(?:bruch\w*|terme?)\s+(?:\w+\s+)?kurzen\b|schaltplan\w*\s+lesen|\b(?:arten|baum|baume|pflanzen|tiere|vogel|gesteine|blumen|insekten|pilze)\w*\s+bestimmen\b|\bbestimmungsschlussel\w*/, () => 'prozeduren'],
+    ['zielart', /verfahren|rechnen|fertigkeit|prozedur|algorithmus|schrittfolge|kommasetzung|rechtschreib|\b(?:addier|subtrahier|multiplizier|dividier|vereinfach|umform)en\b|\b(?:bruch\w*|terme?)\s+(?:\w+\s+)?kurzen\b|schaltplan\w*\s+lesen|\b(?:arten|baum|baume|pflanzen|tiere|vogel|gesteine|blumen|insekten|pilze)\w*(?:\s+[\w-]+){0,6}?\s+bestimmen\b|\bbestimmungsschlussel\w*|\bexcel\b|\btabellenkalkulation\w*/, () => 'prozeduren'],
     ['zielart', /fakten|vokabel|auswendig|merkwissen|einpragen|jahreszahlen|einmaleins|automatisier/, () => 'fakten'],
     ['zielart', /konzept|begriff\w*\s+verstehen|verstandnis|verstehen|zusammenhang/, () => 'konzepte'],
+    // Preparing for an exam is practice of what was learned (leads to the practice chain), not a check in this lesson.
+    ['lernfunktion', /\b(?:abschluss)?(?:prufungs|klausur)vorbereitung\w*/, () => ['konsolidierung']],
     [
       'modus',
       /\b(?:unterrichts)?reihe\b|\b(?:unterrichts|lern)?einheit\b|\bsequenz\b|\bwochen\b|unterrichtsvorhaben|mehrere\s+stunden|doppelstunde|einzelstunde|unterrichtsstunde|schulstunde|\b(?:lern)?modul\b|\b(?:stunden|unterrichts)?ablauf\b|seminar\b|vorlesung\b|workshop\b|online-?kurs\b|sitzung\b/,
@@ -801,7 +803,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const ANSATZ_RULES: Array<[string, RegExp]> = [
     [
       'forschend',
-      /problemorientiert\w*|problembasiert\w*|forschend\w*|entdeckend\w*|experiment\w*|\bhypothesen?\b|situationsorientiert\w*|kompetenzorientiert\w*|konstruktivistisch\w*|handlungsorientiert\w*/
+      /problemorientiert\w*|problembasiert\w*|forschend\w*|entdeckend\w*|experiment\w*|schulerversuch\w*|versuchsreihe\w*|versuchsprotokoll\w*|\bhypothesen?\b|situationsorientiert\w*|kompetenzorientiert\w*|konstruktivistisch\w*|handlungsorientiert\w*/
     ],
     [
       'kooperativ',
@@ -813,13 +815,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ],
     [
       'offen',
-      /offene\w*\s+unterricht|freiarbeit|stationen|(?<!\bin\s+der\s+)(?<!lehr|schul|ubungs)werkstatt|wochenplan|projektbasiert\w*|projektorientiert\w*|projektarbeit|selbstgesteuert\w*|individualisiert\w*|lernen\s+durch\s+lehren|\bldl\b/
+      /offene\w*\s+unterricht|freiarbeit|stationen|(?<!\bin\s+der\s+)(?<!lehr|schul|ubungs)werkstatt(?!(?<=(?:^|[,;:])\s*werkstatt)\s*(?:[,;.]|$))|wochenplan|projektbasiert\w*|projektorientiert\w*|projektarbeit|selbstgesteuert\w*|individualisiert\w*|lernen\s+durch\s+lehren|\bldl\b/
     ],
     [
       'spiel-simulation',
       /spielerisch\w*|simulationsbasiert\w*|erfahrungsbasiert\w*|handlungsorientiert\w*|situationsorientiert\w*|gamification|planspiel|rollenspiel|simulation|\b(?:lern)?spiele?\b|quizspiel/
     ],
-    ['diskurs', /debatt\w*|diskurs\w*|dialogisch\w*|diskussion|pro-?contra|streitgesprach|argumentier\w*/],
+    ['diskurs', /debatt\w*|diskurs\w*|dialogisch\w*|(?<!kurven)diskussion|pro-?contra|streitgesprach|argumentier\w*/],
     ['kreativ', /kreativ\w*|brainstorming|ideen\s+sammeln|erfinden|design\s+thinking|geschichten\s+schreiben/],
     ['visualisierung', /visualisier\w*|mindmap|mind-?map|concept-?map|plakat|sketchnote\w*|schaubild|diagramm|strukturlegen/],
     ['uebung', /intensiv\w*\s+uben|trainier\w*|automatisier\w*|abrufubung|rechenverfahren\s+uben|festigen/],
@@ -843,6 +845,42 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const HANDLUNG_WORTE = /\blernfeld\w*|\blernsituation\w*|\bvollst(?:a|ae)ndige\w*\s+handlung\b|\bkundenauftrag\w*|\barbeitsauftrag\w*/;
 
   const subjects = createSubjectDetector(data.faecher);
+  /** Verbs with an everyday meaning ("etwas prüfen", "was brauchen"); a guessed learning function must not rest on them alone. */
+  const ALLTAGSVERB = /\b(?:prufe|prufen|pruft|brauche|brauchen|braucht|mache|machen|macht)\b/g;
+  /** Inquiry in the text ("experimentell untersuchen", "beobachten"): the learners work on a phenomenon, not on their learning state. */
+  const FORSCHEND_TUN = /\bexperiment\w*|\buntersuch\w*|\bversuch\w*|\berforsch\w*|\bbeobacht\w*|\bbeschreib\w*|\bmessen\b/;
+  /** Planning or designing a product or project ("eigenes Produkt planen und gestalten"): project work, not reflection. */
+  const PRODUKT = /\b(?:produkt|projekt|modell|prototyp|werkstuck|plakat)\w*/;
+  const PRODUKT_TUN = /\b(?:planen|plant|gestalt\w*|entwerf\w*|entwirf\w*|entwickeln|herstell\w*|bauen|baut)\b/;
+  /** Words that do name reflection, diagnosis or an opening; with them a guess of that kind stays. */
+  const REFLEXION_WORT = /\breflekt\w*|\breflexion\w*|\blernweg\w*|\blernprozess\w*|\beigene[nms]?\s+lernen\w*|\bselbsteinsch\w*|\blerntagebuch\w*|\bruckblick\w*|\bnachdenk\w*/;
+  /** „diagnose“ (auch „Fehlerdiagnose“) direkt vor „am/an“: Diagnose an einer Sache (gefalteter Text). */
+  const TECHNISCHE_DIAGNOSE = /\b\w*diagnose\s+(?=(?:am|an)\b)/g;
+  const DIAGNOSE_WORT =/\bdiagnos\w*|\blernstand\w*|\bvorwissen\w*|\bfehlvorstell\w*|\btest\w*|\babfrag\w*|\bkontroll\w*|\bfeedback\w*|\bruckmeld\w*/;
+  const ORIENTIERUNG_WORT = /\beinstieg\w*|\bmotivier\w*|\bneugier\w*|\bvorwissen\w*|\baktivier\w*|\bhinfuhr\w*|\binteresse\w*|\bankommen\b|\buberblick\w*/;
+  /**
+   * A goal or approach guessed from the wording only (semantic reading) is dropped when the text names an activity of
+   * another kind and no word of the guessed kind: in doubt no goal (it then stays under pflichtangaben.fehlt) rather
+   * than a wrong one. The guess rests on frame words otherwise ("Lernende", "Thema", "eigenes").
+   */
+  const semantischWiderlegt = (feld: 'lernfunktion' | 'ansatz', code: string, t: string): boolean => {
+    const produktArbeit = PRODUKT.test(t) && PRODUKT_TUN.test(t);
+    if ((feld === 'lernfunktion' && code === 'metakognition') || (feld === 'ansatz' && code === 'reflexion')) {
+      return produktArbeit && !REFLEXION_WORT.test(t);
+    }
+    if ((feld === 'lernfunktion' && code === 'diagnose') || (feld === 'ansatz' && code === 'diagnose-feedback')) {
+      return FORSCHEND_TUN.test(t) && !DIAGNOSE_WORT.test(t);
+    }
+    if (feld === 'lernfunktion' && code === 'orientierung') return (FORSCHEND_TUN.test(t) || produktArbeit) && !ORIENTIERUNG_WORT.test(t);
+    return false;
+  };
+  /** Words of a request that name no topic ("Ich brauche was für morgen"). */
+  const FUELLWORT = new Set('etwas irgendwas irgendetwas morgen heute ubermorgen nachste nachsten woche stunde bitte schnell'.split(' '));
+  /** Whether the topic of the text has a content word (four letters or more) that is no filler word. */
+  const hatThemenwort = (text: string) =>
+    (extractSubjectAndTopic(text).thema || '')
+      .split(/[^\p{L}]+/u)
+      .some((w) => w.length >= 4 && !FUELLWORT.has(fold(w)));
 
   function lesen(volltext: string, stufe?: string) {
     // Accompanying goals first: their phrases leave the text, so nothing else is read from them (Paket D, D3).
@@ -859,11 +897,20 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     };
     if (begleit.codes.length) take('begleitziel', begleit.codes, begleit.belege.join(', '));
     // "keine Gruppenarbeit" or "ohne Experimente" rules something out: such a phrase must not select it.
-    const tPos = withoutNegated(t);
+    // „(Fehler-)Diagnose am Fahrzeug / an der Bordelektrik“ ist eine technische Diagnose, keine Lerndiagnose: das Wort
+    // fällt für Ansatz, Lernfunktion und die semantische Lesart weg.
+    const tPos = withoutNegated(t).replace(TECHNISCHE_DIAGNOSE, ' ');
     RULES.forEach(([feld, re, fn]) => {
       const m = re.exec(NEGATION_AWARE.has(feld) ? t : tPos);
       if (m) take(feld, fn(m), m[0].trim());
     });
+    // "zwei Kinder können noch nicht lesen" names a subgroup, not the whole group: it is no ohneSchrift of the request
+    // (subgroups come with the field gruppen; the plan notes the subgroup, Task B5).
+    const os = erkannt.findIndex((e) => e.feld === 'ohneSchrift');
+    if (os >= 0 && teilgruppeOhneSchrift(t)?.includes(erkannt[os].beleg)) {
+      delete kriterien.ohneSchrift;
+      erkannt.splice(os, 1);
+    }
     // A learning situation of vocational education (Paket D, D5) names the goal kind handlung, but only at the stage
     // berufsbildung (stated, or read from the text) and only when no goal kind or chain was read above and no action
     // verb names one ("Lernfeld 3: Netzwerk planen" stays a project): those are more specific and win.
@@ -924,6 +971,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     }
 
     // Zero-LLM semantic scale fallback (BM25 + German trigrams) for casual phrasings missed by exact regexes
+    let semLernfunktion: { code: string; label: string; score: number } | undefined;
     if (t.length >= 12) {
       const sem = semantic.classifyScales(tPos);
       const topAnsatz = sem.scales.ansatz[0];
@@ -936,20 +984,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         topAnsatz &&
         topAnsatz.score >= 0.55 &&
         !(forbidDigitalKi && topAnsatz.code === 'digital-ki') &&
-        !(forbidKooperativ && topAnsatz.code === 'kooperativ')
+        !(forbidKooperativ && topAnsatz.code === 'kooperativ') &&
+        !semantischWiderlegt('ansatz', topAnsatz.code, tPos)
       ) {
         take('ansatz', [topAnsatz.code], `semantisch: ${topAnsatz.label}`);
       }
-      if (
-        !('lernfunktion' in kriterien) &&
-        !('zieltyp' in kriterien) &&
-        !('zielart' in kriterien) &&
-        !('modus' in kriterien) &&
-        sem.scales.lernfunktion[0] &&
-        sem.scales.lernfunktion[0].score >= 0.65
-      ) {
-        take('lernfunktion', [sem.scales.lernfunktion[0].code], `semantisch: ${sem.scales.lernfunktion[0].label}`);
-      }
+      semLernfunktion = sem.scales.lernfunktion[0];
       if (!('anleitung' in kriterien) && sem.scales.anleitung[0] && sem.scales.anleitung[0].score >= 0.72) {
         take('anleitung', [sem.scales.anleitung[0].code], `semantisch: ${sem.scales.anleitung[0].label}`);
       }
@@ -981,6 +1021,26 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     if (!('fachbereich' in kriterien)) {
       const hit = THEMEN_FACHBEREICH.map(([re, fb]) => [re.exec(tPos), fb] as const).find(([m]) => m);
       if (hit) take('fachbereich', hit[1], `Thema: ${hit[0]![0].trim()}`);
+    }
+
+    // A learning function guessed from the wording only counts where the text frames a lesson (subject, stage or topic
+    // words; not "Ich brauche was für morgen") and where the guess does not rest on an everyday verb alone ("… an einem
+    // Dilemma prüfen"): without that verb the guess must stay the same.
+    if (
+      semLernfunktion &&
+      semLernfunktion.score >= 0.65 &&
+      !('lernfunktion' in kriterien) &&
+      !('zieltyp' in kriterien) &&
+      !('zielart' in kriterien) &&
+      !('modus' in kriterien) &&
+      ('fachbereich' in kriterien || 'bildungsstufe' in kriterien || hatThemenwort(text)) &&
+      !semantischWiderlegt('lernfunktion', semLernfunktion.code, tPos)
+    ) {
+      const ohneAlltagsverb = tPos.replace(ALLTAGSVERB, ' ');
+      const ohne = ohneAlltagsverb === tPos ? semLernfunktion : semantic.classifyScales(ohneAlltagsverb).scales.lernfunktion[0];
+      if (ohne && ohne.code === semLernfunktion.code && ohne.score >= 0.65) {
+        take('lernfunktion', [semLernfunktion.code], `semantisch: ${semLernfunktion.label}`);
+      }
     }
 
     const offen = FIELDS.filter((f) => f.stufe && !(f.feld in kriterien))
@@ -1057,6 +1117,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentStepRole: 'haupt' | 'rand' | 'sicherung' | 'pruefung' | '' = '';
   /** The chain step being filled binds the knowledge type (main or securing step with a knowledge type). */
   let currentStepGebunden = false;
+  /** Minutes a check method should fill in the current step (graded test as the lesson); 0 otherwise. */
+  let currentPruefMindestMin = 0;
   const mentionDetector = createMentionDetector(data);
   type Ranked = { b: Baustein; hard: number[]; soft: number; vorn?: boolean };
   const order = (items: Ranked[], tolerance?: number): Baustein[] =>
@@ -1320,7 +1382,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     schritt?: Pick<KettenSchritt, 'rolle' | 'wissensart'>
   ): Baustein[] {
     const opening = currentStepRole === 'rand' && currentStepIndex === 0;
-    const ranked = methoden
+    const rankedAll = methoden
         .filter(
           (b) =>
             (rang.get(b.reichweite) ?? 0) <= maxRang &&
@@ -1340,6 +1402,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             hardCapMin
           );
         });
+    // A graded test as the lesson: checks that can fill the step's main share come first.
+    const ranked =
+      currentStepRole === 'pruefung' && currentPruefMindestMin > 0
+        ? rankedAll.map((x) => ({ ...x, hard: [x.b.dauerMax >= currentPruefMindestMin ? 0 : 1, ...x.hard] }))
+        : rankedAll;
     // Openings are interchangeable within a wider margin: the topic decides among those that fit the opening's time,
     // so the same few do not open every lesson and a long opener does not take time from the main phases.
     // A check that opens the lesson is no exit ticket.
@@ -1352,13 +1419,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // or gets learners on their feet (movement, hands-on work, or a need for standing or moving space).
     const sitzendImRaum = (b: Baustein) =>
       raumUngenutzt(b) && !praxisMethode(b) && !(b.raumbedarf || []).some((x) => x === 'stellflaeche' || x === 'bewegungsflaeche');
+    // Nor may it lift an opener of another subject (a rhythm warm-up from music in an Excel course) past the subject's own
+    // or cross-subject ones.
+    const fremdesFach = (b: Baustein) => Boolean(currentArea) && Boolean(b.fachbereich?.length) && !areaFits(b) && !b.fachbereich!.includes('uebergreifend');
     return order(
-      ranked.map((x) => ({ ...x, hard: [...x.hard, fitsTime(x.b) ? 0 : 1, sitzendImRaum(x.b) ? 1 : 0] })),
+      ranked.map((x) => ({ ...x, hard: [...x.hard, fitsTime(x.b) ? 0 : 1, fremdesFach(x.b) ? 1 : 0, sitzendImRaum(x.b) ? 1 : 0] })),
       OPENING_TOLERANCE
     );
   }
 
-  type PlanStep = Funktionskette['schritte'][number] & { pruefung?: boolean; zusatz?: boolean };
+  type PlanStep = Funktionskette['schritte'][number] & { pruefung?: boolean; zusatz?: boolean; hauptanteil?: boolean };
 
   /** Binding of the knowledge type: in main and securing steps only methods that carry the step's knowledge type. */
   const traegt = (b: Baustein, schritt: Pick<KettenSchritt, 'rolle' | 'wissensart'>) => traegtWissensart(b, schritt);
@@ -1384,6 +1454,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const thenRest = /^\s*,?\s*(?:und\s+)?(?:danach|anschliessend|im\s+anschluss|dann)\b/;
     return opener.test(before) || thenRest.test(after);
   };
+
+  /** Verbs of learning something in the lesson; a graded test without them is the lesson itself. */
+  const LERNVERB = /\b(?:ub(?:en|t|ung\w*)|einuben|einfuhr\w*|erarbeit\w*|wiederhol\w*|lernen|erklar\w*|entdeck\w*|vertief\w*|festig\w*)\b/;
+  /** A graded check in this lesson and no learning verb ("Test mit Note", "Klassenarbeit, benotet"): the test is the lesson. */
+  const benoteterTestAlsStunde = (a: MatchRequest) =>
+    a.bewertet === true && list(a.liefert).includes('lernstand-diagnostiziert') && !LERNVERB.test(withoutNegated(currentRawText));
+  const NACHWEIS_ANNAHME = 'Nachweis „schriftlich“ angenommen, weil der Test benotet wird.';
 
   /** A check that opens a movement lesson still comes after the warm-up. */
   const firstAfterWarmUp = (kette: Funktionskette, steps: PlanStep[]) =>
@@ -1416,6 +1493,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // "Vokabeltest und danach neue Lektion" or "zu Beginn ein Test": the check opens the lesson.
         const at = checkFirst(currentRawText) ? firstAfterWarmUp(kette, steps) : atEnd;
         steps.splice(at, 0, check);
+      }
+      // A graded test is the lesson ("schriftlicher Test mit Note"): the check step holds the main share of the time.
+      if (benoteterTestAlsStunde(a)) {
+        const pruefSchritt = steps.find((st) => st.pruefung)!;
+        const gewicht = (st: PlanStep) => (st.zeitanteil && st.zeitanteil > 0 ? st.zeitanteil : (FUNCTION_SHARE[st.funktion[0]] ?? 15));
+        pruefSchritt.zeitanteil = steps.filter((st) => st !== pruefSchritt).reduce((sum, st) => sum + gewicht(st), 0);
+        pruefSchritt.hauptanteil = true;
       }
     }
     return steps;
@@ -1462,13 +1546,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
 
     const judge = (teile: ArrangementNode[]) => {
       const r = validator.validate(wrap(teile));
-      const rel = r.meldungen.filter(
-        (m) =>
-          !(m.regel === 'R-04' && m.pfad === '/ablauf') &&
-          m.regel !== 'R-05' &&
-          m.regel !== 'R-07' &&
-          !(m.regel === 'R-09' && m.pfad === '/kontext')
-      );
+      const rel = r.meldungen.filter((m) => !imAufbauErwartet(m));
       return { fehler: rel.filter((m) => m.schwere === 'Fehler').length, warnungen: rel.length, zustand: new Set(r.endzustand) };
     };
 
@@ -1588,11 +1666,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
             formPasst(b)
         )
         .map((b) => rankOf(b, a, steps[checkAt].funktion));
-      const first = order(passend, 0)[0];
+      // A graded test as the lesson: the step holds at least half of the time, with a check that can fill it.
+      const mindest = steps[checkAt].hauptanteil ? Math.ceil(totalBudget / 2) : 0;
+      const fuellt = passend.filter((x) => x.b.dauerMax >= mindest);
+      const first = order(fuellt.length ? fuellt : passend, 0)[0];
       currentStepRole = vorher.role;
       currentStepIndex = vorher.index;
       currentStepGebunden = vorher.gebunden;
-      const need = first ? first.dauerMin : 0;
+      const need = first ? Math.max(first.dauerMin, fuellt.length ? mindest : 0) : 0;
       const others = steps.reduce((x, _st, i) => x + (i === checkAt ? 0 : Math.max(minStep, floors[i] ?? 0)), 0);
       if (need && need + others <= totalBudget - reserveRec) floors[checkAt] = need;
     }
@@ -1603,6 +1684,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentStepIndex = idx;
       currentStepRole = step.id === checkStepId ? 'pruefung' : step.rolle || '';
       currentStepGebunden = gebunden(step);
+      currentPruefMindestMin = step.hauptanteil && budgets ? Math.min(budgets[idx], Math.ceil((totalBudget ?? 0) / 2)) : 0;
       // Share of this step plus whatever earlier steps left unused.
       const plannedBefore = budgets ? budgets.slice(0, idx).reduce((x, y) => x + y, 0) : 0;
       const stepCap = budgets ? Math.max(minStep, budgets[idx] + Math.max(0, plannedBefore - usedDurationSoFar())) : undefined;
@@ -1749,6 +1831,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     currentStepIndex = -1;
     currentStepRole = '';
     currentStepGebunden = false;
+    currentPruefMindestMin = 0;
     if (wantsRecurrence) {
       const recCands = candidates(['konsolidierung'], 1, a, null, 'wissen-konsolidiert');
       const rec =
@@ -1956,9 +2039,98 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     return r;
   }
 
+  /**
+   * Notes from the check of the plan (U7), so an incomplete or warned plan never goes out without a word:
+   * - first, one sentence per open step with its reason (offenGruende), led by „Der Ablauf ist unvollständig.“ when the
+   *   check fails;
+   * - then every validator message the plan does not carry by design (imAufbauErwartet; the open step replaces R-04 at
+   *   /ablauf) and no rule message says already (R-06 comes as fit rule), with its rule code and the phase it speaks about.
+   */
+  function mitPruefmeldungen(r: MatchResult): MatchResult {
+    if (r.modus !== 'ablauf' || !r.pruefung || !r.arrangement) return r;
+    const kette = r.kette ? chains.get(r.kette.id) : undefined;
+    const schrittLabel = (id: string) => kette?.schritte.find((st) => st.id === id)?.label || (r.schritte || []).find((st) => st.schritt === id)?.label || id;
+    const offen = (r.offenGruende || []).map((o) => `Der Schritt „${schrittLabel(o.schritt)}“ ist offen: ${o.grund}`);
+    if (offen.length && !r.pruefung.gueltig) offen[0] = `Der Ablauf ist unvollständig. ${offen[0]}`;
+    const teile = r.arrangement.ablauf.typ === 'Sequenz' ? r.arrangement.ablauf.teile : [r.arrangement.ablauf];
+    // The phase a message speaks about: the top-level node of its path, named by its chain step (or the step the core
+    // listed for it) and its method.
+    const phase = (pfad: string): string | undefined => {
+      const m = /^\/ablauf(?:\/teile\/(\d+))?/.exec(pfad);
+      const node = m?.[1] != null ? teile[Number(m[1])] : r.arrangement!.ablauf.typ === 'Sequenz' ? undefined : r.arrangement!.ablauf;
+      if (!node || (node.typ !== 'Einsatz' && node.typ !== 'Wiederkehr')) return undefined;
+      const b = blocks.get(node.baustein);
+      const name = b?.name || node.baustein;
+      const label =
+        node.typ === 'Wiederkehr'
+          ? wiederkehrZeile(node, b).phaseLabel
+          : (node.kettenschritt && schrittLabel(node.kettenschritt)) || (r.schritte || []).find((st) => st.baustein === node.baustein)?.label;
+      return label ? `Phase „${label}“: ${name}` : `Methode „${name}“`;
+    };
+    const gesagt = [...(r.hinweise || []), ...(r.regelmeldungen || []).map((m) => m.text)];
+    const pruef = r.pruefung.meldungen
+      .filter((m) => !imAufbauErwartet(m) && m.regel !== 'R-06' && !gesagt.some((h) => h.includes(m.meldung)))
+      .map((m) => {
+        const wo = phase(m.pfad);
+        return `${m.meldung} (Prüfregel ${m.regel}${wo ? `, ${wo}` : ''})`;
+      });
+    if (offen.length || pruef.length) r.hinweise = [...offen, ...(r.hinweise || []), ...pruef];
+    return r;
+  }
+
   function zuordnen(anfrage: MatchRequest = {}): MatchResult {
     const r = mitRegelmeldungen(planen(anfrage), { raum: lastRoom, area: lastArea, mentions: lastMentions, situation: lastSituation });
-    return mitHilfen(mitBegleitzielen(r, lastSituation), lastNamedHelps);
+    return mitLesehinweis(mitPruefmeldungen(mitSchrifthinweis(mitHilfen(mitBegleitzielen(r, lastSituation), lastNamedHelps), lastSituation)), anfrage.text, lastSituation);
+  }
+
+  /**
+   * Der Text sagt, dass Lesen noch unsicher ist („können noch nicht gut lesen“), ohne dass Lesen ganz ausgeschlossen
+   * ist (ohneSchrift ohne „lesen“): kein Filter, nur ein schlichter Hinweis, die Lesemethoden zu prüfen.
+   */
+  function mitLesehinweis(r: MatchResult, text: unknown, situation: Situation): MatchResult {
+    if (typeof text !== 'string' || !LESEN_UNSICHER.test(fold(text)) || situation.ohneSchrift.includes('lesen')) return r;
+    const h = 'Lesen ist laut Text noch unsicher; prüfe bei den gewählten Methoden, ob sie Lesen verlangen und ob die Lerngruppe das schafft.';
+    const neu = [...(r.hinweise || [])];
+    if (!neu.includes(h)) neu.push(h);
+    r.hinweise = neu;
+    return r;
+  }
+
+  /**
+   * The whole group cannot read or write (ohneSchrift of the request): methods whose schriftbedarf asks for it are
+   * already left out (rahmen). The data state a literacy need for only part of the methods, so the answer says
+   * - that the chosen methods without a stated need still have to be checked by the teacher, and
+   * - clearly when the filter leaves no proposal at all.
+   */
+  function mitSchrifthinweis(r: MatchResult, situation: Situation): MatchResult {
+    const ohne = situation.ohneSchrift.filter((x) => x === 'lesen' || x === 'schreiben');
+    if (!ohne.length) return r;
+    const kannNicht = ohne.length === 2 ? 'lesen und schreiben' : ohne[0];
+    const verlangt = ohne.length === 2 ? 'Lesen oder Schreiben' : ohne[0] === 'lesen' ? 'Lesen' : 'Schreiben';
+    const ohneWas = ohne.length === 2 ? 'Lesen und Schreiben' : verlangt;
+    const neu = [...(r.hinweise || [])];
+    const add = (h: string) => {
+      if (!neu.includes(h)) neu.push(h);
+    };
+    if (r.modus === 'phase' && !r.vorschlaege.length) {
+      const n = r.ausgeschlossen.rahmen.filter((x) => x.merkmal === 'schriftbedarf').length;
+      if (n) {
+        add(
+          `Keine Methode übrig: ${n} ${n === 1 ? 'Methode scheidet' : 'Methoden scheiden'} aus, weil sie ${verlangt} verlang${n === 1 ? 't' : 'en'} und die Lerngruppe nicht ${kannNicht} kann.`
+        );
+      }
+    }
+    const ohneAngabe = [...new Set(chosenBlocks(r))].filter((id) => {
+      const b = blocks.get(id);
+      return b && !(b.schriftbedarf || []).length;
+    });
+    if (ohneAngabe.length) {
+      add(
+        `Die Lerngruppe kann nicht ${kannNicht}: Methoden, die laut Daten ${verlangt} verlangen, sind ausgeschlossen. Für die übrigen Methoden ist kein Schriftbedarf angegeben; prüfe vor dem Einsatz, ob sie ohne ${ohneWas} auskommen.`
+      );
+    }
+    if (neu.length) r.hinweise = neu;
+    return r;
   }
 
   /** Name of an accompanying goal inside a sentence ("soziales Lernen"). */
@@ -2172,6 +2344,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         /\b(?:digital\w*|online|ki|internet|app|apps)\b/.test(currentRawText);
       const fromText = (feld: string) => (given(anfrage[feld]) ? undefined : gelesen.erkannt.find((e) => e.feld === feld));
       const guessedFn = Boolean(fromText('lernfunktion')?.beleg.startsWith('semantisch'));
+      // The topic names the subject only by a topic word: no subject in the request, none from the core's detector, no
+      // subject word read by the rules.
+      const fachText = fromText('fachbereich');
+      const fachAusThema =
+        Boolean(themaUndFach.fachAusThema) &&
+        !gelesen.fach &&
+        !given(anfrage.fachbereich) &&
+        !given(anfrage.fach) &&
+        !(fachText && !fachText.beleg.startsWith('Thema:'));
       currentGuessedAnsatz = Boolean(fromText('ansatz')?.beleg.startsWith('semantisch'));
       // "… mit anschließender Leistungskontrolle, 45 Minuten" plans a lesson that ends with a check, not the check alone.
       const checkInLesson = Boolean(fromText('liefert')) && given(a.zeitMin) && Number(a.zeitMin) >= 30;
@@ -2231,8 +2412,19 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const pflichtangaben = (psychomotor: boolean, extra: Annahme[] = []): Situation['pflichtangaben'] => {
         const p = baueSituation(anfrageSituation, data, { ...currentSituationKontext, psychomotorisch: psychomotor }).pflichtangaben;
         // An assumed subject area still counts as missing (like an assumed room); the room follows from it (gym).
-        const fehlt = fachAnnahmen.length && !currentSituationKontext.fachErkannt && !p.fehlt.includes('fach-und-thema') ? ['fach-und-thema' as const, ...p.fehlt] : p.fehlt;
-        // A goal only guessed from the text (semantic reading) fills the gap "ziel" but is named, so it can be corrected (W13).
+        let fehlt = fachAnnahmen.length && !currentSituationKontext.fachErkannt && !p.fehlt.includes('fach-und-thema') ? ['fach-und-thema' as const, ...p.fehlt] : p.fehlt;
+        // A goal only guessed from the text (semantic reading) does not fill the gap "ziel"; it is named below (W13).
+        const zielGeraten = guessedFn && !given(a.zielart) && !given(a.zieltyp) && !list(a.liefert).length;
+        if (zielGeraten && !fehlt.includes('ziel')) fehlt = ['ziel', ...fehlt];
+        // A subject guessed from a topic word only is assumed: like an assumed subject area it still counts as missing.
+        if (fachAusThema && !fehlt.includes('fach-und-thema')) fehlt = ['fach-und-thema', ...fehlt];
+        // The subject: guessed from a topic word only ("Klimawandel" → Geografie), or not recognised at all.
+        const fachAnnahme: Annahme[] = fachAusThema
+          ? [{ feld: 'fach', wert: themaUndFach.fach, grund: `Kein Fach genannt: ${themaUndFach.fach} angenommen aus dem Thema.` }]
+          : fehlt.includes('fach-und-thema') && currentSituationKontext.thema && !given(a.fachbereich) && !currentSituationKontext.fachErkannt
+            ? [{ feld: 'fach', wert: null, grund: 'Fach nicht erkannt: ohne Fachbezug geplant.' }]
+            : [];
+        // The guessed goal is named, so it can be corrected (W13).
         const zielVermutet: Annahme[] =
           // An assumed goal kind (listed in extra) is the goal of the plan: the guessed function is not listed as well.
           guessedFn && !given(a.zielart) && !given(a.zieltyp) && !list(a.liefert).length && list(a.lernfunktion).length && !extra.some((x) => x.feld === 'zielart')
@@ -2244,7 +2436,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                 }
               ]
             : [];
-        return { fehlt, angenommen: [...fachAnnahmen, ...p.angenommen, ...zielVermutet, ...extra, ...profilAnnahme] };
+        // The written form of a graded test as the lesson is assumed (nachweisWunsch), so it is named.
+        const nachweisAnnahme: Annahme[] =
+          !given(a.nachweis) && benoteterTestAlsStunde(a) ? [{ feld: 'nachweis', wert: 'schriftlich', grund: NACHWEIS_ANNAHME }] : [];
+        return { fehlt, angenommen: [...fachAnnahmen, ...fachAnnahme, ...p.angenommen, ...zielVermutet, ...extra, ...nachweisAnnahme, ...profilAnnahme] };
       };
       if (modus === 'phase') {
         const psychomotor = BEWEGUNG_ZIELARTEN.has(String(a.zielart));
@@ -2300,6 +2495,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // Not in primary school: Religion or Ethik lessons there mostly build concepts.
         if (!wahl && urteilsFach && a.bildungsstufe !== 'primar' && !given(a.zielart) && !zielAusText && !urteilenVerneint && (!ansatzList.length || currentGuessedAnsatz)) {
           wahl = nimmAn('urteilen', `Ziel Urteilsbildung angenommen, weil das Fach ${urteilsFach} ist.`);
+        }
+        // Vocational education in a practical room (workshop, teaching kitchen, specialist room) without another goal works on a
+        // complete action (FMT 2.0, Paket D, D5); assumed and named.
+        if (!wahl && a.bildungsstufe === 'berufsbildung' && PRAXISRAEUME.has(String(a.raum ?? '')) && !zielAusText) {
+          wahl = nimmAn(
+            'handlung',
+            `Keine Zielart angegeben: ${label('zielart', 'handlung')} angenommen, weil die Ausbildung im Praxisraum stattfindet.`
+          );
         }
         if (!wahl && ansatzList.length) wahl = waehleKette(data.ketten, { ansatz: ansatzList });
         if (!wahl) {
@@ -2446,6 +2649,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentSituationKontext = {};
       currentStepRole = '';
       currentStepGebunden = false;
+      currentPruefMindestMin = 0;
     }
   }
 

@@ -1,0 +1,186 @@
+{
+ "id": "fmt-baukasten-regeln",
+ "version": "3.0.0",
+ "stand": "2026-12-01",
+ "stufe": "2 Settingplanung (Baukasten)",
+ "status": "Komposition (K1–K9): Spezifikation mit Abnahmekriterien, im Referenzkern nicht umgesetzt. Binnendifferenzierung (D1–D7, E50, F50): ausführbare Referenzregeln mit 20 Abnahmefällen (differenzierung30.py). Die Methodensuche (Stufe 1) gibt keine Planzusage.",
+ "begriffe": {
+  "baustein": "Katalogvariante (F46 Musterverwendung) mit Granularität activity | sequence | programme",
+  "phase": "ausdrücklich angegebenes Zeitfenster (F38, time_window_ref), z. B. phase:praesenz, phase:zuhause",
+  "modul": "Vorkommen eines Bausteins in einer Phase mit gebundenen Parametern (F46, F35)",
+  "anschluss": "Abhängigkeit zwischen Modulen: Material, Produkt, Vorwissen (F36)",
+  "plan": "Komposition nach composition.schema (flacher, endlicher Ablauf mit Artefakten, Anschlüssen, Vorkommen)",
+  "teilgruppe": "benannte Personenmenge (F13) mit Anzahl (F14) und Bedarf (F15); Überlappungen ausdrücklich"
+ },
+ "komposition": [
+  {
+   "id": "K1",
+   "regel": "Phasen entstehen nur aus ausdrücklichen Angaben; jedes Modul gehört zu genau einer Phase."
+  },
+  {
+   "id": "K2",
+   "regel": "Summe der Moduldauern je Phase ≤ verfügbare Zeit der Phase (F37); typische Dauer ist Hinweis, geprüfte Mindestdauer bindet."
+  },
+  {
+   "id": "K3",
+   "regel": "Ressourcen (Raum, Geräte, Aufsicht; F40, F41, F43) werden je Phase belegt; gleichzeitige Module dürfen dieselbe Kapazität nicht doppelt nutzen."
+  },
+  {
+   "id": "K4",
+   "regel": "Jeder Anschluss (F36) braucht ein vorausgehendes Modul, das das Artefakt erzeugt; ein offener Anschluss macht den Plan 'bedingt'."
+  },
+  {
+   "id": "K5",
+   "regel": "Die verlangte Zielhandlung (F03 mit F04, F05) muss in mindestens einem Modul von den Lernenden selbst ausgeführt werden; Zielerhaltung über alle Module."
+  },
+  {
+   "id": "K6",
+   "regel": "Nach der Modulwahl wird der gesamte Plan erneut geprüft (Gruppe, Zeit, Ressourcen, Anschlüsse, Teilgruppen)."
+  },
+  {
+   "id": "K7",
+   "regel": "Ein unvollständiger Plan ist ein qualifizierter Teilplan mit offenen Punkten, kein Abbruch; full_plan_validated nur, wenn alle Module und Anschlüsse geprüft sind."
+  },
+  {
+   "id": "K8",
+   "regel": "Angebotsgröße: Block (≥ 180 Minuten je Termin) verlangt sequence oder programme; Reihe (≥ 3 Termine) erlaubt wiederholbare Aktivitäten (F39)."
+  },
+  {
+   "id": "K9",
+   "regel": "Ablaufvorlagen aus Ketten der App 2.1 sind ungeprüfte Vorlagen, bis K1–K8 bestanden sind."
+  }
+ ],
+ "binnendifferenzierung": {
+  "grundsatz": "Eine Anpassung darf den Lernanspruch nicht still absenken (F50).",
+  "reihenfolge_E50": [
+   "zugang: gleiche Handlung, anderer Zugang (F25, F40)",
+   "unterstuetzung: Hilfe, die die Handlung ermöglicht (F21; Zulässigkeit F22 je Handlung)",
+   "rolle: Rolle, die weiterhin zur verlangten Handlung beiträgt (F16)",
+   "methodenwechsel: erst wenn 1–3 nicht reichen"
+  ],
+  "zielwirkung_F50": {
+   "erhalten": "gleiche Handlung am gleichen Gegenstand",
+   "verändert": "nur mit ausdrücklicher Zustimmung der Lehrkraft; als Änderung ausgewiesen",
+   "unbekannt": "offen"
+  },
+  "regeln": [
+   {
+    "id": "D1",
+    "regel": "Jede Teilgruppe trägt Geltung participant_set_ref und Anzahl; Teilgruppen sind nie größer als die Lerngruppe."
+   },
+   {
+    "id": "D2",
+    "regel": "Überlappende Teilgruppen werden mit ihrer Schnittmenge angegeben; Restmengen werden nicht doppelt gezählt."
+   },
+   {
+    "id": "D3",
+    "regel": "Jede Anpassung nennt Auslöser (F23), Art nach E50, betroffene Teilgruppe, Phase und Zielwirkung (F50)."
+   },
+   {
+    "id": "D4",
+    "regel": "Eine Hilfe ist nur zulässig, wenn F22 sie für die verlangte Handlung erlaubt (z. B. Vorlesen bei Leseverstehen nicht)."
+   },
+   {
+    "id": "D5",
+    "regel": "Ressourcen gleichzeitiger Anpassungen werden mit dem Hauptplan gemeinsam geprüft (K3); ein bestätigter Konflikt verhindert die Zusage der betroffenen Teilgruppen."
+   },
+   {
+    "id": "D6",
+    "regel": "Eine passive Rolle (zuschauen statt ausführen) ist nie ein gleichwertiger Ersatz für die Zielhandlung."
+   },
+   {
+    "id": "D7",
+    "regel": "Ohne Zielerhaltung, Durchführbarkeit und belegte fachliche Eignung je Teilgruppe gibt es keine Zusage für diese Teilgruppe; die Ausgabe nennt die Gründe."
+   }
+  ],
+  "referenzregeln": "differenzierung30.py (ausführbar); Abnahmefälle regeln/differenzierung_faelle_3.0.json. Die vorhandene Differenzierung der App liefert die Anpassungen, die Referenzregeln prüfen sie.",
+  "befunde_je_teilgruppe": {
+   "zielerhaltung": "verlangte Lernhandlung erhalten, keine Übernahme von Lernziel oder Prüfgegenstand (F22, F50, D6)",
+   "durchfuehrbarkeit": "kein bestätigter Ressourcen- oder Zeitkonflikt (D5); ein Konflikt setzt die Teilgruppe auf 'zu klären'",
+   "fachliche_eignung": "nur mit geprüftem Beleg (beleg.review = reviewed); die Angabe 'deckt' der App allein ist 'unbelegt'",
+   "zusage": "nur wenn alle drei gegeben sind"
+  },
+  "eingabe": "Strikt validiert: eindeutige Kennungen für Teilgruppen und Anpassungen, ganze Zahlen statt Wahrheitswerte, gültige Zeitintervalle (von < bis), nur bekannte Handlungen und Bedarfe; Fehler werden abgewiesen, nie still korrigiert."
+ },
+ "zusagegrenzen": {
+  "darf": [
+   "im geprüften Umfang durchführbar",
+   "Teilplan mit benannten offenen Punkten",
+   "Anpassung mit ausgewiesener Zielwirkung"
+  ],
+  "darf_nicht": [
+   "Lernwirksamkeit",
+   "Qualität von Material und Produkten",
+   "Eignung für einzelne Lernende",
+   "ungeprüfte Vorlagen als geprüften Ablauf"
+  ]
+ },
+ "abnahmekriterien": [
+  {
+   "id": "P1",
+   "fall": "Zwei Module in einer Phase überschreiten die Phasenzeit",
+   "erwartung": "Plan nicht gültig; Konflikt bei K2 benannt"
+  },
+  {
+   "id": "P2",
+   "fall": "Zwei gleichzeitige Module brauchen dieselbe Stellfläche",
+   "erwartung": "Konflikt K3"
+  },
+  {
+   "id": "P3",
+   "fall": "Modul braucht ein Produkt, das kein früheres Modul erzeugt",
+   "erwartung": "Plan bedingt; offener Anschluss K4"
+  },
+  {
+   "id": "P4",
+   "fall": "Kein Modul enthält die verlangte Lernhandlung der Lernenden",
+   "erwartung": "Konflikt K5"
+  },
+  {
+   "id": "P5",
+   "fall": "Plan nach Modulwahl verletzt die Gruppengröße",
+   "erwartung": "erneute Prüfung K6 findet den Konflikt"
+  },
+  {
+   "id": "P6",
+   "fall": "Projektwoche mit nur einer Einzelaktivität",
+   "erwartung": "Konflikt K8"
+  },
+  {
+   "id": "B2",
+   "fall": "Teilgruppe Hören (1) bei Vortrag mit Notizen",
+   "erwartung": "Anpassung 'zugang' (Untertitel/Transkript) vor Methodenwechsel; Zielwirkung erhalten"
+  },
+  {
+   "id": "B5",
+   "fall": "Teilgruppen Bewegung (2) und Hören (2) überlappen in einer Person",
+   "erwartung": "drei Personen mit Bedarf, nicht vier; je Bedarf eigene Prüfung",
+   "korrektur_2026_12_02": "Bisher 'Bewegung (2) und Hören (1)' mit Erwartung drei Personen; richtig wären zwei. Zahlen korrigiert, Fall B5b in differenzierung_faelle_3.0.json."
+  },
+  {
+   "id": "B6",
+   "fall": "Vorlesen als Hilfe bei Leseverstehen",
+   "erwartung": "unzulässig nach F22; andere Hilfe oder Rückfrage"
+  },
+  {
+   "id": "B7",
+   "fall": "Rolle 'Beobachter' für Lernende mit Bewegungseinschränkung bei Experiment",
+   "erwartung": "nicht gleichwertig (D6); Zugang oder Unterstützung zuerst"
+  },
+  {
+   "id": "B8",
+   "fall": "Zwei Anpassungen brauchen gleichzeitig dieselbe Aufsicht",
+   "erwartung": "Konflikt D5/K3"
+  },
+  {
+   "id": "B9",
+   "fall": "Anpassung verändert die Handlung (erklären statt begründen)",
+   "erwartung": "Zielwirkung 'verändert', nur mit Zustimmung; ausgewiesen"
+  }
+ ],
+ "schemas": [
+  "schemas/composition_3.0.schema.json",
+  "schemas/plan_3.0.schema.json",
+  "schemas/integration-envelope_3.0.schema.json"
+ ]
+}

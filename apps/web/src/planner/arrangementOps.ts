@@ -1,3 +1,4 @@
+import { abstandInWorten } from './ablaufRollen.js';
 import {
   computeMultiGroupSynthesis,
   locate,
@@ -478,6 +479,10 @@ export interface ExportOptions {
     materialsAndOer: string;
   }>;
   generatedMaterials?: Array<{ stepKey: string; title: string; materialType: string; content: string }>;
+  /** Volle Druckfassung: je Phase die Katalogschritte nach Rollen (ablaufRollen.rollenZeilen). */
+  rollenAblauf?: Array<{ titel: string; zeilen: string[] }>;
+  /** Volle Druckfassung: was Teilgruppen anders tun, je eine Zeile. */
+  teilgruppenAnpassungen?: string[];
   separateMaterialPagesInHtml?: boolean;
   scenarioRows?: Array<{
     key?: string;
@@ -583,7 +588,7 @@ export function exportArrangementMarkdown(
       } else if (node.typ === 'Wiederkehr') {
         const b = blocksById.get(node.baustein);
         lines.push(
-          `${idx + 1}. **Verteilte Wiederkehr:** ${b?.name || node.baustein} (${node.anzahl}×, Abstand ${node.abstand || 'P2D'}, je ${node.dauerMin ?? '?'} min${node.ausserhalbBudget ? ', in Folgestunden' : ''})`
+          `${idx + 1}. **Verteilte Wiederkehr:** ${b?.name || node.baustein} (${node.anzahl}×, Abstand ${abstandInWorten(node.abstand)}, je ${node.dauerMin ?? '?'} min${node.ausserhalbBudget ? ', in Folgestunden' : ''})`
         );
       } else if (node.typ === 'Verweis') {
         lines.push(`${idx + 1}. **Verweis:** ${node.arrangement}`);
@@ -724,6 +729,18 @@ export function exportArrangementMarkdown(
 
   if (options.kiAusarbeitung && options.kiAusarbeitung.trim()) {
     lines.push('', '## 2. Ausformulierte Stunden- / Reihenbeschreibung', '', options.kiAusarbeitung.trim());
+  }
+
+  if (options.rollenAblauf?.length) {
+    lines.push('', '## Ablauf Schritt für Schritt nach Rollen');
+    for (const p of options.rollenAblauf) {
+      lines.push('', `### ${p.titel}`, '');
+      for (const z of p.zeilen) lines.push(/^\d+\.\s/.test(z) ? z : `- ${z}`);
+    }
+  }
+  if (options.teilgruppenAnpassungen?.length) {
+    lines.push('', '## Anpassungen für Teilgruppen', '');
+    for (const z of options.teilgruppenAnpassungen) lines.push(`- ${z}`);
   }
 
   if (options.generatedMaterials && options.generatedMaterials.length && !options.separateMaterialPagesInHtml) {

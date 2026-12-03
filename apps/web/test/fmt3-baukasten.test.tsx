@@ -1,0 +1,447 @@
+/**
+ * Baukasten nach FMT 3.0 (D8): Komponenten der drei Schritte im Lade-, Fehler-, Rückfrage- und Ergebnisfall, der
+ * Abruf der Suche (gleiche Antwort wie die API) und die Einbindung in die Baukasten-Seite (Sprung zum Feld).
+ */
+import { describe, it, expect, afterEach, vi } from 'vitest';
+import { act, cleanup, fireEvent, render, renderHook, screen, waitFor, within } from '@testing-library/react';
+import { useState } from 'react';
+import { MemoryRouter } from 'react-router-dom';
+import { fmt3 } from '@fmt/core';
+import { Fmt3Provider } from '../src/data/Fmt3Context.js';
+import {
+  ABLAUF_TITEL,
+  DIFF_GRENZE,
+  Fmt3AblaufHinweis,
+  Fmt3BaukastenPruefung,
+  Fmt3Datenschutz,
+  Fmt3KlassenEtikett,
+  Fmt3Schritt1,
+  Fmt3Teilgruppen,
+  type Fmt3Schritt1Werte
+} from '../src/components/fmt3/Baukasten3.js';
+import { SUCHE_URL, frageSuche, useFmt3Suche, type SucheZustand } from '../src/components/fmt3/baukastenSuche.js';
+import { abbildungFmt3, FELD, SPRUNGZIEL, type Fmt3Abbildung } from '../src/planner/fmt3Eingabe.js';
+import { FMT3 } from './katalogMock.js';
+import { AUFRUFE, PLANNER_CATALOG, abrufWieApi, antwortFuer, teilgruppenBeispiel } from './fmt3Baukasten.fixtures.js';
+
+vi.mock('../src/data/CatalogContext.js', async () => {
+  const { PLANNER_CATALOG: C } = await import('./fmt3Baukasten.fixtures.js');
+  return { useCatalog: () => C };
+});
+
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+  window.sessionStorage.clear();
+  window.localStorage.clear();
+});
+
+const UI = FMT3.uiTexte;
+const AKTIONEN = new Map(FMT3.vokabulare.find((v) => v.id === 'actions')!.terms.map((t) => [t.id, t.pref_label_de]));
+const abbildung = (angaben: Parameters<typeof abbildungFmt3>[0]) => abbildungFmt3(angaben, { aktionen: AKTIONEN });
+
+const mitDaten = (ui: React.ReactNode, initial: fmt3.Fmt3Bundle | undefined = FMT3) =>
+  render(
+    <Fmt3Provider initial={initial}>
+      <MemoryRouter>{ui}</MemoryRouter>
+    </Fmt3Provider>
+  );
+
+/* ---------------------------------------------------------------- Abruf */
+
+describe('Abruf der Methodensuche', () => {
+  it('fragt POST /api/v3/suche?modus=streng mit der Eingabe und gibt die Antwort der API unverändert weiter', async () => {
+    AUFRUFE.length = 0;
+    const a = abbildung({ handlung: 'act.explain', klassengroesse: 26, zeitMin: 15 });
+    const z = await frageSuche(a.eingabe, abrufWieApi);
+    expect(SUCHE_URL).toBe('/api/v3/suche?modus=streng');
+    expect(AUFRUFE).toEqual([{ url: SUCHE_URL, body: a.eingabe }]);
+    expect(z.art).toBe('liste');
+    expect(z.art === 'liste' && z.antwort).toEqual(JSON.parse(JSON.stringify(antwortFuer({ handlung: 'act.explain', anzahl: 26, zeit: 15 }))));
+  });
+
+  it('ohne Angabe wird nicht gefragt; ohne Lernhandlung kommt die Rückfrage der Suche', async () => {
+    AUFRUFE.length = 0;
+    expect(await frageSuche(abbildung({}).eingabe, abrufWieApi)).toEqual({ art: 'leer' });
+    expect(AUFRUFE).toEqual([]);
+    const z = await frageSuche(abbildung({ klassengroesse: 26 }).eingabe, abrufWieApi);
+    expect(z.art).toBe('rueckfrage');
+    expect(z.art === 'rueckfrage' && z.frage).toBe(UI.rueckfragen.actions);
+  });
+
+  it('Eingabefehler (422) mit Meldung und Kategorie; andere Fehler als Fehler', async () => {
+    const z = await frageSuche({ id: 'baukasten', angaben: { handlung: 'act.explain', zeit: 0 } }, abrufWieApi);
+    expect(z).toEqual({ art: 'eingabefehler', meldung: expect.stringContaining('zeit'), kategorie: 'zeit' });
+    const kaputt = await frageSuche({ id: 'x', angaben: { anzahl: 3 } }, async () => ({ ok: false, status: 500, json: async () => ({ fehler: 'Interner Fehler.' }) }));
+    expect(kaputt).toEqual({ art: 'fehler', meldung: 'HTTP 500' });
+    const netz = await frageSuche({ id: 'x', angaben: { anzahl: 3 } }, async () => {
+      throw new TypeError('Failed to fetch');
+    });
+    expect(netz).toEqual({ art: 'fehler', meldung: 'Failed to fetch' });
+  });
+
+  it('der Hook sucht nur, solange er aktiv ist, und zeigt erst „lädt“, dann das Ergebnis', async () => {
+    const e = abbildung({ handlung: 'act.explain', klassengroesse: 26 }).eingabe;
+    const { result, rerender } = renderHook(({ aktiv }) => useFmt3Suche(e, aktiv, abrufWieApi, 0), { initialProps: { aktiv: false } });
+    expect(result.current.art).toBe('aus');
+    rerender({ aktiv: true });
+    expect(result.current.art).toBe('laedt');
+    await waitFor(() => expect(result.current.art).toBe('liste'));
+  });
+});
+
+/* ---------------------------------------------------------------- Schritt 1 */
+
+function Schritt1Probe({ start }: { start?: Partial<Fmt3Schritt1Werte> }) {
+  const [w, setW] = useState<Fmt3Schritt1Werte>({ handlung: '', handlung2: '', pruef: {}, ...start });
+  const a = abbildung({ handlung: w.handlung, handlung2: w.handlung2, pruef: w.pruef, sonstige: [{ feld: 'Thema', wert: 'Brüche' }] });
+  return <Fmt3Schritt1 werte={w} onChange={setW} abbildung={a} />;
+}
+
+describe('Schritt 1: Lernhandlung', () => {
+  it('ohne 3.0-Daten (noch nicht geladen) erscheint das Feld nicht', () => {
+    render(
+      <Fmt3Provider fetcher={() => new Promise(() => {})}>
+        <Schritt1Probe />
+      </Fmt3Provider>
+    );
+    expect(screen.queryByLabelText('Lernhandlung')).toBeNull();
+  });
+
+  it('nichts vorausgewählt; alle Lernhandlungen des Vokabulars mit Klartext; die zweite erst nach der ersten', () => {
+    mitDaten(<Schritt1Probe />);
+    const h = screen.getByLabelText('Lernhandlung') as HTMLSelectElement;
+    expect(h.value).toBe('');
+    expect(h.id).toBe(FELD.handlung);
+    const optionen = within(h).getAllByRole('option').map((o) => o.textContent);
+    expect(optionen).toEqual(['nicht angegeben', ...AKTIONEN.values()]);
+    expect((screen.getByLabelText('Zweite Lernhandlung (freiwillig)') as HTMLSelectElement).disabled).toBe(true);
+    expect(screen.getByText(/noch keine Angabe/)).toBeTruthy();
+    expect(screen.getByRole('group', { name: 'Was sollen die Lernenden selbst tun?' })).toBeTruthy();
+  });
+
+  it('die gewählte Lernhandlung geht mit Definition in die Prüfung ein; nicht Übertragbares ist sichtbar', () => {
+    mitDaten(<Schritt1Probe />);
+    fireEvent.change(screen.getByLabelText('Lernhandlung'), { target: { value: 'act.explain' } });
+    expect(screen.getByText(/Lernhandlung: Erklären/)).toBeTruthy();
+    expect(screen.getByText(FMT3.vokabulare.find((v) => v.id === 'actions')!.terms.find((t) => t.id === 'act.explain')!.definition_de)).toBeTruthy();
+    const zweite = screen.getByLabelText('Zweite Lernhandlung (freiwillig)') as HTMLSelectElement;
+    expect(zweite.disabled).toBe(false);
+    expect(within(zweite).queryByRole('option', { name: 'Erklären' })).toBeNull();
+    const nicht = screen.getByRole('list', { name: 'Nicht Teil der 3.0-Prüfung' });
+    expect(nicht.textContent).toContain('Thema');
+    expect(nicht.textContent).toContain('nicht Teil der 3.0-Prüfung');
+  });
+
+  it('weitere Prüfangaben: Klassenstufe und Geräte je Person', () => {
+    mitDaten(<Schritt1Probe />);
+    fireEvent.change(screen.getByLabelText('Klassenstufe oder Bildungsbereich'), { target: { value: 'sek1-7' } });
+    fireEvent.click(screen.getByLabelText('ein Gerät je Person'));
+    const eingang = screen.getByText(/Klassenstufe: Sekundarstufe I, Klasse 7/);
+    expect(eingang.textContent).toContain('Geräte für die Lernenden: ein Gerät je Person');
+    expect((screen.getByLabelText('Geräte für die Lernenden (Anzahl)') as HTMLInputElement).disabled).toBe(true);
+  });
+
+  it('Datenschutzhinweis am Freitextfeld wörtlich aus den Oberflächentexten', () => {
+    mitDaten(<Fmt3Datenschutz />);
+    expect(screen.getByText(UI.datenschutz.hinweis_freitext as string)).toBeTruthy();
+  });
+});
+
+/* ---------------------------------------------------------------- Schritt 2 */
+
+const GEPLANT = [
+  { methodId: 'tps', methodName: 'Think-Pair-Share', orderLabel: '1' },
+  { methodId: 'gibt-es-nicht', methodName: 'Erfundene Methode', orderLabel: '2' }
+];
+
+function pruefung(zustand: SucheZustand, a: Fmt3Abbildung = abbildung({ handlung: 'act.explain', klassengroesse: 26, zeitMin: 15 })) {
+  const onSprung = vi.fn();
+  mitDaten(<Fmt3BaukastenPruefung zustand={zustand} abbildung={a} geplant={GEPLANT} onSprung={onSprung} />);
+  return onSprung;
+}
+
+describe('Schritt 2: Prüfung nach FMT 3.0', () => {
+  it('Ladefall: Hinweis, keine Liste; Zusagegrenzen stehen trotzdem da', () => {
+    pruefung({ art: 'laedt' });
+    expect(screen.getByRole('status').textContent).toMatch(/prüft/);
+    expect(screen.queryAllByRole('article')).toEqual([]);
+    for (const t of Object.values(UI.zusagegrenzen)) expect(screen.getByText(t)).toBeTruthy();
+  });
+
+  it('Fehlerfall: Meldung, der Ablauf bleibt ungeprüft', () => {
+    pruefung({ art: 'fehler', meldung: 'HTTP 500' });
+    expect(screen.getByRole('alert').textContent).toMatch(/nicht erreichbar \(HTTP 500\).*ungeprüfte Ablaufvorlage/);
+  });
+
+  it('Eingabefehler: Meldung des Vertrags und Sprung zum Feld', () => {
+    const onSprung = pruefung({ art: 'eingabefehler', meldung: 'baukasten: zeit 0 kleiner als Minimum 1', kategorie: 'zeit' });
+    expect(screen.getByRole('alert').textContent).toContain('zeit 0 kleiner als Minimum 1');
+    fireEvent.click(screen.getByRole('button', { name: 'Zum Feld in Schritt 1' }));
+    expect(onSprung).toHaveBeenCalledWith(FELD.zeit);
+  });
+
+  it('Rückfragefall: die Rückfrage der Suche, keine erfundene Liste, Sprung zur Lernhandlung', () => {
+    const antwort = antwortFuer({ anzahl: 26 });
+    expect(antwort.ergebnis).toBe('rueckfrage');
+    const onSprung = pruefung({ art: 'rueckfrage', frage: (antwort as fmt3.Fmt3Rueckfrage).frage, antwort: antwort as fmt3.Fmt3Rueckfrage }, abbildung({ klassengroesse: 26 }));
+    expect(screen.getByText(UI.rueckfragen.actions)).toBeTruthy();
+    expect(screen.queryAllByRole('article')).toEqual([]);
+    expect(screen.queryByText(/Methoden geprüft/)).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Lernhandlung in Schritt 1 angeben' }));
+    expect(onSprung).toHaveBeenCalledWith(FELD.handlung);
+  });
+
+  it('ohne jede Angabe steht dieselbe Rückfrage (die Suche wird nicht gefragt)', () => {
+    pruefung({ art: 'leer' }, abbildung({}));
+    expect(screen.getByText(UI.rueckfragen.actions)).toBeTruthy();
+  });
+
+  it('Ergebnisfall: Klassen mit Labels, offene Punkte, nächste Rückfrage mit Sprung, Methoden der Ablaufvorlage', () => {
+    const antwort = antwortFuer({ handlung: 'act.explain', anzahl: 26, zeit: 15 }) as fmt3.Fmt3Liste;
+    const onSprung = pruefung({ art: 'liste', antwort });
+    expect(screen.getByText(new RegExp(`${antwort.liste.length} Methoden geprüft`))).toBeTruthy();
+    // Nächste Rückfrage wörtlich, mit Sprung zum Feld in Schritt 1.
+    const nf = antwort.naechste_frage!;
+    expect(screen.getByLabelText('Nächste Rückfrage').textContent).toContain(nf.frage);
+    fireEvent.click(within(screen.getByLabelText('Nächste Rückfrage')).getByRole('button', { name: 'In Schritt 1 angeben' }));
+    expect(onSprung).toHaveBeenCalledWith(SPRUNGZIEL[nf.merkmal]);
+    // Geplante Methode: Klasse und Erklärung aus ui_texte, offene Punkte mit der Angabe der Lehrkraft.
+    const tps = screen.getByRole('article', { name: 'Think-Pair-Share' });
+    const e = antwort.liste.find((x) => x.variant_id === 'tps')!;
+    expect(within(tps).getByText(UI.klassen[e.klasse].label)).toBeTruthy();
+    expect(tps.textContent).toContain(UI.klassen[e.klasse].erklaerung);
+    expect(tps.textContent).toContain('Noch offen: Lernhandlung (Ihre Angabe: Erklären; die Katalogangabe der Methode ist ungeprüft oder fehlt)');
+    expect(tps.textContent).toContain(UI.datengrundlage.ungeprüft);
+    // Eine geplante Methode ohne Variante: ausdrücklich nicht in der Suche.
+    expect(screen.getByText(/nicht in der Methodensuche/)).toBeTruthy();
+    // Die übrigen Methoden in der Rangfolge der Suche, schrittweise.
+    const vorher = document.querySelectorAll('details.fmt3-bk-eintrag').length;
+    expect(vorher).toBe(10);
+    fireEvent.click(screen.getByRole('button', { name: /^Weitere 10 von/ }));
+    expect(document.querySelectorAll('details.fmt3-bk-eintrag').length).toBe(20);
+    // Zusagegrenzen wörtlich.
+    for (const t of Object.values(antwort.zusagegrenzen)) expect(screen.getByText(t)).toBeTruthy();
+  });
+
+  it('eine fehlende Angabe erscheint als Rückfrage mit Sprung; verletzte Bedingungen vorläufig mit Zahl', () => {
+    const antwort = antwortFuer({ handlung: 'act.explain', anzahl: 200, zeit: 3 }) as fmt3.Fmt3Liste;
+    const onSprung = pruefung({ art: 'liste', antwort }, abbildung({ handlung: 'act.explain', klassengroesse: 200, zeitMin: 3 }));
+    const tps = screen.getByRole('article', { name: 'Think-Pair-Share' });
+    const e = antwort.liste.find((x) => x.variant_id === 'tps')!;
+    expect(Number(e.rang.vorlaeufig_verletzte_pflichten)).toBeGreaterThan(0);
+    expect(tps.textContent).toMatch(/vorläufig nicht erfüllt: (eine verbindliche Bedingung|\d+ verbindliche Bedingungen)/);
+    const raum = within(tps).queryByText(UI.rueckfragen.resource_capabilities);
+    if (raum) {
+      fireEvent.click(within(raum.closest('li')!).getByRole('button', { name: 'Angeben' }));
+      expect(onSprung).toHaveBeenCalledWith(FELD.raum);
+    }
+  });
+
+  it('Etikett der geplanten Methode und Hinweis „Ablaufvorlage, ungeprüft“', () => {
+    const antwort = antwortFuer({ handlung: 'act.explain', anzahl: 26 }) as fmt3.Fmt3Liste;
+    mitDaten(
+      <>
+        <Fmt3AblaufHinweis />
+        <Fmt3KlassenEtikett zustand={{ art: 'liste', antwort }} kennung="tps" />
+        <Fmt3KlassenEtikett zustand={{ art: 'rueckfrage', frage: 'x', antwort: antwortFuer({ anzahl: 3 }) as fmt3.Fmt3Rueckfrage }} kennung="tps" />
+      </>
+    );
+    expect(screen.getByRole('note').textContent).toBe(`${ABLAUF_TITEL}. ${UI.zusagegrenzen.plan}`);
+    expect(ABLAUF_TITEL).toBe('Ablaufvorlage, ungeprüft');
+    const klasse = antwort.liste.find((x) => x.variant_id === 'tps')!.klasse;
+    expect(screen.getByText(`FMT 3.0: ${UI.klassen[klasse].label}`).getAttribute('title')).toBe(UI.klassen[klasse].erklaerung);
+    expect(screen.getByText('FMT 3.0: ohne Prüfung, Lernhandlung fehlt')).toBeTruthy();
+  });
+
+  it('3.0-Daten fehlen (Fehler beim Laden): Meldung statt Prüfung', async () => {
+    render(
+      <Fmt3Provider fetcher={async () => ({ ok: false, status: 503, json: async () => ({}) })}>
+        <MemoryRouter>
+          <Fmt3BaukastenPruefung zustand={{ art: 'laedt' }} abbildung={abbildung({})} geplant={[]} onSprung={() => {}} />
+        </MemoryRouter>
+      </Fmt3Provider>
+    );
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/FMT-3.0-Daten konnten nicht geladen werden \(HTTP 503\)/));
+  });
+});
+
+/* ---------------------------------------------------------------- Schritt 3 */
+
+describe('Schritt 3: Anpassungen nach FMT 3.0', () => {
+  it('drei Befunde je Teilgruppe, Anpassungen in der Reihenfolge E50; die Regelgruppe wird nicht geprüft', () => {
+    const p = teilgruppenBeispiel(['act.explain']);
+    expect(p.teilgruppen.map((t) => t.groupId).sort()).toEqual(['bewegung', 'vorwissen']);
+    mitDaten(<Fmt3Teilgruppen pruefung={p} phaseLabel={() => '1 · Gruppenpuzzle'} />);
+    const karte = screen.getByRole('article', { name: 'Kann sich nicht frei bewegen, 1 · Gruppenpuzzle' });
+    expect(within(karte).getByLabelText('Bedarf gedeckt?')).toBeTruthy();
+    expect(within(karte).getByLabelText('Zielwirkung (F50)')).toBeTruthy();
+    expect(within(karte).getByLabelText('Ressourcenkonflikte')).toBeTruthy();
+    const t = p.teilgruppen.find((x) => x.groupId === 'bewegung')!;
+    expect(t.status).toBe('geprueft');
+    // Texte des Adapters: Stand, Bedarfe, Hinweise.
+    expect(karte.textContent).toContain(t.anzeige!.stand);
+    for (const b of t.anzeige!.bedarfe) expect(karte.textContent).toContain(b.texte[0]);
+    // E50: Zugang und Unterstützung vor dem Methodenwechsel. Sachfremde Hilfen sind keine Anpassungen, sondern Hinweise.
+    const arten = [...within(karte).getByLabelText('Zielwirkung (F50)').querySelectorAll('.fmt3-bk-art')].map((x) => x.textContent);
+    expect(arten.length).toBeGreaterThan(0);
+    const rang = (a: string | null) => ['Zugang', 'Unterstützung', 'Rolle', 'Methodenwechsel'].indexOf(a!);
+    expect(arten.map(rang)).toEqual([...arten.map(rang)].sort((a, b) => a - b));
+    expect(within(karte).getByLabelText('Zielwirkung (F50)').textContent).toMatch(/Zielwirkung (erhalten|verändert|unbekannt)/);
+    expect(screen.getByText(/Zugang → Unterstützung → Rolle → Methodenwechsel/)).toBeTruthy();
+    // Teilgruppe ohne prüfbaren Bedarf: Text des Adapters.
+    const vw = screen.getByRole('article', { name: 'Geringes Vorwissen, 1 · Gruppenpuzzle' });
+    expect(vw.textContent).toContain(fmt3.ADAPTER_TEXTE.ausserhalb);
+    // Nie „Anpassung geprüft“, solange kein Beleg geprüft ist.
+    expect(document.body.textContent).not.toContain('Anpassung geprüft.');
+  });
+
+  it('ohne Lernhandlung aus Schritt 1 bleibt die Zielwirkung unbekannt, mit der Rückfrage', () => {
+    const p = teilgruppenBeispiel([]);
+    mitDaten(<Fmt3Teilgruppen pruefung={p} phaseLabel={() => 'Phase 1'} />);
+    const karte = screen.getByRole('article', { name: 'Kann sich nicht frei bewegen, Phase 1' });
+    expect(karte.textContent).toContain(fmt3.ADAPTER_TEXTE.keineHandlung);
+    expect(within(karte).getByLabelText('Zielwirkung (F50)').textContent).toContain('Zielwirkung unbekannt');
+  });
+
+  it('ohne Prüfung: Hinweis statt Befunde; Zusagegrenzen wörtlich', () => {
+    mitDaten(<Fmt3Teilgruppen pruefung={null} phaseLabel={(k) => k} hinweis="Keine ausdrücklich genannte Teilgruppe." />);
+    expect(screen.getByRole('status').textContent).toBe('Keine ausdrücklich genannte Teilgruppe.');
+    expect(screen.getByText(UI.zusagegrenzen.teilgruppen)).toBeTruthy();
+    expect(screen.getByText(UI.zusagegrenzen.lernwirksamkeit)).toBeTruthy();
+  });
+
+  it('die Zusagegrenze der Differenzierungsprüfung steht vollständig da (aufgeteilt an der erlaubten Wendung)', () => {
+    expect(fmt3.ZUSAGEGRENZE).toBe(`Keine Aussage über Lernwirksamkeit und keine Eignung für einzelne Lernende. ${DIFF_GRENZE.replace('Keine Eignung für einzelne Lernende. ', '')}`);
+  });
+});
+
+/* ---------------------------------------------------------------- Baukasten-Seite */
+
+describe('Baukasten-Seite mit FMT 3.0', () => {
+  const renderPlanner = async () => {
+    const { PlannerPage } = await import('../src/pages/PlannerPage.js');
+    vi.stubGlobal('fetch', (url: string, init: Parameters<typeof abrufWieApi>[1]) => abrufWieApi(url, init));
+    return render(
+      <Fmt3Provider initial={FMT3}>
+        <MemoryRouter initialEntries={['/planer']}>
+          <PlannerPage />
+        </MemoryRouter>
+      </Fmt3Provider>
+    );
+  };
+  const stepButton = (n: number) => within(screen.getByRole('navigation', { name: 'Planungsschritte' })).getAllByRole('button')[n - 1] as HTMLButtonElement;
+
+  it('Schritt 1 ohne Vorauswahl, mit Datenschutzhinweis; Schritt 2 fragt nach der Lernhandlung und springt zurück', async () => {
+    await renderPlanner();
+    expect((screen.getByLabelText('Lernhandlung') as HTMLSelectElement).value).toBe('');
+    expect(screen.getByText(UI.datenschutz.hinweis_freitext as string)).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: 'Klasse 7 Englisch, 26 Lernende, 15 Minuten' } });
+    fireEvent.click(stepButton(2));
+    const bereich = await screen.findByRole('region', { name: 'Prüfung nach FMT 3.0' });
+    // Nur der Text ist angegeben: keine Angabe für den Vertrag, also die Rückfrage, ohne Liste.
+    await waitFor(() => expect(within(bereich).getByText(UI.rueckfragen.actions)).toBeTruthy());
+    expect(within(bereich).queryAllByRole('article')).toEqual([]);
+    fireEvent.click(within(bereich).getByRole('button', { name: 'Lernhandlung in Schritt 1 angeben' }));
+    await waitFor(() => expect(document.activeElement?.id).toBe(FELD.handlung));
+  });
+
+  it('mit Lernhandlung und Klassengröße: Liste der Suche; Rückfrage springt zum Feld in „Mehr Angaben“', async () => {
+    await renderPlanner();
+    fireEvent.change(screen.getByLabelText('Lernhandlung'), { target: { value: 'act.explain' } });
+    const groesse = document.getElementById(FELD.klassengroesse) as HTMLInputElement;
+    fireEvent.change(groesse, { target: { value: '26' } });
+    fireEvent.click(stepButton(2));
+    const bereich = await screen.findByRole('region', { name: 'Prüfung nach FMT 3.0' });
+    await waitFor(() => expect(within(bereich).getByText(/Methoden geprüft/)).toBeTruthy(), { timeout: 5000 });
+    expect(bereich.textContent).toContain('Lernhandlung: Erklären');
+    expect(bereich.textContent).toContain('Klassengröße: 26 Lernende');
+    const nf = within(bereich).getByLabelText('Nächste Rückfrage');
+    const ziel = within(nf).getByRole('button', { name: 'In Schritt 1 angeben' });
+    fireEvent.click(ziel);
+    await waitFor(() => expect(document.activeElement?.tagName).toMatch(/SELECT|INPUT/));
+    const fokus = document.activeElement as HTMLElement;
+    expect(fokus.closest('details')?.open ?? true).toBe(true);
+  });
+
+  it('Arbeitsfläche: höchstens eine Rückfrage; die Zahl aus dem Text geht erst auf Klick in die Prüfung (Paket 7)', async () => {
+    await renderPlanner();
+    fireEvent.change(screen.getByLabelText('Lernhandlung'), { target: { value: 'act.explain' } });
+    fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: 'Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende' } });
+    fireEvent.click(screen.getAllByRole('button', { name: /Ablauf vorschlagen/ })[0]);
+    const frage = await screen.findByRole('region', { name: 'Offene Rückfrage' }, { timeout: 5000 });
+    expect(screen.getAllByRole('region', { name: 'Offene Rückfrage' })).toHaveLength(1);
+    await waitFor(() => expect(frage.textContent).toContain(UI.rueckfragen.participants as string), { timeout: 5000 });
+    // Nichts aus dem Freitext ist übertragen, bis die Lehrkraft es bestätigt.
+    expect((screen.getByLabelText('Lernende gesamt') as HTMLInputElement).value).toBe('');
+    fireEvent.click(within(frage).getByRole('button', { name: /^Aus deinem Text übernehmen: 26 Lernende/ }));
+    expect((screen.getByLabelText('Lernende gesamt') as HTMLInputElement).value).toBe('26');
+    await waitFor(() => expect(screen.queryByRole('region', { name: 'Offene Rückfrage' })?.textContent ?? '').not.toContain(UI.rueckfragen.participants as string), {
+      timeout: 5000
+    });
+  });
+});
+
+/* ---------------------------------------------------------------- Differenzierungsseite */
+
+describe('Differenzierungsseite mit FMT 3.0', () => {
+  const renderDiff = async (eintrag: string) => {
+    const { DifferentiationPage } = await import('../src/pages/DifferentiationPage.js');
+    render(
+      <Fmt3Provider initial={FMT3}>
+        <MemoryRouter initialEntries={[eintrag]}>
+          <DifferentiationPage />
+        </MemoryRouter>
+      </Fmt3Provider>
+    );
+    fireEvent.click(screen.getByRole('tab', { name: /Gesamtansicht/i }));
+  };
+
+  it('Teilgruppen aus dem Baukasten: Befunde je Phase, Lernhandlung aus Schritt 1', async () => {
+    const { ACTIVE_PLANNER_DRAFT_KEY } = await import('../src/planner/scenarioStorage.js');
+    window.sessionStorage.setItem(
+      ACTIVE_PLANNER_DRAFT_KEY,
+      JSON.stringify({
+        updatedAt: new Date().toISOString(),
+        title: 'Physik · Dichte',
+        fach: 'Physik',
+        thema: 'Dichte',
+        scenarioText: 'Physik Klasse 7 Dichte',
+        maxTechnik: '',
+        ohneInternet: false,
+        ohneKI: false,
+        arrangement: {
+          typ: 'Arrangement',
+          name: 'Dichte',
+          kontext: { bildungsstufe: 'sek1', zeitbudgetMin: 45 },
+          ablauf: { typ: 'Sequenz', teile: [{ typ: 'Einsatz', baustein: 'gruppenpuzzle', dauerMin: 20 }] }
+        },
+        groups: [
+          { id: 'regel', label: 'Regelgruppe', profile: '', focus: 'regel', active: true },
+          { id: 'x', label: 'Gruppe X', profile: '', focus: 'custom', active: true, count: 2, ohneBewegung: true }
+        ],
+        fmt3: { handlungen: ['act.explain'], anzahl: 24 }
+      })
+    );
+    await renderDiff('/differenzierung?source=planner');
+    const bereich = screen.getByRole('region', { name: 'Prüfung der Anpassungen nach FMT 3.0' });
+    const karten = within(bereich).getAllByRole('article');
+    expect(karten.length).toBeGreaterThan(0);
+    expect(karten.every((k) => k.getAttribute('aria-label')?.startsWith('Gruppe X'))).toBe(true);
+    expect(within(karten[0]).getByLabelText('Bedarf gedeckt?')).toBeTruthy();
+    expect(within(karten[0]).getByLabelText('Zielwirkung (F50)')).toBeTruthy();
+    expect(within(karten[0]).getByLabelText('Ressourcenkonflikte')).toBeTruthy();
+    // Die Lernhandlung kam aus Schritt 1: keine Rückfrage danach.
+    expect(bereich.textContent).not.toContain(fmt3.ADAPTER_TEXTE.keineHandlung);
+  });
+
+  it('nur die Standardgruppen der App: Hinweis statt Prüfung', async () => {
+    const { STANDARDGRUPPEN_3 } = await import('../src/pages/DifferentiationPage.js');
+    await renderDiff('/differenzierung');
+    fireEvent.change(document.getElementById('diff-scenario-input')!, { target: { value: 'Mathematik Klasse 7, Gruppenpuzzle zu Brüchen' } });
+    fireEvent.change(document.getElementById('diff-groups-input')!, { target: { value: '' } });
+    const bereich = await screen.findByRole('region', { name: 'Prüfung der Anpassungen nach FMT 3.0' });
+    expect(within(bereich).getByRole('status').textContent).toBe(STANDARDGRUPPEN_3);
+    expect(within(bereich).queryAllByRole('article')).toEqual([]);
+  });
+});

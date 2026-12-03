@@ -1,0 +1,425 @@
+{
+ "version": "3.0.0",
+ "views": {
+  "goals_contents": {
+   "label": "Ziele und Inhalte",
+   "w": [
+    "Wozu",
+    "Was"
+   ]
+  },
+  "participants": {
+   "label": "Lernende und Teilhabe",
+   "w": [
+    "Wer"
+   ]
+  },
+  "activities": {
+   "label": "Aufgaben, Zusammenarbeit und Begleitung",
+   "w": [
+    "Wie",
+    "Mit wem"
+   ]
+  },
+  "resources": {
+   "label": "Material, Raum und Ressourcen",
+   "w": [
+    "Womit",
+    "Wo"
+   ]
+  },
+  "time": {
+   "label": "Ablauf und Zeit",
+   "w": [
+    "Wann"
+   ]
+  },
+  "feedback": {
+   "label": "Rückmeldung und Beurteilung",
+   "w": [
+    "Woran"
+   ]
+  }
+ },
+ "assignments": [
+  {
+   "attribute_id": "F01",
+   "default_view": "goals_contents",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F02",
+   "default_view": "goals_contents",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F03",
+   "default_view": "goals_contents",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F04",
+   "default_view": "goals_contents",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F05",
+   "default_view": "goals_contents",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F06",
+   "default_view": "participants",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F07",
+   "default_view": "goals_contents",
+   "additional_views": [
+    "feedback"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F08",
+   "default_view": "goals_contents",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F09",
+   "default_view": "goals_contents",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F10",
+   "default_view": "activities",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F11",
+   "default_view": "participants",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F12",
+   "default_view": "activities",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F13",
+   "default_view": "participants",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F14",
+   "default_view": "participants",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F15",
+   "default_view": "participants",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F16",
+   "default_view": "participants",
+   "additional_views": [
+    "activities",
+    "feedback"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F17",
+   "default_view": "activities",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F18",
+   "default_view": "activities",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F19",
+   "default_view": "activities",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F20",
+   "default_view": "activities",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F21",
+   "default_view": "activities",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F22",
+   "default_view": "activities",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F23",
+   "default_view": "activities",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F24",
+   "default_view": "activities",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F25",
+   "default_view": "activities",
+   "additional_views": [
+    "participants",
+    "resources"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F26",
+   "default_view": "resources",
+   "additional_views": [
+    "activities"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F27",
+   "default_view": "time",
+   "additional_views": [
+    "activities"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F28",
+   "default_view": "feedback",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F29",
+   "default_view": "feedback",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F30",
+   "default_view": "feedback",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F31",
+   "default_view": "feedback",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F32",
+   "default_view": "feedback",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F33",
+   "default_view": "feedback",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F34",
+   "default_view": "feedback",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F35",
+   "default_view": "time",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F36",
+   "default_view": "time",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F37",
+   "default_view": "time",
+   "additional_views": [
+    "activities",
+    "resources"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F38",
+   "default_view": "time",
+   "additional_views": [
+    "activities",
+    "resources"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F39",
+   "default_view": "time",
+   "additional_views": [
+    "activities",
+    "resources"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F40",
+   "default_view": "resources",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F41",
+   "default_view": "resources",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F42",
+   "default_view": "goals_contents",
+   "additional_views": [
+    "feedback"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F43",
+   "default_view": "resources",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F44",
+   "default_view": "activities",
+   "additional_views": [
+    "feedback",
+    "goals_contents",
+    "participants",
+    "resources",
+    "time"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F45",
+   "default_view": "activities",
+   "additional_views": [
+    "feedback",
+    "goals_contents",
+    "participants",
+    "resources",
+    "time"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F46",
+   "default_view": "activities",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F47",
+   "default_view": "activities",
+   "additional_views": [
+    "feedback",
+    "goals_contents",
+    "participants",
+    "resources",
+    "time"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F48",
+   "default_view": "goals_contents",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F49",
+   "default_view": "activities",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F50",
+   "default_view": "activities",
+   "additional_views": [
+    "goals_contents"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F51",
+   "default_view": "participants",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F52",
+   "default_view": "goals_contents",
+   "additional_views": [
+    "activities"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F53",
+   "default_view": "participants",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F54",
+   "default_view": "resources",
+   "additional_views": [
+    "activities",
+    "participants"
+   ],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  },
+  {
+   "attribute_id": "F55",
+   "default_view": "resources",
+   "additional_views": [],
+   "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
+  }
+ ],
+ "rule": "Navigation ist keine ontologische Trennung. Qualifikatoren bleiben im Datenmodell und werden im Zeit-/Bedingungsüberblick wiederverwendet."
+}

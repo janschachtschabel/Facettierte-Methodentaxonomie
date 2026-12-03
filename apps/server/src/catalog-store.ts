@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
@@ -24,7 +25,8 @@ import {
   type FmtSubjectDetector,
   createSubjectDetector
 } from '@fmt/core';
-import { KennungIndex } from '@fmt/core';
+import { KennungIndex, fmt3 } from '@fmt/core';
+import { baueFmt3Bundle } from '@fmt/core/fmt3-laden';
 import { loadModel2VecClassifier, type Model2VecClassifier } from './embeddings/model2vec.js';
 
 export interface HybridTextClassification {
@@ -65,6 +67,78 @@ export interface CatalogStore {
   katalogJsonld: string;
   bausteineJsonld: Map<string, string>;
   beispieleJsonld: Map<string, string>;
+  /** FMT 3.0 (data/fmt3), einmal beim Start aus dist-data/fmt3.data.json geladen. */
+  fmt3: Fmt3Store;
+}
+
+export interface Fmt3Store {
+  data: fmt3.Fmt3Data;
+  /** Bündel für die Web-App (ohne operativ) und seine JSON-Form für GET /api/v3/katalog. */
+  bundle: fmt3.Fmt3Bundle;
+  bundleJson: string;
+  /** sha256 des Bündels; ETag und Versionsparameter v von /api/v3/katalog. */
+  versionHash: string;
+  etag: string;
+  /** Methoden nach Kennung; frühere Kennungen (weiterleitungen.json) führen zur aktuellen Methode. */
+  methodenById: Map<string, fmt3.Methode3>;
+  /**
+   * Methodensuche (D4), einmal beim Start gebaut aus dist-data: operative Varianten aus `data.methoden[].operativ`,
+   * Vertrag und Aktionen aus `data`, Dokumenttexte aus den Bausteinen des Katalogbündels (nicht aus data/).
+   */
+  suche: fmt3.Fmt3Suche;
+  /** Standardmodus der Suche: kuratiert, sobald die Kuration geprüfte Aussagen enthält, sonst streng. */
+  modusStandard: fmt3.Fmt3Modus;
+  /** Ob alle Katalogangaben ungeprüft sind (aus den Daten abgeleitet); nur dann sagen Texte „alles ungeprüft“. */
+  alleUngeprueft: boolean;
+  /** Binnendifferenzierung (E50/F50) mit den Vokabularen actions und capabilities. */
+  differenzierung: fmt3.Differenzierungspruefung;
+  /** Operative Varianten nach variant_id mit ihrer Methode (Namen in der kompakten Suchantwort). */
+  variantenById: Map<string, { methode: fmt3.Methode3; variante: fmt3.OperativeVariante }>;
+  /** Bedingungen der operativen Varianten nach ihrer Kennung (Vorbehalte des Methodenkatalogs im Klartext). */
+  bedingungen: Map<string, fmt3.OperativeBedingung>;
+}
+
+/**
+ * Lädt FMT 3.0 aus dist-data/fmt3.data.json (geschrieben von build-artefacts aus data/fmt3). `bausteine` sind die
+ * Bausteine des Katalogbündels; die Suche liest daraus Kurzbeschreibung und Durchführung für die Textnähe.
+ */
+export function loadFmt3Store(
+  distDataDir: string,
+  weiterleitungen: Record<string, string> | undefined,
+  bausteine: ReadonlyArray<{ kennung: string; kurzbeschreibung?: unknown; durchfuehrung?: unknown }>
+): Fmt3Store {
+  const data = JSON.parse(fs.readFileSync(path.join(distDataDir, 'fmt3.data.json'), 'utf8')) as fmt3.Fmt3Data;
+  const bundle = baueFmt3Bundle(data);
+  const bundleJson = JSON.stringify(bundle);
+  const versionHash = crypto.createHash('sha256').update(bundleJson).digest('hex');
+  const bausteinById = new Map(bausteine.map((b) => [b.kennung, b] as const));
+  const variantenById = new Map<string, { methode: fmt3.Methode3; variante: fmt3.OperativeVariante }>();
+  const bedingungen = new Map<string, fmt3.OperativeBedingung>();
+  for (const methode of data.methoden) {
+    for (const variante of methode.operativ ?? []) {
+      variantenById.set(variante.variant_id, { methode, variante });
+      for (const r of variante.requirements) bedingungen.set(r.id, r);
+    }
+  }
+  const begriffe = (id: string) => (data.vokabulare.find((v) => v.id === id)?.terms ?? []).map((t) => t.id);
+  return {
+    data,
+    bundle,
+    bundleJson,
+    versionHash,
+    etag: `"${versionHash}"`,
+    // Aufgegangene Methoden (Zusammenführungen) stehen nicht im Index; ihre Kennung führt über weiterleitungen zur behaltenen.
+    methodenById: new KennungIndex(
+      data.methoden.filter((m) => !m.aufgegangenIn).map((m) => [m.kennung, m] as const),
+      weiterleitungen
+    ),
+    suche: fmt3.erstelleSuche(fmt3.suchdatenAusFmt3(data, (k) => bausteinById.get(k))),
+    modusStandard: fmt3.hatGepruefteAussagen(data.kuratiert) ? 'kuratiert' : 'streng',
+    alleUngeprueft: fmt3.katalogAlleUngeprueft(data),
+    differenzierung: fmt3.erstelleDifferenzierungspruefung({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities') }),
+    variantenById,
+    bedingungen
+  };
 }
 
 /** Codes and labels of one vocabulary (flat or grouped), as /api/v1/meta and the MCP tool list_vocabularies give them. */
@@ -328,6 +402,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     anfrageSchemaJson,
     anfrageSchemaObj: JSON.parse(anfrageSchemaJson) as Record<string, unknown>,
     katalogJsonld: read(path.join('bausteine', 'katalog.jsonld')),
+    fmt3: loadFmt3Store(distDataDir, bundle.weiterleitungen, bundle.bausteine),
     bausteineJsonld,
     beispieleJsonld
   };

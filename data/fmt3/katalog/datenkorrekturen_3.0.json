@@ -1,0 +1,47 @@
+{
+ "id": "fmt-datenkorrekturen",
+ "version": "3.0.0",
+ "stand": "2026-12-02",
+ "geprueft_von": "Claude (Datenprüfung, keine Fachprüfung im Sinne der Kurationsregeln)",
+ "freigabe": {"status": "zur Übernahme durch Jan Schachtschabel", "hinweis": "Betrifft nur Namen, Alternativnamen und zwei Altwerte zur Gruppengröße. Keine Lernhandlung, kein Gegenstand, kein Akteur."},
+ "regel": "Jeder Name und jeder Alternativname führt zu genau einer Methode. Ein Oberbegriff gehört zur Grundform, nicht zu einer Variante; ein Alias, der eine andere Methode bezeichnet, wird gestrichen.",
+ "korrekturen": [
+  {"nr": 1, "methode": "partnerinterview", "feld": "name", "bisher": "Partnerinterview (Drei-Schritt-Interview)", "neu": "Partnerinterview", "art": "name_geschaerft", "begruendung": "Drei-Schritt-Interview ist eine eigene Methode; Dublette, siehe Zusammenführung Z1."},
+  {"nr": 2, "methode": "partnerinterview", "feld": "alternativname", "entfernen": ["Drei-Schritt-Interview", "Three-Step Interview"], "art": "alias_entfernt", "begruendung": "Bezeichnet drei-schritt-interview."},
+  {"nr": 3, "methode": "lernportfolio", "feld": "alternativname", "entfernen": ["E-Portfolio"], "art": "alias_entfernt", "begruendung": "E-Portfolio bezeichnet die digitale Form (e-portfolio-kurs); das Lernportfolio ist medienneutral."},
+  {"nr": 4, "methode": "lernprodukt-galerie", "feld": "alternativname", "entfernen": ["Gallery Walk", "Museumsgang"], "art": "alias_entfernt", "begruendung": "Gallery Walk und Museumsgang bezeichnen die Grundform museumsgang; die Lernprodukt-Galerie ist deren Variante mit Kriterienfeedback und Überarbeitung."},
+  {"nr": 5, "methode": "ampelabfrage", "feld": "alternativname", "entfernen": ["Kartenabfrage"], "art": "alias_entfernt", "begruendung": "Kartenabfrage ist die Metaplan-Technik (pinnwandmoderation); die Ampelabfrage arbeitet mit Handzeichen oder Ampelkarten."},
+  {"nr": 6, "methode": "quellenkritik-check", "feld": "alternativname", "entfernen": ["Lateral Reading"], "art": "alias_entfernt", "begruendung": "Lateral Reading steht im Namen von quellenkritik-faktencheck; Dublette, siehe Z2."},
+  {"nr": 7, "methode": "lernentwicklungsgespraech", "feld": "alternativname", "entfernen": ["Lernberatung"], "art": "alias_entfernt", "begruendung": "Lernberatung ist begleitend und prozessbezogen (schuelercoaching); das Lernentwicklungsgespräch ist ein bilanzierendes Gespräch mit Zielvereinbarung."},
+  {"nr": 8, "methode": "werkstattunterricht", "feld": "name", "bisher": "Werkstattunterricht (Lernwerkstatt)", "neu": "Werkstattunterricht", "art": "name_geschaerft", "begruendung": "Die Lernwerkstatt ist eine eigene, raumgebundene Lernumgebung (lernwerkstatt)."},
+  {"nr": 9, "methode": "werkstattunterricht", "feld": "alternativname", "entfernen": ["Lernwerkstatt"], "art": "alias_entfernt", "begruendung": "wie Nr. 8"},
+  {"nr": 10, "methode": "microlearning-spaced", "feld": "alternativname", "entfernen": ["Microlearning", "Mikrolernen"], "art": "alias_entfernt", "begruendung": "Oberbegriff gehört zur Grundform microlearning-impuls; die Variante behält 'Lernhäppchen mit Spaced Retrieval'."},
+  {"nr": 11, "methode": "microlearning-impuls", "feld": "alternativname", "hinzufuegen": ["Microlearning"], "art": "alias_ergaenzt", "begruendung": "Oberbegriff bleibt auffindbar, jetzt eindeutig."},
+  {"nr": 12, "methode": "lernen-am-modell", "feld": "name", "bisher": "Lernen am Modell (Cognitive Apprenticeship)", "neu": "Lernen am Modell", "art": "name_geschaerft", "begruendung": "Cognitive Apprenticeship ist ein eigenes sechsstufiges Verfahren (cognitive-apprenticeship); Lernen am Modell ist der allgemeinere Ansatz."},
+  {"nr": 13, "methode": "lernen-am-modell", "feld": "alternativname", "entfernen": ["Cognitive Apprenticeship", "Modeling-Coaching-Fading"], "art": "alias_entfernt", "begruendung": "wie Nr. 12"},
+  {"nr": 14, "methode": "textlupe", "feld": "alternativname", "entfernen": ["Schreibkonferenz"], "art": "alias_entfernt", "begruendung": "Schreibkonferenz ist eine eigene, mündliche Methode; die Textlupe arbeitet schriftlich im Umlauf."},
+  {"nr": 15, "methode": "cocktail-party", "feld": "alternativname", "entfernen": ["Walk and Talk"], "art": "alias_entfernt", "begruendung": "Walk and Talk bleibt bei klassenspaziergang; Dublettenverdacht, siehe Z4."},
+  {"nr": 16, "methode": "lernplakat", "feld": "alternativname", "entfernen": ["Wandzeitung"], "art": "alias_entfernt", "begruendung": "Die Wandzeitung ist ein fortlaufend ergänztes Klassenplakat (wandzeitung); das Lernplakat ist ein Gruppenprodukt mit Präsentation."},
+  {"nr": 17, "methode": "peer-feedback-rubric", "feld": "alternativname", "entfernen": ["Zwei Sterne und ein Wunsch"], "art": "alias_entfernt", "begruendung": "Eigene, festgelegte Rückmeldeform (zwei-sterne-ein-wunsch)."},
+  {"nr": 18, "methode": "station-rotation-blended", "feld": "name", "bisher": "Station-Rotation-Modell (Blended Learning)", "neu": "Station-Rotation-Modell", "art": "name_geschaerft", "begruendung": "Blended Learning ist der Oberbegriff (blended-learning); die Klammer nannte die Kategorie, keinen Namen. 'Rotationsmodell Blended Learning' bleibt als Alias."},
+  {"nr": 19, "methode": "kopfstandmethode", "feld": "alternativname", "entfernen": ["Reverse Brainstorming"], "art": "alias_entfernt", "begruendung": "Bezeichnet reverse-brainstorming; Dublette, siehe Z3."},
+  {"nr": 20, "methode": "problemorientiertes-lernen", "feld": "alternativname", "entfernen": ["Siebensprung"], "art": "alias_entfernt", "begruendung": "Der Siebensprung ist ein bestimmtes Verfahren des POL (siebensprung-pbl)."},
+  {"nr": 21, "methode": "lehrervortrag", "feld": "alternativname", "entfernen": ["Vorlesung"], "art": "alias_entfernt", "begruendung": "Vorlesung bezeichnet den akademischen Fachvortrag (vorlesung-klassisch)."},
+  {"nr": 22, "methode": "direkte-instruktion", "feld": "gruppeMin", "bisher": 5, "neu": 1, "art": "altwert_engpass", "begruendung": "Kein Bestandteil verlangt mehrere Lernende (Modellieren, geleitetes und selbstständiges Üben, Wiederholung); als Einzelförderung durchführbar. Eine Mindestgröße 5 schlösse kleine Gruppen fälschlich aus (Q-K04). Aus der KI-Vorprüfung, hier gegen den vollständigen Datensatz bestätigt."},
+  {"nr": 23, "methode": "productive-failure", "feld": "gruppeMin", "bisher": 6, "neu": 1, "art": "altwert_engpass", "begruendung": "Die Generierungsphase ist auch einzeln möglich; der Vergleich der Lösungsversuche kann vorbereitete typische Lösungen nutzen. Eine Mindestgröße 6 ist keine notwendige Bedingung. Bestätigt mit Hinweis, siehe Nr. 24."},
+  {"nr": 24, "methode": "productive-failure", "feld": "hinweis", "anhaengen": " Bei sehr kleinen Gruppen typische Lösungsversuche vorbereitet einbringen: Die Konsolidierung lebt vom Vergleich mehrerer Ansätze.", "art": "eignungshinweis", "begruendung": "Die KI-Vorprüfung hatte die kooperative Interaktion und den Vergleich mehrerer Lösungsversuche übersehen; als weicher Hinweis statt als harte Mindestgröße."},
+  {"nr": 25, "methode": "ki-tutor", "feld": "gruppeMax", "bisher": 35, "neu": null, "art": "altwert_engpass", "begruendung": "Einzelarbeit ohne gemeinsame Interaktion; die Obergrenze 35 ist ein Altwert. Begrenzend ist die Geräteausstattung je Person, die schon als eigene Bedingung geprüft wird. Abweichend vom Vorschlag der KI-Vorprüfung (1000) als 'keine Obergrenze' (null) statt einer Scheinzahl."}
+ ],
+ "zusammenfuehrungen": [
+  {"id": "Z1", "behalten": "drei-schritt-interview", "aufgehen": "partnerinterview", "befund": "gleiche Methode: wechselseitiges Interview in Paaren, Vorstellung in der Vierergruppe", "empfehlung": "zusammenführen; 'Partnerinterview' als Alias der behaltenen Methode"},
+  {"id": "Z2", "behalten": "quellenkritik-faktencheck", "aufgehen": "quellenkritik-check", "befund": "gleiche Methode: kriteriengeleitete Quellenprüfung mit Gegenrecherche", "empfehlung": "zusammenführen; 'Website- & Quellencheck' und 'Faktencheck-Methode' als Aliase übernehmen"},
+  {"id": "Z3", "behalten": "reverse-brainstorming", "aufgehen": "kopfstandmethode", "befund": "gleiche Technik: Problem umkehren, Antworten konstruktiv zurückwenden", "empfehlung": "zusammenführen; 'Kopfstandmethode' und 'Umkehrmethode' als Aliase"},
+  {"id": "Z4", "behalten": "klassenspaziergang", "aufgehen": "cocktail-party", "befund": "Dublettenverdacht: freies Umhergehen mit wechselnden Zweiergesprächen; die Cocktail-Party betont den Einstieg und Rollenkarten", "empfehlung": "fachlich entscheiden: zusammenführen oder die Cocktail-Party als Variante führen"}
+ ],
+ "varianten_ohne_aenderung": [
+  {"grundform": "museumsgang", "variante": "lernprodukt-galerie"},
+  {"grundform": "microlearning-impuls", "variante": "microlearning-spaced"},
+  {"grundform": "problemorientiertes-lernen", "variante": "siebensprung-pbl"},
+  {"grundform": "blended-learning", "variante": "station-rotation-blended"}
+ ]
+}

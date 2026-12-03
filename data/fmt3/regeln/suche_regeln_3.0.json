@@ -1,0 +1,208 @@
+{
+ "id": "fmt-suche-regeln",
+ "version": "3.0.0",
+ "stand": "2026-12-01",
+ "stufe": "1 Methodensuche",
+ "zweck": "Normative Regeln der Methodensuche. Der Referenzkern fmt30/kern30.py setzt sie um; QA-Test Q4 prüft die Übereinstimmung.",
+ "ablauf": [
+  "1 Eingabe gegen eingabevertrag_3.0.json prüfen (fail closed)",
+  "2 Anfragevertrag mit original_input und projection_receipt bilden",
+  "3 Gate nach Arbeitsabsicht",
+  "4 Katalog binden (Gegenstand, Gerätebedarf je Teilnehmendem, Teilgruppen)",
+  "5 genau ein Prüfeinstieg mit symmetrischem Vertrauen",
+  "6 Zusageklasse, Achsen und Nachweise je Variante",
+  "7 Rangfolge",
+  "8 Ausgabe"
+ ],
+ "gate": {
+  "regel": "Zählt nur ausdrücklich genannte Lernhandlungen der Lernenden (handlung, handlung2, handlung_zuhause).",
+  "suche_ohne_handlung": "Liste mit Klasse 'Idee' für jede nicht widersprechende Variante; keine Eignungszusage",
+  "zielpassung_ohne_handlung": "Rückfrage: 'Welche Tätigkeit sollen die Lernenden selbst ausführen?'; keine Liste"
+ },
+ "pruefung": {
+  "einstieg": "eine Funktion; ungültige Prüfeingabe ist ein Fehler, nie eine leere Liste",
+  "symmetrisches_vertrauen": "Im ungeprüften Katalog wird eine verletzte HARTE Katalogbedingung 'unknown' (kein bestätigter Ausschluss); weiche Katalogvorbehalte stufen auch ungeprüft herab.",
+  "bestaetigte_eignung": "Ein Katalogfakt bestätigt nur, wenn sein Reviewstatus 'reviewed' ist.",
+  "geltung": "Jede Bedingung wird in ihrem Geltungsbereich geprüft (time_window_ref, participant_set_ref); ein Fakt anderer Geltung erfüllt sie nicht.",
+  "teilgruppen": "Zugangseigenschaften einer Variante werden auf jede genannte Teilgruppe gebunden und je Teilgruppe geprüft.",
+  "angebotsgroesse": "genannt (angebotsgroesse) bindend; erschlossen (Zeit je Termin >= 180 Minuten: Block; >= 3 Termine: Reihe) nur weicher Hinweis",
+  "wiederholbar": [
+   "lerntagebuch",
+   "reflexionsprompt",
+   "abrufquiz",
+   "exit-ticket",
+   "kugellager",
+   "tps",
+   "ki-tutor",
+   "textlupe"
+  ]
+ },
+ "zusageklassen": {
+  "reihenfolge": [
+   "gestützt",
+   "zu klären",
+   "gestützt mit Vorbehalt",
+   "Idee",
+   "Konflikt"
+  ],
+  "definition": {
+   "gestützt": "alle harten Bedingungen bestanden, ausdrückliche Lernhandlung(en) geprüft und erfüllt, alle Teilgruppenbedingungen erfüllt, kein Präferenzkonflikt, kein Katalogvorbehalt, kein nicht belegter Wunsch der Anfrage",
+   "zu klären": "keine bestätigte Verletzung, mindestens eine harte Bedingung offen",
+   "gestützt mit Vorbehalt": "alle harten Bedingungen bestanden, aber Präferenzkonflikt (Anfrage), Katalogvorbehalt (Katalog) oder nicht belegter Wunsch (weiche Anfragebedingung unbekannt oder nicht geprüft); Ursachen getrennt ausgewiesen (praeferenzkonflikte, katalogvorbehalte, wuensche_unbelegt)",
+   "Idee": "Ideensuche ohne Lernhandlung; keine Eignungsaussage",
+   "Konflikt": "mindestens eine harte Bedingung bestätigt verletzt"
+  },
+  "nie": [
+   "Eignung aus einem Methodennamen",
+   "Eignung aus Evidenz als Rangbonus",
+   "Lernwirksamkeit",
+   "Planung für Teilgruppen (Stufe 2)"
+  ]
+ },
+ "achsen": {
+  "zielpassung": {
+   "merkmale": [
+    "actions",
+    "methods",
+    "evidence_channels",
+    "choice_options",
+    "grouping"
+   ],
+   "werte": [
+    "verletzt",
+    "vorbehalt",
+    "offen",
+    "erfüllt",
+    "ohne_befund"
+   ]
+  },
+  "durchfuehrbarkeit": {
+   "merkmale": [
+    "participants",
+    "available_time_seconds",
+    "resource_capabilities",
+    "devices",
+    "network",
+    "supports_*",
+    "safety_cleared",
+    "allowed_contexts",
+    "ai_use",
+    "material_types",
+    "granularity",
+    "supervisors"
+   ],
+   "werte": [
+    "verletzt",
+    "vorbehalt",
+    "offen",
+    "erfüllt",
+    "ohne_befund"
+   ]
+  },
+  "didaktik": {
+   "bezeichnung": "didaktische Hinweise und Vorbehalte (keine didaktische Eignungsprüfung)",
+   "merkmale": [
+    "prior_knowledge",
+    "education_context",
+    "weiche Katalogbedingungen"
+   ],
+   "werte": [
+    "vorbehalt",
+    "offen",
+    "kein_bekannter_vorbehalt",
+    "ohne_befund"
+   ],
+   "regel": "unknown oder not_checked ergibt 'offen'; nie 'erfüllt'"
+  }
+ },
+ "rangfolge": {
+  "schluessel": [
+   "Zusageklasse (Reihenfolge oben)",
+   "Anzahl Präferenzkonflikte, Katalogvorbehalte und nicht belegter Wünsche der Anfrage (ein Wunsch, den weder geprüfte noch Entwurfsdaten entscheiden, zählt wie ein nicht erfüllter), einschließlich vorläufig verletzter Präferenzen",
+   "vorläufig verletzte Pflichten",
+   "erfüllte Präferenzen der Anfrage (Katalogvorbehalte sind nie Vorzüge)",
+   "offene Klärungen der Anfrage je Identität (Merkmal, Träger, Geltung)",
+   "nur vom Muster verlangte offene Klärungen",
+   "vorläufig erfüllte Pflichten",
+   "Textnähe zum Originaltext (Negation beachtet, nur innerhalb der Klasse)",
+   "Vorbereitungsaufwand",
+   "Kennung (deterministisch)"
+  ],
+  "verboten": [
+   "Sonderzweig ohne Handlung",
+   "Evidenz als Bonus",
+   "Text vor Prüfergebnis"
+  ],
+  "benannte_bestandteile": [
+   "zusageklasse",
+   "konflikte_vorbehalte_und_unbelegte_wuensche",
+   "vorlaeufig_verletzte_pflichten",
+   "erfuellte_praeferenzen_negativ",
+   "offene_klaerungen_anfrage",
+   "offene_klaerungen_nur_muster",
+   "vorlaeufig_erfuellte_pflichten_negativ",
+   "textnaehe_negativ",
+   "vorbereitung",
+   "kennung"
+  ]
+ },
+ "ausgabe": {
+  "je_variante": [
+   "variant_id",
+   "status",
+   "klasse",
+   "achsen",
+   "datengrundlage (geprüft | teilweise geprüft | ungeprüft)",
+   "rang (benannte Bestandteile)",
+   "entscheidungsnachweis",
+   "nachweise (Anforderung, Merkmal, Kraft, Ergebnis, Herkunft, Quelle, Faktquelle)",
+   "praeferenzkonflikte",
+   "katalogvorbehalte",
+   "wuensche_unbelegt",
+   "offen"
+  ],
+  "je_anfrage": [
+   "anfrage_ref",
+   "original_input",
+   "version",
+   "ergebnis (liste | rueckfrage)",
+   "naechste_frage",
+   "katalogstand (Modus, Prüfsumme, Katalogrevision)",
+   "zusagegrenzen"
+  ],
+  "quittung": "projection_receipt je Angabe mit bedeutung: genannt | abgeleitet | verdichtet | praeferenz | kontext | nur_hinweis"
+ },
+ "regelkennungen": {
+  "SR-01": "Eingabevertrag geschlossen und typisiert; keine Reparatur",
+  "SR-02": "Arbeitsabsicht geschlossen",
+  "SR-03": "Jede Kategorie höchstens einmal; Widersprüche sind Fehler",
+  "SR-04": "Phasen und Zeitfenster nur aus ausdrücklicher Angabe",
+  "SR-05": "Mehrere verlangte Lernhandlungen sind alle bindend",
+  "SR-06": "Gate nach Arbeitsabsicht; nur ausdrückliche Lernhandlungen zählen",
+  "SR-07": "Symmetrisches Vertrauen; Bestätigung nur aus geprüften Katalogfakten",
+  "SR-08": "Jede Bedingung in ihrem Geltungsbereich",
+  "SR-09": "Teilgruppen gebunden und je Teilgruppe geprüft; keine Zusage ohne alle Teilgruppennachweise",
+  "SR-10": "Angebotsgröße: genannt bindet, erschlossen ist Hinweis",
+  "SR-11": "Zusageklassen geschlossen; ‚gestützt‘ nur bei vollständigem Nachweis",
+  "SR-12": "Didaktikachse meldet nie ‚erfüllt‘; unknown ergibt offen",
+  "SR-13": "Präferenzkonflikt und Katalogvorbehalt getrennt; Vorbehalt nie Vorzug",
+  "SR-14": "Rangfolge: Klasse zuerst, Text nur innerhalb, kein Sonderzweig",
+  "SR-15": "Ausgabe mit Anfrageverweis, Originaleingabe, Nachweisen und vollständigem Entscheidungsnachweis",
+  "SR-16": "Fehlende Angaben sind nie ein Fehler und schließen nie aus; die Antwort nennt die wirksamste Rückfrage",
+  "SR-17": "Nur geprüfte Katalogaussagen wirken (Modus kuratiert); ungeprüfte, auch KI-vorgeprüfte, nie",
+  "SR-18": "Rang: nicht belegte Wünsche zählen wie nicht erfüllte; Rang deterministisch mit benannten Bestandteilen",
+  "SR-19": "Ausgabe nennt Datengrundlage, Katalogstand, Quellen je Befund und Zusagegrenzen",
+  "SR-20": "Nicht belegte Wünsche: Klasse 'gestützt mit Vorbehalt', je Eintrag benannt (wuensche_unbelegt)",
+  "SR-21": "Austausch der Vokabulare verlustfrei (JSON-LD); Freigabelauf bricht bei jedem Fehler mit Bericht ab (Exit 3)",
+  "SR-22": "Strukturierte Angaben gehen vor: Der Originaltext ordnet nur innerhalb einer Klasse und ändert nie eine Bedingung, Klasse oder Zusage; ein Freitextleser liefert strukturierte Angaben nach dem Eingabevertrag und wird gegen freitext/goldsatz_3.0.json abgenommen"
+ },
+ "konformitaet": "regeln/konformitaet_3.0.json",
+ "rueckfrage": {
+  "regel": "Fehlt Information, die mindestens eine Variante offen hält, nennt die Antwort die eine Rückfrage mit der größten Wirkung (naechste_frage) und bis zu drei weitere. Offenheit aus ungeprüften Katalogdaten löst keine Rückfrage aus."
+ },
+ "kuration": {
+  "modus": "kuratiert",
+  "regel": "Der Pilotkatalog (ungeprüft) wird mit geprüften Aussagen aus katalog/kuratiert_3.0.json überlagert: bestätigte Fakten werden 'reviewed', geprüfte Bedingungen dürfen ausschließen, geprüfte Eignungshinweise zählen als Vorzug. Ungeprüfte Aussagen werden ignoriert.",
+  "regeln": "regeln/kurationsregeln_3.0.json"
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fmt:operational-request:3.0.0",
+ "type": "object",
+ "properties": {
+  "id": {
+   "type": "string",
+   "minLength": 1
+  },
+  "version": {
+   "const": "3.0.0"
+  },
+  "requirements": {
+   "type": "array",
+   "items": {
+    "$ref": "urn:fmt:operational-projection:3.0.0#/$defs/requirement"
+   }
+  },
+  "facts": {
+   "type": "array",
+   "items": {
+    "$ref": "urn:fmt:operational-projection:3.0.0#/$defs/fact"
+   }
+  },
+  "source_refs": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   },
+   "minItems": 1
+  },
+  "original_input": {},
+  "projection_receipt": {}
+ },
+ "required": [
+  "id",
+  "version",
+  "requirements",
+  "facts",
+  "source_refs"
+ ],
+ "additionalProperties": false
+}

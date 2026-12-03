@@ -90,6 +90,233 @@ const FMT2_ANTWORT = JSON.stringify(
   2
 );
 
+/* ---------- FMT 3.0 ---------- */
+
+/** Beispielanfrage, wörtlich wie data/fmt3/beispiele/01_suche_zielpassung.eingabe.json (ein Test vergleicht beide). */
+export const FMT3_BEISPIEL_ANFRAGE = {
+  id: 'B01',
+  text: 'Klasse 7 Englisch, die Lernenden sollen sich gegenseitig neue Wörter erklären, 26 Lernende, 15 Minuten.',
+  absicht: 'zielpassung',
+  angaben: {
+    handlung: 'act.explain',
+    austausch: 'exchange',
+    stufe: 'sek1-7',
+    anzahl: 26,
+    zeit: 15,
+    raum: ['schreibplatz']
+  }
+};
+
+/**
+ * Gekürzte Antwort auf die Beispielanfrage, Werte aus data/fmt3/beispiele/01_suche_zielpassung.antwort.json: die erste
+ * Methode der Liste ohne Rang, Entscheidungsnachweis und Nachweise; „…“ markiert Ausgelassenes.
+ */
+export const FMT3_BEISPIEL_ANTWORT = {
+  version: '3.0.0',
+  ergebnis: 'liste',
+  naechste_frage: { merkmal: 'supports_writing', frage: 'Können alle Lernenden schreiben?', haelt_offen: 7, weitere: '…' },
+  zusagegrenzen: {
+    profil: 'Methodensuche (Stufe 1)',
+    lernwirksamkeit: 'Keine Aussage über Lernwirksamkeit.',
+    '…': '…'
+  },
+  liste: [
+    {
+      variant_id: 'tps',
+      klasse: 'zu klären',
+      achsen: { zielpassung: 'offen', durchfuehrbarkeit: 'erfüllt', didaktik: 'ohne_befund' },
+      datengrundlage: 'ungeprüft',
+      offen: ['B01:r1', 'B01:r2', 'system:catalog_scope_coverage'],
+      '…': '…'
+    },
+    '… 4 weitere'
+  ]
+};
+
+/** Eingabefehler, wörtlich aus data/fmt3/beispiele/06_eingabefehler.antwort.json. */
+export const FMT3_BEISPIEL_FEHLER = { fehler: 'EingabeFehler', meldung: 'B06: raum muss eine Menge sein, nicht str' };
+
+/** Endpunkte unter /api/v3 (Spezifikation D5). */
+export const FMT3_ENDPUNKTE: Array<[string, ReactNode]> = [
+  [
+    'POST /api/v3/suche',
+    <>
+      Methodensuche nach dem Eingabevertrag. <code>ergebnis</code> ist <code>liste</code> oder <code>rueckfrage</code>; je
+      Methode stehen <code>klasse</code>, drei <code>achsen</code>, <code>datengrundlage</code>, <code>offen</code> und die
+      Nachweise, dazu <code>naechste_frage</code>, <code>zusagegrenzen</code> und <code>katalogstand</code>. Parameter:{' '}
+      <code>?modus=streng</code> oder <code>kuratiert</code> (Standard <code>streng</code>, solange keine Aussage geprüft ist;
+      ein anderer Wert ist ein Eingabefehler mit <code>kategorie: "modus"</code>) und <code>?limit=1…400</code> (kürzt nur{' '}
+      <code>liste</code>; <code>liste_gesamt</code> nennt dann alle Einträge).
+    </>
+  ],
+  ['GET /api/v3/vertrag', 'Der Eingabevertrag: Absichten, Kategorien mit Typ und erlaubten Werten, Widersprüche.'],
+  ['GET /api/v3/merkmale', 'Alle Merkmale mit Definition, Beispiel, Gegenbeispiel, Träger und Werttyp.'],
+  ['GET /api/v3/sichten', 'Die sechs Sichten mit W-Fragen und der Zuordnung der Merkmale.'],
+  ['GET /api/v3/vokabulare', 'Liste der Vokabulare mit Kennung und Zahl der Begriffe.'],
+  ['GET /api/v3/vokabulare/:id', 'Ein Vokabular mit allen Begriffen; eine unbekannte Kennung ergibt 404.'],
+  ['GET /api/v3/texte', 'Die verbindlichen Oberflächentexte: Klassen, Ursachen, Zusagegrenzen, Rückfragen und verbotene Wendungen.'],
+  ['GET /api/v3/methoden', 'Alle Einträge der Methodendatenbank in Kurzform.'],
+  ['GET /api/v3/methoden/:kennung', 'Ein Eintrag mit allen Aussagen samt Träger, Rolle, Kraft, Herkunft und Prüfstand.'],
+  [
+    'GET /api/v3/katalog',
+    <>
+      Das Katalogbündel der Web-App mit <code>ETag</code>; mit <code>?v=</code> und dem sha256 des Bündels unveränderlich
+      zwischenspeicherbar.
+    </>
+  ],
+  [
+    'GET /api/v3/version',
+    <>
+      Version und <code>versionHash</code> (sha256) des Bündels, dazu der Pfad <code>katalog</code> mit <code>?v=</code>; die
+      Web-App lädt das Bündel darüber.
+    </>
+  ],
+  ['GET /api/v3/beispiele', 'Die sieben Beispielanfragen mit ihren Antworten.'],
+  ['GET /api/v3/openapi', 'Die OpenAPI-Beschreibung von /api/v3.'],
+  [
+    'POST /api/v3/differenzierung/pruefen',
+    <>
+      Prüft Anpassungen für Teilgruppen in der Reihenfolge E50 mit drei getrennten Befunden; eine Zusage gibt es nur, wenn
+      alle drei gegeben sind. Körper: <code>anfrage</code>, <code>variante</code>, <code>anpassungen</code>, optional{' '}
+      <code>verfuegbar</code>; andere Felder sind Eingabefehler.
+    </>
+  ],
+  [
+    'POST /api/v3/baukasten/pruefen',
+    <>
+      Antwortet mit HTTP <code>501</code>, bis Stufe 2 (Komposition, Regeln K1–K9) abgenommen ist.
+    </>
+  ]
+];
+
+/** MCP-Werkzeuge von FMT 3.0 (Spezifikation D6), je ein Satz. */
+export const FMT3_MCP: Array<[string, ReactNode]> = [
+  [
+    'fmt3_search',
+    <>
+      Sucht Methoden nach dem Eingabevertrag und antwortet kompakt mit Zusageklasse, offenen Punkten, Vorbehalten, nächster
+      Frage und Zusagegrenzen; <code>umfang: "voll"</code> liefert den Entscheidungsnachweis.
+    </>
+  ],
+  ['fmt3_contract', 'Liefert den Eingabevertrag mit allen Kategorien, Typen und erlaubten Werten.'],
+  ['fmt3_features', 'Liefert die Merkmale mit Sicht, Träger, Werttyp, Beispiel und Gegenbeispiel.'],
+  ['fmt3_method', 'Liefert einen Eintrag der Methodendatenbank mit allen Aussagen, ihrer Herkunft und ihrem Prüfstand.'],
+  ['fmt3_check_differentiation', 'Prüft Anpassungen für Teilgruppen nach E50 und nennt die drei Befunde und die Zielwirkung (F50).']
+];
+
+/** Rückfrage bei fehlender Lernhandlung, wörtlich aus ui_texte_3.0.json (rueckfragen.actions). */
+export const FMT3_RUECKFRAGE_HANDLUNG = 'Welche Tätigkeit sollen die Lernenden selbst ausführen?';
+
+function Fmt3Teil({ origin }: { origin: string }) {
+  return (
+    <section aria-labelledby="fmt3-h" style={{ marginTop: 22 }}>
+      <h2 id="fmt3-h">FMT 3.0</h2>
+      <p style={{ maxWidth: '76ch' }}>
+        FMT 3.0 sucht Methoden nach einem geschlossenen Eingabevertrag und nennt je Methode eine Zusageklasse mit Gründen:
+        gestützt, gestützt mit Vorbehalt, zu klären, Idee oder Konflikt. Die Antworten sind deterministisch und brauchen
+        kein Sprachmodell. REST steht unter <code>/api/v3</code>; über MCP sind die Werkzeuge mit dem Präfix{' '}
+        <code>fmt3_</code> auf demselben Server erreichbar (Adressen im Abschnitt Ablaufplanung).
+      </p>
+      <p style={{ maxWidth: '76ch' }} aria-label="Stand FMT 3.0">
+        Stand: 55 Merkmale in sechs Sichten, 36 Vokabulare und 311 Einträge (307 Methoden, 4 Hilfen). Der MCP-Server bietet
+        20 Werkzeuge: 15 für die Ablaufplanung und 5 für FMT 3.0 (<code>fmt3_*</code>). Alle Katalogaussagen sind ungeprüft,
+        bis die Kuration läuft.
+      </p>
+
+      <div className="card" style={{ padding: 18, marginTop: 16 }}>
+        <h3 style={{ marginTop: 0 }}>REST unter /api/v3</h3>
+        <div className="scroll">
+          <table aria-label="Endpunkte FMT 3.0">
+            <thead>
+              <tr>
+                <th>Endpunkt</th>
+                <th>Zweck</th>
+              </tr>
+            </thead>
+            <tbody>
+              {FMT3_ENDPUNKTE.map(([pfad, text]) => (
+                <tr key={pfad}>
+                  <td style={{ whiteSpace: 'nowrap' }}>
+                    <code>{pfad}</code>
+                  </td>
+                  <td>{text}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <p style={{ fontSize: 15 }} aria-label="Fehler FMT 3.0">
+          <strong>Fehler:</strong> Ein Verstoß gegen den Eingabevertrag ergibt HTTP <code>422</code> mit <code>fehler</code> und{' '}
+          <code>meldung</code>, etwa <code>{JSON.stringify(FMT3_BEISPIEL_FEHLER)}</code>. Nichts wird still korrigiert. Ein
+          Körper über 100 kB ergibt HTTP <code>413</code> im selben Format. Ein Fehler auf dem Server (etwa fehlerhafte
+          Kurationsdaten) ergibt HTTP <code>500</code> mit einer neutralen <code>meldung</code>; Einzelheiten stehen nur im
+          Protokoll des Servers.
+        </p>
+      </div>
+
+      <div className="card" style={{ padding: 18, marginTop: 16 }}>
+        <h3 style={{ marginTop: 0 }}>Der Eingabevertrag in Kürze</h3>
+        <ul aria-label="Eingabevertrag" style={{ paddingLeft: 18, fontSize: 15, maxWidth: '80ch' }}>
+          <li>
+            <code>text</code>: die Anfrage im Wortlaut. Sie wird mitgegeben und zurückgegeben, aber nicht ausgewertet; es zählen
+            nur die <code>angaben</code>.
+          </li>
+          <li>
+            <code>absicht</code>: <code>zielpassung</code> (verbindliche Planung, Standard) oder <code>suche</code> (Ideensuche
+            ohne Zusage zur Zielpassung).
+          </li>
+          <li>
+            <code>angaben</code>: geschlossene Kategorien wie <code>handlung</code>, <code>austausch</code>, <code>stufe</code>,{' '}
+            <code>anzahl</code>, <code>zeit</code> und <code>raum</code>, jede höchstens einmal, mit Werten aus den Vokabularen.
+            Unbekannte Kategorien, unbekannte Werte, falsche Typen und Widersprüche sind Eingabefehler.
+          </li>
+          <li>
+            Fehlt eine Angabe, ist das kein Fehler: Die Bedingung bleibt offen, und die Antwort stellt eine Rückfrage. Ohne{' '}
+            <code>handlung</code> antwortet <code>zielpassung</code> mit der Rückfrage „{FMT3_RUECKFRAGE_HANDLUNG}“.
+          </li>
+          <li>Der Vertrag kennt keine Angaben über einzelne Lernende; Teilgruppen stehen nur mit Größe und Merkmal darin.</li>
+        </ul>
+        <p style={{ fontSize: 15, marginTop: 12 }}>
+          <strong>Beispielanfrage</strong> (<code>data/fmt3/beispiele/01_suche_zielpassung.eingabe.json</code>):
+        </p>
+        <pre aria-label="Beispielanfrage FMT 3.0" data-daten>{`curl -s -X POST ${origin}/api/v3/suche \\
+  -H "Content-Type: application/json" \\
+  -d '${JSON.stringify(FMT3_BEISPIEL_ANFRAGE, null, 2)}'`}</pre>
+        <p style={{ fontSize: 15, marginTop: 12 }}>
+          <strong>Auszug der Antwort</strong> (gekürzt; alle Aussagen sind ungeprüft, darum ist keine Methode „gestützt“):
+        </p>
+        <pre aria-label="Auszug der Antwort FMT 3.0" data-daten>{JSON.stringify(FMT3_BEISPIEL_ANTWORT, null, 2)}</pre>
+      </div>
+
+      <div className="split-2" style={{ marginTop: 16, alignItems: 'stretch' }}>
+        <div className="card" style={{ padding: 18 }}>
+          <h3 style={{ marginTop: 0 }}>MCP-Werkzeuge von FMT 3.0</h3>
+          <ul aria-label="MCP-Werkzeuge FMT 3.0" style={{ paddingLeft: 18, fontSize: 15 }}>
+            {FMT3_MCP.map(([name, text]) => (
+              <li key={name}>
+                <code>{name}</code> – {text}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="card" style={{ padding: 18 }}>
+          <h3 style={{ marginTop: 0 }}>Hinweise für KI-Clients</h3>
+          <ul aria-label="Hinweise für KI-Clients" style={{ paddingLeft: 18, fontSize: 15 }}>
+            <li>
+              Nur die Klasse „gestützt“ beschreibt eine Passung.{' '}
+              <span data-zitat>„Zu klären“, „Idee“ und „Konflikt“ nie mit „passt“, „geeignet“ oder „empfohlen“ umschreiben.</span>
+            </li>
+            <li>Keine Aussage über Lernwirksamkeit. Eine Klasse sagt, welche Bedingungen mit Angaben belegt sind.</li>
+            <li>Fehlt die Lernhandlung, die Lehrkraft danach fragen: „{FMT3_RUECKFRAGE_HANDLUNG}“ Nicht raten.</li>
+            <li>Keine Angaben über einzelne Lernende senden oder erfragen; Teilgruppen nur mit Größe und Merkmal.</li>
+            <li>Offene Punkte und die nächste Frage weitergeben, statt fehlende Angaben anzunehmen.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 export function ApiMcpPage() {
   const { bundle, meta, setLlmSettingsOpen } = useCatalog();
   const origin = typeof window !== 'undefined' ? window.location.origin : 'http://localhost:8080';
@@ -124,6 +351,23 @@ export function ApiMcpPage() {
     <div className="page-section">
       <h1>API, MCP &amp; Linked Data (OER)</h1>
       <p className="muted" style={{ maxWidth: '72ch' }}>
+        Oben steht die Schnittstelle von FMT 3.0: Methodensuche mit Zusageklassen, Merkmale, Vokabulare und
+        Methodendatenbank. Darunter folgt die Schnittstelle der Ablaufplanung aus FMT 2.0/2.1.
+      </p>
+
+      <Fmt3Teil origin={origin} />
+
+      {/* Die Teile darunter beschreiben die Ablaufplanung; ihre Überschriften stehen eine Stufe tiefer. */}
+      <h2 id="ablaufplanung-h" style={{ marginTop: 40, paddingTop: 26, borderTop: '1px solid var(--rule)' }}>
+        Ablaufplanung (ungeprüfte Ablaufvorlagen)
+      </h2>
+      <p style={{ maxWidth: '76ch' }}>
+        <code>/api/v1</code> und die folgenden MCP-Werkzeuge bedienen den Ablaufplaner aus FMT 2.0/2.1. Was sie als Ablauf
+        liefern, ist eine ungeprüfte Ablaufvorlage (Regel K9): Stufe 2 ist in FMT 3.0 spezifiziert, aber nicht abgenommen.
+        Die Antworten von <code>match</code> (Modus <code>ablauf</code>), <code>plan</code>, <code>assistant/elaborate</code>{' '}
+        und <code>adapt</code> und der gleichnamigen MCP-Werkzeuge sagen das im Feld <code>ablaufvorlage</code>.
+      </p>
+      <p className="muted" style={{ maxWidth: '72ch' }}>
         {bundle ? `Alle ${katalogZahlenText(bundle.bausteine)}` : 'Alle Unterrichtsmethoden'},{' '}
         {/* One SKOS file per scheme plus the vocabulary of the function chains (as built in dist-data). */}
         {bundle ? `${bundle.schemes.length + 1} SKOS-Vokabulare` : 'die SKOS-Vokabulare'}, die deterministische Zuordnung in fünf
@@ -133,7 +377,7 @@ export function ApiMcpPage() {
 
       <section className="split-2" style={{ marginTop: 22 }}>
         <div className="card" style={{ padding: 18 }}>
-          <h2>MCP-Server (Model Context Protocol)</h2>
+          <h3>MCP-Server (Model Context Protocol)</h3>
           <p style={{ fontSize: 15 }}>
             <strong>Remote Streamable HTTP:</strong> <code>{origin}/mcp</code>
           </p>
@@ -145,7 +389,7 @@ export function ApiMcpPage() {
         </div>
 
         <div className="card" style={{ padding: 18 }}>
-          <h2>Verfügbare MCP-Tools &amp; Resources (15 Tools · ohne LLM zuerst)</h2>
+          <h3>MCP-Tools &amp; Resources der Ablaufplanung (15 von 20 Tools · ohne LLM zuerst)</h3>
           <p className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>
             Alle MCP-Tools antworten standardmäßig <strong>ohne Server-LLM in &lt;5 ms</strong> (Vorfilterung, Regelprüfung,
             Matrix-Scoring &amp; Klassifikation) und liefern bei komplexen Aufgaben ein fertiges <code>llmBriefing</code> für
@@ -188,7 +432,7 @@ export function ApiMcpPage() {
       </section>
 
       <section className="card" style={{ padding: 18, marginTop: 24 }}>
-        <h2>REST API &amp; Caching</h2>
+        <h3>REST API &amp; Caching</h3>
         <div className="scroll">
           <table>
             <thead>
@@ -319,7 +563,7 @@ export function ApiMcpPage() {
       </section>
 
       <section className="card" style={{ padding: 18, marginTop: 24 }}>
-        <h2>Neue Felder der FMT 2.0</h2>
+        <h3>Neue Felder der FMT 2.0</h3>
         <p style={{ fontSize: 15, maxWidth: '76ch' }}>
           Die Anfragefelder gelten gleich für <code>POST /api/v1/plan</code>, <code>POST /api/v1/match</code> und die
           MCP-Tools <code>match_scenario</code> und <code>build_scenario_plan</code>; die vollständige Liste mit Werten
@@ -349,7 +593,7 @@ export function ApiMcpPage() {
             </tbody>
           </table>
         </div>
-        <h3 style={{ marginTop: 18 }}>Weitere Anfragefelder</h3>
+        <h4 style={{ marginTop: 18 }}>Weitere Anfragefelder</h4>
         <div className="scroll">
           <table aria-label="Weitere Anfragefelder der FMT 2.0">
             <thead>
@@ -370,7 +614,7 @@ export function ApiMcpPage() {
             </tbody>
           </table>
         </div>
-        <h3 style={{ marginTop: 18 }}>Neue Felder einer Methode</h3>
+        <h4 style={{ marginTop: 18 }}>Neue Felder einer Methode</h4>
         <div className="scroll">
           <table aria-label="Neue Felder einer Methode">
             <thead>
@@ -404,7 +648,7 @@ export function ApiMcpPage() {
       </section>
 
       <section className="card" style={{ padding: 18, marginTop: 24 }}>
-        <h2>Was die KI beim Nutzer erfragen soll</h2>
+        <h3>Was die KI beim Nutzer erfragen soll</h3>
         <p style={{ fontSize: 15, maxWidth: '76ch' }}>
           Der MCP-Server gibt einer aufrufenden KI diese Hinweise mit (<code>instructions</code>). Sie gelten genauso für
           einen Aufruf über REST: Fehlt eine Pflichtangabe, nennt die Antwort sie unter <code>pflichtangaben.fehlt</code>,
@@ -416,7 +660,7 @@ export function ApiMcpPage() {
       </section>
 
       <section className="card" style={{ padding: 18, marginTop: 24 }}>
-        <h2>Linked Data, SKOS &amp; JSON-LD (CC BY 4.0)</h2>
+        <h3>Linked Data, SKOS &amp; JSON-LD (CC BY 4.0)</h3>
         <p style={{ fontSize: 15 }}>
           Kanonische <code>w3id.org/fmt/</code>-Pfade (<code>/baustein/:kennung</code>, <code>/vocab/:scheme/</code>,{' '}
           <code>/ns</code>) unterstützen <code>Accept</code>-Content-Negotiation (<code>application/ld+json</code>,{' '}

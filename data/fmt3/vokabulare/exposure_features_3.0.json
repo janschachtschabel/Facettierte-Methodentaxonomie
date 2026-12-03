@@ -1,0 +1,101 @@
+{
+ "id": "exposure_features",
+ "version": "3.0.0",
+ "label_de": "Situative Teilnahme- und Expositionsmerkmale",
+ "closure": "extensible",
+ "max_terms_in_this_release": 5,
+ "default_decision_use": "participation_conditions",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "exposure.public",
+   "pref_label_de": "Öffentlicher persönlicher Beitrag",
+   "definition_de": "Eine konkrete Person soll vor einem bezeichneten Publikum selbst sprechen, handeln oder ihr Ergebnis zeigen.",
+   "counterexample_de": "Ein anonymes Beispiel still lesen ist kein öffentlicher persönlicher Beitrag.",
+   "aliases": [
+    {
+     "label_de": "vor allen sprechen",
+     "type": "input_phrase",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Publikum und Zuordenbarkeit konkretisieren; keine Eigenschaft wie schüchtern oder motiviert ableiten.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "exposure.personal",
+   "pref_label_de": "Persönliche Erfahrung offenlegen",
+   "definition_de": "Die Tätigkeit verlangt die Mitteilung eigener privater Erfahrungen, Bewertungen oder Erlebnisse.",
+   "counterexample_de": "Einen erfundenen Fall aus einer Rolle bearbeiten verlangt nicht dieselbe Offenlegung.",
+   "aliases": [
+    {
+     "label_de": "von sich erzählen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Von fachlichen Beispielen und freiwilliger eigener Wahl trennen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "exposure.recorded",
+   "pref_label_de": "Beitrag aufzeichnen",
+   "definition_de": "Bild, Ton oder eine zurechenbare Handlung soll gespeichert beziehungsweise weitergegeben werden.",
+   "counterexample_de": "Ein nicht aufgezeichnetes Gespräch hat diese Eigenschaft nicht.",
+   "aliases": [
+    {
+     "label_de": "Aufnahme",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Aufzeichnung und Weitergabe gesondert im konkreten Auftrag begrenzen; keine Rechtsfreigabe aus dem Vokabular ableiten.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "exposure.contact",
+   "pref_label_de": "Körperkontakt vorgesehen",
+   "definition_de": "Die bezeichnete Tätigkeit sieht physischen Kontakt zwischen Personen vor.",
+   "counterexample_de": "Im selben Raum mit Abstand arbeiten ist kein Körperkontakt.",
+   "aliases": [
+    {
+     "label_de": "Berührung",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Die Tätigkeit und zulässige Alternative benennen, keine Diagnose oder allgemeine Vermeidungseigenschaft speichern.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "exposure.ranking",
+   "pref_label_de": "Personenbezogener öffentlicher Vergleich",
+   "definition_de": "Leistungen oder Positionen werden zwischen identifizierbaren Beteiligten vor anderen verglichen.",
+   "counterexample_de": "Eine Person vergleicht privat zwei eigene Arbeitsstände.",
+   "aliases": [
+    {
+     "label_de": "öffentliche Rangliste",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Von sachbezogenem Vergleich und individueller Fortschrittsrückmeldung abgrenzen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

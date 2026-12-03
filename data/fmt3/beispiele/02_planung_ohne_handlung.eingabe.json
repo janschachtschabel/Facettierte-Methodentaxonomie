@@ -1,0 +1,14 @@
+{
+ "id": "B02",
+ "text": "Bitte plane verbindlich: Computerraum, 26 Lernende, 90 Minuten.",
+ "absicht": "zielpassung",
+ "angaben": {
+  "geraete": "je_person",
+  "geraete_nutzung": "pflicht",
+  "anzahl": 26,
+  "zeit": 90,
+  "raum": [
+   "schreibplatz"
+  ]
+ }
+}

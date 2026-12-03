@@ -1,0 +1,119 @@
+{
+ "id": "duration_kinds",
+ "version": "3.0.0",
+ "label_de": "Bezugsgröße einer Dauer",
+ "closure": "extensible",
+ "max_terms_in_this_release": 6,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "duration.active",
+   "pref_label_de": "Aktive Bearbeitung",
+   "definition_de": "Zeit der eigenen bezeichneten Bearbeitung.",
+   "counterexample_de": "Warten auf ein Gerät als eigene praktische Bearbeitungszeit rechnen.",
+   "aliases": [
+    {
+     "label_de": "aktive Lernzeit",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Ein angebotener Zeitraum ist noch keine gemessene aktive Lernzeit.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "duration.occupancy",
+   "pref_label_de": "Ressourcenbelegung",
+   "definition_de": "Zeit, während der eine Ressource für diese Nutzung gebunden ist.",
+   "counterexample_de": "Die gesamte Unterrichtsstunde ansetzen, obwohl das Gerät nur kurz belegt ist.",
+   "aliases": [
+    {
+     "label_de": "Belegungszeit",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Kann aktive Bearbeitung, Rüsten oder notwendiges Warten umfassen; Bindung konkretisieren.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "duration.supervised",
+   "pref_label_de": "Gebundene Begleitung",
+   "definition_de": "Zeit, in der die bezeichnete Begleitperson mit einer Tätigkeit gebunden ist.",
+   "counterexample_de": "Rolle Coach als volle dauerhafte Bindung zählen.",
+   "aliases": [
+    {
+     "label_de": "Betreuungszeit",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Entscheidungshoheit und bloße Anwesenheit erzeugen diese Bindung nicht automatisch.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "duration.setup",
+   "pref_label_de": "Rüsten und Wechseln",
+   "definition_de": "Für Aufbau, Übergabe, Orts- oder Rollenwechsel benötigte Zeit.",
+   "counterexample_de": "Eine nicht benötigte pauschale Wechselzeit jeder Aktivität aufschlagen.",
+   "aliases": [
+    {
+     "label_de": "Logistikzeit",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Nur anfallende Schritte zählen; gemeinsam nutzbarer Aufbau nicht mehrfach addieren.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "duration.preparation",
+   "pref_label_de": "Vorbereitung außerhalb der Durchführung",
+   "definition_de": "Aufwand vor der konkreten Durchführung für Aufgaben, Material oder Organisation.",
+   "counterexample_de": "Vorbereitungsstunden als Kalenderdauer der Unterrichtsphase summieren.",
+   "aliases": [
+    {
+     "label_de": "Vorbereitungszeit",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Personenaufwand und verstrichene Kalenderzeit bleiben verschieden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "duration.wait",
+   "pref_label_de": "Wartezeit",
+   "definition_de": "Zeit ohne die bezeichnete eigene Bearbeitung, etwa vor einer Ressourcennutzung.",
+   "counterexample_de": "Eine andere sinnvolle Tätigkeit währenddessen ungeprüft als Warten behandeln.",
+   "aliases": [
+    {
+     "label_de": "Warten",
+     "type": "exact",
+     "automatic_label_normalization": true
+    }
+   ],
+   "distinctions_de": "Wenn eine Parallelaufgabe vorgesehen ist, deren eigene Handlung und Belegung erfassen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

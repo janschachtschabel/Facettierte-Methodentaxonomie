@@ -22,10 +22,20 @@ const TEXTE = [
   'maxTechnik',
   'raum',
   'raumbedarf',
-  'ohneRaumbedarf'
+  'ohneRaumbedarf',
+  // FMT 3.0 (not core search criteria; the catalogue applies them to the 3.0 data, see FMT3_FILTER_SCHLUESSEL)
+  'lernhandlung',
+  'stand3'
 ] as const;
 
-export const KATALOG_FILTER_SCHLUESSEL: readonly string[] = [...TEXTE, ...ZAHLEN, ...SCHALTER, ...LISTEN];
+/** Filters of the catalogue that read the FMT 3.0 data (F03 Lernhandlung, Suchfähigkeit) instead of the core search. */
+export const FMT3_FILTER_SCHLUESSEL = ['lernhandlung', 'stand3'] as const;
+
+/** All URL keys of the catalogue, in a fixed order. */
+const ALLE_SCHLUESSEL: readonly string[] = [...TEXTE, ...ZAHLEN, ...SCHALTER, ...LISTEN];
+
+/** The URL keys that are criteria of the core search (and of GET /api/v1/methods); without the FMT 3.0 filters. */
+export const KATALOG_FILTER_SCHLUESSEL: readonly string[] = ALLE_SCHLUESSEL.filter((k) => !(FMT3_FILTER_SCHLUESSEL as readonly string[]).includes(k));
 
 /** The filters of a catalogue link (core search criteria); unknown keys are ignored. */
 export function filterAusUrl(params: URLSearchParams): SearchCriteria {
@@ -49,7 +59,7 @@ export function filterAusUrl(params: URLSearchParams): SearchCriteria {
 /** The URL parameters of the filters, in a fixed order so that the same filters give the same link. */
 export function filterInUrl(filters: SearchCriteria): URLSearchParams {
   const p = new URLSearchParams();
-  for (const k of KATALOG_FILTER_SCHLUESSEL) {
+  for (const k of ALLE_SCHLUESSEL) {
     const v = filters[k];
     if (v == null || v === '' || v === false) continue;
     if (Array.isArray(v)) {

@@ -1,0 +1,83 @@
+{
+ "id": "feedback_information",
+ "version": "3.0.0",
+ "label_de": "Informationsgehalt einer Rückmeldung",
+ "closure": "extensible",
+ "max_terms_in_this_release": 4,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "feedback.result",
+   "pref_label_de": "Ergebnisinformation",
+   "definition_de": "Die Rückmeldung nennt einen Stand, eine Abweichung oder Richtigkeit ohne notwendigerweise Gründe zu erläutern.",
+   "counterexample_de": "Ein Haken ohne Bezug wird als ausführliche Erklärung dargestellt.",
+   "aliases": [
+    {
+     "label_de": "richtig/falsch",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Ergebnisinformation ist nicht automatisch eine nutzbare Verbesserungsanweisung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "feedback.reason",
+   "pref_label_de": "Erläuterung",
+   "definition_de": "Die Rückmeldung benennt Gründe oder Zusammenhänge für die Einschätzung.",
+   "counterexample_de": "Nur eine Zahl oder Note ausgeben.",
+   "aliases": [
+    {
+     "label_de": "erklärende Rückmeldung",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Eine Erklärung kann ohne konkrete Überarbeitungsentscheidung bleiben.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "feedback.next_step",
+   "pref_label_de": "Konkreter nächster Schritt",
+   "definition_de": "Die Rückmeldung bezeichnet eine bearbeitbare nächste Handlung oder Änderung.",
+   "counterexample_de": "Gut gemacht ohne nächste Handlung als Überarbeitungshinweis zählen.",
+   "aliases": [
+    {
+     "label_de": "Verbesserungshinweis",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Der nächste Schritt muss für den Adressaten und Gegenstand anwendbar sein; seine Durchführung steht separat.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "feedback.prompt",
+   "pref_label_de": "Rückfrage zur Weiterarbeit",
+   "definition_de": "Die Rückmeldung stellt eine auf den Gegenstand bezogene Frage oder einen Denkimpuls.",
+   "counterexample_de": "Eine offene Rückfrage wird als bereits gegebene vollständige Lösung behandelt.",
+   "aliases": [
+    {
+     "label_de": "Denkanstoß",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Frage und direkte Korrektur sind unterschiedliche Hilfen; erlaubte Eigenleistung prüfen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

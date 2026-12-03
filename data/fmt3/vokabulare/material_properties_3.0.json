@@ -1,0 +1,83 @@
+{
+ "id": "material_properties",
+ "version": "3.0.0",
+ "label_de": "Entscheidungsrelevante Informationseigenschaften",
+ "closure": "extensible",
+ "max_terms_in_this_release": 4,
+ "default_decision_use": "descriptive",
+ "notes_de": "",
+ "terms": [
+  {
+   "id": "material.exact_form",
+   "pref_label_de": "Relevante Originalform erhalten",
+   "definition_de": "Die für die Aufgabe nötige genaue Wort-, Zeichen-, Klang- oder Gestaltform ist im Material vorhanden.",
+   "counterexample_de": "Eine inhaltliche Zusammenfassung ersetzt ohne Prüfung die für Formanalyse nötige Originalgestalt.",
+   "aliases": [
+    {
+     "label_de": "Originalform",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Eine vollständige Originaldatei ist nicht immer nötig; ein geeigneter originalgetreuer Ausschnitt kann genügen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "material.source_trace",
+   "pref_label_de": "Quelle und Herkunft nachvollziehbar",
+   "definition_de": "Die für diese Aufgabe verlangte Herkunft lässt sich anhand identifizierter Quellen nachverfolgen.",
+   "counterexample_de": "Ein unzugeordnetes Zitat ohne belastbare Herkunft als quellenkritisch überprüfbar behandeln.",
+   "aliases": [
+    {
+     "label_de": "Quellennachweis",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Quellenangabe beweist nicht deren Wahrheit oder Qualität.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "material.measure_context",
+   "pref_label_de": "Messkontext erhalten",
+   "definition_de": "Einheiten und für die Auswertung benötigte Erhebungsbedingungen sind verfügbar.",
+   "counterexample_de": "Zwei Zahlen ohne Einheiten als unmittelbar vergleichbare Messungen behandeln.",
+   "aliases": [
+    {
+     "label_de": "Messmetadaten",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Welche Bedingungen nötig sind, entscheidet die konkrete Auswertung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  },
+  {
+   "id": "material.steps_visible",
+   "pref_label_de": "Bearbeitungsschritte sichtbar",
+   "definition_de": "Die für den verlangten Nachweis nötigen Zwischenentscheidungen oder Bearbeitungsschritte sind nachvollziehbar.",
+   "counterexample_de": "Nur das Endergebnis als vollständigen Beleg des Lösungswegs ausgeben.",
+   "aliases": [
+    {
+     "label_de": "Lösungsweg dokumentiert",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Sichtbare Schritte beweisen noch keine individuelle Urheberschaft.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ]
+  }
+ ]
+}

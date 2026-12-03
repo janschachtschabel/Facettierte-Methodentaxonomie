@@ -1035,11 +1035,14 @@ code {
 
 @media (max-width: 780px) {
   .diff-grid-2 {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 
 .diff-item-card {
+  /* Bei 390px darf eine lange Zeile die Karte nicht über den Rand schieben (Sichtprüfung Paket 7). */
+  min-width: 0;
+  overflow-wrap: break-word;
   padding: 15px 16px;
   border-radius: var(--radius);
   background: var(--paper);
@@ -1326,6 +1329,21 @@ code {
 .tg-gruppe-kopf {
   font-family: var(--display);
   font-size: 15px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+}
+.tg-anzahl {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: var(--ink-2);
+}
+.tg-anzahl input {
+  width: 88px;
+  min-height: 36px;
 }
 .tg-kann {
   border: 0;

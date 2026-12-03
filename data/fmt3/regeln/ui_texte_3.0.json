@@ -1,0 +1,133 @@
+{
+ "id": "fmt-ui-texte",
+ "version": "3.0.0",
+ "stand": "2026-12-02",
+ "zweck": "Verbindliche Oberflächentexte für die Methodensuche (Q-R07, Q-Z09). Die App zeigt Klassen, Ursachen, Datengrundlage, Zusagegrenzen und Rückfragen mit diesen Texten oder mit Texten, die dieselbe Prüfung bestehen (verbotene_wendungen, Klassenregel).",
+ "regel": [
+  "Die Klassenbezeichnung ist der Name der Zusageklasse; keine Umbenennung in Eignungs- oder Empfehlungsworte.",
+  "Nur 'gestützt' darf als Passung beschrieben werden; 'zu klären', 'Idee' und 'Konflikt' nie mit 'passt', 'geeignet' oder 'empfohlen'.",
+  "Keine Aussage über Lernwirksamkeit, Qualität oder Rangordnung von Methoden außer der benannten Rangfolge.",
+  "Die Zusagegrenzen stehen sichtbar bei jeder Ergebnisliste.",
+  "Ungeprüfte Katalogangaben werden als ungeprüft gekennzeichnet."
+ ],
+ "klassen": {
+  "gestützt": {
+   "label": "Gestützt",
+   "erklaerung": "Alle verbindlichen Bedingungen sind mit geprüften Angaben erfüllt. Das sagt nichts über die Lernwirksamkeit."
+  },
+  "zu klären": {
+   "label": "Zu klären",
+   "erklaerung": "Mindestens eine verbindliche Bedingung lässt sich mit den vorhandenen Angaben noch nicht prüfen. Was offen ist, steht darunter."
+  },
+  "gestützt mit Vorbehalt": {
+   "label": "Gestützt mit Vorbehalt",
+   "erklaerung": "Alle verbindlichen Bedingungen sind erfüllt. Ein Wunsch ist aber nicht erfüllt oder nicht belegt, oder der Methodenkatalog nennt einen Vorbehalt."
+  },
+  "Idee": {
+   "label": "Idee",
+   "erklaerung": "Anregung ohne Prüfung der Zielpassung, weil keine Tätigkeit der Lernenden angegeben ist."
+  },
+  "Konflikt": {
+   "label": "Konflikt",
+   "erklaerung": "Mindestens eine verbindliche Bedingung ist nach geprüften Angaben nicht erfüllt."
+  }
+ },
+ "ursachen": {
+  "praeferenzkonflikte": {
+   "label": "Wunsch nicht erfüllt",
+   "vorlage": "Ihr Wunsch „{wunsch}“ ist bei dieser Methode nicht erfüllt."
+  },
+  "katalogvorbehalte": {
+   "label": "Hinweis aus dem Methodenkatalog",
+   "vorlage": "Der Methodenkatalog nennt: {hinweis}"
+  },
+  "wuensche_unbelegt": {
+   "label": "Wunsch nicht belegt",
+   "vorlage": "Für Ihren Wunsch „{wunsch}“ fehlt bei dieser Methode eine Angabe."
+  },
+  "offen": {
+   "label": "Noch offen",
+   "vorlage": "Noch offen: {bedingung}"
+  }
+ },
+ "datengrundlage": {
+  "geprüft": "Fachlich geprüfte Katalogangaben",
+  "teilweise geprüft": "Teilweise fachlich geprüfte Katalogangaben",
+  "ungeprüft": "Ungeprüfte Katalogangaben"
+ },
+ "zusagegrenzen": {
+  "profil": "Methodensuche (Stufe 1)",
+  "plan": "Es wird kein Ablauf und kein Gesamtplan zugesagt; Ablaufvorlagen sind ungeprüft (Stufe 2).",
+  "teilgruppen": "Zugang je Teilgruppe wird geprüft; Anpassungen und ihre Zielwirkung werden nicht geplant (Stufe 2).",
+  "lernwirksamkeit": "Keine Aussage über Lernwirksamkeit.",
+  "didaktik": "Didaktische Hinweise und Vorbehalte, keine didaktische Eignungsprüfung."
+ },
+ "rueckfragen": {
+  "actions": "Welche Tätigkeit sollen die Lernenden selbst ausführen?",
+  "participants": "Wie viele Lernende nehmen teil?",
+  "available_time_seconds": "Wie viel Zeit steht zur Verfügung?",
+  "resource_capabilities": "Welche Raumausstattung gibt es (Schreibplätze, Stellfläche, Fachausstattung)?",
+  "devices": "Wie viele Geräte stehen den Lernenden zur Verfügung?",
+  "network": "Gibt es einen Internetzugang?",
+  "supports_writing": "Können alle Lernenden schreiben?",
+  "supports_reading": "Können alle Lernenden lesen?",
+  "safety_cleared": "Sind die Sicherheitsvoraussetzungen (z. B. Unterweisung, Aufsicht) erfüllt?",
+  "supervisors": "Wie viele Lehrende oder Aufsichtspersonen sind da?",
+  "prior_knowledge": "Wie gut kennen die Lernenden den Gegenstand schon?",
+  "education_context": "Welche Stufe oder welcher Bildungsbereich?"
+ },
+ "verbotene_wendungen": [
+  "wirksam",
+  "wirksamkeit",
+  "garantiert",
+  "empfohlen",
+  "empfehlen",
+  "beste",
+  "optimal",
+  "ideal",
+  "bewährt",
+  "wissenschaftlich belegt",
+  "evidenzbasiert",
+  "nachweislich",
+  "erfolgreich"
+ ],
+ "erlaubte_ausnahmen": [
+  "Keine Aussage über Lernwirksamkeit.",
+  "Das sagt nichts über die Lernwirksamkeit."
+ ],
+ "nicht_gestuetzt_verboten": [
+  "passt",
+  "passend",
+  "geeignet",
+  "empfohlen"
+ ],
+ "differenzierung": {
+  "regel": "Für eine Teilgruppe wird nur 'Anpassung geprüft' angezeigt, wenn differenzierung30.pruefe für sie stand 'gestützt' liefert: Zielerhaltung, Durchführbarkeit und fachliche Eignung mit geprüftem Beleg (D7). Sonst bleibt die Zusage der Methode für die Lerngruppe bestehen und die Teilgruppe wird ausdrücklich als offen genannt, mit den Gründen (Q-N08).",
+  "status": {
+   "gedeckt": "Anpassung geprüft: gleiche Tätigkeit, anderer Zugang oder Hilfe.",
+   "gedeckt mit Zieländerung (Zustimmung)": "Anpassung mit geänderter Tätigkeit, von Ihnen bestätigt. Die Teilgruppe arbeitet an einem anderen Ziel.",
+   "offen": "Anpassung nicht geprüft: Es ist nicht angegeben, was die Teilgruppe dabei selbst tut.",
+   "nicht gedeckt": "Für diesen Bedarf liegt keine zulässige Anpassung vor."
+  },
+  "zielhandlung_passt_anpassung_ungeprueft": "Die Methode ist für die Tätigkeit der Lerngruppe gestützt. Die Anpassung für {teilgruppe} ist nicht geprüft.",
+  "passive_rolle": "Zuschauen oder Protokollieren ersetzt die Tätigkeit nicht. Bitte zuerst einen anderen Zugang oder eine Hilfe wählen.",
+  "hilfe_unzulaessig": "Diese Hilfe übernimmt, was geübt oder geprüft werden soll.",
+  "befunde": {
+   "zielerhaltung": "Die Teilgruppe führt die verlangte Tätigkeit selbst aus.",
+   "durchfuehrbarkeit_konflikt": "Diese Anpassung braucht eine Ressource, die gleichzeitig schon anders belegt ist.",
+   "eignung_unbelegt": "Dass diese Anpassung den Bedarf deckt, ist noch nicht fachlich geprüft.",
+   "eignung_belegt": "Die Eignung der Anpassung ist fachlich geprüft."
+  },
+  "stand": {
+   "gestützt": "Anpassung geprüft.",
+   "zu klären": "Anpassung noch zu klären; Gründe siehe unten.",
+   "nicht gedeckt": "Für diesen Bedarf liegt keine zulässige Anpassung vor."
+  }
+ },
+ "datenschutz": {
+  "regel": "Keine Angaben über einzelne Lernende (Namen, Diagnosen, Noten, Förderbedarfe einzelner Personen). Teilgruppen nur als Anzahl mit Bedarf (Eingabevertrag, Grundsatz Datenminimierung). Die App weist im Freitextfeld darauf hin und übernimmt keine Namen in gespeicherte Anfragen (Q-N23).",
+  "hinweis_freitext": "Bitte keine Namen oder persönlichen Angaben zu einzelnen Lernenden eintragen. Für Bedarfe genügt die Anzahl, zum Beispiel „2 Lernende nutzen einen Rollstuhl“.",
+  "beispiel_zulaessig": "2 Lernende hören schlecht.",
+  "beispiel_unzulaessig": "Max hat ADHS und Lisa eine Lese-Rechtschreib-Schwäche."
+ }
+}
