@@ -27,8 +27,10 @@ const MIN_SINGLE = 6; // single-word aliases shorter than this are everyday word
 const MIN_COMPOUND_TAIL = 9; // "experiment" may end a compound ("Schülerexperimente"); short aliases may not
 const GENERIC_TAIL = new Set(['methode', 'diskussion', 'technik', 'runde', 'verfahren', 'activity', 'modell', 'prinzip']);
 // Everyday words that are a synonym of one specific method in the catalogue but usually mean something broader.
-const AMBIGUOUS = new Set(['vortrag', 'diskussion', 'ubung', 'projekt', 'prasentation', 'feedback', 'gesprach', 'vorlesen', 'spielform']);
+const AMBIGUOUS = new Set(['vortrag', 'diskussion', 'ubung', 'projekt', 'prasentation', 'feedback', 'gesprach', 'vorlesen', 'spielform', 'gruppenarbeit', 'partnerarbeit', 'einzelarbeit', 'kontroverse']);
 const INFLECTION = /^(?:e|en|er|es|s|n|ern|ens)?$/;
+// Leading adjectives that teachers usually leave out („Offenes Stationenlernen“ is called „Stationenlernen“).
+const LEADING_ADJECTIVE = /^(?:offen|strukturiert|klassisch|geleitet|frei|digital|kollaborativ|kooperativ|gemeinsam|dialogisch|kreativ)(?:e|er|es|en)?$/;
 
 const tokens = (s: string) =>
   foldDe(s)
@@ -57,6 +59,10 @@ export function createMentionDetector(data: FmtData): FmtMentionDetector {
     const paren = /^(.*?)\s*\(([^)]*)\)\s*$/.exec(b.name);
     const main = paren ? paren[1] : b.name;
     add(b.kennung, main, true);
+    // The core of a two-word name after a leading adjective, as a synonym; only long cores (compounds), so that
+    // „Kooperatives Lernen“ or „Freier Abruf“ do not turn the everyday words „Lernen“ or „Abruf“ into a mention.
+    const mainWords = tokens(main);
+    if (mainWords.length === 2 && LEADING_ADJECTIVE.test(mainWords[0]) && mainWords[1].length >= MIN_COMPOUND_TAIL) add(b.kennung, mainWords[1], false);
     // "Vokabeltest / Schriftliche Kurzkontrolle" is called by either part (as a synonym: a part may be an everyday word).
     if (main.includes(' / ')) main.split(' / ').forEach((part) => add(b.kennung, part, false));
     if (paren) add(b.kennung, paren[2], false);

@@ -105,7 +105,7 @@ describe('Oberflächenregeln FMT 3.0 auf Methodendetail, Katalog und Vergleich',
         </MemoryRouter>
       </Fmt3Provider>
     );
-    fireEvent.click(screen.getByRole('button', { name: /Alle Facetten/ }));
+    fireEvent.click(screen.getByRole('button', { name: /Weitere Filter/ }));
     expect(screen.getAllByRole('article').length).toBeGreaterThan(0);
     expect(pruefe(`Katalog ${url} (Karten)`)).toEqual([]);
     fireEvent.click(screen.getByRole('button', { name: 'Tabelle' }));
@@ -277,16 +277,16 @@ describe('Oberflächenregeln FMT 3.0 im Baukasten', () => {
     expect(document.querySelector('[data-fmt3-bereich="tausch"]')).toBeTruthy();
     expect(pruefeBereiche('Arbeitsfläche')).toEqual([]);
     expect(pruefe('Arbeitsfläche')).toEqual([]);
-    // Teilgruppen als Blatt (früher Schritt 3), mit einer eingeschalteten Spur und den Befunden je Phase.
-    fireEvent.click(screen.getAllByRole('button', { name: /^Teilgruppen (einrichten|bearbeiten)$/ })[0]);
+    // Schritt 3 Teilgruppen: eine eingeschaltete Spur, die Vorschläge kommen von selbst.
+    fireEvent.click(schritt(3));
     fireEvent.click(screen.getByRole('button', { name: /DaZ \/ Sprachförderung/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Vorgehen an die Teilgruppen anpassen' }));
+    await screen.findByRole('table', { name: 'Teilgruppen je Phase' });
     expect(pruefeBereiche('Schritt 3')).toEqual([]);
-    fireEvent.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Schließen' }));
+    fireEvent.click(schritt(2));
     expect(document.querySelector('[data-fmt3-bereich="rueckfrage"], [data-fmt3-bereich="katalog"]')).toBeTruthy();
     expect(pruefeBereiche('Arbeitsfläche mit Teilgruppe')).toEqual([]);
     // Szenario: Vorschau und Entwurf.
-    fireEvent.click(schritt(3));
+    fireEvent.click(schritt(4));
     expect(pruefeBereiche('Szenario')).toEqual([]);
     vi.unstubAllGlobals();
   }, 60_000);

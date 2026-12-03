@@ -1,4 +1,6 @@
-import type { MethodAdjustment, Passungsregel, PhasenAntwort } from '@fmt/core';
+import { type MethodAdjustment, type Passungsregel, type PhasenAntwort } from '@fmt/core';
+import { InfoKnopf } from './InfoKnopf.js';
+import { hilfeEtikett } from './baukasten/TeilgruppenBahnen.js';
 import { belegOhneQuelle, belegZeile, hilfeUebernommen, sichtbareHilfen, type TeilgruppenPruefung } from '../planner/differentiationFlow.js';
 import { nenntMerkmale } from '../planner/gruppen.js';
 import { regelZeile } from '../planner/regelmeldung.js';
@@ -127,7 +129,18 @@ export function TeilgruppenEntscheidung({
                   return (
                     <li key={a.stepKey} className={`tg-karte tg-karte-${a.antwort}`}>
                       <span className="muted tg-karte-phase">Phase {phase}</span>
-                      <strong className="tg-karte-titel">{ANTWORT_TITEL[a.antwort]}</strong>
+                      <strong className="tg-karte-titel">
+                        {ANTWORT_TITEL[a.antwort]}
+                        {a.antwort === 'hilfe' && a.hilfen.length > 0 && (
+                          <>
+                            {' '}
+                            {(() => {
+                              const h = hilfeEtikett(a.hilfen, row?.methodName);
+                              return <InfoKnopf thema={h.thema}>{h.text}</InfoKnopf>;
+                            })()}
+                          </>
+                        )}
+                      </strong>
                       {a.antwort === 'passt' && (
                         <>
                           <div className="muted tg-klein">{belegOhneQuelle(a.grund)}</div>

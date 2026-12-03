@@ -214,7 +214,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
               1. Lenkung ist nicht Aktivität (alle {katalogZahlenText(blocks)} im Raum
               {hasHighlight ? ` · ${fgBlocks.length} hervorgehoben` : ''})
             </h3>
-            <p className="muted" style={{ fontSize: 14.5, margin: '4px 0 0', maxWidth: '72ch' }}>
+            <p className="muted" style={{ fontSize: 14.5, margin: '4px 0 0', maxWidth: 'var(--prosa)' }}>
               Anleitungsgrad (B1) und Engagementmodus (A2) sind unabhängig kodiert. Alle {katalogZahlenText(blocks)} bleiben stets sichtbar; Auswahl hebt Teilmengen hervor.
             </p>
           </div>
@@ -440,7 +440,7 @@ export function CatalogAnalytics({ bundle, valuesOf, labelOf }: Props) {
       {/* 2. Heatmap: Reichweite x Lernfunktion */}
       <div className="card" style={{ padding: 18 }}>
         <h3 style={{ margin: 0 }}>2. Abdeckungs-Heatmap: Reichweite (R1–R4) × Lernfunktion (A1)</h3>
-        <p className="muted" style={{ fontSize: 14.5, margin: '4px 0 12px', maxWidth: '72ch' }}>
+        <p className="muted" style={{ fontSize: 14.5, margin: '4px 0 12px', maxWidth: 'var(--prosa)' }}>
           Zeigt auf einen Blick, wie viele Bausteine je Granularitätsstufe und Lernfunktion zur Verfügung stehen. Klick auf eine Zelle filtert den Katalog direkt.
         </p>
         <div className="scroll">

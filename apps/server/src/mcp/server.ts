@@ -51,7 +51,8 @@ import {
   SCORE_LIMIT
 } from '../eingaben.js';
 import { loadConfig, type ServerConfig } from '../config.js';
-import { searchWloOer, setWloAreaLookup, setWloSubjectLookup } from '../routes/oer.js';
+import { KACHEL_FELDER, WLO_INHALTSTYPEN, searchWloOer, setWloAreaLookup, setWloSubjectLookup } from '../routes/oer.js';
+import { WLO_PRO_PHASE } from '../wlo-plan.js';
 import { elaborateScenarioCore, generateMaterialCore } from '../routes/assistant.js';
 import {
   buildAdaptScenarioZeroLlm,
@@ -497,7 +498,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
   // 8. search_wlo_oer (WLO Prod instance, always returning wwwurl!)
   server.tool(
     'search_wlo_oer',
-    'Sucht freie Bildungsmaterialien (OER) live auf der WirLernenOnline-Produktionsinstanz (redaktion.openeduhub.net) mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs. Liefert für jeden Treffer explizit die wwwurl.',
+    `Sucht freie Bildungsmaterialien (OER) live auf der WirLernenOnline-Produktionsinstanz (redaktion.openeduhub.net) mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs. Jeder Treffer trägt das Kachel-Format (${KACHEL_FELDER.join(', ')}; fehlende Werte null bzw. leere Liste) und dazu die bisherigen Felder (title, description, url, previewUrl, license …); wwwurl ist der direkte Link. \`einordnung\` sagt einmal je Antwort, was die Treffer sind: Treffer der Suche zu Thema, Fach und Bildungsstufe, nicht fachlich auf eine Methode geprüft.`,
     {
       query: z.string().max(MAX_TEXT_CHARS).describe('Suchbegriff oder Thema (z. B. "Bruchrechnen", "Dichte", "Fotosynthese")'),
       fach: z.string().max(MAX_TEXT_CHARS).optional().describe('Fachname (z. B. "Mathematik", "Physik", "Biologie", "Deutsch")'),
@@ -505,9 +506,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
         .optional()
         .describe('FMT-Fachbereich. Ohne erkanntes Einzelfach filtert die Suche nach allen OEH-Fächern dieses Bereichs.'),
       bildungsstufe: code('bildungsstufe').optional(),
-      inhaltstyp: z
-        .enum(['arbeitsblatt', 'uebung', 'video', 'interaktiv', 'experiment', 'quiz', 'rollenspiel', 'fallstudie', 'handout', 'lernspiel'])
-        .optional(),
+      inhaltstyp: z.enum(WLO_INHALTSTYPEN).optional(),
       nurOffeneLizenz: z.boolean().optional().default(false),
       maxItems: z.number().int().min(1).max(15).optional().default(6)
     },
@@ -618,7 +617,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
   // 10. build_scenario_plan (Ultra-fast Zero-LLM pre-filtering + matrix + optional WLO OER + caller LLM briefing!)
   server.tool(
     'build_scenario_plan',
-    'Komponiert in <5 ms ohne Server-LLM ein vollständiges, R-00..R-12-geprüftes Lehr-/Lernszenario (FMT-Methodenablauf, methodenDetails mit Durchführungsschritten/Risiken/Evidenz, technik-gefilterte Binnendifferenzierungsmatrix, zeitkonsistente thematischeTabelle, `teilgruppenMethoden` und `zusatzphasen` als Vorschläge wie Schritt 3 des Baukastens, `verbindlicheUmsetzungsregeln`; mit `umfang: "voll"` zusätzlich `llmBriefing` und JSON-LD `maschinenlesbar` für den Baukasten-Import). WICHTIG FÜR CLIENT-LLMs: Die zurückgegebenen FMT-Methoden (inkl. Durchführungsschritten, Kernkomponenten, Status, Risiken & Evidenz mit Geltung) methodentreu aufs Thema übertragen und exakte Phasendauern aus `thematischeTabelle` beibehalten; Abweichungen explizit kennzeichnen. Ohne Zeitangabe wird eine Stunde von 45 Minuten geplant; reicht das Zeitbudget für keinen Ablauf, antwortet das Tool mit `modus: "phase"` und Methodenvorschlägen für eine Phase. Die Antwort nennt pflichtangaben (fehlt, angenommen) und regelmeldungen (Passungsregeln mit Wirkung und Grundlage). Nimmt alle Anfragefelder des Kerns an wie REST /plan.' +
+    'Komponiert in <5 ms ohne Server-LLM ein vollständiges, R-00..R-12-geprüftes Lehr-/Lernszenario (FMT-Methodenablauf, methodenDetails mit Durchführungsschritten/Risiken/Evidenz, technik-gefilterte Binnendifferenzierungsmatrix, zeitkonsistente thematischeTabelle, `teilgruppenMethoden` und `zusatzphasen` als Vorschläge wie Schritt 3 des Baukastens, `verbindlicheUmsetzungsregeln`; mit `umfang: "voll"` zusätzlich `llmBriefing` und JSON-LD `maschinenlesbar` für den Baukasten-Import). WICHTIG FÜR CLIENT-LLMs: Die zurückgegebenen FMT-Methoden (inkl. Durchführungsschritten, Kernkomponenten, Status, Risiken & Evidenz mit Geltung) methodentreu aufs Thema übertragen und exakte Phasendauern aus `thematischeTabelle` beibehalten; Abweichungen explizit kennzeichnen. Ohne Zeitangabe wird eine Stunde von 45 Minuten geplant; reicht das Zeitbudget für keinen Ablauf, antwortet das Tool mit `modus: "phase"` und Methodenvorschlägen für eine Phase. Die Antwort nennt pflichtangaben (fehlt, angenommen) und regelmeldungen (Passungsregeln mit Wirkung und Grundlage). Nimmt alle Anfragefelder des Kerns an wie REST /plan. Mit `wlo: true` oder `wlo: { proPhase: n }` kommen je Phase bis zu n WLO-Inhalte im Kachel-Format (Vorschaubild, Titel, Beschreibung, Schlagworte, Inhaltstyp, Fach, Bildungsstufe, Lizenz, wwwurl) unter `methodenDetails[].wloTreffer`; das dauert dann einige Sekunden.' +
       ` Erfrage beim Nutzer: ${PFLICHT} sowie Teilgruppen mit Anzahl und Merkmalen; wenn bekannt ${OPTIONAL}. ${RUECKFRAGE} ${fmt3.FMT3_ABLAUF_HINWEIS}`,
     {
       // Every core request field (modus is set by the plan); the entries below refine the descriptions.
@@ -644,6 +643,8 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
       maxTechnik: code('maxTechnik').optional(),
       maxVorbereitung: zahl('maxVorbereitung').optional(),
       variante: zahl('variante').optional().describe('0 = erster Vorschlag; 1, 2, … liefern den nächsten gleichwertigen Vorschlag zum selben Text'),
+      handlung: z.string().optional().describe('Lernhandlung aus FMT 3.0 (Vokabular actions, act.*, siehe fmt3_contract): ohne Zielart wählt sie den Ablauf (z. B. Verfahren ausführen → Prozeduren üben), im ersten Hauptschritt steht eine Methode mit passender Lernhandlung vorn, wenn sie dort passt; schließt nichts aus'),
+      handlung2: z.string().optional().describe('Zweite Lernhandlung (act.*), nur zusammen mit handlung'),
       ohneInternet: z.boolean().optional(),
       ohneKI: z.boolean().optional(),
       zielart: code('zielart').optional().describe('Art des Lernziels: fakten, konzepte, prozeduren, problemloesen, bewegung, kondition, urteilen, gestalten, handlung'),
@@ -660,7 +661,17 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
       begleitziel: codes('begleitziel')
         .optional()
         .describe('Was nebenbei gefördert werden soll (sprache, sozial, selbstregulation); wählt nie die Kette, ordnet nur unter gleichwertigen Methoden; die Antwort nennt begleitstrang (kurze Methode am Ende, ein Vorschlag, nicht im Ablauf)'),
-      includeWloOer: z.boolean().optional().default(false).describe('Optional: Live-WLO-OER-Suche (mit wwwurl); false für <5 ms Antwortzeit'),
+      includeWloOer: z
+        .boolean()
+        .optional()
+        .default(false)
+        .describe('Optional, älter: eine Liste von WLO-Treffern für den ganzen Plan (wloOerRessourcen); für Treffer je Phase den Parameter wlo nutzen'),
+      wlo: z
+        .union([z.boolean(), z.object({ proPhase: z.number().int().min(1).max(WLO_PRO_PHASE.max).optional() }).strict()])
+        .optional()
+        .describe(
+          `Optional (Voreinstellung aus): WLO-Inhalte je Phase. true oder { proPhase: n } (Voreinstellung ${WLO_PRO_PHASE.voreinstellung}, höchstens ${WLO_PRO_PHASE.max}): jede Zeile von methodenDetails bekommt wloTreffer mit bis zu n Treffern im Kachel-Format (${KACHEL_FELDER.join(', ')}), gesucht mit Thema, Fach und Bildungsstufe des Plans und einem Inhaltstyp nach der Funktion der Phase; der Block wlo nennt Quelle, einordnung und suchangaben. Ist WLO nicht erreichbar, kommt der Plan trotzdem, mit wlo.fehler statt Treffern.`
+        ),
       umfang: z
         .enum(['kompakt', 'voll'])
         .optional()
@@ -969,7 +980,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
   // 14. adapt_scenario (Standalone & FMT-integrated Zero-LLM differentiation + UDL + conflict resolution)
   server.tool(
     'adapt_scenario',
-    'Eigenständiges Binnendifferenzierungs- & Anpassungs-Tool (vollständig unabhängig von build_scenario_plan nutzbar!): Nutze dieses Tool immer, wenn ein freies Unterrichtsszenario, eine einzelne FMT-Methode (`baustein`) oder ein FMT-Arrangement an konkrete Lernvoraussetzungen (z. B. DaZ, ADHS, LRS, Förderbedarf, geringes Vorwissen, schüchtern, Motorik, Leistungsstarke) angepasst werden soll. Liefert in <5 ms deterministisch: gemeinsame UDL-Basis, Zielkonflikte mit Auflösungsstrategien, teilgruppenspezifische Maßnahmen (-100..+100 %) mit Umsetzungsimpuls, methodentreuen Phasen-Kontext (`methodenKontext` inkl. Kernkomponente & Anpassungshinweis), passende/alternative FMT-Methoden, `teilgruppenMethoden` (parallele Methode für eine Teilgruppe, wo die geplante schlecht passt; die Regelgruppe mit id "regel" behält den Plan) und `zusatzphasen` (kurze Phasen für alle am Anfang oder Ende) wie Schritt 3 des Baukastens, sowie ein fertiges `llmBriefing`. Je Gruppe und Phase nennt `teilgruppenImpulse` die Antwort (`antwort`: passt, hilfe = die geplante Methode bleibt und die Gruppe bekommt eine Hilfe, oder tausch gegen eine gleichwertige Methode) mit `beleg` (Merkmal, Grundlage, Quelle), `hilfen` (je mit `abbau`, wann sie entfallen) und `alternativeMethoden` (nur beim Tausch). Steht `ohneMethode: true` (freier Text ohne geplante FMT-Methode), wurde keine Passung geprüft: `antwort: hilfe` nennt dann nur die Hilfen der Matrix für die Gruppe, keine Entscheidung über eine Methode. `teilgruppenHilfen`, `gesperrt` (Merkmale ohne Beleg, z. B. Lerntypen; kein Fehler) und `regelmeldungen` stehen immer auf oberster Ebene. Die Situation der Stunde (`anfrage` oder raum, ohneSchrift, termine … auf oberster Ebene) und `lehrende` prüfen, ob eine parallele Methode ihren Bedarf im selben Rahmen deckt; dieselbe Prüfung wie REST /adapt. Erfrage beim Nutzer: Teilgruppen mit Anzahl und Merkmalen (z. B. DaZ, liest noch nicht, kann sich nicht frei bewegen), Raum und Zahl der Lehrenden; beschreibe Gruppen, keine einzelnen Lernenden. ' +
+    'Eigenständiges Binnendifferenzierungs- & Anpassungs-Tool (vollständig unabhängig von build_scenario_plan nutzbar!): Nutze dieses Tool immer, wenn ein freies Unterrichtsszenario, eine einzelne FMT-Methode (`baustein`) oder ein FMT-Arrangement an konkrete Lernvoraussetzungen (z. B. DaZ, ADHS, LRS, Förderbedarf, geringes Vorwissen, schüchtern, Motorik, Leistungsstarke) angepasst werden soll. Liefert in <5 ms deterministisch: gemeinsame UDL-Basis, Zielkonflikte mit Auflösungsstrategien, teilgruppenspezifische Maßnahmen (-100..+100 %) mit Umsetzungsimpuls, methodentreuen Phasen-Kontext (`methodenKontext` inkl. Kernkomponente & Anpassungshinweis), passende/alternative FMT-Methoden, `teilgruppenMethoden` (parallele Methode für eine Teilgruppe, wo die geplante schlecht passt; die Regelgruppe mit id "regel" behält den Plan) und `zusatzphasen` (kurze Phasen für alle am Anfang oder Ende) wie Schritt 3 des Baukastens, sowie ein fertiges `llmBriefing`. Je Gruppe und Phase nennt `teilgruppenImpulse` die Antwort (`antwort`: passt, hilfe = die geplante Methode bleibt und die Gruppe bekommt eine Hilfe, oder tausch gegen eine gleichwertige Methode) mit `beleg` (Merkmal, Grundlage, Quelle), `hilfen` (je mit `abbau`, wann sie entfallen; Hilfen mit `bezug: methode` sind aus dem abgeleitet, was die Methode verlangt, die übrigen sind allgemein: für die Gruppe in jeder Methode gleich, vor dem Einsatz an die Methode anpassen; `geltung` in `teilgruppenHilfen` sagt methode, allgemein oder gemischt) und `alternativeMethoden` (nur beim Tausch). Steht `ohneMethode: true` (freier Text ohne geplante FMT-Methode), wurde keine Passung geprüft: `antwort: hilfe` nennt dann nur die Hilfen der Matrix für die Gruppe, keine Entscheidung über eine Methode. `teilgruppenHilfen`, `gesperrt` (Merkmale ohne Beleg, z. B. Lerntypen; kein Fehler) und `regelmeldungen` stehen immer auf oberster Ebene. Die Situation der Stunde (`anfrage` oder raum, ohneSchrift, termine … auf oberster Ebene) und `lehrende` prüfen, ob eine parallele Methode ihren Bedarf im selben Rahmen deckt; dieselbe Prüfung wie REST /adapt. Erfrage beim Nutzer: Teilgruppen mit Anzahl und Merkmalen (z. B. DaZ, liest noch nicht, kann sich nicht frei bewegen), Raum und Zahl der Lehrenden; beschreibe Gruppen, keine einzelnen Lernenden. ' +
       fmt3.FMT3_ABLAUF_HINWEIS,
     {
       scenarioText: z.string().max(MAX_TEXT_CHARS).optional().describe('Freitext-Beschreibung des vorhandenen Unterrichtsszenarios oder Entwurfs'),

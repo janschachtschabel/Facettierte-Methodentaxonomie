@@ -286,6 +286,16 @@ Liefert in `< 5 ms` (mit Model2Vec ~30–45 ms):
 - `thematischeTabelle` (deterministische Basistabelle),
 - `llmBriefing` (`systemPrompt` + `userPrompt` inkl. vorselektierter FMT-Methodendaten & 4 Leitplanken für das Enduser-LLM).
 
+### WLO-Inhalte je Phase (`wlo`)
+
+Mit `"wlo": true` oder `"wlo": { "proPhase": n }` (Voreinstellung 3, höchstens 6; ohne Angabe aus) sucht `/plan` (ebenso `build_scenario_plan`) auf WirLernenOnline und hängt an jede Zeile von `methodenDetails` das Feld `wloTreffer` mit bis zu n Treffern im Kachel-Format (`id`, `titel`, `beschreibung`, `vorschaubild`, `schlagworte`, `inhaltstyp`, `fach`, `bildungsstufe`, `lizenz`, `wwwurl`, `quelle`). Der Block `wlo` nennt `quelle`, `einordnung` und `suchangaben`. Der Server braucht dafür ausgehenden HTTPS-Zugang zu `redaktion.openeduhub.net`; ohne ihn (oder bei Zeitüberschreitung: 9 s je Suche, 15 s gesamt, höchstens drei Suchen gleichzeitig) kommt der Plan trotzdem, mit `wlo.fehler` statt Treffern. Die Antwort dauert mit `wlo` einige Sekunden statt Millisekunden. Das Schema steht in `GET /api/v1/openapi` (`WloKachel`, `WloPlanBlock`).
+
+```bash
+curl -s -X POST http://localhost:8080/api/v1/plan \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Mathematik Klasse 6, Bruchrechnung, 45 Minuten","wlo":{"proPhase":2}}'
+```
+
 ### Hybride Freitext-Klassifikation (`POST /api/v1/classify`)
 
 ```bash
@@ -323,9 +333,9 @@ curl -s -X POST http://localhost:8080/api/v1/assistant/briefing \
 5. `validate_arrangement` – Prüft ein Arrangement gegen `R-00` bis `R-12` mit Grundlage (`formal`, `[E]`, `[S]`, `[A]`); mit `situation` zusätzlich die Passungsregeln dieses (auch von Hand geänderten) Ablaufs als `regelmeldungen`
 6. `suggest_replacements` – Ersatzkandidaten an einem Knotenpfad, live gegen `R-00` bis `R-12` geprüft; mit der Situation nur Kandidaten, deren Bedarf gedeckt ist, dazu `ausgeschlossen`: bis zu 20 übrige Methoden mit baustein, merkmal und grund, `ausgeschlossenGesamt` ihre Zahl
 7. `list_vocabularies` – Alle Vokabulare, W-Felder, Arten und Merkmale, Funktionsketten mit Schritten, Passungsregeln, Planungsprofile, Teilgruppen-Tabelle, Raumtypen, Zielarten, Personas, Anfragefelder und die Zahl der Methoden und Hilfen (wie REST `/meta`)
-8. `search_wlo_oer` – Live-OER-Suche auf WirLernenOnline (`redaktion.openeduhub.net`) mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs; jeder Treffer mit `wwwurl`
+8. `search_wlo_oer` – Live-OER-Suche auf WirLernenOnline (`redaktion.openeduhub.net`) mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs; jeder Treffer im Kachel-Format (`titel`, `beschreibung`, `vorschaubild`, `schlagworte`, `inhaltstyp`, `fach`, `bildungsstufe`, `lizenz`, `wwwurl`, `quelle`, `id`)
 9. `score_differentiation_matrix` – Binnendifferenzierungsmatrix (115 Ausprägungen × 172 Maßnahmen, −100..+100 %) nach Schnellprofil, Persona oder eigenen Werten; mit Baustein geprüfte alternative Methoden für die Teilgruppe (`alternativenPruefung`)
-10. `build_scenario_plan` – Vollständiges, `R-00`..`R-12`-geprüftes Szenario ohne Server-LLM (Ablauf, `methodenDetails`, Matrix, `thematischeTabelle`, `teilgruppenMethoden`, `zusatzphasen`); `umfang: "voll"` ergänzt `llmBriefing` und `maschinenlesbar`
+10. `build_scenario_plan` – Vollständiges, `R-00`..`R-12`-geprüftes Szenario ohne Server-LLM (Ablauf, `methodenDetails`, Matrix, `thematischeTabelle`, `teilgruppenMethoden`, `zusatzphasen`); `umfang: "voll"` ergänzt `llmBriefing` und `maschinenlesbar`; mit `wlo: true` oder `wlo: { proPhase: n }` je Phase bis zu n WLO-Inhalte im Kachel-Format (`methodenDetails[].wloTreffer`)
 11. `elaborate_scenario` – Verlaufstabelle und Entwurf mit sieben Kernfeldern in den Begriffen des Planungsprofils, dazu ein gefiltertes `llmBriefing`; `regelmeldungen` aus dem Plan stehen unter Reflexion
 12. `generate_phase_material` – Druckfertige Material-Strukturvorlage (7 Typen) zu einer Methode, Hilfe oder Methode des Begleitstrangs, mit gestuften Hilfen je Lerngruppe und `llmBriefing`
 13. `classify_scenario_text` – Freitext-Klassifikation ohne LLM (Regeln, BM25/Trigram, optional Model2Vec) auf Filterskalen, Fach/Thema, Methoden und Matrix-Merkmale; `pflichtangaben` nennt, was fehlt und was angenommen würde

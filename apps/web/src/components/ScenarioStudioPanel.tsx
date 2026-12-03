@@ -668,9 +668,9 @@ export function ScenarioStudioPanel({
               type="button"
               className="btn btn-sm btn-primary"
               onClick={onNextStep}
-              title="Weiter zum fertigen thematischen Unterrichtsszenario & Export (Schritt 5)"
+              title="Weiter zum Szenario mit Plan, Anlagen und Export"
             >
-              Weiter zu Schritt 5: Entwurf &amp; Export →
+              Weiter zum Szenario →
             </button>
           )}
         </div>
@@ -695,9 +695,8 @@ export function ScenarioStudioPanel({
               📝 Materialauftrag an die KI (Arbeitsblatt, Quiz, Checkliste, Karten)
             </strong>
             <p className="muted" style={{ fontSize: 13.5, margin: '3px 0 12px' }}>
-              Erzeugt konkretes, druckfertiges Unterrichtsmaterial passend zur FMT-Methode, deinem Thema und der
-              Binnendifferenzierungsmatrix. Du kannst den Entwurf bearbeiten und direkt an die Phase anhängen – dann
-              bezieht sich der fertige Unterrichtsentwurf (Schritt 4) ausdrücklich darauf.
+              Erzeugt druckfertiges Material zur Methode der Phase, zu deinem Thema und zu deinen Teilgruppen. Du kannst den
+              Entwurf bearbeiten und an die Phase anhängen; im Szenario steht er dann als Anlage des Plans.
             </p>
 
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 10, marginBottom: 10 }}>
@@ -794,7 +793,7 @@ export function ScenarioStudioPanel({
                   <strong style={{ fontFamily: 'var(--display)', fontSize: 16 }}>{draftMaterial.title}</strong>
                   <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
                     <button type="button" className="btn btn-sm btn-primary" onClick={attachDraftMaterialToPhase}>
-                      ✓ An gewählte Phase anhängen (für Schritt 4)
+                      ✓ An gewählte Phase anhängen
                     </button>
                     <button type="button" className="btn btn-sm" onClick={() => setEditingDraftMat((s) => !s)}>
                       {editingDraftMat ? '👁 Vorschau' : '✏ Bearbeiten'}

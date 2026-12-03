@@ -91,7 +91,7 @@ export function WloOerCards({
     if (!query && thema) setQuery(thema);
   }, [thema, query]);
 
-  const fetchWlo = async (q: string, lrt: string, maxItems = 8) => {
+  const fetchWlo = async (q: string, lrt: string, maxItems = 6) => {
     const res = await fetch('/api/v1/oer/wlo-search', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -128,7 +128,7 @@ export function WloOerCards({
     setError(null);
     setHint(null);
     try {
-      const { items, hinweis } = await fetchWlo(q, inhaltstyp, 8);
+      const { items, hinweis } = await fetchWlo(q, inhaltstyp, 6);
       setResults(items);
       if (hinweis) setHint(hinweis);
       else if (items.length === 0) setHint('Keine Treffer – versuche einen kürzeren Fachbegriff oder „Alle Medientypen“.');
@@ -186,7 +186,7 @@ export function WloOerCards({
       onOerByStepChange(next);
       setHint(
         assigned > 0
-          ? `${assigned} passende WLO-OER-Vorschläge aus der Prod-Instanz den Phasen zugeordnet. Du kannst unten jeden Vorschlag anpassen, verschieben oder entfernen.`
+          ? `${assigned} WLO-OER-Vorschläge aus der Prod-Instanz den Phasen zugeordnet. Du kannst unten jeden Vorschlag anpassen, verschieben oder entfernen.`
           : 'Alle Phasen haben bereits OER-Materialien zugeordnet.'
       );
     } catch (e) {
@@ -260,7 +260,7 @@ export function WloOerCards({
           </strong>
           <p className="muted" style={{ fontSize: 13.5, margin: '2px 0 0' }}>
             Live-Suche auf der <strong>WLO-Produktionsinstanz</strong> mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs.
-            Jede zugeordnete Ressource wird mit ihrer <strong>wwwurl</strong> in den thematischen Entwurf (Schritt 4) und alle Exporte übernommen.
+            Jede zugeordnete Ressource wird mit ihrer <strong>wwwurl</strong> als Anlage in den Plan und alle Exporte übernommen.
           </p>
         </div>
         <span className="status-badge" style={{ borderColor: 'var(--dA)', color: 'var(--dA)' }}>
@@ -323,7 +323,7 @@ export function WloOerCards({
           type="button"
           className="btn"
           disabled={busyAutoAll || !scenarioRows.length}
-          title="Sucht passende WLO-OER-Inhalte zum Thema und schlägt je Phase eine Ressource vor (danach frei anpassbar)"
+          title="Sucht WLO-OER-Inhalte zum Thema und schlägt je Phase eine Ressource vor (danach frei anpassbar)"
           onClick={() => void runAutoSuggestAllPhases()}
         >
           ✨ {busyAutoAll ? 'Ordne Phasen zu…' : 'OER automatisch für alle Phasen vorschlagen'}
@@ -377,7 +377,7 @@ export function WloOerCards({
             const names = (bundle?.faecher?.schulfaecher || []).filter((f) => fachfilter.faecher.includes(f.uri)).map((f) => f.label);
             return names.length > 6 ? `${names.slice(0, 6).join(', ')} und ${names.length - 6} weiteren` : names.join(', ');
           })()}
-          . Trage oben in Schritt 1 ein Fach ein, wenn du nur ein Fach möchtest.
+          . Trage im Schritt Vorhaben ein Fach ein, wenn du nur ein Fach möchtest.
         </p>
       )}
       {hint && (
@@ -386,10 +386,10 @@ export function WloOerCards({
         </p>
       )}
 
-      {/* Visual OER Tile Grid (4 per row × 2 rows = up to 8 cards, matching Method Catalog) */}
+      {/* Visual OER tile grid: 3 per row × 2 rows = up to 6 cards */}
       {results.length > 0 && (
         <div className="oer-grid-4" style={{ marginTop: 12 }}>
-          {results.slice(0, 8).map((item) => {
+          {results.slice(0, 6).map((item) => {
             const href = getOerWwwUrl(item);
             const attached = (oerByStep[targetStep] || []).some((x) => getOerWwwUrl(x) === href);
             return (
@@ -546,7 +546,7 @@ export function WloOerCards({
                         style={{ width: '100%', marginTop: 4, fontSize: 12.5, padding: '4px 8px' }}
                         value={o.note || ''}
                         onChange={(e) => updateAttachedNote(r.key, href, e.target.value)}
-                        placeholder="Einsatzhinweis für diese Phase (fließt in Schritt 4 & Export ein)…"
+                        placeholder="Einsatzhinweis für diese Phase (fließt in Plan und Export ein)…"
                       />
                     </div>
                     <button type="button" className="btn btn-sm" onClick={() => detachOer(r.key, href)} title="Zuordnung entfernen">

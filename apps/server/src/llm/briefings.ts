@@ -1,6 +1,7 @@
 import {
   ENTWURF_LEITPLANKEN,
   FMT_GUARDRAILS,
+  fmt3,
   adaptScenario,
   entwurfMarkdown,
   istPruefschritt,
@@ -17,7 +18,8 @@ import {
   type AdaptScenarioInput,
   type Arrangement,
   type MatchRequest,
-  type ValidationResult
+  type ValidationResult,
+  FmtRequestError
 } from '@fmt/core';
 import { schemeValues, type CatalogStore } from '../catalog-store.js';
 import {
@@ -28,7 +30,8 @@ import {
   type MaterialPayload,
   type ThematicTableRow
 } from '../routes/assistant.js';
-import { searchWloOer } from '../routes/oer.js';
+import { alsKachel, searchWloOer, type WloKachel } from '../routes/oer.js';
+import { wloPlanBlock, wloPlanOption, wloTrefferFuerPlan, type WloParameter } from '../wlo-plan.js';
 import { fachbereichAusFach } from '../kandidaten.js';
 import { entwurfAusTabelle, profilRahmen } from './entwurf.js';
 
@@ -588,7 +591,15 @@ export interface ScenarioPlanArgs {
   vorhanden?: string | string[];
   /** 0 = first proposal; higher values give the next equally suitable combination. */
   variante?: number;
+  /** Learning action (FMT 3.0 vocabulary actions, act.*): methods whose learning action fits come first in each step. */
+  handlung?: string;
+  /** Second learning action (act.*), only with handlung. */
+  handlung2?: string;
+  /** Method ids in an outside order; set from handlung when missing. */
+  bevorzugt?: string[];
   includeWloOer?: boolean;
+  /** WLO-Inhalte je Phase im Kachel-Format (true oder { proPhase: 1..6 }); Voreinstellung aus. */
+  wlo?: WloParameter;
   /** kompakt leaves out llmBriefing, maschinenlesbar and other long blocks; default voll. */
   umfang?: 'kompakt' | 'voll';
   gruppen?: Array<{
@@ -714,8 +725,40 @@ export function compactScenarioPlan<T extends Record<string, unknown>>(plan: T):
  * validated FMT arrangement matching, deterministic thematic table, optional WLO OER,
  * and a ready-to-use LLM briefing packet for the caller's own LLM.
  */
+/**
+ * Methods whose learning action (FMT 3.0, F03) fits the stated one, in the order of the 3.0 search; empty without a
+ * learning action. An unknown action is an input error. Only methods with zielpassung erfüllt count: the data names a
+ * learning action for few methods, the others are not moved.
+ */
+export function bevorzugtNachHandlung(store: CatalogStore, args: Pick<ScenarioPlanArgs, 'handlung' | 'handlung2'>): string[] {
+  const f3 = store.fmt3;
+  for (const [feld, wert] of [['handlung', args.handlung], ['handlung2', args.handlung2]] as const) {
+    if (wert != null && (typeof wert !== 'string' || !f3.suche.aktionen.has(wert))) {
+      throw new FmtRequestError(`Feld „${feld}“: unbekannte Lernhandlung „${String(wert)}“. Erlaubt sind die Kennungen des Vokabulars actions (act.*), siehe fmt3_contract.`);
+    }
+  }
+  if (!args.handlung) {
+    if (args.handlung2) throw new FmtRequestError('Feld „handlung2“: nur zusammen mit „handlung“.');
+    return [];
+  }
+  const angaben: Record<string, unknown> = { handlung: args.handlung };
+  if (args.handlung2 && args.handlung2 !== args.handlung) angaben.handlung2 = args.handlung2;
+  return fmt3.bevorzugtAusSuche(f3.suche.beantworten({ id: 'plan', angaben } as never, 'streng'));
+}
+
+/** Phase words that, opening the text with a colon ("Einstieg: …", "Abschluss: …"), ask for one phase. */
+const PHASE_AM_ANFANG = /^\s*((?:Stunden)?einstieg|Eröffnung|Warm-?up|Aufwärmen|Sicherung|Abschluss|Ausstieg|Stundenabschluss|Reflexion)\s*:/i;
+
+/** The chain was named by the text (e.g. "Projektarbeit" → Projektlernen), not only assumed. */
+function zieltypAusText(matched: { erkannt?: Array<{ feld: string }> }): boolean {
+  return (matched.erkannt || []).some((e) => e.feld === 'zieltyp');
+}
+
 export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: ScenarioPlanArgs) {
   const t0 = process.hrtime.bigint();
+  // Ein unlesbarer Wert für wlo ist ein Fehler der Anfrage (REST 400, MCP isError), bevor gerechnet wird.
+  const wloOption = wloPlanOption(args.wlo);
+  if ('fehler' in wloOption) throw new FmtRequestError(wloOption.fehler);
   const classification = store.classifyText(args.text);
   const extracted = extractSubjectAndTopicFromText(args.text);
   const thema = args.thema?.trim() || extracted.thema || args.text.slice(0, 110);
@@ -736,6 +779,11 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   // Subject words the vocabulary does not hold (e.g. "Naturwissenschaften") still reach the text rules.
   const fachbereich = args.fachbereich || fachbereichAusFach(store, args.fach, stufe);
   if (fachbereich) matchReq.fachbereich = fachbereich;
+  // M1 (Musterszenarien 2026-12-03): the learning action of FMT 3.0 orders the methods of each chain step.
+  if (!matchReq.bevorzugt?.length) {
+    const bevorzugt = bevorzugtNachHandlung(store, args);
+    if (bevorzugt.length) matchReq.bevorzugt = bevorzugt;
+  }
   let matched = store.matcher.zuordnen(matchReq);
   let angenommenerZieltyp: string | null = null;
   if (matched.modus !== 'ablauf' || !matched.arrangement) {
@@ -754,16 +802,23 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   // A frame too short for any lesson plan ("Abschlussreflexion, 10 Minuten") gets methods for one phase,
   // like the Baukasten, instead of a plan that overruns the time.
   const budget = typeof matched.kriterien.zeitMin === 'number' ? matched.kriterien.zeitMin : undefined;
-  if (matched.modus === 'ablauf' && budget != null && (matched.pruefung?.dauerMin ?? 0) > budget) {
+  // Runde 2, Vorschlag 6: a text that opens with a phase word and a colon ("Einstieg: …") asks for that phase only.
+  const phaseWort = PHASE_AM_ANFANG.exec(args.text)?.[1];
+  const zuKurz = matched.modus === 'ablauf' && budget != null && (matched.pruefung?.dauerMin ?? 0) > budget;
+  if (matched.modus === 'ablauf' && (zuKurz || phaseWort)) {
     const phase = store.matcher.zuordnen({ ...matchReq, modus: 'phase' });
     if (phase.modus === 'phase' && phase.vorschlaege.length) {
       // Without a stated time the budget is the assumed lesson: say so, never present it as the request's time.
       const zeitAngenommen = (matched.pflichtangaben?.angenommen || []).some((x) => x.feld === 'zeit');
       return {
         modus: 'phase' as const,
-        hinweis: zeitAngenommen
-          ? `Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${matched.pruefung?.dauerMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
-          : `${budget} Minuten reichen nicht für einen vollständigen Ablauf (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
+        hinweis: !zuKurz
+          ? `Der Text fragt nach einer Phase („${phaseWort}“): Vorschläge für diese Phase, kein ganzer Ablauf.`
+          : zeitAngenommen
+            ? `Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${matched.pruefung?.dauerMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
+            : `${budget} Minuten reichen nicht für einen vollständigen Ablauf${
+                zieltypAusText(matched) ? ` „${matched.kette?.label}“` : ''
+              } (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
         // The core's detector first, the topic guess of thema.ts last (an assumed subject stands in pflichtangaben).
         fach: args.fach?.trim() || phase.fach?.label || extracted.fach || undefined,
         thema,
@@ -904,9 +959,15 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   };
   const regelsatz = { teilgruppen: store.bundle.teilgruppen, regeln: store.bundle.regeln, schemes: store.bundle.schemes };
   const teilgruppenMethoden = proposeMethodAdjustments(store.bundle.bausteine, adjustmentPhases, adjustmentGroups, adjustmentConstraints, regelsatz);
-  const zusatzphasen = proposeAdditionalPhases(store.bundle.bausteine, adjustmentPhases, adjustmentGroups, adjustmentConstraints);
+  // M4 (Musterszenarien 2026-12-03): extra phases for everyone only for subgroups the request names (field or text), not
+  // for the assumed standard groups (Basis, Regel, Vertiefung), which put the same Daily Review into almost every plan.
+  const nurAngenommeneGruppen = activeGroups === defaultGroups;
+  const zusatzphasen = nurAngenommeneGruppen
+    ? []
+    : proposeAdditionalPhases(store.bundle.bausteine, adjustmentPhases, adjustmentGroups, adjustmentConstraints);
 
-  let oerHits: Array<{ titel: string; wwwurl: string; wloRenderUrl: string | null; lizenz: string | null; medientyp: string | null }> = [];
+  // Older plan-level list (includeWloOer): the former fields stay, the tile fields come with them.
+  let oerHits: Array<WloKachel & { wloRenderUrl: string | null; medientyp: string | null }> = [];
   if (args.includeWloOer && (thema || fach)) {
     try {
       const wlo = await searchWloOer({
@@ -918,10 +979,8 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
         maxItems: 6
       });
       oerHits = wlo.ergebnisse.map((o) => ({
-        titel: o.title,
-        wwwurl: o.wwwurl,
+        ...alsKachel(o),
         wloRenderUrl: o.wloRenderUrl,
-        lizenz: o.license,
         medientyp: o.resourceType
       }));
     } catch {
@@ -967,7 +1026,16 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   const briefing = buildElaborateBriefing(store, elabPayload);
   const dauerMs = Math.round(Number(process.hrtime.bigint() - t0) / 1e4) / 100;
 
-  const methodenDetails = briefing.fallbackTable.map((row) => {
+  // WLO-Inhalte je Phase (Parameter wlo): Thema, Fach und Stufe des Plans, Inhaltstyp nach der Funktion der Phase.
+  const wloErgebnis = wloOption.optionen
+    ? await wloTrefferFuerPlan(
+        briefing.fallbackTable,
+        { thema, fach, fachbereich: planFachbereich, bildungsstufe: args.bildungsstufe || (matched.kriterien.bildungsstufe as string | undefined) },
+        wloOption.optionen
+      )
+    : null;
+
+  const methodenDetails = briefing.fallbackTable.map((row, i) => {
     const b = store.blocksById.get(row.methodId);
     return {
       phase: row.phaseLabel,
@@ -987,7 +1055,11 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
       raumbedarf: b?.raumbedarf || [],
       schriftbedarf: b?.schriftbedarf || [],
       ...(b?.termineMin != null ? { termineMin: b.termineMin } : {}),
-      ...(b?.eignungsgrund ? { eignungsgrund: b.eignungsgrund } : {})
+      ...(b?.eignungsgrund ? { eignungsgrund: b.eignungsgrund } : {}),
+      // Nur wenn die WLO-Suche überhaupt antwortete; sonst steht der Fehler einmal unter wlo.fehler.
+      ...(wloErgebnis && !wloErgebnis.fehler
+        ? { wloTreffer: wloErgebnis.jePhase[i].treffer, ...(wloErgebnis.jePhase[i].fehler ? { wloFehler: wloErgebnis.jePhase[i].fehler } : {}) }
+        : {})
     };
   });
 
@@ -1029,6 +1101,11 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     // Subgroups the text names: read from the text and checked, or not in the plan (Task B5).
     hinweise: [
       ...(matched.hinweise || []),
+      // Named methods the flow could not take, with the reason: the web shows them as „Genannt, aber nicht eingeplant“,
+      // REST and MCP clients read them here (Musterszenarien 2026-12-03, M7).
+      ...(matched.nichtVerankert || []).map(
+        (n) => `Genannt, aber nicht eingeplant: „${store.blocksById.get(n.baustein)?.name || n.baustein}“ – ${n.grund}.`
+      ),
       ...teilgruppenHinweise(
         args,
         new Set(fromText ? namedGroups.map((g) => g.id) : []),
@@ -1053,6 +1130,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     teilgruppenMethoden,
     zusatzphasen,
     wloOerRessourcen: oerHits,
+    ...(wloErgebnis ? { wlo: wloPlanBlock(wloErgebnis) } : {}),
     thematischeTabelle: briefing.fallbackTable,
     // Planning profile with its terms (also in compact answers) and the draft with seven core fields (full answer).
     planungsprofil: { ...briefing.entwurf.planungsprofil, spalten: briefing.entwurf.spalten },

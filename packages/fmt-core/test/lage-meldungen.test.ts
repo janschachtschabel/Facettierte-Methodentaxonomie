@@ -70,8 +70,12 @@ describe('Regelmeldungen der Antwort für die aktuelle Anfrage neu prüfen (R02)
 
   it('geleerte Bildungsstufe: der Hinweis der Regel für die Grundschule und die Warnungen der Stufe verschwinden', () => {
     const r = matcher.zuordnen(ANFRAGEN[1]);
-    expect(ids(r.regelmeldungen || [])).toContain('problemloesen-vor-instruktion-primar');
+    // M4 (Musterszenarien 2026-12-03): in a plan the rule speaks only for a method of the plan; with an entdeckendes
+    // Lernen in the flow it is there in Grundschule and goes with the stage.
+    const mitEntdecken = [...methodenDer(r), b('entdeckendes-lernen')];
+    expect(ids(neu(r, r.kriterien as Record<string, unknown>, { methoden: mitEntdecken }))).toContain('problemloesen-vor-instruktion-primar');
     const { bildungsstufe: _weg, ...rest } = r.kriterien as Record<string, unknown>;
+    expect(ids(neu(r, rest, { methoden: mitEntdecken }))).not.toContain('problemloesen-vor-instruktion-primar');
     const jetzt = neu(r, rest);
     expect(ids(jetzt)).not.toContain('problemloesen-vor-instruktion-primar');
     expect(jetzt.some((m) => m.regel === 'eignung-stufe' || m.regel === 'evidenz-geltung')).toBe(false);
@@ -120,7 +124,11 @@ describe('Regelmeldungen der Antwort für die aktuelle Anfrage neu prüfen (R02)
     const r = matcher.zuordnen(ANFRAGEN[1]);
     const arr = r.arrangement!;
     const lage = passungImArrangement(arr, { bildungsstufe: 'primar', begleitziel: ['sozial'] }, D);
-    expect(ids(lage)).toContain('problemloesen-vor-instruktion-primar');
+    // M4: the Grundschule rule only for a method of the flow it concerns.
+    const ohneEntdecken = methodenDer(r).every((m) => !(m.sequenz || []).includes('problem-vor-instruktion'));
+    expect(ids(lage).includes('problemloesen-vor-instruktion-primar')).toBe(!ohneEntdecken);
+    const mit = { ablauf: { typ: 'Sequenz', teile: [{ typ: 'Einsatz', baustein: 'entdeckendes-lernen' }] } } as never;
+    expect(ids(passungImArrangement(mit, { bildungsstufe: 'primar' }, D))).toContain('problemloesen-vor-instruktion-primar');
     expect(ids(lage)).toContain('begleitziel-braucht-termine');
     expect(ids(passungImArrangement(arr, { begleitziel: ['sozial'], termine: 3 }, D))).not.toContain('begleitziel-braucht-termine');
     expect(passungImArrangement(arr, {}, D)).toEqual([]);

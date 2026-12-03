@@ -19,7 +19,9 @@ export function Vorschau({
   gruppenZeilen,
   onKurz,
   onVoll,
-  material
+  material,
+  plan,
+  oben
 }: {
   titel: string;
   kernzeile?: ReactNode;
@@ -29,10 +31,27 @@ export function Vorschau({
   onKurz: () => void;
   onVoll: () => void;
   material: ReactNode;
+  /** Der fertige Plan (Wer macht was, Anlagen); ohne ihn der schlichte Verlaufsplan mit Randzeilen. */
+  plan?: ReactNode;
+  /** Zwischen Kopf und Druckknöpfen (Feinschliff mit KI). */
+  oben?: ReactNode;
 }) {
   const modell = zeitleistenModell(rows);
   const { starts } = linealMarken(modell.haupt.map((p) => p.minuten));
   const rowVon = new Map(rows.map((r) => [r.key, r]));
+  // Mit dem fertigen Plan stehen die Druckknöpfe unter Plan und Anlagen (erst lesen, dann drucken), ohne Hauptknopf:
+  // Hauptknopf dieses Schritts ist der Feinschliff mit KI.
+  const druck = (
+    <div className="bk-druck">
+      <button type="button" className={plan ? 'bk-btn' : 'bk-btn bk-btn--haupt'} onClick={onKurz}>
+        Kurzfassung drucken
+      </button>
+      <button type="button" className="bk-btn" onClick={onVoll}>
+        Vollständige Fassung drucken
+      </button>
+      <span className="muted bk-klein">Kurzfassung: eine Seite fürs Pult. Vollständig: wer was in welcher Phase macht, Ablauf nach Rollen und die Anlagen.</span>
+    </div>
+  );
   return (
     <section aria-labelledby="bk-vorschau-titel">
       <div className="bk-vorschau-kopf">
@@ -41,15 +60,9 @@ export function Vorschau({
           {kernzeile ? <div className="bk-kernzeile">{kernzeile}</div> : null}
         </div>
       </div>
-      <div className="bk-druck">
-        <button type="button" className="bk-btn bk-btn--haupt" onClick={onKurz}>
-          Kurzfassung drucken
-        </button>
-        <button type="button" className="bk-btn" onClick={onVoll}>
-          Vollständige Fassung drucken
-        </button>
-        <span className="muted bk-klein">Kurzfassung: eine Seite fürs Pult. Vollständig: mit Ablauf nach Rollen, Teilgruppen und Material.</span>
-      </div>
+      {oben}
+      {plan ? null : druck}
+      {plan ?? (
       <table className="bk-plan">
         <caption className="sr-only">Verlaufsplan</caption>
         <thead>
@@ -91,7 +104,9 @@ export function Vorschau({
           })}
         </tbody>
       </table>
-      {modell.neben.length > 0 && (
+      )}
+      {plan ? druck : null}
+      {!plan && modell.neben.length > 0 && (
         <p className="muted bk-klein" style={{ marginTop: 'var(--s3)' }}>
           Außerhalb des Hauptablaufs: {modell.neben.map((n) => `${n.name} (${n.art === 'wiederkehr' ? n.beschreibung : 'Begleitstrang'})`).join(' · ')}
         </p>

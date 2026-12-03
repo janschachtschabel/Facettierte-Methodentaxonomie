@@ -130,6 +130,8 @@ export const REIHE4: Qualitaetsfall[] = [
   {
     id: 'n20',
     text: 'Informatik Klasse 10, Sortieralgorithmen, 90 Minuten, komplexer Inhalt, geringes Vorwissen',
-    erwartet: { regeln: ['wenig-anleitung-komplexer-inhalt'] }
+    // The plan holds no open method, so the rule does not speak (M4, Musterszenarien 2026-12-03); the warnings of open
+    // methods among the proposals of a phase are checked in core.test.ts (n20).
+    erwartet: { regelnNicht: ['wenig-anleitung-komplexer-inhalt'] }
   }
 ];

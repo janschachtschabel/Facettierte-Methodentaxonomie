@@ -24,6 +24,10 @@ import { abbildungFmt3, FELD, SPRUNGZIEL, type Fmt3Abbildung } from '../src/plan
 import { FMT3 } from './katalogMock.js';
 import { AUFRUFE, PLANNER_CATALOG, abrufWieApi, antwortFuer, teilgruppenBeispiel } from './fmt3Baukasten.fixtures.js';
 
+/** Öffnet auf der Seite „Binnendifferenzierungsmatrix“ den Aufklapper der bisherigen Funktion (Szenario prüfen). */
+const oeffneSzenarioPruefung = () => fireEvent.click(screen.getByText('Szenario prüfen (bisherige Funktion)'));
+
+
 vi.mock('../src/data/CatalogContext.js', async () => {
   const { PLANNER_CATALOG: C } = await import('./fmt3Baukasten.fixtures.js');
   return { useCatalog: () => C };
@@ -54,7 +58,7 @@ describe('Abruf der Methodensuche', () => {
     AUFRUFE.length = 0;
     const a = abbildung({ handlung: 'act.explain', klassengroesse: 26, zeitMin: 15 });
     const z = await frageSuche(a.eingabe, abrufWieApi);
-    expect(SUCHE_URL).toBe('/api/v3/suche?modus=streng');
+    expect(SUCHE_URL).toBe('/api/v3/suche?modus=streng&vorlaeufig=1');
     expect(AUFRUFE).toEqual([{ url: SUCHE_URL, body: a.eingabe }]);
     expect(z.art).toBe('liste');
     expect(z.art === 'liste' && z.antwort).toEqual(JSON.parse(JSON.stringify(antwortFuer({ handlung: 'act.explain', anzahl: 26, zeit: 15 }))));
@@ -230,7 +234,11 @@ describe('Schritt 2: Prüfung nach FMT 3.0', () => {
     const tps = screen.getByRole('article', { name: 'Think-Pair-Share' });
     const e = antwort.liste.find((x) => x.variant_id === 'tps')!;
     expect(Number(e.rang.vorlaeufig_verletzte_pflichten)).toBeGreaterThan(0);
-    expect(tps.textContent).toMatch(/vorläufig nicht erfüllt: (eine verbindliche Bedingung|\d+ verbindliche Bedingungen)/);
+    // Vorschlag 2 (Musterszenarien 2026-12-03): die verletzten Bedingungen stehen mit Namen da, nicht nur als Zahl.
+    const namen = antwort.vorlaeufig_verletzt?.[e.variant_id] ?? [];
+    expect(namen.length).toBeGreaterThan(0);
+    expect(tps.textContent).toMatch(/Vorläufig nicht erfüllt \(Katalogangaben ungeprüft\): \S/);
+    expect(tps.textContent).not.toMatch(/Welche, nennt die Suche erst/);
     const raum = within(tps).queryByText(UI.rueckfragen.resource_capabilities);
     if (raum) {
       fireEvent.click(within(raum.closest('li')!).getByRole('button', { name: 'Angeben' }));
@@ -364,21 +372,17 @@ describe('Baukasten-Seite mit FMT 3.0', () => {
     expect(fokus.closest('details')?.open ?? true).toBe(true);
   });
 
-  it('Arbeitsfläche: höchstens eine Rückfrage; die Zahl aus dem Text geht erst auf Klick in die Prüfung (Paket 7)', async () => {
+  it('Arbeitsfläche: höchstens eine Rückfrage; die Zahl aus dem Text geht gekennzeichnet in die Prüfung (Paket 7, M8)', async () => {
     await renderPlanner();
     fireEvent.change(screen.getByLabelText('Lernhandlung'), { target: { value: 'act.explain' } });
     fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: 'Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende' } });
     fireEvent.click(screen.getAllByRole('button', { name: /Ablauf vorschlagen/ })[0]);
-    const frage = await screen.findByRole('region', { name: 'Offene Rückfrage' }, { timeout: 5000 });
-    expect(screen.getAllByRole('region', { name: 'Offene Rückfrage' })).toHaveLength(1);
-    await waitFor(() => expect(frage.textContent).toContain(UI.rueckfragen.participants as string), { timeout: 5000 });
-    // Nichts aus dem Freitext ist übertragen, bis die Lehrkraft es bestätigt.
+    // M8 (Musterszenarien 2026-12-03): Teilnehmerzahl und Zeit aus dem Text gehen ohne Klick in die Prüfung, mit „aus deinem Text“.
+    await waitFor(() => expect(document.body.textContent).toContain('26 Lernende (aus deinem Text)'), { timeout: 5000 });
+    expect(screen.queryAllByRole('region', { name: 'Offene Rückfrage' }).length).toBeLessThanOrEqual(1);
+    expect(screen.queryByRole('region', { name: 'Offene Rückfrage' })?.textContent ?? '').not.toContain(UI.rueckfragen.participants as string);
+    // Das Feld selbst bleibt leer: übernommen wird nur für die Prüfung, gekennzeichnet.
     expect((screen.getByLabelText('Lernende gesamt') as HTMLInputElement).value).toBe('');
-    fireEvent.click(within(frage).getByRole('button', { name: /^Aus deinem Text übernehmen: 26 Lernende/ }));
-    expect((screen.getByLabelText('Lernende gesamt') as HTMLInputElement).value).toBe('26');
-    await waitFor(() => expect(screen.queryByRole('region', { name: 'Offene Rückfrage' })?.textContent ?? '').not.toContain(UI.rueckfragen.participants as string), {
-      timeout: 5000
-    });
   });
 });
 
@@ -394,6 +398,7 @@ describe('Differenzierungsseite mit FMT 3.0', () => {
         </MemoryRouter>
       </Fmt3Provider>
     );
+    if (!eintrag.includes('source=planner')) oeffneSzenarioPruefung();
     fireEvent.click(screen.getByRole('tab', { name: /Gesamtansicht/i }));
   };
 
@@ -433,6 +438,92 @@ describe('Differenzierungsseite mit FMT 3.0', () => {
     expect(within(karten[0]).getByLabelText('Ressourcenkonflikte')).toBeTruthy();
     // Die Lernhandlung kam aus Schritt 1: keine Rückfrage danach.
     expect(bereich.textContent).not.toContain(fmt3.ADAPTER_TEXTE.keineHandlung);
+  });
+
+  it('Prüfung nach FMT 3.0 ist vorn: erster Reiter, offen beim Start, Stand je Teilgruppe im Kopf des Plans mit Sprung', async () => {
+    const { DifferentiationPage, standJeTeilgruppe } = await import('../src/pages/DifferentiationPage.js');
+    const { ACTIVE_PLANNER_DRAFT_KEY } = await import('../src/planner/scenarioStorage.js');
+    window.sessionStorage.setItem(
+      ACTIVE_PLANNER_DRAFT_KEY,
+      JSON.stringify({
+        updatedAt: new Date().toISOString(),
+        title: 'Physik · Dichte',
+        scenarioText: 'Physik Klasse 7 Dichte',
+        maxTechnik: '',
+        ohneInternet: false,
+        ohneKI: false,
+        arrangement: {
+          typ: 'Arrangement',
+          name: 'Dichte',
+          kontext: { bildungsstufe: 'sek1', zeitbudgetMin: 45 },
+          ablauf: { typ: 'Sequenz', teile: [{ typ: 'Einsatz', baustein: 'gruppenpuzzle', dauerMin: 20 }, { typ: 'Einsatz', baustein: 'partnerarbeit', dauerMin: 15 }] }
+        },
+        groups: [
+          { id: 'regel', label: 'Regelgruppe', profile: '', focus: 'regel', active: true },
+          { id: 'x', label: 'Gruppe X', profile: '', focus: 'custom', active: true, count: 2, ohneBewegung: true, ohneSchrift: ['lesen'] },
+          { id: 'y', label: 'Gruppe Y', profile: '', focus: 'custom', active: true, count: 3, ohneSchrift: ['schreiben'] }
+        ],
+        fmt3: { handlungen: ['act.explain'], anzahl: 24 }
+      })
+    );
+    render(
+      <Fmt3Provider initial={FMT3}>
+        <MemoryRouter initialEntries={['/differenzierung?source=planner']}>
+          <DifferentiationPage />
+        </MemoryRouter>
+      </Fmt3Provider>
+    );
+    const reiter = screen.getAllByRole('tab');
+    expect(reiter[0].textContent).toMatch(/^Prüfung nach FMT 3\.0/);
+    expect(reiter[0].getAttribute('aria-selected')).toBe('true');
+    const bereich = screen.getByRole('region', { name: 'Prüfung der Anpassungen nach FMT 3.0' });
+    const karten = within(bereich).getAllByRole('article');
+    expect(karten.length).toBeGreaterThan(0);
+    // Die übrigen Reiter bleiben
+    for (const n of [/1\. Basis für alle/, /2\. Zielkonflikte/, /3\. Nach Teilgruppe/, /4\. Nach Phase/, /Gesamtansicht/]) expect(screen.getByRole('tab', { name: n })).toBeTruthy();
+
+    const kurz = screen.getByRole('region', { name: 'Stand nach FMT 3.0 je Teilgruppe' });
+    const zeilen = within(kurz).getAllByRole('listitem');
+    // Je Teilgruppe eine Zeile, der Stand in den Worten der Karten
+    const labels = [...new Set(karten.map((k) => k.getAttribute('aria-label')!.split(', ')[0]))];
+    expect(zeilen.length).toBe(labels.length);
+    for (const k of karten) {
+      const wort = within(k).getAllByText(/./, { selector: '.fmt3-bk-eintrag-kopf .fmt3-bk-klasse' })[0].textContent!;
+      const zeile = zeilen.find((z) => z.textContent!.startsWith(k.getAttribute('aria-label')!.split(', ')[0]))!;
+      expect(zeile.textContent).toContain(wort);
+    }
+    // Zahl der Phasen je Stand summiert sich zur Zahl der Karten
+    const n = zeilen.reduce((s, z) => s + [...z.textContent!.matchAll(/· (\d+) Phasen?/g)].reduce((t, m) => t + Number(m[1]), 0), 0);
+    expect(n).toBe(karten.length);
+    expect(typeof standJeTeilgruppe).toBe('function');
+
+    // Sprung aus der Gesamtansicht und aus einem anderen Reiter
+    fireEvent.click(screen.getByRole('tab', { name: /2\. Zielkonflikte/ }));
+    expect(screen.queryByRole('region', { name: 'Prüfung der Anpassungen nach FMT 3.0' })).toBeNull();
+    fireEvent.click(within(zeilen[0]).getByRole('button', { name: /Befunde ansehen/ }));
+    expect(screen.getAllByRole('tab')[0].getAttribute('aria-selected')).toBe('true');
+    const ziel = document.activeElement as HTMLElement;
+    expect(ziel.tagName).toBe('ARTICLE');
+    expect(ziel.getAttribute('aria-label')!.startsWith(labels[0])).toBe(true);
+    window.sessionStorage.clear();
+  });
+
+  it('Beispiel ohne geplante Methoden: der Kopf nennt die Teilgruppen als noch nicht geprüft und warum', async () => {
+    const { DifferentiationPage, OHNE_PLAN_3 } = await import('../src/pages/DifferentiationPage.js');
+    render(
+      <Fmt3Provider initial={FMT3}>
+        <MemoryRouter initialEntries={['/differenzierung']}>
+          <DifferentiationPage />
+        </MemoryRouter>
+      </Fmt3Provider>
+    );
+    oeffneSzenarioPruefung();
+    expect(screen.getAllByRole('tab')[0].getAttribute('aria-selected')).toBe('true');
+    const kurz = screen.getByRole('region', { name: 'Stand nach FMT 3.0 je Teilgruppe' });
+    expect(kurz.textContent).toContain('Noch keine Prüfung');
+    expect(kurz.textContent).toContain(OHNE_PLAN_3);
+    expect(kurz.textContent).toMatch(/DaZ/);
+    expect(within(kurz).getByRole('button', { name: 'Ablauf im Baukasten planen' })).toBeTruthy();
   });
 
   it('nur die Standardgruppen der App: Hinweis statt Prüfung', async () => {

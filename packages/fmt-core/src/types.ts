@@ -641,6 +641,10 @@ export interface MatchRequest {
   gruppe?: number;
   /** Index of an equivalent alternative proposal (0 = default). */
   variante?: number;
+  /** Method ids in an outside order (FMT 3.0 ranking): orders nearly equivalent methods, excludes nothing. */
+  bevorzugt?: string[];
+  /** Learning action of FMT 3.0 (F03, e.g. act.execute_procedure): without a goal kind it chooses the chain. */
+  handlung?: string;
   maxTechnik?: string;
   ohneInternet?: boolean;
   ohneKI?: boolean;

@@ -307,7 +307,7 @@ export function DifferentiationMatrixPanel({
           <p className="muted" style={{ fontSize: 14, margin: '4px 0 0', maxWidth: 740 }}>
             {isStandardOnly
               ? 'Bisher gilt dein Ablauf für die ganze Klasse. Wähle hier Teilgruppen aus, wenn du differenzieren möchtest. Der Schritt ist freiwillig.'
-              : 'Für jede Teilgruppe bekommst du Hinweise je Phase. Alles fließt in Material und das fertige Szenario (Station „Szenario“) ein.'}
+              : 'Für jede Teilgruppe bekommst du Hinweise je Phase. Alles fließt in die Schritte Material und Szenario ein.'}
           </p>
         </div>
         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -374,6 +374,57 @@ export function DifferentiationMatrixPanel({
             </span>
           ))}
         </div>
+        {/* Settings of each subgroup in view (Musterszenarien 2026-12-03): number, what it cannot do yet, traits. */}
+        {!isStandardOnly && activeGroups.some((g) => g.id !== 'regel') && (
+          <ul className="diff-gruppen-einstellungen" aria-label="Einstellungen je Teilgruppe">
+            {activeGroups
+              .filter((g) => g.id !== 'regel')
+              .map((g) => {
+                const schrift = new Set(g.ohneSchrift || []);
+                const setzeSchrift = (art: 'lesen' | 'schreiben', an: boolean) => {
+                  const next = (['lesen', 'schreiben'] as const).filter((x) => (x === art ? an : schrift.has(x)));
+                  updateGroup(g.id, { ohneSchrift: next.length ? [...next] : undefined });
+                };
+                return (
+                  <li key={g.id}>
+                    <strong>{g.label}</strong>
+                    <label>
+                      <input
+                        type="number"
+                        min={0}
+                        className="diff-anzahl"
+                        aria-label={`Anzahl ${g.label}`}
+                        value={g.count ?? ''}
+                        onChange={(e) => updateGroup(g.id, { count: e.target.value ? Math.max(0, Number(e.target.value)) : undefined })}
+                      />{' '}
+                      Lernende
+                    </label>
+                    <label>
+                      <input type="checkbox" checked={schrift.has('lesen')} onChange={(e) => setzeSchrift('lesen', e.target.checked)} /> liest noch nicht
+                    </label>
+                    <label>
+                      <input type="checkbox" checked={schrift.has('schreiben')} onChange={(e) => setzeSchrift('schreiben', e.target.checked)} /> schreibt noch nicht
+                    </label>
+                    <label>
+                      <input type="checkbox" checked={Boolean(g.ohneBewegung)} onChange={(e) => updateGroup(g.id, { ohneBewegung: e.target.checked || undefined })} /> kann sich
+                      nicht frei bewegen
+                    </label>
+                    <button
+                      type="button"
+                      className="diff-preset-link"
+                      onClick={() => {
+                        setSelectedGroupId(g.id);
+                        setActiveTab('gruppen');
+                        setDetailsOpen(true);
+                      }}
+                    >
+                      Merkmale anpassen
+                    </button>
+                  </li>
+                );
+              })}
+          </ul>
+        )}
       </div>
 
       {/* Subgroup Picker Box (separated cleanly from the active selection bar) */}

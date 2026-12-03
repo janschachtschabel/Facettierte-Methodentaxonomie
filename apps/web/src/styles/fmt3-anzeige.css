@@ -37,7 +37,7 @@
 /* Sichten */
 .fmt3-intro {
   font-size: 14.5px;
-  max-width: 78ch;
+  max-width: var(--prosa);
 }
 
 .fmt3-sichten {
@@ -393,4 +393,289 @@
   .fmt3-feld {
     white-space: normal;
   }
+}
+
+/* Systematik: Seitenkopf mit Gesamtbild (Titel und Lead links, Grafik rechts; schmal darunter) */
+.fmt3-kopf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 48px;
+  align-items: start;
+}
+
+.fmt3-kopf .fmt3-grafik {
+  margin: 16px 0 0;
+  max-width: 520px;
+}
+
+@media (min-width: 1000px) {
+  .fmt3-kopf {
+    grid-template-columns: minmax(0, 1fr) minmax(400px, 500px);
+  }
+
+  .fmt3-kopf .fmt3-grafik {
+    margin-top: 4px;
+  }
+}
+
+.fmt3-gesamtbild .kasten {
+  fill: var(--surface);
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.fmt3-gesamtbild-link:hover .kasten {
+  fill: var(--surface-2);
+  stroke: var(--ink-2);
+}
+
+.fmt3-gesamtbild-link {
+  outline: none;
+}
+
+.fmt3-gesamtbild-link:focus-visible .fokus {
+  stroke: var(--focus);
+  stroke-width: 2;
+}
+
+/* Übersicht der Taxonomie im Kopf der Systematik */
+.fmt3-taxo {
+  margin: 16px 0 0;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.fmt3-taxo-titel {
+  font-family: var(--display);
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+.fmt3-taxo-sichten {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.fmt3-taxo-sichten li {
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.fmt3-taxo-sichten a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  min-height: 44px;
+  padding: 10px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.fmt3-taxo-sichten a:hover .fmt3-taxo-name {
+  text-decoration: underline;
+}
+.fmt3-taxo-sichten a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.fmt3-taxo-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.fmt3-taxo-zahl {
+  font-family: var(--display);
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.fmt3-taxo-name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 14.5px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.fmt3-taxo-frage {
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.fmt3-taxo-fuss {
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.fmt3-kopf-nav {
+  margin-top: 18px;
+}
+.fmt3-kopf-nav ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 6px 16px;
+  margin: 0;
+  padding-left: 0;
+  list-style-position: inside;
+  font-size: 14.5px;
+}
+.fmt3-kopf-lede {
+  max-width: 62ch;
+  font-size: 17px;
+  margin-top: 12px;
+}
+@media (min-width: 1000px) {
+  .fmt3-kopf .fmt3-taxo {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 420px) {
+  .fmt3-taxo-sichten {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.fmt3-vorgehen-bild {
+  max-width: 560px;
+  margin: 8px 0 20px;
+}
+
+.methode-stand {
+  margin: 20px 0 0;
+  max-width: 760px;
+}
+
+/* Fließtext der Systematik: lesbare Zeilenlänge, auf breiten Schirmen etwas weiter, damit rechts keine halbe Seite leer bleibt */
+.fmt3-text {
+  max-width: var(--prosa);
+}
+.fmt3-einstieg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px 40px;
+  align-items: start;
+}
+.fmt3-einstieg .fmt3-text {
+  max-width: 76ch;
+}
+@media (min-width: 1100px) {
+  .fmt3-einstieg {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Systematik: Bausteine im Einstieg, Zusagen-Reihe, Text neben Kasten, Definitionslisten */
+.fmt3-einstieg .fmt3-vorgehen-bild {
+  margin: 0;
+  max-width: 600px;
+}
+.fmt3-bausteine {
+  margin: 4px 0 14px;
+  display: grid;
+  gap: 10px;
+  max-width: 76ch;
+}
+.fmt3-bausteine > div {
+  border-left: 3px solid var(--rule);
+  padding-left: 12px;
+}
+.fmt3-bausteine dt {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 17px;
+}
+.fmt3-bausteine dd {
+  margin: 2px 0 0;
+}
+.fmt3-zusagen-reihe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.fmt3-kartenliste {
+  padding-left: 18px;
+  margin: 0;
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fmt3-nebeneinander {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 40px;
+  align-items: start;
+  margin: 8px 0 16px;
+}
+@media (min-width: 1100px) {
+  .fmt3-nebeneinander {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.fmt3-merke {
+  padding: 14px 16px;
+  margin-top: 18px;
+  max-width: 640px;
+}
+.fmt3-merke p {
+  margin: 0;
+}
+.fmt3-dl {
+  display: grid;
+  grid-template-columns: minmax(110px, max-content) minmax(0, 1fr);
+  gap: 6px 16px;
+  max-width: 90ch;
+}
+.fmt3-dl--breit {
+  grid-template-columns: minmax(150px, max-content) minmax(0, 1fr);
+}
+.fmt3-dl dt {
+  font-family: var(--display);
+  font-weight: 700;
+}
+.fmt3-dl dd {
+  margin: 0;
+}
+.fmt3-sicht-merkmale {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 32px;
+}
+.fmt3-sicht-merkmale > li {
+  border-top: 1px solid var(--grid);
+  padding-top: 10px;
+}
+@media (min-width: 1100px) {
+  .fmt3-sicht-merkmale {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.fmt3-systematik .fmt3-kacheln {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+  margin: 12px 0;
+  max-width: 900px;
+}
+/* Filter der Merkmalstabelle: auf schmalen Schirmen nie breiter als die Spalte (lange Sichtnamen in den Optionen) */
+.fmt3-filter > label,
+.fmt3-filter > div {
+  max-width: 100%;
+  min-width: 0;
+}
+.fmt3-filter select {
+  max-width: 100%;
+}
+.fmt3-nebeneinander > .fmt3-merke {
+  margin-top: 0;
+}
+.fmt3-nebeneinander > .fmt3-merke--h3 {
+  margin-top: 22px;
 }

@@ -180,6 +180,7 @@ export function extractScheduledPhases(
     ? store.bundle.ketten.find((k) => k.id === arrangement.zieltyp)
     : undefined;
   const stepLabelById = new Map((chain?.schritte || []).map((s) => [s.id, s.label]));
+  const funktionLabel = new Map((store.bundle.schemes.find((s) => s.id === 'lernfunktion')?.werte || []).map((w) => [w.id, w.label]));
   const rows: NonNullable<ElaboratePayload['phasen']> = [];
 
   const visit = (node: unknown) => {
@@ -197,6 +198,8 @@ export function extractScheduledPhases(
       const phaseLabel =
         (stepId && stepLabelById.get(stepId)) ||
         (typeof n.titel === 'string' && n.titel.trim()) ||
+        // A step without chain step (a named method placed in its own phase) is named after its learning function.
+        funktionLabel.get(b?.lernfunktion?.[0] ?? '') ||
         `Phase ${idx + 1}`;
       const durationMin =
         typeof n.dauerMin === 'number' && Number.isFinite(n.dauerMin)

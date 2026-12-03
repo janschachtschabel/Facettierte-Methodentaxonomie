@@ -7,6 +7,7 @@ import { MethodPictogram } from '../components/MethodPictogram.js';
 import { ControlBars } from '../components/ControlBars.js';
 import { InterfaceFlow } from '../components/InterfaceFlow.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
+import { InfoKnopf } from '../components/InfoKnopf.js';
 import {
   EvidenzListe,
   Fmt3Stand,
@@ -57,6 +58,12 @@ function RasterTabelle({ label, zeilen }: { label: string; zeilen: RasterZeile[]
 /** What a help supports, shown in the head of a help's page (a help has no phase). */
 export const HILFE_ERKLAERUNG =
   'Eine Hilfe ist keine eigene Phase und steht in keinem Kettenschritt: Sie stützt Lernende innerhalb einer Methode. Im Baukasten schlägt Schritt 3 sie einer Teilgruppe vor, wenn die Tabelle „Tausch oder Hilfe“ für deren Merkmal eine Hilfe vorsieht; dort ordnest du sie der Phase zu.';
+
+/** Klartext des Redaktionsstatus (früher nur als title an der Marke). */
+export const REDAKTIONSSTATUS_INFO =
+  'Redaktionsstatus aus FMT 2.1: „Kuratiert“ oder „Ersterfassung“. Er sagt nichts über eine fachliche Prüfung der Angaben.';
+/** Was die Farben der Marken unter der Kurzbeschreibung bedeuten (früher je Marke als title). */
+export const MARKEN_INFO = 'Lila: didaktischer Ansatz. Blau: Lernfunktion (Altwert aus FMT 2.1). Grau mit Rand: Fachbereich.';
 
 export function MethodDetailPage() {
   const { kennung } = useParams();
@@ -144,9 +151,10 @@ export function MethodDetailPage() {
               {istHilfe(b) && <span className="status-badge">Hilfe</span>}
               {b.komposit && <span className="status-badge">Kompositbaustein</span>}
               {b.ki && <span className="status-badge">KI-Beteiligung</span>}
-              <span className={`status-badge ${b.status === 'kuratiert' ? 'status-kuratiert' : ''}`} title="Redaktionsstatus in FMT 2.1">
+              <span className={`status-badge ${b.status === 'kuratiert' ? 'status-kuratiert' : ''}`}>
                 {b.status === 'kuratiert' ? 'Kuratiert' : 'Ersterfassung'}
               </span>
+              <InfoKnopf thema="Redaktionsstatus">{REDAKTIONSSTATUS_INFO}</InfoKnopf>
               <EvidenceBadge grade={grade} />
             </div>
           </div>
@@ -164,19 +172,25 @@ export function MethodDetailPage() {
           <ul className="chips" style={{ margin: '12px 0 18px' }}>
             {b.ansatz.map((a) => (
               <li key={a} className="chip chip-d">
+                <span className="sr-only">Ansatz: </span>
                 {labelOf('ansatz', a)}
               </li>
             ))}
             {b.lernfunktion.map((f) => (
-              <li key={f} className="chip chip-a" title="Lernfunktion (Altwert aus FMT 2.1)">
+              <li key={f} className="chip chip-a">
+                <span className="sr-only">Lernfunktion (Altwert aus FMT 2.1): </span>
                 {labelOf('lernfunktion', f)}
               </li>
             ))}
             {(b.fachbereich || []).map((f) => (
-              <li key={`fb-${f}`} className="chip" title="Fachbereich">
+              <li key={`fb-${f}`} className="chip">
+                <span className="sr-only">Fachbereich: </span>
                 {labelOf('fachbereich', f)}
               </li>
             ))}
+            <li className="chip-info">
+              <InfoKnopf thema="Marken">{MARKEN_INFO}</InfoKnopf>
+            </li>
           </ul>
           {/* Practical Quick-Facts */}
           <div
@@ -212,7 +226,7 @@ export function MethodDetailPage() {
 
           <div style={{ display: 'flex', gap: 10, marginTop: 16, flexWrap: 'wrap' }}>
             {istHilfe(b) ? (
-              <p className="muted" style={{ margin: 0, maxWidth: '60ch' }}>
+              <p className="muted" style={{ margin: 0, maxWidth: 'var(--prosa)' }}>
                 Eine Hilfe ist keine eigene Phase. Im Baukasten ordnest du sie in Schritt 3 den Phasen zu.
               </p>
             ) : (
@@ -243,16 +257,36 @@ export function MethodDetailPage() {
           </div>
         </div>
 
-        {/* Right column: the state in the FMT 3.0 model; a help also says what it supports (it has no phase). */}
+        {/* Right column: how to carry the method out; a help also says what it supports (it has no phase). */}
         <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          {m3 && f3.fmt3 ? (
-            <Fmt3Stand methode={m3} data={f3.fmt3} />
-          ) : (
-            <div className="card fmt3-stand" role="region" aria-label="Stand im Modell FMT 3.0">
-              <h3>Stand im Modell FMT 3.0</h3>
-              <Fmt3Zustand state={f3} methode={m3} />
-            </div>
-          )}
+          <section className="card" style={{ padding: 18 }}>
+            <h2>Durchführung &amp; Praxis</h2>
+            {b.problem && (
+              <p>
+                <strong>Didaktisches Problem:</strong> <span data-katalogtext>{b.problem}</span>
+              </p>
+            )}
+            <ol style={{ paddingLeft: 20 }}>
+              {b.durchfuehrung.map((step, i) => (
+                <li key={i} style={{ marginBottom: 6 }} data-katalogtext>
+                  {step}
+                </li>
+              ))}
+            </ol>
+            <p style={{ fontSize: 15 }}>
+              <strong>Material:</strong> <span data-katalogtext>{b.material.join(', ')}</span>
+            </p>
+            {b.variante && b.variante.length > 0 && (
+              <p style={{ fontSize: 15 }}>
+                <strong>Varianten:</strong> <span data-katalogtext>{b.variante.join(' · ')}</span>
+              </p>
+            )}
+            {b.hinweis && (
+              <p style={{ fontSize: 15, marginBottom: 0 }}>
+                <strong>Hinweis zum Einsatz:</strong> <span data-katalogtext>{b.hinweis}</span>
+              </p>
+            )}
+          </section>
           {istHilfe(b) && (
             <div className="card" style={{ padding: 18 }} role="region" aria-label="Was die Hilfe stützt">
               <h3>Was die Hilfe stützt</h3>
@@ -273,6 +307,17 @@ export function MethodDetailPage() {
         </div>
       </div>
 
+      {/* Interface Flow (a help has no phase, so no neighbours) */}
+      {!istHilfe(b) && (
+        <section style={{ marginTop: 32 }}>
+          <h2>Schnittstelle &amp; Anschlussfähigkeit</h2>
+          {/* On narrow screens the flow scrolls sideways instead of widening the page. */}
+          <div className="scroll" style={{ marginTop: 0 }}>
+            <InterfaceFlow baustein={b} allBlocks={bundle.bausteine} labelOf={labelOf} />
+          </div>
+        </section>
+      )}
+
       {/* FMT 3.0 leads: the statements of the method by the six views (D10) */}
       <section style={{ marginTop: 32 }} data-fmt3-bereich>
         <h2>Merkmale nach FMT 3.0</h2>
@@ -284,47 +329,18 @@ export function MethodDetailPage() {
         {m3 && f3.fmt3 ? <MerkmaleNachSichten methode={m3} data={f3.fmt3} /> : <Fmt3Zustand state={f3} methode={m3} />}
       </section>
 
-      {/* Practice */}
-      <section style={{ marginTop: 32 }}>
-        <div className="card" style={{ padding: 18 }}>
-          <h2>Durchführung &amp; Praxis</h2>
-          {b.problem && (
-            <p>
-              <strong>Didaktisches Problem:</strong> <span data-katalogtext>{b.problem}</span>
-            </p>
-          )}
-          <ol style={{ paddingLeft: 20 }}>
-            {b.durchfuehrung.map((step, i) => (
-              <li key={i} style={{ marginBottom: 6 }} data-katalogtext>
-                {step}
-              </li>
-            ))}
-          </ol>
-          <p style={{ fontSize: 15 }}>
-            <strong>Material:</strong> <span data-katalogtext>{b.material.join(', ')}</span>
-          </p>
-          {b.variante && b.variante.length > 0 && (
-            <p style={{ fontSize: 15 }}>
-              <strong>Varianten:</strong> <span data-katalogtext>{b.variante.join(' · ')}</span>
-            </p>
-          )}
-          {b.hinweis && (
-            <p style={{ fontSize: 15, marginBottom: 0 }}>
-              <strong>Hinweis zum Einsatz:</strong> <span data-katalogtext>{b.hinweis}</span>
-            </p>
-          )}
-        </div>
+      {/* State of the entry in the model: below the statements, it matters for curation, not for use */}
+      <section className="methode-stand" data-fmt3-bereich>
+        {m3 && f3.fmt3 ? (
+          <Fmt3Stand methode={m3} data={f3.fmt3} />
+        ) : (
+          <div className="card fmt3-stand" role="region" aria-label="Stand im Modell FMT 3.0">
+            <h3>Stand im Modell FMT 3.0</h3>
+            <Fmt3Zustand state={f3} methode={m3} />
+          </div>
+        )}
       </section>
 
-      {/* Suggestions of the FMT 2.2 check list: shown, never filtering */}
-      <section style={{ marginTop: 32 }} data-fmt3-bereich>
-        <h2>Vorschläge aus FMT 2.2 (ungeprüft)</h2>
-        <p className="muted fmt3-intro">
-          Feldvorschläge der Prüfliste aus FMT 2.2. Sie stehen hier als Arbeitsstand für die Kuration: Vorschläge filtern
-          nie und wirken nie als Bedingung, weder im Katalog noch in der Methodensuche.
-        </p>
-        {m3 && f3.fmt3 ? <Vorschlaege22 methode={m3} bestand={b} labelOf={labelOf} /> : <Fmt3Zustand state={f3} methode={m3} />}
-      </section>
 
       {/* Evidence as unreviewed catalogue statements (replaces Q4) */}
       <section style={{ marginTop: 32 }} data-fmt3-bereich>
@@ -342,23 +358,6 @@ export function MethodDetailPage() {
         )}
       </section>
 
-      {/* Work list of the curation */}
-      <section style={{ marginTop: 32 }} data-fmt3-bereich>
-        <h2>Offene Kurationspunkte</h2>
-        {m3 && f3.fmt3 ? <KurationOffen methode={m3} /> : <Fmt3Zustand state={f3} methode={m3} />}
-      </section>
-
-      {/* Interface Flow (a help has no phase, so no neighbours) */}
-      {!istHilfe(b) && (
-        <section style={{ marginTop: 32 }}>
-          <h2>Schnittstelle &amp; Anschlussfähigkeit</h2>
-          {/* On narrow screens the flow scrolls sideways instead of widening the page. */}
-          <div className="scroll" style={{ marginTop: 0 }}>
-            <InterfaceFlow baustein={b} allBlocks={bundle.bausteine} labelOf={labelOf} />
-          </div>
-        </section>
-      )}
-
       {/* Place in the chains */}
       <section style={{ marginTop: 32 }}>
         <h2>Einordnung in Funktionsketten</h2>
@@ -368,7 +367,7 @@ export function MethodDetailPage() {
           <p>Die Methode füllt keinen Schritt der Funktionsketten (keine passende Lernfunktion mit der gebundenen Wissensart).</p>
         ) : (
           <>
-            <p className="muted" style={{ fontSize: 14, maxWidth: '76ch' }}>
+            <p className="muted" style={{ fontSize: 14, maxWidth: 'var(--prosa)' }}>
               Schritte, die die Methode füllen kann: Der Schritt verlangt eine ihrer Lernfunktionen, und sie trägt die
               Wissensart, die der Schritt bindet. Vorher und Nachher stehen in der Lesart der Zielart der Kette.
             </p>
@@ -407,6 +406,22 @@ export function MethodDetailPage() {
             </div>
           </>
         )}
+      </section>
+
+      {/* Suggestions of the FMT 2.2 check list: shown, never filtering */}
+      <section style={{ marginTop: 32 }} data-fmt3-bereich>
+        <h2>Vorschläge aus FMT 2.2 (ungeprüft)</h2>
+        <p className="muted fmt3-intro">
+          Feldvorschläge der Prüfliste aus FMT 2.2. Sie stehen hier als Arbeitsstand für die Kuration: Vorschläge filtern
+          nie und wirken nie als Bedingung, weder im Katalog noch in der Methodensuche.
+        </p>
+        {m3 && f3.fmt3 ? <Vorschlaege22 methode={m3} bestand={b} labelOf={labelOf} /> : <Fmt3Zustand state={f3} methode={m3} />}
+      </section>
+
+      {/* Work list of the curation */}
+      <section style={{ marginTop: 32 }} data-fmt3-bereich>
+        <h2>Offene Kurationspunkte</h2>
+        {m3 && f3.fmt3 ? <KurationOffen methode={m3} /> : <Fmt3Zustand state={f3} methode={m3} />}
       </section>
 
       {/* FMT 2.1: what 3.0 does not carry, folded; nothing is lost, but 3.0 leads */}
@@ -457,7 +472,7 @@ export function MethodDetailPage() {
 
         <section>
           <h3>Was die Methode braucht (W-Raster)</h3>
-          <p className="muted" style={{ fontSize: 14, maxWidth: '76ch' }}>
+          <p className="muted" style={{ fontSize: 14, maxWidth: 'var(--prosa)' }}>
             Der Bedarf der Methode, geordnet nach den Fragen des W-Rasters. Nennt dein Szenario das Gegenstück (etwa einen
             Raum ohne freie Fläche), scheidet die Methode im Baukasten aus.
           </p>
@@ -466,7 +481,7 @@ export function MethodDetailPage() {
 
         <section>
           <h3>Eignung (W-Raster)</h3>
-          <p className="muted" style={{ fontSize: 14, maxWidth: '76ch' }}>
+          <p className="muted" style={{ fontSize: 14, maxWidth: 'var(--prosa)' }}>
             Für wen die Methode weniger passt. Nennt dein Szenario eine solche Stufe, ein solches Vorwissen oder einen solchen
             Fachbereich, bleibt die Methode wählbar, trägt aber einen Hinweis mit dieser Grundlage.
           </p>

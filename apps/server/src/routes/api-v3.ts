@@ -121,7 +121,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   app.post(
     '/api/v3/suche',
     POST_OPTIONEN,
-    async (req: FastifyRequest<{ Querystring: { modus?: unknown; limit?: unknown } }>, reply) => {
+    async (req: FastifyRequest<{ Querystring: { modus?: unknown; limit?: unknown; vorlaeufig?: unknown } }>, reply) => {
       const q = req.query ?? {};
       let modus: fmt3.Fmt3Modus = f3.modusStandard;
       if (q.modus !== undefined) {
@@ -140,7 +140,8 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
       }
       let antwort: fmt3.Fmt3Antwort;
       try {
-        antwort = f3.suche.beantworten(req.body as fmt3.Fmt3Eingabe, modus);
+        // vorlaeufig=1: Merkmale vorläufig verletzter Pflichten je Methode (Baukasten; Musterszenarien 2026-12-03, M3).
+        antwort = f3.suche.beantworten(req.body as fmt3.Fmt3Eingabe, modus, q.vorlaeufig === '1' ? { vorlaeufig: true } : {});
       } catch (e) {
         if (e instanceof fmt3.Fmt3EingabeFehler) return reply.code(422).send(fmt3.fehlerAntwort(e));
         throw e;

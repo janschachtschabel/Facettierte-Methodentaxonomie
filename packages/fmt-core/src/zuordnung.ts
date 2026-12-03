@@ -37,7 +37,7 @@ import { RAUM_REGELN } from './raumwoerter.js';
 import { liesBegleitziele } from './begleitziel.js';
 import { waehlePlanungsprofil } from './planungsprofil.js';
 import { FUNCTION_SHARE, phaseBudgets, stretch } from './zeitverteilung.js';
-import { bewegungsKette, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, type Kettenwahl } from './zielart.js';
+import { bewegungsKette, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, ZIELART_NACH_HANDLUNG, type Kettenwahl } from './zielart.js';
 import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
 import { wiederkehrZeile } from './wiederkehr.js';
 
@@ -70,11 +70,11 @@ export interface ZahlGrenze {
 }
 
 /**
- * Bounds of the integer request fields as the matcher accepts them: every field from 0, zeitMin up to the budget
+ * Bounds of the integer request fields as the matcher accepts them: every field from 0, zeitMin from 1 up to the budget
  * limit. REST checks and the MCP tool schemas read them, so both sides accept the same numbers as the core.
  */
 export const ZAHL_GRENZEN = {
-  zeitMin: { min: 0, max: MAX_BUDGET_MIN },
+  zeitMin: { min: 1, max: MAX_BUDGET_MIN },
   gruppe: { min: 0 },
   variante: { min: 0 },
   maxVorbereitung: { min: 0 },
@@ -344,6 +344,18 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       bedeutung: 'Nummer eines gleichwertigen alternativen Vorschlags (0 = Standard, 1 = nächster Vorschlag usw.)'
     },
     {
+      feld: 'bevorzugt',
+      typ: 'codes',
+      bedeutung:
+        'Kennungen von Methoden in einer Rangfolge von außen (z. B. FMT 3.0 nach Lernhandlung): bei ähnlicher Eignung steht eine frühere Methode vorn; im ersten Hauptschritt kommt eine davon vor andere, wenn sie dort passt; schließt nichts aus'
+    },
+    {
+      feld: 'handlung',
+      typ: 'string',
+      bedeutung:
+        'Lernhandlung nach FMT 3.0 (F03, z. B. act.execute_procedure): ohne Zielart wählt sie die Kette (z. B. Verfahren ausführen → Prozeduren üben); eine angegebene Zielart oder ein genannter Zieltyp bleibt'
+    },
+    {
       feld: 'maxTechnik',
       typ: 'code',
       stufe: 2,
@@ -468,7 +480,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const codes = f.werte ? f.werte.map((w) => w.code) : null;
       const base =
         f.typ === 'codes'
-          ? { type: 'array', items: { enum: codes }, uniqueItems: true }
+          ? { type: 'array', items: codes ? { enum: codes } : { type: 'string' }, uniqueItems: true }
           : f.typ === 'code'
             ? { enum: codes }
             : f.typ === 'integer'
@@ -495,12 +507,26 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     }
     if (!f.werte) return null;
     const erlaubt = f.werte.map((w) => w.code);
-    const falsch = list(wert).find((v) => !erlaubt.includes(v));
+    const falsch = list(wert).find((v) => !erlaubt.includes(v) && !(typeof v === 'string' && erlaubt.some((c) => c.toLowerCase() === v.trim().toLowerCase())));
     return falsch === undefined ? null : { fehler: unbekannterWert(key, falsch, erlaubt), erlaubt };
   }
 
+  /** Code values given in another letter case („A2“ for „a2“) are taken as the code. */
+  function ohneGrossschreibung(a: MatchRequest): MatchRequest {
+    const out: Record<string, unknown> = { ...a };
+    for (const [key, wert] of Object.entries(a)) {
+      const f = FIELDS.find((x) => x.feld === (key === 'lernort' ? 'raum' : key));
+      if (!f?.werte) continue;
+      const codes = f.werte.map((w) => w.code);
+      const norm = (v: unknown) => (typeof v === 'string' && !codes.includes(v) ? codes.find((c) => c.toLowerCase() === v.trim().toLowerCase()) ?? v : v);
+      out[key] = Array.isArray(wert) ? wert.map(norm) : norm(wert);
+    }
+    return out as MatchRequest;
+  }
+
   /** Validates a request and returns it with old zielart codes normalised; the former field lernort is checked as raum. */
-  function check(a: MatchRequest): MatchRequest {
+  function check(input: MatchRequest): MatchRequest {
+    const a = ohneGrossschreibung(input);
     Object.keys(a).forEach((key) => {
       const f = FIELDS.find((x) => x.feld === (key === 'lernort' ? 'raum' : key));
       if (!f) throw new FmtRequestError(`Unbekanntes Feld „${key}“. Erlaubt: ${FIELDS.map((x) => x.feld).join(', ')}.`);
@@ -652,7 +678,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // "3 Schüler mit Förderbedarf" or "davon 4 mit DaZ" names a subgroup, not the size of the group.
     [
       'gruppe',
-      /(?<![\d])(?<!\b(?:davon|darunter)\s)(?!2\s*lehrkrafte)(\d{1,3})\s*(?:schuler(?:innen|in|n)?\b|lernende\w*|personen|teilnehme\w*|studierende\w*|kinder|sus|azubis?|auszubildende\w*|lehrkrafte|mitarbeitende\w*|students|pupils)\b(?!\s+(?:mit|haben|brauchen|benotigen|sind)\s+(?:\w+\s+)?(?:forder\w*|sonderpad\w*|daz|lrs|adhs|ads|autis\w*|asthma|behinder\w*|beeintracht\w*|einschrank\w*|lernschwier\w*|sprachforder\w*|migrations\w*|fluchterfahrung|inklusion\w*|forderschwerpunkt\w*|unterstutzung|hilfe\w*|forderung))(?!\s+(?:hochbegabt|leistungsstark|leistungsschwach|langsam|schnell)\w*)/,
+      /(?<![\d])(?<!\b(?:davon|darunter)\s)(?!2\s*lehrkrafte)(\d{1,4})\s*(?:schuler(?:innen|in|n)?\b|lernende\w*|personen|teilnehme\w*|studierende\w*|studenten|studentinnen|erstsemester\w*|zuhorende\w*|zuhorer(?:innen)?|jugendliche\w*|kinder|sus|azubis?|auszubildende\w*|lehrkrafte|mitarbeitende\w*|beschaftigte\w*|students|pupils)\b(?!\s+(?:mit|haben|brauchen|benotigen|sind)\s+(?:\w+\s+)?(?:forder\w*|sonderpad\w*|daz|lrs|adhs|ads|autis\w*|asthma|behinder\w*|beeintracht\w*|einschrank\w*|lernschwier\w*|sprachforder\w*|migrations\w*|fluchterfahrung|inklusion\w*|forderschwerpunkt\w*|unterstutzung|hilfe\w*|forderung))(?!\s+(?:hochbegabt|leistungsstark|leistungsschwach|langsam|schnell)\w*)/,
       (m) => Number(m[1])
     ],
     // Complexity of the content; "kein komplexer Inhalt" or "nicht anspruchsvoll" says the opposite.
@@ -1117,6 +1143,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentStepRole: 'haupt' | 'rand' | 'sicherung' | 'pruefung' | '' = '';
   /** The chain step being filled binds the knowledge type (main or securing step with a knowledge type). */
   let currentStepGebunden = false;
+  /** Szenariotest Runde 2, Vorschlag 1: no method of the outside order (bevorzugt) is in the plan yet, at a main step. */
+  let currentBevorzugtOffen = false;
+  /** Goal kinds of the chain being planned (empty outside a chain). */
+  let currentKetteZielarten: string[] = [];
+  /** Grade 1 or 2 named in the text and no writing goal (Runde 2, Vorschlag 5). */
+  let currentSchreibanfang = false;
   /** Minutes a check method should fill in the current step (graded test as the lesson); 0 otherwise. */
   let currentPruefMindestMin = 0;
   const mentionDetector = createMentionDetector(data);
@@ -1223,6 +1255,19 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         currentNegatedMethods.has(b.kennung)
           ? 1
           : 0,
+        // Runde 2, Vorschlag 2: a creativity technique outside a problem-solving or design chain comes after methods
+        // with a fit warning (in primary school the forschend methods warn, the techniques did not and filled the step).
+        // In a problem-solving step, a method that does not fit the step's share of the time is no better than such a
+        // technique (the later tiers and the soft score decide between them).
+        kreativFremd(b, genanntHier) ||
+        (kreativNichtHier() &&
+          wantedFunctions.includes('problemloesen') &&
+          ((hardCapMin != null && b.dauerMin > hardCapMin) || (maxStepMin != null && b.dauerMin > maxStepMin + 5)))
+          ? 1
+          : 0,
+        // Runde 2, Vorschlag 5: in grade 1 or 2 without a writing goal, a method that asks learners to write comes after
+        // methods with a fit warning.
+        currentSchreibanfang && !genanntHier && (b.schriftbedarf || []).includes('schreibt') ? 1 : 0,
         // Warnings of fit rules and suitability, one tier for all (W9, also "ungeeignet im Fach"). A method the teacher
         // named comes before warnings (genannter-wunsch-bleibt): it keeps its warning but is not moved back by it.
         // A rule marked keinTausch warns only (schrift-niedriges-sprachniveau: help for the language, no other method).
@@ -1235,7 +1280,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           // ("Schülerexperimente" names experiment): synonyms that may be everyday words are dropped by the mention filter.
           (raumFehlt(b, currentSituation).length && (currentSituation.raumGenannt || !currentMentions.has(b.kennung)) ? 1 : 0),
         // Graded: when nothing fits the rest of the lesson, the method that overshoots least comes first.
-        hardCapMin != null && b.dauerMin > hardCapMin ? Math.ceil((b.dauerMin - hardCapMin) / 5) : 0
+        hardCapMin != null && b.dauerMin > hardCapMin ? Math.ceil((b.dauerMin - hardCapMin) / 5) : 0,
+        // At the first main step without a method of the outside order (learning action), such a method comes first
+        // among those equal in all tiers above.
+        // A whole arrangement (reichweite r3, e.g. Stationenlernen) is no phase to be pulled in this way.
+        currentBevorzugtOffen && (bevorzugtRang(a, b.kennung) === 0 || (rang.get(b.reichweite) ?? 0) > 2) ? 1 : 0
       ],
       soft: softScore({
         ansatzMiss: !currentGuessedAnsatz && misses(list(a.ansatz), b.ansatz) === 1,
@@ -1267,9 +1316,28 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         ohnePraxisImHauptschritt: (currentStepRole === 'haupt' || currentStepIndex < 0) && raumBesonders().length > 0 && !praxisMethode(b),
         // A named method gets its bonus at the step reserved for it, not at an earlier step it could also serve.
         mentioned: genanntHier,
-        begleitziel
+        begleitziel,
+        bevorzugt: bevorzugtRang(a, b.kennung)
       })
     };
+  }
+
+  /** Creativity technique for problem solving (approach kreativ and learning function problemloesen). */
+  const kreativTechnik = (b: Baustein) => (b.ansatz || []).includes('kreativ') && b.lernfunktion.includes('problemloesen');
+  /**
+   * Runde 2, Vorschlag 2: creativity techniques (Bisoziation, Osborn, Provokation) filled steps of any chain; they belong
+   * to chains for problem solving, design or a complete action (planning a work task). A chain without a goal kind counts
+   * as none of them; a named method is a wish.
+   */
+  const kreativNichtHier = () =>
+    currentStepIndex >= 0 && !currentKetteZielarten.some((z) => z === 'problemloesen' || z === 'gestalten' || z === 'handlung');
+  const kreativFremd = (b: Baustein, genannt: boolean) => !genannt && kreativTechnik(b) && kreativNichtHier();
+
+  /** Place of the method in the outside order (1 = first, falling to 0 at the end; 0 when not listed). */
+  function bevorzugtRang(a: MatchRequest, kennung: string): number {
+    const liste = list(a.bevorzugt);
+    const i = liste.indexOf(kennung);
+    return i < 0 ? 0 : 1 - i / Math.max(liste.length, 1);
   }
 
   /** Text of a rule message for the text lists: the message plus its source in brackets. */
@@ -1527,19 +1595,22 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
 
   function ablauf(a: MatchRequest, kette: Funktionskette): Omit<AblaufMatchResult, 'kriterien' | 'erkannt' | 'offen'> & { offen: string[] } {
     const kontext: Arrangement['kontext'] = {};
+    currentKetteZielarten = kette.zielart || [];
     // The validator checks R-06 with the same rule machine and the same situation as the ranking.
     for (const [feld, wert] of Object.entries(regelLage(a))) kontext[feld as keyof RegelSituation] = wert;
     // A check at the start tests what earlier lessons taught: the group brings first knowledge with it.
     const vorhanden = new Set(list(a.vorhanden));
     if (list(a.liefert).includes('lernstand-diagnostiziert') && checkFirst(currentRawText)) vorhanden.add('erstwissen-ungesichert');
     if (vorhanden.size) kontext.vorhanden = [...vorhanden];
+    let ohneKette = false;
     const wrap = (teile: ArrangementNode[]): Arrangement => ({
       '@context': data.NS + 'context.jsonld',
       '@id': data.NS + 'plan/vorschlag',
       typ: 'Arrangement',
       name: `Vorschlag (${kette.label})`,
       reichweite: 'r3',
-      zieltyp: kette.id,
+      // A named method as the main phase (Runde 2, Vorschlag 4) replaces the chain: the plan no longer claims its steps.
+      ...(ohneKette ? {} : { zieltyp: kette.id }),
       kontext,
       ablauf: { typ: 'Sequenz', teile }
     });
@@ -1550,6 +1621,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       return { fehler: rel.filter((m) => m.schwere === 'Fehler').length, warnungen: rel.length, zustand: new Set(r.endzustand) };
     };
 
+    /**
+     * Runde 2, Vorschlag 5: in primary school a talk by the teacher stays short (at most 10 minutes when learners only
+     * listen, 15 with tasks), unless the method's own minimum is longer.
+     */
+    const obergrenze = (b: Baustein) =>
+      a.bildungsstufe === 'primar' && (b.interaktion || [])[0] === 'plenum-lehrergeleitet' && (b.rolle || []).includes('instrukteur')
+        ? Math.max(b.dauerMin, Math.min(b.dauerMax, (b.engagement || []).includes('passiv') ? 10 : 15))
+        : b.dauerMax;
     const teile: ArrangementNode[] = [];
     const used = new Set<string>();
     const usedPictograms = new Map<string, number>();
@@ -1684,6 +1763,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentStepIndex = idx;
       currentStepRole = step.id === checkStepId ? 'pruefung' : step.rolle || '';
       currentStepGebunden = gebunden(step);
+      const bevorzugtListe = list(a.bevorzugt);
+      currentBevorzugtOffen =
+        step.rolle === 'haupt' &&
+        bevorzugtListe.some((k) => (rang.get(blocks.get(k)?.reichweite ?? '') ?? 9) <= 2) &&
+        !bevorzugtListe.some((k) => used.has(k));
       currentPruefMindestMin = step.hauptanteil && budgets ? Math.min(budgets[idx], Math.ceil((totalBudget ?? 0) / 2)) : 0;
       // Share of this step plus whatever earlier steps left unused.
       const plannedBefore = budgets ? budgets.slice(0, idx).reduce((x, y) => x + y, 0) : 0;
@@ -1769,13 +1853,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                 ...fallbackCands.filter(fremd)
               ]
             : primaryCands.concat(fallbackCands);
+      // Runde 2, Vorschlag 2: a method already in the plan comes back only when no other method can take the step.
+      const nochNicht = (b: Baustein) => !used.has(b.kennung) || currentMentions.has(b.kennung);
+      const reihenfolge = [...cands.filter(nochNicht), ...cands.filter((b) => !nochNicht(b))];
       let chosen: EinsatzNode | null = null;
-      for (const b of cands) {
+      for (const b of reihenfolge) {
         for (const onlyMandatory of [true, false]) {
           if (!onlyMandatory && !(b.slot || []).some((s) => !s.pflicht)) continue;
           const initialDur =
             stepCap != null && hardCap != null
-              ? Math.max(b.dauerMin, Math.min(b.dauerMax, stepCap, hardCap))
+              ? Math.max(b.dauerMin, Math.min(obergrenze(b), stepCap, hardCap))
               : midDuration(b);
           const n = fill(
             // An added step (a check the chain does not have) carries no chain step id.
@@ -1831,6 +1918,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     currentStepIndex = -1;
     currentStepRole = '';
     currentStepGebunden = false;
+    currentBevorzugtOffen = false;
+    currentKetteZielarten = [];
     currentPruefMindestMin = 0;
     if (wantsRecurrence) {
       const recCands = candidates(['konsolidierung'], 1, a, null, 'wissen-konsolidiert');
@@ -1858,6 +1947,77 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         if (n.typ === 'Wiederkehr') return sum + (n.ausserhalbBudget ? 0 : (n.dauerMin || 0) * (n.anzahl || 1));
         return sum;
       }, 0);
+    /**
+     * Runde 2, Vorschlag 4: a named method that needs (nearly) the whole time ("Stationenlernen, 90 Minuten") becomes the
+     * main phase of the lesson instead of being dropped; an opening and a closing step of the chain stay where time is left.
+     * Repetitions in later lessons (Wiederkehr) belong to the chain's practice and go with it.
+     */
+    let hauptphaseGesetzt = false;
+    let hauptphaseAnnahme = '';
+    const alsHauptphase = (b: Baustein, node: EinsatzNode, budget: number): boolean => {
+      // Only a method that needs most of the time; a shorter one is left to the search for another chain (planen).
+      if (b.dauerMin > budget || b.dauerMin < 0.75 * budget) return false;
+      // A check named in the text ("Wiederholung zur Klausur") is the occasion, not the lesson (a graded test as the
+      // lesson has its own check step).
+      if (b.lernfunktion[0] === 'diagnose') return false;
+      // The method the chain is named after ("direkte Instruktion") is the chain, not a phase in it.
+      if (b.kennung === kette.id || fold(kette.label).includes(fold(b.name.split(' (')[0]))) return false;
+      const stepOf = (n: ArrangementNode) => (n.typ === 'Einsatz' ? steps.find((st) => st.id === n.kettenschritt) : undefined);
+      const einsaetze = teile.filter((n): n is EinsatzNode => n.typ === 'Einsatz');
+      const erster = einsaetze[0] && stepOf(einsaetze[0])?.rolle === 'rand' ? einsaetze[0] : undefined;
+      const letzter = einsaetze.length > 1 && stepOf(einsaetze[einsaetze.length - 1])?.rolle === 'rand' ? einsaetze[einsaetze.length - 1] : undefined;
+      const passt = (nodes: ArrangementNode[]) =>
+        minTotal(nodes) <= budget && !validator.validate(wrap(nodes)).meldungen.some((m) => m.schwere === 'Fehler');
+      ohneKette = true;
+      const versuche: ArrangementNode[][] = [
+        [...(erster ? [erster] : []), node, ...(letzter ? [letzter] : [])],
+        ...(erster ? [[erster, node]] : []),
+        ...(letzter ? [[node, letzter]] : []),
+        [node]
+      ];
+      let neu = versuche.find(passt);
+      // A method for practice or application assumes first knowledge from earlier lessons; as the main phase it says so.
+      const vorher = kontext.vorhanden;
+      const fehlt = (b.vorbedingung || []).filter((z) => !(vorher || []).includes(z));
+      if (!neu && fehlt.length) {
+        kontext.vorhanden = [...(vorher || []), ...fehlt];
+        neu = versuche.find(passt);
+        if (!neu) {
+          if (vorher) kontext.vorhanden = vorher;
+          else delete kontext.vorhanden;
+        }
+      }
+      if (!neu) {
+        ohneKette = false;
+        return false;
+      }
+      const bleiben = new Set(neu.filter((n): n is EinsatzNode => n.typ === 'Einsatz' && n !== node));
+      const bleibendeSchritte = schritte.filter((sch) => [...bleiben].some((n) => n.kettenschritt === sch.schritt));
+      teile.splice(0, teile.length, ...neu);
+      if (checkBaustein && ![...bleiben].some((n) => n.baustein === checkBaustein)) checkBaustein = undefined;
+      // The node keeps no chain step: the steps it replaces are no longer open.
+      offen.length = 0;
+      offenGruende.length = 0;
+      const pos = erster && bleiben.has(erster) ? 1 : 0;
+      schritte.splice(0, schritte.length, ...bleibendeSchritte);
+      schritte.splice(pos, 0, {
+        schritt: 'zusatz',
+        label: 'Hauptphase (im Text genannt)',
+        ziel: states(b.nachbedingung).join(', '),
+        baustein: b.kennung,
+        name: b.name,
+        slots: [],
+        alternativen: []
+      });
+      recordUsed(b.kennung);
+      verankert.push({ baustein: b.kennung, schritt: 'Hauptphase' });
+      hauptphaseAnnahme = `„${b.name}“ braucht mindestens ${b.dauerMin} min und ist deshalb die Hauptphase für die ganze Zeit${
+        bleiben.size ? ' (mit Einstieg oder Abschluss)' : ''
+      }; die übrigen Schritte von „${kette.label}“ entfallen.${
+        kontext.vorhanden !== vorher ? ` Vorausgesetzt wird, was die Methode verlangt: ${states(fehlt).join(', ')} (aus früheren Stunden).` : ''
+      }`;
+      return true;
+    };
     for (const b of mentioned) {
       if (used.has(b.kennung)) {
         verankert.push({ baustein: b.kennung, schritt: anchoredAt.get(b.kennung) || 'Teil einer Phase' });
@@ -1875,6 +2035,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
       const node = fill({ typ: 'Einsatz', baustein: b.kennung, dauerMin: b.dauerMin }, b, true);
       if (totalBudget != null && minTotal(teile) + (node.dauerMin || 0) > totalBudget) {
+        if (!hauptphaseGesetzt && alsHauptphase(b, node, totalBudget)) {
+          hauptphaseGesetzt = true;
+          continue;
+        }
         nichtVerankert.push({ baustein: b.kennung, grund: `Zeitbudget reicht nicht (braucht mindestens ${b.dauerMin} min zusätzlich)` });
         continue;
       }
@@ -1923,7 +2087,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       if (total < budget && plain.length) {
         const cur = plain.map((n) => n.dauerMin || blocks.get(n.baustein)!.dauerMin);
         const grown = stretch(
-          plain.map((n, i) => ({ min: blocks.get(n.baustein)!.dauerMin, max: blocks.get(n.baustein)!.dauerMax, cur: cur[i] })),
+          plain.map((n, i) => ({ min: blocks.get(n.baustein)!.dauerMin, max: obergrenze(blocks.get(n.baustein)!), cur: cur[i] })),
           cur.reduce((x, y) => x + y, 0) + (budget - total)
         );
         plain.forEach((n, i) => (n.dauerMin = grown[i]));
@@ -1931,7 +2095,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     }
     const annahmen = [
       ...(currentTechAsked ? [] : ['Keine Angabe zur Ausstattung: Methoden ohne Internet, KI und Einzelgeräte werden bevorzugt.']),
-      ...bindungsAnnahmen
+      ...bindungsAnnahmen,
+      ...(hauptphaseAnnahme ? [hauptphaseAnnahme] : [])
     ];
 
     const r = validator.validate(arrangement);
@@ -2000,8 +2165,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   /**
    * Rule messages of the answer, and the text list of notes filled from them ("Text (Quelle)"):
    * - genannter-wunsch-bleibt for a named method in the result that a warning or an assumed room speaks against;
-   * - each fit rule whose situation part holds and that sets back methods of the catalogue (not keinTausch), without a
-   *   method: it says why the plan prefers other methods, also when no chosen method carries the warning (n20);
+   * - each fit rule whose situation part holds and that sets back methods (not keinTausch), without a method: among the
+   *   proposals of a single phase for the catalogue (why the order moved, n20), in a plan only when a chosen method is
+   *   concerned (M4, Musterszenarien 2026-12-03);
    * - the warnings of the chosen methods (in a single phase they stand at each proposal, so the notes leave them out);
    * - nachweis-passt-zum-ziel when the plan's check step yields none of the wanted forms of proof (W5: said, not relaxed);
    * - one sicherheitshinweis per answer when methods work hands-on in a practical room or subject: it stands at the first
@@ -2023,8 +2189,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
     }
     // The builders are shared with regelmeldungenNeuPruefen (regeln.ts), which checks an answer again after a change.
-    const sicherheit = sicherheitsRegelmeldung(regeln, chosen, lage.raum, lage.area, r.modus);
-    const lageMeldungen = lageRegelmeldungen(regeln, methoden, regelLage(a));
+    // Runde 2 (Musterszenarien 2026-12-03): an assumed room is no source of danger; only the room the request names counts.
+    const sicherheit = sicherheitsRegelmeldung(regeln, chosen, lage.situation.raumGenannt ? lage.raum : '', lage.area, r.modus);
+    // M4 (Musterszenarien 2026-12-03): in a plan a situation rule speaks only when a chosen method is concerned; among the
+    // proposals of a single phase it says why the catalogue order moved.
+    const lageMeldungen = lageRegelmeldungen(regeln, r.modus === 'ablauf' ? chosen : methoden, regelLage(a));
     const pruefung = r.modus === 'ablauf' && r.arrangement ? pruefBaustein.get(r.arrangement) : undefined;
     const nachweisMeldung =
       r.modus === 'ablauf' ? nachweisRegelmeldung(regeln, pruefung ? blocks.get(pruefung) : undefined, r.nachweis?.formen || [], label) : [];
@@ -2247,6 +2416,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const begleitGelesen = given(anfrage.text) ? liesBegleitziele(String(anfrage.text)) : null;
     if (begleitGelesen?.codes.length) anfrage = { ...anfrage, text: begleitGelesen.rest };
     currentRawText = given(anfrage.text) ? fold(String(anfrage.text)) : '';
+    // Runde 2, Vorschlag 5: in grade 1 or 2 most learners cannot write yet; without a writing goal, writing methods come last.
+    currentSchreibanfang =
+      /\b(?:klasse|kl\.?|jahrgang(?:sstufe)?|jgst\.?)\s*[12]\b(?![.,]\d)|\b[12]\.\s*(?:klasse|schuljahr)\b|\b(?:erst|zweit)klass\w*|\bschulanfang\w*/.test(currentRawText) &&
+      !/schreib|buchstab|\bschrift\w*|\bdiktat\w*|\bwort(?:er)?\s+(?:auf|ab)schreib/.test(currentRawText);
     currentSemanticScores = new Map(
       // Text relevance is measured on the topic words only: "Klasse 8" or "45 Minuten" must not favour a method.
       given(anfrage.text)
@@ -2276,6 +2449,31 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // What the caller states beats what the text suggests: an explicit zielart drops a zieltyp read from the text.
       const zieltypFromText = !given(anfrage.zieltyp) && given(a.zieltyp);
       if (zieltypFromText && given(anfrage.zielart)) delete a.zieltyp;
+      // Szenariotest Runde 2, Vorschlag 1: a stated learning action (FMT 3.0, F03) chooses the chain when the request
+      // states no goal kind; it beats a goal kind read from the text, not a stated one or a goal type the text names.
+      const nachHandlung = given(anfrage.handlung) ? ZIELART_NACH_HANDLUNG[String(anfrage.handlung)] : undefined;
+      let handlungAnnahme: Annahme | null = null;
+      delete a.handlung;
+      // A project the text names ("Projektwoche") is a form of lesson, not a guess: it keeps its chain.
+      const formAusText = VERB_CHAINS.some(([re, w]) => (w.ansatz || []).includes('offen') && re.test(withoutNegated(currentRawText)));
+      // Vocational training in a practical room keeps its complete action (D5): carrying out, investigating or making
+      // something is part of it.
+      const vollstaendigeHandlung = a.bildungsstufe === 'berufsbildung' && PRAXISRAEUME.has(String(a.raum ?? ''));
+      // "Wiederholung zur Klausur", "üben": a practice the text names leads to the practice chain (planen), whatever the action.
+      const uebenAusText = gelesen.erkannt.some(
+        (e) => e.feld === 'lernfunktion' && !String(e.beleg).startsWith('semantisch') && list(e.wert).includes('konsolidierung')
+      );
+      if (nachHandlung && !given(anfrage.zielart) && !given(anfrage.zieltyp) && !given(a.zieltyp) && !formAusText && !vollstaendigeHandlung && !uebenAusText) {
+        a.zielart = nachHandlung.zielart;
+        if (nachHandlung.ansatz && !given(anfrage.ansatz)) a.ansatz = nachHandlung.ansatz;
+        handlungAnnahme = {
+          feld: 'zielart',
+          wert: nachHandlung.zielart,
+          grund: `Zielart „${label('zielart', nachHandlung.zielart)}“ angenommen, weil die Lernhandlung „${nachHandlung.label}“ ist.`
+        };
+      } else if (nachHandlung?.ansatz && normZielart(String(a.zielart ?? '')) === nachHandlung.zielart && !given(anfrage.ansatz) && !given(a.zieltyp)) {
+        a.ansatz = nachHandlung.ansatz;
+      }
       currentVariante = given(a.variante) ? Number(a.variante) : 0;
       delete a.variante;
       // Methods named in a negated phrase ("keine Gruppenarbeit") are no wish for them.
@@ -2453,7 +2651,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       let chainInferred = false;
       const ansatzList = list(a.ansatz);
       /** Goal kind assumed because the request names none (sport → movement, otherwise concepts). */
-      const zielAnnahmen: Annahme[] = [];
+      const zielAnnahmen: Annahme[] = handlungAnnahme ? [handlungAnnahme] : [];
       let wahl: Kettenwahl | null = a.zieltyp
         ? waehleKette(data.ketten, { zieltyp: String(a.zieltyp) })
         : given(a.zielart)

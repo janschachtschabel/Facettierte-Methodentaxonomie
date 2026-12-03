@@ -3,8 +3,10 @@
  *
  * Bildet die Rahmenbedingungen aus Schritt 1 auf die Eingabe der Methodensuche ab (`{ id, text?, angaben }`, Vertrag
  * data/fmt3/regeln/eingabevertrag_3.0.json). Regeln:
- * - Nur ausdrücklich Genanntes: leere Felder bleiben leer; aus dem Freitext wird nichts gelesen. Der Text geht wörtlich
- *   als `text` mit (die Suche nutzt ihn nur für die Textnähe in der Rangfolge, nie für eine Lernhandlung, SR-22).
+ * - Nur ausdrücklich Genanntes: leere Felder bleiben leer. Der Text geht wörtlich als `text` mit (die Suche nutzt ihn
+ *   nur für die Textnähe in der Rangfolge, nie für eine Lernhandlung, SR-22). Ausnahme (M8, Musterszenarien
+ *   2026-12-03): Teilnehmerzahl und Zeit, die der Vorschlag im Text gelesen hat (`ausText`), gehen mit, solange das
+ *   Feld leer ist, und tragen „aus deinem Text“; ein Feld geht immer vor.
  * - Nichts erfinden, nichts still reparieren: Werte außerhalb des Vertrags (keine ganze Zahl, außerhalb der Grenzen,
  *   unbekannter Begriff) werden nicht übertragen, sondern mit Grund genannt. Widersprechen sich zwei Felder, geht
  *   keines mit (Widerspruch).
@@ -62,7 +64,12 @@ export interface Fmt3Rahmen {
   pruef?: Fmt3Pruefangaben;
   /** Weitere gesetzte Felder ohne Gegenstück im Vertrag (Feldname, Wert). */
   sonstige?: Array<{ feld: string; wert: string }>;
+  /** Zahlen, die der letzte Vorschlag im Freitext gelesen hat (nur ausdrücklich genannte, keine Annahmen). */
+  ausText?: { gruppe?: number; zeitMin?: number };
 }
+
+/** Feldname der Angaben, die aus dem Freitext stammen. */
+export const AUS_TEXT = 'Aus deinem Text';
 
 export interface Fmt3Uebertragen {
   kategorie: string;
@@ -234,6 +241,8 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
     if (Number.isNaN(anzahl)) nicht('Klassengröße', ungueltig('von 1 bis 100000'));
     else setze('anzahl', anzahl, 'Klassengröße', `${anzahl} Lernende`);
   }
+  const textGruppe = ganzzahl(r.ausText?.gruppe, 1, 100000);
+  if (anzahl === null && textGruppe !== null && !Number.isNaN(textGruppe)) setze('anzahl', textGruppe, AUS_TEXT, `${textGruppe} Lernende (aus deinem Text)`);
   // Zwei Zeitfelder: Ungültiges wird je Feld genannt; gilt nur eines, geht es mit; zwei verschiedene gültige widersprechen sich.
   const zeitA = ganzzahl(r.zeitMin, 1, 100000);
   const zeitB = ganzzahl(r.zeitErgaenzt, 1, 100000);
@@ -245,6 +254,10 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
     nicht('Zeit', widerspruch(`Zeitbudget ${zeitBudget} Minuten`, `Zeit ${zeitErgaenzt} Minuten`));
   } else if (zeitBudget !== null) setze('zeit', zeitBudget, 'Zeitbudget', `${zeitBudget} Minuten`);
   else if (zeitErgaenzt !== null) setze('zeit', zeitErgaenzt, 'Zeit', `${zeitErgaenzt} Minuten`);
+  else if (zeitA === null && zeitB === null) {
+    const textZeit = ganzzahl(r.ausText?.zeitMin, 1, 100000);
+    if (textZeit !== null && !Number.isNaN(textZeit)) setze('zeit', textZeit, AUS_TEXT, `${textZeit} Minuten (aus deinem Text)`);
+  }
   const termine = ganzzahl(r.termine, 1, 1000);
   if (termine !== null) {
     if (Number.isNaN(termine)) nicht('Termine', ungueltig('von 1 bis 1000'));

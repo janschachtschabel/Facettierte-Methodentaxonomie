@@ -2,15 +2,16 @@ import { Link } from 'react-router-dom';
 import { FMT_RULES, istHilfe, nurMethoden, traegtBegleitziel, type Passungsregel } from '@fmt/core';
 import { katalogZahlenText } from '../../../data/katalogZahlen.js';
 import { useCatalog } from '../../../data/CatalogContext.js';
+import { InfoKnopf } from '../../InfoKnopf.js';
 
 /*
- * Altbestand der Systematik aus FMT 2.0/2.1: was davon in der App weiter arbeitet (Ablaufplaner, Baukasten, /api/v1).
- * FMT 3.0 nennt diese Abläufe „ungeprüfte Ablaufvorlagen“ (Regel K9 der Baukastenregeln): Stufe 2 ist spezifiziert,
- * aber nicht abgenommen. Abschnitte, die dem 3.0-Modell widersprechen oder es doppeln (W-Raster, 13 Facetten als
- * Karte, Granularität R1–R5, Raumtypen, Evidenztabelle, Lückenmatrix, Grenzen der FMT 2.0), sind entfallen.
+ * Ablaufplanung der Systematik: womit der Baukasten Methoden zu einem Ablauf zusammensetzt (Operatoren, Lernzustände,
+ * Zielarten und Funktionsketten, Zuordnung in fünf Stufen, Kompositions- und Passungsregeln, Teilgruppen).
+ * Abläufe sind „ungeprüfte Ablaufvorlagen“ (Regel K9 der Baukastenregeln): Die Planstufe ist beschrieben, aber nicht
+ * abgenommen.
  */
 
-/** Columns of the table "Lesarten" (FMT 2.0): reading key of vocab lernzustand[].lesart and its heading. */
+/** Columns of the table "Lesarten": reading key of vocab lernzustand[].lesart and its heading. */
 const LESART_SPALTEN = [
   { id: 'wissen', titel: 'Wissen und Konzepte' },
   { id: 'bewegung', titel: 'Bewegung und Fertigkeit' },
@@ -19,7 +20,7 @@ const LESART_SPALTEN = [
   { id: 'handlung', titel: 'Berufliche Handlung' }
 ] as const;
 
-/** Readable names of the subgroup rows in data/teilgruppen.json (FMT 2.0, table "Tausch oder Hilfe"). */
+/** Readable names of the subgroup rows in data/teilgruppen.json (table "Tausch oder Hilfe"). */
 const TEILGRUPPE_NAME: Record<string, string> = {
   'vorwissen-gering': 'Geringes Vorwissen oder Leistungsniveau',
   'vorwissen-hoch': 'Hohes Vorwissen oder Leistungsniveau',
@@ -185,12 +186,14 @@ export function Ablaufplanung() {
 
       <section style={unterabschnitt}>
         <h3>Bausteine kombinieren: {valuesOf('kompositionsoperator').length} Operatoren und {lernzustaende.length} Lernzustände</h3>
-        <p style={{ maxWidth: '76ch' }}>
-          Der Ablaufplaner setzt Methoden wie Bausteine zusammen. Jede Methode hat eine Schnittstelle:{' '}
+        <p style={{ maxWidth: 'var(--prosa)' }}>
+          Der Baukasten setzt Methoden wie Bausteine zusammen. Jede Methode hat eine Schnittstelle:{' '}
           <strong>Vorbedingungen</strong> nennen, welcher Lernzustand vorliegen muss, <strong>Nachbedingungen</strong>,
-          welcher danach erreicht sein soll. Größere Bausteine haben Plätze (Slots) für kleinere. Diese Operatoren verbinden
-          Bausteine; in FMT 3.0 entspricht ihnen das Merkmal F35 (Kompositionsoperator), dessen Prüfung (K1–K9) noch nicht
-          umgesetzt ist.
+          welcher danach erreicht sein soll. Diese Operatoren verbinden die Bausteine.{' '}
+          <InfoKnopf thema="Operatoren und Merkmal F35">
+            Größere Bausteine haben Plätze (Slots) für kleinere. In der Merkmalsliste entspricht den Operatoren das Merkmal F35
+            (Kompositionsoperator); seine Prüfung (K1–K9) ist beschrieben, aber noch nicht umgesetzt.
+          </InfoKnopf>
         </p>
 
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 14, marginTop: 14 }}>
@@ -208,25 +211,36 @@ export function Ablaufplanung() {
         <div className="card" style={{ padding: 16, marginTop: 18 }}>
           <h4 style={{ marginBottom: 6 }}>Die {lernzustaende.length} Lernzustände als Schnittstelle</h4>
           <p className="muted" style={{ fontSize: 14.5, marginBottom: 10 }}>
-            Die Zustände modellieren grobes Zwischenwissen zwischen Phasen (Loibl et al. 2024; Koedinger et al. 2012). Stärkere Zustände
-            implizieren schwächere (z. B. impliziert <em>Konzept verstanden und gesichert</em> → <em>Erstwissen erworben</em>).{' '}
-            <strong>Wichtig:</strong> Hilfe zählt nicht als Lernen – ein ungeführter KI-Antwortgeber erzeugt keinen Lernzustand.
+            Die Zustände modellieren grobes Zwischenwissen zwischen Phasen; stärkere Zustände implizieren schwächere.{' '}
+            <strong>Wichtig:</strong> Hilfe zählt nicht als Lernen – ein ungeführter KI-Antwortgeber erzeugt keinen Lernzustand.{' '}
+            <InfoKnopf thema="Lernzustände">
+              Grundlage: Loibl et al. 2024; Koedinger et al. 2012. Beispiel: <em>Konzept verstanden und gesichert</em> impliziert{' '}
+              <em>Erstwissen erworben</em>.
+            </InfoKnopf>
           </p>
           <ul className="chips">
             {lernzustaende.map((z) => (
-              <li key={z.id} className="chip chip-c" title={z.impliziert?.length ? `Impliziert: ${z.impliziert.map((x) => labelOf('lernzustand', x)).join(', ')}` : undefined}>
+              <li key={z.id} className="chip chip-c">
                 {z.label}
-                {z.impliziert?.length ? ` (⊃ ${z.impliziert.map((x) => labelOf('lernzustand', x)).join(', ')})` : ''}
+                {z.impliziert?.length ? (
+                  <>
+                    {' ('}
+                    <span aria-hidden="true">⊃</span>
+                    <span className="sr-only">impliziert</span> {z.impliziert.map((x) => labelOf('lernzustand', x)).join(', ')})
+                  </>
+                ) : null}
               </li>
             ))}
           </ul>
           <h5 style={{ margin: '16px 0 6px', fontSize: 15 }}>Lesarten je Zielart</h5>
           <p className="muted" style={{ fontSize: 14.5, marginBottom: 8 }}>
-            Die Stufen behalten ihre Kennungen. Je Zielart bekommen sie eine Lesart, damit Anzeige und Entwurf die Sprache des
-            Fachs sprechen; die Lesarten für Bewegung folgen den Phasen des motorischen Lernens (Meinel &amp; Schnabel 2007), die
-            für die berufliche Handlung dem Modell der vollständigen Handlung und der Vier-Stufen-Methode. Wo
-            keine eigene Lesart steht, gilt die Bezeichnung des Lernstands. <em>Fehlvorstellungen sichtbar</em> liest sich in
-            allen Zielarten als „Ausgangslage sichtbar“: Fehlvorstellung, Fehlerbild einer Bewegung oder Vorurteil.
+            Je Zielart bekommt ein Lernstand eine Lesart, damit Anzeige und Entwurf die Sprache des Fachs sprechen. Wo keine
+            eigene Lesart steht, gilt die Bezeichnung des Lernstands.{' '}
+            <InfoKnopf thema="Lesarten">
+              Die Lesarten für Bewegung folgen den Phasen des motorischen Lernens (Meinel &amp; Schnabel 2007), die für die
+              berufliche Handlung dem Modell der vollständigen Handlung und der Vier-Stufen-Methode. Fehlvorstellungen sichtbar
+              liest sich in allen Zielarten als „Ausgangslage sichtbar“: Fehlvorstellung, Fehlerbild einer Bewegung oder Vorurteil.
+            </InfoKnopf>
           </p>
           <div className="scroll">
             <table aria-label="Lesarten der Lernstände" style={{ fontSize: 14 }}>
@@ -272,10 +286,9 @@ export function Ablaufplanung() {
       <section style={unterabschnitt}>
         <h3>Funktionsketten: Zielarten, Rollen und Zeitanteile</h3>
         <h4 style={{ marginTop: 18 }}>Wozu wird gelernt? Zielarten, Ketten und Wissensart je Schritt</h4>
-        <p style={{ maxWidth: '76ch' }}>
-          Die Zielart wählt die Funktionskette des Ablaufs. Jeder tragende Schritt einer Kette ist an eine Wissensart (D1)
-          gebunden: Eine Methode festigt dort nur, was sie auch trägt. Die Zielart legt außerdem fest, woran sich der
-          Lernerfolg zeigt (Nachweis). Die Bindung je Schritt ist eine Setzung und lässt sich in den Daten ändern.
+        <p style={{ maxWidth: 'var(--prosa)' }}>
+          Die Zielart wählt die Funktionskette des Ablaufs und legt fest, woran sich der Lernerfolg zeigt (Nachweis). Jeder
+          tragende Schritt einer Kette ist an eine Wissensart (D1) gebunden: Eine Methode festigt dort nur, was sie auch trägt.
         </p>
         <div className="scroll">
           <table aria-label="Zielarten">
@@ -320,13 +333,13 @@ export function Ablaufplanung() {
             </tbody>
           </table>
         </div>
-        <p className="muted" style={{ maxWidth: '76ch', fontSize: 14 }}>
+        <p className="muted" style={{ maxWidth: 'var(--prosa)', fontSize: 14 }}>
           Gesetzt und nicht empirisch geprüft sind die Bindung der Wissensart je Schritt und die
           Form des Nachweises je Zielart. Sie stehen als Setzung in den Daten. Zwei unabhängige Kodierende und eine Prüfung
           durch Fachlehrkräfte fehlen noch.
         </p>
         <h4 style={{ marginTop: 18 }}>Wie viel Zeit bekommt welcher Schritt?</h4>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Jeder Schritt einer Funktionskette hat eine Rolle: <strong>Rand</strong> (Einstieg oder Abschluss),{' '}
           <strong>Haupt</strong> (die eigentliche Arbeit) oder <strong>Sicherung</strong>. Dazu kommt ein Zeitanteil. Daraus
           verteilt die Zuordnung das Zeitbudget, statt alle Schritte gleich lang zu machen. Wiederholungen in Folgestunden
@@ -365,7 +378,6 @@ export function Ablaufplanung() {
                           <li
                             key={st.id}
                             className={`chip ${st.rolle === 'haupt' ? 'chip-a' : st.rolle === 'sicherung' ? 'chip-b' : ''}`}
-                            title={`Rolle: ${ROLE_LABEL[st.rolle || ''] || 'ohne Angabe'}`}
                           >
                             {st.label} · {ROLE_LABEL[st.rolle || ''] || 'ohne Rolle'}
                             {st.zeitanteil && total ? ` · ${Math.round((st.zeitanteil / total) * 100)} %` : ''}
@@ -383,11 +395,13 @@ export function Ablaufplanung() {
       {/* 5. 5 Stufen der Zuordnung & Rolle des Sprachmodells */}
       <section style={unterabschnitt}>
         <h3>Zuordnung in fünf Stufen und Rolle des Sprachmodells</h3>
-        <p style={{ maxWidth: '76ch' }}>
-          So wählt der Ablaufplaner aus FMT 2.0 die Methoden für die Schritte einer Kette. Das ist nicht die Methodensuche
-          nach FMT 3.0: Diese Zuordnung vergibt keine Zusageklasse und ordnet in Stufe 5 auch nach Evidenz, was FMT 3.0 für
-          die Suche ausschließt. Auswahl und Prüfung laufen in Daten und Regeln, ohne Sprachmodell. Ein Sprachmodell
-          übersetzt auf Wunsch freien Text ins Anfrageschema und formuliert eine Ablaufvorlage fachlich aus.
+        <p style={{ maxWidth: 'var(--prosa)' }}>
+          So wählt der Baukasten die Methoden für die Schritte einer Kette. Auswahl und Prüfung laufen in Daten und Regeln,
+          ohne Sprachmodell. Die Zuordnung ist nicht die Methodensuche: Sie vergibt keine Zusageklasse.{' '}
+          <InfoKnopf thema="Zuordnung und Methodensuche">
+            Die Zuordnung ordnet in Stufe 5 auch nach Evidenz, was die Methodensuche ausschließt. Ein Sprachmodell übersetzt auf
+            Wunsch freien Text ins Anfrageschema und formuliert eine Ablaufvorlage fachlich aus.
+          </InfoKnopf>
         </p>
         <div className="scroll">
           <table>
@@ -413,7 +427,7 @@ export function Ablaufplanung() {
             </tbody>
           </table>
         </div>
-        <p style={{ maxWidth: '76ch', marginTop: 12 }}>
+        <p style={{ maxWidth: 'var(--prosa)', marginTop: 12 }}>
           Liegen mehrere Methoden in Stufe 5 praktisch gleichauf, gelten sie als gleichwertig. Der Baukasten wählt dann für
           dieselbe Anfrage immer dieselbe, und <strong>„Anderer Vorschlag“</strong> liefert die nächste gleichwertige
           Kombination. Nennt die Anfrage eine Methode beim Namen, wird sie im passenden Schritt fest eingeplant.
@@ -440,11 +454,11 @@ export function Ablaufplanung() {
       {/* 7. Die 13 Kompositionsregeln */}
       <section style={unterabschnitt}>
         <h3>Die 13 Kompositionsregeln (R-00 bis R-12)</h3>
-        <p className="muted" style={{ maxWidth: '74ch' }}>
+        <p className="muted" style={{ maxWidth: 'var(--prosa)' }}>
           Jede Regel weist ihre Grundlage aus: <code>formal</code> (Daten-/Strukturkonsistenz), <code>[E]</code> (empirisch belegt),{' '}
           <code>[S]</code> (theoretisch gefolgert) oder <code>[A]</code> (didaktische Setzung). Der Prüfer filtert Pläne – er ersetzt kein
-          didaktisches Qualitätsurteil. Auch ein Ablauf, der alle Regeln besteht, bleibt nach FMT 3.0 eine ungeprüfte
-          Ablaufvorlage (Regel K9), bis die Komposition K1–K8 abgenommen ist.
+          didaktisches Qualitätsurteil. Auch ein Ablauf, der alle Regeln besteht, bleibt eine ungeprüfte Ablaufvorlage
+          (Regel K9), bis die Komposition K1–K8 abgenommen ist.
         </p>
         <div className="scroll">
           <table>
@@ -475,15 +489,18 @@ export function Ablaufplanung() {
       {/* 7b. Passungsregeln (data/regeln.json, live from the bundle) */}
       <section style={unterabschnitt}>
         <h3>Passungsregeln</h3>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Die Kompositionsregeln prüfen einen fertigen Ablauf. Die Passungsregeln verbinden die Situation mit der Methode:
           Sie lesen, was die Lehrkraft angibt (Vorwissen, Bildungsstufe, Inhalt, Sprachniveau, Fach, Raum), und sagen, was
-          das für eine Methode heißt. Jede Regel nennt ihre Wirkung und ihre Grundlage. Eine Regel mit Grundlage „belegt“
-          nennt die Studie, eine Setzung bleibt als Setzung sichtbar. Im Baukasten steht unter jedem Hinweis, welche Regel
-          ihn auslöst und worauf sie sich stützt.
+          das für eine Methode heißt.{' '}
+          <InfoKnopf thema="Grundlage der Passungsregeln">
+            Jede Regel nennt ihre Wirkung und ihre Grundlage. Eine Regel mit Grundlage „belegt“ nennt die Studie, eine Setzung
+            bleibt als Setzung sichtbar. Im Baukasten steht unter jedem Hinweis, welche Regel ihn auslöst und worauf sie sich
+            stützt.
+          </InfoKnopf>
         </p>
         <h4 style={{ marginTop: 22 }}>Welche Wirkung hat welche Art</h4>
-        <p className="muted" style={{ maxWidth: '76ch', fontSize: 14 }}>
+        <p className="muted" style={{ maxWidth: 'var(--prosa)', fontSize: 14 }}>
           In dieser Reihenfolge wirken die Angaben in der Rangfolge einer Methode. Ein genannter Wunsch der Lehrkraft steht
           vor den Warnungen.
         </p>
@@ -565,16 +582,18 @@ export function Ablaufplanung() {
           </table>
         </div>
       </section>
-      {/* 7c. FMT 2.0: subgroups, planning profiles and accompanying goals (live from the bundle) */}
+      {/* 7c. Subgroups, planning profiles and accompanying goals (live from the bundle) */}
       <section style={unterabschnitt}>
         <h3>Teilgruppen, Planungsprofile und Begleitziele</h3>
         <h4 style={{ marginTop: 22 }}>Tausch oder Hilfe: was ein Merkmal der Lernenden bewirkt</h4>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Ein Merkmal einer Teilgruppe tauscht die Methode nur, wo ein Befund eine Grenze der Methode zeigt. Sonst bleibt die
-          Methode, und die Teilgruppe bekommt eine Hilfe in derselben Methode. Jede Zeile nennt ihre Grundlage; eine Hilfe
-          wird wieder zurückgenommen, sobald sie nicht mehr nötig ist. Seit FMT 3.0 wird jede solche Hilfe oder jeder Tausch
-          als Anpassung nach E50 gelesen und mit den drei Befunden geprüft (Abschnitt Binnendifferenzierung); solange kein
-          Beleg fachlich geprüft ist, bleibt die Anpassung „zu klären“.
+          Methode, und die Teilgruppe bekommt eine Hilfe in derselben Methode. Jede Hilfe und jeder Tausch gilt als Anpassung
+          nach E50 und wird mit den drei Befunden geprüft (Abschnitt Binnendifferenzierung); solange kein Beleg fachlich
+          geprüft ist, bleibt die Anpassung „zu klären“.{' '}
+          <InfoKnopf thema="Tausch oder Hilfe">
+            Jede Zeile nennt ihre Grundlage. Eine Hilfe wird wieder zurückgenommen, sobald sie nicht mehr nötig ist.
+          </InfoKnopf>
         </p>
         <div className="scroll">
           <table aria-label="Tausch oder Hilfe" style={{ fontSize: 14 }}>
@@ -615,19 +634,21 @@ export function Ablaufplanung() {
             </tbody>
           </table>
         </div>
-        <p className="muted" style={{ maxWidth: '76ch', fontSize: 14 }}>
+        <p className="muted" style={{ maxWidth: 'var(--prosa)', fontSize: 14 }}>
           Gesperrt: {bundle.teilgruppen.gesperrtText} Durchschnittliche oder unauffällige Ausprägungen ({bundle.teilgruppen.neutral.length})
           lösen nichts aus.
         </p>
 
         <h4 style={{ marginTop: 22 }}>Eintragsart Hilfe</h4>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Der Katalog führt zwei Eintragsarten. Eine <strong>Methode</strong> trägt eine Phase. Eine <strong>Hilfe</strong>{' '}
           trägt keine Phase: Sie hat keine Nachbedingung, erscheint in keinem Kettenschritt und kommt nie als eigener Schritt
-          in einen Ablauf. Sie stützt Lernende innerhalb einer Methode. Sieht die Tabelle „Tausch oder Hilfe“ für ein Merkmal
-          eine Hilfe vor, schlägt Schritt 3 des Baukastens sie der Teilgruppe vor, mit dem Satz, wann sie entfällt. Im Katalog
-          hat die Eintragsart einen eigenen Filter; gezählt wird getrennt ({katalogZahlenText(bundle.bausteine)}). Die
-          Maßnahmen der Binnendifferenzierungsmatrix bleiben, wo sie sind, und gelten ebenfalls als Hilfen.
+          in einen Ablauf. Sie stützt Lernende innerhalb einer Methode. Gezählt wird getrennt ({katalogZahlenText(bundle.bausteine)}).{' '}
+          <InfoKnopf thema="Eintragsart Hilfe">
+            Sieht die Tabelle „Tausch oder Hilfe“ für ein Merkmal eine Hilfe vor, schlägt Schritt 3 des Baukastens sie der
+            Teilgruppe vor, mit dem Satz, wann sie entfällt. Im Katalog hat die Eintragsart einen eigenen Filter. Die Maßnahmen
+            der Binnendifferenzierungsmatrix gelten ebenfalls als Hilfen.
+          </InfoKnopf>
         </p>
         <ul className="chips" aria-label="Hilfen im Katalog">
           {bundle.bausteine.filter(istHilfe).map((h) => (
@@ -640,7 +661,7 @@ export function Ablaufplanung() {
         </ul>
 
         <h4 style={{ marginTop: 22 }}>Planungsprofile: {bundle.planungsprofile.profile.length} Bereiche, {bundle.planungsprofile.kernfelder.length} Kernfelder</h4>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Der Entwurf eines Plans hat in jedem Bereich dieselben Kernfelder. Das Planungsprofil gibt ihnen die Begriffe des
           Bereichs und ergänzt eigene Module. Es folgt aus der Bildungsstufe (in der Berufsbildung auch aus Wörtern wie
           „Betrieb“ im Text) oder wird angegeben; ein nur angenommenes Profil nennt die Antwort unter <code>pflichtangaben</code>.
@@ -684,18 +705,21 @@ export function Ablaufplanung() {
           </table>
         </div>
         {bundle.planungsprofile.hinweis && (
-          <p className="muted" style={{ maxWidth: '76ch', fontSize: 14 }}>
+          <p className="muted" style={{ maxWidth: 'var(--prosa)', fontSize: 14 }}>
             {bundle.planungsprofile.hinweis}
           </p>
         )}
 
         <h4 style={{ marginTop: 22 }}>Begleitziele: was nebenbei gefördert wird</h4>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Ein Begleitziel wählt nie die Kette und verdrängt keine Methode, die dem Ziel näher steht. Es ordnet nur unter
           gleichwertigen Methoden und schlägt für soziales Lernen und Selbstregulation einen kurzen Begleitstrang am Ende vor,
-          den die Lehrkraft übernehmen kann. Für die Sprache nennt der Baukasten Hilfen, die in Schritt 3 den Phasen zugeordnet
-          werden. Belegte Wirkungen stammen aus Programmen über mehrere Wochen; ein Begleitziel in einer einzelnen Stunde
-          meldet die Regel „Begleitziel braucht Termine“.
+          den die Lehrkraft übernehmen kann.{' '}
+          <InfoKnopf thema="Begleitziele">
+            Für die Sprache nennt der Baukasten Hilfen, die in Schritt 3 den Phasen zugeordnet werden. Belegte Wirkungen stammen
+            aus Programmen über mehrere Wochen; ein Begleitziel in einer einzelnen Stunde meldet die Regel „Begleitziel braucht
+            Termine“.
+          </InfoKnopf>
         </p>
         <div className="scroll">
           <table aria-label="Begleitziele" style={{ fontSize: 14 }}>
@@ -723,7 +747,7 @@ export function Ablaufplanung() {
 
       <section style={unterabschnitt}>
         <h3>Überholt, aber im Umlauf</h3>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Diese Behauptungen tauchen in Methodensammlungen oft auf. Die App stützt sich nicht auf sie; Lerntypen sind als
           Merkmal einer Teilgruppe gesperrt.
         </p>

@@ -302,3 +302,20 @@ details[open] > summary.fmt3-bk-eintrag-kopf::before {
   border-radius: 4px;
   background: var(--surface-2);
 }
+
+/* Runde 3: Beschriftung mit Info-Knopf, „Nicht Teil der 3.0-Prüfung“ zum Aufklappen */
+.fmt3-bk-feldkopf {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.fmt3-bk-nichtteil {
+  margin: 4px 0 0;
+  font-size: 13.5px;
+}
+.fmt3-bk-nichtteil > summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--ink-2);
+}

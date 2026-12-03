@@ -1,5 +1,5 @@
 /**
- * „Andere Zusammenstellungen zeigen“ (Paket 7): bis zu drei verschiedene Abläufe für dieselben Angaben, je als
+ * „Alternative Zusammenstellungen zeigen“ (Paket 7): bis zu drei verschiedene Abläufe für dieselben Angaben, je als
  * Mini-Zeitleiste mit dem, was sich unterscheidet. Ein Klick übernimmt eine Zusammenstellung; vorher ändert sich nichts.
  */
 import { ablaufSchritte, unterschiede, type Zusammenstellung } from '../../planner/alternativen.js';
@@ -26,7 +26,7 @@ export function Alternativen({
   return (
     <section className="bk-alternativen" aria-labelledby="bk-alt-titel">
       <div className="bk-kopfzeile">
-        <h3 id="bk-alt-titel">Andere Zusammenstellungen für dieselben Angaben</h3>
+        <h3 id="bk-alt-titel">Alternative Zusammenstellungen für dieselben Angaben</h3>
         <button type="button" className="bk-btn bk-btn--klein" onClick={onSchliessen}>
           Ausblenden
         </button>

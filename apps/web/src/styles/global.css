@@ -215,6 +215,22 @@ textarea {
   list-style: none;
 }
 
+.chips > .chip-info {
+  display: flex;
+  align-items: center;
+}
+/* Überschrift mit Info-Knopf daneben (der Knopf steht außerhalb der Überschrift, damit ihr Name gleich bleibt). */
+.titel-mit-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  margin-bottom: 8px;
+}
+.titel-mit-info > :is(h1, h2, h3, h4) {
+  margin-bottom: 0;
+}
+
 .chip {
   font-family: var(--display);
   font-size: 13.5px;
@@ -731,7 +747,7 @@ code {
 
 .oer-grid-4 {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 12px;
 }
 
@@ -1471,4 +1487,58 @@ code {
   gap: 4px;
   font-family: var(--display);
   font-size: 14px;
+}
+
+/* Grid children must be allowed to shrink, otherwise a long <pre> or <code> widens the page on narrow screens. */
+.split-2 > * {
+  min-width: 0;
+}
+.page-section p code,
+.page-section li code {
+  overflow-wrap: anywhere;
+}
+
+/*
+ * Zeilenlänge von Fließtext, eine Stelle für die ganze App. Schmal bleibt es bei gut lesbaren 76 Zeichen; auf breiten
+ * Schirmen läuft der Text weiter, damit neben einem Absatz nicht die halbe Seite leer bleibt.
+ */
+:root {
+  --prosa: 76ch;
+}
+@media (min-width: 1200px) {
+  :root {
+    --prosa: 104ch;
+  }
+}
+
+/* Einstellungen je Teilgruppe im Schritt Teilgruppen (Musterszenarien 2026-12-03) */
+.diff-gruppen-einstellungen {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+.diff-gruppen-einstellungen li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 6px 10px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--paper);
+  font-size: 13.5px;
+}
+.diff-gruppen-einstellungen strong {
+  min-width: 12rem;
+}
+.diff-gruppen-einstellungen label {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+}
+.diff-gruppen-einstellungen .diff-anzahl {
+  width: 4.2em;
 }

@@ -8,6 +8,14 @@ import { CatalogPage } from '../src/pages/CatalogPage.js';
 import { ComparePage } from '../src/pages/ComparePage.js';
 import { BUNDLE, CATALOG, FMT3 } from './katalogMock.js';
 
+/** Öffnet den Info-Knopf „Info: <thema>“ und gibt den Text seiner Karte zurück. */
+function infoText(thema: string, wurzel: HTMLElement = document.body): string {
+  const knopf = within(wurzel).getAllByRole('button', { name: `Info: ${thema}` })[0];
+  fireEvent.click(knopf);
+  return document.getElementById(knopf.getAttribute('aria-controls')!)!.textContent ?? '';
+}
+
+
 vi.mock('../src/data/CatalogContext.js', async () => {
   const { CATALOG: C } = await import('./katalogMock.js');
   return { useCatalog: () => C };
@@ -246,18 +254,23 @@ describe('Katalog nach FMT 3.0', () => {
     for (const l of ['Raum', 'ohne Lesen', 'ohne Schreiben', 'Lernhandlung', 'Stand in FMT 3.0']) expect(within(panel).getByLabelText(l)).toBeTruthy();
   }, 60_000);
 
-  it('Übersicht „Stand der Datenbank 3.0“: Zahlen aus den Daten', () => {
+  it('Übersicht „Stand der Datenbank 3.0“: Methoden und Aussagen aus den Daten, Marke „ungeprüft“ mit Info-Knopf', () => {
     zeigeKatalog('/?lernhandlung=act.create');
     const box = screen.getByRole('region', { name: 'Stand der Datenbank 3.0' });
     const zahl = (n: number) => n.toLocaleString('de-DE');
     const aussagen = FMT3.methoden.reduce((s, m) => s + m.merkmale.length, 0);
-    const kuration = FMT3.methoden.reduce((s, m) => s + m.kuration_offen.length, 0);
     const t = box.textContent!;
-    expect(t).toContain(`${zahl(FMT3.methoden.length)}Methoden`);
-    expect(t).toContain(`${zahl(aussagen)}Aussagen`);
-    expect(t).toContain(`${zahl(kuration)}offene Kurationspunkte`);
-    for (const s of ['pilot', 'vorschlag', 'nein'] as const) expect(t).toContain(zahl(FMT3.methoden.filter((m) => m.suchfaehig === s).length));
+    expect(t).toContain(`${zahl(FMT3.methoden.length)} Methoden`);
+    expect(t).toContain(`${zahl(aussagen)} Aussagen`);
+    // Runde 3: Kurationspunkte und die drei Zahlen zur Lernhandlung entfallen aus der Zeile.
+    expect(t).not.toContain('offene Kurationspunkte');
+    expect(t).not.toContain('suchfähig (Pilot)');
+    expect(t).not.toContain('Lernhandlung als Vorschlag');
+    expect(t).not.toContain('ohne Lernhandlung');
     expect(t).toContain(FMT3.uiTexte.datengrundlage['ungeprüft']);
+    const info = within(box).getByRole('button', { name: `Info: ${FMT3.uiTexte.datengrundlage['ungeprüft']}` });
+    fireEvent.click(info);
+    expect(within(box).getByRole('note').textContent).toMatch(/nicht geprüft/);
   }, 60_000);
 });
 
@@ -309,4 +322,31 @@ describe('Vergleich nach FMT 3.0', () => {
     expect(eig.textContent).toContain('Grundlage: belegt');
     expect(eig.textContent).toContain('keine Einschränkung erfasst');
   });
+});
+
+describe('Info-Knöpfe in Methodendetail und Vergleich (Runde 3, Aufgabe 2)', () => {
+  it('Methodendetail: Redaktionsstatus und Bedeutung der Marken über „Info: …“ statt title', async () => {
+    const { REDAKTIONSSTATUS_INFO, MARKEN_INFO } = await import('../src/pages/MethodDetailPage.js');
+    zeigeMethode('gruppenpuzzle');
+    expect(document.querySelector('[title="Redaktionsstatus in FMT 2.1"]')).toBeNull();
+    expect(document.querySelector('[title="Lernfunktion (Altwert aus FMT 2.1)"]')).toBeNull();
+    expect(infoText('Redaktionsstatus')).toBe(REDAKTIONSSTATUS_INFO);
+    expect(infoText('Marken')).toBe(MARKEN_INFO);
+  }, 60_000);
+
+  it('Methodendetail: der Stand der Altwerte steht hinter einem Info-Knopf statt je Zeile im title', () => {
+    zeigeMethode('gruppenpuzzle');
+    expect(document.querySelector('.fmt3-altwerte li[title]')).toBeNull();
+    expect(screen.getAllByRole('button', { name: 'Info: Stand der Altwerte' }).length).toBeGreaterThan(0);
+    expect(infoText('Stand der Altwerte')).toMatch(/^Stand dieser Altwerte: /);
+  }, 60_000);
+
+  it('Vergleich: Erklärung des Altbestands und Lesehilfe des Radars hinter „Info: …“', async () => {
+    const { ALTBESTAND_INFO, RADAR_INFO } = await import('../src/pages/ComparePage.js');
+    CATALOG.comparePair = ['gruppenpuzzle', 'ki-tutor'];
+    zeigeVergleich();
+    expect(screen.queryByText(ALTBESTAND_INFO)).toBeNull();
+    expect(infoText('Weitere Angaben (Altbestand)')).toBe(ALTBESTAND_INFO);
+    expect(infoText('Lesehilfe Radar')).toBe(RADAR_INFO);
+  }, 60_000);
 });

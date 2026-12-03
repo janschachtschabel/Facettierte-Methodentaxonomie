@@ -232,9 +232,16 @@ describe('proposeSupports', () => {
       // Fix wave C (1c): the row's own help (E) comes first, the matrix measures follow.
       expect(s.hilfen[0]).toMatchObject({ id: 'teilgruppe:sprachstand', grundlage: 'E' });
       for (const h of s.hilfen) {
+        // M6: helps derived from the method carry bezug 'methode' and their own abbau sentence.
+        if (h.bezug === 'methode') {
+          expect(h.id).toMatch(/^methode:/);
+          expect(h.abbau.length).toBeGreaterThan(0);
+          continue;
+        }
         if (!h.id.startsWith('teilgruppe:')) expect(kern.has(h.id), h.id).toBe(true);
         expect(abbauTexte.has(h.abbau), h.abbau).toBe(true);
       }
+      expect(s.geltung).toBe(s.hilfen.some((h) => h.bezug === 'methode') ? (s.hilfen.every((h) => h.bezug === 'methode') ? 'methode' : 'gemischt') : 'allgemein');
     }
     // Pure solo method: no group or plenary measure.
     for (const s of proposeSupports(phasen('abrufquiz'), [MAIN, quick('daz')], R, { allBlocks: D.bausteine })) {

@@ -20,7 +20,7 @@ export const abrufWieApi: SucheAbruf = async (url, init) => {
   const body = JSON.parse(init.body) as fmt3.Fmt3Eingabe;
   AUFRUFE.push({ url, body });
   try {
-    const antwort = SUCHE.beantworten(body, 'streng');
+    const antwort = SUCHE.beantworten(body, 'streng', url.includes('vorlaeufig=1') ? { vorlaeufig: true } : {});
     return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(antwort)) };
   } catch (e) {
     return { ok: false, status: 422, json: async () => fmt3.fehlerAntwort(e) };
@@ -28,7 +28,7 @@ export const abrufWieApi: SucheAbruf = async (url, init) => {
 };
 
 export const antwortFuer = (angaben: Record<string, unknown>, text?: string) =>
-  SUCHE.beantworten({ id: 'baukasten', ...(text ? { text } : {}), angaben }, 'streng');
+  SUCHE.beantworten({ id: 'baukasten', ...(text ? { text } : {}), angaben }, 'streng', { vorlaeufig: true });
 
 /** Vollständiger Katalog-Kontext für die Baukasten-Seite (derselbe wie für Katalog und Methodendetail). */
 export const PLANNER_CATALOG = CATALOG;

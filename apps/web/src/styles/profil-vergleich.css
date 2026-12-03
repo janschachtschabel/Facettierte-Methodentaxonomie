@@ -1,0 +1,328 @@
+/*
+ * Profilvergleich (Vergleichsseite): Zusammenfassung je Sicht, Filter und Profilstreifen.
+ * Nur Farben der App (--surface, --surface-2, --rule, --ink, --ink-2, --diff) und der Sichten (--sicht-<id>).
+ * Ab 640 px: A | Merkmal | B nebeneinander; darunter je Merkmal untereinander (Merkmal, A, B).
+ */
+
+.pv-gesamt {
+  max-width: var(--prosa);
+  margin: 4px 0 12px;
+  font-family: var(--display);
+  font-size: 16px;
+  color: var(--ink-2);
+}
+.pv-gesamt strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+/* ---------- Kacheln je Sicht ---------- */
+
+.pv-kacheln {
+  list-style: none;
+  margin: 0 0 16px;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 8px;
+}
+.pv-kachel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+.pv-kachel-titel {
+  display: flex;
+  align-items: baseline;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.2;
+  color: var(--ink);
+}
+.pv-fingerabdruck {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  min-height: 12px;
+}
+.pv-zahlen {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2px 8px;
+  font-family: var(--display);
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.pv-zahlen > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+.pv-zahlen .pv-null {
+  color: var(--ink-2);
+}
+/* Die Grafik-Regel `.fmt3-grafik svg { width: 100% }` gilt für Zeichenflächen, nicht für Marken neben Text. */
+.pv-kachel-titel .fmt3-grafik-marke,
+.pv-kopf .fmt3-grafik-marke {
+  width: 14px;
+  height: 14px;
+}
+.pv-sicht-titel .fmt3-grafik-marke {
+  width: 16px;
+  height: 16px;
+}
+.pv-marke {
+  flex: none;
+  display: inline-block;
+  vertical-align: -2px;
+}
+
+/* ---------- Filter ---------- */
+
+.pv-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+
+/* ---------- Streifen ---------- */
+
+.pv-kopf,
+.pv-zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(220px, 1.15fr) minmax(0, 1fr);
+  gap: 16px;
+}
+.pv-kopf {
+  padding: 8px 12px;
+  background: var(--surface-2);
+  border-radius: var(--radius) var(--radius) 0 0;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15px;
+  color: var(--ink);
+}
+.pv-kopf-a {
+  text-align: right;
+}
+.pv-kopf-m {
+  text-align: center;
+  color: var(--ink-2);
+}
+.pv-seite {
+  display: inline-grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border: 1px solid var(--ink-2);
+  border-radius: 4px;
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--ink);
+  flex: none;
+}
+.pv-kopf .pv-seite {
+  margin-right: 4px;
+}
+.pv-kopf-b .pv-seite {
+  margin-right: 4px;
+}
+.pv-wert .pv-seite {
+  display: none;
+}
+
+.pv-sicht {
+  margin: 0;
+}
+.pv-sicht-titel {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 8px;
+  margin: 0;
+  padding: 16px 12px 8px;
+  font-size: 17px;
+  border-bottom: 2px solid var(--pv-farbe, var(--rule));
+}
+.pv-w {
+  font-weight: 500;
+  color: var(--ink-2);
+  font-size: 15px;
+}
+.pv-leer {
+  margin: 0;
+  padding: 8px 12px;
+  font-size: 14px;
+}
+.pv-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pv-zeile {
+  align-items: start;
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule);
+}
+.pv-zeile--verschieden {
+  background: var(--diff);
+}
+.pv-wert {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+  line-height: 1.4;
+  color: var(--ink);
+}
+.pv-wert--a {
+  text-align: right;
+}
+.pv-werteliste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.pv-mitte {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  text-align: center;
+  min-width: 0;
+}
+.pv-merkmal {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 15px;
+  line-height: 1.25;
+  color: var(--ink);
+}
+.pv-merkmal .fmt3-kennung {
+  font-size: 12px;
+}
+.pv-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--display);
+  font-size: 13px;
+  color: var(--ink-2);
+}
+.pv-zeile--gleich .pv-status,
+.pv-zeile--verschieden .pv-status {
+  color: var(--ink);
+}
+
+/* ---------- Spannen als Balken ---------- */
+
+.pv-balken-box {
+  width: 100%;
+  max-width: 260px;
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.pv-balkenzeile {
+  display: grid;
+  grid-template-columns: 14px 1fr;
+  align-items: center;
+  gap: 6px;
+}
+.pv-balken-seite {
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.pv-spur {
+  position: relative;
+  height: 10px;
+  background: var(--surface-2);
+  border-radius: 2px;
+}
+.pv-balken {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+.pv-balken--a {
+  background: var(--pv-farbe, var(--ink-2));
+}
+.pv-balken--b {
+  border: 1.5px solid var(--pv-farbe, var(--ink-2));
+  background: repeating-linear-gradient(
+    135deg,
+    var(--pv-farbe, var(--ink-2)) 0 2px,
+    transparent 2px 5px
+  );
+}
+.pv-balken--offen {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+  -webkit-mask-image: linear-gradient(to right, #000 70%, transparent);
+  mask-image: linear-gradient(to right, #000 70%, transparent);
+}
+.pv-skala {
+  display: flex;
+  justify-content: space-between;
+  margin-left: 20px;
+  font-family: var(--display);
+  font-size: 12px;
+  color: var(--ink-2);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Schmal: je Merkmal untereinander ---------- */
+
+@media (max-width: 640px) {
+  .pv-kopf {
+    display: none;
+  }
+  .pv-zeile {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+  .pv-mitte {
+    order: -1;
+    align-items: flex-start;
+    text-align: left;
+  }
+  .pv-wert,
+  .pv-wert--a {
+    display: flex;
+    gap: 8px;
+    align-items: baseline;
+    text-align: left;
+  }
+  .pv-wert .pv-seite {
+    display: inline-grid;
+    position: relative;
+    top: 2px;
+  }
+  .pv-balken-box {
+    max-width: none;
+  }
+  .pv-kacheln {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .pv-kachel {
+    padding: 8px;
+  }
+  .pv-zahlen {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

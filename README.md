@@ -124,6 +124,8 @@ npm run dev:web    # Terminal 2: Vite Dev-Server (Proxy zu 8080)
 | `http://localhost:8080/api/v3/openapi` | OpenAPI-Beschreibung von `/api/v3` |
 | `http://localhost:8080/api/v1/meta` | Status, Version, Hash, Methodenanzahl, Klassifikations-Engine & LLM-Status |
 | `http://localhost:8080/api/v1/plan` | Ein-Schritt-Zero-LLM-Vorfilterung inkl. `llmBriefing` (`POST`); `umfang: "kompakt"` lässt die langen Blöcke weg, ungültige Angaben ergeben HTTP 400 |
+| `http://localhost:8080/api/v1/oer/wlo-search` | Live-Suche auf WirLernenOnline (`POST`); Treffer im Kachel-Format (siehe unten) |
+| `http://localhost:8080/api/v1/openapi` | OpenAPI-Teilbeschreibung von `/api/v1`: WLO-Suche, Kachel-Schema `WloKachel`, Parameter `wlo` von `/plan` |
 | `http://localhost:8080/api/v1/classify` | Hybride Freitext-Klassifikation auf 6 Skalen & Matrix-Merkmale (`POST`) |
 | `http://localhost:8080/bausteine/katalog.jsonld` | Linked-Data-Gesamtkatalog (JSON-LD, CC BY 4.0) |
 | `http://localhost:8080/healthz` | Healthcheck (`200 OK`) |
@@ -212,6 +214,71 @@ curl -s -X POST http://localhost:8080/api/v3/suche \
 
 ---
 
+## WLO-Inhalte (WirLernenOnline) im Kachel-Format
+
+`POST /api/v1/oer/wlo-search` und das MCP-Werkzeug `search_wlo_oer` suchen live auf WirLernenOnline (`redaktion.openeduhub.net`). Jeder Treffer trägt das **Kachel-Format** – alles, was eine Kachelanzeige braucht – und daneben die bisherigen Felder (`title`, `description`, `url`, `previewUrl`, `license`, `resourceType` …), die die Web-App liest:
+
+| Feld | Inhalt (Quelle in edu-sharing) |
+|---|---|
+| `id` | Knoten-ID in WLO |
+| `titel` | `cclom:title` |
+| `beschreibung` | `cclom:general_description` ohne HTML, höchstens 400 Zeichen; sonst `null` |
+| `vorschaubild` | https-Link zum Vorschaubild; `null` ohne Bild oder bei einem bloßen Dateityp-Symbol |
+| `schlagworte` | `cclom:general_keyword` (Liste) |
+| `inhaltstyp` | Lernressourcentyp im Klartext (`ccm:oeh_lrt_aggregated_DISPLAYNAME`), z. B. „Arbeitsblatt“ |
+| `fach` | Fächer im Klartext (`ccm:taxonid_DISPLAYNAME`, Liste) |
+| `bildungsstufe` | Bildungsstufen im Klartext (`ccm:educationalcontext_DISPLAYNAME`, Liste) |
+| `lizenz` | Kürzel mit Version aus `ccm:commonlicense_key` und `ccm:commonlicense_cc_version`, z. B. „CC BY-SA 4.0“ |
+| `wwwurl` | Direkter Link (bevorzugt `ccm:wwwurl`, sonst die Ansicht in WLO) |
+| `quelle` | immer `"WirLernenOnline"` |
+
+Fehlt ein Wert in WLO, steht `null` bzw. eine leere Liste; nichts wird ergänzt. Jede Antwort nennt einmal `einordnung`: „Treffer der WLO-Suche zu Thema, Fach und Bildungsstufe; nicht fachlich auf die Methode geprüft.“
+
+**WLO-Inhalte je Phase eines Plans:** `POST /api/v1/plan` und `build_scenario_plan` nehmen den freiwilligen Parameter `wlo` an (Voreinstellung aus): `true` oder `{ "proPhase": n }` (Voreinstellung 3, höchstens 6). Dann trägt jede Zeile von `methodenDetails` das Feld `wloTreffer` mit bis zu n Treffern im Kachel-Format (nur die Kachel-Felder, auch in der kompakten MCP-Antwort). Gesucht wird mit dem Thema des Plans (nie nur mit dem Methodennamen), dem Fach bzw. Fachbereich und der Bildungsstufe der erkannten Kriterien und einem Inhaltstyp nach der Funktion der Phase (z. B. Einstieg: Video, Erarbeitung: Arbeitsblatt, Üben: Übung, Lernstand: Quiz; die Suche lockert den Inhaltstyp selbst, wenn er zu wenig bringt). Der Block `wlo` auf Planebene nennt `quelle`, `einordnung` und `suchangaben` (Suchbegriff, Fach, Fachbereich, Bildungsstufe, `proPhase`, Inhaltstyp je Phase). Höchstens drei Suchen laufen gleichzeitig, jede mit 9 s Zeitlimit, alle zusammen höchstens 15 s; gleiche Suchanfragen laufen nur einmal, und ein Treffer erscheint nur in einer Phase, solange es Alternativen gibt. **Fällt WLO aus** (nicht erreichbar, Fehlerstatus, Zeitüberschreitung), kommt der Plan trotzdem mit HTTP 200, mit `wlo.fehler` statt Treffern; ein unlesbarer Wert (z. B. `{ "proPhase": 7 }`) ergibt HTTP 400 bzw. `isError`. Das ältere `includeWloOer` (eine Liste `wloOerRessourcen` für den ganzen Plan) bleibt erhalten.
+
+```bash
+curl -s -X POST http://localhost:8080/api/v1/plan \
+  -H "Content-Type: application/json" \
+  -d '{"text":"Mathematik Klasse 6, Bruchrechnung, 45 Minuten","umfang":"kompakt","wlo":{"proPhase":2}}'
+```
+
+```json
+{
+  "methodenDetails": [
+    {
+      "phase": "Konzept generieren oder darbieten und sichern",
+      "kennung": "sos-modell",
+      "wloTreffer": [
+        {
+          "id": "5b1d0c2e-1f4a-4c55-9a51-3e0f6f7c2a10",
+          "titel": "Brüche addieren und subtrahieren",
+          "beschreibung": "Arbeitsblatt mit Aufgaben zum Addieren und Subtrahieren gleichnamiger und ungleichnamiger Brüche, mit Lösungen.",
+          "vorschaubild": "https://redaktion.openeduhub.net/edu-sharing/preview?nodeId=5b1d0c2e-1f4a-4c55-9a51-3e0f6f7c2a10",
+          "schlagworte": ["Bruchrechnung", "Addition", "Subtraktion"],
+          "inhaltstyp": "Arbeitsblatt",
+          "fach": ["Mathematik"],
+          "bildungsstufe": ["Sekundarstufe I"],
+          "lizenz": "CC BY-SA 4.0",
+          "wwwurl": "https://example.org/brueche-addieren",
+          "quelle": "WirLernenOnline"
+        }
+      ]
+    }
+  ],
+  "wlo": {
+    "quelle": "WirLernenOnline",
+    "einordnung": "Treffer der WLO-Suche zu Thema, Fach und Bildungsstufe; nicht fachlich auf die Methode geprüft.",
+    "suchangaben": { "suchbegriff": "Bruchrechnung", "fach": "Mathematik", "fachbereich": "mathe-informatik", "bildungsstufe": "sek1", "proPhase": 2, "phasen": [{ "phase": "Konzept generieren oder darbieten und sichern", "inhaltstyp": "arbeitsblatt" }] }
+  }
+}
+```
+
+Im MCP-Aufruf heißt der Parameter gleich: `build_scenario_plan { "text": "…", "wlo": true }`.
+
+**Binnendifferenzierung bleibt eigenständig nutzbar** (unabhängig vom Plan und von WLO): MCP `score_differentiation_matrix`, `adapt_scenario`, `list_differentiation_options` und `fmt3_check_differentiation`; REST `POST /api/v1/differentiation/score`, `POST /api/v1/adapt`, `GET /api/v1/differentiation/meta` und `POST /api/v3/differenzierung/pruefen`. Sie nehmen den Parameter `wlo` nicht an.
+
+---
+
 ## MCP-Server (20 Zero-LLM-Tools für KI-Clients)
 
 Alle MCP-Tools antworten standardmäßig **ohne Server-LLM in `< 5 ms`** (Suche, 5-Stufen-Zuordnung, Regelprüfung, Binnendifferenzierungsmatrix, hybride Freitext-Klassifikation) und liefern bei komplexen Aufgaben ein fertiges **`llmBriefing`** für das aufrufende Enduser-LLM.
@@ -229,9 +296,9 @@ Erlaubte Werte stehen als Enum im Tool-Schema. `match_scenario` liefert im Modus
 5. `validate_arrangement` – Prüft ein Arrangement gegen `R-00` bis `R-12` mit Grundlage (`formal`, `[E]`, `[S]`, `[A]`); mit `situation` zusätzlich die Passungsregeln dieses (auch von Hand geänderten) Ablaufs als `regelmeldungen`
 6. `suggest_replacements` – Ersatzkandidaten an einem Knotenpfad, live gegen `R-00` bis `R-12` geprüft; mit der Situation nur Kandidaten, deren Bedarf gedeckt ist, dazu `ausgeschlossen`: bis zu 20 übrige Methoden mit baustein, merkmal und grund, `ausgeschlossenGesamt` ihre Zahl
 7. `list_vocabularies` – Alle Vokabulare, W-Felder, Arten und Merkmale, Funktionsketten mit Schritten, Passungsregeln, Planungsprofile, Teilgruppen-Tabelle, Raumtypen, Zielarten, Personas, Anfragefelder und die Zahl der Methoden und Hilfen (wie REST `/meta`)
-8. `search_wlo_oer` – Live-OER-Suche auf WirLernenOnline (`redaktion.openeduhub.net`) mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs; jeder Treffer mit `wwwurl`
+8. `search_wlo_oer` – Live-OER-Suche auf WirLernenOnline (`redaktion.openeduhub.net`) mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs; jeder Treffer im Kachel-Format (`titel`, `beschreibung`, `vorschaubild`, `schlagworte`, `inhaltstyp`, `fach`, `bildungsstufe`, `lizenz`, `wwwurl`, `quelle`, `id`; siehe „WLO-Inhalte“)
 9. `score_differentiation_matrix` – Binnendifferenzierungsmatrix (115 Ausprägungen × 172 Maßnahmen, −100..+100 %) nach Schnellprofil, Persona oder eigenen Werten; mit Baustein geprüfte alternative Methoden für die Teilgruppe (`alternativenPruefung`)
-10. `build_scenario_plan` – Vollständiges, `R-00`..`R-12`-geprüftes Szenario ohne Server-LLM (Ablauf, `methodenDetails`, Matrix, `thematischeTabelle`, `teilgruppenMethoden`, `zusatzphasen`); `umfang: "voll"` ergänzt `llmBriefing` und `maschinenlesbar`
+10. `build_scenario_plan` – Vollständiges, `R-00`..`R-12`-geprüftes Szenario ohne Server-LLM (Ablauf, `methodenDetails`, Matrix, `thematischeTabelle`, `teilgruppenMethoden`, `zusatzphasen`); `umfang: "voll"` ergänzt `llmBriefing` und `maschinenlesbar`; mit `wlo: true` oder `wlo: { proPhase: n }` je Phase bis zu n WLO-Inhalte im Kachel-Format (`methodenDetails[].wloTreffer`)
 11. `elaborate_scenario` – Verlaufstabelle und Entwurf mit sieben Kernfeldern in den Begriffen des Planungsprofils, dazu ein gefiltertes `llmBriefing`; `regelmeldungen` aus dem Plan stehen unter Reflexion
 12. `generate_phase_material` – Druckfertige Material-Strukturvorlage (7 Typen) zu einer Methode, Hilfe oder Methode des Begleitstrangs, mit gestuften Hilfen je Lerngruppe und `llmBriefing`
 13. `classify_scenario_text` – Freitext-Klassifikation ohne LLM (Regeln, BM25/Trigram, optional Model2Vec) auf Filterskalen, Fach/Thema, Methoden und Matrix-Merkmale; `pflichtangaben` nennt, was fehlt und was angenommen würde

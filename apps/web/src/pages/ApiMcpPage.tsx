@@ -2,6 +2,7 @@ import type { ReactNode } from 'react';
 import { MCP_HINWEISE } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { katalogZahlenText } from '../data/katalogZahlen.js';
+import { InfoKnopf } from '../components/InfoKnopf.js';
 
 /** Request and answer fields added by FMT 2.0 (where they are read or returned). */
 const FMT2_FELDER: Array<[string, string, ReactNode]> = [
@@ -211,13 +212,13 @@ function Fmt3Teil({ origin }: { origin: string }) {
   return (
     <section aria-labelledby="fmt3-h" style={{ marginTop: 22 }}>
       <h2 id="fmt3-h">FMT 3.0</h2>
-      <p style={{ maxWidth: '76ch' }}>
+      <p style={{ maxWidth: 'var(--prosa)' }}>
         FMT 3.0 sucht Methoden nach einem geschlossenen Eingabevertrag und nennt je Methode eine Zusageklasse mit Gründen:
         gestützt, gestützt mit Vorbehalt, zu klären, Idee oder Konflikt. Die Antworten sind deterministisch und brauchen
         kein Sprachmodell. REST steht unter <code>/api/v3</code>; über MCP sind die Werkzeuge mit dem Präfix{' '}
-        <code>fmt3_</code> auf demselben Server erreichbar (Adressen im Abschnitt Ablaufplanung).
+        <code>fmt3_</code> auf demselben Server erreichbar (Adresse oben im Abschnitt MCP-Server).
       </p>
-      <p style={{ maxWidth: '76ch' }} aria-label="Stand FMT 3.0">
+      <p style={{ maxWidth: 'var(--prosa)' }} aria-label="Stand FMT 3.0">
         Stand: 55 Merkmale in sechs Sichten, 36 Vokabulare und 311 Einträge (307 Methoden, 4 Hilfen). Der MCP-Server bietet
         20 Werkzeuge: 15 für die Ablaufplanung und 5 für FMT 3.0 (<code>fmt3_*</code>). Alle Katalogaussagen sind ungeprüft,
         bis die Kuration läuft.
@@ -256,7 +257,7 @@ function Fmt3Teil({ origin }: { origin: string }) {
 
       <div className="card" style={{ padding: 18, marginTop: 16 }}>
         <h3 style={{ marginTop: 0 }}>Der Eingabevertrag in Kürze</h3>
-        <ul aria-label="Eingabevertrag" style={{ paddingLeft: 18, fontSize: 15, maxWidth: '80ch' }}>
+        <ul aria-label="Eingabevertrag" style={{ paddingLeft: 18, fontSize: 15, maxWidth: 'var(--prosa)' }}>
           <li>
             <code>text</code>: die Anfrage im Wortlaut. Sie wird mitgegeben und zurückgegeben, aber nicht ausgewertet; es zählen
             nur die <code>angaben</code>.
@@ -288,34 +289,13 @@ function Fmt3Teil({ origin }: { origin: string }) {
         <pre aria-label="Auszug der Antwort FMT 3.0" data-daten>{JSON.stringify(FMT3_BEISPIEL_ANTWORT, null, 2)}</pre>
       </div>
 
-      <div className="split-2" style={{ marginTop: 16, alignItems: 'stretch' }}>
-        <div className="card" style={{ padding: 18 }}>
-          <h3 style={{ marginTop: 0 }}>MCP-Werkzeuge von FMT 3.0</h3>
-          <ul aria-label="MCP-Werkzeuge FMT 3.0" style={{ paddingLeft: 18, fontSize: 15 }}>
-            {FMT3_MCP.map(([name, text]) => (
-              <li key={name}>
-                <code>{name}</code> – {text}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="card" style={{ padding: 18 }}>
-          <h3 style={{ marginTop: 0 }}>Hinweise für KI-Clients</h3>
-          <ul aria-label="Hinweise für KI-Clients" style={{ paddingLeft: 18, fontSize: 15 }}>
-            <li>
-              Nur die Klasse „gestützt“ beschreibt eine Passung.{' '}
-              <span data-zitat>„Zu klären“, „Idee“ und „Konflikt“ nie mit „passt“, „geeignet“ oder „empfohlen“ umschreiben.</span>
-            </li>
-            <li>Keine Aussage über Lernwirksamkeit. Eine Klasse sagt, welche Bedingungen mit Angaben belegt sind.</li>
-            <li>Fehlt die Lernhandlung, die Lehrkraft danach fragen: „{FMT3_RUECKFRAGE_HANDLUNG}“ Nicht raten.</li>
-            <li>Keine Angaben über einzelne Lernende senden oder erfragen; Teilgruppen nur mit Größe und Merkmal.</li>
-            <li>Offene Punkte und die nächste Frage weitergeben, statt fehlende Angaben anzunehmen.</li>
-          </ul>
-        </div>
-      </div>
     </section>
   );
 }
+
+/** Welche Anbieter die eigene KI-Anbindung kennt (früher als langer Satz vor dem Knopf). */
+export const KI_ANBINDUNG_INFO =
+  'Jede OpenAI-kompatible Schnittstelle, zum Beispiel OpenAI, Mistral, Gemini, GWDG Academic Cloud, Ollama, LM Studio oder LiteLLM.';
 
 export function ApiMcpPage() {
   const { bundle, meta, setLlmSettingsOpen } = useCatalog();
@@ -350,34 +330,20 @@ export function ApiMcpPage() {
   return (
     <div className="page-section">
       <h1>API, MCP &amp; Linked Data (OER)</h1>
-      <p className="muted" style={{ maxWidth: '72ch' }}>
-        Oben steht die Schnittstelle von FMT 3.0: Methodensuche mit Zusageklassen, Merkmale, Vokabulare und
-        Methodendatenbank. Darunter folgt die Schnittstelle der Ablaufplanung aus FMT 2.0/2.1.
+      <p className="muted" style={{ maxWidth: 'var(--prosa)' }}>
+        Zuerst der MCP-Server mit Adresse und Werkzeugen, darunter die REST-API: FMT 3.0 mit Methodensuche, Zusageklassen,
+        Merkmalen und Vokabularen, dann die Ablaufplanung aus FMT 2.0/2.1.
       </p>
 
-      <Fmt3Teil origin={origin} />
-
-      {/* Die Teile darunter beschreiben die Ablaufplanung; ihre Überschriften stehen eine Stufe tiefer. */}
-      <h2 id="ablaufplanung-h" style={{ marginTop: 40, paddingTop: 26, borderTop: '1px solid var(--rule)' }}>
-        Ablaufplanung (ungeprüfte Ablaufvorlagen)
-      </h2>
-      <p style={{ maxWidth: '76ch' }}>
-        <code>/api/v1</code> und die folgenden MCP-Werkzeuge bedienen den Ablaufplaner aus FMT 2.0/2.1. Was sie als Ablauf
-        liefern, ist eine ungeprüfte Ablaufvorlage (Regel K9): Stufe 2 ist in FMT 3.0 spezifiziert, aber nicht abgenommen.
-        Die Antworten von <code>match</code> (Modus <code>ablauf</code>), <code>plan</code>, <code>assistant/elaborate</code>{' '}
-        und <code>adapt</code> und der gleichnamigen MCP-Werkzeuge sagen das im Feld <code>ablaufvorlage</code>.
-      </p>
-      <p className="muted" style={{ maxWidth: '72ch' }}>
-        {bundle ? `Alle ${katalogZahlenText(bundle.bausteine)}` : 'Alle Unterrichtsmethoden'},{' '}
-        {/* One SKOS file per scheme plus the vocabulary of the function chains (as built in dist-data). */}
-        {bundle ? `${bundle.schemes.length + 1} SKOS-Vokabulare` : 'die SKOS-Vokabulare'}, die deterministische Zuordnung in fünf
-        Stufen mit Passungsregeln (&lt;1 ms, 0 LLM-Tokens) und die Prüfung gegen die Kompositionsregeln R-00 bis R-12 stehen für externe KI-Agents über <strong>MCP</strong> und{' '}
-        <strong>REST / JSON-LD</strong> offen unter <strong>CC BY 4.0 (Jan Schachtschabel)</strong> bereit.
-      </p>
-
-      <section className="split-2" style={{ marginTop: 22 }}>
+      <section aria-labelledby="mcp-h" style={{ marginTop: 22 }}>
+        <h2 id="mcp-h">MCP-Server (Model Context Protocol)</h2>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
+          Ein KI-Client verbindet sich mit einer Adresse und erhält alle 20 Werkzeuge: 5 für FMT 3.0 (<code>fmt3_*</code>) und 15
+          für die Ablaufplanung. Die Werkzeuge antworten ohne Sprachmodell.
+        </p>
+        <div className="split-2" style={{ marginTop: 16, alignItems: 'stretch' }}>
         <div className="card" style={{ padding: 18 }}>
-          <h3>MCP-Server (Model Context Protocol)</h3>
+          <h3>Adresse und Einrichtung</h3>
           <p style={{ fontSize: 15 }}>
             <strong>Remote Streamable HTTP:</strong> <code>{origin}/mcp</code>
           </p>
@@ -387,7 +353,6 @@ export function ApiMcpPage() {
           </p>
           <pre>{mcpStdioConfig}</pre>
         </div>
-
         <div className="card" style={{ padding: 18 }}>
           <h3>MCP-Tools &amp; Resources der Ablaufplanung (15 von 20 Tools · ohne LLM zuerst)</h3>
           <p className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>
@@ -405,10 +370,10 @@ export function ApiMcpPage() {
             <li><code>suggest_replacements</code> – Ersatzkandidaten an einem Knotenpfad: nur Methoden, Bedarf in der Situation, Wissensart des Kettenschritts</li>
             <li><code>list_vocabularies</code> – Kontrollierte Codes, W-Felder, Arten, Merkmale, Funktionsketten mit Wissensart je Schritt, Passungsregeln, Raumtypen, Zielarten, Planungsprofile und Differenzierungs-Personas</li>
             <li><code>list_differentiation_options</code> – <strong>Eigenständiger Katalog</strong> der Lernvoraussetzungs-Merkmale, Schnellprofile, Personas &amp; Handlungsebenen, mit Tausch oder Hilfe je Merkmal und ohne gesperrte Merkmale (<code>GET /api/v1/differentiation/meta</code>)</li>
-            <li><code>search_wlo_oer</code> – Live-OER-Suche auf WLO Prod (<code>redaktion.openeduhub.net</code>) inkl. <code>wwwurl</code>, gefiltert nach Fach oder Fachbereich</li>
+            <li><code>search_wlo_oer</code> – Live-OER-Suche auf WLO Prod (<code>redaktion.openeduhub.net</code>), gefiltert nach Fach oder Fachbereich; jeder Treffer im Kachel-Format (siehe „WLO-Inhalte im Kachel-Format“)</li>
             <li><code>score_differentiation_matrix</code> – Normalisierte Binnendifferenzierungsmatrix (−100..+100 %, <code>quickProfileId</code>, Ebenen-/Technikfilter) mit Tausch oder Hilfe je Merkmal</li>
             <li><code>adapt_scenario</code> – <strong>Eigenständige Szenario- &amp; Methoden-Anpassung</strong>: je Phase und Teilgruppe passt, Hilfe oder Tausch mit <code>beleg</code> und <code>abbau</code>, <code>gesperrt</code>, <code>regelmeldungen</code>, dazu UDL-Basis, Zielkonflikte, <code>teilgruppenMethoden</code> und <code>zusatzphasen</code> wie Schritt 3 des Baukastens (<code>POST /api/v1/adapt</code>)</li>
-            <li><code>build_scenario_plan</code> – Kompletter Szenario-Plan ohne LLM (&lt;5 ms) mit <code>pflichtangaben</code>, <code>regelmeldungen</code>, Begleitstrang, parallelen Methoden für Teilgruppen und opt. WLO-OER; mit <code>umfang: "voll"</code> zusätzlich der <code>entwurf</code>, <code>llmBriefing</code> und JSON-LD; ohne Angabe antwortet das Tool <code>kompakt</code> (REST <code>/plan</code> dagegen <code>voll</code>)</li>
+            <li><code>build_scenario_plan</code> – Kompletter Szenario-Plan ohne LLM (&lt;5 ms) mit <code>pflichtangaben</code>, <code>regelmeldungen</code>, Begleitstrang, parallelen Methoden für Teilgruppen; mit <code>wlo: true</code> oder <code>wlo: {'{ proPhase: n }'}</code> je Phase bis zu n WLO-Inhalte im Kachel-Format (<code>methodenDetails[].wloTreffer</code>); mit <code>umfang: "voll"</code> zusätzlich der <code>entwurf</code>, <code>llmBriefing</code> und JSON-LD; ohne Angabe antwortet das Tool <code>kompakt</code> (REST <code>/plan</code> dagegen <code>voll</code>)</li>
             <li><code>elaborate_scenario</code> – Entwurf mit den sieben Kernfeldern in den Begriffen des Planungsprofils, Verlaufstabelle und <code>llmBriefing</code> für das Enduser-LLM; <code>regelmeldungen</code> des Plans stehen mit Regel, Wirkung und Grundlage unter Reflexion</li>
             <li><code>generate_phase_material</code> – Druckfertige Material-Strukturvorlage + <code>llmBriefing</code></li>
           </ul>
@@ -429,7 +394,57 @@ export function ApiMcpPage() {
             <code>audit_lesson_plan</code>
           </p>
         </div>
+        </div>
+      <div className="split-2" style={{ marginTop: 16, alignItems: 'stretch' }}>
+        <div className="card" style={{ padding: 18 }}>
+          <h3 style={{ marginTop: 0 }}>MCP-Werkzeuge von FMT 3.0</h3>
+          <ul aria-label="MCP-Werkzeuge FMT 3.0" style={{ paddingLeft: 18, fontSize: 15 }}>
+            {FMT3_MCP.map(([name, text]) => (
+              <li key={name}>
+                <code>{name}</code> – {text}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="card" style={{ padding: 18 }}>
+          <h3 style={{ marginTop: 0 }}>Hinweise für KI-Clients</h3>
+          <ul aria-label="Hinweise für KI-Clients" style={{ paddingLeft: 18, fontSize: 15 }}>
+            <li>
+              Nur die Klasse „gestützt“ beschreibt eine Passung.{' '}
+              <span data-zitat>„Zu klären“, „Idee“ und „Konflikt“ nie mit „passt“, „geeignet“ oder „empfohlen“ umschreiben.</span>
+            </li>
+            <li>Keine Aussage über Lernwirksamkeit. Eine Klasse sagt, welche Bedingungen mit Angaben belegt sind.</li>
+            <li>Fehlt die Lernhandlung, die Lehrkraft danach fragen: „{FMT3_RUECKFRAGE_HANDLUNG}“ Nicht raten.</li>
+            <li>Keine Angaben über einzelne Lernende senden oder erfragen; Teilgruppen nur mit Größe und Merkmal.</li>
+            <li>Offene Punkte und die nächste Frage weitergeben, statt fehlende Angaben anzunehmen.</li>
+          </ul>
+        </div>
+      </div>
       </section>
+
+      <h2 id="rest-h" style={{ marginTop: 40, paddingTop: 26, borderTop: '1px solid var(--rule)' }}>
+        REST-API
+      </h2>
+      <Fmt3Teil origin={origin} />
+
+      {/* Die Teile darunter beschreiben die Ablaufplanung; ihre Überschriften stehen eine Stufe tiefer. */}
+      <h2 id="ablaufplanung-h" style={{ marginTop: 40, paddingTop: 26, borderTop: '1px solid var(--rule)' }}>
+        Ablaufplanung (ungeprüfte Ablaufvorlagen)
+      </h2>
+      <p style={{ maxWidth: 'var(--prosa)' }}>
+        <code>/api/v1</code> und die folgenden MCP-Werkzeuge bedienen den Ablaufplaner aus FMT 2.0/2.1. Was sie als Ablauf
+        liefern, ist eine ungeprüfte Ablaufvorlage (Regel K9): Stufe 2 ist in FMT 3.0 spezifiziert, aber nicht abgenommen.
+        Die Antworten von <code>match</code> (Modus <code>ablauf</code>), <code>plan</code>, <code>assistant/elaborate</code>{' '}
+        und <code>adapt</code> und der gleichnamigen MCP-Werkzeuge sagen das im Feld <code>ablaufvorlage</code>.
+      </p>
+      <p className="muted" style={{ maxWidth: 'var(--prosa)' }}>
+        {bundle ? `Alle ${katalogZahlenText(bundle.bausteine)}` : 'Alle Unterrichtsmethoden'},{' '}
+        {/* One SKOS file per scheme plus the vocabulary of the function chains (as built in dist-data). */}
+        {bundle ? `${bundle.schemes.length + 1} SKOS-Vokabulare` : 'die SKOS-Vokabulare'}, die deterministische Zuordnung in fünf
+        Stufen mit Passungsregeln (&lt;1 ms, 0 LLM-Tokens) und die Prüfung gegen die Kompositionsregeln R-00 bis R-12 stehen für externe KI-Agents über <strong>MCP</strong> und{' '}
+        <strong>REST / JSON-LD</strong> offen unter <strong>CC BY 4.0 (Jan Schachtschabel)</strong> bereit.
+      </p>
+
 
       <section className="card" style={{ padding: 18, marginTop: 24 }}>
         <h3>REST API &amp; Caching</h3>
@@ -460,7 +475,7 @@ export function ApiMcpPage() {
               </tr>
               <tr>
                 <td><code>POST /api/v1/plan</code></td>
-                <td>Plan ohne LLM (&lt;5 ms) mit allen Anfragefeldern: Arrangement, <code>pflichtangaben</code>, <code>regelmeldungen</code>, <code>begleitstrang</code>, <code>teilgruppenMethoden</code>, <code>zusatzphasen</code>; mit <code>umfang: "voll"</code> der <code>entwurf</code> und ein fertiges <code>llmBriefing</code>; ohne Angabe von <code>umfang</code> antwortet <code>/plan</code> voll (das MCP-Tool kompakt)</td>
+                <td>Plan ohne LLM (&lt;5 ms) mit allen Anfragefeldern: Arrangement, <code>pflichtangaben</code>, <code>regelmeldungen</code>, <code>begleitstrang</code>, <code>teilgruppenMethoden</code>, <code>zusatzphasen</code>; mit <code>umfang: "voll"</code> der <code>entwurf</code> und ein fertiges <code>llmBriefing</code>; ohne Angabe von <code>umfang</code> antwortet <code>/plan</code> voll (das MCP-Tool kompakt); mit <code>wlo</code> zusätzlich WLO-Inhalte je Phase im Kachel-Format</td>
               </tr>
               <tr>
                 <td><code>POST /api/v1/assistant/briefing</code></td>
@@ -537,9 +552,16 @@ export function ApiMcpPage() {
               <tr>
                 <td><code>POST /api/v1/oer/wlo-search</code></td>
                 <td>
-                  Live-OER-Suche auf WirLernenOnline Prod (<code>redaktion.openeduhub.net</code>) inkl. <code>wwwurl</code>.
-                  Filter: <code>fach</code>, sonst <code>fachbereich</code> (alle OEH-Fächer des Bereichs), dazu{' '}
-                  <code>bildungsstufe</code> und <code>inhaltstyp</code>
+                  Live-OER-Suche auf WirLernenOnline Prod (<code>redaktion.openeduhub.net</code>); Treffer im Kachel-Format
+                  und mit den bisherigen Feldern. Filter: <code>fach</code>, sonst <code>fachbereich</code> (alle OEH-Fächer
+                  des Bereichs), dazu <code>bildungsstufe</code> und <code>inhaltstyp</code>
+                </td>
+              </tr>
+              <tr>
+                <td><code>GET /api/v1/openapi</code></td>
+                <td>
+                  OpenAPI-Teilbeschreibung von <code>/api/v1</code>: WLO-Suche, Kachel-Schema <code>WloKachel</code>, Block{' '}
+                  <code>WloPlanBlock</code> und Parameter <code>wlo</code> von <code>/plan</code>
                 </td>
               </tr>
               <tr>
@@ -553,18 +575,63 @@ export function ApiMcpPage() {
   -H "Content-Type: application/json" \\
   -d '{"text":"Kooperatives Lernen 2 x 45 Minuten Klasse 7 mit DaZ-Kindern zum Thema Nachhaltigkeit"}'`}</pre>
         <div style={{ marginTop: 12, display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap', fontSize: 14 }}>
-          <span className="muted">
-            Eigene OpenAI-kompatible KI-Anbindung (OpenAI, Mistral, Gemini, GWDG Academic Cloud, Ollama, LM Studio, LiteLLM) direkt in der App nutzen:
-          </span>
+          <span className="muted">Eigene KI-Anbindung direkt in der App nutzen:</span>
           <button type="button" className="btn btn-sm" onClick={() => setLlmSettingsOpen(true)}>
             ⚙ KI-Einstellungen öffnen
           </button>
+          <InfoKnopf thema="Eigene KI-Anbindung" rechts>
+            {KI_ANBINDUNG_INFO}
+          </InfoKnopf>
         </div>
+      </section>
+
+      <section className="card" style={{ padding: 18, marginTop: 24 }} aria-label="WLO-Inhalte im Kachel-Format">
+        <h3>WLO-Inhalte im Kachel-Format</h3>
+        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
+          Jeder Treffer von WirLernenOnline – aus <code>POST /api/v1/oer/wlo-search</code>, <code>search_wlo_oer</code> und
+          je Phase eines Plans – trägt dieselben Felder für eine Kachelanzeige: <code>id</code>, <code>titel</code>,{' '}
+          <code>beschreibung</code> (ohne HTML, höchstens 400 Zeichen), <code>vorschaubild</code> (https-Link),{' '}
+          <code>schlagworte</code>, <code>inhaltstyp</code>, <code>fach</code>, <code>bildungsstufe</code>,{' '}
+          <code>lizenz</code> (z. B. „CC BY-SA 4.0“), <code>wwwurl</code> und <code>quelle</code>. Fehlt ein Wert in WLO,
+          steht <code>null</code> bzw. eine leere Liste. Jede Antwort nennt einmal die <code>einordnung</code>: „Treffer der
+          WLO-Suche zu Thema, Fach und Bildungsstufe; nicht fachlich auf die Methode geprüft.“
+        </p>
+        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
+          <code>POST /api/v1/plan</code> und <code>build_scenario_plan</code> nehmen dafür den freiwilligen Parameter{' '}
+          <code>wlo</code> an (Voreinstellung aus): <code>true</code> oder <code>{'{ "proPhase": n }'}</code> (Voreinstellung 3,
+          höchstens 6). Dann trägt jede Zeile von <code>methodenDetails</code> das Feld <code>wloTreffer</code>, gesucht mit
+          Thema, Fach und Bildungsstufe des Plans und einem Inhaltstyp nach der Funktion der Phase; der Block{' '}
+          <code>wlo</code> nennt die <code>suchangaben</code>. Ist WLO nicht erreichbar oder zu langsam, kommt der Plan
+          trotzdem, mit <code>wlo.fehler</code> statt Treffern. Die Binnendifferenzierung bleibt davon unberührt und
+          eigenständig nutzbar (<code>score_differentiation_matrix</code>, <code>adapt_scenario</code>,{' '}
+          <code>list_differentiation_options</code>, <code>fmt3_check_differentiation</code>).
+        </p>
+        <pre aria-label="Beispiel WLO-Inhalte je Phase">{`curl -s -X POST ${origin}/api/v1/plan \\
+  -H "Content-Type: application/json" \\
+  -d '{"text":"Mathematik Klasse 6, Bruchrechnung, 45 Minuten","umfang":"kompakt","wlo":{"proPhase":2}}'
+
+# Auszug der Antwort
+"methodenDetails": [{ "phase": "Konzept generieren oder darbieten und sichern", "kennung": "sos-modell",
+  "wloTreffer": [{
+    "id": "5b1d0c2e-1f4a-4c55-9a51-3e0f6f7c2a10",
+    "titel": "Brüche addieren und subtrahieren",
+    "beschreibung": "Arbeitsblatt mit Aufgaben zum Addieren und Subtrahieren von Brüchen, mit Lösungen.",
+    "vorschaubild": "https://redaktion.openeduhub.net/edu-sharing/preview?nodeId=5b1d0c2e-…",
+    "schlagworte": ["Bruchrechnung", "Addition"],
+    "inhaltstyp": "Arbeitsblatt",
+    "fach": ["Mathematik"],
+    "bildungsstufe": ["Sekundarstufe I"],
+    "lizenz": "CC BY-SA 4.0",
+    "wwwurl": "https://example.org/brueche-addieren",
+    "quelle": "WirLernenOnline"
+  }] }],
+"wlo": { "quelle": "WirLernenOnline", "einordnung": "Treffer der WLO-Suche …",
+  "suchangaben": { "suchbegriff": "Bruchrechnung", "fach": "Mathematik", "bildungsstufe": "sek1", "proPhase": 2 } }`}</pre>
       </section>
 
       <section className="card" style={{ padding: 18, marginTop: 24 }}>
         <h3>Neue Felder der FMT 2.0</h3>
-        <p style={{ fontSize: 15, maxWidth: '76ch' }}>
+        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
           Die Anfragefelder gelten gleich für <code>POST /api/v1/plan</code>, <code>POST /api/v1/match</code> und die
           MCP-Tools <code>match_scenario</code> und <code>build_scenario_plan</code>; die vollständige Liste mit Werten
           liefert <code>GET /api/v1/fields</code>. Alte Aufrufe
@@ -649,7 +716,7 @@ export function ApiMcpPage() {
 
       <section className="card" style={{ padding: 18, marginTop: 24 }}>
         <h3>Was die KI beim Nutzer erfragen soll</h3>
-        <p style={{ fontSize: 15, maxWidth: '76ch' }}>
+        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
           Der MCP-Server gibt einer aufrufenden KI diese Hinweise mit (<code>instructions</code>). Sie gelten genauso für
           einen Aufruf über REST: Fehlt eine Pflichtangabe, nennt die Antwort sie unter <code>pflichtangaben.fehlt</code>,
           und was angenommen wurde, steht unter <code>pflichtangaben.angenommen</code>.

@@ -1,36 +1,33 @@
 import type { fmt3 } from '@fmt/core';
 import { bestandZahlen } from './fmt3Ansicht.js';
+import { InfoKnopf } from '../InfoKnopf.js';
 import '../../styles/fmt3-anzeige.css';
 
 const zahl = (n: number) => n.toLocaleString('de-DE');
 
-/** Kleine Übersicht „Stand der Datenbank 3.0“; alle Zahlen aus den Daten. */
+/** Erklärt die Marke „Ungeprüfte Katalogangaben“ in einem Satz (Info-Knopf). */
+export const UNGEPRUEFT_INFO =
+  'Die Merkmale und Aussagen im Katalog sind fachlich noch nicht geprüft; lies sie als Beschreibung der Methoden, nicht als Zusage.';
+
+/** Schlanke Zeile „Stand der Datenbank 3.0“: Methoden, Aussagen und die Marke der ungeprüften Angaben; Zahlen aus den Daten. */
 export function Fmt3Bestand({ data }: { data: fmt3.Fmt3Bundle }) {
   const z = bestandZahlen(data.methoden);
-  const kacheln: Array<[number, string]> = [
-    [z.methoden, 'Methoden'],
-    [z.aussagen, 'Aussagen'],
-    [z.suchfaehig.pilot, 'suchfähig (Pilot)'],
-    [z.suchfaehig.vorschlag, 'Lernhandlung als Vorschlag'],
-    [z.suchfaehig.nein, 'ohne Lernhandlung'],
-    [z.kuration, 'offene Kurationspunkte']
-  ];
+  const marke = data.uiTexte.datengrundlage['ungeprüft'];
   return (
-    <section className="card fmt3-bestand" aria-label="Stand der Datenbank 3.0" data-fmt3-bereich>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, flexWrap: 'wrap' }}>
-        <h2>Stand der Datenbank 3.0</h2>
-        <span className="fmt3-ungeprueft" style={{ margin: 0 }}>
-          <strong>{data.uiTexte.datengrundlage['ungeprüft']}</strong>
+    <section className="fmt3-bestand" aria-label="Stand der Datenbank 3.0" data-fmt3-bereich>
+      <h2>Stand der Datenbank 3.0:</h2>
+      <span className="fmt3-zahl">
+        <strong>{zahl(z.methoden)}</strong> Methoden
+      </span>
+      <span className="fmt3-zahl">
+        <strong>{zahl(z.aussagen)}</strong> Aussagen
+      </span>
+      <span className="fmt3-bestand-marke">
+        <span className="fmt3-ungeprueft">
+          <strong>{marke}</strong>
         </span>
-      </div>
-      <div className="fmt3-zahlen">
-        {kacheln.map(([n, label]) => (
-          <div key={label} className="fmt3-zahl">
-            <strong>{zahl(n)}</strong>
-            <span>{label}</span>
-          </div>
-        ))}
-      </div>
+        <InfoKnopf thema={marke}>{UNGEPRUEFT_INFO}</InfoKnopf>
+      </span>
     </section>
   );
 }
