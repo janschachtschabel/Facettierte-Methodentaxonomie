@@ -1497,3 +1497,16 @@ code {
 .page-section li code {
   overflow-wrap: anywhere;
 }
+
+/*
+ * Zeilenlänge von Fließtext, eine Stelle für die ganze App. Schmal bleibt es bei gut lesbaren 76 Zeichen; auf breiten
+ * Schirmen läuft der Text weiter, damit neben einem Absatz nicht die halbe Seite leer bleibt.
+ */
+:root {
+  --prosa: 76ch;
+}
+@media (min-width: 1200px) {
+  :root {
+    --prosa: 104ch;
+  }
+}

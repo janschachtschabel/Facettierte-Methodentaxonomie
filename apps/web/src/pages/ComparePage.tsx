@@ -113,7 +113,7 @@ export function ComparePage() {
   return (
     <div className="page-section">
       <h1>Methoden vergleichen</h1>
-      <p className="muted" style={{ maxWidth: '68ch' }}>
+      <p className="muted" style={{ maxWidth: 'var(--prosa)' }}>
         Zwei Methoden nebeneinander, geordnet nach den sechs Sichten von FMT 3.0: je Merkmal die Werte beider Methoden im
         Klartext. Hervorgehobene Zeilen markieren Unterschiede. Alle Angaben sind ungeprüft. Hilfen sind in der Auswahl als
         „(Hilfe)“ gekennzeichnet: Sie tragen keine Phase.

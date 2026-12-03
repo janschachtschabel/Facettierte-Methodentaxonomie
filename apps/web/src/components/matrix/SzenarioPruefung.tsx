@@ -1219,7 +1219,7 @@ export function SzenarioPruefung() {
 
                 <div role="region" aria-label="Passt, Hilfe oder andere Methode" style={{ marginTop: 14 }}>
                   <h4 style={{ margin: '0 0 4px', fontFamily: 'var(--display)' }}>Passt, Hilfe oder andere Methode</h4>
-                  <p className="muted" style={{ margin: '0 0 10px', fontSize: 13.5, maxWidth: '76ch' }}>
+                  <p className="muted" style={{ margin: '0 0 10px', fontSize: 13.5, maxWidth: 'var(--prosa)' }}>
                     Je Teilgruppe und Phase entscheidet der Kern nach der Tabelle „Tausch oder Hilfe“: zuerst passt die
                     Methode, sonst eine Hilfe in derselben Methode, nur mit Beleg eine andere Methode. Jede Hilfe sagt, wann
                     sie entfällt. Übernehmen kannst du im Baukasten unter „Ablauf“ im Bereich „Teilgruppen“.

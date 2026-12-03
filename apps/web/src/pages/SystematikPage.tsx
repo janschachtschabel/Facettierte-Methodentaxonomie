@@ -56,7 +56,7 @@ const ABSCHNITTE: Array<[string, string]> = [
 ];
 
 const abschnittStil = { marginTop: 44, paddingTop: 30, borderTop: '1px solid var(--rule)' } as const;
-const text = { maxWidth: '76ch' } as const;
+const text = { maxWidth: 'var(--prosa)' } as const;
 
 function Abschnitt({ id, titel, children }: { id: string; titel: string; children: ReactNode }) {
   return (

@@ -22,7 +22,7 @@
   margin: 0;
 }
 .mx-lead {
-  max-width: 68ch;
+  max-width: var(--prosa);
   margin: var(--s2) 0 0;
   font-size: 18px;
   color: var(--ink);
@@ -379,7 +379,7 @@ ol.mx-liste .mx-massnahme-name::before {
   color: var(--ink-2);
 }
 .mx-massnahme-umsetzung {
-  max-width: 76ch;
+  max-width: var(--prosa);
   margin: var(--s1) 0 0;
   font-size: 15px;
   line-height: 1.5;

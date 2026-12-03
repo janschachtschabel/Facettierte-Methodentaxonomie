@@ -226,7 +226,7 @@ export function MethodDetailPage() {
 
           <div style={{ display: 'flex', gap: 10, marginTop: 16, flexWrap: 'wrap' }}>
             {istHilfe(b) ? (
-              <p className="muted" style={{ margin: 0, maxWidth: '60ch' }}>
+              <p className="muted" style={{ margin: 0, maxWidth: 'var(--prosa)' }}>
                 Eine Hilfe ist keine eigene Phase. Im Baukasten ordnest du sie in Schritt 3 den Phasen zu.
               </p>
             ) : (
@@ -367,7 +367,7 @@ export function MethodDetailPage() {
           <p>Die Methode füllt keinen Schritt der Funktionsketten (keine passende Lernfunktion mit der gebundenen Wissensart).</p>
         ) : (
           <>
-            <p className="muted" style={{ fontSize: 14, maxWidth: '76ch' }}>
+            <p className="muted" style={{ fontSize: 14, maxWidth: 'var(--prosa)' }}>
               Schritte, die die Methode füllen kann: Der Schritt verlangt eine ihrer Lernfunktionen, und sie trägt die
               Wissensart, die der Schritt bindet. Vorher und Nachher stehen in der Lesart der Zielart der Kette.
             </p>
@@ -472,7 +472,7 @@ export function MethodDetailPage() {
 
         <section>
           <h3>Was die Methode braucht (W-Raster)</h3>
-          <p className="muted" style={{ fontSize: 14, maxWidth: '76ch' }}>
+          <p className="muted" style={{ fontSize: 14, maxWidth: 'var(--prosa)' }}>
             Der Bedarf der Methode, geordnet nach den Fragen des W-Rasters. Nennt dein Szenario das Gegenstück (etwa einen
             Raum ohne freie Fläche), scheidet die Methode im Baukasten aus.
           </p>
@@ -481,7 +481,7 @@ export function MethodDetailPage() {
 
         <section>
           <h3>Eignung (W-Raster)</h3>
-          <p className="muted" style={{ fontSize: 14, maxWidth: '76ch' }}>
+          <p className="muted" style={{ fontSize: 14, maxWidth: 'var(--prosa)' }}>
             Für wen die Methode weniger passt. Nennt dein Szenario eine solche Stufe, ein solches Vorwissen oder einen solchen
             Fachbereich, bleibt die Methode wählbar, trägt aber einen Hinweis mit dieser Grundlage.
           </p>

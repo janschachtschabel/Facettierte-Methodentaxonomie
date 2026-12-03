@@ -25,7 +25,7 @@
 }
 .diff-einleitung {
   margin: 8px 0 0;
-  max-width: 76ch;
+  max-width: var(--prosa);
   font-size: 16.5px;
   color: var(--ink-2);
 }
@@ -157,7 +157,7 @@
   margin: 6px 0 0;
   font-size: 13.5px;
   color: var(--ink-2);
-  max-width: 76ch;
+  max-width: var(--prosa);
 }
 
 /* Sprungziel der Befunde: sichtbarer Fokus ohne Verschiebung */

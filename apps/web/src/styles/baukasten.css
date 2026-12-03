@@ -46,7 +46,7 @@
   font-variant-numeric: tabular-nums;
 }
 .bk-measure {
-  max-width: 62ch;
+  max-width: var(--prosa);
 }
 .bk-lbl {
   display: block;
@@ -295,7 +295,7 @@ textarea.bk-feld {
 /* Die kurze Angabe steht unter dem Titel, damit lange Listen den Titel nicht zusammendrücken. */
 .bk-auf > summary small {
   display: block;
-  max-width: 62ch;
+  max-width: var(--prosa);
   margin-top: var(--s1);
   font: 500 14px/1.45 var(--display);
   color: var(--ink-2);
@@ -367,7 +367,7 @@ textarea.bk-feld {
 }
 .bk-angabe-hinweis {
   margin: var(--s2) 0 0;
-  max-width: 62ch;
+  max-width: var(--prosa);
   font-size: 15px;
 }
 
@@ -607,7 +607,7 @@ textarea.bk-feld {
 }
 .bk-zeile-rueckfrage p {
   flex: 1 1 360px;
-  max-width: 62ch;
+  max-width: var(--prosa);
 }
 .bk-antwort {
   display: flex;
@@ -637,17 +637,33 @@ textarea.bk-feld {
   font-size: 14px;
 }
 
+/*
+ * Schritt Methoden: der Ablauf nutzt die ganze Breite, die Angaben zur gewählten Phase stehen darunter in Spalten
+ * (Ablauf nach Rollen, Material, Prüfung, Tausch). Eine schmale Leiste rechts ließ links Fläche leer und war selbst zu eng.
+ */
 .bk-flaeche {
   margin-top: var(--s6);
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 380px;
+  grid-template-columns: minmax(0, 1fr);
   gap: var(--s6);
   align-items: start;
 }
-@media (max-width: 1100px) {
-  .bk-flaeche {
-    grid-template-columns: minmax(0, 1fr);
-  }
+.bk-flaeche > .bk-seite {
+  position: static;
+  max-height: none;
+  overflow: visible;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--s5) var(--s7);
+  align-items: start;
+}
+.bk-flaeche > .bk-seite > .bk-seite-kopf {
+  grid-column: 1 / -1;
+  padding-bottom: var(--s4);
+  border-bottom: 1px solid var(--rule);
+}
+.bk-flaeche > .bk-seite > section + section {
+  padding-top: 0;
+  border-top: 0;
 }
 
 .bk-katalogzeile {
@@ -1272,7 +1288,7 @@ textarea.bk-feld {
 }
 .bk-teilgruppen-kopf p {
   margin-top: var(--s2);
-  max-width: 72ch;
+  max-width: var(--prosa);
   color: var(--ink-2);
 }
 .bk-bahnen-leiste {
@@ -1440,7 +1456,7 @@ textarea.bk-feld {
 }
 .bk-ki-karte p {
   margin-top: var(--s2);
-  max-width: 78ch;
+  max-width: var(--prosa);
 }
 .bk-bahnen-neben {
   margin-top: var(--s4);

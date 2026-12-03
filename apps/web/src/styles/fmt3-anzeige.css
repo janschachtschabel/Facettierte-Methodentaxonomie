@@ -37,7 +37,7 @@
 /* Sichten */
 .fmt3-intro {
   font-size: 14.5px;
-  max-width: 78ch;
+  max-width: var(--prosa);
 }
 
 .fmt3-sichten {
@@ -550,12 +550,7 @@
 
 /* Fließtext der Systematik: lesbare Zeilenlänge, auf breiten Schirmen etwas weiter, damit rechts keine halbe Seite leer bleibt */
 .fmt3-text {
-  max-width: 76ch;
-}
-@media (min-width: 1200px) {
-  .fmt3-systematik .fmt3-text {
-    max-width: 104ch;
-  }
+  max-width: var(--prosa);
 }
 .fmt3-einstieg {
   display: grid;

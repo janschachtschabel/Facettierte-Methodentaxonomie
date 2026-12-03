@@ -212,13 +212,13 @@ function Fmt3Teil({ origin }: { origin: string }) {
   return (
     <section aria-labelledby="fmt3-h" style={{ marginTop: 22 }}>
       <h2 id="fmt3-h">FMT 3.0</h2>
-      <p style={{ maxWidth: '76ch' }}>
+      <p style={{ maxWidth: 'var(--prosa)' }}>
         FMT 3.0 sucht Methoden nach einem geschlossenen Eingabevertrag und nennt je Methode eine Zusageklasse mit Gründen:
         gestützt, gestützt mit Vorbehalt, zu klären, Idee oder Konflikt. Die Antworten sind deterministisch und brauchen
         kein Sprachmodell. REST steht unter <code>/api/v3</code>; über MCP sind die Werkzeuge mit dem Präfix{' '}
         <code>fmt3_</code> auf demselben Server erreichbar (Adresse oben im Abschnitt MCP-Server).
       </p>
-      <p style={{ maxWidth: '76ch' }} aria-label="Stand FMT 3.0">
+      <p style={{ maxWidth: 'var(--prosa)' }} aria-label="Stand FMT 3.0">
         Stand: 55 Merkmale in sechs Sichten, 36 Vokabulare und 311 Einträge (307 Methoden, 4 Hilfen). Der MCP-Server bietet
         20 Werkzeuge: 15 für die Ablaufplanung und 5 für FMT 3.0 (<code>fmt3_*</code>). Alle Katalogaussagen sind ungeprüft,
         bis die Kuration läuft.
@@ -257,7 +257,7 @@ function Fmt3Teil({ origin }: { origin: string }) {
 
       <div className="card" style={{ padding: 18, marginTop: 16 }}>
         <h3 style={{ marginTop: 0 }}>Der Eingabevertrag in Kürze</h3>
-        <ul aria-label="Eingabevertrag" style={{ paddingLeft: 18, fontSize: 15, maxWidth: '80ch' }}>
+        <ul aria-label="Eingabevertrag" style={{ paddingLeft: 18, fontSize: 15, maxWidth: 'var(--prosa)' }}>
           <li>
             <code>text</code>: die Anfrage im Wortlaut. Sie wird mitgegeben und zurückgegeben, aber nicht ausgewertet; es zählen
             nur die <code>angaben</code>.
@@ -330,14 +330,14 @@ export function ApiMcpPage() {
   return (
     <div className="page-section">
       <h1>API, MCP &amp; Linked Data (OER)</h1>
-      <p className="muted" style={{ maxWidth: '72ch' }}>
+      <p className="muted" style={{ maxWidth: 'var(--prosa)' }}>
         Zuerst der MCP-Server mit Adresse und Werkzeugen, darunter die REST-API: FMT 3.0 mit Methodensuche, Zusageklassen,
         Merkmalen und Vokabularen, dann die Ablaufplanung aus FMT 2.0/2.1.
       </p>
 
       <section aria-labelledby="mcp-h" style={{ marginTop: 22 }}>
         <h2 id="mcp-h">MCP-Server (Model Context Protocol)</h2>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Ein KI-Client verbindet sich mit einer Adresse und erhält alle 20 Werkzeuge: 5 für FMT 3.0 (<code>fmt3_*</code>) und 15
           für die Ablaufplanung. Die Werkzeuge antworten ohne Sprachmodell.
         </p>
@@ -431,13 +431,13 @@ export function ApiMcpPage() {
       <h2 id="ablaufplanung-h" style={{ marginTop: 40, paddingTop: 26, borderTop: '1px solid var(--rule)' }}>
         Ablaufplanung (ungeprüfte Ablaufvorlagen)
       </h2>
-      <p style={{ maxWidth: '76ch' }}>
+      <p style={{ maxWidth: 'var(--prosa)' }}>
         <code>/api/v1</code> und die folgenden MCP-Werkzeuge bedienen den Ablaufplaner aus FMT 2.0/2.1. Was sie als Ablauf
         liefern, ist eine ungeprüfte Ablaufvorlage (Regel K9): Stufe 2 ist in FMT 3.0 spezifiziert, aber nicht abgenommen.
         Die Antworten von <code>match</code> (Modus <code>ablauf</code>), <code>plan</code>, <code>assistant/elaborate</code>{' '}
         und <code>adapt</code> und der gleichnamigen MCP-Werkzeuge sagen das im Feld <code>ablaufvorlage</code>.
       </p>
-      <p className="muted" style={{ maxWidth: '72ch' }}>
+      <p className="muted" style={{ maxWidth: 'var(--prosa)' }}>
         {bundle ? `Alle ${katalogZahlenText(bundle.bausteine)}` : 'Alle Unterrichtsmethoden'},{' '}
         {/* One SKOS file per scheme plus the vocabulary of the function chains (as built in dist-data). */}
         {bundle ? `${bundle.schemes.length + 1} SKOS-Vokabulare` : 'die SKOS-Vokabulare'}, die deterministische Zuordnung in fünf
@@ -587,7 +587,7 @@ export function ApiMcpPage() {
 
       <section className="card" style={{ padding: 18, marginTop: 24 }} aria-label="WLO-Inhalte im Kachel-Format">
         <h3>WLO-Inhalte im Kachel-Format</h3>
-        <p style={{ fontSize: 15, maxWidth: '76ch' }}>
+        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
           Jeder Treffer von WirLernenOnline – aus <code>POST /api/v1/oer/wlo-search</code>, <code>search_wlo_oer</code> und
           je Phase eines Plans – trägt dieselben Felder für eine Kachelanzeige: <code>id</code>, <code>titel</code>,{' '}
           <code>beschreibung</code> (ohne HTML, höchstens 400 Zeichen), <code>vorschaubild</code> (https-Link),{' '}
@@ -596,7 +596,7 @@ export function ApiMcpPage() {
           steht <code>null</code> bzw. eine leere Liste. Jede Antwort nennt einmal die <code>einordnung</code>: „Treffer der
           WLO-Suche zu Thema, Fach und Bildungsstufe; nicht fachlich auf die Methode geprüft.“
         </p>
-        <p style={{ fontSize: 15, maxWidth: '76ch' }}>
+        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
           <code>POST /api/v1/plan</code> und <code>build_scenario_plan</code> nehmen dafür den freiwilligen Parameter{' '}
           <code>wlo</code> an (Voreinstellung aus): <code>true</code> oder <code>{'{ "proPhase": n }'}</code> (Voreinstellung 3,
           höchstens 6). Dann trägt jede Zeile von <code>methodenDetails</code> das Feld <code>wloTreffer</code>, gesucht mit
@@ -631,7 +631,7 @@ export function ApiMcpPage() {
 
       <section className="card" style={{ padding: 18, marginTop: 24 }}>
         <h3>Neue Felder der FMT 2.0</h3>
-        <p style={{ fontSize: 15, maxWidth: '76ch' }}>
+        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
           Die Anfragefelder gelten gleich für <code>POST /api/v1/plan</code>, <code>POST /api/v1/match</code> und die
           MCP-Tools <code>match_scenario</code> und <code>build_scenario_plan</code>; die vollständige Liste mit Werten
           liefert <code>GET /api/v1/fields</code>. Alte Aufrufe
@@ -716,7 +716,7 @@ export function ApiMcpPage() {
 
       <section className="card" style={{ padding: 18, marginTop: 24 }}>
         <h3>Was die KI beim Nutzer erfragen soll</h3>
-        <p style={{ fontSize: 15, maxWidth: '76ch' }}>
+        <p style={{ fontSize: 15, maxWidth: 'var(--prosa)' }}>
           Der MCP-Server gibt einer aufrufenden KI diese Hinweise mit (<code>instructions</code>). Sie gelten genauso für
           einen Aufruf über REST: Fehlt eine Pflichtangabe, nennt die Antwort sie unter <code>pflichtangaben.fehlt</code>,
           und was angenommen wurde, steht unter <code>pflichtangaben.angenommen</code>.

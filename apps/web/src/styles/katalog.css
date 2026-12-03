@@ -37,7 +37,7 @@
   flex-wrap: wrap;
 }
 .kat-lead {
-  max-width: 68ch;
+  max-width: var(--prosa);
   margin: 6px 0 0;
 }
 .kat-kopf-aktionen {

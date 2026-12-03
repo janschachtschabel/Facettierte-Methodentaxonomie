@@ -185,7 +185,7 @@ export function Ablaufplanung() {
 
       <section style={unterabschnitt}>
         <h3>Bausteine kombinieren: {valuesOf('kompositionsoperator').length} Operatoren und {lernzustaende.length} Lernzustände</h3>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Der Ablaufplaner setzt Methoden wie Bausteine zusammen. Jede Methode hat eine Schnittstelle:{' '}
           <strong>Vorbedingungen</strong> nennen, welcher Lernzustand vorliegen muss, <strong>Nachbedingungen</strong>,
           welcher danach erreicht sein soll. Größere Bausteine haben Plätze (Slots) für kleinere. Diese Operatoren verbinden
@@ -278,7 +278,7 @@ export function Ablaufplanung() {
       <section style={unterabschnitt}>
         <h3>Funktionsketten: Zielarten, Rollen und Zeitanteile</h3>
         <h4 style={{ marginTop: 18 }}>Wozu wird gelernt? Zielarten, Ketten und Wissensart je Schritt</h4>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Die Zielart wählt die Funktionskette des Ablaufs. Jeder tragende Schritt einer Kette ist an eine Wissensart (D1)
           gebunden: Eine Methode festigt dort nur, was sie auch trägt. Die Zielart legt außerdem fest, woran sich der
           Lernerfolg zeigt (Nachweis). Die Bindung je Schritt ist eine Setzung und lässt sich in den Daten ändern.
@@ -326,13 +326,13 @@ export function Ablaufplanung() {
             </tbody>
           </table>
         </div>
-        <p className="muted" style={{ maxWidth: '76ch', fontSize: 14 }}>
+        <p className="muted" style={{ maxWidth: 'var(--prosa)', fontSize: 14 }}>
           Gesetzt und nicht empirisch geprüft sind die Bindung der Wissensart je Schritt und die
           Form des Nachweises je Zielart. Sie stehen als Setzung in den Daten. Zwei unabhängige Kodierende und eine Prüfung
           durch Fachlehrkräfte fehlen noch.
         </p>
         <h4 style={{ marginTop: 18 }}>Wie viel Zeit bekommt welcher Schritt?</h4>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Jeder Schritt einer Funktionskette hat eine Rolle: <strong>Rand</strong> (Einstieg oder Abschluss),{' '}
           <strong>Haupt</strong> (die eigentliche Arbeit) oder <strong>Sicherung</strong>. Dazu kommt ein Zeitanteil. Daraus
           verteilt die Zuordnung das Zeitbudget, statt alle Schritte gleich lang zu machen. Wiederholungen in Folgestunden
@@ -388,7 +388,7 @@ export function Ablaufplanung() {
       {/* 5. 5 Stufen der Zuordnung & Rolle des Sprachmodells */}
       <section style={unterabschnitt}>
         <h3>Zuordnung in fünf Stufen und Rolle des Sprachmodells</h3>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           So wählt der Ablaufplaner aus FMT 2.0 die Methoden für die Schritte einer Kette. Das ist nicht die Methodensuche
           nach FMT 3.0: Diese Zuordnung vergibt keine Zusageklasse und ordnet in Stufe 5 auch nach Evidenz, was FMT 3.0 für
           die Suche ausschließt. Auswahl und Prüfung laufen in Daten und Regeln, ohne Sprachmodell. Ein Sprachmodell
@@ -418,7 +418,7 @@ export function Ablaufplanung() {
             </tbody>
           </table>
         </div>
-        <p style={{ maxWidth: '76ch', marginTop: 12 }}>
+        <p style={{ maxWidth: 'var(--prosa)', marginTop: 12 }}>
           Liegen mehrere Methoden in Stufe 5 praktisch gleichauf, gelten sie als gleichwertig. Der Baukasten wählt dann für
           dieselbe Anfrage immer dieselbe, und <strong>„Anderer Vorschlag“</strong> liefert die nächste gleichwertige
           Kombination. Nennt die Anfrage eine Methode beim Namen, wird sie im passenden Schritt fest eingeplant.
@@ -445,7 +445,7 @@ export function Ablaufplanung() {
       {/* 7. Die 13 Kompositionsregeln */}
       <section style={unterabschnitt}>
         <h3>Die 13 Kompositionsregeln (R-00 bis R-12)</h3>
-        <p className="muted" style={{ maxWidth: '74ch' }}>
+        <p className="muted" style={{ maxWidth: 'var(--prosa)' }}>
           Jede Regel weist ihre Grundlage aus: <code>formal</code> (Daten-/Strukturkonsistenz), <code>[E]</code> (empirisch belegt),{' '}
           <code>[S]</code> (theoretisch gefolgert) oder <code>[A]</code> (didaktische Setzung). Der Prüfer filtert Pläne – er ersetzt kein
           didaktisches Qualitätsurteil. Auch ein Ablauf, der alle Regeln besteht, bleibt nach FMT 3.0 eine ungeprüfte
@@ -480,7 +480,7 @@ export function Ablaufplanung() {
       {/* 7b. Passungsregeln (data/regeln.json, live from the bundle) */}
       <section style={unterabschnitt}>
         <h3>Passungsregeln</h3>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Die Kompositionsregeln prüfen einen fertigen Ablauf. Die Passungsregeln verbinden die Situation mit der Methode:
           Sie lesen, was die Lehrkraft angibt (Vorwissen, Bildungsstufe, Inhalt, Sprachniveau, Fach, Raum), und sagen, was
           das für eine Methode heißt. Jede Regel nennt ihre Wirkung und ihre Grundlage. Eine Regel mit Grundlage „belegt“
@@ -488,7 +488,7 @@ export function Ablaufplanung() {
           ihn auslöst und worauf sie sich stützt.
         </p>
         <h4 style={{ marginTop: 22 }}>Welche Wirkung hat welche Art</h4>
-        <p className="muted" style={{ maxWidth: '76ch', fontSize: 14 }}>
+        <p className="muted" style={{ maxWidth: 'var(--prosa)', fontSize: 14 }}>
           In dieser Reihenfolge wirken die Angaben in der Rangfolge einer Methode. Ein genannter Wunsch der Lehrkraft steht
           vor den Warnungen.
         </p>
@@ -574,7 +574,7 @@ export function Ablaufplanung() {
       <section style={unterabschnitt}>
         <h3>Teilgruppen, Planungsprofile und Begleitziele</h3>
         <h4 style={{ marginTop: 22 }}>Tausch oder Hilfe: was ein Merkmal der Lernenden bewirkt</h4>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Ein Merkmal einer Teilgruppe tauscht die Methode nur, wo ein Befund eine Grenze der Methode zeigt. Sonst bleibt die
           Methode, und die Teilgruppe bekommt eine Hilfe in derselben Methode. Jede Zeile nennt ihre Grundlage; eine Hilfe
           wird wieder zurückgenommen, sobald sie nicht mehr nötig ist. Seit FMT 3.0 wird jede solche Hilfe oder jeder Tausch
@@ -620,13 +620,13 @@ export function Ablaufplanung() {
             </tbody>
           </table>
         </div>
-        <p className="muted" style={{ maxWidth: '76ch', fontSize: 14 }}>
+        <p className="muted" style={{ maxWidth: 'var(--prosa)', fontSize: 14 }}>
           Gesperrt: {bundle.teilgruppen.gesperrtText} Durchschnittliche oder unauffällige Ausprägungen ({bundle.teilgruppen.neutral.length})
           lösen nichts aus.
         </p>
 
         <h4 style={{ marginTop: 22 }}>Eintragsart Hilfe</h4>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Der Katalog führt zwei Eintragsarten. Eine <strong>Methode</strong> trägt eine Phase. Eine <strong>Hilfe</strong>{' '}
           trägt keine Phase: Sie hat keine Nachbedingung, erscheint in keinem Kettenschritt und kommt nie als eigener Schritt
           in einen Ablauf. Sie stützt Lernende innerhalb einer Methode. Sieht die Tabelle „Tausch oder Hilfe“ für ein Merkmal
@@ -645,7 +645,7 @@ export function Ablaufplanung() {
         </ul>
 
         <h4 style={{ marginTop: 22 }}>Planungsprofile: {bundle.planungsprofile.profile.length} Bereiche, {bundle.planungsprofile.kernfelder.length} Kernfelder</h4>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Der Entwurf eines Plans hat in jedem Bereich dieselben Kernfelder. Das Planungsprofil gibt ihnen die Begriffe des
           Bereichs und ergänzt eigene Module. Es folgt aus der Bildungsstufe (in der Berufsbildung auch aus Wörtern wie
           „Betrieb“ im Text) oder wird angegeben; ein nur angenommenes Profil nennt die Antwort unter <code>pflichtangaben</code>.
@@ -689,13 +689,13 @@ export function Ablaufplanung() {
           </table>
         </div>
         {bundle.planungsprofile.hinweis && (
-          <p className="muted" style={{ maxWidth: '76ch', fontSize: 14 }}>
+          <p className="muted" style={{ maxWidth: 'var(--prosa)', fontSize: 14 }}>
             {bundle.planungsprofile.hinweis}
           </p>
         )}
 
         <h4 style={{ marginTop: 22 }}>Begleitziele: was nebenbei gefördert wird</h4>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Ein Begleitziel wählt nie die Kette und verdrängt keine Methode, die dem Ziel näher steht. Es ordnet nur unter
           gleichwertigen Methoden und schlägt für soziales Lernen und Selbstregulation einen kurzen Begleitstrang am Ende vor,
           den die Lehrkraft übernehmen kann. Für die Sprache nennt der Baukasten Hilfen, die in Schritt 3 den Phasen zugeordnet
@@ -728,7 +728,7 @@ export function Ablaufplanung() {
 
       <section style={unterabschnitt}>
         <h3>Überholt, aber im Umlauf</h3>
-        <p style={{ maxWidth: '76ch' }}>
+        <p style={{ maxWidth: 'var(--prosa)' }}>
           Diese Behauptungen tauchen in Methodensammlungen oft auf. Die App stützt sich nicht auf sie; Lerntypen sind als
           Merkmal einer Teilgruppe gesperrt.
         </p>
