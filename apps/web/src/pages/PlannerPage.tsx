@@ -45,6 +45,7 @@ import { Schrittleiste, type Station } from '../components/baukasten/Schrittleis
 import { Seitenleiste, type PhasenGruppe, type TauschZustand } from '../components/baukasten/Seitenleiste.js';
 import { Vorschau } from '../components/baukasten/Vorschau.js';
 import { Zeitleiste, type SpurEintrag } from '../components/baukasten/Zeitleiste.js';
+import { TeilgruppenBahnen } from '../components/baukasten/TeilgruppenBahnen.js';
 import { useSchmal } from '../components/baukasten/useSchmal.js';
 import { ablaufNachRollen, rollenZeilen } from '../planner/ablaufRollen.js';
 import { andereZusammenstellungen, type Zusammenstellung } from '../planner/alternativen.js';
@@ -130,7 +131,7 @@ import { evidenzBezugBeiGrad } from '../planner/evidenz.js';
 import { situationsAnfrage, type KandidatenRahmen } from '../planner/kandidaten.js';
 
 /** Drei Stationen: 1 Vorhaben, 2 Ablauf (Arbeitsfläche mit Teilgruppen), 3 Szenario (Vorschau, Material, Entwurf). */
-type PlannerStep = 1 | 2 | 3;
+type PlannerStep = 1 | 2 | 3 | 4;
 
 interface DidacticApproachOption {
   id: string;
@@ -324,7 +325,6 @@ export function PlannerPage() {
   // Core answer for the current request, kept while the request is unchanged (draft parts after a cleared choice).
   const aktuelleAntwortRef = useRef<{ key: string; angaben: EntwurfAngaben } | null>(null);
   // Arbeitsfläche (Paket 7): Blätter, Auswahl, Alternativen, Tausch und Entscheidungen zu Abweichungen.
-  const [teilgruppenOffen, setTeilgruppenOffen] = useState(false);
   const [detailBlatt, setDetailBlatt] = useState(false);
   const schmal = useSchmal();
   const [alternativen, setAlternativen] = useState<Zusammenstellung[] | null>(null);
@@ -335,6 +335,7 @@ export function PlannerPage() {
   const [abgelehnt, setAbgelehnt] = useState<Set<string>>(() => new Set());
   const [neueSpur, setNeueSpur] = useState<string | null>(null);
   const [materialAuf, setMaterialAuf] = useState(false);
+  const [entwurfAuf, setEntwurfAuf] = useState(false);
   // Eine eingeschaltete Spur wird gleich geprüft (nach dem Rendern mit den neuen Gruppen).
   const [autoPruefen, setAutoPruefen] = useState(0);
   const pruefRef = useRef<(() => void) | null>(null);
@@ -422,10 +423,9 @@ export function PlannerPage() {
           setThema(draft.thema || '');
           setScenarioText(draft.scenarioText || '');
           clearErgaenzungen();
-          setStep(2);
-          setTeilgruppenOffen(true);
+          setStep(3);
           setResourceTab('diff');
-          setMatchNotice('Aktualisierte Teilgruppen & Rahmenbedingungen aus „Differenzierung“ übernommen; du findest sie unter „Teilgruppen“ im Ablauf.');
+          setMatchNotice('Aktualisierte Teilgruppen & Rahmenbedingungen aus „Differenzierung“ übernommen; du findest sie im Schritt „Teilgruppen“.');
         } else {
           setStep(1);
         }
@@ -472,6 +472,19 @@ export function PlannerPage() {
   useEffect(() => {
     if (autoPruefen) pruefRef.current?.();
   }, [autoPruefen]);
+
+  // Schritt „Teilgruppen“: die Vorschläge kommen von selbst, einmal je Stand von Ablauf und Gruppen. Übernommen wird
+  // dabei nichts; die Lehrkraft entscheidet in den Bahnen.
+  const autoVorschlag = useRef<{ bedarf: string | null; zuletzt: string | null }>({ bedarf: null, zuletzt: null });
+  useEffect(() => {
+    const { bedarf, zuletzt } = autoVorschlag.current;
+    if (step !== 3 || !bedarf || bedarf === zuletzt) return;
+    autoVorschlag.current.zuletzt = bedarf;
+    pruefRef.current?.();
+  });
+  useEffect(() => {
+    if (step !== 3) autoVorschlag.current.zuletzt = null;
+  }, [step]);
 
   const validation = useMemo(() => {
     if (!validator || !arrangement) return null;
@@ -535,9 +548,9 @@ export function PlannerPage() {
 
   // The note on a removed blocked trait stands with the subgroups until the teacher closes them once.
   useEffect(() => {
-    if (teilgruppenOffen && gesperrtHinweis === 'offen') setGesperrtHinweis('gezeigt');
-    if (!teilgruppenOffen && gesperrtHinweis === 'gezeigt') setGesperrtHinweis(null);
-  }, [teilgruppenOffen, gesperrtHinweis]);
+    if (step === 3 && gesperrtHinweis === 'offen') setGesperrtHinweis('gezeigt');
+    if (step !== 3 && gesperrtHinweis === 'gezeigt') setGesperrtHinweis(null);
+  }, [step, gesperrtHinweis]);
 
   // FMT 3.0 (D8): Lernhandlung und Prüfangaben aus Schritt 1, ihre Abbildung auf den Eingabevertrag und die Suche.
   const f3 = useFmt3();
@@ -1121,13 +1134,11 @@ export function PlannerPage() {
     setFocusedStepKey(stepKey);
     setDetailBlatt(false);
     if (tab === 'diff') {
-      setStep(2);
-      setTeilgruppenOffen(true);
+      setStep(3);
     } else {
-      setTeilgruppenOffen(false);
       setResourceTab(tab);
       setMaterialAuf(true);
-      setStep(3);
+      setStep(4);
     }
   };
 
@@ -1335,7 +1346,7 @@ export function PlannerPage() {
     setShowSavedDrawer(false);
     setShowJsonImport(false);
     // Open directly on Step 4 if a finished thematic scenario was imported, else Step 2
-    setStep(p.elaboration || (p.thematicRows && p.thematicRows.length > 0) ? 3 : 2);
+    setStep(p.elaboration || (p.thematicRows && p.thematicRows.length > 0) ? 4 : 2);
     setSaveNotice(label);
     setTimeout(() => setSaveNotice(null), 4000);
   };
@@ -1495,6 +1506,9 @@ export function PlannerPage() {
   const lehrendeZeile = lehrendeInfo(lehrkraefteInfo, entwurfMeta, arrangement.kontext?.bildungsstufe);
   const step2Groups = mainGroupOnly(groups, classSize);
   const adjustmentStale = adjustedFor !== null && adjustedFor !== groupSignature;
+  // Neu geholt wird beim Betreten des Schritts und wenn eine Teilgruppe dazukommt oder wegfällt; andere Änderungen
+  // (Kästchen, Anzahl) melden sich als veraltet, damit die Meldung der letzten Prüfung stehen bleibt.
+  autoVorschlag.current.bedarf = hasFlow && subgroups.length > 0 && adjustedFor !== groupSignature ? subgroups.map((g) => g.id).join('|') : null;
   // Step 3 after FMT 3.0 (D7): the answers of the last check through the adapter, only for the subgroups the teacher
   // set up, with group size and learning action only as stated in step 1.
   const fmt3Handlungen = fmt3Abbildung.uebertragen.filter((u) => u.kategorie === 'handlung' || u.kategorie === 'handlung2').map((u) => String(u.wert));
@@ -1774,6 +1788,13 @@ export function PlannerPage() {
   };
 
   const offeneGruppenVorschlaege = spuren.reduce((n, s) => n + (s.spur?.offen ?? 0), 0);
+  /** „Alle offenen Vorschläge übernehmen“: jede offene Hilfe und jeden offenen Tausch der aktuellen Prüfung. */
+  const alleVorschlaegeUebernehmen = () => {
+    for (const s of spuren) {
+      if (!s.spur?.geprueft) continue;
+      for (const z of s.spur.alle) if (z.status === 'offen' && (z.art === 'hilfe' || z.art === 'tausch')) abweichungUebernehmen(z, s.gruppe);
+    }
+  };
   // Vorschau und Druck: nur, was für eine Teilgruppe entschieden ist (übernommen oder von Hand eingetragen); offene
   // Vorschläge bleiben auf der Arbeitsfläche, bis die Lehrkraft entscheidet. Übernommene Hilfen stehen auch ohne
   // aktuelle Prüfung darin (die Spur liest sie dann aus dem übernommenen Material).
@@ -1853,17 +1874,24 @@ export function PlannerPage() {
     },
     {
       id: 3,
+      label: 'Teilgruppen',
+      sub: subgroups.length
+        ? `${subgroups.length} ${subgroups.length === 1 ? 'Teilgruppe' : 'Teilgruppen'}${offeneGruppenVorschlaege ? ` · ${offeneGruppenVorschlaege} offen` : ''}`
+        : 'Freiwillig: wer braucht etwas anderes?',
+      ...(hasFlow ? {} : { gesperrt: 'Erst in Schritt 1 einen Ablauf vorschlagen lassen' })
+    },
+    {
+      id: 4,
       label: 'Szenario',
-      sub: 'Vorschau, Material, Druck',
+      sub: 'Vorschau, KI-Feinschliff, Material, Druck',
       ...(hasFlow ? {} : { gesperrt: 'Erst in Schritt 1 einen Ablauf vorschlagen lassen' })
     }
   ];
-  const zuStation = (id: 1 | 2 | 3) => {
-    setTeilgruppenOffen(false);
+  const zuStation = (id: 1 | 2 | 3 | 4) => {
     setDetailBlatt(false);
     setStep(id);
   };
-  const blattOffen = teilgruppenOffen || detailBlatt;
+  const blattOffen = detailBlatt;
 
   /** Gemeinsame Angaben für die Studio-Teile (Teilgruppen, Material, Entwurf). */
   const studioProps = {
@@ -1934,7 +1962,8 @@ export function PlannerPage() {
       onNichtUebernehmen={abweichungAblehnen}
       onZuruecknehmen={abweichungZuruecknehmen}
       onMaterial={() => ausgewaehlteRow && jumpToResources('oer', ausgewaehlteRow.key)}
-      onTeilgruppen={() => setTeilgruppenOffen(true)}
+      onTeilgruppen={() => zuStation(3)}
+      teilgruppenZuerst={Boolean(zelleAktiv && zelleAktiv.stepKey === ausgewaehlteRow?.key)}
       klassenLabel={klassenLabel}
     />
   );
@@ -2112,6 +2141,8 @@ export function PlannerPage() {
         {/* ================================================================ 1 · VORHABEN (Einstieg) */}
         {step === 1 && (
           <section className="bk-einstieg" aria-labelledby="bk-einstieg-titel">
+            <div className="bk-einstieg-raster">
+            <div className="bk-einstieg-haupt">
             <h2 id="bk-einstieg-titel">Was möchtest du unterrichten?</h2>
             <p className="muted bk-measure" style={{ margin: 'var(--s2) 0 var(--s4)' }}>
               Beschreibe dein Vorhaben in ein bis zwei Sätzen. Fach, Thema, Klasse und Zeit reichen schon. Daraus schlägt dir der Baukasten
@@ -2350,10 +2381,12 @@ export function PlannerPage() {
             )}
             </div>
 
+            </div>
+            <aside className="bk-einstieg-seite" aria-label="Lernhandlung und Raum">
             <Fmt3Schritt1 werte={fmt3Werte} onChange={setFmt3Werte} abbildung={fmt3Abbildung} />
             {/* Room: a required detail, visible in step 1 (spec §8), with the properties it offers. */}
-            <div className="planner-raum" style={{ marginTop: 10, maxWidth: 640 }}>
-              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)', maxWidth: 360 }}>
+            <div className="planner-raum bk-einstieg-raum">
+              <label style={{ display: 'flex', flexDirection: 'column', gap: 4, fontSize: 13.5, fontWeight: 600, fontFamily: 'var(--display)' }}>
                 Raum
                 <select
                   id={FELD.raum}
@@ -2404,6 +2437,8 @@ export function PlannerPage() {
                   Steht der Raum nicht im Text, nimmt der Baukasten einen Raum an (meist den Klassenraum, im Fach Sport die Sporthalle) und sagt es dir.
                 </p>
               )}
+            </div>
+            </aside>
             </div>
 
             <div className="bk-einstieg-gruppen">
@@ -2624,7 +2659,7 @@ export function PlannerPage() {
                     </select>
                   </label>
                 )}
-                <button type="button" className="bk-btn bk-btn--haupt" disabled={!hasFlow} onClick={() => zuStation(3)}>
+                <button type="button" className="bk-btn bk-btn--haupt" disabled={!hasFlow} onClick={() => zuStation(4)}>
                   Zur Vorschau
                 </button>
               </div>
@@ -2819,7 +2854,7 @@ export function PlannerPage() {
                       if (schmal) setDetailBlatt(true);
                     }}
                     onPruefen={runMethodAdjustment}
-                    onEinrichten={() => setTeilgruppenOffen(true)}
+                    onEinrichten={() => zuStation(3)}
                     zelleAktiv={zelleAktiv}
                   />
                   {subgroups.length > 0 && !pruefungJetzt && (
@@ -3041,10 +3076,312 @@ export function PlannerPage() {
           </section>
         )}
 
-        {/* ================================================================ 3 · SZENARIO (Vorschau, Material, Entwurf) */}
+        {/* ================================================================ 3 · TEILGRUPPEN (Schwimmbahnen, Vorschlag und Auswahl) */}
         {step === 3 && (
+          <section className="bk-teilgruppen" aria-labelledby="bk-tg-titel">
+            <div className="bk-teilgruppen-kopf">
+              <div>
+                <h2 id="bk-tg-titel">Teilgruppen</h2>
+                <p>
+                  Braucht ein Teil deiner Lerngruppe etwas anderes? Wähle unten die Teilgruppen. Der Baukasten schlägt dann je Phase vor, ob die
+                  Gruppe wie alle arbeitet, eine Hilfe in derselben Methode bekommt oder eine andere Methode parallel zur Klasse. In jeder Bahn
+                  wählst du aus der Liste, was gilt. Arbeiten alle gleich, geh einfach weiter.
+                </p>
+              </div>
+              <div className="bk-aktionen no-print">
+                <button type="button" className="bk-btn" onClick={() => zuStation(2)}>
+                  Zurück zum Ablauf
+                </button>
+                <button
+                  type="button"
+                  className="bk-btn bk-btn--haupt"
+                  onClick={() => {
+                    setMaterialAuf(true);
+                    zuStation(4);
+                  }}
+                >
+                  {subgroups.length ? 'Weiter zum Szenario' : 'Ohne Teilgruppen weiter zum Szenario'}
+                </button>
+              </div>
+            </div>
+            {gesperrtHinweis && bundle.teilgruppen.gesperrtText && (
+              <p className="bk-hinweis" role="status">
+                {bundle.teilgruppen.gesperrtText}
+              </p>
+            )}
+            <ScenarioStudioPanel
+              mode="diff"
+              kandidaten={kandidatenRahmen}
+              diffMiddleSlot={
+                subgroups.length > 0 ? (
+                <>
+                  <section className="planner-stage" aria-labelledby="planner-stage-adjust">
+                    <strong id="planner-stage-adjust" className="planner-stage-title">
+                      Methodisches Vorgehen je Phase
+                    </strong>
+                    <p className="muted" style={{ fontSize: 14, margin: '4px 0 12px', maxWidth: 820 }}>
+                      Je Teilgruppe eine Bahn. Der Baukasten prüft jede Phase: Passt die Methode so, reicht eine Hilfe in derselben Methode, oder
+                      braucht die Gruppe eine andere Methode, die parallel zur Klasse läuft? Eine Hilfe geht vor einem Tausch. Über die Liste in
+                      jeder Zelle übernimmst du den Vorschlag, lässt die Gruppe wie alle arbeiten oder wählst selbst eine andere Methode (★ heißt:
+                      für diese Gruppe gleichwertig geprüft).
+                    </p>
+                    <div className="bk-bahnen-leiste no-print">
+                      <button type="button" className="bk-btn bk-btn--klein" onClick={runMethodAdjustment}>
+                        {adjustedFor === null ? 'Vorschläge holen' : 'Erneut prüfen'}
+                      </button>
+                      {offeneGruppenVorschlaege > 0 && !adjustmentStale && (
+                        <button type="button" className="bk-btn bk-btn--klein" onClick={alleVorschlaegeUebernehmen}>
+                          Alle {offeneGruppenVorschlaege} offenen Vorschläge übernehmen
+                        </button>
+                      )}
+                      {adjustmentsNow.length > 0 && (
+                        <button
+                          type="button"
+                          className="bk-btn bk-btn--klein"
+                          onClick={() => {
+                            undoAdjustments(adjustmentsNow);
+                            setAllesZurueck(true);
+                          }}
+                        >
+                          Alle Anpassungen zurücknehmen
+                        </button>
+                      )}
+                    </div>
+                    <TeilgruppenBahnen
+                      haupt={zeitModell.haupt}
+                      neben={zeitModell.neben}
+                      rows={scenarioRows}
+                      bahnen={spuren}
+                      subgroupMethods={subgroupMethods}
+                      veraltet={adjustmentStale}
+                      allBlocks={bundle.bausteine}
+                      kandidaten={kandidatenRahmen}
+                      maxTechnik={maxTechnik || undefined}
+                      ohneInternet={ohneInternet}
+                      ohneKI={ohneKI}
+                      methodName={methodName}
+                      onUebernehmen={abweichungUebernehmen}
+                      onAblehnen={abweichungAblehnen}
+                      onZuruecknehmen={abweichungZuruecknehmen}
+                      onMethode={handleSubgroupMethodChange}
+                      onPruefen={runMethodAdjustment}
+                      onProfil={() => document.getElementById('bk-tg-titel')?.scrollIntoView?.({ block: 'start' })}
+                    />
+                    <div role="status" aria-live="polite">
+                      {!adjustmentStale && pruefStatus && (
+                        <p className="planner-notice" style={{ marginTop: 10 }}>
+                          {pruefStatus}
+                        </p>
+                      )}
+                      {adjustmentStale && adjustedFor !== null && (
+                        <p className="planner-notice" style={{ marginTop: 10 }}>
+                          Teilgruppen, Ablauf oder Rahmen haben sich geändert. Klicke auf „Erneut prüfen“, damit das Vorgehen dazu passt.
+                        </p>
+                      )}
+                      {adjustedFor !== null && !adjustmentStale && adjustmentsNow.length === 0 && (allesZurueck || autoAdjustments.length === 0) && (
+                        <p className="planner-notice" style={{ marginTop: 10 }}>
+                          {allesZurueck
+                            ? 'Alle Anpassungen sind zurückgenommen. Es gilt wieder eine Methode je Phase für alle.'
+                            : 'Geprüft: Für die geprüften Teilgruppen muss keine Methode getauscht werden. Die Bahnen zeigen, wo eine Hilfe in der Methode reicht; eine andere Methode kannst du trotzdem je Zelle wählen.'}
+                        </p>
+                      )}
+                      {adjustedFor !== null && uncheckedSubgroups.length > 0 && (
+                        <p className="planner-notice" style={{ marginTop: 10 }}>
+                          Nicht geprüft: {uncheckedSubgroups.map((g) => g.label).join(', ')}. Für diese Teilgruppe fehlt ein Profil. Wähle es unter
+                          „Mehr Details“ bei der Feinjustierung aus oder kreuze unter „Begründungen und Belege“ an, was sie noch nicht kann.
+                        </p>
+                      )}
+                      {!adjustmentStale && extraProposals.length > 0 && (
+                        <>
+                          <p style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14, margin: '12px 0 6px' }}>
+                            {extraProposals.length === 1
+                              ? 'Vorschlag: 1 zusätzliche Phase für alle'
+                              : `Vorschlag: ${extraProposals.length} zusätzliche Phasen für alle`}
+                          </p>
+                          <ul className="planner-adjust-list">
+                            {extraProposals.map((p) => (
+                              <li key={p.kennung}>
+                                <div>
+                                  <span className="muted">
+                                    {p.position === 'anfang' ? 'Am Anfang' : 'Am Ende'} · {p.dauerMin} Minuten
+                                  </span>
+                                  <div>
+                                    <strong>{p.name}</strong> mit der ganzen Klasse
+                                  </div>
+                                  <div className="muted" style={{ fontSize: 13 }}>
+                                    Warum: {p.grund}
+                                  </div>
+                                </div>
+                                <button
+                                  type="button"
+                                  className="btn btn-sm"
+                                  aria-label={`${p.name} ${p.position === 'anfang' ? 'am Anfang' : 'am Ende'} hinzufügen`}
+                                  onClick={() => addProposedPhase(p)}
+                                >
+                                  Hinzufügen
+                                </button>
+                              </li>
+                            ))}
+                          </ul>
+                        </>
+                      )}
+                      {addedPhasesNow.length > 0 && (
+                        <>
+                          <p style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14, margin: '12px 0 6px' }}>
+                            {addedPhasesNow.length === 1 ? '1 Phase hinzugefügt:' : `${addedPhasesNow.length} Phasen hinzugefügt:`}
+                          </p>
+                          <ul className="planner-adjust-list">
+                            {addedPhasesNow.map((a) => {
+                              const given = a.donors.reduce((sum, d) => sum + d.minutes, 0);
+                              const from = a.donors.map((d) => `„${blocksById.get(d.kennung)?.name || d.kennung}“`).join(' und ');
+                              return (
+                                <li key={a.kennung}>
+                                  <div>
+                                    <div>
+                                      <strong>{a.name}</strong> für alle, {a.art === 'vorwissen' ? 'am Anfang' : 'am Ende'}
+                                    </div>
+                                    <div className="muted" style={{ fontSize: 13 }}>
+                                      {given >= a.dauerMin
+                                        ? `Die ${a.dauerMin} Minuten kommen aus ${a.donors.length === 1 ? 'der Phase' : 'den Phasen'} ${from}. Die Gesamtzeit bleibt gleich.`
+                                        : given > 0
+                                          ? `${given} Minuten kommen aus ${from}. Der Ablauf ist dadurch ${a.dauerMin - given} Minuten länger.`
+                                          : `Keine Phase kann Zeit abgeben. Der Ablauf ist dadurch ${a.dauerMin} Minuten länger.`}
+                                    </div>
+                                  </div>
+                                  <button
+                                    type="button"
+                                    className="btn btn-sm"
+                                    aria-label={`${a.name} wieder entfernen`}
+                                    onClick={() => removeAddedPhase(a)}
+                                  >
+                                    Wieder entfernen
+                                  </button>
+                                </li>
+                              );
+                            })}
+                          </ul>
+                        </>
+                      )}
+                    </div>
+                  </section>
+
+                  <Abschnitt titel="Begründungen und Belege je Teilgruppe" zusatz="Was die Gruppen noch nicht können, Hilfen mit Abbau, Belege, Prüfung nach FMT 3.0">
+                    <TeilgruppenEntscheidung
+                      subgroups={subgroups}
+                      onGroupChange={updateGroup}
+                      pruefung={adjustmentStale ? null : pruefung}
+                      rows={scenarioRows}
+                      subgroupMethods={subgroupMethods}
+                      generatedMaterials={generatedMaterials}
+                      regeln={bundle.regeln}
+                      onTauschUebernehmen={takeOverAdjustment}
+                      onTauschZuruecknehmen={(a) => undoAdjustments([a])}
+                      onHilfeUebernehmen={takeOverSupport}
+                      onHilfeZuruecknehmen={undoSupport}
+                    />
+                    {f3.fmt3 && (
+                      <Fmt3Teilgruppen
+                        pruefung={fmt3Teilgruppen}
+                        phaseLabel={phaseLabelIn(scenarioRows)}
+                        hinweis={
+                          adjustmentStale
+                            ? 'Teilgruppen, Ablauf oder Rahmen haben sich geändert. Nach „Erneut prüfen“ steht hier die Prüfung nach FMT 3.0.'
+                            : undefined
+                        }
+                      />
+                    )}
+                  </Abschnitt>
+
+                  <Abschnitt titel="Ablauf mit allen Teilgruppen als Tabelle" zusatz="Je Teilgruppe eine Spalte mit Hinweisen; Hinweise von Hand ändern">
+                    <Fmt3AblaufHinweis />
+                    <div style={{ marginTop: 8 }}>
+                      <TimelineBandSvg
+                        arrangement={arrangement}
+                        blocksById={blocksById}
+                        groups={groups}
+                        subgroupMethods={subgroupMethods}
+                        ketten={bundle.ketten}
+                        selectedStepKey={focusedStepKey || scenarioRows[0]?.key || null}
+                        onSelectStep={(k) => setFocusedStepKey(k)}
+                      />
+                    </div>
+                    <VerlaufsplanView
+                      rows={scenarioRows}
+                      groups={groups}
+                      lehrkraefteInfo={lehrendeZeile}
+                      spalten={verlaufSpalten}
+                      allBlocks={bundle.bausteine}
+                      schemes={bundle.schemes}
+                      zielart={zielCode}
+                      kandidaten={kandidatenRahmen}
+                      subgroupMethods={subgroupMethods}
+                      onSubgroupMethodChange={handleSubgroupMethodChange}
+                      onEditDiffMeasure={handleEditDiffMeasure}
+                      onOpenResourcesForStep={(tab, k) => jumpToResources(tab, k)}
+                      maxTechnik={maxTechnik || undefined}
+                      ohneInternet={ohneInternet}
+                      ohneKI={ohneKI}
+                      heading="Ablauf mit allen Teilgruppen"
+                      lead="Je Teilgruppe eine Spalte: Hinweise zur Anpassung und, wo eingetragen, eine eigene Methode. Mit dem Stift an einer Phase änderst du Hinweise oder wählst selbst eine andere Methode."
+                      editLabel="✏ Hinweise und Methoden bearbeiten"
+                    />
+                  </Abschnitt>
+                </>
+                ) : undefined
+              }
+              activeResourceTab={resourceTab}
+              totalClassSize={classSize}
+              onSelectStepKey={(k) => setFocusedStepKey(k)}
+              {...studioProps}
+            />
+          </section>
+        )}
+
+        {/* ================================================================ 4 · SZENARIO (Vorschau, Material, Entwurf) */}
+        {step === 4 && (
           <section>
-            <Vorschau
+            <section className="bk-ki-karte no-print" aria-labelledby="bk-ki-titel">
+              <div>
+                <h2 id="bk-ki-titel">Feinschliff mit KI</h2>
+                <p>
+                  Die KI schneidet jede Phase inhaltlich auf dein Thema zu: Aufgaben, Impulse und Beispiele für {thema ? `„${thema}“` : 'dein Thema'}, die
+                  Hinweise für deine Teilgruppen eingeschlossen. Dazu erstellt sie passende Materialien je Phase. Sie läuft erst auf Klick; die Methoden des
+                  Ablaufs bleiben dieselben.
+                </p>
+                {!llmAvailable && <p className="muted bk-klein">Ohne verbundene KI bleibt die Vorschau aus dem Katalog; du kannst Tabelle und Text auch von Hand bearbeiten.</p>}
+              </div>
+              <div className="bk-aktionen">
+                {llmAvailable ? (
+                  <>
+                    <button
+                      type="button"
+                      className="bk-btn bk-btn--haupt"
+                      onClick={() => {
+                        setEntwurfAuf(true);
+                        requestAnimationFrame(() => document.getElementById('bk-entwurf')?.scrollIntoView?.({ block: 'start' }));
+                      }}
+                    >
+                      Phasen inhaltlich ausarbeiten
+                    </button>
+                    <button
+                      type="button"
+                      className="bk-btn"
+                      onClick={() => {
+                        setResourceTab('material');
+                        setMaterialAuf(true);
+                        requestAnimationFrame(() => document.getElementById('bk-material')?.scrollIntoView?.({ block: 'start' }));
+                      }}
+                    >
+                      Material erstellen
+                    </button>
+                  </>
+                ) : (
+                  <button type="button" className="bk-btn bk-btn--haupt" onClick={() => setLlmSettingsOpen(true)}>
+                    KI verbinden
+                  </button>
+                )}
+              </div>
+            </section>            <Vorschau
               titel={planTitel}
               kernzeile={
                 <>
@@ -3056,8 +3393,8 @@ export function PlannerPage() {
                   {offeneGruppenVorschlaege > 0 && (
                     <span>
                       {offeneGruppenVorschlaege} {offeneGruppenVorschlaege === 1 ? 'Vorschlag' : 'Vorschläge'} für Teilgruppen noch offen ·{' '}
-                      <button type="button" className="bk-link" onClick={() => zuStation(2)}>
-                        Auf der Arbeitsfläche entscheiden
+                      <button type="button" className="bk-link" onClick={() => zuStation(3)}>
+                        Im Schritt „Teilgruppen“ entscheiden
                       </button>
                     </span>
                   )}
@@ -3070,7 +3407,7 @@ export function PlannerPage() {
               onVoll={handlePrintPdf}
               material={
                 <>
-                  <Abschnitt titel="Material und freie Inhalte für die Phasen" zusatz={`${totalAttachedOer} freie Materialien · ${generatedMaterials.length} eigene`} offen={materialAuf} spaet>
+                  <Abschnitt id="bk-material" titel="Material und freie Inhalte für die Phasen" zusatz={`${totalAttachedOer} freie Materialien · ${generatedMaterials.length} eigene`} offen={materialAuf} spaet>
                     <div className="no-print" style={{ marginBottom: 'var(--s4)' }}>
                       <p className="bk-klein" style={{ marginBottom: 'var(--s2)' }}>
                         Für welche Phase suchst du Material? Klicke sie im Zeitband an.
@@ -3149,7 +3486,7 @@ export function PlannerPage() {
                       {...studioProps}
                     />
                   </Abschnitt>
-                  <Abschnitt titel="Entwurf ausformulieren und exportieren" zusatz="Planungsprofil, ausführlicher Entwurf, Word, Moodle, JSON">
+                  <Abschnitt id="bk-entwurf" titel="KI-Ausarbeitung, Entwurf und Export" zusatz="Phasen inhaltlich ausarbeiten (KI), Planungsprofil, ausführlicher Entwurf, Word, Moodle, JSON" offen={entwurfAuf}>
                     <div className="no-print bk-aktionen" style={{ marginBottom: 'var(--s4)' }}>
                       <label>
                         <span className="bk-lbl">Planungsprofil</span>
@@ -3178,231 +3515,7 @@ export function PlannerPage() {
         )}
       </div>
 
-      {teilgruppenOffen && (
-        <Blatt titel="Teilgruppen" onSchliessen={() => setTeilgruppenOffen(false)}>
-          <section style={{ display: 'flex', flexDirection: 'column', gap: 'var(--s4)' }}>
-            <p className="bk-measure">
-              <strong>Braucht ein Teil deiner Lerngruppe etwas anderes?</strong> Wähle die Teilgruppen aus, lass das Vorgehen daran anpassen und
-              entscheide je Phase. In der Zeitleiste zeigt jede Teilgruppe danach nur, wo sie anders arbeitet als alle.
-            </p>
-            {gesperrtHinweis && bundle.teilgruppen.gesperrtText && (
-              <p className="bk-hinweis" role="status">
-                {bundle.teilgruppen.gesperrtText}
-              </p>
-            )}
-            <ScenarioStudioPanel
-              mode="diff"
-              kandidaten={kandidatenRahmen}
-              diffMiddleSlot={
-                subgroups.length > 0 ? (
-                <>
-                  <section className="planner-stage" aria-labelledby="planner-stage-adjust">
-                    <strong id="planner-stage-adjust" className="planner-stage-title">
-                      Methodisches Vorgehen anpassen
-                    </strong>
-                    <p className="muted" style={{ fontSize: 14, margin: '4px 0 10px', maxWidth: 760 }}>
-                      Der Baukasten prüft jede Phase für jede Teilgruppe: Passt die Methode so, reicht eine Hilfe in derselben
-                      Methode, oder braucht die Gruppe eine andere Methode, die parallel zur Klasse läuft? Eine Hilfe geht vor
-                      einem Tausch. Du entscheidest, was du übernimmst. Fehlt dem Ablauf etwas, das deine Teilgruppen brauchen,
-                      schlägt der Baukasten eine kurze zusätzliche Phase für alle vor.
-                    </p>
-                    <TeilgruppenEntscheidung
-                      subgroups={subgroups}
-                      onGroupChange={updateGroup}
-                      pruefung={adjustmentStale ? null : pruefung}
-                      rows={scenarioRows}
-                      subgroupMethods={subgroupMethods}
-                      generatedMaterials={generatedMaterials}
-                      regeln={bundle.regeln}
-                      onTauschUebernehmen={takeOverAdjustment}
-                      onTauschZuruecknehmen={(a) => undoAdjustments([a])}
-                      onHilfeUebernehmen={takeOverSupport}
-                      onHilfeZuruecknehmen={undoSupport}
-                    />
-                    <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', marginTop: 12 }}>
-                      <button type="button" className="btn btn-primary" onClick={runMethodAdjustment}>
-                        {adjustedFor === null ? 'Vorgehen an die Teilgruppen anpassen' : '↻ Erneut prüfen'}
-                      </button>
-                      {adjustmentsNow.length > 0 && (
-                        <button
-                          type="button"
-                          className="btn btn-sm"
-                          onClick={() => {
-                            undoAdjustments(adjustmentsNow);
-                            setAllesZurueck(true);
-                          }}
-                        >
-                          Alle Anpassungen zurücknehmen
-                        </button>
-                      )}
-                    </div>
-                    <div role="status" aria-live="polite">
-                      {!adjustmentStale && pruefStatus && (
-                        <p className="planner-notice" style={{ marginTop: 10 }}>
-                          {pruefStatus}
-                        </p>
-                      )}
-                      {adjustmentStale && (
-                        <p className="planner-notice" style={{ marginTop: 10 }}>
-                          Teilgruppen, Ablauf oder Rahmen haben sich geändert. Klicke auf „Erneut prüfen“, damit das Vorgehen
-                          dazu passt.
-                        </p>
-                      )}
-                      {adjustedFor !== null && !adjustmentStale && adjustmentsNow.length === 0 && (allesZurueck || autoAdjustments.length === 0) && (
-                        <p className="planner-notice" style={{ marginTop: 10 }}>
-                          {allesZurueck
-                            ? 'Alle Anpassungen sind zurückgenommen. Es gilt wieder eine Methode je Phase für alle.'
-                            : 'Geprüft: Für die geprüften Teilgruppen muss keine Methode getauscht werden. Die Karten oben zeigen, wo eine Hilfe in der Methode reicht.'}
-                        </p>
-                      )}
-                      {adjustedFor !== null && uncheckedSubgroups.length > 0 && (
-                        <p className="planner-notice" style={{ marginTop: 10 }}>
-                          Nicht geprüft: {uncheckedSubgroups.map((g) => g.label).join(', ')}. Für diese Teilgruppe fehlt ein
-                          Profil. Wähle es unter „Mehr Details“ bei der Feinjustierung aus oder kreuze oben an, was sie noch
-                          nicht kann.
-                        </p>
-                      )}
-                      {!adjustmentStale && extraProposals.length > 0 && (
-                        <>
-                          <p style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14, margin: '12px 0 6px' }}>
-                            {extraProposals.length === 1
-                              ? 'Vorschlag: 1 zusätzliche Phase für alle'
-                              : `Vorschlag: ${extraProposals.length} zusätzliche Phasen für alle`}
-                          </p>
-                          <ul className="planner-adjust-list">
-                            {extraProposals.map((p) => (
-                              <li key={p.kennung}>
-                                <div>
-                                  <span className="muted">
-                                    {p.position === 'anfang' ? 'Am Anfang' : 'Am Ende'} · {p.dauerMin} Minuten
-                                  </span>
-                                  <div>
-                                    <strong>{p.name}</strong> mit der ganzen Klasse
-                                  </div>
-                                  <div className="muted" style={{ fontSize: 13 }}>
-                                    Warum: {p.grund}
-                                  </div>
-                                </div>
-                                <button
-                                  type="button"
-                                  className="btn btn-sm"
-                                  aria-label={`${p.name} ${p.position === 'anfang' ? 'am Anfang' : 'am Ende'} hinzufügen`}
-                                  onClick={() => addProposedPhase(p)}
-                                >
-                                  Hinzufügen
-                                </button>
-                              </li>
-                            ))}
-                          </ul>
-                        </>
-                      )}
-                      {addedPhasesNow.length > 0 && (
-                        <>
-                          <p style={{ fontFamily: 'var(--display)', fontWeight: 700, fontSize: 14, margin: '12px 0 6px' }}>
-                            {addedPhasesNow.length === 1 ? '1 Phase hinzugefügt:' : `${addedPhasesNow.length} Phasen hinzugefügt:`}
-                          </p>
-                          <ul className="planner-adjust-list">
-                            {addedPhasesNow.map((a) => {
-                              const given = a.donors.reduce((sum, d) => sum + d.minutes, 0);
-                              const from = a.donors.map((d) => `„${blocksById.get(d.kennung)?.name || d.kennung}“`).join(' und ');
-                              return (
-                                <li key={a.kennung}>
-                                  <div>
-                                    <div>
-                                      <strong>{a.name}</strong> für alle, {a.art === 'vorwissen' ? 'am Anfang' : 'am Ende'}
-                                    </div>
-                                    <div className="muted" style={{ fontSize: 13 }}>
-                                      {given >= a.dauerMin
-                                        ? `Die ${a.dauerMin} Minuten kommen aus ${a.donors.length === 1 ? 'der Phase' : 'den Phasen'} ${from}. Die Gesamtzeit bleibt gleich.`
-                                        : given > 0
-                                          ? `${given} Minuten kommen aus ${from}. Der Ablauf ist dadurch ${a.dauerMin - given} Minuten länger.`
-                                          : `Keine Phase kann Zeit abgeben. Der Ablauf ist dadurch ${a.dauerMin} Minuten länger.`}
-                                    </div>
-                                  </div>
-                                  <button
-                                    type="button"
-                                    className="btn btn-sm"
-                                    aria-label={`${a.name} wieder entfernen`}
-                                    onClick={() => removeAddedPhase(a)}
-                                  >
-                                    Wieder entfernen
-                                  </button>
-                                </li>
-                              );
-                            })}
-                          </ul>
-                        </>
-                      )}
-                    </div>
-                  </section>
-
-                  {f3.fmt3 && (
-                    <Fmt3Teilgruppen
-                      pruefung={fmt3Teilgruppen}
-                      phaseLabel={phaseLabelIn(scenarioRows)}
-                      hinweis={
-                        adjustmentStale
-                          ? 'Teilgruppen, Ablauf oder Rahmen haben sich geändert. Nach „Erneut prüfen“ steht hier die Prüfung nach FMT 3.0.'
-                          : undefined
-                      }
-                    />
-                  )}
-
-                  <section className="planner-stage" aria-labelledby="planner-stage-updated">
-                    <strong id="planner-stage-updated" className="planner-stage-title">
-                      Dein aktualisierter Ablauf
-                    </strong>
-                    <Fmt3AblaufHinweis />
-                    <div style={{ marginTop: 8 }}>
-                      <TimelineBandSvg
-                        arrangement={arrangement}
-                        blocksById={blocksById}
-                        groups={groups}
-                        subgroupMethods={subgroupMethods}
-                        ketten={bundle.ketten}
-                        selectedStepKey={focusedStepKey || scenarioRows[0]?.key || null}
-                        onSelectStep={(k) => setFocusedStepKey(k)}
-                      />
-                    </div>
-                    <VerlaufsplanView
-                      rows={scenarioRows}
-                      groups={groups}
-                      lehrkraefteInfo={lehrendeZeile}
-                      spalten={verlaufSpalten}
-                      allBlocks={bundle.bausteine}
-                      schemes={bundle.schemes}
-                      zielart={zielCode}
-                      kandidaten={kandidatenRahmen}
-                      subgroupMethods={subgroupMethods}
-                      onSubgroupMethodChange={handleSubgroupMethodChange}
-                      onEditDiffMeasure={handleEditDiffMeasure}
-                      onOpenResourcesForStep={(tab, k) => jumpToResources(tab, k)}
-                      maxTechnik={maxTechnik || undefined}
-                      ohneInternet={ohneInternet}
-                      ohneKI={ohneKI}
-                      heading="Ablauf mit allen Teilgruppen"
-                      lead="Je Teilgruppe eine Spalte: Hinweise zur Anpassung und, wo eingetragen, eine eigene Methode. Mit dem Stift an einer Phase änderst du Hinweise oder wählst selbst eine andere Methode."
-                      editLabel="✏ Hinweise und Methoden bearbeiten"
-                    />
-                  </section>
-                </>
-                ) : undefined
-              }
-              activeResourceTab={resourceTab}
-              totalClassSize={classSize}
-              onSelectStepKey={(k) => setFocusedStepKey(k)}
-              onNextStep={() => {
-                setTeilgruppenOffen(false);
-                setMaterialAuf(true);
-                setStep(3);
-              }}
-              {...studioProps}
-            />
-          </section>
-        </Blatt>
-      )}
-
-      {detailBlatt && schmal && ausgewaehlteRow && !teilgruppenOffen && (
+      {detailBlatt && schmal && ausgewaehlteRow && step === 2 && (
         <Blatt titel={`Phase ${ausgewaehlteRow.orderLabel}`} onSchliessen={() => setDetailBlatt(false)}>
           {seitenleiste}
         </Blatt>

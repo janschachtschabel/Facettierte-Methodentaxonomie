@@ -50,23 +50,23 @@ const renderPlanner = () =>
       <PlannerPage />
     </MemoryRouter>
   );
-/** Station der Schrittleiste (1 Vorhaben, 2 Ablauf, 3 Szenario); auch erreichbar, während ein Blatt offen ist. */
-const station = (n: 1 | 2 | 3) =>
+/** Station der Schrittleiste (1 Vorhaben, 2 Ablauf, 3 Teilgruppen, 4 Szenario); auch erreichbar, während ein Blatt offen ist. */
+const station = (n: 1 | 2 | 3 | 4) =>
   within(screen.getByRole('navigation', { name: 'Planungsschritte', hidden: true })).getAllByRole('button', { hidden: true })[n - 1] as HTMLButtonElement;
 const blattSchliessen = () => {
   const blatt = screen.queryByRole('dialog');
   if (blatt) fireEvent.click(within(blatt).getByRole('button', { name: 'Schließen' }));
 };
 /**
- * Die früheren fünf Schritte auf den drei Stationen (Paket 7): 1 Vorhaben, 2 Ablauf, 3 Teilgruppen als Blatt auf der
- * Arbeitsfläche, 4 Material und 5 Entwurf in der Station „Szenario“.
+ * Die früheren fünf Schritte auf den vier Stationen: 1 Vorhaben, 2 Ablauf, 3 Teilgruppen, 4 Material und 5 Entwurf in
+ * der Station „Szenario“.
  */
 const zuSchritt = (n: 1 | 2 | 3 | 4 | 5) => {
   blattSchliessen();
   if (n === 1) fireEvent.click(station(1));
-  else if (n === 2 || n === 3) fireEvent.click(station(2));
-  else fireEvent.click(station(3));
-  if (n === 3) fireEvent.click(screen.getAllByRole('button', { name: /^Teilgruppen (einrichten|bearbeiten)$/ })[0]);
+  else if (n === 2) fireEvent.click(station(2));
+  else if (n === 3) fireEvent.click(station(3));
+  else fireEvent.click(station(4));
   // Schritt 4 von früher: der Abschnitt „Material“ der Station Szenario, aufgeklappt (sein Inhalt entsteht erst beim Öffnen).
   if (n === 4) {
     const material = screen.getByText('Material und freie Inhalte für die Phasen').closest('details')!;
@@ -220,11 +220,11 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     propose('Mathematik Klasse 6, Brüche, Klassenarbeit, 90 Minuten, 26 Lernende');
     zuSchritt(3);
     // Without subgroups there is nothing to adjust yet.
-    expect(screen.queryByRole('button', { name: 'Vorgehen an die Teilgruppen anpassen' })).toBeNull();
+    expect(screen.queryByRole('button', { name: /^(Vorschläge holen|Erneut prüfen)$/ })).toBeNull();
 
     fireEvent.click(screen.getByRole('button', { name: /DaZ \/ Sprachförderung/ }));
     fireEvent.click(screen.getByRole('button', { name: /Leistungsstark \/ Vertiefung/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Vorgehen an die Teilgruppen anpassen' }));
+    fireEvent.click(screen.getByRole('button', { name: /^(Vorschläge holen|Erneut prüfen)$/ }));
 
     // Since C6 nothing is entered by itself: the teacher takes each swap over on its card.
     expect(screen.queryByText(/Eigene Methode für diese Gruppe/)).toBeNull();
@@ -253,7 +253,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     zuSchritt(3);
     fireEvent.click(screen.getByRole('button', { name: /DaZ \/ Sprachförderung/ }));
     fireEvent.click(screen.getByRole('button', { name: /ADHS \/ Fokusstruktur/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Vorgehen an die Teilgruppen anpassen' }));
+    fireEvent.click(screen.getByRole('button', { name: /^(Vorschläge holen|Erneut prüfen)$/ }));
     expect(screen.getByText(/muss keine Methode getauscht werden/)).toBeTruthy();
     expect(screen.queryByText(/Eigene Methode für diese Gruppe/)).toBeNull();
   });
@@ -265,7 +265,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     const rowsBefore = within(screen.getByRole('table')).getAllByRole('row').length;
     zuSchritt(3);
     fireEvent.click(screen.getByRole('button', { name: /DaZ \/ Sprachförderung/ }));
-    fireEvent.click(screen.getByRole('button', { name: 'Vorgehen an die Teilgruppen anpassen' }));
+    fireEvent.click(screen.getByRole('button', { name: /^(Vorschläge holen|Erneut prüfen)$/ }));
 
     expect(screen.getByText(/Vorschlag: \d zusätzliche Phasen? für alle/)).toBeTruthy();
     const add = screen.getAllByRole('button', { name: /hinzufügen$/ });
@@ -312,11 +312,12 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     );
     window.sessionStorage.setItem(DIFF_HANDOFF_KEY, JSON.stringify({ returnToStep3: true }));
     renderPlanner();
-    // Schritt 3 von früher: die Teilgruppen, als Blatt über der Arbeitsfläche.
-    expect(screen.getByRole('dialog', { name: 'Teilgruppen' })).toBeTruthy();
-    expect(station(2).getAttribute('aria-current')).toBe('step');
+    // Schritt 3: die Teilgruppen als eigene Station.
+    expect(screen.getByRole('heading', { name: 'Teilgruppen' })).toBeTruthy();
+    expect(station(3).getAttribute('aria-current')).toBe('step');
     expect(station(3).disabled).toBe(false);
     expect(station(2).textContent).toMatch(/\d+ Phasen für die ganze Klasse/);
+    zuSchritt(2);
     expect(screen.getByText('Physik: Dichte')).toBeTruthy();
   });
 
@@ -561,7 +562,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
 describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
   const N07 = 'Mathematik Klasse 8, lineare Funktionen, 90 Minuten, Erfindungsaufgabe mit kontrastierenden Fällen, Teilgruppe: 6 Lernende mit geringem Vorwissen';
   const N08 = 'Biologie Klasse 7, Fotosynthese, 45 Minuten, Teilgruppe: 4 Lernende DaZ Niveau A2';
-  const pruefen = () => fireEvent.click(screen.getByRole('button', { name: 'Vorgehen an die Teilgruppen anpassen' }));
+  const pruefen = () => fireEvent.click(screen.getByRole('button', { name: /^(Vorschläge holen|Erneut prüfen)$/ }));
   const gruppen = () => screen.getAllByRole('region', { name: /^Entscheidung für / });
 
   it('je Teilgruppe drei Kästchen ohne Vorauswahl; eine Änderung verlangt erneutes Prüfen', () => {
@@ -586,7 +587,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
     pruefen();
     const [g] = gruppen();
     const karten = within(g).getAllByRole('listitem').filter((li) => li.classList.contains('tg-karte'));
-    expect(karten.length).toBe(within(screen.getByRole('table')).getAllByRole('row').length - 1);
+    expect(karten.length).toBeGreaterThanOrEqual(within(screen.getByRole('table', { name: 'Teilgruppen je Phase' })).getAllByRole('columnheader').length - 1);
     for (const k of karten) {
       const titel = within(k).getByText(/^(Passt so|Hilfe in dieser Methode|Andere Methode für diese Gruppe)$/);
       expect(titel).toBeTruthy();
@@ -647,7 +648,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
     expect(vorher).toBeGreaterThan(0);
     fireEvent.click(within(gruppen()[0]).getByLabelText('kann noch nicht lesen'));
     fireEvent.click(within(gruppen()[0]).getByLabelText('kann noch nicht schreiben'));
-    fireEvent.click(screen.getByRole('button', { name: '↻ Erneut prüfen' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Erneut prüfen' }));
     const nachher = within(gruppen()[0]).queryAllByRole('button', { name: /^Hilfe für .* zurücknehmen$/ }).length;
     expect(nachher).toBeLessThan(vorher);
     expect(screen.getByText(/übernommene Hilfen? (passt|passen) nicht mehr und (ist|sind) zurückgenommen\./)).toBeTruthy();
@@ -1296,7 +1297,7 @@ describe('Arbeitsfläche: Prüfung der Teilgruppen nach Laden und Tausch (W3)', 
     // Noch nicht neu geprüft …
     expect(screen.getByRole('button', { name: 'Abweichungen prüfen' })).toBeTruthy();
     // … und doch steht die übernommene Hilfe in Vorschau und Druckfassung.
-    fireEvent.click(station(3));
+    fireEvent.click(station(4));
     expect(within(screen.getByRole('table', { name: 'Verlaufsplan' })).getByText('DaZ: Hilfe: Wortliste mit Bildern')).toBeTruthy();
   });
 

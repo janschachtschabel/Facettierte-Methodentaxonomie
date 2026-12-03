@@ -52,7 +52,8 @@ export function Seitenleiste({
   onZuruecknehmen,
   onMaterial,
   onTeilgruppen,
-  klassenLabel
+  klassenLabel,
+  teilgruppenZuerst
 }: {
   row: ScenarioPhaseRow | null;
   block?: Baustein;
@@ -71,6 +72,8 @@ export function Seitenleiste({
   onMaterial: () => void;
   onTeilgruppen: () => void;
   klassenLabel: (klasse: string) => string;
+  /** Eine Zelle einer Teilgruppe ist gewählt: dann stehen die Teilgruppen gleich unter dem Kopf. */
+  teilgruppenZuerst?: boolean;
 }) {
   const { fmt3: b3 } = useFmt3();
   if (!row) {
@@ -90,6 +93,75 @@ export function Seitenleiste({
   const mitOrt = (z: SpurZelle) => (z.ort ? `${z.ort}: ${z.text}` : z.text);
   const schritteVon = (k?: string) => (k ? blocksById.get(k)?.durchfuehrung || [] : []);
 
+  const teilgruppenTeil = (
+      <section aria-labelledby="bk-seite-teilgruppen">
+        <h3 id="bk-seite-teilgruppen">Teilgruppen in dieser Phase</h3>
+        {gruppen.length === 0 ? (
+          <p className="muted bk-klein">
+            Keine Teilgruppe eingeschaltet.{' '}
+            <button type="button" className="bk-link bk-klein" onClick={onTeilgruppen}>
+              Teilgruppen einrichten
+            </button>
+          </p>
+        ) : (
+          gruppen.map(({ gruppe, geprueft, zellen, befund }) => {
+            const abw = zellen.filter((z) => z.art !== 'gleich');
+            return (
+            <div key={gruppe.id} className="bk-abweichung">
+              <strong>{gruppe.label}</strong>
+              {!geprueft ? (
+                <p className="bk-klein">{abw.length ? 'Noch nicht geprüft. Bisher übernommen:' : 'Noch nicht geprüft.'}</p>
+              ) : !abw.length ? (
+                <p className="bk-klein">Arbeitet wie alle.</p>
+              ) : null}
+              {abw.map((zelle) => (
+                <div key={zelle.stepKey}>
+                  <p className="bk-klein">
+                    {mitOrt(zelle)}
+                    {zelle.status !== 'offen' ? ` (${zelle.status === 'uebernommen' ? 'übernommen' : 'nicht übernommen'})` : ''}
+                  </p>
+                  {(zelle.art === 'hilfe' || zelle.art === 'tausch') && (
+                    <div className="bk-aktionen">
+                      {zelle.status === 'offen' ? (
+                        <>
+                          <button type="button" className="bk-btn bk-btn--klein" aria-label={`${mitOrt(zelle)} für ${gruppe.label} übernehmen`} onClick={() => onUebernehmen(zelle, gruppe)}>
+                            Übernehmen
+                          </button>
+                          <button type="button" className="bk-btn bk-btn--klein" aria-label={`${mitOrt(zelle)} für ${gruppe.label} nicht übernehmen`} onClick={() => onNichtUebernehmen(zelle, gruppe)}>
+                            Nicht übernehmen
+                          </button>
+                        </>
+                      ) : (
+                        <button type="button" className="bk-btn bk-btn--klein" aria-label={`Entscheidung zu ${mitOrt(zelle)} für ${gruppe.label} zurücknehmen`} onClick={() => onZuruecknehmen(zelle, gruppe)}>
+                          Entscheidung zurücknehmen
+                        </button>
+                      )}
+                    </div>
+                  )}
+                </div>
+              ))}
+              {befund && b3 && (
+                <details className="bk-auf" style={{ marginTop: 'var(--s2)' }}>
+                  <summary>Befunde nach FMT 3.0</summary>
+                  <div data-fmt3-bereich="teilgruppe-phase">
+                    <TeilgruppenKarte t={befund} ui={b3.uiTexte} phase={`${row.orderLabel} · ${row.methodName}`} />
+                  </div>
+                </details>
+              )}
+            </div>
+            );
+          })
+        )}
+        {gruppen.length > 0 && (
+          <p className="bk-klein" style={{ marginTop: 'var(--s2)' }}>
+            <button type="button" className="bk-link bk-klein" onClick={onTeilgruppen}>
+              Alle Möglichkeiten, auch eine andere Methode je Teilgruppe, im Schritt „Teilgruppen“
+            </button>
+          </p>
+        )}
+      </section>
+  );
+
   return (
     <aside className="bk-seite" aria-labelledby="bk-seite-titel">
       <section className="bk-seite-kopf">
@@ -105,6 +177,8 @@ export function Seitenleiste({
           </p>
         ) : null}
       </section>
+
+      {teilgruppenZuerst ? teilgruppenTeil : null}
 
       <section aria-labelledby="bk-seite-ablauf">
         <h3 id="bk-seite-ablauf">So läuft die Methode ab</h3>
@@ -185,65 +259,7 @@ export function Seitenleiste({
         </section>
       )}
 
-      <section aria-labelledby="bk-seite-teilgruppen">
-        <h3 id="bk-seite-teilgruppen">Teilgruppen in dieser Phase</h3>
-        {gruppen.length === 0 ? (
-          <p className="muted bk-klein">
-            Keine Teilgruppe eingeschaltet.{' '}
-            <button type="button" className="bk-link bk-klein" onClick={onTeilgruppen}>
-              Teilgruppen einrichten
-            </button>
-          </p>
-        ) : (
-          gruppen.map(({ gruppe, geprueft, zellen, befund }) => {
-            const abw = zellen.filter((z) => z.art !== 'gleich');
-            return (
-            <div key={gruppe.id} className="bk-abweichung">
-              <strong>{gruppe.label}</strong>
-              {!geprueft ? (
-                <p className="bk-klein">{abw.length ? 'Noch nicht geprüft. Bisher übernommen:' : 'Noch nicht geprüft.'}</p>
-              ) : !abw.length ? (
-                <p className="bk-klein">Arbeitet wie alle.</p>
-              ) : null}
-              {abw.map((zelle) => (
-                <div key={zelle.stepKey}>
-                  <p className="bk-klein">
-                    {mitOrt(zelle)}
-                    {zelle.status !== 'offen' ? ` (${zelle.status === 'uebernommen' ? 'übernommen' : 'nicht übernommen'})` : ''}
-                  </p>
-                  {(zelle.art === 'hilfe' || zelle.art === 'tausch') && (
-                    <div className="bk-aktionen">
-                      {zelle.status === 'offen' ? (
-                        <>
-                          <button type="button" className="bk-btn bk-btn--klein" aria-label={`${mitOrt(zelle)} für ${gruppe.label} übernehmen`} onClick={() => onUebernehmen(zelle, gruppe)}>
-                            Übernehmen
-                          </button>
-                          <button type="button" className="bk-btn bk-btn--klein" aria-label={`${mitOrt(zelle)} für ${gruppe.label} nicht übernehmen`} onClick={() => onNichtUebernehmen(zelle, gruppe)}>
-                            Nicht übernehmen
-                          </button>
-                        </>
-                      ) : (
-                        <button type="button" className="bk-btn bk-btn--klein" aria-label={`Entscheidung zu ${mitOrt(zelle)} für ${gruppe.label} zurücknehmen`} onClick={() => onZuruecknehmen(zelle, gruppe)}>
-                          Entscheidung zurücknehmen
-                        </button>
-                      )}
-                    </div>
-                  )}
-                </div>
-              ))}
-              {befund && b3 && (
-                <details className="bk-auf" style={{ marginTop: 'var(--s2)' }}>
-                  <summary>Befunde nach FMT 3.0</summary>
-                  <div data-fmt3-bereich="teilgruppe-phase">
-                    <TeilgruppenKarte t={befund} ui={b3.uiTexte} phase={`${row.orderLabel} · ${row.methodName}`} />
-                  </div>
-                </details>
-              )}
-            </div>
-            );
-          })
-        )}
-      </section>
+      {teilgruppenZuerst ? null : teilgruppenTeil}
 
       <section aria-labelledby="bk-seite-material">
         <h3 id="bk-seite-material">Material und freie Inhalte</h3>

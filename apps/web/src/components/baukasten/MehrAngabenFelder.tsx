@@ -156,11 +156,11 @@ export function MehrAngabenFelder({
         </div>
         <div className="bk-angabe-raster bk-angabe-raster--breit">
           <Feld titel="Lernziele (optional)">
-            <textarea rows={2} value={w.lernziele} onChange={(e) => a.lernziele(e.target.value)} placeholder="Was sollen die Lernenden am Ende können?" />
+            <textarea rows={4} value={w.lernziele} onChange={(e) => a.lernziele(e.target.value)} placeholder="Was sollen die Lernenden am Ende können?" />
           </Feld>
           <Feld titel="Ausgangslage / typische Hürden (optional)">
             <textarea
-              rows={2}
+              rows={4}
               value={w.problemstellung}
               onChange={(e) => a.problemstellung(e.target.value)}
               placeholder="z. B. Fehlvorstellungen, geringe Motivation, heterogene Vorkenntnisse"
@@ -169,7 +169,7 @@ export function MehrAngabenFelder({
         </div>
       </div>
 
-      <div className="bk-angabe-gruppe">
+      <div className="bk-angabe-gruppe bk-angabe-gruppe--halb">
         <strong className="bk-angabe-titel">2. Lerngruppe &amp; Begleitung</strong>
         <div className="bk-angabe-raster bk-angabe-raster--schmal">
           <Feld titel="Klassengröße (optional, Personen)">
@@ -200,11 +200,11 @@ export function MehrAngabenFelder({
         </div>
         <p className="muted bk-angabe-hinweis">
           Bleibt die Klassengröße leer, übernimmt der Baukasten Zahlen aus deinem Text (z. B. „6 Kinder“ oder „120 Studierende“). Teilgruppen für die
-          Binnendifferenzierung legst du erst auf der Arbeitsfläche an (<strong>Teilgruppen einrichten</strong>).
+          Binnendifferenzierung legst du im Schritt <strong>Teilgruppen</strong> an.
         </p>
       </div>
 
-      <div className="bk-angabe-gruppe">
+      <div className="bk-angabe-gruppe bk-angabe-gruppe--halb">
         <strong className="bk-angabe-titel">3. Rahmen (Fachausstattung, Technik, Lesen und Schreiben, Termine – filtert Methoden direkt)</strong>
         <div className="bk-angabe-raster bk-angabe-raster--schmal">
           <Feld titel="Art der Fachausstattung">{codeAuswahl('fachausstattungArt', w.mehr.fachausstattungArt, (v) => a.mehr('fachausstattungArt', v))}</Feld>
@@ -240,8 +240,8 @@ export function MehrAngabenFelder({
         </div>
       </div>
 
-      {/* Nachweis, Bewertung, Einheit und Planungsprofil erreichen die Suche und den Entwurf in Schritt 3. */}
-      <div className="bk-angabe-gruppe">
+      {/* Nachweis, Bewertung, Einheit und Planungsprofil erreichen die Suche und den Entwurf in Schritt 4. */}
+      <div className="bk-angabe-gruppe bk-angabe-gruppe--halb">
         <strong className="bk-angabe-titel">4. Nachweis, Bewertung und Entwurf</strong>
         <div className="bk-angabe-raster">
           <Feld titel="Nachweis">{codeAuswahl('nachweis', w.mehr.nachweis, (v) => a.mehr('nachweis', v))}</Feld>
@@ -260,11 +260,11 @@ export function MehrAngabenFelder({
           </Feld>
           <Feld titel="Planungsprofil">{codeAuswahl('planungsprofil', w.mehr.planungsprofil, (v) => a.mehr('planungsprofil', v), 'aus der Bildungsstufe')}</Feld>
         </div>
-        <p className="muted bk-angabe-hinweis">Das Planungsprofil bestimmt Begriffe und Aufbau des Entwurfs in Schritt 3 (Szenario). Du kannst es dort noch ändern.</p>
+        <p className="muted bk-angabe-hinweis">Das Planungsprofil bestimmt Begriffe und Aufbau des Entwurfs in Schritt 4 (Szenario). Du kannst es dort noch ändern.</p>
       </div>
 
       {/* Begleitziele (D3): nichts vorausgewählt, nichts sperrt. */}
-      <div className="bk-angabe-gruppe">
+      <div className="bk-angabe-gruppe bk-angabe-gruppe--halb">
         <strong className="bk-angabe-titel">Was soll nebenbei gefördert werden?</strong>
         <div role="group" aria-label="Was soll nebenbei gefördert werden?" className="bk-angabe-kreuze">
           {valuesOf('begleitziel').map((x) => (
