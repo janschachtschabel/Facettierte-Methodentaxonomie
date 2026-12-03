@@ -12,7 +12,7 @@ import { Zeitleiste, type SpurEintrag } from '../src/components/baukasten/Zeitle
 import { Seitenleiste, type TauschZustand } from '../src/components/baukasten/Seitenleiste.js';
 import { Alternativen } from '../src/components/baukasten/Alternativen.js';
 import { Vorschau } from '../src/components/baukasten/Vorschau.js';
-import { Blatt } from '../src/components/baukasten/Blatt.js';
+import { Blatt, fokusZiele, naechstesZiel } from '../src/components/baukasten/Blatt.js';
 import { TeilgruppenEntscheidung } from '../src/components/TeilgruppenEntscheidung.js';
 import { zeitleistenModell } from '../src/planner/zeitleiste.js';
 import type { LearnerGroup, ScenarioPhaseRow } from '../src/planner/scenarioModel.js';
@@ -88,6 +88,19 @@ describe('Zeitleiste', () => {
     onWahl.mockClear();
     fireEvent.keyDown(bloecke[1], { key: 'a' });
     expect(onWahl).not.toHaveBeenCalled();
+  });
+
+  it('mit onBewegen: Pfeiltasten, Pos1 und Ende bewegen nur Auswahl und Fokus; Klick (auch Enter/Leertaste) wählt (W7)', () => {
+    const onBewegen = vi.fn();
+    const { onWahl } = zeitleiste({ ausgewaehlt: 'step-1', onBewegen });
+    const bloecke = within(screen.getByRole('group', { name: 'Phasen für alle' })).getAllByRole('button');
+    fireEvent.keyDown(bloecke[0], { key: 'ArrowRight' });
+    fireEvent.keyDown(bloecke[0], { key: 'End' });
+    expect(onBewegen.mock.calls).toEqual([['step-2'], ['step-3']]);
+    expect(document.activeElement).toBe(bloecke[2]);
+    expect(onWahl).not.toHaveBeenCalled();
+    fireEvent.click(bloecke[2]);
+    expect(onWahl).toHaveBeenCalledWith('step-3');
   });
 
   it('Teilgruppen-Spur zeigt nur Abweichungen: „wie alle“ ist kein Knopf, eine Hilfe ist eine wählbare Zelle', () => {
@@ -380,6 +393,82 @@ describe('Blatt', () => {
     fireEvent.keyDown(blatt, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).toBeNull();
     expect(document.activeElement).toBe(ausloeser);
+  });
+
+  const mitZielen = (onSchliessen = () => {}) =>
+    render(
+      <>
+        <button type="button">Draußen</button>
+        <Blatt titel="Phase" onSchliessen={onSchliessen}>
+          <button type="button">Erstes</button>
+          <details>
+            <summary>Zu</summary>
+            <button type="button">Im geschlossenen Teil</button>
+          </details>
+          <details open>
+            <summary>Auf</summary>
+            <input aria-label="Im offenen Teil" />
+          </details>
+          <button type="button" hidden>
+            Versteckt
+          </button>
+          <button type="button" disabled>
+            Gesperrt
+          </button>
+          <button type="button">Letztes</button>
+        </Blatt>
+      </>
+    );
+
+  it('nur sichtbare Ziele zählen: nichts aus geschlossenem details außer seiner summary, nichts Verstecktes oder Gesperrtes (W7)', () => {
+    mitZielen();
+    const blatt = screen.getByRole('dialog', { name: 'Phase' });
+    expect(fokusZiele(blatt).map((el) => el.textContent || el.getAttribute('aria-label'))).toEqual(['Schließen', 'Erstes', 'Zu', 'Auf', 'Im offenen Teil', 'Letztes']);
+  });
+
+  it('Tab und Umschalt+Tab bleiben im Blatt: von der Überschrift aufs erste bzw. letzte Ziel, am Rand zyklisch (W7)', () => {
+    mitZielen();
+    const blatt = screen.getByRole('dialog', { name: 'Phase' });
+    expect(document.activeElement).toBe(within(blatt).getByRole('heading', { name: 'Phase' }));
+    fireEvent.keyDown(document.activeElement!, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement?.textContent).toBe('Letztes');
+    fireEvent.keyDown(document.activeElement!, { key: 'Tab' });
+    expect(document.activeElement?.textContent).toBe('Schließen');
+    fireEvent.keyDown(document.activeElement!, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement?.textContent).toBe('Letztes');
+    // Mitten im Blatt: das nächste sichtbare Ziel, über den geschlossenen Teil hinweg.
+    (screen.getByText('Erstes') as HTMLElement).focus();
+    fireEvent.keyDown(document.activeElement!, { key: 'Tab' });
+    expect(document.activeElement?.textContent).toBe('Zu');
+    fireEvent.keyDown(document.activeElement!, { key: 'Tab' });
+    expect(document.activeElement?.textContent).toBe('Auf');
+  });
+
+  it('liegt der Fokus außerhalb, holt Tab ihn ins Blatt; Escape wirkt auch dort (W7)', () => {
+    const onSchliessen = vi.fn();
+    mitZielen(onSchliessen);
+    const draussen = screen.getByText('Draußen');
+    draussen.focus();
+    fireEvent.keyDown(draussen, { key: 'Tab' });
+    expect(document.activeElement?.textContent).toBe('Schließen');
+    draussen.focus();
+    fireEvent.keyDown(draussen, { key: 'Tab', shiftKey: true });
+    expect(document.activeElement?.textContent).toBe('Letztes');
+    draussen.focus();
+    fireEvent.keyDown(draussen, { key: 'Escape' });
+    expect(onSchliessen).toHaveBeenCalledTimes(1);
+  });
+
+  it('naechstesZiel: vorwärts und rückwärts zyklisch, von außerhalb aufs erste bzw. letzte (W7)', () => {
+    const a = document.createElement('button');
+    const b = document.createElement('button');
+    const c = document.createElement('button');
+    expect(naechstesZiel([a, b, c], null, false)).toBe(a);
+    expect(naechstesZiel([a, b, c], null, true)).toBe(c);
+    expect(naechstesZiel([a, b, c], c, false)).toBe(a);
+    expect(naechstesZiel([a, b, c], a, true)).toBe(c);
+    expect(naechstesZiel([a, b, c], b, false)).toBe(c);
+    expect(naechstesZiel([], a, false)).toBeNull();
   });
 });
 

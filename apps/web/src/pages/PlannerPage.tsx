@@ -1653,10 +1653,15 @@ export function PlannerPage() {
       (document.querySelector<HTMLElement>('.bk-strecke .bk-block[aria-pressed="true"]') ?? document.querySelector<HTMLElement>('.bk-strecke .bk-block'))?.focus();
     });
   };
-  const waehlePhase = (key: string) => {
+  /** Auswahl bewegen (Pfeiltasten, Pos1, Ende): öffnet in der schmalen Ansicht kein Blatt. */
+  const bewegePhase = (key: string) => {
     setFocusedStepKey(key);
     setZelleAktiv(null);
     if (tauschFuer && tauschFuer !== key) setTauschFuer(null);
+  };
+  /** Phase wählen (Klick, Enter, Leertaste): in der schmalen Ansicht öffnet sich das Blatt. */
+  const waehlePhase = (key: string) => {
+    bewegePhase(key);
     if (schmal) setDetailBlatt(true);
   };
 
@@ -2772,6 +2777,7 @@ export function PlannerPage() {
                     modell={zeitModell}
                     ausgewaehlt={ausgewaehlterKey}
                     onWahl={waehlePhase}
+                    onBewegen={bewegePhase}
                     markeVon={f3.fmt3 ? markeVon : undefined}
                     spuren={spuren}
                     veraltet={adjustmentStale}

@@ -2,7 +2,8 @@
  * Zeitleiste des Baukastens (Paket 7): die Spur „Alle“ mit den Phasen als Blöcken (Breite nach Dauer, Mindestbreite),
  * darüber das Minutenlineal, darunter je Teilgruppe eine Spur, die nur zeigt, wo die Gruppe anders arbeitet. Phasen
  * außerhalb des Hauptablaufs (Wiederkehr, Begleitstrang) stehen leise darunter. Die Blöcke sind Knöpfe; Pfeiltasten,
- * Pos1 und Ende wechseln die Phase ohne Animation.
+ * Pos1 und Ende bewegen Auswahl und Fokus ohne Animation (onBewegen); Klick, Enter oder Leertaste wählen die Phase
+ * (onWahl, in der schmalen Ansicht öffnet das das Blatt).
  */
 import { useRef, type KeyboardEvent, type ReactNode } from 'react';
 import type { LearnerGroup } from '../../planner/scenarioModel.js';
@@ -29,6 +30,7 @@ export function Zeitleiste({
   modell,
   ausgewaehlt,
   onWahl,
+  onBewegen,
   markeVon,
   spuren,
   veraltet,
@@ -42,6 +44,8 @@ export function Zeitleiste({
   modell: ZeitleisteModell;
   ausgewaehlt: string | null;
   onWahl: (key: string) => void;
+  /** Pfeiltasten, Pos1 und Ende: nur Auswahl und Fokus bewegen (ohne sie gilt onWahl). */
+  onBewegen?: (key: string) => void;
   /** Kleine Marke am Block (z. B. eine abweichende Zusageklasse); ohne sie bleibt der Block ruhig. */
   markeVon?: (methodId: string) => ReactNode;
   spuren: SpurEintrag[];
@@ -65,7 +69,7 @@ export function Zeitleiste({
     const ziel = naechsterIndex(index, e.key, haupt.length);
     if (ziel === index || ziel < 0 || !['ArrowRight', 'ArrowLeft', 'ArrowUp', 'ArrowDown', 'Home', 'End'].includes(e.key)) return;
     e.preventDefault();
-    onWahl(haupt[ziel].key);
+    (onBewegen ?? onWahl)(haupt[ziel].key);
     strecke.current?.querySelectorAll<HTMLButtonElement>('.bk-block')[ziel]?.focus();
   };
 
