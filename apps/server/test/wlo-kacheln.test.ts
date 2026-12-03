@@ -337,3 +337,16 @@ describe('WLO-Inhalte über REST und MCP', () => {
     expect(JSON.stringify(o)).not.toMatch(/passend|geeignet/i);
   });
 });
+
+describe('kachelLizenz: Schlüssel ohne Aussage', () => {
+  it('CUSTOM wird zum Anzeigenamen oder zum Klartext, nie zum bloßen Schlüssel', async () => {
+    const { kachelLizenz } = await import('../src/routes/oer.js');
+    expect(kachelLizenz({ 'ccm:commonlicense_key': ['CUSTOM'] })).toBe('Eigene Lizenzangabe (siehe Quelle)');
+    expect(
+      kachelLizenz({ 'ccm:commonlicense_key': ['CUSTOM'], 'ccm:commonlicense_key_DISPLAYNAME': ['YouTube-Standardlizenz'] }),
+    ).toBe('YouTube-Standardlizenz');
+    expect(kachelLizenz({ 'ccm:commonlicense_key': ['CC_BY_SA'], 'ccm:commonlicense_cc_version': ['4.0'] })).toBe('CC BY-SA 4.0');
+    expect(kachelLizenz({ 'ccm:commonlicense_key': ['CC_0'], 'ccm:commonlicense_cc_version': ['1.0'] })).toBe('CC0 1.0');
+    expect(kachelLizenz({})).toBeNull();
+  });
+});

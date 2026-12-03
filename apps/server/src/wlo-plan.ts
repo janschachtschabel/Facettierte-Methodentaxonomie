@@ -20,7 +20,7 @@ export const WLO_PRO_PHASE = { voreinstellung: 3, max: 6 } as const;
 /** Höchstens so viele Suchen gleichzeitig. */
 export const WLO_PARALLEL = 3;
 /** Zeitlimit je Suche und für alle Suchen einer Antwort. */
-export const WLO_ZEITLIMIT_MS = 6000;
+export const WLO_ZEITLIMIT_MS = 9000;
 export const WLO_GESAMT_MS = 15000;
 
 export interface WloPlanOptionen {

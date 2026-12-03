@@ -313,15 +313,23 @@ export function kachelBeschreibung(raw: string, max = 400): string | null {
   return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.–-]+$/, '')}…`;
 }
 
-/** Lizenz als Kürzel mit Version: CC_BY_SA + 4.0 → „CC BY-SA 4.0“, CC_0 → „CC0“; sonst der Anzeigename aus WLO. */
+/**
+ * Lizenz als Kürzel mit Version: CC_BY_SA + 4.0 → „CC BY-SA 4.0“, CC_0 → „CC0“.
+ * Andere Schlüssel (CUSTOM, COPYRIGHT_FREE …) sagen als Kachelbeschriftung nichts: dann der Anzeigename aus WLO,
+ * und bleibt auch der ein bloßer Schlüssel, bei CUSTOM der Klartext „Eigene Lizenzangabe (siehe Quelle)“.
+ */
 export function kachelLizenz(props: Record<string, string[] | undefined>): string | null {
   const key = firstProp(props, 'ccm:commonlicense_key');
   const version = firstProp(props, 'ccm:commonlicense_cc_version');
-  if (key) {
-    const kuerzel = key === 'CC_0' ? 'CC0' : /^CC_/.test(key) ? `CC ${key.slice(3).replace(/_/g, '-')}` : key;
+  const anzeige = firstProp(props, 'ccm:commonlicense_key_DISPLAYNAME');
+  if (key === 'CC_0') return version ? `CC0 ${version}` : 'CC0';
+  if (key && /^CC_/.test(key)) {
+    const kuerzel = `CC ${key.slice(3).replace(/_/g, '-')}`;
     return version ? `${kuerzel} ${version}` : kuerzel;
   }
-  return firstProp(props, 'ccm:commonlicense_key_DISPLAYNAME') || null;
+  if (key !== 'PDM' && anzeige && anzeige !== key) return anzeige;
+  if (key === 'CUSTOM') return 'Eigene Lizenzangabe (siehe Quelle)';
+  return key || anzeige || null;
 }
 
 export function normalizeWloNodes(nodes: WloNode[]): OerItem[] {
