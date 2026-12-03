@@ -55,21 +55,21 @@
   gap: var(--s1) var(--s3);
   margin: var(--s3) 0 0;
   padding: 0;
-  font: 500 15px/1.4 var(--display);
+  font: 500 13px/1.4 var(--display);
   color: var(--ink-2);
 }
 .kat .fmt3-bestand h2 {
   margin: 0;
-  font: 600 15px/1.4 var(--display);
+  font: 600 13px/1.4 var(--display);
   color: var(--ink-2);
 }
 .kat .fmt3-zahl {
   display: inline;
-  font-size: 15px;
+  font-size: 13px;
   white-space: nowrap;
 }
 .kat .fmt3-zahl strong {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 700;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
@@ -81,7 +81,7 @@
 .kat .fmt3-bestand .fmt3-ungeprueft {
   margin: 0;
   padding: 2px 10px;
-  font-size: 14px;
+  font-size: 12px;
 }
 
 /* ------------------------------------------------------------------ Such- und Filterleiste */
@@ -120,9 +120,9 @@
   pointer-events: none;
 }
 .kat-suche input.bk-feld.kat-sucheingabe {
-  min-height: 52px;
+  min-height: 40px;
   padding-left: 44px;
-  font-size: 18px;
+  font-size: 16px;
   background: var(--paper);
 }
 .kat-sucheingabe::placeholder {
@@ -135,16 +135,16 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s4);
-  min-height: 52px;
+  min-height: 40px;
 }
 .kat-trefferzahl {
   margin: 0;
-  font: 500 16px/1.2 var(--display);
+  font: 500 14px/1.2 var(--display);
   color: var(--ink-2);
   white-space: nowrap;
 }
 .kat-trefferzahl strong {
-  font-size: 24px;
+  font-size: 21px;
   font-weight: 700;
   color: var(--ink);
 }
@@ -175,7 +175,7 @@
   border-radius: 6px;
   background: transparent;
   color: var(--ink-2);
-  font: 500 15px/1.2 var(--display);
+  font: 500 13px/1.2 var(--display);
   white-space: nowrap;
   cursor: pointer;
   transition: transform 150ms var(--kat-ease);
@@ -210,7 +210,7 @@
   flex: none;
   /* auf die Mitte der ersten Markenzeile (36 px hoch) */
   padding-top: 9px;
-  font: 600 14px/1.3 var(--display);
+  font: 600 12px/1.3 var(--display);
   color: var(--ink-2);
 }
 .kat-ansaetze {
@@ -263,7 +263,7 @@
   border-radius: 999px;
   background: var(--surface);
   color: var(--ink);
-  font: 500 15px/1.2 var(--display);
+  font: 500 13px/1.2 var(--display);
   white-space: nowrap;
   cursor: pointer;
   transition:
@@ -302,7 +302,7 @@
   gap: var(--s2);
   min-width: 0;
   padding: 0;
-  font: 600 14px/1.3 var(--display);
+  font: 600 12px/1.3 var(--display);
   color: var(--ink-2);
 }
 .kat-feld .bk-feld {
@@ -315,13 +315,13 @@
  */
 .kat-suche input.bk-feld,
 .kat-suche select.bk-feld {
-  min-height: 44px;
+  min-height: 36px;
   padding: 8px 12px;
   border: 1px solid var(--kat-rand);
   border-radius: var(--kat-r);
   background: var(--surface);
   color: var(--ink);
-  font: 400 16px/1.4 var(--text);
+  font: 400 14px/1.4 var(--text);
 }
 .kat-suche input.bk-feld:focus,
 .kat-suche select.bk-feld:focus {
@@ -339,7 +339,7 @@
   padding: 1px 6px;
   border: 1px solid var(--rule);
   border-radius: 999px;
-  font: 500 13px/1.3 var(--display);
+  font: 500 11.5px/1.3 var(--display);
   color: var(--ink-2);
   white-space: nowrap;
 }
@@ -375,7 +375,7 @@
 }
 .kat .kat-gruppen .filter-gruppe > legend {
   padding: 0 0 var(--s2);
-  font-size: 16px;
+  font-size: 14px;
 }
 .kat-raster {
   display: grid;
@@ -403,8 +403,8 @@
   display: inline-flex;
   align-items: center;
   gap: var(--s2);
-  min-height: 44px;
-  font: 500 15px/1.3 var(--display);
+  min-height: 36px;
+  font: 500 13px/1.3 var(--display);
   color: var(--ink);
   white-space: nowrap;
   cursor: pointer;
@@ -418,13 +418,13 @@
 .kat-fussnote {
   max-width: 90ch;
   margin: var(--s5) 0 0;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.6;
   color: var(--ink-2);
 }
 .kat-suche .filter-hinweis {
   margin: calc(-1 * var(--s1)) 0 0;
-  font-size: 14px;
+  font-size: 12px;
 }
 
 /* ------------------------------------------------------------------ Kopf der Trefferliste */
@@ -446,7 +446,7 @@
   min-width: 0;
 }
 .kat-aktiv-titel {
-  font: 600 14px/1.3 var(--display);
+  font: 600 12px/1.3 var(--display);
   color: var(--ink-2);
 }
 .kat-aktiv-liste {
@@ -498,7 +498,7 @@
   display: inline-block;
   min-height: 32px;
   padding: 4px 0;
-  font: 600 14px/1.5 var(--display);
+  font: 600 12px/1.5 var(--display);
   color: var(--dA);
   cursor: pointer;
 }
@@ -507,7 +507,7 @@
   flex-wrap: wrap;
   gap: var(--s2) var(--s4);
   margin-top: var(--s2);
-  font-size: 14px;
+  font-size: 12px;
 }
 
 @media (hover: hover) and (pointer: fine) {
@@ -560,10 +560,10 @@
     min-height: 0;
   }
   .kat-trefferzahl {
-    font-size: 15px;
+    font-size: 13px;
   }
   .kat-trefferzahl strong {
-    font-size: 21px;
+    font-size: 18.5px;
   }
   .kat-treffer .bk-btn {
     padding: 0 10px;
@@ -583,7 +583,7 @@
   }
   .kat-segment button {
     width: 100%;
-    min-height: 44px;
+    min-height: 36px;
     padding: 0 var(--s2);
   }
   .kat-ansatzzeile {
@@ -594,13 +594,13 @@
     padding-top: 0;
   }
   .kat-chip {
-    min-height: 44px;
+    min-height: 36px;
   }
   .kat-weitere-knopf {
     justify-self: stretch;
   }
   .kat-suche input.bk-feld.kat-sucheingabe {
-    font-size: 16px;
+    font-size: 14px;
   }
 }
 

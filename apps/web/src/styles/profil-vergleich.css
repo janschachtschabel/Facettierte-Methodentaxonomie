@@ -8,7 +8,7 @@
   max-width: var(--prosa);
   margin: 4px 0 12px;
   font-family: var(--display);
-  font-size: 16px;
+  font-size: 14px;
   color: var(--ink-2);
 }
 .pv-gesamt strong {
@@ -41,7 +41,7 @@
   align-items: baseline;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.2;
   color: var(--ink);
 }
@@ -56,7 +56,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 2px 8px;
   font-family: var(--display);
-  font-size: 14px;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
   color: var(--ink);
 }
@@ -108,7 +108,7 @@
   border-radius: var(--radius) var(--radius) 0 0;
   font-family: var(--display);
   font-weight: 600;
-  font-size: 15px;
+  font-size: 13px;
   color: var(--ink);
 }
 .pv-kopf-a {
@@ -126,7 +126,7 @@
   border: 1px solid var(--ink-2);
   border-radius: 4px;
   font-family: var(--display);
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 600;
   line-height: 1;
   color: var(--ink);
@@ -152,18 +152,18 @@
   gap: 0 8px;
   margin: 0;
   padding: 16px 12px 8px;
-  font-size: 17px;
+  font-size: 15px;
   border-bottom: 2px solid var(--pv-farbe, var(--rule));
 }
 .pv-w {
   font-weight: 500;
   color: var(--ink-2);
-  font-size: 15px;
+  font-size: 13px;
 }
 .pv-leer {
   margin: 0;
   padding: 8px 12px;
-  font-size: 14px;
+  font-size: 12px;
 }
 .pv-liste {
   list-style: none;
@@ -181,7 +181,7 @@
 .pv-wert {
   min-width: 0;
   overflow-wrap: anywhere;
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.4;
   color: var(--ink);
 }
@@ -204,19 +204,19 @@
 .pv-merkmal {
   font-family: var(--display);
   font-weight: 600;
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.25;
   color: var(--ink);
 }
 .pv-merkmal .fmt3-kennung {
-  font-size: 12px;
+  font-size: 10.5px;
 }
 .pv-status {
   display: inline-flex;
   align-items: center;
   gap: 4px;
   font-family: var(--display);
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--ink-2);
 }
 .pv-zeile--gleich .pv-status,
@@ -242,7 +242,7 @@
 }
 .pv-balken-seite {
   font-family: var(--display);
-  font-size: 12px;
+  font-size: 10.5px;
   font-weight: 600;
   color: var(--ink-2);
 }
@@ -281,7 +281,7 @@
   justify-content: space-between;
   margin-left: 20px;
   font-family: var(--display);
-  font-size: 12px;
+  font-size: 10.5px;
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }

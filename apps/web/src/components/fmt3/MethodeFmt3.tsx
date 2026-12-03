@@ -1,7 +1,6 @@
 import { fmt3 } from '@fmt/core';
 import type { Fmt3ContextValue } from '../../data/Fmt3Context.js';
 import { EvidenceBadge } from '../EvidenceBadge.js';
-import { InfoKnopf } from '../InfoKnopf.js';
 import { lernhandlungText, richtungKlartext, sichtenDerMethode, vorschlagZeilen, wFragen, type SichtAnsicht } from './fmt3Ansicht.js';
 import '../../styles/fmt3-anzeige.css';
 
@@ -54,36 +53,60 @@ const ROLLE_KLASSE: Record<string, string> = {
   hinweis: 'fmt3-rolle-hinweis'
 };
 
-/** Eine Aussage: Wert im Klartext, Rolle als Etikett, Kraft, Status, Prüfstand; Herkunft und Hinweis ausklappbar. */
+/**
+ * Eine Aussage für Nutzende: der gesetzte Wert und seine Rolle (bei einer Bedingung mit Kraft). Status, Prüfstand und
+ * Herkunft gehören zur Kuration und stehen unten in „Angaben zur Kuration“ (Jan, 2026-12-03).
+ */
 function AussageZeile({ a, data }: { a: fmt3.Aussage; data: Bundle }) {
   return (
     <li className="fmt3-aussage" data-aussage={a.merkmal}>
-      <span className="fmt3-wert">{fmt3.wertKlartext(a, data)}</span>
+      <span className="fmt3-wert">{fmt3.wertKlartext(a, data, { endnutzer: true })}</span>
       <span className="fmt3-etiketten">
         <span className={`fmt3-rolle ${ROLLE_KLASSE[a.rolle] ?? ''}`}>{fmt3.rolleKlartext(a.rolle)}</span>
-        {a.rolle === 'bedingung' && a.kraft && <span className="fmt3-tag">Kraft: {fmt3.kraftKlartext(a.kraft)}</span>}
-        <span className={`fmt3-tag ${a.status === 'vorschlag' ? 'fmt3-tag-vorschlag' : ''}`}>{fmt3.statusKlartext(a.status)}</span>
-        <span className="fmt3-tag">{fmt3.reviewKlartext(a.review)}</span>
+        {a.rolle === 'bedingung' && a.kraft && <span className="fmt3-tag">{fmt3.kraftKlartext(a.kraft)}</span>}
       </span>
-      <details className="fmt3-herkunft">
-        <summary>Herkunft{a.hinweis ? ' und Hinweis' : ''}</summary>
-        <div>
-          Quelle: <code data-katalogtext>{a.quelle}</code>
-        </div>
-        {a.hinweis && (
-          <div>
-            Hinweis: <span data-katalogtext>{a.hinweis}</span>
-          </div>
-        )}
-      </details>
     </li>
   );
 }
 
-/** Stand der Altwerte (Status und Prüfung) in einem Satz; früher je Zeile als title. */
-export function altwertStand(aussagen: Array<{ status: string; review: string }>): string {
-  const staende = [...new Set(aussagen.map((a) => `${fmt3.statusKlartext(a.status)}, ${fmt3.reviewKlartext(a.review)}`))];
-  return `Stand dieser Altwerte: ${staende.join('; ')}.`;
+/** Herkunft jeder Aussage für die Kuration: Status, Prüfstand, Quelle und Hinweis. */
+export function HerkunftDerAussagen({ methode, data }: { methode: Methode; data: Bundle }) {
+  const label = (id: string) => data.merkmale.find((m) => m.id === id)?.label_de ?? id;
+  return (
+    <div className="scroll">
+      <table aria-label="Herkunft der Aussagen" className="fmt3-tabelle">
+        <thead>
+          <tr>
+            <th>Merkmal</th>
+            <th>Wert</th>
+            <th>Status und Prüfstand</th>
+            <th>Quelle und Hinweis</th>
+          </tr>
+        </thead>
+        <tbody>
+          {methode.merkmale.map((a, i) => (
+            <tr key={i} data-herkunft={a.merkmal}>
+              <td className="fmt3-feld">
+                <span className="fmt3-kennung">{a.merkmal}</span> {label(a.merkmal)}
+              </td>
+              <td>{fmt3.wertKlartext(a, data)}</td>
+              <td>
+                {fmt3.statusKlartext(a.status)}, {fmt3.reviewKlartext(a.review)}
+              </td>
+              <td>
+                <code data-katalogtext>{a.quelle}</code>
+                {a.hinweis && (
+                  <div className="fmt3-klein" data-katalogtext>
+                    {a.hinweis}
+                  </div>
+                )}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  );
 }
 
 function SichtKasten({ s, data }: { s: SichtAnsicht; data: Bundle }) {
@@ -111,15 +134,12 @@ function SichtKasten({ s, data }: { s: SichtAnsicht; data: Bundle }) {
         <div className="fmt3-merkmal fmt3-nachrangig" data-testid={`merkmal-${s.altwerte.id}`}>
           <div className="fmt3-merkmal-kopf">
             <span className="fmt3-kennung">{s.altwerte.id}</span> <span>{s.altwerte.label}</span>
-            <div className="fmt3-altwert-titel">
-              Interpretation (Altwert aus FMT 2.1)
-              <InfoKnopf thema="Stand der Altwerte">{altwertStand(s.altwerte.aussagen)}</InfoKnopf>
-            </div>
+            <div className="fmt3-altwert-titel">Weitere Einordnung</div>
           </div>
           <ul className="fmt3-aussagen fmt3-altwerte">
             {s.altwerte.aussagen.map((a, i) => (
               <li key={i} data-aussage={a.merkmal}>
-                {fmt3.wertKlartext(a, data).replace(' (Altwert aus FMT 2.1)', '')}
+                {fmt3.wertKlartext(a, data, { endnutzer: true })}
               </li>
             ))}
           </ul>
@@ -218,7 +238,7 @@ export function EvidenzListe({ eintraege }: { eintraege: EvidenzEintrag[] }) {
         <div key={i} className="card fmt3-evidenz-eintrag">
           <EvidenceBadge grade={(['A', 'B', 'C'].includes(e.grad) ? e.grad : null) as 'A' | 'B' | 'C' | null} />
           <div>
-            <div className="fmt3-klein muted">Ungeprüfte Angabe aus dem Katalog · Grad {e.grad}</div>
+            <div className="fmt3-klein muted">Grad {e.grad}</div>
             <div>
               <strong data-katalogtext>{e.befund}</strong>
             </div>

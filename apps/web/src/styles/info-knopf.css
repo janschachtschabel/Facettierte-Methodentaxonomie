@@ -15,7 +15,7 @@
   border-radius: 50%;
   background: var(--surface);
   color: var(--ink-2);
-  font: 600 12px/1 var(--display, inherit);
+  font: 600 10.5px/1 var(--display, inherit);
   font-style: normal;
   cursor: pointer;
 }
@@ -42,7 +42,7 @@
   background: var(--surface);
   box-shadow: var(--shadow);
   color: var(--ink);
-  font: 400 14px/1.45 var(--text, inherit);
+  font: 400 12px/1.45 var(--text, inherit);
   text-align: left;
   text-transform: none;
   letter-spacing: 0;

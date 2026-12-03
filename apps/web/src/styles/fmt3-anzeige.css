@@ -5,7 +5,7 @@
 }
 
 .fmt3-klein {
-  font-size: 14px;
+  font-size: 12px;
   margin-top: 3px;
 }
 
@@ -17,7 +17,7 @@
 
 .fmt3-ungeprueft {
   font-family: var(--display);
-  font-size: 15px;
+  font-size: 13px;
   background: var(--dB-soft);
   border-radius: 6px;
   padding: 4px 10px;
@@ -29,14 +29,14 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  font-size: 15px;
+  font-size: 13px;
   display: grid;
   gap: 4px;
 }
 
 /* Sichten */
 .fmt3-intro {
-  font-size: 14.5px;
+  font-size: 12.5px;
   max-width: var(--prosa);
 }
 
@@ -60,13 +60,13 @@
 }
 
 .fmt3-w {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 500;
   color: var(--ink-2);
 }
 
 .fmt3-leer {
-  font-size: 14.5px;
+  font-size: 12.5px;
   margin: 6px 0 8px;
 }
 
@@ -84,7 +84,7 @@
 
 .fmt3-merkmal-kopf {
   font-family: var(--display);
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 600;
   line-height: 1.3;
   overflow-wrap: anywhere;
@@ -92,7 +92,7 @@
 
 .fmt3-kennung {
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 600;
   color: var(--dA);
 }
@@ -106,7 +106,7 @@
 }
 
 .fmt3-aussage {
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.45;
 }
 
@@ -125,7 +125,7 @@
 .fmt3-rolle,
 .fmt3-tag {
   font-family: var(--display);
-  font-size: 12.5px;
+  font-size: 11px;
   font-weight: 600;
   line-height: 1.5;
   padding: 0 7px;
@@ -162,7 +162,7 @@
 }
 
 .fmt3-herkunft {
-  font-size: 13.5px;
+  font-size: 12px;
   color: var(--ink-2);
   margin-top: 2px;
 }
@@ -176,7 +176,7 @@
 
 .fmt3-herkunft code {
   font-family: var(--mono);
-  font-size: 12.5px;
+  font-size: 11px;
   overflow-wrap: anywhere;
 }
 
@@ -192,7 +192,7 @@
 }
 
 .fmt3-altwert-titel {
-  font-size: 13px;
+  font-size: 11.5px;
   font-weight: 600;
 }
 
@@ -204,7 +204,7 @@
 
 .fmt3-altwerte li {
   font-family: var(--display);
-  font-size: 13.5px;
+  font-size: 12px;
   padding: 0 8px;
   border-radius: 999px;
   border: 1px solid var(--grid);
@@ -213,7 +213,7 @@
 /* Vorschläge, Evidenz, Kuration */
 .fmt3-tabelle td,
 .fmt3-tabelle th {
-  font-size: 14.5px;
+  font-size: 12.5px;
 }
 
 .fmt3-feld {
@@ -257,13 +257,13 @@
 .fmt3-altbestand > summary {
   cursor: pointer;
   font-family: var(--display);
-  font-size: clamp(20px, 2.4vw, 26px);
+  font-size: 19px;
   font-weight: 600;
   padding: 10px 0;
 }
 
 .fmt3-altbestand > summary .muted {
-  font-size: 15px;
+  font-size: 13px;
   font-weight: 500;
 }
 
@@ -283,13 +283,13 @@
   display: flex;
   flex-direction: column;
   font-family: var(--display);
-  font-size: 13.5px;
+  font-size: 12px;
   color: var(--ink-2);
   line-height: 1.25;
 }
 
 .fmt3-zahl strong {
-  font-size: 24px;
+  font-size: 21px;
   color: var(--ink);
 }
 
@@ -299,7 +299,7 @@
 }
 
 .fmt3-bestand h2 {
-  font-size: 20px;
+  font-size: 17.5px;
   margin: 0;
 }
 
@@ -310,7 +310,7 @@
 
 .method-card-lh {
   font-family: var(--display);
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--ink-2);
   white-space: nowrap;
   overflow: hidden;
@@ -349,7 +349,7 @@
 .filter-gruppe > legend {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 15px;
+  font-size: 13px;
   padding: 0 8px 0 0;
 }
 
@@ -358,14 +358,14 @@
 }
 
 .filter-hinweis {
-  font-size: 13.5px;
+  font-size: 12px;
   margin: 8px 0 0;
   max-width: 90ch;
 }
 
 .filter-alt {
   font-weight: 500;
-  font-size: 12px;
+  font-size: 10.5px;
   color: var(--ink-2);
 }
 
@@ -448,7 +448,7 @@
 }
 .fmt3-taxo-titel {
   font-family: var(--display);
-  font-size: 18px;
+  font-size: 16px;
   margin-bottom: 12px;
 }
 .fmt3-taxo-sichten {
@@ -470,7 +470,7 @@
   flex-direction: column;
   gap: 2px;
   height: 100%;
-  min-height: 44px;
+  min-height: 36px;
   padding: 10px;
   color: inherit;
   text-decoration: none;
@@ -490,7 +490,7 @@
 }
 .fmt3-taxo-zahl {
   font-family: var(--display);
-  font-size: 22px;
+  font-size: 19px;
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   line-height: 1;
@@ -498,17 +498,17 @@
 .fmt3-taxo-name {
   font-family: var(--display);
   font-weight: 600;
-  font-size: 14.5px;
+  font-size: 12.5px;
   line-height: 1.25;
   overflow-wrap: anywhere;
 }
 .fmt3-taxo-frage {
-  font-size: 13px;
+  font-size: 11.5px;
   color: var(--ink-2);
 }
 .fmt3-taxo-fuss {
   margin: 12px 0 0;
-  font-size: 13.5px;
+  font-size: 12px;
   color: var(--ink-2);
 }
 .fmt3-kopf-nav {
@@ -521,11 +521,11 @@
   margin: 0;
   padding-left: 0;
   list-style-position: inside;
-  font-size: 14.5px;
+  font-size: 12.5px;
 }
 .fmt3-kopf-lede {
   max-width: 62ch;
-  font-size: 17px;
+  font-size: 15px;
   margin-top: 12px;
 }
 @media (min-width: 1000px) {
@@ -585,7 +585,7 @@
 .fmt3-bausteine dt {
   font-family: var(--display);
   font-weight: 700;
-  font-size: 17px;
+  font-size: 15px;
 }
 .fmt3-bausteine dd {
   margin: 2px 0 0;
@@ -599,7 +599,7 @@
 .fmt3-kartenliste {
   padding-left: 18px;
   margin: 0;
-  font-size: 15px;
+  font-size: 13px;
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -678,4 +678,104 @@
 }
 .fmt3-nebeneinander > .fmt3-merke--h3 {
   margin-top: 22px;
+}
+
+/*
+ * Methodenseite (Jan, 2026-12-03): links Name und Kurzinfo, rechts die Eckdaten; die Durchführung folgt in voller
+ * Breite; Angaben zur Kuration stehen zugeklappt ganz unten.
+ */
+.methode-kopf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 24px;
+  align-items: start;
+}
+.methode-alias {
+  font-family: var(--display);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+.methode-kurz {
+  font-size: 15.5px;
+  margin: 8px 0 0;
+  max-width: var(--prosa);
+}
+.methode-eckdaten {
+  padding: 14px 16px;
+}
+.methode-eckdaten dl {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.methode-eckdaten dl > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+.methode-eckdaten dt {
+  font-family: var(--display);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+.methode-eckdaten dd {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+}
+.methode-durchfuehrung {
+  margin-top: 20px;
+  padding: 16px 18px;
+}
+.methode-durchfuehrung-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 28px;
+}
+.methode-schritte {
+  padding-left: 20px;
+  margin: 0;
+}
+.methode-schritte li {
+  margin-bottom: 6px;
+}
+.methode-praxis p {
+  font-size: 13.5px;
+}
+.methode-hilfe {
+  margin-top: 16px;
+  padding: 16px 18px;
+}
+.methode-kuration {
+  margin-top: 32px;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.methode-kuration > summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.methode-kuration > summary .muted {
+  font-size: 13px;
+  font-weight: 500;
+}
+.methode-kuration > section {
+  margin-top: 20px;
+}
+.methode-redaktion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 900px) {
+  .methode-kopf,
+  .methode-durchfuehrung-raster {
+    grid-template-columns: 1fr;
+  }
 }
