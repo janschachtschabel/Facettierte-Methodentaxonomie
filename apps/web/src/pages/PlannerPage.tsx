@@ -1023,7 +1023,7 @@ export function PlannerPage() {
       }
     } else if (res.modus === 'phase') {
       setMatchNotice(
-        `Das klingt nach einer einzelnen Phase: ${res.vorschlaege.length} passende Methoden gefunden. Klicke unten eine an, um sie zu übernehmen.${matrixHint}`
+        `Das klingt nach einer einzelnen Phase: ${res.vorschlaege.length} ${res.vorschlaege.length === 1 ? 'Methode' : 'Methoden'} gefunden. Klicke unten eine an, um sie zu übernehmen.${matrixHint}`
       );
     }
   };
@@ -2301,7 +2301,7 @@ export function PlannerPage() {
             {matchResult && matchResult.modus === 'phase' && matchResult.vorschlaege.length > 0 && (
               <div style={{ marginTop: 14, paddingTop: 12, borderTop: '1px solid var(--grid)' }}>
                 <div style={{ fontFamily: 'var(--display)', fontSize: 14, fontWeight: 700, marginBottom: 6 }}>
-                  Passende Methoden für diese Phase (Klick übernimmt sie in den Ablauf):
+                  Methoden für diese Phase (Klick übernimmt sie in den Ablauf):
                 </div>
                 {annahmenListe.length > 0 && (
                   <p className="muted" style={{ fontSize: 13, margin: '0 0 6px' }}>
