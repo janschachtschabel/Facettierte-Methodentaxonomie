@@ -3126,10 +3126,10 @@ export function PlannerPage() {
                       Methodisches Vorgehen je Phase
                     </strong>
                     <p className="muted" style={{ fontSize: 14, margin: '4px 0 12px', maxWidth: 820 }}>
-                      Je Teilgruppe eine Bahn. Der Baukasten prüft jede Phase: Passt die Methode so, reicht eine Hilfe in derselben Methode, oder
-                      braucht die Gruppe eine andere Methode, die parallel zur Klasse läuft? Eine Hilfe geht vor einem Tausch. Über die Liste in
-                      jeder Zelle übernimmst du den Vorschlag, lässt die Gruppe wie alle arbeiten oder wählst selbst eine andere Methode (★ heißt:
-                      für diese Gruppe gleichwertig geprüft).
+                      Je Teilgruppe eine Bahn. Der Baukasten schlägt je Phase vor, was reicht: wie alle, eine Hilfe in derselben Methode oder
+                      eine andere Methode parallel zur Klasse. Eine Hilfe geht vor, weil die Gruppe so in der gemeinsamen Arbeit bleibt. Eine andere
+                      Methode schlägt er nur vor, wenn die Methode der Klasse etwas verlangt, das keine Hilfe ausgleicht. In jeder Zelle nimmst du den
+                      Vorschlag an oder wählst selbst eine andere Methode (★ heißt: für diese Gruppe gleichwertig geprüft).
                     </p>
                     <div className="bk-bahnen-leiste no-print">
                       <button type="button" className="bk-btn bk-btn--klein" onClick={runMethodAdjustment}>

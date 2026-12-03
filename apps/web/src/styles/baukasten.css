@@ -1969,3 +1969,29 @@ textarea.bk-feld {
     position: static;
   }
 }
+
+/* Teilgruppen-Zelle: erst die Entscheidung über den Vorschlag (annehmen oder nicht), darunter getrennt die Wahl einer anderen Methode */
+.bk-bahn-grund {
+  color: var(--ink-2);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.bk-bahn-aktion {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s1) var(--s3);
+  min-height: 32px;
+}
+.bk-bahn-aktion:empty {
+  display: none;
+}
+.bk-bahn-stand {
+  font: 600 14px/1.2 var(--display);
+}
+.bk-bahn-aktion + .sr-only + .bk-bahn-wahl {
+  margin-top: var(--s1);
+}

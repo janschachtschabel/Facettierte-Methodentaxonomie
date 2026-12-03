@@ -221,7 +221,7 @@ export function TeilgruppenBahnen({
                   const gwSet = new Set(gw.map((x) => x.kennung));
                   if (z.vorschlag) gwSet.add(z.vorschlag.zuKennung);
                   const eigeneDabei = eingetragen && ![...gwSet, ...liste.map((b) => b.kennung)].includes(eingetragen);
-                  const label = `Entscheidung für ${gruppe.label} in Phase ${p?.nr ?? ''}`;
+                  const label = `Andere Methode für ${gruppe.label} in Phase ${p?.nr ?? ''}`;
                   return (
                     <div key={gebuendelt.stepKey} role="cell" className="bk-bahn-zelle" data-art={z.art} data-zustand={zustand}>
                       <span className="bk-bahn-phasename bk-klein muted" data-katalogtext>
@@ -236,25 +236,70 @@ export function TeilgruppenBahnen({
                           {inhalt(z.text)}
                         </span>
                       )}
+                      {hatVorschlag && z.antwort?.grund && (
+                        <span className="bk-bahn-grund bk-klein" data-katalogtext>
+                          <b>Warum:</b> {z.antwort.grund}
+                        </span>
+                      )}
+                      <div className="bk-bahn-aktion">
+                        {hatVorschlag && wert === 'offen' && (
+                          <>
+                            <button
+                              type="button"
+                              className="bk-btn bk-btn--klein bk-btn--haupt"
+                              aria-label={`Vorschlag für ${gruppe.label} in Phase ${p?.nr ?? ''} annehmen`}
+                              onClick={() => waehle(z, gruppe, 'vorschlag', eingetragen || undefined)}
+                            >
+                              Vorschlag annehmen
+                            </button>
+                            <button
+                              type="button"
+                              className="bk-link bk-klein"
+                              aria-label={`Vorschlag für ${gruppe.label} in Phase ${p?.nr ?? ''} nicht annehmen: wie alle`}
+                              onClick={() => waehle(z, gruppe, 'gleich', eingetragen || undefined)}
+                            >
+                              Nicht nötig: wie alle
+                            </button>
+                          </>
+                        )}
+                        {hatVorschlag && wert === 'vorschlag' && (
+                          <>
+                            <span className="bk-bahn-stand">✓ Angenommen</span>
+                            <button type="button" className="bk-link bk-klein" onClick={() => waehle(z, gruppe, 'offen', eingetragen || undefined)}>
+                              zurücknehmen
+                            </button>
+                          </>
+                        )}
+                        {hatVorschlag && wert === 'gleich' && (
+                          <>
+                            <span className="bk-bahn-stand">Nicht angenommen: arbeitet wie alle</span>
+                            <button type="button" className="bk-link bk-klein" onClick={() => waehle(z, gruppe, 'offen', eingetragen || undefined)}>
+                              zurücknehmen
+                            </button>
+                          </>
+                        )}
+                        {z.art === 'eigen' && (
+                          <>
+                            <span className="bk-bahn-stand">✓ Selbst gewählt</span>
+                            <button type="button" className="bk-link bk-klein" onClick={() => waehle(z, gruppe, 'gleich', eingetragen || undefined)}>
+                              zurück zu „wie alle“
+                            </button>
+                          </>
+                        )}
+                      </div>
                       <label className="sr-only" htmlFor={`bk-wahl-${gruppe.id}-${z.stepKey}`}>
                         {label}
                       </label>
                       <select
                         id={`bk-wahl-${gruppe.id}-${z.stepKey}`}
                         className="bk-feld bk-bahn-wahl"
-                        value={wert}
-                        onChange={(e) => waehle(z, gruppe, e.target.value, eingetragen || undefined)}
+                        value={wert.startsWith('m:') ? wert : ''}
+                        onChange={(e) => e.target.value && waehle(z, gruppe, e.target.value, eingetragen || undefined)}
                       >
-                        {hatVorschlag && (
-                          <option value="vorschlag">
-                            {z.art === 'hilfe' ? '✓ Hilfe übernehmen' : `✓ ${z.vorschlag?.zuName ?? 'Andere Methode'} übernehmen`}
-                          </option>
-                        )}
-                        {hatVorschlag && <option value="offen">Noch offen</option>}
-                        <option value="gleich">{hatVorschlag ? 'Nicht übernehmen: wie alle' : 'Wie alle (ohne Anpassung)'}</option>
+                        <option value="">Andere Methode wählen …</option>
                         {eigeneDabei && <option value={`m:${eingetragen}`}>Eigene Methode: {methodName(eingetragen as string)}</option>}
                         {gw.length > 0 && (
-                          <optgroup label="Andere Methode, für diese Gruppe gleichwertig">
+                          <optgroup label="Für diese Gruppe gleichwertig geprüft">
                             {gw.map((a) => (
                               <option key={a.kennung} value={`m:${a.kennung}`}>
                                 ★ {a.name}
@@ -263,7 +308,7 @@ export function TeilgruppenBahnen({
                           </optgroup>
                         )}
                         {liste.filter((b) => !gwSet.has(b.kennung)).length > 0 && (
-                          <optgroup label="Andere Methode, gleicher Zweck (ohne Gleichwertigkeitsprüfung)">
+                          <optgroup label="Gleicher Zweck, ohne Gleichwertigkeitsprüfung">
                             {liste
                               .filter((b) => !gwSet.has(b.kennung))
                               .map((b) => (

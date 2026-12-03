@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Link, NavLink, useLocation } from 'react-router-dom';
+import { Link, NavLink, useLocation, useNavigationType } from 'react-router-dom';
 import { useCatalog } from '../data/CatalogContext.js';
 import { ByokModal } from './ByokModal.js';
 import { isUserLlmConfigured } from '../lib/directLlm.js';
@@ -9,6 +9,14 @@ export function Layout({ children }: { children: React.ReactNode }) {
     useCatalog();
   const userLlmActive = isUserLlmConfigured(byok);
   const ort = useLocation();
+  const navArt = useNavigationType();
+  // Eine neu geöffnete Seite beginnt oben. Ohne das behält der Browser die Rollposition der vorigen Seite (etwa der
+  // Katalogliste), und die Methodenansicht öffnet mitten im Text. Zurück/Vor (POP) und Sprungmarken bleiben unberührt.
+  useEffect(() => {
+    if (navArt === 'POP' || ort.hash) return;
+    if (typeof window === 'undefined' || /jsdom/.test(navigator.userAgent)) return;
+    window.scrollTo({ top: 0, left: 0 });
+  }, [ort.pathname, ort.hash, navArt]);
   const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>(() => {
     try {
       return (localStorage.getItem('fmt_theme') as 'auto' | 'light' | 'dark') || 'auto';
