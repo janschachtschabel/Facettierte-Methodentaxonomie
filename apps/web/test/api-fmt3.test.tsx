@@ -166,16 +166,18 @@ describe('API-Seite: FMT 3.0 oben, Ablaufplanung darunter', () => {
     expect(verboteneWendungen(t, u.nicht_gestuetzt_verboten, u.erlaubte_ausnahmen)).toEqual([]);
   });
 
-  it('FMT 3.0 steht oben; der alte Inhalt folgt unter „Ablaufplanung (ungeprüfte Ablaufvorlagen)“', () => {
+  it('MCP-Server mit Adresse steht zuerst, darunter die REST-API: FMT 3.0, dann „Ablaufplanung (ungeprüfte Ablaufvorlagen)“', () => {
     zeige();
     const ueberschriften = screen.getAllByRole('heading').map((h) => h.textContent?.trim());
     const i3 = ueberschriften.indexOf('FMT 3.0');
     const iAlt = ueberschriften.indexOf('Ablaufplanung (ungeprüfte Ablaufvorlagen)');
     const iMcp = ueberschriften.indexOf('MCP-Server (Model Context Protocol)');
     const iFelder = ueberschriften.indexOf('Neue Felder der FMT 2.0');
-    expect(i3).toBeGreaterThan(0);
+    // What a user needs to connect comes first: the MCP server and its address, then REST.
+    expect(iMcp).toBeGreaterThan(0);
+    expect(ueberschriften.indexOf('Adresse und Einrichtung')).toBe(iMcp + 1);
+    expect(i3).toBeGreaterThan(iMcp);
     expect(iAlt).toBeGreaterThan(i3);
-    expect(iMcp).toBeGreaterThan(iAlt);
     expect(iFelder).toBeGreaterThan(iAlt);
     expect(document.body.textContent).toMatch(/ungeprüfte Ablaufvorlage \(Regel K9\)/);
   });

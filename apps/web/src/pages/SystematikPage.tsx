@@ -316,44 +316,48 @@ export function SystematikPage() {
       {/* 1 Einstieg */}
       <section id="einstieg" aria-labelledby="einstieg-h" style={{ marginTop: 26 }}>
         <h2 id="einstieg-h">Worum es geht</h2>
-        <p style={text}>
-          Bis FMT 2.1 beschrieb die Taxonomie eine Methode mit {facetten.length} Facetten. Sie beantworteten vor allem eine Frage:
-          Wie wird gelernt? FMT {b.version} beschreibt Unterricht mit <strong>{b.merkmale.length} Merkmalen</strong> in{' '}
-          <strong>{kacheln.length} Sichten</strong>. Die Sichten folgen den didaktischen W-Fragen: {wFragen}.
-        </p>
-        <p style={text}>
-          Jede Angabe ist eine einzelne <strong>Aussage</strong>. Sie hängt an einem Träger, etwa einer Personenmenge oder einer
-          Ressource, hat eine Rolle und, wenn sie eine Bedingung ist, eine Kraft. Sie nennt ihre Herkunft und ihren Prüfstand.
-          Dieselben Merkmale beschreiben die Anfrage einer Lehrkraft, eine Methode im Katalog und später einen Plan. Darum
-          lässt sich prüfen, ob eine Methode für eine Anfrage gestützt ist, und es bleibt sichtbar, was dafür noch fehlt.
-        </p>
-        <div className="split-2" style={{ marginTop: 16, alignItems: 'stretch' }}>
-          <div className="card" style={{ padding: 16 }}>
-            <h3 style={{ marginTop: 0 }}>Was FMT {b.version} kann</h3>
-            <ul style={{ paddingLeft: 18, margin: 0, fontSize: 15, display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <li>Methoden nach einem geschlossenen Eingabevertrag suchen und je Methode eine Zusageklasse mit Gründen nennen.</li>
-              <li>Offene Punkte, Vorbehalte mit ihrer Ursache und die eine nächste Rückfrage benennen.</li>
-              <li>Anpassungen für Teilgruppen in der Reihenfolge E50 prüfen, mit drei getrennten Befunden.</li>
-              <li>Jede Angabe mit Träger, Rolle, Herkunft und Prüfstand ausweisen.</li>
-            </ul>
+        <div className="fmt3-einstieg">
+          <div>
+            <p className="fmt3-text">
+              Bis FMT 2.1 beschrieb die Taxonomie eine Methode mit {facetten.length} Facetten. Sie beantworteten vor allem eine Frage:
+              Wie wird gelernt? FMT {b.version} beschreibt Unterricht mit <strong>{b.merkmale.length} Merkmalen</strong> in{' '}
+              <strong>{kacheln.length} Sichten</strong>. Die Sichten folgen den didaktischen W-Fragen: {wFragen}.
+            </p>
+            <p className="fmt3-text">
+              Jede Angabe ist eine einzelne <strong>Aussage</strong>. Sie hängt an einem Träger, etwa einer Personenmenge oder einer
+              Ressource, hat eine Rolle und, wenn sie eine Bedingung ist, eine Kraft. Sie nennt ihre Herkunft und ihren Prüfstand.
+              Dieselben Merkmale beschreiben die Anfrage einer Lehrkraft, eine Methode im Katalog und später einen Plan. Darum
+              lässt sich prüfen, ob eine Methode für eine Anfrage gestützt ist, und es bleibt sichtbar, was dafür noch fehlt.
+            </p>
           </div>
-          <div className="card" style={{ padding: 16 }}>
-            <h3 style={{ marginTop: 0 }}>Was FMT {b.version} nicht zusagt</h3>
-            <ul aria-label="Zusagegrenzen" style={{ paddingLeft: 18, margin: 0, fontSize: 15, display: 'flex', flexDirection: 'column', gap: 6 }}>
-              {Object.entries(uiT.zusagegrenzen).map(([k, v]) => (
-                <li key={k}>{k === 'profil' ? `Profil: ${v}.` : v}</li>
-              ))}
-              <li>
-                Alle {zahl(best.aussagen)} Aussagen der Methodendatenbank sind {best.geprueft === 0 ? 'ungeprüft' : `bis auf ${zahl(best.geprueft)} ungeprüft`}.
-              </li>
-            </ul>
+          <div className="fmt3-einstieg-karten">
+            <div className="card" style={{ padding: 16 }}>
+              <h3 style={{ marginTop: 0 }}>Was FMT {b.version} kann</h3>
+              <ul style={{ paddingLeft: 18, margin: 0, fontSize: 15, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                <li>Methoden nach einem geschlossenen Eingabevertrag suchen und je Methode eine Zusageklasse mit Gründen nennen.</li>
+                <li>Offene Punkte, Vorbehalte mit ihrer Ursache und die eine nächste Rückfrage benennen.</li>
+                <li>Anpassungen für Teilgruppen in der Reihenfolge E50 prüfen, mit drei getrennten Befunden.</li>
+                <li>Jede Angabe mit Träger, Rolle, Herkunft und Prüfstand ausweisen.</li>
+              </ul>
+            </div>
+            <div className="card" style={{ padding: 16 }}>
+              <h3 style={{ marginTop: 0 }}>Was FMT {b.version} nicht zusagt</h3>
+              <ul aria-label="Zusagegrenzen" style={{ paddingLeft: 18, margin: 0, fontSize: 15, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {Object.entries(uiT.zusagegrenzen).map(([k, v]) => (
+                  <li key={k}>{k === 'profil' ? `Profil: ${v}.` : v}</li>
+                ))}
+                <li>
+                  Alle {zahl(best.aussagen)} Aussagen der Methodendatenbank sind {best.geprueft === 0 ? 'ungeprüft' : `bis auf ${zahl(best.geprueft)} ungeprüft`}.
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
 
       {/* 2 Sichten */}
       <Abschnitt id="sichten" titel="Sechs Sichten und die W-Fragen">
-        <p style={text}>
+        <p className="fmt3-text">
           Eine Sicht ist ein Blick auf denselben Bestand von Aussagen. Jedes Merkmal hat eine Standardsicht; manche erscheinen
           zusätzlich in einer zweiten. Eine Aussage gibt es dabei nur einmal: Sie steht an ihrem Träger, und andere Sichten
           verweisen auf sie.
@@ -395,7 +399,7 @@ export function SystematikPage() {
 
       {/* 3 Träger */}
       <Abschnitt id="traeger" titel="Träger: Woran hängt eine Aussage?">
-        <p style={text}>
+        <p className="fmt3-text">
           Eine Aussage sagt immer etwas über einen bestimmten Gegenstand: ein Ziel, die Handlung einer Person, eine
           Personenmenge, eine Aktivität, ein Material oder eine Ressource. Dieser Gegenstand heißt Träger. Ob „26“ die Zahl der
           Lernenden oder der Geräte meint, entscheidet erst der Träger. Die Taxonomie kennt{' '}
@@ -406,7 +410,7 @@ export function SystematikPage() {
 
       {/* 4 Anatomie */}
       <Abschnitt id="aussage" titel="Anatomie einer Aussage">
-        <p style={text}>
+        <p className="fmt3-text">
           Eine Aussage ist mehr als ein Wert. Sie sagt, woran der Wert hängt, welche Rolle er spielt, wie stark er bindet, wo er
           gilt, woher er kommt und ob ihn jemand fachlich geprüft hat. Das Beispiel stammt unverändert aus der
           Methodendatenbank.
@@ -427,7 +431,7 @@ export function SystematikPage() {
           ))}
         </dl>
         <h3>Warum ungeprüfte Angaben nie eine Zusage tragen</h3>
-        <p style={text}>
+        <p className="fmt3-text">
           Eine Angabe aus dem Katalog bestätigt eine Bedingung nur, wenn sie fachlich geprüft ist. Umgekehrt schließt eine
           ungeprüfte harte Bedingung des Katalogs eine Methode nicht aus: Sie bleibt offen statt verletzt (symmetrisches
           Vertrauen). Weiche Vorbehalte des Katalogs stufen auch ungeprüft herab. Weil heute{' '}
@@ -438,7 +442,7 @@ export function SystematikPage() {
 
       {/* 5 Verträge */}
       <Abschnitt id="vertraege" titel="Drei Verträge: Anfrage, Katalog, Plan">
-        <p style={text}>
+        <p className="fmt3-text">
           Das Bild zeigt, wie die Teile zusammenwirken: Die Merkmale beschreiben Anfrage, Katalog und Plan; die Prüfung der Anfrage
           gegen die Aussagen des Katalogs ergibt je Methode eine Zusageklasse.
         </p>
@@ -458,7 +462,7 @@ export function SystematikPage() {
           }}
         />
         </div>
-        <p style={text}>
+        <p className="fmt3-text">
           FMT {b.version} trennt, wer etwas sagt. Die Lehrkraft sagt in der Anfrage, was verlangt und was gegeben ist. Die
           Methodendatenbank sagt, was eine Methode bietet und braucht. Ein Plan würde sagen, was ein ganzer Ablauf zusagt. Alle
           drei verwenden dieselben Merkmale; deshalb lassen sie sich gegeneinander prüfen.
@@ -468,7 +472,7 @@ export function SystematikPage() {
 
       {/* 6 Zusageklasse */}
       <Abschnitt id="zusageklasse" titel="Von der Angabe zur Zusageklasse">
-        <p style={text}>
+        <p className="fmt3-text">
           Die Methodensuche läuft in festen Schritten. Am Ende steht für jede Methode eine von {abgeleitet.zusage.klassen.length}{' '}
           Zusageklassen. Nur „gestützt“ beschreibt eine Passung. Fehlende Angaben sind nie ein Fehler und schließen nie aus; sie
           halten Bedingungen offen und führen zu einer Rückfrage.
@@ -492,7 +496,7 @@ export function SystematikPage() {
 
       {/* 7 Binnendifferenzierung */}
       <Abschnitt id="differenzierung" titel="Binnendifferenzierung: Reihenfolge E50 und Zielwirkung F50">
-        <p style={text}>
+        <p className="fmt3-text">
           Braucht eine Teilgruppe etwas anderes, gilt eine feste Reihenfolge: zuerst ein anderer Zugang, dann eine Hilfe, dann
           eine Rolle, die weiter zur verlangten Handlung beiträgt, und erst zuletzt eine andere Methode. Eine Anpassung darf den
           Lernanspruch nicht still absenken. Teilgruppen gibt es nur als Anzahl mit Bedarf, nie als Angaben über einzelne
@@ -519,7 +523,7 @@ export function SystematikPage() {
 
       {/* 8 Merkmale */}
       <Abschnitt id="merkmale" titel={`Alle ${b.merkmale.length} Merkmale`}>
-        <p style={text}>
+        <p className="fmt3-text">
           Die Tabelle nennt jedes Merkmal mit Sicht, Träger, Werttyp und Definition. Über „+“ öffnen sich Beispiel,
           Gegenbeispiel, Entscheidungswirkung und die Zahl der Aussagen in der Methodendatenbank. Nur {best.merkmaleMitAussagen}{' '}
           der {b.merkmale.length} Merkmale tragen heute Aussagen an Methoden; die übrigen beschreiben Anfrage und Plan.
@@ -529,7 +533,7 @@ export function SystematikPage() {
 
       {/* 9 Vokabulare */}
       <Abschnitt id="vokabulare" titel={`${b.vokabulare.length} Vokabulare`}>
-        <p style={text}>
+        <p className="fmt3-text">
           Wo ein Merkmal einen Begriff als Wert hat, stammt er aus einem kontrollierten Vokabular. Die {b.vokabulare.length}{' '}
           Vokabulare haben zusammen {zahl(begriffe)} Begriffe, jeder mit Definition und Gegenbeispiel. Die Kennungen (etwa{' '}
           <code>act.explain</code>) bleiben stabil, die Bezeichnungen dürfen sich ändern.
@@ -539,7 +543,7 @@ export function SystematikPage() {
 
       {/* 10 Facetten */}
       <Abschnitt id="facetten" titel={`Woher die alten ${facetten.length} Facetten kommen und wo sie jetzt stehen`}>
-        <p style={text}>
+        <p className="fmt3-text">
           Die {facetten.length} Facetten der FMT 2.0 sind nicht verschwunden. Die Merkmale nennen, aus welcher Facette sie
           hervorgegangen sind. Die Facetten selbst leben als Felder der Methoden weiter, weil der Ablaufplaner sie liest; in
           FMT {b.version} erscheinen sie als Klassifikation (F47, Altwert) oder als abgeleitete Merkmale.
@@ -624,7 +628,7 @@ export function SystematikPage() {
         <h3>Aussagen je Merkmal</h3>
         <AussagenBalken zeilen={balken} sichten={sichtListe} />
         <h3>Suchfähigkeit</h3>
-        <p style={text}>
+        <p className="fmt3-text">
           Die Methodensuche braucht die Lernhandlung (F03). Nur Einträge mit gesetzter Lernhandlung kommen in der Suche über
           eine „Idee“ hinaus; eine Lernhandlung als Vorschlag filtert nie.
         </p>

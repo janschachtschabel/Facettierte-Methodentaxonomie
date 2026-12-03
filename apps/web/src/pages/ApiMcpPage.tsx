@@ -216,7 +216,7 @@ function Fmt3Teil({ origin }: { origin: string }) {
         FMT 3.0 sucht Methoden nach einem geschlossenen Eingabevertrag und nennt je Methode eine Zusageklasse mit Gründen:
         gestützt, gestützt mit Vorbehalt, zu klären, Idee oder Konflikt. Die Antworten sind deterministisch und brauchen
         kein Sprachmodell. REST steht unter <code>/api/v3</code>; über MCP sind die Werkzeuge mit dem Präfix{' '}
-        <code>fmt3_</code> auf demselben Server erreichbar (Adressen im Abschnitt Ablaufplanung).
+        <code>fmt3_</code> auf demselben Server erreichbar (Adresse oben im Abschnitt MCP-Server).
       </p>
       <p style={{ maxWidth: '76ch' }} aria-label="Stand FMT 3.0">
         Stand: 55 Merkmale in sechs Sichten, 36 Vokabulare und 311 Einträge (307 Methoden, 4 Hilfen). Der MCP-Server bietet
@@ -289,31 +289,6 @@ function Fmt3Teil({ origin }: { origin: string }) {
         <pre aria-label="Auszug der Antwort FMT 3.0" data-daten>{JSON.stringify(FMT3_BEISPIEL_ANTWORT, null, 2)}</pre>
       </div>
 
-      <div className="split-2" style={{ marginTop: 16, alignItems: 'stretch' }}>
-        <div className="card" style={{ padding: 18 }}>
-          <h3 style={{ marginTop: 0 }}>MCP-Werkzeuge von FMT 3.0</h3>
-          <ul aria-label="MCP-Werkzeuge FMT 3.0" style={{ paddingLeft: 18, fontSize: 15 }}>
-            {FMT3_MCP.map(([name, text]) => (
-              <li key={name}>
-                <code>{name}</code> – {text}
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div className="card" style={{ padding: 18 }}>
-          <h3 style={{ marginTop: 0 }}>Hinweise für KI-Clients</h3>
-          <ul aria-label="Hinweise für KI-Clients" style={{ paddingLeft: 18, fontSize: 15 }}>
-            <li>
-              Nur die Klasse „gestützt“ beschreibt eine Passung.{' '}
-              <span data-zitat>„Zu klären“, „Idee“ und „Konflikt“ nie mit „passt“, „geeignet“ oder „empfohlen“ umschreiben.</span>
-            </li>
-            <li>Keine Aussage über Lernwirksamkeit. Eine Klasse sagt, welche Bedingungen mit Angaben belegt sind.</li>
-            <li>Fehlt die Lernhandlung, die Lehrkraft danach fragen: „{FMT3_RUECKFRAGE_HANDLUNG}“ Nicht raten.</li>
-            <li>Keine Angaben über einzelne Lernende senden oder erfragen; Teilgruppen nur mit Größe und Merkmal.</li>
-            <li>Offene Punkte und die nächste Frage weitergeben, statt fehlende Angaben anzunehmen.</li>
-          </ul>
-        </div>
-      </div>
     </section>
   );
 }
@@ -356,33 +331,19 @@ export function ApiMcpPage() {
     <div className="page-section">
       <h1>API, MCP &amp; Linked Data (OER)</h1>
       <p className="muted" style={{ maxWidth: '72ch' }}>
-        Oben steht die Schnittstelle von FMT 3.0: Methodensuche mit Zusageklassen, Merkmale, Vokabulare und
-        Methodendatenbank. Darunter folgt die Schnittstelle der Ablaufplanung aus FMT 2.0/2.1.
+        Zuerst der MCP-Server mit Adresse und Werkzeugen, darunter die REST-API: FMT 3.0 mit Methodensuche, Zusageklassen,
+        Merkmalen und Vokabularen, dann die Ablaufplanung aus FMT 2.0/2.1.
       </p>
 
-      <Fmt3Teil origin={origin} />
-
-      {/* Die Teile darunter beschreiben die Ablaufplanung; ihre Überschriften stehen eine Stufe tiefer. */}
-      <h2 id="ablaufplanung-h" style={{ marginTop: 40, paddingTop: 26, borderTop: '1px solid var(--rule)' }}>
-        Ablaufplanung (ungeprüfte Ablaufvorlagen)
-      </h2>
-      <p style={{ maxWidth: '76ch' }}>
-        <code>/api/v1</code> und die folgenden MCP-Werkzeuge bedienen den Ablaufplaner aus FMT 2.0/2.1. Was sie als Ablauf
-        liefern, ist eine ungeprüfte Ablaufvorlage (Regel K9): Stufe 2 ist in FMT 3.0 spezifiziert, aber nicht abgenommen.
-        Die Antworten von <code>match</code> (Modus <code>ablauf</code>), <code>plan</code>, <code>assistant/elaborate</code>{' '}
-        und <code>adapt</code> und der gleichnamigen MCP-Werkzeuge sagen das im Feld <code>ablaufvorlage</code>.
-      </p>
-      <p className="muted" style={{ maxWidth: '72ch' }}>
-        {bundle ? `Alle ${katalogZahlenText(bundle.bausteine)}` : 'Alle Unterrichtsmethoden'},{' '}
-        {/* One SKOS file per scheme plus the vocabulary of the function chains (as built in dist-data). */}
-        {bundle ? `${bundle.schemes.length + 1} SKOS-Vokabulare` : 'die SKOS-Vokabulare'}, die deterministische Zuordnung in fünf
-        Stufen mit Passungsregeln (&lt;1 ms, 0 LLM-Tokens) und die Prüfung gegen die Kompositionsregeln R-00 bis R-12 stehen für externe KI-Agents über <strong>MCP</strong> und{' '}
-        <strong>REST / JSON-LD</strong> offen unter <strong>CC BY 4.0 (Jan Schachtschabel)</strong> bereit.
-      </p>
-
-      <section className="split-2" style={{ marginTop: 22 }}>
+      <section aria-labelledby="mcp-h" style={{ marginTop: 22 }}>
+        <h2 id="mcp-h">MCP-Server (Model Context Protocol)</h2>
+        <p style={{ maxWidth: '76ch' }}>
+          Ein KI-Client verbindet sich mit einer Adresse und erhält alle 20 Werkzeuge: 5 für FMT 3.0 (<code>fmt3_*</code>) und 15
+          für die Ablaufplanung. Die Werkzeuge antworten ohne Sprachmodell.
+        </p>
+        <div className="split-2" style={{ marginTop: 16, alignItems: 'stretch' }}>
         <div className="card" style={{ padding: 18 }}>
-          <h3>MCP-Server (Model Context Protocol)</h3>
+          <h3>Adresse und Einrichtung</h3>
           <p style={{ fontSize: 15 }}>
             <strong>Remote Streamable HTTP:</strong> <code>{origin}/mcp</code>
           </p>
@@ -392,7 +353,6 @@ export function ApiMcpPage() {
           </p>
           <pre>{mcpStdioConfig}</pre>
         </div>
-
         <div className="card" style={{ padding: 18 }}>
           <h3>MCP-Tools &amp; Resources der Ablaufplanung (15 von 20 Tools · ohne LLM zuerst)</h3>
           <p className="muted" style={{ fontSize: 13.5, marginTop: 4 }}>
@@ -434,7 +394,57 @@ export function ApiMcpPage() {
             <code>audit_lesson_plan</code>
           </p>
         </div>
+        </div>
+      <div className="split-2" style={{ marginTop: 16, alignItems: 'stretch' }}>
+        <div className="card" style={{ padding: 18 }}>
+          <h3 style={{ marginTop: 0 }}>MCP-Werkzeuge von FMT 3.0</h3>
+          <ul aria-label="MCP-Werkzeuge FMT 3.0" style={{ paddingLeft: 18, fontSize: 15 }}>
+            {FMT3_MCP.map(([name, text]) => (
+              <li key={name}>
+                <code>{name}</code> – {text}
+              </li>
+            ))}
+          </ul>
+        </div>
+        <div className="card" style={{ padding: 18 }}>
+          <h3 style={{ marginTop: 0 }}>Hinweise für KI-Clients</h3>
+          <ul aria-label="Hinweise für KI-Clients" style={{ paddingLeft: 18, fontSize: 15 }}>
+            <li>
+              Nur die Klasse „gestützt“ beschreibt eine Passung.{' '}
+              <span data-zitat>„Zu klären“, „Idee“ und „Konflikt“ nie mit „passt“, „geeignet“ oder „empfohlen“ umschreiben.</span>
+            </li>
+            <li>Keine Aussage über Lernwirksamkeit. Eine Klasse sagt, welche Bedingungen mit Angaben belegt sind.</li>
+            <li>Fehlt die Lernhandlung, die Lehrkraft danach fragen: „{FMT3_RUECKFRAGE_HANDLUNG}“ Nicht raten.</li>
+            <li>Keine Angaben über einzelne Lernende senden oder erfragen; Teilgruppen nur mit Größe und Merkmal.</li>
+            <li>Offene Punkte und die nächste Frage weitergeben, statt fehlende Angaben anzunehmen.</li>
+          </ul>
+        </div>
+      </div>
       </section>
+
+      <h2 id="rest-h" style={{ marginTop: 40, paddingTop: 26, borderTop: '1px solid var(--rule)' }}>
+        REST-API
+      </h2>
+      <Fmt3Teil origin={origin} />
+
+      {/* Die Teile darunter beschreiben die Ablaufplanung; ihre Überschriften stehen eine Stufe tiefer. */}
+      <h2 id="ablaufplanung-h" style={{ marginTop: 40, paddingTop: 26, borderTop: '1px solid var(--rule)' }}>
+        Ablaufplanung (ungeprüfte Ablaufvorlagen)
+      </h2>
+      <p style={{ maxWidth: '76ch' }}>
+        <code>/api/v1</code> und die folgenden MCP-Werkzeuge bedienen den Ablaufplaner aus FMT 2.0/2.1. Was sie als Ablauf
+        liefern, ist eine ungeprüfte Ablaufvorlage (Regel K9): Stufe 2 ist in FMT 3.0 spezifiziert, aber nicht abgenommen.
+        Die Antworten von <code>match</code> (Modus <code>ablauf</code>), <code>plan</code>, <code>assistant/elaborate</code>{' '}
+        und <code>adapt</code> und der gleichnamigen MCP-Werkzeuge sagen das im Feld <code>ablaufvorlage</code>.
+      </p>
+      <p className="muted" style={{ maxWidth: '72ch' }}>
+        {bundle ? `Alle ${katalogZahlenText(bundle.bausteine)}` : 'Alle Unterrichtsmethoden'},{' '}
+        {/* One SKOS file per scheme plus the vocabulary of the function chains (as built in dist-data). */}
+        {bundle ? `${bundle.schemes.length + 1} SKOS-Vokabulare` : 'die SKOS-Vokabulare'}, die deterministische Zuordnung in fünf
+        Stufen mit Passungsregeln (&lt;1 ms, 0 LLM-Tokens) und die Prüfung gegen die Kompositionsregeln R-00 bis R-12 stehen für externe KI-Agents über <strong>MCP</strong> und{' '}
+        <strong>REST / JSON-LD</strong> offen unter <strong>CC BY 4.0 (Jan Schachtschabel)</strong> bereit.
+      </p>
+
 
       <section className="card" style={{ padding: 18, marginTop: 24 }}>
         <h3>REST API &amp; Caching</h3>

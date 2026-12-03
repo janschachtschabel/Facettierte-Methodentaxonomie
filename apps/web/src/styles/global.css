@@ -1488,3 +1488,12 @@ code {
   font-family: var(--display);
   font-size: 14px;
 }
+
+/* Grid children must be allowed to shrink, otherwise a long <pre> or <code> widens the page on narrow screens. */
+.split-2 > * {
+  min-width: 0;
+}
+.page-section p code,
+.page-section li code {
+  overflow-wrap: anywhere;
+}

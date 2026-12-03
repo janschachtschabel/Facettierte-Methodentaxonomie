@@ -547,3 +547,31 @@
   margin: 20px 0 0;
   max-width: 760px;
 }
+
+/* Fließtext der Systematik: lesbare Zeilenlänge, auf breiten Schirmen etwas weiter, damit rechts keine halbe Seite leer bleibt */
+.fmt3-text {
+  max-width: 76ch;
+}
+@media (min-width: 1200px) {
+  .fmt3-systematik .fmt3-text {
+    max-width: 104ch;
+  }
+}
+.fmt3-einstieg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px 40px;
+  align-items: start;
+}
+.fmt3-einstieg .fmt3-text {
+  max-width: 76ch;
+}
+.fmt3-einstieg-karten {
+  display: grid;
+  gap: 14px;
+}
+@media (min-width: 1100px) {
+  .fmt3-einstieg {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
