@@ -1313,3 +1313,27 @@ describe('Arbeitsfläche: Prüfung der Teilgruppen nach Laden und Tausch (W3)', 
     expect(screen.queryByText('noch nicht geprüft')).toBeNull();
   });
 });
+
+describe('Hinweiszeile: Live-Prüfung auf- und zuklappen (Kleinigkeit 7)', () => {
+  it('bei Fehlern zunächst offen; der Knopf klappt wirklich zu und wieder auf', () => {
+    const arrangement = createChainPreset('konzeptaufbau', BUNDLE) as unknown as { ablauf: { haupt: { teile: unknown[] } } };
+    // Nur die erste Phase: die Kette ist nicht gedeckt, ein Fehler der Live-Prüfung (R-04).
+    arrangement.ablauf.haupt.teile = arrangement.ablauf.haupt.teile.slice(0, 1);
+    window.localStorage.setItem(
+      SAVED_SCENARIOS_KEY,
+      JSON.stringify([{ id: 'sc_f', savedAt: '2026-01-01T00:00:00Z', title: 'Fehler', fach: 'Physik', thema: 'Dichte', hinweise: '', arrangement, groups: [], aiDiffByStep: {}, oerByStep: {}, elaboration: null }])
+    );
+    renderPlanner();
+    fireEvent.click(screen.getByRole('button', { name: /Gespeichert \(1\)/ }));
+    fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
+    const knopf = screen.getByRole('button', { name: /✕ \d+ zu prüfen/ });
+    expect(knopf.getAttribute('aria-expanded')).toBe('true');
+    expect(screen.getByText(/^Live-Prüfung/)).toBeTruthy();
+    fireEvent.click(knopf);
+    expect(knopf.getAttribute('aria-expanded')).toBe('false');
+    expect(screen.queryByText(/^Live-Prüfung/)).toBeNull();
+    fireEvent.click(knopf);
+    expect(knopf.getAttribute('aria-expanded')).toBe('true');
+    expect(document.getElementById(knopf.getAttribute('aria-controls')!)).toBeTruthy();
+  });
+});

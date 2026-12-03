@@ -212,7 +212,8 @@ export function PlannerPage() {
 
   const [step, setStep] = useState<PlannerStep>(1);
   const [arrangement, setArrangement] = useState<Arrangement | null>(null);
-  const [showValidationDetails, setShowValidationDetails] = useState(false);
+  // Details der Live-Prüfung: null heißt „von selbst“ (offen, solange es Fehler gibt); ein Klick legt es fest.
+  const [showValidationDetails, setShowValidationDetails] = useState<boolean | null>(null);
   const [viewMode, setViewMode] = useState<'verlaufsplan' | 'partitur'>('verlaufsplan');
   const [resourceTab, setResourceTab] = useState<StudioTab>('oer');
   const [focusedStepKey, setFocusedStepKey] = useState<string | null>(null);
@@ -1364,6 +1365,8 @@ export function PlannerPage() {
 
   const nErr = validation.meldungen.filter((m) => m.schwere === 'Fehler').length;
   const nWarn = validation.meldungen.length - nErr;
+  const pruefDetailsOffen = (showValidationDetails ?? nErr > 0) && explainedMessages.length > 0;
+  const pruefZeile = `${validation.gueltig ? '✓ Ablauf stimmig' : `✕ ${nErr} zu prüfen`}${nWarn > 0 ? ` · ${nWarn} ${nWarn === 1 ? 'Hinweis' : 'Hinweise'}` : ''}`;
   const userLlmActive = isUserLlmConfigured(byok);
   const llmAvailable = Boolean(meta?.llmConfigured || userLlmActive);
   const totalAttachedOer = Object.values(oerByStep).reduce((s, list) => s + list.length, 0);
@@ -2676,16 +2679,23 @@ export function PlannerPage() {
             {hasFlow && (
               <div className="bk-hinweiszeile no-print">
                 <div className="bk-hinweiszeile-kopf">
-                  <button
-                    type="button"
-                    className="bk-btn bk-btn--klein"
-                    aria-expanded={showValidationDetails || nErr > 0}
-                    style={{ color: validation.gueltig ? 'var(--dC)' : 'var(--err)' }}
-                    onClick={() => setShowValidationDetails((s) => !s)}
-                  >
-                    {validation.gueltig ? '✓ Ablauf stimmig' : `✕ ${nErr} zu prüfen`}
-                    {nWarn > 0 ? ` · ${nWarn} ${nWarn === 1 ? 'Hinweis' : 'Hinweise'}` : ''}
-                  </button>
+                  {explainedMessages.length > 0 ? (
+                    // Echtes Auf- und Zuklappen: bei Fehlern zunächst offen, ein Klick klappt zu und wieder auf.
+                    <button
+                      type="button"
+                      className="bk-btn bk-btn--klein"
+                      aria-expanded={pruefDetailsOffen}
+                      aria-controls="bk-pruefdetails"
+                      style={{ color: validation.gueltig ? 'var(--dC)' : 'var(--err)' }}
+                      onClick={() => setShowValidationDetails(!pruefDetailsOffen)}
+                    >
+                      {pruefZeile}
+                    </button>
+                  ) : (
+                    <span className="bk-status" style={{ color: validation.gueltig ? 'var(--dC)' : 'var(--err)' }}>
+                      {pruefZeile}
+                    </span>
+                  )}
                   {ueberZeit > 0 && (
                     <span role="status" style={{ color: 'var(--err)' }}>
                       Der Ablauf braucht {validation.dauerMin} Minuten, angegeben sind {arrangement.kontext?.zeitbudgetMin}. Phasen kürzen oder streichen, oder mehr Zeit angeben.
@@ -2703,8 +2713,8 @@ export function PlannerPage() {
                     </>
                   )}
                 </div>
-                {(showValidationDetails || nErr > 0) && explainedMessages.length > 0 && (
-                  <div style={{ marginTop: 'var(--s3)' }}>
+                {pruefDetailsOffen && (
+                  <div id="bk-pruefdetails" style={{ marginTop: 'var(--s3)' }}>
                     <strong>
                       Live-Prüfung (R-00 bis R-12): {nErr} Fehler, {nWarn} Hinweise
                     </strong>
