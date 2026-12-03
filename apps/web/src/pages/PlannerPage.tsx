@@ -3345,7 +3345,7 @@ export function PlannerPage() {
                 <h2 id="bk-ki-titel">Feinschliff mit KI</h2>
                 <p>
                   Die KI schneidet jede Phase inhaltlich auf dein Thema zu: Aufgaben, Impulse und Beispiele für {thema ? `„${thema}“` : 'dein Thema'}, die
-                  Hinweise für deine Teilgruppen eingeschlossen. Dazu erstellt sie passende Materialien je Phase. Sie läuft erst auf Klick; die Methoden des
+                  Hinweise für deine Teilgruppen eingeschlossen. Dazu erstellt sie Materialien je Phase. Sie läuft erst auf Klick; die Methoden des
                   Ablaufs bleiben dieselben.
                 </p>
                 {!llmAvailable && <p className="muted bk-klein">Ohne verbundene KI bleibt die Vorschau aus dem Katalog; du kannst Tabelle und Text auch von Hand bearbeiten.</p>}
