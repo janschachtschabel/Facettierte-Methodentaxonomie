@@ -347,43 +347,27 @@ export function SystematikPage() {
               So bleibt sichtbar, was eine Methode für eine Anfrage stützt und was dafür noch fehlt.
             </p>
           </div>
-          <div className="fmt3-vorgehen-bild">
-            <GesamtbildGrafik
-              daten={{
-                merkmale: b.merkmale.length,
-                sichten: sichtListe,
-                vokabulare: b.vokabulare.length,
-                eintraege: best.eintraege,
-                aussagen: best.aussagen,
-                geprueft: best.geprueft,
-                klassen: klassenZahl,
-                stufen: abgeleitet.diff.stufen.map((s) => s.titel),
-                ketten: katalog?.ketten.length,
-                lernzustaende: katalog ? valuesOf('lernzustand').length : undefined
-              }}
-            />
-          </div>
-        </div>
-        <div className="fmt3-zusagen-reihe">
-          <div className="card" style={{ padding: 16 }}>
-            <h3 style={{ marginTop: 0 }}>Was FMT {b.version} kann</h3>
-            <ul className="fmt3-kartenliste">
-              <li>Methoden nach einem geschlossenen Eingabevertrag suchen und je Methode eine Zusageklasse mit Gründen nennen.</li>
-              <li>Offene Punkte, Vorbehalte mit ihrer Ursache und die eine nächste Rückfrage benennen.</li>
-              <li>Anpassungen für Teilgruppen in der Reihenfolge E50 prüfen, mit drei getrennten Befunden.</li>
-              <li>Jede Angabe mit Träger, Rolle, Herkunft und Prüfstand ausweisen.</li>
-            </ul>
-          </div>
-          <div className="card" style={{ padding: 16 }}>
-            <h3 style={{ marginTop: 0 }}>Was FMT {b.version} nicht zusagt</h3>
-            <ul aria-label="Zusagegrenzen" className="fmt3-kartenliste">
-              {Object.entries(uiT.zusagegrenzen).map(([k, v]) => (
-                <li key={k}>{k === 'profil' ? `Profil: ${v}.` : v}</li>
-              ))}
-              <li>
-                Alle {zahl(best.aussagen)} Aussagen der Methodendatenbank sind {ungeprueft}.
-              </li>
-            </ul>
+          <div className="fmt3-einstieg-karten">
+            <div className="card" style={{ padding: 16 }}>
+              <h3 style={{ marginTop: 0 }}>Was FMT {b.version} kann</h3>
+              <ul className="fmt3-kartenliste">
+                <li>Methoden nach einem geschlossenen Eingabevertrag suchen und je Methode eine Zusageklasse mit Gründen nennen.</li>
+                <li>Offene Punkte, Vorbehalte mit ihrer Ursache und die eine nächste Rückfrage benennen.</li>
+                <li>Anpassungen für Teilgruppen in der Reihenfolge E50 prüfen, mit drei getrennten Befunden.</li>
+                <li>Jede Angabe mit Träger, Rolle, Herkunft und Prüfstand ausweisen.</li>
+              </ul>
+            </div>
+            <div className="card" style={{ padding: 16 }}>
+              <h3 style={{ marginTop: 0 }}>Was FMT {b.version} nicht zusagt</h3>
+              <ul aria-label="Zusagegrenzen" className="fmt3-kartenliste">
+                {Object.entries(uiT.zusagegrenzen).map(([k, v]) => (
+                  <li key={k}>{k === 'profil' ? `Profil: ${v}.` : v}</li>
+                ))}
+                <li>
+                  Alle {zahl(best.aussagen)} Aussagen der Methodendatenbank sind {ungeprueft}.
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
@@ -489,11 +473,29 @@ export function SystematikPage() {
 
       {/* 4 Verträge */}
       <Abschnitt id="vertraege" titel="Drei Verträge: Anfrage, Katalog, Plan">
+        <div className="fmt3-einstieg">
         <p className="fmt3-text">
           Die Systematik trennt, wer etwas sagt. Die Lehrkraft sagt in der Anfrage, was verlangt und was gegeben ist. Die
           Methodendatenbank sagt, was eine Methode bietet und braucht. Ein Plan würde sagen, was ein ganzer Ablauf zusagt. Alle
           drei verwenden dieselben Merkmale; deshalb lassen sie sich gegeneinander prüfen.
         </p>
+        <div className="fmt3-vorgehen-bild">
+            <GesamtbildGrafik
+              daten={{
+                merkmale: b.merkmale.length,
+                sichten: sichtListe,
+                vokabulare: b.vokabulare.length,
+                eintraege: best.eintraege,
+                aussagen: best.aussagen,
+                geprueft: best.geprueft,
+                klassen: klassenZahl,
+                stufen: abgeleitet.diff.stufen.map((s) => s.titel),
+                ketten: katalog?.ketten.length,
+                lernzustaende: katalog ? valuesOf('lernzustand').length : undefined
+              }}
+            />
+        </div>
+        </div>
         <VertraegeGrafik daten={abgeleitet.vertraege} />
       </Abschnitt>
 

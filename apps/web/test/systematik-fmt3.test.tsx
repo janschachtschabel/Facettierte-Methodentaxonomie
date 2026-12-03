@@ -117,7 +117,7 @@ describe('Systematik nach FMT 3.0', () => {
     for (const w of ['löst ab', 'abgelöst', 'Altwert', 'alten Facetten', 'Frühere Facetten']) expect(t, w).not.toContain(w);
   }, 60_000);
 
-  it('Worum es geht: fünf Bausteine mit Sprung zum Abschnitt, daneben das Gesamtbild; Zusagegrenzen wörtlich', () => {
+  it('Worum es geht: fünf Bausteine mit Sprung zum Abschnitt, Zusagegrenzen wörtlich; das Bild zum Vorgehen steht weiter unten bei den Verträgen', () => {
     zeige();
     const sec = document.getElementById('einstieg')!;
     const bausteine = sec.querySelector('dl[aria-label="Bausteine der Systematik"]') as HTMLElement;
@@ -131,7 +131,9 @@ describe('Systematik nach FMT 3.0', () => {
     ]);
     for (const a of links) expect(document.getElementById(a.getAttribute('href')!.slice(1)), a.textContent ?? '').not.toBeNull();
     expect(bausteine.textContent).toContain('Träger, Rolle, Herkunft und Prüfstand');
-    expect(within(sec).getByRole('figure', { name: 'Grafik: FMT auf einen Blick' })).toBeTruthy();
+    // The top of the page is about the taxonomy only; how request, catalogue and plan work together follows further down.
+    expect(within(sec).queryByRole('figure', { name: 'Grafik: FMT auf einen Blick' })).toBeNull();
+    expect(within(document.getElementById('vertraege')!).getByRole('figure', { name: 'Grafik: FMT auf einen Blick' })).toBeTruthy();
     const grenzen = within(sec).getByRole('list', { name: 'Zusagegrenzen' });
     for (const [k, v] of Object.entries(FMT3.uiTexte.zusagegrenzen)) expect(grenzen.textContent, k).toContain(v);
     expect(grenzen.textContent).toContain(`Alle ${bestand(FMT3).aussagen.toLocaleString('de-DE')} Aussagen der Methodendatenbank sind ungeprüft.`);
