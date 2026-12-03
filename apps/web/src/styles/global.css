@@ -215,6 +215,22 @@ textarea {
   list-style: none;
 }
 
+.chips > .chip-info {
+  display: flex;
+  align-items: center;
+}
+/* Überschrift mit Info-Knopf daneben (der Knopf steht außerhalb der Überschrift, damit ihr Name gleich bleibt). */
+.titel-mit-info {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0 2px;
+  margin-bottom: 8px;
+}
+.titel-mit-info > :is(h1, h2, h3, h4) {
+  margin-bottom: 0;
+}
+
 .chip {
   font-family: var(--display);
   font-size: 13.5px;

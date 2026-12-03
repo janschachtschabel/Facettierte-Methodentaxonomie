@@ -9,6 +9,7 @@ import { fmt3, istHilfe, type Baustein, type FacetMeta } from '@fmt/core';
 import { eignungNachWFeld } from '../planner/methodeRaster.js';
 import { EVIDENZBEZUG_KURZ } from '../planner/evidenz.js';
 import '../styles/fmt3-anzeige.css';
+import { InfoKnopf } from '../components/InfoKnopf.js';
 
 /** Empty view in the comparison: named honestly, not hidden. */
 export const SICHT_OHNE_AUSSAGE_BEIDE = 'Für diese Sicht gibt es an beiden Methoden noch keine Aussage.';
@@ -24,6 +25,12 @@ function Werte({ werte }: { werte: string[] }) {
     </ul>
   );
 }
+
+/** Erklärung des Altbestands (früher als Absatz unter der Überschrift). */
+export const ALTBESTAND_INFO = 'Angaben aus FMT 2.1, die FMT 3.0 nicht als Merkmal trägt. Der Ablaufplaner liest sie weiter.';
+/** Lesehilfe zum Radar (früher als Kleingedrucktes unter der Grafik). */
+export const RADAR_INFO =
+  'Ordinale Achsen (A2 Engagement, B1 Anleitung, B2 Steuerung) zeigen die Ausprägungsstärke; kategoriale Achsen zeigen die Funktions-/Format-Bandbreite. Exakte Werte stehen in der Tabelle oben.';
 
 export function ComparePage() {
   const { bundle, blocksById, search, labelOf, comparePair, setComparePair } = useCatalog();
@@ -183,10 +190,10 @@ export function ComparePage() {
       </section>
 
       <section style={{ marginTop: 32 }}>
-        <h2>Weitere Angaben (Altbestand)</h2>
-        <p className="muted" style={{ maxWidth: '72ch', fontSize: 14.5 }}>
-          Angaben aus FMT 2.1, die FMT 3.0 nicht als Merkmal trägt. Der Ablaufplaner liest sie weiter.
-        </p>
+        <div className="titel-mit-info">
+          <h2>Weitere Angaben (Altbestand)</h2>
+          <InfoKnopf thema="Weitere Angaben (Altbestand)">{ALTBESTAND_INFO}</InfoKnopf>
+        </div>
         <div className="scroll">
           <table>
             <thead>
@@ -222,7 +229,12 @@ export function ComparePage() {
           </summary>
           <div className="split-2" style={{ marginTop: 12 }}>
             <div className="card" style={{ padding: 18 }}>
-              <h3 style={{ textAlign: 'center' }}>Dual-Profil-Overlay (13 Facetten)</h3>
+              <div className="titel-mit-info" style={{ justifyContent: 'center' }}>
+                <h3>Dual-Profil-Overlay (13 Facetten)</h3>
+                <InfoKnopf thema="Lesehilfe Radar" rechts>
+                  {RADAR_INFO}
+                </InfoKnopf>
+              </div>
               <ProfileRadarSvg baustein={a} compareWith={b} facetten={bundle.facetten} mode="full" />
               <div style={{ display: 'flex', justifyContent: 'center', gap: 18, fontFamily: 'var(--display)', fontSize: 14, marginTop: 8, flexWrap: 'wrap' }}>
                 <span>
@@ -232,9 +244,6 @@ export function ComparePage() {
                   <strong style={{ color: 'var(--dD)' }}>╌╌</strong> {b.name} <EvidenceBadge grade={search.bestGrade(b)} />
                 </span>
               </div>
-              <p className="muted" style={{ fontSize: 12, textAlign: 'center', margin: '8px 0 0' }}>
-                Lesehilfe Radar: Ordinale Achsen (A2 Engagement, B1 Anleitung, B2 Steuerung) zeigen die Ausprägungsstärke; kategoriale Achsen zeigen die Funktions-/Format-Bandbreite. Exakte Werte stehen in der Tabelle oben.
-              </p>
             </div>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
               <div className="card" style={{ padding: 16 }}>

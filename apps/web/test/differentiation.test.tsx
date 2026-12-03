@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import type { CatalogBundle } from '@fmt/core';
 import { DifferentiationPage } from '../src/pages/DifferentiationPage.js';
@@ -11,6 +11,14 @@ import { ACTIVE_PLANNER_DRAFT_KEY, DIFF_HANDOFF_KEY } from '../src/planner/scena
 import { buildScenarioRows, STANDARD_LEARNER_GROUPS, type LearnerGroup } from '../src/planner/scenarioModel.js';
 import { createChainPreset } from './kettenVorlage.js';
 import { useState } from 'react';
+
+/** Öffnet den Info-Knopf „Info: <thema>“ und gibt den Text seiner Karte zurück. */
+function infoText(thema: string, wurzel: HTMLElement = document.body): string {
+  const knopf = within(wurzel).getAllByRole('button', { name: `Info: ${thema}` })[0];
+  fireEvent.click(knopf);
+  return document.getElementById(knopf.getAttribute('aria-controls')!)!.textContent ?? '';
+}
+
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const BUNDLE = JSON.parse(
@@ -69,6 +77,8 @@ describe('DifferentiationPage (/differenzierung)', () => {
     expect(sysCheckbox.checked).toBe(false);
     fireEvent.click(sysCheckbox);
     expect(sysCheckbox.checked).toBe(true);
+    // Die Erklärung stand früher nur im title des Felds; jetzt hinter dem Info-Knopf.
+    expect(infoText('Schul- und Systemmaßnahmen')).toMatch(/Förderstunden/);
   });
 
   it('Matrixwert statt „Passung“: neutrale Marke mit Erklärtext, Herkunft einmal je Abschnitt, keine „passenden FMT-Methoden“', async () => {
@@ -81,11 +91,13 @@ describe('DifferentiationPage (/differenzierung)', () => {
     expect(screen.queryByText(/Passung ≥/)).toBeNull();
     const marken = screen.getAllByText(/^Matrixwert ≥ \+\d+ %$/);
     expect(marken.length).toBeGreaterThan(0);
-    for (const m of marken) expect(m.getAttribute('title')).toBe(MATRIX_TITEL);
-    expect(screen.getAllByText(MATRIX_HINWEIS).length).toBe(1);
+    // Der Erklärtext steht nicht mehr als title an jeder Marke, sondern einmal hinter dem Info-Knopf „Matrixwert“.
+    for (const m of marken) expect(m.getAttribute('title')).toBeNull();
+    expect(infoText('Matrixwert')).toBe(MATRIX_TITEL);
+    expect(screen.getAllByText(MATRIX_HINWEIS, { exact: false }).length).toBe(1);
     fireEvent.click(screen.getByRole('tab', { name: /Gesamtansicht/i }));
     // je Abschnitt (Basis, Zielkonflikte, Teilgruppen, Phasen) genau einmal
-    expect(screen.getAllByText(MATRIX_HINWEIS).length).toBe(4);
+    expect(screen.getAllByText(MATRIX_HINWEIS, { exact: false }).length).toBe(4);
     const text = document.body.textContent ?? '';
     expect(text).not.toMatch(/passende FMT-Methoden/i);
     expect(text).not.toMatch(/Schritt 3/);

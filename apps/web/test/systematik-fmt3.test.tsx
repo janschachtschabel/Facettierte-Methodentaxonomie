@@ -7,6 +7,14 @@ import { SystematikPage } from '../src/pages/SystematikPage.js';
 import { TRAEGER_GRUPPEN, TRAEGER_KLARTEXT, bestand, verboteneWendungen } from '../src/components/fmt3/systematik/daten.js';
 import { FMT3, MitFmt3, ROOT } from './fmt3-hilfe.js';
 
+/** Öffnet den Info-Knopf „Info: <thema>“ und gibt den Text seiner Karte zurück. */
+function infoText(thema: string, wurzel: HTMLElement = document.body): string {
+  const knopf = within(wurzel).getAllByRole('button', { name: `Info: ${thema}` })[0];
+  fireEvent.click(knopf);
+  return document.getElementById(knopf.getAttribute('aria-controls')!)!.textContent ?? '';
+}
+
+
 const BUNDLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8')) as CatalogBundle;
 const DATA = { ...BUNDLE, VERSION: BUNDLE.version } as unknown as FmtData;
 const CATALOG = {
@@ -206,4 +214,17 @@ describe('Systematik nach FMT 3.0', () => {
       expect(f.querySelector('figcaption')?.textContent).toBeTruthy();
     });
   });
+});
+
+describe('Info-Knöpfe in der Systematik (Runde 3, Aufgabe 2)', () => {
+  it('Filter „Träger“ erklärt sich über „Info: Träger“; die Seite trägt kein Wissen mehr im title', async () => {
+    const { TRAEGER_INFO } = await import('../src/components/fmt3/systematik/MerkmaleTabelle.js');
+    zeige();
+    expect(screen.getByLabelText('Träger').tagName).toBe('SELECT');
+    expect(infoText('Träger')).toBe(TRAEGER_INFO);
+    const mitTitel = [...document.querySelectorAll('[title]')].filter((e) => !e.closest('svg'));
+    expect(mitTitel.map((e) => e.getAttribute('title'))).toEqual([]);
+    // Das Zeichen ⊃ der Lernzustände nennt Hilfsmitteln ausgeschrieben „impliziert“.
+    expect([...document.querySelectorAll('.sr-only')].some((e) => e.textContent === 'impliziert')).toBe(true);
+  }, 60_000);
 });

@@ -12,6 +12,7 @@ import {
   type MeasureLevel
 } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
+import { InfoKnopf } from '../components/InfoKnopf.js';
 import { ANTWORT_TITEL, TeilgruppenEntscheidung } from '../components/TeilgruppenEntscheidung.js';
 import { pruefungAusAnpassung } from '../planner/differentiationFlow.js';
 import { useFmt3 } from '../data/Fmt3Context.js';
@@ -183,7 +184,7 @@ export const OHNE_PLAN_3 = 'Die Prüfung nach FMT 3.0 braucht einen Ablauf mit M
 export const MATRIX_HINWEIS =
   'Die Prozentwerte stammen aus der Differenzierungsmatrix der Version 2. Sie sind keine geprüfte Eignung.';
 
-/** Erklärtext der Marke „Matrixwert“ (title). */
+/** Erklärtext der Marke „Matrixwert“ (Info-Knopf). */
 export const MATRIX_TITEL =
   'Normalisierter Passungswert aus der Differenzierungsmatrix (-100 % bis +100 %), keine empirische Effektstärke.';
 
@@ -668,11 +669,15 @@ export function DifferentiationPage() {
               type="button"
               className={`diff-segmented-btn ${inputMode === 'saved' ? 'is-active' : ''}`}
               disabled={savedScenarios.length === 0}
-              title={savedScenarios.length === 0 ? 'Noch kein Szenario im Baukasten gespeichert' : 'Gespeichertes Baukasten-Szenario laden'}
               onClick={() => switchMode('saved')}
             >
               Gespeichert ({savedScenarios.length})
             </button>
+            <InfoKnopf thema="Gespeichert">
+              {savedScenarios.length === 0
+                ? 'Lädt ein im Baukasten gespeichertes Szenario. Noch ist keins gespeichert, darum ist die Wahl gesperrt.'
+                : 'Lädt ein im Baukasten gespeichertes Szenario.'}
+            </InfoKnopf>
           </div>
           {!livePlannerDraft && (
             <Link to="/planer" className="muted" style={{ fontSize: 13.5 }}>
@@ -861,17 +866,19 @@ export function DifferentiationPage() {
               <input type="checkbox" checked={ohneKI} onChange={(e) => setOhneKI(e.target.checked)} />
               Ohne KI
             </label>
-            <label
-              style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}
-              title="Zeigt zusätzlich schulorganisatorische Maßnahmen (z. B. Förderstunden, Notenvergabe), die über eine Einzelstunde hinausgehen."
-            >
-              <input
-                type="checkbox"
-                checked={includeSystemMeasures}
-                onChange={(e) => setIncludeSystemMeasures(e.target.checked)}
-              />
-              Auch Schul-/Systemmaßnahmen anzeigen
-            </label>
+            <span style={{ display: 'inline-flex', alignItems: 'center' }}>
+              <label style={{ display: 'inline-flex', alignItems: 'center', gap: 6, cursor: 'pointer' }}>
+                <input
+                  type="checkbox"
+                  checked={includeSystemMeasures}
+                  onChange={(e) => setIncludeSystemMeasures(e.target.checked)}
+                />
+                Auch Schul-/Systemmaßnahmen anzeigen
+              </label>
+              <InfoKnopf thema="Schul- und Systemmaßnahmen">
+                Zeigt zusätzlich schulorganisatorische Maßnahmen (z. B. Förderstunden, Notenvergabe), die über eine Einzelstunde hinausgehen.
+              </InfoKnopf>
+            </span>
           </div>
         </details>
       </section>
@@ -1074,7 +1081,10 @@ export function DifferentiationPage() {
                 <p className="diff-section-lead">
                   Laut Matrix für alle {result.kontext.anzahlTeilgruppen} Teilgruppen zugleich hilfreich – einmal einplanen, gilt für die ganze Klasse.
                 </p>
-                <p className="diff-matrix-hinweis">{MATRIX_HINWEIS}</p>
+                <p className="diff-matrix-hinweis">
+                  {MATRIX_HINWEIS}
+                  <InfoKnopf thema="Matrixwert">{MATRIX_TITEL}</InfoKnopf>
+                </p>
 
                 {result.udlBasis.length === 0 ? (
                   <p className="muted" style={{ marginTop: 12 }}>
@@ -1086,7 +1096,7 @@ export function DifferentiationPage() {
                       <article key={u.id} className="diff-item-card">
                         <div className="diff-item-head">
                           <strong style={{ fontSize: 15.5, lineHeight: 1.3 }}>{u.name}</strong>
-                          <span className="diff-pill" title={MATRIX_TITEL}>
+                          <span className="diff-pill">
                             Matrixwert ≥ +{u.minNormalizedScore} %
                           </span>
                         </div>
@@ -1297,14 +1307,19 @@ export function DifferentiationPage() {
 
                       {p.passendeFmtMethoden.length > 0 && (
                         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', fontSize: 13 }}>
-                          <span className="muted" style={{ fontWeight: 600 }}>Methoden mit dieser Lernfunktion (Version 2, ungeprüft):</span>
+                          <span className="muted" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>
+                            Methoden mit dieser Lernfunktion (Version 2, ungeprüft)
+                            <InfoKnopf thema={`Methoden für ${p.phaseLabel}`}>
+                              {p.passendeFmtMethoden.map((m) => `${m.name}: ${m.grund}`).join(' · ')}
+                            </InfoKnopf>
+                            :
+                          </span>
                           {p.passendeFmtMethoden.map((m) => (
                             <Link
                               key={m.kennung}
                               to={`/methoden/${m.kennung}`}
                               className="diff-pill diff-pill-info"
                               style={{ textDecoration: 'none' }}
-                              title={m.grund}
                             >
                               {m.name} ({m.dauerMin}–{m.dauerMax} Min.{m.evidenzgrad ? `, Grad ${m.evidenzgrad}` : ''})
                             </Link>

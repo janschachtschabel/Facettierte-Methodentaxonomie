@@ -24,12 +24,13 @@ const SICHT_ERSATZ: Record<string, { label: string; w: string[] }> = {
 };
 
 /**
- * Small mark next to a filter: which data it reads. Short text on screen, the full text for screen readers and as
- * tooltip; the panel note explains the marks once. The field names the mark with aria-describedby.
+ * Small mark next to a filter: which data it reads. Short text on screen, the full text for screen readers (no title:
+ * a tooltip is out of reach on keyboard and touch); the panel note explains the marks once. The field names the mark
+ * with aria-describedby.
  */
 function Kennz({ id, kurz, lang }: { id: string; kurz: string; lang: string }) {
   return (
-    <span className="kat-kennz" id={id} title={lang}>
+    <span className="kat-kennz" id={id}>
       <span aria-hidden="true">{kurz}</span>
       <span className="sr-only">{lang}</span>
     </span>
@@ -40,6 +41,10 @@ function Kennz({ id, kurz, lang }: { id: string; kurz: string; lang: string }) {
  * Lernstand nach der Methode (Nachbedingung, Filter „liefert“). Das Gegenstück wäre die Voraussetzung (Lernstand davor);
  * dafür hat der Katalog keinen Filter.
  */
+/** Erklärung des Fachbereichsfilters (früher nur als title am Feld). */
+export const FACHBEREICH_INFO =
+  'Zeigt Methoden dieses Fachbereichs und fachübergreifende Methoden; Methoden, die für den Fachbereich ausgeschlossen sind, fallen weg. Altwert aus FMT 2.1.';
+
 export const ERGEBNIS_LABEL = 'Ergebnis (Lernstand danach)';
 export const ERGEBNIS_INFO =
   'Der Lernstand, den die Methode nach ihrer Beschreibung hinterlässt; das Gegenstück ist die Voraussetzung, also der Lernstand davor.';
@@ -153,10 +158,10 @@ export function CatalogPage() {
       {info && <InfoKnopf thema={label}>{info}</InfoKnopf>}
     </span>
   );
-  const auswahl = (o: { key: string; label: string; werte: Wert[]; leer?: string; kennz?: [string, string]; title?: string; info?: string; disabled?: boolean }) => {
+  const auswahl = (o: { key: string; label: string; werte: Wert[]; leer?: string; kennz?: [string, string]; info?: string; disabled?: boolean }) => {
     const id = `kat-${o.key}`;
     return (
-      <div className="kat-feld" title={o.title}>
+      <div className="kat-feld">
         {feldKopf(id, o.label, o.kennz, o.info)}
         <select
           id={id}
@@ -176,12 +181,12 @@ export function CatalogPage() {
       </div>
     );
   };
-  const zahlFeld = (o: { key: string; label: string; min: number; placeholder: string; title?: string }) => {
+  const zahlFeld = (o: { key: string; label: string; min: number; placeholder: string; info?: string }) => {
     const id = `kat-${o.key}`;
     const v = filters[o.key];
     return (
-      <div className="kat-feld" title={o.title}>
-        {feldKopf(id, o.label)}
+      <div className="kat-feld">
+        {feldKopf(id, o.label, undefined, o.info)}
         <input
           id={id}
           type="number"
@@ -314,23 +319,28 @@ export function CatalogPage() {
 
         {/* Methods carry a phase, helps support learners inside a method */}
         <div className="kat-artzeile">
-          <ul className="kat-segment" role="group" aria-label="Methoden / Hilfen">
-            <li>
-              <button type="button" aria-pressed={!activeArt} onClick={() => setFilter('eintragsart', '')}>
-                Methoden und Hilfen <span className="kat-anzahl">({bundle.bausteine.length})</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" aria-pressed={activeArt === 'methode'} onClick={() => setFilter('eintragsart', activeArt === 'methode' ? '' : 'methode')}>
-                Methoden <span className="kat-anzahl">({bundle.bausteine.length - hilfenAnzahl})</span>
-              </button>
-            </li>
-            <li>
-              <button type="button" aria-pressed={activeArt === 'hilfe'} title={HILFE_TITEL} onClick={() => setFilter('eintragsart', activeArt === 'hilfe' ? '' : 'hilfe')}>
-                Hilfen <span className="kat-anzahl">({hilfenAnzahl})</span>
-              </button>
-            </li>
-          </ul>
+          <div className="kat-artkopf">
+            <ul className="kat-segment" role="group" aria-label="Methoden / Hilfen">
+              <li>
+                <button type="button" aria-pressed={!activeArt} onClick={() => setFilter('eintragsart', '')}>
+                  Methoden und Hilfen <span className="kat-anzahl">({bundle.bausteine.length})</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" aria-pressed={activeArt === 'methode'} onClick={() => setFilter('eintragsart', activeArt === 'methode' ? '' : 'methode')}>
+                  Methoden <span className="kat-anzahl">({bundle.bausteine.length - hilfenAnzahl})</span>
+                </button>
+              </li>
+              <li>
+                <button type="button" aria-pressed={activeArt === 'hilfe'} onClick={() => setFilter('eintragsart', activeArt === 'hilfe' ? '' : 'hilfe')}>
+                  Hilfen <span className="kat-anzahl">({hilfenAnzahl})</span>
+                </button>
+              </li>
+            </ul>
+            <InfoKnopf thema="Hilfen" rechts>
+              {HILFE_TITEL}
+            </InfoKnopf>
+          </div>
           <div className="kat-ansatzzeile">
             <span className="kat-ansatz-titel" aria-hidden="true">
               Ansatz
@@ -345,7 +355,7 @@ export function CatalogPage() {
             label: 'Lernhandlung',
             werte: actions.map((t) => ({ id: t.id, label: `${t.pref_label_de} (${handlungZahl.get(t.id) ?? 0})` })),
             kennz: KENNZ_NEU,
-            title: 'Lernhandlung (F03): Setzung im Pilot oder Vorschlag, beides ungeprüft',
+            info: 'Lernhandlung (F03): an der Methode als Setzung im Pilot oder als Vorschlag, beides ungeprüft. In der Methodensuche des Baukastens wirken Vorschläge nie als Filter.',
             disabled: !f3.fmt3
           })}
           {auswahl({
@@ -354,10 +364,10 @@ export function CatalogPage() {
             leer: 'alle',
             werte: valuesOf('fachbereich').filter((w) => w.id !== 'uebergreifend'),
             kennz: KENNZ_ALT(),
-            title: 'Zeigt Methoden dieses Fachbereichs und fachübergreifende Methoden, ohne die dafür ungeeigneten'
+            info: FACHBEREICH_INFO
           })}
           {zahlFeld({ key: 'maxDauer', label: 'Zeitbudget (min)', min: 0, placeholder: 'verfügbar' })}
-          {auswahl({ key: 'raum', label: 'Raum', werte: valuesOf('raumtyp'), title: 'Zeigt Methoden, deren Raumbedarf dieser Raum deckt' })}
+          {auswahl({ key: 'raum', label: 'Raum', werte: valuesOf('raumtyp'), info: 'Zeigt Methoden, deren Raumbedarf dieser Raum deckt.' })}
           <button
             type="button"
             className="bk-btn kat-weitere-knopf"
@@ -374,8 +384,7 @@ export function CatalogPage() {
 
         {f3Filter.lernhandlung && (
           <p className="muted filter-hinweis" data-testid="lernhandlung-hinweis">
-            Lernhandlungen stehen an der Methode als Setzung (Pilot) oder als Vorschlag; beides ist ungeprüft. Der Filter
-            grenzt hier nur die Liste ein. In der Methodensuche wirken Vorschläge nie als Filter.
+            Der Filter grenzt nur diese Liste ein; Setzung (Pilot) und Vorschlag sind beide ungeprüft.
           </p>
         )}
         {(f3.loading || f3.error) && (
@@ -399,8 +408,11 @@ export function CatalogPage() {
             <fieldset className="filter-gruppe">
               {legende('participants')}
               <div className="kat-raster">
-                <fieldset className="kat-kreuze" title="Zeigt nur Methoden, bei denen die Lernenden das nicht brauchen (Schriftbedarf)">
-                  <legend className="kat-feld-kopf">Lesen und Schreiben</legend>
+                <fieldset className="kat-kreuze">
+                  <legend className="kat-feld-kopf">
+                    Lesen und Schreiben
+                    <InfoKnopf thema="Lesen und Schreiben">Zeigt nur Methoden, bei denen die Lernenden das nicht brauchen (Schriftbedarf).</InfoKnopf>
+                  </legend>
                   <label className="kat-kreuz">
                     <input type="checkbox" checked={ohneSchrift.includes('lesen')} onChange={(e) => toggleSchrift('lesen', e.target.checked)} />
                     ohne Lesen
@@ -437,8 +449,8 @@ export function CatalogPage() {
             <fieldset className="filter-gruppe">
               {legende('resources')}
               <div className="kat-raster">
-                {auswahl({ key: 'raumbedarf', label: 'Braucht im Raum', werte: valuesOf('raumbedarf'), title: 'Zeigt Methoden, die diese Raumeigenschaft brauchen' })}
-                {auswahl({ key: 'ohneRaumbedarf', label: 'Ohne Bedarf an', werte: valuesOf('raumbedarf'), title: 'Lässt Methoden weg, die diese Raumeigenschaft brauchen' })}
+                {auswahl({ key: 'raumbedarf', label: 'Braucht im Raum', werte: valuesOf('raumbedarf'), info: 'Zeigt Methoden, die diese Raumeigenschaft brauchen.' })}
+                {auswahl({ key: 'ohneRaumbedarf', label: 'Ohne Bedarf an', werte: valuesOf('raumbedarf'), info: 'Lässt Methoden weg, die diese Raumeigenschaft brauchen.' })}
                 {auswahl({ key: 'maxTechnik', label: 'Technik höchstens', werte: valuesOf('technikbedarf') })}
               </div>
             </fieldset>
@@ -446,7 +458,7 @@ export function CatalogPage() {
             <fieldset className="filter-gruppe">
               {legende('time')}
               <div className="kat-raster">
-                {zahlFeld({ key: 'termine', label: 'Termine verfügbar', min: 1, placeholder: 'z. B. 1', title: 'Lässt Methoden weg, die mehr Termine brauchen (termineMin)' })}
+                {zahlFeld({ key: 'termine', label: 'Termine verfügbar', min: 1, placeholder: 'z. B. 1', info: 'Lässt Methoden weg, die mehr Termine brauchen, als du angibst.' })}
                 {auswahl({ key: 'raumzeit', label: 'Raum-Zeit-Modus', werte: valuesOf('raumzeit'), kennz: KENNZ_ALT('C3, in 3.0: F26, F27') })}
               </div>
             </fieldset>
@@ -461,7 +473,7 @@ export function CatalogPage() {
                   label: 'Stand in FMT 3.0',
                   leer: 'alle',
                   werte: (['pilot', 'vorschlag', 'nein'] as const).map((s) => ({ id: s, label: STAND3_LABEL[s] })),
-                  title: 'Suchfähigkeit in der Methodendatenbank 3.0',
+                  info: 'Suchfähigkeit in der Methodendatenbank 3.0: Lernhandlung gesetzt (Pilot), nur als Vorschlag oder keine Lernhandlung.',
                   disabled: !f3.fmt3
                 })}
                 {auswahl({
@@ -560,13 +572,11 @@ export function CatalogPage() {
                     <MethodPictogram type={b.piktogramm} />
                     <div>
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6, flexWrap: 'wrap' }}>
-                        <span className="range-badge" title={`FMT-Granularitätsebene ${b.reichweite.toUpperCase()}`}>
+                        <span className="range-badge">
                           {GRANULARITY_READABLE[b.reichweite] || b.reichweite.toUpperCase()}
                         </span>
                         {istHilfe(b) && (
-                          <span className="status-badge" title={HILFE_TITEL}>
-                            Hilfe
-                          </span>
+                          <span className="status-badge">Hilfe</span>
                         )}
                         {b.komposit && <span className="status-badge">Container</span>}
                         {b.ki && <span className="status-badge">KI</span>}
@@ -674,9 +684,7 @@ export function CatalogPage() {
                   </td>
                   <td style={{ whiteSpace: 'nowrap' }}>
                     {istHilfe(b) ? (
-                      <span className="muted" title={HILFE_TITEL}>
-                        Hilfe
-                      </span>
+                      <span className="muted">Hilfe</span>
                     ) : (
                       <button type="button" className="btn btn-sm" onClick={() => addToPlanner(b.kennung)}>
                         + Baukasten
