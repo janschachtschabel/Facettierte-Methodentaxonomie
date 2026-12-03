@@ -156,6 +156,8 @@ describe('Zeitleiste', () => {
     // Der Zähler zählt auch die Wiederkehr; sie nennt die Gruppe unter „Außerhalb des Hauptablaufs“.
     expect(screen.getByText('3 Abweichungen, 2 offen')).toBeTruthy();
     expect(screen.getByRole('button', { name: /Wochenrückblick/ }).textContent).toContain('anders für DaZ');
+    // Mit Phasen außerhalb des Hauptablaufs sagt die Spur „Alle“, welche Summe sie zeigt (Kleinigkeit 8).
+    expect(screen.getByText('3 Phasen · 43 min im Hauptablauf')).toBeTruthy();
   });
 
   it('Schalter je Spur (role="switch", fester Name, Zustand in aria-checked) und Anzahl der Lernenden mit Gruppennamen', () => {

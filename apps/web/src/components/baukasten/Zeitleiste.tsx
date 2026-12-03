@@ -96,7 +96,9 @@ export function Zeitleiste({
           <div className="bk-spurname">
             <span>
               Alle
-              <small>{haupt.length === 1 ? '1 Phase' : `${haupt.length} Phasen`} · {modell.gesamt} min</small>
+              <small>
+                {haupt.length === 1 ? '1 Phase' : `${haupt.length} Phasen`} · {modell.gesamt} min{modell.neben.length ? ' im Hauptablauf' : ''}
+              </small>
             </span>
           </div>
           <div
@@ -268,7 +270,10 @@ export function Zeitleiste({
               onClick={() => onWahl(n.key)}
             >
               <span data-katalogtext>{n.name}</span>
-              <span className="muted">· {n.art === 'wiederkehr' ? 'Wiederkehr' : 'Begleitstrang'}</span>
+              <span className="muted">
+                · {n.art === 'wiederkehr' ? 'Wiederkehr' : 'Begleitstrang'}
+                {n.minuten > 0 ? <span className="bk-num">, {n.minuten} min</span> : null}
+              </span>
               {anders.length ? <span className="muted">· anders für {anders.map((a) => a.gruppe.label).join(', ')}</span> : null}
             </button>
             );

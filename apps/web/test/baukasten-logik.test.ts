@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
 import { createMatcher, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
 import type { Arrangement, Baustein, MatchResult, PhasenAntwort, ReplacementCandidate } from '@fmt/core';
-import { linealMarken, naechsterIndex, spaltenVorlage, zeitleistenModell } from '../src/planner/zeitleiste.js';
+import { linealMarken, naechsterIndex, spaltenVorlage, zeitleistenModell, zeitSummen } from '../src/planner/zeitleiste.js';
 import { ablehnSchluessel, teilgruppenSpur, zellenAn } from '../src/planner/teilgruppenSpur.js';
 import { ablaufNachRollen, BEGLEITUNG_LEHRKRAFT, rolleVonSchritt, rollenZeilen, schritteNachRollen } from '../src/planner/ablaufRollen.js';
 import { ablaufSchritte, andereZusammenstellungen, unterschiede } from '../src/planner/alternativen.js';
@@ -45,6 +45,22 @@ describe('Zeitleiste: Strecke, Breiten, Lineal, Tastatur', () => {
     expect(m.haupt[2].zweige).toEqual(['step-2-alt-1']);
     expect(m.neben.map((n) => n.art)).toEqual(['begleit', 'wiederkehr']);
     expect(m.gesamt).toBe(45);
+  });
+
+  it('zwei Zeitsummen: beschriftet, wo Hauptablauf und Gesamtdauer abweichen (Kleinigkeit 8)', () => {
+    const mitNeben = zeitleistenModell([zeile('step-0', 100), zeile('step-1', 115), zeile('parallel-0', 20, { orderLabel: '═' }), zeile('wiederkehr', 18, { orderLabel: '◆' })]);
+    expect(zeitSummen(mitNeben, 253)).toEqual({
+      gleich: false,
+      haupt: 215,
+      gesamt: 253,
+      zusatz: 'Begleitstrang und Wiederkehr',
+      text: 'Hauptablauf 215 min, mit Begleitstrang und Wiederkehr 253 min'
+    });
+    const ohne = zeitleistenModell([zeile('step-0', 10), zeile('step-1', 20)]);
+    expect(zeitSummen(ohne, 30)).toMatchObject({ gleich: true, text: '30 min' });
+    // Ohne Nebenphase und doch verschieden (etwa Zweige): neutral „insgesamt“.
+    expect(zeitSummen(ohne, 40).text).toBe('Hauptablauf 30 min, insgesamt 40 min');
+    expect(zeitSummen(zeitleistenModell([zeile('step-0', 10), zeile('wiederkehr', 6, { orderLabel: '◆' })]), 16).zusatz).toBe('Wiederkehr');
   });
 
   it('Pfeiltasten wandern, am Rand bleibt die Auswahl', () => {

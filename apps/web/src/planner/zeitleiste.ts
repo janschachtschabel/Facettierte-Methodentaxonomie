@@ -73,6 +73,34 @@ export function zeitleistenModell(rows: ScenarioPhaseRow[]): ZeitleisteModell {
   return { haupt, neben, gesamt: haupt.reduce((s, p) => s + p.minuten, 0) };
 }
 
+export interface ZeitSummen {
+  /** Beide Zahlen stimmen überein; dann genügt eine. */
+  gleich: boolean;
+  /** Summe des Hauptablaufs (Spur „Alle“, Lineal, Vorschau). */
+  haupt: number;
+  /** Dauer laut Prüfung (zählt Begleitstrang und Wiederkehr mit). */
+  gesamt: number;
+  /** Was außer dem Hauptablauf mitzählt, in Worten („Begleitstrang und Wiederkehr“); leer, wenn nichts davon da ist. */
+  zusatz: string;
+  /** Beschriftung: „30 min“ oder „Hauptablauf 215 min, mit Begleitstrang und Wiederkehr 253 min“. */
+  text: string;
+}
+
+/**
+ * Zwei Zeitsummen beschriften (die Rechnung bleibt): die Spur zeigt den Hauptablauf, die Prüfung zählt Begleitstrang und
+ * Wiederkehr mit. Wo beide abweichen, sagt der Text, was gemeint ist.
+ */
+export function zeitSummen(modell: ZeitleisteModell, dauerMin: number): ZeitSummen {
+  const haupt = modell.gesamt;
+  const arten = [
+    ...(modell.neben.some((n) => n.art === 'begleit') ? ['Begleitstrang'] : []),
+    ...(modell.neben.some((n) => n.art === 'wiederkehr') ? ['Wiederkehr'] : [])
+  ];
+  const zusatz = arten.join(' und ');
+  if (haupt === dauerMin) return { gleich: true, haupt, gesamt: dauerMin, zusatz, text: `${dauerMin} min` };
+  return { gleich: false, haupt, gesamt: dauerMin, zusatz, text: `Hauptablauf ${haupt} min, ${zusatz ? `mit ${zusatz}` : 'insgesamt'} ${dauerMin} min` };
+}
+
 /**
  * Spalten der Strecke: Breite proportional zur Dauer (fr-Anteile), mit einer Mindestbreite, damit auch eine Phase von
  * drei Minuten lesbar bleibt. Eine Phase ohne Minuten zählt wie eine Minute.

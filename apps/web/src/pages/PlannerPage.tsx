@@ -51,7 +51,7 @@ import { andereZusammenstellungen, type Zusammenstellung } from '../planner/alte
 import { angebotStattSprung, ausTextWerte, eineRueckfrage, klassenUebersicht, type SucheKurz } from '../planner/rueckfrage.js';
 import { tauschKandidaten, type TauschKandidat } from '../planner/tauschKandidaten.js';
 import { ablehnSchluessel, teilgruppenSpur, zellenAn, type SpurZelle } from '../planner/teilgruppenSpur.js';
-import { zeitleistenModell } from '../planner/zeitleiste.js';
+import { zeitleistenModell, zeitSummen } from '../planner/zeitleiste.js';
 import '../styles/baukasten.css';
 import { pruefeTeilgruppen3 } from '../planner/fmt3Teilgruppen.js';
 import { buildServerByokHeaders, isUserLlmConfigured, runDirectTranslate } from '../lib/directLlm.js';
@@ -1565,6 +1565,8 @@ export function PlannerPage() {
 
   // ------------------------------------------------------------------ Arbeitsfläche (Paket 7)
   const zeitModell = zeitleistenModell(scenarioRows);
+  // Kopfzeile und Prüfung zählen Begleitstrang und Wiederkehr mit, Spur, Lineal und Vorschau den Hauptablauf: beschriftet.
+  const summen = zeitSummen(zeitModell, validation.dauerMin);
   const ausgewaehlterKey =
     focusedStepKey && scenarioRows.some((r) => r.key === focusedStepKey) ? focusedStepKey : (zeitModell.haupt[0]?.key ?? scenarioRows[0]?.key ?? null);
   const ausgewaehlteRow = scenarioRows.find((r) => r.key === ausgewaehlterKey) ?? null;
@@ -2566,7 +2568,8 @@ export function PlannerPage() {
                   )}
                   {hasFlow && (
                     <span className="bk-num">
-                      {validation.dauerMin} min{arrangement.kontext?.zeitbudgetMin ? ` von ${arrangement.kontext.zeitbudgetMin} min` : ''}
+                      {summen.text}
+                      {arrangement.kontext?.zeitbudgetMin ? ` (angegeben: ${arrangement.kontext.zeitbudgetMin} min)` : ''}
                     </span>
                   )}
                   {hasFlow && (
@@ -2698,7 +2701,8 @@ export function PlannerPage() {
                   )}
                   {ueberZeit > 0 && (
                     <span role="status" style={{ color: 'var(--err)' }}>
-                      Der Ablauf braucht {validation.dauerMin} Minuten, angegeben sind {arrangement.kontext?.zeitbudgetMin}. Phasen kürzen oder streichen, oder mehr Zeit angeben.
+                      Der Ablauf braucht {summen.gleich ? '' : summen.zusatz ? `mit ${summen.zusatz} ` : 'insgesamt '}
+                      {validation.dauerMin} Minuten, angegeben sind {arrangement.kontext?.zeitbudgetMin}. Phasen kürzen oder streichen, oder mehr Zeit angeben.
                     </span>
                   )}
                   {offenePunkte > 0 && (
@@ -3022,7 +3026,7 @@ export function PlannerPage() {
               titel={planTitel}
               kernzeile={
                 <>
-                  <span className="bk-num">{validation.dauerMin} min</span>
+                  <span className="bk-num">{summen.text}</span>
                   <span>
                     {zeitModell.haupt.length} Phasen{subgroups.length ? ` · ${subgroups.length} ${subgroups.length === 1 ? 'Teilgruppe' : 'Teilgruppen'}` : ''}
                   </span>
