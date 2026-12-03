@@ -17,7 +17,8 @@ import {
   type AdaptScenarioInput,
   type Arrangement,
   type MatchRequest,
-  type ValidationResult
+  type ValidationResult,
+  FmtRequestError
 } from '@fmt/core';
 import { schemeValues, type CatalogStore } from '../catalog-store.js';
 import {
@@ -28,7 +29,8 @@ import {
   type MaterialPayload,
   type ThematicTableRow
 } from '../routes/assistant.js';
-import { searchWloOer } from '../routes/oer.js';
+import { alsKachel, searchWloOer, type WloKachel } from '../routes/oer.js';
+import { wloPlanBlock, wloPlanOption, wloTrefferFuerPlan, type WloParameter } from '../wlo-plan.js';
 import { fachbereichAusFach } from '../kandidaten.js';
 import { entwurfAusTabelle, profilRahmen } from './entwurf.js';
 
@@ -589,6 +591,8 @@ export interface ScenarioPlanArgs {
   /** 0 = first proposal; higher values give the next equally suitable combination. */
   variante?: number;
   includeWloOer?: boolean;
+  /** WLO-Inhalte je Phase im Kachel-Format (true oder { proPhase: 1..6 }); Voreinstellung aus. */
+  wlo?: WloParameter;
   /** kompakt leaves out llmBriefing, maschinenlesbar and other long blocks; default voll. */
   umfang?: 'kompakt' | 'voll';
   gruppen?: Array<{
@@ -716,6 +720,9 @@ export function compactScenarioPlan<T extends Record<string, unknown>>(plan: T):
  */
 export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: ScenarioPlanArgs) {
   const t0 = process.hrtime.bigint();
+  // Ein unlesbarer Wert für wlo ist ein Fehler der Anfrage (REST 400, MCP isError), bevor gerechnet wird.
+  const wloOption = wloPlanOption(args.wlo);
+  if ('fehler' in wloOption) throw new FmtRequestError(wloOption.fehler);
   const classification = store.classifyText(args.text);
   const extracted = extractSubjectAndTopicFromText(args.text);
   const thema = args.thema?.trim() || extracted.thema || args.text.slice(0, 110);
@@ -906,7 +913,8 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   const teilgruppenMethoden = proposeMethodAdjustments(store.bundle.bausteine, adjustmentPhases, adjustmentGroups, adjustmentConstraints, regelsatz);
   const zusatzphasen = proposeAdditionalPhases(store.bundle.bausteine, adjustmentPhases, adjustmentGroups, adjustmentConstraints);
 
-  let oerHits: Array<{ titel: string; wwwurl: string; wloRenderUrl: string | null; lizenz: string | null; medientyp: string | null }> = [];
+  // Older plan-level list (includeWloOer): the former fields stay, the tile fields come with them.
+  let oerHits: Array<WloKachel & { wloRenderUrl: string | null; medientyp: string | null }> = [];
   if (args.includeWloOer && (thema || fach)) {
     try {
       const wlo = await searchWloOer({
@@ -918,10 +926,8 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
         maxItems: 6
       });
       oerHits = wlo.ergebnisse.map((o) => ({
-        titel: o.title,
-        wwwurl: o.wwwurl,
+        ...alsKachel(o),
         wloRenderUrl: o.wloRenderUrl,
-        lizenz: o.license,
         medientyp: o.resourceType
       }));
     } catch {
@@ -967,7 +973,16 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   const briefing = buildElaborateBriefing(store, elabPayload);
   const dauerMs = Math.round(Number(process.hrtime.bigint() - t0) / 1e4) / 100;
 
-  const methodenDetails = briefing.fallbackTable.map((row) => {
+  // WLO-Inhalte je Phase (Parameter wlo): Thema, Fach und Stufe des Plans, Inhaltstyp nach der Funktion der Phase.
+  const wloErgebnis = wloOption.optionen
+    ? await wloTrefferFuerPlan(
+        briefing.fallbackTable,
+        { thema, fach, fachbereich: planFachbereich, bildungsstufe: args.bildungsstufe || (matched.kriterien.bildungsstufe as string | undefined) },
+        wloOption.optionen
+      )
+    : null;
+
+  const methodenDetails = briefing.fallbackTable.map((row, i) => {
     const b = store.blocksById.get(row.methodId);
     return {
       phase: row.phaseLabel,
@@ -987,7 +1002,11 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
       raumbedarf: b?.raumbedarf || [],
       schriftbedarf: b?.schriftbedarf || [],
       ...(b?.termineMin != null ? { termineMin: b.termineMin } : {}),
-      ...(b?.eignungsgrund ? { eignungsgrund: b.eignungsgrund } : {})
+      ...(b?.eignungsgrund ? { eignungsgrund: b.eignungsgrund } : {}),
+      // Nur wenn die WLO-Suche überhaupt antwortete; sonst steht der Fehler einmal unter wlo.fehler.
+      ...(wloErgebnis && !wloErgebnis.fehler
+        ? { wloTreffer: wloErgebnis.jePhase[i].treffer, ...(wloErgebnis.jePhase[i].fehler ? { wloFehler: wloErgebnis.jePhase[i].fehler } : {}) }
+        : {})
     };
   });
 
@@ -1053,6 +1072,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     teilgruppenMethoden,
     zusatzphasen,
     wloOerRessourcen: oerHits,
+    ...(wloErgebnis ? { wlo: wloPlanBlock(wloErgebnis) } : {}),
     thematischeTabelle: briefing.fallbackTable,
     // Planning profile with its terms (also in compact answers) and the draft with seven core fields (full answer).
     planungsprofil: { ...briefing.entwurf.planungsprofil, spalten: briefing.entwurf.spalten },

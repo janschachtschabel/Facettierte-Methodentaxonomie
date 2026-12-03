@@ -23,6 +23,7 @@ import { buildAdaptScenarioZeroLlm, buildScenarioPlanZeroLlm, type ScenarioPlanA
 import { anpassungsAnfrage, pruefSituationFehler, situationAus, situationFehler, teilgruppenAlternativen } from '../kandidaten.js';
 import { ersatzAntwort, klassifikationsAntwort, methodenDetail, methodenTreffer, pruefungsAntwort, vokabularUebersicht, zuordnungsAntwort } from '../antworten.js';
 import { anpassungLeerFehler, bausteinFehler, codeFehler, kettenschrittFehler, SCORE_LIMIT, zahlenFehler, type EingabeFehler } from '../eingaben.js';
+import { openapiV1 } from './openapi-v1.js';
 import { MAX_TEXT_CHARS, groupFieldError, isGroupList, isPhaseList, tooLongMessage } from './validation.js';
 
 /**
@@ -273,6 +274,9 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
 
   app.get('/api/v1/fields', async () => store.matcher.felder());
   app.get('/api/v1/schema', async () => store.matcher.schema());
+  // Teilbeschreibung von /api/v1: WLO-Suche, Kachel-Format und Parameter wlo von /plan.
+  const openapi = openapiV1();
+  app.get('/api/v1/openapi', async () => openapi);
 
   app.get('/api/v1/match', async (req: FastifyRequest<{ Querystring: Record<string, unknown> }>, reply) =>
     handleMatch(parseQueryToMatchRequest(req.query || {}), reply)

@@ -51,7 +51,8 @@ import {
   SCORE_LIMIT
 } from '../eingaben.js';
 import { loadConfig, type ServerConfig } from '../config.js';
-import { searchWloOer, setWloAreaLookup, setWloSubjectLookup } from '../routes/oer.js';
+import { KACHEL_FELDER, WLO_INHALTSTYPEN, searchWloOer, setWloAreaLookup, setWloSubjectLookup } from '../routes/oer.js';
+import { WLO_PRO_PHASE } from '../wlo-plan.js';
 import { elaborateScenarioCore, generateMaterialCore } from '../routes/assistant.js';
 import {
   buildAdaptScenarioZeroLlm,
@@ -497,7 +498,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
   // 8. search_wlo_oer (WLO Prod instance, always returning wwwurl!)
   server.tool(
     'search_wlo_oer',
-    'Sucht freie Bildungsmaterialien (OER) live auf der WirLernenOnline-Produktionsinstanz (redaktion.openeduhub.net) mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs. Liefert für jeden Treffer explizit die wwwurl.',
+    `Sucht freie Bildungsmaterialien (OER) live auf der WirLernenOnline-Produktionsinstanz (redaktion.openeduhub.net) mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs. Jeder Treffer trägt das Kachel-Format (${KACHEL_FELDER.join(', ')}; fehlende Werte null bzw. leere Liste) und dazu die bisherigen Felder (title, description, url, previewUrl, license …); wwwurl ist der direkte Link. \`einordnung\` sagt einmal je Antwort, was die Treffer sind: Treffer der Suche zu Thema, Fach und Bildungsstufe, nicht fachlich auf eine Methode geprüft.`,
     {
       query: z.string().max(MAX_TEXT_CHARS).describe('Suchbegriff oder Thema (z. B. "Bruchrechnen", "Dichte", "Fotosynthese")'),
       fach: z.string().max(MAX_TEXT_CHARS).optional().describe('Fachname (z. B. "Mathematik", "Physik", "Biologie", "Deutsch")'),
@@ -505,9 +506,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
         .optional()
         .describe('FMT-Fachbereich. Ohne erkanntes Einzelfach filtert die Suche nach allen OEH-Fächern dieses Bereichs.'),
       bildungsstufe: code('bildungsstufe').optional(),
-      inhaltstyp: z
-        .enum(['arbeitsblatt', 'uebung', 'video', 'interaktiv', 'experiment', 'quiz', 'rollenspiel', 'fallstudie', 'handout', 'lernspiel'])
-        .optional(),
+      inhaltstyp: z.enum(WLO_INHALTSTYPEN).optional(),
       nurOffeneLizenz: z.boolean().optional().default(false),
       maxItems: z.number().int().min(1).max(15).optional().default(6)
     },
@@ -618,7 +617,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
   // 10. build_scenario_plan (Ultra-fast Zero-LLM pre-filtering + matrix + optional WLO OER + caller LLM briefing!)
   server.tool(
     'build_scenario_plan',
-    'Komponiert in <5 ms ohne Server-LLM ein vollständiges, R-00..R-12-geprüftes Lehr-/Lernszenario (FMT-Methodenablauf, methodenDetails mit Durchführungsschritten/Risiken/Evidenz, technik-gefilterte Binnendifferenzierungsmatrix, zeitkonsistente thematischeTabelle, `teilgruppenMethoden` und `zusatzphasen` als Vorschläge wie Schritt 3 des Baukastens, `verbindlicheUmsetzungsregeln`; mit `umfang: "voll"` zusätzlich `llmBriefing` und JSON-LD `maschinenlesbar` für den Baukasten-Import). WICHTIG FÜR CLIENT-LLMs: Die zurückgegebenen FMT-Methoden (inkl. Durchführungsschritten, Kernkomponenten, Status, Risiken & Evidenz mit Geltung) methodentreu aufs Thema übertragen und exakte Phasendauern aus `thematischeTabelle` beibehalten; Abweichungen explizit kennzeichnen. Ohne Zeitangabe wird eine Stunde von 45 Minuten geplant; reicht das Zeitbudget für keinen Ablauf, antwortet das Tool mit `modus: "phase"` und Methodenvorschlägen für eine Phase. Die Antwort nennt pflichtangaben (fehlt, angenommen) und regelmeldungen (Passungsregeln mit Wirkung und Grundlage). Nimmt alle Anfragefelder des Kerns an wie REST /plan.' +
+    'Komponiert in <5 ms ohne Server-LLM ein vollständiges, R-00..R-12-geprüftes Lehr-/Lernszenario (FMT-Methodenablauf, methodenDetails mit Durchführungsschritten/Risiken/Evidenz, technik-gefilterte Binnendifferenzierungsmatrix, zeitkonsistente thematischeTabelle, `teilgruppenMethoden` und `zusatzphasen` als Vorschläge wie Schritt 3 des Baukastens, `verbindlicheUmsetzungsregeln`; mit `umfang: "voll"` zusätzlich `llmBriefing` und JSON-LD `maschinenlesbar` für den Baukasten-Import). WICHTIG FÜR CLIENT-LLMs: Die zurückgegebenen FMT-Methoden (inkl. Durchführungsschritten, Kernkomponenten, Status, Risiken & Evidenz mit Geltung) methodentreu aufs Thema übertragen und exakte Phasendauern aus `thematischeTabelle` beibehalten; Abweichungen explizit kennzeichnen. Ohne Zeitangabe wird eine Stunde von 45 Minuten geplant; reicht das Zeitbudget für keinen Ablauf, antwortet das Tool mit `modus: "phase"` und Methodenvorschlägen für eine Phase. Die Antwort nennt pflichtangaben (fehlt, angenommen) und regelmeldungen (Passungsregeln mit Wirkung und Grundlage). Nimmt alle Anfragefelder des Kerns an wie REST /plan. Mit `wlo: true` oder `wlo: { proPhase: n }` kommen je Phase bis zu n WLO-Inhalte im Kachel-Format (Vorschaubild, Titel, Beschreibung, Schlagworte, Inhaltstyp, Fach, Bildungsstufe, Lizenz, wwwurl) unter `methodenDetails[].wloTreffer`; das dauert dann einige Sekunden.' +
       ` Erfrage beim Nutzer: ${PFLICHT} sowie Teilgruppen mit Anzahl und Merkmalen; wenn bekannt ${OPTIONAL}. ${RUECKFRAGE} ${fmt3.FMT3_ABLAUF_HINWEIS}`,
     {
       // Every core request field (modus is set by the plan); the entries below refine the descriptions.
@@ -660,7 +659,17 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
       begleitziel: codes('begleitziel')
         .optional()
         .describe('Was nebenbei gefördert werden soll (sprache, sozial, selbstregulation); wählt nie die Kette, ordnet nur unter gleichwertigen Methoden; die Antwort nennt begleitstrang (kurze Methode am Ende, ein Vorschlag, nicht im Ablauf)'),
-      includeWloOer: z.boolean().optional().default(false).describe('Optional: Live-WLO-OER-Suche (mit wwwurl); false für <5 ms Antwortzeit'),
+      includeWloOer: z
+        .boolean()
+        .optional()
+        .default(false)
+        .describe('Optional, älter: eine Liste von WLO-Treffern für den ganzen Plan (wloOerRessourcen); für Treffer je Phase den Parameter wlo nutzen'),
+      wlo: z
+        .union([z.boolean(), z.object({ proPhase: z.number().int().min(1).max(WLO_PRO_PHASE.max).optional() }).strict()])
+        .optional()
+        .describe(
+          `Optional (Voreinstellung aus): WLO-Inhalte je Phase. true oder { proPhase: n } (Voreinstellung ${WLO_PRO_PHASE.voreinstellung}, höchstens ${WLO_PRO_PHASE.max}): jede Zeile von methodenDetails bekommt wloTreffer mit bis zu n Treffern im Kachel-Format (${KACHEL_FELDER.join(', ')}), gesucht mit Thema, Fach und Bildungsstufe des Plans und einem Inhaltstyp nach der Funktion der Phase; der Block wlo nennt Quelle, einordnung und suchangaben. Ist WLO nicht erreichbar, kommt der Plan trotzdem, mit wlo.fehler statt Treffern.`
+        ),
       umfang: z
         .enum(['kompakt', 'voll'])
         .optional()
