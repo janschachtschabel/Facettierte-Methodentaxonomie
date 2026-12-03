@@ -18,7 +18,22 @@
   --bk-r: 8px;
   --bk-block-min: 92px;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  /*
+   * Rand von Bedienelementen (Knöpfe, Eingabefelder, Phasenblöcke) und Fläche des ausgeschalteten Schalters: mindestens
+   * 3:1 gegen Papier und Fläche (WCAG 1.4.11). Hell #6f7d74: 3,8:1 auf --paper, 4,1:1 auf --surface; der Knopf
+   * (--surface) darauf 4,1:1. Dunkel #6f8599: 4,6:1 auf --paper, 4,1:1 auf --surface, 3,5:1 auf --surface-2; der Knopf
+   * darauf 4,1:1. --rule (1,4:1 hell, 1,65:1 dunkel) bleibt für rein dekorative Trennlinien.
+   */
+  --bk-rand: #6f7d74;
   font-size: 16.5px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme='light']) .bk {
+    --bk-rand: #6f8599;
+  }
+}
+:root[data-theme='dark'] .bk {
+  --bk-rand: #6f8599;
 }
 
 .bk p {
@@ -63,7 +78,7 @@
   min-height: 44px;
   padding: 0 18px;
   border-radius: var(--bk-r);
-  border: 1px solid var(--rule);
+  border: 1px solid var(--bk-rand);
   background: var(--surface);
   color: var(--ink);
   font: 600 16px/1.2 var(--display);
@@ -146,7 +161,7 @@
   width: 100%;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--bk-rand);
   border-radius: var(--bk-r);
   background: var(--surface);
   color: var(--ink);
@@ -174,7 +189,7 @@ textarea.bk-feld {
   border-radius: 999px;
   border: 0;
   padding: 0;
-  background: var(--rule);
+  background: var(--bk-rand);
   cursor: pointer;
   transition: background-color 180ms ease;
 }
@@ -186,7 +201,9 @@ textarea.bk-feld {
   width: 20px;
   height: 20px;
   border-radius: 50%;
-  background: #fff;
+  /* Heller Knopf auf der Randfarbe (aus) bzw. der Gruppenfarbe (an): in beiden Zuständen und Modi sichtbar. */
+  background: var(--surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.25);
   transition: transform 180ms var(--ease-out);
 }
 .bk-schalter[aria-checked='true'] {
@@ -711,7 +728,7 @@ textarea.bk-feld {
   min-width: 0;
   min-height: 92px;
   padding: 10px 12px;
-  border: 1px solid var(--rule);
+  border: 1px solid var(--bk-rand);
   border-radius: var(--bk-r);
   background: var(--surface);
   color: var(--ink);
@@ -808,7 +825,7 @@ textarea.bk-feld {
 }
 .bk-zelle--diff[data-status='abgelehnt'] {
   color: var(--ink-2);
-  border-color: var(--rule);
+  border-color: var(--bk-rand);
 }
 .bk-zelle--diff[aria-pressed='true'] {
   box-shadow: inset 0 -3px 0 var(--group);
