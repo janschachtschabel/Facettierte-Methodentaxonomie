@@ -54,7 +54,7 @@ describe('W-Raster in der Oberfläche', () => {
     const sichten = screen.getByRole('heading', { name: 'Sechs Sichten und die W-Fragen' }).closest('section') as HTMLElement;
     expect(within(sichten).getAllByRole('button', { name: /Merkmale$/ }).length).toBe(6);
 
-    const sec = sectionOf('Ablaufplanung: ungeprüfte Ablaufvorlagen aus FMT 2.0/2.1');
+    const sec = sectionOf('Ablaufplanung: wie der Baukasten Methoden zu einem Ablauf zusammensetzt');
     const ziele = within(sec).getByRole('table', { name: 'Zielarten' });
     expect(within(ziele).getAllByRole('row').slice(1).length).toBe(9);
     expect(within(ziele).getByText(/Urteilsbildung/)).toBeTruthy();

@@ -561,12 +561,121 @@
 .fmt3-einstieg .fmt3-text {
   max-width: 76ch;
 }
-.fmt3-einstieg-karten {
-  display: grid;
-  gap: 14px;
-}
 @media (min-width: 1100px) {
   .fmt3-einstieg {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   }
+}
+
+/* Systematik: Bausteine im Einstieg, Zusagen-Reihe, Text neben Kasten, Definitionslisten */
+.fmt3-einstieg .fmt3-vorgehen-bild {
+  margin: 0;
+  max-width: 600px;
+}
+.fmt3-bausteine {
+  margin: 4px 0 14px;
+  display: grid;
+  gap: 10px;
+  max-width: 76ch;
+}
+.fmt3-bausteine > div {
+  border-left: 3px solid var(--rule);
+  padding-left: 12px;
+}
+.fmt3-bausteine dt {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 17px;
+}
+.fmt3-bausteine dd {
+  margin: 2px 0 0;
+}
+.fmt3-zusagen-reihe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.fmt3-kartenliste {
+  padding-left: 18px;
+  margin: 0;
+  font-size: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.fmt3-nebeneinander {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 40px;
+  align-items: start;
+  margin: 8px 0 16px;
+}
+@media (min-width: 1100px) {
+  .fmt3-nebeneinander {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.fmt3-merke {
+  padding: 14px 16px;
+  margin-top: 18px;
+  max-width: 640px;
+}
+.fmt3-merke p {
+  margin: 0;
+}
+.fmt3-dl {
+  display: grid;
+  grid-template-columns: minmax(110px, max-content) minmax(0, 1fr);
+  gap: 6px 16px;
+  max-width: 90ch;
+}
+.fmt3-dl--breit {
+  grid-template-columns: minmax(150px, max-content) minmax(0, 1fr);
+}
+.fmt3-dl dt {
+  font-family: var(--display);
+  font-weight: 700;
+}
+.fmt3-dl dd {
+  margin: 0;
+}
+.fmt3-sicht-merkmale {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 32px;
+}
+.fmt3-sicht-merkmale > li {
+  border-top: 1px solid var(--grid);
+  padding-top: 10px;
+}
+@media (min-width: 1100px) {
+  .fmt3-sicht-merkmale {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.fmt3-systematik .fmt3-kacheln {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+  margin: 12px 0;
+  max-width: 900px;
+}
+/* Filter der Merkmalstabelle: auf schmalen Schirmen nie breiter als die Spalte (lange Sichtnamen in den Optionen) */
+.fmt3-filter > label,
+.fmt3-filter > div {
+  max-width: 100%;
+  min-width: 0;
+}
+.fmt3-filter select {
+  max-width: 100%;
+}
+.fmt3-nebeneinander > .fmt3-merke {
+  margin-top: 0;
+}
+.fmt3-nebeneinander > .fmt3-merke--h3 {
+  margin-top: 22px;
 }

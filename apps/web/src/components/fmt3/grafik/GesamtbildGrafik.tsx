@@ -14,7 +14,7 @@ export interface GesamtbildDaten {
   klassen: number;
   /** Reihenfolge E50 im Klartext. */
   stufen: string[];
-  /** Ablaufplaner FMT 2.0/2.1 (fehlt, solange der Katalog lädt). */
+  /** Ablaufplanung des Baukastens (fehlt, solange der Katalog lädt). */
   ketten?: number;
   lernzustaende?: number;
 }
@@ -53,7 +53,7 @@ interface Gesetzt {
 /**
  * Gesamtbild der Systematik im Seitenkopf: Merkmale in sechs Sichten beschreiben Anfrage, Katalog und Plan; der
  * Katalog besteht aus Aussagen; die Prüfung der Anfrage gegen die Aussagen ergibt je Methode eine Zusageklasse,
- * Teilgruppen folgen der Reihenfolge E50; der Plan stützt sich heute nur auf ungeprüfte Ablaufvorlagen aus FMT 2.1.
+ * Teilgruppen folgen der Reihenfolge E50; der Plan stützt sich heute nur auf ungeprüfte Ablaufvorlagen.
  * Jeder Kasten ist ein Link zu seinem Abschnitt.
  */
 export function GesamtbildGrafik({ daten }: { daten: GesamtbildDaten }) {
@@ -88,8 +88,8 @@ export function GesamtbildGrafik({ daten }: { daten: GesamtbildDaten }) {
       titel: 'Ablaufvorlagen',
       zeilen: [
         d.ketten !== undefined && d.lernzustaende !== undefined
-          ? `FMT 2.1: ${d.ketten} Funktionsketten, ${d.lernzustaende} Lernzustände`
-          : 'FMT 2.1: Funktionsketten und Lernzustände',
+          ? `${d.ketten} Funktionsketten, ${d.lernzustaende} Lernzustände`
+          : 'Funktionsketten und Lernzustände',
         'ungeprüft; Komposition K1–K9 nicht umgesetzt'
       ]
     },
@@ -187,7 +187,7 @@ export function GesamtbildGrafik({ daten }: { daten: GesamtbildDaten }) {
     `Der Katalog besteht aus ${zahl(d.aussagen)} Aussagen, ${zahl(d.geprueft)} davon geprüft. ` +
     `Die Anfrage wird je Bedingung gegen die Aussagen geprüft; das ergibt je Methode eine von ${d.klassen} Zusageklassen. ` +
     `Für Teilgruppen gilt die Reihenfolge E50: ${d.stufen.join(', ')}. ` +
-    'Der Plan stützt sich heute nur auf ungeprüfte Ablaufvorlagen aus FMT 2.1; eine Planzusage gibt es nicht.';
+    'Der Plan stützt sich heute nur auf ungeprüfte Ablaufvorlagen; eine Planzusage gibt es nicht.';
 
   return (
     <GrafikRahmen

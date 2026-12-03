@@ -69,10 +69,11 @@ function umgebung(roh: string, treffer: string[]): string {
     .join(' | ');
 }
 
-const ABSCHNITT_IDS = ['einstieg', 'sichten', 'traeger', 'aussage', 'vertraege', 'zusageklasse', 'differenzierung', 'merkmale', 'vokabulare', 'facetten', 'bestand', 'ablaufplanung', 'grenzen'];
+// Erst Verstehen, dann Nachschlagen, am Ende Stand und Grenzen (Runde 5: nur der heutige Stand der Systematik).
+const ABSCHNITT_IDS = ['einstieg', 'sichten', 'aussage', 'vertraege', 'zusageklasse', 'differenzierung', 'ablaufplanung', 'merkmale', 'vokabulare', 'bestand', 'grenzen'];
 
 describe('Systematik nach FMT 3.0', () => {
-  it('Kopf und Abschnitte: Zahlen aus den Daten, 13 Abschnitte mit Sprungnavigation', () => {
+  it('Kopf und Abschnitte: Zahlen aus den Daten, 11 Abschnitte mit Sprungnavigation in der Reihenfolge der Seite', () => {
     zeige();
     expect(FMT3.merkmale.length).toBe(55);
     expect(FMT3.vokabulare.length).toBe(36);
@@ -84,6 +85,66 @@ describe('Systematik nach FMT 3.0', () => {
     const links = within(nav).getAllByRole('link');
     expect(links.map((a) => a.getAttribute('href'))).toEqual(ABSCHNITT_IDS.map((id) => `#${id}`));
     for (const id of ABSCHNITT_IDS) expect(document.getElementById(id), id).not.toBeNull();
+    // Die Abschnitte stehen in derselben Reihenfolge auf der Seite wie in der Navigation.
+    const reihenfolge = [...document.querySelectorAll('.fmt3-systematik > section[id]')].map((s) => s.id);
+    expect(reihenfolge).toEqual(ABSCHNITT_IDS);
+    // Der Abschnitt über die alten Facetten entfällt.
+    expect(document.getElementById('facetten')).toBeNull();
+    expect(screen.queryByRole('table', { name: 'Facetten und Merkmale' })).toBeNull();
+  });
+
+  it('beschreibt nur den heutigen Stand: kein „Altbestand“, „FMT 2.0/2.1/2.2“, „Bis FMT“ im sichtbaren Text, auch nicht in den Info-Karten', () => {
+    zeige();
+    const WOERTER = ['Altbestand', 'FMT 2.0', 'FMT 2.1', 'FMT 2.2', 'Bis FMT'];
+    const pruefe = (wo: string) => {
+      const t = oberflaechentext(document.body);
+      for (const w of WOERTER) expect(t.includes(w), `${wo}: ${umgebung(t, [w.toLowerCase()])}`).toBe(false);
+    };
+    pruefe('Seite');
+    // Grafiken zählen mit: SVG-Text, Titel und Beschreibungen gehören zum sichtbaren bzw. vorgelesenen Text.
+    for (const svg of document.querySelectorAll('svg')) for (const w of WOERTER) expect(svg.textContent ?? '', w).not.toContain(w);
+    // Jede Info-Karte einzeln öffnen und prüfen.
+    const knoepfe = screen.getAllByRole('button', { name: /^Info: / });
+    expect(knoepfe.length).toBeGreaterThanOrEqual(8);
+    for (const k of knoepfe) {
+      fireEvent.click(k);
+      const karte = document.getElementById(k.getAttribute('aria-controls')!)!;
+      for (const w of WOERTER) expect(karte.textContent ?? '', `${k.getAttribute('aria-label')}: ${w}`).not.toContain(w);
+      fireEvent.click(k);
+    }
+    // Kein Entwicklungsweg-Wortschatz im Oberflächentext.
+    const t = oberflaechentext(document.body);
+    for (const w of ['löst ab', 'abgelöst', 'Altwert', 'alten Facetten', 'Frühere Facetten']) expect(t, w).not.toContain(w);
+  }, 60_000);
+
+  it('Worum es geht: fünf Bausteine mit Sprung zum Abschnitt, daneben das Gesamtbild; Zusagegrenzen wörtlich', () => {
+    zeige();
+    const sec = document.getElementById('einstieg')!;
+    const bausteine = sec.querySelector('dl[aria-label="Bausteine der Systematik"]') as HTMLElement;
+    const links = within(bausteine).getAllByRole('link');
+    expect(links.map((a) => a.textContent)).toEqual([
+      `${FMT3.merkmale.length} Merkmale`,
+      '6 Sichten',
+      'Aussagen',
+      'Drei Verträge',
+      `${Object.keys(FMT3.uiTexte.klassen).length} Zusageklassen`
+    ]);
+    for (const a of links) expect(document.getElementById(a.getAttribute('href')!.slice(1)), a.textContent ?? '').not.toBeNull();
+    expect(bausteine.textContent).toContain('Träger, Rolle, Herkunft und Prüfstand');
+    expect(within(sec).getByRole('figure', { name: 'Grafik: FMT auf einen Blick' })).toBeTruthy();
+    const grenzen = within(sec).getByRole('list', { name: 'Zusagegrenzen' });
+    for (const [k, v] of Object.entries(FMT3.uiTexte.zusagegrenzen)) expect(grenzen.textContent, k).toContain(v);
+    expect(grenzen.textContent).toContain(`Alle ${bestand(FMT3).aussagen.toLocaleString('de-DE')} Aussagen der Methodendatenbank sind ungeprüft.`);
+  });
+
+  it('Stand der Datenbank ist kurz: keine Kurationslisten, Prüfstand und Suchfähigkeit bleiben', () => {
+    zeige();
+    const sec = document.getElementById('bestand')!;
+    expect(sec.textContent).toContain('Alle Aussagen sind ungeprüft.');
+    expect(sec.textContent).toMatch(/Die Suche braucht die Lernhandlung \(F03\)/);
+    expect(within(sec).queryByRole('table', { name: 'Offene Kurationspunkte' })).toBeNull();
+    expect(sec.textContent).not.toMatch(/Was die Kuration als Nächstes braucht|Engpass-Prüfliste/);
+    expect(sec.querySelectorAll('figure.fmt3-grafik').length).toBe(2);
   });
 
   it('jeder Trägertyp der Merkmale hat einen Klartext und gehört zu genau einer Gruppe', () => {
@@ -144,11 +205,13 @@ describe('Systematik nach FMT 3.0', () => {
     expect(treffer, umgebung(t, treffer)).toEqual([]);
   });
 
-  it('die Ablaufplanung ist als ungeprüfte Ablaufvorlagen gerahmt', () => {
+  it('die Ablaufplanung ist heutiger Teil der Systematik und als ungeprüfte Ablaufvorlagen gerahmt', () => {
     zeige();
     const sec = document.getElementById('ablaufplanung')!;
-    expect(sec.textContent).toMatch(/ungeprüfte Ablaufvorlagen/);
-    expect(sec.textContent).toContain(`Stufe 2 ist in FMT ${FMT3.version} spezifiziert, aber nicht abgenommen`);
+    expect(within(sec).getByRole('heading', { level: 2 }).textContent).toBe('Ablaufplanung: wie der Baukasten Methoden zu einem Ablauf zusammensetzt');
+    expect(sec.textContent).toMatch(/Ungeprüfte Ablaufvorlagen/);
+    expect(sec.textContent).toContain('Die Planstufe der Systematik (Komposition, Stufe 2) ist beschrieben, aber noch nicht abgenommen.');
+    expect(sec.textContent).toContain(FMT3.uiTexte.zusagegrenzen.plan);
   });
 
   it('Grenzen: Z1–Z3 sind entschieden und umgesetzt (alte Kennungen leiten weiter), Z4 (Cocktail-Party) bleibt eigene Methode (K12)', () => {
