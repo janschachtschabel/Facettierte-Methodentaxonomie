@@ -1,0 +1,59 @@
+/* Info-Knopf (components/InfoKnopf.tsx): einheitlich in der ganzen App. Nur Tokens aus tokens.css. */
+.info-knopf {
+  position: relative;
+  display: inline-flex;
+  vertical-align: middle;
+  margin-left: 6px;
+}
+.info-knopf__knopf {
+  /* Sichtbar 20 px, Trefferfläche 28 px (Polster über ::before). */
+  position: relative;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  border: 1.5px solid var(--bk-rand, var(--ink-2));
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 600 12px/1 var(--display, inherit);
+  font-style: normal;
+  cursor: pointer;
+}
+.info-knopf__knopf::before {
+  content: '';
+  position: absolute;
+  inset: -5px;
+}
+.info-knopf__knopf:hover,
+.info-knopf__knopf[aria-expanded='true'] {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+.info-knopf__karte {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  left: -8px;
+  width: min(320px, 80vw);
+  padding: 10px 12px;
+  border: 1px solid var(--bk-rand, var(--ink-2));
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  color: var(--ink);
+  font: 400 14px/1.45 var(--text, inherit);
+  text-align: left;
+  text-transform: none;
+  letter-spacing: 0;
+  white-space: normal;
+}
+.info-knopf__karte--rechts {
+  left: auto;
+  right: -8px;
+}
+@media print {
+  .info-knopf {
+    display: none;
+  }
+}
