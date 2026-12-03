@@ -3,7 +3,63 @@ import type { FastifyInstance } from 'fastify';
 import type { ServerConfig } from '../config.js';
 import { LruTtlCache } from '../llm/cache.js';
 
-export interface OerItem {
+/**
+ * Kachel-Format eines WLO-Treffers: alles, was eine Kachelanzeige braucht, einheitlich in REST, MCP und OpenAPI.
+ * Fehlt ein Wert in WLO, steht null bzw. eine leere Liste; nichts wird ergänzt oder geraten.
+ */
+export interface WloKachel {
+  /** Knoten-ID in WirLernenOnline (ersatzweise ein Hash der wwwurl). */
+  id: string;
+  titel: string;
+  /** Beschreibung ohne HTML, auf höchstens 400 Zeichen gekürzt; null, wenn WLO keine nennt. */
+  beschreibung: string | null;
+  /** https-Link zum Vorschaubild in WLO; null ohne Bild oder bei einem bloßen Dateityp-Symbol. */
+  vorschaubild: string | null;
+  /** Schlagworte (cclom:general_keyword), ohne Doppelte. */
+  schlagworte: string[];
+  /** Lernressourcentyp im Klartext (ccm:oeh_lrt_aggregated_DISPLAYNAME), z. B. „Arbeitsblatt“. */
+  inhaltstyp: string | null;
+  /** Fächer im Klartext (ccm:taxonid_DISPLAYNAME). */
+  fach: string[];
+  /** Bildungsstufen im Klartext (ccm:educationalcontext_DISPLAYNAME). */
+  bildungsstufe: string[];
+  /** Lizenz als Kürzel mit Version, z. B. „CC BY-SA 4.0“ (ccm:commonlicense_key, ccm:commonlicense_cc_version). */
+  lizenz: string | null;
+  /** Direkter Link zum Inhalt (bevorzugt ccm:wwwurl, sonst die Ansicht in WLO). */
+  wwwurl: string;
+  quelle: 'WirLernenOnline';
+}
+
+/** Die Felder des Kachel-Formats, in dieser Reihenfolge. */
+export const KACHEL_FELDER = [
+  'id',
+  'titel',
+  'beschreibung',
+  'vorschaubild',
+  'schlagworte',
+  'inhaltstyp',
+  'fach',
+  'bildungsstufe',
+  'lizenz',
+  'wwwurl',
+  'quelle'
+] as const satisfies ReadonlyArray<keyof WloKachel>;
+
+/** Einordnung der WLO-Treffer; steht einmal je Antwort. */
+export const WLO_EINORDNUNG = 'Treffer der WLO-Suche zu Thema, Fach und Bildungsstufe; nicht fachlich auf die Methode geprüft.';
+
+/** Nur die Kachel-Felder eines Treffers (für kompakte Antworten). */
+export function alsKachel(item: WloKachel): WloKachel {
+  const out = {} as Record<string, unknown>;
+  for (const f of KACHEL_FELDER) out[f] = item[f];
+  return out as unknown as WloKachel;
+}
+
+/**
+ * Ein WLO-Treffer: das Kachel-Format und die bisherigen Felder (title, description, url, previewUrl, license …),
+ * die die Weboberfläche liest und die deshalb bleiben.
+ */
+export interface OerItem extends WloKachel {
   id: string;
   title: string;
   description: string;
@@ -40,8 +96,16 @@ export interface WloSearchResponse {
   /** Which subject filter the search started with: the named subject or the OEH subjects of the subject area. */
   fachfilter?: WloFachfilter;
   hinweis?: string;
+  /** Was die Treffer sind (WLO_EINORDNUNG). */
+  einordnung: string;
   anzahl: number;
   ergebnisse: OerItem[];
+}
+
+/** Steuerung einer Suche von außen: Zeitlimit der ganzen Suche (Voreinstellung 9 s) und ein Abbruchsignal. */
+export interface WloSuchOptionen {
+  timeoutMs?: number;
+  signal?: AbortSignal;
 }
 
 export interface WloFachfilter {
@@ -53,6 +117,12 @@ export interface WloFachfilter {
 
 export const WLO_PROD_ORIGIN = 'https://redaktion.openeduhub.net';
 const WLO_ENDPOINT = `${WLO_PROD_ORIGIN}/edu-sharing/rest/search/v1/queries/-home-/mds_oeh/ngsearch`;
+
+/** Codes der Bildungsstufe, nach denen die WLO-Suche filtern kann. */
+export const WLO_BILDUNGSSTUFEN = ['primar', 'sek1', 'sek2', 'berufsbildung', 'hochschule', 'erwachsenenbildung'] as const;
+/** Inhaltstypen, nach denen die WLO-Suche filtern kann. */
+export const WLO_INHALTSTYPEN = ['arbeitsblatt', 'uebung', 'video', 'interaktiv', 'experiment', 'quiz', 'rollenspiel', 'fallstudie', 'handout', 'lernspiel'] as const;
+export type WloInhaltstyp = (typeof WLO_INHALTSTYPEN)[number];
 
 const STAGE_TO_WLO_CONTEXT: Record<string, string> = {
   primar: 'http://w3id.org/openeduhub/vocabs/educationalContext/grundschule',
@@ -182,7 +252,7 @@ export function wloSubjectFilter(fach: string, fachbereich: string | undefined):
 interface WloNode {
   ref?: { id?: string };
   name?: string;
-  preview?: { url?: string };
+  preview?: { url?: string; isIcon?: boolean };
   properties?: Record<string, string[] | undefined>;
 }
 
@@ -213,6 +283,47 @@ function firstExternalHttpUrl(props: Record<string, string[] | undefined> | unde
   return '';
 }
 
+/** Alle nicht leeren Textwerte einer Eigenschaft, ohne Doppelte. */
+function allProps(props: Record<string, string[] | undefined>, key: string): string[] {
+  const v = props[key];
+  if (!Array.isArray(v)) return [];
+  return [...new Set(v.filter((x): x is string => typeof x === 'string').map((x) => x.trim()).filter(Boolean))];
+}
+
+const ENTITAETEN: Record<string, string> = { amp: '&', lt: '<', gt: '>', quot: '"', apos: "'", nbsp: ' ' };
+
+/** Beschreibung für die Kachel: ohne HTML, Entitäten aufgelöst, an einer Wortgrenze auf höchstens `max` Zeichen gekürzt. */
+export function kachelBeschreibung(raw: string, max = 400): string | null {
+  const text = raw
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&(#x[0-9a-f]+|#\d+|[a-z]+);/gi, (m, e: string) => {
+      if (e[0] === '#') {
+        const code = e[1] === 'x' || e[1] === 'X' ? parseInt(e.slice(2), 16) : parseInt(e.slice(1), 10);
+        return Number.isFinite(code) && code > 0 && code < 0x110000 ? String.fromCodePoint(code) : ' ';
+      }
+      return ENTITAETEN[e.toLowerCase()] ?? m;
+    })
+    .replace(/[<>]/g, ' ')
+    .replace(/\s+/g, ' ')
+    .trim();
+  if (!text) return null;
+  if (text.length <= max) return text;
+  const cut = text.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > max * 0.6 ? cut.slice(0, space) : cut).replace(/[\s,;:.–-]+$/, '')}…`;
+}
+
+/** Lizenz als Kürzel mit Version: CC_BY_SA + 4.0 → „CC BY-SA 4.0“, CC_0 → „CC0“; sonst der Anzeigename aus WLO. */
+export function kachelLizenz(props: Record<string, string[] | undefined>): string | null {
+  const key = firstProp(props, 'ccm:commonlicense_key');
+  const version = firstProp(props, 'ccm:commonlicense_cc_version');
+  if (key) {
+    const kuerzel = key === 'CC_0' ? 'CC0' : /^CC_/.test(key) ? `CC ${key.slice(3).replace(/_/g, '-')}` : key;
+    return version ? `${kuerzel} ${version}` : kuerzel;
+  }
+  return firstProp(props, 'ccm:commonlicense_key_DISPLAYNAME') || null;
+}
+
 export function normalizeWloNodes(nodes: WloNode[]): OerItem[] {
   const externalItems: OerItem[] = [];
   const repoFallbackItems: OerItem[] = [];
@@ -236,14 +347,27 @@ export function normalizeWloNodes(nodes: WloNode[]): OerItem[] {
     const resourceType = firstProp(props, 'ccm:oeh_lrt_aggregated_DISPLAYNAME', 'ccm:oeh_lrt_aggregated') || null;
     const educationalContext = (props['ccm:educationalcontext_DISPLAYNAME'] || props['ccm:educationalcontext'] || []).slice(0, 3);
     const keywords = (props['cclom:general_keyword'] || []).slice(0, 6);
+    const previewUrl = n.preview?.url && /^https?:\/\//i.test(n.preview.url) ? n.preview.url : null;
     const item: OerItem = {
       id: id || crypto.createHash('sha1').update(wwwurl).digest('hex').slice(0, 12),
+      // Kachel-Format
+      titel: title,
+      beschreibung: kachelBeschreibung(firstProp(props, 'cclom:general_description', 'cm:description')),
+      // Nur https und kein bloßes Dateityp-Symbol.
+      vorschaubild: previewUrl && /^https:\/\//i.test(previewUrl) && n.preview?.isIcon !== true ? previewUrl : null,
+      schlagworte: allProps(props, 'cclom:general_keyword').slice(0, 12),
+      inhaltstyp: firstProp(props, 'ccm:oeh_lrt_aggregated_DISPLAYNAME', 'ccm:oeh_lrt_DISPLAYNAME') || null,
+      fach: allProps(props, 'ccm:taxonid_DISPLAYNAME'),
+      bildungsstufe: allProps(props, 'ccm:educationalcontext_DISPLAYNAME'),
+      lizenz: kachelLizenz(props),
+      quelle: 'WirLernenOnline',
+      // Bisherige Felder (Weboberfläche)
       title,
       description,
       url: wwwurl,
       wwwurl,
       wloRenderUrl,
-      previewUrl: n.preview?.url && /^https?:\/\//i.test(n.preview.url) ? n.preview.url : null,
+      previewUrl,
       license,
       resourceType,
       educationalContext,
@@ -287,7 +411,7 @@ async function queryEduSharing(
   return normalizeWloNodes(Array.isArray(data.nodes) ? data.nodes : []);
 }
 
-export async function searchWloOer(params: WloSearchParams): Promise<WloSearchResponse> {
+export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOptionen = {}): Promise<WloSearchResponse> {
   const rawQuery = (params.query || '').trim();
   const fach = (params.fach || '').trim();
   const fachbereich = (params.fachbereich || '').trim();
@@ -312,7 +436,7 @@ export async function searchWloOer(params: WloSearchParams): Promise<WloSearchRe
 
   const cacheKey = crypto
     .createHash('sha256')
-    .update(JSON.stringify(['v3', cleanWord.toLowerCase(), fachUris, ctxUri, lrtUri, nurOffeneLizenz, maxItems]))
+    .update(JSON.stringify(['v4', cleanWord.toLowerCase(), fachUris, ctxUri, lrtUri, nurOffeneLizenz, maxItems]))
     .digest('hex');
 
   const cached = wloCache.get(cacheKey);
@@ -324,13 +448,17 @@ export async function searchWloOer(params: WloSearchParams): Promise<WloSearchRe
       suchbegriff: cleanWord,
       fachfilter: cached.fachfilter,
       hinweis: cached.hinweis,
+      einordnung: WLO_EINORDNUNG,
       anzahl: cached.items.length,
       ergebnisse: cached.items
     };
   }
 
   const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 9000);
+  const timer = setTimeout(() => controller.abort(), optionen.timeoutMs ?? 9000);
+  const abbrechen = () => controller.abort();
+  if (optionen.signal?.aborted) controller.abort();
+  else optionen.signal?.addEventListener('abort', abbrechen, { once: true });
   try {
     const buildCriteria = (word: string, useLrt: boolean, useCtx: boolean, useFach: boolean) => {
       const c: Array<{ property: string; values: string[] }> = [{ property: 'ngsearchword', values: [word] }];
@@ -402,11 +530,13 @@ export async function searchWloOer(params: WloSearchParams): Promise<WloSearchRe
       suchbegriff: cleanWord,
       fachfilter: appliedFilter,
       hinweis,
+      einordnung: WLO_EINORDNUNG,
       anzahl: items.length,
       ergebnisse: items
     };
   } finally {
     clearTimeout(timer);
+    optionen.signal?.removeEventListener('abort', abbrechen);
   }
 }
 
