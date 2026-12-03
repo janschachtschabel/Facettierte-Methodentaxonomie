@@ -2009,7 +2009,29 @@ export function PlannerPage() {
       begriffe={begriffe}
       blocksById={blocksById}
       pruefung3={
-        ausgewaehlteRow ? <MethodenPruefung3 zustand={fmt3Suche} kennung={ausgewaehlteRow.methodId} abbildung={fmt3Abbildung} onSprung={springeZuFeld} /> : null
+        ausgewaehlteRow ? (
+          <MethodenPruefung3
+            zustand={fmt3Suche}
+            kennung={ausgewaehlteRow.methodId}
+            abbildung={fmt3Abbildung}
+            onSprung={springeZuFeld}
+            lernhandlungWahl={
+              <label className="bk-antwort">
+                <span className="bk-lbl" style={{ margin: 0 }}>
+                  Lernhandlung des Vorhabens
+                </span>
+                <select className="bk-feld" style={{ width: 'auto' }} value="" onChange={(e) => setFmt3Werte({ ...fmt3Werte, handlung: e.target.value })}>
+                  <option value="">bitte wählen</option>
+                  {fmt3Aktionsliste.map((t) => (
+                    <option key={t.id} value={t.id}>
+                      {t.pref_label_de}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            }
+          />
+        ) : null
       }
       gruppen={[]}
       nurKlasse

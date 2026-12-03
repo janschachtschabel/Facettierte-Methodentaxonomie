@@ -6,7 +6,7 @@
  */
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import type { Baustein, fmt3 } from '@fmt/core';
+import { fmt3, type Baustein } from '@fmt/core';
 import { useFmt3 } from '../../data/Fmt3Context.js';
 import { TeilgruppenKarte } from '../fmt3/Baukasten3.js';
 import { HINWEIS_ROLLEN, schritteNachRollen } from '../../planner/ablaufRollen.js';
@@ -81,7 +81,7 @@ export function Seitenleiste({
    */
   nurKlasse?: boolean;
 }) {
-  const { fmt3: b3 } = useFmt3();
+  const { fmt3: b3, methode } = useFmt3();
   if (!row) {
     return (
       <aside className="bk-seite" aria-labelledby="bk-seite-titel">
@@ -168,24 +168,7 @@ export function Seitenleiste({
       </section>
   );
 
-  return (
-    <aside className="bk-seite" aria-labelledby="bk-seite-titel">
-      <section className="bk-seite-kopf">
-        <p className="muted bk-klein">
-          Phase {row.orderLabel} · <span data-katalogtext>{row.phaseLabel}</span> · <span className="bk-num">{row.durationMin} min</span>
-        </p>
-        <h2 id="bk-seite-titel" data-katalogtext>
-          {row.methodName}
-        </h2>
-        {row.socialForm ? (
-          <p className="muted bk-klein" data-katalogtext>
-            {row.socialForm}
-          </p>
-        ) : null}
-      </section>
-
-      {teilgruppenZuerst ? teilgruppenTeil : null}
-
+  const ablaufTeil = (
       <section aria-labelledby="bk-seite-ablauf">
         <h3 id="bk-seite-ablauf">So läuft die Methode ab</h3>
         {schritte.length ? (
@@ -257,6 +240,130 @@ export function Seitenleiste({
           </details>
         )}
       </section>
+  );
+
+  // Lernhandlungen, die die Methode laut Katalog anbietet (F03): eine Eigenschaft der Methode, nicht des Vorhabens.
+  const m3 = row.methodId ? methode(row.methodId) : undefined;
+  const lhMethode = m3 && b3 ? [...new Set(fmt3.lernhandlungen(m3).map((l) => fmt3.begriffLabel(l.handlung, b3)))] : [];
+
+  const tauschListe = tausch.kandidaten ? (
+              <div data-fmt3-bereich="tausch">
+                {tausch.kandidaten.length === 0 ? (
+                  <p className="bk-klein" style={{ marginTop: 'var(--s3)' }}>
+                    Keine weitere Methode für diese Phase: Keine andere Methode deckt Lernfunktion, Zeit, Gruppengröße und Raum dieser Phase.
+                  </p>
+                ) : (
+                  <ul className="bk-kandidaten">
+                    {tausch.kandidaten.map((k) => (
+                      <li key={k.baustein}>
+                        <span>
+                          <span data-katalogtext>{k.name}</span>
+                          <small>
+                            <span className="bk-num">{k.dauerMin} min</span>
+                            {k.klasse ? (
+                              <>
+                                {' · '}
+                                <KlassenMarke klasse={k.klasse} label={klassenLabel(k.klasse)} />
+                              </>
+                            ) : null}
+                            {k.warnungen.length ? ` · ${k.warnungen.length} ${k.warnungen.length === 1 ? 'Hinweis' : 'Hinweise'}` : ''}
+                          </small>
+                        </span>
+                        <button type="button" className="bk-btn bk-btn--klein" aria-label={`${k.name} einsetzen`} onClick={() => onTauschen(k)}>
+                          Einsetzen
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+  ) : null;
+
+  const tauschTeil = (
+      <section aria-labelledby="bk-seite-tausch">
+        <h3 id="bk-seite-tausch">Andere Methode</h3>
+        {tausch.nichtHier ? (
+          <p className="bk-klein muted">{tausch.nichtHier}</p>
+        ) : (
+          <>
+            <button type="button" className="bk-btn bk-btn--klein" aria-expanded={tausch.offen} onClick={onTauschOeffnen}>
+              Methode tauschen
+            </button>
+            {tausch.offen && tausch.kandidaten && tauschListe}
+          </>
+        )}
+      </section>
+  );
+
+  // Schritt Methoden (Jan, 2026-12-03): Ablauf breit, rechts schmal die Prüfung; Tausch und Methodenseite im Kopf;
+  // Material kommt erst im Schritt Material.
+  if (nurKlasse) {
+    return (
+      <aside className="bk-seite bk-seite--methoden" aria-labelledby="bk-seite-titel">
+        <section className="bk-seite-kopf bk-seite-kopf--zeile">
+          <div>
+            <p className="muted bk-klein">
+              Phase {row.orderLabel} · <span data-katalogtext>{row.phaseLabel}</span> · <span className="bk-num">{row.durationMin} min</span>
+            </p>
+            <h2 id="bk-seite-titel" data-katalogtext>
+              {row.methodName}
+            </h2>
+            {row.socialForm ? (
+              <p className="muted bk-klein" data-katalogtext>
+                {row.socialForm}
+              </p>
+            ) : null}
+          </div>
+          <div className="bk-aktionen bk-seite-kopf-aktionen">
+            {tausch.nichtHier ? null : (
+              <button type="button" className="bk-btn bk-btn--klein" aria-expanded={tausch.offen} onClick={onTauschOeffnen}>
+                Methode tauschen
+              </button>
+            )}
+            {row.methodId && (
+              <Link className="bk-link bk-klein" to={`/methoden/${row.methodId}`}>
+                Zur Methodenseite
+              </Link>
+            )}
+          </div>
+        </section>
+        {tausch.nichtHier ? <p className="bk-klein muted bk-seite-voll">{tausch.nichtHier}</p> : null}
+        {tausch.offen && tausch.kandidaten ? <div className="bk-seite-voll">{tauschListe}</div> : null}
+        {ablaufTeil}
+        {b3 && (
+          <section aria-labelledby="bk-seite-pruefung" className="bk-seite-pruefung">
+            <h3 id="bk-seite-pruefung">Prüfung dieser Methode</h3>
+            {lhMethode.length > 0 && (
+              <p className="bk-klein">
+                <span className="muted">Lernhandlung der Methode:</span> {lhMethode.join(', ')}
+              </p>
+            )}
+            {pruefung3}
+          </section>
+        )}
+      </aside>
+    );
+  }
+
+  return (
+    <aside className="bk-seite" aria-labelledby="bk-seite-titel">
+      <section className="bk-seite-kopf">
+        <p className="muted bk-klein">
+          Phase {row.orderLabel} · <span data-katalogtext>{row.phaseLabel}</span> · <span className="bk-num">{row.durationMin} min</span>
+        </p>
+        <h2 id="bk-seite-titel" data-katalogtext>
+          {row.methodName}
+        </h2>
+        {row.socialForm ? (
+          <p className="muted bk-klein" data-katalogtext>
+            {row.socialForm}
+          </p>
+        ) : null}
+      </section>
+
+      {teilgruppenZuerst ? teilgruppenTeil : null}
+
+      {ablaufTeil}
 
       {b3 && (
         <section aria-labelledby="bk-seite-pruefung">
@@ -300,50 +407,7 @@ export function Seitenleiste({
       </section>
       )}
 
-      <section aria-labelledby="bk-seite-tausch">
-        <h3 id="bk-seite-tausch">Andere Methode</h3>
-        {tausch.nichtHier ? (
-          <p className="bk-klein muted">{tausch.nichtHier}</p>
-        ) : (
-          <>
-            <button type="button" className="bk-btn bk-btn--klein" aria-expanded={tausch.offen} onClick={onTauschOeffnen}>
-              Methode tauschen
-            </button>
-            {tausch.offen && tausch.kandidaten && (
-              <div data-fmt3-bereich="tausch">
-                {tausch.kandidaten.length === 0 ? (
-                  <p className="bk-klein" style={{ marginTop: 'var(--s3)' }}>
-                    Keine weitere Methode für diese Phase: Keine andere Methode deckt Lernfunktion, Zeit, Gruppengröße und Raum dieser Phase.
-                  </p>
-                ) : (
-                  <ul className="bk-kandidaten">
-                    {tausch.kandidaten.map((k) => (
-                      <li key={k.baustein}>
-                        <span>
-                          <span data-katalogtext>{k.name}</span>
-                          <small>
-                            <span className="bk-num">{k.dauerMin} min</span>
-                            {k.klasse ? (
-                              <>
-                                {' · '}
-                                <KlassenMarke klasse={k.klasse} label={klassenLabel(k.klasse)} />
-                              </>
-                            ) : null}
-                            {k.warnungen.length ? ` · ${k.warnungen.length} ${k.warnungen.length === 1 ? 'Hinweis' : 'Hinweise'}` : ''}
-                          </small>
-                        </span>
-                        <button type="button" className="bk-btn bk-btn--klein" aria-label={`${k.name} einsetzen`} onClick={() => onTauschen(k)}>
-                          Einsetzen
-                        </button>
-                      </li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            )}
-          </>
-        )}
-      </section>
+      {tauschTeil}
     </aside>
   );
 }

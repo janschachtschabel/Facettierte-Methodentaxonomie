@@ -13,6 +13,7 @@ import {
   Fmt3Stand,
   Fmt3Zustand,
   KurationOffen,
+  HerkunftDerAussagen,
   MerkmaleNachSichten,
   Vorschlaege22,
   type EvidenzEintrag
@@ -63,7 +64,7 @@ export const HILFE_ERKLAERUNG =
 export const REDAKTIONSSTATUS_INFO =
   'Redaktionsstatus aus FMT 2.1: „Kuratiert“ oder „Ersterfassung“. Er sagt nichts über eine fachliche Prüfung der Angaben.';
 /** Was die Farben der Marken unter der Kurzbeschreibung bedeuten (früher je Marke als title). */
-export const MARKEN_INFO = 'Lila: didaktischer Ansatz. Blau: Lernfunktion (Altwert aus FMT 2.1). Grau mit Rand: Fachbereich.';
+export const MARKEN_INFO = 'Lila: didaktischer Ansatz. Blau: Lernfunktion. Grau mit Rand: Fachbereich.';
 
 export function MethodDetailPage() {
   const { kennung } = useParams();
@@ -139,11 +140,11 @@ export function MethodDetailPage() {
         </Link>
       </div>
 
-      {/* Hero Header */}
-      <div className="split-2">
+      {/* Kopf: links Name, Kurzbeschreibung, Marken und Aktionen; rechts die Eckdaten, die bei jeder Methode vorkommen. */}
+      <div className="methode-kopf">
         <div>
           <div style={{ display: 'flex', alignItems: 'center', gap: 12, marginBottom: 10 }}>
-            <MethodPictogram type={b.piktogramm} size={46} />
+            <MethodPictogram type={b.piktogramm} size={40} />
             <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center' }}>
               <span className="range-badge">
                 {b.reichweite.toUpperCase()} {labelOf('reichweite', b.reichweite)}
@@ -151,25 +152,21 @@ export function MethodDetailPage() {
               {istHilfe(b) && <span className="status-badge">Hilfe</span>}
               {b.komposit && <span className="status-badge">Kompositbaustein</span>}
               {b.ki && <span className="status-badge">KI-Beteiligung</span>}
-              <span className={`status-badge ${b.status === 'kuratiert' ? 'status-kuratiert' : ''}`}>
-                {b.status === 'kuratiert' ? 'Kuratiert' : 'Ersterfassung'}
-              </span>
-              <InfoKnopf thema="Redaktionsstatus">{REDAKTIONSSTATUS_INFO}</InfoKnopf>
               <EvidenceBadge grade={grade} />
             </div>
           </div>
 
           <h1 data-katalogtext>{b.name}</h1>
           {b.alternativname.length > 0 && (
-            <p className="muted" style={{ fontFamily: 'var(--display)', fontSize: 16, marginTop: 4 }}>
+            <p className="muted methode-alias">
               Auch bekannt als: <span data-katalogtext>{b.alternativname.join(' · ')}</span>
             </p>
           )}
-          <p style={{ fontSize: 18, marginTop: 10 }} data-katalogtext>
+          <p className="methode-kurz" data-katalogtext>
             {b.kurzbeschreibung}
           </p>
 
-          <ul className="chips" style={{ margin: '12px 0 18px' }}>
+          <ul className="chips" style={{ margin: '10px 0 14px' }}>
             {b.ansatz.map((a) => (
               <li key={a} className="chip chip-d">
                 <span className="sr-only">Ansatz: </span>
@@ -178,7 +175,7 @@ export function MethodDetailPage() {
             ))}
             {b.lernfunktion.map((f) => (
               <li key={f} className="chip chip-a">
-                <span className="sr-only">Lernfunktion (Altwert aus FMT 2.1): </span>
+                <span className="sr-only">Lernfunktion: </span>
                 {labelOf('lernfunktion', f)}
               </li>
             ))}
@@ -192,39 +189,8 @@ export function MethodDetailPage() {
               <InfoKnopf thema="Marken">{MARKEN_INFO}</InfoKnopf>
             </li>
           </ul>
-          {/* Practical Quick-Facts */}
-          <div
-            className="card"
-            style={{
-              padding: 14,
-              display: 'grid',
-              gridTemplateColumns: 'repeat(auto-fit, minmax(130px, 1fr))',
-              gap: 10,
-              fontFamily: 'var(--display)'
-            }}
-          >
-            <div>
-              <div className="muted" style={{ fontSize: 12.5 }}>DAUER</div>
-              <strong>{b.dauerMin}–{b.dauerMax} min</strong>
-            </div>
-            <div>
-              <div className="muted" style={{ fontSize: 12.5 }}>VORBEREITUNG</div>
-              <strong>ca. {b.vorbereitungMin} min</strong>
-            </div>
-            <div>
-              <div className="muted" style={{ fontSize: 12.5 }}>LERNGRUPPE</div>
-              <strong>{gruppenspanne(b, 'Pers.')}</strong>
-            </div>
-            <div>
-              <div className="muted" style={{ fontSize: 12.5 }}>TECHNIK</div>
-              <strong>
-                {labelOf('technikbedarf', b.technik)}
-                {b.internet ? ' + Internet' : ''}
-              </strong>
-            </div>
-          </div>
 
-          <div style={{ display: 'flex', gap: 10, marginTop: 16, flexWrap: 'wrap' }}>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             {istHilfe(b) ? (
               <p className="muted" style={{ margin: 0, maxWidth: 'var(--prosa)' }}>
                 Eine Hilfe ist keine eigene Phase. Im Baukasten ordnest du sie in Schritt 3 den Phasen zu.
@@ -257,59 +223,89 @@ export function MethodDetailPage() {
           </div>
         </div>
 
-        {/* Right column: how to carry the method out; a help also says what it supports (it has no phase). */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: 16 }}>
-          <section className="card" style={{ padding: 18 }}>
-            <h2>Durchführung &amp; Praxis</h2>
+        <aside className="card methode-eckdaten" aria-label="Eckdaten">
+          <dl>
+            <div>
+              <dt>Dauer</dt>
+              <dd>
+                {b.dauerMin}–{b.dauerMax} min
+              </dd>
+            </div>
+            <div>
+              <dt>Vorbereitung</dt>
+              <dd>ca. {b.vorbereitungMin} min</dd>
+            </div>
+            <div>
+              <dt>Lerngruppe</dt>
+              <dd>{gruppenspanne(b, 'Pers.')}</dd>
+            </div>
+            <div>
+              <dt>Technik</dt>
+              <dd>
+                {labelOf('technikbedarf', b.technik)}
+                {b.internet ? ' + Internet' : ''}
+              </dd>
+            </div>
+          </dl>
+        </aside>
+      </div>
+
+      {/* Durchführung über die volle Breite: Ablauf links, Material, Varianten und Hinweis rechts. */}
+      <section className="card methode-durchfuehrung">
+        <h2>Durchführung &amp; Praxis</h2>
+        <div className="methode-durchfuehrung-raster">
+          <div>
             {b.problem && (
               <p>
                 <strong>Didaktisches Problem:</strong> <span data-katalogtext>{b.problem}</span>
               </p>
             )}
-            <ol style={{ paddingLeft: 20 }}>
+            <ol className="methode-schritte">
               {b.durchfuehrung.map((step, i) => (
-                <li key={i} style={{ marginBottom: 6 }} data-katalogtext>
+                <li key={i} data-katalogtext>
                   {step}
                 </li>
               ))}
             </ol>
-            <p style={{ fontSize: 15 }}>
+          </div>
+          <div className="methode-praxis">
+            <p>
               <strong>Material:</strong> <span data-katalogtext>{b.material.join(', ')}</span>
             </p>
             {b.variante && b.variante.length > 0 && (
-              <p style={{ fontSize: 15 }}>
+              <p>
                 <strong>Varianten:</strong> <span data-katalogtext>{b.variante.join(' · ')}</span>
               </p>
             )}
             {b.hinweis && (
-              <p style={{ fontSize: 15, marginBottom: 0 }}>
+              <p style={{ marginBottom: 0 }}>
                 <strong>Hinweis zum Einsatz:</strong> <span data-katalogtext>{b.hinweis}</span>
               </p>
             )}
-          </section>
-          {istHilfe(b) && (
-            <div className="card" style={{ padding: 18 }} role="region" aria-label="Was die Hilfe stützt">
-              <h3>Was die Hilfe stützt</h3>
-              <p style={{ fontSize: 15 }}>{HILFE_ERKLAERUNG}</p>
-              {b.lernfunktion.length > 0 && (
-                <p style={{ fontSize: 15 }}>
-                  <strong>Stützt Lernende in Phasen mit der Funktion:</strong>{' '}
-                  {b.lernfunktion.map((f) => labelOf('lernfunktion', f)).join(', ')}
-                </p>
-              )}
-              {b.problem && (
-                <p style={{ fontSize: 15, marginBottom: 0 }}>
-                  <strong>Wobei sie hilft:</strong> <span data-katalogtext>{b.problem}</span>
-                </p>
-              )}
-            </div>
+          </div>
+        </div>
+      </section>
+      {istHilfe(b) && (
+        <div className="card methode-hilfe" role="region" aria-label="Was die Hilfe stützt">
+          <h3>Was die Hilfe stützt</h3>
+          <p>{HILFE_ERKLAERUNG}</p>
+          {b.lernfunktion.length > 0 && (
+            <p>
+              <strong>Stützt Lernende in Phasen mit der Funktion:</strong>{' '}
+              {b.lernfunktion.map((f) => labelOf('lernfunktion', f)).join(', ')}
+            </p>
+          )}
+          {b.problem && (
+            <p style={{ marginBottom: 0 }}>
+              <strong>Wobei sie hilft:</strong> <span data-katalogtext>{b.problem}</span>
+            </p>
           )}
         </div>
-      </div>
+      )}
 
       {/* Interface Flow (a help has no phase, so no neighbours) */}
       {!istHilfe(b) && (
-        <section style={{ marginTop: 32 }}>
+        <section style={{ marginTop: 28 }}>
           <h2>Schnittstelle &amp; Anschlussfähigkeit</h2>
           {/* On narrow screens the flow scrolls sideways instead of widening the page. */}
           <div className="scroll" style={{ marginTop: 0 }}>
@@ -318,48 +314,33 @@ export function MethodDetailPage() {
         </section>
       )}
 
-      {/* FMT 3.0 leads: the statements of the method by the six views (D10) */}
-      <section style={{ marginTop: 32 }} data-fmt3-bereich>
+      {/* FMT 3.0 leads: the set values of the method by the six views; curation details stay below (Jan, 2026-12-03) */}
+      <section style={{ marginTop: 28 }} data-fmt3-bereich>
         <h2>Merkmale nach FMT 3.0</h2>
         <p className="muted fmt3-intro">
-          Die Aussagen der Methode, geordnet nach den sechs Sichten des Modells. Jede Aussage nennt ihren Wert, ihre Rolle
-          (Bedingung, Angebot, Interpretation oder Hinweis), ihren Status und ihren Prüfstand. Noch ist keine Aussage
-          fachlich geprüft.
+          Die gesetzten Werte der Methode, geordnet nach den sechs Sichten des Modells. Das Etikett nennt die Rolle des Werts:
+          Bedingung, Angebot, Interpretation oder Hinweis.
         </p>
         {m3 && f3.fmt3 ? <MerkmaleNachSichten methode={m3} data={f3.fmt3} /> : <Fmt3Zustand state={f3} methode={m3} />}
       </section>
 
-      {/* State of the entry in the model: below the statements, it matters for curation, not for use */}
-      <section className="methode-stand" data-fmt3-bereich>
-        {m3 && f3.fmt3 ? (
-          <Fmt3Stand methode={m3} data={f3.fmt3} />
-        ) : (
-          <div className="card fmt3-stand" role="region" aria-label="Stand im Modell FMT 3.0">
-            <h3>Stand im Modell FMT 3.0</h3>
-            <Fmt3Zustand state={f3} methode={m3} />
-          </div>
-        )}
-      </section>
-
-
-      {/* Evidence as unreviewed catalogue statements (replaces Q4) */}
-      <section style={{ marginTop: 32 }} data-fmt3-bereich>
+      {/* Evidence as catalogue statements (replaces Q4) */}
+      <section style={{ marginTop: 28 }} data-fmt3-bereich>
         <h2>Evidenz (ungeprüft)</h2>
         <p className="muted fmt3-intro">
-          Jeder Eintrag ist eine ungeprüfte Angabe aus dem Katalog: Befund, Geltung und Quelle stehen wörtlich so, wie der
-          Katalog sie führt. Die App prüft und gewichtet sie nicht; Grad und Richtung sind Vorschläge für die Kuration.{' '}
+          Befunde, Geltung und Quelle, wie der Katalog sie führt (ungeprüfte Angaben).{' '}
           {f3.fmt3?.uiTexte.zusagegrenzen.lernwirksamkeit ?? 'Keine Aussage über Lernwirksamkeit.'}
         </p>
         <EvidenzListe eintraege={evidenz} />
         {(b.fachbereich || []).includes('aesthetik') && (
-          <p className="muted" style={{ fontSize: 14.5, marginTop: 10 }}>
+          <p className="muted" style={{ fontSize: 13, marginTop: 10 }}>
             {AESTHETIK_EIGENWERT}
           </p>
         )}
       </section>
 
       {/* Place in the chains */}
-      <section style={{ marginTop: 32 }}>
+      <section style={{ marginTop: 28 }}>
         <h2>Einordnung in Funktionsketten</h2>
         {istHilfe(b) ? (
           <p>Eine Hilfe füllt keinen Kettenschritt; sie gehört zu der Methode, in der sie Lernende stützt.</p>
@@ -367,12 +348,12 @@ export function MethodDetailPage() {
           <p>Die Methode füllt keinen Schritt der Funktionsketten (keine passende Lernfunktion mit der gebundenen Wissensart).</p>
         ) : (
           <>
-            <p className="muted" style={{ fontSize: 14, maxWidth: 'var(--prosa)' }}>
+            <p className="muted" style={{ fontSize: 13, maxWidth: 'var(--prosa)' }}>
               Schritte, die die Methode füllen kann: Der Schritt verlangt eine ihrer Lernfunktionen, und sie trägt die
               Wissensart, die der Schritt bindet. Vorher und Nachher stehen in der Lesart der Zielart der Kette.
             </p>
             <div className="scroll">
-              <table aria-label="Einordnung in Funktionsketten" style={{ fontSize: 14.5 }}>
+              <table aria-label="Einordnung in Funktionsketten" style={{ fontSize: 13 }}>
                 <thead>
                   <tr>
                     <th>Kette (Zielart)</th>
@@ -408,21 +389,89 @@ export function MethodDetailPage() {
         )}
       </section>
 
-      {/* Suggestions of the FMT 2.2 check list: shown, never filtering */}
-      <section style={{ marginTop: 32 }} data-fmt3-bereich>
-        <h2>Vorschläge aus FMT 2.2 (ungeprüft)</h2>
-        <p className="muted fmt3-intro">
-          Feldvorschläge der Prüfliste aus FMT 2.2. Sie stehen hier als Arbeitsstand für die Kuration: Vorschläge filtern
-          nie und wirken nie als Bedingung, weder im Katalog noch in der Methodensuche.
-        </p>
-        {m3 && f3.fmt3 ? <Vorschlaege22 methode={m3} bestand={b} labelOf={labelOf} /> : <Fmt3Zustand state={f3} methode={m3} />}
+      {/* Sources & CC-BY Attribution */}
+      <section style={{ marginTop: 28 }} className="card">
+        <div style={{ padding: 16 }}>
+          <h2>Quellen &amp; Lizenz (CC BY 4.0)</h2>
+          <ul style={{ paddingLeft: 20 }}>
+            {b.quellen.map((q, i) => (
+              <li key={i} style={{ marginBottom: 4 }}>
+                <span data-katalogtext>
+                  {q.url ? (
+                    <a href={q.url} target="_blank" rel="noreferrer">
+                      {q.titel}
+                    </a>
+                  ) : (
+                    q.titel
+                  )}
+                </span>{' '}
+                <span className="status-badge">{q.quelltyp}</span>
+                {q.lizenz && <span className="muted" style={{ fontSize: 12 }}> ({q.lizenz})</span>}
+              </li>
+            ))}
+          </ul>
+          <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--grid)', fontSize: 13 }}>
+            <div style={{ marginBottom: 6 }}>
+              <strong>Zitierhinweis (CC BY 4.0):</strong> <span data-katalogtext>{citation}</span>
+            </div>
+            <button type="button" className="btn btn-sm" onClick={copyCitation}>
+              {copied ? '✓ Zitierhinweis kopiert' : 'Zitierhinweis kopieren'}
+            </button>
+          </div>
+        </div>
       </section>
 
-      {/* Work list of the curation */}
-      <section style={{ marginTop: 32 }} data-fmt3-bereich>
-        <h2>Offene Kurationspunkte</h2>
-        {m3 && f3.fmt3 ? <KurationOffen methode={m3} /> : <Fmt3Zustand state={f3} methode={m3} />}
-      </section>
+      {/*
+       * Kuration ganz unten und zugeklappt: Nutzende interessiert sie nicht (Jan, 2026-12-03). Hier stehen
+       * Redaktionsstatus, Stand im Modell, Herkunft jeder Aussage, Vorschläge aus FMT 2.2, offene Punkte und Altbestand.
+       */}
+      <details className="methode-kuration">
+        <summary>
+          <span>Angaben zur Kuration</span>{' '}
+          <span className="muted">Redaktionsstatus, Herkunft der Werte, Vorschläge, offene Punkte, Altbestand FMT 2.1</span>
+        </summary>
+
+        <p className="methode-redaktion" data-fmt3-bereich>
+          <span className="muted">Redaktionsstatus:</span>{' '}
+          <span className={`status-badge ${b.status === 'kuratiert' ? 'status-kuratiert' : ''}`}>
+            {b.status === 'kuratiert' ? 'Kuratiert' : 'Ersterfassung'}
+          </span>
+          <InfoKnopf thema="Redaktionsstatus">{REDAKTIONSSTATUS_INFO}</InfoKnopf>
+        </p>
+
+        <section className="methode-stand" data-fmt3-bereich>
+          {m3 && f3.fmt3 ? (
+            <Fmt3Stand methode={m3} data={f3.fmt3} />
+          ) : (
+            <div className="card fmt3-stand" role="region" aria-label="Stand im Modell FMT 3.0">
+              <h3>Stand im Modell FMT 3.0</h3>
+              <Fmt3Zustand state={f3} methode={m3} />
+            </div>
+          )}
+        </section>
+
+        {m3 && f3.fmt3 && (
+          <section data-fmt3-bereich>
+            <h3>Herkunft der Werte</h3>
+            <HerkunftDerAussagen methode={m3} data={f3.fmt3} />
+          </section>
+        )}
+
+        {/* Suggestions of the FMT 2.2 check list: shown, never filtering */}
+        <section data-fmt3-bereich>
+          <h3>Vorschläge aus FMT 2.2 (ungeprüft)</h3>
+          <p className="muted fmt3-intro">
+            Feldvorschläge der Prüfliste aus FMT 2.2. Sie stehen hier als Arbeitsstand für die Kuration: Vorschläge filtern
+            nie und wirken nie als Bedingung, weder im Katalog noch in der Methodensuche.
+          </p>
+          {m3 && f3.fmt3 ? <Vorschlaege22 methode={m3} bestand={b} labelOf={labelOf} /> : <Fmt3Zustand state={f3} methode={m3} />}
+        </section>
+
+        {/* Work list of the curation */}
+        <section data-fmt3-bereich>
+          <h3>Offene Kurationspunkte</h3>
+          {m3 && f3.fmt3 ? <KurationOffen methode={m3} /> : <Fmt3Zustand state={f3} methode={m3} />}
+        </section>
 
       {/* FMT 2.1: what 3.0 does not carry, folded; nothing is lost, but 3.0 leads */}
       <details className="fmt3-altbestand">
@@ -544,38 +593,7 @@ export function MethodDetailPage() {
           </div>
         </section>
       </details>
-
-      {/* Sources & CC-BY Attribution */}
-      <section style={{ marginTop: 32 }} className="card">
-        <div style={{ padding: 18 }}>
-          <h2>Quellen &amp; Lizenz (CC BY 4.0)</h2>
-          <ul style={{ paddingLeft: 20 }}>
-            {b.quellen.map((q, i) => (
-              <li key={i} style={{ marginBottom: 4 }}>
-                <span data-katalogtext>
-                  {q.url ? (
-                    <a href={q.url} target="_blank" rel="noreferrer">
-                      {q.titel}
-                    </a>
-                  ) : (
-                    q.titel
-                  )}
-                </span>{' '}
-                <span className="status-badge">{q.quelltyp}</span>
-                {q.lizenz && <span className="muted" style={{ fontSize: 13 }}> ({q.lizenz})</span>}
-              </li>
-            ))}
-          </ul>
-          <div style={{ marginTop: 12, paddingTop: 12, borderTop: '1px solid var(--grid)', fontSize: 14 }}>
-            <div style={{ marginBottom: 6 }}>
-              <strong>Zitierhinweis (CC BY 4.0):</strong> <span data-katalogtext>{citation}</span>
-            </div>
-            <button type="button" className="btn btn-sm" onClick={copyCitation}>
-              {copied ? '✓ Zitierhinweis kopiert' : 'Zitierhinweis kopieren'}
-            </button>
-          </div>
-        </div>
-      </section>
+      </details>
     </div>
   );
 }

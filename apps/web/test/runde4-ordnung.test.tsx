@@ -7,14 +7,14 @@ import { TaxonomieUebersicht } from '../src/components/fmt3/grafik/TaxonomieUebe
 const lies = (rel: string) => readFileSync(fileURLToPath(new URL(rel, import.meta.url)), 'utf8');
 
 describe('Runde 4: Ordnung der Seiten', () => {
-  it('Methodenansicht: Durchführung steht vor Merkmalen, Evidenz und dem Stand im Modell', () => {
+  it('Methodenansicht: Durchführung steht vor Merkmalen und Evidenz; die Kuration (Stand im Modell) ganz unten', () => {
     const q = lies('../src/pages/MethodDetailPage.tsx');
     const ort = (t: string) => {
       const i = q.indexOf(t);
       expect(i, t).toBeGreaterThan(-1);
       return i;
     };
-    const folge = ['Durchführung &amp; Praxis', 'Schnittstelle &amp; Anschlussfähigkeit', '<h2>Merkmale nach FMT 3.0</h2>', '<Fmt3Stand', '<h2>Evidenz (ungeprüft)</h2>', '<h2>Offene Kurationspunkte</h2>'].map(ort);
+    const folge = ['Durchführung &amp; Praxis', 'Schnittstelle &amp; Anschlussfähigkeit', '<h2>Merkmale nach FMT 3.0</h2>', '<h2>Evidenz (ungeprüft)</h2>', 'Quellen &amp; Lizenz', '<span>Angaben zur Kuration</span>', '<Fmt3Stand', '<h3>Offene Kurationspunkte</h3>'].map(ort);
     expect([...folge].sort((a, b) => a - b)).toEqual(folge);
   });
 

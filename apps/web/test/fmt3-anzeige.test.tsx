@@ -73,7 +73,7 @@ describe('Methodendetail nach FMT 3.0 (D10)', () => {
     expect(rueck.textContent).toContain('Für diese Sicht gibt es an der Methode noch keine Aussage.');
   });
 
-  it('je Merkmal die Aussagen mit Wert, Rolle, Kraft, Status und Prüfstand; Herkunft und Hinweis ausklappbar', () => {
+  it('je Merkmal die gesetzten Werte mit Rolle und Kraft, ohne Status, Prüfstand und Herkunft (Jan, 2026-12-03)', () => {
     const m = m3('gruppenpuzzle');
     zeigeMethode('gruppenpuzzle');
     const sec = sectionOf('Merkmale nach FMT 3.0');
@@ -83,30 +83,44 @@ describe('Methodendetail nach FMT 3.0 (D10)', () => {
     expect(f14.textContent).toContain('9 bis 36 Personen');
     expect(within(f14).getByText('Bedingung', { selector: '.fmt3-rolle' })).toBeTruthy();
     expect(f14.textContent).toContain('hart');
-    expect(f14.textContent).toContain('aus FMT 2.1 übernommen');
-    expect(f14.textContent).toContain('ungeprüft');
-    const herkunft = within(f14).getByText(/Herkunft/, { selector: 'summary' }).closest('details') as HTMLElement;
-    const a14 = m.merkmale.find((a) => a.merkmal === 'F14')!;
-    expect(herkunft.textContent).toContain(a14.quelle);
-    expect(herkunft.textContent).toContain(a14.hinweis!);
+    expect(sec.textContent).not.toContain('aus FMT 2.1');
+    expect(sec.textContent).not.toContain('ungeprüft');
+    expect(sec.querySelector('details')).toBeNull();
 
     const f03 = within(sec).getByTestId('merkmal-F03');
     expect(f03.textContent).toContain('Analysieren');
-    expect(f03.textContent).toContain('Setzung (Pilot)');
     expect(within(f03).getAllByText('Angebot', { selector: '.fmt3-rolle' }).length).toBe(2);
     // Every statement of the method appears (F47 in its own block).
     const zeilen = sec.querySelectorAll('[data-aussage]');
     expect(zeilen.length).toBe(m.merkmale.length);
   });
 
-  it('F47-Altwerte stehen als „Interpretation (Altwert aus FMT 2.1)“ nachrangig am Ende ihrer Sicht', () => {
+  it('Herkunft jeder Aussage steht zugeklappt unter „Angaben zur Kuration“ ganz unten', () => {
+    const m = m3('gruppenpuzzle');
+    zeigeMethode('gruppenpuzzle');
+    const kuration = screen.getByText('Angaben zur Kuration', { selector: 'summary *' }).closest('details') as HTMLDetailsElement;
+    expect(kuration.open).toBe(false);
+    const tab = within(kuration).getByRole('table', { name: 'Herkunft der Aussagen' });
+    const a14 = m.merkmale.find((a) => a.merkmal === 'F14')!;
+    const zeile = tab.querySelector('[data-herkunft="F14"]') as HTMLElement;
+    expect(zeile.textContent).toContain('aus FMT 2.1 übernommen');
+    expect(zeile.textContent).toContain('ungeprüft');
+    expect(zeile.textContent).toContain(a14.quelle);
+    expect(zeile.textContent).toContain(a14.hinweis!);
+    expect(tab.querySelectorAll('[data-herkunft]').length).toBe(m.merkmale.length);
+    expect(within(kuration).getByRole('region', { name: 'Stand im Modell FMT 3.0' })).toBeTruthy();
+    expect(kuration.textContent).toContain('Redaktionsstatus');
+  });
+
+  it('F47-Altwerte stehen als „Weitere Einordnung“ nachrangig am Ende ihrer Sicht, ohne Herkunft', () => {
     const m = m3('gruppenpuzzle');
     zeigeMethode('gruppenpuzzle');
     const sec = sectionOf('Merkmale nach FMT 3.0');
     const alt = within(sec).getByTestId('merkmal-F47');
     expect(alt.className).toContain('fmt3-nachrangig');
-    expect(alt.textContent).toContain('Interpretation (Altwert aus FMT 2.1)');
-    for (const a of m.merkmale.filter((x) => x.merkmal === 'F47')) expect(alt.textContent).toContain(fmt3.wertKlartext(a, FMT3).replace(/^.*: /, ''));
+    expect(alt.textContent).toContain('Weitere Einordnung');
+    expect(alt.textContent).not.toContain('FMT 2.1');
+    for (const a of m.merkmale.filter((x) => x.merkmal === 'F47')) expect(alt.textContent).toContain(fmt3.wertKlartext(a, FMT3, { endnutzer: true }));
     const kasten = alt.closest('[role="region"]') as HTMLElement;
     const merkmale = [...kasten.querySelectorAll('[data-testid^="merkmal-"]')];
     expect(merkmale.at(-1)).toBe(alt);
@@ -334,11 +348,10 @@ describe('Info-Knöpfe in Methodendetail und Vergleich (Runde 3, Aufgabe 2)', ()
     expect(infoText('Marken')).toBe(MARKEN_INFO);
   }, 60_000);
 
-  it('Methodendetail: der Stand der Altwerte steht hinter einem Info-Knopf statt je Zeile im title', () => {
+  it('Methodendetail: die Altwerte tragen weder title noch Herkunftshinweis (Herkunft steht in der Kuration)', () => {
     zeigeMethode('gruppenpuzzle');
     expect(document.querySelector('.fmt3-altwerte li[title]')).toBeNull();
-    expect(screen.getAllByRole('button', { name: 'Info: Stand der Altwerte' }).length).toBeGreaterThan(0);
-    expect(infoText('Stand der Altwerte')).toMatch(/^Stand dieser Altwerte: /);
+    expect(screen.queryByRole('button', { name: 'Info: Stand der Altwerte' })).toBeNull();
   }, 60_000);
 
   it('Vergleich: Erklärung des Altbestands und Lesehilfe des Radars hinter „Info: …“', async () => {

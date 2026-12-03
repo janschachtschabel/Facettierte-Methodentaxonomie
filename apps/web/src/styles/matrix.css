@@ -24,12 +24,12 @@
 .mx-lead {
   max-width: var(--prosa);
   margin: var(--s2) 0 0;
-  font-size: 18px;
+  font-size: 16px;
   color: var(--ink);
 }
 .mx-verweis {
   margin: var(--s2) 0 0;
-  font: 500 15.5px/1.5 var(--display);
+  font: 500 13.5px/1.5 var(--display);
   color: var(--ink-2);
 }
 .mx-verweis a,
@@ -87,16 +87,16 @@
 }
 .mx-block-titel {
   margin: 0 0 var(--s2);
-  font: 700 17px/1.3 var(--display);
+  font: 700 15px/1.3 var(--display);
 }
 .mx-zaehler {
-  font: 500 14px/1.3 var(--display);
+  font: 500 12px/1.3 var(--display);
   color: var(--ink-2);
   font-variant-numeric: tabular-nums;
 }
 .mx-klein {
   margin: var(--s2) 0 0;
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--ink-2);
 }
@@ -117,7 +117,7 @@
   border-radius: 18px;
   background: var(--surface);
   color: var(--ink);
-  font: 500 14.5px/1.25 var(--display);
+  font: 500 12.5px/1.25 var(--display);
   text-align: left;
   cursor: pointer;
   transition: transform 150ms var(--mx-ease);
@@ -142,9 +142,9 @@
   display: flex;
   align-items: center;
   gap: var(--s2);
-  min-height: 44px;
+  min-height: 36px;
   padding: var(--s2) 0;
-  font: 600 15px/1.3 var(--display);
+  font: 600 13px/1.3 var(--display);
   cursor: pointer;
   list-style: none;
 }
@@ -176,7 +176,7 @@
   border-radius: 999px;
   background: var(--surface-2);
   color: var(--ink-2);
-  font: 600 13px/1.4 var(--display);
+  font: 600 11.5px/1.4 var(--display);
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
@@ -198,18 +198,18 @@
 }
 .mx-feld > label,
 .mx-mindest-kopf {
-  font: 600 14px/1.3 var(--display);
+  font: 600 12px/1.3 var(--display);
   color: var(--ink-2);
 }
 .mx-eingabe {
   width: 100%;
-  min-height: 44px;
+  min-height: 36px;
   padding: 8px 12px;
   border: 1px solid var(--ink-2);
   border-radius: var(--mx-r);
   background: var(--surface);
   color: var(--ink);
-  font: 400 15.5px/1.4 var(--text);
+  font: 400 13.5px/1.4 var(--text);
 }
 .mx-eingabe:focus {
   outline: 0;
@@ -224,7 +224,7 @@
 }
 .mx-mindest-wert {
   margin-left: auto;
-  font: 700 16px/1 var(--display);
+  font: 700 14px/1 var(--display);
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
@@ -249,7 +249,7 @@
   border-radius: var(--mx-r);
   background: var(--surface);
   color: var(--ink);
-  font: 600 15px/1.2 var(--display);
+  font: 600 13px/1.2 var(--display);
   cursor: pointer;
   transition: transform 150ms var(--mx-ease);
 }
@@ -287,14 +287,14 @@
   border-bottom: 1px solid var(--rule);
 }
 .mx-reiter button {
-  min-height: 44px;
+  min-height: 36px;
   margin-bottom: -1px;
   padding: 0 2px;
   border: 0;
   border-bottom: 3px solid transparent;
   background: none;
   color: var(--ink-2);
-  font: 600 17px/1.2 var(--display);
+  font: 600 15px/1.2 var(--display);
   cursor: pointer;
 }
 .mx-reiter button[aria-selected='true'] {
@@ -315,7 +315,7 @@
   border-radius: 6px;
   background: transparent;
   color: var(--ink-2);
-  font: 500 15px/1.2 var(--display);
+  font: 500 13px/1.2 var(--display);
   cursor: pointer;
 }
 .mx-top button[aria-pressed='true'] {
@@ -330,7 +330,7 @@
   align-items: center;
   flex-wrap: wrap;
   margin: var(--s3) 0 0;
-  font-size: 14.5px;
+  font-size: 12.5px;
   color: var(--ink-2);
 }
 .mx-tafel {
@@ -371,24 +371,24 @@ ol.mx-liste .mx-massnahme-name::before {
   font-variant-numeric: tabular-nums;
 }
 .mx-massnahme-name {
-  font: 700 16.5px/1.3 var(--display);
+  font: 700 14.5px/1.3 var(--display);
 }
 .mx-massnahme-bereich {
   margin-top: 2px;
-  font: 500 14px/1.35 var(--display);
+  font: 500 12px/1.35 var(--display);
   color: var(--ink-2);
 }
 .mx-massnahme-umsetzung {
   max-width: var(--prosa);
   margin: var(--s1) 0 0;
-  font-size: 15px;
+  font-size: 13px;
   line-height: 1.5;
 }
 .mx-wert {
   flex: none;
   padding: 2px 10px;
   border-radius: 999px;
-  font: 600 14px/1.4 var(--display);
+  font: 600 12px/1.4 var(--display);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
 }
@@ -405,7 +405,7 @@ ol.mx-liste .mx-massnahme-name::before {
 }
 .mx-vermeiden h2 {
   margin: 0;
-  font: 700 18px/1.3 var(--display);
+  font: 700 16px/1.3 var(--display);
 }
 .mx-vermeiden .mx-klein {
   margin: var(--s1) 0 var(--s2);
@@ -419,7 +419,7 @@ ol.mx-liste .mx-massnahme-name::before {
   margin: 0 0 var(--s3);
   padding: 0;
   list-style: none;
-  font: 500 14px/1.3 var(--display);
+  font: 500 12px/1.3 var(--display);
   color: var(--ink-2);
 }
 .mx-legende li {
@@ -435,7 +435,7 @@ ol.mx-liste .mx-massnahme-name::before {
   height: 28px;
   padding: 0 6px;
   border-radius: 6px;
-  font: 700 14px/1 var(--display);
+  font: 700 12px/1 var(--display);
   font-variant-numeric: tabular-nums;
 }
 .mx-zelle--p0 {
@@ -472,7 +472,7 @@ ol.mx-liste .mx-massnahme-name::before {
   width: 100%;
   border-collapse: separate;
   border-spacing: 0;
-  font-size: 14px;
+  font-size: 12px;
 }
 .mx-tab th,
 .mx-tab td {
@@ -487,7 +487,7 @@ ol.mx-liste .mx-massnahme-name::before {
 .mx-tab thead th {
   vertical-align: bottom;
   background: var(--surface-2);
-  font: 600 13.5px/1.3 var(--display);
+  font: 600 12px/1.3 var(--display);
   text-align: left;
 }
 .mx-tab-erste {
@@ -504,11 +504,11 @@ ol.mx-liste .mx-massnahme-name::before {
 }
 .mx-tab-name {
   display: block;
-  font: 600 14.5px/1.3 var(--display);
+  font: 600 12.5px/1.3 var(--display);
 }
 .mx-tab-bereich {
   display: block;
-  font: 500 13px/1.3 var(--display);
+  font: 500 11.5px/1.3 var(--display);
   color: var(--ink-2);
 }
 .mx-tab-kopf {
@@ -529,7 +529,7 @@ ol.mx-liste .mx-massnahme-name::before {
   text-align: center;
 }
 .mx-tab-summe {
-  font: 700 14.5px/1 var(--display);
+  font: 700 12.5px/1 var(--display);
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
   text-align: right;
@@ -538,7 +538,7 @@ ol.mx-liste .mx-massnahme-name::before {
   position: sticky;
   left: 0;
   background: var(--surface-2);
-  font: 700 14.5px/1.3 var(--display);
+  font: 700 12.5px/1.3 var(--display);
   text-align: left;
 }
 
@@ -556,24 +556,24 @@ ol.mx-liste .mx-massnahme-name::before {
 .mx-status {
   min-height: 1.4em;
   margin: var(--s2) 0 0;
-  font-size: 14px;
+  font-size: 12px;
   color: var(--ink-2);
 }
 
 /* Leerer Zustand */
 .mx-leer h2 {
   margin: 0 0 var(--s2);
-  font: 700 20px/1.3 var(--display);
+  font: 700 17.5px/1.3 var(--display);
 }
 .mx-leer ol {
   margin: 0;
   padding-left: 1.3em;
-  font-size: 16px;
+  font-size: 14px;
   line-height: 1.6;
 }
 .mx-leer-titel {
   margin: var(--s5) 0 var(--s2);
-  font: 600 15px/1.3 var(--display);
+  font: 600 13px/1.3 var(--display);
   color: var(--ink-2);
 }
 .mx-leer-vorlagen {
@@ -600,11 +600,11 @@ ol.mx-liste .mx-massnahme-name::before {
   transition: transform 150ms var(--mx-ease);
 }
 .mx-vorlagekarte strong {
-  font: 700 16px/1.3 var(--display);
+  font: 700 14px/1.3 var(--display);
 }
 .mx-vorlagekarte span {
   font-family: var(--text);
-  font-size: 14px;
+  font-size: 12px;
   line-height: 1.45;
   color: var(--ink-2);
 }
@@ -621,15 +621,15 @@ ol.mx-liste .mx-massnahme-name::before {
   flex-wrap: wrap;
   align-items: baseline;
   gap: var(--s1) var(--s3);
-  min-height: 52px;
+  min-height: 40px;
   padding: var(--s3) var(--s4);
   cursor: pointer;
 }
 .mx-alt-titel {
-  font: 700 17px/1.3 var(--display);
+  font: 700 15px/1.3 var(--display);
 }
 .mx-alt-zusatz {
-  font: 500 14px/1.3 var(--display);
+  font: 500 12px/1.3 var(--display);
   color: var(--ink-2);
 }
 .mx-alt-aufklapper[open] > summary {
@@ -700,7 +700,7 @@ ol.mx-liste .mx-massnahme-name::before {
   .mx-marke,
   .mx-top button,
   .mx-knopf {
-    min-height: 44px;
+    min-height: 36px;
   }
 }
 

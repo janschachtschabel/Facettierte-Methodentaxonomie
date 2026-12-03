@@ -84,6 +84,13 @@ describe('fmt3 Anzeige: wertKlartext', () => {
     );
   });
 
+  it('für Endnutzer ohne Herkunftsangaben aus FMT 2.1', () => {
+    const E = { endnutzer: true };
+    expect(wertKlartext(a('F46', { granularitaet: 'activity', reichweite_2_1: 'r2' }), F3, E)).toBe('Aktivität');
+    expect(wertKlartext(a('F47', { vokabular: 'icap', wert_2_1: 'konstruktiv' }), F3, E)).toBe('Engagementmodus: konstruktiv');
+    expect(wertKlartext(a('F14', { min: 2, max: 4 }), F3, E)).toBe(wertKlartext(a('F14', { min: 2, max: 4 }), F3));
+  });
+
   it('F18 und F19 im Klartext', () => {
     expect(wertKlartext(a('F18', 'einzeln'), F3)).toBe('Einzelarbeit');
     expect(wertKlartext(a('F18', 'paar'), F3)).toBe('Partnerarbeit');

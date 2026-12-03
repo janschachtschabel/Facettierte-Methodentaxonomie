@@ -3,6 +3,7 @@
  * offene Punkte, eine Zusagegrenze in einem Satz; alles Weitere aufklappbar. Texte wörtlich aus ui_texte. Der Platz ist
  * reserviert, damit nichts springt, wenn die Prüfung nachlädt.
  */
+import type { ReactNode } from 'react';
 import { useFmt3 } from '../../data/Fmt3Context.js';
 import { EintragKarte, zusagegrenzen } from '../fmt3/Baukasten3.js';
 import { eintragTexte, methodeVon, type SucheZustand } from '../fmt3/baukastenSuche.js';
@@ -13,12 +14,15 @@ export function MethodenPruefung3({
   zustand,
   kennung,
   abbildung,
-  onSprung
+  onSprung,
+  lernhandlungWahl
 }: {
   zustand: SucheZustand;
   kennung: string;
   abbildung: Fmt3Abbildung;
   onSprung: (feld: string) => void;
+  /** Auswahl der Lernhandlung an Ort und Stelle; ohne sie führt ein Verweis zum Feld in Schritt 1. */
+  lernhandlungWahl?: ReactNode;
 }) {
   const { fmt3: b, methode } = useFmt3();
   if (!b) return null;
@@ -77,10 +81,12 @@ export function MethodenPruefung3({
   } else if (zustand.art === 'leer' || zustand.art === 'rueckfrage') {
     inhalt = (
       <>
-        <p>Ohne Prüfung: Die Lernhandlung fehlt.</p>
-        <button type="button" className="bk-link bk-klein" onClick={() => onSprung(FELD.handlung)}>
-          Lernhandlung angeben
-        </button>
+        <p>Ohne Prüfung: Die Lernhandlung des Vorhabens fehlt.</p>
+        {lernhandlungWahl ?? (
+          <button type="button" className="bk-link bk-klein" onClick={() => onSprung(FELD.handlung)}>
+            Lernhandlung angeben
+          </button>
+        )}
       </>
     );
   } else if (zustand.art === 'fehler' || zustand.art === 'eingabefehler') {

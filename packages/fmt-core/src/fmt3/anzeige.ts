@@ -109,8 +109,13 @@ function textwert(w: string, data: Fmt3Anzeigedaten): string {
  * Deutscher Klartext für den Wert einer Aussage. Deckt jede Wertform der 314 Methodendateien ab:
  * Begriffe (pref_label_de), lokale Begriffe, F14 Anzahl, F37 Dauer, F39 Wiederholung, F41 Kapazität, F44 Bedingung,
  * F46 Granularität, F47 Altwert aus FMT 2.1, F18/F19. Unbekannte Formen fallen auf eine lesbare Kurzform zurück.
+ * Mit `endnutzer` entfallen die Herkunftsangaben aus FMT 2.1 (Reichweite, Altwert).
  */
-export function wertKlartext(aussage: Pick<Aussage, 'merkmal' | 'wert'>, data: Fmt3Anzeigedaten): string {
+export function wertKlartext(
+  aussage: Pick<Aussage, 'merkmal' | 'wert'>,
+  data: Fmt3Anzeigedaten,
+  optionen: { endnutzer?: boolean } = {}
+): string {
   const w = aussage.wert as unknown;
   if (typeof w === 'string') return textwert(w, data);
   if (!istObjekt(w)) return kurzform(w, data);
@@ -141,13 +146,15 @@ export function wertKlartext(aussage: Pick<Aussage, 'merkmal' | 'wert'>, data: F
   if (hat(w, 'granularitaet') && typeof w.granularitaet === 'string') {
     const g = GRANULARITAET_KLARTEXT[w.granularitaet] ?? w.granularitaet;
     const r = typeof w.reichweite_2_1 === 'string' ? data.altwerte.reichweite?.werte[w.reichweite_2_1] ?? w.reichweite_2_1 : null;
-    return r ? `${g} (Reichweite in FMT 2.1: ${r})` : g;
+    return r && !optionen.endnutzer ? `${g} (Reichweite in FMT 2.1: ${r})` : g;
   }
   // F47 Klassifikation mit Altwert aus 2.1.
   if (hat(w, 'vokabular', 'wert_2_1') && typeof w.vokabular === 'string' && typeof w.wert_2_1 === 'string') {
     const schema = data.altwerte[ALTWERT_SCHEMA[w.vokabular] ?? ''];
     const name = schema?.titel ?? data.vokabulare.find((v) => v.id === w.vokabular)?.label_de ?? w.vokabular;
-    return `${name} (Altwert aus FMT 2.1): ${schema?.werte[w.wert_2_1] ?? w.wert_2_1}`;
+    const wert = schema?.werte[w.wert_2_1] ?? w.wert_2_1;
+    // Endnutzer brauchen die Herkunft nicht (Jan, 2026-12-03); sie steht in den Angaben zur Kuration.
+    return optionen.endnutzer ? `${name}: ${wert}` : `${name} (Altwert aus FMT 2.1): ${wert}`;
   }
   return kurzform(w, data);
 }

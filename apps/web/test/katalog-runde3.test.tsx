@@ -75,7 +75,8 @@ describe('Katalog, Runde 3', () => {
     const css = readFileSync(path.resolve(__dirname, '../src/styles/katalog.css'), 'utf-8');
     const regel = css.match(/\.kat-suche input\.bk-feld,\s*\.kat-suche select\.bk-feld \{([^}]*)\}/);
     expect(regel).not.toBeNull();
-    for (const p of ['min-height: 44px', 'border: 1px solid var(--kat-rand)', 'background: var(--surface)', 'border-radius: var(--kat-r)'])
+    // Kompakter seit Jan, 2026-12-03 (feste Breite, Maße wie GitHub).
+    for (const p of ['min-height: 36px', 'border: 1px solid var(--kat-rand)', 'background: var(--surface)', 'border-radius: var(--kat-r)'])
       expect(regel![1]).toContain(p);
     expect(css).toMatch(/\.kat-suche input\.bk-feld:focus,\s*\.kat-suche select\.bk-feld:focus \{[^}]*box-shadow: 0 0 0 3px var\(--dA-soft\)/);
   }, 60_000);
