@@ -5,7 +5,8 @@
  * Methode für genau diese Teilgruppe. Die Bahnen tragen selbst nichts ein; jede Wahl geht über die Handler der Seite.
  */
 import { useMemo } from 'react';
-import { scoreDifferentiationMatrix, type Baustein } from '@fmt/core';
+import { HILFE_ALLGEMEIN, scoreDifferentiationMatrix, type Baustein } from '@fmt/core';
+import { InfoKnopf } from '../InfoKnopf.js';
 import type { LearnerGroup, ScenarioPhaseRow, SubgroupMethodMap } from '../../planner/scenarioModel.js';
 import type { Spur, SpurZelle } from '../../planner/teilgruppenSpur.js';
 import type { NebenPhase, ZeitPhase } from '../../planner/zeitleiste.js';
@@ -49,6 +50,12 @@ const KOPF: Record<SpurZelle['art'], string> = {
 
 /** Der Inhalt ohne die vorangestellte Art („Hilfe: …“ wird zu „…“). */
 const inhalt = (text: string) => text.replace(/^(Hilfe|Andere Methode|Eigene Methode):\s*/, '');
+
+/** Grenze der Hilfe mit dem Namen der Methode: allgemein, für jede Methode gleich, nicht für diese ausgearbeitet. */
+export function hilfeGrenze(methode?: string): string {
+  if (!methode) return HILFE_ALLGEMEIN;
+  return `Diese Hilfe ist allgemein: Sie kommt aus der Binnendifferenzierungsmatrix, ist für die Teilgruppe in jeder Methode gleich und nicht für „${methode}“ ausgearbeitet. Geprüft ist nur, dass sie der Sozialform der Methode nicht widerspricht. Du kannst sie annehmen und selbst an die Methode anpassen oder unten eine andere Methode für die Gruppe wählen.`;
+}
 
 /** Die Zelle der Phase selbst (nicht eingebettete Methoden oder Zweige). */
 function hauptZelle(z: SpurZelle, key: string): SpurZelle {
@@ -230,6 +237,15 @@ export function TeilgruppenBahnen({
                       <span className="bk-bahn-kopf">
                         {hatVorschlag && z.status === 'offen' ? 'Vorschlag: ' : ''}
                         {KOPF[z.art]}
+                        {z.art === 'hilfe' && (
+                          <>
+                            {' '}
+                            <span className="bk-klein muted">· allgemein</span>{' '}
+                            <InfoKnopf thema="Allgemeine Hilfe">
+                              {hilfeGrenze(rowByKey.get(z.stepKey)?.methodName || p?.name)}
+                            </InfoKnopf>
+                          </>
+                        )}
                       </span>
                       {z.art !== 'gleich' && (
                         <span className="bk-bahn-text" title={z.text} data-katalogtext>

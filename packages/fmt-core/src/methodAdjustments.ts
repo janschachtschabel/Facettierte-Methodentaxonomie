@@ -104,7 +104,16 @@ export interface SupportProposal {
   quelle?: string;
   /** The row's own help (E, A, Recht) and measures of the matrix; each says when it is no longer needed. */
   hilfen: Hilfe[];
+  /** Helps are general: the same for the group in every method, not worked out for this one (see HILFE_ALLGEMEIN). */
+  geltung: 'allgemein';
 }
+
+/**
+ * Limit of every help: the helps come from the group's table row and the differentiation matrix and are the same in
+ * every method; the method only filters out measures that contradict its social form. Said wherever a help is shown.
+ */
+export const HILFE_ALLGEMEIN =
+  'Allgemeine Hilfe für die Teilgruppe: Sie kommt aus der Binnendifferenzierungsmatrix und ist für jede Methode gleich, nicht für die Methode ausgearbeitet. Geprüft ist nur, dass sie der Sozialform der Methode nicht widerspricht. Vor dem Einsatz an die Methode anpassen oder eine andere Methode wählen.';
 
 /** Subgroups can only be checked when a persona, matrix values or own statements describe their needs. */
 export function hasAdjustmentProfile(g: Pick<MethodAdjustmentGroup, 'personaId' | 'selectedValues' | 'ohneSchrift' | 'ohneBewegung'>): boolean {
@@ -554,7 +563,8 @@ export function proposeSupports(
       grund: a.grund,
       ...(a.grundlage ? { grundlage: a.grundlage } : {}),
       ...(a.quelle ? { quelle: a.quelle } : {}),
-      hilfen: a.hilfen
+      hilfen: a.hilfen,
+      geltung: 'allgemein' as const
     }));
 }
 

@@ -1,4 +1,5 @@
 import {
+  HILFE_ALLGEMEIN,
   proposeMethodAdjustments,
   type AdaptScenarioResult,
   proposeSupports,
@@ -212,6 +213,8 @@ export function hilfeAlsMaterial(a: PhasenAntwort, phaseLabel: string, now = new
     `Phase: ${phaseLabel}`,
     '',
     ...hilfen.flatMap((h) => [`- **${h.name}**`, `  Wann die Hilfe entfällt: ${h.abbau}`]),
+    '',
+    HILFE_ALLGEMEIN,
     '',
     `Beleg: ${belegOhneQuelle(a.grund)}`,
     '',

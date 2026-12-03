@@ -12,13 +12,13 @@ const zelle = (status: 'offen' | 'uebernommen' | 'abgelehnt') => ({
   antwort: { grund: 'Sprachkompetenz gering: Hilfe in derselben Methode' }
 });
 
-function zeige(status: 'offen' | 'uebernommen' | 'abgelehnt') {
+function zeige(status: 'offen' | 'uebernommen' | 'abgelehnt', rows: never[] = []) {
   const fn = { onUebernehmen: vi.fn(), onAblehnen: vi.fn(), onZuruecknehmen: vi.fn(), onMethode: vi.fn() };
   const z = zelle(status);
   render(
     <TeilgruppenBahnen
       haupt={haupt}
-      rows={[]}
+      rows={rows}
       bahnen={[{ gruppe, spur: { groupId: 'g1', geprueft: true, zellen: [z], alle: [z], abweichungen: 1, offen: status === 'offen' ? 1 : 0 } as never }]}
       subgroupMethods={{}}
       veraltet={false}
@@ -58,5 +58,23 @@ describe('Teilgruppen-Zelle: Vorschlag annehmen oder andere Methode wählen', ()
     expect(screen.queryByRole('button', { name: /annehmen$/ })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'zurücknehmen' }));
     expect(fn.onZuruecknehmen).toHaveBeenCalledTimes(1);
+  });
+
+  it('eine Hilfe sagt im Info-Knopf, dass sie allgemein und nicht für die Methode ausgearbeitet ist (Jan, 2026-12-03)', () => {
+    zeige('offen', [{ key: 's1', methodName: 'Kugellager', methodId: 'kugellager' }] as never[]);
+    expect(screen.getByText(/allgemein/, { selector: '.bk-bahn-kopf *' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Info: Allgemeine Hilfe' }));
+    const text = screen.getByText(/nicht für „Kugellager“ ausgearbeitet/).textContent ?? '';
+    expect(text).toMatch(/in jeder Methode gleich/);
+    expect(text).toMatch(/andere Methode/);
+  });
+});
+
+describe('Hilfe als Material', () => {
+  it('nennt die Grenze: allgemein, an die Methode anpassen', async () => {
+    const { hilfeAlsMaterial } = await import('../src/planner/differentiationFlow.js');
+    const m = hilfeAlsMaterial({ stepKey: 's1', groupId: 'g1', groupLabel: 'DaZ', antwort: 'hilfe', grund: 'Sprachkompetenz gering', hilfen: [{ id: 'h', name: 'Satzanfänge', abbau: 'später' }], alternativen: [] } as never, 'Kugellager');
+    expect(m.content).toMatch(/Allgemeine Hilfe/);
+    expect(m.content).toMatch(/an die Methode anpassen/);
   });
 });
