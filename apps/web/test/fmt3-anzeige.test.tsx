@@ -246,18 +246,23 @@ describe('Katalog nach FMT 3.0', () => {
     for (const l of ['Raum', 'ohne Lesen', 'ohne Schreiben', 'Lernhandlung', 'Stand in FMT 3.0']) expect(within(panel).getByLabelText(l)).toBeTruthy();
   }, 60_000);
 
-  it('Übersicht „Stand der Datenbank 3.0“: Zahlen aus den Daten', () => {
+  it('Übersicht „Stand der Datenbank 3.0“: Methoden und Aussagen aus den Daten, Marke „ungeprüft“ mit Info-Knopf', () => {
     zeigeKatalog('/?lernhandlung=act.create');
     const box = screen.getByRole('region', { name: 'Stand der Datenbank 3.0' });
     const zahl = (n: number) => n.toLocaleString('de-DE');
     const aussagen = FMT3.methoden.reduce((s, m) => s + m.merkmale.length, 0);
-    const kuration = FMT3.methoden.reduce((s, m) => s + m.kuration_offen.length, 0);
     const t = box.textContent!;
-    expect(t).toContain(`${zahl(FMT3.methoden.length)}Methoden`);
-    expect(t).toContain(`${zahl(aussagen)}Aussagen`);
-    expect(t).toContain(`${zahl(kuration)}offene Kurationspunkte`);
-    for (const s of ['pilot', 'vorschlag', 'nein'] as const) expect(t).toContain(zahl(FMT3.methoden.filter((m) => m.suchfaehig === s).length));
+    expect(t).toContain(`${zahl(FMT3.methoden.length)} Methoden`);
+    expect(t).toContain(`${zahl(aussagen)} Aussagen`);
+    // Runde 3: Kurationspunkte und die drei Zahlen zur Lernhandlung entfallen aus der Zeile.
+    expect(t).not.toContain('offene Kurationspunkte');
+    expect(t).not.toContain('suchfähig (Pilot)');
+    expect(t).not.toContain('Lernhandlung als Vorschlag');
+    expect(t).not.toContain('ohne Lernhandlung');
     expect(t).toContain(FMT3.uiTexte.datengrundlage['ungeprüft']);
+    const info = within(box).getByRole('button', { name: `Info: ${FMT3.uiTexte.datengrundlage['ungeprüft']}` });
+    fireEvent.click(info);
+    expect(within(box).getByRole('note').textContent).toMatch(/nicht geprüft/);
   }, 60_000);
 });
 

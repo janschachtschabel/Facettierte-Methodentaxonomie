@@ -6,6 +6,8 @@ import { MethodPictogram } from '../components/MethodPictogram.js';
 import { MethodCardDiagram } from '../components/MethodCardDiagram.js';
 import { ProfileRadarSvg } from '../components/ProfileRadarSvg.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
+import { AnsatzLeiste } from '../components/AnsatzLeiste.js';
+import { InfoKnopf } from '../components/InfoKnopf.js';
 import { FMT3_FILTER_SCHLUESSEL, filterAusUrl, filterInUrl } from '../data/katalogFilter.js';
 import { useFmt3 } from '../data/Fmt3Context.js';
 import { Fmt3Bestand } from '../components/fmt3/Fmt3Bestand.js';
@@ -33,6 +35,14 @@ function Kennz({ id, kurz, lang }: { id: string; kurz: string; lang: string }) {
     </span>
   );
 }
+
+/**
+ * Lernstand nach der Methode (Nachbedingung, Filter „liefert“). Das Gegenstück wäre die Voraussetzung (Lernstand davor);
+ * dafür hat der Katalog keinen Filter.
+ */
+export const ERGEBNIS_LABEL = 'Ergebnis (Lernstand danach)';
+export const ERGEBNIS_INFO =
+  'Der Lernstand, den die Methode nach ihrer Beschreibung hinterlässt; das Gegenstück ist die Voraussetzung, also der Lernstand davor.';
 
 const KENNZ_ALT = (zusatz?: string): [string, string] => ['2.1', `Altwert FMT 2.1${zusatz ? `, ${zusatz}` : ''}`];
 const KENNZ_NEU: [string, string] = ['3.0', 'FMT 3.0, ungeprüft'];
@@ -79,15 +89,6 @@ export function CatalogPage() {
     const knoepfe = aktivRef.current?.querySelectorAll('button');
     (knoepfe?.length ? knoepfe[Math.min(i, knoepfe.length - 1)] : suchRef.current)?.focus();
   }, [searchParams]);
-  // The chosen approach stays in view in the scrolling chip bar (for example after opening a shared link on a phone).
-  const ansatzRef = useRef<HTMLUListElement>(null);
-  useEffect(() => {
-    const leiste = ansatzRef.current;
-    const chip = leiste?.querySelector<HTMLElement>('[aria-pressed="true"]');
-    if (!leiste || !chip) return;
-    const links = chip.offsetLeft - leiste.offsetLeft;
-    if (links < leiste.scrollLeft || links + chip.offsetWidth > leiste.scrollLeft + leiste.clientWidth - 40) leiste.scrollLeft = links - 8;
-  }, [searchParams, loading]);
   // Every filter lives in the URL, so a shared link shows the same hits (criteria of the core search).
   const filters = useMemo(() => filterAusUrl(searchParams), [searchParams]);
 
@@ -145,17 +146,18 @@ export function CatalogPage() {
   const resetFilters = () => setSearchParams(new URLSearchParams(), { replace: true });
 
   // Field helpers (plain functions, not components, so a field keeps its focus across renders).
-  const feldKopf = (id: string, label: string, kennz?: [string, string]) => (
+  const feldKopf = (id: string, label: string, kennz?: [string, string], info?: string) => (
     <span className="kat-feld-kopf">
       <label htmlFor={id}>{label}</label>
       {kennz && <Kennz id={`${id}-kennz`} kurz={kennz[0]} lang={kennz[1]} />}
+      {info && <InfoKnopf thema={label}>{info}</InfoKnopf>}
     </span>
   );
-  const auswahl = (o: { key: string; label: string; werte: Wert[]; leer?: string; kennz?: [string, string]; title?: string; disabled?: boolean }) => {
+  const auswahl = (o: { key: string; label: string; werte: Wert[]; leer?: string; kennz?: [string, string]; title?: string; info?: string; disabled?: boolean }) => {
     const id = `kat-${o.key}`;
     return (
       <div className="kat-feld" title={o.title}>
-        {feldKopf(id, o.label, o.kennz)}
+        {feldKopf(id, o.label, o.kennz, o.info)}
         <select
           id={id}
           className="bk-feld"
@@ -218,7 +220,7 @@ export function CatalogPage() {
   if (typeof filters.maxDauer === 'number') nimm('maxDauer', `Zeitbudget: ${filters.maxDauer} min`);
   wahl('raum', 'Raum', 'raumtyp');
   wahl('lernfunktion', 'Lernfunktion', 'lernfunktion');
-  wahl('liefert', 'Liefert', 'lernzustand');
+  wahl('liefert', ERGEBNIS_LABEL, 'lernzustand');
   for (const x of ohneSchrift) nimm('ohneSchrift', x === 'lesen' ? 'ohne Lesen' : 'ohne Schreiben', () => toggleSchrift(x as 'lesen' | 'schreiben', false));
   if (typeof filters.gruppe === 'number') nimm('gruppe', `Lerngruppe: ${filters.gruppe} Personen`);
   wahl('bildungsstufe', 'Bildungsstufe', 'bildungsstufe');
@@ -264,6 +266,7 @@ export function CatalogPage() {
             {bundle.bausteine.length - hilfenAnzahl} Unterrichtsmethoden und {hilfenAnzahl} Hilfen für Bildung im deutschsprachigen Raum – beschrieben
             nach FMT 3.0 in Merkmalen aus sechs Sichten, verknüpfbar über Lernzustände und maschinenlesbar unter CC BY 4.0 (Jan Schachtschabel).
           </p>
+          {f3.fmt3 && <Fmt3Bestand data={f3.fmt3} />}
         </div>
         <div className="kat-kopf-aktionen">
           <Link to="/planer" className="btn btn-primary">
@@ -274,8 +277,6 @@ export function CatalogPage() {
           </Link>
         </div>
       </div>
-
-      {f3.fmt3 && <Fmt3Bestand data={f3.fmt3} />}
 
       {/* Search and filters: the search field first, four filters in view, every other filter in a panel; all live in the URL. */}
       <section className="bk kat-suche" aria-label="Such- und Facettenfilter">
@@ -330,29 +331,11 @@ export function CatalogPage() {
               </button>
             </li>
           </ul>
-          <div className="kat-ansaetze">
+          <div className="kat-ansatzzeile">
             <span className="kat-ansatz-titel" aria-hidden="true">
               Ansatz
             </span>
-            <ul className="kat-chipleiste" ref={ansatzRef} role="group" aria-label="Filter nach didaktischem Ansatz">
-              <li>
-                <button type="button" className="kat-chip" aria-pressed={!activeAnsatz} onClick={() => setFilter('ansatz', '')}>
-                  Alle Ansätze
-                </button>
-              </li>
-              {ansatzValues.map((a) => (
-                <li key={a.id}>
-                  <button
-                    type="button"
-                    className="kat-chip"
-                    aria-pressed={activeAnsatz === a.id}
-                    onClick={() => setFilter('ansatz', activeAnsatz === a.id ? '' : a.id)}
-                  >
-                    {a.label}
-                  </button>
-                </li>
-              ))}
-            </ul>
+            <AnsatzLeiste werte={ansatzValues} aktiv={activeAnsatz} onWahl={(id) => setFilter('ansatz', id)} />
           </div>
         </div>
 
@@ -409,7 +392,7 @@ export function CatalogPage() {
               {legende('goals_contents')}
               <div className="kat-raster">
                 {auswahl({ key: 'lernfunktion', label: 'Lernfunktion', werte: valuesOf('lernfunktion'), kennz: KENNZ_ALT('A1') })}
-                {auswahl({ key: 'liefert', label: 'Liefert Lernzustand', werte: valuesOf('lernzustand') })}
+                {auswahl({ key: 'liefert', label: ERGEBNIS_LABEL, werte: valuesOf('lernzustand'), info: ERGEBNIS_INFO })}
               </div>
             </fieldset>
 
@@ -661,7 +644,7 @@ export function CatalogPage() {
                 <th>min</th>
                 <th>Lernfunktion</th>
                 <th>Anleitung</th>
-                <th>Liefert</th>
+                <th>{ERGEBNIS_LABEL}</th>
                 <th>Lernhandlung (3.0, ungeprüft)</th>
                 <th>Evidenz</th>
                 <th>Aktion</th>
