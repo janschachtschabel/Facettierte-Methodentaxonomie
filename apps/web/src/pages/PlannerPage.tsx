@@ -212,7 +212,6 @@ export function PlannerPage() {
 
   const [step, setStep] = useState<PlannerStep>(1);
   const [arrangement, setArrangement] = useState<Arrangement | null>(null);
-  const [showLiveBand, setShowLiveBand] = useState(true);
   const [showValidationDetails, setShowValidationDetails] = useState(false);
   const [viewMode, setViewMode] = useState<'verlaufsplan' | 'partitur'>('verlaufsplan');
   const [resourceTab, setResourceTab] = useState<StudioTab>('oer');
@@ -222,8 +221,6 @@ export function PlannerPage() {
   const [scenarioText, setScenarioText] = useState('');
   const [matchResult, setMatchResult] = useState<MatchResult | null>(null);
   const [matchNotice, setMatchNotice] = useState<string | null>(null);
-  // Counter behind „Anderer Vorschlag“: 0 is the first proposal for the current text.
-  const [, setVariante] = useState(0);
   // A proposal asked for by an example or the chain select: it runs once the fields of step 1 are set (next render).
   const [matchAuftrag, setMatchAuftrag] = useState<MatchAuftrag | null>(null);
   const runMatchRef = useRef<((a: MatchAuftrag) => void) | null>(null);
@@ -1000,7 +997,6 @@ export function PlannerPage() {
     setMatchNotice(null);
     const detectedMatrixTriggers = syncTopicFromScenarioText(undefined, undefined, auftrag?.art === 'beispiel');
     const res = matcher.zuordnen(buildStructuredMatchRequest());
-    setVariante(0);
     setMatchResult(res);
     // Detected subgroups get their own notice in step 2; only the single-phase result mentions them here.
     const matrixHint = detectedMatrixTriggers.length
@@ -1060,7 +1056,6 @@ export function PlannerPage() {
         }
       }
       syncTopicFromScenarioText(json.erkanntesFach, json.erkanntesThema);
-      setVariante(0);
       if (json.ergebnis) setMatchResult(json.ergebnis);
       if (json.ergebnis?.modus === 'ablauf' && json.ergebnis?.arrangement) {
         setArrangement(json.ergebnis.arrangement as Arrangement);
@@ -1717,7 +1712,6 @@ export function PlannerPage() {
     setAlternativen(andereZusammenstellungen((v) => matcher.zuordnen({ ...request, variante: v }), arrangement));
   };
   const uebernimmZusammenstellung = (z: Zusammenstellung) => {
-    setVariante(z.variante);
     setMatchResult(z.result);
     setArrangement(z.arrangement);
     resetFlowDerived();
