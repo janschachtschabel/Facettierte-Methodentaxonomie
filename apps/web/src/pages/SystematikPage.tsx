@@ -10,6 +10,7 @@ import { VertraegeGrafik, type VertraegeDaten } from '../components/fmt3/grafik/
 import { ZusageklasseGrafik, type ZusageklasseDaten } from '../components/fmt3/grafik/ZusageklasseGrafik.js';
 import { DifferenzierungGrafik, type DifferenzierungDaten } from '../components/fmt3/grafik/DifferenzierungGrafik.js';
 import { AussagenBalken, SuchfaehigkeitBalken } from '../components/fmt3/grafik/BestandGrafik.js';
+import { GesamtbildGrafik } from '../components/fmt3/grafik/GesamtbildGrafik.js';
 import { MerkmaleTabelle } from '../components/fmt3/systematik/MerkmaleTabelle.js';
 import { Vokabulare } from '../components/fmt3/systematik/Vokabulare.js';
 import { Ablaufplanung } from '../components/fmt3/systematik/Ablaufplanung.js';
@@ -245,7 +246,7 @@ function differenzierungDaten(b: Bundle): DifferenzierungDaten {
 
 export function SystematikPage() {
   const { fmt3: b, loading, error } = useFmt3();
-  const { bundle: katalog } = useCatalog();
+  const { bundle: katalog, valuesOf } = useCatalog();
   const [sicht, setSicht] = useState<SichtId>('goals_contents');
 
   const abgeleitet = useMemo(() => {
@@ -287,10 +288,28 @@ export function SystematikPage() {
 
   return (
     <div className="page-section fmt3-systematik">
-      <h1>Systematik: wie FMT {b.version} Unterricht beschreibt</h1>
-      <p className="muted" style={{ fontFamily: 'var(--display)', fontSize: 19, marginTop: 6 }}>
-        Facettierte Methodentaxonomie (FMT) · Version {b.version} · {b.merkmale.length} Merkmale · {kacheln.length} Sichten · {b.vokabulare.length} Vokabulare
-      </p>
+      <header className="fmt3-kopf">
+        <div>
+          <h1>Systematik: wie FMT {b.version} Unterricht beschreibt</h1>
+          <p className="muted" style={{ fontFamily: 'var(--display)', fontSize: 19, marginTop: 6 }}>
+            Facettierte Methodentaxonomie (FMT) · Version {b.version} · {b.merkmale.length} Merkmale · {kacheln.length} Sichten · {b.vokabulare.length} Vokabulare
+          </p>
+        </div>
+        <GesamtbildGrafik
+          daten={{
+            merkmale: b.merkmale.length,
+            sichten: sichtListe,
+            vokabulare: b.vokabulare.length,
+            eintraege: best.eintraege,
+            aussagen: best.aussagen,
+            geprueft: best.geprueft,
+            klassen: abgeleitet.zusage.klassen.length,
+            stufen: abgeleitet.diff.stufen.map((s) => s.titel),
+            ketten: katalog?.ketten.length,
+            lernzustaende: katalog ? valuesOf('lernzustand').length : undefined
+          }}
+        />
+      </header>
 
       <nav aria-label="Abschnitte der Seite" className="card" style={{ padding: '10px 14px', marginTop: 14 }}>
         <ol

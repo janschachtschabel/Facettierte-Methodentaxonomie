@@ -394,3 +394,46 @@
     white-space: normal;
   }
 }
+
+/* Systematik: Seitenkopf mit Gesamtbild (Titel und Lead links, Grafik rechts; schmal darunter) */
+.fmt3-kopf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 48px;
+  align-items: start;
+}
+
+.fmt3-kopf .fmt3-grafik {
+  margin: 16px 0 0;
+  max-width: 520px;
+}
+
+@media (min-width: 1000px) {
+  .fmt3-kopf {
+    grid-template-columns: minmax(0, 1fr) minmax(400px, 500px);
+  }
+
+  .fmt3-kopf .fmt3-grafik {
+    margin-top: 4px;
+  }
+}
+
+.fmt3-gesamtbild .kasten {
+  fill: var(--surface);
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.fmt3-gesamtbild-link:hover .kasten {
+  fill: var(--surface-2);
+  stroke: var(--ink-2);
+}
+
+.fmt3-gesamtbild-link {
+  outline: none;
+}
+
+.fmt3-gesamtbild-link:focus-visible .fokus {
+  stroke: var(--focus);
+  stroke-width: 2;
+}
