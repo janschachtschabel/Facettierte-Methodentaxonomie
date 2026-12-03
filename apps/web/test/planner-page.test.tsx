@@ -50,28 +50,17 @@ const renderPlanner = () =>
       <PlannerPage />
     </MemoryRouter>
   );
-/** Station der Schrittleiste (1 Vorhaben, 2 Ablauf, 3 Teilgruppen, 4 Szenario); auch erreichbar, während ein Blatt offen ist. */
-const station = (n: 1 | 2 | 3 | 4) =>
+/** Station der Schrittleiste (1 Vorhaben, 2 Methoden, 3 Teilgruppen, 4 Material, 5 Szenario); auch erreichbar, während ein Blatt offen ist. */
+const station = (n: 1 | 2 | 3 | 4 | 5) =>
   within(screen.getByRole('navigation', { name: 'Planungsschritte', hidden: true })).getAllByRole('button', { hidden: true })[n - 1] as HTMLButtonElement;
 const blattSchliessen = () => {
   const blatt = screen.queryByRole('dialog');
   if (blatt) fireEvent.click(within(blatt).getByRole('button', { name: 'Schließen' }));
 };
-/**
- * Die früheren fünf Schritte auf den vier Stationen: 1 Vorhaben, 2 Ablauf, 3 Teilgruppen, 4 Material und 5 Entwurf in
- * der Station „Szenario“.
- */
+/** Die fünf Schritte: 1 Vorhaben, 2 Methoden, 3 Teilgruppen, 4 Material, 5 Szenario. */
 const zuSchritt = (n: 1 | 2 | 3 | 4 | 5) => {
   blattSchliessen();
-  if (n === 1) fireEvent.click(station(1));
-  else if (n === 2) fireEvent.click(station(2));
-  else if (n === 3) fireEvent.click(station(3));
-  else fireEvent.click(station(4));
-  // Schritt 4 von früher: der Abschnitt „Material“ der Station Szenario, aufgeklappt (sein Inhalt entsteht erst beim Öffnen).
-  if (n === 4) {
-    const material = screen.getByText('Material und freie Inhalte für die Phasen').closest('details')!;
-    if (!material.open) fireEvent.click(material.querySelector('summary')!);
-  }
+  fireEvent.click(station(n));
 };
 const propose = (text: string) => {
   fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: text } });
@@ -144,12 +133,13 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     expect(within(box).queryByText(/Keine Angabe zur Ausstattung/)).toBeNull();
     const hinweise = screen.getByRole('region', { name: 'Hinweise zum Ablauf' });
     expect(within(hinweise).getByText(/Keine Angabe zur Ausstattung/)).toBeTruthy();
-    fireEvent.click(within(box).getByRole('button', { name: /Angaben in Schritt 1 ändern/ }));
+    fireEvent.click(within(box).getByRole('button', { name: /Angaben im Schritt Vorhaben ändern/ }));
     expect(station(1).getAttribute('aria-current')).toBe('step');
   });
 
   it('Hinweis zum Raum nennt die Sporthalle im Fach Sport', () => {
     renderPlanner();
+    fireEvent.click(screen.getByRole('button', { name: 'Info: Raum' }));
     expect(screen.getByText(/nimmt der Baukasten einen Raum an \(meist den Klassenraum, im Fach Sport die Sporthalle\)/)).toBeTruthy();
   });
 
@@ -207,9 +197,13 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     const table = screen.getByRole('table');
     expect(within(table).getByText(/Regelgruppe \(ganze Klasse\)/)).toBeTruthy();
     expect(within(table).queryByText(/DaZ & Sprachsensibel/)).toBeNull();
-    expect(screen.getByText(/sind vorgemerkt/)).toBeTruthy();
+    // Im Schritt Methoden gibt es keine Teilgruppen-Bedienung, nur den Hinweis auf den nächsten Schritt.
+    expect(screen.queryByRole('switch')).toBeNull();
+    expect(screen.queryByRole('button', { name: /^Teilgruppen (einrichten|bearbeiten)$/ })).toBeNull();
+    expect(screen.getByText('Braucht ein Teil der Klasse etwas anderes? Das legst du im nächsten Schritt fest.')).toBeTruthy();
     expect(station(3).disabled).toBe(false);
-    expect(screen.getAllByRole('button', { name: /^Teilgruppen (einrichten|bearbeiten)$/ }).length).toBeGreaterThan(0);
+    fireEvent.click(screen.getByRole('button', { name: 'Weiter zu Teilgruppen' }));
+    expect(station(3).getAttribute('aria-current')).toBe('step');
   });
 
   it('passt in Schritt 3 das Vorgehen an, zeigt den aktualisierten Ablauf und nimmt Anpassungen zurück', () => {
@@ -236,7 +230,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     // The updated plan shows every subgroup and the method entered for it.
     expect(screen.getByText('Ablauf mit allen Teilgruppen')).toBeTruthy();
     expect(screen.getAllByText(/Eigene Methode für diese Gruppe/).length).toBe(undo.length);
-    expect(station(2).textContent).toMatch(/2 Teilgruppen · \d+ Methoden? angepasst/);
+    expect(station(3).textContent).toMatch(/2 Teilgruppen · \d+ Methoden? angepasst/);
 
     fireEvent.click(screen.getByRole('button', { name: 'Alle Anpassungen zurücknehmen' }));
     expect(screen.queryByText(/Eigene Methode für diese Gruppe/)).toBeNull();
@@ -408,7 +402,7 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     propose('Mathematik Klasse 6, Brüche addieren, 90 Minuten, 26 Lernende');
     expect(station(2).getAttribute('aria-current')).toBe('step');
     const fehlt = screen.getByText(/^Fehlt noch: Raum/);
-    fireEvent.click(within(fehlt.closest('p')!).getByRole('button', { name: /In Schritt 1 ergänzen/ }));
+    fireEvent.click(within(fehlt.closest('p')!).getByRole('button', { name: /Im Schritt Vorhaben ergänzen/ }));
     expect(station(1).getAttribute('aria-current')).toBe('step');
     expect((screen.getByLabelText('Raum ergänzen') as HTMLSelectElement).value).toBe('');
   });
@@ -633,7 +627,7 @@ describe('Schritt 3: Entscheidung je Teilgruppe (Task C6)', () => {
     expect(screen.queryByText(/Eigene Methode für diese Gruppe/)).toBeNull();
     fireEvent.click(within(karte).getByRole('button', { name: /übernehmen$/ }));
     expect(screen.getAllByText(/Eigene Methode für diese Gruppe/).length).toBe(1);
-    expect(station(2).textContent).toMatch(/1 Methode angepasst/);
+    expect(station(3).textContent).toMatch(/1 Methode angepasst/);
     fireEvent.click(within(gruppen()[0]).getByRole('button', { name: /^Andere Methode für .* zurücknehmen$/ }));
     expect(screen.queryByText(/Eigene Methode für diese Gruppe/)).toBeNull();
   });
@@ -1295,23 +1289,30 @@ describe('Arbeitsfläche: Prüfung der Teilgruppen nach Laden und Tausch (W3)', 
     fireEvent.click(screen.getByRole('button', { name: /Gespeichert \(1\)/ }));
     fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
     // Noch nicht neu geprüft …
-    expect(screen.getByRole('button', { name: 'Abweichungen prüfen' })).toBeTruthy();
-    // … und doch steht die übernommene Hilfe in Vorschau und Druckfassung.
-    fireEvent.click(station(4));
-    expect(within(screen.getByRole('table', { name: 'Verlaufsplan' })).getByText('DaZ: Hilfe: Wortliste mit Bildern')).toBeTruthy();
+    fireEvent.click(station(5));
+    expect(screen.getByText(/gibt es noch keine aktuelle Prüfung/)).toBeTruthy();
+    // … und doch steht die übernommene Hilfe im Plan (Spalte der Teilgruppe) und als Anlage.
+    const plan = screen.getByRole('table', { name: 'Wer macht was in welcher Phase' });
+    expect(within(plan).getByText('Hilfe: Wortliste mit Bildern')).toBeTruthy();
+    const anlagen = screen.getByRole('list', { name: 'Anlagen' });
+    expect(within(anlagen).getByText('Hilfe für DaZ: Wortliste mit Bildern')).toBeTruthy();
+    expect(anlagen.textContent).toContain('für DaZ');
   });
 
-  it('nach „Methode tauschen“ prüft der Baukasten eingeschaltete Spuren gleich neu', async () => {
+  it('nach „Methode tauschen“ prüft der Baukasten die Teilgruppen gleich neu', async () => {
     renderPlanner();
     propose(N08);
-    fireEvent.click(screen.getByRole('button', { name: 'Abweichungen prüfen' }));
-    expect(screen.queryByRole('button', { name: /Abweichungen (neu )?prüfen/ })).toBeNull();
+    // Im Schritt Teilgruppen kommen die Vorschläge von selbst.
+    zuSchritt(3);
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Erneut prüfen' })).toBeTruthy());
+    zuSchritt(2);
     fireEvent.click(screen.getByRole('button', { name: 'Methode tauschen' }));
     const einsetzen = screen.getAllByRole('button', { name: / einsetzen$/ });
     fireEvent.click(einsetzen[0]);
     expect(screen.getByText(/ eingesetzt, \d+ Minuten\./)).toBeTruthy();
-    await waitFor(() => expect(screen.queryByRole('button', { name: /Abweichungen (neu )?prüfen/ })).toBeNull());
-    expect(screen.queryByText('noch nicht geprüft')).toBeNull();
+    // Ohne den Schritt Teilgruppen zu öffnen: der Plan im Szenario beruht auf einer aktuellen Prüfung.
+    zuSchritt(5);
+    await waitFor(() => expect(screen.queryByText(/gibt es noch keine aktuelle Prüfung/)).toBeNull());
   });
 });
 

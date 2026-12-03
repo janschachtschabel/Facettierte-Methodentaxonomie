@@ -1,15 +1,17 @@
 /**
- * Schlanke Schrittleiste mit vier Stationen: Vorhaben, Ablauf, Teilgruppen, Szenario. Jede erreichte Station bleibt
- * anklickbar; was einen Ablauf braucht, ist ohne ihn gesperrt und sagt warum.
+ * Schlanke Schrittleiste mit fünf Stationen: Vorhaben, Methoden, Teilgruppen, Material, Szenario. Jede erreichte
+ * Station bleibt anklickbar; was einen Ablauf braucht, ist ohne ihn gesperrt und sagt warum.
  */
+export type StationId = 1 | 2 | 3 | 4 | 5;
+
 export interface Station {
-  id: 1 | 2 | 3 | 4;
+  id: StationId;
   label: string;
   sub: string;
   gesperrt?: string;
 }
 
-export function Schrittleiste({ stationen, aktuell, onWahl }: { stationen: Station[]; aktuell: number; onWahl: (id: 1 | 2 | 3 | 4) => void }) {
+export function Schrittleiste({ stationen, aktuell, onWahl }: { stationen: Station[]; aktuell: number; onWahl: (id: StationId) => void }) {
   return (
     <nav className="bk-schritte no-print" aria-label="Planungsschritte">
       {stationen.map((s) => (

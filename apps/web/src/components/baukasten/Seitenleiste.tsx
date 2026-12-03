@@ -53,7 +53,8 @@ export function Seitenleiste({
   onMaterial,
   onTeilgruppen,
   klassenLabel,
-  teilgruppenZuerst
+  teilgruppenZuerst,
+  nurKlasse
 }: {
   row: ScenarioPhaseRow | null;
   block?: Baustein;
@@ -74,6 +75,11 @@ export function Seitenleiste({
   klassenLabel: (klasse: string) => string;
   /** Eine Zelle einer Teilgruppe ist gewählt: dann stehen die Teilgruppen gleich unter dem Kopf. */
   teilgruppenZuerst?: boolean;
+  /**
+   * Schritt „Methoden“: nur der Ablauf für die ganze Klasse. Teilgruppen und Materialsuche stehen dann nicht hier,
+   * sondern in ihren eigenen Schritten; die Seitenleiste verweist nur darauf.
+   */
+  nurKlasse?: boolean;
 }) {
   const { fmt3: b3 } = useFmt3();
   if (!row) {
@@ -259,8 +265,23 @@ export function Seitenleiste({
         </section>
       )}
 
-      {teilgruppenZuerst ? null : teilgruppenTeil}
+      {teilgruppenZuerst || nurKlasse ? null : teilgruppenTeil}
 
+      {nurKlasse ? (
+        <section aria-labelledby="bk-seite-material">
+          <h3 id="bk-seite-material">Material</h3>
+          <p className="bk-klein muted">
+            {materialZahl ? `${materialZahl} ${materialZahl === 1 ? 'Material' : 'Materialien'} angehängt. ` : ''}Material ordnest du im Schritt Material zu.
+          </p>
+          {row.methodId && (
+            <p className="bk-klein" style={{ marginTop: 'var(--s2)' }}>
+              <Link className="bk-link bk-klein" to={`/methoden/${row.methodId}`}>
+                Zur Methodenseite
+              </Link>
+            </p>
+          )}
+        </section>
+      ) : (
       <section aria-labelledby="bk-seite-material">
         <h3 id="bk-seite-material">Material und freie Inhalte</h3>
         <p className="bk-klein muted">
@@ -277,6 +298,7 @@ export function Seitenleiste({
           )}
         </div>
       </section>
+      )}
 
       <section aria-labelledby="bk-seite-tausch">
         <h3 id="bk-seite-tausch">Andere Methode</h3>

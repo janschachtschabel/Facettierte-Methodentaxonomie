@@ -1451,3 +1451,495 @@ textarea.bk-feld {
   gap: var(--s1) var(--s3);
   align-items: center;
 }
+
+/* ------------------------------------------------------------------ Runde 3: fünf Schritte */
+
+/* Fuß jedes Schritts: rechts genau ein Hauptknopf, davor ein ruhiges „Zurück“. */
+.bk-fuss {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s3);
+  margin-top: var(--s7);
+  padding-top: var(--s5);
+  border-top: 1px solid var(--rule);
+}
+.bk-fuss-luecke {
+  flex: 1 1 auto;
+}
+.bk-fuss-satz {
+  max-width: 52ch;
+  font-size: 15px;
+  text-align: right;
+}
+@media (max-width: 760px) {
+  .bk-fuss-satz {
+    text-align: left;
+    flex-basis: 100%;
+    order: -1;
+  }
+}
+.bk-schrittkopf {
+  margin-bottom: var(--s5);
+}
+.bk-schrittkopf p {
+  margin-top: var(--s2);
+}
+
+/* Schritt Vorhaben: Ansatz als Marken, Beschriftung mit Info-Knopf */
+.bk-ansatz {
+  margin: var(--s5) 0 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.bk-ansatz legend {
+  padding: 0;
+  font: 600 16px/1.3 var(--display);
+}
+.bk-ansatz legend .muted {
+  font-weight: 500;
+}
+.bk-ansatz > p {
+  margin: 2px 0 var(--s2);
+}
+.bk-marken {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+  align-items: center;
+}
+.bk-marke {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 1px solid var(--bk-rand);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font: 500 15px/1.2 var(--display);
+  cursor: pointer;
+  transition:
+    transform 150ms var(--ease-out),
+    background-color 150ms ease;
+}
+.bk-marke > span {
+  color: var(--ink-2);
+  font-weight: 600;
+}
+.bk-marke[aria-pressed='true'] {
+  background: var(--dA-soft);
+  border-color: var(--dA);
+  box-shadow: inset 0 0 0 1px var(--dA);
+}
+.bk-marke[aria-pressed='true'] > span {
+  color: var(--dA);
+}
+.bk-marke:active {
+  transform: scale(0.97);
+}
+@media (hover: hover) and (pointer: fine) {
+  .bk-marke:hover {
+    background: var(--surface-2);
+  }
+}
+.bk-marken-gruppe {
+  display: contents;
+}
+.bk-marken-mehr {
+  margin-left: var(--s1);
+}
+.bk-ansatz-eigen {
+  margin-top: var(--s3);
+  max-width: 560px;
+}
+.bk-feldkopf {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-bottom: 4px;
+  font: 600 14px/1.3 var(--display);
+}
+.bk-einstieg-raum select.bk-feld {
+  min-height: 40px;
+}
+
+/* Schritt Material: je Phase eine Zeile, daneben die stehende Seitenleiste */
+.bk-mat {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(420px, 0.95fr);
+  gap: var(--s5);
+  align-items: start;
+}
+.bk-mat-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s3);
+}
+.bk-mat-zeile {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: var(--s2) var(--s4);
+  padding: var(--s4);
+  border: 1px solid var(--rule);
+  border-radius: var(--bk-r);
+  background: var(--surface);
+}
+.bk-mat-zeile[data-aktiv] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+.bk-mat-kopf h3 {
+  font-size: 18px;
+  margin-top: 2px;
+  overflow-wrap: anywhere;
+}
+.bk-mat-kopf .bk-grp {
+  margin-top: 6px;
+  padding-left: 10px;
+  border-left: 3px solid var(--group);
+}
+.bk-mat-inhalt {
+  min-width: 0;
+}
+.bk-mat-items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+.bk-mat-items li {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--s2);
+  align-items: center;
+  padding-bottom: var(--s2);
+  border-bottom: 1px solid var(--grid);
+}
+.bk-mat-items li > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: 15px;
+}
+.bk-mat-items small {
+  display: block;
+  color: var(--ink-2);
+  font: 500 14px var(--display);
+}
+.bk-mat-knoepfe {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s2);
+}
+.bk-mat-seite {
+  position: sticky;
+  top: var(--s4);
+  max-height: calc(100vh - 2 * var(--s4));
+  overflow: auto;
+  overscroll-behavior: contain;
+  padding: var(--s4);
+  border: 1px solid var(--bk-rand);
+  border-radius: var(--bk-r);
+  background: var(--surface);
+}
+.bk-mat-seite h3 {
+  font-size: 19px;
+  margin: 2px 0 var(--s3);
+  overflow-wrap: anywhere;
+}
+.bk-mat-seite--leer {
+  min-height: 160px;
+  display: flex;
+  align-items: center;
+}
+.bk-mat-panel > .card {
+  padding: 0 !important;
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+.bk-mat-panel .oer-grid-4 {
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+}
+.bk-mat-begleit {
+  margin-top: var(--s6);
+}
+.bk-material > .bk-auf {
+  margin-top: var(--s5);
+}
+@media (max-width: 1100px) {
+  .bk-mat {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bk-mat-seite {
+    position: static;
+    max-height: none;
+  }
+}
+@media (max-width: 760px) {
+  .bk-mat-zeile {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bk-mat-zeile .bk-mat-seite {
+    grid-column: 1 / -1;
+    padding: var(--s3);
+  }
+}
+
+/* Schritt Szenario: Plan „Wer macht was“ mit einer Spalte je Teilgruppe */
+.bk-pt {
+  margin-top: var(--s5);
+}
+.bk-pt > h3 {
+  margin-bottom: var(--s3);
+}
+.bk-pt-rolle {
+  overflow-x: auto;
+  border: 1px solid var(--rule);
+  border-radius: var(--bk-r);
+  background: var(--surface);
+}
+.bk-pt-tabelle {
+  width: 100%;
+  min-width: 920px;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 15px;
+}
+.bk-pt-tabelle[data-gruppen='2'] {
+  min-width: 1180px;
+}
+.bk-pt-tabelle[data-gruppen='3'],
+.bk-pt-tabelle[data-gruppen='4'],
+.bk-pt-tabelle[data-gruppen='5'] {
+  min-width: 1440px;
+}
+.bk-pt-tabelle th,
+.bk-pt-tabelle td {
+  padding: var(--s3);
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--rule);
+  background: var(--surface);
+}
+.bk-pt-tabelle thead th {
+  font: 600 14px/1.3 var(--display);
+  color: var(--ink-2);
+  border-bottom: 1px solid var(--ink);
+}
+.bk-pt-tabelle tbody tr:last-child > * {
+  border-bottom: 0;
+}
+.bk-pt-tabelle td[data-katalogtext] {
+  min-width: 190px;
+}
+.bk-pt-fix {
+  position: sticky;
+  z-index: 1;
+}
+.bk-pt-zeit {
+  left: 0;
+  width: 92px;
+  min-width: 92px;
+  white-space: nowrap;
+}
+.bk-pt-phase {
+  left: 92px;
+  width: 200px;
+  min-width: 200px;
+  border-right: 1px solid var(--rule);
+  font-weight: 400;
+}
+.bk-pt-phase strong {
+  display: block;
+  font: 600 16px/1.3 var(--display);
+  overflow-wrap: anywhere;
+}
+.bk-pt-phase > span {
+  display: block;
+  margin-top: 2px;
+}
+.bk-pt-tabelle thead th.bk-pt-gruppe {
+  min-width: 230px;
+  color: var(--ink);
+  background: var(--group-soft);
+  border-top: 3px solid var(--group);
+}
+.bk-pt-gruppe-name {
+  display: block;
+  font-weight: 700;
+}
+.bk-pt-gruppe small,
+.bk-pt-karte-gruppe dt small {
+  display: block;
+  font: 500 13.5px var(--display);
+  color: var(--ink-2);
+}
+.bk-pt-gruppenzelle {
+  border-left: 1px solid var(--grid);
+}
+.bk-pt-tabelle tr[data-neben] > * {
+  background: var(--paper);
+}
+.bk-pt-gleich {
+  color: var(--ink-2);
+  font: 500 15px var(--display);
+}
+.bk-pt-eintrag {
+  padding-left: 10px;
+  border-left: 3px solid var(--group);
+}
+.bk-pt-eintrag + .bk-pt-eintrag {
+  margin-top: var(--s3);
+}
+.bk-pt-eintrag[data-offen] {
+  border-left-style: dashed;
+  border-left-color: var(--dB);
+}
+.bk-pt-eintrag > * + * {
+  margin-top: 4px;
+}
+.bk-pt-titel strong {
+  font-family: var(--display);
+  font-weight: 600;
+}
+.bk-pt-offen {
+  display: inline-block;
+  padding: 1px 8px;
+  border: 1px solid var(--dB);
+  border-radius: 999px;
+  color: var(--ink);
+  background: var(--dB-soft);
+  font: 600 13px/1.5 var(--display);
+}
+.bk-pt-schritte {
+  margin: 4px 0 0;
+  padding-left: 1.2em;
+}
+.bk-pt-schritte li + li {
+  margin-top: 2px;
+}
+.bk-pt-womit {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  min-width: 150px;
+}
+.bk-pt-womit-titel {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  color: var(--ink-2);
+}
+.bk-pt-womit li + li {
+  margin-top: 4px;
+}
+.bk-pt-womit a,
+.bk-anlage-link {
+  color: var(--dA);
+  font-family: var(--display);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+.bk-pt-karten {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s3);
+}
+.bk-pt-karte {
+  padding: var(--s4);
+  border: 1px solid var(--rule);
+  border-radius: var(--bk-r);
+  background: var(--surface);
+}
+.bk-pt-karte h4 {
+  margin: 2px 0 var(--s2);
+  font: 600 18px/1.3 var(--display);
+  overflow-wrap: anywhere;
+}
+.bk-pt-karte dl {
+  margin: 0;
+}
+.bk-pt-karte dt {
+  margin-top: var(--s3);
+  font: 600 14px/1.3 var(--display);
+  color: var(--ink-2);
+}
+.bk-pt-karte dd {
+  margin: 2px 0 0;
+  overflow-wrap: anywhere;
+}
+.bk-pt-karte-gruppe {
+  margin-top: var(--s3);
+  padding: var(--s2) var(--s3) var(--s3);
+  border-top: 3px solid var(--group);
+  border-radius: 0 0 var(--bk-r) var(--bk-r);
+  background: var(--group-soft);
+}
+.bk-pt-karte-gruppe dt {
+  margin-top: 0;
+  color: var(--ink);
+}
+.bk-anlagen {
+  margin-top: var(--s6);
+}
+.bk-anlagen > h3 {
+  margin-bottom: var(--s3);
+}
+.bk-anlagen-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: var(--s2);
+}
+.bk-anlagen-liste li {
+  display: grid;
+  grid-template-columns: 96px minmax(0, 1fr);
+  gap: var(--s3);
+  padding: var(--s3) 0;
+  border-bottom: 1px solid var(--grid);
+}
+.bk-anlagen-liste li:target {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.bk-anlage-nr {
+  font: 600 15px var(--display);
+}
+.bk-anlagen-liste strong {
+  overflow-wrap: anywhere;
+}
+@media (max-width: 760px) {
+  .bk-anlagen-liste li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .bk-marke {
+    transition: none;
+  }
+}
+@media print {
+  .bk-fuss,
+  .bk-mat-knoepfe {
+    display: none;
+  }
+  .bk-pt-rolle {
+    overflow: visible;
+    border: 0;
+  }
+  .bk-pt-fix {
+    position: static;
+  }
+}
