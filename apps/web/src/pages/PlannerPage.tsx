@@ -329,6 +329,8 @@ export function PlannerPage() {
   const schmal = useSchmal();
   const [alternativen, setAlternativen] = useState<Zusammenstellung[] | null>(null);
   const [tauschFuer, setTauschFuer] = useState<string | null>(null);
+  // Der letzte Tausch über „Methode tauschen“: zurücknehmbar, solange der Ablauf genau der nach dem Tausch ist.
+  const [letzterTausch, setLetzterTausch] = useState<{ vorher: Arrangement; nachher: Arrangement; text: string } | null>(null);
   const [zelleAktiv, setZelleAktiv] = useState<{ stepKey: string; groupId: string } | null>(null);
   const [abgelehnt, setAbgelehnt] = useState<Set<string>>(() => new Set());
   const [neueSpur, setNeueSpur] = useState<string | null>(null);
@@ -1700,9 +1702,22 @@ export function PlannerPage() {
   const tausche = (k: TauschKandidat) => {
     const pfad = tauschPfad(ausgewaehlteRow);
     if (!pfad || !ausgewaehlteRow) return;
-    setArrangement(replaceNodeAtPath(arrangement, pfad, k.baustein, k.dauerMin));
+    const nachher = replaceNodeAtPath(arrangement, pfad, k.baustein, k.dauerMin);
+    setArrangement(nachher);
+    setLetzterTausch({ vorher: arrangement, nachher, text: `${ausgewaehlteRow.methodName} wieder in Phase ${ausgewaehlteRow.orderLabel}` });
     setTauschFuer(null);
     setMatchNotice(`${k.name} statt ${ausgewaehlteRow.methodName} in Phase ${ausgewaehlteRow.orderLabel} eingesetzt, ${k.dauerMin} Minuten.`);
+    spurenNeuPruefen();
+    fokusAufPhase();
+  };
+
+  /** Rückweg für den letzten Tausch, bis zur nächsten Änderung des Ablaufs (dann ist der Ablauf ein anderer). */
+  const tauschRueckweg = letzterTausch && letzterTausch.nachher === arrangement ? letzterTausch : null;
+  const tauschZuruecknehmen = () => {
+    if (!tauschRueckweg) return;
+    setArrangement(tauschRueckweg.vorher);
+    setLetzterTausch(null);
+    setMatchNotice(`Tausch zurückgenommen: ${tauschRueckweg.text}.`);
     spurenNeuPruefen();
     fokusAufPhase();
   };
@@ -2619,6 +2634,13 @@ export function PlannerPage() {
               <p className="bk-meldung" role="status">
                 {matchNotice}
               </p>
+            )}
+            {tauschRueckweg && (
+              <div className="bk-aktionen no-print">
+                <button type="button" className="bk-btn bk-btn--klein" onClick={tauschZuruecknehmen}>
+                  Tausch zurücknehmen
+                </button>
+              </div>
             )}
 
             {rueckfrage && (

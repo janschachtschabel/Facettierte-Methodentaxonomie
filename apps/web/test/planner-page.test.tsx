@@ -1337,3 +1337,20 @@ describe('Hinweiszeile: Live-Prüfung auf- und zuklappen (Kleinigkeit 7)', () =>
     expect(document.getElementById(knopf.getAttribute('aria-controls')!)).toBeTruthy();
   });
 });
+
+describe('Methode tauschen: Rückweg (Kleinigkeit 9)', () => {
+  it('nach „Einsetzen“ nimmt „Tausch zurücknehmen“ den letzten Tausch zurück, bis zur nächsten Änderung', () => {
+    renderPlanner();
+    propose('Biologie Klasse 7, Fotosynthese, 45 Minuten');
+    const erster = () => within(screen.getByRole('group', { name: 'Phasen für alle' })).getAllByRole('button')[0].getAttribute('aria-label');
+    const vorher = erster();
+    expect(screen.queryByRole('button', { name: 'Tausch zurücknehmen' })).toBeNull();
+    fireEvent.click(screen.getByRole('button', { name: 'Methode tauschen' }));
+    fireEvent.click(screen.getAllByRole('button', { name: / einsetzen$/ })[0]);
+    expect(erster()).not.toBe(vorher);
+    fireEvent.click(screen.getByRole('button', { name: 'Tausch zurücknehmen' }));
+    expect(erster()).toBe(vorher);
+    expect(screen.getByText(/^Tausch zurückgenommen:/)).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Tausch zurücknehmen' })).toBeNull();
+  });
+});
