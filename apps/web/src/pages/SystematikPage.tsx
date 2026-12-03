@@ -11,6 +11,7 @@ import { ZusageklasseGrafik, type ZusageklasseDaten } from '../components/fmt3/g
 import { DifferenzierungGrafik, type DifferenzierungDaten } from '../components/fmt3/grafik/DifferenzierungGrafik.js';
 import { AussagenBalken, SuchfaehigkeitBalken } from '../components/fmt3/grafik/BestandGrafik.js';
 import { GesamtbildGrafik } from '../components/fmt3/grafik/GesamtbildGrafik.js';
+import { TaxonomieUebersicht } from '../components/fmt3/grafik/TaxonomieUebersicht.js';
 import { MerkmaleTabelle } from '../components/fmt3/systematik/MerkmaleTabelle.js';
 import { Vokabulare } from '../components/fmt3/systematik/Vokabulare.js';
 import { Ablaufplanung } from '../components/fmt3/systematik/Ablaufplanung.js';
@@ -294,42 +295,23 @@ export function SystematikPage() {
           <p className="muted" style={{ fontFamily: 'var(--display)', fontSize: 19, marginTop: 6 }}>
             Facettierte Methodentaxonomie (FMT) · Version {b.version} · {b.merkmale.length} Merkmale · {kacheln.length} Sichten · {b.vokabulare.length} Vokabulare
           </p>
+          <p className="fmt3-kopf-lede">
+            Die Taxonomie beschreibt Unterricht in einzelnen Merkmalen. Jedes Merkmal gehört zu einer von sechs Sichten, die den
+            didaktischen W-Fragen folgen. Dieselben Merkmale beschreiben die Anfrage einer Lehrkraft und die Methoden im Katalog.
+          </p>
+          <nav aria-label="Abschnitte der Seite" className="card fmt3-kopf-nav" style={{ padding: '12px 14px' }}>
+            <ol>
+              {ABSCHNITTE.map(([id, t]) => (
+                <li key={id}>
+                  <a href={`#${id}`}>{t}</a>
+                </li>
+              ))}
+            </ol>
+          </nav>
         </div>
-        <GesamtbildGrafik
-          daten={{
-            merkmale: b.merkmale.length,
-            sichten: sichtListe,
-            vokabulare: b.vokabulare.length,
-            eintraege: best.eintraege,
-            aussagen: best.aussagen,
-            geprueft: best.geprueft,
-            klassen: abgeleitet.zusage.klassen.length,
-            stufen: abgeleitet.diff.stufen.map((s) => s.titel),
-            ketten: katalog?.ketten.length,
-            lernzustaende: katalog ? valuesOf('lernzustand').length : undefined
-          }}
-        />
+        <TaxonomieUebersicht kacheln={kacheln} merkmale={b.merkmale.length} vokabulare={b.vokabulare.length} begriffe={begriffe} />
       </header>
 
-      <nav aria-label="Abschnitte der Seite" className="card" style={{ padding: '10px 14px', marginTop: 14 }}>
-        <ol
-          style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fill, minmax(230px, 1fr))',
-            gap: '4px 16px',
-            margin: 0,
-            paddingLeft: 0,
-            listStylePosition: 'inside',
-            fontSize: 14.5
-          }}
-        >
-          {ABSCHNITTE.map(([id, t]) => (
-            <li key={id}>
-              <a href={`#${id}`}>{t}</a>
-            </li>
-          ))}
-        </ol>
-      </nav>
 
       {/* 1 Einstieg */}
       <section id="einstieg" aria-labelledby="einstieg-h" style={{ marginTop: 26 }}>
@@ -456,6 +438,26 @@ export function SystematikPage() {
 
       {/* 5 Verträge */}
       <Abschnitt id="vertraege" titel="Drei Verträge: Anfrage, Katalog, Plan">
+        <p style={text}>
+          Das Bild zeigt, wie die Teile zusammenwirken: Die Merkmale beschreiben Anfrage, Katalog und Plan; die Prüfung der Anfrage
+          gegen die Aussagen des Katalogs ergibt je Methode eine Zusageklasse.
+        </p>
+        <div className="fmt3-vorgehen-bild">
+        <GesamtbildGrafik
+          daten={{
+            merkmale: b.merkmale.length,
+            sichten: sichtListe,
+            vokabulare: b.vokabulare.length,
+            eintraege: best.eintraege,
+            aussagen: best.aussagen,
+            geprueft: best.geprueft,
+            klassen: abgeleitet.zusage.klassen.length,
+            stufen: abgeleitet.diff.stufen.map((s) => s.titel),
+            ketten: katalog?.ketten.length,
+            lernzustaende: katalog ? valuesOf('lernzustand').length : undefined
+          }}
+        />
+        </div>
         <p style={text}>
           FMT {b.version} trennt, wer etwas sagt. Die Lehrkraft sagt in der Anfrage, was verlangt und was gegeben ist. Die
           Methodendatenbank sagt, was eine Methode bietet und braucht. Ein Plan würde sagen, was ein ganzer Ablauf zusagt. Alle

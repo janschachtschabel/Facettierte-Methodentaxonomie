@@ -91,7 +91,7 @@ export function WloOerCards({
     if (!query && thema) setQuery(thema);
   }, [thema, query]);
 
-  const fetchWlo = async (q: string, lrt: string, maxItems = 8) => {
+  const fetchWlo = async (q: string, lrt: string, maxItems = 6) => {
     const res = await fetch('/api/v1/oer/wlo-search', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -128,7 +128,7 @@ export function WloOerCards({
     setError(null);
     setHint(null);
     try {
-      const { items, hinweis } = await fetchWlo(q, inhaltstyp, 8);
+      const { items, hinweis } = await fetchWlo(q, inhaltstyp, 6);
       setResults(items);
       if (hinweis) setHint(hinweis);
       else if (items.length === 0) setHint('Keine Treffer – versuche einen kürzeren Fachbegriff oder „Alle Medientypen“.');
@@ -386,10 +386,10 @@ export function WloOerCards({
         </p>
       )}
 
-      {/* Visual OER Tile Grid (4 per row × 2 rows = up to 8 cards, matching Method Catalog) */}
+      {/* Visual OER tile grid: 3 per row × 2 rows = up to 6 cards */}
       {results.length > 0 && (
         <div className="oer-grid-4" style={{ marginTop: 12 }}>
-          {results.slice(0, 8).map((item) => {
+          {results.slice(0, 6).map((item) => {
             const href = getOerWwwUrl(item);
             const attached = (oerByStep[targetStep] || []).some((x) => getOerWwwUrl(x) === href);
             return (
