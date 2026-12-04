@@ -188,7 +188,8 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 |---|---|
 | `POST /api/v3/suche` | Methodensuche nach dem Eingabevertrag mit Zusageklassen (`liste` oder `rueckfrage`). Query: `modus=streng\|kuratiert` (Standard `streng`, solange keine Aussage geprüft ist; ein anderer Wert ist ein Eingabefehler mit `kategorie: "modus"`), `limit=1…400` (kürzt nur `liste`, dann mit `liste_gesamt`) |
 | `POST /api/v3/differenzierung/pruefen` | Binnendifferenzierung E50/F50: Körper `anfrage`, `variante`, `anpassungen`, optional `verfuegbar`; andere Felder sind Eingabefehler |
-| `POST /api/v3/baukasten/pruefen` | HTTP `501`: Stufe 2 (Komposition, K1–K9) ist spezifiziert, aber nicht umgesetzt |
+| `POST /api/v3/baukasten/pruefen` | Kompositionsplan prüfen (Komposition 3.1, K1–K16): `{plan, bausteine?}`; ohne `bausteine` gilt die Methodendatenbank. Keine Planzusage |
+| `POST /api/v3/auftrag/pruefen` | Planungsauftrag prüfen (Auftrag 3.2, K17–K19): `{auftrag, bausteine?}` |
 | `GET /api/v3/vertrag` | Eingabevertrag 3.0 |
 | `GET /api/v3/merkmale` | Merkmale F01–F55 |
 | `GET /api/v3/sichten` | Sechs Sichten mit W-Fragen und Zuordnung der Merkmale |

@@ -46,7 +46,7 @@ describe('MCP FMT 3.0', () => {
   it('die fünf Werkzeuge sind registriert; fmt3_search nennt die KI-Hinweise in der Beschreibung', async () => {
     const { tools } = await client.listTools();
     const namen = tools.map((t) => t.name);
-    for (const n of ['fmt3_search', 'fmt3_contract', 'fmt3_features', 'fmt3_method', 'fmt3_check_differentiation']) expect(namen).toContain(n);
+    for (const n of ['fmt3_search', 'fmt3_contract', 'fmt3_features', 'fmt3_method', 'fmt3_check_differentiation', 'fmt3_check_plan', 'fmt3_check_order']) expect(namen).toContain(n);
     const suche = tools.find((t) => t.name === 'fmt3_search')!;
     // Heute ist keine Katalogangabe geprüft: die Hinweise mit dem Satz „alle Katalogangaben ungeprüft“ (K6).
     for (const h of fmt3.fmt3KiHinweise(true)) expect(suche.description).toContain(h);
@@ -324,6 +324,34 @@ describe('MCP FMT 3.0', () => {
       expect(m.json.fehler).toBe('EingabeFehler');
       expect(m.json.meldung).toContain(f.erwartung_fehler as string);
     });
+  });
+
+  describe('fmt3_check_plan und fmt3_check_order (Komposition 3.1, Auftrag 3.2)', () => {
+    it('wie die REST-Endpunkte, Eingabefehler als isError', async () => {
+      const fall = (roh('regeln/abnahmefaelle_komposition_3.1.json').faelle as Array<{ plan: unknown; bausteine: unknown[] }>)[0];
+      const m = await rufe('fmt3_check_plan', { plan: fall.plan, bausteine: fall.bausteine });
+      const r = (await app.inject({ method: 'POST', url: '/api/v3/baukasten/pruefen', payload: { plan: fall.plan, bausteine: fall.bausteine } })).json();
+      expect(m.fehler).toBe(false);
+      expect(m.json).toEqual(r);
+      const d = roh('regeln/szenarien_3.2.json') as { bausteine: unknown[]; szenarien: Array<{ auftrag: unknown }> };
+      const a = await rufe('fmt3_check_order', { auftrag: d.szenarien[0].auftrag, bausteine: d.bausteine });
+      const ra = (await app.inject({ method: 'POST', url: '/api/v3/auftrag/pruefen', payload: { auftrag: d.szenarien[0].auftrag, bausteine: d.bausteine } })).json();
+      expect(a.json).toEqual(ra);
+      const f = await rufe('fmt3_check_plan', { plan: {}, bausteine: [{ x: 1 }] });
+      expect(f.fehler).toBe(true);
+      expect(f.json.fehler).toBe('EingabeFehler');
+      for (const id of ['', '__proto__']) expect((await rufe('fmt3_check_plan', { plan: {}, bausteine: [{ id }] })).json.fehler).toBe('EingabeFehler');
+      const g = await rufe('fmt3_check_plan', { plan: { ...fall.plan, anfrage: { ...fall.plan.anfrage, anzahl: 20_000_000 } }, bausteine: fall.bausteine });
+      expect(g.json.meldung).toMatch(/Grenze der App/);
+    });
+  });
+
+  it('build_scenario_plan trägt die Ablaufprüfung (Geschichte, 90 min: keine Textlupe ohne Entwurf)', async () => {
+    const plan = await rufe('build_scenario_plan', {
+      text: 'Geschichtsunterricht im Klassenraum, 90 Minuten. Das Leben im alten Rom. Die Kinder vergleichen Alltag, Schule und Freizeit der Römer mit ihrem eigenen Leben.'
+    });
+    expect(Array.isArray(plan.json.ablaufBefunde)).toBe(true);
+    expect(plan.json.ablaufBefunde.filter((b: { art: string }) => b.art === 'voraussetzung')).toEqual([]);
   });
 
   it('die Planungswerkzeuge nennen die ungeprüfte Ablaufvorlage (K9) und fmt3_search, in Beschreibung und Antwort', async () => {

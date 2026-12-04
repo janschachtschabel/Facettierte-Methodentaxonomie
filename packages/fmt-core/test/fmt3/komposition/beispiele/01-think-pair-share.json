@@ -1,0 +1,24 @@
+{
+ "id": "tps-plan",
+ "version": "1",
+ "anfrage": {
+  "anzahl": 24,
+  "handlungen": [
+   "act.explain"
+  ],
+  "phasen": [
+   {
+    "id": "p1",
+    "minuten": 20,
+    "ort": "raum",
+    "ressourcen": {}
+   }
+  ]
+ },
+ "ablauf": {
+  "id": "tps",
+  "art": "verwendung",
+  "baustein": "tps",
+  "phase": "p1"
+ }
+}

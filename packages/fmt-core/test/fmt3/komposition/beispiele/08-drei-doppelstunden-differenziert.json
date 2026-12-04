@@ -1,0 +1,180 @@
+{
+ "id": "reihe-plan",
+ "version": "1",
+ "anfrage": {
+  "anzahl": 24,
+  "handlungen": [
+   "act.read",
+   "act.analyse",
+   "act.justify"
+  ],
+  "phasen": [
+   {
+    "id": "d1",
+    "minuten": 90,
+    "ort": "raum",
+    "ressourcen": {
+     "tablet": 24
+    }
+   },
+   {
+    "id": "d2",
+    "minuten": 90,
+    "ort": "raum",
+    "ressourcen": {
+     "tablet": 24
+    }
+   },
+   {
+    "id": "d3",
+    "minuten": 90,
+    "ort": "raum",
+    "ressourcen": {
+     "tablet": 24
+    }
+   }
+  ],
+  "teilgruppen": [
+   {
+    "id": "lesen",
+    "anzahl": 4,
+    "bedarf": [
+     "cap.read_content"
+    ]
+   },
+   {
+    "id": "schreiben",
+    "anzahl": 3,
+    "bedarf": [
+     "cap.create_text"
+    ]
+   }
+  ],
+  "ueberlappungen": [
+   {
+    "teilgruppen": [
+     "lesen",
+     "schreiben"
+    ],
+    "anzahl": 1
+   }
+  ]
+ },
+ "ablauf": {
+  "id": "reihe",
+  "art": "flow.sequence",
+  "kinder": [
+   {
+    "id": "eins",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "problem",
+      "art": "verwendung",
+      "baustein": "problem"
+     },
+     {
+      "id": "tps",
+      "art": "verwendung",
+      "baustein": "tps",
+      "lernfunktion": "function.orientation_motivation"
+     },
+     {
+      "id": "lesen",
+      "art": "verwendung",
+      "baustein": "text",
+      "lernfunktion": "function.acquisition"
+     }
+    ],
+    "phase": "d1"
+   },
+   {
+    "id": "zwei",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "puzzle",
+      "art": "verwendung",
+      "baustein": "gruppenpuzzle",
+      "lernfunktion": "function.understanding"
+     },
+     {
+      "id": "refl1",
+      "art": "verwendung",
+      "baustein": "reflexion",
+      "lernfunktion": "function.reflection"
+     }
+    ],
+    "phase": "d2"
+   },
+   {
+    "id": "drei",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "rech",
+      "art": "verwendung",
+      "baustein": "recherche"
+     },
+     {
+      "id": "loes",
+      "art": "verwendung",
+      "baustein": "loesung"
+     },
+     {
+      "id": "wege",
+      "art": "flow.select",
+      "min": 1,
+      "max": 2,
+      "entscheidet": "lernende",
+      "kinder": [
+       {
+        "id": "refl2",
+        "art": "verwendung",
+        "baustein": "reflexion",
+        "lernfunktion": "function.reflection"
+       },
+       {
+        "id": "abruf",
+        "art": "verwendung",
+        "baustein": "abruf",
+        "lernfunktion": "function.consolidation"
+       }
+      ]
+     }
+    ],
+    "phase": "d3"
+   }
+  ]
+ },
+ "anpassungen": [
+  {
+   "id": "A1",
+   "teilgruppe": "lesen",
+   "art": "zugang",
+   "deckt": "cap.read_content",
+   "mittel": "Text in größerer Schrift mit Glossar",
+   "uebernimmt": [],
+   "handlung_nachher": "wie_baustein",
+   "beleg": {
+    "review": "reviewed",
+    "quelle": "konstruiertes Beispiel"
+   },
+   "gilt_fuer": "reihe"
+  },
+  {
+   "id": "A2",
+   "teilgruppe": "schreiben",
+   "art": "zugang",
+   "deckt": "cap.create_text",
+   "mittel": "Antwort diktieren",
+   "uebernimmt": [],
+   "handlung_nachher": "wie_baustein",
+   "beleg": {
+    "review": "reviewed",
+    "quelle": "konstruiertes Beispiel"
+   },
+   "gilt_fuer": "reihe"
+  }
+ ]
+}

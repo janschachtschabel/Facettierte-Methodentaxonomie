@@ -463,6 +463,16 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     spy.mockRestore();
   });
 
+  it('ein aus dem alten Text gelesenes Fach gilt nicht für einen neuen Text ohne Fach (Rückmeldung Jan, „Kunst:“ über Erdkunde)', () => {
+    renderPlanner();
+    const titel = () => document.getElementById('bk-ablauf-titel')!.textContent;
+    propose('Kunst Klasse 7: Farben mischen, 45 Minuten');
+    expect(titel()).toMatch(/^Kunst: /);
+    zuSchritt(1);
+    propose('Klasse 7: Wetterkarten lesen, 45 Minuten');
+    expect(titel()).not.toMatch(/Kunst/);
+  });
+
   it('Ergänzungen bleiben beim Tippen im Text erhalten (Fix-Welle B, Punkt 7)', () => {
     const spy = vi.spyOn(CATALOG.matcher, 'zuordnen');
     renderPlanner();

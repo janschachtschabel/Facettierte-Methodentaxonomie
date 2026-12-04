@@ -260,11 +260,50 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
     });
   });
 
-  it('POST /api/v3/baukasten/pruefen: 501 mit Hinweis auf Stufe 2 und /api/v3/differenzierung/pruefen', async () => {
-    const r = await post('/api/v3/baukasten/pruefen', {});
-    expect(r.statusCode).toBe(501);
-    expect(JSON.stringify(r.json())).toContain('/api/v3/differenzierung/pruefen');
-    expect(JSON.stringify(r.json())).toMatch(/Stufe 2/);
+  it('POST /api/v3/baukasten/pruefen: Komposition 3.1 wie die Referenz (Abnahmefälle), Eingabefehler 422', async () => {
+    const abnahme = roh('regeln/abnahmefaelle_komposition_3.1.json') as { faelle: Array<{ id: string; plan: unknown; bausteine: unknown[] }> };
+    const gold = new Map(
+      (JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages/fmt-core/test/fmt3/komposition/komposition_abnahme.json.gz'))).toString('utf8')) as Array<{
+        id: string;
+        ok?: unknown;
+        fehler?: string;
+      }>).map((g) => [g.id, g])
+    );
+    for (const f of abnahme.faelle.slice(0, 8)) {
+      const r = await post('/api/v3/baukasten/pruefen', { plan: f.plan, bausteine: f.bausteine });
+      const g = gold.get(f.id)!;
+      if (g.fehler !== undefined) {
+        expect(r.statusCode, f.id).toBe(422);
+        expect(gueltig(pruefeFehler, r.json())).toBe(true);
+      } else {
+        expect(r.statusCode, f.id).toBe(200);
+        expect(r.json(), f.id).toEqual(JSON.parse(JSON.stringify(g.ok)));
+      }
+    }
+    for (const b of [{}, { plan: 1 }, { plan: {}, x: 1 }, { plan: {}, bausteine: [1] }, { plan: {}, bausteine: [{ id: '' }] }, { plan: {}, bausteine: [{ id: '__proto__' }] }, [1]]) {
+      const r = await post('/api/v3/baukasten/pruefen', JSON.stringify(b));
+      expect(r.statusCode, JSON.stringify(b)).toBe(422);
+      expect(gueltig(pruefeFehler, r.json())).toBe(true);
+    }
+  });
+
+  it('POST /api/v3/auftrag/pruefen: Planungsauftrag 3.2 wie die Referenz (Szenarien), Eingabefehler 422', async () => {
+    const d = roh('regeln/szenarien_3.2.json') as { bausteine: unknown[]; szenarien: Array<{ id: string; auftrag: unknown }> };
+    const gold = new Map(
+      (JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages/fmt-core/test/fmt3/komposition/auftrag_szenarien_3.2.json.gz'))).toString('utf8')) as Array<{
+        id: string;
+        ok?: unknown;
+        fehler?: string;
+      }>).map((g) => [g.id, g])
+    );
+    for (const s of d.szenarien.slice(0, 8)) {
+      const r = await post('/api/v3/auftrag/pruefen', { auftrag: s.auftrag, bausteine: d.bausteine });
+      const g = gold.get(s.id)!;
+      if (g.fehler !== undefined) expect(r.statusCode, s.id).toBe(422);
+      else expect(r.json(), s.id).toEqual(JSON.parse(JSON.stringify(g.ok)));
+    }
+    const r = await post('/api/v3/auftrag/pruefen', { plan: {} });
+    expect(r.statusCode).toBe(422);
   });
 
   it('GET /api/v3/beispiele: die sieben Beispielanfragen mit Referenzantwort aus data/fmt3/beispiele', async () => {
@@ -290,6 +329,7 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
     const pfade = Object.keys(o.paths).sort();
     expect(pfade).toEqual(
       [
+        '/api/v3/auftrag/pruefen',
         '/api/v3/baukasten/pruefen',
         '/api/v3/beispiele',
         '/api/v3/differenzierung/pruefen',

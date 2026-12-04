@@ -153,7 +153,7 @@ sudo systemctl status fmt-methodendatenbank
 
 ### Modus A: Zero-LLM-Modus (Standard, 0 €)
 - Aktiv, solange `LLM_API_KEY` leer ist.
-- Alle Kernfunktionen laufen deterministisch in **< 5 ms**: Suche, 5-Stufen-Zuordnung, 13-Regeln-Validator, Binnendifferenzierungsmatrix, Freitext-Klassifikation (`POST /api/v1/classify`), Szenario-Vorfilterung (`POST /api/v1/plan`), 7 druckfertige Material-Vorlagen, die Methodensuche und Binnendifferenzierung von FMT 3.0 (`/api/v3`) und alle 20 MCP-Tools (15 für die Ablaufplanung, 5 `fmt3_*`).
+- Alle Kernfunktionen laufen deterministisch in **< 5 ms**: Suche, 5-Stufen-Zuordnung, 13-Regeln-Validator, Binnendifferenzierungsmatrix, Freitext-Klassifikation (`POST /api/v1/classify`), Szenario-Vorfilterung (`POST /api/v1/plan`), 7 druckfertige Material-Vorlagen, die Methodensuche und Binnendifferenzierung von FMT 3.0 (`/api/v3`) und alle 22 MCP-Tools (15 für die Ablaufplanung, 7 `fmt3_*`).
 - Komplexe Endpunkte (`POST /api/v1/plan`, `POST /api/v1/assistant/briefing`, MCP `build_scenario_plan` / `elaborate_scenario` / `generate_phase_material`) liefern ein fertiges **`llmBriefing`** (`systemPrompt`, `userPrompt`, Katalogfakten, Leitplanken) mit, das der Endnutzer direkt in seinem eigenen LLM weiterverarbeitet.
 
 ### Modus B: Eigene OpenAI-kompatible KI in den App-Einstellungen (`⚙ KI-Einstellungen`)
@@ -250,7 +250,8 @@ Liefert `ergebnis` (`liste` oder `rueckfrage`), je Methode `klasse`, `achsen`, `
 |---|---|
 | `POST /api/v3/suche` | Methodensuche nach dem Eingabevertrag mit Zusageklassen (`liste` oder `rueckfrage`). Query: `modus=streng\|kuratiert` (Standard `streng`, solange keine Aussage geprüft ist; ein anderer Wert ist ein Eingabefehler mit `kategorie: "modus"`), `limit=1…400` (kürzt nur `liste`, dann mit `liste_gesamt`) |
 | `POST /api/v3/differenzierung/pruefen` | Binnendifferenzierung E50/F50: Körper `anfrage`, `variante`, `anpassungen`, optional `verfuegbar`; andere Felder sind Eingabefehler |
-| `POST /api/v3/baukasten/pruefen` | HTTP `501`: Stufe 2 (Komposition, K1–K9) ist spezifiziert, aber nicht umgesetzt |
+| `POST /api/v3/baukasten/pruefen` | Kompositionsplan prüfen (Komposition 3.1, K1–K16): `{plan, bausteine?}`; ohne `bausteine` gilt die Methodendatenbank. Keine Planzusage |
+| `POST /api/v3/auftrag/pruefen` | Planungsauftrag prüfen (Auftrag 3.2, K17–K19): `{auftrag, bausteine?}` |
 | `GET /api/v3/vertrag` | Eingabevertrag 3.0 |
 | `GET /api/v3/merkmale` | Merkmale F01–F55 |
 | `GET /api/v3/sichten` | Sechs Sichten mit W-Fragen und Zuordnung der Merkmale |
@@ -322,7 +323,7 @@ curl -s -X POST http://localhost:8080/api/v1/assistant/briefing \
   }'
 ```
 
-### Übersicht aller 20 MCP-Tools (`/mcp` & `stdio`)
+### Übersicht aller 22 MCP-Tools (`/mcp` & `stdio`)
 
 1–15 bedienen die Ablaufplanung; was sie als Ablauf liefern, ist eine ungeprüfte Ablaufvorlage (Regel K9, Feld `ablaufvorlage`, ebenso in den REST-Antworten von `/api/v1/match` im Modus `ablauf`, `/plan`, `/assistant/elaborate` und `/adapt`). 16–20 sind die Werkzeuge von FMT 3.0.
 
@@ -346,5 +347,7 @@ curl -s -X POST http://localhost:8080/api/v1/assistant/briefing \
 18. `fmt3_features` – Merkmale F01–F55 nach Sicht oder Kennung, oder ein Vokabular
 19. `fmt3_method` – 3.0-Aussagen einer Methode nach Sichten (alle ungeprüft)
 20. `fmt3_check_differentiation` – Binnendifferenzierung E50/F50 wie `POST /api/v3/differenzierung/pruefen`
+21. `fmt3_check_plan` – Kompositionsplan nach Komposition 3.1 (K1–K16) wie `POST /api/v3/baukasten/pruefen`
+22. `fmt3_check_order` – Planungsauftrag nach Auftrag 3.2 (K17–K19) wie `POST /api/v3/auftrag/pruefen`
 
 **Fehler:** Eigene Fehler der Tools kommen mit `isError: true` und demselben deutschen Text wie REST (HTTP 400 `{ fehler, erlaubt? }`). Fehler aus der Schemaprüfung des MCP-SDK (z. B. ein Wert außerhalb eines Enums: `match_scenario { raum: "mondbasis" }`) kommen dagegen als englischer SDK-Text („MCP error -32602: Input validation error … Invalid option: expected one of …“), ebenfalls mit `isError: true`; die erlaubten Werte stehen in diesem Text und als Enum im Tool-Schema.

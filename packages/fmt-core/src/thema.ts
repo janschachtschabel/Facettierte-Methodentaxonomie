@@ -11,22 +11,22 @@ import { nurRaumangabe } from './raumwoerter.js';
  * Geografie). Entries: [subject name, topic words or null, label]; names are checked for all subjects before topic words.
  */
 const SUBJECT_PATTERNS: Array<[RegExp, RegExp | null, string]> = [
-  [/\bmathematik\b|\bmathe\b/i, /\bbruchrechn|\bgleichung|\bgeometrie|\balgebra/i, 'Mathematik'],
-  [/\bphysik\b/i, /\bdichte\b|\belektrizit|\bmechanik|\boptik/i, 'Physik'],
-  [/\bbiologie\b|\bbio\b/i, /\bökosystem|\boekosystem|\bfotosynthese|\bzelle\b|\bgenetik/i, 'Biologie'],
-  [/\bchemie\b/i, /\bsäure|\blauge|\batom|\bmolekül|\breaktion/i, 'Chemie'],
-  [/\bdeutsch\b(?!\s+als\s+zweitsprache)/i, /\bargumentier|\bgedicht|\brechtschreib|\baufsatz|\blerntext/i, 'Deutsch'],
-  [/\benglisch\b|\benglish\b/i, null, 'Englisch'],
-  [/\bfranzösisch\b|\bfranzoesisch\b/i, null, 'Französisch'],
-  [/\bspanisch\b/i, null, 'Spanisch'],
+  [/\bmathe(?:matik)?(?:unterricht|stunde)?\b/i, /\bbruchrechn|\bgleichung|\bgeometrie|\balgebra/i, 'Mathematik'],
+  [/\bphysik(?:unterricht|stunde)?\b/i, /\bdichte\b|\belektrizit|\bmechanik|\boptik/i, 'Physik'],
+  [/\bbiologie(?:unterricht|stunde)?\b|\bbio\b/i, /\bökosystem|\boekosystem|\bfotosynthese|\bzelle\b|\bgenetik/i, 'Biologie'],
+  [/\bchemie(?:unterricht|stunde)?\b/i, /\bsäure|\blauge|\batom|\bmolekül|\breaktion/i, 'Chemie'],
+  [/\bdeutsch(?:unterricht|stunde)?\b(?!\s+als\s+zweitsprache)/i, /\bargumentier|\bgedicht|\brechtschreib|\baufsatz|\blerntext/i, 'Deutsch'],
+  [/\benglisch(?:unterricht|stunde)?\b|\benglish\b/i, null, 'Englisch'],
+  [/\bfranzösisch(?:unterricht|stunde)?\b|\bfranzoesisch\b/i, null, 'Französisch'],
+  [/\bspanisch(?:unterricht|stunde)?\b/i, null, 'Spanisch'],
   // "die Geschichte vom barmherzigen Samariter" is a story, not the subject.
-  [/\bgeschichte\b(?!\s+(?:vom|von|über|zu[mr]?)\b)/i, /\bweimar|\bantike|\bmittelalter|\bindustrialisierung/i, 'Geschichte'],
-  [/\bpolitik\b|\bgemeinschaftskunde\b|\bsozialkunde\b/i, /\bdemokratie|\bgewaltenteilung/i, 'Politik'],
-  [/\bgeografie\b|\bgeographie\b|\berdkunde\b/i, /\bklimawandel/i, 'Geografie'],
-  [/\binformatik\b/i, /\bprogrammieren|\balgorithm/i, 'Informatik'],
+  [/\bgeschichte\b(?!\s+(?:vom|von|über|zu[mr]?)\b)|\bgeschichts(?:unterricht|stunde)\b/i, /\bweimar|\bantike|\bmittelalter|\bindustrialisierung/i, 'Geschichte'],
+  [/\bpolitik(?:unterricht|stunde)?\b|\bgemeinschaftskunde\b|\bsozialkunde\b/i, /\bdemokratie|\bgewaltenteilung/i, 'Politik'],
+  [/\bgeo(?:grafie|graphie)(?:unterricht|stunde)?\b|\berdkunde(?:unterricht|stunde)?\b/i, /\bklimawandel/i, 'Geografie'],
+  [/\binformatik(?:unterricht|stunde)?\b/i, /\bprogrammieren|\balgorithm/i, 'Informatik'],
   [/\bwirtschaft\b|\bökonomie\b/i, null, 'Wirtschaft'],
-  [/\bethik\b|\bphilosophie\b/i, null, 'Ethik / Philosophie'],
-  [/\breligion\b/i, null, 'Religion'],
+  [/\bethik(?:unterricht|stunde)?\b|\bphilosophie\b/i, null, 'Ethik / Philosophie'],
+  [/\breligion(?:sunterricht|sstunde)?\b/i, null, 'Religion'],
   [/\bkunst(?:unterricht|stunde)?\b/i, null, 'Kunst'],
   [/\bmusik(?:unterricht|stunde)?\b/i, null, 'Musik'],
   [/\bsport(?:unterricht|stunde)?\b/i, null, 'Sport'],
@@ -71,7 +71,7 @@ const INLINE_FRAME: RegExp[] = [
 // consists of nothing but the subject ("Chemie Oberstufe: …" once the stage is read), a room the room rules read, or a
 // phase of the lesson ("20 Minuten Wiederholung") is dropped. A subject word inside a phrase stays ("Mathe Bruchrechnen",
 // "funktionelle Gruppen der organischen Chemie").
-const SUBJECT_PART = new RegExp(`^${SUBJECT_WORDS}(?:unterricht)?$`, 'i');
+const SUBJECT_PART = new RegExp(`^(?:${SUBJECT_WORDS}(?:unterricht)?|geschichtsunterricht|religionsunterricht)$`, 'i');
 const PHASE_PART = /^(?:wiederholung|einstieg|sicherung|übung|übungsstunde|erarbeitung|abschluss)$/i;
 const nurRahmenwort = (teil: string) => SUBJECT_PART.test(teil) || PHASE_PART.test(teil) || nurRaumangabe(teil);
 

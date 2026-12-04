@@ -532,7 +532,7 @@ export function collectUsedBlocks(arr: Arrangement, blocksById: Map<string, Baus
   return ordered;
 }
 
-export function exportArrangementMarkdown(
+function exportArrangementMarkdownRoh(
   arr: Arrangement,
   blocksById: Map<string, Baustein>,
   validation: ValidationResult,
@@ -841,7 +841,7 @@ function mitPlan(htmlBody: string, planHtml: string | undefined): string {
   return nachTitel >= 0 ? `${htmlBody.slice(0, nachTitel + 5)}${block}${htmlBody.slice(nachTitel + 5)}` : `${block}${htmlBody}`;
 }
 
-export function exportArrangementHtmlHandout(
+function exportArrangementHtmlHandoutRoh(
   arr: Arrangement,
   blocksById: Map<string, Baustein>,
   validation: ValidationResult,
@@ -945,7 +945,7 @@ ${materialPagesHtml}
 </html>`;
 }
 
-export function exportArrangementWordDoc(
+function exportArrangementWordDocRoh(
   arr: Arrangement,
   blocksById: Map<string, Baustein>,
   validation: ValidationResult,
@@ -1028,7 +1028,7 @@ function clipCompact(text: string, maxChars: number): string {
  * Materials & WLO-OER source box directly below the table on Page 1.
  * Any generated classroom materials follow automatically on isolated A4 handout pages (Page 2+).
  */
-export function exportArrangementOnePageSheet(
+function exportArrangementOnePageSheetRoh(
   arr: Arrangement,
   blocksById: Map<string, Baustein>,
   validation: ValidationResult,
@@ -1400,3 +1400,28 @@ ${materialPagesHtml}
 </body>
 </html>`;
 }
+
+/**
+ * Method texts of the catalogue name the teacher „Lehrkraft“; an export for another planning profile (Kursleitung,
+ * Ausbilder:in) uses its own word everywhere, also inside the method steps.
+ */
+function mitBegriff(text: string, options: ExportOptions): string {
+  const wort = options.profil?.lehrende;
+  if (!wort || wort === 'Lehrkraft') return text;
+  // Only text between tags: attributes (href, src) stay as they are; a function keeps "$" in the word literal.
+  return text
+    .split(/(<[^>]*>)/)
+    .map((teil) => (teil.startsWith('<') ? teil : teil.replace(/\bLehrkraft\b/g, () => wort)))
+    .join('');
+}
+
+type ExportFn = (arr: Arrangement, blocksById: Map<string, Baustein>, validation: ValidationResult, options?: ExportOptions) => string;
+const mitBegriffen =
+  (fn: ExportFn): ExportFn =>
+  (arr, blocksById, validation, options = {}) =>
+    mitBegriff(fn(arr, blocksById, validation, options), options);
+
+export const exportArrangementMarkdown = mitBegriffen(exportArrangementMarkdownRoh);
+export const exportArrangementHtmlHandout = mitBegriffen(exportArrangementHtmlHandoutRoh);
+export const exportArrangementWordDoc = mitBegriffen(exportArrangementWordDocRoh);
+export const exportArrangementOnePageSheet = mitBegriffen(exportArrangementOnePageSheetRoh);

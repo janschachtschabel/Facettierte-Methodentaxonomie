@@ -1,3 +1,4 @@
+import type { AblaufBefund } from './ablaufpruefung.js';
 import type { DetectedSubject, OehSubjectCrosswalk } from './fach.js';
 import type { Situation } from './situation.js';
 export type PiktogrammId =
@@ -781,6 +782,12 @@ export interface AblaufMatchResult extends MatchHead {
     endzustand: string[];
     meldungen: ValidationMessage[];
   };
+  /**
+   * Prüfung des Ablaufs (Rückmeldung Jan, 2026-12-04): Vorprodukt, Dauer gegen Methode und Beschreibung, fachfremde
+   * Vorlage, Wiederholung, Phasenpassung. Leer, wenn die Prüfung nichts findet. Der Titel wird hier nicht geprüft (die
+   * Anfrage hat keinen Titel); das macht pruefeAblauf mit titelFachbereich.
+   */
+  ablaufBefunde?: AblaufBefund[];
   weitereKetten?: Array<{ id: string; label: string }>;
   /**
    * Short accompanying strand per accompanying goal (selbstregulation, sozial): a proposal to take over, not part of

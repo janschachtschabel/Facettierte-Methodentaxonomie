@@ -55,7 +55,7 @@ const DIFF_FELDER = ['anfrage', 'variante', 'anpassungen', 'verfuegbar'];
 /**
  * Endpunkte von FMT 3.0 (D5): Katalogbündel, Eingabevertrag, Merkmale, Sichten, Vokabulare, Oberflächentexte, die
  * Methodendatenbank, Beispiele und OpenAPI; dazu Suche (POST /suche), Binnendifferenzierung (POST /differenzierung/pruefen)
- * und der Baukasten (501, Stufe 2 nicht umgesetzt). Eingabefehler: HTTP 422 mit Fehlerobjekt nach fehler_3.0.schema.json.
+ * der Baukasten (Komposition 3.1) und der Planungsauftrag (3.2). Eingabefehler: HTTP 422 mit Fehlerobjekt nach fehler_3.0.schema.json.
  */
 export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   const f3 = store.fmt3;
@@ -173,12 +173,55 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     }
   });
 
-  app.post('/api/v3/baukasten/pruefen', POST_OPTIONEN, async (_req, reply) =>
-    reply.code(501).send({
-      fehler: 'nicht umgesetzt',
-      meldung:
-        'Stufe 2 (Komposition) ist spezifiziert (regeln/baukasten_regeln_3.1.json), aber nicht umgesetzt; es gibt keine Planzusage. ' +
-        'Anpassungen je Teilgruppe prüft POST /api/v3/differenzierung/pruefen.'
-    })
-  );
+  /**
+   * Katalog für Plan und Auftrag: die Bausteine der Methodendatenbank, ergänzt oder ersetzt durch die mitgeschickten
+   * (`bausteine`: Liste nach baustein_3.1.schema.json). Gibt einen Eingabefehler als Text zurück.
+   */
+  // Keine Kennung, die das Objekt selbst verändert (__proto__) oder verdeckt (Review PR 2).
+  const RESERVIERT = new Set(['__proto__', 'constructor', 'prototype']);
+  const katalogMit = (bausteine: unknown): fmt3.Katalog31 | string => {
+    if (bausteine === undefined) return f3.katalog31;
+    if (!Array.isArray(bausteine) || bausteine.some((x) => !istObjekt(x) || typeof x.id !== 'string' || !x.id || RESERVIERT.has(x.id)))
+      return 'Eingabe: bausteine muss eine Liste von Bausteinen mit id sein';
+    const k: fmt3.Katalog31 = { ...f3.katalog31 };
+    for (const x of bausteine as Array<{ id: string }>) k[x.id] = x as never;
+    return k;
+  };
+  const pruefeKoerper = (b: unknown, haupt: string) => {
+    if (!istObjekt(b)) return `Eingabe: Körper muss ein Objekt mit ${haupt} sein`;
+    const fremd = Object.keys(b).filter((k) => k !== haupt && k !== 'bausteine');
+    if (fremd.length) return `Eingabe: unbekannte Felder ${fremd.join(', ')} (erlaubt: ${haupt}, bausteine)`;
+    if (!istObjekt(b[haupt])) return `Eingabe: es fehlt ${haupt}`;
+    return null;
+  };
+
+  // Komposition 3.1 (K1–K16): prüft einen Kompositionsplan (kompositionsplan_3.1.schema.json) gegen die Bausteine.
+  app.post('/api/v3/baukasten/pruefen', POST_OPTIONEN, async (req, reply) => {
+    const b = req.body as Record<string, unknown>;
+    const fehler = pruefeKoerper(b, 'plan');
+    if (fehler) return reply.code(422).send(eingabeFehler(fehler));
+    const katalog = katalogMit(b.bausteine);
+    if (typeof katalog === 'string') return reply.code(422).send(eingabeFehler(katalog));
+    try {
+      return f3.komposition.oeffentlich(f3.komposition.pruefePlan(b.plan as never, katalog));
+    } catch (e) {
+      if (e instanceof fmt3.Fmt3KompositionFehler) return reply.code(422).send(eingabeFehler(e.message));
+      throw e;
+    }
+  });
+
+  // Planungsauftrag 3.2 (K17–K19): prüft einen Auftrag (planungsauftrag_3.2.schema.json).
+  app.post('/api/v3/auftrag/pruefen', POST_OPTIONEN, async (req, reply) => {
+    const b = req.body as Record<string, unknown>;
+    const fehler = pruefeKoerper(b, 'auftrag');
+    if (fehler) return reply.code(422).send(eingabeFehler(fehler));
+    const katalog = katalogMit(b.bausteine);
+    if (typeof katalog === 'string') return reply.code(422).send(eingabeFehler(katalog));
+    try {
+      return f3.auftrag.pruefeAuftrag(b.auftrag as never, katalog);
+    } catch (e) {
+      if (e instanceof fmt3.Fmt3KompositionFehler) return reply.code(422).send(eingabeFehler(e.message));
+      throw e;
+    }
+  });
 }

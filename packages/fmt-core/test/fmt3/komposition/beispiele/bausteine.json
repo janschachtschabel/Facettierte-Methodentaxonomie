@@ -1,0 +1,826 @@
+{
+ "hinweis": "Konstruierte Beispielbausteine. 'reviewed' dient hier nur dem Nachweis der Regeln; es ist keine fachliche Prüfung. Alle 314 Katalogmethoden bleiben ungeprüft.",
+ "bausteine": [
+  {
+   "id": "denken",
+   "version": "1",
+   "name": "Einzeln nachdenken",
+   "handlungen": [
+    "act.explain"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 2,
+    "typisch": 4
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "einzeln"
+   ],
+   "produziert": [
+    {
+     "id": "notiz",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "paar",
+   "version": "1",
+   "name": "Zu zweit vergleichen",
+   "handlungen": [
+    "act.compare"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "dauer": {
+    "min": 3,
+    "typisch": 5
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "paar"
+   ],
+   "konsumiert": [
+    "notiz"
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 3
+    },
+    "regel": "frei"
+   }
+  },
+  {
+   "id": "teilen",
+   "version": "1",
+   "name": "Im Plenum teilen",
+   "handlungen": [
+    "act.present"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "dauer": {
+    "min": 4,
+    "typisch": 6
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "plenum (lehrergeleitet)"
+   ]
+  },
+  {
+   "id": "tps",
+   "version": "1",
+   "name": "Think-Pair-Share",
+   "handlungen": [
+    "act.explain",
+    "act.compare"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "dauer": {
+    "min": 9,
+    "typisch": 15
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "ablauf": {
+    "id": "tps",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "think",
+      "art": "verwendung",
+      "baustein": "denken"
+     },
+     {
+      "id": "pair",
+      "art": "verwendung",
+      "baustein": "paar"
+     },
+     {
+      "id": "share",
+      "art": "verwendung",
+      "baustein": "teilen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tps-quartett",
+   "version": "1",
+   "name": "Think-Pair-Square",
+   "variante_von": "tps",
+   "review": "reviewed",
+   "delta": {
+    "ablauf": {
+     "id": "tps",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "think",
+       "art": "verwendung",
+       "baustein": "denken"
+      },
+      {
+       "id": "pair",
+       "art": "verwendung",
+       "baustein": "paar"
+      },
+      {
+       "id": "square",
+       "art": "verwendung",
+       "baustein": "paar",
+       "bindung": {
+        "gruppierung": {
+         "groesse": {
+          "min": 4,
+          "max": 5
+         },
+         "regel": "frei"
+        }
+       }
+      },
+      {
+       "id": "share",
+       "art": "verwendung",
+       "baustein": "teilen"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "text",
+   "version": "1",
+   "name": "Text lesen",
+   "handlungen": [
+    "act.read"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 12
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "einzeln"
+   ],
+   "produziert": [
+    {
+     "id": "textnotiz",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "expertenarbeit",
+   "version": "1",
+   "name": "Expertengruppe",
+   "handlungen": [
+    "act.analyse"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 9,
+    "max": 36
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 15
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "textnotiz"
+   ],
+   "produziert": [
+    {
+     "id": "expertenwissen",
+     "reichweite": "eigen"
+    }
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 5
+    },
+    "regel": "zufaellig"
+   },
+   "konstitutiv": [
+    "gruppierung"
+   ]
+  },
+  {
+   "id": "stammgruppe",
+   "version": "1",
+   "name": "Stammgruppe: gegenseitig erklären",
+   "handlungen": [
+    "act.explain"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 9,
+    "max": 36
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 20
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "expertenwissen"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 4
+    },
+    "regel": "neu_mischen",
+    "bezug": "experten",
+    "themen": 3
+   }
+  },
+  {
+   "id": "abruf",
+   "version": "1",
+   "name": "Abruf mit Rückmeldung",
+   "handlungen": [
+    "act.recall"
+   ],
+   "braucht": [
+    "cap.create_text"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 5,
+    "typisch": 8
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "einzeln"
+   ],
+   "produziert": [
+    {
+     "id": "abrufstand",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "gruppenpuzzle",
+   "version": "1",
+   "name": "Gruppenpuzzle",
+   "handlungen": [
+    "act.analyse",
+    "act.explain"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 9,
+    "max": 36
+   },
+   "dauer": {
+    "min": 38,
+    "typisch": 55
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konstitutiv": [
+    "handlungen"
+   ],
+   "ablauf": {
+    "id": "puzzle",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "lesen",
+      "art": "verwendung",
+      "baustein": "text"
+     },
+     {
+      "id": "experten",
+      "art": "verwendung",
+      "baustein": "expertenarbeit"
+     },
+     {
+      "id": "stamm",
+      "art": "verwendung",
+      "baustein": "stammgruppe"
+     },
+     {
+      "id": "sicherung",
+      "art": "verwendung",
+      "baustein": "abruf"
+     }
+    ]
+   }
+  },
+  {
+   "id": "messen",
+   "version": "1",
+   "name": "Messstation",
+   "handlungen": [
+    "act.investigate"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": 8
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 12
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "ressourcen": {
+    "messplatz": {
+     "menge": 1,
+     "je": "gruppe"
+    }
+   },
+   "gruppierung": {
+    "groesse": {
+     "min": 1,
+     "max": 4
+    },
+    "regel": "frei"
+   },
+   "produziert": [
+    {
+     "id": "messwert",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "rechnen",
+   "version": "1",
+   "name": "Rechenstation",
+   "handlungen": [
+    "act.execute_procedure"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": 8
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 10
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity"
+  },
+  {
+   "id": "modell",
+   "version": "1",
+   "name": "Modellstation",
+   "handlungen": [
+    "act.explain"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": 8
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 12
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity"
+  },
+  {
+   "id": "stationen",
+   "version": "1",
+   "name": "Stationenlernen mit Abruf",
+   "handlungen": [
+    "act.investigate",
+    "act.execute_procedure"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 3,
+    "max": null
+   },
+   "dauer": {
+    "min": 30,
+    "typisch": 40
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "ablauf": {
+    "id": "st",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "rotation",
+      "art": "flow.parallel",
+      "modus": "rotation",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "messen"
+       },
+       {
+        "id": "b",
+        "art": "verwendung",
+        "baustein": "rechnen"
+       },
+       {
+        "id": "c",
+        "art": "verwendung",
+        "baustein": "modell"
+       }
+      ]
+     },
+     {
+      "id": "sichern",
+      "art": "verwendung",
+      "baustein": "abruf"
+     }
+    ]
+   }
+  },
+  {
+   "id": "vorbereiten",
+   "version": "1",
+   "name": "Argumente vorbereiten",
+   "handlungen": [
+    "act.justify"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 4,
+    "max": null
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 15
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "produziert": [
+    {
+     "id": "argumente",
+     "reichweite": "gemeinsam"
+    }
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 5
+    },
+    "regel": "frei"
+   }
+  },
+  {
+   "id": "debattieren",
+   "version": "1",
+   "name": "Debattieren",
+   "handlungen": [
+    "act.justify",
+    "act.negotiate"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": 10
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 20
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "argumente"
+   ]
+  },
+  {
+   "id": "jury",
+   "version": "1",
+   "name": "Beobachten und Rückmeldung geben",
+   "handlungen": [
+    "act.give_feedback"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 20
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity"
+  },
+  {
+   "id": "problem",
+   "version": "1",
+   "name": "Problem klären",
+   "handlungen": [
+    "act.describe"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 10
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "produziert": [
+    {
+     "id": "frage",
+     "reichweite": "gemeinsam"
+    }
+   ]
+  },
+  {
+   "id": "recherche",
+   "version": "1",
+   "name": "Recherchieren",
+   "handlungen": [
+    "act.investigate",
+    "act.read"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 30
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "frage"
+   ],
+   "produziert": [
+    {
+     "id": "befund",
+     "reichweite": "eigen"
+    }
+   ],
+   "ressourcen": {
+    "tablet": {
+     "menge": 1,
+     "je": "person"
+    }
+   }
+  },
+  {
+   "id": "loesung",
+   "version": "1",
+   "name": "Lösung entwickeln",
+   "handlungen": [
+    "act.create",
+    "act.justify"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 25
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "befund"
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 4
+    },
+    "regel": "frei"
+   },
+   "produziert": [
+    {
+     "id": "loesung",
+     "reichweite": "gemeinsam"
+    }
+   ]
+  },
+  {
+   "id": "exit",
+   "version": "1",
+   "name": "Exit-Ticket",
+   "handlungen": [
+    "act.recall"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 3,
+    "typisch": 5
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "produziert": [
+    {
+     "id": "diagnose",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "uebung",
+   "version": "1",
+   "name": "Übung mit Beispiel",
+   "handlungen": [
+    "act.execute_procedure"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 10
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "diagnose"
+   ]
+  },
+  {
+   "id": "transfer",
+   "version": "1",
+   "name": "Transferaufgabe",
+   "handlungen": [
+    "act.execute_procedure"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 12
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "diagnose"
+   ]
+  },
+  {
+   "id": "reflexion",
+   "version": "1",
+   "name": "Reflexion",
+   "handlungen": [
+    "act.monitor_adjust"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 4,
+    "typisch": 6
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "einzeln"
+   ]
+  },
+  {
+   "id": "projektrahmen",
+   "version": "1",
+   "name": "Projektrahmen mit Plätzen",
+   "handlungen": [
+    "act.describe",
+    "act.investigate"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "pr",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "klaeren",
+      "art": "verwendung",
+      "baustein": "problem"
+     },
+     {
+      "id": "forschen",
+      "art": "verwendung",
+      "baustein": "recherche"
+     },
+     {
+      "id": "sicherung",
+      "art": "platz",
+      "name": "Ergebnisse sichern",
+      "lernfunktion": [
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "abschluss",
+      "art": "platz",
+      "name": "Rückblick",
+      "lernfunktion": [
+       "function.reflection"
+      ],
+      "granularitaet": "activity",
+      "pflicht": false
+     }
+    ]
+   }
+  }
+ ]
+}

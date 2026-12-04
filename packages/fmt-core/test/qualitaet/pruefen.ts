@@ -81,7 +81,11 @@ export function pruefeFall(fall: Qualitaetsfall, M: FmtMatcher, D: FmtData): Fal
     const budget = typeof k.zeitMin === 'number' ? k.zeitMin : null;
     if (budget != null) {
       const dauer = r.pruefung?.dauerMin ?? 0;
-      add('zeit', dauer <= budget && dauer >= budget * 0.9, `${dauer} von ${budget} min`);
+      // Ablaufprüfung (Jan, 2026-12-04): methods are not stretched beyond what they carry. A plan between 75 and 90 % of
+      // the time passes when the answer names the free minutes, instead of a reflection stretched to half an hour.
+      const frei = budget - dauer;
+      const genannt = (r.annahmen || []).some((x) => x.startsWith(`${frei} min der Stunde sind nicht verplant`));
+      add('zeit', dauer <= budget && (dauer >= budget * 0.9 || (dauer >= budget * 0.75 && genannt)), `${dauer} von ${budget} min`);
     }
     const ausserhalb = alle.filter((n) => {
       const b = byId.get(n.baustein)!;

@@ -1,0 +1,70 @@
+{
+ "id": "pbl-plan",
+ "version": "1",
+ "anfrage": {
+  "anzahl": 24,
+  "handlungen": [
+   "act.investigate",
+   "act.justify"
+  ],
+  "phasen": [
+   {
+    "id": "p1",
+    "minuten": 45,
+    "ort": "raum",
+    "ressourcen": {
+     "tablet": 24
+    }
+   },
+   {
+    "id": "p2",
+    "minuten": 45,
+    "ort": "raum",
+    "ressourcen": {
+     "tablet": 24
+    }
+   }
+  ]
+ },
+ "ablauf": {
+  "id": "pbl",
+  "art": "flow.sequence",
+  "kinder": [
+   {
+    "id": "s1",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "problem",
+      "art": "verwendung",
+      "baustein": "problem"
+     },
+     {
+      "id": "hypothesen",
+      "art": "verwendung",
+      "baustein": "tps",
+      "lernfunktion": "function.orientation_motivation"
+     }
+    ],
+    "phase": "p1"
+   },
+   {
+    "id": "s2",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "rech",
+      "art": "verwendung",
+      "baustein": "recherche"
+     },
+     {
+      "id": "loes",
+      "art": "verwendung",
+      "baustein": "loesung"
+     }
+    ],
+    "phase": "p2"
+   }
+  ]
+ }
+}

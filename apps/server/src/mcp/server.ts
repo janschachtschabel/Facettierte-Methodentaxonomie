@@ -1218,6 +1218,54 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
     }
   );
 
+  // 21. fmt3_check_plan
+  const katalogMit = (bausteine?: unknown[]): fmt3.Katalog31 => {
+    if (!bausteine) return f3.katalog31;
+    const k: fmt3.Katalog31 = { ...f3.katalog31 };
+    for (const x of bausteine) {
+      const id = (x as { id?: unknown } | null)?.id;
+      // Keine leere Kennung und keine, die das Objekt selbst verändert (__proto__), wie bei REST (Review PR 2).
+      if (!x || typeof x !== 'object' || typeof id !== 'string' || !id || ['__proto__', 'constructor', 'prototype'].includes(id))
+        throw new fmt3.Fmt3KompositionFehler('bausteine: jeder Baustein braucht eine id');
+      k[(x as { id: string }).id] = x as never;
+    }
+    return k;
+  };
+  server.tool(
+    'fmt3_check_plan',
+    'Kompositionsplan prüfen nach Komposition 3.1 (Regeln K1–K16), wie REST POST /api/v3/baukasten/pruefen: Bausteine mit Verwendungen, Ablauf (Folge, parallel, Auswahl, freie Reihenfolge, Wiederholung), Plätze, Varianten, Gruppenbildung, Ressourcen und Zeitplan. Ohne bausteine gelten die Methoden der Methodendatenbank (alles ungeprüft); mitgeschickte Bausteine ergänzen sie. Die Antwort nennt Befunde je Regel, den Zeitplan und die Zusagegrenze; sie gibt keine Planzusage und keine Aussage über Lernwirksamkeit.',
+    {
+      plan: z.record(z.string(), z.unknown()).describe('Kompositionsplan nach kompositionsplan_3.1.schema.json'),
+      bausteine: z.array(z.unknown()).optional().describe('Bausteine nach baustein_3.1.schema.json (id, handlungen, dauer, produziert, konsumiert …)')
+    },
+    async ({ plan, bausteine }) => {
+      try {
+        return textResult(f3.komposition.oeffentlich(f3.komposition.pruefePlan(plan as never, katalogMit(bausteine))));
+      } catch (e) {
+        if (e instanceof fmt3.Fmt3KompositionFehler) return fmt3Fehler({ fehler: 'EingabeFehler', meldung: e.message });
+        return fmt3Intern(e);
+      }
+    }
+  );
+
+  // 22. fmt3_check_order
+  server.tool(
+    'fmt3_check_order',
+    'Planungsauftrag prüfen nach Auftrag 3.2 (Regeln K17–K19), wie REST POST /api/v3/auftrag/pruefen: Auftrag mit Rahmen, Teilgruppen und Plan; bausteine wie bei fmt3_check_plan. Keine Planzusage, keine Aussage über Lernwirksamkeit.',
+    {
+      auftrag: z.record(z.string(), z.unknown()).describe('Planungsauftrag nach planungsauftrag_3.2.schema.json'),
+      bausteine: z.array(z.unknown()).optional().describe('Bausteine nach baustein_3.1.schema.json')
+    },
+    async ({ auftrag, bausteine }) => {
+      try {
+        return textResult(f3.auftrag.pruefeAuftrag(auftrag as never, katalogMit(bausteine)));
+      } catch (e) {
+        if (e instanceof fmt3.Fmt3KompositionFehler) return fmt3Fehler({ fehler: 'EingabeFehler', meldung: e.message });
+        return fmt3Intern(e);
+      }
+    }
+  );
+
   // Resources
   server.resource('catalog-summary', 'fmt://catalog/summary', async (uri) => ({
     contents: [

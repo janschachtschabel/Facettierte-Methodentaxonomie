@@ -37,6 +37,17 @@ import { RAUM_REGELN } from './raumwoerter.js';
 import { liesBegleitziele } from './begleitziel.js';
 import { waehlePlanungsprofil } from './planungsprofil.js';
 import { FUNCTION_SHARE, phaseBudgets, stretch } from './zeitverteilung.js';
+import {
+  brauchtVorprodukt,
+  darbietung,
+  DARBIETUNG_MAX,
+  erzeugteVorprodukte,
+  LANGE_DARBIETUNG_STUFEN,
+  pruefeAblauf,
+  RAND_SPIEL,
+  textdauer,
+  zeigtLernstand
+} from './ablaufpruefung.js';
 import { bewegungsKette, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, ZIELART_NACH_HANDLUNG, type Kettenwahl } from './zielart.js';
 import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
 import { wiederkehrZeile } from './wiederkehr.js';
@@ -1433,6 +1444,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   }
 
   const OPENING_TOLERANCE = 1.5;
+  /** Up to this budget an opening or closing step keeps its own time share (Ablaufprüfung, 2026-12-04). */
+  const RAND_EIGEN_BIS_MIN = 120;
   const midDuration = (b: Baustein) =>
     Math.max(b.dauerMin, Math.min(b.dauerMax, Math.round((b.dauerMin + b.dauerMax) / 2 / 5) * 5));
   const clone = <T>(o: T): T => JSON.parse(JSON.stringify(o)) as T;
@@ -1625,10 +1638,22 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
      * Runde 2, Vorschlag 5: in primary school a talk by the teacher stays short (at most 10 minutes when learners only
      * listen, 15 with tasks), unless the method's own minimum is longer.
      */
-    const obergrenze = (b: Baustein) =>
-      a.bildungsstufe === 'primar' && (b.interaktion || [])[0] === 'plenum-lehrergeleitet' && (b.rolle || []).includes('instrukteur')
-        ? Math.max(b.dauerMin, Math.min(b.dauerMax, (b.engagement || []).includes('passiv') ? 10 : 15))
-        : b.dauerMax;
+    // Ablaufprüfung (Jan, 2026-12-04): a method is not stretched beyond what its own steps name (textdauer), and a
+    // lecture by the teacher is not stretched beyond DARBIETUNG_MAX minutes at a stretch (except in higher education).
+    // `streng` false: only the method's data and the primary-school limit, for filling a lesson that would else stay
+    // below 90 % of its time (the Ablaufprüfung then says that the phase is longer than its steps).
+    const obergrenze = (b: Baustein, streng = true) => {
+      const primarDarbietung =
+        a.bildungsstufe === 'primar' && (b.interaktion || [])[0] === 'plenum-lehrergeleitet' && (b.rolle || []).includes('instrukteur');
+      let max = primarDarbietung ? Math.min(b.dauerMax, (b.engagement || []).includes('passiv') ? 10 : 15) : b.dauerMax;
+      if (!streng) return max;
+      if (darbietung(b) && !LANGE_DARBIETUNG_STUFEN.has(String(a.bildungsstufe || ''))) max = Math.min(max, DARBIETUNG_MAX);
+      const td = textdauer(b);
+      if (td) max = Math.min(max, td.typisch);
+      return Math.max(b.dauerMin, max);
+    };
+    /** Minutes a method needs at least: its minimum, raised to what its own steps name when the data allow it. */
+    const richtMin = (b: Baustein) => Math.max(b.dauerMin, Math.min(b.dauerMax, textdauer(b)?.min ?? 0));
     const teile: ArrangementNode[] = [];
     const used = new Set<string>();
     const usedPictograms = new Map<string, number>();
@@ -1771,7 +1796,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentPruefMindestMin = step.hauptanteil && budgets ? Math.min(budgets[idx], Math.ceil((totalBudget ?? 0) / 2)) : 0;
       // Share of this step plus whatever earlier steps left unused.
       const plannedBefore = budgets ? budgets.slice(0, idx).reduce((x, y) => x + y, 0) : 0;
-      const stepCap = budgets ? Math.max(minStep, budgets[idx] + Math.max(0, plannedBefore - usedDurationSoFar())) : undefined;
+      // In a lesson of up to two school hours an opening or closing step does not take over time that earlier steps left
+      // (Jan, 2026-12-04): it is ranked for its own share, so a long method does not become the closing reflection. A
+      // longer session (lab, workshop day) still lets its last step take up the rest.
+      const randEigen = step.rolle === 'rand' && (totalBudget ?? 0) <= RAND_EIGEN_BIS_MIN;
+      const stepCap = budgets
+        ? Math.max(minStep, randEigen ? budgets[idx] : budgets[idx] + Math.max(0, plannedBefore - usedDurationSoFar()))
+        : undefined;
       const reservedAfter = steps.slice(idx + 1).reduce((x, _st, k) => x + Math.max(minStep, floors[idx + 1 + k] ?? 0), 0);
       const hardCap =
         totalBudget != null ? Math.max(minStep, totalBudget - reserveRec - usedDurationSoFar() - reservedAfter) : undefined;
@@ -1853,17 +1884,48 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                 ...fallbackCands.filter(fremd)
               ]
             : primaryCands.concat(fallbackCands);
+      // Ablaufprüfung (Jan, 2026-12-04): a method comes last when its product is not made earlier (Textlupe without a
+      // draft), when it leaves a work phase passive, when it shows no Lernstand in a step that asks for one, or when it
+      // belongs to another subject. A method the teacher named is never moved back.
+      const vorprodukte = erzeugteVorprodukte(teile, blocks);
+      const stark = (b: Baustein) => {
+        if (currentMentions.has(b.kennung)) return false;
+        const braucht = brauchtVorprodukt(b);
+        if (braucht && !vorprodukte.has(braucht)) return true;
+        if (step.rolle === 'haupt' && (b.engagement || []).length > 0 && (b.engagement || []).every((e) => e === 'passiv')) return true;
+        return step.ziel === 'lernstand-diagnostiziert' && !zeigtLernstand(b);
+      };
+      // Another subject only moves back among methods that fit the step's time (the ranking already weighs the time).
+      const schwach = (b: Baustein) => !currentMentions.has(b.kennung) && !gebunden(step) && fremd(b);
+      const passtSchritt = (b: Baustein) => stepCap == null || b.dauerMin <= stepCap;
+      const geordnet = cands.some(schwach)
+        ? [
+            ...cands.filter((b) => !stark(b) && !schwach(b) && passtSchritt(b)),
+            ...cands.filter((b) => !stark(b) && schwach(b) && passtSchritt(b)),
+            ...cands.filter((b) => !stark(b) && !passtSchritt(b)),
+            ...cands.filter(stark)
+          ]
+        : [...cands.filter((b) => !stark(b)), ...cands.filter(stark)];
+      // A method longer than the time left after the minimum of the later steps comes last, so the plan stays within
+      // the lesson (a shorter opening leaves more time to a step, and its ranking may then prefer a long method).
+      const zeitGeordnet = [...geordnet.filter(passtZeit), ...geordnet.filter((b) => !passtZeit(b))];
       // Runde 2, Vorschlag 2: a method already in the plan comes back only when no other method can take the step.
       const nochNicht = (b: Baustein) => !used.has(b.kennung) || currentMentions.has(b.kennung);
-      const reihenfolge = [...cands.filter(nochNicht), ...cands.filter((b) => !nochNicht(b))];
+      const reihenfolge = [...zeitGeordnet.filter(nochNicht), ...zeitGeordnet.filter((b) => !nochNicht(b))];
       let chosen: EinsatzNode | null = null;
       for (const b of reihenfolge) {
         for (const onlyMandatory of [true, false]) {
           if (!onlyMandatory && !(b.slot || []).some((s) => !s.pflicht)) continue;
+          // An opening or closing step keeps its method's minimum: the time goes to the work phases (Jan, 2026-12-04).
+          const rand = step.rolle === 'rand' && !currentMentions.has(b.kennung);
           const initialDur =
             stepCap != null && hardCap != null
-              ? Math.max(b.dauerMin, Math.min(obergrenze(b), stepCap, hardCap))
-              : midDuration(b);
+              ? rand
+                ? Math.max(b.dauerMin, Math.min(Math.max(richtMin(b), minStep), obergrenze(b), hardCap))
+                : Math.max(richtMin(b) <= Math.min(stepCap, hardCap) ? richtMin(b) : b.dauerMin, Math.min(obergrenze(b), stepCap, hardCap))
+              : rand
+                ? Math.max(b.dauerMin, Math.min(Math.max(richtMin(b), minStep), obergrenze(b)))
+                : midDuration(b);
           const n = fill(
             // An added step (a check the chain does not have) carries no chain step id.
             { typ: 'Einsatz', baustein: b.kennung, dauerMin: initialDur, ...(step.zusatz ? {} : { kettenschritt: step.id }) },
@@ -1922,7 +1984,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     currentKetteZielarten = [];
     currentPruefMindestMin = 0;
     if (wantsRecurrence) {
-      const recCands = candidates(['konsolidierung'], 1, a, null, 'wissen-konsolidiert');
+      // A repetition in later lessons with a method of its own brings variety (Jan, 2026-12-04).
+      const recAlle = candidates(['konsolidierung'], 1, a, null, 'wissen-konsolidiert');
+      const recCands = [...recAlle.filter((c) => !used.has(c.kennung)), ...recAlle.filter((c) => used.has(c.kennung))];
       const rec =
         totalBudget == null || recurrenceOutside
           ? recCands[0]
@@ -2067,6 +2131,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       if (!placed) nichtVerankert.push({ baustein: b.kennung, grund: 'Voraussetzungen der Methode sind an keiner Stelle des Ablaufs erfüllt' });
     }
 
+    let freiMin = 0;
     const arrangement = wrap(teile);
     if (checkBaustein) pruefBaustein.set(arrangement, checkBaustein);
     if (given(a.zeitMin)) {
@@ -2081,22 +2146,45 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         };
         if (arrangement.ablauf.typ === 'Sequenz') arrangement.ablauf.teile.forEach(shrink);
       }
-      // Use the lesson time: spread what is left over the chosen methods, up to each method's maximum.
-      const total = validator.validate(arrangement).dauerMin;
+      // Use the lesson time: spread what is left over the chosen methods, up to what each method carries.
       const plain = teile.filter((n): n is EinsatzNode => n.typ === 'Einsatz' && !(n.belegung || []).length);
-      if (total < budget && plain.length) {
-        const cur = plain.map((n) => n.dauerMin || blocks.get(n.baustein)!.dauerMin);
+      // Opening and closing steps are not stretched (Jan, 2026-12-04).
+      const randSchritt = (n: EinsatzNode) =>
+        !currentMentions.has(n.baustein) && steps.find((st) => st.id === n.kettenschritt)?.rolle === 'rand';
+      // Main work phases grow first up to what the method carries, then the other steps; an opening or closing step at
+      // most RAND_SPIEL minutes. Only a lesson still below 90 % of its time lets work phases, and then the other steps,
+      // grow up to the method's data; the Ablaufprüfung then names the stretched phases.
+      const hauptSchritt = (n: EinsatzNode) => steps.find((st) => st.id === n.kettenschritt)?.rolle === 'haupt';
+      const bm = (n: EinsatzNode) => blocks.get(n.baustein)!;
+      const stufen: Array<{ max: (n: EinsatzNode, cur: number) => number; ziel: number }> = [
+        { max: (n, cur) => (hauptSchritt(n) ? Math.max(cur, obergrenze(bm(n))) : cur), ziel: budget },
+        { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n)))), ziel: budget },
+        { max: (n, cur) => (randSchritt(n) ? Math.max(cur, Math.min(obergrenze(bm(n)), bm(n).dauerMin + RAND_SPIEL)) : cur), ziel: budget },
+        { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n), false))), ziel: Math.ceil(budget * 0.9) },
+        { max: (n, cur) => Math.max(cur, obergrenze(bm(n), false)), ziel: Math.ceil(budget * 0.9) }
+      ];
+      for (const st of stufen) {
+        const jetzt = validator.validate(arrangement).dauerMin;
+        if (jetzt >= st.ziel || !plain.length) continue;
+        const cur = plain.map((n) => n.dauerMin || bm(n).dauerMin);
         const grown = stretch(
-          plain.map((n, i) => ({ min: blocks.get(n.baustein)!.dauerMin, max: obergrenze(blocks.get(n.baustein)!), cur: cur[i] })),
-          cur.reduce((x, y) => x + y, 0) + (budget - total)
+          plain.map((n, i) => ({ min: bm(n).dauerMin, max: st.max(n, cur[i]), cur: cur[i] })),
+          cur.reduce((x, y) => x + y, 0) + (st.ziel - jetzt)
         );
         plain.forEach((n, i) => (n.dauerMin = grown[i]));
       }
+      const frei = budget - validator.validate(arrangement).dauerMin;
+      if (frei >= 5) freiMin = frei;
     }
     const annahmen = [
       ...(currentTechAsked ? [] : ['Keine Angabe zur Ausstattung: Methoden ohne Internet, KI und Einzelgeräte werden bevorzugt.']),
       ...bindungsAnnahmen,
-      ...(hauptphaseAnnahme ? [hauptphaseAnnahme] : [])
+      ...(hauptphaseAnnahme ? [hauptphaseAnnahme] : []),
+      ...(freiMin
+        ? [
+            `${freiMin} min der Stunde sind nicht verplant: Die Methoden werden nicht über ihre Dauer hinaus gestreckt. Nutze die Zeit für Übergänge, Aufräumen oder eine weitere Phase.`
+          ]
+        : [])
     ];
 
     const r = validator.validate(arrangement);
@@ -2110,6 +2198,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       nichtVerankert,
       annahmen,
       arrangement,
+      // Ablaufprüfung (Jan, 2026-12-04): Vorprodukt, Dauer, fachfremde Vorlage, Wiederholung, Phasenpassung.
+      ablaufBefunde: pruefeAblauf(arrangement, data),
       pruefung: {
         gueltig: r.gueltig,
         dauerMin: r.dauerMin,
