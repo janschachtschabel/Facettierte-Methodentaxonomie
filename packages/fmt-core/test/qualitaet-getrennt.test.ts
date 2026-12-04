@@ -47,9 +47,9 @@ describe('Bewertung nach pruefe_leser_32.py', () => {
   });
 
   it('Werte als feste Felder; ab 30 Minuten zählt nur ein Ablauf', () => {
-    const { anfrage, ohneFeld } = anfrageAusAngaben([['stufe', 'sek1-7'], ['fach', 'geographie'], ['handlung', 'act.recall'], ['zeit', 45], ['austausch', 'exchange']]);
-    expect(anfrage).toMatchObject({ bildungsstufe: 'sek1', fachbereich: 'gesellschaft', handlung: 'act.recall', zeitMin: 45 });
-    expect(ohneFeld).toEqual(['austausch']);
+    const { anfrage, ohneFeld } = anfrageAusAngaben([['stufe', 'sek1-7'], ['fach', 'geographie'], ['handlung', 'act.recall'], ['zeit', 45], ['austausch', 'exchange'], ['risiko', 'gefahrstoffe']]);
+    expect(anfrage).toMatchObject({ bildungsstufe: 'sek1', fachbereich: 'gesellschaft', handlung: 'act.recall', zeitMin: 45, engagement: ['interaktiv'] });
+    expect(ohneFeld).toEqual(['risiko']);
     const u = beurteile({ modus: 'phase', vorschlaege: [{ baustein: 'abrufquiz', dauerMin: 5 }] } as never, { zeit: 45 }, () => []);
     expect(u.kriterien.form).toBe(false);
     expect(beurteile({ modus: 'phase', vorschlaege: [{ baustein: 'abrufquiz', dauerMin: 5 }] } as never, { zeit: 15 }, () => []).gut).toBe(true);
@@ -73,4 +73,4 @@ describe('Untergrenzen (Stand 2026-12-04)', () => {
   });
 });
 
-const UNTERGRENZEN = { gefunden: 515, erfundenHoechstens: 29, fachnamen: 53, ausWerten: 137, ausText: 128 };
+const UNTERGRENZEN = { gefunden: 765, erfundenHoechstens: 33, fachnamen: 77, ausWerten: 147, ausText: 159 };

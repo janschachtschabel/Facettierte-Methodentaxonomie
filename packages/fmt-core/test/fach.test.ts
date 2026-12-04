@@ -186,3 +186,25 @@ describe('Zuordnung mit Facherkennung', () => {
     expect(M.lesen('Vorlesung Maschinenbau, 90 Minuten').fach).toMatchObject({ quelle: 'hochschulfach' });
   });
 });
+
+describe('Kürzel und Alltagsnamen der Schulfächer (Fachnamen-Reihe 2026-12-04)', () => {
+  const id = (t: string) => F.erkenne(t)?.label;
+  it('liest ein Kürzel, wenn es den Text eröffnet und eine Klasse folgt', () => {
+    expect(id('Ma 7b, 45 Minuten, Brüche')).toBe('Mathematik');
+    expect(id('Engl. Klasse 6, Vokabeln')).toBe('Englisch');
+    expect(id('Ek Klasse 8, Klimazonen')).toBe('Geografie');
+    expect(id('Reli Jahrgang 9, Feste')).toBe('Religion');
+    expect(id('HSU Klasse 3, Wasser')).toBe('Sachunterricht');
+  });
+  it('liest ein Kürzel nicht im Fließtext oder ohne Klasse', () => {
+    expect(id('Klasse 7, eine Info zum Ausflug geben, 20 Minuten')).toBeUndefined();
+    expect(id('E-Learning Kurs, 12 Erwachsene')).toBeUndefined();
+    expect(id('wir ge 7 mal raus')).toBeUndefined();
+    expect(id('Ma, 45 Minuten')).toBeUndefined();
+  });
+  it('liest Alltagsnamen wie die Wörter des Vokabulars', () => {
+    expect(id('Werte und Normen Klasse 8, Freundschaft')).toBe('Ethik');
+    expect(id('Schulsport Klasse 5, Ballspiele')).toBe('Sport');
+    expect(id('Politik und Wirtschaft Klasse 10, Steuern')).toBe('Politik');
+  });
+});

@@ -115,7 +115,47 @@ interface Entry {
   term: string;
   subject: OehSubject;
   quelle: DetectedSubject['quelle'];
+  /** A school abbreviation ("Ma", "Ek", "Reli"): only where it opens a phrase and a grade or course follows. */
+  kuerzel?: boolean;
 }
+
+/**
+ * Everyday names of school subjects that the OEH vocabulary does not carry (Fachnamen-Reihe 2026-12-04). They are
+ * read like the vocabulary's own words.
+ */
+const ALLTAGSNAMEN: Record<string, string[]> = {
+  '160': ['Werte und Normen', 'Philosophieren mit Kindern'],
+  '060': ['Bildende Kunst'],
+  '480': ['Politik und Wirtschaft'],
+  '600': ['Schulsport'],
+  '28010': ['Sachkunde', 'Heimat- und Sachunterricht']
+};
+
+/**
+ * Abbreviations of school subjects as timetables and teachers write them. Short and ambiguous ("Ge", "E", "Info"),
+ * so they only count where they open the text or a phrase and a grade or course follows ("Ma 7", "E Klasse 5",
+ * "Reli, Jg. 9"). A trailing dot is part of some ("Engl.", "Frz.").
+ */
+const KUERZEL: Record<string, string[]> = {
+  '380': ['ma'],
+  '120': ['de'],
+  '20001': ['e', 'en', 'engl'],
+  '20002': ['franz', 'frz', 'fr'],
+  '100': ['ch'],
+  '460': ['ph'],
+  '320': ['info', 'inf'],
+  '240': ['ge', 'gesch'],
+  '220': ['ek', 'geo'],
+  '480': ['powi', 'pol'],
+  '700': ['wipo', 'wi'],
+  '520': ['reli', 'rel'],
+  '060': ['bk', 'ku'],
+  '420': ['mu'],
+  '600': ['sp'],
+  '28010': ['su', 'hsu'],
+  '450': ['phil'],
+  '080': ['bi']
+};
 
 export function createSubjectDetector(crosswalk?: OehSubjectCrosswalk): FmtSubjectDetector {
   const build = (list: OehSubject[], quelle: DetectedSubject['quelle']): Entry[] =>
@@ -130,7 +170,19 @@ export function createSubjectDetector(crosswalk?: OehSubjectCrosswalk): FmtSubje
           quelle
         }))
       );
-  const school = build(crosswalk?.schulfaecher || [], 'schulfach');
+  const schulfaecher = (crosswalk?.schulfaecher || []).map((f) =>
+    ALLTAGSNAMEN[f.id] ? { ...f, begriffe: [...(f.begriffe ?? [f.label, ...(f.alt || [])]), ...ALLTAGSNAMEN[f.id]] } : f
+  );
+  const kuerzel: Entry[] = schulfaecher.flatMap((subject) =>
+    (KUERZEL[subject.id] || []).map((term) => ({
+      re: new RegExp(`(?<![-.\\w])${esc(term)}\\.?(?![-\\w])`, 'g'),
+      term,
+      subject,
+      quelle: 'schulfach' as const,
+      kuerzel: true
+    }))
+  );
+  const school = [...build(schulfaecher, 'schulfach'), ...kuerzel];
   const university = build(crosswalk?.hochschulfaecher || [], 'hochschulfach');
 
   type Hit = { entry: Entry; index: number; beleg: string };
@@ -144,8 +196,9 @@ export function createSubjectDetector(crosswalk?: OehSubjectCrosswalk): FmtSubje
         const before = t.slice(0, m.index);
         if (NOT_BEFORE[entry.term]?.test(after)) continue;
         if (LEARNER_TERM.test(entry.term) && (LEARNER_BEFORE.test(before) || LEARNER_AFTER.test(after))) continue;
-        const framed =
-          m[0].length > entry.term.length || // Biologieunterricht, Informatik-AG
+        const framed = entry.kuerzel
+          ? BOUNDARY_BEFORE.test(before) && FRAME_AFTER.test(after)
+          : m[0].length > entry.term.length || // Biologieunterricht, Informatik-AG
           FRAME_AFTER.test(after) || // Geschichte Klasse 7, Spanisch A1
           (BOUNDARY_BEFORE.test(before) && BOUNDARY_AFTER.test(after)) || // "…, Mathematik, …", "Physik: Dichte"
           (COURSE_BEFORE.test(before) && BOUNDARY_AFTER.test(after)); // "Seminar Soziale Arbeit, …"

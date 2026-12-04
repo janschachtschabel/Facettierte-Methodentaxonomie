@@ -96,6 +96,7 @@ export function leseAngaben(text: string, M: Pick<FmtMatcher, 'lesen'>): Angabe[
   const fach = r.fach?.label || extractSubjectAndTopic(text).fach;
   if (fach) out.push(['fach', fachKennung(fach)]);
   if (typeof k.handlung === 'string') out.push(['handlung', k.handlung]);
+  if (typeof k.handlung2 === 'string') out.push(['handlung2', k.handlung2]);
   if (typeof k.gruppe === 'number') out.push(['anzahl', k.gruppe]);
   if (typeof k.zeitMin === 'number') out.push(['zeit', k.zeitMin]);
   if (typeof k.termine === 'number') out.push(['termine', k.termine]);
@@ -103,6 +104,15 @@ export function leseAngaben(text: string, M: Pick<FmtMatcher, 'lesen'>): Angabe[
   if (k.vorwissen === 'gering') out.push(['vorwissen', 'keins']);
   if (k.vorwissen === 'hoch') out.push(['vorwissen', 'solide']);
   if (k.ohneInternet === true) out.push(['netz', false]);
+  // Geräte: keine, eines je Person oder geteilt (die Zahl steht dann im Beleg, „6 Tablets“).
+  if (k.maxTechnik === 't-keine') out.push(['geraete', 0]);
+  if (k.maxTechnik === 't-einzeln') out.push(['geraete', 'je_person']);
+  if (k.maxTechnik === 't-geteilt') {
+    const n = Number(/(\d{1,3})/.exec(r.erkannt.find((e) => e.feld === 'maxTechnik')?.beleg || '')?.[1]);
+    if (n) out.push(['geraete', n]);
+  }
+  // Austausch unter Lernenden ist im ICAP-Modell der App „interaktiv“.
+  if (Array.isArray(k.engagement) && k.engagement.includes('interaktiv')) out.push(['austausch', 'exchange']);
   if (k.ohneKI === true) out.push(['ki', false]);
   const ohneSchrift = Array.isArray(k.ohneSchrift) ? (k.ohneSchrift as string[]) : [];
   if (ohneSchrift.some((x) => /lesen/.test(x))) out.push(['faehigkeit_lesen', false]);

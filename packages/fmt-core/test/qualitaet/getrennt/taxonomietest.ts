@@ -54,6 +54,7 @@ export function anfrageAusAngaben(angaben: Angabe[]): { anfrage: MatchRequest; o
     if (k === 'stufe' && typeof w === 'string' && STUFE[w.split('-')[0]]) a.bildungsstufe = STUFE[w.split('-')[0]];
     else if (k === 'fach' && typeof w === 'string' && FACHBEREICH[w]) a.fachbereich = FACHBEREICH[w];
     else if (k === 'handlung' && typeof w === 'string') a.handlung = w;
+    else if (k === 'handlung2' && typeof w === 'string') a.handlung2 = w;
     else if (k === 'anzahl' && typeof w === 'number') a.gruppe = w;
     else if (k === 'zeit' && typeof w === 'number') a.zeitMin = w;
     else if (k === 'termine' && typeof w === 'number') a.termine = w;
@@ -65,6 +66,10 @@ export function anfrageAusAngaben(angaben: Angabe[]): { anfrage: MatchRequest; o
     else if (k === 'faehigkeit_schreiben' && w === false) a.ohneSchrift = [...((a.ohneSchrift as string[]) || []), 'schreiben'];
     else if (k === 'raum' && Array.isArray(w) && w.includes('fachausstattung')) a.raum = 'fachraum';
     else if (k === 'sprachniveau') a.sprachniveau = w;
+    else if (k === 'geraete' && w === 0) a.maxTechnik = 't-keine';
+    else if (k === 'geraete' && w === 'je_person') a.maxTechnik = 't-einzeln';
+    else if (k === 'geraete' && typeof w === 'number') a.maxTechnik = 't-geteilt';
+    else if (k === 'austausch' && w === 'exchange') a.engagement = ['interaktiv'];
     else ohneFeld.push(k);
   }
   return { anfrage: a as MatchRequest, ohneFeld };
