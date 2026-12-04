@@ -1,0 +1,35 @@
+{
+ "id": "rahmen-plan",
+ "version": "1",
+ "anfrage": {
+  "anzahl": 24,
+  "handlungen": [
+   "act.investigate",
+   "act.recall"
+  ],
+  "phasen": [
+   {
+    "id": "p1",
+    "minuten": 90,
+    "ort": "raum",
+    "ressourcen": {
+     "tablet": 30
+    }
+   }
+  ]
+ },
+ "ablauf": {
+  "id": "projekt",
+  "art": "verwendung",
+  "baustein": "projektrahmen",
+  "phase": "p1",
+  "belegung": {
+   "sicherung": {
+    "id": "abruf",
+    "art": "verwendung",
+    "baustein": "abruf",
+    "lernfunktion": "function.consolidation"
+   }
+  }
+ }
+}

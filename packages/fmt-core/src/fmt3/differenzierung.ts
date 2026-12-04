@@ -127,6 +127,10 @@ export interface DiffErgebnis {
 
 export interface Differenzierungspruefung {
   pruefe(anfrage: DiffAnfrage, variante: DiffVariante, anpassungen: DiffAnpassung[], verfuegbar?: DiffVerfuegbar | null): DiffErgebnis;
+  /** validiere() der Referenz: strenge Eingabeprüfung ohne Ergebnis; wirft Fmt3DifferenzierungFehler (für Komposition 3.1). */
+  validiere(anfrage: unknown, variante: unknown, anpassungen: unknown, verfuegbar?: unknown): void;
+  /** pruefe_teilgruppen() der Referenz (D1): Fehlermeldungen als Liste; setzt eine gültige Anfrage voraus. */
+  pruefeTeilgruppen(anfrage: unknown): string[];
 }
 
 export const ZUSAGEGRENZE =
@@ -614,5 +618,9 @@ export function erstelleDifferenzierungspruefung(vokabular: {
     };
   }
 
-  return { pruefe };
+  return {
+    pruefe,
+    validiere: (anfrage, variante, anpassungen, verfuegbar) => void validiere(anfrage, variante, anpassungen, verfuegbar),
+    pruefeTeilgruppen: (anfrage) => pruefeTeilgruppen(validiere(anfrage, {}, [], null))
+  };
 }

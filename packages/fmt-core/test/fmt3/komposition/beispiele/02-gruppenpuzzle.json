@@ -1,0 +1,25 @@
+{
+ "id": "puzzle-plan",
+ "version": "1",
+ "anfrage": {
+  "anzahl": 24,
+  "handlungen": [
+   "act.analyse",
+   "act.explain"
+  ],
+  "phasen": [
+   {
+    "id": "p1",
+    "minuten": 45,
+    "ort": "raum",
+    "ressourcen": {}
+   }
+  ]
+ },
+ "ablauf": {
+  "id": "gp",
+  "art": "verwendung",
+  "baustein": "gruppenpuzzle",
+  "phase": "p1"
+ }
+}

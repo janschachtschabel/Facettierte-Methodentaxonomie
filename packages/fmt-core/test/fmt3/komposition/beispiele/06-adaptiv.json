@@ -1,0 +1,64 @@
+{
+ "id": "adaptiv-plan",
+ "version": "1",
+ "anfrage": {
+  "anzahl": 24,
+  "handlungen": [
+   "act.recall",
+   "act.execute_procedure"
+  ],
+  "phasen": [
+   {
+    "id": "p1",
+    "minuten": 45,
+    "ort": "raum",
+    "ressourcen": {}
+   }
+  ]
+ },
+ "ablauf": {
+  "id": "a",
+  "art": "flow.sequence",
+  "kinder": [
+   {
+    "id": "exit",
+    "art": "verwendung",
+    "baustein": "exit"
+   },
+   {
+    "id": "weg",
+    "art": "flow.choice",
+    "entscheidet": "lehrkraft",
+    "bedingung": "Exit-Ticket ausgewertet (F44)",
+    "kinder": [
+     {
+      "id": "transfer",
+      "art": "verwendung",
+      "baustein": "transfer"
+     },
+     {
+      "id": "ueben",
+      "art": "verwendung",
+      "baustein": "uebung"
+     }
+    ]
+   },
+   {
+    "id": "schleife",
+    "art": "flow.repeat",
+    "anzahl": {
+     "min": 1,
+     "max": 2
+    },
+    "kinder": [
+     {
+      "id": "nochmal",
+      "art": "verwendung",
+      "baustein": "reflexion"
+     }
+    ]
+   }
+  ],
+  "phase": "p1"
+ }
+}

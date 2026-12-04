@@ -1,0 +1,67 @@
+{
+ "id": "debatte-plan",
+ "version": "1",
+ "anfrage": {
+  "anzahl": 24,
+  "handlungen": [
+   "act.justify"
+  ],
+  "phasen": [
+   {
+    "id": "p1",
+    "minuten": 45,
+    "ort": "raum",
+    "ressourcen": {}
+   }
+  ],
+  "teilgruppen": [
+   {
+    "id": "sprechende",
+    "anzahl": 8,
+    "bedarf": []
+   }
+  ]
+ },
+ "ablauf": {
+  "id": "d",
+  "art": "flow.sequence",
+  "kinder": [
+   {
+    "id": "vor",
+    "art": "verwendung",
+    "baustein": "vorbereiten"
+   },
+   {
+    "id": "buehne",
+    "art": "flow.parallel",
+    "modus": "teilgruppen",
+    "zuweisung": {
+     "aktiv": [
+      "sprechende"
+     ],
+     "jury": [
+      "rest"
+     ]
+    },
+    "kinder": [
+     {
+      "id": "aktiv",
+      "art": "verwendung",
+      "baustein": "debattieren"
+     },
+     {
+      "id": "jury",
+      "art": "verwendung",
+      "baustein": "jury"
+     }
+    ]
+   },
+   {
+    "id": "refl",
+    "art": "verwendung",
+    "baustein": "reflexion"
+   }
+  ],
+  "phase": "p1"
+ }
+}

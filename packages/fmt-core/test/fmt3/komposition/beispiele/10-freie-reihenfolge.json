@@ -1,0 +1,37 @@
+{
+ "id": "frei-plan",
+ "version": "1",
+ "anfrage": {
+  "anzahl": 8,
+  "handlungen": [
+   "act.execute_procedure",
+   "act.explain"
+  ],
+  "phasen": [
+   {
+    "id": "p1",
+    "minuten": 45,
+    "ort": "raum",
+    "ressourcen": {}
+   }
+  ]
+ },
+ "ablauf": {
+  "id": "lernbuffet",
+  "art": "flow.any_order",
+  "entscheidet": "lernende",
+  "phase": "p1",
+  "kinder": [
+   {
+    "id": "rechnen",
+    "art": "verwendung",
+    "baustein": "rechnen"
+   },
+   {
+    "id": "modell",
+    "art": "verwendung",
+    "baustein": "modell"
+   }
+  ]
+ }
+}

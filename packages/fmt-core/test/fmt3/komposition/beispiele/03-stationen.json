@@ -1,0 +1,26 @@
+{
+ "id": "stationen-plan",
+ "version": "1",
+ "anfrage": {
+  "anzahl": 24,
+  "handlungen": [
+   "act.investigate"
+  ],
+  "phasen": [
+   {
+    "id": "p1",
+    "minuten": 45,
+    "ort": "raum",
+    "ressourcen": {
+     "messplatz": 2
+    }
+   }
+  ]
+ },
+ "ablauf": {
+  "id": "s",
+  "art": "verwendung",
+  "baustein": "stationen",
+  "phase": "p1"
+ }
+}

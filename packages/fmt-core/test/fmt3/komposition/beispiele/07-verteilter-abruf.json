@@ -1,0 +1,61 @@
+{
+ "id": "abruf-plan",
+ "version": "1",
+ "anfrage": {
+  "anzahl": 24,
+  "handlungen": [
+   "act.recall"
+  ],
+  "phasen": [
+   {
+    "id": "t1",
+    "minuten": 10,
+    "ort": "raum",
+    "ressourcen": {}
+   },
+   {
+    "id": "t2",
+    "minuten": 10,
+    "ort": "raum",
+    "ressourcen": {}
+   },
+   {
+    "id": "t3",
+    "minuten": 10,
+    "ort": "raum",
+    "ressourcen": {}
+   }
+  ],
+  "angebotsgroesse": {
+   "termine": 3,
+   "minuten_je_termin": 45
+  }
+ },
+ "ablauf": {
+  "id": "r",
+  "art": "flow.sequence",
+  "kinder": [
+   {
+    "id": "a1",
+    "art": "verwendung",
+    "baustein": "abruf",
+    "phase": "t1",
+    "lernfunktion": "function.diagnosis"
+   },
+   {
+    "id": "a2",
+    "art": "verwendung",
+    "baustein": "abruf",
+    "phase": "t2",
+    "lernfunktion": "function.consolidation"
+   },
+   {
+    "id": "a3",
+    "art": "verwendung",
+    "baustein": "abruf",
+    "phase": "t3",
+    "lernfunktion": "function.consolidation"
+   }
+  ]
+ }
+}
