@@ -22,19 +22,18 @@ Die abweichenden Werte sind meist Auslegungsfragen:
 - Es fehlen vor allem Kürzel (Ma, De, E, Ch, Ph, Info, Reli, Ek, BK, SU, HSU) sowie „Technik“ und „Werte und Normen“.
 - „Politik und Wirtschaft“ wird zu Wirtschaft.
 
-**Zuordnung: solide, sobald eine Ablaufvorlage gewählt ist; die Lernhandlung allein steuert aber zu wenig.** Bei vorgegebenen Werten bestehen 48 % der Ergebnisse alle Prüfungen.
+**Zuordnung: solide; die Lernhandlung allein wählt aber nicht immer eine Ablaufvorlage.** Der Test geht denselben Weg wie die App: Die Suche 3.2.8 wählt nach der Lernhandlung Methoden vor, und die Ablaufplanung bevorzugt diese. Bei vorgegebenen Werten bestehen 69 % der Ergebnisse alle Prüfungen.
 
-Wenn ein Ablauf entsteht (95 Fälle), stimmt die Form:
+Wenn ein Ablauf entsteht (95 Fälle), stimmt er weitgehend:
 - Zeitbudget 99 %
-- Validator 99 %
+- Validator 97 %
 - keine Warnung der Ablaufprüfung 100 %
 - kein fachfremdes Element 100 %
+- verlangte Lernhandlung enthalten 85 %
 
-Die Schwächen liegen an zwei Stellen:
-- **Keine Ablaufvorlage:** In 45 Fällen mit 30 Minuten oder mehr entsteht nur eine einzelne Phase. Die Lernhandlung (etwa erklären, lesen, Rückmeldung geben, das eigene Lernen steuern) führt allein zu keiner Ablaufvorlage.
-- **Lernhandlung fehlt im Ablauf:** Nur in 56 % der Abläufe steckt eine Methode mit der verlangten Lernhandlung. An fehlenden Daten liegt das nicht, denn 313 von 314 Methoden tragen eine Lernhandlung und jede verlangte Handlung hat mindestens 9 Methoden. Es liegt an der Auswahl: Die Ablaufvorlage und ihre Schritte bestimmen die Kandidaten, die Lernhandlung ordnet sie nur nach.
+Die Hauptschwäche: In 45 Fällen mit 30 Minuten oder mehr entsteht nur eine einzelne Phase. Für 7 der 22 Lernhandlungen gibt es keine Ablaufvorlage: erklären, begründen, lesen, eine Darbietung aufnehmen, Rückmeldung geben, Fragen stellen und das eigene Vorgehen prüfen.
 
-**Der Freitext liefert heute bessere Ergebnisse als die vorgegebenen Werte** (64 % gegenüber 48 %). Die Ablaufplanung stützt sich noch auf ältere Signale aus dem Text (Zielart, Ansatz, Verben), die der Eingabevertrag nicht enthält. Von den 71 schlechten Ergebnissen aus dem Text sind 24 aus den Werten gut, was auf das Lesen deutet. 47 sind auch aus den Werten schlecht, was auf die Zuordnung deutet. Das ist ein Hinweis, kein Beweis, weil der Text mehr Signale trägt als die Werte.
+**Aus dem Freitext bestehen 64 % aller Prüfungen, aus den vorgegebenen Werten 69 %.** Von den 71 schlechten Ergebnissen aus dem Text sind 38 aus den Werten gut, was auf das Lesen deutet, vor allem auf die fehlende Lernhandlung. 33 sind auch aus den Werten schlecht, was auf die Zuordnung deutet. In 29 Fällen ist nur der Text gut, weil er Signale trägt, die die Werte nicht haben. Diese Aufteilung ist deshalb ein Hinweis, kein Beweis.
 
 **Grenzen der Prüfung:**
 - Der Goldsatz besteht aus konstruierten Texten einer Person, ohne Zweitprüfung.
@@ -43,7 +42,7 @@ Die Schwächen liegen an zwei Stellen:
 
 **Hebel, nach Wirkung geordnet:**
 1. Die Lernhandlung aus dem Text lesen. Die Verben stehen mit Beleg im Goldsatz und können als Grundlage für eine Tabelle Verb → Lernhandlung dienen.
-2. Jede Lernhandlung auf eine Ablaufvorlage abbilden und in den Schritten bevorzugt Methoden mit der verlangten Lernhandlung wählen.
+2. Jede Lernhandlung auf eine Ablaufvorlage abbilden.
 3. Kürzel der Fächer ergänzen.
 4. Mehrere Termine und die Bedeutung von „Stunden“ klären: Schulstunden oder Zeitstunden?
 
@@ -51,9 +50,9 @@ Die Schwächen liegen an zwei Stellen:
 
 - **Lesen:** 58 % der verlangten Angaben getroffen (515 von 892). Nach der Regel E der Referenz 29 Angaben ohne Grundlage im Text, davon 13 in Kategorien, die der Text nicht nennt, und 16 mit anderem Wert. 207 kritische Angaben verloren. 31 von 199 Texten fehlerfrei (Übersehenes zählt nur, wenn es kritisch ist).
 - **Fachnamen:** 67 % erkannt (53 von 79).
-- **Zuordnung aus vorgegebenen Werten:** 48 % der Ergebnisse bestehen alle Prüfungen (96 von 199; 95 Abläufe, 104 einzelne Phasen).
+- **Zuordnung aus vorgegebenen Werten:** 69 % der Ergebnisse bestehen alle Prüfungen (137 von 199; 95 Abläufe, 104 einzelne Phasen).
 - **Zuordnung aus dem Freitext (ganze Kette):** 64 % (128 von 199).
-- **Schlechte Ergebnisse aus dem Text:** in 24 Fällen ist das Ergebnis aus den Werten gut, aus dem Text nicht (Hinweis auf das Lesen); in 47 Fällen ist es auch aus den Werten schlecht (Hinweis auf die Zuordnung). 56 Fälle sind nur aus dem Text gut: der Text trägt Signale, die die Werte nicht haben, die Zuordnung ist also kein sauberer Vergleich mit perfektem Lesen.
+- **Schlechte Ergebnisse aus dem Text:** in 38 Fällen ist das Ergebnis aus den Werten gut, aus dem Text nicht (Hinweis auf das Lesen); in 33 Fällen ist es auch aus den Werten schlecht (Hinweis auf die Zuordnung). 29 Fälle sind nur aus dem Text gut: der Text trägt Signale, die die Werte nicht haben, die Zuordnung ist also kein sauberer Vergleich mit perfektem Lesen.
 
 ## 1 Lesen je Kategorie
 
@@ -177,9 +176,9 @@ Die Werte des Goldsatzes gehen als feste Felder in die Ablaufplanung, ohne Text.
 | Prüfung | aus Werten | davon Abläufe | davon einzelne Phasen | aus Text |
 |---|---:|---:|---:|---:|
 | form | 77 % (154/199) | 100 % (95/95) | 57 % (59/104) | 90 % (180/199) |
-| gueltig | 99 % (94/95) | 99 % (94/95) | – | 99 % (132/133) |
+| gueltig | 97 % (92/95) | 97 % (92/95) | – | 99 % (132/133) |
 | zeit | 99 % (168/169) | 99 % (83/84) | 100 % (85/85) | 94 % (159/169) |
-| handlung | 53 % (83/156) | 56 % (53/95) | 49 % (30/61) | 70 % (109/156) |
+| handlung | 91 % (142/156) | 85 % (81/95) | 100 % (61/61) | 70 % (109/156) |
 | pruefung | 100 % (95/95) | 100 % (95/95) | – | 100 % (133/133) |
 | fach | 100 % (95/95) | 100 % (95/95) | – | 97 % (129/133) |
 
@@ -189,19 +188,16 @@ Gründe, aus vorgegebenen Werten (Anzahl Abläufe):
 
 - nur eine Phase bei 45 min: 19
 - nur eine Phase bei 90 min: 14
-- keine Methode mit act.investigate: 13
-- keine Methode mit act.analyse: 9
-- keine Methode mit act.create: 8
-- keine Methode mit act.read: 8
-- keine Methode mit act.compare: 6
+- keine Methode mit act.investigate: 10
 - nur eine Phase bei 30 min: 6
-- keine Methode mit act.give_feedback: 6
-- keine Methode mit act.justify: 6
-- keine Methode mit act.monitor_adjust: 5
-- keine Methode mit act.perform_artistic: 4
 - nur eine Phase bei 60 min: 4
-- keine Methode mit act.explain: 4
-- keine Methode mit act.describe: 2
+- Validator meldet Fehler: 3
+- keine Methode mit act.compare: 2
+- keine Methode mit act.analyse: 1
+- Dauer außerhalb des Zeitbudgets: 1
+- keine Methode mit act.perform_artistic: 1
+- nur eine Phase bei 35 min: 1
+- nur eine Phase bei 40 min: 1
 
 Angaben ohne Feld in der Ablaufplanung (gehen nicht in den Ablauf ein; stufe = Elementarbereich, den die App bewusst nicht führt): austausch (18), handlung2 (14), geraete (10), lehrkraft_handlung (9), stufe (7), teilnahme_ort (6), risiko (5), wahl (5), aufgabenrahmen (5), teilgruppe_bewegung (5), struktur (4), nachweis_bezug (4), ausschluss (4), teilnahme_zeit (4), teilgruppe_hoeren (4), netz (4), nachweis_zweck (3), nachweis (3), netz_zuhause (2), geraete_nutzung (2), offenlegung (2), sprache_unterricht (2), lizenz (1), ziel_haltung (1), rechtsraum (1), faehigkeit_lesen (1), handlung_zuhause (1), zeit_zuhause (1), raum (1).
 

@@ -2,6 +2,10 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { loadFmt3Data } from '../../../src/fmt3/laden.js';
+import { erstelleSuche32 } from '../../../src/fmt3/suche32.js';
+import { bevorzugtAusSuche } from '../../../src/fmt3/anzeige.js';
+import { loadFmtData } from '../../../src/load-data.js';
+import type { Angabe } from './lesetest.js';
 import type { FmtMatcher } from '../../../src/zuordnung.js';
 import { bewerteLesen, leseAngaben, type Goldsatz, type LeseErgebnis } from './lesetest.js';
 import { FACHNAMEN, fachSatz } from './fachnamen.js';
@@ -10,6 +14,8 @@ import { bewerteZuordnung, KRITERIEN, type FallUrteil, type ZuordnungsUrteil } f
 export interface Getrennt {
   gold: Goldsatz;
   handlungenVon: (m: string) => string[];
+  /** Vorauswahl der Suche 3.2.8 für die Angaben, wie der Baukasten sie der Ablaufplanung mitgibt (bevorzugt). */
+  bevorzugtVon: (angaben: Angabe[]) => string[];
 }
 
 export function ladeGetrennt(root: string): Getrennt {
@@ -21,7 +27,19 @@ export function ladeGetrennt(root: string): Getrennt {
       m.kennung,
       m.merkmale.filter((a) => a.merkmal === 'F03' && typeof a.wert === 'string').map((a) => a.wert as string)
     );
-  return { gold, handlungenVon: (m) => h.get(m) ?? [] };
+  const D = loadFmtData(path.join(root, 'data'));
+  const bausteine = new Map(D.bausteine.map((b) => [b.kennung, b]));
+  const suche = erstelleSuche32(F3, (k) => bausteine.get(k) as never);
+  const bevorzugtVon = (angaben: Angabe[]) => {
+    const a = Object.fromEntries(angaben.filter(([k]) => k === 'handlung' || k === 'handlung2'));
+    if (!a.handlung) return [];
+    try {
+      return bevorzugtAusSuche(suche.sucheJson({ id: 'test', angaben: a } as never, 'streng', { vorlaeufig: true }));
+    } catch {
+      return [];
+    }
+  };
+  return { gold, handlungenVon: (m) => h.get(m) ?? [], bevorzugtVon };
 }
 
 type Zaehler = Record<string, { ja: number; anwendbar: number }>;
@@ -89,7 +107,7 @@ export function pruefeGetrennt(M: Pick<FmtMatcher, 'lesen' | 'zuordnen'>, g: Get
     if (fehl.length) fehlend.push([fach, fehl]);
   }
 
-  const faelle = bewerteZuordnung(g.gold.faelle, M, g.handlungenVon);
+  const faelle = bewerteZuordnung(g.gold.faelle, M, g.handlungenVon, g.bevorzugtVon, (f) => lesen.gelesen[f.id] ?? []);
   const ursache = { lesen: 0, zuordnung: 0, textBesser: 0 };
   for (const f of faelle) {
     if (f.ausWerten.gut && !f.ausText.gut) ursache.lesen++;

@@ -146,14 +146,21 @@ export interface FallUrteil {
 export function bewerteZuordnung(
   faelle: GoldFall[],
   M: Pick<FmtMatcher, 'zuordnen'>,
-  handlungenVon: (m: string) => string[]
+  handlungenVon: (m: string) => string[],
+  bevorzugtVon: (angaben: Angabe[]) => string[] = () => [],
+  /** die aus dem Text gelesenen Angaben (für die Vorauswahl beim Ablauf aus dem Text) */
+  gelesenVon?: (f: GoldFall) => Angabe[]
 ): FallUrteil[] {
   return faelle.map((f) => {
     const angaben = f.erwartet.angaben.map((x) => [x.kategorie, x.wert] as Angabe);
     const soll = Object.fromEntries(angaben) as { zeit?: number; handlung?: string };
     const { anfrage, ohneFeld } = anfrageAusAngaben(angaben);
-    const ausWerten = beurteile(M.zuordnen(anfrage), soll, handlungenVon);
-    const ausText = beurteile(M.zuordnen({ text: f.text }), soll, handlungenVon);
+    // Wie der Baukasten: die Suche 3.2.8 wählt nach der Lernhandlung vor (bevorzugt), die Ablaufplanung ordnet danach.
+    const bevorzugt = bevorzugtVon(angaben);
+    const ausWerten = beurteile(M.zuordnen(bevorzugt.length ? { ...anfrage, bevorzugt } : anfrage), soll, handlungenVon);
+    const gelesen = gelesenVon?.(f) ?? [];
+    const bevText = bevorzugtVon(gelesen);
+    const ausText = beurteile(M.zuordnen(bevText.length ? { text: f.text, bevorzugt: bevText } : { text: f.text }), soll, handlungenVon);
     return { id: f.id, text: f.text, ausWerten, ausText, ohneFeld };
   });
 }

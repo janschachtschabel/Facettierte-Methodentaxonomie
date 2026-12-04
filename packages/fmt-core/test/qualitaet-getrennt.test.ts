@@ -73,4 +73,4 @@ describe('Untergrenzen (Stand 2026-12-04)', () => {
   });
 });
 
-const UNTERGRENZEN = { gefunden: 515, erfundenHoechstens: 29, fachnamen: 53, ausWerten: 96, ausText: 128 };
+const UNTERGRENZEN = { gefunden: 515, erfundenHoechstens: 29, fachnamen: 53, ausWerten: 137, ausText: 128 };
