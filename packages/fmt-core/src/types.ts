@@ -720,6 +720,11 @@ export interface MatchHead {
   dauerMs?: number;
   /** Subject named in the request text, with its OEH URI. */
   fach?: DetectedSubject;
+  /**
+   * Einsatzzweck (0–3 Oberzwecke, der erste ist der Hauptzweck) und Handlungsebene aus dem Text (Typisierung 3.2.9).
+   * Nur für Filter und Hinweise: die Rangfolge der Vorschläge ändert es nicht.
+   */
+  typisierung?: { zwecke: Array<{ id: string; beleg: string }>; ebene?: { id: string; beleg: string }; hinweis: string };
   /** Notes for the teacher as text (rule message plus source in brackets), filled from regelmeldungen. */
   hinweise?: string[];
   /** Helps (eintragsart 'hilfe') named in the request: never a phase, they go to the phases in step 3 of the planner. */

@@ -15,6 +15,8 @@ export { createMentionDetector } from './mentions.js';
 export type { FmtMentionDetector, MethodMention } from './mentions.js';
 export { extractSubjectAndTopic } from './thema.js';
 export { liesBegleitziele } from './begleitziel.js';
+export { liesTypisierung, TYP_LESEN_HINWEIS } from './typLesen.js';
+export type { GeleseneTypisierung } from './typLesen.js';
 export { createSubjectDetector, oehDisciplinesForFachbereich } from './fach.js';
 export type { DetectedSubject, FmtSubjectDetector, OehSubject, OehSubjectCrosswalk } from './fach.js';
 export * from './kennung.js';
