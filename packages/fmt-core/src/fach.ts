@@ -140,7 +140,7 @@ const KUERZEL: Record<string, string[]> = {
   '380': ['ma'],
   '120': ['de'],
   '20001': ['e', 'en', 'engl'],
-  '20002': ['franz', 'frz', 'fr'],
+  '20002': ['franz', 'frz'],
   '100': ['ch'],
   '460': ['ph'],
   '320': ['info', 'inf'],
@@ -197,7 +197,7 @@ export function createSubjectDetector(crosswalk?: OehSubjectCrosswalk): FmtSubje
         if (NOT_BEFORE[entry.term]?.test(after)) continue;
         if (LEARNER_TERM.test(entry.term) && (LEARNER_BEFORE.test(before) || LEARNER_AFTER.test(after))) continue;
         const framed = entry.kuerzel
-          ? BOUNDARY_BEFORE.test(before) && FRAME_AFTER.test(after)
+          ? BOUNDARY_BEFORE.test(before) && FRAME_AFTER.test(after) && !/^\s*\d{1,2}\.\s/.test(after) // not "Fr 3. Stunde"
           : m[0].length > entry.term.length || // Biologieunterricht, Informatik-AG
           FRAME_AFTER.test(after) || // Geschichte Klasse 7, Spanisch A1
           (BOUNDARY_BEFORE.test(before) && BOUNDARY_AFTER.test(after)) || // "…, Mathematik, …", "Physik: Dichte"

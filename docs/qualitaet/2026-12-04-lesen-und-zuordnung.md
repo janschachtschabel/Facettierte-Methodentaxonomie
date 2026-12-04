@@ -38,7 +38,7 @@ Goldsatz 3.2.0: 199 Texte mit den Angaben, die im Text stehen (Entwicklerpaket F
 
 ## Ergebnis
 
-- **Lesen:** 86 % der verlangten Angaben getroffen (766 von 892). Nach der Regel E der Referenz 33 Angaben ohne Grundlage im Text, davon 22 in Kategorien, die der Text nicht nennt, und 11 mit anderem Wert. 42 kritische Angaben verloren. 147 von 199 Texten fehlerfrei (Übersehenes zählt nur, wenn es kritisch ist).
+- **Lesen:** 86 % der verlangten Angaben getroffen (765 von 892). Nach der Regel E der Referenz 33 Angaben ohne Grundlage im Text, davon 22 in Kategorien, die der Text nicht nennt, und 11 mit anderem Wert. 43 kritische Angaben verloren. 146 von 199 Texten fehlerfrei (Übersehenes zählt nur, wenn es kritisch ist).
 - **Fachnamen:** 97 % erkannt (77 von 79).
 - **Zuordnung aus vorgegebenen Werten:** 74 % der Ergebnisse bestehen alle Prüfungen (147 von 199; 112 Abläufe, 87 einzelne Phasen).
 - **Zuordnung aus dem Freitext (ganze Kette):** 80 % (159 von 199).
@@ -50,7 +50,7 @@ Goldsatz 3.2.0: 199 Texte mit den Angaben, die im Text stehen (Entwicklerpaket F
 |---|---:|---:|---:|---:|---:|---:|
 | zeit | 169 | 168 | 1 | 0 | 4 | 99 % |
 | stufe | 168 | 161 | 0 | 7 | 0 | 96 % |
-| handlung | 156 | 144 | 4 | 8 | 4 | 92 % |
+| handlung | 156 | 143 | 4 | 9 | 4 | 92 % |
 | anzahl | 146 | 146 | 0 | 0 | 3 | 100 % |
 | fach | 92 | 77 | 1 | 14 | 3 | 84 % |
 | austausch | 18 | 16 | 0 | 2 | 2 | 89 % |
@@ -89,7 +89,7 @@ Goldsatz 3.2.0: 199 Texte mit den Angaben, die im Text stehen (Entwicklerpaket F
 
 Kritisch verloren je Kategorie:
 
-- handlung: 12
+- handlung: 13
 - risiko: 5
 - teilgruppe_bewegung: 5
 - ausschluss: 4

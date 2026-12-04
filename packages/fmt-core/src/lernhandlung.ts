@@ -48,6 +48,23 @@ const MUSTER: Array<[string, RegExp]> = [
   ['act.execute_procedure', /\bnachmach\w*|\bmach(?:en|t)\s+(?:\w+\s+){0,2}nach\b|\buben\b|\bubt\b|\bubung\s+im\s+unterricht\b|\brechnen\b|\banwend(?:en|et)\b|\bwend(?:en|et)\s+(?:\w+\s+){0,3}an\b/]
 ];
 
+/** Teilsatz vor einer Stelle: vom letzten Satzzeichen bis zur Stelle. */
+const teilsatz = (t: string, at: number) => t.slice(0, at).split(/[,.;:!?]/).pop() ?? '';
+const LEHRKRAFT_SUBJEKT = new RegExp(String.raw`^\s*(?:(?:die|der|eine?|unsere?|meine?)\s+)?${LEHRKRAFT}`);
+/** Eine Bitte an die App („Kannst du eine Einheit planen?“, „Hilf mir, eine Doppelstunde zu planen“). */
+const BITTE = /\b(?:ich|wir|du|kannst|konnen\s+sie|hilf|mochte|mochten|brauche|bitte|zu)\b|\w*stunde\b|\beinheit\b|\breihe\b|\bunterricht\w*|\bablauf\b|\bsequenz\b|\bsitzung\b/;
+
+/**
+ * Ob eine Handlung an dieser Stelle die Lernenden meint: nicht, wenn die Lehrkraft den Teilsatz eröffnet („Die
+ * Lehrerin stellt die Aufgabe vor“), und beim Planen nicht, wenn der Teilsatz eine Bitte an die App ist.
+ */
+function vonLernenden(t: string, at: number, handlung: string): boolean {
+  const vor = teilsatz(t, at);
+  if (LEHRKRAFT_SUBJEKT.test(vor)) return false;
+  if (handlung === 'act.plan' && (BITTE.test(vor) || /^\w*\s*\?/.test(t.slice(at).replace(/^\w+/, '')))) return false;
+  return true;
+}
+
 /** Handlungen, die zur eigentlichen Arbeit hinführen: neben einer anderen stehen sie an zweiter Stelle. */
 const VORBEREITEND = new Set(['act.read', 'act.plan', 'act.listen_watch']);
 
@@ -58,8 +75,16 @@ const VORBEREITEND = new Set(['act.read', 'act.plan', 'act.listen_watch']);
 export function liesLernhandlungen(t: string): GeleseneHandlung[] {
   const treffer: GeleseneHandlung[] = [];
   MUSTER.forEach(([handlung, re]) => {
-    const m = re.exec(t);
-    if (m) treffer.push({ handlung, beleg: m[0].trim(), at: m.index });
+    const g = new RegExp(re.source, 'g');
+    for (let m = g.exec(t); m; m = g.exec(t)) {
+      if (!m[0]) {
+        g.lastIndex++;
+        continue;
+      }
+      if (handlung !== 'act.listen_watch' && !vonLernenden(t, m.index, handlung)) continue;
+      treffer.push({ handlung, beleg: m[0].trim(), at: m.index });
+      break;
+    }
   });
   // A movement "üben" and a procedure "üben" at the same spot: the movement is more specific.
   const bewegung = treffer.find((x) => x.handlung === 'act.perform_movement');

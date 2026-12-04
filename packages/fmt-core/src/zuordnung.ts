@@ -656,7 +656,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['zeitMin', /\bzusammen\s*:?\s*(?:(?:ca\.?|etwa|rund)\s+)?(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
     // Multiplicative durations first (e.g. "2 x 45 Minuten", "3 × 45 min", "6 mal 90 Minuten"): the whole budget of the
     // unit; the number of sessions is read as termine.
-    ['zeitMin', new RegExp(String.raw`\b(\d{1,2}|${ZAHLWORT_RE})\s*(?:[x×]|mal)\s*(\d{1,3})\s*(?:min\b|minuten)`), (m) => (ZAHLWORT[m[1]] ?? Number(m[1])) * Number(m[2])],
+    ['zeitMin', new RegExp(String.raw`(?<!\b(?:darin|davon|dabei|je|pro)\s)\b(\d{1,2}|${ZAHLWORT_RE})\s*(?:[x×]|\s+mal\s+)\s*([2-9]\d|\d{3})\s*(?:min\b|minuten)(?!\s*(?:wechsel|pause|puffer|abstand))`), (m) => (ZAHLWORT[m[1]] ?? Number(m[1])) * Number(m[2])],
     // "vier Tage je 4 Stunden", "3 Tage à 90 Minuten": days times the daily time.
     ['zeitMin', new RegExp(String.raw`\b(\d{1,2}|${ZAHLWORT_RE})\s+tagen?\s+(?:je|a|zu\s+je)\s+(\d{1,3})\s*(stunden|min\b|minuten)`), (m) => (ZAHLWORT[m[1]] ?? Number(m[1])) * Number(m[2]) * (m[3] === 'stunden' ? 60 : 1)],
     // A change-over or a break ("3 Minuten Wechsel") is no time budget.
@@ -667,9 +667,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // School periods are 45 minutes ("3 Unterrichtsstunden"); plain hours are clock hours ("4 Stunden" in a workshop, an
     // excursion or a project day; Lesetest 2026-12-04).
     ['zeitMin', /(\d{1,2})\s*(?:unterrichts|schul)stunden\b/, (m) => Number(m[1]) * 45],
+    ['zeitMin', /doppelstunde/, () => 90],
     ['zeitMin', /(\d{1,2})[.,]5\s*stunden\b/, (m) => Math.round((Number(m[1]) + 0.5) * 60)],
     ['zeitMin', /(\d{1,2})\s*stunden\b/, (m) => Number(m[1]) * 60],
-    ['zeitMin', /doppelstunde/, () => 90],
     ['zeitMin', /\b(?:eine|einer|einzel|unterrichts|schul)\s?stunde\b/, () => 45],
     ['bildungsstufe', /(?:klasse|klassenstufe|jahrgang|jahrgangsstufe|jg\.?)\s*(\d{1,2})\b/, (m) => stageOfGrade(Number(m[1]))],
     ['bildungsstufe', /\b(\d{1,2})\.\s*(?:klasse|jahrgang)/, (m) => stageOfGrade(Number(m[1]))],
@@ -695,7 +695,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['bildungsstufe', /\byear\s+(\d{1,2})\b(?!\s*(?:min|minute|stunde|students|pupils))/, (m) => stageOfGrade(Math.max(1, Number(m[1]) - 1))],
     ['bildungsstufe', /\bgrade\s+(\d{1,2})\b(?!\s*(?:min|minute|stunde|students|pupils))/, (m) => stageOfGrade(Number(m[1]))],
     // A class name with its letter ("Vertretung 3b", "in der 7c").
-    ['bildungsstufe', /(?<![\d.,/-])\b([1-9]|1[0-3])[a-f]\b(?![-.]|\s*(?:min|minute|stunde))/, (m) => stageOfGrade(Number(m[1]))],
+    ['bildungsstufe', /(?:^|\bvertretung\w*\s+(?:in\s+(?:der\s+)?)?|\b(?:in|fur|mit)\s+der\s+)([1-9]|1[0-3])[a-f]\b(?![-.])/, (m) => stageOfGrade(Number(m[1]))],
     [
       'bildungsstufe',
       /erwachsenenbildung|volkshochschul|\bvhs\b|weiterbildung|firmenschulung\w*|betriebliche\w*\s+schulung\w*|\b\d{1,3}\s+erwachsene\b|alphabetisierungskurs\w*|fortbildung|integrationskurs|\bsenior\w*|\b(?:fur|mit)\s+erwachsenen?\b|\berwachsene\s+(?:lernende|teilnehm\w*)|berufstatig\w*|mitarbeitend\w*|\blehrkrafte\b/,
@@ -712,7 +712,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // "in der Gruppe von 20", "eine Gruppe aus 12".
     ['gruppe', /\bgruppe\s+(?:von|aus|mit)\s+(\d{1,4})\b/, (m) => Number(m[1])],
     // A course with its size ("Vorlesung 120", "Hörsaal 250", "Hochschule 40").
-    ['gruppe', /\b(?:vorlesung|horsaal|hochschule|seminar|kurs)\s+(\d{2,4})\b(?!\s*(?:min\b|minute|stunde|std\b|uhr|%|[.,]\d))/, (m) => Number(m[1])],
+    ['gruppe', /\b(?:vorlesung|horsaal|hochschule|seminar)\s+(\d{2,3})\b(?!\s*(?:min\b|minute|stunde|std\b|uhr|%|[.,]\d)|\.)/, (m) => Number(m[1])],
     // A number word with learners as a phrase of its own ("ein Azubi, …", "drei Azubis", "Einzelcoaching, eine Person").
     [
       'gruppe',
@@ -720,7 +720,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       (m) => ZAHLWORT[m[1]] ?? 1
     ],
     // A bare number as the last item of a list ("…, 45 min, 28"): the group size, as teachers jot it down.
-    ['gruppe', /,\s*(\d{1,3})\s*(?=,|\.?\s*$)/, (m) => Number(m[1])],
+    // Not in a list of numbers ("Kapitel 1, 2, 3", "Nr. 3, 4") and not below five.
+    ['gruppe', /(?<![\d.]),\s*([5-9]|[1-9]\d{1,2})\s*(?=,|\.?\s*$)/, (m) => Number(m[1])],
     // Complexity of the content; "kein komplexer Inhalt" or "nicht anspruchsvoll" says the opposite.
     [
       'komplexitaet',
@@ -788,13 +789,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       (m) => ZAHLWORT[m[1]] ?? Number(m[1])
     ],
     // "4 mal 45 Minuten", "3 x 90 min": as many sessions.
-    ['termine', new RegExp(String.raw`\b(\d{1,2}|${ZAHLWORT_RE})\s*(?:[x×]|mal)\s*\d{1,3}\s*(?:min\b|minuten)`), (m) => ZAHLWORT[m[1]] ?? Number(m[1])],
-    // "vier Tage", "an drei Tagen", "über drei Tage": days of a project or a spaced practice, not a deadline ("in drei
-    // Tagen") or a gap ("2 Tage dazwischen").
+    ['termine', new RegExp(String.raw`(?<!\b(?:darin|davon|dabei|je|pro)\s)\b(\d{1,2}|${ZAHLWORT_RE})\s*(?:[x×]|\s+mal\s+)\s*(?:[2-9]\d|\d{3})\s*(?:min\b|minuten)(?!\s*(?:wechsel|pause|puffer|abstand))`), (m) => ZAHLWORT[m[1]] ?? Number(m[1])],
+    // Days of a project or a spaced practice ("an drei Tagen", "über vier Tage", "Projektwoche: vier Tage", "zwei Tage je
+    // 3 Stunden"), not a gap or a past span ("2 Tage nach der Klassenarbeit", "3 Tage krank", "die letzten 3 Tage").
     [
       'termine',
-      new RegExp(String.raw`(?<!\b(?:in|nach|vor|seit|alle|je|pro)\s)\b(\d{1,2}|${ZAHLWORT_RE})\s+tagen?\b(?!\s+(?:dazwischen|abstand|pause|spater|vorher|vorlauf))`),
-      (m) => ZAHLWORT[m[1]] ?? Number(m[1])
+      new RegExp(
+        String.raw`(?:\b(?:an|uber|auf)\s+|\bprojekt\w*\W+(?:\w+\W+){0,3}?)(\d{1,2}|${ZAHLWORT_RE})\s+tagen?\b(?!\s+(?:dazwischen|abstand|pause|spater|vorher|vorlauf|nach|krank|her|zuvor|frei|lang|waren|war)\b)|\b(\d{1,2}|${ZAHLWORT_RE})\s+tagen?\s+(?:je|a|zu\s+je)\s+\d`
+      ),
+      (m) => ZAHLWORT[m[1] ?? m[2]] ?? Number(m[1] ?? m[2])
     ],
     // Room words (raumwoerter.ts, shared with the topic).
     ...RAUM_REGELN.map(([code, re]): [string, RegExp, () => unknown] => ['raum', re, () => code]),

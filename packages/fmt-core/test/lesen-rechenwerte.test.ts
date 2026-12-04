@@ -73,3 +73,29 @@ describe('Geräte, Netz, KI, Schrift, Austausch', () => {
     expect(k('Hochschule, mit dem Sitznachbarn besprechen, 10 Minuten').engagement).toEqual(['interaktiv']);
   });
 });
+
+describe('Review 2026-12-04: keine Fehllesungen', () => {
+  it('Teilzeiten, Pausen und „zweimal“ sind kein Budget', () => {
+    expect(k('Klasse 10, 45 min, darin 3 mal 10 Minuten Übung')).toMatchObject({ zeitMin: 45 });
+    expect(k('Klasse 10, 45 min, darin 3 mal 10 Minuten Übung').termine).toBeUndefined();
+    expect(k('Klasse 7, 45 Minuten, die Kinder sollen zweimal 3 Minuten laut lesen').zeitMin).toBe(45);
+    expect(k('Klasse 7, Doppelstunde, 2x 5 Minuten Pause').zeitMin).toBe(90);
+    expect(k('Klasse 7, Doppelstunde, 2 Stunden Mathe').zeitMin).toBe(90);
+  });
+  it('eine Bitte an die App und eine Lehrkraft als Subjekt sind keine Lernhandlung', () => {
+    expect(k('Kannst du eine Einheit zum Thema Bruchrechnung planen? Klasse 6').handlung).toBeUndefined();
+    expect(k('Hilf mir, eine Doppelstunde zu planen').handlung).toBeUndefined();
+    expect(k('Die Lehrerin stellt die Aufgabe vor, Klasse 8, Bruchrechnung').handlung).toBeUndefined();
+  });
+  it('Raum, Aufgabe, Seitenzahlen, Jahre und Fristen sind weder Stufe noch Gruppe noch Termine', () => {
+    expect(k('Gymnasium, Raum 2b, Lyrik').bildungsstufe).toBeUndefined();
+    expect(k('Klasse 9, 45 min, Buch S. 45, Nr. 3, 4').gruppe).toBeUndefined();
+    expect(k('Mathe Klasse 6, Kapitel 1, 2, 3').gruppe).toBeUndefined();
+    expect(k('Seminar 2, Hochschule 2025, 90 min').gruppe).toBeUndefined();
+    expect(k('Klasse 7, 45 min, Lehrerin war 3 Tage krank').termine).toBeUndefined();
+    expect(k('die letzten 3 Tage waren Projekttage').termine).toBeUndefined();
+  });
+  it('„Fr 3. Stunde“ ist kein Französisch', () => {
+    expect(k('Vertretung, Fr 3. Stunde, Klasse 8, Bruchrechnung').fachbereich).toBe('mathe-informatik');
+  });
+});
