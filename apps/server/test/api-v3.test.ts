@@ -128,7 +128,7 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
       aussagen: datei.merkmale.length,
       kuration_offen: datei.kuration_offen.length,
       // Typisierung 3.2.9 (Vorschlag einer KI)
-      typisierung: { klasse: 'klasse.geruest', zwecke: expect.any(Array), ebene: expect.any(String) }
+      typisierung: { klasse: 'klasse.geruest', zwecke: expect.any(Array), ebene: expect.any(String), review: 'unreviewed', hinweis: expect.stringMatching(/Vorschlag einer KI/) }
     });
     const z = { pilot: 0, vorschlag: 0, nein: 0 } as Record<string, number>;
     for (const x of liste) z[x.suchfaehig]++;

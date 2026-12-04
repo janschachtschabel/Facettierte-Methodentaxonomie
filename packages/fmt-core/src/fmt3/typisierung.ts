@@ -5,7 +5,7 @@
  * die Rangfolge der Suche (UEBERGABE_APP.md, Schritt 8). Ein Zweckfilter trifft eine Methode, wenn der Zweck in ihren
  * Zwecken steht, nicht nur als Hauptzweck.
  */
-import type { Begriff, Typisierung3, TypisierungDaten } from './typen.js';
+import type { TypBegriff, Typisierung3, TypisierungDaten } from './typen.js';
 
 /** Die vier Vokabulare der Filter und Anzeige (das fünfte, design_problems, ist der Methode noch nicht zugeordnet). */
 export const TYP_VOKABULAR = {
@@ -19,10 +19,10 @@ export const TYP_VOKABULAR = {
 export type TypFilterFeld = 'klasse' | 'zweck' | 'ebene';
 export type TypFilter = Partial<Record<TypFilterFeld, string>>;
 
-const begriffe = (t: Pick<TypisierungDaten, 'vokabulare'>, vok: string): Begriff[] => t.vokabulare.find((v) => v.id === vok)?.terms ?? [];
+const begriffe = (t: Pick<TypisierungDaten, 'vokabulare'>, vok: string): TypBegriff[] => t.vokabulare.find((v) => v.id === vok)?.terms ?? [];
 
 /** Begriff einer Typisierung nach Kennung, aus allen fünf Vokabularen. */
-export function typBegriff(t: Pick<TypisierungDaten, 'vokabulare'> | undefined, id: string): Begriff | undefined {
+export function typBegriff(t: Pick<TypisierungDaten, 'vokabulare'> | undefined, id: string): TypBegriff | undefined {
   for (const v of t?.vokabulare ?? []) {
     const b = v.terms.find((x) => x.id === id);
     if (b) return b;
@@ -36,7 +36,7 @@ export const typLabel = (t: Pick<TypisierungDaten, 'vokabulare'> | undefined, id
  * Die Werte eines Filters: für den Zweck nur die Oberzwecke (Methoden tragen nur sie), sonst alle Begriffe, in der
  * Reihenfolge des Vokabulars.
  */
-export function typWerte(t: Pick<TypisierungDaten, 'vokabulare'> | undefined, feld: TypFilterFeld): Begriff[] {
+export function typWerte(t: Pick<TypisierungDaten, 'vokabulare'> | undefined, feld: TypFilterFeld): TypBegriff[] {
   if (!t) return [];
   const alle = begriffe(t, TYP_VOKABULAR[feld]);
   return feld === 'zweck' ? alle.filter((b) => !b.broader) : alle;

@@ -66,8 +66,20 @@ describe('Web: Typisierung 3.2.9', () => {
       </Fmt3Provider>
     );
     expect(screen.getByTestId('typ-filter')).toBeTruthy();
-    expect(document.body.textContent).toMatch(/Art: Ablaufgerüst/);
+    expect(document.body.textContent).toMatch(/Art \(KI-Vorschlag\): Ablaufgerüst/);
     for (const name of ['Flipped Classroom', 'Productive Failure']) expect(screen.getAllByText(new RegExp(name)).length).toBeGreaterThan(0);
     expect(screen.queryByText(/^Brainstorming$/)).toBeNull();
+  }, 60_000);
+
+  it('ein unbekannter Wert im Link wirkt nicht und der Chip sagt es', () => {
+    render(
+      <Fmt3Provider initial={FMT3}>
+        <MemoryRouter initialEntries={['/?ebene=ebene.jahr']}>
+          <CatalogPage />
+        </MemoryRouter>
+      </Fmt3Provider>
+    );
+    expect(document.body.textContent).toMatch(/Handlungsebene: ebene\.jahr \(unbekannt, ohne Wirkung\)/);
+    expect(screen.getAllByText(/^Brainstorming$/).length).toBeGreaterThan(0);
   }, 60_000);
 });

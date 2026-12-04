@@ -394,17 +394,23 @@ export function typisierungKlartext(t: fmt3.TypisierungDaten, e: fmt3.Typisierun
  * Typisierung 3.2.9 für REST GET /api/v3/typisierung: Bezeichnung, Entscheidungsregel, Vokabulare und die Zuordnung der
  * angezeigten Methoden, auf Wunsch gefiltert (ein Zweck trifft in jeder Position). Unbekannte Filterwerte sind ein Fehler.
  */
-export function fmt3Typisierung(f3: Fmt3Store, filter: fmt3.TypFilter): { fehler: string; erlaubt: string[] } | Record<string, unknown> {
+export type TypisierungFehler =
+  | { art: 'fehlt' }
+  | { art: 'wert'; fehler: 'EingabeFehler'; meldung: string; kategorie: fmt3.TypFilterFeld; erlaubt: string[] };
+
+export function fmt3Typisierung(f3: Fmt3Store, filter: fmt3.TypFilter): TypisierungFehler | Record<string, unknown> {
   const t = f3.data.typisierung;
-  if (!t) return { fehler: 'Keine Typisierung geladen.', erlaubt: [] };
+  if (!t) return { art: 'fehlt' };
   for (const feld of ['klasse', 'zweck', 'ebene'] as const) {
     const w = filter[feld];
     const erlaubt = fmt3.typWerte(t, feld).map((b) => b.id);
-    if (w && !erlaubt.includes(w)) return { fehler: `Unbekannter Wert „${w}“ für ${feld}.`, erlaubt };
+    if (w && !erlaubt.includes(w)) return { art: 'wert', fehler: 'EingabeFehler', meldung: `Unbekannter Wert „${w}“ für ${feld}.`, kategorie: feld, erlaubt };
   }
-  const methoden = f3.data.methoden
-    .filter((m) => !m.aufgegangenIn && fmt3.passtZuTypFilter(t.methoden[m.kennung], filter))
-    .map((m) => ({ kennung: m.kennung, name: m.name, ...typisierungKlartext(t, t.methoden[m.kennung]) }));
+  // Nur Methoden mit Typisierung: eine neue Methode ohne Eintrag fehlt hier, statt die Antwort scheitern zu lassen.
+  const methoden = f3.data.methoden.flatMap((m) => {
+    const e = t.methoden[m.kennung];
+    return !m.aufgegangenIn && e && fmt3.passtZuTypFilter(e, filter) ? [{ kennung: m.kennung, name: m.name, ...typisierungKlartext(t, e) }] : [];
+  });
   return {
     version: t.version,
     stand: t.stand,

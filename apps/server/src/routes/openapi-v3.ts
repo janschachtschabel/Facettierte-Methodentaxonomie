@@ -162,7 +162,11 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
             { name: 'zweck', in: 'query', required: false, schema: { type: 'string' }, description: 'Oberzweck, z. B. zweck.einstieg' },
             { name: 'ebene', in: 'query', required: false, schema: { type: 'string' }, description: 'z. B. ebene.stunde' }
           ],
-          responses: { ...ok('{version, hinweis, entscheidungsregel, vokabulare, anzahl, methoden[{kennung, name, klasse, zwecke, ebene, ansatz?}]}'), '400': { description: 'unbekannter Filterwert (mit erlaubt)' } }
+          responses: {
+            ...ok('{version, hinweis, entscheidungsregel, vokabulare, anzahl, methoden[{kennung, name, klasse, zwecke, ebene, ansatz?}]}'),
+            '400': { description: 'unbekannter Filterwert: {fehler: "EingabeFehler", meldung, kategorie, erlaubt}' },
+            '503': { description: 'Typisierung nicht geladen' }
+          }
         }
       },
       '/api/v3/katalog': {

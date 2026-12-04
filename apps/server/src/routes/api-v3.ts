@@ -70,7 +70,9 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     kuration_offen: m.kuration_offen.length,
     // Typisierung 3.2.9 (Vorschlag einer KI): Art, Einsatzzwecke, Handlungsebene
     ...(f3.data.typisierung?.methoden[m.kennung]
-      ? (({ klasse, zwecke, ebene }) => ({ typisierung: { klasse, zwecke, ebene } }))(f3.data.typisierung.methoden[m.kennung])
+      ? (({ klasse, zwecke, ebene, review }) => ({ typisierung: { klasse, zwecke, ebene, review, hinweis: 'Vorschlag einer KI, ungeprüft' } }))(
+          f3.data.typisierung.methoden[m.kennung]
+        )
       : {})
   }));
 
@@ -126,7 +128,11 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   app.get('/api/v3/typisierung', async (req: FastifyRequest<{ Querystring: { klasse?: string; zweck?: string; ebene?: string } }>, reply) => {
     const q = req.query ?? {};
     const r = fmt3Typisierung(f3, { klasse: q.klasse || undefined, zweck: q.zweck || undefined, ebene: q.ebene || undefined });
-    if ('fehler' in r) return reply.code(400).send(r);
+    if (r.art === 'fehlt') return reply.code(503).send({ fehler: 'NichtVerfuegbar', meldung: 'Keine Typisierung geladen (Daten 3.2.9 fehlen).' });
+    if (r.art === 'wert') {
+      const { art: _art, ...fehler } = r;
+      return reply.code(400).send(fehler);
+    }
     return r;
   });
 

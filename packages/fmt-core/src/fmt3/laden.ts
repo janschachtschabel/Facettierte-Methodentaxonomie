@@ -21,7 +21,8 @@ import type {
   Typisierung3,
   TypisierungDaten,
   UiTexte,
-  Vokabular
+  Vokabular,
+  TypVokabular
 } from './typen.js';
 
 /** Schemata aus data/vocab.json, deren Werte FMT 3.0 als Altwerte (F47) oder Reichweite (F46) aufbewahrt. */
@@ -142,7 +143,7 @@ function ladeTypisierung(basis: string): TypisierungDaten | undefined {
     alt_labels_de?: string[];
     entscheidungsregel?: string[];
     felder?: Record<string, string>;
-    vocabularies: Vokabular[];
+    vocabularies: TypVokabular[];
   };
   const dat = JSON.parse(fs.readFileSync(datPfad, 'utf8')) as { version: string; stand: string; review: string; methoden: Record<string, Typisierung3> };
   return {

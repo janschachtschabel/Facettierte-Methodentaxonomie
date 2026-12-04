@@ -93,6 +93,25 @@ export interface Begriff {
   [k: string]: unknown;
 }
 
+/** Begriff der Typisierung 3.2.9: dort sind die Aliasse einfache Zeichenketten, ein Teilzweck nennt seinen Oberzweck. */
+export interface TypBegriff {
+  id: string;
+  pref_label_de: string;
+  definition_de: string;
+  aliases?: string[];
+  broader?: string;
+  [k: string]: unknown;
+}
+
+/** Vokabular der Typisierung 3.2.9 (planungsinstrumente_3.2.9.json). */
+export interface TypVokabular {
+  id: string;
+  version?: string;
+  label_de: string;
+  terms: TypBegriff[];
+  [k: string]: unknown;
+}
+
 /** Ein Vokabular (vokabulare/<id>_<version>.json); 54 Stück, wie im Register vokabulare_3.2.json. */
 export interface Vokabular {
   id: string;
@@ -469,7 +488,7 @@ export interface TypisierungDaten {
   entscheidungsregel: string[];
   felder: Record<string, string>;
   /** instrument_classes, instrument_purposes, action_levels, sequence_approaches, design_problems */
-  vokabulare: Vokabular[];
+  vokabulare: TypVokabular[];
   /** je Kennung der Methodendatenbank */
   methoden: Record<string, Typisierung3>;
 }

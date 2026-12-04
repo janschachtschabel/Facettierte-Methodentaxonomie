@@ -57,13 +57,45 @@ describe('REST /api/v3/typisierung', () => {
   it('ein unbekannter Filterwert ist ein Fehler der Anfrage', async () => {
     const r = await get('/api/v3/typisierung?ebene=ebene.jahr');
     expect(r.statusCode).toBe(400);
+    expect(r.json()).toMatchObject({ fehler: 'EingabeFehler', kategorie: 'ebene', meldung: expect.stringMatching(/ebene\.jahr/) });
     expect(r.json().erlaubt).toContain('ebene.stunde');
   });
 
   it('die Methodenliste nennt Art, Zwecke und Ebene', async () => {
     const l = (await get('/api/v3/methoden')).json();
     const b = l.find((m: { kennung: string }) => m.kennung === 'brainstorming');
-    expect(b.typisierung).toEqual({ klasse: 'klasse.methode', zwecke: ['zweck.gestaltung', 'zweck.einstieg'], ebene: expect.any(String) });
+    expect(b.typisierung).toEqual({
+      klasse: 'klasse.methode',
+      zwecke: ['zweck.gestaltung', 'zweck.einstieg'],
+      ebene: expect.any(String),
+      review: 'unreviewed',
+      hinweis: 'Vorschlag einer KI, ungeprüft'
+    });
+  });
+});
+
+describe('fmt3Typisierung ohne vollständige Daten', () => {
+  const lade = async () => {
+    const { loadFmt3Store } = await import('../src/catalog-store.js');
+    const fs = await import('node:fs');
+    const katalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8'));
+    return loadFmt3Store(path.join(ROOT, 'dist-data'), katalog.weiterleitungen, katalog.bausteine);
+  };
+
+  it('eine Methode ohne Eintrag fehlt in der Liste, statt die Antwort scheitern zu lassen', async () => {
+    const { fmt3Typisierung } = await import('../src/fmt3-antworten.js');
+    const f3 = await lade();
+    const t = f3.data.typisierung!;
+    const ohne = { ...f3, data: { ...f3.data, typisierung: { ...t, methoden: Object.fromEntries(Object.entries(t.methoden).filter(([k]) => k !== 'brainstorming')) } } };
+    const r = fmt3Typisierung(ohne, {}) as { methoden: Array<{ kennung: string }> };
+    expect(r.methoden.length).toBeGreaterThan(300);
+    expect(r.methoden.map((m) => m.kennung)).not.toContain('brainstorming');
+  });
+
+  it('ohne Typisierung meldet die Funktion das Fehlen der Daten', async () => {
+    const { fmt3Typisierung } = await import('../src/fmt3-antworten.js');
+    const f3 = await lade();
+    expect(fmt3Typisierung({ ...f3, data: { ...f3.data, typisierung: undefined } }, {})).toEqual({ art: 'fehlt' });
   });
 });
 

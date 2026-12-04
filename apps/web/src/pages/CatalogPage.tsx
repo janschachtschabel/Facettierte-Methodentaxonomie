@@ -113,7 +113,14 @@ export function CatalogPage() {
   const f3 = useFmt3();
   const f3Filter = { lernhandlung: typeof filters.lernhandlung === 'string' ? filters.lernhandlung : undefined, stand3: typeof filters.stand3 === 'string' ? filters.stand3 : undefined };
   const textFilter = (k: string) => (typeof filters[k] === 'string' ? (filters[k] as string) : undefined);
-  const typFilter: fmt3.TypFilter = { klasse: textFilter('klasse'), zweck: textFilter('zweck'), ebene: textFilter('ebene') };
+  // Typisierung 3.2.9: nur bekannte Werte filtern. Solange sie nicht geladen ist oder bei einem unbekannten Wert (alter
+  // Link, Tippfehler) wirkt der Filter nicht; der Chip sagt das.
+  const typDaten = f3.fmt3?.typisierung;
+  const typGueltig = (feld: fmt3.TypFilterFeld): string | undefined => {
+    const w = textFilter(feld);
+    return w && fmt3.typWerte(typDaten, feld).some((b) => b.id === w) ? w : undefined;
+  };
+  const typFilter: fmt3.TypFilter = { klasse: typGueltig('klasse'), zweck: typGueltig('zweck'), ebene: typGueltig('ebene') };
   const hits = useMemo(() => {
     if (!search) return [];
     const kern: Record<string, unknown> = { ...filters };
@@ -251,7 +258,15 @@ export function CatalogPage() {
   if (typeof filters.termine === 'number') nimm('termine', `Termine verfügbar: ${filters.termine}`);
   wahl('raumzeit', 'Raum-Zeit-Modus', 'raumzeit');
   for (const [k, name] of [['klasse', 'Art'], ['zweck', 'Einsatzzweck'], ['ebene', 'Handlungsebene']] as const)
-    if (typeof filters[k] === 'string') nimm(k, `${name}: ${fmt3.typLabel(typ, filters[k] as string)}`);
+    if (typeof filters[k] === 'string')
+      nimm(
+        k,
+        typFilter[k]
+          ? `${name} (KI-Vorschlag): ${fmt3.typLabel(typ, filters[k] as string)}`
+          : typ
+            ? `${name}: ${filters[k]} (unbekannt, ohne Wirkung)`
+            : `${name}: ${filters[k]}`
+      );
   if (typeof filters.stand3 === 'string') nimm('stand3', `Stand: ${STAND3_LABEL[filters.stand3 as keyof typeof STAND3_LABEL] ?? filters.stand3}`);
   if (typeof filters.minEvidenz === 'string') nimm('minEvidenz', filters.minEvidenz === 'A' ? 'Evidenz: Grad A' : `Evidenz: Grad ${filters.minEvidenz} oder besser`);
   if (typeof filters.status === 'string') nimm('status', filters.status === 'kuratiert' ? 'Kuratiert' : 'Ersterfassung');
