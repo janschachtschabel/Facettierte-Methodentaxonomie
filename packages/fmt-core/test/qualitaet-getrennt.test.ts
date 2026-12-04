@@ -1,0 +1,71 @@
+/**
+ * Lesen und Zuordnung getrennt geprüft (Jan, 2026-12-04). Der Bericht entsteht mit `npm run qualitaet:getrennt`; dieser
+ * Test hält die Untergrenzen des Stands vom 2026-12-04, damit eine Änderung am Leser oder an der Zuordnung sie nicht
+ * unbemerkt unterschreitet. Steigt ein Wert, die Grenze im selben Commit anheben.
+ */
+import { describe, it, expect } from 'vitest';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { loadFmtData } from '../src/load-data.js';
+import { createMatcher, createValidator } from '../src/index.js';
+import { ladeGetrennt, pruefeGetrennt } from './qualitaet/getrennt/lauf.js';
+import { bewerteLesen, leseAngaben, type Goldsatz } from './qualitaet/getrennt/lesetest.js';
+import { anfrageAusAngaben, beurteile } from './qualitaet/getrennt/taxonomietest.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
+const D = loadFmtData(path.join(ROOT, 'data'));
+const M = createMatcher(D, createValidator(D));
+const G = ladeGetrennt(ROOT);
+
+describe('Bewertung nach pruefe_leser_32.py', () => {
+  const gold: Goldsatz = {
+    version: 't',
+    faelle: [
+      {
+        id: 'a',
+        satz: 't',
+        text: 'x',
+        erwartet: { absicht: 'zielpassung', angaben: [{ kategorie: 'zeit', wert: 45 }, { kategorie: 'handlung', wert: 'act.recall' }], erlaubt: [{ kategorie: 'fach', wert: 'mathematik' }] },
+        kritisch: ['handlung', 'absicht']
+      }
+    ]
+  };
+  it('zählt Treffer, falsch Gelesenes, Übersehenes, Erfundenes und kritisch Verlorenes', () => {
+    const r = bewerteLesen(gold, () => [['zeit', 45], ['fach', 'mathematik'], ['anzahl', 20]]);
+    expect([r.verlangt, r.gefunden, r.erfunden, r.kritischVerloren]).toEqual([2, 1, 1, 1]);
+    expect(r.kategorien.handlung.uebersehen).toBe(1);
+    const f = bewerteLesen(gold, () => [['zeit', 90], ['handlung', 'act.recall']]);
+    expect([f.gefunden, f.kategorien.zeit.falsch, f.faelleSauber]).toEqual([1, 1, 0]);
+  });
+
+  it('liest die Klassenstufe aus dem Beleg und das Fach wie das Feld „Fach“', () => {
+    expect(leseAngaben('Mathe Klasse 7, 25 Lernende, 45 Minuten', M)).toEqual(
+      expect.arrayContaining([['stufe', 'sek1-7'], ['fach', 'mathematik'], ['anzahl', 25], ['zeit', 45]])
+    );
+  });
+
+  it('Werte als feste Felder; ab 30 Minuten zählt nur ein Ablauf', () => {
+    const { anfrage, ohneFeld } = anfrageAusAngaben([['stufe', 'sek1-7'], ['fach', 'geographie'], ['handlung', 'act.recall'], ['zeit', 45], ['austausch', 'exchange']]);
+    expect(anfrage).toMatchObject({ bildungsstufe: 'sek1', fachbereich: 'gesellschaft', handlung: 'act.recall', zeitMin: 45 });
+    expect(ohneFeld).toEqual(['austausch']);
+    const u = beurteile({ modus: 'phase', vorschlaege: [{ baustein: 'abrufquiz', dauerMin: 5 }] } as never, { zeit: 45 }, () => []);
+    expect(u.kriterien.form).toBe(false);
+    expect(beurteile({ modus: 'phase', vorschlaege: [{ baustein: 'abrufquiz', dauerMin: 5 }] } as never, { zeit: 15 }, () => []).gut).toBe(true);
+  });
+});
+
+describe('Untergrenzen (Stand 2026-12-04)', () => {
+  const e = pruefeGetrennt(M, G);
+  it('Lesen', () => {
+    expect(e.lesen.faelle).toBe(199);
+    expect(e.lesen.gefunden).toBeGreaterThanOrEqual(UNTERGRENZEN.gefunden);
+    expect(e.lesen.erfunden).toBeLessThanOrEqual(UNTERGRENZEN.erfundenHoechstens);
+    expect(e.fachnamen.treffer).toBeGreaterThanOrEqual(UNTERGRENZEN.fachnamen);
+  });
+  it('Zuordnung', () => {
+    expect(e.zuordnung.ausWerten.gut).toBeGreaterThanOrEqual(UNTERGRENZEN.ausWerten);
+    expect(e.zuordnung.ausText.gut).toBeGreaterThanOrEqual(UNTERGRENZEN.ausText);
+  });
+}, 120000);
+
+const UNTERGRENZEN = { gefunden: 513, erfundenHoechstens: 13, fachnamen: 53, ausWerten: 96, ausText: 128 };
