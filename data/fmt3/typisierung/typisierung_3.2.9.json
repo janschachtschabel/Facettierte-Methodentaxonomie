@@ -129,8 +129,8 @@
   "aesthetische-forschung": {
    "kennung": "aesthetische-forschung",
    "name": "Ästhetische Forschung (nach Kämpf-Jansen)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Mehrwöchiges Rahmenformat zu einer eigenen Forschungsfrage; die Arbeitstermine werden erst mit frei gewählten künstlerischen und wissenschaftlichen Verfahren gefüllt, also Gerüst (forschend).",
    "zwecke": [
     "zweck.gestaltung",
     "zweck.erfahrung",
@@ -161,13 +161,27 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 900,
-   "ansatz": null,
+   "ansatz": "ansatz.entdeckend",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "künstlerisch-forschende Gestaltung"
+   "korrektur_grund": "künstlerisch-forschende Gestaltung",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Mehrwöchiges Rahmenformat zu einer eigenen Forschungsfrage; die Arbeitstermine werden erst mit frei gewählten künstlerischen und wissenschaftlichen Verfahren gefüllt, also Gerüst (forschend).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.gestaltung",
+      "zweck.erfahrung",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "aktives-zuhoeren": {
    "kennung": "aktives-zuhoeren",
@@ -207,24 +221,14 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.diskurs",
-    "zweck.erarbeitung",
-    "zweck.kooperation"
+    "zweck.diskurs"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.diskurs": [
      "Lernhandlung act.judge",
      "Lernhandlung act.justify",
      "Name: debatte"
-    ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.analyse",
-     "Lernstand state.problem_explored"
-    ],
-    "zweck.kooperation": [
-     "kooperative Kernbedingung (F20)"
     ]
    },
    "punkte": {
@@ -244,7 +248,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Reine Debattenform; Erarbeitung ist nur Auffangzweck und das Argumentesammeln im Team trägt Kooperation nicht als eigenen Zweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.diskurs",
+      "zweck.erarbeitung",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "ampelabfrage": {
    "kennung": "ampelabfrage",
@@ -321,15 +339,13 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.anwendung",
+    "zweck.orientierung",
     "zweck.einstieg"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.anwendung": [
-     "Lernfunktion problemloesen",
-     "Lernhandlung act.plan",
-     "Name: fall"
+    "zweck.orientierung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
     "zweck.einstieg": [
      "Lernfunktion orientierung",
@@ -352,7 +368,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Problemaufriss am Beginn einer Einheit entspricht dem Teilzweck Problem präsentieren (Orientierung); Wissen wird hier noch nicht angewendet, sondern Arbeitsfragen werden abgeleitet.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.einstieg"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "aufwaermen": {
    "kennung": "aufwaermen",
@@ -426,8 +455,8 @@
   "barcamp": {
    "kennung": "barcamp",
    "name": "Barcamp (Unkonferenz)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Abgleich: Rahmenformat mit leeren Session-Plätzen: die Kernphase (Sessions) wird erst durch andere Methoden (Impuls, Diskussion, Workshop) gefüllt. Gleich behandelt wie Open Space und Stationenlernen; Themen- und Sessionwahl liegt bei den Teilnehmenden.",
    "zwecke": [
     "zweck.organisation",
     "zweck.diskurs"
@@ -453,13 +482,26 @@
    },
    "ebene": "ebene.block",
    "dauer_typisch_min": 300,
-   "ansatz": null,
+   "ansatz": "ansatz.wahl",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Teilnehmende organisieren Sitzungen selbst"
+   "korrektur_grund": "Teilnehmende organisieren Sitzungen selbst",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Rahmenformat mit leeren Session-Plätzen: die Kernphase (Sessions) wird erst durch andere Methoden (Impuls, Diskussion, Workshop) gefüllt. Gleich behandelt wie Open Space und Stationenlernen; Themen- und Sessionwahl liegt bei den Teilnehmenden.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.diskurs"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "belehrbarer-ki-agent": {
    "kennung": "belehrbarer-ki-agent",
@@ -467,14 +509,13 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.erarbeitung",
+    "zweck.uebung",
     "zweck.reflexion"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.explain"
+    "zweck.uebung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
     "zweck.reflexion": [
      "Lernfunktion metakognition",
@@ -494,7 +535,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Lernende erklären bereits Gelerntes und festigen ihr Verständnis (Lernen durch Lehren); sie erschließen nichts Neues, Erarbeitung war Auffangzweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "beobachtungsbogen": {
    "kennung": "beobachtungsbogen",
@@ -502,21 +556,21 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.reflexion",
-    "zweck.lernstand"
+    "zweck.lernstand",
+    "zweck.reflexion"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.lernstand": [
+     "Lernfunktion diagnose",
+     "Lernhandlung act.give_feedback",
+     "Lernstand state.learning_diagnosed"
+    ],
     "zweck.reflexion": [
      "Lernfunktion metakognition",
      "Lernhandlung act.give_feedback",
      "Lernhandlung act.monitor_adjust",
      "Name: feedback"
-    ],
-    "zweck.lernstand": [
-     "Lernfunktion diagnose",
-     "Lernhandlung act.give_feedback",
-     "Lernstand state.learning_diagnosed"
     ]
    },
    "punkte": {
@@ -527,14 +581,27 @@
     "zweck.diskurs": 1,
     "zweck.erfahrung": 1
    },
-   "ebene": "ebene.stunde",
+   "ebene": "ebene.phase",
    "dauer_typisch_min": 45,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Kriteriengeleitetes formatives Beobachten erhebt den Lernstand; die Rückmeldung in der Sicherung ist nachgeordnet, die Reihenfolge war vertauscht.; Abgleich: Prozessbegleitendes Instrument, das während einer Arbeitsphase eingesetzt wird; gleich eingestuft wie die anderen prozessbegleitenden Instrumente (Kanban-Lernboard, Glossar), die nach dem Einsatz je Termin als Phase geführt sind.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.reflexion",
+      "zweck.lernstand"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "bestimmungsuebung": {
    "kennung": "bestimmungsuebung",
@@ -604,8 +671,8 @@
   "blended-learning": {
    "kennung": "blended-learning",
    "name": "Blended Learning (Integriertes Lernen)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Verzahnungsmodell aus Online- und Präsenzphasen, die erst mit anderen Methoden gefüllt werden; analog zu Flipped Classroom ein Gerüst.",
    "zwecke": [
     "zweck.organisation",
     "zweck.darbietung",
@@ -636,13 +703,27 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 900,
-   "ansatz": null,
+   "ansatz": "ansatz.flexibel",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Organisationsform von Präsenz und Online"
+   "korrektur_grund": "Organisationsform von Präsenz und Online",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Verzahnungsmodell aus Online- und Präsenzphasen, die erst mit anderen Methoden gefüllt werden; analog zu Flipped Classroom ein Gerüst.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.darbietung",
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "blitz-anwendung": {
    "kennung": "blitz-anwendung",
@@ -650,19 +731,19 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.uebung",
-    "zweck.anwendung"
+    "zweck.anwendung",
+    "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.anwendung": [
+     "Lernfunktion anwendung",
+     "Lernstand state.transfer_shown"
+    ],
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernhandlung act.execute_procedure",
      "Lernstand state.procedure_fluent"
-    ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernstand state.transfer_shown"
     ]
    },
    "punkte": {
@@ -678,7 +759,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Kurztransfer auf einen leicht veränderten Fall ist baugleich mit dem Transferauftrag in veränderter Situation (Hauptzweck Anwendung, Teilzweck Transfer).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "blitzlicht": {
    "kennung": "blitzlicht",
@@ -836,25 +930,14 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.diskurs",
-    "zweck.anwendung",
-    "zweck.kooperation"
+    "zweck.diskurs"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.diskurs": [
      "Lernhandlung act.ask",
      "Lernhandlung act.judge",
      "Name: debatte"
-    ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernfunktion problemloesen",
-     "Lernhandlung act.plan",
-     "Lernstand state.transfer_shown"
-    ],
-    "zweck.kooperation": [
-     "kooperative Kernbedingung (F20)"
     ]
    },
    "punkte": {
@@ -874,7 +957,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Reines Debattierformat; Anwendung (Übertragen auf Fälle, Probleme, Produkte) ist nicht gedeckt und die Zweierteams im Wettstreit begründen keine Kooperation als Zweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.diskurs",
+      "zweck.anwendung",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "buddy-book": {
    "kennung": "buddy-book",
@@ -882,25 +979,20 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.erarbeitung",
     "zweck.uebung",
-    "zweck.reflexion"
+    "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.compare",
-     "Lernhandlung act.describe"
-    ],
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernhandlung act.execute_procedure",
      "Lernstand state.knowledge_consolidated"
     ],
-    "zweck.reflexion": [
-     "Lernfunktion metakognition",
-     "Lernhandlung act.monitor_adjust"
+    "zweck.erarbeitung": [
+     "Lernfunktion verstehen",
+     "Lernhandlung act.compare",
+     "Lernhandlung act.describe"
     ]
    },
    "punkte": {
@@ -918,7 +1010,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Verdichten bekannter Kernkonzepte zu einem Lern- und Nachschlageheft ist Sicherung und Festigung; Reflexion des eigenen Lernens findet nicht statt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.uebung",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "case-based-learning": {
    "kennung": "case-based-learning",
@@ -1095,29 +1201,26 @@
   "cognitive-apprenticeship": {
    "kennung": "cognitive-apprenticeship",
    "name": "Cognitive Apprenticeship (Kognitive Meisterlehre)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Stufenmodell vom Vormachen über gestütztes Üben zum selbstständigen Tun, dessen Stufen mit anderen Methoden gefüllt werden (analog direkte Instruktion); Kern ist Modellieren und gestütztes Üben, nicht Erarbeitung.",
    "zwecke": [
-    "zweck.erarbeitung",
-    "zweck.reflexion",
-    "zweck.darbietung"
+    "zweck.darbietung",
+    "zweck.uebung",
+    "zweck.reflexion"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.erarbeitung": [
+    "zweck.darbietung": [
      "Lernfunktion erwerb",
-     "Lernfunktion verstehen",
-     "Lernhandlung act.compare",
-     "Lernhandlung act.explain"
+     "Lernhandlung act.listen_watch"
+    ],
+    "zweck.uebung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
     "zweck.reflexion": [
      "Lernfunktion metakognition",
      "Lernhandlung act.monitor_adjust",
      "Lernstand state.learning_reflected"
-    ],
-    "zweck.darbietung": [
-     "Lernfunktion erwerb",
-     "Lernhandlung act.listen_watch"
     ]
    },
    "punkte": {
@@ -1133,12 +1236,26 @@
    },
    "ebene": "ebene.block",
    "dauer_typisch_min": 240,
-   "ansatz": null,
+   "ansatz": "ansatz.angeleitet",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Stufenmodell vom Vormachen über gestütztes Üben zum selbstständigen Tun, dessen Stufen mit anderen Methoden gefüllt werden (analog direkte Instruktion); Kern ist Modellieren und gestütztes Üben, nicht Erarbeitung.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.reflexion",
+      "zweck.darbietung"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "collective-notebook": {
    "kennung": "collective-notebook",
@@ -1147,10 +1264,9 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.gestaltung",
-    "zweck.kooperation",
-    "zweck.reflexion"
+    "zweck.kooperation"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.gestaltung": [
      "Lernhandlung act.create",
@@ -1158,11 +1274,6 @@
     ],
     "zweck.kooperation": [
      "kooperative Kernbedingung (F20)"
-    ],
-    "zweck.reflexion": [
-     "Lernfunktion metakognition",
-     "Lernhandlung act.give_feedback",
-     "Lernstand state.learning_reflected"
     ]
    },
    "punkte": {
@@ -1174,14 +1285,28 @@
     "zweck.diskurs": 1,
     "zweck.lernstand": 1
    },
-   "ebene": "ebene.block",
+   "ebene": "ebene.einheit",
    "dauer_typisch_min": 240,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Das Notizbuch wandert über mehrere Tage, also kein zusammenhängender Block; Ideen kommentieren ist keine Reflexion des eigenen Lernens.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.gestaltung",
+      "zweck.kooperation",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "computerunterstuetztes-lernen": {
    "kennung": "computerunterstuetztes-lernen",
@@ -1336,8 +1461,8 @@
   "cooperatives-offenes-lernen": {
    "kennung": "cooperatives-offenes-lernen",
    "name": "Cooperatives Offenes Lernen (COOL)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Arbeitskonzept aus Assignment, frei geplanter Arbeitszeit und Feedbackschleifen; die Arbeitsphase selbst wird mit anderen Methoden gefüllt, Planen und Reflektieren liegen bei den Lernenden.",
    "zwecke": [
     "zweck.organisation",
     "zweck.kooperation",
@@ -1368,13 +1493,27 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 900,
-   "ansatz": null,
+   "ansatz": "ansatz.selbstreguliert",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Organisationsform offenen Lernens"
+   "korrektur_grund": "Organisationsform offenen Lernens",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Arbeitskonzept aus Assignment, frei geplanter Arbeitszeit und Feedbackschleifen; die Arbeitsphase selbst wird mit anderen Methoden gefüllt, Planen und Reflektieren liegen bei den Lernenden.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.kooperation",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "cornell-methode": {
    "kennung": "cornell-methode",
@@ -1383,10 +1522,9 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.orientierung",
-    "zweck.uebung",
-    "zweck.erarbeitung"
+    "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.orientierung": [
      "Lernhandlung act.read",
@@ -1396,10 +1534,6 @@
      "Lernfunktion konsolidierung",
      "Lernhandlung act.recall",
      "Lernstand state.knowledge_consolidated"
-    ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.describe"
     ]
    },
    "punkte": {
@@ -1417,13 +1551,27 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Notieren beim Input und späterer Abruf tragen; die Inhalte werden nicht selbst erschlossen, Erarbeitung war Auffangzweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.orientierung",
+      "zweck.uebung",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "daltonplan": {
    "kennung": "daltonplan",
    "name": "Daltonplan-Lernorganisation",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Organisationsrahmen aus Pensen, freien Lernzeiten und Rückmeldegesprächen; womit in den Dalton-Zeiten gearbeitet wird, füllen andere Methoden.",
    "zwecke": [
     "zweck.organisation",
     "zweck.reflexion"
@@ -1453,13 +1601,26 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 1800,
-   "ansatz": null,
+   "ansatz": "ansatz.selbstreguliert",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Organisationsform mit Wochenaufträgen"
+   "korrektur_grund": "Organisationsform mit Wochenaufträgen",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Organisationsrahmen aus Pensen, freien Lernzeiten und Rückmeldegesprächen; womit in den Dalton-Zeiten gearbeitet wird, füllen andere Methoden.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "darstellungswechsel": {
    "kennung": "darstellungswechsel",
@@ -1640,17 +1801,16 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.darbietung",
-    "zweck.erfahrung"
+    "zweck.erarbeitung"
    ],
-   "zweck_quelle": "korrigiert",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.darbietung": [
      "Lernfunktion erwerb",
      "Name: vortrag"
     ],
-    "zweck.erfahrung": [
-     "Lernhandlung act.observe",
-     "Name: experiment"
+    "zweck.erarbeitung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -1668,13 +1828,26 @@
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Lehrkraft führt vor"
+   "korrektur_grund": "Lehrkraft führt vor",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Die Lehrkraft experimentiert, die Lernenden beobachten und deuten gemeinsam; das ist kein Lernen durch eigenes Tun (Erfahrung), sondern angeleitete Erarbeitung der Deutung.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.darbietung",
+      "zweck.erfahrung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "design-thinking": {
    "kennung": "design-thinking",
    "name": "Design Thinking im Unterricht",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Phasenmodell vom Verstehen bis zum Testen; Phasen wie die Ideenfindung werden erst mit anderen Methoden gefüllt, also Gerüst (projektbasiert und gestaltend).",
    "zwecke": [
     "zweck.gestaltung",
     "zweck.anwendung",
@@ -1707,13 +1880,27 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 450,
-   "ansatz": null,
+   "ansatz": "ansatz.projekt",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Entwerfen und Prototypen bauen"
+   "korrektur_grund": "Entwerfen und Prototypen bauen",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Phasenmodell vom Verstehen bis zum Testen; Phasen wie die Ideenfindung werden erst mit anderen Methoden gefüllt, also Gerüst (projektbasiert und gestaltend).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.gestaltung",
+      "zweck.anwendung",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "dialogisches-lernen": {
    "kennung": "dialogisches-lernen",
@@ -1721,21 +1908,21 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.reflexion",
-    "zweck.erarbeitung"
+    "zweck.erarbeitung",
+    "zweck.reflexion"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Lernfunktion verstehen",
+     "Lernhandlung act.compare",
+     "Lernhandlung act.explain"
+    ],
     "zweck.reflexion": [
      "Lernfunktion metakognition",
      "Lernhandlung act.monitor_adjust",
      "Lernstand state.learning_reflected",
      "Name: lerntagebuch"
-    ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.compare",
-     "Lernhandlung act.explain"
     ]
    },
    "punkte": {
@@ -1744,14 +1931,27 @@
     "zweck.gestaltung": 2,
     "zweck.orientierung": 1
    },
-   "ebene": "ebene.block",
+   "ebene": "ebene.einheit",
    "dauer_typisch_min": 300,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Der Zyklus dient dem eigenen Erschließen fachlicher Inhalte von der Kernidee zur Norm, Journal und Rückmeldung sind das Mittel; er läuft mit Journalsichtung zwischen den Terminen über mehrere Stunden, nicht als ein Block.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.reflexion",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "differenzielles-lernen": {
    "kennung": "differenzielles-lernen",
@@ -1830,20 +2030,14 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.diskurs",
-    "zweck.reflexion",
     "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.diskurs": [
      "Lernhandlung act.ask",
      "Lernhandlung act.judge",
      "Name: debatte"
-    ],
-    "zweck.reflexion": [
-     "Lernfunktion metakognition",
-     "Lernhandlung act.monitor_adjust",
-     "Lernstand state.learning_reflected"
     ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
@@ -1864,7 +2058,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Werte reflektieren ist inhaltliche Urteilsbildung, keine Reflexion des eigenen Lernens; der Zweck Reflexion war eine Begriffsverwechslung.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.diskurs",
+      "zweck.reflexion",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "direkte-instruktion": {
    "kennung": "direkte-instruktion",
@@ -1911,10 +2119,9 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.kooperation",
-    "zweck.einstieg",
-    "zweck.erarbeitung"
+    "zweck.einstieg"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.kooperation": [
      "kooperative Kernbedingung (F20)"
@@ -1922,10 +2129,6 @@
     "zweck.einstieg": [
      "Lernfunktion orientierung",
      "Lernstand state.prior_knowledge_activated"
-    ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.describe"
     ]
    },
    "punkte": {
@@ -1943,7 +2146,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Strukturierter Austausch zu zweit mit Wiedergabe der Partnersicht; neue Inhalte werden dabei nicht erschlossen, Erarbeitung war Auffangzweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.kooperation",
+      "zweck.einstieg",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "drei-stufen-lektion": {
    "kennung": "drei-stufen-lektion",
@@ -1951,19 +2168,19 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.uebung",
-    "zweck.darbietung"
+    "zweck.darbietung",
+    "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.darbietung": [
+     "Lernfunktion erwerb",
+     "Lernhandlung act.listen_watch"
+    ],
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernhandlung act.recall",
      "Lernstand state.knowledge_consolidated"
-    ],
-    "zweck.darbietung": [
-     "Lernfunktion erwerb",
-     "Lernhandlung act.listen_watch"
     ]
    },
    "punkte": {
@@ -1980,7 +2197,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Die Lektion ist eine Begriffseinführung durch Benennen und Zeigen der Lehrkraft; Wiedererkennen und Abrufen festigen danach, die Reihenfolge war vertauscht.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung",
+      "zweck.darbietung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "dual-praxismodul": {
    "kennung": "dual-praxismodul",
@@ -1988,12 +2218,15 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
+    "zweck.erfahrung",
     "zweck.reflexion",
-    "zweck.anwendung",
-    "zweck.lernstand"
+    "zweck.anwendung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.erfahrung": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.reflexion": [
      "Lernfunktion metakognition",
      "Lernhandlung act.monitor_adjust",
@@ -2004,10 +2237,6 @@
      "Lernfunktion anwendung",
      "Lernhandlung act.plan",
      "Lernstand state.transfer_shown"
-    ],
-    "zweck.lernstand": [
-     "Lernfunktion diagnose",
-     "Lernstand state.learning_diagnosed"
     ]
    },
    "punkte": {
@@ -2029,7 +2258,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Kern des Praktikums ist das Lernen vor Ort durch eigenes Tun (Erfahrung und Handlung), dieser Oberzweck fehlte; Reflexion rahmt, Lernstand trägt nur am Rand.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.reflexion",
+      "zweck.anwendung",
+      "zweck.lernstand"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "dynamische-urteilsbildung": {
    "kennung": "dynamische-urteilsbildung",
@@ -2078,10 +2321,9 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.reflexion",
-    "zweck.lernstand",
-    "zweck.anwendung"
+    "zweck.lernstand"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.reflexion": [
      "Lernfunktion metakognition",
@@ -2094,10 +2336,6 @@
      "Lernfunktion diagnose",
      "Lernhandlung act.give_feedback",
      "Lernstand state.learning_diagnosed"
-    ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernstand state.transfer_shown"
     ]
    },
    "punkte": {
@@ -2109,14 +2347,28 @@
     "zweck.orientierung": 1,
     "zweck.diskurs": 1
    },
-   "ebene": "ebene.block",
+   "ebene": "ebene.einheit",
    "dauer_typisch_min": 360,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Das Portfolio läuft fortlaufend über eine Reihe oder ein Halbjahr und ist kein zusammenhängender Block; Anwendung ist aus Dokumentieren, Kommentieren und Bewerten nicht belegt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.reflexion",
+      "zweck.lernstand",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "ecriture-automatique": {
    "kennung": "ecriture-automatique",
@@ -2124,18 +2376,18 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.gestaltung",
-    "zweck.einstieg"
+    "zweck.einstieg",
+    "zweck.gestaltung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.gestaltung": [
-     "Lernhandlung act.create",
-     "Name: brainstorm"
-    ],
     "zweck.einstieg": [
      "Lernfunktion orientierung",
      "Lernstand state.prior_knowledge_activated"
+    ],
+    "zweck.gestaltung": [
+     "Lernhandlung act.create",
+     "Name: brainstorm"
     ]
    },
    "punkte": {
@@ -2152,13 +2404,26 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Baugleich mit Freewriting und Clustering (Hauptzweck Einstieg); die Beschreibung nennt selbst den Einsatz als Einstieg.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.gestaltung",
+      "zweck.einstieg"
+     ],
+     "ebene": "ebene.aufgabe",
+     "ansatz": null
+    }
+   }
   },
   "eduscrum": {
    "kennung": "eduscrum",
    "name": "eduScrum (Agiles Projektlernen in Sprints)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Sprint-Rahmen aus Zielklärung, Board, Stand-up, Review und Retrospektive; die eigentliche Projektarbeit im Sprint wird mit anderen Methoden gefüllt, analog zur Projektmethode ein Gerüst.",
    "zwecke": [
     "zweck.anwendung",
     "zweck.organisation",
@@ -2192,13 +2457,27 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 540,
-   "ansatz": null,
+   "ansatz": "ansatz.projekt",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Projektarbeit mit Organisation in Sprints"
+   "korrektur_grund": "Projektarbeit mit Organisation in Sprints",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Sprint-Rahmen aus Zielklärung, Board, Stand-up, Review und Retrospektive; die eigentliche Projektarbeit im Sprint wird mit anderen Methoden gefüllt, analog zur Projektmethode ein Gerüst.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.organisation",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "egg-race": {
    "kennung": "egg-race",
@@ -2284,22 +2563,17 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.darbietung",
     "zweck.uebung",
-    "zweck.anwendung"
+    "zweck.darbietung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.darbietung": [
-     "Name: vortrag"
-    ],
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernstand state.knowledge_consolidated"
     ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernhandlung act.plan"
+    "zweck.darbietung": [
+     "Name: vortrag"
     ]
    },
    "punkte": {
@@ -2318,7 +2592,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Lernende verdichten Gelerntes oder ein Ergebnis auf eine Kernbotschaft (Sicherung); Darbietung als Hauptzweck stammt aus dem Namenstreffer Präsentation, Anwendung ist nicht gedeckt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.darbietung",
+      "zweck.uebung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "entdeckendes-lernen": {
    "kennung": "entdeckendes-lernen",
@@ -2358,20 +2646,20 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.einstieg",
-    "zweck.lernstand"
+    "zweck.lernstand",
+    "zweck.einstieg"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.einstieg": [
-     "Lernfunktion orientierung",
-     "Lernstand state.prior_knowledge_activated",
-     "Name: energizer"
-    ],
     "zweck.lernstand": [
      "Lernfunktion diagnose",
      "Lernstand state.learning_diagnosed",
      "Name: quiz"
+    ],
+    "zweck.einstieg": [
+     "Lernfunktion orientierung",
+     "Lernstand state.prior_knowledge_activated",
+     "Name: energizer"
     ]
    },
    "punkte": {
@@ -2387,13 +2675,26 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Als Eingangsdiagnose benannt, die Vorwissen und Hausaufgabenverständnis prüft; kurzer formativer Check ist der Hauptzweck, analog zum Exit-Ticket.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.einstieg",
+      "zweck.lernstand"
+     ],
+     "ebene": "ebene.aufgabe",
+     "ansatz": null
+    }
+   }
   },
   "epochenunterricht": {
    "kennung": "epochenunterricht",
    "name": "Epochenunterricht",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Zeitliche Organisationsform aus Einführung, täglichen Arbeitsphasen, Rückblicken und Abschluss; die Arbeitsphasen werden erst mit anderen Methoden gefüllt. Der Ansatz ist nur die nächstliegende Zuordnung, keiner der elf passt genau.",
    "zwecke": [
     "zweck.organisation",
     "zweck.erarbeitung"
@@ -2417,13 +2718,26 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 1800,
-   "ansatz": null,
+   "ansatz": "ansatz.angeleitet",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Organisationsform der Zeit"
+   "korrektur_grund": "Organisationsform der Zeit",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Zeitliche Organisationsform aus Einführung, täglichen Arbeitsphasen, Rückblicken und Abschluss; die Arbeitsphasen werden erst mit anderen Methoden gefüllt. Der Ansatz ist nur die nächstliegende Zuordnung, keiner der elf passt genau.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "erfindungsaufgabe": {
    "kennung": "erfindungsaufgabe",
@@ -2431,19 +2745,19 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.anwendung",
-    "zweck.erarbeitung"
+    "zweck.erarbeitung",
+    "zweck.anwendung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.anwendung": [
-     "Lernfunktion problemloesen",
-     "Name: fall"
-    ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.compare",
      "Lernhandlung act.investigate"
+    ],
+    "zweck.anwendung": [
+     "Lernfunktion problemloesen",
+     "Name: fall"
     ]
    },
    "punkte": {
@@ -2461,7 +2775,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Erfinden vor der Instruktion ist entdeckende Erarbeitung, kein Übertragen vorhandenen Wissens; Problemlösen bleibt als Nebenzweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "erklaervideo": {
    "kennung": "erklaervideo",
@@ -2742,24 +3069,24 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.erfahrung",
-    "zweck.anwendung",
-    "zweck.kooperation"
+    "zweck.erarbeitung",
+    "zweck.anwendung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.erfahrung": [
      "Lernhandlung act.investigate",
      "Lernhandlung act.observe",
      "Name: experiment"
     ],
+    "zweck.erarbeitung": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.anwendung": [
      "Lernfunktion anwendung",
      "Lernfunktion problemloesen",
      "Lernhandlung act.plan",
      "Lernstand state.transfer_shown"
-    ],
-    "zweck.kooperation": [
-     "kooperative Kernbedingung (F20)"
     ]
    },
    "punkte": {
@@ -2778,7 +3105,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Hypothesengeleitetes Experimentieren mit Rückbezug auf das Fachkonzept ist Erarbeitung; Kleingruppe ist hier nur Sozialform, keine kooperative Struktur.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erfahrung",
+      "zweck.anwendung",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "fall-simulation-osce": {
    "kennung": "fall-simulation-osce",
@@ -2906,24 +3247,19 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.erarbeitung",
     "zweck.uebung",
-    "zweck.lernstand"
+    "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.analyse",
-     "Lernhandlung act.explain"
-    ],
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernhandlung act.execute_procedure"
     ],
-    "zweck.lernstand": [
-     "Lernfunktion diagnose",
-     "Lernstand state.misconceptions_visible"
+    "zweck.erarbeitung": [
+     "Lernfunktion verstehen",
+     "Lernhandlung act.analyse",
+     "Lernhandlung act.explain"
     ]
    },
    "punkte": {
@@ -2940,7 +3276,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Fehler analysieren und korrigieren ist wörtlich Teilzweck von Übung und Festigung; Lernstand ist bei vorgegebenen Fehlerbeispielen nicht gedeckt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.uebung",
+      "zweck.lernstand"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "feynman-methode": {
    "kennung": "feynman-methode",
@@ -2990,25 +3340,14 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.diskurs",
-    "zweck.erarbeitung",
-    "zweck.anwendung"
+    "zweck.diskurs"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.diskurs": [
      "Lernhandlung act.judge",
      "Lernhandlung act.justify",
      "Name: debatte"
-    ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.analyse",
-     "Lernstand state.problem_explored"
-    ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernstand state.transfer_shown"
     ]
    },
    "punkte": {
@@ -3026,7 +3365,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Reine Diskussionsform; Anwendung ist nicht gedeckt, Erarbeitung nur als Auffangzweck gesetzt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.diskurs",
+      "zweck.erarbeitung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "flashcard-spaced-repetition": {
    "kennung": "flashcard-spaced-repetition",
@@ -3101,8 +3454,8 @@
   "forschendes-lernen": {
    "kennung": "forschendes-lernen",
    "name": "Offenes Forschendes Lernen",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Der Forschungszyklus gibt nur die Phasen vor; Erhebung und Auswertung werden je nach Frage mit anderen Methoden (Experiment, Befragung, Recherche) gefüllt.",
    "zwecke": [
     "zweck.erarbeitung",
     "zweck.erfahrung",
@@ -3134,13 +3487,27 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 900,
-   "ansatz": null,
+   "ansatz": "ansatz.entdeckend",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "eigene Untersuchung"
+   "korrektur_grund": "eigene Untersuchung",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Der Forschungszyklus gibt nur die Phasen vor; Erhebung und Auswertung werden je nach Frage mit anderen Methoden (Experiment, Befragung, Recherche) gefüllt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.erfahrung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "fragenzirkel": {
    "kennung": "fragenzirkel",
@@ -3220,8 +3587,8 @@
   "freiarbeit": {
    "kennung": "freiarbeit",
    "name": "Freiarbeit (offene Arbeitsphase)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Rahmen aus Planen, freier Arbeit und Auswertung; womit die Kernphase gefüllt wird, wählen die Lernenden – analog zum Stationenlernen ein Gerüst.; Abgleich: 360 Minuten sind kein zusammenhängender Termin, sondern wiederkehrende Freiarbeitszeiten über mehrere Termine; Ebene an Wochenplanarbeit, Lernbüro und Daltonplan angeglichen.",
    "zwecke": [
     "zweck.organisation",
     "zweck.uebung",
@@ -3254,20 +3621,34 @@
     "zweck.erarbeitung": 1,
     "zweck.gestaltung": 1
    },
-   "ebene": "ebene.block",
+   "ebene": "ebene.einheit",
    "dauer_typisch_min": 360,
-   "ansatz": null,
+   "ansatz": "ansatz.wahl",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Rahmen aus Planen, freier Arbeit und Auswertung; womit die Kernphase gefüllt wird, wählen die Lernenden – analog zum Stationenlernen ein Gerüst.; Abgleich: 360 Minuten sind kein zusammenhängender Termin, sondern wiederkehrende Freiarbeitszeiten über mehrere Termine; Ebene an Wochenplanarbeit, Lernbüro und Daltonplan angeglichen.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.uebung",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "freiday-genius-hour": {
    "kennung": "freiday-genius-hour",
    "name": "FREI DAY / Genius Hour (freie Zukunftsprojektzeit)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Selbstbestimmte Projektzeit gibt nur den Rahmen vor, die Arbeitsphasen werden mit anderen Methoden gefüllt; analog zur Projektmethode ein Gerüst.",
    "zwecke": [
     "zweck.anwendung",
     "zweck.organisation"
@@ -3297,13 +3678,26 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 1200,
-   "ansatz": null,
+   "ansatz": "ansatz.projekt",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "freie Projektzeit"
+   "korrektur_grund": "freie Projektzeit",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Selbstbestimmte Projektzeit gibt nur den Rahmen vor, die Arbeitsphasen werden mit anderen Methoden gefüllt; analog zur Projektmethode ein Gerüst.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.organisation"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "freie-internetrecherche": {
    "kennung": "freie-internetrecherche",
@@ -3626,15 +4020,19 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.erarbeitung",
+    "zweck.kooperation",
     "zweck.anwendung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse",
      "Lernhandlung act.explain",
      "Lernstand state.problem_explored"
+    ],
+    "zweck.kooperation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
     "zweck.anwendung": [
      "Lernfunktion anwendung",
@@ -3650,14 +4048,27 @@
     "zweck.reflexion": 2,
     "zweck.lernstand": 1
    },
-   "ebene": "ebene.block",
+   "ebene": "ebene.einheit",
    "dauer_typisch_min": 360,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Kollektives, wechselseitiges Verbessern von Erklärungen ist Kooperation und fehlte; ausdrücklich über mehrere Sitzungen, also Einheit statt Block.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "gestaltungsaufgabe-gruppen": {
    "kennung": "gestaltungsaufgabe-gruppen",
@@ -3665,11 +4076,15 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
+    "zweck.gestaltung",
     "zweck.anwendung",
     "zweck.kooperation"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.gestaltung": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.anwendung": [
      "Lernfunktion anwendung",
      "Lernfunktion problemloesen",
@@ -3696,7 +4111,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Ein offener Gestaltungsauftrag (Bild, Collage, Szene, Klangstück) ist im Kern kreative Produktion; dieser Zweck fehlte ganz.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "godly-play": {
    "kennung": "godly-play",
@@ -3704,18 +4132,20 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.erarbeitung",
-    "zweck.reflexion"
+    "zweck.darbietung",
+    "zweck.diskurs",
+    "zweck.gestaltung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.describe"
+    "zweck.darbietung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
-    "zweck.reflexion": [
-     "Lernfunktion metakognition",
-     "Lernstand state.learning_reflected"
+    "zweck.diskurs": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
+    "zweck.gestaltung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -3733,27 +4163,40 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Erzählung der Lehrkraft, Ergründungsgespräch und kreative Antwortphase; Reflexion meint hier inhaltliches Nachsinnen, nicht das eigene Lernen, Erarbeitung war Auffangzweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "gradual-release": {
    "kennung": "gradual-release",
    "name": "Gradual Release of Responsibility (Ich – Wir – Ihr – Du)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Phasenfolge Ich – Wir – Ihr – Du ist baugleich zur Direkten Instruktion ein Gerüst; die Wir-, Ihr- und Du-Phase werden mit anderen Methoden gefüllt.; Abgleich: Gleiche Bauform wie Direkte Instruktion, Cognitive Apprenticeship und Vier-Stufen-Methode (vom Vormachen zum selbstständigen Tun); dort überall Darbietung vor Übung.",
    "zwecke": [
-    "zweck.uebung",
-    "zweck.darbietung"
+    "zweck.darbietung",
+    "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.darbietung": [
+     "Lernfunktion erwerb",
+     "Lernhandlung act.listen_watch"
+    ],
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernhandlung act.execute_procedure",
      "Lernstand state.procedure_fluent"
-    ],
-    "zweck.darbietung": [
-     "Lernfunktion erwerb",
-     "Lernhandlung act.listen_watch"
     ]
    },
    "punkte": {
@@ -3767,12 +4210,25 @@
    },
    "ebene": "ebene.stunde",
    "dauer_typisch_min": 60,
-   "ansatz": null,
+   "ansatz": "ansatz.angeleitet",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Phasenfolge Ich – Wir – Ihr – Du ist baugleich zur Direkten Instruktion ein Gerüst; die Wir-, Ihr- und Du-Phase werden mit anderen Methoden gefüllt.; Abgleich: Gleiche Bauform wie Direkte Instruktion, Cognitive Apprenticeship und Vier-Stufen-Methode (vom Vormachen zum selbstständigen Tun); dort überall Darbietung vor Übung.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung",
+      "zweck.darbietung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "gruppen-karussell": {
    "kennung": "gruppen-karussell",
@@ -3780,23 +4236,18 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.erarbeitung",
     "zweck.kooperation",
-    "zweck.uebung"
+    "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.kooperation": [
+     "kooperative Kernbedingung (F20)"
+    ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.compare",
      "Lernhandlung act.describe"
-    ],
-    "zweck.kooperation": [
-     "kooperative Kernbedingung (F20)"
-    ],
-    "zweck.uebung": [
-     "Lernfunktion konsolidierung",
-     "Lernstand state.knowledge_consolidated"
     ]
    },
    "punkte": {
@@ -3817,7 +4268,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Kooperative Struktur mit gegenseitigem Erklären und Rollen (Gastgeber, Besucher) ist Hauptzweck; Übung ist aus der Beschreibung nicht belegt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.kooperation",
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "gruppenarbeit-klassisch": {
    "kennung": "gruppenarbeit-klassisch",
@@ -3825,18 +4290,18 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.erarbeitung",
-    "zweck.kooperation"
+    "zweck.kooperation",
+    "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.kooperation": [
+     "kooperative Kernbedingung (F20)"
+    ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse",
      "Lernhandlung act.explain"
-    ],
-    "zweck.kooperation": [
-     "kooperative Kernbedingung (F20)"
     ]
    },
    "punkte": {
@@ -3854,7 +4319,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Arbeitsteilige Gruppenarbeit ist wörtlich Teilzweck von Kooperation; die kooperative Struktur ist die Form, der Inhalt variabel.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "gruppenbildung-zufall": {
    "kennung": "gruppenbildung-zufall",
@@ -4001,8 +4479,8 @@
   "handlungsorientiertes-projekt": {
    "kennung": "handlungsorientiertes-projekt",
    "name": "Handlungsorientierter Unterricht (Vollständige Handlung)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Die vollständige Handlung ist ein Phasenrahmen (klären, planen, herstellen, reflektieren), dessen Erarbeitungs- und Planungsphase mit anderen Methoden gefüllt wird; analog zur Projektmethode.",
    "zwecke": [
     "zweck.anwendung",
     "zweck.erarbeitung",
@@ -4040,18 +4518,32 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 450,
-   "ansatz": null,
+   "ansatz": "ansatz.projekt",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Die vollständige Handlung ist ein Phasenrahmen (klären, planen, herstellen, reflektieren), dessen Erarbeitungs- und Planungsphase mit anderen Methoden gefüllt wird; analog zur Projektmethode.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.erarbeitung",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "herausforderung-projekt": {
    "kennung": "herausforderung-projekt",
    "name": "Herausforderung (Außerschulisches Großprojekt)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Abgleich: Inhaltlich offenes, selbst geplantes Vorhaben mit Planung, Durchführung und Reflexion; gleich eingestuft wie FREI DAY und Projektmethode.",
    "zwecke": [
     "zweck.anwendung",
     "zweck.erfahrung"
@@ -4079,13 +4571,26 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 1800,
-   "ansatz": null,
+   "ansatz": "ansatz.erfahrung",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "außerschulisches Großprojekt"
+   "korrektur_grund": "außerschulisches Großprojekt",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Inhaltlich offenes, selbst geplantes Vorhaben mit Planung, Durchführung und Reflexion; gleich eingestuft wie FREI DAY und Projektmethode.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.erfahrung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "impulsreferat": {
    "kennung": "impulsreferat",
@@ -4195,8 +4700,8 @@
   "jenaplan-kreis": {
    "kennung": "jenaplan-kreis",
    "name": "Jenaplan-Rhythmisierung (Gespräch, Spiel, Arbeit, Feier)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Wochen- und Tagesrhythmus aus Gespräch, Arbeit, Spiel und Feier ist ein reines Rahmenformat; die Arbeitsphase wird mit anderen Methoden gefüllt.",
    "zwecke": [
     "zweck.organisation",
     "zweck.reflexion"
@@ -4223,13 +4728,26 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 450,
-   "ansatz": null,
+   "ansatz": "ansatz.selbstreguliert",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Rhythmisierung des Schulalltags"
+   "korrektur_grund": "Rhythmisierung des Schulalltags",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Wochen- und Tagesrhythmus aus Gespräch, Arbeit, Spiel und Feier ist ein reines Rahmenformat; die Arbeitsphase wird mit anderen Methoden gefüllt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "jeux-dramatiques": {
    "kennung": "jeux-dramatiques",
@@ -4270,10 +4788,10 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.anwendung",
-    "zweck.uebung",
+    "zweck.erfahrung",
     "zweck.kooperation"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.anwendung": [
      "Lernfunktion anwendung",
@@ -4282,9 +4800,8 @@
      "Lernstand state.transfer_shown",
      "Name: projekt"
     ],
-    "zweck.uebung": [
-     "Lernhandlung act.execute_procedure",
-     "Name: wiederhol"
+    "zweck.erfahrung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
     "zweck.kooperation": [
      "Lernhandlung act.negotiate",
@@ -4301,14 +4818,28 @@
     "zweck.gestaltung": 2,
     "zweck.einstieg": 1
    },
-   "ebene": "ebene.einheit",
+   "ebene": "ebene.modul",
    "dauer_typisch_min": 1800,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Ausdrücklich Kursmodul über ein Halbjahr oder Schuljahr, also Modul; Übung ist nur Namenstreffer (Übungsfirma), gemeint ist simulierendes Handeln (Erfahrung).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.uebung",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "just-in-time-teaching": {
    "kennung": "just-in-time-teaching",
@@ -4316,27 +4847,21 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.einstieg",
     "zweck.lernstand",
-    "zweck.erarbeitung"
+    "zweck.einstieg"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.einstieg": [
-     "Lernfunktion orientierung",
-     "Lernstand state.prior_knowledge_activated",
-     "Name: energizer"
-    ],
     "zweck.lernstand": [
      "Lernfunktion diagnose",
      "Lernstand state.learning_diagnosed",
      "Lernstand state.misconceptions_visible",
      "Name: quiz"
     ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.compare",
-     "Lernhandlung act.explain"
+    "zweck.einstieg": [
+     "Lernfunktion orientierung",
+     "Lernstand state.prior_knowledge_activated",
+     "Name: energizer"
     ]
    },
    "punkte": {
@@ -4353,7 +4878,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Kern ist die Vorab-Diagnose von Fehlvorstellungen (formativer Check), der Einstieg folgt daraus; Erarbeitung ist in den Schritten nicht beschrieben.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.einstieg",
+      "zweck.lernstand",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "kanban-lernboard": {
    "kennung": "kanban-lernboard",
@@ -4385,7 +4924,7 @@
     "zweck.anwendung": 3,
     "zweck.organisation": 1
    },
-   "ebene": "ebene.stunde",
+   "ebene": "ebene.phase",
    "dauer_typisch_min": 60,
    "ansatz": null,
    "pattern": false,
@@ -4393,7 +4932,21 @@
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Arbeitsorganisation"
+   "korrektur_grund": "Arbeitsorganisation",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Prozessbegleitendes Werkzeug: Anlegen der Karten und kurze Stand-Checks am Phasenende füllen je Termin nur einen Abschnitt, keine ganze Stunde.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.reflexion",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "karikatur-bildanalyse": {
    "kennung": "karikatur-bildanalyse",
@@ -4402,19 +4955,15 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.erarbeitung",
-    "zweck.lernstand",
     "zweck.einstieg"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse",
      "Lernhandlung act.compare",
      "Lernstand state.problem_explored"
-    ],
-    "zweck.lernstand": [
-     "Name: quiz"
     ],
     "zweck.einstieg": [
      "Lernfunktion orientierung",
@@ -4437,7 +4986,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Lernstand stammt nur aus einem Namenstreffer (Check/Quiz) und ist inhaltlich nicht gedeckt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.lernstand",
+      "zweck.einstieg"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "karteikarten-leitner": {
    "kennung": "karteikarten-leitner",
@@ -4543,17 +5106,15 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.anwendung",
-    "zweck.reflexion"
+    "zweck.uebung"
    ],
-   "zweck_quelle": "korrigiert",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.anwendung": [
      "Lernhandlung act.plan"
     ],
-    "zweck.reflexion": [
-     "Lernfunktion metakognition",
-     "Lernhandlung act.monitor_adjust",
-     "Lernstand state.learning_reflected"
+    "zweck.uebung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -4576,7 +5137,20 @@
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Prompts schreiben und Ergebnisse kritisieren"
+   "korrektur_grund": "Prompts schreiben und Ergebnisse kritisieren",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Geprüft wird die KI-Ausgabe, nicht das eigene Lernen – keine Metakognition; Fehler finden und korrigieren ist Teilzweck von Übung.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "ki-simulationsdialog": {
    "kennung": "ki-simulationsdialog",
@@ -4670,15 +5244,10 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.diskurs",
     "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.diskurs": [
-     "Lernhandlung act.ask",
-     "Name: debatte"
-    ],
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernhandlung act.execute_procedure",
@@ -4700,7 +5269,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Dialogische Einzelübung mit gestuften Hinweisen; Diskurs (Standpunkte austauschen und abwägen) ist nur Namenstreffer auf Dialog/sokratisch.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.diskurs",
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "kj-methode": {
    "kennung": "kj-methode",
@@ -4766,14 +5348,27 @@
     "zweck.uebung": 4,
     "zweck.gestaltung": 2
    },
-   "ebene": "ebene.stunde",
+   "ebene": "ebene.phase",
    "dauer_typisch_min": 45,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Prozessbegleitend über die Einheit geführt; je Termin werden nur kurz Begriffskarten ergänzt oder genutzt, das ist ein Abschnitt und keine Stunde.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "klassenarbeit-summativ": {
    "kennung": "klassenarbeit-summativ",
@@ -4781,21 +5376,15 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.lernstand",
-    "zweck.uebung"
+    "zweck.lernstand"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.lernstand": [
      "Lernfunktion diagnose",
      "Lernstand state.learning_diagnosed",
      "Zweck Bewertung (Kuration 3.2.6)",
      "Name: quiz"
-    ],
-    "zweck.uebung": [
-     "Lernhandlung act.execute_procedure",
-     "Lernhandlung act.recall",
-     "Lernstand state.knowledge_consolidated"
     ]
    },
    "punkte": {
@@ -4811,7 +5400,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Summative Leistungsüberprüfung dient allein der Bewertung; Üben und Festigen ist kein Zweck einer Klausur.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.lernstand",
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "klassenmusizieren": {
    "kennung": "klassenmusizieren",
@@ -4901,16 +5503,14 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.erarbeitung",
+    "zweck.kooperation",
     "zweck.einstieg",
     "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.describe",
-     "Lernhandlung act.explain"
+    "zweck.kooperation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
     "zweck.einstieg": [
      "Lernfunktion orientierung",
@@ -4934,7 +5534,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Strukturierter Austausch zu zweit mit wechselnden Partnern ist Kooperation (wie beim Kugellager); Erarbeitung war nur Auffangzweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.einstieg",
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "kofferpacken": {
    "kennung": "kofferpacken",
@@ -4980,20 +5594,18 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.anwendung",
-    "zweck.erarbeitung",
+    "zweck.kooperation",
     "zweck.reflexion"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.anwendung": [
      "Lernfunktion problemloesen",
      "Lernstand state.transfer_shown",
      "Name: fall"
     ],
-    "zweck.erarbeitung": [
-     "Lernhandlung act.analyse",
-     "Lernhandlung act.describe",
-     "Lernstand state.problem_explored"
+    "zweck.kooperation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
     "zweck.reflexion": [
      "Lernfunktion metakognition",
@@ -5015,7 +5627,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Rollenverteilte Gruppenberatung ist Kooperation (Rollen koordinieren); neue Inhalte werden nicht erschlossen, Erarbeitung entfällt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.erarbeitung",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "kompetenzraster-checkliste": {
    "kennung": "kompetenzraster-checkliste",
@@ -5024,9 +5650,10 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.lernstand",
-    "zweck.reflexion"
+    "zweck.reflexion",
+    "zweck.organisation"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.lernstand": [
      "Lernfunktion diagnose",
@@ -5037,6 +5664,9 @@
      "Lernfunktion metakognition",
      "Lernhandlung act.monitor_adjust",
      "Lernstand state.learning_reflected"
+    ],
+    "zweck.organisation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -5047,14 +5677,27 @@
     "zweck.anwendung": 1,
     "zweck.organisation": 1
    },
-   "ebene": "ebene.stunde",
+   "ebene": "ebene.phase",
    "dauer_typisch_min": 45,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Zielkriterien klären und nächste Übungsschritte wählen ist Lernorganisation (Ziele setzen, Lernwege und Wahl); der Oberzweck fehlte.; Abgleich: Begleitinstrument über die Einheit; der einzelne Einsatz je Termin ist kurz. Gleich wie Diagnosebogen und Kompetenzraster-Check (Phase) und wie die anderen prozessbegleitenden Instrumente (Kanban-Lernboard, Glossar, Lerntagebuch).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.lernstand",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "kompetenzraster-diagnose": {
    "kennung": "kompetenzraster-diagnose",
@@ -5063,9 +5706,10 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.lernstand",
-    "zweck.reflexion"
+    "zweck.reflexion",
+    "zweck.organisation"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.lernstand": [
      "Lernfunktion diagnose",
@@ -5076,6 +5720,9 @@
      "Lernfunktion metakognition",
      "Lernhandlung act.monitor_adjust",
      "Lernstand state.learning_reflected"
+    ],
+    "zweck.organisation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -5092,7 +5739,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Aus der Diagnose werden Übungsbausteine aus Lerntheke oder Wochenplan gewählt; Lernwege und Wahl (Organisation) fehlte.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.lernstand",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "kooperatives-skript": {
    "kennung": "kooperatives-skript",
@@ -5100,12 +5760,15 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
+    "zweck.kooperation",
     "zweck.erarbeitung",
-    "zweck.uebung",
-    "zweck.kooperation"
+    "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.kooperation": [
+     "kooperative Kernbedingung (F20)"
+    ],
     "zweck.erarbeitung": [
      "Lernfunktion erwerb",
      "Lernfunktion verstehen",
@@ -5115,9 +5778,6 @@
      "Lernfunktion konsolidierung",
      "Lernhandlung act.recall",
      "Lernstand state.knowledge_consolidated"
-    ],
-    "zweck.kooperation": [
-     "kooperative Kernbedingung (F20)"
     ]
    },
    "punkte": {
@@ -5138,7 +5798,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Partner-Lernverfahren mit festem Rollenwechsel und gegenseitigem Erklären: Kooperation ist Hauptzweck, analog zu Gruppen- und Partnerpuzzle.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.uebung",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "kopfstandmethode": {
    "kennung": "kopfstandmethode",
@@ -5253,19 +5927,19 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.reflexion",
-    "zweck.lernstand"
+    "zweck.lernstand",
+    "zweck.reflexion"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.lernstand": [
+     "Lernfunktion diagnose",
+     "Lernstand state.learning_diagnosed"
+    ],
     "zweck.reflexion": [
      "Lernfunktion metakognition",
      "Lernhandlung act.monitor_adjust",
      "Lernstand state.learning_reflected"
-    ],
-    "zweck.lernstand": [
-     "Lernfunktion diagnose",
-     "Lernstand state.learning_diagnosed"
     ]
    },
    "punkte": {
@@ -5282,7 +5956,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Kriteriengestützte Selbsteinschätzung ist bei Selbstevaluationsbogen und beiden Kompetenzrastern mit Hauptzweck Lernstand (kriterienbasiert beurteilen) geführt; angeglichen.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.reflexion",
+      "zweck.lernstand"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "kugellager": {
    "kennung": "kugellager",
@@ -5395,19 +6082,14 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.darbietung",
-    "zweck.erarbeitung"
+    "zweck.darbietung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.darbietung": [
      "Lernfunktion erwerb",
      "Lernhandlung act.listen_watch",
      "rezeptiv und explizit angeleitet (F47)"
-    ],
-    "zweck.erarbeitung": [
-     "Lernfunktion erwerb",
-     "Lernfunktion verstehen"
     ]
    },
    "punkte": {
@@ -5422,7 +6104,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Die Lehrkraft modelliert, die Lernenden erschließen nichts selbst; Erarbeitung widerspricht der Definition.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.darbietung",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "lautleseverfahren": {
    "kennung": "lautleseverfahren",
@@ -5540,8 +6235,8 @@
   "lehrgang": {
    "kennung": "lehrgang",
    "name": "Lehrgang",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Themenneutrale Folge angeleiteter Lerneinheiten; Instruktion, Übung und Orientierungsphase werden erst mit anderen Methoden gefüllt, also Gerüst (angeleitet und strukturiert).",
    "zwecke": [
     "zweck.darbietung",
     "zweck.uebung"
@@ -5568,13 +6263,26 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 450,
-   "ansatz": null,
+   "ansatz": "ansatz.angeleitet",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "systematisch angeleiteter Aufbau"
+   "korrektur_grund": "systematisch angeleiteter Aufbau",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Themenneutrale Folge angeleiteter Lerneinheiten; Instruktion, Übung und Orientierungsphase werden erst mit anderen Methoden gefüllt, also Gerüst (angeleitet und strukturiert).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.darbietung",
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "lehrgespraech": {
    "kennung": "lehrgespraech",
@@ -5582,10 +6290,14 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
+    "zweck.diskurs",
     "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.diskurs": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.erarbeitung": [
      "Lernfunktion erwerb",
      "Lernfunktion verstehen",
@@ -5608,13 +6320,25 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Fragend-entwickelndes Gespräch ist wörtlich ein Teilzweck von Kommunikation und Diskurs; der Oberzweck fehlte.; Abgleich: Das fragend-entwickelnde Gespräch ist im Vokabular Teilzweck von Kommunikation und Diskurs; baugleich mit Erotematik und Sokratischem Gespräch, dort Hauptzweck Diskurs.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "lehrkunst": {
    "kennung": "lehrkunst",
    "name": "Lehrkunst (Exemplarisches Lehrstück)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Allgemein beschrieben ist Lehrkunst ein Einheitengerüst (Phänomen – eigene Deutungen – Rekonstruktion – Transfer), dessen Phasen mit anderen Methoden gefüllt werden; Ansatz entdeckend.",
    "zwecke": [
     "zweck.erarbeitung",
     "zweck.anwendung"
@@ -5640,18 +6364,31 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 540,
-   "ansatz": null,
+   "ansatz": "ansatz.entdeckend",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Allgemein beschrieben ist Lehrkunst ein Einheitengerüst (Phänomen – eigene Deutungen – Rekonstruktion – Transfer), dessen Phasen mit anderen Methoden gefüllt werden; Ansatz entdeckend.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "leittextmethode": {
    "kennung": "leittextmethode",
    "name": "Leittextmethode",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Abgleich: Modell der vollständigen Handlung wie der handlungsorientierte Unterricht (Gerüst): die Phase Ausführen wird erst durch den jeweiligen Arbeitsauftrag gefüllt. Planen, Ausführen und Bewerten liegen bei den Lernenden.",
    "zwecke": [
     "zweck.anwendung",
     "zweck.reflexion",
@@ -5688,12 +6425,26 @@
    },
    "ebene": "ebene.block",
    "dauer_typisch_min": 360,
-   "ansatz": null,
+   "ansatz": "ansatz.selbstreguliert",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Modell der vollständigen Handlung wie der handlungsorientierte Unterricht (Gerüst): die Phase Ausführen wird erst durch den jeweiligen Arbeitsauftrag gefüllt. Planen, Ausführen und Bewerten liegen bei den Lernenden.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.reflexion",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "lern-bingo": {
    "kennung": "lern-bingo",
@@ -5730,8 +6481,8 @@
   "lernbuero": {
    "kennung": "lernbuero",
    "name": "Lernbüro mit Kompetenzrastern",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Dauerhaftes Rahmenformat aus Standortbestimmung, Bausteinarbeit, Selbsttest und Nachweis; die Lernbausteine werden mit anderen Methoden gefüllt, also Gerüst (selbstreguliert).",
    "zwecke": [
     "zweck.organisation",
     "zweck.uebung",
@@ -5768,12 +6519,26 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 900,
-   "ansatz": null,
+   "ansatz": "ansatz.selbstreguliert",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Dauerhaftes Rahmenformat aus Standortbestimmung, Bausteinarbeit, Selbsttest und Nachweis; die Lernbausteine werden mit anderen Methoden gefüllt, also Gerüst (selbstreguliert).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.uebung",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "lernen-am-modell": {
    "kennung": "lernen-am-modell",
@@ -5781,19 +6546,21 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.erarbeitung",
-    "zweck.darbietung"
+    "zweck.darbietung",
+    "zweck.uebung",
+    "zweck.reflexion"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.erarbeitung": [
-     "Lernfunktion erwerb",
-     "Lernfunktion verstehen",
-     "Lernhandlung act.explain"
-    ],
     "zweck.darbietung": [
      "Lernfunktion erwerb",
      "Lernhandlung act.listen_watch"
+    ],
+    "zweck.uebung": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
+    "zweck.reflexion": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -5811,7 +6578,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Kern ist Vormachen und Modellieren (Darbietung), danach gecoachtes Üben an analogen Aufgaben und Strategiereflexion; Erarbeitung war nur Auffangzweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.darbietung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "lernen-durch-lehren": {
    "kennung": "lernen-durch-lehren",
@@ -5819,24 +6599,16 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.anwendung",
     "zweck.kooperation",
-    "zweck.reflexion"
+    "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernhandlung act.plan",
-     "Lernstand state.transfer_shown"
-    ],
     "zweck.kooperation": [
      "kooperative Kernbedingung (F20)"
     ],
-    "zweck.reflexion": [
-     "Lernfunktion metakognition",
-     "Lernhandlung act.give_feedback",
-     "Lernhandlung act.monitor_adjust"
+    "zweck.erarbeitung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -5857,7 +6629,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Teams erschließen neuen Stoff und erklären ihn der Klasse: gegenseitig erklären (Kooperation) und Erarbeitung; Anwendung und Reflexion sind nicht belegt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.kooperation",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "lernentwicklungsgespraech": {
    "kennung": "lernentwicklungsgespraech",
@@ -5866,9 +6652,10 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.reflexion",
-    "zweck.lernstand"
+    "zweck.lernstand",
+    "zweck.organisation"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.reflexion": [
      "Lernfunktion metakognition",
@@ -5878,6 +6665,9 @@
     "zweck.lernstand": [
      "Lernfunktion diagnose",
      "Lernstand state.learning_diagnosed"
+    ],
+    "zweck.organisation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -5889,20 +6679,33 @@
     "zweck.kooperation": 1,
     "zweck.organisation": 1
    },
-   "ebene": "ebene.stunde",
+   "ebene": "ebene.phase",
    "dauer_typisch_min": 30,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Zielvereinbarung ist Lernorganisation (Ziele setzen, Vereinbarungen) und fehlte; 30 min sind Phase, nicht Stunde.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.reflexion",
+      "zweck.lernstand"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "lernfeld-curriculum": {
    "kennung": "lernfeld-curriculum",
    "name": "Lernfeldorientiertes Unterrichtsmodul",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Modulrahmen aus Lernsituation, Planung, bedarfsorientierter Erarbeitung und Diagnose; die Kernphasen werden mit anderen Methoden gefüllt, die Lernsituation steuert die Arbeit (problemlösend).; Abgleich: Name und Beschreibung nennen ausdrücklich ein Modul; ein Lernfeld umfasst ein ganzes Modul, nicht eine Reihe. Gleich wie die anderen Kursformate (MOOC, Schülerfirma).",
    "zwecke": [
     "zweck.anwendung",
     "zweck.organisation"
@@ -5931,15 +6734,28 @@
     "zweck.reflexion": 1,
     "zweck.organisation": 1
    },
-   "ebene": "ebene.einheit",
+   "ebene": "ebene.modul",
    "dauer_typisch_min": 1800,
-   "ansatz": null,
+   "ansatz": "ansatz.problem",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Lernfeld als Organisationsrahmen"
+   "korrektur_grund": "Lernfeld als Organisationsrahmen",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Modulrahmen aus Lernsituation, Planung, bedarfsorientierter Erarbeitung und Diagnose; die Kernphasen werden mit anderen Methoden gefüllt, die Lernsituation steuert die Arbeit (problemlösend).; Abgleich: Name und Beschreibung nennen ausdrücklich ein Modul; ein Lernfeld umfasst ein ganzes Modul, nicht eine Reihe. Gleich wie die anderen Kursformate (MOOC, Schülerfirma).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.organisation"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "lernplakat": {
    "kennung": "lernplakat",
@@ -6022,10 +6838,9 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.reflexion",
-    "zweck.lernstand",
-    "zweck.anwendung"
+    "zweck.lernstand"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.reflexion": [
      "Lernfunktion metakognition",
@@ -6036,10 +6851,6 @@
     "zweck.lernstand": [
      "Lernfunktion diagnose",
      "Zweck Bewertung (Kuration 3.2.6)"
-    ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernstand state.transfer_shown"
     ]
    },
    "punkte": {
@@ -6056,7 +6867,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Sammeln, Begründen und Reflektieren von Belegen ist Reflexion und Leistungsnachweis; ein Übertragen auf Fälle oder Probleme (Anwendung) ist nicht beschrieben.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.reflexion",
+      "zweck.lernstand",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "lernprodukt-galerie": {
    "kennung": "lernprodukt-galerie",
@@ -6129,14 +6954,26 @@
     "zweck.anwendung": 1,
     "zweck.organisation": 1
    },
-   "ebene": "ebene.stunde",
+   "ebene": "ebene.phase",
    "dauer_typisch_min": 15,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Ein Eintrag von 15 min ist eine Phase; Stunde passt nicht zur Dauer je Termin.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "lerntempo-duett": {
    "kennung": "lerntempo-duett",
@@ -6145,15 +6982,19 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.uebung",
+    "zweck.kooperation",
     "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernhandlung act.execute_procedure",
      "Lernstand state.knowledge_consolidated",
      "Lernstand state.procedure_fluent"
+    ],
+    "zweck.kooperation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
@@ -6172,13 +7013,26 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Der Partnerabgleich im Tandem ist der Kern der Methode; strukturierter Austausch zu zweit (Kooperation) fehlte.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "lerntheke": {
    "kennung": "lerntheke",
    "name": "Lerntheke (Lernbuffet)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Abgleich: Baugleich mit dem offenen Stationenlernen (Gerüst): bereitgestelltes Aufgabenangebot nach Wahl oder Diagnose, die Bearbeitung wird durch die jeweiligen Aufgaben und Übungsmethoden gefüllt.",
    "zwecke": [
     "zweck.organisation",
     "zweck.uebung"
@@ -6205,13 +7059,26 @@
    },
    "ebene": "ebene.stunde",
    "dauer_typisch_min": 45,
-   "ansatz": null,
+   "ansatz": "ansatz.wahl",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Material zur Wahl"
+   "korrektur_grund": "Material zur Wahl",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Baugleich mit dem offenen Stationenlernen (Gerüst): bereitgestelltes Aufgabenangebot nach Wahl oder Diagnose, die Bearbeitung wird durch die jeweiligen Aufgaben und Übungsmethoden gefüllt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "lernvertrag": {
    "kennung": "lernvertrag",
@@ -6256,8 +7123,8 @@
   "lernwerkstatt": {
    "kennung": "lernwerkstatt",
    "name": "Lernwerkstatt",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Abgleich: Vorbereitete Lernumgebung als Rahmen, die Arbeit selbst wird durch Aufträge und Methoden gefüllt; gleich eingestuft wie Werkstattunterricht und Freiarbeit. Ansatz entdeckend wegen des eigenaktiven Forschens und Ausprobierens.",
    "zwecke": [
     "zweck.erarbeitung",
     "zweck.organisation"
@@ -6285,13 +7152,26 @@
    },
    "ebene": "ebene.block",
    "dauer_typisch_min": 300,
-   "ansatz": null,
+   "ansatz": "ansatz.entdeckend",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "offene Lernumgebung"
+   "korrektur_grund": "offene Lernumgebung",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Vorbereitete Lernumgebung als Rahmen, die Arbeit selbst wird durch Aufträge und Methoden gefüllt; gleich eingestuft wie Werkstattunterricht und Freiarbeit. Ansatz entdeckend wegen des eigenaktiven Forschens und Ausprobierens.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.organisation"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "lesetagebuch": {
    "kennung": "lesetagebuch",
@@ -6299,21 +7179,21 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.reflexion",
-    "zweck.erarbeitung"
+    "zweck.erarbeitung",
+    "zweck.reflexion"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Lernfunktion verstehen",
+     "Lernhandlung act.analyse",
+     "Lernhandlung act.compare"
+    ],
     "zweck.reflexion": [
      "Lernfunktion metakognition",
      "Lernhandlung act.give_feedback",
      "Lernstand state.learning_reflected",
      "Name: lerntagebuch"
-    ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.analyse",
-     "Lernhandlung act.compare"
     ]
    },
    "punkte": {
@@ -6325,14 +7205,27 @@
     "zweck.diskurs": 1,
     "zweck.lernstand": 1
    },
-   "ebene": "ebene.block",
+   "ebene": "ebene.einheit",
    "dauer_typisch_min": 120,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Textstellen kommentieren und Figuren analysieren ist Erarbeitung (Analysieren und Interpretieren), keine Reflexion des eigenen Lernens; das Journal läuft über eine ganze Lektüreeinheit, nicht als zusammenhängender Block.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.reflexion",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "live-abstimmung": {
    "kennung": "live-abstimmung",
@@ -6410,11 +7303,15 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
+    "zweck.darbietung",
     "zweck.uebung",
     "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.darbietung": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernhandlung act.execute_procedure",
@@ -6438,13 +7335,26 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Lösungsbeispiele ist wörtlich ein Teilzweck von Darbietung und Instruktion; das Fading führt dann ins Üben an Musteraufgaben.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "makerspace-tueftelwerkstatt": {
    "kennung": "makerspace-tueftelwerkstatt",
    "name": "Makerspace / Tüftelwerkstatt (FabLab)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Abgleich: Offene Werkstattumgebung als Rahmen ohne eigene Schrittfolge; gleich eingestuft wie Lernwerkstatt und Werkstattunterricht. Eigene Lösungen und Prototypen werden entworfen und hergestellt.",
    "zwecke": [
     "zweck.gestaltung",
     "zweck.anwendung"
@@ -6471,13 +7381,26 @@
    },
    "ebene": "ebene.block",
    "dauer_typisch_min": 240,
-   "ansatz": null,
+   "ansatz": "ansatz.projekt",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Bauen und Tüfteln"
+   "korrektur_grund": "Bauen und Tüfteln",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Offene Werkstattumgebung als Rahmen ohne eigene Schrittfolge; gleich eingestuft wie Lernwerkstatt und Werkstattunterricht. Eigene Lösungen und Prototypen werden entworfen und hergestellt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.gestaltung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "markt-der-moeglichkeiten": {
    "kennung": "markt-der-moeglichkeiten",
@@ -6485,11 +7408,15 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
+    "zweck.kooperation",
     "zweck.erarbeitung",
     "zweck.anwendung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.kooperation": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.describe",
@@ -6515,7 +7442,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Gleiche Bauform wie Gruppen-Karussell und Museumsgang (Stände präsentieren, Teilnehmende zirkulieren und tauschen sich aus); Hauptzweck angeglichen.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "marshmallow-challenge": {
    "kennung": "marshmallow-challenge",
@@ -6566,8 +7506,8 @@
   "mastery-learning-bloom": {
    "kennung": "mastery-learning-bloom",
    "name": "Mastery Learning (Zielerreichendes Lernen nach Bloom)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Kurs- und Einheitenmodell aus Zielen, Checks und Korrektivschleifen; Instruktions- und Übungsphasen werden mit anderen Methoden gefüllt, also Gerüst (übend und festigend).",
    "zwecke": [
     "zweck.uebung",
     "zweck.lernstand"
@@ -6596,12 +7536,25 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 900,
-   "ansatz": null,
+   "ansatz": "ansatz.uebend",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Kurs- und Einheitenmodell aus Zielen, Checks und Korrektivschleifen; Instruktions- und Übungsphasen werden mit anderen Methoden gefüllt, also Gerüst (übend und festigend).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung",
+      "zweck.lernstand"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "methode-66": {
    "kennung": "methode-66",
@@ -6609,18 +7562,17 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.kooperation",
-    "zweck.einstieg"
+    "zweck.diskurs",
+    "zweck.kooperation"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.diskurs": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.kooperation": [
      "Lernhandlung act.negotiate",
      "kooperative Kernbedingung (F20)"
-    ],
-    "zweck.einstieg": [
-     "Lernfunktion orientierung",
-     "Lernstand state.prior_knowledge_activated"
     ]
    },
    "punkte": {
@@ -6639,7 +7591,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Kurzdiskussion in Sechsergruppen mit Ergebnisbericht ist eine Diskussionsform; Diskurs ist Hauptzweck, Einstieg ist nicht belegt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.kooperation",
+      "zweck.einstieg"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "methodische-uebungsreihe": {
    "kennung": "methodische-uebungsreihe",
@@ -6681,19 +7646,19 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.uebung",
-    "zweck.darbietung"
+    "zweck.darbietung",
+    "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.darbietung": [
+     "Lernfunktion erwerb",
+     "Lernhandlung act.listen_watch"
+    ],
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernhandlung act.execute_procedure",
      "Lernhandlung act.recall"
-    ],
-    "zweck.darbietung": [
-     "Lernfunktion erwerb",
-     "Lernhandlung act.listen_watch"
     ]
    },
    "punkte": {
@@ -6709,7 +7674,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Kern ist der kompakte Erklärimpuls zu einem Konzept (Kurzvortrag und Impuls); die ein bis zwei Kontrollfragen sichern nur, die Reihenfolge war vertauscht.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung",
+      "zweck.darbietung"
+     ],
+     "ebene": "ebene.aufgabe",
+     "ansatz": null
+    }
+   }
   },
   "microlearning-spaced": {
    "kennung": "microlearning-spaced",
@@ -6802,24 +7780,23 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.gestaltung",
+    "zweck.orientierung",
     "zweck.erarbeitung",
-    "zweck.einstieg"
+    "zweck.gestaltung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.gestaltung": [
-     "Lernhandlung act.create",
-     "Name: brainstorm"
+    "zweck.orientierung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse",
      "Lernhandlung act.compare"
     ],
-    "zweck.einstieg": [
-     "Lernfunktion orientierung",
-     "Lernstand state.prior_knowledge_activated"
+    "zweck.gestaltung": [
+     "Lernhandlung act.create",
+     "Name: brainstorm"
     ]
    },
    "punkte": {
@@ -6837,7 +7814,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Mind Mapping ist eine Strukturierungstechnik (Inhalte ordnen, Übersicht schaffen), keine kreative Produktion; Orientierung ist Hauptzweck, Ideenordnung bleibt Nebenzweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.gestaltung",
+      "zweck.erarbeitung",
+      "zweck.einstieg"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "model-united-nations": {
    "kennung": "model-united-nations",
@@ -6889,8 +7880,8 @@
   "mooc-kursformat": {
    "kennung": "mooc-kursformat",
    "name": "Offener Online-Kurs (MOOC / Selbstlernkurs)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Kursformat aus Wochenmodulen, deren Inputs, Quizze, Foren und Peer-Aufgaben mit anderen Methoden gefüllt werden, also Gerüst (zeitlich und örtlich flexibel); ein ganzer Kurs ist Ebene Modul.",
    "zwecke": [
     "zweck.organisation",
     "zweck.darbietung",
@@ -6919,15 +7910,29 @@
     "zweck.diskurs": 1,
     "zweck.reflexion": 1
    },
-   "ebene": "ebene.einheit",
+   "ebene": "ebene.modul",
    "dauer_typisch_min": 1800,
-   "ansatz": null,
+   "ansatz": "ansatz.flexibel",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Kursformat"
+   "korrektur_grund": "Kursformat",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Kursformat aus Wochenmodulen, deren Inputs, Quizze, Foren und Peer-Aufgaben mit anderen Methoden gefüllt werden, also Gerüst (zeitlich und örtlich flexibel); ein ganzer Kurs ist Ebene Modul.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.darbietung",
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "morphologischer-kasten": {
    "kennung": "morphologischer-kasten",
@@ -7044,17 +8049,16 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.einstieg",
-    "zweck.erarbeitung"
+    "zweck.kooperation"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.einstieg": [
      "Lernfunktion orientierung",
      "Lernstand state.prior_knowledge_activated"
     ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.explain"
+    "zweck.kooperation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -7071,7 +8075,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Zwei bis drei Minuten Nachbargespräch erschließen keine neuen Inhalte; statt des Auffangzwecks Erarbeitung trägt der Austausch zu zweit (Kooperation).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.einstieg",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.aufgabe",
+     "ansatz": null
+    }
+   }
   },
   "museumsgang": {
    "kennung": "museumsgang",
@@ -7079,24 +8096,21 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.lernstand",
+    "zweck.kooperation",
     "zweck.erarbeitung",
-    "zweck.anwendung"
+    "zweck.reflexion"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.lernstand": [
-     "Lernfunktion diagnose",
-     "Lernhandlung act.give_feedback",
-     "Lernstand state.learning_diagnosed"
+    "zweck.kooperation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse"
     ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernstand state.transfer_shown"
+    "zweck.reflexion": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -7114,7 +8128,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Strukturiertes Feedback am Produkt ist Rückmeldung geben und nehmen (Reflexion); Anwendung ist bei dieser Feedbackform nicht gedeckt.; Abgleich: Baugleich mit dem Gruppen-Karussell (Ergebnisse an Stationen, Rundgang, Feedback), dort Hauptzweck Kooperation. Lernstand als Hauptzweck war ein Restfehler: es wird präsentiert und ausgetauscht, nicht erhoben.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.lernstand",
+      "zweck.erarbeitung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "mystery-methode": {
    "kennung": "mystery-methode",
@@ -7202,17 +8230,16 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.kooperation",
-    "zweck.einstieg"
+    "zweck.gestaltung",
+    "zweck.kooperation"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.gestaltung": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.kooperation": [
      "kooperative Kernbedingung (F20)"
-    ],
-    "zweck.einstieg": [
-     "Lernfunktion orientierung",
-     "Lernstand state.prior_knowledge_activated"
     ]
    },
    "punkte": {
@@ -7231,7 +8258,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Stilles Sammeln, Klären und Priorisieren von Ideen ist Ideenfindung (Gestaltung) als Hauptzweck; Einstieg ist nicht belegt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.kooperation",
+      "zweck.einstieg"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "numbered-heads-together": {
    "kennung": "numbered-heads-together",
@@ -7240,21 +8280,16 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.kooperation",
-    "zweck.anwendung",
-    "zweck.einstieg"
+    "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.kooperation": [
      "Lernhandlung act.negotiate",
      "kooperative Kernbedingung (F20)"
     ],
-    "zweck.anwendung": [
-     "Name: fall"
-    ],
-    "zweck.einstieg": [
-     "Lernfunktion orientierung",
-     "Lernstand state.prior_knowledge_activated"
+    "zweck.uebung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -7275,7 +8310,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Teams sichern eine Antwort so, dass jedes Mitglied sie begründen kann: Kooperation und Festigung; Anwendung und Einstieg sind aus der Beschreibung nicht gedeckt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.kooperation",
+      "zweck.anwendung",
+      "zweck.einstieg"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "one-minute-paper": {
    "kennung": "one-minute-paper",
@@ -7315,8 +8364,8 @@
   "open-space": {
    "kennung": "open-space",
    "name": "Open-Space-Konferenz",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Abgleich: Baugleich mit Barcamp: Marktplatz und selbstorganisierte Sessions sind ein methodenneutraler Rahmen, die Sessions werden mit anderen Methoden gefüllt.",
    "zwecke": [
     "zweck.organisation",
     "zweck.diskurs"
@@ -7343,13 +8392,26 @@
    },
    "ebene": "ebene.block",
    "dauer_typisch_min": 360,
-   "ansatz": null,
+   "ansatz": "ansatz.wahl",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "selbstorganisierte Konferenz"
+   "korrektur_grund": "selbstorganisierte Konferenz",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Baugleich mit Barcamp: Marktplatz und selbstorganisierte Sessions sind ein methodenneutraler Rahmen, die Sessions werden mit anderen Methoden gefüllt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.diskurs"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "osborn-checkliste": {
    "kennung": "osborn-checkliste",
@@ -7393,9 +8455,9 @@
    "zwecke": [
     "zweck.kooperation",
     "zweck.darbietung",
-    "zweck.erarbeitung"
+    "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.kooperation": [
      "kooperative Kernbedingung (F20)"
@@ -7404,10 +8466,8 @@
      "Lernfunktion erwerb",
      "Lernhandlung act.listen_watch"
     ],
-    "zweck.erarbeitung": [
-     "Lernfunktion erwerb",
-     "Lernhandlung act.analyse",
-     "Lernhandlung act.compare"
+    "zweck.uebung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -7429,7 +8489,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Nach dem Vormachen lösen die Paare eine ähnliche Aufgabe; das ist Üben an Musteraufgaben, keine Erarbeitung.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.kooperation",
+      "zweck.darbietung",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "papiercomputer": {
    "kennung": "papiercomputer",
@@ -7547,17 +8621,11 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.erarbeitung",
     "zweck.kooperation",
     "zweck.einstieg"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.describe",
-     "Lernhandlung act.explain"
-    ],
     "zweck.kooperation": [
      "kooperative Kernbedingung (F20)"
     ],
@@ -7582,7 +8650,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Strukturierter Austausch zu zweit ohne Erschließen neuer Inhalte; Erarbeitung war nur Auffangzweck, Kooperation ist der Hauptzweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.kooperation",
+      "zweck.einstieg"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "partnerpuzzle": {
    "kennung": "partnerpuzzle",
@@ -7590,19 +8672,19 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.erarbeitung",
-    "zweck.kooperation"
+    "zweck.kooperation",
+    "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.kooperation": [
+     "kooperative Kernbedingung (F20)"
+    ],
     "zweck.erarbeitung": [
      "Lernfunktion erwerb",
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse",
      "Lernhandlung act.explain"
-    ],
-    "zweck.kooperation": [
-     "kooperative Kernbedingung (F20)"
     ]
    },
    "punkte": {
@@ -7623,7 +8705,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Baugleich zum Gruppenpuzzle (gegenseitig erklären); die kooperative Struktur ist der Hauptzweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "pecha-kucha": {
    "kennung": "pecha-kucha",
@@ -7708,10 +8803,9 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.reflexion",
-    "zweck.lernstand",
-    "zweck.anwendung"
+    "zweck.lernstand"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.reflexion": [
      "Lernfunktion metakognition",
@@ -7723,10 +8817,6 @@
      "Lernfunktion diagnose",
      "Lernhandlung act.give_feedback",
      "Lernstand state.learning_diagnosed"
-    ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernstand state.transfer_shown"
     ]
    },
    "punkte": {
@@ -7743,7 +8833,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Reine Feedbackform; Anwendung auf Fälle, Probleme oder Produkte ist nicht gedeckt (gleich wie beim Peer Assessment).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.reflexion",
+      "zweck.lernstand",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "peer-instruction": {
    "kennung": "peer-instruction",
@@ -8007,25 +9111,14 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.diskurs",
-    "zweck.anwendung",
-    "zweck.erarbeitung"
+    "zweck.diskurs"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.diskurs": [
      "Lernhandlung act.ask",
      "Lernhandlung act.judge",
      "Name: debatte"
-    ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernhandlung act.plan",
-     "Lernstand state.transfer_shown"
-    ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.analyse"
     ]
    },
    "punkte": {
@@ -8044,7 +9137,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Reine Diskussionsform mit Perspektivwechsel; Anwendung ist nicht gedeckt, Erarbeitung beträfe nur die Vorbereitung.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.diskurs",
+      "zweck.anwendung",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "pomodoro-lernzyklus": {
    "kennung": "pomodoro-lernzyklus",
@@ -8089,10 +9196,14 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
+    "zweck.diskurs",
     "zweck.einstieg"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.diskurs": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.einstieg": [
      "Lernfunktion orientierung",
      "Lernstand state.prior_knowledge_activated"
@@ -8113,7 +9224,19 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Standpunkte beziehen, erläutern und mit dem Gegenpol austauschen ist Diskurs; dieser Zweck fehlte.; Abgleich: Baugleich mit Vier-Ecken-Methode und Ampelspiel (räumliche Positionierung zu einer These mit Begründung), dort Hauptzweck Diskurs.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.einstieg"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "poster-session": {
    "kennung": "poster-session",
@@ -8121,11 +9244,15 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
+    "zweck.gestaltung",
     "zweck.darbietung",
     "zweck.anwendung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.gestaltung": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.darbietung": [
      "Name: vortrag"
     ],
@@ -8152,7 +9279,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Lernende gestalten und verteidigen ein Produkt (Produktaufgabe, Medienproduktion); Darbietung war nur Namenstreffer und ist nachrangig.; Abgleich: Baugleich mit Lernplakat und Posterpräsentation (Poster gestalten und im Kurzvortrag vertreten); Hauptzweck und Reihenfolge angeglichen.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.darbietung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "praxisauftrag-arbeitsplatz": {
    "kennung": "praxisauftrag-arbeitsplatz",
@@ -8197,25 +9337,13 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.diskurs",
-    "zweck.erarbeitung",
-    "zweck.anwendung"
+    "zweck.diskurs"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.diskurs": [
      "Lernhandlung act.justify",
      "Name: debatte"
-    ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.describe",
-     "Lernhandlung act.investigate"
-    ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernhandlung act.plan",
-     "Lernstand state.transfer_shown"
     ]
    },
    "punkte": {
@@ -8236,13 +9364,27 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Reine Debattenform; Anwendung ist nicht gedeckt, Erarbeitung beträfe allenfalls die Vorbereitung.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.diskurs",
+      "zweck.erarbeitung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "problemorientiertes-lernen": {
    "kennung": "problemorientiertes-lernen",
    "name": "Problemorientiertes Lernen (POL / PBL)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: POL ist das Rahmenformat, dessen Schritte erst durch ein Verfahren wie den Siebensprung und frei gewählte Recherche- und Sicherungsmethoden gefüllt werden; daher Gerüst mit problemlösendem Ansatz.",
    "zwecke": [
     "zweck.erarbeitung",
     "zweck.anwendung"
@@ -8272,12 +9414,25 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 600,
-   "ansatz": null,
+   "ansatz": "ansatz.problem",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "POL ist das Rahmenformat, dessen Schritte erst durch ein Verfahren wie den Siebensprung und frei gewählte Recherche- und Sicherungsmethoden gefüllt werden; daher Gerüst mit problemlösendem Ansatz.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "productive-failure": {
    "kennung": "productive-failure",
@@ -8367,10 +9522,14 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
+    "zweck.erarbeitung",
     "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernhandlung act.recall",
@@ -8391,7 +9550,19 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Ein Lernprogramm vermittelt neuen Stoff in kleinen Informationseinheiten (angeleitete Erarbeitung); die Kontrollfragen festigen nur begleitend.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "projektmethode": {
    "kennung": "projektmethode",
@@ -8477,18 +9648,14 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.erarbeitung",
-    "zweck.lernstand",
     "zweck.anwendung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse",
      "Lernhandlung act.compare"
-    ],
-    "zweck.lernstand": [
-     "Name: quiz"
     ],
     "zweck.anwendung": [
      "Lernfunktion anwendung",
@@ -8512,7 +9679,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Geprüft werden Quellen, nicht Lernstände; Lernstand war ein Namenstreffer (Prüfung, Kriterien).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.lernstand",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "quellenkritik-faktencheck": {
    "kennung": "quellenkritik-faktencheck",
@@ -8520,24 +9701,20 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.anwendung",
     "zweck.erarbeitung",
-    "zweck.lernstand"
+    "zweck.anwendung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernfunktion problemloesen",
-     "Lernstand state.transfer_shown"
-    ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse",
      "Lernhandlung act.compare"
     ],
-    "zweck.lernstand": [
-     "Name: quiz"
+    "zweck.anwendung": [
+     "Lernfunktion anwendung",
+     "Lernfunktion problemloesen",
+     "Lernstand state.transfer_shown"
     ]
    },
    "punkte": {
@@ -8555,7 +9732,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Geprüft werden Quellen, nicht Lernstände; Lernstand war ein Namenstreffer (Check, Bewertung).; Abgleich: Baugleich mit der kriteriengeleiteten Quellen- und Informationsprüfung; Hauptzweck dort Erarbeitung (Analysieren und Interpretieren). Reihenfolge angeglichen.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.erarbeitung",
+      "zweck.lernstand"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "redestabrunde": {
    "kennung": "redestabrunde",
@@ -8781,10 +9972,9 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.erfahrung",
-    "zweck.anwendung",
-    "zweck.erarbeitung"
+    "zweck.anwendung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.erfahrung": [
      "Lernhandlung act.observe",
@@ -8795,10 +9985,6 @@
      "Lernfunktion anwendung",
      "Lernhandlung act.plan",
      "Lernstand state.transfer_shown"
-    ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.analyse"
     ]
    },
    "punkte": {
@@ -8819,7 +10005,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Im Rollenspiel wird gehandelt und ausgewertet, nicht neuer Inhalt erschlossen; Erarbeitung war Auffangzweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erfahrung",
+      "zweck.anwendung",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "rosenshine-daily-review": {
    "kennung": "rosenshine-daily-review",
@@ -8867,14 +10067,16 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.erarbeitung"
+    "zweck.uebung",
+    "zweck.orientierung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.analyse",
-     "Lernhandlung act.describe"
+    "zweck.uebung": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
+    "zweck.orientierung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -8888,7 +10090,19 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Vorgegebene Redemittel sind eine Strukturhilfe, mit der Sprachhandlungen bis zum freien Formulieren eingeübt werden; Lernende erschließen dabei nichts Neues.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "scaffolding-hilfen": {
    "kennung": "scaffolding-hilfen",
@@ -9164,18 +10378,17 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.reflexion",
-    "zweck.lernstand"
+    "zweck.organisation"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.reflexion": [
      "Lernfunktion metakognition",
      "Lernhandlung act.monitor_adjust",
      "Lernstand state.learning_reflected"
     ],
-    "zweck.lernstand": [
-     "Lernfunktion diagnose",
-     "Lernstand state.learning_diagnosed"
+    "zweck.organisation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -9185,14 +10398,27 @@
     "zweck.anwendung": 1,
     "zweck.organisation": 1
    },
-   "ebene": "ebene.stunde",
+   "ebene": "ebene.phase",
    "dauer_typisch_min": 30,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Coaching zu Lernzielen, Zeitplanung und Vereinbarungen ist Lernorganisation, keine Lernstandserhebung; kurze Gespräche von 30 min sind Phase, nicht Stunde.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.reflexion",
+      "zweck.lernstand"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "schuelerlabor-frei": {
    "kennung": "schuelerlabor-frei",
@@ -9318,8 +10544,8 @@
   "selbstorganisiertes-lernen": {
    "kennung": "selbstorganisiertes-lernen",
    "name": "Selbstorganisiertes Lernen (SOL)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: SOL ist ein Rahmenkonzept, dessen Sandwich-Phasen mit anderen Methoden (Advance Organizer, kooperative Sicherung) gefüllt werden; mit regelmäßiger Selbstkontrolle über mehrere Termine ist es eine Einheit, kein einzelner Block.",
    "zwecke": [
     "zweck.organisation",
     "zweck.reflexion"
@@ -9346,21 +10572,34 @@
     "zweck.lernstand": 1,
     "zweck.organisation": 1
    },
-   "ebene": "ebene.block",
+   "ebene": "ebene.einheit",
    "dauer_typisch_min": 360,
-   "ansatz": null,
+   "ansatz": "ansatz.selbstreguliert",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Organisationsform"
+   "korrektur_grund": "Organisationsform",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "SOL ist ein Rahmenkonzept, dessen Sandwich-Phasen mit anderen Methoden (Advance Organizer, kooperative Sicherung) gefüllt werden; mit regelmäßiger Selbstkontrolle über mehrere Termine ist es eine Einheit, kein einzelner Block.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "service-learning": {
    "kennung": "service-learning",
    "name": "Service Learning (Lernen durch Engagement)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Abgleich: Langzeit-Rahmenformat wie Projektmethode und FREI DAY: Unterrichtsanteil, Engagementprojekt und Reflexion werden jeweils mit anderen Methoden gefüllt. Erfahrung, Auswertung und Übertragung wechseln sich ab.",
    "zwecke": [
     "zweck.anwendung",
     "zweck.erfahrung",
@@ -9396,37 +10635,51 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 1800,
-   "ansatz": null,
+   "ansatz": "ansatz.erfahrung",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Engagement mit Reflexion"
+   "korrektur_grund": "Engagement mit Reflexion",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Langzeit-Rahmenformat wie Projektmethode und FREI DAY: Unterrichtsanteil, Engagementprojekt und Reflexion werden jeweils mit anderen Methoden gefüllt. Erfahrung, Auswertung und Übertragung wechseln sich ab.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.erfahrung",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "siebensprung-pbl": {
    "kennung": "siebensprung-pbl",
    "name": "Siebensprung (Maastrichter PBL-Verfahren)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Abgleich: Dasselbe Verfahren wie Problemorientiertes Lernen (Gerüst, problemlösend); die Selbststudienphase wird mit anderen Methoden gefüllt. Hauptzweck an POL angeglichen.",
    "zwecke": [
-    "zweck.anwendung",
     "zweck.erarbeitung",
+    "zweck.anwendung",
     "zweck.kooperation"
    ],
-   "zweck_quelle": "korrigiert",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernfunktion problemloesen",
-     "Lernhandlung act.plan",
-     "Lernstand state.transfer_shown"
-    ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse",
      "Lernhandlung act.explain",
      "Lernstand state.problem_explored"
+    ],
+    "zweck.anwendung": [
+     "Lernfunktion anwendung",
+     "Lernfunktion problemloesen",
+     "Lernhandlung act.plan",
+     "Lernstand state.transfer_shown"
     ],
     "zweck.kooperation": []
    },
@@ -9443,13 +10696,27 @@
    },
    "ebene": "ebene.block",
    "dauer_typisch_min": 270,
-   "ansatz": null,
+   "ansatz": "ansatz.problem",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Problemfall in der Gruppe"
+   "korrektur_grund": "Problemfall in der Gruppe",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Dasselbe Verfahren wie Problemorientiertes Lernen (Gerüst, problemlösend); die Selbststudienphase wird mit anderen Methoden gefüllt. Hauptzweck an POL angeglichen.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.erarbeitung",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "simulation-globale": {
    "kennung": "simulation-globale",
@@ -9459,9 +10726,9 @@
    "zwecke": [
     "zweck.anwendung",
     "zweck.erfahrung",
-    "zweck.erarbeitung"
+    "zweck.gestaltung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.anwendung": [
      "Lernfunktion anwendung",
@@ -9472,10 +10739,8 @@
     "zweck.erfahrung": [
      "Name: planspiel"
     ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.compare",
-     "Lernhandlung act.describe"
+    "zweck.gestaltung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -9496,7 +10761,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Die Gruppe erfindet und inszeniert Ort, Rollen und Produkte (Gestaltung); Erarbeitung neuer Inhalte ist nicht beschrieben und war Auffangzweck.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.erfahrung",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "simulationsspiel-digital": {
    "kennung": "simulationsspiel-digital",
@@ -9694,19 +10973,19 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.uebung",
-    "zweck.anwendung"
+    "zweck.anwendung",
+    "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.anwendung": [
+     "Lernfunktion anwendung",
+     "Lernstand state.transfer_shown"
+    ],
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernhandlung act.perform_movement",
      "Lernstand state.procedure_fluent"
-    ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernstand state.transfer_shown"
     ]
    },
    "punkte": {
@@ -9723,7 +11002,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Die bereits geübte Technik wird unter Spielbedingungen angewendet (Transfer); Anwendung ist der Hauptzweck, Übung nachrangig.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "spiral-wiederholung": {
    "kennung": "spiral-wiederholung",
@@ -9870,10 +11162,9 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.erfahrung",
-    "zweck.erarbeitung",
-    "zweck.anwendung"
+    "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.erfahrung": [
      "Lernhandlung act.observe",
@@ -9883,10 +11174,6 @@
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse",
      "Lernhandlung act.compare"
-    ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernstand state.transfer_shown"
     ]
    },
    "punkte": {
@@ -9904,13 +11191,27 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Szenisches Darstellen und Deuten tragen Erfahrung und Erarbeitung; eine Übertragung auf Fälle, Probleme oder Produkte (Anwendung) ist nicht beschrieben.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erfahrung",
+      "zweck.erarbeitung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "station-rotation-blended": {
    "kennung": "station-rotation-blended",
    "name": "Station-Rotation-Modell",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Die drei Stationen (Instruktion, digitales Lernen, kollaborative Anwendung) werden erst mit anderen Methoden gefüllt; als Blended-Rotationsmodell ein Gerüst mit verzahnten Online- und Präsenzanteilen.",
    "zwecke": [
     "zweck.organisation",
     "zweck.uebung"
@@ -9937,13 +11238,26 @@
    },
    "ebene": "ebene.stunde",
    "dauer_typisch_min": 60,
-   "ansatz": null,
+   "ansatz": "ansatz.flexibel",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Rotationsmodell"
+   "korrektur_grund": "Rotationsmodell",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Die drei Stationen (Instruktion, digitales Lernen, kollaborative Anwendung) werden erst mit anderen Methoden gefüllt; als Blended-Rotationsmodell ein Gerüst mit verzahnten Online- und Präsenzanteilen.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "stationenlernen": {
    "kennung": "stationenlernen",
@@ -10036,18 +11350,13 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.erfahrung",
-    "zweck.erarbeitung",
     "zweck.anwendung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.erfahrung": [
      "Lernhandlung act.observe",
      "Name: rollenspiel"
-    ],
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.analyse"
     ],
     "zweck.anwendung": [
      "Lernfunktion anwendung",
@@ -10067,7 +11376,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Im Spontanspiel wird nichts Neues selbst erschlossen; Erarbeitung war nur Auffangzweck, es tragen szenisches Spiel und das Ausgestalten einer Situation.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erfahrung",
+      "zweck.erarbeitung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "stop-motion-erklaerfilm": {
    "kennung": "stop-motion-erklaerfilm",
@@ -10111,22 +11434,21 @@
   "storyline-methode": {
    "kennung": "storyline-methode",
    "name": "Storyline-Methode",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Themenneutrale Rahmenerzählung über eine ganze Reihe, deren Erarbeitungsphasen mit anderen Methoden gefüllt werden; Einstieg kann nicht Hauptzweck einer Einheit sein, das Entwickeln und Visualisieren von Schauplatz und Figuren ist Gestaltung.",
    "zwecke": [
-    "zweck.einstieg",
     "zweck.erarbeitung",
+    "zweck.gestaltung",
     "zweck.anwendung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.einstieg": [
-     "Lernfunktion orientierung",
-     "Lernstand state.prior_knowledge_activated"
-    ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.investigate"
+    ],
+    "zweck.gestaltung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
     "zweck.anwendung": [
      "Lernfunktion anwendung",
@@ -10144,12 +11466,26 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 600,
-   "ansatz": null,
+   "ansatz": "ansatz.projekt",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Themenneutrale Rahmenerzählung über eine ganze Reihe, deren Erarbeitungsphasen mit anderen Methoden gefüllt werden; Einstieg kann nicht Hauptzweck einer Einheit sein, das Entwickeln und Visualisieren von Schauplatz und Figuren ist Gestaltung.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.einstieg",
+      "zweck.erarbeitung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "storytelling": {
    "kennung": "storytelling",
@@ -10195,9 +11531,9 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.reflexion",
-    "zweck.orientierung"
+    "zweck.organisation"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.reflexion": [
      "Lernfunktion metakognition",
@@ -10205,8 +11541,8 @@
      "Lernstand state.learning_reflected",
      "Name: lerntagebuch"
     ],
-    "zweck.orientierung": [
-     "Name: advance organizer"
+    "zweck.organisation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -10225,7 +11561,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Orientierung und Vorstrukturierung von Inhalten findet nicht statt; die Gruppe vereinbart ein Vorhaben für die nächste Zusammenarbeit, das ist Lernorganisation (Vereinbarungen).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.reflexion",
+      "zweck.orientierung"
+     ],
+     "ebene": "ebene.aufgabe",
+     "ansatz": null
+    }
+   }
   },
   "strukturierte-kontroverse": {
    "kennung": "strukturierte-kontroverse",
@@ -10274,10 +11623,9 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.orientierung",
-    "zweck.erarbeitung",
-    "zweck.lernstand"
+    "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.orientierung": [
      "Name: advance organizer"
@@ -10286,10 +11634,6 @@
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse",
      "Lernhandlung act.compare"
-    ],
-    "zweck.lernstand": [
-     "Lernfunktion diagnose",
-     "Lernstand state.misconceptions_visible"
     ]
    },
    "punkte": {
@@ -10308,7 +11652,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Begriffe ordnen und Beziehungen begründen trägt Orientierung und Begriffsbildung; eine Lernstandserhebung oder Beurteilung ist in den Schritten nicht angelegt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.orientierung",
+      "zweck.erarbeitung",
+      "zweck.lernstand"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "stummer-impuls": {
    "kennung": "stummer-impuls",
@@ -10428,23 +11786,16 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.erarbeitung",
-    "zweck.anwendung",
-    "zweck.reflexion"
+    "zweck.diskurs",
+    "zweck.erfahrung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.erarbeitung": [
-     "Lernfunktion verstehen",
-     "Lernhandlung act.analyse"
+    "zweck.diskurs": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernstand state.transfer_shown"
-    ],
-    "zweck.reflexion": [
-     "Lernfunktion metakognition",
-     "Lernstand state.learning_reflected"
+    "zweck.erfahrung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -10461,7 +11812,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Kern ist der Perspektivwechsel im gespielten Dialog (Diskurs, Rollenspiel); Erarbeitung und Anwendung waren Auffangzwecke, und die Auswertung der Argumente ist keine Reflexion des eigenen Lernens.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.anwendung",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "swot-analyse": {
    "kennung": "swot-analyse",
@@ -10469,20 +11834,20 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.anwendung",
-    "zweck.erarbeitung"
+    "zweck.erarbeitung",
+    "zweck.anwendung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernfunktion problemloesen",
-     "Lernstand state.transfer_shown"
-    ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse",
      "Lernhandlung act.compare"
+    ],
+    "zweck.anwendung": [
+     "Lernfunktion anwendung",
+     "Lernfunktion problemloesen",
+     "Lernstand state.transfer_shown"
     ]
    },
    "punkte": {
@@ -10499,7 +11864,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Analyseraster wie Kraftfeldanalyse, CATWOE, Relevanzbaum, Ishikawa und Papiercomputer, die alle Erarbeitung (Analysieren) als Hauptzweck führen.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "synektik": {
    "kennung": "synektik",
@@ -10686,21 +12064,18 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.uebung",
     "zweck.kooperation",
+    "zweck.anwendung",
     "zweck.lernstand"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.uebung": [
-     "Lernfunktion konsolidierung",
-     "Lernhandlung act.execute_procedure",
-     "Lernhandlung act.recall",
-     "Lernstand state.knowledge_consolidated"
-    ],
     "zweck.kooperation": [
      "Lernhandlung act.negotiate",
      "kooperative Kernbedingung (F20)"
+    ],
+    "zweck.anwendung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ],
     "zweck.lernstand": [
      "Lernfunktion diagnose",
@@ -10726,7 +12101,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "TBL ist eine kooperative Struktur mit festen Teams, deren Schwerpunkt die gemeinsame Fallentscheidung (4S-Anwendung) ist; die Tests sichern die Vorbereitung (Lernstand), Übung und Festigung ist nicht der Kern.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung",
+      "zweck.kooperation",
+      "zweck.lernstand"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "teil-ganz-ueben": {
    "kennung": "teil-ganz-ueben",
@@ -10969,14 +12358,28 @@
     "zweck.lernstand": 1,
     "zweck.organisation": 1
    },
-   "ebene": "ebene.block",
+   "ebene": "ebene.einheit",
    "dauer_typisch_min": 360,
    "ansatz": null,
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Kurze, wiederkehrende Einheiten mit Auswertung in der Folgeeinheit verteilen sich über Wochen; das ist kein zusammenhängender Block, sondern eine Reihe.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung",
+      "zweck.darbietung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "transferauftrag-variation": {
    "kennung": "transferauftrag-variation",
@@ -11052,18 +12455,16 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.anwendung",
-    "zweck.erarbeitung"
+    "zweck.erarbeitung",
+    "zweck.kooperation"
    ],
-   "zweck_quelle": "korrigiert",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernfunktion problemloesen",
-     "Lernhandlung act.plan"
-    ],
     "zweck.erarbeitung": [
      "Lernhandlung act.compare"
+    ],
+    "zweck.kooperation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -11084,7 +12485,20 @@
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "ohne kooperative Struktur"
+   "korrektur_grund": "ohne kooperative Struktur",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Ein offener Arbeitsauftrag zu einem Thema ist keine Übertragung auf Fälle oder Produkte; getragen wird die Phase von gemeinsamer Erarbeitung in der Gruppe mit selbst organisierter Arbeitsteilung (Kooperation, mangels Struktur nachrangig).",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "ursache-wirkungs-diagramm": {
    "kennung": "ursache-wirkungs-diagramm",
@@ -11156,10 +12570,14 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
+    "zweck.darbietung",
     "zweck.erarbeitung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.darbietung": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.analyse",
@@ -11178,7 +12596,19 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Lehrkraftgesteuerte Instruktionsphase: Die kanonische Lösung wird im Vergleich eingeführt und zusammengefasst (Darbietung, Lösungsbeispiele); das Herausarbeiten von Stärken und Grenzen der Versuche ist der nachrangige Erarbeitungsanteil.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "verschachteltes-ueben": {
    "kennung": "verschachteltes-ueben",
@@ -11186,10 +12616,9 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
-    "zweck.uebung",
-    "zweck.anwendung"
+    "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
@@ -11197,10 +12626,6 @@
      "Lernstand state.knowledge_consolidated",
      "Lernstand state.procedure_fluent",
      "Name: wiederhol"
-    ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernstand state.transfer_shown"
     ]
    },
    "punkte": {
@@ -11218,7 +12643,20 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Gemischtes Üben bereits eingeführter Verfahren samt Besprechung von Verwechslungsfehlern ist reine Übung und Festigung; eine Übertragung auf neue Fälle oder Produkte findet nicht statt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "vier-ecken-methode": {
    "kennung": "vier-ecken-methode",
@@ -11227,10 +12665,9 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.diskurs",
-    "zweck.einstieg",
-    "zweck.lernstand"
+    "zweck.einstieg"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.diskurs": [
      "Lernhandlung act.judge",
@@ -11240,10 +12677,6 @@
     "zweck.einstieg": [
      "Lernfunktion orientierung",
      "Lernstand state.prior_knowledge_activated"
-    ],
-    "zweck.lernstand": [
-     "Lernfunktion diagnose",
-     "Lernstand state.misconceptions_visible"
     ]
    },
    "punkte": {
@@ -11261,7 +12694,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Positionieren und Begründen zu Thesen ist Meinungsbildung und Diskurs; ein Lernstand wird dabei weder erhoben noch beurteilt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.diskurs",
+      "zweck.einstieg",
+      "zweck.lernstand"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "vier-stufen-methode": {
    "kennung": "vier-stufen-methode",
@@ -11269,10 +12716,14 @@
    "klasse": "klasse.methode",
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
+    "zweck.darbietung",
     "zweck.uebung"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
+    "zweck.darbietung": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
     "zweck.uebung": [
      "Lernfunktion konsolidierung",
      "Lernhandlung act.execute_procedure",
@@ -11296,7 +12747,19 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Die Unterweisung lebt vom Vormachen und Erklären durch die Ausbilderin oder den Ausbilder (Vormachen und Modellieren); dieser Oberzweck fehlte, das Üben folgt erst daraus.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.stunde",
+     "ansatz": null
+    }
+   }
   },
   "vokabeltest-kurzkontrolle": {
    "kennung": "vokabeltest-kurzkontrolle",
@@ -11343,10 +12806,9 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.lernstand",
-    "zweck.reflexion",
-    "zweck.darbietung"
+    "zweck.reflexion"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.lernstand": [
      "Lernfunktion diagnose",
@@ -11357,9 +12819,6 @@
     "zweck.reflexion": [
      "Lernhandlung act.give_feedback",
      "Name: feedback"
-    ],
-    "zweck.darbietung": [
-     "Name: vortrag"
     ]
    },
    "punkte": {
@@ -11380,7 +12839,21 @@
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Darbietung stammt nur aus dem Namenstreffer Vorführung; Lernende zeigen Geübtes und erhalten kriteriengeleitete Peer-Rückmeldung, es wird nichts instruiert.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.lernstand",
+      "zweck.reflexion",
+      "zweck.darbietung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "vorhersage-aufgabe": {
    "kennung": "vorhersage-aufgabe",
@@ -11724,22 +13197,25 @@
   "werkstattunterricht": {
    "kennung": "werkstattunterricht",
    "name": "Werkstattunterricht",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Rahmenformat aus Pflicht- und Wahlaufträgen, Werkstattpass und Konferenzen; die Aufträge selbst werden mit anderen Methoden gefüllt. Experimentier- und Forschungsaufträge tragen Erfahrung und Handlung, die Wahlstruktur Lernorganisation; Anwendung ist nicht belegt.",
    "zwecke": [
     "zweck.erarbeitung",
-    "zweck.anwendung"
+    "zweck.erfahrung",
+    "zweck.organisation"
    ],
-   "zweck_quelle": "abgeleitet",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.erarbeitung": [
      "Lernfunktion verstehen",
      "Lernhandlung act.explain",
      "Lernhandlung act.investigate"
     ],
-    "zweck.anwendung": [
-     "Lernfunktion anwendung",
-     "Lernstand state.transfer_shown"
+    "zweck.erfahrung": [
+     "Nachprüfung an der Methodenbeschreibung"
+    ],
+    "zweck.organisation": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -11755,12 +13231,25 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 600,
-   "ansatz": null,
+   "ansatz": "ansatz.wahl",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Rahmenformat aus Pflicht- und Wahlaufträgen, Werkstattpass und Konferenzen; die Aufträge selbst werden mit anderen Methoden gefüllt. Experimentier- und Forschungsaufträge tragen Erfahrung und Handlung, die Wahlstruktur Lernorganisation; Anwendung ist nicht belegt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.erarbeitung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "wiki-kollaboration": {
    "kennung": "wiki-kollaboration",
@@ -11789,7 +13278,7 @@
     "zweck.diskurs": 1,
     "zweck.lernstand": 1
    },
-   "ebene": "ebene.block",
+   "ebene": "ebene.einheit",
    "dauer_typisch_min": 360,
    "ansatz": null,
    "pattern": false,
@@ -11797,7 +13286,20 @@
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "gemeinsam Texte gestalten"
+   "korrektur_grund": "gemeinsam Texte gestalten",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Das Wiki wächst laut Beschreibung über eine Unterrichtsreihe hinweg (Entwurf, Peer-Review, Überarbeitung an mehreren Terminen); das ist Einheit, kein zusammenhängender Block.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.gestaltung",
+      "zweck.kooperation"
+     ],
+     "ebene": "ebene.block",
+     "ansatz": null
+    }
+   }
   },
   "wirbelgruppe": {
    "kennung": "wirbelgruppe",
@@ -11847,8 +13349,8 @@
   "wochenplanarbeit": {
    "kennung": "wochenplanarbeit",
    "name": "Wochenplanarbeit",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Der Wochenplan gibt nur den Organisationsrahmen (Plan ausgeben, selbst einteilen, Beratung, Bilanz) vor; die Pflicht- und Wahlaufgaben der Arbeitsphase werden mit beliebigen anderen Methoden gefüllt.",
    "zwecke": [
     "zweck.organisation",
     "zweck.uebung",
@@ -11881,12 +13383,26 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 450,
-   "ansatz": null,
+   "ansatz": "ansatz.wahl",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
-   "quelle": "ki_typisierung_3.2.9"
+   "quelle": "ki_typisierung_3.2.9",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Der Wochenplan gibt nur den Organisationsrahmen (Plan ausgeben, selbst einteilen, Beratung, Bilanz) vor; die Pflicht- und Wahlaufgaben der Arbeitsphase werden mit beliebigen anderen Methoden gefüllt.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.organisation",
+      "zweck.uebung",
+      "zweck.reflexion"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "woerterwiese": {
    "kennung": "woerterwiese",
@@ -11895,16 +13411,16 @@
    "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
    "zwecke": [
     "zweck.einstieg",
-    "zweck.uebung"
+    "zweck.orientierung"
    ],
-   "zweck_quelle": "korrigiert",
+   "zweck_quelle": "nachgeprueft",
    "zweck_gruende": {
     "zweck.einstieg": [
      "Lernfunktion orientierung",
      "Lernstand state.prior_knowledge_activated"
     ],
-    "zweck.uebung": [
-     "Lernhandlung act.recall"
+    "zweck.orientierung": [
+     "Nachprüfung an der Methodenbeschreibung"
     ]
    },
    "punkte": {
@@ -11924,7 +13440,20 @@
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Wortschatz sammeln"
+   "korrektur_grund": "Wortschatz sammeln",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Die Wörterwiese aktiviert Vorwissen und entlastet die folgende Phase sprachlich vor (Begriffe ordnen, sichtbare Sprachhilfe); geübt oder gefestigt wird dabei nichts.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.einstieg",
+      "zweck.uebung"
+     ],
+     "ebene": "ebene.phase",
+     "ansatz": null
+    }
+   }
   },
   "world-cafe": {
    "kennung": "world-cafe",
@@ -12115,8 +13644,8 @@
   "zukunftskonferenz": {
    "kennung": "zukunftskonferenz",
    "name": "Zukunftskonferenz (Future Search)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Abgleich: Mehrphasiges Großgruppenformat wie die Zukunftswerkstatt; die Phasen werden mit anderen Methoden gefüllt und münden in gemeinsame Handlungsschritte.",
    "zwecke": [
     "zweck.anwendung",
     "zweck.diskurs"
@@ -12146,19 +13675,32 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 480,
-   "ansatz": null,
+   "ansatz": "ansatz.projekt",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Großgruppenverfahren"
+   "korrektur_grund": "Großgruppenverfahren",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Mehrphasiges Großgruppenformat wie die Zukunftswerkstatt; die Phasen werden mit anderen Methoden gefüllt und münden in gemeinsame Handlungsschritte.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.anwendung",
+      "zweck.diskurs"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "zukunftswerkstatt": {
    "kennung": "zukunftswerkstatt",
    "name": "Zukunftswerkstatt (nach Jungk)",
-   "klasse": "klasse.methode",
-   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "klasse": "klasse.geruest",
+   "klasse_grund": "Nachprüfung 2026-12-04: Abgleich: Dreiphasiges Großformat, dessen Phasen erst mit Moderations- und Kreativmethoden (Kartenabfrage, Brainstorming, Projektplanung) gefüllt werden; gleich eingestuft wie Design Thinking.",
    "zwecke": [
     "zweck.gestaltung",
     "zweck.anwendung"
@@ -12186,13 +13728,26 @@
    },
    "ebene": "ebene.einheit",
    "dauer_typisch_min": 600,
-   "ansatz": null,
+   "ansatz": "ansatz.projekt",
    "pattern": false,
    "probleme": [],
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9",
-   "korrektur_grund": "Kritik, Fantasie, Umsetzung"
+   "korrektur_grund": "Kritik, Fantasie, Umsetzung",
+   "nachpruefung": {
+    "stand": "2026-12-04",
+    "grund": "Abgleich: Dreiphasiges Großformat, dessen Phasen erst mit Moderations- und Kreativmethoden (Kartenabfrage, Brainstorming, Projektplanung) gefüllt werden; gleich eingestuft wie Design Thinking.",
+    "vorher": {
+     "klasse": "klasse.methode",
+     "zwecke": [
+      "zweck.gestaltung",
+      "zweck.anwendung"
+     ],
+     "ebene": "ebene.einheit",
+     "ansatz": null
+    }
+   }
   },
   "zwei-sterne-ein-wunsch": {
    "kennung": "zwei-sterne-ein-wunsch",

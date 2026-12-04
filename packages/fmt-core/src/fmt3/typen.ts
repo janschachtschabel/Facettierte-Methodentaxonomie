@@ -463,7 +463,10 @@ export interface Typisierung3 {
   /** ein bis drei Oberzwecke (instrument_purposes); der erste ist der Hauptzweck */
   zwecke: string[];
   /** abgeleitet aus Merkmalen oder von der KI korrigiert */
+  /** abgeleitet, korrigiert (Paket 3.2.9) oder nachgeprueft (Nachprüfung der App, 2026-12-04) */
   zweck_quelle: string;
+  /** Nachprüfung an der Methodenbeschreibung: Grund und die Werte davor. */
+  nachpruefung?: { stand: string; grund: string; vorher: { klasse: string; zwecke: string[]; ebene: string; ansatz: string | null } };
   zweck_gruende: Record<string, string[]>;
   korrektur_grund?: string;
   /** Handlungsebene (action_levels) */
