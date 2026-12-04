@@ -781,8 +781,14 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   const fachbereich = args.fachbereich || fachbereichAusFach(store, args.fach, stufe);
   if (fachbereich) matchReq.fachbereich = fachbereich;
   // M1 (Musterszenarien 2026-12-03): the learning action of FMT 3.0 orders the methods of each chain step.
+  // Without a stated action, the one the text names orders them as well (Lesetest 2026-12-04).
   if (!matchReq.bevorzugt?.length) {
-    const bevorzugt = bevorzugtNachHandlung(store, args);
+    // Stated fields are checked as before (an unknown or lone handlung2 is an input error).
+    const angegeben = args.handlung != null || args.handlung2 != null;
+    const gelesen = angegeben ? {} : store.matcher.lesen(args.text).kriterien;
+    const bekannt = (x: unknown) => (typeof x === 'string' && store.fmt3.suche.aktionen.has(x) ? x : undefined);
+    const handlungen = angegeben ? args : { handlung: bekannt(gelesen.handlung), handlung2: bekannt(gelesen.handlung) && bekannt(gelesen.handlung2) };
+    const bevorzugt = bevorzugtNachHandlung(store, handlungen);
     if (bevorzugt.length) matchReq.bevorzugt = bevorzugt;
   }
   let matched = store.matcher.zuordnen(matchReq);

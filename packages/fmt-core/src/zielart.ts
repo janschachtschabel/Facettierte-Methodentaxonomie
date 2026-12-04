@@ -150,8 +150,9 @@ export function traegtBegleitziel(
 /**
  * Goal kind (and approach) a learning action of FMT 3.0 (F03, vocabulary actions) stands for (Szenariotest Runde 2,
  * Vorschlag 1). Used when the request states a learning action but no goal kind: the action then chooses the chain.
- * Actions without an entry (ask, give_feedback, explain, read, listen_watch, monitor_adjust) fit any chain; so does
- * justify, which means a proof in mathematics or an expert opinion in law as much as a judgement in ethics.
+ * Explaining, reading and taking in a presentation build understanding (konzepte, named as the reason; Lesetest
+ * 2026-12-04). Actions without an entry fit any chain: ask, give_feedback and monitor_adjust accompany other work; justify means a proof in mathematics or an expert opinion in law as much as a
+ * judgement in ethics.
  */
 export const ZIELART_NACH_HANDLUNG: Record<string, { zielart: string; ansatz?: string[]; label: string }> = {
   'act.execute_procedure': { zielart: 'prozeduren', ansatz: ['uebung'], label: 'Verfahren ausführen' },
@@ -163,6 +164,9 @@ export const ZIELART_NACH_HANDLUNG: Record<string, { zielart: string; ansatz?: s
   'act.describe': { zielart: 'konzepte', label: 'Beschreiben' },
   'act.compare': { zielart: 'konzepte', label: 'Vergleichen' },
   'act.analyse': { zielart: 'konzepte', label: 'Analysieren' },
+  'act.explain': { zielart: 'konzepte', label: 'Erklären' },
+  'act.read': { zielart: 'konzepte', label: 'Lesend erschließen' },
+  'act.listen_watch': { zielart: 'konzepte', label: 'Eine Darbietung aufnehmen' },
   'act.judge': { zielart: 'urteilen', label: 'Beurteilen' },
   'act.negotiate': { zielart: 'urteilen', label: 'Aushandeln' },
   'act.create': { zielart: 'gestalten', label: 'Ergebnis gestalten oder herstellen' },

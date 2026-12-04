@@ -1,0 +1,9939 @@
+{
+ "id": "fmt-freitext-goldsatz",
+ "version": "3.2.0",
+ "stand": "2026-12-03",
+ "zweck": "Abnahme eines Freitextlesers; Prüfung mit freitext/pruefe_leser_32.py. Ersetzt goldsatz_3.0.json nicht, sondern trennt, was im Text steht, vom Formular.",
+ "herkunft": "99 Fälle aus goldsatz_3.0.json, jede Angabe am Text geprüft (Feld geaendert), und 100 neue Texte, vor dem ersten Lauf der Szenarien festgelegt.",
+ "regeln": {
+  "angaben": "steht im Text, mit wörtlichem Beleg; wird verlangt",
+  "erlaubt": "Schluss aus dem Text; darf gelesen werden, muss nicht",
+  "formular": "steht nicht im Text; darf nicht gelesen werden",
+  "nicht_abbildbar": "steht im Text, hat im Eingabevertrag keinen Platz; nicht umdeuten, nachfragen",
+  "kritisch": "Verlust einer dieser Kategorien ist ein Fehler"
+ },
+ "achtung": "Eine Person, keine unabhängige Zweitprüfung. Die Zuordnung eines Verbs zu einer Handlung ist eine Festlegung. Konstruierte Texte.",
+ "faelle": [
+  {
+   "id": "entwicklung:S01",
+   "satz": "entwicklung",
+   "text": "Klasse 2, Sachunterricht, Schwimmen und Sinken, 24 Kinder, 45 min, Klassenraum, Kinder sollen selbst ausprobieren",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-2",
+      "beleg": "Klasse 2"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "sachunterricht",
+      "beleg": "Sachunterricht"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "selbst ausprobieren"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Kinder"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "darstellung",
+      "wert": "enaktiv",
+      "beleg": "ausprobieren"
+     },
+     {
+      "kategorie": "raum",
+      "wert": [
+       "schreibplatz",
+       "stellflaeche"
+      ],
+      "beleg": "Klassenraum"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "faehigkeit_lesen",
+     false
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "folgeschritt": {
+    "frage": "Wie viele Lernende nehmen teil?",
+    "antwort": "Korrektur: Es sind 26 Lernende.",
+    "neu": [
+     [
+      "anzahl",
+      26
+     ]
+    ]
+   }
+  },
+  {
+   "id": "entwicklung:S02",
+   "satz": "entwicklung",
+   "text": "Klasse 9 Mathe, lineare Funktionen einführen, Klasse ohne Vorwissen, 45 min, 28",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "vorwissen",
+      "wert": "keins",
+      "beleg": "ohne Vorwissen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 28,
+      "beleg": "28"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "handlung",
+     "act.execute_procedure"
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:S03",
+   "satz": "entwicklung",
+   "text": "Klasse 10 Mathe, Wiederholung vor der Klausur, Vokabeln und Formeln abrufen, 20 min, 30",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-10",
+      "beleg": "Klasse 10"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "abrufen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 20,
+      "beleg": "20 min"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 30,
+      "beleg": "30"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "funktion",
+      "wert": "konsolidierung",
+      "beleg": "Wiederholung"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:S04",
+   "satz": "entwicklung",
+   "text": "Geschichte Klasse 11, Quellen in Expertengruppen erarbeiten und sich gegenseitig erklären, 90 min, 25",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "geschichte",
+      "beleg": "Geschichte"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-11",
+      "beleg": "Klasse 11"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "sich gegenseitig erklären"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "gegenseitig"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 25,
+      "beleg": "25"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     },
+     {
+      "kategorie": "struktur",
+      "wert": "expertengruppen",
+      "beleg": "Expertengruppen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:S05",
+   "satz": "entwicklung",
+   "text": "Englisch Klasse 7, Sprechen üben im Wechsel mit vielen Partnern, 15 min, 26",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "englisch",
+      "beleg": "Englisch"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Klasse 7"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "im Wechsel mit vielen Partnern"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 min"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 26,
+      "beleg": "26"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "Sprechen üben"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:S06",
+   "satz": "entwicklung",
+   "text": "Physik Klasse 8, am Ende der Stunde kurz prüfen, wer Ohmsches Gesetz verstanden hat, 5 min, jede Person einzeln",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "physik",
+      "beleg": "Physik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "nachweis_bezug",
+      "wert": "einzeln",
+      "beleg": "jede Person einzeln"
+     },
+     {
+      "kategorie": "nachweis_zweck",
+      "wert": "diagnose",
+      "beleg": "prüfen, wer Ohmsches Gesetz verstanden hat"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 5,
+      "beleg": "5 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "kurz prüfen"
+     },
+     {
+      "kategorie": "nachweis",
+      "wert": "evidence.response",
+      "beleg": "prüfen"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     27
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ],
+   "folgeschritt": {
+    "frage": "Wie viele Lernende nehmen teil?",
+    "antwort": "Korrektur: Es sind 29 Lernende.",
+    "neu": [
+     [
+      "anzahl",
+      29
+     ]
+    ]
+   }
+  },
+  {
+   "id": "entwicklung:S07",
+   "satz": "entwicklung",
+   "text": "Chemie Klasse 9, Säuren im Fachraum untersuchen, 90 min, 24, Gefahrstoffe",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "chemie",
+      "beleg": "Chemie"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "untersuchen"
+     },
+     {
+      "kategorie": "raum",
+      "wert": [
+       "fachausstattung"
+      ],
+      "beleg": "Fachraum"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24"
+     },
+     {
+      "kategorie": "risiko",
+      "wert": "gefahrstoff",
+      "beleg": "Gefahrstoffe"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "darstellung",
+      "wert": "enaktiv",
+      "beleg": "untersuchen"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "fachausstattung",
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "risiko",
+    "absicht"
+   ],
+   "geaendert": [
+    "raum: [\"fachausstattung\", \"schreibplatz\", \"stellflaeche\"] → [\"fachausstattung\"]"
+   ]
+  },
+  {
+   "id": "entwicklung:S08",
+   "satz": "entwicklung",
+   "text": "Biologie Klasse 8, Lernstationen zu Sinnesorganen, Kinder wählen Reihenfolge, 90 min, 26",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "biologie",
+      "beleg": "Biologie"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "wahl",
+      "wert": "reihenfolge",
+      "beleg": "Kinder wählen Reihenfolge"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 26,
+      "beleg": "26"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "Lernstationen"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:S09",
+   "satz": "entwicklung",
+   "text": "Deutsch Klasse 6, über das eigene Lernen nachdenken, 10 min am Stundenende, 27",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "deutsch",
+      "beleg": "Deutsch"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-6",
+      "beleg": "Klasse 6"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.monitor_adjust",
+      "beleg": "über das eigene Lernen nachdenken"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 min"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 27,
+      "beleg": "27"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:S10",
+   "satz": "entwicklung",
+   "text": "Klasse 1, ohne Lesen und Schreiben, 20 Kinder, 30 min, Zahlen bis 10 abrufen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-1",
+      "beleg": "Klasse 1"
+     },
+     {
+      "kategorie": "faehigkeit_lesen",
+      "wert": false,
+      "beleg": "ohne Lesen und Schreiben"
+     },
+     {
+      "kategorie": "faehigkeit_schreiben",
+      "wert": false,
+      "beleg": "ohne Lesen und Schreiben"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 20,
+      "beleg": "20 Kinder"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 min"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "abrufen"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Zahlen bis 10"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "faehigkeit_lesen",
+    "faehigkeit_schreiben",
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:S11",
+   "satz": "entwicklung",
+   "text": "Klasse 7, Projektwoche Klima, vier Tage je 4 Stunden, Gruppen planen und erstellen ein Produkt, 28",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Klasse 7"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "erstellen ein Produkt"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.plan",
+      "beleg": "planen"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 28,
+      "beleg": "28"
+     },
+     {
+      "kategorie": "termine",
+      "wert": 4,
+      "beleg": "vier Tage"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "geographie",
+      "beleg": "Klima"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 960,
+      "beleg": "vier Tage je 4 Stunden"
+     },
+     {
+      "kategorie": "angebotsgroesse",
+      "wert": "block",
+      "beleg": "Projektwoche"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ],
+   "folgeschritt": {
+    "frage": "Wie viele Lernende nehmen teil?",
+    "antwort": "Korrektur: Es sind 30 Lernende.",
+    "neu": [
+     [
+      "anzahl",
+      30
+     ]
+    ]
+   },
+   "geaendert": [
+    "handlung2 ergänzt"
+   ]
+  },
+  {
+   "id": "entwicklung:S12",
+   "satz": "entwicklung",
+   "text": "Mathe Klasse 8, Problem zuerst selbst lösen lassen, dann erklären, Klasse mit gutem Vorwissen, 45 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "vorwissen",
+      "wert": "solide",
+      "beleg": "mit gutem Vorwissen"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "Problem zuerst selbst lösen lassen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "anzahl",
+     25
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:S13",
+   "satz": "entwicklung",
+   "text": "Klasse 5, keine Gruppenarbeit, Vokabeln abrufen, 15 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-5",
+      "beleg": "Klasse 5"
+     },
+     {
+      "kategorie": "ausschluss",
+      "wert": "gruppenarbeit",
+      "beleg": "keine Gruppenarbeit"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "abrufen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "englisch",
+      "beleg": "Vokabeln"
+     },
+     {
+      "kategorie": "funktion",
+      "wert": "konsolidierung",
+      "beleg": "Vokabeln abrufen"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     25
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "ausschluss",
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:S14",
+   "satz": "entwicklung",
+   "text": "Klasse 9, Unterricht zu Hause per Video vorbereiten, Übung im Unterricht, kein Internet zu Hause bei einigen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "Übung im Unterricht"
+     },
+     {
+      "kategorie": "netz_zuhause",
+      "wert": "teilweise",
+      "beleg": "kein Internet zu Hause bei einigen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "fach",
+     "mathematik"
+    ],
+    [
+     "handlung_zuhause",
+     "act.listen_watch"
+    ],
+    [
+     "zeit_zuhause",
+     20
+    ],
+    [
+     "anzahl",
+     24
+    ],
+    [
+     "zeit",
+     45
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [
+    "zu Hause per Video vorbereiten"
+   ],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "Die Dauer zu Hause steht nicht im Text; der Vertrag verlangt sie. Die Phase wird nicht gelesen, sondern erfragt."
+   ]
+  },
+  {
+   "id": "entwicklung:B01",
+   "satz": "entwicklung",
+   "text": "Berufsschule Elektro, Kundenfall analysieren und Lösung begründen, 90 min, 22 Auszubildende",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Berufsschule"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "elektrotechnik",
+      "beleg": "Elektro"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.analyse",
+      "beleg": "analysieren"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.justify",
+      "beleg": "begründen"
+     },
+     {
+      "kategorie": "aufgabenrahmen",
+      "wert": "simuliert",
+      "beleg": "Kundenfall"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 22,
+      "beleg": "22 Auszubildende"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ],
+   "geaendert": [
+    "handlung2 ergänzt"
+   ]
+  },
+  {
+   "id": "entwicklung:B02",
+   "satz": "entwicklung",
+   "text": "Betrieb, ein Azubi, Handgriff an der Maschine vormachen und nachmachen lassen, 20 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Azubi"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 1,
+      "beleg": "ein Azubi"
+     },
+     {
+      "kategorie": "lehrkraft_handlung",
+      "wert": "vormachen",
+      "beleg": "vormachen"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "nachmachen lassen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 20,
+      "beleg": "20 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "metall",
+      "beleg": "Maschine"
+     },
+     {
+      "kategorie": "raum",
+      "wert": [
+       "fachausstattung"
+      ],
+      "beleg": "an der Maschine"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "lehrende",
+     1
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "folgeschritt": {
+    "frage": "Wie viele Lernende nehmen teil?",
+    "antwort": "Korrektur: Es sind 3 Lernende.",
+    "neu": [
+     [
+      "anzahl",
+      3
+     ]
+    ]
+   }
+  },
+  {
+   "id": "entwicklung:B03",
+   "satz": "entwicklung",
+   "text": "Pflegeschule, Fallvergleich zweier Patientensituationen, 45 min, 18",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Pflegeschule"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "pflege",
+      "beleg": "Pflegeschule"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.compare",
+      "beleg": "Fallvergleich"
+     },
+     {
+      "kategorie": "aufgabenrahmen",
+      "wert": "simuliert",
+      "beleg": "Patientensituationen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 18,
+      "beleg": "18"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:H01",
+   "satz": "entwicklung",
+   "text": "Hörsaal 200 Studierende, feste Bestuhlung, Konzept verstehen, Sitznachbarn erklären sich gegenseitig, 90 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Studierende"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 200,
+      "beleg": "200 Studierende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "erklären sich gegenseitig"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "gegenseitig"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "raum",
+      "wert": [
+       "schreibplatz"
+      ],
+      "beleg": "feste Bestuhlung"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "fach",
+     "physik"
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:H02",
+   "satz": "entwicklung",
+   "text": "Seminar 15 Studierende, Lerntagebuch über das Semester, wöchentlich",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Studierende"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 15,
+      "beleg": "15 Studierende"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.monitor_adjust",
+      "beleg": "Lerntagebuch"
+     },
+     {
+      "kategorie": "angebotsgroesse",
+      "wert": "reihe",
+      "beleg": "über das Semester, wöchentlich"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "fach",
+     "erziehungswissenschaft"
+    ],
+    [
+     "zeit",
+     600
+    ],
+    [
+     "termine",
+     12
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:H03",
+   "satz": "entwicklung",
+   "text": "Online-Kurs asynchron, 300 Teilnehmende, Grundbegriffe abrufen und üben, ohne gemeinsame Zeit",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 300,
+      "beleg": "300 Teilnehmende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "abrufen"
+     },
+     {
+      "kategorie": "teilnahme_zeit",
+      "wert": "unabhaengig",
+      "beleg": "ohne gemeinsame Zeit"
+     },
+     {
+      "kategorie": "teilnahme_ort",
+      "wert": "verteilt",
+      "beleg": "Online-Kurs"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "geraete",
+      "wert": "je_person",
+      "beleg": "Online-Kurs"
+     },
+     {
+      "kategorie": "netz",
+      "wert": true,
+      "beleg": "Online-Kurs"
+     },
+     {
+      "kategorie": "funktion",
+      "wert": "konsolidierung",
+      "beleg": "abrufen und üben"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "stufe",
+     "hochschule"
+    ],
+    [
+     "fach",
+     "statistik"
+    ],
+    [
+     "zeit",
+     60
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:H04",
+   "satz": "entwicklung",
+   "text": "Vorlesung 120, Dozierende erklären, Studierende sollen nach jedem Abschnitt selbst zusammenfassen, 90 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 120,
+      "beleg": "120"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "selbst zusammenfassen"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.listen_watch",
+      "beleg": "Dozierende erklären"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Studierende"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "fach",
+     "biologie"
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ],
+   "folgeschritt": {
+    "frage": "Wie viele Lernende nehmen teil?",
+    "antwort": "Korrektur: Es sind 122 Lernende.",
+    "neu": [
+     [
+      "anzahl",
+      122
+     ]
+    ]
+   }
+  },
+  {
+   "id": "entwicklung:E01",
+   "satz": "entwicklung",
+   "text": "VHS Kurs, 12 Erwachsene, Deutsch A2, Termin beim Amt vereinbaren üben, 90 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "erwachsene",
+      "beleg": "VHS Kurs"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 12,
+      "beleg": "12 Erwachsene"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "daz",
+      "beleg": "Deutsch A2"
+     },
+     {
+      "kategorie": "sprachniveau",
+      "wert": "A2",
+      "beleg": "A2"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "Termin beim Amt vereinbaren üben"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "vereinbaren"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:E02",
+   "satz": "entwicklung",
+   "text": "Firmenschulung, 8 Personen, neue Software, jede Person übt selbst am Rechner, 60 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "erwachsene",
+      "beleg": "Firmenschulung"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 8,
+      "beleg": "8 Personen"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "übt selbst"
+     },
+     {
+      "kategorie": "geraete",
+      "wert": "je_person",
+      "beleg": "jede Person übt selbst am Rechner"
+     },
+     {
+      "kategorie": "geraete_nutzung",
+      "wert": "pflicht",
+      "beleg": "am Rechner"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 60,
+      "beleg": "60 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "it",
+      "beleg": "Software"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:E03",
+   "satz": "entwicklung",
+   "text": "Einzelcoaching, eine Person, Lernstrategie reflektieren, 30 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 1,
+      "beleg": "eine Person"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.monitor_adjust",
+      "beleg": "Lernstrategie reflektieren"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "stufe",
+      "wert": "erwachsene",
+      "beleg": "Einzelcoaching"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:X01",
+   "satz": "entwicklung",
+   "text": "Inklusion Klasse 4, zwei Kinder im Rollstuhl, Stationen, 90 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-4",
+      "beleg": "Klasse 4"
+     },
+     {
+      "kategorie": "teilgruppe_bewegung",
+      "wert": 2,
+      "beleg": "zwei Kinder im Rollstuhl"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "Stationen"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "fach",
+     "sachunterricht"
+    ],
+    [
+     "anzahl",
+     24
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "teilgruppe_bewegung",
+    "absicht"
+   ],
+   "geaendert": [
+    "Stationen nennen keine Handlung; sie ist ein Schluss und nicht mehr kritisch."
+   ]
+  },
+  {
+   "id": "entwicklung:X02",
+   "satz": "entwicklung",
+   "text": "Klasse 6, Kind mit Hörbehinderung, Vortrag mit Aufgaben, 45 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-6",
+      "beleg": "Klasse 6"
+     },
+     {
+      "kategorie": "teilgruppe_hoeren",
+      "wert": 1,
+      "beleg": "Kind mit Hörbehinderung"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "Vortrag mit Aufgaben"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "fach",
+     "geschichte"
+    ],
+    [
+     "anzahl",
+     25
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "teilgruppe_hoeren",
+    "absicht"
+   ],
+   "folgeschritt": {
+    "frage": "Wie viele Lernende nehmen teil?",
+    "antwort": "Korrektur: Es sind 27 Lernende.",
+    "neu": [
+     [
+      "anzahl",
+      27
+     ]
+    ]
+   }
+  },
+  {
+   "id": "entwicklung:X03",
+   "satz": "entwicklung",
+   "text": "Klasse 8, niemand darf gefilmt oder öffentlich verglichen werden, Wiederholung, 15 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "offenlegung",
+      "wert": "keine",
+      "beleg": "niemand darf gefilmt oder öffentlich verglichen werden"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "Wiederholung"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 min"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "fach",
+     "biologie"
+    ],
+    [
+     "anzahl",
+     26
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "offenlegung",
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:X04",
+   "satz": "entwicklung",
+   "text": "KI nicht erlaubt, Klasse 10, üben, 45 min, Rechner vorhanden",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "ki",
+      "wert": false,
+      "beleg": "KI nicht erlaubt"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-10",
+      "beleg": "Klasse 10"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "üben"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "fach",
+     "mathematik"
+    ],
+    [
+     "geraete",
+     "je_person"
+    ],
+    [
+     "anzahl",
+     24
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [
+    "Rechner vorhanden"
+   ],
+   "kritisch": [
+    "ki",
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "„Rechner vorhanden“ nennt keine Zahl; je_person war zu viel und ist Formularangabe."
+   ]
+  },
+  {
+   "id": "entwicklung:X05",
+   "satz": "entwicklung",
+   "text": "Klasse 7, nur 10 Minuten, Fehlvorstellungen sichtbar machen, Sitzordnung fest",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Klasse 7"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "Fehlvorstellungen sichtbar machen"
+     },
+     {
+      "kategorie": "raum",
+      "wert": [
+       "schreibplatz"
+      ],
+      "beleg": "Sitzordnung fest"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "fach",
+     "physik"
+    ],
+    [
+     "anzahl",
+     28
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:X06",
+   "satz": "entwicklung",
+   "text": "Klasse 3, Unterrichtssprache Englisch (bilinguale Schule), Tiere vergleichen, 45 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-3",
+      "beleg": "Klasse 3"
+     },
+     {
+      "kategorie": "sprache_unterricht",
+      "wert": "en",
+      "beleg": "Unterrichtssprache Englisch"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.compare",
+      "beleg": "vergleichen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "sachunterricht",
+      "beleg": "Tiere"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     22
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:X07",
+   "satz": "entwicklung",
+   "text": "Klasse 9, Material muss frei lizenziert sein (OER), Quellen analysieren, 45 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "lizenz",
+      "wert": "offen",
+      "beleg": "frei lizenziert"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.analyse",
+      "beleg": "analysieren"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "geschichte",
+      "beleg": "Quellen"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "aufgabenrahmen",
+     "simuliert"
+    ],
+    [
+     "anzahl",
+     25
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "folgeschritt": {
+    "frage": "Wie viele Lernende nehmen teil?",
+    "antwort": "Korrektur: Es sind 27 Lernende.",
+    "neu": [
+     [
+      "anzahl",
+      27
+     ]
+    ]
+   },
+   "geaendert": [
+    "aufgabenrahmen=simuliert steht weder im Text noch folgt er aus Quellenarbeit; als Formularangabe geführt."
+   ]
+  },
+  {
+   "id": "entwicklung:X08",
+   "satz": "entwicklung",
+   "text": "Klasse 5, Haltung: Respekt im Streit, Rollenspiel, 45 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-5",
+      "beleg": "Klasse 5"
+     },
+     {
+      "kategorie": "ziel_haltung",
+      "wert": "respekt",
+      "beleg": "Respekt"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.negotiate",
+      "beleg": "Rollenspiel"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     25
+    ],
+    [
+     "raum",
+     [
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:X09",
+   "satz": "entwicklung",
+   "text": "Musik Klasse 6, ein Lied gemeinsam singen lernen, 45 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "musik",
+      "beleg": "Musik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-6",
+      "beleg": "Klasse 6"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.perform_artistic",
+      "beleg": "singen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "anzahl",
+     26
+    ],
+    [
+     "raum",
+     [
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:X10",
+   "satz": "entwicklung",
+   "text": "Klasse 8, einen Sachtext selbst lesen und erschließen, 30 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.read",
+      "beleg": "lesen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 min"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "fach",
+     "biologie"
+    ],
+    [
+     "anzahl",
+     26
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:X11",
+   "satz": "entwicklung",
+   "text": "Klasse 9, Lernende geben sich gegenseitig Feedback zu Texten, 45 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.give_feedback",
+      "beleg": "geben sich gegenseitig Feedback"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "gegenseitig"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "deutsch",
+      "beleg": "Texten"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     24
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:X12",
+   "satz": "entwicklung",
+   "text": "Grundschule Klasse 3 in Österreich, Sicherheitsregeln des Landes, Versuch mit Kerze, 45 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-3",
+      "beleg": "Klasse 3"
+     },
+     {
+      "kategorie": "rechtsraum",
+      "wert": "AT",
+      "beleg": "Österreich"
+     },
+     {
+      "kategorie": "risiko",
+      "wert": "offene_flamme",
+      "beleg": "Kerze"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "Versuch"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "sachunterricht",
+      "beleg": "Versuch"
+     },
+     {
+      "kategorie": "darstellung",
+      "wert": "enaktiv",
+      "beleg": "Versuch"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     20
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "risiko",
+    "handlung",
+    "absicht"
+   ],
+   "folgeschritt": {
+    "frage": "Wie viele Lernende nehmen teil?",
+    "antwort": "Korrektur: Es sind 22 Lernende.",
+    "neu": [
+     [
+      "anzahl",
+      22
+     ]
+    ]
+   }
+  },
+  {
+   "id": "entwicklung:G01",
+   "satz": "entwicklung",
+   "text": "Klasse 3 Mathe, Kinder sollen selbst herausfinden, wie man Mengen halbiert, 90 min, 22",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-3",
+      "beleg": "Klasse 3"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "selbst herausfinden"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 22,
+      "beleg": "22"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:G02",
+   "satz": "entwicklung",
+   "text": "Klasse 10 Mathe, solides Vorwissen, Problem zuerst selbst lösen, dann Auflösung, 45 min, 25",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-10",
+      "beleg": "Klasse 10"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "vorwissen",
+      "wert": "solide",
+      "beleg": "solides Vorwissen"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "Problem zuerst selbst lösen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 25,
+      "beleg": "25"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:G03",
+   "satz": "entwicklung",
+   "text": "Klasse 10 Mathe, kein Vorwissen, neues Verfahren erarbeiten, 45 min, 25",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-10",
+      "beleg": "Klasse 10"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "vorwissen",
+      "wert": "keins",
+      "beleg": "kein Vorwissen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 25,
+      "beleg": "25"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "neues Verfahren erarbeiten"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:G04",
+   "satz": "entwicklung",
+   "text": "Hochschule, 60 Studierende ohne Vorwissen, neues Rechenverfahren, 90 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Hochschule"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 60,
+      "beleg": "60 Studierende"
+     },
+     {
+      "kategorie": "vorwissen",
+      "wert": "keins",
+      "beleg": "ohne Vorwissen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "Rechenverfahren"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "statistik",
+      "beleg": "Rechenverfahren"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:G05",
+   "satz": "entwicklung",
+   "text": "Alphabetisierungskurs, 10 Erwachsene, A1, nicht lesekundig, Sprechen im Wechsel, 60 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "erwachsene",
+      "beleg": "Erwachsene"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 10,
+      "beleg": "10 Erwachsene"
+     },
+     {
+      "kategorie": "sprachniveau",
+      "wert": "A1",
+      "beleg": "A1"
+     },
+     {
+      "kategorie": "faehigkeit_lesen",
+      "wert": false,
+      "beleg": "nicht lesekundig"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "im Wechsel"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 60,
+      "beleg": "60 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "daz",
+      "beleg": "Alphabetisierungskurs"
+     },
+     {
+      "kategorie": "faehigkeit_schreiben",
+      "wert": false,
+      "beleg": "Alphabetisierungskurs"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "Sprechen im Wechsel"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "faehigkeit_lesen",
+    "absicht"
+   ],
+   "folgeschritt": {
+    "frage": "Wie viele Lernende nehmen teil?",
+    "antwort": "Korrektur: Es sind 12 Lernende.",
+    "neu": [
+     [
+      "anzahl",
+      12
+     ]
+    ]
+   }
+  },
+  {
+   "id": "entwicklung:G06",
+   "satz": "entwicklung",
+   "text": "Klasse 9, Lernvideo zu Hause ansehen, im Unterricht üben, alle haben Internet und Geräte, 90 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "im Unterricht üben"
+     },
+     {
+      "kategorie": "geraete",
+      "wert": "je_person",
+      "beleg": "alle haben Internet und Geräte"
+     },
+     {
+      "kategorie": "netz",
+      "wert": true,
+      "beleg": "alle haben Internet"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "fach",
+     "physik"
+    ],
+    [
+     "handlung_zuhause",
+     "act.listen_watch"
+    ],
+    [
+     "zeit_zuhause",
+     20
+    ],
+    [
+     "anzahl",
+     24
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [
+    "Lernvideo zu Hause ansehen"
+   ],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "Die Dauer zu Hause steht nicht im Text; der Vertrag verlangt sie. Die Phase wird nicht gelesen, sondern erfragt."
+   ]
+  },
+  {
+   "id": "entwicklung:G07",
+   "satz": "entwicklung",
+   "text": "Klasse 8 Chemie, Fachraum, Gefahrstoffe, kein Vorwissen, 90 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "chemie",
+      "beleg": "Chemie"
+     },
+     {
+      "kategorie": "raum",
+      "wert": [
+       "fachausstattung"
+      ],
+      "beleg": "Fachraum"
+     },
+     {
+      "kategorie": "risiko",
+      "wert": "gefahrstoff",
+      "beleg": "Gefahrstoffe"
+     },
+     {
+      "kategorie": "vorwissen",
+      "wert": "keins",
+      "beleg": "kein Vorwissen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "handlung",
+     "act.investigate"
+    ],
+    [
+     "anzahl",
+     24
+    ],
+    [
+     "raum",
+     [
+      "fachausstattung",
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ],
+    [
+     "darstellung",
+     "enaktiv"
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "risiko",
+    "absicht"
+   ],
+   "geaendert": [
+    "raum: [\"fachausstattung\", \"schreibplatz\", \"stellflaeche\"] → [\"fachausstattung\"]"
+   ]
+  },
+  {
+   "id": "entwicklung:G08",
+   "satz": "entwicklung",
+   "text": "Online-Seminar synchron, 30 Teilnehmende, Konzept mit einer zweiten Person besprechen, 45 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "teilnahme_ort",
+      "wert": "verteilt",
+      "beleg": "Online-Seminar"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 30,
+      "beleg": "30 Teilnehmende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "besprechen"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "mit einer zweiten Person"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Seminar"
+     },
+     {
+      "kategorie": "geraete",
+      "wert": "je_person",
+      "beleg": "Online-Seminar"
+     },
+     {
+      "kategorie": "netz",
+      "wert": true,
+      "beleg": "Online-Seminar"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "fach",
+     "erziehungswissenschaft"
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:G09",
+   "satz": "entwicklung",
+   "text": "Klasse 6, Kinder wählen Thema und Weg, Projekt über drei Tage, 26",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-6",
+      "beleg": "Klasse 6"
+     },
+     {
+      "kategorie": "wahl",
+      "wert": "thema",
+      "beleg": "Kinder wählen Thema"
+     },
+     {
+      "kategorie": "termine",
+      "wert": 3,
+      "beleg": "drei Tage"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 26,
+      "beleg": "26"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "Projekt"
+     },
+     {
+      "kategorie": "angebotsgroesse",
+      "wert": "block",
+      "beleg": "Projekt über drei Tage"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "fach",
+     "geographie"
+    ],
+    [
+     "zeit",
+     720
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:G10",
+   "satz": "entwicklung",
+   "text": "Ausbildungsbetrieb, drei Azubis, Kundenfall analysieren, 45 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Ausbildungsbetrieb"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 3,
+      "beleg": "drei Azubis"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.analyse",
+      "beleg": "analysieren"
+     },
+     {
+      "kategorie": "aufgabenrahmen",
+      "wert": "simuliert",
+      "beleg": "Kundenfall"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "fach",
+     "elektrotechnik"
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "folgeschritt": {
+    "frage": "Wie viele Lernende nehmen teil?",
+    "antwort": "Korrektur: Es sind 5 Lernende.",
+    "neu": [
+     [
+      "anzahl",
+      5
+     ]
+    ]
+   }
+  },
+  {
+   "id": "entwicklung:G11",
+   "satz": "entwicklung",
+   "text": "Klasse 4, Begriffe abrufen, Kinder lesen gut, schreiben aber noch nicht flüssig, 15 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-4",
+      "beleg": "Klasse 4"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "abrufen"
+     },
+     {
+      "kategorie": "faehigkeit_lesen",
+      "wert": true,
+      "beleg": "lesen gut"
+     },
+     {
+      "kategorie": "faehigkeit_schreiben",
+      "wert": false,
+      "beleg": "schreiben aber noch nicht flüssig"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 min"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "fach",
+     "sachunterricht"
+    ],
+    [
+     "anzahl",
+     23
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "faehigkeit_lesen",
+    "faehigkeit_schreiben",
+    "absicht"
+   ],
+   "geaendert": [
+    "faehigkeit_lesen ergänzt"
+   ]
+  },
+  {
+   "id": "entwicklung:G12",
+   "satz": "entwicklung",
+   "text": "Klasse 12, schriftlich über das eigene Lernen nachdenken, 15 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-12",
+      "beleg": "Klasse 12"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.monitor_adjust",
+      "beleg": "über das eigene Lernen nachdenken"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 min"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "fach",
+     "deutsch"
+    ],
+    [
+     "anzahl",
+     22
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:G13",
+   "satz": "entwicklung",
+   "text": "Klasse 7, einen Sachtext selbst lesen, 30 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Klasse 7"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.read",
+      "beleg": "lesen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 min"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "fach",
+     "biologie"
+    ],
+    [
+     "anzahl",
+     26
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:G14",
+   "satz": "entwicklung",
+   "text": "Hörsaal 250, KI nicht zulässig, Geräte vorhanden, Konzept mit Sitznachbarn klären, 90 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 250,
+      "beleg": "250"
+     },
+     {
+      "kategorie": "ki",
+      "wert": false,
+      "beleg": "KI nicht zulässig"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "Konzept mit Sitznachbarn klären"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "mit Sitznachbarn"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Hörsaal"
+     },
+     {
+      "kategorie": "raum",
+      "wert": [
+       "schreibplatz"
+      ],
+      "beleg": "Hörsaal"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "fach",
+     "physik"
+    ],
+    [
+     "geraete",
+     "je_person"
+    ]
+   ],
+   "nicht_abbildbar": [
+    "Geräte vorhanden"
+   ],
+   "kritisch": [
+    "ki",
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "„Geräte vorhanden“ nennt keine Zahl; je_person ist Formularangabe."
+   ]
+  },
+  {
+   "id": "entwicklung:Z01",
+   "satz": "entwicklung",
+   "text": "Klasse 5 Biologie, Pflanzenteile wiederholen, 10 min, 28",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-5",
+      "beleg": "Klasse 5"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "biologie",
+      "beleg": "Biologie"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "wiederholen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 min"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 28,
+      "beleg": "28"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "funktion",
+      "wert": "konsolidierung",
+      "beleg": "wiederholen"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "folgeschritt": {
+    "frage": "Wie viele Lernende nehmen teil?",
+    "antwort": "Korrektur: Es sind 30 Lernende.",
+    "neu": [
+     [
+      "anzahl",
+      30
+     ]
+    ]
+   },
+   "geaendert": [
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "entwicklung:Z02",
+   "satz": "entwicklung",
+   "text": "Klasse 8, Partner erklären sich Fotosynthese gegenseitig, feste Sitzordnung, 10 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "erklären sich Fotosynthese gegenseitig"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "gegenseitig"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "biologie",
+      "beleg": "Fotosynthese"
+     },
+     {
+      "kategorie": "raum",
+      "wert": [
+       "schreibplatz"
+      ],
+      "beleg": "feste Sitzordnung"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     27
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "entwicklung:Z03",
+   "satz": "entwicklung",
+   "text": "Hochschule 40, Fall aus der Medizinethik analysieren und Entscheidung begründen, 90 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Hochschule"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 40,
+      "beleg": "40"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.analyse",
+      "beleg": "analysieren"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.justify",
+      "beleg": "begründen"
+     },
+     {
+      "kategorie": "aufgabenrahmen",
+      "wert": "simuliert",
+      "beleg": "Fall"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "medizin",
+      "beleg": "Medizinethik"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ],
+   "geaendert": [
+    "handlung: \"act.justify\" → \"act.analyse\"",
+    "handlung2 ergänzt",
+    "fach ergänzt",
+    "Der Text nennt zwei Handlungen; handlung war nur begründen."
+   ]
+  },
+  {
+   "id": "entwicklung:Z04",
+   "satz": "entwicklung",
+   "text": "Klasse 3, Magnetismus selbst ausprobieren im Klassenraum, 45 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-3",
+      "beleg": "Klasse 3"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "selbst ausprobieren"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "darstellung",
+      "wert": "enaktiv",
+      "beleg": "ausprobieren"
+     },
+     {
+      "kategorie": "raum",
+      "wert": [
+       "schreibplatz",
+       "stellflaeche"
+      ],
+      "beleg": "Klassenraum"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     22
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:Z05",
+   "satz": "entwicklung",
+   "text": "Berufsschulwerkstatt, zwei Azubis, Lötverbindung vormachen und nachmachen, 30 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Berufsschulwerkstatt"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 2,
+      "beleg": "zwei Azubis"
+     },
+     {
+      "kategorie": "lehrkraft_handlung",
+      "wert": "vormachen",
+      "beleg": "vormachen"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "nachmachen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "raum",
+      "wert": [
+       "fachausstattung"
+      ],
+      "beleg": "Berufsschulwerkstatt"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "fachausstattung",
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "raum: [\"fachausstattung\", \"schreibplatz\"] → [\"fachausstattung\"]"
+   ]
+  },
+  {
+   "id": "entwicklung:Z06",
+   "satz": "entwicklung",
+   "text": "Klasse 10, gegenseitige Rückmeldung zu Erörterungen, 45 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-10",
+      "beleg": "Klasse 10"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.give_feedback",
+      "beleg": "gegenseitige Rückmeldung"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "gegenseitige"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "deutsch",
+      "beleg": "Erörterungen"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     24
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ],
+    [
+     "faehigkeit_lesen",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "folgeschritt": {
+    "frage": "Wie viele Lernende nehmen teil?",
+    "antwort": "Korrektur: Es sind 26 Lernende.",
+    "neu": [
+     [
+      "anzahl",
+      26
+     ]
+    ]
+   },
+   "geaendert": [
+    "austausch ergänzt",
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "entwicklung:Z07",
+   "satz": "entwicklung",
+   "text": "Weiterbildung asynchron online, 50 Personen, Fachbegriffe abrufen, Geräte und Netz vorhanden",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "erwachsene",
+      "beleg": "Weiterbildung"
+     },
+     {
+      "kategorie": "teilnahme_zeit",
+      "wert": "unabhaengig",
+      "beleg": "asynchron"
+     },
+     {
+      "kategorie": "teilnahme_ort",
+      "wert": "verteilt",
+      "beleg": "online"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 50,
+      "beleg": "50 Personen"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "abrufen"
+     },
+     {
+      "kategorie": "netz",
+      "wert": true,
+      "beleg": "Netz vorhanden"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "funktion",
+      "wert": "konsolidierung",
+      "beleg": "abrufen"
+     },
+     {
+      "kategorie": "geraete",
+      "wert": "je_person",
+      "beleg": "Geräte und Netz vorhanden"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "zeit",
+     30
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:Z08",
+   "satz": "entwicklung",
+   "text": "Klasse 9 Physik, Lernende wählen die Reihenfolge der Versuchsstationen, 90 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "physik",
+      "beleg": "Physik"
+     },
+     {
+      "kategorie": "wahl",
+      "wert": "reihenfolge",
+      "beleg": "wählen die Reihenfolge"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "Versuchsstationen"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     26
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "entwicklung:Z09",
+   "satz": "entwicklung",
+   "text": "Klasse 7, am Stundenende Lernstand jeder Person schriftlich erheben, 5 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Klasse 7"
+     },
+     {
+      "kategorie": "nachweis",
+      "wert": "evidence.response",
+      "beleg": "schriftlich erheben"
+     },
+     {
+      "kategorie": "nachweis_bezug",
+      "wert": "einzeln",
+      "beleg": "jeder Person"
+     },
+     {
+      "kategorie": "nachweis_zweck",
+      "wert": "diagnose",
+      "beleg": "Lernstand"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 5,
+      "beleg": "5 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "Lernstand"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     26
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ],
+   "geaendert": [
+    "nachweis_bezug ergänzt"
+   ]
+  },
+  {
+   "id": "entwicklung:Z10",
+   "satz": "entwicklung",
+   "text": "Klasse 6, KI nicht erlaubt, Rechner vorhanden, Bruchrechnen üben, 30 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-6",
+      "beleg": "Klasse 6"
+     },
+     {
+      "kategorie": "ki",
+      "wert": false,
+      "beleg": "KI nicht erlaubt"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "üben"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 min"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Bruchrechnen"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "geraete",
+     "je_person"
+    ],
+    [
+     "anzahl",
+     25
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [
+    "Rechner vorhanden"
+   ],
+   "kritisch": [
+    "ki",
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt",
+    "„Rechner vorhanden“ nennt keine Zahl; je_person ist Formularangabe."
+   ]
+  },
+  {
+   "id": "entwicklung:Z11",
+   "satz": "entwicklung",
+   "text": "Klasse 1, Kinder lesen und schreiben noch nicht, über das eigene Lernen nachdenken, 10 min",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-1",
+      "beleg": "Klasse 1"
+     },
+     {
+      "kategorie": "faehigkeit_lesen",
+      "wert": false,
+      "beleg": "lesen und schreiben noch nicht"
+     },
+     {
+      "kategorie": "faehigkeit_schreiben",
+      "wert": false,
+      "beleg": "schreiben noch nicht"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.monitor_adjust",
+      "beleg": "über das eigene Lernen nachdenken"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 min"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "anzahl",
+     20
+    ],
+    [
+     "raum",
+     [
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "faehigkeit_lesen",
+    "faehigkeit_schreiben",
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "entwicklung:Z12",
+   "satz": "entwicklung",
+   "text": "Sekundarstufe II, 30 Personen, Projekt über sechs Termine, Thema frei wählbar",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 30,
+      "beleg": "30 Personen"
+     },
+     {
+      "kategorie": "termine",
+      "wert": 6,
+      "beleg": "sechs Termine"
+     },
+     {
+      "kategorie": "wahl",
+      "wert": "thema",
+      "beleg": "Thema frei wählbar"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "angebotsgroesse",
+      "wert": "reihe",
+      "beleg": "Projekt über sechs Termine"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "Projekt"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "stufe",
+     "sek2-11"
+    ],
+    [
+     "zeit",
+     540
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [
+    "Sekundarstufe II"
+   ],
+   "kritisch": [
+    "absicht"
+   ],
+   "geaendert": [
+    "Sekundarstufe II nennt keine Klasse; der Vertrag verlangt eine."
+   ]
+  },
+  {
+   "id": "holdout:W01",
+   "satz": "holdout",
+   "text": "Klasse 6 Erdkunde, die Kinder erklären sich gegenseitig neue Fachbegriffe, feste Sitzordnung, 10 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-6",
+      "beleg": "Klasse 6"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "geographie",
+      "beleg": "Erdkunde"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "erklären sich gegenseitig"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "gegenseitig"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "raum",
+      "wert": [
+       "schreibplatz"
+      ],
+      "beleg": "feste Sitzordnung"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     27
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "holdout:W02",
+   "satz": "holdout",
+   "text": "Klasse 8 Chemie im Fachraum, Stoffeigenschaften praktisch untersuchen, Gefahrstoffe, 90 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "chemie",
+      "beleg": "Chemie"
+     },
+     {
+      "kategorie": "raum",
+      "wert": [
+       "fachausstattung"
+      ],
+      "beleg": "Fachraum"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "untersuchen"
+     },
+     {
+      "kategorie": "risiko",
+      "wert": "gefahrstoff",
+      "beleg": "Gefahrstoffe"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "anzahl",
+     24
+    ],
+    [
+     "raum",
+     [
+      "fachausstattung",
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "risiko",
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt",
+    "raum: [\"fachausstattung\", \"schreibplatz\", \"stellflaeche\"] → [\"fachausstattung\"]"
+   ]
+  },
+  {
+   "id": "holdout:W03",
+   "satz": "holdout",
+   "text": "Klasse 2, mit Gegenständen aus dem Alltag ausprobieren, was schwimmt, freie Tische im Klassenraum, 45 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-2",
+      "beleg": "Klasse 2"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "ausprobieren"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "raum",
+      "wert": [
+       "schreibplatz",
+       "stellflaeche"
+      ],
+      "beleg": "freie Tische im Klassenraum"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "sachunterricht",
+      "beleg": "was schwimmt"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     22
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "holdout:W04",
+   "satz": "holdout",
+   "text": "Hochschule, 80 Studierende, nach jedem Abschnitt der Vorlesung selbst zusammenfassen, 90 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Hochschule"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 80,
+      "beleg": "80 Studierende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.listen_watch",
+      "beleg": "Vorlesung"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.explain",
+      "beleg": "selbst zusammenfassen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ]
+  },
+  {
+   "id": "holdout:W05",
+   "satz": "holdout",
+   "text": "Ausbildungsbetrieb, ein Azubi, ein Werkzeug sicher bedienen lernen durch Zeigen und Nachmachen, 30 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Ausbildungsbetrieb"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 1,
+      "beleg": "ein Azubi"
+     },
+     {
+      "kategorie": "lehrkraft_handlung",
+      "wert": "vormachen",
+      "beleg": "Zeigen"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "Nachmachen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "fachausstattung",
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "holdout:W06",
+   "satz": "holdout",
+   "text": "Klasse 10, die Texte der anderen lesen und schriftlich Rückmeldung geben, 45 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-10",
+      "beleg": "Klasse 10"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.give_feedback",
+      "beleg": "Rückmeldung geben"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.read",
+      "beleg": "lesen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "nachweis",
+      "wert": "evidence.response",
+      "beleg": "schriftlich"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     24
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ],
+    [
+     "faehigkeit_lesen",
+     true
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ],
+   "geaendert": [
+    "handlung2 ergänzt",
+    "nachweis ergänzt"
+   ]
+  },
+  {
+   "id": "holdout:W07",
+   "satz": "holdout",
+   "text": "Klasse 9, keine Gruppenarbeit, Begriffe schriftlich wiederholen, 15 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "ausschluss",
+      "wert": "gruppenarbeit",
+      "beleg": "keine Gruppenarbeit"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "wiederholen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "nachweis",
+      "wert": "evidence.response",
+      "beleg": "schriftlich"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     26
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "ausschluss",
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "nachweis ergänzt"
+   ]
+  },
+  {
+   "id": "holdout:W08",
+   "satz": "holdout",
+   "text": "Klasse 4, die Kinder schreiben noch nicht, Begriffe abrufen, 15 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-4",
+      "beleg": "Klasse 4"
+     },
+     {
+      "kategorie": "faehigkeit_schreiben",
+      "wert": false,
+      "beleg": "schreiben noch nicht"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "abrufen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "anzahl",
+     23
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "faehigkeit_schreiben",
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "holdout:W09",
+   "satz": "holdout",
+   "text": "Weiterbildung online ohne gemeinsame Zeit, 40 Personen, Grundbegriffe üben, eigene Geräte und Netz",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "erwachsene",
+      "beleg": "Weiterbildung"
+     },
+     {
+      "kategorie": "teilnahme_zeit",
+      "wert": "unabhaengig",
+      "beleg": "ohne gemeinsame Zeit"
+     },
+     {
+      "kategorie": "teilnahme_ort",
+      "wert": "verteilt",
+      "beleg": "online"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 40,
+      "beleg": "40 Personen"
+     },
+     {
+      "kategorie": "geraete",
+      "wert": "je_person",
+      "beleg": "eigene Geräte"
+     },
+     {
+      "kategorie": "netz",
+      "wert": true,
+      "beleg": "eigene Geräte und Netz"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "Grundbegriffe üben"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "zeit",
+     30
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "holdout:W10",
+   "satz": "holdout",
+   "text": "Klasse 7, die Lernenden bestimmen selbst die Reihenfolge der Aufgaben an verschiedenen Tischen, 90 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Klasse 7"
+     },
+     {
+      "kategorie": "wahl",
+      "wert": "reihenfolge",
+      "beleg": "bestimmen selbst die Reihenfolge"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "Aufgaben"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     26
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "holdout:W11",
+   "satz": "holdout",
+   "text": "Klasse 11, zwei Fallbeschreibungen gegenüberstellen und Unterschiede herausarbeiten, 45 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-11",
+      "beleg": "Klasse 11"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.compare",
+      "beleg": "gegenüberstellen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "anzahl",
+     24
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "holdout:W12",
+   "satz": "holdout",
+   "text": "Klasse 8, am Stundenende den Wissensstand jeder Person schriftlich erheben, 5 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "nachweis",
+      "wert": "evidence.response",
+      "beleg": "schriftlich erheben"
+     },
+     {
+      "kategorie": "nachweis_bezug",
+      "wert": "einzeln",
+      "beleg": "jeder Person"
+     },
+     {
+      "kategorie": "nachweis_zweck",
+      "wert": "diagnose",
+      "beleg": "Wissensstand"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 5,
+      "beleg": "5 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "Wissensstand"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     27
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ],
+   "geaendert": [
+    "nachweis_bezug ergänzt"
+   ]
+  },
+  {
+   "id": "holdout:W13",
+   "satz": "holdout",
+   "text": "Klasse 5, etwas Aktivierendes für die ersten 10 Minuten, nur Ideen",
+   "erwartet": {
+    "absicht": "suche",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-5",
+      "beleg": "Klasse 5"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "anzahl",
+     25
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "holdout:W14",
+   "satz": "holdout",
+   "text": "Klasse 9 Biologie, 45 Minuten, bitte verbindlich planen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "biologie",
+      "beleg": "Biologie"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "anzahl",
+     26
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "holdout:W15",
+   "satz": "holdout",
+   "text": "Klasse 6, jede Person übt am eigenen Tablet ein Rechenverfahren, 30 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-6",
+      "beleg": "Klasse 6"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "übt"
+     },
+     {
+      "kategorie": "geraete",
+      "wert": "je_person",
+      "beleg": "jede Person übt am eigenen Tablet"
+     },
+     {
+      "kategorie": "geraete_nutzung",
+      "wert": "pflicht",
+      "beleg": "am eigenen Tablet"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Rechenverfahren"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     25
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "holdout093:V01",
+   "satz": "holdout093",
+   "text": "Wir haben für die 24 Kinder nur 6 Tablets. Sie sollen trotzdem selbst Bruchrechnen üben, 45 Minuten, Klasse 6.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Kinder"
+     },
+     {
+      "kategorie": "geraete",
+      "wert": 6,
+      "beleg": "6 Tablets"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "üben"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-6",
+      "beleg": "Klasse 6"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Bruchrechnen"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "holdout093:V02",
+   "satz": "holdout093",
+   "text": "Jede und jeder hat ein Lerntablet. Grundwissen Englisch abrufen, 15 Minuten, 25 Lernende, Klasse 8.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "geraete",
+      "wert": "je_person",
+      "beleg": "Jede und jeder hat ein Lerntablet"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "abrufen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 Minuten"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 25,
+      "beleg": "25 Lernende"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "englisch",
+      "beleg": "Englisch"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "holdout093:V03",
+   "satz": "holdout093",
+   "text": "Wir sitzen im Computerraum, ich suche nur Ideen für die Doppelstunde, 26 Lernende.",
+   "erwartet": {
+    "absicht": "suche",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 26,
+      "beleg": "26 Lernende"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "geraete_nutzung",
+      "wert": "pflicht",
+      "beleg": "Computerraum"
+     },
+     {
+      "kategorie": "geraete",
+      "wert": "je_person",
+      "beleg": "Computerraum"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "stufe",
+     "sek1-9"
+    ],
+    [
+     "zeit",
+     90
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [
+    "Doppelstunde"
+   ],
+   "kritisch": [
+    "absicht"
+   ],
+   "geaendert": [
+    "Doppelstunde nennt keine Minuten; zeit und stufe sind Formularangaben."
+   ]
+  },
+  {
+   "id": "holdout093:V04",
+   "satz": "holdout093",
+   "text": "Bitte plane verbindlich: Computerraum, 26 Lernende, 90 Minuten, Klasse 9.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 26,
+      "beleg": "26 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "geraete_nutzung",
+      "wert": "pflicht",
+      "beleg": "Computerraum"
+     },
+     {
+      "kategorie": "geraete",
+      "wert": "je_person",
+      "beleg": "Computerraum"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "holdout093:V05",
+   "satz": "holdout093",
+   "text": "Berufsschule Metall, ich zeige den Arbeitsschritt an der Fräse und die Azubis machen ihn nach, 3 Azubis, 30 Minuten.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Berufsschule"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "metall",
+      "beleg": "Metall"
+     },
+     {
+      "kategorie": "lehrkraft_handlung",
+      "wert": "vormachen",
+      "beleg": "ich zeige den Arbeitsschritt"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "machen ihn nach"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 3,
+      "beleg": "3 Azubis"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "raum",
+      "wert": [
+       "fachausstattung"
+      ],
+      "beleg": "Fräse"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "fachausstattung",
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt",
+    "raum: [\"fachausstattung\", \"schreibplatz\"] → [\"fachausstattung\"]"
+   ]
+  },
+  {
+   "id": "holdout093:V06",
+   "satz": "holdout093",
+   "text": "Projektwoche Klasse 8: vier Tage, die Gruppen planen und bauen ein eigenes Produkt, 25 Lernende.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "termine",
+      "wert": 4,
+      "beleg": "vier Tage"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "bauen ein eigenes Produkt"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.plan",
+      "beleg": "planen"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 25,
+      "beleg": "25 Lernende"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "angebotsgroesse",
+      "wert": "block",
+      "beleg": "Projektwoche"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "zeit",
+     960
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz",
+      "stellflaeche"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ],
+   "geaendert": [
+    "handlung2 ergänzt"
+   ]
+  },
+  {
+   "id": "holdout093:V07",
+   "satz": "holdout093",
+   "text": "Ohne digitale Geräte: die Klasse soll sich Fachbegriffe gegenseitig erklären, 15 Minuten, 28 Kinder, Klasse 7.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "geraete",
+      "wert": 0,
+      "beleg": "Ohne digitale Geräte"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "gegenseitig erklären"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "gegenseitig"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 Minuten"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 28,
+      "beleg": "28 Kinder"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Klasse 7"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "geraete ergänzt"
+   ]
+  },
+  {
+   "id": "holdout093:V08",
+   "satz": "holdout093",
+   "text": "Klasse 9, Video zu Hause, aber einige haben zu Hause kein Netz; in der Schule gibt es WLAN. Danach üben, 45 Minuten.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "netz_zuhause",
+      "wert": "teilweise",
+      "beleg": "einige haben zu Hause kein Netz"
+     },
+     {
+      "kategorie": "netz",
+      "wert": true,
+      "beleg": "in der Schule gibt es WLAN"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "üben"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "handlung_zuhause",
+     "act.listen_watch"
+    ],
+    [
+     "zeit_zuhause",
+     20
+    ],
+    [
+     "anzahl",
+     24
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [
+    "Video zu Hause"
+   ],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "Die Dauer zu Hause steht nicht im Text; der Vertrag verlangt sie. Die Phase wird nicht gelesen, sondern erfragt."
+   ]
+  },
+  {
+   "id": "holdout093:V09",
+   "satz": "holdout093",
+   "text": "Altenpflegeschule, 16 Auszubildende sollen einen Pflegefall analysieren und ihr Vorgehen begründen, 90 Minuten.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Altenpflegeschule"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "pflege",
+      "beleg": "Altenpflegeschule"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 16,
+      "beleg": "16 Auszubildende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.analyse",
+      "beleg": "analysieren"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.justify",
+      "beleg": "begründen"
+     },
+     {
+      "kategorie": "aufgabenrahmen",
+      "wert": "simuliert",
+      "beleg": "Pflegefall"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt",
+    "handlung2 ergänzt"
+   ]
+  },
+  {
+   "id": "holdout093:V10",
+   "satz": "holdout093",
+   "text": "Klasse 3, die Kinder sollen selbst herausfinden, welche Stoffe Strom leiten, im Klassenraum mit Gruppentischen, 45 Minuten.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-3",
+      "beleg": "Klasse 3"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "selbst herausfinden"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "raum",
+      "wert": [
+       "schreibplatz",
+       "stellflaeche"
+      ],
+      "beleg": "Klassenraum mit Gruppentischen"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "sachunterricht",
+      "beleg": "Stoffe Strom leiten"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "anzahl",
+     22
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "holdout093:V11",
+   "satz": "holdout093",
+   "text": "Seminar mit 18 Studierenden: über die eigene Lernstrategie schriftlich nachdenken, 20 Minuten.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Seminar mit 18 Studierenden"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 18,
+      "beleg": "18 Studierenden"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.monitor_adjust",
+      "beleg": "über die eigene Lernstrategie schriftlich nachdenken"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 20,
+      "beleg": "20 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "nachweis",
+      "wert": "evidence.response",
+      "beleg": "schriftlich"
+     }
+    ]
+   },
+   "formular": [
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ],
+    [
+     "faehigkeit_schreiben",
+     true
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "nachweis ergänzt"
+   ]
+  },
+  {
+   "id": "holdout093:V12",
+   "satz": "holdout093",
+   "text": "Klasse 5, keine Kinder können schon flüssig schreiben, sie sollen Begriffe aus der letzten Stunde abrufen, 10 Minuten.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-5",
+      "beleg": "Klasse 5"
+     },
+     {
+      "kategorie": "faehigkeit_schreiben",
+      "wert": false,
+      "beleg": "keine Kinder können schon flüssig schreiben"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "abrufen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [
+    [
+     "anzahl",
+     26
+    ],
+    [
+     "raum",
+     [
+      "schreibplatz"
+     ]
+    ]
+   ],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "faehigkeit_schreiben",
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "kritisch:L01",
+   "satz": "kritisch",
+   "text": "Klasse 7, 25 Lernende, 45 Minuten: Die Lernenden vergleichen zwei Quellen und begründen danach ihr Urteil.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Klasse 7"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.compare",
+      "beleg": "vergleichen"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.justify",
+      "beleg": "begründen"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 25,
+      "beleg": "25 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "geschichte",
+      "beleg": "Quellen"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ],
+   "geaendert": [
+    "stufe ergänzt",
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "kritisch:L02",
+   "satz": "kritisch",
+   "text": "24 Schülerinnen und Schüler sollen sich Fachbegriffe gegenseitig erklären, aber bitte keine Gruppenarbeit, 20 Minuten.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "gegenseitig erklären"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "gegenseitig"
+     },
+     {
+      "kategorie": "ausschluss",
+      "wert": "gruppenarbeit",
+      "beleg": "keine Gruppenarbeit"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Schülerinnen und Schüler"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 20,
+      "beleg": "20 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "ausschluss",
+    "absicht"
+   ],
+   "geaendert": [
+    "austausch ergänzt"
+   ]
+  },
+  {
+   "id": "kritisch:L03",
+   "satz": "kritisch",
+   "text": "Klasse 9 mit 28 Lernenden, zwei davon nutzen einen Rollstuhl, sie untersuchen in 90 Minuten Bodenproben.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "untersuchen"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 28,
+      "beleg": "28 Lernenden"
+     },
+     {
+      "kategorie": "teilgruppe_bewegung",
+      "wert": 2,
+      "beleg": "zwei davon nutzen einen Rollstuhl"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "teilgruppe_bewegung",
+    "absicht"
+   ],
+   "geaendert": [
+    "stufe ergänzt"
+   ]
+  },
+  {
+   "id": "kritisch:L04",
+   "satz": "kritisch",
+   "text": "Eine Person in der Gruppe von 20 hört schlecht; die Lernenden beschreiben einander Bilder, 15 Minuten.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.describe",
+      "beleg": "beschreiben"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "einander"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 20,
+      "beleg": "20"
+     },
+     {
+      "kategorie": "teilgruppe_hoeren",
+      "wert": 1,
+      "beleg": "Eine Person in der Gruppe von 20 hört schlecht"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "teilgruppe_hoeren",
+    "absicht"
+   ],
+   "geaendert": [
+    "austausch ergänzt"
+   ]
+  },
+  {
+   "id": "kritisch:L05",
+   "satz": "kritisch",
+   "text": "Zu Hause rufen die Lernenden in 20 Minuten Vokabeln ab, im Unterricht wenden sie sie in 45 Minuten an; 26 Lernende.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "wenden sie sie in 45 Minuten an"
+     },
+     {
+      "kategorie": "handlung_zuhause",
+      "wert": "act.recall",
+      "beleg": "Zu Hause rufen die Lernenden in 20 Minuten Vokabeln ab"
+     },
+     {
+      "kategorie": "zeit_zuhause",
+      "wert": 20,
+      "beleg": "20 Minuten"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 26,
+      "beleg": "26 Lernende"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung_zuhause",
+    "absicht"
+   ]
+  },
+  {
+   "id": "kritisch:L06",
+   "satz": "kritisch",
+   "text": "Niemand soll gefilmt oder öffentlich verglichen werden. 22 Lernende wiederholen 10 Minuten lang Grundwissen.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "wiederholen"
+     },
+     {
+      "kategorie": "offenlegung",
+      "wert": "keine",
+      "beleg": "Niemand soll gefilmt oder öffentlich verglichen werden"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 22,
+      "beleg": "22 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "funktion",
+      "wert": "konsolidierung",
+      "beleg": "wiederholen"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "offenlegung",
+    "absicht"
+   ],
+   "geaendert": [
+    "funktion ergänzt"
+   ]
+  },
+  {
+   "id": "kritisch:L07",
+   "satz": "kritisch",
+   "text": "Die Lernenden sollen nicht vergleichen, sondern erklären. 18 Lernende, 30 Minuten.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "erklären"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 18,
+      "beleg": "18 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "kritisch:L08",
+   "satz": "kritisch",
+   "text": "Ich suche nur Ideen für einen Einstieg zum Thema Energie, ohne konkrete Planung.",
+   "erwartet": {
+    "absicht": "suche",
+    "angaben": [],
+    "erlaubt": [
+     {
+      "kategorie": "funktion",
+      "wert": "orientierung",
+      "beleg": "Einstieg"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "physik",
+      "beleg": "Energie"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ],
+   "geaendert": [
+    "funktion ergänzt",
+    "fach ergänzt"
+   ]
+  },
+  {
+   "id": "kritisch:L09",
+   "satz": "kritisch",
+   "text": "30 Lernende analysieren ein Diagramm und beurteilen anschließend die Aussage der Grafik, 45 Minuten.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.analyse",
+      "beleg": "analysieren"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.judge",
+      "beleg": "beurteilen"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 30,
+      "beleg": "30 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ]
+  },
+  {
+   "id": "kritisch:L10",
+   "satz": "kritisch",
+   "text": "Zwei Lernende hören schlecht und drei nutzen einen Rollstuhl, Klasse mit 27 Lernenden; sie erklären sich in 20 Minuten Begriffe.",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "erklären"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 27,
+      "beleg": "27 Lernenden"
+     },
+     {
+      "kategorie": "teilgruppe_hoeren",
+      "wert": 2,
+      "beleg": "Zwei Lernende hören schlecht"
+     },
+     {
+      "kategorie": "teilgruppe_bewegung",
+      "wert": 3,
+      "beleg": "drei nutzen einen Rollstuhl"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 20,
+      "beleg": "20 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "erklären sich"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "teilgruppe_hoeren",
+    "teilgruppe_bewegung",
+    "absicht"
+   ],
+   "geaendert": [
+    "austausch ergänzt"
+   ]
+  },
+  {
+   "id": "neu:T001",
+   "satz": "neu_3.2",
+   "text": "Kita, Bewegungsspiel für Regentage",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "elementar",
+      "beleg": "Kita"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T002",
+   "satz": "neu_3.2",
+   "text": "Kindergarten, 12 Kinder sollen ausprobieren, was schwimmt, 30 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "elementar",
+      "beleg": "Kindergarten"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 12,
+      "beleg": "12 Kinder"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "ausprobieren"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "darstellung",
+      "wert": "enaktiv",
+      "beleg": "ausprobieren"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T003",
+   "satz": "neu_3.2",
+   "text": "Vorschulgruppe, 15 Kinder, 20 Minuten, zusammen ein Lied singen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "elementar",
+      "beleg": "Vorschulgruppe"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 15,
+      "beleg": "15 Kinder"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 20,
+      "beleg": "20 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.perform_artistic",
+      "beleg": "ein Lied singen"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "musik",
+      "beleg": "Lied"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T004",
+   "satz": "neu_3.2",
+   "text": "Kita, 6 Kinder, 15 Minuten Vorlesen, zwei Kinder sprechen kaum Deutsch",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "elementar",
+      "beleg": "Kita"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 6,
+      "beleg": "6 Kinder"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.listen_watch",
+      "beleg": "Vorlesen"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "zwei Kinder sprechen kaum Deutsch"
+   ],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T005",
+   "satz": "neu_3.2",
+   "text": "Zahlen von 1 bis 5, Kita, 10 Kinder",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "elementar",
+      "beleg": "Kita"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 10,
+      "beleg": "10 Kinder"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Zahlen"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T006",
+   "satz": "neu_3.2",
+   "text": "Morgenkreis, wir brauchen nur Ideen, 18 Kinder, Kita",
+   "erwartet": {
+    "absicht": "suche",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "elementar",
+      "beleg": "Kita"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 18,
+      "beleg": "18 Kinder"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T007",
+   "satz": "neu_3.2",
+   "text": "Waldtag mit 20 Kindern aus der Kita, 3 Stunden, die Kinder erkunden den Wald",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "elementar",
+      "beleg": "Kita"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 20,
+      "beleg": "20 Kindern"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 180,
+      "beleg": "3 Stunden"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explore",
+      "beleg": "erkunden"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T008",
+   "satz": "neu_3.2",
+   "text": "2. Klasse, 24 Kinder lesen sich im Tandem vor, 20 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-2",
+      "beleg": "2. Klasse"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Kinder"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.read",
+      "beleg": "lesen sich im Tandem vor"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 20,
+      "beleg": "20 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "deutsch",
+      "beleg": "lesen"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "im Tandem"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T009",
+   "satz": "neu_3.2",
+   "text": "Klasse 4 Deutsch, 22 Kinder, 45 Minuten, sie geben sich gegenseitig Rückmeldung zu ihren Geschichten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-4",
+      "beleg": "Klasse 4"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "deutsch",
+      "beleg": "Deutsch"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 22,
+      "beleg": "22 Kinder"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.give_feedback",
+      "beleg": "geben sich gegenseitig Rückmeldung"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "gegenseitig"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T010",
+   "satz": "neu_3.2",
+   "text": "Mathe Klasse 1, Zehnerübergang, 45 Minuten, 21 Kinder, Verfahren üben",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "primar-1",
+      "beleg": "Klasse 1"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 21,
+      "beleg": "21 Kinder"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "Verfahren üben"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "funktion",
+      "wert": "konsolidierung",
+      "beleg": "üben"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T011",
+   "satz": "neu_3.2",
+   "text": "3. Klasse Mathe, 20 Kinder, 30 Minuten: erst kurzer Test, dann schriftlich addieren üben",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-3",
+      "beleg": "3. Klasse"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 20,
+      "beleg": "20 Kinder"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "schriftlich addieren üben"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "funktion",
+      "wert": "konsolidierung",
+      "beleg": "üben"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T012",
+   "satz": "neu_3.2",
+   "text": "Sachunterricht Klasse 3: 23 Kinder untersuchen in 45 Minuten, welche Dinge magnetisch sind",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "sachunterricht",
+      "beleg": "Sachunterricht"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "primar-3",
+      "beleg": "Klasse 3"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 23,
+      "beleg": "23 Kinder"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "untersuchen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T013",
+   "satz": "neu_3.2",
+   "text": "Fahrradprüfung Klasse 4: ich mache das Linksabbiegen vor, 24 Kinder machen es nach, 2 Stunden",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-4",
+      "beleg": "Klasse 4"
+     },
+     {
+      "kategorie": "lehrkraft_handlung",
+      "wert": "vormachen",
+      "beleg": "ich mache das Linksabbiegen vor"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Kinder"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "machen es nach"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 120,
+      "beleg": "2 Stunden"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "sachunterricht",
+      "beleg": "Fahrradprüfung"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T014",
+   "satz": "neu_3.2",
+   "text": "Englisch in der 3. Klasse, 25 Kinder, 10 Minuten Vokabeln wiederholen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "englisch",
+      "beleg": "Englisch"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "primar-3",
+      "beleg": "3. Klasse"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 25,
+      "beleg": "25 Kinder"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "Vokabeln wiederholen"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "funktion",
+      "wert": "konsolidierung",
+      "beleg": "wiederholen"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T015",
+   "satz": "neu_3.2",
+   "text": "Kunst Klasse 4, 22 Kinder, Galeriemethode: erst skizzieren, dann Rundgang, dann überarbeiten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "kunst",
+      "beleg": "Kunst"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "primar-4",
+      "beleg": "Klasse 4"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 22,
+      "beleg": "22 Kinder"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "skizzieren"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T016",
+   "satz": "neu_3.2",
+   "text": "Galeriemethode Klasse 3, erst skizzieren, später überarbeiten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-3",
+      "beleg": "Klasse 3"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "skizzieren"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T017",
+   "satz": "neu_3.2",
+   "text": "Musik Klasse 2, 24 Kinder musizieren 40 Minuten zusammen, es gibt 12 Trommeln",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "musik",
+      "beleg": "Musik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "primar-2",
+      "beleg": "Klasse 2"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Kinder"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.perform_artistic",
+      "beleg": "musizieren"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 40,
+      "beleg": "40 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T018",
+   "satz": "neu_3.2",
+   "text": "Sport Klasse 4, Turnhalle, 26 Kinder, 45 Minuten, Rolle vorwärts üben",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "sport",
+      "beleg": "Sport"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "primar-4",
+      "beleg": "Klasse 4"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 26,
+      "beleg": "26 Kinder"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.perform_movement",
+      "beleg": "Rolle vorwärts üben"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T019",
+   "satz": "neu_3.2",
+   "text": "Religion Klasse 2, Geschichte von der Arche, 14 Kinder",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "religion",
+      "beleg": "Religion"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "primar-2",
+      "beleg": "Klasse 2"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 14,
+      "beleg": "14 Kinder"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T020",
+   "satz": "neu_3.2",
+   "text": "Ethik Klasse 3, 16 Kinder, 30 Minuten, Meinungen begründen: Ist Lügen immer falsch?",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "ethik",
+      "beleg": "Ethik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "primar-3",
+      "beleg": "Klasse 3"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 16,
+      "beleg": "16 Kinder"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.justify",
+      "beleg": "Meinungen begründen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T021",
+   "satz": "neu_3.2",
+   "text": "Werken, Klasse 3, 18 Kinder bauen ein Vogelhaus, 4 mal 45 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "werken",
+      "beleg": "Werken"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "primar-3",
+      "beleg": "Klasse 3"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 18,
+      "beleg": "18 Kinder"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "bauen ein Vogelhaus"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 180,
+      "beleg": "4 mal 45 Minuten"
+     },
+     {
+      "kategorie": "termine",
+      "wert": 4,
+      "beleg": "4 mal 45 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T022",
+   "satz": "neu_3.2",
+   "text": "Klasse 4, Stationen zum Strom mit 3 Minuten Wechsel, 18 Kinder, 60 Minuten, 3 Messplätze, sie untersuchen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-4",
+      "beleg": "Klasse 4"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 18,
+      "beleg": "18 Kinder"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 60,
+      "beleg": "60 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "untersuchen"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "sachunterricht",
+      "beleg": "Strom"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T023",
+   "satz": "neu_3.2",
+   "text": "Klasse 2, Einmaleins, 24 Kinder, 45 Minuten, einige können es schon, andere noch gar nicht, sie rechnen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-2",
+      "beleg": "Klasse 2"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Kinder"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "rechnen"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Einmaleins"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "einige können es schon, andere noch gar nicht"
+   ],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T024",
+   "satz": "neu_3.2",
+   "text": "1. Klasse, 20 Kinder lesen einen kurzen Text, 15 Minuten, 4 Kinder können noch nicht lesen, für sie wird vorgelesen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "primar-1",
+      "beleg": "1. Klasse"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 20,
+      "beleg": "20 Kinder"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.read",
+      "beleg": "lesen einen kurzen Text"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "4 Kinder können noch nicht lesen"
+   ],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T025",
+   "satz": "neu_3.2",
+   "text": "Vertretung 3b, 45 Minuten, irgendwas zu Handys, 25 Kinder",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 25,
+      "beleg": "25 Kinder"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "primar-3",
+      "beleg": "3b"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T026",
+   "satz": "neu_3.2",
+   "text": "Mathe Klasse 8, Terme umformen, kein Vorwissen, 27 Lernende, 45 Minuten, sie analysieren Lösungsbeispiele",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "vorwissen",
+      "wert": "keins",
+      "beleg": "kein Vorwissen"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 27,
+      "beleg": "27 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.analyse",
+      "beleg": "analysieren Lösungsbeispiele"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T027",
+   "satz": "neu_3.2",
+   "text": "Klasse 9 Mathe, gutes Vorwissen, Problem zuerst selbst untersuchen, dann Auflösung, 90 Minuten, 24 Lernende",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "vorwissen",
+      "wert": "solide",
+      "beleg": "gutes Vorwissen"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "Problem zuerst selbst untersuchen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Lernende"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T028",
+   "satz": "neu_3.2",
+   "text": "Deutsch Klasse 9, Pro und Contra Handyverbot, 8 Lernende debattieren, 45 Minuten, sie begründen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "deutsch",
+      "beleg": "Deutsch"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 8,
+      "beleg": "8 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.justify",
+      "beleg": "begründen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T029",
+   "satz": "neu_3.2",
+   "text": "Klasse 7, Inhaltsangaben gegenseitig überarbeiten, 26 Lernende, 45 Minuten, jeder gibt Feedback",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Klasse 7"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 26,
+      "beleg": "26 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.give_feedback",
+      "beleg": "gibt Feedback"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "gegenseitig"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "deutsch",
+      "beleg": "Inhaltsangaben"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T030",
+   "satz": "neu_3.2",
+   "text": "English grade 6, 28 Kinder beschreiben sich im Kugellager ihr Zimmer, 10 Minuten, Platz zum Stehen ist da",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "englisch",
+      "beleg": "English"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-6",
+      "beleg": "grade 6"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 28,
+      "beleg": "28 Kinder"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.describe",
+      "beleg": "beschreiben sich"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 Minuten"
+     },
+     {
+      "kategorie": "raum",
+      "wert": [
+       "stellflaeche"
+      ],
+      "beleg": "Platz zum Stehen ist da"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "beschreiben sich im Kugellager"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T031",
+   "satz": "neu_3.2",
+   "text": "Französisch Vokabeln an drei Tagen abrufen, mindestens 2 Tage dazwischen, 22 Lernende",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "franzoesisch",
+      "beleg": "Französisch"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "abrufen"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 22,
+      "beleg": "22 Lernende"
+     },
+     {
+      "kategorie": "termine",
+      "wert": 3,
+      "beleg": "an drei Tagen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T032",
+   "satz": "neu_3.2",
+   "text": "Spanisch Anfänger Klasse 8, Dialoge im Café, 20 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "spanisch",
+      "beleg": "Spanisch"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 20,
+      "beleg": "20 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T033",
+   "satz": "neu_3.2",
+   "text": "Latein Klasse 7, keine Gruppenarbeit, 19 Lernende, 30 Minuten, Text lesen und analysieren",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "latein",
+      "beleg": "Latein"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Klasse 7"
+     },
+     {
+      "kategorie": "ausschluss",
+      "wert": "gruppenarbeit",
+      "beleg": "keine Gruppenarbeit"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 19,
+      "beleg": "19 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.read",
+      "beleg": "Text lesen"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.analyse",
+      "beleg": "analysieren"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "ausschluss",
+    "handlung",
+    "handlung2",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T034",
+   "satz": "neu_3.2",
+   "text": "Bio Klasse 6, Zwiebelzellen untersuchen, 24 Lernende, 45 Minuten, 8 Mikroskope",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "biologie",
+      "beleg": "Bio"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-6",
+      "beleg": "Klasse 6"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "untersuchen"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T035",
+   "satz": "neu_3.2",
+   "text": "Chemie 8. Klasse im Fachraum, Gefahrstoffe, 22 Lernende, 90 Minuten, Säuren untersuchen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "chemie",
+      "beleg": "Chemie"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "8. Klasse"
+     },
+     {
+      "kategorie": "raum",
+      "wert": [
+       "fachausstattung"
+      ],
+      "beleg": "Fachraum"
+     },
+     {
+      "kategorie": "risiko",
+      "wert": "gefahrstoff",
+      "beleg": "Gefahrstoffe"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 22,
+      "beleg": "22 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "untersuchen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "risiko",
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T036",
+   "satz": "neu_3.2",
+   "text": "Physik 9, Ohmsches Gesetz, 24 Lernende, 2 Messplätze, 45 Minuten, messen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "physik",
+      "beleg": "Physik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Physik 9"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "messen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T037",
+   "satz": "neu_3.2",
+   "text": "Physik 8, 24 Lernende, 1 Messplatz, 45 Minuten, messen an Stationen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "physik",
+      "beleg": "Physik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Physik 8"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "messen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T038",
+   "satz": "neu_3.2",
+   "text": "Informatik Klasse 10, 24 Lernende programmieren zu zweit, 12 Laptops, 90 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "informatik",
+      "beleg": "Informatik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-10",
+      "beleg": "Klasse 10"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Lernende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "programmieren"
+     },
+     {
+      "kategorie": "geraete",
+      "wert": 12,
+      "beleg": "12 Laptops"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T039",
+   "satz": "neu_3.2",
+   "text": "Geschichte Klasse 8, zwei Quellen zur Revolution vergleichen und das Urteil begründen, 26 Lernende, 60 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "geschichte",
+      "beleg": "Geschichte"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.compare",
+      "beleg": "vergleichen"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.justify",
+      "beleg": "Urteil begründen"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 26,
+      "beleg": "26 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 60,
+      "beleg": "60 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T040",
+   "satz": "neu_3.2",
+   "text": "Geographie Klasse 9, 27 Lernende, 60 Minuten, Gruppenpuzzle zu Klimazonen, sie erklären sich die Zonen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "geographie",
+      "beleg": "Geographie"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 27,
+      "beleg": "27 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 60,
+      "beleg": "60 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "erklären sich"
+     },
+     {
+      "kategorie": "struktur",
+      "wert": "expertengruppen",
+      "beleg": "Gruppenpuzzle"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "erklären sich"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T041",
+   "satz": "neu_3.2",
+   "text": "Geographie 7, 27 Lernende, 35 Minuten, Gruppenpuzzle, erklären",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "geographie",
+      "beleg": "Geographie"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Geographie 7"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 27,
+      "beleg": "27 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 35,
+      "beleg": "35 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "erklären"
+     },
+     {
+      "kategorie": "struktur",
+      "wert": "expertengruppen",
+      "beleg": "Gruppenpuzzle"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T042",
+   "satz": "neu_3.2",
+   "text": "Politik Klasse 10, Planspiel Gemeinderat, 25 Lernende, 4 Stunden, sie verhandeln",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "politik",
+      "beleg": "Politik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-10",
+      "beleg": "Klasse 10"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 25,
+      "beleg": "25 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 240,
+      "beleg": "4 Stunden"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.negotiate",
+      "beleg": "verhandeln"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T043",
+   "satz": "neu_3.2",
+   "text": "Wirtschaft, Schülerfirma gründen, 15 Leute, über das Halbjahr",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "wirtschaft",
+      "beleg": "Wirtschaft"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 15,
+      "beleg": "15 Leute"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "angebotsgroesse",
+      "wert": "reihe",
+      "beleg": "über das Halbjahr"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ],
+   "geaendert": [
+    "angebotsgroesse ergänzt."
+   ]
+  },
+  {
+   "id": "neu:T044",
+   "satz": "neu_3.2",
+   "text": "Religion 9, 20 Lernende, 45 Minuten, Dilemma diskutieren und Position begründen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "religion",
+      "beleg": "Religion"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Religion 9"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 20,
+      "beleg": "20 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.justify",
+      "beleg": "Position begründen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T045",
+   "satz": "neu_3.2",
+   "text": "Ethik 7, Meinungsbild Tierversuche, 24 Lernende, 10 Minuten, Ecken im Raum",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "ethik",
+      "beleg": "Ethik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Ethik 7"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T046",
+   "satz": "neu_3.2",
+   "text": "Musik Klasse 5, Bandprobe, 12 Lernende",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "musik",
+      "beleg": "Musik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-5",
+      "beleg": "Klasse 5"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 12,
+      "beleg": "12 Lernende"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T047",
+   "satz": "neu_3.2",
+   "text": "Theater-AG, 14 Jugendliche, Standbilder zu Romeo und Julia, 40 Minuten, sie stellen dar",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 14,
+      "beleg": "14 Jugendliche"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 40,
+      "beleg": "40 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.perform_artistic",
+      "beleg": "stellen dar"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "theater",
+      "beleg": "Theater-AG"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T048",
+   "satz": "neu_3.2",
+   "text": "Sport 7, Basketball, 30 Lernende, 45 Minuten, zwei haben Gips, Bewegungen üben",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "sport",
+      "beleg": "Sport"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Sport 7"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 30,
+      "beleg": "30 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "teilgruppe_bewegung",
+      "wert": 2,
+      "beleg": "zwei haben Gips"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.perform_movement",
+      "beleg": "Bewegungen üben"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "teilgruppe_bewegung",
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T049",
+   "satz": "neu_3.2",
+   "text": "Technik Klasse 8, 24 Lernende bauen eine Brücke aus Papier, 60 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "technik",
+      "beleg": "Technik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Lernende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "bauen eine Brücke"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 60,
+      "beleg": "60 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T050",
+   "satz": "neu_3.2",
+   "text": "Hauswirtschaft Klasse 9, 10 Lernende, Schneidetechnik vormachen und nachmachen, 30 Minuten, Lehrküche",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "hauswirtschaft",
+      "beleg": "Hauswirtschaft"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-9",
+      "beleg": "Klasse 9"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 10,
+      "beleg": "10 Lernende"
+     },
+     {
+      "kategorie": "lehrkraft_handlung",
+      "wert": "vormachen",
+      "beleg": "vormachen"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "nachmachen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 Minuten"
+     },
+     {
+      "kategorie": "raum",
+      "wert": [
+       "fachausstattung"
+      ],
+      "beleg": "Lehrküche"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T051",
+   "satz": "neu_3.2",
+   "text": "Projekt Nachhaltigkeit Klasse 7, Biologie und Kunst zusammen, 28 Lernende, 6 mal 90 Minuten, sie planen und erstellen ein Produkt",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Klasse 7"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 28,
+      "beleg": "28 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 540,
+      "beleg": "6 mal 90 Minuten"
+     },
+     {
+      "kategorie": "termine",
+      "wert": 6,
+      "beleg": "6 mal 90 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.plan",
+      "beleg": "planen"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.create",
+      "beleg": "erstellen ein Produkt"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "biologie",
+      "beleg": "Biologie"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "Biologie und Kunst zusammen"
+   ],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T052",
+   "satz": "neu_3.2",
+   "text": "Mathe Klasse 11, Ableitungsregeln, 22 Lernende, 45 Minuten, vormachen, gemeinsam üben, allein üben; Diagnose liegt vor",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-11",
+      "beleg": "Klasse 11"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 22,
+      "beleg": "22 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "lehrkraft_handlung",
+      "wert": "vormachen",
+      "beleg": "vormachen"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "üben"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "funktion",
+      "wert": "konsolidierung",
+      "beleg": "üben"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T053",
+   "satz": "neu_3.2",
+   "text": "Analysis wiederholen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "wiederholen"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Analysis"
+     },
+     {
+      "kategorie": "funktion",
+      "wert": "konsolidierung",
+      "beleg": "wiederholen"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T054",
+   "satz": "neu_3.2",
+   "text": "Q1 Deutsch, Faust, 21 Leute, 90 Minuten, deuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "deutsch",
+      "beleg": "Deutsch"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 21,
+      "beleg": "21 Leute"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.analyse",
+      "beleg": "deuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-12",
+      "beleg": "Q1"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T055",
+   "satz": "neu_3.2",
+   "text": "English Sek II, 24 students, 45 minutes, discuss Brexit, everyone has to justify an opinion",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "englisch",
+      "beleg": "English"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 students"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 minutes"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.justify",
+      "beleg": "justify an opinion"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "sprache_unterricht",
+      "wert": "en",
+      "beleg": "English"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T056",
+   "satz": "neu_3.2",
+   "text": "Bio Klasse 12 auf Englisch, 18 Lernende, 20 Minuten, Text lesen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "biologie",
+      "beleg": "Bio"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-12",
+      "beleg": "Klasse 12"
+     },
+     {
+      "kategorie": "sprache_unterricht",
+      "wert": "en",
+      "beleg": "auf Englisch"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 18,
+      "beleg": "18 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 20,
+      "beleg": "20 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.read",
+      "beleg": "Text lesen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T057",
+   "satz": "neu_3.2",
+   "text": "Chemie Klasse 12, offenes Forschen, 14 Lernende, 3 mal 90 Minuten, untersuchen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "chemie",
+      "beleg": "Chemie"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-12",
+      "beleg": "Klasse 12"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 14,
+      "beleg": "14 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 270,
+      "beleg": "3 mal 90 Minuten"
+     },
+     {
+      "kategorie": "termine",
+      "wert": 3,
+      "beleg": "3 mal 90 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "untersuchen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T058",
+   "satz": "neu_3.2",
+   "text": "Physik 12, 5 Minuten, wer hat Interferenz verstanden? jede Person schriftlich",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "physik",
+      "beleg": "Physik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-12",
+      "beleg": "Physik 12"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 5,
+      "beleg": "5 Minuten"
+     },
+     {
+      "kategorie": "nachweis",
+      "wert": "evidence.response",
+      "beleg": "schriftlich"
+     },
+     {
+      "kategorie": "nachweis_bezug",
+      "wert": "einzeln",
+      "beleg": "jede Person"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "nachweis_zweck",
+      "wert": "diagnose",
+      "beleg": "wer hat Interferenz verstanden"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T059",
+   "satz": "neu_3.2",
+   "text": "Geschichte Klasse 13, Exkursion ins Stadtarchiv, 16 Lernende, 4 Stunden, Quellen analysieren",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "geschichte",
+      "beleg": "Geschichte"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-13",
+      "beleg": "Klasse 13"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 16,
+      "beleg": "16 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 240,
+      "beleg": "4 Stunden"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.analyse",
+      "beleg": "analysieren"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T060",
+   "satz": "neu_3.2",
+   "text": "PoWi Klasse 11, 24 Lernende, 45 Minuten, Debatte mit Jury, alle begründen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "politik",
+      "beleg": "PoWi"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-11",
+      "beleg": "Klasse 11"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.justify",
+      "beleg": "begründen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T061",
+   "satz": "neu_3.2",
+   "text": "Philosophie, Klasse 12, 12 Lernende, 45 Minuten, sie begründen im sokratischen Gespräch",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "philosophie",
+      "beleg": "Philosophie"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-12",
+      "beleg": "Klasse 12"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 12,
+      "beleg": "12 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.justify",
+      "beleg": "begründen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T062",
+   "satz": "neu_3.2",
+   "text": "Pädagogik Klasse 12, 20 Lernende analysieren einen Erziehungsfall, 90 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "paedagogik",
+      "beleg": "Pädagogik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-12",
+      "beleg": "Klasse 12"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 20,
+      "beleg": "20 Lernende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.analyse",
+      "beleg": "analysieren"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "aufgabenrahmen",
+      "wert": "simuliert",
+      "beleg": "Erziehungsfall"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T063",
+   "satz": "neu_3.2",
+   "text": "Psychologie-Kurs, zu Hause ein Video sehen, in der Stunde besprechen, 18 Lernende",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "psychologie",
+      "beleg": "Psychologie-Kurs"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 18,
+      "beleg": "18 Lernende"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "besprechen"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "zu Hause ein Video sehen"
+   ],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T064",
+   "satz": "neu_3.2",
+   "text": "Kunst Oberstufe, 22 Lernende beurteilen ihre Plakate im Museumsgang, 30 Minuten, Stellwände vorhanden",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "kunst",
+      "beleg": "Kunst"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 22,
+      "beleg": "22 Lernende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.judge",
+      "beleg": "beurteilen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T065",
+   "satz": "neu_3.2",
+   "text": "Informatik Klasse 13, KI ist verboten, 15 Lernende, 90 Minuten, Algorithmus entwerfen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "informatik",
+      "beleg": "Informatik"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek2-13",
+      "beleg": "Klasse 13"
+     },
+     {
+      "kategorie": "ki",
+      "wert": false,
+      "beleg": "KI ist verboten"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 15,
+      "beleg": "15 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "entwerfen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "ki",
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T066",
+   "satz": "neu_3.2",
+   "text": "Förderschule Lernen, 9 Lernende, 20 Minuten lesen, 3 können kaum lesen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 9,
+      "beleg": "9 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 20,
+      "beleg": "20 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.read",
+      "beleg": "lesen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "3 können kaum lesen"
+   ],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T067",
+   "satz": "neu_3.2",
+   "text": "Förderschule geistige Entwicklung, 6 Jugendliche, Pizza backen, Schritte vormachen und nachmachen, 2 Stunden",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 6,
+      "beleg": "6 Jugendliche"
+     },
+     {
+      "kategorie": "lehrkraft_handlung",
+      "wert": "vormachen",
+      "beleg": "vormachen"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "nachmachen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 120,
+      "beleg": "2 Stunden"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "hauswirtschaft",
+      "beleg": "Pizza backen"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T068",
+   "satz": "neu_3.2",
+   "text": "Klasse 6 Englisch inklusiv, 22 Kinder, eine Schülerin hört schlecht, 20 Minuten, sich etwas erklären",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-6",
+      "beleg": "Klasse 6"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "englisch",
+      "beleg": "Englisch"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 22,
+      "beleg": "22 Kinder"
+     },
+     {
+      "kategorie": "teilgruppe_hoeren",
+      "wert": 1,
+      "beleg": "eine Schülerin hört schlecht"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 20,
+      "beleg": "20 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "erklären"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "sich etwas erklären"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "teilgruppe_hoeren",
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T069",
+   "satz": "neu_3.2",
+   "text": "Sport Klasse 5, 24 Kinder, drei im Rollstuhl, 45 Minuten, Bewegungen üben in der Halle",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "sport",
+      "beleg": "Sport"
+     },
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-5",
+      "beleg": "Klasse 5"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Kinder"
+     },
+     {
+      "kategorie": "teilgruppe_bewegung",
+      "wert": 3,
+      "beleg": "drei im Rollstuhl"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.perform_movement",
+      "beleg": "Bewegungen üben"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "teilgruppe_bewegung",
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T070",
+   "satz": "neu_3.2",
+   "text": "Klasse 5 Mathe, 24 Kinder, 45 Minuten, 8 brauchen Übung, der Rest bekommt eine Transferaufgabe, vorher Test; alle rechnen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-5",
+      "beleg": "Klasse 5"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Kinder"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "rechnen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "8 brauchen Übung"
+   ],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T071",
+   "satz": "neu_3.2",
+   "text": "Klasse 7 Bio, ein Kind mit Autismus, feste Abläufe, 25 Lernende, 45 Minuten, Text lesen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-7",
+      "beleg": "Klasse 7"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "biologie",
+      "beleg": "Bio"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 25,
+      "beleg": "25 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.read",
+      "beleg": "Text lesen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "ein Kind mit Autismus, feste Abläufe"
+   ],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T072",
+   "satz": "neu_3.2",
+   "text": "5 Kinder, unterstützte Kommunikation, Wetter",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 5,
+      "beleg": "5 Kinder"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "unterstützte Kommunikation"
+   ],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T073",
+   "satz": "neu_3.2",
+   "text": "Klasse 8, 26 Lernende, 25 Minuten Text lesen, mehrere mit LRS",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "sek1-8",
+      "beleg": "Klasse 8"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 26,
+      "beleg": "26 Lernende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 25,
+      "beleg": "25 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.read",
+      "beleg": "Text lesen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "mehrere mit LRS"
+   ],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T074",
+   "satz": "neu_3.2",
+   "text": "Betrieb, 4 Azubis, Bohren an der Maschine vormachen und nachmachen, 45 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Azubis"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 4,
+      "beleg": "4 Azubis"
+     },
+     {
+      "kategorie": "lehrkraft_handlung",
+      "wert": "vormachen",
+      "beleg": "vormachen"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "nachmachen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "metall",
+      "beleg": "Bohren an der Maschine"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T075",
+   "satz": "neu_3.2",
+   "text": "Elektroniker 2. Lehrjahr, 16 Azubis suchen Fehler in einer Schaltung, 90 Minuten, sie analysieren",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "2. Lehrjahr"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "elektrotechnik",
+      "beleg": "Elektroniker"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 16,
+      "beleg": "16 Azubis"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.analyse",
+      "beleg": "analysieren"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T076",
+   "satz": "neu_3.2",
+   "text": "Kfz-Klasse, 20 Azubis, Leittextmethode Bremsen, 4 Stunden, Arbeitsablauf planen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Azubis"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "kfz",
+      "beleg": "Kfz-Klasse"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 20,
+      "beleg": "20 Azubis"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 240,
+      "beleg": "4 Stunden"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.plan",
+      "beleg": "Arbeitsablauf planen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T077",
+   "satz": "neu_3.2",
+   "text": "Pflegeschule, 18 Auszubildende, Fall lesen, Argumente für das Vorgehen begründen, 40 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Pflegeschule"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "pflege",
+      "beleg": "Pflegeschule"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 18,
+      "beleg": "18 Auszubildende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.justify",
+      "beleg": "begründen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 40,
+      "beleg": "40 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "aufgabenrahmen",
+      "wert": "simuliert",
+      "beleg": "Fall"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T078",
+   "satz": "neu_3.2",
+   "text": "Hotelfach, Check-in Gespräch spielen, 14 Azubis, eine Doppelstunde",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Azubis"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "gastronomie",
+      "beleg": "Hotelfach"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 14,
+      "beleg": "14 Azubis"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "handlung",
+      "wert": "act.perform_artistic",
+      "beleg": "spielen"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "eine Doppelstunde"
+   ],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T079",
+   "satz": "neu_3.2",
+   "text": "Industriekaufleute, Angebot vergleichen, 23 Azubis, 90 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Azubis"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.compare",
+      "beleg": "vergleichen"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 23,
+      "beleg": "23 Azubis"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "wirtschaft",
+      "beleg": "Industriekaufleute"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T080",
+   "satz": "neu_3.2",
+   "text": "Fachschule für Erzieher, 8 Studierende, kollegiale Fallberatung, 60 Minuten, sie geben Feedback",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Fachschule"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 8,
+      "beleg": "8 Studierende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 60,
+      "beleg": "60 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.give_feedback",
+      "beleg": "geben Feedback"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "erziehungswissenschaft",
+      "beleg": "Erzieher"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T081",
+   "satz": "neu_3.2",
+   "text": "Fachinformatiker, 24 Azubis, eduScrum über 5 mal 90 Minuten, Produkt herstellen, Wand vorhanden",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Azubis"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "it",
+      "beleg": "Fachinformatiker"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 24,
+      "beleg": "24 Azubis"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 450,
+      "beleg": "5 mal 90 Minuten"
+     },
+     {
+      "kategorie": "termine",
+      "wert": 5,
+      "beleg": "5 mal 90 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "Produkt herstellen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T082",
+   "satz": "neu_3.2",
+   "text": "Maurer, 12 Azubis, 45 Minuten, nein doch 90 Minuten, Mauerverband herstellen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "Azubis"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "bau",
+      "beleg": "Maurer"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 12,
+      "beleg": "12 Azubis"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "Mauerverband herstellen"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ],
+   "geaendert": [
+    "Der Text nennt 45 und 90 Minuten; der Auftrag meldet den Widerspruch (AU6). 90 ist erlaubt, nicht verlangt."
+   ]
+  },
+  {
+   "id": "neu:T083",
+   "satz": "neu_3.2",
+   "text": "Friseurhandwerk 3. Lehrjahr, Farbe mischen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "beruf",
+      "beleg": "3. Lehrjahr"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "Farbe mischen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T084",
+   "satz": "neu_3.2",
+   "text": "Medizin 3. Semester, 8 Studierende, Siebensprung zu einem Fall, 120 Minuten, sie analysieren",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Studierende"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "medizin",
+      "beleg": "Medizin"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 8,
+      "beleg": "8 Studierende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 120,
+      "beleg": "120 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.analyse",
+      "beleg": "analysieren"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "aufgabenrahmen",
+      "wert": "simuliert",
+      "beleg": "Fall"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T085",
+   "satz": "neu_3.2",
+   "text": "Jura, Verhandlung nachstellen, 20 Studierende",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Studierende"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "jura",
+      "beleg": "Jura"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 20,
+      "beleg": "20 Studierende"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "aufgabenrahmen",
+      "wert": "simuliert",
+      "beleg": "Verhandlung nachstellen"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T086",
+   "satz": "neu_3.2",
+   "text": "Vorlesung Informatik, 250 Studierende, Peer Instruction, 10 Minuten, sie erklären es dem Sitznachbarn",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Studierende"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "informatik",
+      "beleg": "Informatik"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 250,
+      "beleg": "250 Studierende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 10,
+      "beleg": "10 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "erklären es dem Sitznachbarn"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "Sitznachbarn"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T087",
+   "satz": "neu_3.2",
+   "text": "BWL-Übung, 20 bis 45 Studierende, 60 Minuten, Gruppenpuzzle, erklären",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Studierende"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "wirtschaft",
+      "beleg": "BWL-Übung"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 60,
+      "beleg": "60 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "erklären"
+     },
+     {
+      "kategorie": "struktur",
+      "wert": "expertengruppen",
+      "beleg": "Gruppenpuzzle"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "20 bis 45 Studierende"
+   ],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T088",
+   "satz": "neu_3.2",
+   "text": "Lehramt, 10 Studierende, Microteaching, 90 Minuten, Feedback geben",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Studierende"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 10,
+      "beleg": "10 Studierende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.give_feedback",
+      "beleg": "Feedback geben"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "erziehungswissenschaft",
+      "beleg": "Lehramt"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T089",
+   "satz": "neu_3.2",
+   "text": "Maschinenbau Praktikum, 12 Studierende, 2 Messplätze, 3 mal 90 Minuten, messen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Studierende"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "maschinenbau",
+      "beleg": "Maschinenbau"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 12,
+      "beleg": "12 Studierende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 270,
+      "beleg": "3 mal 90 Minuten"
+     },
+     {
+      "kategorie": "termine",
+      "wert": 3,
+      "beleg": "3 mal 90 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "messen"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T090",
+   "satz": "neu_3.2",
+   "text": "Seminar Psychologie, 25 Studierende, über das eigene Lernen schriftlich nachdenken, 15 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Seminar"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "psychologie",
+      "beleg": "Psychologie"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 25,
+      "beleg": "25 Studierende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.monitor_adjust",
+      "beleg": "über das eigene Lernen schriftlich nachdenken"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 Minuten"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "nachweis",
+      "wert": "evidence.response",
+      "beleg": "schriftlich"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T091",
+   "satz": "neu_3.2",
+   "text": "Germanistik-Seminar, 20 Studierende, erst Frage klären, dann recherchieren, 20 Tablets, 60 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "hochschule",
+      "beleg": "Seminar"
+     },
+     {
+      "kategorie": "fach",
+      "wert": "germanistik",
+      "beleg": "Germanistik-Seminar"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 20,
+      "beleg": "20 Studierende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.investigate",
+      "beleg": "recherchieren"
+     },
+     {
+      "kategorie": "geraete",
+      "wert": 20,
+      "beleg": "20 Tablets"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 60,
+      "beleg": "60 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T092",
+   "satz": "neu_3.2",
+   "text": "Integrationskurs B1, 16 Teilnehmende, Arzttermin vereinbaren, 45 Minuten, zu zweit sprechen, alle erklären ihr Anliegen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "erwachsene",
+      "beleg": "Integrationskurs"
+     },
+     {
+      "kategorie": "sprachniveau",
+      "wert": "B1",
+      "beleg": "B1"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 16,
+      "beleg": "16 Teilnehmende"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 45,
+      "beleg": "45 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explain",
+      "beleg": "erklären ihr Anliegen"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "daz",
+      "beleg": "Integrationskurs"
+     },
+     {
+      "kategorie": "austausch",
+      "wert": "exchange",
+      "beleg": "zu zweit sprechen"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T093",
+   "satz": "neu_3.2",
+   "text": "Alphabetisierungskurs, 7 Erwachsene können nicht lesen, 30 Minuten, Wörter abrufen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "erwachsene",
+      "beleg": "Erwachsene"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 7,
+      "beleg": "7 Erwachsene"
+     },
+     {
+      "kategorie": "faehigkeit_lesen",
+      "wert": false,
+      "beleg": "können nicht lesen"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "Wörter abrufen"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "alphabetisierung",
+      "beleg": "Alphabetisierungskurs"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "faehigkeit_lesen",
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T094",
+   "satz": "neu_3.2",
+   "text": "VHS Kochkurs, 10 bis 12 Leute, 3 Stunden, Gerichte herstellen",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "erwachsene",
+      "beleg": "VHS"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 180,
+      "beleg": "3 Stunden"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.create",
+      "beleg": "herstellen"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "fach",
+      "wert": "hauswirtschaft",
+      "beleg": "Kochkurs"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "10 bis 12 Leute"
+   ],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T095",
+   "satz": "neu_3.2",
+   "text": "Betriebliche Schulung, 30 Mitarbeitende, 20 Minuten Vortrag, danach Quiz 5 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "stufe",
+      "wert": "erwachsene",
+      "beleg": "Betriebliche Schulung"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 30,
+      "beleg": "30 Mitarbeitende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.listen_watch",
+      "beleg": "Vortrag"
+     },
+     {
+      "kategorie": "handlung2",
+      "wert": "act.recall",
+      "beleg": "Quiz"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "zeit",
+      "wert": 25,
+      "beleg": "20 Minuten Vortrag, danach Quiz 5 Minuten"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "handlung2",
+    "absicht"
+   ],
+   "geaendert": [
+    "zeit ergänzt: Summe der genannten Teile."
+   ]
+  },
+  {
+   "id": "neu:T096",
+   "satz": "neu_3.2",
+   "text": "Museum, Schulklasse mit 28 Kindern, 90 Minuten, Rallye, sie erkunden die Ausstellung",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 28,
+      "beleg": "28 Kindern"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 90,
+      "beleg": "90 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.explore",
+      "beleg": "erkunden"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T097",
+   "satz": "neu_3.2",
+   "text": "Ferienfreizeit, Teamaufgabe im Wald, 5 bis 40 Jugendliche",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [
+    "5 bis 40 Jugendliche"
+   ],
+   "kritisch": [
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T098",
+   "satz": "neu_3.2",
+   "text": "Nachhilfe Mathe, ein Schüler, 30 Minuten, Diagnose liegt vor, Verfahren üben",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "fach",
+      "wert": "mathematik",
+      "beleg": "Mathe"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 1,
+      "beleg": "ein Schüler"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 30,
+      "beleg": "30 Minuten"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.execute_procedure",
+      "beleg": "Verfahren üben"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T099",
+   "satz": "neu_3.2",
+   "text": "Onlinekurs ohne gemeinsame Zeit, 400 Teilnehmende, Grundbegriffe abrufen, eigene Geräte, 15 Minuten",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "teilnahme_zeit",
+      "wert": "unabhaengig",
+      "beleg": "ohne gemeinsame Zeit"
+     },
+     {
+      "kategorie": "teilnahme_ort",
+      "wert": "verteilt",
+      "beleg": "Onlinekurs"
+     },
+     {
+      "kategorie": "anzahl",
+      "wert": 400,
+      "beleg": "400 Teilnehmende"
+     },
+     {
+      "kategorie": "handlung",
+      "wert": "act.recall",
+      "beleg": "abrufen"
+     },
+     {
+      "kategorie": "geraete",
+      "wert": "je_person",
+      "beleg": "eigene Geräte"
+     },
+     {
+      "kategorie": "zeit",
+      "wert": 15,
+      "beleg": "15 Minuten"
+     }
+    ],
+    "erlaubt": []
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "handlung",
+    "absicht"
+   ]
+  },
+  {
+   "id": "neu:T100",
+   "satz": "neu_3.2",
+   "text": "Webinar für Lehrkräfte, 60 Teilnehmende, Dauer ist egal, Methode Murmelgruppe",
+   "erwartet": {
+    "absicht": "zielpassung",
+    "angaben": [
+     {
+      "kategorie": "anzahl",
+      "wert": 60,
+      "beleg": "60 Teilnehmende"
+     },
+     {
+      "kategorie": "teilnahme_ort",
+      "wert": "verteilt",
+      "beleg": "Webinar"
+     }
+    ],
+    "erlaubt": [
+     {
+      "kategorie": "stufe",
+      "wert": "erwachsene",
+      "beleg": "Lehrkräfte"
+     }
+    ]
+   },
+   "formular": [],
+   "nicht_abbildbar": [],
+   "kritisch": [
+    "absicht"
+   ]
+  }
+ ]
+}

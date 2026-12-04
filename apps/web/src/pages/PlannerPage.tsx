@@ -331,20 +331,26 @@ export function PlannerPage() {
   const [fmt3Werte, setFmt3Werte] = useState<Fmt3Schritt1Werte>({ handlung: '', handlung2: '', pruef: {} });
   // M1 (Musterszenarien 2026-12-03): methods whose learning action fits (FMT 3.0) come first in each step of the flow.
   const [bevorzugt, setBevorzugt] = useState<string[]>([]);
+  // Without a chosen action, the one the text names ("die Lernenden untersuchen …") orders the methods (Lesetest 2026-12-04).
+  const textHandlung = useMemo(() => {
+    const k = matcher && scenarioText.trim() ? matcher.lesen(scenarioText).kriterien : {};
+    return [k.handlung, k.handlung2].map((x) => (typeof x === 'string' ? x : '')).join('|');
+  }, [matcher, scenarioText]);
+  const [handlungA, handlungB] = fmt3Werte.handlung ? [fmt3Werte.handlung, fmt3Werte.handlung2] : textHandlung.split('|');
   useEffect(() => {
-    if (!fmt3Werte.handlung) {
+    if (!handlungA) {
       setBevorzugt([]);
       return;
     }
     const ctrl = new AbortController();
-    const angaben: Record<string, string> = { handlung: fmt3Werte.handlung };
-    if (fmt3Werte.handlung2 && fmt3Werte.handlung2 !== fmt3Werte.handlung) angaben.handlung2 = fmt3Werte.handlung2;
+    const angaben: Record<string, string> = { handlung: handlungA };
+    if (handlungB && handlungB !== handlungA) angaben.handlung2 = handlungB;
     fetch(SUCHE_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: 'baukasten-ablauf', angaben }), signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : null))
       .then((j) => setBevorzugt(fmt3.bevorzugtAusSuche(j)))
       .catch(() => {});
     return () => ctrl.abort();
-  }, [fmt3Werte.handlung, fmt3Werte.handlung2]);
+  }, [handlungA, handlungB]);
   const [fmt3Sprung, setFmt3Sprung] = useState<string | null>(null);
 
   const svgRef = useRef<SVGSVGElement | null>(null);

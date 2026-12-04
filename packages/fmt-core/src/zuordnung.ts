@@ -50,6 +50,7 @@ import {
 } from './ablaufpruefung.js';
 import { bewegungsKette, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, ZIELART_NACH_HANDLUNG, type Kettenwahl } from './zielart.js';
 import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
+import { liesLernhandlungen } from './lernhandlung.js';
 import { wiederkehrZeile } from './wiederkehr.js';
 
 const GRADE_ORDER: EvidenceGrade[] = ['A', 'B', 'C'];
@@ -367,6 +368,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         'Lernhandlung nach FMT 3.0 (F03, z. B. act.execute_procedure): ohne Zielart wählt sie die Kette (z. B. Verfahren ausführen → Prozeduren üben); eine angegebene Zielart oder ein genannter Zieltyp bleibt'
     },
     {
+      feld: 'handlung2',
+      typ: 'string',
+      bedeutung: 'Zweite Lernhandlung nach FMT 3.0 in derselben Einheit (z. B. erst vergleichen, dann begründen); ordnet nur, wählt keine Kette'
+    },
+    {
       feld: 'maxTechnik',
       typ: 'code',
       stufe: 2,
@@ -629,6 +635,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const ZAHLWORT: Record<string, number> = {
     zwei: 2, drei: 3, vier: 4, funf: 5, sechs: 6, sieben: 7, acht: 8, neun: 9, zehn: 10, elf: 11, zwolf: 12
   };
+  const ZAHLWORT_RE = Object.keys(ZAHLWORT).join('|');
   const stageOfGrade = (n: number) => (n <= 4 ? 'primar' : n <= 10 ? 'sek1' : 'sek2');
   /** A written test after "Vorbereitung auf …", "Besprechung der …" and the like is none in this lesson (folded text). */
   const NICHT_NACH_VORBEREITUNG = String.raw`(?<!\b(?:vorbereitung|vorbereiten|nachbesprechung|besprechung|ruckgabe|berichtigung|korrektur|wiederholung|nach|vor)\s+(?:(?:auf|fur|der|des|die|den|das|dem|einer|eine|zur|zum)\s+){0,2})`;
@@ -647,15 +654,22 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // früheren Teilzeiten („nach 20 Minuten Wiederholung“, „Einstieg 10 Minuten“); „insgesamt“ vor „zusammen“.
     ['zeitMin', /\b(?:insgesamt|gesamt|gesamtdauer|gesamtzeit)\s*:?\s*(?:(?:ca\.?|etwa|rund)\s+)?(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
     ['zeitMin', /\bzusammen\s*:?\s*(?:(?:ca\.?|etwa|rund)\s+)?(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
-    // Multiplicative durations first (e.g. "2 x 45 Minuten", "3 × 45 min")
-    ['zeitMin', /(\d{1,2})\s*[x×]\s*(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1]) * Number(m[2])],
-    ['zeitMin', /(\d{1,3})\s*(?:min\b|minuten)/, (m) => Number(m[1])],
+    // Multiplicative durations first (e.g. "2 x 45 Minuten", "3 × 45 min", "6 mal 90 Minuten"): the whole budget of the
+    // unit; the number of sessions is read as termine.
+    ['zeitMin', new RegExp(String.raw`(?<!\b(?:darin|davon|dabei|je|pro)\s)\b(\d{1,2}|${ZAHLWORT_RE})\s*(?:[x×]|\s+mal\s+)\s*([2-9]\d|\d{3})\s*(?:min\b|minuten)(?!\s*(?:wechsel|pause|puffer|abstand))`), (m) => (ZAHLWORT[m[1]] ?? Number(m[1])) * Number(m[2])],
+    // "vier Tage je 4 Stunden", "3 Tage à 90 Minuten": days times the daily time.
+    ['zeitMin', new RegExp(String.raw`\b(\d{1,2}|${ZAHLWORT_RE})\s+tagen?\s+(?:je|a|zu\s+je)\s+(\d{1,3})\s*(stunden|min\b|minuten)`), (m) => (ZAHLWORT[m[1]] ?? Number(m[1])) * Number(m[2]) * (m[3] === 'stunden' ? 60 : 1)],
+    // A change-over or a break ("3 Minuten Wechsel") is no time budget.
+    ['zeitMin', /(\d{1,3})\s*(?:min\b|minuten)(?!\s*(?:wechsel|pause|puffer|abstand))/, (m) => Number(m[1])],
     // Clock hours ("5 Zeitstunden") and English ("45 minutes") before school periods.
     ['zeitMin', /(\d{1,2})\s*(?:zeitstunden?|zeitstd\.?)(?=\W|$)/, (m) => Number(m[1]) * 60],
     ['zeitMin', /(\d{1,3})\s*minutes?\b/, (m) => Number(m[1])],
-    ['zeitMin', /(\d{1,2})[.,]5\s*(?:unterrichts|schul)?stunden\b/, (m) => Math.round((Number(m[1]) + 0.5) * 60)],
-    ['zeitMin', /(\d{1,2})\s*(?:unterrichts|schul)?stunden\b/, (m) => Number(m[1]) * 45],
+    // School periods are 45 minutes ("3 Unterrichtsstunden"); plain hours are clock hours ("4 Stunden" in a workshop, an
+    // excursion or a project day; Lesetest 2026-12-04).
+    ['zeitMin', /(\d{1,2})\s*(?:unterrichts|schul)stunden\b/, (m) => Number(m[1]) * 45],
     ['zeitMin', /doppelstunde/, () => 90],
+    ['zeitMin', /(\d{1,2})[.,]5\s*stunden\b/, (m) => Math.round((Number(m[1]) + 0.5) * 60)],
+    ['zeitMin', /(\d{1,2})\s*stunden\b/, (m) => Number(m[1]) * 60],
     ['zeitMin', /\b(?:eine|einer|einzel|unterrichts|schul)\s?stunde\b/, () => 45],
     ['bildungsstufe', /(?:klasse|klassenstufe|jahrgang|jahrgangsstufe|jg\.?)\s*(\d{1,2})\b/, (m) => stageOfGrade(Number(m[1]))],
     ['bildungsstufe', /\b(\d{1,2})\.\s*(?:klasse|jahrgang)/, (m) => stageOfGrade(Number(m[1]))],
@@ -668,7 +682,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ],
     [
       'bildungsstufe',
-      /berufsschul|\bberufskolleg\w*|berufsbildung|auszubildende|azubi|\blehrjahr\b|\w+ausbildung\b|\bausbildung\b|\blernfeld\b|fachinformatiker|kaufleute|kaufmann|kauffrau|mechatroniker|elektroniker|\w+fachleute\b|uberbetrieblich\w*/,
+      /berufsschul|\bberufskolleg\w*|\bfachschule\b|\bpflegeschule\w*|berufsbildung|auszubildende|azubi|\blehrjahr\b|\w+ausbildung\b|\bausbildung\b|\blernfeld\b|fachinformatiker|kaufleute|kaufmann|kauffrau|mechatroniker|elektroniker|\w+fachleute\b|uberbetrieblich\w*/,
       () => 'berufsbildung'
     ],
     ['bildungsstufe', /\w*studium\b|\buni\b|\btutorium\b|studiengang|\bsemester\b/, () => 'hochschule'],
@@ -679,9 +693,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       (m) => stageOfGrade(Number(m[1]))
     ],
     ['bildungsstufe', /\byear\s+(\d{1,2})\b(?!\s*(?:min|minute|stunde|students|pupils))/, (m) => stageOfGrade(Math.max(1, Number(m[1]) - 1))],
+    ['bildungsstufe', /\bgrade\s+(\d{1,2})\b(?!\s*(?:min|minute|stunde|students|pupils))/, (m) => stageOfGrade(Number(m[1]))],
+    // A class name with its letter ("Vertretung 3b", "in der 7c").
+    ['bildungsstufe', /(?:^|\bvertretung\w*\s+(?:in\s+(?:der\s+)?)?|\b(?:in|fur|mit)\s+der\s+)([1-9]|1[0-3])[a-f]\b(?![-.])/, (m) => stageOfGrade(Number(m[1]))],
     [
       'bildungsstufe',
-      /erwachsenenbildung|volkshochschul|\bvhs\b|weiterbildung|fortbildung|integrationskurs|\bsenior\w*|\b(?:fur|mit)\s+erwachsenen?\b|\berwachsene\s+(?:lernende|teilnehm\w*)|berufstatig\w*|mitarbeitend\w*|\blehrkrafte\b/,
+      /erwachsenenbildung|volkshochschul|\bvhs\b|weiterbildung|firmenschulung\w*|betriebliche\w*\s+schulung\w*|\b\d{1,3}\s+erwachsene\b|alphabetisierungskurs\w*|fortbildung|integrationskurs|\bsenior\w*|\b(?:fur|mit)\s+erwachsenen?\b|\berwachsene\s+(?:lernende|teilnehm\w*)|berufstatig\w*|mitarbeitend\w*|\blehrkrafte\b/,
       () => 'erwachsenenbildung'
     ],
     // A "Seminarraum" is a room of any school, not a sign of university.
@@ -689,9 +706,22 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // "3 Schüler mit Förderbedarf" or "davon 4 mit DaZ" names a subgroup, not the size of the group.
     [
       'gruppe',
-      /(?<![\d])(?<!\b(?:davon|darunter)\s)(?!2\s*lehrkrafte)(\d{1,4})\s*(?:schuler(?:innen|in|n)?\b|lernende\w*|personen|teilnehme\w*|studierende\w*|studenten|studentinnen|erstsemester\w*|zuhorende\w*|zuhorer(?:innen)?|jugendliche\w*|kinder|sus|azubis?|auszubildende\w*|lehrkrafte|mitarbeitende\w*|beschaftigte\w*|students|pupils)\b(?!\s+(?:mit|haben|brauchen|benotigen|sind)\s+(?:\w+\s+)?(?:forder\w*|sonderpad\w*|daz|lrs|adhs|ads|autis\w*|asthma|behinder\w*|beeintracht\w*|einschrank\w*|lernschwier\w*|sprachforder\w*|migrations\w*|fluchterfahrung|inklusion\w*|forderschwerpunkt\w*|unterstutzung|hilfe\w*|forderung))(?!\s+(?:hochbegabt|leistungsstark|leistungsschwach|langsam|schnell)\w*)/,
+      /(?<![\d])(?<!\b(?:davon|darunter)\s)(?!2\s*lehrkrafte)(\d{1,4})\s*(?:schuler(?:innen|in|n)?\b|lernende\w*|personen|teilnehme\w*|studierende\w*|studenten|studentinnen|erstsemester\w*|zuhorende\w*|zuhorer(?:innen)?|jugendliche\w*|kindern?|sus|azubis?|erwachsene\w*|leute|auszubildende\w*|lehrkrafte|mitarbeitende\w*|beschaftigte\w*|students|pupils)\b(?!\s+(?:mit|haben|brauchen|benotigen|sind)\s+(?:\w+\s+)?(?:forder\w*|sonderpad\w*|daz|lrs|adhs|ads|autis\w*|asthma|behinder\w*|beeintracht\w*|einschrank\w*|lernschwier\w*|sprachforder\w*|migrations\w*|fluchterfahrung|inklusion\w*|forderschwerpunkt\w*|unterstutzung|hilfe\w*|forderung))(?!\s+(?:hochbegabt|leistungsstark|leistungsschwach|langsam|schnell)\w*)/,
       (m) => Number(m[1])
     ],
+    // "in der Gruppe von 20", "eine Gruppe aus 12".
+    ['gruppe', /\bgruppe\s+(?:von|aus|mit)\s+(\d{1,4})\b/, (m) => Number(m[1])],
+    // A course with its size ("Vorlesung 120", "Hörsaal 250", "Hochschule 40").
+    ['gruppe', /\b(?:vorlesung|horsaal|hochschule|seminar)\s+(\d{2,3})\b(?!\s*(?:min\b|minute|stunde|std\b|uhr|%|[.,]\d)|\.)/, (m) => Number(m[1])],
+    // A number word with learners as a phrase of its own ("ein Azubi, …", "drei Azubis", "Einzelcoaching, eine Person").
+    [
+      'gruppe',
+      new RegExp(String.raw`(?:^|[,;:]\s*)(ein|eine|einer|${ZAHLWORT_RE})\s+(?:azubis?|auszubildende\w*|person(?:en)?|schuler(?:in|innen)?|lernende\w*|teilnehme\w*|kinder|jugendliche)\s*(?=[,;.]|$)`),
+      (m) => ZAHLWORT[m[1]] ?? 1
+    ],
+    // A bare number as the last item of a list ("…, 45 min, 28"): the group size, as teachers jot it down.
+    // Not in a list of numbers ("Kapitel 1, 2, 3", "Nr. 3, 4") and not below five.
+    ['gruppe', /(?<![\d.]),\s*([5-9]|[1-9]\d{1,2})\s*(?=,|\.?\s*$)/, (m) => Number(m[1])],
     // Complexity of the content; "kein komplexer Inhalt" or "nicht anspruchsvoll" says the opposite.
     [
       'komplexitaet',
@@ -732,10 +762,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       /(?:ohne|keine?)\s+(?:digitale\s+)?(?:gerate|endgerate|technik|tablets?|ipads?|laptops?|computer|medien)\b|ohne\s+digitale\s+\w+|nur\s+(?:tafel|papier)|\banalog\b/,
       () => 't-keine'
     ],
-    ['maxTechnik', /tablets?\b|laptops?\b|ipads?\b|computerraum|endgerat/, () => 't-einzeln'],
+    ['maxTechnik', /tablets?\b|laptops?\b|ipads?\b|computerraum|endgerat|eigene\w*\s+gerate\b|\balle\s+haben\s+(?:\w+\s+){0,3}?gerate\b|\b(?:am|an)\s+(?:eigenen\s+|einem\s+)?(?:rechner|computer|pc)\b/, () => 't-einzeln'],
     ['maxTechnik', /beamer|projektor|smartboard|digitale\s+tafel/, () => 't-projektion'],
-    ['ohneInternet', /ohne\s+(?:internet|wlan|netz)|kein\s+(?:internet|wlan)|offline/, () => true],
-    ['ohneKI', /ohne\s+ki\b|keine\s+ki\b/, () => true],
+    // Missing internet at home for some is no lesson without internet ("kein Internet zu Hause bei einigen").
+    ['ohneInternet', /(?<!\bzu\s+hause\s+)(?:ohne\s+(?:internet|wlan|netz)|kein\s+(?:internet|wlan|netz)|offline)(?!\s+zu\s+hause)/, () => true],
+    ['ohneKI', /ohne\s+ki\b|keine\s+ki\b|\bki\s+(?:ist\s+)?(?:nicht\s+(?:erlaubt|zulassig|gestattet)|verboten|untersagt)\b|\bki-?(?:nutzung|einsatz)\s+(?:ist\s+)?(?:nicht\s+(?:erlaubt|zulassig)|verboten)\b/, () => true],
     // A check in this lesson; preparing for a test later ("Klassenarbeit vorbereiten") is none.
     ['liefert', LEISTUNGSKONTROLLE, () => ['lernstand-diagnostiziert']],
     // Subject area from the subject named in the text. Order matters: the first rule that matches wins.
@@ -754,8 +785,19 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // Number of sessions of a unit ("über 4 Termine", "6 Sitzungen", "3 Doppelstunden").
     [
       'termine',
-      new RegExp(`\\b(?:uber\\s+)?(\\d{1,2}|${Object.keys(ZAHLWORT).join('|')})\\s+(?:termine|sitzungen|doppelstunden)\\b`),
+      new RegExp(`\\b(?:uber\\s+)?(\\d{1,2}|${ZAHLWORT_RE})\\s+(?:termine|sitzungen|doppelstunden)\\b`),
       (m) => ZAHLWORT[m[1]] ?? Number(m[1])
+    ],
+    // "4 mal 45 Minuten", "3 x 90 min": as many sessions.
+    ['termine', new RegExp(String.raw`(?<!\b(?:darin|davon|dabei|je|pro)\s)\b(\d{1,2}|${ZAHLWORT_RE})\s*(?:[x×]|\s+mal\s+)\s*(?:[2-9]\d|\d{3})\s*(?:min\b|minuten)(?!\s*(?:wechsel|pause|puffer|abstand))`), (m) => ZAHLWORT[m[1]] ?? Number(m[1])],
+    // Days of a project or a spaced practice ("an drei Tagen", "über vier Tage", "Projektwoche: vier Tage", "zwei Tage je
+    // 3 Stunden"), not a gap or a past span ("2 Tage nach der Klassenarbeit", "3 Tage krank", "die letzten 3 Tage").
+    [
+      'termine',
+      new RegExp(
+        String.raw`(?:\b(?:an|uber|auf)\s+|\bprojekt\w*\W+(?:\w+\W+){0,3}?)(\d{1,2}|${ZAHLWORT_RE})\s+tagen?\b(?!\s+(?:dazwischen|abstand|pause|spater|vorher|vorlauf|nach|krank|her|zuvor|frei|lang|waren|war)\b)|\b(\d{1,2}|${ZAHLWORT_RE})\s+tagen?\s+(?:je|a|zu\s+je)\s+\d`
+      ),
+      (m) => ZAHLWORT[m[1] ?? m[2]] ?? Number(m[1] ?? m[2])
     ],
     // Room words (raumwoerter.ts, shared with the topic).
     ...RAUM_REGELN.map(([code, re]): [string, RegExp, () => unknown] => ['raum', re, () => code]),
@@ -781,7 +823,20 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       ),
       () => ['lesen', 'schreiben']
     ],
-    ['ohneSchrift', new RegExp(String.raw`(?:konnen|kann)\s+(?:noch\s+)?nicht\s+schreiben|${NIEMAND_KANN}schreiben\b`), () => ['schreiben']],
+    // "ohne Lesen und Schreiben", "die Kinder lesen und schreiben noch nicht": the whole group (a number or "einige"
+    // before the learners names a subgroup and is not read here).
+    [
+      'ohneSchrift',
+      /\bohne\s+lesen\s+und\s+schreiben\b|(?:^|[,.;:]\s*)(?:die\s+|alle\s+)?(?:kinder|lernenden|schuler\w*|teilnehmenden)\s+lesen\s+und\s+schreiben\s+(?:noch\s+)?nicht\b/,
+      () => ['lesen', 'schreiben']
+    ],
+    [
+      'ohneSchrift',
+      new RegExp(
+        String.raw`(?:konnen|kann)\s+(?:noch\s+)?nicht\s+schreiben|${NIEMAND_KANN}(?:(?:flussig|sicher|richtig)\s+)?schreiben\b|\bohne\s+schreiben\b|(?:^|[,.;:]\s*)(?:die\s+|alle\s+)?(?:kinder|lernenden|schuler\w*|teilnehmenden)\s+(?:lesen\s+\w+,?\s+)?(?:\w+\s+)?schreiben\s+(?:aber\s+)?noch\s+nicht\b`
+      ),
+      () => ['schreiben']
+    ],
     ['anleitung', /\b(?:offen-?entdeckend\w*|offen\w*\s+entdeck\w*|frei\s+erkund\w*|ohne\s+vorgaben)\b/, () => ['offen']],
     ['anleitung', /\b(?:explizit\w*|kleinschrittig\w*|stark\s+gefuhrt\w*|direkt\s+angeleitet\w*)\b/, () => ['explizit']],
     ['anleitung', /\b(?:geleitet\w*|mit\s+hilfekarten|scaffolding|mit\s+leitfragen)\b/, () => ['geleitet']],
@@ -789,7 +844,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['interaktion', /\b(?:partnerarbeit|zu\s+zweit|tandem|paarweise)\b/, () => ['partner']],
     ['interaktion', /\b(?:kleingruppe\w*|gruppenarbeit|teamarbeit|tischgruppe\w*)\b/, () => ['kleingruppe-kooperativ']],
     ['interaktion', /\b(?:plenum|unterrichtsgesprach|ganze\s+klasse)\b/, () => ['plenum-lehrergeleitet']],
-    ['engagement', /\b(?:interaktiv\w*|miteinander\s+diskutier\w*|gegenseitig\s+erklar\w*)\b/, () => ['interaktiv']],
+    // Learners who talk with each other ("sich gegenseitig erklären", "einander beschreiben", "mit vielen Partnern im
+    // Wechsel", "dem Sitznachbarn erklären") build knowledge together: ICAP interactive (Lesetest 2026-12-04, Austausch).
+    [
+      'engagement',
+      /\b(?:interaktiv\w*|miteinander\s+(?:diskutier|besprech|sprech|klar)\w*|gegenseitig\w*\s+(?:\w+\s+){0,3}?(?:erklar|ruckmeld|feedback|uberarbeit|beschreib|befrag|abfrag|korrigier)\w*|(?:sich|ihnen)\s+(?:\w+\s+){0,3}?gegenseitig\b|\beinander\s+(?:\w+\s+)?(?:erklar|beschreib|befrag|abfrag|vorstell|zuhor)\w*|\b(?:erklar|beschreib|befrag|frag|helf|unterstutz)\w*\s+(?:sich\s+)?einander\b|im\s+wechsel\s+mit\b|mit\s+(?:vielen|wechselnden|einem|einer)\s+(?:partner\w*|zweiten\s+person)|sitznachbar\w*|expertengruppe\w*|gruppenpuzzle|peer[-\s]?instruction|peer[-\s]?feedback)\b/,
+      () => ['interaktiv']
+    ],
     ['engagement', /\b(?:konstruktiv\w*|selbst\s+erstell\w*|eigen\w*\s+produkt)\b/, () => ['konstruktiv']],
     ['reichweite', /\b(?:warm-?up|kurzer?\s+einstieg|kurze\s+aktivierung|blitzlicht|5-?10\s*min)\b/, () => ['r1']],
     ['reichweite', /\b(?:ganzer?\s+kurs|halbjahr|schuljahr|lehrgang)\b/, () => ['r4']],
@@ -941,6 +1002,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const m = re.exec(NEGATION_AWARE.has(feld) ? t : tPos);
       if (m) take(feld, fn(m), m[0].trim());
     });
+    // Learning actions (FMT 3.0, F03) the learners themselves carry out, at most two in text order (Lesetest 2026-12-04).
+    const handlungen = liesLernhandlungen(tPos);
+    if (handlungen[0]) take('handlung', handlungen[0].handlung, handlungen[0].beleg);
+    if (handlungen[1]) take('handlung2', handlungen[1].handlung, handlungen[1].beleg);
     // "zwei Kinder können noch nicht lesen" names a subgroup, not the whole group: it is no ohneSchrift of the request
     // (subgroups come with the field gruppen; the plan notes the subgroup, Task B5).
     const os = erkannt.findIndex((e) => e.feld === 'ohneSchrift');
@@ -979,6 +1044,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ) {
       delete kriterien.maxTechnik;
       erkannt.splice(mt, 1);
+    }
+    // Fewer devices than learners ("nur 6 Tablets für 24 Kinder", "12 Laptops" for 24) are shared, not one per person.
+    const geteilt = /\b(\d{1,3})\s+(?:tablets|laptops|ipads|rechner|computer|gerate|endgerate)\b/.exec(t);
+    const mtNeu = erkannt.find((e) => e.feld === 'maxTechnik');
+    if (geteilt && mtNeu && kriterien.maxTechnik === 't-einzeln' && typeof kriterien.gruppe === 'number' && Number(geteilt[1]) < kriterien.gruppe) {
+      kriterien.maxTechnik = 't-geteilt';
+      mtNeu.wert = 't-geteilt';
+      mtNeu.beleg = geteilt[0];
     }
 
     // Collect all matched approaches (multi-label!)
@@ -2542,8 +2615,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Szenariotest Runde 2, Vorschlag 1: a stated learning action (FMT 3.0, F03) chooses the chain when the request
       // states no goal kind; it beats a goal kind read from the text, not a stated one or a goal type the text names.
       const nachHandlung = given(anfrage.handlung) ? ZIELART_NACH_HANDLUNG[String(anfrage.handlung)] : undefined;
+      // A learning action read from the text chooses the chain only when the text names no goal kind of its own.
+      const nachHandlungText =
+        !given(anfrage.handlung) && typeof gelesen.kriterien.handlung === 'string' && !given(gelesen.kriterien.zielart)
+          ? ZIELART_NACH_HANDLUNG[gelesen.kriterien.handlung]
+          : undefined;
       let handlungAnnahme: Annahme | null = null;
       delete a.handlung;
+      delete a.handlung2;
       // A project the text names ("Projektwoche") is a form of lesson, not a guess: it keeps its chain.
       const formAusText = VERB_CHAINS.some(([re, w]) => (w.ansatz || []).includes('offen') && re.test(withoutNegated(currentRawText)));
       // Vocational training in a practical room keeps its complete action (D5): carrying out, investigating or making
@@ -2793,6 +2872,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           );
         }
         if (!wahl && ansatzList.length) wahl = waehleKette(data.ketten, { ansatz: ansatzList });
+        // The learning action the text names ("die Lernenden sollen untersuchen") chooses the chain where nothing else
+        // in the text does (Lesetest 2026-12-04); a stated action does so earlier, before the text's own signals.
+        if (!wahl && nachHandlungText && !formAusText && !vollstaendigeHandlung && !uebenAusText) {
+          zielAnnahmen.push({
+            feld: 'zielart',
+            wert: nachHandlungText.zielart,
+            grund: `Zielart „${label('zielart', nachHandlungText.zielart)}“ angenommen, weil die Lernenden laut Text „${nachHandlungText.label}“ sollen.`
+          });
+          wahl = waehleKette(data.ketten, { zielart: nachHandlungText.zielart, ansatz: nachHandlungText.ansatz ?? ansatzList });
+        }
         if (!wahl) {
           // An old goal kind without a chain of its own (e.g. metakognitiv) was stated: say so instead of "none given".
           wahl = nimmAn(
