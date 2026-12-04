@@ -345,6 +345,7 @@ export function fmt3Methode(f3: Fmt3Store, m: fmt3.Methode3, angefragt: string) 
     // Stand der Lernhandlung nach den Aussagen 3.2.7 (das gelieferte Feld suchfaehig stammt aus 3.0).
     suchstand: { wert: fmt3.suchstand(m), text: fmt3.suchstandKlartext(fmt3.suchstand(m)) },
     lernhandlungen: fmt3.lernhandlungen(m).map((l) => ({ id: l.handlung, label: fmt3.begriffLabel(l.handlung, d), status: l.status })),
+    ...(d.typisierung?.methoden[m.kennung] ? { typisierung: typisierungKlartext(d.typisierung, d.typisierung.methoden[m.kennung]) } : {}),
     // Aus den Daten der Methode abgeleitet: „alle ungeprüft“ nur, solange keine ihrer Angaben geprüft ist.
     hinweis: fmt3.methodeAlleUngeprueft(m, d.kuratiert) ? ALLE_UNGEPRUEFT : TEILS_GEPRUEFT,
     sichten: fmt3.aussagenNachSicht(m, d).map((s) => ({
@@ -368,5 +369,60 @@ export function fmt3Methode(f3: Fmt3Store, m: fmt3.Methode3, angefragt: string) 
     ...(m.evidenz.length
       ? { evidenz: m.evidenz.map((e) => ({ grad: e.grad, befund: e.befund, geltung: e.geltung, richtung_vorschlag: e.richtung_vorschlag, pruefstand: fmt3.reviewKlartext(e.review) })) }
       : {})
+  };
+}
+
+/** Hinweis zur Typisierung 3.2.9 in jeder Antwort, die sie nennt. */
+export const TYPISIERUNG_HINWEIS =
+  'Typisierung der Planungsinstrumente 3.2.9: Vorschlag einer KI, von keiner Fachperson geprüft. Sie dient Anzeige und Filter und ändert die Rangfolge der Suche nicht.';
+
+/** Typisierung einer Methode mit Bezeichnungen: Art, Einsatzzwecke (der erste ist der Hauptzweck), Ebene, Ansatz. */
+export function typisierungKlartext(t: fmt3.TypisierungDaten, e: fmt3.Typisierung3) {
+  const mit = (id: string) => ({ id, label: fmt3.typLabel(t, id) });
+  return {
+    klasse: mit(e.klasse),
+    zwecke: e.zwecke.map((z) => ({ ...mit(z), gruende: e.zweck_gruende[z] ?? [] })),
+    zweck_quelle: e.zweck_quelle,
+    ebene: mit(e.ebene),
+    ...(e.ansatz ? { ansatz: mit(e.ansatz) } : {}),
+    review: e.review,
+    hinweis: TYPISIERUNG_HINWEIS
+  };
+}
+
+/**
+ * Typisierung 3.2.9 für REST GET /api/v3/typisierung: Bezeichnung, Entscheidungsregel, Vokabulare und die Zuordnung der
+ * angezeigten Methoden, auf Wunsch gefiltert (ein Zweck trifft in jeder Position). Unbekannte Filterwerte sind ein Fehler.
+ */
+export type TypisierungFehler =
+  | { art: 'fehlt' }
+  | { art: 'wert'; fehler: 'EingabeFehler'; meldung: string; kategorie: fmt3.TypFilterFeld; erlaubt: string[] };
+
+export function fmt3Typisierung(f3: Fmt3Store, filter: fmt3.TypFilter): TypisierungFehler | Record<string, unknown> {
+  const t = f3.data.typisierung;
+  if (!t) return { art: 'fehlt' };
+  for (const feld of ['klasse', 'zweck', 'ebene'] as const) {
+    const w = filter[feld];
+    const erlaubt = fmt3.typWerte(t, feld).map((b) => b.id);
+    if (w && !erlaubt.includes(w)) return { art: 'wert', fehler: 'EingabeFehler', meldung: `Unbekannter Wert „${w}“ für ${feld}.`, kategorie: feld, erlaubt };
+  }
+  // Nur Methoden mit Typisierung: eine neue Methode ohne Eintrag fehlt hier, statt die Antwort scheitern zu lassen.
+  const methoden = f3.data.methoden.flatMap((m) => {
+    const e = t.methoden[m.kennung];
+    return !m.aufgegangenIn && e && fmt3.passtZuTypFilter(e, filter) ? [{ kennung: m.kennung, name: m.name, ...typisierungKlartext(t, e) }] : [];
+  });
+  return {
+    version: t.version,
+    stand: t.stand,
+    review: t.review,
+    hinweis: TYPISIERUNG_HINWEIS,
+    bezeichnung: t.label_de,
+    synonyme: t.alt_labels_de,
+    entscheidungsregel: t.entscheidungsregel,
+    felder: t.felder,
+    vokabulare: t.vokabulare,
+    filter,
+    anzahl: methoden.length,
+    methoden
   };
 }

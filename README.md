@@ -201,6 +201,7 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 | `GET /api/v3/katalog` | Bündel der Web-App mit `ETag`; mit `?v=<sha256>` unveränderlich zwischenspeicherbar (`immutable`) |
 | `GET /api/v3/version` | `version`, `versionHash` und `katalog` (Pfad mit `?v=`); die Web-App lädt das Bündel darüber |
 | `GET /api/v3/beispiele` | Die sieben Beispielanfragen mit Referenzantwort |
+| `GET /api/v3/typisierung` | Typisierung der Planungsinstrumente 3.2.9: Vokabulare, Entscheidungsregel und Zuordnung (Art, Einsatzzwecke, Handlungsebene, Ansatz); Filter `klasse`, `zweck`, `ebene`; Vorschlag einer KI, ändert die Rangfolge der Suche nicht |
 | `GET /api/v3/openapi` | OpenAPI-3.1-Beschreibung von `/api/v3` |
 
 Die POST-Endpunkte nehmen höchstens 100 kB an (größer: HTTP `413`). Eingabefehler ergeben HTTP `422` mit `{ fehler: "EingabeFehler", meldung, kategorie? }` (`fehler_3.0.schema.json`); nichts wird still korrigiert. Fehler auf dem Server (z. B. fehlerhafte Kurationsdaten) ergeben HTTP `500` mit einer neutralen `meldung`; Einzelheiten stehen nur im Log. Die Werkzeuge `fmt3_*` antworten in diesen Fällen mit `isError: true` und derselben Meldung.

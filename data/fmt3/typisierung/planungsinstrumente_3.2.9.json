@@ -1,0 +1,2322 @@
+{
+ "id": "fmt-planungsinstrumente",
+ "version": "3.2.9",
+ "stand": "2026-12-04",
+ "label_de": "Didaktische Planungsinstrumente",
+ "alt_labels_de": [
+  "Unterrichts- und Gestaltungskonzepte",
+  "Unterrichtsmethoden",
+  "Pädagogische Methoden",
+  "Didaktische Konzepte"
+ ],
+ "entscheidungsregel": [
+  "Frage 0: Beschreibt es ein Vorgehen, das man im Unterricht umsetzen kann? Nein: kein Planungsinstrument (Ansatz, Prinzip, Sozialform, Material oder Lernzielquelle).",
+  "Frage 1: Ist es an ein Thema, ein Fach oder konkretes Material gebunden? Ja: Ausgearbeiteter Plan.",
+  "Frage 2: Gibt es Phasen vor, von denen mindestens eine Kernphase erst mit einer anderen Methode gefüllt wird? Ja: Ablaufgerüst.",
+  "Frage 3: Sonst: Methode und Technik.",
+  "Unabhängig davon: Ist es als Problem, Kontext und Lösung beschrieben? Ja: Kennzeichen Pattern und Gestaltungsprobleme zuordnen."
+ ],
+ "felder": {
+  "klasse": "genau ein Begriff aus instrument_classes",
+  "zwecke": "1 bis 3 Oberzwecke aus instrument_purposes, der erste ist der Hauptzweck; Teilzwecke optional",
+  "ebene": "genau ein Begriff aus action_levels",
+  "ansatz": "bei Ablaufgerüsten genau ein Begriff aus sequence_approaches",
+  "pattern": "Wahrheitswert",
+  "probleme": "Begriffe aus design_problems, Pflicht wenn pattern",
+  "basiert_auf": "bei Plänen: Kennungen der Methoden oder Gerüste"
+ },
+ "vocabularies": [
+  {
+   "id": "instrument_classes",
+   "version": "3.2.9",
+   "label_de": "Klasse eines didaktischen Planungsinstruments",
+   "closure": "closed",
+   "notes_de": "Genau eine Klasse je Ressource, nach der Entscheidungsregel.",
+   "max_terms_in_this_release": 3,
+   "terms": [
+    {
+     "id": "klasse.methode",
+     "pref_label_de": "Methode und Technik",
+     "definition_de": "Konkrete, übertragbare Vorgehensweise ohne Bindung an ein Thema; die Schritte sagen, was die Beteiligten tun.",
+     "counterexample_de": "Ein Ablauf, dessen Phasen erst mit anderen Methoden gefüllt werden (Ablaufgerüst).",
+     "aliases": [
+      "Unterrichtsmethode",
+      "Vorgehensweise",
+      "Unterrichtstechnik",
+      "Pädagogische Methode"
+     ],
+     "broader": null,
+     "beispiele_de": "Icebreaker, Think-Pair-Share, Gruppenpuzzle, Rollenspiel, Siebensprung",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "klasse.geruest",
+     "pref_label_de": "Ablaufgerüst",
+     "definition_de": "Methodenneutrale Abfolge von Phasen ohne Bindung an ein Thema; mindestens eine Kernphase wird erst mit einer anderen Methode gefüllt.",
+     "counterexample_de": "Ein Ablauf, der für jede Phase festlegt, was die Lernenden tun (Methode).",
+     "aliases": [
+      "Ablaufmodell",
+      "Sequenzmodell",
+      "Unterrichtsgerüst",
+      "Edu-Pattern",
+      "Planungsgerüst",
+      "Template"
+     ],
+     "broader": null,
+     "beispiele_de": "5E-Zyklus, Direkte Instruktion, Flipped Classroom, Phasenmodell",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "klasse.plan",
+     "pref_label_de": "Ausgearbeiteter Plan",
+     "definition_de": "An ein Thema, ein Fach oder konkrete Materialien gebundene Ausarbeitung, oft mit Zielen, Zeiten und Materialien.",
+     "counterexample_de": "Eine themenneutrale Beschreibung, wie man ein Gruppenpuzzle durchführt (Methode).",
+     "aliases": [
+      "Unterrichtsplanung",
+      "Stundenentwurf",
+      "Unterrichtsbaustein",
+      "Unterrichtsidee",
+      "Unterrichtsreihe",
+      "Unterrichtseinheit",
+      "Lernpfad",
+      "Go & Teach"
+     ],
+     "broader": null,
+     "beispiele_de": "Stundenentwurf Photosynthese, Unterrichtsreihe Bruchrechnung, Lernpfad Klimawandel",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "instrument_purposes",
+   "version": "3.2.9",
+   "label_de": "Einsatzzweck",
+   "closure": "extensible",
+   "notes_de": "Ein bis drei Oberzwecke je Ressource, der erste ist der Hauptzweck; Teilzwecke für Navigation und feine Zuordnung.",
+   "max_terms_in_this_release": 65,
+   "terms": [
+    {
+     "id": "zweck.einstieg",
+     "pref_label_de": "Einstieg und Aktivierung",
+     "definition_de": "Interesse wecken, ankommen, an Vorwissen anknüpfen, Ziele klären.",
+     "counterexample_de": "Lernstand am Ende einer Einheit prüfen.",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.einstieg.aufmerksamkeit",
+     "pref_label_de": "Aufmerksamkeit bündeln",
+     "definition_de": "Teilzweck von „Einstieg und Aktivierung“: Aufmerksamkeit bündeln.",
+     "counterexample_de": "",
+     "aliases": [
+      "Energizer",
+      "Hook"
+     ],
+     "broader": "zweck.einstieg",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.einstieg.vorwissen",
+     "pref_label_de": "Vorwissen aktivieren",
+     "definition_de": "Teilzweck von „Einstieg und Aktivierung“: Vorwissen aktivieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Anknüpfen"
+     ],
+     "broader": "zweck.einstieg",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.einstieg.ziel",
+     "pref_label_de": "Ziel und Nutzen klären",
+     "definition_de": "Teilzweck von „Einstieg und Aktivierung“: Ziel und Nutzen klären.",
+     "counterexample_de": "",
+     "aliases": [
+      "Zieltransparenz",
+      "Lebensweltbezug"
+     ],
+     "broader": "zweck.einstieg",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.einstieg.klima",
+     "pref_label_de": "Lernklima aufbauen",
+     "definition_de": "Teilzweck von „Einstieg und Aktivierung“: Lernklima aufbauen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Icebreaker",
+      "Warm-up",
+      "Teambuilding"
+     ],
+     "broader": "zweck.einstieg",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.orientierung",
+     "pref_label_de": "Orientierung und Vorstrukturierung",
+     "definition_de": "Thema verorten, Struktur anbieten, Inhalte aufnehmen und ordnen.",
+     "counterexample_de": "Inhalte selbst erarbeiten.",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.orientierung.struktur",
+     "pref_label_de": "Struktur vorgeben",
+     "definition_de": "Teilzweck von „Orientierung und Vorstrukturierung“: Struktur vorgeben.",
+     "counterexample_de": "",
+     "aliases": [
+      "Advance Organizer",
+      "Gliederung"
+     ],
+     "broader": "zweck.orientierung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.orientierung.problem",
+     "pref_label_de": "Problem präsentieren",
+     "definition_de": "Teilzweck von „Orientierung und Vorstrukturierung“: Problem präsentieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Leitfrage",
+      "Widerspruch",
+      "Anomalie"
+     ],
+     "broader": "zweck.orientierung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.orientierung.rezeption",
+     "pref_label_de": "Inhalte aufnehmen",
+     "definition_de": "Teilzweck von „Orientierung und Vorstrukturierung“: Inhalte aufnehmen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Lektüre",
+      "Medieninput"
+     ],
+     "broader": "zweck.orientierung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.orientierung.notieren",
+     "pref_label_de": "Notieren und Markieren",
+     "definition_de": "Teilzweck von „Orientierung und Vorstrukturierung“: Notieren und Markieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Annotation"
+     ],
+     "broader": "zweck.orientierung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.darbietung",
+     "pref_label_de": "Darbietung und Instruktion",
+     "definition_de": "Inhalte darstellen, erklären, vormachen und zusammenfassen.",
+     "counterexample_de": "Lernende erklären sich gegenseitig (Kooperation).",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.darbietung.impuls",
+     "pref_label_de": "Kurzvortrag und Impuls",
+     "definition_de": "Teilzweck von „Darbietung und Instruktion“: Kurzvortrag und Impuls.",
+     "counterexample_de": "",
+     "aliases": [
+      "Mini-Lecture",
+      "Input"
+     ],
+     "broader": "zweck.darbietung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.darbietung.vormachen",
+     "pref_label_de": "Vormachen und Modellieren",
+     "definition_de": "Teilzweck von „Darbietung und Instruktion“: Vormachen und Modellieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Demonstration"
+     ],
+     "broader": "zweck.darbietung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.darbietung.beispiele",
+     "pref_label_de": "Lösungsbeispiele",
+     "definition_de": "Teilzweck von „Darbietung und Instruktion“: Lösungsbeispiele.",
+     "counterexample_de": "",
+     "aliases": [
+      "Worked Examples",
+      "Musterlösung"
+     ],
+     "broader": "zweck.darbietung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.darbietung.zusammenfassung",
+     "pref_label_de": "Strukturierende Zusammenfassung",
+     "definition_de": "Teilzweck von „Darbietung und Instruktion“: Strukturierende Zusammenfassung.",
+     "counterexample_de": "",
+     "aliases": [
+      "Tafelbild",
+      "Recap"
+     ],
+     "broader": "zweck.darbietung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.erarbeitung",
+     "pref_label_de": "Erarbeitung",
+     "definition_de": "Neue Inhalte selbst erschließen, angeleitet oder entdeckend.",
+     "counterexample_de": "Bekanntes einüben (Übung).",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.erarbeitung.angeleitet",
+     "pref_label_de": "Angeleitete Erarbeitung",
+     "definition_de": "Teilzweck von „Erarbeitung“: Angeleitete Erarbeitung.",
+     "counterexample_de": "",
+     "aliases": [
+      "Guided Discovery",
+      "Scaffolding"
+     ],
+     "broader": "zweck.erarbeitung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.erarbeitung.entdeckend",
+     "pref_label_de": "Offene Erkundung",
+     "definition_de": "Teilzweck von „Erarbeitung“: Offene Erkundung.",
+     "counterexample_de": "",
+     "aliases": [
+      "Inquiry",
+      "Exploratives Lernen"
+     ],
+     "broader": "zweck.erarbeitung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.erarbeitung.begriffe",
+     "pref_label_de": "Begriffe und Konzepte bilden",
+     "definition_de": "Teilzweck von „Erarbeitung“: Begriffe und Konzepte bilden.",
+     "counterexample_de": "",
+     "aliases": [
+      "Concept Formation"
+     ],
+     "broader": "zweck.erarbeitung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.erarbeitung.analyse",
+     "pref_label_de": "Analysieren und Interpretieren",
+     "definition_de": "Teilzweck von „Erarbeitung“: Analysieren und Interpretieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Textanalyse",
+      "Quellenanalyse"
+     ],
+     "broader": "zweck.erarbeitung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.uebung",
+     "pref_label_de": "Übung und Festigung",
+     "definition_de": "Gelerntes abrufen, einüben, automatisieren und Fehler bearbeiten.",
+     "counterexample_de": "Erstmaliges Erschließen (Erarbeitung).",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.uebung.abrufen",
+     "pref_label_de": "Wiederholen und Abrufen",
+     "definition_de": "Teilzweck von „Übung und Festigung“: Wiederholen und Abrufen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Retrieval Practice"
+     ],
+     "broader": "zweck.uebung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.uebung.muster",
+     "pref_label_de": "Üben an Musteraufgaben",
+     "definition_de": "Teilzweck von „Übung und Festigung“: Üben an Musteraufgaben.",
+     "counterexample_de": "",
+     "aliases": [
+      "Near Transfer"
+     ],
+     "broader": "zweck.uebung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.uebung.automatisieren",
+     "pref_label_de": "Automatisieren",
+     "definition_de": "Teilzweck von „Übung und Festigung“: Automatisieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Drill",
+      "Fluency"
+     ],
+     "broader": "zweck.uebung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.uebung.fehler",
+     "pref_label_de": "Fehler analysieren und korrigieren",
+     "definition_de": "Teilzweck von „Übung und Festigung“: Fehler analysieren und korrigieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Fehleranalyse"
+     ],
+     "broader": "zweck.uebung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.anwendung",
+     "pref_label_de": "Anwendung und Problemlösen",
+     "definition_de": "Wissen auf Fälle, Probleme und Produkte übertragen.",
+     "counterexample_de": "Dieselbe Aufgabe mehrfach üben (Übung).",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.anwendung.fall",
+     "pref_label_de": "Fälle und Szenarien bearbeiten",
+     "definition_de": "Teilzweck von „Anwendung und Problemlösen“: Fälle und Szenarien bearbeiten.",
+     "counterexample_de": "",
+     "aliases": [
+      "Case"
+     ],
+     "broader": "zweck.anwendung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.anwendung.produkt",
+     "pref_label_de": "Projekt- und Produktaufgaben",
+     "definition_de": "Teilzweck von „Anwendung und Problemlösen“: Projekt- und Produktaufgaben.",
+     "counterexample_de": "",
+     "aliases": [
+      "Projektarbeit"
+     ],
+     "broader": "zweck.anwendung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.anwendung.konstruktion",
+     "pref_label_de": "Entwerfen und Konstruieren",
+     "definition_de": "Teilzweck von „Anwendung und Problemlösen“: Entwerfen und Konstruieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Engineering Challenge"
+     ],
+     "broader": "zweck.anwendung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.anwendung.transfer",
+     "pref_label_de": "Transfer",
+     "definition_de": "Teilzweck von „Anwendung und Problemlösen“: Transfer.",
+     "counterexample_de": "",
+     "aliases": [
+      "Far Transfer"
+     ],
+     "broader": "zweck.anwendung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.diskurs",
+     "pref_label_de": "Kommunikation und Diskurs",
+     "definition_de": "Standpunkte austauschen, begründen, abwägen und Perspektiven wechseln.",
+     "counterexample_de": "Gemeinsam ein Produkt erstellen (Kooperation).",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.diskurs.debatte",
+     "pref_label_de": "Diskussion und Debatte",
+     "definition_de": "Teilzweck von „Kommunikation und Diskurs“: Diskussion und Debatte.",
+     "counterexample_de": "",
+     "aliases": [
+      "Pro und Contra"
+     ],
+     "broader": "zweck.diskurs",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.diskurs.argumentation",
+     "pref_label_de": "Argumentieren und Begründen",
+     "definition_de": "Teilzweck von „Kommunikation und Diskurs“: Argumentieren und Begründen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Evidence-based Reasoning"
+     ],
+     "broader": "zweck.diskurs",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.diskurs.fragend",
+     "pref_label_de": "Fragend-entwickelndes Gespräch",
+     "definition_de": "Teilzweck von „Kommunikation und Diskurs“: Fragend-entwickelndes Gespräch.",
+     "counterexample_de": "",
+     "aliases": [
+      "Sokratisches Gespräch"
+     ],
+     "broader": "zweck.diskurs",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.diskurs.perspektive",
+     "pref_label_de": "Perspektivwechsel und Kontroverse",
+     "definition_de": "Teilzweck von „Kommunikation und Diskurs“: Perspektivwechsel und Kontroverse.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": "zweck.diskurs",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.kooperation",
+     "pref_label_de": "Kooperation",
+     "definition_de": "Gemeinsam lernen mit gegenseitiger Abhängigkeit und geteilter Verantwortung.",
+     "counterexample_de": "Mehrere arbeiten nebeneinander allein.",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.kooperation.tandem",
+     "pref_label_de": "Strukturierter Austausch zu zweit",
+     "definition_de": "Teilzweck von „Kooperation“: Strukturierter Austausch zu zweit.",
+     "counterexample_de": "",
+     "aliases": [
+      "Lerntandem"
+     ],
+     "broader": "zweck.kooperation",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.kooperation.arbeitsteilig",
+     "pref_label_de": "Arbeitsteilige Gruppenarbeit",
+     "definition_de": "Teilzweck von „Kooperation“: Arbeitsteilige Gruppenarbeit.",
+     "counterexample_de": "",
+     "aliases": [
+      "Expertengruppen"
+     ],
+     "broader": "zweck.kooperation",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.kooperation.erklaeren",
+     "pref_label_de": "Gegenseitig erklären",
+     "definition_de": "Teilzweck von „Kooperation“: Gegenseitig erklären.",
+     "counterexample_de": "",
+     "aliases": [
+      "Cooperative Script"
+     ],
+     "broader": "zweck.kooperation",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.kooperation.rollen",
+     "pref_label_de": "Rollen und Aufgaben koordinieren",
+     "definition_de": "Teilzweck von „Kooperation“: Rollen und Aufgaben koordinieren.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": "zweck.kooperation",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.erfahrung",
+     "pref_label_de": "Erfahrung und Handlung",
+     "definition_de": "Durch eigenes Tun lernen: simulieren, spielen, experimentieren, vor Ort erkunden.",
+     "counterexample_de": "Über ein Experiment lesen.",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.erfahrung.simulation",
+     "pref_label_de": "Simulation und Planspiel",
+     "definition_de": "Teilzweck von „Erfahrung und Handlung“: Simulation und Planspiel.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": "zweck.erfahrung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.erfahrung.spiel",
+     "pref_label_de": "Rollenspiel und szenisches Spiel",
+     "definition_de": "Teilzweck von „Erfahrung und Handlung“: Rollenspiel und szenisches Spiel.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": "zweck.erfahrung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.erfahrung.praxis",
+     "pref_label_de": "Experiment und praktische Übung",
+     "definition_de": "Teilzweck von „Erfahrung und Handlung“: Experiment und praktische Übung.",
+     "counterexample_de": "",
+     "aliases": [
+      "Labor",
+      "Werkstatt"
+     ],
+     "broader": "zweck.erfahrung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.erfahrung.ort",
+     "pref_label_de": "Lernen vor Ort",
+     "definition_de": "Teilzweck von „Erfahrung und Handlung“: Lernen vor Ort.",
+     "counterexample_de": "",
+     "aliases": [
+      "Exkursion",
+      "Feldstudie"
+     ],
+     "broader": "zweck.erfahrung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.gestaltung",
+     "pref_label_de": "Kreative Produktion und Gestaltung",
+     "definition_de": "Ideen finden und Neues entwerfen, herstellen oder inszenieren.",
+     "counterexample_de": "Eine Vorlage ausfüllen.",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.gestaltung.ideen",
+     "pref_label_de": "Ideen finden",
+     "definition_de": "Teilzweck von „Kreative Produktion und Gestaltung“: Ideen finden.",
+     "counterexample_de": "",
+     "aliases": [
+      "Brainstorming"
+     ],
+     "broader": "zweck.gestaltung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.gestaltung.prototyp",
+     "pref_label_de": "Prototypen und Artefakte bauen",
+     "definition_de": "Teilzweck von „Kreative Produktion und Gestaltung“: Prototypen und Artefakte bauen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Making"
+     ],
+     "broader": "zweck.gestaltung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.gestaltung.inszenieren",
+     "pref_label_de": "Erzählen und Inszenieren",
+     "definition_de": "Teilzweck von „Kreative Produktion und Gestaltung“: Erzählen und Inszenieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Storytelling"
+     ],
+     "broader": "zweck.gestaltung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.gestaltung.medien",
+     "pref_label_de": "Medien produzieren",
+     "definition_de": "Teilzweck von „Kreative Produktion und Gestaltung“: Medien produzieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Remix"
+     ],
+     "broader": "zweck.gestaltung",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.reflexion",
+     "pref_label_de": "Reflexion und Metakognition",
+     "definition_de": "Über das eigene Lernen nachdenken, Rückmeldung geben und Strategien anpassen.",
+     "counterexample_de": "Inhalte wiederholen (Übung).",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.reflexion.selbst",
+     "pref_label_de": "Selbstreflexion",
+     "definition_de": "Teilzweck von „Reflexion und Metakognition“: Selbstreflexion.",
+     "counterexample_de": "",
+     "aliases": [
+      "Lerntagebuch",
+      "Journal"
+     ],
+     "broader": "zweck.reflexion",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.reflexion.rueckmeldung",
+     "pref_label_de": "Rückmeldung geben und nehmen",
+     "definition_de": "Teilzweck von „Reflexion und Metakognition“: Rückmeldung geben und nehmen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Peer-Feedback"
+     ],
+     "broader": "zweck.reflexion",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.reflexion.bilanz",
+     "pref_label_de": "Lernbilanz und Rückblick",
+     "definition_de": "Teilzweck von „Reflexion und Metakognition“: Lernbilanz und Rückblick.",
+     "counterexample_de": "",
+     "aliases": [
+      "Retrospektive"
+     ],
+     "broader": "zweck.reflexion",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.reflexion.strategie",
+     "pref_label_de": "Strategien reflektieren",
+     "definition_de": "Teilzweck von „Reflexion und Metakognition“: Strategien reflektieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Plan-Do-Review"
+     ],
+     "broader": "zweck.reflexion",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.lernstand",
+     "pref_label_de": "Lernstand sichtbar machen und bewerten",
+     "definition_de": "Lernstände erheben, rückmelden und beurteilen, formativ oder summativ.",
+     "counterexample_de": "Inhalte erklären (Darbietung).",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.lernstand.kurzcheck",
+     "pref_label_de": "Kurzer formativer Check",
+     "definition_de": "Teilzweck von „Lernstand sichtbar machen und bewerten“: Kurzer formativer Check.",
+     "counterexample_de": "",
+     "aliases": [
+      "Exit Ticket",
+      "Monitoring"
+     ],
+     "broader": "zweck.lernstand",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.lernstand.kriterien",
+     "pref_label_de": "Kriterienbasiert beurteilen",
+     "definition_de": "Teilzweck von „Lernstand sichtbar machen und bewerten“: Kriterienbasiert beurteilen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Rubric",
+      "Kriterienraster"
+     ],
+     "broader": "zweck.lernstand",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.lernstand.selbst_peer",
+     "pref_label_de": "Selbst- und Peer-Beurteilung",
+     "definition_de": "Teilzweck von „Lernstand sichtbar machen und bewerten“: Selbst- und Peer-Beurteilung.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": "zweck.lernstand",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.lernstand.leistung",
+     "pref_label_de": "Authentische Leistungsaufgabe",
+     "definition_de": "Teilzweck von „Lernstand sichtbar machen und bewerten“: Authentische Leistungsaufgabe.",
+     "counterexample_de": "",
+     "aliases": [
+      "Performance Task"
+     ],
+     "broader": "zweck.lernstand",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.organisation",
+     "pref_label_de": "Lernorganisation und Steuerung",
+     "definition_de": "Rahmen, Wege, Wahl und Vereinbarungen des Lernens organisieren.",
+     "counterexample_de": "Ein einzelner Arbeitsauftrag.",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.organisation.planung",
+     "pref_label_de": "Ziele setzen und Lernen planen",
+     "definition_de": "Teilzweck von „Lernorganisation und Steuerung“: Ziele setzen und Lernen planen.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": "zweck.organisation",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.organisation.wahl",
+     "pref_label_de": "Lernwege und Wahl",
+     "definition_de": "Teilzweck von „Lernorganisation und Steuerung“: Lernwege und Wahl.",
+     "counterexample_de": "",
+     "aliases": [
+      "Choice Board",
+      "Lernmenü"
+     ],
+     "broader": "zweck.organisation",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.organisation.vereinbarung",
+     "pref_label_de": "Lernverträge und Vereinbarungen",
+     "definition_de": "Teilzweck von „Lernorganisation und Steuerung“: Lernverträge und Vereinbarungen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Learning Contract"
+     ],
+     "broader": "zweck.organisation",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "zweck.organisation.routinen",
+     "pref_label_de": "Routinen und Klassenführung",
+     "definition_de": "Teilzweck von „Lernorganisation und Steuerung“: Routinen und Klassenführung.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": "zweck.organisation",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "action_levels",
+   "version": "3.2.9",
+   "label_de": "Handlungsebene",
+   "closure": "closed",
+   "notes_de": "Planungs- und Zeithorizont; ersetzt die getrennten Listen Handlungsebene und Dauer.",
+   "max_terms_in_this_release": 6,
+   "terms": [
+    {
+     "id": "ebene.aufgabe",
+     "pref_label_de": "Aufgabe oder Interaktion",
+     "definition_de": "Einzelne Aufgabe oder kurze Interaktion, bis etwa 10 Minuten.",
+     "counterexample_de": "",
+     "aliases": [
+      "Mikro"
+     ],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ebene.phase",
+     "pref_label_de": "Phase oder Baustein",
+     "definition_de": "Abschnitt einer Stunde, etwa 10 bis 40 Minuten.",
+     "counterexample_de": "",
+     "aliases": [
+      "Baustein",
+      "Starter",
+      "Impuls"
+     ],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ebene.stunde",
+     "pref_label_de": "Stunde",
+     "definition_de": "Eine Unterrichtsstunde oder Doppelstunde, etwa 45 bis 90 Minuten.",
+     "counterexample_de": "",
+     "aliases": [
+      "Lektion",
+      "Doppelstunde",
+      "Meso"
+     ],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ebene.block",
+     "pref_label_de": "Block",
+     "definition_de": "Längerer zusammenhängender Termin, etwa 2 bis 6 Stunden.",
+     "counterexample_de": "",
+     "aliases": [
+      "Workshop",
+      "Projekttag"
+     ],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ebene.einheit",
+     "pref_label_de": "Einheit oder Reihe",
+     "definition_de": "Mehrere Termine zu einem Thema, etwa 2 bis 8 Wochen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Unterrichtsreihe",
+      "Unit",
+      "Makro"
+     ],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ebene.modul",
+     "pref_label_de": "Modul oder Kurs",
+     "definition_de": "Ein ganzes Modul, ein Kurs oder ein Halbjahr.",
+     "counterexample_de": "",
+     "aliases": [
+      "Lehrveranstaltung",
+      "Kurs"
+     ],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sequence_approaches",
+   "version": "3.2.9",
+   "label_de": "Didaktischer Ansatz eines Ablaufgerüsts",
+   "closure": "extensible",
+   "notes_de": "Pflicht bei Ablaufgerüsten, sonst optional.",
+   "max_terms_in_this_release": 11,
+   "terms": [
+    {
+     "id": "ansatz.angeleitet",
+     "pref_label_de": "Angeleitet und strukturiert",
+     "definition_de": "Lehrkraft führt schrittweise vom Vormachen zum selbstständigen Tun.",
+     "counterexample_de": "",
+     "aliases": [
+      "direkte Instruktion",
+      "Ich–Wir–Du"
+     ],
+     "broader": null,
+     "beispiele_de": "Gagnés neun Lehrschritte, BOPPPS, Rosenshine, Direkte Instruktion",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ansatz.entdeckend",
+     "pref_label_de": "Entdeckend und forschend",
+     "definition_de": "Lernende erkunden ein Phänomen, bevor es erklärt wird.",
+     "counterexample_de": "",
+     "aliases": [
+      "inquiry-basiert",
+      "forschendes Lernen"
+     ],
+     "broader": null,
+     "beispiele_de": "5E, 3E, Predict–Observe–Explain, Claim–Evidence–Reasoning",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ansatz.problem",
+     "pref_label_de": "Problemlösend und fallorientiert",
+     "definition_de": "Ein Problem oder Fall steht am Anfang und steuert die Arbeit.",
+     "counterexample_de": "",
+     "aliases": [
+      "problembasiert",
+      "fallbasiert"
+     ],
+     "broader": null,
+     "beispiele_de": "PBL-Siebensprung, Polya, IDEAL, Fallzyklus, Productive Failure",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ansatz.diskursiv",
+     "pref_label_de": "Diskursiv",
+     "definition_de": "Das Lernen läuft über strukturierte Gespräche und Kontroversen.",
+     "counterexample_de": "",
+     "aliases": [
+      "dialogisch",
+      "debattenbasiert"
+     ],
+     "broader": null,
+     "beispiele_de": "Sokratisches Seminar, Harkness, Structured Academic Controversy",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ansatz.projekt",
+     "pref_label_de": "Projektbasiert und gestaltend",
+     "definition_de": "Ein Produkt oder eine Lösung wird über mehrere Phasen entworfen und hergestellt.",
+     "counterexample_de": "",
+     "aliases": [
+      "designbasiert",
+      "Service Learning"
+     ],
+     "broader": null,
+     "beispiele_de": "Projektmethode, Design Thinking, Engineering Design, Agile Sprints",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ansatz.erfahrung",
+     "pref_label_de": "Erfahrungsorientiert",
+     "definition_de": "Erfahrung, Auswertung und Übertragung wechseln sich ab.",
+     "counterexample_de": "",
+     "aliases": [
+      "handlungsorientiert",
+      "situiert"
+     ],
+     "broader": null,
+     "beispiele_de": "Kolb-Zyklus, Brief–Experience–Debrief, PDCA",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ansatz.uebend",
+     "pref_label_de": "Übend und festigend",
+     "definition_de": "Gezieltes, verteiltes Üben bis zur Beherrschung.",
+     "counterexample_de": "",
+     "aliases": [
+      "Mastery Learning"
+     ],
+     "broader": null,
+     "beispiele_de": "Mastery-Zyklus, Workshop-Modell, Spaced Practice",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ansatz.rueckwaerts",
+     "pref_label_de": "Ergebnis- und rückwärtsorientiert",
+     "definition_de": "Erst Ziel und Nachweis festlegen, dann die Aktivitäten.",
+     "counterexample_de": "",
+     "aliases": [
+      "Backward Design",
+      "Constructive Alignment"
+     ],
+     "broader": null,
+     "beispiele_de": "Understanding by Design, Formative-Assessment-Zyklus, Portfolio-Zyklus",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ansatz.selbstreguliert",
+     "pref_label_de": "Selbstreguliert und reflektierend",
+     "definition_de": "Planen, Ausführen und Reflektieren liegen bei den Lernenden.",
+     "counterexample_de": "",
+     "aliases": [
+      "selbstgesteuert"
+     ],
+     "broader": null,
+     "beispiele_de": "SRL-Zyklus nach Zimmerman, Goal–Plan–Do–Review",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ansatz.wahl",
+     "pref_label_de": "Wahl- und pfadgesteuert",
+     "definition_de": "Lernende wählen Wege, Aufgaben oder Reihenfolge.",
+     "counterexample_de": "",
+     "aliases": [
+      "personalisiert",
+      "Lernpfade"
+     ],
+     "broader": null,
+     "beispiele_de": "Lernmenüs, Playlists, Stationen mit Wahl",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "ansatz.flexibel",
+     "pref_label_de": "Zeitlich und örtlich flexibel",
+     "definition_de": "Präsenz- und Distanzphasen sind fest verzahnt.",
+     "counterexample_de": "",
+     "aliases": [
+      "Blended Learning",
+      "Hybrid"
+     ],
+     "broader": null,
+     "beispiele_de": "Flipped Classroom, Rotationsmodelle, HyFlex",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "design_problems",
+   "version": "3.2.9",
+   "label_de": "Gestaltungsproblem",
+   "closure": "extensible",
+   "notes_de": "Probleme, auf die ein Pattern antwortet; für Ressourcen jeder Klasse.",
+   "max_terms_in_this_release": 47,
+   "terms": [
+    {
+     "id": "problem.prozess",
+     "pref_label_de": "Lehr-Lern-Prozess",
+     "definition_de": "Gestaltungsprobleme im Bereich Lehr-Lern-Prozess.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.prozess.belastung",
+     "pref_label_de": "Lernende sind kognitiv überlastet",
+     "definition_de": "Problem: Lernende sind kognitiv überlastet.",
+     "counterexample_de": "",
+     "aliases": [
+      "kognitive Überlastung"
+     ],
+     "broader": "problem.prozess",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.prozess.motivation",
+     "pref_label_de": "Lernende sind wenig beteiligt oder motiviert",
+     "definition_de": "Problem: Lernende sind wenig beteiligt oder motiviert.",
+     "counterexample_de": "",
+     "aliases": [
+      "Aktivierung"
+     ],
+     "broader": "problem.prozess",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.prozess.verstehen",
+     "pref_label_de": "Wissen bleibt oberflächlich",
+     "definition_de": "Problem: Wissen bleibt oberflächlich.",
+     "counterexample_de": "",
+     "aliases": [
+      "tieferes Verständnis"
+     ],
+     "broader": "problem.prozess",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.prozess.problemloesen",
+     "pref_label_de": "Lösungswege bleiben unstrukturiert",
+     "definition_de": "Problem: Lösungswege bleiben unstrukturiert.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": "problem.prozess",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.prozess.struktur",
+     "pref_label_de": "Zusammenhänge werden nicht erkannt",
+     "definition_de": "Problem: Zusammenhänge werden nicht erkannt.",
+     "counterexample_de": "",
+     "aliases": [
+      "Strukturwahrnehmung"
+     ],
+     "broader": "problem.prozess",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.prozess.selbststeuerung",
+     "pref_label_de": "Lernende steuern ihr Lernen kaum selbst",
+     "definition_de": "Problem: Lernende steuern ihr Lernen kaum selbst.",
+     "counterexample_de": "",
+     "aliases": [
+      "Metakognition",
+      "Selbstregulation"
+     ],
+     "broader": "problem.prozess",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.raum",
+     "pref_label_de": "Lernumgebung",
+     "definition_de": "Gestaltungsprobleme im Bereich Lernumgebung.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.raum.raum",
+     "pref_label_de": "Raum passt nicht zur Arbeitsform",
+     "definition_de": "Problem: Raum passt nicht zur Arbeitsform.",
+     "counterexample_de": "",
+     "aliases": [
+      "Raumkonfiguration",
+      "Möblierung",
+      "Flexibilität"
+     ],
+     "broader": "problem.raum",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.raum.bedingungen",
+     "pref_label_de": "Hören, Sehen oder Raumklima behindern das Lernen",
+     "definition_de": "Problem: Hören, Sehen oder Raumklima behindern das Lernen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Licht",
+      "Akustik"
+     ],
+     "broader": "problem.raum",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.raum.orientierung",
+     "pref_label_de": "Orientierung und Sicherheit fehlen",
+     "definition_de": "Problem: Orientierung und Sicherheit fehlen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Wayfinding"
+     ],
+     "broader": "problem.raum",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.sozial",
+     "pref_label_de": "Soziale Interaktion",
+     "definition_de": "Gestaltungsprobleme im Bereich Soziale Interaktion.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.sozial.kollaboration",
+     "pref_label_de": "Zusammenarbeit gelingt nicht",
+     "definition_de": "Problem: Zusammenarbeit gelingt nicht.",
+     "counterexample_de": "",
+     "aliases": [
+      "Teamarbeit"
+     ],
+     "broader": "problem.sozial",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.sozial.peer",
+     "pref_label_de": "Lernende lernen kaum voneinander",
+     "definition_de": "Problem: Lernende lernen kaum voneinander.",
+     "counterexample_de": "",
+     "aliases": [
+      "Peer Learning"
+     ],
+     "broader": "problem.sozial",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.sozial.gespraech",
+     "pref_label_de": "Gesprächskultur fehlt",
+     "definition_de": "Problem: Gesprächskultur fehlt.",
+     "counterexample_de": "",
+     "aliases": [
+      "Kommunikation"
+     ],
+     "broader": "problem.sozial",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.sozial.beteiligung",
+     "pref_label_de": "Wenige Lernende dominieren",
+     "definition_de": "Problem: Wenige Lernende dominieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Equity of Voice"
+     ],
+     "broader": "problem.sozial",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.sozial.mitbestimmung",
+     "pref_label_de": "Lernende bestimmen kaum mit",
+     "definition_de": "Problem: Lernende bestimmen kaum mit.",
+     "counterexample_de": "",
+     "aliases": [
+      "Partizipation"
+     ],
+     "broader": "problem.sozial",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.sozial.gemeinschaft",
+     "pref_label_de": "Lerngemeinschaft und Netzwerk fehlen",
+     "definition_de": "Problem: Lerngemeinschaft und Netzwerk fehlen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Community Building",
+      "Lernnetzwerke"
+     ],
+     "broader": "problem.sozial",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.methodik",
+     "pref_label_de": "Methodische Ausrichtung",
+     "definition_de": "Gestaltungsprobleme im Bereich Methodische Ausrichtung.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.methodik.sequenz",
+     "pref_label_de": "Abfolge der Inhalte und Schritte passt nicht",
+     "definition_de": "Problem: Abfolge der Inhalte und Schritte passt nicht.",
+     "counterexample_de": "",
+     "aliases": [
+      "Sequenzierung",
+      "Stoffabfolge"
+     ],
+     "broader": "problem.methodik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.methodik.balance",
+     "pref_label_de": "Verhältnis von Anleitung und Selbststeuerung passt nicht",
+     "definition_de": "Problem: Verhältnis von Anleitung und Selbststeuerung passt nicht.",
+     "counterexample_de": "",
+     "aliases": [
+      "Instruktion und Konstruktion"
+     ],
+     "broader": "problem.methodik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.methodik.praxis",
+     "pref_label_de": "Bezug zu Anwendung und Praxis fehlt",
+     "definition_de": "Problem: Bezug zu Anwendung und Praxis fehlt.",
+     "counterexample_de": "",
+     "aliases": [
+      "Lebensweltbezug",
+      "Theorie–Praxis"
+     ],
+     "broader": "problem.methodik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.methodik.faecher",
+     "pref_label_de": "Fächer bleiben getrennt",
+     "definition_de": "Problem: Fächer bleiben getrennt.",
+     "counterexample_de": "",
+     "aliases": [
+      "Interdisziplinarität",
+      "Fächerintegration"
+     ],
+     "broader": "problem.methodik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.methodik.ueberfachlich",
+     "pref_label_de": "Überfachliche Kompetenzen kommen zu kurz",
+     "definition_de": "Problem: Überfachliche Kompetenzen kommen zu kurz.",
+     "counterexample_de": "",
+     "aliases": [
+      "Schlüsselkompetenzen"
+     ],
+     "broader": "problem.methodik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.methodik.progression",
+     "pref_label_de": "Aufbau über die Zeit fehlt",
+     "definition_de": "Problem: Aufbau über die Zeit fehlt.",
+     "counterexample_de": "",
+     "aliases": [
+      "Kontinuität",
+      "Progression"
+     ],
+     "broader": "problem.methodik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.methodik.skalierung",
+     "pref_label_de": "Große Gruppen lassen sich schwer begleiten",
+     "definition_de": "Problem: Große Gruppen lassen sich schwer begleiten.",
+     "counterexample_de": "",
+     "aliases": [
+      "Skalierung"
+     ],
+     "broader": "problem.methodik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.methodik.alignment",
+     "pref_label_de": "Ziel, Lernaktivität und Nachweis passen nicht zusammen",
+     "definition_de": "Problem: Ziel, Lernaktivität und Nachweis passen nicht zusammen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Constructive Alignment"
+     ],
+     "broader": "problem.methodik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.technik",
+     "pref_label_de": "Technologische Integration",
+     "definition_de": "Gestaltungsprobleme im Bereich Technologische Integration.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.technik.kompetenz",
+     "pref_label_de": "Digitale Kompetenzen fehlen",
+     "definition_de": "Problem: Digitale Kompetenzen fehlen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Digital Literacy"
+     ],
+     "broader": "problem.technik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.technik.passung",
+     "pref_label_de": "Medium oder Werkzeug passt nicht zum Zweck",
+     "definition_de": "Problem: Medium oder Werkzeug passt nicht zum Zweck.",
+     "counterexample_de": "",
+     "aliases": [
+      "Medienfit",
+      "Tool-Fit"
+     ],
+     "broader": "problem.technik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.technik.blended",
+     "pref_label_de": "Präsenz und Online sind nicht verzahnt",
+     "definition_de": "Problem: Präsenz und Online sind nicht verzahnt.",
+     "counterexample_de": "",
+     "aliases": [
+      "Blended Learning"
+     ],
+     "broader": "problem.technik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.technik.infrastruktur",
+     "pref_label_de": "Netz oder Geräte reichen nicht",
+     "definition_de": "Problem: Netz oder Geräte reichen nicht.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": "problem.technik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.technik.rueckkanal",
+     "pref_label_de": "Rückkanal zu den Lernenden fehlt",
+     "definition_de": "Problem: Rückkanal zu den Lernenden fehlt.",
+     "counterexample_de": "",
+     "aliases": [
+      "Response-Tools"
+     ],
+     "broader": "problem.technik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.technik.ablaeufe",
+     "pref_label_de": "Digitale Arbeitsabläufe fehlen",
+     "definition_de": "Problem: Digitale Arbeitsabläufe fehlen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Workflows"
+     ],
+     "broader": "problem.technik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.technik.support",
+     "pref_label_de": "Unterstützung beim Einsatz fehlt",
+     "definition_de": "Problem: Unterstützung beim Einsatz fehlt.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": "problem.technik",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.nachweis",
+     "pref_label_de": "Rückmeldung und Bewertung",
+     "definition_de": "Gestaltungsprobleme im Bereich Rückmeldung und Bewertung.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.nachweis.kriterien",
+     "pref_label_de": "Kriterien sind unklar",
+     "definition_de": "Problem: Kriterien sind unklar.",
+     "counterexample_de": "",
+     "aliases": [
+      "Kriterienklarheit"
+     ],
+     "broader": "problem.nachweis",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.nachweis.formativ",
+     "pref_label_de": "Rückmeldung kommt zu spät oder zu selten",
+     "definition_de": "Problem: Rückmeldung kommt zu spät oder zu selten.",
+     "counterexample_de": "",
+     "aliases": [
+      "laufendes Feedback"
+     ],
+     "broader": "problem.nachweis",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.nachweis.peer",
+     "pref_label_de": "Lernende beurteilen sich nicht gegenseitig",
+     "definition_de": "Problem: Lernende beurteilen sich nicht gegenseitig.",
+     "counterexample_de": "",
+     "aliases": [
+      "Peer Assessment"
+     ],
+     "broader": "problem.nachweis",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.nachweis.selbst",
+     "pref_label_de": "Lernende schätzen sich nicht selbst ein",
+     "definition_de": "Problem: Lernende schätzen sich nicht selbst ein.",
+     "counterexample_de": "",
+     "aliases": [
+      "Selbsteinschätzung"
+     ],
+     "broader": "problem.nachweis",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.nachweis.format",
+     "pref_label_de": "Prüfungsformat bildet den Lernweg nicht ab",
+     "definition_de": "Problem: Prüfungsformat bildet den Lernweg nicht ab.",
+     "counterexample_de": "",
+     "aliases": [
+      "Prüfungsformate"
+     ],
+     "broader": "problem.nachweis",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.vielfalt",
+     "pref_label_de": "Heterogenität und Inklusion",
+     "definition_de": "Gestaltungsprobleme im Bereich Heterogenität und Inklusion.",
+     "counterexample_de": "",
+     "aliases": [],
+     "broader": null,
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.vielfalt.lernstaende",
+     "pref_label_de": "Lernstände streuen stark",
+     "definition_de": "Problem: Lernstände streuen stark.",
+     "counterexample_de": "",
+     "aliases": [
+      "Leistungsstreuung",
+      "Differenzierung",
+      "Individualisierung"
+     ],
+     "broader": "problem.vielfalt",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.vielfalt.strategien",
+     "pref_label_de": "Lernstrategien fehlen",
+     "definition_de": "Problem: Lernstrategien fehlen.",
+     "counterexample_de": "",
+     "aliases": [
+      "Lernkompetenz"
+     ],
+     "broader": "problem.vielfalt",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.vielfalt.zugang",
+     "pref_label_de": "Zugang ist nicht für alle gegeben",
+     "definition_de": "Problem: Zugang ist nicht für alle gegeben.",
+     "counterexample_de": "",
+     "aliases": [
+      "UDL",
+      "Universal Design for Learning"
+     ],
+     "broader": "problem.vielfalt",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.vielfalt.adaptiv",
+     "pref_label_de": "Ein Weg passt nicht für alle",
+     "definition_de": "Problem: Ein Weg passt nicht für alle.",
+     "counterexample_de": "",
+     "aliases": [
+      "adaptive Lernwege",
+      "Personalisierung"
+     ],
+     "broader": "problem.vielfalt",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    },
+    {
+     "id": "problem.vielfalt.risiko",
+     "pref_label_de": "Einzelne drohen den Anschluss zu verlieren",
+     "definition_de": "Problem: Einzelne drohen den Anschluss zu verlieren.",
+     "counterexample_de": "",
+     "aliases": [
+      "Förderung",
+      "RTI"
+     ],
+     "broader": "problem.vielfalt",
+     "beispiele_de": "",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "entwurf-typisierung-2026-12",
+      "fmt-3.2.9"
+     ]
+    }
+   ]
+  }
+ ],
+ "ueberfuehrung_ist_stand": [
+  {
+   "begriff": "Methode",
+   "klasse": null,
+   "zweck": null,
+   "hinweis": "Oberbegriff; wird zur Klasse Methode"
+  },
+  {
+   "begriff": "Pädagogische Methode/Konzept",
+   "klasse": null,
+   "zweck": null,
+   "hinweis": "Oberbegriff; Synonym der Klasse Methode"
+  },
+  {
+   "begriff": "Icebreaker",
+   "klasse": "klasse.methode",
+   "zweck": "zweck.einstieg",
+   "hinweis": ""
+  },
+  {
+   "begriff": "Energizer und Auflockerungsübung",
+   "klasse": "klasse.methode",
+   "zweck": "zweck.einstieg",
+   "hinweis": ""
+  },
+  {
+   "begriff": "entdeckendes Lernen",
+   "klasse": null,
+   "zweck": null,
+   "hinweis": "Ansatz: ansatz.entdeckend"
+  },
+  {
+   "begriff": "Gruppenarbeit",
+   "klasse": null,
+   "zweck": null,
+   "hinweis": "Sozialform, Facette außerhalb der Typen"
+  },
+  {
+   "begriff": "Stationenlernen",
+   "klasse": "klasse.geruest",
+   "zweck": "zweck.organisation",
+   "hinweis": "die Stationen füllen andere Methoden"
+  },
+  {
+   "begriff": "Barcamp",
+   "klasse": "klasse.methode",
+   "zweck": "zweck.organisation",
+   "hinweis": ""
+  },
+  {
+   "begriff": "Projekt",
+   "klasse": "klasse.geruest",
+   "zweck": "zweck.anwendung",
+   "hinweis": "als Projektmethode mit offenen Phasen"
+  },
+  {
+   "begriff": "Rollenspiel",
+   "klasse": "klasse.methode",
+   "zweck": "zweck.erfahrung",
+   "hinweis": ""
+  },
+  {
+   "begriff": "Experiment (Vorgehen)",
+   "klasse": "klasse.methode",
+   "zweck": "zweck.erfahrung",
+   "hinweis": ""
+  },
+  {
+   "begriff": "Tool-Einsatzszenario „Brainstorming mit einer Pinnwand-App“",
+   "klasse": "klasse.methode",
+   "zweck": "zweck.gestaltung",
+   "hinweis": "Werkzeugbezug ist eine Eigenschaft, kein Thema"
+  },
+  {
+   "begriff": "Unterrichtsgerüst (Edu-Pattern)",
+   "klasse": "klasse.geruest",
+   "zweck": null,
+   "hinweis": "kein Pattern im Sinn von Patternpool"
+  },
+  {
+   "begriff": "Material",
+   "klasse": null,
+   "zweck": null,
+   "hinweis": "Material, kein Planungsinstrument"
+  },
+  {
+   "begriff": "Stundenentwurf",
+   "klasse": "klasse.plan",
+   "zweck": null,
+   "hinweis": ""
+  },
+  {
+   "begriff": "Unterrichtsbaustein",
+   "klasse": "klasse.plan",
+   "zweck": null,
+   "hinweis": ""
+  },
+  {
+   "begriff": "Unterrichtsidee",
+   "klasse": "klasse.plan",
+   "zweck": null,
+   "hinweis": ""
+  },
+  {
+   "begriff": "Unterrichtsreihe",
+   "klasse": "klasse.plan",
+   "zweck": null,
+   "hinweis": ""
+  },
+  {
+   "begriff": "Go & Teach",
+   "klasse": "klasse.plan",
+   "zweck": null,
+   "hinweis": ""
+  },
+  {
+   "begriff": "Unterrichtseinheit und -sequenz",
+   "klasse": "klasse.plan",
+   "zweck": null,
+   "hinweis": ""
+  }
+ ]
+}

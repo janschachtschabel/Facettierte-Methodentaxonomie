@@ -3,6 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { gruppenspanne, istHilfe, type FacetMeta } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { useFmt3 } from '../data/Fmt3Context.js';
+import { Typisierung } from '../components/fmt3/Typisierung.js';
 import { MethodPictogram } from '../components/MethodPictogram.js';
 import { ControlBars } from '../components/ControlBars.js';
 import { InterfaceFlow } from '../components/InterfaceFlow.js';
@@ -311,6 +312,14 @@ export function MethodDetailPage() {
           <div className="scroll" style={{ marginTop: 0 }}>
             <InterfaceFlow baustein={b} allBlocks={bundle.bausteine} labelOf={labelOf} />
           </div>
+        </section>
+      )}
+
+      {/* Typisierung der Planungsinstrumente 3.2.9: Art, Einsatzzweck, Handlungsebene (Vorschlag) */}
+      {f3.fmt3?.typisierung && (
+        <section style={{ marginTop: 28 }} data-fmt3-bereich>
+          <h2>Art und Einsatzzweck</h2>
+          <Typisierung daten={f3.fmt3.typisierung} kennung={b.kennung} />
         </section>
       )}
 

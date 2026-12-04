@@ -779,3 +779,32 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Typisierung 3.2.9 (Art, Einsatzzweck, Handlungsebene) auf der Methodenseite */
+.typ-liste {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  max-width: var(--prosa, 72ch);
+}
+.typ-liste dt {
+  font-weight: 600;
+}
+.typ-liste dd {
+  margin: 0;
+}
+.typ-zwecke {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.typ-hinweis {
+  font-size: 13px;
+  margin-top: 10px;
+  max-width: var(--prosa, 72ch);
+}
+@media (max-width: 560px) {
+  .typ-liste {
+    grid-template-columns: 1fr;
+  }
+}

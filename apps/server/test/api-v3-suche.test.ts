@@ -128,7 +128,7 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
     expect(Object.keys(e.verbindlichkeit.werte)).toEqual(['bedingung', 'wunsch', 'kontext', 'rueckfrage']);
     expect(e.verbindlichkeit.standard).toMatchObject({ geraete_nutzung: 'kontext', funktion: 'wunsch' });
     const o = (await app.inject({ method: 'GET', url: '/api/v3/openapi' })).json();
-    expect(o.info.version).toBe('3.2.8');
+    expect(o.info.version).toBe('3.2.9');
     expect(o.paths['/api/v3/vertrag/ergaenzung']).toBeTruthy();
   });
 
@@ -325,7 +325,7 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
     expect(r.statusCode).toBe(200);
     const o = r.json();
     expect(o.openapi).toMatch(/^3\.1/);
-    expect(o.info.version).toBe('3.2.8');
+    expect(o.info.version).toBe('3.2.9');
     const pfade = Object.keys(o.paths).sort();
     expect(pfade).toEqual(
       [
@@ -341,6 +341,7 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
         '/api/v3/sichten',
         '/api/v3/suche',
         '/api/v3/texte',
+        '/api/v3/typisierung',
         '/api/v3/version',
         '/api/v3/vertrag',
         '/api/v3/vertrag/ergaenzung',

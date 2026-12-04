@@ -1,7 +1,7 @@
 import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { fmt3 } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
-import { fmt3InterneMeldung, fmt3KennungHinweis, fmt3VertragErgaenzung } from '../fmt3-antworten.js';
+import { fmt3InterneMeldung, fmt3KennungHinweis, fmt3Typisierung, fmt3VertragErgaenzung } from '../fmt3-antworten.js';
 import { beispieleHinweis, openapiV3, SUCHE_LIMIT_MAX, V3_KOERPER_MAX } from './openapi-v3.js';
 
 /** Fehlerobjekt nach fehler_3.0.schema.json. */
@@ -67,7 +67,13 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     suchstand: fmt3.suchstand(m),
     lernhandlungen: fmt3.lernhandlungen(m).map((l) => ({ handlung: l.handlung, label: fmt3.begriffLabel(l.handlung, f3.data), status: l.status })),
     aussagen: m.merkmale.length,
-    kuration_offen: m.kuration_offen.length
+    kuration_offen: m.kuration_offen.length,
+    // Typisierung 3.2.9 (Vorschlag einer KI): Art, Einsatzzwecke, Handlungsebene
+    ...(f3.data.typisierung?.methoden[m.kennung]
+      ? (({ klasse, zwecke, ebene, review }) => ({ typisierung: { klasse, zwecke, ebene, review, hinweis: 'Vorschlag einer KI, ungeprüft' } }))(
+          f3.data.typisierung.methoden[m.kennung]
+        )
+      : {})
   }));
 
   // Wie /api/v1/catalog: mit passendem v unveränderlich zwischenspeicherbar, sonst immer nachfragen (ETag).
@@ -117,6 +123,18 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   const beispielHinweis = beispieleHinweis(pilotVarianten);
   const beispiele = f3.data.beispiele.map((b) => ({ ...b, hinweis: beispielHinweis }));
   app.get('/api/v3/beispiele', async () => beispiele);
+
+  // Typisierung der Planungsinstrumente 3.2.9: Vokabulare, Regel und Zuordnung, gefiltert nach klasse, zweck und ebene.
+  app.get('/api/v3/typisierung', async (req: FastifyRequest<{ Querystring: { klasse?: string; zweck?: string; ebene?: string } }>, reply) => {
+    const q = req.query ?? {};
+    const r = fmt3Typisierung(f3, { klasse: q.klasse || undefined, zweck: q.zweck || undefined, ebene: q.ebene || undefined });
+    if (r.art === 'fehlt') return reply.code(503).send({ fehler: 'NichtVerfuegbar', meldung: 'Keine Typisierung geladen (Daten 3.2.9 fehlen).' });
+    if (r.art === 'wert') {
+      const { art: _art, ...fehler } = r;
+      return reply.code(400).send(fehler);
+    }
+    return r;
+  });
 
   const openapi = openapiV3(f3.data.schemas, [...vokabulare.keys()], beispielHinweis, f3.alleUngeprueft);
   app.get('/api/v3/openapi', async () => openapi);

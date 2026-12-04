@@ -1,0 +1,1251 @@
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+
+# Didaktische Planungsinstrumente (FMT 3.2.9). Vorschlag einer KI, ungeprüft (K-3). Für SkoHub die Basis urn:fmt:3.2: durch die eigene ersetzen.
+
+<urn:fmt:3.2:vocab:instrument_classes> a skos:ConceptScheme ;
+  dct:title "Klasse eines didaktischen Planungsinstruments"@de ;
+  dct:description "Genau eine Klasse je Ressource, nach der Entscheidungsregel"@de ;
+  owl:versionInfo "3.2.9" ;
+  skos:hasTopConcept <urn:fmt:3.2:vocab:instrument_classes:klasse.methode>, <urn:fmt:3.2:vocab:instrument_classes:klasse.geruest>, <urn:fmt:3.2:vocab:instrument_classes:klasse.plan> .
+
+<urn:fmt:3.2:vocab:instrument_classes:klasse.methode> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_classes> ;
+  skos:notation "klasse.methode" ;
+  skos:prefLabel "Methode und Technik"@de ;
+  skos:definition "Konkrete, übertragbare Vorgehensweise ohne Bindung an ein Thema; die Schritte sagen, was die Beteiligten tun."@de ;
+  skos:altLabel "Unterrichtsmethode"@de ;
+  skos:altLabel "Vorgehensweise"@de ;
+  skos:altLabel "Unterrichtstechnik"@de ;
+  skos:altLabel "Pädagogische Methode"@de ;
+  skos:scopeNote "Gegenbeispiel: Ein Ablauf, dessen Phasen erst mit anderen Methoden gefüllt werden (Ablaufgerüst)."@de ;
+  skos:example "Icebreaker, Think-Pair-Share, Gruppenpuzzle, Rollenspiel, Siebensprung"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_classes> .
+
+<urn:fmt:3.2:vocab:instrument_classes:klasse.geruest> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_classes> ;
+  skos:notation "klasse.geruest" ;
+  skos:prefLabel "Ablaufgerüst"@de ;
+  skos:definition "Methodenneutrale Abfolge von Phasen ohne Bindung an ein Thema; mindestens eine Kernphase wird erst mit einer anderen Methode gefüllt."@de ;
+  skos:altLabel "Ablaufmodell"@de ;
+  skos:altLabel "Sequenzmodell"@de ;
+  skos:altLabel "Unterrichtsgerüst"@de ;
+  skos:altLabel "Edu-Pattern"@de ;
+  skos:altLabel "Planungsgerüst"@de ;
+  skos:altLabel "Template"@de ;
+  skos:scopeNote "Gegenbeispiel: Ein Ablauf, der für jede Phase festlegt, was die Lernenden tun (Methode)."@de ;
+  skos:example "5E-Zyklus, Direkte Instruktion, Flipped Classroom, Phasenmodell"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_classes> .
+
+<urn:fmt:3.2:vocab:instrument_classes:klasse.plan> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_classes> ;
+  skos:notation "klasse.plan" ;
+  skos:prefLabel "Ausgearbeiteter Plan"@de ;
+  skos:definition "An ein Thema, ein Fach oder konkrete Materialien gebundene Ausarbeitung, oft mit Zielen, Zeiten und Materialien."@de ;
+  skos:altLabel "Unterrichtsplanung"@de ;
+  skos:altLabel "Stundenentwurf"@de ;
+  skos:altLabel "Unterrichtsbaustein"@de ;
+  skos:altLabel "Unterrichtsidee"@de ;
+  skos:altLabel "Unterrichtsreihe"@de ;
+  skos:altLabel "Unterrichtseinheit"@de ;
+  skos:altLabel "Lernpfad"@de ;
+  skos:altLabel "Go & Teach"@de ;
+  skos:scopeNote "Gegenbeispiel: Eine themenneutrale Beschreibung, wie man ein Gruppenpuzzle durchführt (Methode)."@de ;
+  skos:example "Stundenentwurf Photosynthese, Unterrichtsreihe Bruchrechnung, Lernpfad Klimawandel"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_classes> .
+
+<urn:fmt:3.2:vocab:instrument_purposes> a skos:ConceptScheme ;
+  dct:title "Einsatzzweck"@de ;
+  dct:description "Ein bis drei Oberzwecke je Ressource, der erste ist der Hauptzweck; Teilzwecke für Navigation und feine Zuordnung"@de ;
+  owl:versionInfo "3.2.9" ;
+  skos:hasTopConcept <urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg>, <urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung>, <urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung>, <urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung>, <urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung>, <urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung>, <urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs>, <urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation>, <urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung>, <urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung>, <urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion>, <urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand>, <urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.einstieg" ;
+  skos:prefLabel "Einstieg und Aktivierung"@de ;
+  skos:definition "Interesse wecken, ankommen, an Vorwissen anknüpfen, Ziele klären."@de ;
+  skos:scopeNote "Gegenbeispiel: Lernstand am Ende einer Einheit prüfen."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg.aufmerksamkeit> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg.vorwissen> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg.ziel> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg.klima> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg.aufmerksamkeit> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.einstieg.aufmerksamkeit" ;
+  skos:prefLabel "Aufmerksamkeit bündeln"@de ;
+  skos:definition "Teilzweck von „Einstieg und Aktivierung“: Aufmerksamkeit bündeln."@de ;
+  skos:altLabel "Energizer"@de ;
+  skos:altLabel "Hook"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg.vorwissen> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.einstieg.vorwissen" ;
+  skos:prefLabel "Vorwissen aktivieren"@de ;
+  skos:definition "Teilzweck von „Einstieg und Aktivierung“: Vorwissen aktivieren."@de ;
+  skos:altLabel "Anknüpfen"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg.ziel> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.einstieg.ziel" ;
+  skos:prefLabel "Ziel und Nutzen klären"@de ;
+  skos:definition "Teilzweck von „Einstieg und Aktivierung“: Ziel und Nutzen klären."@de ;
+  skos:altLabel "Zieltransparenz"@de ;
+  skos:altLabel "Lebensweltbezug"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg.klima> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.einstieg.klima" ;
+  skos:prefLabel "Lernklima aufbauen"@de ;
+  skos:definition "Teilzweck von „Einstieg und Aktivierung“: Lernklima aufbauen."@de ;
+  skos:altLabel "Icebreaker"@de ;
+  skos:altLabel "Warm-up"@de ;
+  skos:altLabel "Teambuilding"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.einstieg> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.orientierung" ;
+  skos:prefLabel "Orientierung und Vorstrukturierung"@de ;
+  skos:definition "Thema verorten, Struktur anbieten, Inhalte aufnehmen und ordnen."@de ;
+  skos:scopeNote "Gegenbeispiel: Inhalte selbst erarbeiten."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung.struktur> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung.problem> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung.rezeption> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung.notieren> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung.struktur> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.orientierung.struktur" ;
+  skos:prefLabel "Struktur vorgeben"@de ;
+  skos:definition "Teilzweck von „Orientierung und Vorstrukturierung“: Struktur vorgeben."@de ;
+  skos:altLabel "Advance Organizer"@de ;
+  skos:altLabel "Gliederung"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung.problem> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.orientierung.problem" ;
+  skos:prefLabel "Problem präsentieren"@de ;
+  skos:definition "Teilzweck von „Orientierung und Vorstrukturierung“: Problem präsentieren."@de ;
+  skos:altLabel "Leitfrage"@de ;
+  skos:altLabel "Widerspruch"@de ;
+  skos:altLabel "Anomalie"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung.rezeption> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.orientierung.rezeption" ;
+  skos:prefLabel "Inhalte aufnehmen"@de ;
+  skos:definition "Teilzweck von „Orientierung und Vorstrukturierung“: Inhalte aufnehmen."@de ;
+  skos:altLabel "Lektüre"@de ;
+  skos:altLabel "Medieninput"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung.notieren> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.orientierung.notieren" ;
+  skos:prefLabel "Notieren und Markieren"@de ;
+  skos:definition "Teilzweck von „Orientierung und Vorstrukturierung“: Notieren und Markieren."@de ;
+  skos:altLabel "Annotation"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.orientierung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.darbietung" ;
+  skos:prefLabel "Darbietung und Instruktion"@de ;
+  skos:definition "Inhalte darstellen, erklären, vormachen und zusammenfassen."@de ;
+  skos:scopeNote "Gegenbeispiel: Lernende erklären sich gegenseitig (Kooperation)."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung.impuls> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung.vormachen> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung.beispiele> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung.zusammenfassung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung.impuls> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.darbietung.impuls" ;
+  skos:prefLabel "Kurzvortrag und Impuls"@de ;
+  skos:definition "Teilzweck von „Darbietung und Instruktion“: Kurzvortrag und Impuls."@de ;
+  skos:altLabel "Mini-Lecture"@de ;
+  skos:altLabel "Input"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung.vormachen> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.darbietung.vormachen" ;
+  skos:prefLabel "Vormachen und Modellieren"@de ;
+  skos:definition "Teilzweck von „Darbietung und Instruktion“: Vormachen und Modellieren."@de ;
+  skos:altLabel "Demonstration"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung.beispiele> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.darbietung.beispiele" ;
+  skos:prefLabel "Lösungsbeispiele"@de ;
+  skos:definition "Teilzweck von „Darbietung und Instruktion“: Lösungsbeispiele."@de ;
+  skos:altLabel "Worked Examples"@de ;
+  skos:altLabel "Musterlösung"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung.zusammenfassung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.darbietung.zusammenfassung" ;
+  skos:prefLabel "Strukturierende Zusammenfassung"@de ;
+  skos:definition "Teilzweck von „Darbietung und Instruktion“: Strukturierende Zusammenfassung."@de ;
+  skos:altLabel "Tafelbild"@de ;
+  skos:altLabel "Recap"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.darbietung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.erarbeitung" ;
+  skos:prefLabel "Erarbeitung"@de ;
+  skos:definition "Neue Inhalte selbst erschließen, angeleitet oder entdeckend."@de ;
+  skos:scopeNote "Gegenbeispiel: Bekanntes einüben (Übung)."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung.angeleitet> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung.entdeckend> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung.begriffe> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung.analyse> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung.angeleitet> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.erarbeitung.angeleitet" ;
+  skos:prefLabel "Angeleitete Erarbeitung"@de ;
+  skos:definition "Teilzweck von „Erarbeitung“: Angeleitete Erarbeitung."@de ;
+  skos:altLabel "Guided Discovery"@de ;
+  skos:altLabel "Scaffolding"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung.entdeckend> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.erarbeitung.entdeckend" ;
+  skos:prefLabel "Offene Erkundung"@de ;
+  skos:definition "Teilzweck von „Erarbeitung“: Offene Erkundung."@de ;
+  skos:altLabel "Inquiry"@de ;
+  skos:altLabel "Exploratives Lernen"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung.begriffe> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.erarbeitung.begriffe" ;
+  skos:prefLabel "Begriffe und Konzepte bilden"@de ;
+  skos:definition "Teilzweck von „Erarbeitung“: Begriffe und Konzepte bilden."@de ;
+  skos:altLabel "Concept Formation"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung.analyse> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.erarbeitung.analyse" ;
+  skos:prefLabel "Analysieren und Interpretieren"@de ;
+  skos:definition "Teilzweck von „Erarbeitung“: Analysieren und Interpretieren."@de ;
+  skos:altLabel "Textanalyse"@de ;
+  skos:altLabel "Quellenanalyse"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.erarbeitung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.uebung" ;
+  skos:prefLabel "Übung und Festigung"@de ;
+  skos:definition "Gelerntes abrufen, einüben, automatisieren und Fehler bearbeiten."@de ;
+  skos:scopeNote "Gegenbeispiel: Erstmaliges Erschließen (Erarbeitung)."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung.abrufen> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung.muster> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung.automatisieren> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung.fehler> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung.abrufen> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.uebung.abrufen" ;
+  skos:prefLabel "Wiederholen und Abrufen"@de ;
+  skos:definition "Teilzweck von „Übung und Festigung“: Wiederholen und Abrufen."@de ;
+  skos:altLabel "Retrieval Practice"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung.muster> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.uebung.muster" ;
+  skos:prefLabel "Üben an Musteraufgaben"@de ;
+  skos:definition "Teilzweck von „Übung und Festigung“: Üben an Musteraufgaben."@de ;
+  skos:altLabel "Near Transfer"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung.automatisieren> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.uebung.automatisieren" ;
+  skos:prefLabel "Automatisieren"@de ;
+  skos:definition "Teilzweck von „Übung und Festigung“: Automatisieren."@de ;
+  skos:altLabel "Drill"@de ;
+  skos:altLabel "Fluency"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung.fehler> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.uebung.fehler" ;
+  skos:prefLabel "Fehler analysieren und korrigieren"@de ;
+  skos:definition "Teilzweck von „Übung und Festigung“: Fehler analysieren und korrigieren."@de ;
+  skos:altLabel "Fehleranalyse"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.uebung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.anwendung" ;
+  skos:prefLabel "Anwendung und Problemlösen"@de ;
+  skos:definition "Wissen auf Fälle, Probleme und Produkte übertragen."@de ;
+  skos:scopeNote "Gegenbeispiel: Dieselbe Aufgabe mehrfach üben (Übung)."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung.fall> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung.produkt> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung.konstruktion> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung.transfer> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung.fall> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.anwendung.fall" ;
+  skos:prefLabel "Fälle und Szenarien bearbeiten"@de ;
+  skos:definition "Teilzweck von „Anwendung und Problemlösen“: Fälle und Szenarien bearbeiten."@de ;
+  skos:altLabel "Case"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung.produkt> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.anwendung.produkt" ;
+  skos:prefLabel "Projekt- und Produktaufgaben"@de ;
+  skos:definition "Teilzweck von „Anwendung und Problemlösen“: Projekt- und Produktaufgaben."@de ;
+  skos:altLabel "Projektarbeit"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung.konstruktion> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.anwendung.konstruktion" ;
+  skos:prefLabel "Entwerfen und Konstruieren"@de ;
+  skos:definition "Teilzweck von „Anwendung und Problemlösen“: Entwerfen und Konstruieren."@de ;
+  skos:altLabel "Engineering Challenge"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung.transfer> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.anwendung.transfer" ;
+  skos:prefLabel "Transfer"@de ;
+  skos:definition "Teilzweck von „Anwendung und Problemlösen“: Transfer."@de ;
+  skos:altLabel "Far Transfer"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.anwendung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.diskurs" ;
+  skos:prefLabel "Kommunikation und Diskurs"@de ;
+  skos:definition "Standpunkte austauschen, begründen, abwägen und Perspektiven wechseln."@de ;
+  skos:scopeNote "Gegenbeispiel: Gemeinsam ein Produkt erstellen (Kooperation)."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs.debatte> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs.argumentation> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs.fragend> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs.perspektive> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs.debatte> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.diskurs.debatte" ;
+  skos:prefLabel "Diskussion und Debatte"@de ;
+  skos:definition "Teilzweck von „Kommunikation und Diskurs“: Diskussion und Debatte."@de ;
+  skos:altLabel "Pro und Contra"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs.argumentation> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.diskurs.argumentation" ;
+  skos:prefLabel "Argumentieren und Begründen"@de ;
+  skos:definition "Teilzweck von „Kommunikation und Diskurs“: Argumentieren und Begründen."@de ;
+  skos:altLabel "Evidence-based Reasoning"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs.fragend> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.diskurs.fragend" ;
+  skos:prefLabel "Fragend-entwickelndes Gespräch"@de ;
+  skos:definition "Teilzweck von „Kommunikation und Diskurs“: Fragend-entwickelndes Gespräch."@de ;
+  skos:altLabel "Sokratisches Gespräch"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs.perspektive> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.diskurs.perspektive" ;
+  skos:prefLabel "Perspektivwechsel und Kontroverse"@de ;
+  skos:definition "Teilzweck von „Kommunikation und Diskurs“: Perspektivwechsel und Kontroverse."@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.diskurs> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.kooperation" ;
+  skos:prefLabel "Kooperation"@de ;
+  skos:definition "Gemeinsam lernen mit gegenseitiger Abhängigkeit und geteilter Verantwortung."@de ;
+  skos:scopeNote "Gegenbeispiel: Mehrere arbeiten nebeneinander allein."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation.tandem> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation.arbeitsteilig> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation.erklaeren> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation.rollen> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation.tandem> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.kooperation.tandem" ;
+  skos:prefLabel "Strukturierter Austausch zu zweit"@de ;
+  skos:definition "Teilzweck von „Kooperation“: Strukturierter Austausch zu zweit."@de ;
+  skos:altLabel "Lerntandem"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation.arbeitsteilig> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.kooperation.arbeitsteilig" ;
+  skos:prefLabel "Arbeitsteilige Gruppenarbeit"@de ;
+  skos:definition "Teilzweck von „Kooperation“: Arbeitsteilige Gruppenarbeit."@de ;
+  skos:altLabel "Expertengruppen"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation.erklaeren> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.kooperation.erklaeren" ;
+  skos:prefLabel "Gegenseitig erklären"@de ;
+  skos:definition "Teilzweck von „Kooperation“: Gegenseitig erklären."@de ;
+  skos:altLabel "Cooperative Script"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation.rollen> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.kooperation.rollen" ;
+  skos:prefLabel "Rollen und Aufgaben koordinieren"@de ;
+  skos:definition "Teilzweck von „Kooperation“: Rollen und Aufgaben koordinieren."@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.kooperation> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.erfahrung" ;
+  skos:prefLabel "Erfahrung und Handlung"@de ;
+  skos:definition "Durch eigenes Tun lernen: simulieren, spielen, experimentieren, vor Ort erkunden."@de ;
+  skos:scopeNote "Gegenbeispiel: Über ein Experiment lesen."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung.simulation> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung.spiel> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung.praxis> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung.ort> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung.simulation> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.erfahrung.simulation" ;
+  skos:prefLabel "Simulation und Planspiel"@de ;
+  skos:definition "Teilzweck von „Erfahrung und Handlung“: Simulation und Planspiel."@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung.spiel> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.erfahrung.spiel" ;
+  skos:prefLabel "Rollenspiel und szenisches Spiel"@de ;
+  skos:definition "Teilzweck von „Erfahrung und Handlung“: Rollenspiel und szenisches Spiel."@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung.praxis> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.erfahrung.praxis" ;
+  skos:prefLabel "Experiment und praktische Übung"@de ;
+  skos:definition "Teilzweck von „Erfahrung und Handlung“: Experiment und praktische Übung."@de ;
+  skos:altLabel "Labor"@de ;
+  skos:altLabel "Werkstatt"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung.ort> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.erfahrung.ort" ;
+  skos:prefLabel "Lernen vor Ort"@de ;
+  skos:definition "Teilzweck von „Erfahrung und Handlung“: Lernen vor Ort."@de ;
+  skos:altLabel "Exkursion"@de ;
+  skos:altLabel "Feldstudie"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.erfahrung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.gestaltung" ;
+  skos:prefLabel "Kreative Produktion und Gestaltung"@de ;
+  skos:definition "Ideen finden und Neues entwerfen, herstellen oder inszenieren."@de ;
+  skos:scopeNote "Gegenbeispiel: Eine Vorlage ausfüllen."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung.ideen> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung.prototyp> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung.inszenieren> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung.medien> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung.ideen> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.gestaltung.ideen" ;
+  skos:prefLabel "Ideen finden"@de ;
+  skos:definition "Teilzweck von „Kreative Produktion und Gestaltung“: Ideen finden."@de ;
+  skos:altLabel "Brainstorming"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung.prototyp> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.gestaltung.prototyp" ;
+  skos:prefLabel "Prototypen und Artefakte bauen"@de ;
+  skos:definition "Teilzweck von „Kreative Produktion und Gestaltung“: Prototypen und Artefakte bauen."@de ;
+  skos:altLabel "Making"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung.inszenieren> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.gestaltung.inszenieren" ;
+  skos:prefLabel "Erzählen und Inszenieren"@de ;
+  skos:definition "Teilzweck von „Kreative Produktion und Gestaltung“: Erzählen und Inszenieren."@de ;
+  skos:altLabel "Storytelling"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung.medien> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.gestaltung.medien" ;
+  skos:prefLabel "Medien produzieren"@de ;
+  skos:definition "Teilzweck von „Kreative Produktion und Gestaltung“: Medien produzieren."@de ;
+  skos:altLabel "Remix"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.gestaltung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.reflexion" ;
+  skos:prefLabel "Reflexion und Metakognition"@de ;
+  skos:definition "Über das eigene Lernen nachdenken, Rückmeldung geben und Strategien anpassen."@de ;
+  skos:scopeNote "Gegenbeispiel: Inhalte wiederholen (Übung)."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion.selbst> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion.rueckmeldung> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion.bilanz> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion.strategie> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion.selbst> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.reflexion.selbst" ;
+  skos:prefLabel "Selbstreflexion"@de ;
+  skos:definition "Teilzweck von „Reflexion und Metakognition“: Selbstreflexion."@de ;
+  skos:altLabel "Lerntagebuch"@de ;
+  skos:altLabel "Journal"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion.rueckmeldung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.reflexion.rueckmeldung" ;
+  skos:prefLabel "Rückmeldung geben und nehmen"@de ;
+  skos:definition "Teilzweck von „Reflexion und Metakognition“: Rückmeldung geben und nehmen."@de ;
+  skos:altLabel "Peer-Feedback"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion.bilanz> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.reflexion.bilanz" ;
+  skos:prefLabel "Lernbilanz und Rückblick"@de ;
+  skos:definition "Teilzweck von „Reflexion und Metakognition“: Lernbilanz und Rückblick."@de ;
+  skos:altLabel "Retrospektive"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion.strategie> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.reflexion.strategie" ;
+  skos:prefLabel "Strategien reflektieren"@de ;
+  skos:definition "Teilzweck von „Reflexion und Metakognition“: Strategien reflektieren."@de ;
+  skos:altLabel "Plan-Do-Review"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.reflexion> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.lernstand" ;
+  skos:prefLabel "Lernstand sichtbar machen und bewerten"@de ;
+  skos:definition "Lernstände erheben, rückmelden und beurteilen, formativ oder summativ."@de ;
+  skos:scopeNote "Gegenbeispiel: Inhalte erklären (Darbietung)."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand.kurzcheck> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand.kriterien> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand.selbst_peer> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand.leistung> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand.kurzcheck> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.lernstand.kurzcheck" ;
+  skos:prefLabel "Kurzer formativer Check"@de ;
+  skos:definition "Teilzweck von „Lernstand sichtbar machen und bewerten“: Kurzer formativer Check."@de ;
+  skos:altLabel "Exit Ticket"@de ;
+  skos:altLabel "Monitoring"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand.kriterien> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.lernstand.kriterien" ;
+  skos:prefLabel "Kriterienbasiert beurteilen"@de ;
+  skos:definition "Teilzweck von „Lernstand sichtbar machen und bewerten“: Kriterienbasiert beurteilen."@de ;
+  skos:altLabel "Rubric"@de ;
+  skos:altLabel "Kriterienraster"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand.selbst_peer> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.lernstand.selbst_peer" ;
+  skos:prefLabel "Selbst- und Peer-Beurteilung"@de ;
+  skos:definition "Teilzweck von „Lernstand sichtbar machen und bewerten“: Selbst- und Peer-Beurteilung."@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand.leistung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.lernstand.leistung" ;
+  skos:prefLabel "Authentische Leistungsaufgabe"@de ;
+  skos:definition "Teilzweck von „Lernstand sichtbar machen und bewerten“: Authentische Leistungsaufgabe."@de ;
+  skos:altLabel "Performance Task"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.lernstand> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.organisation" ;
+  skos:prefLabel "Lernorganisation und Steuerung"@de ;
+  skos:definition "Rahmen, Wege, Wahl und Vereinbarungen des Lernens organisieren."@de ;
+  skos:scopeNote "Gegenbeispiel: Ein einzelner Arbeitsauftrag."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation.planung> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation.wahl> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation.vereinbarung> ;
+  skos:narrower <urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation.routinen> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation.planung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.organisation.planung" ;
+  skos:prefLabel "Ziele setzen und Lernen planen"@de ;
+  skos:definition "Teilzweck von „Lernorganisation und Steuerung“: Ziele setzen und Lernen planen."@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation.wahl> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.organisation.wahl" ;
+  skos:prefLabel "Lernwege und Wahl"@de ;
+  skos:definition "Teilzweck von „Lernorganisation und Steuerung“: Lernwege und Wahl."@de ;
+  skos:altLabel "Choice Board"@de ;
+  skos:altLabel "Lernmenü"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation.vereinbarung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.organisation.vereinbarung" ;
+  skos:prefLabel "Lernverträge und Vereinbarungen"@de ;
+  skos:definition "Teilzweck von „Lernorganisation und Steuerung“: Lernverträge und Vereinbarungen."@de ;
+  skos:altLabel "Learning Contract"@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation> .
+
+<urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation.routinen> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:instrument_purposes> ;
+  skos:notation "zweck.organisation.routinen" ;
+  skos:prefLabel "Routinen und Klassenführung"@de ;
+  skos:definition "Teilzweck von „Lernorganisation und Steuerung“: Routinen und Klassenführung."@de ;
+  skos:broader <urn:fmt:3.2:vocab:instrument_purposes:zweck.organisation> .
+
+<urn:fmt:3.2:vocab:action_levels> a skos:ConceptScheme ;
+  dct:title "Handlungsebene"@de ;
+  dct:description "Planungs- und Zeithorizont; ersetzt die getrennten Listen Handlungsebene und Dauer"@de ;
+  owl:versionInfo "3.2.9" ;
+  skos:hasTopConcept <urn:fmt:3.2:vocab:action_levels:ebene.aufgabe>, <urn:fmt:3.2:vocab:action_levels:ebene.phase>, <urn:fmt:3.2:vocab:action_levels:ebene.stunde>, <urn:fmt:3.2:vocab:action_levels:ebene.block>, <urn:fmt:3.2:vocab:action_levels:ebene.einheit>, <urn:fmt:3.2:vocab:action_levels:ebene.modul> .
+
+<urn:fmt:3.2:vocab:action_levels:ebene.aufgabe> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:action_levels> ;
+  skos:notation "ebene.aufgabe" ;
+  skos:prefLabel "Aufgabe oder Interaktion"@de ;
+  skos:definition "Einzelne Aufgabe oder kurze Interaktion, bis etwa 10 Minuten."@de ;
+  skos:altLabel "Mikro"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:action_levels> .
+
+<urn:fmt:3.2:vocab:action_levels:ebene.phase> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:action_levels> ;
+  skos:notation "ebene.phase" ;
+  skos:prefLabel "Phase oder Baustein"@de ;
+  skos:definition "Abschnitt einer Stunde, etwa 10 bis 40 Minuten."@de ;
+  skos:altLabel "Baustein"@de ;
+  skos:altLabel "Starter"@de ;
+  skos:altLabel "Impuls"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:action_levels> .
+
+<urn:fmt:3.2:vocab:action_levels:ebene.stunde> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:action_levels> ;
+  skos:notation "ebene.stunde" ;
+  skos:prefLabel "Stunde"@de ;
+  skos:definition "Eine Unterrichtsstunde oder Doppelstunde, etwa 45 bis 90 Minuten."@de ;
+  skos:altLabel "Lektion"@de ;
+  skos:altLabel "Doppelstunde"@de ;
+  skos:altLabel "Meso"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:action_levels> .
+
+<urn:fmt:3.2:vocab:action_levels:ebene.block> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:action_levels> ;
+  skos:notation "ebene.block" ;
+  skos:prefLabel "Block"@de ;
+  skos:definition "Längerer zusammenhängender Termin, etwa 2 bis 6 Stunden."@de ;
+  skos:altLabel "Workshop"@de ;
+  skos:altLabel "Projekttag"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:action_levels> .
+
+<urn:fmt:3.2:vocab:action_levels:ebene.einheit> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:action_levels> ;
+  skos:notation "ebene.einheit" ;
+  skos:prefLabel "Einheit oder Reihe"@de ;
+  skos:definition "Mehrere Termine zu einem Thema, etwa 2 bis 8 Wochen."@de ;
+  skos:altLabel "Unterrichtsreihe"@de ;
+  skos:altLabel "Unit"@de ;
+  skos:altLabel "Makro"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:action_levels> .
+
+<urn:fmt:3.2:vocab:action_levels:ebene.modul> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:action_levels> ;
+  skos:notation "ebene.modul" ;
+  skos:prefLabel "Modul oder Kurs"@de ;
+  skos:definition "Ein ganzes Modul, ein Kurs oder ein Halbjahr."@de ;
+  skos:altLabel "Lehrveranstaltung"@de ;
+  skos:altLabel "Kurs"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:action_levels> .
+
+<urn:fmt:3.2:vocab:sequence_approaches> a skos:ConceptScheme ;
+  dct:title "Didaktischer Ansatz eines Ablaufgerüsts"@de ;
+  dct:description "Pflicht bei Ablaufgerüsten, sonst optional"@de ;
+  owl:versionInfo "3.2.9" ;
+  skos:hasTopConcept <urn:fmt:3.2:vocab:sequence_approaches:ansatz.angeleitet>, <urn:fmt:3.2:vocab:sequence_approaches:ansatz.entdeckend>, <urn:fmt:3.2:vocab:sequence_approaches:ansatz.problem>, <urn:fmt:3.2:vocab:sequence_approaches:ansatz.diskursiv>, <urn:fmt:3.2:vocab:sequence_approaches:ansatz.projekt>, <urn:fmt:3.2:vocab:sequence_approaches:ansatz.erfahrung>, <urn:fmt:3.2:vocab:sequence_approaches:ansatz.uebend>, <urn:fmt:3.2:vocab:sequence_approaches:ansatz.rueckwaerts>, <urn:fmt:3.2:vocab:sequence_approaches:ansatz.selbstreguliert>, <urn:fmt:3.2:vocab:sequence_approaches:ansatz.wahl>, <urn:fmt:3.2:vocab:sequence_approaches:ansatz.flexibel> .
+
+<urn:fmt:3.2:vocab:sequence_approaches:ansatz.angeleitet> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:sequence_approaches> ;
+  skos:notation "ansatz.angeleitet" ;
+  skos:prefLabel "Angeleitet und strukturiert"@de ;
+  skos:definition "Lehrkraft führt schrittweise vom Vormachen zum selbstständigen Tun."@de ;
+  skos:altLabel "direkte Instruktion"@de ;
+  skos:altLabel "Ich–Wir–Du"@de ;
+  skos:example "Gagnés neun Lehrschritte, BOPPPS, Rosenshine, Direkte Instruktion"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:sequence_approaches> .
+
+<urn:fmt:3.2:vocab:sequence_approaches:ansatz.entdeckend> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:sequence_approaches> ;
+  skos:notation "ansatz.entdeckend" ;
+  skos:prefLabel "Entdeckend und forschend"@de ;
+  skos:definition "Lernende erkunden ein Phänomen, bevor es erklärt wird."@de ;
+  skos:altLabel "inquiry-basiert"@de ;
+  skos:altLabel "forschendes Lernen"@de ;
+  skos:example "5E, 3E, Predict–Observe–Explain, Claim–Evidence–Reasoning"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:sequence_approaches> .
+
+<urn:fmt:3.2:vocab:sequence_approaches:ansatz.problem> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:sequence_approaches> ;
+  skos:notation "ansatz.problem" ;
+  skos:prefLabel "Problemlösend und fallorientiert"@de ;
+  skos:definition "Ein Problem oder Fall steht am Anfang und steuert die Arbeit."@de ;
+  skos:altLabel "problembasiert"@de ;
+  skos:altLabel "fallbasiert"@de ;
+  skos:example "PBL-Siebensprung, Polya, IDEAL, Fallzyklus, Productive Failure"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:sequence_approaches> .
+
+<urn:fmt:3.2:vocab:sequence_approaches:ansatz.diskursiv> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:sequence_approaches> ;
+  skos:notation "ansatz.diskursiv" ;
+  skos:prefLabel "Diskursiv"@de ;
+  skos:definition "Das Lernen läuft über strukturierte Gespräche und Kontroversen."@de ;
+  skos:altLabel "dialogisch"@de ;
+  skos:altLabel "debattenbasiert"@de ;
+  skos:example "Sokratisches Seminar, Harkness, Structured Academic Controversy"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:sequence_approaches> .
+
+<urn:fmt:3.2:vocab:sequence_approaches:ansatz.projekt> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:sequence_approaches> ;
+  skos:notation "ansatz.projekt" ;
+  skos:prefLabel "Projektbasiert und gestaltend"@de ;
+  skos:definition "Ein Produkt oder eine Lösung wird über mehrere Phasen entworfen und hergestellt."@de ;
+  skos:altLabel "designbasiert"@de ;
+  skos:altLabel "Service Learning"@de ;
+  skos:example "Projektmethode, Design Thinking, Engineering Design, Agile Sprints"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:sequence_approaches> .
+
+<urn:fmt:3.2:vocab:sequence_approaches:ansatz.erfahrung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:sequence_approaches> ;
+  skos:notation "ansatz.erfahrung" ;
+  skos:prefLabel "Erfahrungsorientiert"@de ;
+  skos:definition "Erfahrung, Auswertung und Übertragung wechseln sich ab."@de ;
+  skos:altLabel "handlungsorientiert"@de ;
+  skos:altLabel "situiert"@de ;
+  skos:example "Kolb-Zyklus, Brief–Experience–Debrief, PDCA"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:sequence_approaches> .
+
+<urn:fmt:3.2:vocab:sequence_approaches:ansatz.uebend> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:sequence_approaches> ;
+  skos:notation "ansatz.uebend" ;
+  skos:prefLabel "Übend und festigend"@de ;
+  skos:definition "Gezieltes, verteiltes Üben bis zur Beherrschung."@de ;
+  skos:altLabel "Mastery Learning"@de ;
+  skos:example "Mastery-Zyklus, Workshop-Modell, Spaced Practice"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:sequence_approaches> .
+
+<urn:fmt:3.2:vocab:sequence_approaches:ansatz.rueckwaerts> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:sequence_approaches> ;
+  skos:notation "ansatz.rueckwaerts" ;
+  skos:prefLabel "Ergebnis- und rückwärtsorientiert"@de ;
+  skos:definition "Erst Ziel und Nachweis festlegen, dann die Aktivitäten."@de ;
+  skos:altLabel "Backward Design"@de ;
+  skos:altLabel "Constructive Alignment"@de ;
+  skos:example "Understanding by Design, Formative-Assessment-Zyklus, Portfolio-Zyklus"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:sequence_approaches> .
+
+<urn:fmt:3.2:vocab:sequence_approaches:ansatz.selbstreguliert> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:sequence_approaches> ;
+  skos:notation "ansatz.selbstreguliert" ;
+  skos:prefLabel "Selbstreguliert und reflektierend"@de ;
+  skos:definition "Planen, Ausführen und Reflektieren liegen bei den Lernenden."@de ;
+  skos:altLabel "selbstgesteuert"@de ;
+  skos:example "SRL-Zyklus nach Zimmerman, Goal–Plan–Do–Review"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:sequence_approaches> .
+
+<urn:fmt:3.2:vocab:sequence_approaches:ansatz.wahl> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:sequence_approaches> ;
+  skos:notation "ansatz.wahl" ;
+  skos:prefLabel "Wahl- und pfadgesteuert"@de ;
+  skos:definition "Lernende wählen Wege, Aufgaben oder Reihenfolge."@de ;
+  skos:altLabel "personalisiert"@de ;
+  skos:altLabel "Lernpfade"@de ;
+  skos:example "Lernmenüs, Playlists, Stationen mit Wahl"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:sequence_approaches> .
+
+<urn:fmt:3.2:vocab:sequence_approaches:ansatz.flexibel> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:sequence_approaches> ;
+  skos:notation "ansatz.flexibel" ;
+  skos:prefLabel "Zeitlich und örtlich flexibel"@de ;
+  skos:definition "Präsenz- und Distanzphasen sind fest verzahnt."@de ;
+  skos:altLabel "Blended Learning"@de ;
+  skos:altLabel "Hybrid"@de ;
+  skos:example "Flipped Classroom, Rotationsmodelle, HyFlex"@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:sequence_approaches> .
+
+<urn:fmt:3.2:vocab:design_problems> a skos:ConceptScheme ;
+  dct:title "Gestaltungsproblem"@de ;
+  dct:description "Probleme, auf die ein Pattern antwortet; für Ressourcen jeder Klasse"@de ;
+  owl:versionInfo "3.2.9" ;
+  skos:hasTopConcept <urn:fmt:3.2:vocab:design_problems:problem.prozess>, <urn:fmt:3.2:vocab:design_problems:problem.raum>, <urn:fmt:3.2:vocab:design_problems:problem.sozial>, <urn:fmt:3.2:vocab:design_problems:problem.methodik>, <urn:fmt:3.2:vocab:design_problems:problem.technik>, <urn:fmt:3.2:vocab:design_problems:problem.nachweis>, <urn:fmt:3.2:vocab:design_problems:problem.vielfalt> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.prozess> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.prozess" ;
+  skos:prefLabel "Lehr-Lern-Prozess"@de ;
+  skos:definition "Gestaltungsprobleme im Bereich Lehr-Lern-Prozess."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:design_problems> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.prozess.belastung> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.prozess.motivation> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.prozess.verstehen> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.prozess.problemloesen> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.prozess.struktur> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.prozess.selbststeuerung> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.prozess.belastung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.prozess.belastung" ;
+  skos:prefLabel "Lernende sind kognitiv überlastet"@de ;
+  skos:definition "Problem: Lernende sind kognitiv überlastet."@de ;
+  skos:altLabel "kognitive Überlastung"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.prozess> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.prozess.motivation> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.prozess.motivation" ;
+  skos:prefLabel "Lernende sind wenig beteiligt oder motiviert"@de ;
+  skos:definition "Problem: Lernende sind wenig beteiligt oder motiviert."@de ;
+  skos:altLabel "Aktivierung"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.prozess> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.prozess.verstehen> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.prozess.verstehen" ;
+  skos:prefLabel "Wissen bleibt oberflächlich"@de ;
+  skos:definition "Problem: Wissen bleibt oberflächlich."@de ;
+  skos:altLabel "tieferes Verständnis"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.prozess> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.prozess.problemloesen> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.prozess.problemloesen" ;
+  skos:prefLabel "Lösungswege bleiben unstrukturiert"@de ;
+  skos:definition "Problem: Lösungswege bleiben unstrukturiert."@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.prozess> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.prozess.struktur> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.prozess.struktur" ;
+  skos:prefLabel "Zusammenhänge werden nicht erkannt"@de ;
+  skos:definition "Problem: Zusammenhänge werden nicht erkannt."@de ;
+  skos:altLabel "Strukturwahrnehmung"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.prozess> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.prozess.selbststeuerung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.prozess.selbststeuerung" ;
+  skos:prefLabel "Lernende steuern ihr Lernen kaum selbst"@de ;
+  skos:definition "Problem: Lernende steuern ihr Lernen kaum selbst."@de ;
+  skos:altLabel "Metakognition"@de ;
+  skos:altLabel "Selbstregulation"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.prozess> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.raum> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.raum" ;
+  skos:prefLabel "Lernumgebung"@de ;
+  skos:definition "Gestaltungsprobleme im Bereich Lernumgebung."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:design_problems> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.raum.raum> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.raum.bedingungen> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.raum.orientierung> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.raum.raum> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.raum.raum" ;
+  skos:prefLabel "Raum passt nicht zur Arbeitsform"@de ;
+  skos:definition "Problem: Raum passt nicht zur Arbeitsform."@de ;
+  skos:altLabel "Raumkonfiguration"@de ;
+  skos:altLabel "Möblierung"@de ;
+  skos:altLabel "Flexibilität"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.raum> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.raum.bedingungen> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.raum.bedingungen" ;
+  skos:prefLabel "Hören, Sehen oder Raumklima behindern das Lernen"@de ;
+  skos:definition "Problem: Hören, Sehen oder Raumklima behindern das Lernen."@de ;
+  skos:altLabel "Licht"@de ;
+  skos:altLabel "Akustik"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.raum> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.raum.orientierung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.raum.orientierung" ;
+  skos:prefLabel "Orientierung und Sicherheit fehlen"@de ;
+  skos:definition "Problem: Orientierung und Sicherheit fehlen."@de ;
+  skos:altLabel "Wayfinding"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.raum> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.sozial> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.sozial" ;
+  skos:prefLabel "Soziale Interaktion"@de ;
+  skos:definition "Gestaltungsprobleme im Bereich Soziale Interaktion."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:design_problems> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.sozial.kollaboration> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.sozial.peer> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.sozial.gespraech> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.sozial.beteiligung> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.sozial.mitbestimmung> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.sozial.gemeinschaft> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.sozial.kollaboration> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.sozial.kollaboration" ;
+  skos:prefLabel "Zusammenarbeit gelingt nicht"@de ;
+  skos:definition "Problem: Zusammenarbeit gelingt nicht."@de ;
+  skos:altLabel "Teamarbeit"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.sozial> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.sozial.peer> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.sozial.peer" ;
+  skos:prefLabel "Lernende lernen kaum voneinander"@de ;
+  skos:definition "Problem: Lernende lernen kaum voneinander."@de ;
+  skos:altLabel "Peer Learning"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.sozial> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.sozial.gespraech> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.sozial.gespraech" ;
+  skos:prefLabel "Gesprächskultur fehlt"@de ;
+  skos:definition "Problem: Gesprächskultur fehlt."@de ;
+  skos:altLabel "Kommunikation"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.sozial> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.sozial.beteiligung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.sozial.beteiligung" ;
+  skos:prefLabel "Wenige Lernende dominieren"@de ;
+  skos:definition "Problem: Wenige Lernende dominieren."@de ;
+  skos:altLabel "Equity of Voice"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.sozial> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.sozial.mitbestimmung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.sozial.mitbestimmung" ;
+  skos:prefLabel "Lernende bestimmen kaum mit"@de ;
+  skos:definition "Problem: Lernende bestimmen kaum mit."@de ;
+  skos:altLabel "Partizipation"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.sozial> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.sozial.gemeinschaft> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.sozial.gemeinschaft" ;
+  skos:prefLabel "Lerngemeinschaft und Netzwerk fehlen"@de ;
+  skos:definition "Problem: Lerngemeinschaft und Netzwerk fehlen."@de ;
+  skos:altLabel "Community Building"@de ;
+  skos:altLabel "Lernnetzwerke"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.sozial> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.methodik> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.methodik" ;
+  skos:prefLabel "Methodische Ausrichtung"@de ;
+  skos:definition "Gestaltungsprobleme im Bereich Methodische Ausrichtung."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:design_problems> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.methodik.sequenz> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.methodik.balance> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.methodik.praxis> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.methodik.faecher> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.methodik.ueberfachlich> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.methodik.progression> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.methodik.skalierung> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.methodik.alignment> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.methodik.sequenz> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.methodik.sequenz" ;
+  skos:prefLabel "Abfolge der Inhalte und Schritte passt nicht"@de ;
+  skos:definition "Problem: Abfolge der Inhalte und Schritte passt nicht."@de ;
+  skos:altLabel "Sequenzierung"@de ;
+  skos:altLabel "Stoffabfolge"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.methodik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.methodik.balance> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.methodik.balance" ;
+  skos:prefLabel "Verhältnis von Anleitung und Selbststeuerung passt nicht"@de ;
+  skos:definition "Problem: Verhältnis von Anleitung und Selbststeuerung passt nicht."@de ;
+  skos:altLabel "Instruktion und Konstruktion"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.methodik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.methodik.praxis> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.methodik.praxis" ;
+  skos:prefLabel "Bezug zu Anwendung und Praxis fehlt"@de ;
+  skos:definition "Problem: Bezug zu Anwendung und Praxis fehlt."@de ;
+  skos:altLabel "Lebensweltbezug"@de ;
+  skos:altLabel "Theorie–Praxis"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.methodik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.methodik.faecher> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.methodik.faecher" ;
+  skos:prefLabel "Fächer bleiben getrennt"@de ;
+  skos:definition "Problem: Fächer bleiben getrennt."@de ;
+  skos:altLabel "Interdisziplinarität"@de ;
+  skos:altLabel "Fächerintegration"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.methodik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.methodik.ueberfachlich> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.methodik.ueberfachlich" ;
+  skos:prefLabel "Überfachliche Kompetenzen kommen zu kurz"@de ;
+  skos:definition "Problem: Überfachliche Kompetenzen kommen zu kurz."@de ;
+  skos:altLabel "Schlüsselkompetenzen"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.methodik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.methodik.progression> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.methodik.progression" ;
+  skos:prefLabel "Aufbau über die Zeit fehlt"@de ;
+  skos:definition "Problem: Aufbau über die Zeit fehlt."@de ;
+  skos:altLabel "Kontinuität"@de ;
+  skos:altLabel "Progression"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.methodik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.methodik.skalierung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.methodik.skalierung" ;
+  skos:prefLabel "Große Gruppen lassen sich schwer begleiten"@de ;
+  skos:definition "Problem: Große Gruppen lassen sich schwer begleiten."@de ;
+  skos:altLabel "Skalierung"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.methodik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.methodik.alignment> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.methodik.alignment" ;
+  skos:prefLabel "Ziel, Lernaktivität und Nachweis passen nicht zusammen"@de ;
+  skos:definition "Problem: Ziel, Lernaktivität und Nachweis passen nicht zusammen."@de ;
+  skos:altLabel "Constructive Alignment"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.methodik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.technik> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.technik" ;
+  skos:prefLabel "Technologische Integration"@de ;
+  skos:definition "Gestaltungsprobleme im Bereich Technologische Integration."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:design_problems> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.technik.kompetenz> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.technik.passung> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.technik.blended> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.technik.infrastruktur> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.technik.rueckkanal> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.technik.ablaeufe> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.technik.support> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.technik.kompetenz> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.technik.kompetenz" ;
+  skos:prefLabel "Digitale Kompetenzen fehlen"@de ;
+  skos:definition "Problem: Digitale Kompetenzen fehlen."@de ;
+  skos:altLabel "Digital Literacy"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.technik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.technik.passung> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.technik.passung" ;
+  skos:prefLabel "Medium oder Werkzeug passt nicht zum Zweck"@de ;
+  skos:definition "Problem: Medium oder Werkzeug passt nicht zum Zweck."@de ;
+  skos:altLabel "Medienfit"@de ;
+  skos:altLabel "Tool-Fit"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.technik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.technik.blended> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.technik.blended" ;
+  skos:prefLabel "Präsenz und Online sind nicht verzahnt"@de ;
+  skos:definition "Problem: Präsenz und Online sind nicht verzahnt."@de ;
+  skos:altLabel "Blended Learning"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.technik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.technik.infrastruktur> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.technik.infrastruktur" ;
+  skos:prefLabel "Netz oder Geräte reichen nicht"@de ;
+  skos:definition "Problem: Netz oder Geräte reichen nicht."@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.technik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.technik.rueckkanal> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.technik.rueckkanal" ;
+  skos:prefLabel "Rückkanal zu den Lernenden fehlt"@de ;
+  skos:definition "Problem: Rückkanal zu den Lernenden fehlt."@de ;
+  skos:altLabel "Response-Tools"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.technik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.technik.ablaeufe> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.technik.ablaeufe" ;
+  skos:prefLabel "Digitale Arbeitsabläufe fehlen"@de ;
+  skos:definition "Problem: Digitale Arbeitsabläufe fehlen."@de ;
+  skos:altLabel "Workflows"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.technik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.technik.support> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.technik.support" ;
+  skos:prefLabel "Unterstützung beim Einsatz fehlt"@de ;
+  skos:definition "Problem: Unterstützung beim Einsatz fehlt."@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.technik> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.nachweis> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.nachweis" ;
+  skos:prefLabel "Rückmeldung und Bewertung"@de ;
+  skos:definition "Gestaltungsprobleme im Bereich Rückmeldung und Bewertung."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:design_problems> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.nachweis.kriterien> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.nachweis.formativ> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.nachweis.peer> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.nachweis.selbst> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.nachweis.format> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.nachweis.kriterien> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.nachweis.kriterien" ;
+  skos:prefLabel "Kriterien sind unklar"@de ;
+  skos:definition "Problem: Kriterien sind unklar."@de ;
+  skos:altLabel "Kriterienklarheit"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.nachweis> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.nachweis.formativ> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.nachweis.formativ" ;
+  skos:prefLabel "Rückmeldung kommt zu spät oder zu selten"@de ;
+  skos:definition "Problem: Rückmeldung kommt zu spät oder zu selten."@de ;
+  skos:altLabel "laufendes Feedback"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.nachweis> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.nachweis.peer> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.nachweis.peer" ;
+  skos:prefLabel "Lernende beurteilen sich nicht gegenseitig"@de ;
+  skos:definition "Problem: Lernende beurteilen sich nicht gegenseitig."@de ;
+  skos:altLabel "Peer Assessment"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.nachweis> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.nachweis.selbst> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.nachweis.selbst" ;
+  skos:prefLabel "Lernende schätzen sich nicht selbst ein"@de ;
+  skos:definition "Problem: Lernende schätzen sich nicht selbst ein."@de ;
+  skos:altLabel "Selbsteinschätzung"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.nachweis> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.nachweis.format> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.nachweis.format" ;
+  skos:prefLabel "Prüfungsformat bildet den Lernweg nicht ab"@de ;
+  skos:definition "Problem: Prüfungsformat bildet den Lernweg nicht ab."@de ;
+  skos:altLabel "Prüfungsformate"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.nachweis> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.vielfalt> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.vielfalt" ;
+  skos:prefLabel "Heterogenität und Inklusion"@de ;
+  skos:definition "Gestaltungsprobleme im Bereich Heterogenität und Inklusion."@de ;
+  skos:topConceptOf <urn:fmt:3.2:vocab:design_problems> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.vielfalt.lernstaende> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.vielfalt.strategien> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.vielfalt.zugang> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.vielfalt.adaptiv> ;
+  skos:narrower <urn:fmt:3.2:vocab:design_problems:problem.vielfalt.risiko> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.vielfalt.lernstaende> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.vielfalt.lernstaende" ;
+  skos:prefLabel "Lernstände streuen stark"@de ;
+  skos:definition "Problem: Lernstände streuen stark."@de ;
+  skos:altLabel "Leistungsstreuung"@de ;
+  skos:altLabel "Differenzierung"@de ;
+  skos:altLabel "Individualisierung"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.vielfalt> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.vielfalt.strategien> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.vielfalt.strategien" ;
+  skos:prefLabel "Lernstrategien fehlen"@de ;
+  skos:definition "Problem: Lernstrategien fehlen."@de ;
+  skos:altLabel "Lernkompetenz"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.vielfalt> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.vielfalt.zugang> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.vielfalt.zugang" ;
+  skos:prefLabel "Zugang ist nicht für alle gegeben"@de ;
+  skos:definition "Problem: Zugang ist nicht für alle gegeben."@de ;
+  skos:altLabel "UDL"@de ;
+  skos:altLabel "Universal Design for Learning"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.vielfalt> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.vielfalt.adaptiv> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.vielfalt.adaptiv" ;
+  skos:prefLabel "Ein Weg passt nicht für alle"@de ;
+  skos:definition "Problem: Ein Weg passt nicht für alle."@de ;
+  skos:altLabel "adaptive Lernwege"@de ;
+  skos:altLabel "Personalisierung"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.vielfalt> .
+
+<urn:fmt:3.2:vocab:design_problems:problem.vielfalt.risiko> a skos:Concept ;
+  skos:inScheme <urn:fmt:3.2:vocab:design_problems> ;
+  skos:notation "problem.vielfalt.risiko" ;
+  skos:prefLabel "Einzelne drohen den Anschluss zu verlieren"@de ;
+  skos:definition "Problem: Einzelne drohen den Anschluss zu verlieren."@de ;
+  skos:altLabel "Förderung"@de ;
+  skos:altLabel "RTI"@de ;
+  skos:broader <urn:fmt:3.2:vocab:design_problems:problem.vielfalt> .

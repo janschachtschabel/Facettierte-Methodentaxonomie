@@ -177,6 +177,7 @@ export const FMT3_ENDPUNKTE: Array<[string, ReactNode]> = [
     </>
   ],
   ['GET /api/v3/beispiele', 'Die sieben Beispielanfragen mit ihren Antworten.'],
+  ['GET /api/v3/typisierung', 'Art, Einsatzzweck und Handlungsebene jeder Methode (Vorschlag einer KI), filterbar mit klasse, zweck und ebene.'],
   ['GET /api/v3/openapi', 'Die OpenAPI-Beschreibung von /api/v3.'],
   [
     'POST /api/v3/differenzierung/pruefen',

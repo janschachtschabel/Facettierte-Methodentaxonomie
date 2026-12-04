@@ -42,7 +42,7 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
     openapi: '3.1.0',
     info: {
       title: 'FMT 3.2 Methodensuche, Binnendifferenzierung und Baukasten (REST /api/v3)',
-      version: '3.2.8',
+      version: '3.2.9',
       description:
         'Suche 3.2.8 (Kern 3.0 mit Suchschicht 3.2: Lernort, Zweck, Verbindlichkeit, Gleichstand) mit Zusageklassen nach dem Eingabevertrag 3.0 und seiner Ergänzung 3.2, Binnendifferenzierung (E50/F50) und die Daten der ' +
         'Taxonomie. Stufe 2: POST /api/v3/baukasten/pruefen prüft einen Kompositionsplan (Komposition 3.1, K1–K16), ' +
@@ -150,6 +150,23 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
           summary: 'Die sieben Beispielanfragen des Pakets mit Referenzantwort',
           description: `${beispielHinweis} Jedes Beispiel nennt das im Feld hinweis.`,
           responses: ok('Liste {id, name, eingabe, antwort, hinweis}', { type: 'array' })
+        }
+      },
+      '/api/v3/typisierung': {
+        get: {
+          summary: 'Typisierung der Planungsinstrumente 3.2.9: Art, Einsatzzweck, Handlungsebene (Vorschlag einer KI, ungeprüft)',
+          description:
+            'Vokabulare (instrument_classes, instrument_purposes, action_levels, sequence_approaches, design_problems), Entscheidungsregel und die Zuordnung der Methoden. Ein Zweckfilter trifft jeden der ein bis drei Zwecke. Die Typisierung ändert die Rangfolge der Suche nicht.',
+          parameters: [
+            { name: 'klasse', in: 'query', required: false, schema: { type: 'string' }, description: 'z. B. klasse.geruest' },
+            { name: 'zweck', in: 'query', required: false, schema: { type: 'string' }, description: 'Oberzweck, z. B. zweck.einstieg' },
+            { name: 'ebene', in: 'query', required: false, schema: { type: 'string' }, description: 'z. B. ebene.stunde' }
+          ],
+          responses: {
+            ...ok('{version, hinweis, entscheidungsregel, vokabulare, anzahl, methoden[{kennung, name, klasse, zwecke, ebene, ansatz?}]}'),
+            '400': { description: 'unbekannter Filterwert: {fehler: "EingabeFehler", meldung, kategorie, erlaubt}' },
+            '503': { description: 'Typisierung nicht geladen' }
+          }
         }
       },
       '/api/v3/katalog': {

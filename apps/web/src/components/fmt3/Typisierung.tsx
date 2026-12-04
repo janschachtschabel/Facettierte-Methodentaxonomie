@@ -1,0 +1,46 @@
+import '../../styles/fmt3-anzeige.css';
+import { Link } from 'react-router-dom';
+import { fmt3 } from '@fmt/core';
+
+/**
+ * Typisierung einer Methode (FMT 3.2.9): Art, Einsatzzwecke mit Gründen, Handlungsebene, bei Ablaufgerüsten der Ansatz.
+ * Ein Vorschlag einer KI, nie als geprüft gezeigt; jeder Wert führt in den gefilterten Katalog.
+ */
+export function Typisierung({ daten, kennung }: { daten: fmt3.TypisierungDaten; kennung: string }) {
+  const t = daten.methoden[kennung];
+  if (!t) return <p className="muted">Für diesen Eintrag liegt keine Typisierung vor.</p>;
+  const label = (id: string) => fmt3.typLabel(daten, id);
+  const link = (feld: string, id: string) => <Link to={`/?${feld}=${encodeURIComponent(id)}`}>{label(id)}</Link>;
+  return (
+    <div className="typisierung" data-testid="typisierung">
+      <dl className="typ-liste">
+        <dt>Art</dt>
+        <dd>
+          {link('klasse', t.klasse)}
+          {t.ansatz && <> · Ansatz: {label(t.ansatz)}</>}
+        </dd>
+        <dt>Einsatzzweck</dt>
+        <dd>
+          <ul className="typ-zwecke">
+            {t.zwecke.map((z, i) => (
+              <li key={z}>
+                {link('zweck', z)}
+                {i === 0 && t.zwecke.length > 1 && <span className="muted"> (Hauptzweck)</span>}
+                {t.zweck_gruende[z]?.length ? <span className="muted"> – {t.zweck_gruende[z].join(', ')}</span> : null}
+              </li>
+            ))}
+          </ul>
+        </dd>
+        <dt>Handlungsebene</dt>
+        <dd>
+          {link('ebene', t.ebene)}
+          {t.dauer_typisch_min != null && <span className="muted"> (typisch {t.dauer_typisch_min} Minuten)</span>}
+        </dd>
+      </dl>
+      <p className="muted typ-hinweis">
+        Vorschlag einer KI, von keiner Fachperson geprüft. Die Zwecke sind {fmt3.zweckQuelleKlartext(t.zweck_quelle)}
+        {t.korrektur_grund ? ` (${t.korrektur_grund})` : ''}. Die Typisierung ändert die Reihenfolge der Vorschläge nicht.
+      </p>
+    </div>
+  );
+}

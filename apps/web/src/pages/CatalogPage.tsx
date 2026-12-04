@@ -112,14 +112,30 @@ export function CatalogPage() {
   // FMT 3.0 filters read the 3.0 statements (F03, Suchfähigkeit); the rest goes to the core search.
   const f3 = useFmt3();
   const f3Filter = { lernhandlung: typeof filters.lernhandlung === 'string' ? filters.lernhandlung : undefined, stand3: typeof filters.stand3 === 'string' ? filters.stand3 : undefined };
+  const textFilter = (k: string) => (typeof filters[k] === 'string' ? (filters[k] as string) : undefined);
+  // Typisierung 3.2.9: nur bekannte Werte filtern. Solange sie nicht geladen ist oder bei einem unbekannten Wert (alter
+  // Link, Tippfehler) wirkt der Filter nicht; der Chip sagt das.
+  const typDaten = f3.fmt3?.typisierung;
+  const typGueltig = (feld: fmt3.TypFilterFeld): string | undefined => {
+    const w = textFilter(feld);
+    return w && fmt3.typWerte(typDaten, feld).some((b) => b.id === w) ? w : undefined;
+  };
+  const typFilter: fmt3.TypFilter = { klasse: typGueltig('klasse'), zweck: typGueltig('zweck'), ebene: typGueltig('ebene') };
   const hits = useMemo(() => {
     if (!search) return [];
     const kern: Record<string, unknown> = { ...filters };
     for (const k of FMT3_FILTER_SCHLUESSEL) delete kern[k];
     const treffer = search.suche(kern as SearchCriteria);
     if (!f3.fmt3) return treffer;
-    return treffer.filter((b) => passtZuFmt3Filter(f3.methode(b.kennung), f3Filter));
+    const typ = f3.fmt3.typisierung;
+    return treffer.filter((b) => passtZuFmt3Filter(f3.methode(b.kennung), f3Filter) && fmt3.passtZuTypFilter(typ?.methoden[b.kennung], typFilter));
   }, [search, filters, f3]);
+  // Typisierung 3.2.9 (Vorschlag einer KI): Werte der drei Filter mit Anzahl der Methoden.
+  const typ = f3.fmt3?.typisierung;
+  const typWerte = (feld: fmt3.TypFilterFeld): Wert[] => {
+    const z = fmt3.typAnzahlen(Object.values(typ?.methoden ?? {}), feld);
+    return fmt3.typWerte(typ, feld).map((b) => ({ id: b.id, label: `${b.pref_label_de} (${z.get(b.id) ?? 0})` }));
+  };
   const actions = f3.fmt3?.vokabulare.find((v) => v.id === 'actions')?.terms ?? [];
   const handlungZahl = useMemo(() => {
     const z = new Map<string, number>();
@@ -241,6 +257,16 @@ export function CatalogPage() {
   wahl('maxTechnik', 'Technik höchstens', 'technikbedarf');
   if (typeof filters.termine === 'number') nimm('termine', `Termine verfügbar: ${filters.termine}`);
   wahl('raumzeit', 'Raum-Zeit-Modus', 'raumzeit');
+  for (const [k, name] of [['klasse', 'Art'], ['zweck', 'Einsatzzweck'], ['ebene', 'Handlungsebene']] as const)
+    if (typeof filters[k] === 'string')
+      nimm(
+        k,
+        typFilter[k]
+          ? `${name} (KI-Vorschlag): ${fmt3.typLabel(typ, filters[k] as string)}`
+          : typ
+            ? `${name}: ${filters[k]} (unbekannt, ohne Wirkung)`
+            : `${name}: ${filters[k]}`
+      );
   if (typeof filters.stand3 === 'string') nimm('stand3', `Stand: ${STAND3_LABEL[filters.stand3 as keyof typeof STAND3_LABEL] ?? filters.stand3}`);
   if (typeof filters.minEvidenz === 'string') nimm('minEvidenz', filters.minEvidenz === 'A' ? 'Evidenz: Grad A' : `Evidenz: Grad ${filters.minEvidenz} oder besser`);
   if (typeof filters.status === 'string') nimm('status', filters.status === 'kuratiert' ? 'Kuratiert' : 'Ersterfassung');
@@ -398,6 +424,30 @@ export function CatalogPage() {
         {/* Further filters, grouped by the six views of FMT 3.0; hidden by CSS while closed, so they stay in the DOM. */}
         <div id="kat-weitere" className="kat-weitere" data-offen={weitereOffen ? '' : undefined}>
           <div className="filter-gruppen kat-gruppen">
+            {typ && (
+              <fieldset className="filter-gruppe" data-testid="typ-filter">
+                <legend>
+                  Art und Einsatzzweck <span className="muted">Vorschlag einer KI, ungeprüft</span>
+                </legend>
+                <div className="kat-raster">
+                  {auswahl({
+                    key: 'klasse',
+                    label: 'Art',
+                    werte: typWerte('klasse'),
+                    kennz: KENNZ_UNGEPRUEFT,
+                    info: 'Methode: die Schritte legen fest, was alle tun. Ablaufgerüst: gibt Phasen vor, in die andere Methoden eingesetzt werden.'
+                  })}
+                  {auswahl({
+                    key: 'zweck',
+                    label: 'Einsatzzweck',
+                    werte: typWerte('zweck'),
+                    kennz: KENNZ_UNGEPRUEFT,
+                    info: 'Eine Methode hat ein bis drei Einsatzzwecke. Der Filter trifft jeden davon, nicht nur den ersten.'
+                  })}
+                  {auswahl({ key: 'ebene', label: 'Handlungsebene', werte: typWerte('ebene'), kennz: KENNZ_UNGEPRUEFT, info: 'Wie groß die Methode ist: von der Aufgabe bis zur Unterrichtsreihe.' })}
+                </div>
+              </fieldset>
+            )}
             <fieldset className="filter-gruppe">
               {legende('goals_contents')}
               <div className="kat-raster">
