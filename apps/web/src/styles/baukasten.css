@@ -1781,12 +1781,14 @@ textarea.bk-feld {
 }
 .bk-pt-zeit {
   left: 0;
-  width: 76px;
-  min-width: 76px;
-  white-space: nowrap;
+  /* Feste Breite = left der Phasenspalte. „72–90 min“ passt in eine Zeile; längere Angaben wie „100–120 min“
+     brechen um, statt die Zelle zu verbreitern und unter die feste Phasenspalte zu rutschen. */
+  width: 92px;
+  min-width: 92px;
+  max-width: 92px;
 }
 .bk-pt-phase {
-  left: 76px;
+  left: 92px;
   width: 170px;
   min-width: 170px;
   border-right: 1px solid var(--rule);
