@@ -40,17 +40,6 @@
    "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
   },
   {
-   "merkmal": "F39",
-   "wert": {
-    "termine_min": 2
-   },
-   "rolle": "hinweis",
-   "review": "unreviewed",
-   "status": "migriert",
-   "quelle": "app-2.1@633e460:lernbuero.json#termineMin",
-   "hinweis": "Mindestzahl der Termine; ein notwendiger Abstand ist nicht belegt"
-  },
-  {
    "merkmal": "F18",
    "wert": "einzeln",
    "rolle": "angebot",
@@ -249,6 +238,298 @@
    "review": "unreviewed",
    "status": "abgeleitet",
    "quelle": "app-2.1@633e460:lernbuero.json#reichweite"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.organization",
+    "modus": "authority.sole",
+    "halter": [
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#steuerung.organisation",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.content",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#steuerung.inhalt",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#steuerung.sozial",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#steuerung.bewertung",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.macro",
+    "wert_2_1": "makro"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.micro",
+    "wert_2_1": "mikro"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.content",
+    "wert_2_1": "diff-inhalt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.pace",
+    "wert_2_1": "diff-tempo"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "sequencing_patterns",
+    "wert": "seq.distributed",
+    "wert_2_1": "verteilt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#sequenz",
+   "seit": "3.1.0"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.procedure_fluent",
+    "wert_2_1": "prozedur-gelaeufig",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.learning_diagnosed",
+    "wert_2_1": "lernstand-diagnostiziert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.learning_reflected",
+    "wert_2_1": "lernen-reflektiert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.execute_procedure",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.monitor_adjust",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F10",
+   "wert": "path.selectable",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.goals",
+    "modus": "authority.sole",
+    "halter": [
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.sole",
+    "halter": [
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F30",
+   "wert": "evidence.response",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F30",
+   "wert": "evidence.work_sample",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F31",
+   "wert": {
+    "source_ref": "lehrkraft",
+    "recipient_ref": "lernende",
+    "target_ref": "lernstand"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F39",
+   "wert": {
+    "termine_min": 5
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F51",
+   "wert": {
+    "sectors": [
+     "sector.school"
+    ]
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
   }
  ],
  "vorschlaege_2_2": {
@@ -338,11 +619,16 @@
     },
     {
      "key": "choice_options",
-     "value": [],
+     "value": [
+      "reihenfolge",
+      "thema"
+     ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.3",
+      "ki_pruefung_3.2.7",
       "repo:lernbuero.json"
      ],
      "coverage": "complete"
@@ -360,11 +646,16 @@
     },
     {
      "key": "evidence_channels",
-     "value": [],
+     "value": [
+      "response",
+      "work_sample"
+     ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.3",
+      "ki_pruefung_3.2.7",
       "repo:lernbuero.json"
      ],
      "coverage": "complete"
@@ -388,6 +679,29 @@
      "review": "unreviewed",
      "source_refs": [
       "repo:lernbuero.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "actions",
+     "value": [
+      {
+       "actor": "learners",
+       "action": "act.execute_procedure",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.monitor_adjust",
+       "object": "param:gegenstand"
+      }
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "ki_kuration_3.2.2",
+      "ki_pruefung_3.2.7"
      ],
      "coverage": "complete"
     }
@@ -435,6 +749,152 @@
  "kuration_offen": [
   "F03 setzen: keine Lernhandlung vorhanden",
   "F14 Obergrenze prüfen (Verdacht Standardwert)",
-  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
- ]
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+  "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+ ],
+ "komposition": {
+  "konstitutiv": [],
+  "kernkomponenten_vorschlag": [
+   {
+    "kennung": "raster",
+    "name": "Transparente Kompetenzraster mit „Ich kann“-Aussagen",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "bausteine",
+    "name": "Zugeordnete Lernbausteine mit Checklisten",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "coaching",
+    "name": "Regelmäßige Lernberatung und Gelingensnachweise",
+    "review": "unreviewed"
+   }
+  ],
+  "plaetze": [],
+  "rahmen": null,
+  "schritte_2_1": [
+   "Standort im Kompetenzraster bestimmen und Wochenziel setzen",
+   "Passende Lernbausteine eigenständig oder im Tandem bearbeiten",
+   "Selbsttests durchführen und Lernberatung nutzen",
+   "Kompetenznachweis ablegen und nächsten Baustein wählen"
+  ],
+  "variantennamen_2_1": [
+   "Digitales Lernbüro mit adaptivem Lernpfad"
+  ]
+ },
+ "abgeloeste_merkmale": [
+  {
+   "merkmal": "F39",
+   "wert": {
+    "termine_min": 2
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#termineMin",
+   "hinweis": "Mindestzahl der Termine; ein notwendiger Abstand ist nicht belegt",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lernbuero.json#steuerung.lernweg",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  }
+ ],
+ "ki_kuration": {
+  "status": "ki_geprueft",
+  "review": "unreviewed",
+  "pruefung": "ki_pruefung_3.2.7",
+  "pruefer": "KI (keine Fachperson, K-3)",
+  "baustein_3_2_2": {
+   "handlungen": [
+    "act.monitor_adjust",
+    "act.execute_procedure"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "sozialform": [
+    "einzeln",
+    "paar"
+   ],
+   "gruppe": {
+    "min": 8,
+    "max": 32
+   },
+   "dauer": {
+    "min": 180,
+    "typisch": 900
+   },
+   "granularitaet": "sequence"
+  },
+  "schritte_3_2_5": [
+   {
+    "nr": 1,
+    "text": "Standort im Kompetenzraster bestimmen und Wochenziel setzen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.monitor_adjust",
+     "act.plan"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 2,
+    "text": "Passende Lernbausteine eigenständig oder im Tandem bearbeiten",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.execute_procedure"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 3,
+    "text": "Selbsttests durchführen und Lernberatung nutzen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.monitor_adjust",
+     "act.ask"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 4,
+    "text": "Kompetenznachweis ablegen und nächsten Baustein wählen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.execute_procedure",
+     "act.plan"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   }
+  ],
+  "suche_3_2_6": {
+   "zweck_bewertung": false,
+   "feine_lernhandlungen": []
+  }
+ }
 }

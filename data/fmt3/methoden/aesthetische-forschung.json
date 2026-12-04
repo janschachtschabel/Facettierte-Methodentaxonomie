@@ -38,17 +38,6 @@
    "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
   },
   {
-   "merkmal": "F39",
-   "wert": {
-    "termine_min": 2
-   },
-   "rolle": "hinweis",
-   "review": "unreviewed",
-   "status": "migriert",
-   "quelle": "app-2.1@633e460:aesthetische-forschung.json#termineMin",
-   "hinweis": "Mindestzahl der Termine; ein notwendiger Abstand ist nicht belegt"
-  },
-  {
    "merkmal": "F18",
    "wert": "einzeln",
    "rolle": "angebot",
@@ -251,6 +240,284 @@
    "review": "unreviewed",
    "status": "abgeleitet",
    "quelle": "app-2.1@633e460:aesthetische-forschung.json#reichweite"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.organization",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:aesthetische-forschung.json#steuerung.organisation",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.sole",
+    "halter": [
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:aesthetische-forschung.json#steuerung.lernweg",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.content",
+    "modus": "authority.sole",
+    "halter": [
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:aesthetische-forschung.json#steuerung.inhalt",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:aesthetische-forschung.json#steuerung.sozial",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:aesthetische-forschung.json#steuerung.bewertung",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.content",
+    "wert_2_1": "diff-inhalt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:aesthetische-forschung.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.product",
+    "wert_2_1": "diff-produkt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:aesthetische-forschung.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.pace",
+    "wert_2_1": "diff-tempo"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:aesthetische-forschung.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "sequencing_patterns",
+    "wert": "seq.distributed",
+    "wert_2_1": "verteilt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:aesthetische-forschung.json#sequenz",
+   "seit": "3.1.0"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.transfer_shown",
+    "wert_2_1": "transfer-gezeigt",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:aesthetische-forschung.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.learning_reflected",
+    "wert_2_1": "lernen-reflektiert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:aesthetische-forschung.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.create",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.investigate",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.present",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F10",
+   "wert": "path.develop",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.goals",
+    "modus": "authority.sole",
+    "halter": [
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F31",
+   "wert": {
+    "source_ref": "lehrkraft",
+    "recipient_ref": "lernende",
+    "target_ref": "forschungsbuch"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F31",
+   "wert": {
+    "source_ref": "peer",
+    "recipient_ref": "lernende",
+    "target_ref": "forschungsbuch"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F33",
+   "wert": {
+    "activity_ref": "fortfuehrung",
+    "purpose": "Weg der eigenen Forschung anpassen"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F39",
+   "wert": {
+    "termine_min": 3
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F52",
+   "wert": {
+    "local_label": "Kunst"
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
   }
  ],
  "vorschlaege_2_2": null,
@@ -325,11 +592,16 @@
     },
     {
      "key": "choice_options",
-     "value": [],
+     "value": [
+      "reihenfolge",
+      "thema"
+     ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.3",
+      "ki_pruefung_3.2.7",
       "repo:aesthetische-forschung.json"
      ],
      "coverage": "complete"
@@ -377,6 +649,34 @@
       "repo:aesthetische-forschung.json"
      ],
      "coverage": "complete"
+    },
+    {
+     "key": "actions",
+     "value": [
+      {
+       "actor": "learners",
+       "action": "act.create",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.investigate",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.present",
+       "object": "param:gegenstand"
+      }
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "ki_kuration_3.2.2",
+      "ki_pruefung_3.2.7"
+     ],
+     "coverage": "complete"
     }
    ],
    "requirements": [
@@ -422,6 +722,159 @@
  "kuration_offen": [
   "F03 setzen: keine Lernhandlung vorhanden",
   "F14 Obergrenze prüfen (Verdacht Standardwert)",
-  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
- ]
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+  "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+ ],
+ "komposition": {
+  "konstitutiv": [],
+  "kernkomponenten_vorschlag": [
+   {
+    "kennung": "frage",
+    "name": "Eigene Frage oder eigener Gegenstand der Lernenden",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "forschungsbuch",
+    "name": "Forschungsbuch, in dem gesammelt, gezeichnet und notiert wird",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "verfahren",
+    "name": "Verknüpfung künstlerischer, alltäglicher und wissenschaftlicher Verfahren",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "praesentation",
+    "name": "Präsentation von Weg und Ergebnis",
+    "review": "unreviewed"
+   }
+  ],
+  "plaetze": [],
+  "rahmen": null,
+  "schritte_2_1": [
+   "Ausgangspunkt wählen: ein Gegenstand, ein Ort oder eine Frage, an die Lernende anknüpfen",
+   "Lernende legen ein Forschungsbuch an und sammeln über mehrere Wochen Fundstücke, Skizzen, Fotos und Notizen",
+   "In regelmäßigen Terminen erproben sie künstlerische Verfahren und ziehen Wissen aus Büchern oder Gesprächen hinzu",
+   "Zwischenstände in kurzen Gesprächen mit der Lehrkraft oder in der Gruppe besprechen",
+   "Weg und Ergebnis ausstellen und gemeinsam auswerten"
+  ],
+  "variantennamen_2_1": [
+   "In der Gruppe zu einer gemeinsamen Frage"
+  ]
+ },
+ "abgeloeste_merkmale": [
+  {
+   "merkmal": "F39",
+   "wert": {
+    "termine_min": 2
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:aesthetische-forschung.json#termineMin",
+   "hinweis": "Mindestzahl der Termine; ein notwendiger Abstand ist nicht belegt",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  }
+ ],
+ "ki_kuration": {
+  "status": "ki_geprueft",
+  "review": "unreviewed",
+  "pruefung": "ki_pruefung_3.2.7",
+  "pruefer": "KI (keine Fachperson, K-3)",
+  "baustein_3_2_2": {
+   "handlungen": [
+    "act.investigate",
+    "act.create",
+    "act.present"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "einzeln",
+    "plenum (lernendengeleitet)"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 35
+   },
+   "dauer": {
+    "min": 180,
+    "typisch": 900
+   },
+   "granularitaet": "sequence",
+   "produziert": [
+    {
+     "id": "forschungsbuch",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  "schritte_3_2_5": [
+   {
+    "nr": 1,
+    "text": "Ausgangspunkt wählen: ein Gegenstand, ein Ort oder eine Frage, an die Lernende anknüpfen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.explore",
+     "act.ask"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 2,
+    "text": "Lernende legen ein Forschungsbuch an und sammeln über mehrere Wochen Fundstücke, Skizzen, Fotos und Notizen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.investigate",
+     "act.create"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 3,
+    "text": "In regelmäßigen Terminen erproben sie künstlerische Verfahren und ziehen Wissen aus Büchern oder Gesprächen hinzu",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.create",
+     "act.read",
+     "act.ask"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 4,
+    "text": "Zwischenstände in kurzen Gesprächen mit der Lehrkraft oder in der Gruppe besprechen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.describe",
+     "act.monitor_adjust"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 5,
+    "text": "Weg und Ergebnis ausstellen und gemeinsam auswerten",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.present",
+     "act.judge"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   }
+  ],
+  "suche_3_2_6": {
+   "zweck_bewertung": false,
+   "feine_lernhandlungen": []
+  }
+ }
 }

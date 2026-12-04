@@ -286,6 +286,251 @@
    "review": "unreviewed",
    "status": "abgeleitet",
    "quelle": "app-2.1@633e460:simulation-globale.json#reichweite"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:simulation-globale.json#steuerung.lernweg",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.content",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:simulation-globale.json#steuerung.inhalt",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:simulation-globale.json#steuerung.bewertung",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.product",
+    "wert_2_1": "diff-produkt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:simulation-globale.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.process",
+    "wert_2_1": "diff-prozess"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:simulation-globale.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.content",
+    "wert_2_1": "diff-inhalt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:simulation-globale.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.prior_knowledge_activated",
+    "wert_2_1": "vorwissen-aktiviert",
+    "lage": "vorher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:simulation-globale.json#vorbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.transfer_shown",
+    "wert_2_1": "transfer-gezeigt",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:simulation-globale.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.knowledge_consolidated",
+    "wert_2_1": "wissen-konsolidiert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:simulation-globale.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.learning_reflected",
+    "wert_2_1": "lernen-reflektiert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:simulation-globale.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.create",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.negotiate",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.perform_artistic",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.organization",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F39",
+   "wert": {
+    "termine_min": 5
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F49",
+   "wert": {
+    "kind": "context.simulated",
+    "reference_practice": "Lebenswelt",
+    "relevant_deviations": "fiktiver Ort mit eigenen Rollen"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F52",
+   "wert": {
+    "local_label": "Fremdsprachen"
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
   }
  ],
  "vorschlaege_2_2": {
@@ -372,23 +617,31 @@
       "funktion:verstehen",
       "darstellung:enaktiv",
       "darstellung:ikonisch",
-      "darstellung:symbolisch"
+      "darstellung:symbolisch",
+      "rahmen:fall"
      ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.3",
+      "ki_pruefung_3.2.7",
       "repo:simulation-globale.json"
      ],
      "coverage": "complete"
     },
     {
      "key": "choice_options",
-     "value": [],
+     "value": [
+      "reihenfolge",
+      "thema"
+     ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.3",
+      "ki_pruefung_3.2.7",
       "repo:simulation-globale.json"
      ],
      "coverage": "complete"
@@ -436,6 +689,34 @@
      "review": "unreviewed",
      "source_refs": [
       "repo:simulation-globale.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "actions",
+     "value": [
+      {
+       "actor": "learners",
+       "action": "act.create",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.negotiate",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.perform_artistic",
+       "object": "param:gegenstand"
+      }
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "ki_kuration_3.2.2",
+      "ki_pruefung_3.2.7"
      ],
      "coverage": "complete"
     }
@@ -533,6 +814,183 @@
   "F14 Obergrenze prüfen (Verdacht Standardwert)",
   "Vorschlag 2.2 weicht ab bei schriftbedarf, termineMin: fachlich entscheiden",
   "Fach- oder Stufenausschluss aus 2.1/2.2 prüfen (in 3.0 Hinweis, keine Suchbedingung)",
-  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
- ]
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+  "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+ ],
+ "komposition": {
+  "konstitutiv": [],
+  "kernkomponenten_vorschlag": [
+   {
+    "kennung": "ort",
+    "name": "Gemeinsamer Entwurf eines fiktiven Handlungsorts („lieu-thème“, z. B. Mietshaus, Dorf, Startup, Insel)",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "identitaeten",
+    "name": "Ausgestaltung fiktiver Figuren/Rollen mit Biografie und Aufgaben",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "ereignisse",
+    "name": "Bearbeitung fortlaufender Ereignisse, Konflikte und authentischer Text-/Fachprodukte",
+    "review": "unreviewed"
+   }
+  ],
+  "plaetze": [],
+  "rahmen": null,
+  "schritte_2_1": [
+   "Gemeinsamen Handlungsort festlegen und visuell als Plan/Wandkarte gestalten (z. B. ein Mehrfamilienhaus, ein Viertel oder ein Unternehmen)",
+   "Jede Person (oder jedes Team) entwirft eine fiktive Identität/Rolle mit Steckbrief und Beziehungen zu anderen Rollen",
+   "Über mehrere Sitzungen hinweg authentische Ereignisse, Alltagsprobleme oder Fachaufträge einspielen (Briefe, Versammlungen, Kalkulationen, Konfliktlösungen)",
+   "Entstandene Produkte (Aushänge, Protokolle, Artikel, Pläne) an der gemeinsamen Ortswand dokumentieren",
+   "Abschließende Auswertung und Rückbindung der gewonnenen Fach- und Sprachkompetenzen in der Realität"
+  ],
+  "variantennamen_2_1": [
+   "Fremdsprachen-/DaZ-Klassiker „L’Immeuble“ (Ein Wohnhaus gestalten)",
+   "BNE-/Politik-Variante „Nachhaltige Gemeinde planen“"
+  ]
+ },
+ "abgeloeste_merkmale": [
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.organization",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:simulation-globale.json#steuerung.organisation",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:simulation-globale.json#steuerung.sozial",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  }
+ ],
+ "ki_kuration": {
+  "status": "ki_geprueft",
+  "review": "unreviewed",
+  "pruefung": "ki_pruefung_3.2.7",
+  "pruefer": "KI (keine Fachperson, K-3)",
+  "baustein_3_2_2": {
+   "handlungen": [
+    "act.create",
+    "act.negotiate",
+    "act.perform_artistic"
+   ],
+   "braucht": [
+    "cap.create_text",
+    "cap.hear_spoken"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "plenum (lehrergeleitet)"
+   ],
+   "gruppe": {
+    "min": 8,
+    "max": 32
+   },
+   "dauer": {
+    "min": 180,
+    "typisch": 540
+   },
+   "ressourcen": {
+    "cap.work_surface": {
+     "menge": 1,
+     "je": "plan"
+    },
+    "lokal:wandflaeche": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "sequence"
+  },
+  "schritte_3_2_5": [
+   {
+    "nr": 1,
+    "text": "Gemeinsamen Handlungsort festlegen und visuell als Plan/Wandkarte gestalten (z. B. ein Mehrfamilienhaus, ein Viertel oder ein Unternehmen)",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.create",
+     "act.negotiate"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 2,
+    "text": "Jede Person (oder jedes Team) entwirft eine fiktive Identität/Rolle mit Steckbrief und Beziehungen zu anderen Rollen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.create"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 3,
+    "text": "Über mehrere Sitzungen hinweg authentische Ereignisse, Alltagsprobleme oder Fachaufträge einspielen (Briefe, Versammlungen, Kalkulationen, Konfliktlösungen)",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.perform_artistic",
+     "act.negotiate",
+     "act.execute_procedure"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 4,
+    "text": "Entstandene Produkte (Aushänge, Protokolle, Artikel, Pläne) an der gemeinsamen Ortswand dokumentieren",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.create",
+     "act.describe"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 5,
+    "text": "Abschließende Auswertung und Rückbindung der gewonnenen Fach- und Sprachkompetenzen in der Realität",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.monitor_adjust",
+     "act.compare"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   }
+  ],
+  "suche_3_2_6": {
+   "zweck_bewertung": false,
+   "feine_lernhandlungen": []
+  }
+ }
 }

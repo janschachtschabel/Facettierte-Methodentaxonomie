@@ -18,7 +18,8 @@
    "rolle": "angebot",
    "review": "unreviewed",
    "status": "vorschlag",
-   "quelle": "vorschlag:2.3-handlungsart"
+   "quelle": "vorschlag:2.3-handlungsart",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
   },
   {
    "merkmal": "F14",
@@ -210,6 +211,178 @@
    "review": "unreviewed",
    "status": "abgeleitet",
    "quelle": "app-2.1@633e460:sokratisches-gespraech.json#reichweite"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.organization",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:sokratisches-gespraech.json#steuerung.organisation",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:sokratisches-gespraech.json#steuerung.lernweg",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.content",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:sokratisches-gespraech.json#steuerung.inhalt",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:sokratisches-gespraech.json#steuerung.bewertung",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.uniform",
+    "wert_2_1": "uniform"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:sokratisches-gespraech.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.prior_knowledge_activated",
+    "wert_2_1": "vorwissen-aktiviert",
+    "lage": "vorher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:sokratisches-gespraech.json#vorbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.concept_secured",
+    "wert_2_1": "konzept-gesichert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:sokratisches-gespraech.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.learning_reflected",
+    "wert_2_1": "lernen-reflektiert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:sokratisches-gespraech.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.ask",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F52",
+   "wert": {
+    "local_label": "Philosophie"
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F52",
+   "wert": {
+    "local_label": "Ethik"
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
   }
  ],
  "vorschlaege_2_2": {
@@ -258,12 +431,19 @@
        "actor": "learners",
        "action": "act.justify",
        "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.ask",
+       "object": "param:gegenstand"
       }
      ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.2",
+      "ki_pruefung_3.2.7",
       "vorschlag:2.3-handlungsart"
      ],
      "coverage": "complete"
@@ -313,11 +493,16 @@
     },
     {
      "key": "choice_options",
-     "value": [],
+     "value": [
+      "reihenfolge",
+      "thema"
+     ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.3",
+      "ki_pruefung_3.2.7",
       "repo:sokratisches-gespraech.json"
      ],
      "coverage": "complete"
@@ -433,6 +618,144 @@
  ],
  "kuration_offen": [
   "F03 prüfen: nur Vorschlag aus der Handlungsart 2.3",
-  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
- ]
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+  "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+ ],
+ "komposition": {
+  "konstitutiv": [],
+  "kernkomponenten_vorschlag": [
+   {
+    "kennung": "grundfrage",
+    "name": "Offene, nicht banal zu beantwortende Grundfrage",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "beispiel",
+    "name": "Konkretes, nachvollziehbares Ausgangsbeispiel",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "rechenschaft",
+    "name": "Prüfen von Voraussetzungen und Begriffen im Dialog",
+    "review": "unreviewed"
+   }
+  ],
+  "plaetze": [],
+  "rahmen": null,
+  "schritte_2_1": [
+   "Grundfrage festlegen und konkretes Beispiel wählen",
+   "Gemeinsam Behauptungen prüfen, Begriffe klären und Widersprüche aufdecken",
+   "Zwischenergebnisse knapp festhalten",
+   "Gesprächsverlauf im Metagespräch reflektieren"
+  ],
+  "variantennamen_2_1": [
+   "Textbasiertes Socratic Seminar (Textpassage als Anker)"
+  ]
+ },
+ "abgeloeste_merkmale": [
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:sokratisches-gespraech.json#steuerung.sozial",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  }
+ ],
+ "ki_kuration": {
+  "status": "ki_geprueft",
+  "review": "unreviewed",
+  "pruefung": "ki_pruefung_3.2.7",
+  "pruefer": "KI (keine Fachperson, K-3)",
+  "baustein_3_2_2": {
+   "handlungen": [
+    "act.justify",
+    "act.ask"
+   ],
+   "braucht": [
+    "cap.hear_spoken"
+   ],
+   "sozialform": [
+    "plenum (lernendengeleitet)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 24
+   },
+   "dauer": {
+    "min": 40,
+    "typisch": 90
+   },
+   "ressourcen": {
+    "cap.standing_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  "schritte_3_2_5": [
+   {
+    "nr": 1,
+    "text": "Grundfrage festlegen und konkretes Beispiel wählen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.ask",
+     "act.describe"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 2,
+    "text": "Gemeinsam Behauptungen prüfen, Begriffe klären und Widersprüche aufdecken",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.justify",
+     "act.ask",
+     "act.analyse"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 3,
+    "text": "Zwischenergebnisse knapp festhalten",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.describe"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 4,
+    "text": "Gesprächsverlauf im Metagespräch reflektieren",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.monitor_adjust"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   }
+  ],
+  "suche_3_2_6": {
+   "zweck_bewertung": false,
+   "feine_lernhandlungen": []
+  }
+ }
 }

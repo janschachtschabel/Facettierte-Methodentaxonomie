@@ -176,6 +176,242 @@
    "review": "unreviewed",
    "status": "abgeleitet",
    "quelle": "app-2.1@633e460:programmierte-unterweisung.json#reichweite"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.organization",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:programmierte-unterweisung.json#steuerung.organisation",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.content",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:programmierte-unterweisung.json#steuerung.inhalt",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:programmierte-unterweisung.json#steuerung.bewertung",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.macro",
+    "wert_2_1": "makro"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:programmierte-unterweisung.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.pace",
+    "wert_2_1": "diff-tempo"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:programmierte-unterweisung.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "sequencing_patterns",
+    "wert": "seq.instruction_first",
+    "wert_2_1": "instruktion-vor-problem"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:programmierte-unterweisung.json#sequenz",
+   "seit": "3.1.0"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "sequencing_patterns",
+    "wert": "seq.blocked",
+    "wert_2_1": "geblockt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:programmierte-unterweisung.json#sequenz",
+   "seit": "3.1.0"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "sequencing_patterns",
+    "wert": "seq.massed",
+    "wert_2_1": "massiert"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:programmierte-unterweisung.json#sequenz",
+   "seit": "3.1.0"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.initial_unsecured",
+    "wert_2_1": "erstwissen-ungesichert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:programmierte-unterweisung.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.procedure_fluent",
+    "wert_2_1": "prozedur-gelaeufig",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:programmierte-unterweisung.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.read",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.recall",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F10",
+   "wert": "path.prescribed",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F30",
+   "wert": "evidence.response",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F31",
+   "wert": {
+    "source_ref": "software",
+    "recipient_ref": "lernende",
+    "target_ref": "antwort"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F33",
+   "wert": {
+    "activity_ref": "anpassung",
+    "purpose": "Verzweigung im Programm"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
   }
  ],
  "vorschlaege_2_2": {
@@ -287,11 +523,15 @@
     },
     {
      "key": "evidence_channels",
-     "value": [],
+     "value": [
+      "response"
+     ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.3",
+      "ki_pruefung_3.2.7",
       "repo:programmierte-unterweisung.json"
      ],
      "coverage": "complete"
@@ -317,6 +557,29 @@
      "review": "unreviewed",
      "source_refs": [
       "repo:programmierte-unterweisung.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "actions",
+     "value": [
+      {
+       "actor": "learners",
+       "action": "act.read",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.recall",
+       "object": "param:gegenstand"
+      }
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "ki_kuration_3.2.2",
+      "ki_pruefung_3.2.7"
      ],
      "coverage": "complete"
     }
@@ -365,6 +628,152 @@
   "F03 setzen: keine Lernhandlung vorhanden",
   "F14 Obergrenze prüfen (Verdacht Standardwert)",
   "Vorschlag 2.2 weicht ab bei raumbedarf, termineMin: fachlich entscheiden",
-  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
- ]
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+  "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+ ],
+ "komposition": {
+  "konstitutiv": [],
+  "kernkomponenten_vorschlag": [
+   {
+    "kennung": "kleinschritte",
+    "name": "Kleine Lernschritte mit aktiver Antwort",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "sofortfeedback",
+    "name": "Unmittelbare Rückmeldung",
+    "review": "unreviewed"
+   }
+  ],
+  "plaetze": [],
+  "rahmen": null,
+  "schritte_2_1": [
+   "Lernprogramm in kleine Informationseinheiten gliedern",
+   "Nach jeder Einheit sofortige Kontrollfrage bearbeiten",
+   "Unmittelbare Rückmeldung und ggf. Verzweigung nutzen",
+   "Lernergebnis im Plenum oder Test absichern"
+  ],
+  "variantennamen_2_1": []
+ },
+ "abgeloeste_merkmale": [
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:programmierte-unterweisung.json#steuerung.lernweg",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:programmierte-unterweisung.json#steuerung.sozial",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  }
+ ],
+ "ki_kuration": {
+  "status": "ki_geprueft",
+  "review": "unreviewed",
+  "pruefung": "ki_pruefung_3.2.7",
+  "pruefer": "KI (keine Fachperson, K-3)",
+  "baustein_3_2_2": {
+   "handlungen": [
+    "act.read",
+    "act.recall"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "sozialform": [
+    "einzeln"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 35
+   },
+   "dauer": {
+    "min": 45,
+    "typisch": 180
+   },
+   "ressourcen": {
+    "geraet": {
+     "menge": 1,
+     "je": "person"
+    }
+   },
+   "granularitaet": "sequence"
+  },
+  "schritte_3_2_5": [
+   {
+    "nr": 1,
+    "text": "Lernprogramm in kleine Informationseinheiten gliedern",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.read"
+    ],
+    "afb": 1,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 2,
+    "text": "Nach jeder Einheit sofortige Kontrollfrage bearbeiten",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.recall"
+    ],
+    "afb": 1,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 3,
+    "text": "Unmittelbare Rückmeldung und ggf. Verzweigung nutzen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.monitor_adjust"
+    ],
+    "afb": 1,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 4,
+    "text": "Lernergebnis im Plenum oder Test absichern",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.recall"
+    ],
+    "afb": 1,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   }
+  ],
+  "suche_3_2_6": {
+   "zweck_bewertung": false,
+   "feine_lernhandlungen": []
+  }
+ }
 }

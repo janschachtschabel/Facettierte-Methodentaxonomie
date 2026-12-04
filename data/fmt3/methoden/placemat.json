@@ -224,6 +224,203 @@
    "review": "unreviewed",
    "status": "abgeleitet",
    "quelle": "app-2.1@633e460:placemat.json#reichweite"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.organization",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:placemat.json#steuerung.organisation",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.content",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:placemat.json#steuerung.inhalt",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F18",
+   "wert": {
+    "groesse": {
+     "min": 3,
+     "max": 4
+    }
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:placemat.json#teamMin/teamMax",
+   "seit": "3.1.0",
+   "hinweis": "Größe der Arbeitsgruppe; bindet nur, wenn die Lehrkraft sie festlegt oder sie geprüft ist"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.uniform",
+    "wert_2_1": "uniform"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:placemat.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.prior_knowledge_activated",
+    "wert_2_1": "vorwissen-aktiviert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:placemat.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.misconceptions_visible",
+    "wert_2_1": "fehlvorstellungen-sichtbar",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:placemat.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.create",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.negotiate",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.read",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F10",
+   "wert": "path.prescribed",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F20",
+   "wert": {
+    "condition": "positive_interdependence",
+    "mechanism": "Konsens im Mittelfeld"
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F20",
+   "wert": {
+    "condition": "individual_responsibility",
+    "mechanism": "jede Person füllt ihr Randfeld"
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
   }
  ],
  "vorschlaege_2_2": {
@@ -366,6 +563,34 @@
       "repo:placemat.json"
      ],
      "coverage": "complete"
+    },
+    {
+     "key": "actions",
+     "value": [
+      {
+       "actor": "learners",
+       "action": "act.create",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.negotiate",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.read",
+       "object": "param:gegenstand"
+      }
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "ki_kuration_3.2.2",
+      "ki_pruefung_3.2.7"
+     ],
+     "coverage": "complete"
     }
    ],
    "requirements": [
@@ -447,6 +672,203 @@
  "kuration_offen": [
   "F03 setzen: keine Lernhandlung vorhanden",
   "F14 Obergrenze prüfen (Verdacht Standardwert)",
-  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
- ]
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+  "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+ ],
+ "komposition": {
+  "konstitutiv": [],
+  "kernkomponenten_vorschlag": [
+   {
+    "kennung": "einzelphase",
+    "name": "Stille Einzelarbeit im eigenen Randfeld",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "rotation",
+    "name": "Gegenseitiges Lesen aller Felder",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "konsens",
+    "name": "Gemeinsame Synthese im Mittelfeld",
+    "review": "unreviewed"
+   }
+  ],
+  "plaetze": [],
+  "rahmen": null,
+  "schritte_2_1": [
+   "Plakat mit 4 Randfeldern und einem Mittelfeld auslegen",
+   "Alle notieren still im eigenen Feld (3–5 min)",
+   "Plakat drehen und Beiträge der anderen lesen",
+   "Im Mittelfeld die wichtigsten gemeinsamen Punkte aushandeln",
+   "Mittelfelder im Plenum vergleichen"
+  ],
+  "variantennamen_2_1": [
+   "Digitale Placemat auf kollaborativem Whiteboard"
+  ]
+ },
+ "abgeloeste_merkmale": [
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:placemat.json#steuerung.lernweg",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:placemat.json#steuerung.sozial",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:placemat.json#steuerung.bewertung",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  }
+ ],
+ "ki_kuration": {
+  "status": "ki_geprueft",
+  "review": "unreviewed",
+  "pruefung": "ki_pruefung_3.2.7",
+  "pruefer": "KI (keine Fachperson, K-3)",
+  "baustein_3_2_2": {
+   "handlungen": [
+    "act.create",
+    "act.read",
+    "act.negotiate"
+   ],
+   "braucht": [
+    "cap.read_content",
+    "cap.create_text"
+   ],
+   "sozialform": [
+    "einzeln",
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 36
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 30
+   },
+   "ressourcen": {
+    "cap.work_surface": {
+     "menge": 1,
+     "je": "gruppe"
+    }
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 4
+    }
+   },
+   "produziert": [
+    {
+     "id": "konsens",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  "schritte_3_2_5": [
+   {
+    "nr": 1,
+    "text": "Plakat mit 4 Randfeldern und einem Mittelfeld auslegen",
+    "akteur": "organisation",
+    "handlungen": [],
+    "afb": null,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 2,
+    "text": "Alle notieren still im eigenen Feld (3–5 min)",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.create"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 3,
+    "text": "Plakat drehen und Beiträge der anderen lesen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.read"
+    ],
+    "afb": 1,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 4,
+    "text": "Im Mittelfeld die wichtigsten gemeinsamen Punkte aushandeln",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.negotiate",
+     "act.compare"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 5,
+    "text": "Mittelfelder im Plenum vergleichen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.compare",
+     "act.present"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   }
+  ],
+  "suche_3_2_6": {
+   "zweck_bewertung": false,
+   "feine_lernhandlungen": []
+  }
+ }
 }

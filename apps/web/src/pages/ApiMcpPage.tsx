@@ -142,15 +142,19 @@ export const FMT3_ENDPUNKTE: Array<[string, ReactNode]> = [
   [
     'POST /api/v3/suche',
     <>
-      Methodensuche nach dem Eingabevertrag. <code>ergebnis</code> ist <code>liste</code> oder <code>rueckfrage</code>; je
+      Methodensuche 3.2.8 nach dem Eingabevertrag und seiner Ergänzung 3.2 (zusätzlich <code>lernort</code>, <code>zweck</code> und{' '}
+      <code>verbindlichkeit</code>). <code>ergebnis</code> ist <code>liste</code> oder <code>rueckfrage</code>; je
       Methode stehen <code>klasse</code>, drei <code>achsen</code>, <code>datengrundlage</code>, <code>offen</code> und die
       Nachweise, dazu <code>naechste_frage</code>, <code>zusagegrenzen</code> und <code>katalogstand</code>. Parameter:{' '}
       <code>?modus=streng</code> oder <code>kuratiert</code> (Standard <code>streng</code>, solange keine Aussage geprüft ist;
       ein anderer Wert ist ein Eingabefehler mit <code>kategorie: "modus"</code>) und <code>?limit=1…400</code> (kürzt nur{' '}
-      <code>liste</code>; <code>liste_gesamt</code> nennt dann alle Einträge).
+      <code>liste</code>; <code>liste_gesamt</code> nennt dann alle Einträge). Gleich gute Methoden teilen sich einen Platz (
+      <code>platz</code>, <code>gleichrang</code>, <code>gleichstand_spitze</code>, <code>hinweis_gleichstand</code>);{' '}
+      <code>quittung_3_2</code> sagt je Angabe, wie die Suche sie verwendet hat. <code>?kern=3.0</code> liefert den Kern 3.0 allein.
     </>
   ],
   ['GET /api/v3/vertrag', 'Der Eingabevertrag: Absichten, Kategorien mit Typ und erlaubten Werten, Widersprüche.'],
+  ['GET /api/v3/vertrag/ergaenzung', 'Die Ergänzung 3.2: Lernort mit Ortsprofilen, Zweck, feine Lernhandlungen, neue Werte, Verbindlichkeit und Rangfolge mit Gleichstand.'],
   ['GET /api/v3/merkmale', 'Alle Merkmale mit Definition, Beispiel, Gegenbeispiel, Träger und Werttyp.'],
   ['GET /api/v3/sichten', 'Die sechs Sichten mit W-Fragen und der Zuordnung der Merkmale.'],
   ['GET /api/v3/vokabulare', 'Liste der Vokabulare mit Kennung und Zahl der Begriffe.'],
@@ -205,7 +209,7 @@ export const FMT3_MCP: Array<[string, ReactNode]> = [
   ['fmt3_check_differentiation', 'Prüft Anpassungen für Teilgruppen nach E50 und nennt die drei Befunde und die Zielwirkung (F50).']
 ];
 
-/** Rückfrage bei fehlender Lernhandlung, wörtlich aus ui_texte_3.0.json (rueckfragen.actions). */
+/** Rückfrage bei fehlender Lernhandlung, wörtlich aus ui_texte_3.1.json (rueckfragen.actions). */
 export const FMT3_RUECKFRAGE_HANDLUNG = 'Welche Tätigkeit sollen die Lernenden selbst ausführen?';
 
 function Fmt3Teil({ origin }: { origin: string }) {
@@ -219,7 +223,7 @@ function Fmt3Teil({ origin }: { origin: string }) {
         <code>fmt3_</code> auf demselben Server erreichbar (Adresse oben im Abschnitt MCP-Server).
       </p>
       <p style={{ maxWidth: 'var(--prosa)' }} aria-label="Stand FMT 3.0">
-        Stand: 55 Merkmale in sechs Sichten, 36 Vokabulare und 311 Einträge (307 Methoden, 4 Hilfen). Der MCP-Server bietet
+        Stand: 55 Merkmale in sechs Sichten, 54 Vokabulare und 311 Einträge (307 Methoden, 4 Hilfen). Der MCP-Server bietet
         20 Werkzeuge: 15 für die Ablaufplanung und 5 für FMT 3.0 (<code>fmt3_*</code>). Alle Katalogaussagen sind ungeprüft,
         bis die Kuration läuft.
       </p>

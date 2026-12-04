@@ -293,7 +293,8 @@ export interface GroupConflict {
   kategorieName: string;
   oberKategorieName: string;
   staerkendFuer: Array<{ groupId: string; label: string; normalizedScore: number }>;
-  hemmendFuer: Array<{ groupId: string; label: string; normalizedScore: number }>;
+  /** Hemmend: normiert -15 oder weniger, oder für die Gruppe ausgeschlossen (Zugangsausschluss 3.2.4). */
+  hemmendFuer: Array<{ groupId: string; label: string; normalizedScore: number; ausgeschlossen?: true }>;
   aufloesungsstrategie: string;
   meta: MatrixRecommendation['meta'];
 }
@@ -772,6 +773,7 @@ export function computeMultiGroupSynthesis(
     }
     for (const m of ranked.topRecommendations) byId.set(m.id, m);
     for (const m of ranked.avoidMeasures) byId.set(m.id, m);
+    for (const m of fullScan.ausgeschlossen) byId.set(m.id, m);
     fullScoreMaps.set(g.id, byId);
   }
 
@@ -787,16 +789,17 @@ export function computeMultiGroupSynthesis(
   const konflikte: GroupConflict[] = [];
 
   for (const [id, sample] of allMeasureMeta.entries()) {
-    const groupScores = groups.map((g) => ({
-      groupId: g.id,
-      label: g.label,
-      normalizedScore: fullScoreMaps.get(g.id)?.get(id)?.normalizedScore ?? 0
-    }));
+    const groupScores = groups.map((g) => {
+      const rec = fullScoreMaps.get(g.id)?.get(id);
+      // Zugangsausschluss (3.2.4): für eine Gruppe ausgeschlossen heißt nie Basis für alle, sondern hemmend für diese Gruppe.
+      return { groupId: g.id, label: g.label, normalizedScore: rec?.normalizedScore ?? 0, ...(rec?.relevanz === 'ausgeschlossen' ? { ausgeschlossen: true as const } : {}) };
+    });
+    const ausgeschlossen = groupScores.some((x) => x.ausgeschlossen);
     const minScore = Math.min(...groupScores.map((x) => x.normalizedScore));
-    const maxScore = Math.max(...groupScores.map((x) => x.normalizedScore));
+    const maxScore = Math.max(-100, ...groupScores.filter((x) => !x.ausgeschlossen).map((x) => x.normalizedScore));
     const avgScore = Math.round(groupScores.reduce((s, x) => s + x.normalizedScore, 0) / Math.max(1, groupScores.length));
 
-    if (minScore >= 20 && !groupScores.some((x) => x.normalizedScore <= -15)) {
+    if (minScore >= 20 && !ausgeschlossen && !groupScores.some((x) => x.normalizedScore <= -15)) {
       udlBasis.push({
         id,
         name: sample.name,
@@ -806,14 +809,14 @@ export function computeMultiGroupSynthesis(
         avgNormalizedScore: avgScore,
         meta: sample.meta
       });
-    } else if (groups.length >= 2 && maxScore >= 30 && minScore <= -20) {
+    } else if (groups.length >= 2 && maxScore >= 30 && (minScore <= -20 || ausgeschlossen)) {
       konflikte.push({
         measureId: id,
         measureName: sample.name,
         kategorieName: sample.kategorieName,
         oberKategorieName: sample.oberKategorieName,
-        staerkendFuer: groupScores.filter((x) => x.normalizedScore >= 25),
-        hemmendFuer: groupScores.filter((x) => x.normalizedScore <= -15),
+        staerkendFuer: groupScores.filter((x) => x.normalizedScore >= 25 && !x.ausgeschlossen).map(({ ausgeschlossen: _a, ...x }) => x),
+        hemmendFuer: groupScores.filter((x) => x.normalizedScore <= -15 || x.ausgeschlossen),
         aufloesungsstrategie: conflictResolutionFor(sample.oberKategorieId, sample.kategorieId),
         meta: sample.meta
       });

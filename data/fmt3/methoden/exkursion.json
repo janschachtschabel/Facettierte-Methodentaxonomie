@@ -19,7 +19,8 @@
    "rolle": "angebot",
    "review": "unreviewed",
    "status": "vorschlag",
-   "quelle": "vorschlag:2.3-handlungsart"
+   "quelle": "vorschlag:2.3-handlungsart",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
   },
   {
    "merkmal": "F14",
@@ -249,6 +250,239 @@
    "review": "unreviewed",
    "status": "abgeleitet",
    "quelle": "app-2.1@633e460:exkursion.json#reichweite"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.organization",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:exkursion.json#steuerung.organisation",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:exkursion.json#steuerung.lernweg",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.content",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:exkursion.json#steuerung.inhalt",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:exkursion.json#steuerung.bewertung",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F18",
+   "wert": {
+    "groesse": {
+     "min": 2,
+     "max": 4
+    }
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:exkursion.json#teamMin/teamMax",
+   "seit": "3.1.0",
+   "hinweis": "Größe der Arbeitsgruppe; bindet nur, wenn die Lehrkraft sie festlegt oder sie geprüft ist"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.macro",
+    "wert_2_1": "makro"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:exkursion.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.content",
+    "wert_2_1": "diff-inhalt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:exkursion.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.udl",
+    "wert_2_1": "udl"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:exkursion.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.prior_knowledge_activated",
+    "wert_2_1": "vorwissen-aktiviert",
+    "lage": "vorher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:exkursion.json#vorbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.initial_unsecured",
+    "wert_2_1": "erstwissen-ungesichert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:exkursion.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.transfer_shown",
+    "wert_2_1": "transfer-gezeigt",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:exkursion.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.ask",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.investigate",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.observe",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F39",
+   "wert": {
+    "termine_min": 2
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F49",
+   "wert": {
+    "kind": "context.actual",
+    "reference_practice": "außerschulischer Lernort",
+    "relevant_deviations": "echter Ort mit Forschungsauftrag"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
   }
  ],
  "vorschlaege_2_2": {
@@ -299,12 +533,29 @@
        "actor": "learners",
        "action": "act.explore",
        "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.ask",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.investigate",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.observe",
+       "object": "param:gegenstand"
       }
      ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.2",
+      "ki_pruefung_3.2.7",
       "vorschlag:2.3-handlungsart"
      ],
      "coverage": "complete"
@@ -359,11 +610,15 @@
     },
     {
      "key": "choice_options",
-     "value": [],
+     "value": [
+      "reihenfolge"
+     ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.3",
+      "ki_pruefung_3.2.7",
       "repo:exkursion.json"
      ],
      "coverage": "complete"
@@ -481,6 +736,159 @@
   "F03 prüfen: nur Vorschlag aus der Handlungsart 2.3",
   "F14 Obergrenze prüfen (Verdacht Standardwert)",
   "Vorschlag 2.2 weicht ab bei raumbedarf, termineMin: fachlich entscheiden",
-  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
- ]
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+  "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+ ],
+ "komposition": {
+  "konstitutiv": [],
+  "kernkomponenten_vorschlag": [
+   {
+    "kennung": "vorbereitung",
+    "name": "Inhaltliche Vorbereitung und Erkundungsfragen vorab",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "auftrag",
+    "name": "Aktiver Beobachtungs-, Interview- oder Messauftrag vor Ort",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "nachbereitung",
+    "name": "Systematische Auswertung und Sicherung im Unterricht",
+    "review": "unreviewed"
+   }
+  ],
+  "plaetze": [
+   {
+    "id": "nachbereitung",
+    "art": "platz",
+    "name": "Auswertung & Sicherung",
+    "lernfunktion": [
+     "function.understanding",
+     "function.reflection"
+    ],
+    "granularitaet": "activity",
+    "pflicht": true,
+    "lage": "nach_kern",
+    "review": "unreviewed"
+   }
+  ],
+  "rahmen": "rahmen:exkursion",
+  "schritte_2_1": [
+   "Vorwissen aktivieren und konkrete Erkundungsfragen/Aufträge vorbereiten",
+   "Am Lernort in Teams beobachten, messen, dokumentieren oder Experten befragen",
+   "Ergebnisse im Unterricht zusammenführen, fachlich einordnen und reflektieren"
+  ],
+  "variantennamen_2_1": [
+   "Expertenbefragung vor Ort",
+   "Digitale Rallye (z. B. Actionbound)"
+  ]
+ },
+ "abgeloeste_merkmale": [
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:exkursion.json#steuerung.sozial",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  }
+ ],
+ "ki_kuration": {
+  "status": "ki_geprueft",
+  "review": "unreviewed",
+  "pruefung": "ki_pruefung_3.2.7",
+  "pruefer": "KI (keine Fachperson, K-3)",
+  "baustein_3_2_2": {
+   "handlungen": [
+    "act.observe",
+    "act.investigate",
+    "act.ask"
+   ],
+   "braucht": [
+    "cap.relocate"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "paar"
+   ],
+   "gruppe": {
+    "min": 5,
+    "max": 35
+   },
+   "dauer": {
+    "min": 120,
+    "typisch": 480
+   },
+   "ressourcen": {
+    "lokal:aussenort": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "sequence",
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 4
+    }
+   }
+  },
+  "schritte_3_2_5": [
+   {
+    "nr": 1,
+    "text": "Vorwissen aktivieren und konkrete Erkundungsfragen/Aufträge vorbereiten",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.recall",
+     "act.plan",
+     "act.ask"
+    ],
+    "afb": 1,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 2,
+    "text": "Am Lernort in Teams beobachten, messen, dokumentieren oder Experten befragen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.explore",
+     "act.observe",
+     "act.investigate",
+     "act.ask"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 3,
+    "text": "Ergebnisse im Unterricht zusammenführen, fachlich einordnen und reflektieren",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.describe",
+     "act.explain",
+     "act.monitor_adjust"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   }
+  ],
+  "suche_3_2_6": {
+   "zweck_bewertung": false,
+   "feine_lernhandlungen": []
+  }
+ }
 }

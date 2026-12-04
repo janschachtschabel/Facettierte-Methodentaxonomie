@@ -1,0 +1,47 @@
+{
+ "id": "plan_status",
+ "version": "3.1.0",
+ "label_de": "Status eines Plans",
+ "closure": "closed",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "structural",
+ "notes_de": "Rückgabewert status.",
+ "terms": [
+  {
+   "id": "plan.geprueft",
+   "pref_label_de": "Im geprüften Umfang durchführbar",
+   "definition_de": "Kein Befund ist offen oder ein Konflikt, und alle Bausteine sind geprüft.",
+   "counterexample_de": "Ein Baustein ist ungeprüft.",
+   "aliases": [],
+   "distinctions_de": "Nur dann kann full_plan_validated wahr sein.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "plan.bedingt",
+   "pref_label_de": "Bedingt",
+   "definition_de": "Es gibt offene Punkte, aber keinen Konflikt.",
+   "counterexample_de": "Eine festgelegte Dauer überschreitet die Phase.",
+   "aliases": [],
+   "distinctions_de": "Ein Teilplan mit benannten offenen Punkten (K7).",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "plan.konflikt",
+   "pref_label_de": "Konflikt",
+   "definition_de": "Mindestens ein Befund ist ein Konflikt.",
+   "counterexample_de": "Nur ungeprüfte Angaben sprechen dagegen.",
+   "aliases": [],
+   "distinctions_de": "Der Plan bleibt lesbar; nichts wird repariert.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  }
+ ]
+}

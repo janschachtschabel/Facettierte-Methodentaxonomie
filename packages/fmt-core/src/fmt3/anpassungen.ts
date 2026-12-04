@@ -2,7 +2,7 @@
  * Adapter zwischen der vorhandenen Binnendifferenzierung der App und der Prüfung der Binnendifferenzierung in FMT 3.0
  * (Entscheidung D7). Die App entscheidet wie bisher je Phase und Teilgruppe (teilgruppenAntworten: passt, Hilfe, Tausch);
  * dieser Adapter übersetzt ihre Antworten in die Eingabe von erstelleDifferenzierungspruefung().pruefe und die Befunde in
- * Anzeigetexte aus ui_texte_3.0.json (Abschnitt differenzierung).
+ * Anzeigetexte aus ui_texte_3.1.json (Abschnitt differenzierung).
  *
  * Übersetzung (Zuordnungstabelle data/fmt3/regeln/teilgruppen_bedarf.json, Setzung der App-Umsetzung, ungeprüft):
  *   Teilgruppe        Angaben und genannte Werte → Bedarf cap.* (oder ausdrücklich außerhalb der 3.0-Prüfung)
@@ -199,10 +199,13 @@ export function baueDifferenzierungspruefungFuerPlan(e: PlanPruefungEingabe): Pl
 
   const f03Aussagen = (m: Pick<Methode3, 'merkmale'>) => m.merkmale.filter((a) => a.merkmal === 'F03' && typeof a.wert === 'string' && aktionen.has(a.wert));
   const f03 = (m: Pick<Methode3, 'merkmale'>) => ohneDoppelte(f03Aussagen(m).map((a) => a.wert as string));
-  /** F03 einer Ersatzmethode als Ziel nach dem Wechsel: nur, wenn keine der Aussagen bloß ein Vorschlag ist; sonst unbekannt. */
+  /**
+   * F03 einer Ersatzmethode als Ziel nach dem Wechsel: nur, wenn keine der Aussagen bloß ein Vorschlag oder vorläufig
+   * (ki_geprueft, Datenbank 3.2.7: von einer KI geprüft, nicht fachlich) ist; sonst unbekannt.
+   */
   const f03Gesichert = (m: Pick<Methode3, 'merkmale'>): string[] | null => {
     const aussagen = f03Aussagen(m);
-    if (!aussagen.length || aussagen.some((a) => a.status === 'vorschlag')) return null;
+    if (!aussagen.length || aussagen.some((a) => a.status === 'vorschlag' || a.status === 'ki_geprueft')) return null;
     return ohneDoppelte(aussagen.map((a) => a.wert as string));
   };
   /** Bedarf, den eine Hilfe laut Tabelle deckt: Feld deckt, sonst bei Zeilenhilfen der Bedarf der Zeile; Matrixhilfen ohne Feld: keiner. */

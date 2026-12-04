@@ -11,7 +11,7 @@ type SichtId = fmt3.SichtId;
 /* ---------- Träger ---------- */
 
 /**
- * Klartext der Trägertypen (subject_types der Merkmale). Die Kennungen stammen aus merkmale_3.0.json; die deutschen
+ * Klartext der Trägertypen (subject_types der Merkmale). Die Kennungen stammen aus merkmale_3.2.json; die deutschen
  * Namen folgen den Definitionen der Merkmale in Taxonomie_F01_F55_3.0.md (z. B. F13/F14 „Personenmenge“, F43
  * „Ressourcenbindung“, F35 „Ablaufknoten“). Ein Typ ohne Eintrag erscheint mit seiner Kennung.
  */
@@ -160,11 +160,11 @@ export function bestand(b: Pick<Bundle, 'methoden'>): Bestand {
   let geprueft = 0;
   let hart = 0;
   let weich = 0;
-  const suchfaehig: Record<string, number> = { pilot: 0, vorschlag: 0, nein: 0 };
+  const suchfaehig: Record<string, number> = Object.fromEntries(fmt3.SUCHSTAENDE.map((s) => [s, 0]));
   let kp = 0;
   let alsHilfe = 0;
   for (const m of b.methoden) {
-    suchfaehig[m.suchfaehig] = (suchfaehig[m.suchfaehig] ?? 0) + 1;
+    suchfaehig[fmt3.suchstand(m)]++;
     kp += m.kuration_offen.length;
     if (m.kuration_offen.some((k) => /^Als Hilfe/.test(k))) alsHilfe++;
     for (const a of m.merkmale) {
@@ -260,7 +260,7 @@ export function werttypKlartext(m: fmt3.Merkmal3, b: Pick<Bundle, 'vokabulare'>)
 /* ---------- Oberflächenregeln ---------- */
 
 /**
- * Prüft einen Text auf verbotene Wendungen (ui_texte_3.0.json): Wortanfang gleich der Wendung, auch in
+ * Prüft einen Text auf verbotene Wendungen (ui_texte_3.1.json): Wortanfang gleich der Wendung, auch in
  * Zusammensetzungen am Wortende („Lernwirksamkeit“) und mit Beugungsendung; erlaubte Ausnahmen werden vorher
  * entfernt. Liefert die gefundenen Stellen.
  */

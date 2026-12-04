@@ -1,0 +1,188 @@
+{
+ "id": "fmt-auftragsregeln",
+ "version": "3.2.0",
+ "stand": "2026-12-04",
+ "grundlage": "regeln/baukasten_regeln_3.1.json (K1–K16, D1–D7 unverändert)",
+ "staende": [
+  "genannt",
+  "abgeleitet",
+  "angenommen",
+  "egal",
+  "unbekannt"
+ ],
+ "ursachen": [
+  "widerspruch",
+  "angabe",
+  "entscheidung",
+  "entwurf",
+  "katalog"
+ ],
+ "stufen": [
+  "idee",
+  "skizze",
+  "teilplan",
+  "plan"
+ ],
+ "pruefbereich_ohne_anzahl": [
+  1,
+  60
+ ],
+ "hoechstens_werte": 100,
+ "fragen": {
+  "handlungen": "Was sollen die Lernenden am Ende selbst tun können?",
+  "zeit": "Wie viel Zeit steht zur Verfügung?",
+  "anzahl": "Wie viele Lernende nehmen teil?",
+  "ressource": "Ist das vorhanden, und wie oft: {was}?",
+  "teilgruppen": "Wie viele Lernende gehören zu {was}?",
+  "abstaende": "An welchen Tagen liegen die Phasen?",
+  "phasen": "Wie verteilen sich die Schritte und die Zeit auf die Phasen?",
+  "widerspruch": "Zu {was} stehen verschiedene Angaben. Welche gilt?",
+  "entscheidung": "Wie soll hier entschieden werden: {was}?"
+ },
+ "fragenfolge_bei_gleichstand": [
+  "widerspruch",
+  "handlungen",
+  "zeit",
+  "anzahl",
+  "ressource",
+  "teilgruppen",
+  "entscheidung",
+  "phasen",
+  "abstaende"
+ ],
+ "regeln": [
+  {
+   "id": "AU1",
+   "titel": "Herkunft",
+   "regel": "Jede Angabe nennt ihre Herkunft (statement_status). Freigegeben und nicht bekannt haben keinen Wert.",
+   "ergebnis": "Eingabefehler"
+  },
+  {
+   "id": "AU2",
+   "titel": "Beleg",
+   "regel": "Was aus einem Text stammt, hat einen wörtlichen Beleg; jede Zahl steht im Beleg oder ist nach derivation_rules berechnet und wird nachgerechnet. Ob die Zuordnung einer Wendung zu einem Begriff (etwa einer Handlung) fachlich stimmt, prüft die Regel nicht.",
+   "ergebnis": "Eingabefehler"
+  },
+  {
+   "id": "AU3",
+   "titel": "Fehlendes",
+   "regel": "Fehlt Anzahl, Zeit, Phase, Zielhandlung, Teilgruppengröße oder Ablauf, bleibt der Punkt offen. Nichts wird ergänzt; ohne diese Angaben gibt es keine Zusage.",
+   "ergebnis": "offen"
+  },
+  {
+   "id": "AU4",
+   "titel": "Annahmen",
+   "regel": "Annahmen und angenommene Bindungen wirken nur in der Vorschau. Solange eine Annahme unbestätigt ist, gibt es keine Zusage.",
+   "ergebnis": "offen"
+  },
+  {
+   "id": "AU5",
+   "titel": "Spannen",
+   "regel": "Eine Spanne der Anzahl wird Wert für Wert geprüft, eine Spanne der Zeit an beiden Grenzen. Fehlt die Anzahl, wird im technischen Bereich 1 bis 60 geprüft. Nur was für alle Werte gleich ausfällt, gilt; sonst offen mit den Bereichen ohne Konflikt; sind nur Katalogwerte offen, mit den erfüllten Bereichen.",
+   "ergebnis": "offen"
+  },
+  {
+   "id": "AU6",
+   "titel": "Widerspruch",
+   "regel": "Verschiedene gesicherte Angaben zu einem Feld werden nicht entschieden, sondern als Widerspruch ausgewiesen und zuerst erfragt.",
+   "ergebnis": "offen"
+  },
+  {
+   "id": "AU7",
+   "titel": "Ausschluss und Wunsch",
+   "regel": "Ein ausgeschlossener Baustein (auch als Variante oder Teil), eine ausgeschlossene Sozialform oder Ressource im Ablauf ist ein Konflikt, bei ungeprüftem Katalogwert offen. Ein gewünschter Baustein, der fehlt, ist offen.",
+   "ergebnis": "konflikt oder offen"
+  },
+  {
+   "id": "AU8",
+   "titel": "Nicht Prüfbares",
+   "regel": "Angaben ohne Prüfregel (Thema, Bildungsstufe, freie Wünsche, Vorwissen) bleiben wörtlich sichtbar und gelten nie als erfüllt.",
+   "ergebnis": "Ausgabe nicht_geprueft"
+  },
+  {
+   "id": "AU9",
+   "titel": "Rückfrage",
+   "regel": "Gefragt wird zuerst, was die meisten Befunde offen hält, höchstens drei weitere werden genannt. Keine Frage nach Katalogwerten, Freigegebenem, Unbekanntem oder Ausgeschlossenem. Rückfragen enthalten keinen vorbelegten Wert.",
+   "ergebnis": "Ausgabe naechste_frage"
+  },
+  {
+   "id": "AU10",
+   "titel": "Ursache",
+   "regel": "Jeder offene Befund nennt, wer ihn schließen kann (open_causes).",
+   "ergebnis": "Ausgabe ursache"
+  },
+  {
+   "id": "AU11",
+   "titel": "Nicht erfasster Bedarf",
+   "regel": "Der Katalog erfasst je Baustein nur Lese- und Schreibbedarf. Für jeden anderen Bedarf einer Teilgruppe, den kein Baustein ihres Wegs nennt, ist K14 offen (Katalog) und die Teilgruppe zu klären.",
+   "ergebnis": "offen"
+  },
+  {
+   "id": "AU12",
+   "titel": "Mehrere Termine",
+   "regel": "Ist die Zeit als Anzahl mal Minuten berechnet und sind keine Phasen genannt, bleibt K2 für eine Aktivität offen, die länger ist als ein Termin; gefragt wird nach den Phasen. Eine Reihe ist ausgenommen.",
+   "ergebnis": "offen"
+  },
+  {
+   "id": "AU13",
+   "titel": "Ressource ohne Zahl",
+   "regel": "Die Kapazität darf je_person (so viele wie Lernende) oder vorhanden (mindestens eins) sein. Reicht bei vorhanden eins nicht, bleibt K3 offen mit Rückfrage, nie ein Konflikt.",
+   "ergebnis": "offen oder erfuellt"
+  },
+  {
+   "id": "K17",
+   "titel": "Wechselzeit",
+   "regel": "Nennt die Lehrkraft eine Wechselzeit, wird sie vor jeder Verwendung angesetzt, die in ihrer Phase nicht die erste ist. Ohne Angabe kein Befund und kein Standardwert.",
+   "ergebnis": "konflikt, offen oder erfuellt"
+  },
+  {
+   "id": "K18",
+   "titel": "Abstand",
+   "regel": "Verlangte Tage zwischen zwei Verwendungen werden gegen die Tage ihrer Phasen geprüft; fehlt ein Tag, offen. Eine Wiederholung mit Abstand innerhalb einer Phase ist offen.",
+   "ergebnis": "konflikt, offen oder erfuellt"
+  },
+  {
+   "id": "K19",
+   "titel": "Methode über mehrere Phasen",
+   "regel": "Verwendungen mit demselben Einsatz sind Abschnitte einer einzigen Durchführung. Sie können in verschiedenen Phasen, Plätzen und Lernfunktionen liegen, andere Verwendungen dürfen dazwischen stehen. Geprüft werden alle Bedingungen der Methode in jedem Abschnitt (soweit nicht örtlich gebunden), die Mindestdauer nur über alle Abschnitte zusammen. Offen bei nur einem Abschnitt, fehlender Dauer oder verschiedenen Wegen; dann gilt auch die Lernhandlung der Methode nicht als ausgeführt. Bausteine mit eigenen Teilen ordnen ihre Teile über phasen zu.",
+   "ergebnis": "konflikt, offen oder erfuellt"
+  }
+ ],
+ "hinweise": [
+  {
+   "id": "H1",
+   "titel": "Gemischtes Vorwissen",
+   "ausloeser": "Gemischtes Vorwissen ist genannt, aber kein Weg, keine Auswahl und keine Anpassung unterscheidet sich danach.",
+   "grundlage": "10.1016/j.learninstruc.2025.102142",
+   "wirkung": "keine"
+  },
+  {
+   "id": "H2",
+   "titel": "Feste Aufteilung",
+   "ausloeser": "Dieselbe Aufteilung in Teilgruppen gilt an mehreren Stellen ohne Mischung.",
+   "grundlage": "10.1016/j.edurev.2018.02.002; 10.14786/flr.v11i1.1079; gegenläufig 10.3102/00346543066004423",
+   "wirkung": "keine"
+  },
+  {
+   "id": "H3",
+   "titel": "Kern geändert",
+   "ausloeser": "Eine verwendete Variante ändert konstitutive Felder der Basis.",
+   "grundlage": "10.1016/j.ijer.2020.101534",
+   "wirkung": "keine"
+  },
+  {
+   "id": "H4",
+   "titel": "Wechsel ohne Wechselzeit",
+   "ausloeser": "Zahl der Wechsel je Phase und verbleibende Reserve, ohne Schwelle.",
+   "grundlage": "10.12973/eu-jer.2.4.167; 10.1037/0022-3514.67.3.366",
+   "wirkung": "keine"
+  },
+  {
+   "id": "H5",
+   "titel": "Methode länger als ihre Phase",
+   "ausloeser": "Die Mindestdauer einer Verwendung ist länger als ihre Phase; sie lässt sich als Einsatz mit Abschnitten verteilen.",
+   "grundlage": "Rechnung aus Katalogdauer und Phase",
+   "wirkung": "keine"
+  }
+ ]
+}

@@ -15,10 +15,10 @@ const D = loadFmtData(DATA);
 const alleAussagen = F3.methoden.flatMap((m) => m.merkmale.map((a) => ({ kennung: m.kennung, ...a })));
 
 describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
-  it('lädt Version 3.0.0 und die Prüfsumme des Referenzpakets; Paket- und Datenversion der App sind 3.0.0', () => {
-    expect(F3.version).toBe('3.0.0');
-    expect(D.VERSION).toBe('3.0.0');
-    expect((JSON.parse(fs.readFileSync(path.join(DATA, '..', 'package.json'), 'utf8')) as { version: string }).version).toBe('3.0.0');
+  it('lädt Version 3.2.8 und die Prüfsumme des Referenzpakets; Paket- und Datenversion der App sind 3.2.8', () => {
+    expect(F3.version).toBe('3.2.8');
+    expect(D.VERSION).toBe('3.2.8');
+    expect((JSON.parse(fs.readFileSync(path.join(DATA, '..', 'package.json'), 'utf8')) as { version: string }).version).toBe('3.2.8');
     expect(F3.referenzSha256).toBe('3859b89d402443c836d33b1ab6af53b8af61f59a99295e754791a94a987b7c8b');
     expect(fs.readFileSync(path.join(DATA, 'fmt3', 'REFERENZ.sha256'), 'utf8')).toContain(
       '3859b89d402443c836d33b1ab6af53b8af61f59a99295e754791a94a987b7c8b'
@@ -52,8 +52,11 @@ describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
   it('zusammengesetzt ergibt die gelieferte Methodendatenbank (sha256 der Lieferung)', () => {
     const { reihenfolge, lieferung, ...kopf } = F3.kopf;
     const roh = (k: string) => JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'methoden', `${k}.json`), 'utf8')) as unknown;
-    const ganz = { ...kopf, methoden: reihenfolge.map(roh) };
-    const sha = crypto.createHash('sha256').update(JSON.stringify(ganz, null, 1)).digest('hex');
+    // Schlüssel in der Reihenfolge der Lieferung (methoden steht dort vor rahmen und grundlage).
+    const alle: Record<string, unknown> = { ...kopf, methoden: reihenfolge.map(roh) };
+    const ganz = Object.fromEntries((lieferung.schluessel ?? Object.keys(alle)).map((k) => [k, alle[k]]));
+    // Die Lieferung 3.2.7 endet mit einem Zeilenumbruch.
+    const sha = crypto.createHash('sha256').update(JSON.stringify(ganz, null, 1) + '\n').digest('hex');
     expect(sha).toBe(lieferung.sha256);
   });
 
@@ -68,19 +71,31 @@ describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
     expect(F3.sichten.assignments.length).toBe(55);
   });
 
-  it('36 Vokabulare wie im Register', () => {
-    const register = JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'vokabulare', 'vokabulare_3.0.json'), 'utf8')) as {
+  it('54 Vokabulare wie im Register 3.2', () => {
+    const register = JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'vokabulare', 'vokabulare_3.2.json'), 'utf8')) as {
       vocabularies: { id: string }[];
     };
-    expect(F3.vokabulare.length).toBe(36);
+    expect(F3.vokabulare.length).toBe(54);
     expect(F3.vokabulare.map((v) => v.id).sort()).toEqual(register.vocabularies.map((v) => v.id).sort());
   });
 
-  it('jede Aussage nennt ein Merkmal der Taxonomie; 6.011 Aussagen', () => {
+  it('jede Aussage nennt ein Merkmal der Taxonomie; 10.968 Aussagen (Kopf zählt den Stand 3.1 mit 9.439)', () => {
     const ids = new Set(F3.merkmale.map((m) => m.id));
     expect(alleAussagen.filter((a) => !ids.has(a.merkmal))).toEqual([]);
-    expect(alleAussagen.length).toBe(6011);
-    expect(F3.kopf.zaehlung.aussagen).toBe(6011);
+    expect(alleAussagen.length).toBe(10968);
+    expect(F3.kopf.zaehlung.aussagen).toBe(9439);
+  });
+
+  it('Datenbank 3.2.7: Lernhandlung (F03) bei 313 Methoden, alle neuen Aussagen ki_geprueft und unreviewed', () => {
+    expect(F3.kopf.version).toBe('3.2.7');
+    expect(F3.methoden.filter((m) => m.merkmale.some((a) => a.merkmal === 'F03')).length).toBe(313);
+    const ki = alleAussagen.filter((a) => a.status === 'ki_geprueft');
+    expect(ki.length).toBe(2196);
+    expect(alleAussagen.every((a) => a.review === 'unreviewed')).toBe(true);
+    for (const m of F3.methoden) {
+      expect(m.ki_kuration?.status, m.kennung).toBe('ki_geprueft');
+      expect(m.ki_kuration?.review, m.kennung).toBe('unreviewed');
+    }
   });
 
   it('Suchfähigkeit 22 Pilot / 50 Vorschlag / 242 nein', () => {

@@ -1,0 +1,47 @@
+{
+ "id": "parallel_modes",
+ "version": "3.1.0",
+ "label_de": "Arten der Parallelität",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "structural",
+ "notes_de": "Planwert im Feld modus.",
+ "terms": [
+  {
+   "id": "parallel.teilgruppen",
+   "pref_label_de": "Benannte Teilgruppen",
+   "definition_de": "Benannte Teilgruppen und der Rest arbeiten gleichzeitig auf zugewiesenen Wegen.",
+   "counterexample_de": "Eine Person ist zwei gleichzeitigen Wegen zugewiesen.",
+   "aliases": [],
+   "distinctions_de": "Die Zuweisung ist Teil des Plans.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "parallel.aufteilung",
+   "pref_label_de": "Gleichmäßige Aufteilung",
+   "definition_de": "Die anwesenden Personen verteilen sich gleichmäßig auf die Wege; wer welchen Weg geht, ist offen.",
+   "counterexample_de": "Ein Ziel gilt als erreicht, weil es auf einem der Wege vorkommt.",
+   "aliases": [],
+   "distinctions_de": "Gesichert ist nur, was jeder Weg enthält.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "parallel.rotation",
+   "pref_label_de": "Rotation",
+   "definition_de": "Alle Personen durchlaufen alle Wege reihum in gleich langen Runden.",
+   "counterexample_de": "Einzelne Gruppen lassen Wege aus.",
+   "aliases": [],
+   "distinctions_de": "Auslassen ist flow.select.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  }
+ ]
+}

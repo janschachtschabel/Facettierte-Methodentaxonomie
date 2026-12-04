@@ -249,7 +249,7 @@ function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string, 
     lines.push('## 2. Zielkonflikte & Auflösungsstrategien', `*${MATRIX_HINWEIS}*`);
     for (const k of res.konflikte) {
       lines.push(
-        `- **${k.measureName}** (hilft: ${k.staerkendFuer.map((x) => `${x.label} +${x.normalizedScore}%`).join(', ')} · hemmt: ${k.hemmendFuer.map((x) => `${x.label} ${x.normalizedScore}%`).join(', ')})  \n  → *Lösung:* ${k.aufloesungsstrategie}`
+        `- **${k.measureName}** (hilft: ${k.staerkendFuer.map((x) => `${x.label} +${x.normalizedScore}%`).join(', ')} · hemmt: ${k.hemmendFuer.map((x) => `${x.label} ${x.ausgeschlossen ? 'ausgeschlossen (Zugang)' : `${x.normalizedScore}%`}`).join(', ')})  \n  → *Lösung:* ${k.aufloesungsstrategie}`
       );
     }
     lines.push('');
@@ -261,7 +261,7 @@ function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string, 
       lines.push(`- **${m.name}** (+${m.normalizedScore} %): ${m.meta.umsetzungsimpuls}`);
     }
     if (tg.vermeiden.length) {
-      lines.push(`- *Vermeiden:* ${tg.vermeiden.map((v) => `${v.name} (${v.normalizedScore} %)`).join('; ')}`);
+      lines.push(`- *Vermeiden:* ${tg.vermeiden.map((v) => `${v.name} (${v.relevanz === 'ausgeschlossen' ? 'ausgeschlossen: Zugang' : `${v.normalizedScore} %`})`).join('; ')}`);
     }
     lines.push('');
   }
@@ -1145,7 +1145,7 @@ export function SzenarioPruefung() {
                             ✓ Hilft: {k.staerkendFuer.map((x) => `${x.label} (+${x.normalizedScore} %)`).join(', ')}
                           </span>
                           <span className="diff-pill diff-pill-neg">
-                            ⚠ Hemmt: {k.hemmendFuer.map((x) => `${x.label} (${x.normalizedScore} %)`).join(', ')}
+                            ⚠ Hemmt: {k.hemmendFuer.map((x) => `${x.label} (${x.ausgeschlossen ? 'ausgeschlossen: Zugang' : `${x.normalizedScore} %`})`).join(', ')}
                           </span>
                         </div>
                         <p style={{ margin: 0, fontSize: 14, lineHeight: 1.5 }}>
@@ -1197,7 +1197,7 @@ export function SzenarioPruefung() {
                       {tg.vermeiden.length > 0 && (
                         <div style={{ marginTop: 4, paddingTop: 8, borderTop: '1px solid var(--rule)', fontSize: 13, color: 'var(--err)' }}>
                           <strong>Eher vermeiden:</strong>{' '}
-                          {tg.vermeiden.map((v) => `${v.name} (${v.normalizedScore} %)`).join(' · ')}
+                          {tg.vermeiden.map((v) => `${v.name} (${v.relevanz === 'ausgeschlossen' ? 'ausgeschlossen: Zugang' : `${v.normalizedScore} %`})`).join(' · ')}
                         </div>
                       )}
                     </article>

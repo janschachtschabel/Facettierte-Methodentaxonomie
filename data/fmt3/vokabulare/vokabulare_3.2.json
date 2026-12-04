@@ -1,5 +1,5 @@
 {
- "version": "3.0.0",
+ "version": "3.2.0",
  "registry_sha256": "0d71e3eeac0ad5c57ebc9bd4968f8515f3644d855e43c930d67a7ccd75c46b1d",
  "vocabularies": [
   {
@@ -1752,12 +1752,12 @@
   },
   {
    "id": "workflow_operators",
-   "version": "3.0.0",
+   "version": "3.1.0",
    "label_de": "Grundoperatoren eines Ablaufs",
    "closure": "extensible",
-   "max_terms_in_this_release": 4,
+   "max_terms_in_this_release": 6,
    "default_decision_use": "descriptive",
-   "notes_de": "",
+   "notes_de": "3.1: flow.select und flow.any_order ergänzt; die vier Operatoren aus 3.0 sind unverändert.",
    "terms": [
     {
      "id": "flow.sequence",
@@ -1829,6 +1829,30 @@
      "review_status": "proposal_unreviewed",
      "source_refs": [
       "architecture"
+     ]
+    },
+    {
+     "id": "flow.select",
+     "pref_label_de": "Auswahl mehrerer Wege",
+     "definition_de": "Unter den angegebenen Bedingungen werden mindestens min und höchstens max der bezeichneten Wege ausgeführt; min 0 heißt optional.",
+     "counterexample_de": "Eine Wahl zwischen genau zwei Wegen wird als Auswahl mehrerer Wege geführt.",
+     "aliases": [],
+     "distinctions_de": "Genau ein Weg ist flow.choice. Wer entscheidet, ist anzugeben (F17).",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "flow.any_order",
+     "pref_label_de": "Freie Reihenfolge",
+     "definition_de": "Alle bezeichneten Kinder werden innerhalb einer Phase ausgeführt; welche Reihenfolge gilt, steht nicht fest.",
+     "counterexample_de": "Ein Teil setzt das Ergebnis eines anderen Teils voraus, beide stehen in freier Reihenfolge.",
+     "aliases": [],
+     "distinctions_de": "Kein Teil zählt als Vorgänger eines anderen (K4). Gleichzeitigkeit ist flow.parallel.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
      ]
     }
    ]
@@ -3314,6 +3338,1140 @@
      "review_status": "proposal_unreviewed",
      "source_refs": [
       "feedback_audit_2026_11_29"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "parallel_modes",
+   "version": "3.1.0",
+   "label_de": "Arten der Parallelität",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "structural",
+   "notes_de": "Planwert im Feld modus.",
+   "terms": [
+    {
+     "id": "parallel.teilgruppen",
+     "pref_label_de": "Benannte Teilgruppen",
+     "definition_de": "Benannte Teilgruppen und der Rest arbeiten gleichzeitig auf zugewiesenen Wegen.",
+     "counterexample_de": "Eine Person ist zwei gleichzeitigen Wegen zugewiesen.",
+     "aliases": [],
+     "distinctions_de": "Die Zuweisung ist Teil des Plans.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "parallel.aufteilung",
+     "pref_label_de": "Gleichmäßige Aufteilung",
+     "definition_de": "Die anwesenden Personen verteilen sich gleichmäßig auf die Wege; wer welchen Weg geht, ist offen.",
+     "counterexample_de": "Ein Ziel gilt als erreicht, weil es auf einem der Wege vorkommt.",
+     "aliases": [],
+     "distinctions_de": "Gesichert ist nur, was jeder Weg enthält.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "parallel.rotation",
+     "pref_label_de": "Rotation",
+     "definition_de": "Alle Personen durchlaufen alle Wege reihum in gleich langen Runden.",
+     "counterexample_de": "Einzelne Gruppen lassen Wege aus.",
+     "aliases": [],
+     "distinctions_de": "Auslassen ist flow.select.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "choice_holders",
+   "version": "3.1.0",
+   "label_de": "Entscheidende an einer Auswahl",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "structural",
+   "notes_de": "Planwert im Feld entscheidet; Kurzform zu F17.",
+   "terms": [
+    {
+     "id": "holder.lehrkraft",
+     "pref_label_de": "Lehrkraft",
+     "definition_de": "Die Lehrkraft trifft die Entscheidung im Ablauf.",
+     "counterexample_de": "Die Lehrkraft empfiehlt, die Lernenden entscheiden.",
+     "aliases": [],
+     "distinctions_de": "Ein Konflikt ist nur hier vermeidbar (K11).",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "holder.lernende",
+     "pref_label_de": "Lernende",
+     "definition_de": "Die Lernenden entscheiden; jeder mögliche Weg muss tragen.",
+     "counterexample_de": "Nur der gewünschte Weg wird geprüft.",
+     "aliases": [],
+     "distinctions_de": "Keine Aussage über die Güte der Wahl.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "holder.gemeinsam",
+     "pref_label_de": "Gemeinsam",
+     "definition_de": "Lehrkraft und Lernende entscheiden zusammen.",
+     "counterexample_de": "Die Lernenden werden nur informiert.",
+     "aliases": [],
+     "distinctions_de": "Zählt bei der Vermeidbarkeit wie Lehrkraft.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "grouping_rules",
+   "version": "3.1.0",
+   "label_de": "Regeln der Gruppenbildung",
+   "closure": "extensible",
+   "max_terms_in_this_release": 6,
+   "default_decision_use": "structural",
+   "notes_de": "Planwert im Feld gruppierung.regel (F18).",
+   "terms": [
+    {
+     "id": "grouping.zufaellig",
+     "pref_label_de": "Zufällig",
+     "definition_de": "Die Gruppen entstehen durch ein Zufallsverfahren.",
+     "counterexample_de": "Die Lehrkraft sortiert nach Vorwissen.",
+     "aliases": [],
+     "distinctions_de": "Geprüft wird nur, ob die Größen aufgehen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "grouping.heterogen",
+     "pref_label_de": "Heterogen",
+     "definition_de": "Die Gruppen sind nach einem benannten Merkmal gemischt.",
+     "counterexample_de": "Das Merkmal ist nicht benannt.",
+     "aliases": [],
+     "distinctions_de": "Keine Aussage über einzelne Lernende.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "grouping.homogen",
+     "pref_label_de": "Homogen",
+     "definition_de": "Die Gruppen sind nach einem benannten Merkmal ähnlich.",
+     "counterexample_de": "Das Merkmal ist nicht benannt.",
+     "aliases": [],
+     "distinctions_de": "Keine Aussage über die Wirkung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "grouping.frei",
+     "pref_label_de": "Frei gewählt",
+     "definition_de": "Die Gruppen bilden sich ohne vorgegebene Regel.",
+     "counterexample_de": "Es gibt eine feste Sitzordnung als Vorgabe.",
+     "aliases": [],
+     "distinctions_de": "Größen gelten trotzdem.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "grouping.neu_mischen",
+     "pref_label_de": "Neu mischen",
+     "definition_de": "Die Gruppen werden aus einer früheren Gruppierung so gemischt, dass Mitglieder verschiedener Gruppen zusammenkommen.",
+     "counterexample_de": "Dieselben Gruppen arbeiten weiter.",
+     "aliases": [],
+     "distinctions_de": "Verlangt einen Bezug auf die frühere Gruppierung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "grouping.zurueck_zu",
+     "pref_label_de": "Zurück zu früherer Gruppierung",
+     "definition_de": "Eine frühere Gruppierung wird wiederhergestellt.",
+     "counterexample_de": "Es entstehen neue Gruppen.",
+     "aliases": [],
+     "distinctions_de": "Verlangt einen Bezug auf die frühere Gruppierung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "artifact_reach",
+   "version": "3.1.0",
+   "label_de": "Reichweite eines Artefakts",
+   "closure": "extensible",
+   "max_terms_in_this_release": 2,
+   "default_decision_use": "structural",
+   "notes_de": "Planwert im Feld produziert.reichweite (F36).",
+   "terms": [
+    {
+     "id": "reach.eigen",
+     "pref_label_de": "Nur für die Erzeugenden",
+     "definition_de": "Das Artefakt steht den Personen zur Verfügung, die es erzeugt haben.",
+     "counterexample_de": "Ein eigenes Blatt gilt als Anschluss für alle.",
+     "aliases": [],
+     "distinctions_de": "Geprüft wird je Person (K4).",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "reach.gemeinsam",
+     "pref_label_de": "Für alle",
+     "definition_de": "Das Artefakt steht allen Personen des Plans zur Verfügung.",
+     "counterexample_de": "Ein Plakat hängt nur im Nebenraum einer Gruppe.",
+     "aliases": [],
+     "distinctions_de": "Keine Aussage über seine Qualität.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "participation_modes",
+   "version": "3.1.0",
+   "label_de": "Beteiligung an einer Verwendung",
+   "closure": "extensible",
+   "max_terms_in_this_release": 2,
+   "default_decision_use": "structural",
+   "notes_de": "Planwert im Feld beteiligung (F05, F06).",
+   "terms": [
+    {
+     "id": "participation.ausfuehren",
+     "pref_label_de": "Ausführen",
+     "definition_de": "Die anwesenden Personen führen die Handlungen des Bausteins selbst aus.",
+     "counterexample_de": "Die Personen schauen nur zu.",
+     "aliases": [],
+     "distinctions_de": "Nur Ausführen zählt für die Zielhandlung (K5).",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "participation.beobachten",
+     "pref_label_de": "Beobachten",
+     "definition_de": "Die anwesenden Personen verfolgen die Ausführung, ohne sie selbst zu leisten.",
+     "counterexample_de": "Beobachten ist selbst die verlangte Handlung; dann gehört es als Handlung in den Baustein.",
+     "aliases": [],
+     "distinctions_de": "Ersetzt nie die Zielhandlung (D6).",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "variant_effects",
+   "version": "3.1.0",
+   "label_de": "Wirkung einer Variante auf die Identität",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "structural",
+   "notes_de": "Rückgabewert von variantenwirkung.",
+   "terms": [
+    {
+     "id": "variant.variante",
+     "pref_label_de": "Variante",
+     "definition_de": "Nur variable Felder weichen von der Basis ab.",
+     "counterexample_de": "Ein konstitutives Feld ist geändert.",
+     "aliases": [],
+     "distinctions_de": "Der Prüfstand der Basis geht nicht über.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "variant.konstitutiv",
+     "pref_label_de": "Konstitutive Änderung",
+     "definition_de": "Mindestens ein konstitutives Feld, der Ablauf oder ein Anschluss weicht ab.",
+     "counterexample_de": "Nur die Dauer weicht ab.",
+     "aliases": [],
+     "distinctions_de": "Die Identität ist fachlich neu zu prüfen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "variant.neues_muster",
+     "pref_label_de": "Neues Muster",
+     "definition_de": "Mindestens eine Handlung der Basis entfällt.",
+     "counterexample_de": "Eine Handlung kommt hinzu.",
+     "aliases": [],
+     "distinctions_de": "Der Bezug zur Basis bleibt nur als Herkunft.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "finding_results",
+   "version": "3.1.0",
+   "label_de": "Ergebnis eines Befunds",
+   "closure": "closed",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "structural",
+   "notes_de": "Planwert im Feld befunde.ergebnis.",
+   "terms": [
+    {
+     "id": "finding.erfuellt",
+     "pref_label_de": "Erfüllt",
+     "definition_de": "Die Regel ist im angegebenen Umfang nachgewiesen.",
+     "counterexample_de": "Eine Angabe fehlt.",
+     "aliases": [],
+     "distinctions_de": "Keine Aussage über Lernwirksamkeit.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "finding.offen",
+     "pref_label_de": "Offen",
+     "definition_de": "Eine Angabe fehlt, ist ungeprüft oder gilt nur bei bestimmten Entscheidungen.",
+     "counterexample_de": "Eine festgelegte Angabe widerspricht der Regel.",
+     "aliases": [],
+     "distinctions_de": "Fehlend ist weder erfüllt noch widerlegt.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "finding.konflikt",
+     "pref_label_de": "Konflikt",
+     "definition_de": "Festgelegte oder geprüfte Angaben widersprechen der Regel.",
+     "counterexample_de": "Ein ungeprüfter Katalogwert widerspricht der Regel.",
+     "aliases": [],
+     "distinctions_de": "Kein Befund heißt nicht anwendbar.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan_status",
+   "version": "3.1.0",
+   "label_de": "Status eines Plans",
+   "closure": "closed",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "structural",
+   "notes_de": "Rückgabewert status.",
+   "terms": [
+    {
+     "id": "plan.geprueft",
+     "pref_label_de": "Im geprüften Umfang durchführbar",
+     "definition_de": "Kein Befund ist offen oder ein Konflikt, und alle Bausteine sind geprüft.",
+     "counterexample_de": "Ein Baustein ist ungeprüft.",
+     "aliases": [],
+     "distinctions_de": "Nur dann kann full_plan_validated wahr sein.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "plan.bedingt",
+     "pref_label_de": "Bedingt",
+     "definition_de": "Es gibt offene Punkte, aber keinen Konflikt.",
+     "counterexample_de": "Eine festgelegte Dauer überschreitet die Phase.",
+     "aliases": [],
+     "distinctions_de": "Ein Teilplan mit benannten offenen Punkten (K7).",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "plan.konflikt",
+     "pref_label_de": "Konflikt",
+     "definition_de": "Mindestens ein Befund ist ein Konflikt.",
+     "counterexample_de": "Nur ungeprüfte Angaben sprechen dagegen.",
+     "aliases": [],
+     "distinctions_de": "Der Plan bleibt lesbar; nichts wird repariert.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "subgroup_status",
+   "version": "3.1.0",
+   "label_de": "Stand einer Teilgruppe",
+   "closure": "closed",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "structural",
+   "notes_de": "Rückgabewert teilgruppen.stand (D7).",
+   "terms": [
+    {
+     "id": "subgroup.gestuetzt",
+     "pref_label_de": "Gestützt",
+     "definition_de": "Zielerhaltung, Durchführbarkeit und belegte fachliche Eignung gelten an jeder Verwendung.",
+     "counterexample_de": "Eine Verwendung ist ohne Anpassung geblieben.",
+     "aliases": [],
+     "distinctions_de": "Keine Eignungsaussage über Personen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "subgroup.zu_klaeren",
+     "pref_label_de": "Zu klären",
+     "definition_de": "Mindestens eine Voraussetzung ist offen oder nicht belegt.",
+     "counterexample_de": "Es gibt keine zulässige Anpassung.",
+     "aliases": [],
+     "distinctions_de": "Die Gründe werden genannt.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "subgroup.nicht_gedeckt",
+     "pref_label_de": "Nicht gedeckt",
+     "definition_de": "Für mindestens einen Bedarf liegt an einer Verwendung keine zulässige Anpassung vor.",
+     "counterexample_de": "Eine Anpassung ist nur noch nicht belegt.",
+     "aliases": [],
+     "distinctions_de": "Andere Teilgruppen behalten ihren Stand.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adaptation_types",
+   "version": "3.1.0",
+   "label_de": "Arten der Anpassung",
+   "closure": "extensible",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "structural",
+   "notes_de": "Planwert im Feld anpassungen.art; Reihenfolge nach E50.",
+   "terms": [
+    {
+     "id": "adaptation.zugang",
+     "pref_label_de": "Zugang",
+     "definition_de": "Gleiche Handlung am gleichen Gegenstand über einen anderen Zugang (F25, F40).",
+     "counterexample_de": "Der Gegenstand wird vereinfacht.",
+     "aliases": [],
+     "distinctions_de": "Zuerst zu prüfen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "adaptation.unterstuetzung",
+     "pref_label_de": "Unterstützung",
+     "definition_de": "Eine Hilfe ermöglicht die Handlung, ohne sie zu übernehmen (F21, F22).",
+     "counterexample_de": "Die Hilfe übernimmt, was geübt oder geprüft wird.",
+     "aliases": [],
+     "distinctions_de": "Nach dem Zugang zu prüfen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "adaptation.rolle",
+     "pref_label_de": "Rolle",
+     "definition_de": "Eine Rolle trägt weiterhin zur verlangten Handlung bei (F16).",
+     "counterexample_de": "Die Rolle besteht nur im Zuschauen.",
+     "aliases": [],
+     "distinctions_de": "Passive Rollen sind kein Ersatz (D6).",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "adaptation.methodenwechsel",
+     "pref_label_de": "Methodenwechsel",
+     "definition_de": "Die Teilgruppe arbeitet mit einem anderen Baustein.",
+     "counterexample_de": "Der Wechsel steht vor der Prüfung von Zugang und Unterstützung.",
+     "aliases": [],
+     "distinctions_de": "Zuletzt zu prüfen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "granularity",
+   "version": "3.1.0",
+   "label_de": "Angebotsgröße eines Bausteins",
+   "closure": "extensible",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "structural",
+   "notes_de": "Planwert im Feld granularitaet (F46).",
+   "terms": [
+    {
+     "id": "granularity.activity",
+     "pref_label_de": "Aktivität",
+     "definition_de": "Ein Baustein, der üblicherweise innerhalb eines Termins abgeschlossen wird.",
+     "counterexample_de": "Ein Projekt über mehrere Wochen.",
+     "aliases": [],
+     "distinctions_de": "Aus der Reichweite 2.1 abgeleitet (r1, r2); keine Zeitgrenze.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "granularity.sequence",
+     "pref_label_de": "Sequenz",
+     "definition_de": "Ein Baustein aus mehreren aufeinander bezogenen Teilen.",
+     "counterexample_de": "Ein einzelner Arbeitsschritt.",
+     "aliases": [],
+     "distinctions_de": "Reichweite 2.1: r3.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "granularity.programme",
+     "pref_label_de": "Programm",
+     "definition_de": "Ein Baustein, der mehrere Sequenzen oder Termine umfasst.",
+     "counterexample_de": "Eine Stunde mit mehreren Phasen.",
+     "aliases": [],
+     "distinctions_de": "Reichweite 2.1: r4.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "differentiation_dimensions",
+   "version": "3.1.0",
+   "label_de": "Vorgesehene Differenzierung",
+   "closure": "extensible",
+   "max_terms_in_this_release": 8,
+   "default_decision_use": "descriptive",
+   "notes_de": "Klassifikation F47, aus dem Feld adaptivitaet der App 2.1.",
+   "terms": [
+    {
+     "id": "diff.uniform",
+     "pref_label_de": "Einheitlich",
+     "definition_de": "Die Beschreibung sieht keine Unterschiede zwischen Lernenden vor.",
+     "counterexample_de": "Es gibt zwei Aufgabenniveaus.",
+     "aliases": [],
+     "distinctions_de": "Schließt lokale Anpassungen nicht aus.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "diff.macro",
+     "pref_label_de": "Planung im Voraus",
+     "definition_de": "Unterschiede werden vor der Durchführung geplant.",
+     "counterexample_de": "Die Lehrkraft reagiert nur im Verlauf.",
+     "aliases": [],
+     "distinctions_de": "Keine geprüfte Anpassung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "diff.micro",
+     "pref_label_de": "Anpassung im Verlauf",
+     "definition_de": "Unterschiede entstehen während der Durchführung aus Beobachtung oder Rückmeldung.",
+     "counterexample_de": "Alle Unterschiede stehen vorher fest.",
+     "aliases": [],
+     "distinctions_de": "Keine geprüfte Anpassung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "diff.pace",
+     "pref_label_de": "Tempo",
+     "definition_de": "Lernende arbeiten in unterschiedlichem Tempo.",
+     "counterexample_de": "Die Zeit ist für alle fest getaktet.",
+     "aliases": [],
+     "distinctions_de": "Wartezeiten weist der Plan aus (K15).",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "diff.content",
+     "pref_label_de": "Inhalt",
+     "definition_de": "Lernende bearbeiten unterschiedliche Inhalte.",
+     "counterexample_de": "Alle lesen denselben Text.",
+     "aliases": [],
+     "distinctions_de": "Ob das Ziel gleich bleibt, prüft F50.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "diff.process",
+     "pref_label_de": "Prozess",
+     "definition_de": "Lernende gehen unterschiedliche Bearbeitungswege.",
+     "counterexample_de": "Der Weg ist vorgegeben.",
+     "aliases": [],
+     "distinctions_de": "Gleichwertigkeit ist offen (Q-D08).",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "diff.product",
+     "pref_label_de": "Produkt",
+     "definition_de": "Lernende erstellen unterschiedliche Produkte.",
+     "counterexample_de": "Alle geben dasselbe Produkt ab.",
+     "aliases": [],
+     "distinctions_de": "Ob das Ziel gleich bleibt, prüft F50.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "diff.udl",
+     "pref_label_de": "Mehrere Zugänge von Anfang an",
+     "definition_de": "Die Beschreibung sieht mehrere Zugänge, Darstellungen oder Ausdrucksformen für alle vor.",
+     "counterexample_de": "Ein Zugang wird nur auf Nachfrage geschaffen.",
+     "aliases": [],
+     "distinctions_de": "Keine Aussage über Barrierefreiheit im Einzelnen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sequencing_patterns",
+   "version": "3.1.0",
+   "label_de": "Anordnung von Lerngelegenheiten",
+   "closure": "extensible",
+   "max_terms_in_this_release": 6,
+   "default_decision_use": "descriptive",
+   "notes_de": "Klassifikation F47, aus dem Feld sequenz der App 2.1.",
+   "terms": [
+    {
+     "id": "seq.blocked",
+     "pref_label_de": "Geblockt",
+     "definition_de": "Gleichartige Aufgaben folgen aufeinander.",
+     "counterexample_de": "Aufgabentypen wechseln ab.",
+     "aliases": [],
+     "distinctions_de": "Gegenstück: verschachtelt.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "seq.interleaved",
+     "pref_label_de": "Verschachtelt",
+     "definition_de": "Verschiedenartige Aufgaben wechseln sich ab.",
+     "counterexample_de": "Ein Aufgabentyp wird vollständig vor dem nächsten geübt.",
+     "aliases": [],
+     "distinctions_de": "Kein Ablaufoperator.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "seq.massed",
+     "pref_label_de": "Massiert",
+     "definition_de": "Die Lerngelegenheiten liegen zeitlich dicht beieinander.",
+     "counterexample_de": "Zwischen den Gelegenheiten liegen Tage.",
+     "aliases": [],
+     "distinctions_de": "Abstände stehen in F39.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "seq.distributed",
+     "pref_label_de": "Verteilt",
+     "definition_de": "Die Lerngelegenheiten liegen zeitlich auseinander.",
+     "counterexample_de": "Alle Gelegenheiten liegen in einem Termin.",
+     "aliases": [],
+     "distinctions_de": "Abstände stehen in F39.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "seq.instruction_first",
+     "pref_label_de": "Erklärung zuerst",
+     "definition_de": "Eine Erklärung geht der Problembearbeitung voraus.",
+     "counterexample_de": "Lernende beginnen mit einem ungelösten Problem.",
+     "aliases": [],
+     "distinctions_de": "Keine Aussage über Vorzüge.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "seq.problem_first",
+     "pref_label_de": "Problem zuerst",
+     "definition_de": "Die Problembearbeitung geht der Erklärung voraus.",
+     "counterexample_de": "Die Erklärung steht am Anfang.",
+     "aliases": [],
+     "distinctions_de": "Keine Aussage über Vorzüge.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "learning_states",
+   "version": "3.1.0",
+   "label_de": "Erwarteter Lernstand",
+   "closure": "extensible",
+   "max_terms_in_this_release": 12,
+   "default_decision_use": "descriptive",
+   "notes_de": "Klassifikation F47 mit lage vorher oder nachher, aus vorbedingung und nachbedingung der App 2.1.",
+   "terms": [
+    {
+     "id": "state.prior_knowledge_activated",
+     "pref_label_de": "Vorwissen aktiviert",
+     "definition_de": "Vorhandenes Wissen zum Gegenstand wurde aufgerufen.",
+     "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+     "aliases": [],
+     "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "state.initial_unsecured",
+     "pref_label_de": "Erstes Wissen, ungesichert",
+     "definition_de": "Der Gegenstand wurde erstmals bearbeitet, eine Sicherung steht aus.",
+     "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+     "aliases": [],
+     "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "state.problem_explored",
+     "pref_label_de": "Problem erschlossen",
+     "definition_de": "Die Problemstellung wurde untersucht und beschrieben.",
+     "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+     "aliases": [],
+     "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "state.solution_attempts",
+     "pref_label_de": "Lösungsversuche liegen vor",
+     "definition_de": "Eigene Lösungsversuche zum Problem wurden unternommen.",
+     "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+     "aliases": [],
+     "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "state.concept_secured",
+     "pref_label_de": "Konzept gesichert",
+     "definition_de": "Ein Konzept wurde geklärt und festgehalten.",
+     "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+     "aliases": [],
+     "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "state.procedure_fluent",
+     "pref_label_de": "Verfahren geläufig",
+     "definition_de": "Ein Verfahren wurde bis zur geläufigen Ausführung geübt.",
+     "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+     "aliases": [],
+     "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "state.knowledge_consolidated",
+     "pref_label_de": "Wissen gefestigt",
+     "definition_de": "Bekanntes Wissen wurde wiederholt und gefestigt.",
+     "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+     "aliases": [],
+     "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "state.transfer_shown",
+     "pref_label_de": "Übertragung gezeigt",
+     "definition_de": "Wissen wurde auf eine neue Situation angewendet.",
+     "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+     "aliases": [],
+     "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "state.learning_reflected",
+     "pref_label_de": "Lernen reflektiert",
+     "definition_de": "Der eigene Lernprozess wurde betrachtet.",
+     "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+     "aliases": [],
+     "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "state.learning_diagnosed",
+     "pref_label_de": "Lernstand erhoben",
+     "definition_de": "Der Lernstand wurde erhoben und liegt vor.",
+     "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+     "aliases": [],
+     "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "state.misconceptions_visible",
+     "pref_label_de": "Fehlvorstellungen sichtbar",
+     "definition_de": "Abweichende Vorstellungen wurden geäußert und liegen vor.",
+     "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+     "aliases": [],
+     "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    },
+    {
+     "id": "state.performance_trained",
+     "pref_label_de": "Leistung trainiert",
+     "definition_de": "Eine Leistung wurde unter Prüfungsbedingungen geübt.",
+     "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+     "aliases": [],
+     "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.1"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "statement_status",
+   "version": "3.2.0",
+   "label_de": "Herkunft einer Angabe",
+   "closure": "closed",
+   "max_terms_in_this_release": 5,
+   "default_decision_use": "structural",
+   "notes_de": "Planwert im Feld stand einer Angabe.",
+   "terms": [
+    {
+     "id": "statement.genannt",
+     "pref_label_de": "Genannt",
+     "definition_de": "Die Angabe steht im Text der Lehrkraft oder wurde von ihr in ein Feld eingetragen.",
+     "counterexample_de": "Eine Klassenstärke, die zur Klassenstufe passt, aber nirgends steht.",
+     "aliases": [],
+     "distinctions_de": "Im Text braucht sie einen wörtlichen Beleg; Zahlen müssen im Beleg vorkommen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "statement.abgeleitet",
+     "pref_label_de": "Abgeleitet",
+     "definition_de": "Die Angabe folgt durch eine benannte Rechnung aus einem wörtlichen Beleg.",
+     "counterexample_de": "90 Minuten aus dem Wort Doppelstunde.",
+     "aliases": [],
+     "distinctions_de": "Zulässig sind nur Regeln aus derivation_rules; alles andere ist angenommen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "statement.angenommen",
+     "pref_label_de": "Angenommen",
+     "definition_de": "Die Angabe ist ein Vorschlag ohne Beleg, mit Begründung.",
+     "counterexample_de": "Eine Annahme, die wie eine Angabe der Lehrkraft geprüft wird.",
+     "aliases": [],
+     "distinctions_de": "Wirkt nur in der Vorschau; nie im gesicherten Stand.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "statement.egal",
+     "pref_label_de": "Freigegeben",
+     "definition_de": "Die Lehrkraft überlässt diese Entscheidung ausdrücklich.",
+     "counterexample_de": "Das Feld ist leer.",
+     "aliases": [],
+     "distinctions_de": "Löst keine Rückfrage aus; der Punkt bleibt offen, bis er entschieden ist.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "statement.unbekannt",
+     "pref_label_de": "Nicht bekannt",
+     "definition_de": "Die Lehrkraft sagt, dass sie es nicht weiß.",
+     "counterexample_de": "Das Feld ist leer.",
+     "aliases": [],
+     "distinctions_de": "Löst keine Rückfrage aus; der Punkt bleibt offen.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "open_causes",
+   "version": "3.2.0",
+   "label_de": "Ursache eines offenen Punkts",
+   "closure": "closed",
+   "max_terms_in_this_release": 5,
+   "default_decision_use": "structural",
+   "notes_de": "Planwert im Feld ursache eines offenen Befunds.",
+   "terms": [
+    {
+     "id": "cause.widerspruch",
+     "pref_label_de": "Widerspruch",
+     "definition_de": "Zu einem Feld stehen verschiedene gesicherte Angaben.",
+     "counterexample_de": "Eine Annahme weicht von einer Angabe ab.",
+     "aliases": [],
+     "distinctions_de": "Schließt die Lehrkraft; die Prüfung wählt nie.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "cause.angabe",
+     "pref_label_de": "Fehlende Angabe",
+     "definition_de": "Es fehlt eine Angabe, die die Lehrkraft machen kann.",
+     "counterexample_de": "Die Dauer einer Methode ist im Katalog unbekannt.",
+     "aliases": [],
+     "distinctions_de": "Schließt die Lehrkraft durch eine Antwort.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "cause.entscheidung",
+     "pref_label_de": "Offene Entscheidung",
+     "definition_de": "Das Ergebnis hängt von einer Entscheidung im Ablauf oder von einer unbestätigten Annahme ab.",
+     "counterexample_de": "Eine Zahl fehlt.",
+     "aliases": [],
+     "distinctions_de": "Schließt die Lehrkraft durch eine Wahl oder Bestätigung.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "cause.entwurf",
+     "pref_label_de": "Unfertiger Entwurf",
+     "definition_de": "Im Ablauf fehlt etwas, zum Beispiel ein Baustein, ein Anschluss oder eine Anpassung.",
+     "counterexample_de": "Die Lehrkraft hat die Zeit nicht genannt.",
+     "aliases": [],
+     "distinctions_de": "Schließt, wer den Ablauf entwirft.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "cause.katalog",
+     "pref_label_de": "Ungeprüfter Katalog",
+     "definition_de": "Das Ergebnis beruht auf fehlenden oder ungeprüften Werten eines Bausteins.",
+     "counterexample_de": "Die Lehrkraft hat einen Wert lokal festgelegt.",
+     "aliases": [],
+     "distinctions_de": "Schließt die Kuration; eine Frage an die Lehrkraft hilft nicht.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plan_stages",
+   "version": "3.2.0",
+   "label_de": "Bearbeitungsstand eines Auftrags",
+   "closure": "closed",
+   "max_terms_in_this_release": 4,
+   "default_decision_use": "structural",
+   "notes_de": "Abgeleiteter Wert im Feld stufe; nie gespeichert.",
+   "terms": [
+    {
+     "id": "stage.idee",
+     "pref_label_de": "Idee",
+     "definition_de": "Es gibt Angaben, aber keinen Ablauf.",
+     "counterexample_de": "Ein Ablauf mit leeren Plätzen.",
+     "aliases": [],
+     "distinctions_de": "Nächster Schritt ist die Wahl eines Bausteins oder Rahmens.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "stage.skizze",
+     "pref_label_de": "Skizze",
+     "definition_de": "Der Ablauf hat offene Pflichtplätze oder Schritte ohne Phase oder Dauer.",
+     "counterexample_de": "Alle Schritte stehen, nur die Anzahl fehlt.",
+     "aliases": [],
+     "distinctions_de": "Sagt nichts über die Güte des Entwurfs.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "stage.teilplan",
+     "pref_label_de": "Teilplan",
+     "definition_de": "Der Ablauf steht; Angaben, Entscheidungen oder Anschlüsse sind offen oder widersprechen sich.",
+     "counterexample_de": "Nur Katalogwerte sind ungeprüft.",
+     "aliases": [],
+     "distinctions_de": "Entspricht dem Teilplan nach K7.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "stage.plan",
+     "pref_label_de": "Plan",
+     "definition_de": "Offen sind höchstens ungeprüfte Katalogwerte.",
+     "counterexample_de": "Eine Annahme ist noch unbestätigt.",
+     "aliases": [],
+     "distinctions_de": "Keine Zusage; die gibt nur full_plan_validated.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "derivation_rules",
+   "version": "3.2.0",
+   "label_de": "Zulässige Ableitungen",
+   "closure": "closed",
+   "max_terms_in_this_release": 3,
+   "default_decision_use": "structural",
+   "notes_de": "Planwert im Feld regel.art einer abgeleiteten Angabe.",
+   "terms": [
+    {
+     "id": "derive.stunden_in_minuten",
+     "pref_label_de": "Stunden in Minuten",
+     "definition_de": "Eine Zahl von Zeitstunden mal 60.",
+     "counterexample_de": "Schulstunden, deren Länge je Schule verschieden ist.",
+     "aliases": [],
+     "distinctions_de": "Unterrichtsstunden sind eine Annahme.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "derive.summe",
+     "pref_label_de": "Summe",
+     "definition_de": "Summe aller im Beleg genannten Zahlen der Regel.",
+     "counterexample_de": "Summe mit einer nicht genannten Zahl.",
+     "aliases": [],
+     "distinctions_de": "Jeder Summand steht im Beleg.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
+     ]
+    },
+    {
+     "id": "derive.produkt",
+     "pref_label_de": "Produkt",
+     "definition_de": "Produkt zweier im Beleg genannter Zahlen.",
+     "counterexample_de": "Anzahl der Termine mal übliche Stundenlänge.",
+     "aliases": [],
+     "distinctions_de": "Beide Faktoren stehen im Beleg.",
+     "review_status": "proposal_unreviewed",
+     "source_refs": [
+      "fmt-3.2"
      ]
     }
    ]

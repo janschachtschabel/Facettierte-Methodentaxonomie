@@ -43,7 +43,7 @@ describe('Methodendetail nach FMT 3.0 (D10)', () => {
     const m = m3('gruppenpuzzle');
     zeigeMethode('gruppenpuzzle');
     const stand = screen.getByRole('region', { name: 'Stand im Modell FMT 3.0' });
-    expect(stand.textContent).toContain(fmt3.suchfaehigKlartext('pilot'));
+    expect(stand.textContent).toContain(fmt3.suchstandKlartext('pilot'));
     expect(stand.textContent).toContain(`${m.merkmale.length} Aussagen`);
     expect(stand.textContent).toContain(FMT3.uiTexte.datengrundlage['ungeprüft']);
     expect(stand.textContent).toContain('Alle Angaben ungeprüft');
@@ -51,11 +51,11 @@ describe('Methodendetail nach FMT 3.0 (D10)', () => {
     expect(stand.textContent).toContain(`${m.kuration_offen.length} offene Kurationspunkte`);
   });
 
-  it('Kopf: eine Lernhandlung als Vorschlag heißt „Vorschlag, ungeprüft“', () => {
+  it('Kopf: ein von der KI bestätigter Vorschlag heißt vorläufig', () => {
     zeigeMethode('egg-race');
     const stand = screen.getByRole('region', { name: 'Stand im Modell FMT 3.0' });
-    expect(stand.textContent).toContain(fmt3.suchfaehigKlartext('vorschlag'));
-    expect(stand.textContent).toContain('Lernhandlung: Ergebnis gestalten oder herstellen (Vorschlag, ungeprüft)');
+    expect(stand.textContent).toContain(fmt3.suchstandKlartext('vorlaeufig'));
+    expect(stand.textContent).toContain('Lernhandlung: Ergebnis gestalten oder herstellen, Untersuchung durchführen, Planen (vorläufig, von einer KI geprüft)');
   });
 
   it('Merkmale nach FMT 3.0: sechs Sichten in fester Reihenfolge mit W-Fragen, leere Sicht mit ehrlichem Satz', () => {
@@ -68,8 +68,10 @@ describe('Methodendetail nach FMT 3.0 (D10)', () => {
       const kasten = within(sec).getByRole('region', { name: FMT3.sichten.views[s].label });
       for (const w of FMT3.sichten.views[s].w) expect(kasten.textContent).toContain(`${w}?`);
     }
-    // gruppenpuzzle trägt keine Aussage zur Sicht „Rückmeldung und Beurteilung“.
-    const rueck = within(sec).getByRole('region', { name: 'Rückmeldung und Beurteilung' });
+    // gruppenbildung-zufall trägt keine Aussage zur Sicht „Rückmeldung und Beurteilung“.
+    cleanup();
+    zeigeMethode('gruppenbildung-zufall');
+    const rueck = within(sectionOf('Merkmale nach FMT 3.0')).getByRole('region', { name: 'Rückmeldung und Beurteilung' });
     expect(rueck.textContent).toContain('Für diese Sicht gibt es an der Methode noch keine Aussage.');
   });
 
@@ -238,25 +240,25 @@ describe('Katalog nach FMT 3.0', () => {
     expect(hinweis.textContent).toMatch(/ungeprüft/);
   }, 60_000);
 
-  it('Filter „Stand in FMT 3.0“: suchfähig Pilot, Lernhandlung als Vorschlag, ohne Lernhandlung', () => {
+  it('Filter „Stand in FMT 3.0“: Stand der Lernhandlung nach den Aussagen 3.2.7', () => {
     zeigeKatalog();
     fireEvent.click(screen.getByRole('button', { name: 'Tabelle' }));
     const sel = screen.getByLabelText('Stand in FMT 3.0') as HTMLSelectElement;
-    for (const s of ['pilot', 'vorschlag', 'nein'] as const) {
+    for (const s of fmt3.SUCHSTAENDE) {
       fireEvent.change(sel, { target: { value: s } });
-      expect(anzahl(), s).toBe(FMT3.methoden.filter((m) => m.suchfaehig === s).length);
+      expect(anzahl(), s).toBe(FMT3.methoden.filter((m) => !m.aufgegangenIn && fmt3.suchstand(m) === s).length);
       expect(screen.getByTestId('ort').textContent).toContain(`stand3=${s}`);
     }
   }, 60_000);
 
-  it('Kachel: Kennzeichnung der Lernhandlung in fester Höhe; Vorschläge als Vorschlag', () => {
+  it('Kachel: Kennzeichnung der Lernhandlung in fester Höhe; Vorschläge und KI-Kuration als vorläufig', () => {
     zeigeKatalog('/?lernhandlung=act.create');
     const karten = screen.getAllByRole('article');
     expect(karten.length).toBe(mitHandlung('act.create').size);
     const egg = karten.find((k) => k.textContent!.includes('Egg Race') || k.querySelector('a[href="/methoden/egg-race"]'))!;
     const lh = egg.querySelector('.method-card-lh') as HTMLElement;
     expect(lh.textContent).toContain('Ergebnis gestalten oder herstellen');
-    expect(lh.textContent).toContain('Vorschlag');
+    expect(lh.textContent).toContain('Lernhandlung (vorläufig):');
   }, 60_000);
 
   it('Filtergruppen nach den sechs Sichten, Facettenfilter als Altwerte gekennzeichnet; vorhandene Filter bleiben', () => {
@@ -312,8 +314,12 @@ describe('Vergleich nach FMT 3.0', () => {
     expect(f14.className).toContain('diff');
     for (const id of ['F37', 'F40', 'F41']) expect(within(tab).getByTestId(`vergleich-${id}`)).toBeTruthy();
     expect(within(tab).getByTestId('vergleich-F37').textContent).toContain('Minuten');
-    // Both carry no statement on feedback.
-    expect(tab.textContent).toContain('Für diese Sicht gibt es an beiden Methoden noch keine Aussage.');
+    // Seit Datenbank 3.2.7 tragen beide eine Aussage zur Rückmeldung; zwei Methoden ohne solche Aussage zeigen den Satz.
+    expect(tab.textContent).not.toContain('Für diese Sicht gibt es an beiden Methoden noch keine Aussage.');
+    cleanup();
+    CATALOG.comparePair = ['abc-liste', 'advance-organizer'];
+    zeigeVergleich();
+    expect(screen.getByRole('table', { name: 'Merkmale im Vergleich' }).textContent).toContain('Für diese Sicht gibt es an beiden Methoden noch keine Aussage.');
   });
 
   it('Termine (F39) und Schriftbedarf (F15) gehen in den Merkmalen auf; Fachbereich, Eignung, Evidenzbezug im Altbestand', () => {

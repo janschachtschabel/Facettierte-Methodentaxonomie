@@ -6,11 +6,14 @@ import {
   aussagenNachSicht,
   kraftKlartext,
   lernhandlungen,
+  lernhandlungLeerBekannt,
   reviewKlartext,
   rolleKlartext,
   statusKlartext,
   suchfaehigKlartext,
-  wertKlartext
+  wertKlartext,
+  suchstand,
+  suchstandKlartext
 } from '../src/fmt3/anzeige.js';
 import { SICHT_REIHENFOLGE, type Aussage } from '../src/fmt3/typen.js';
 
@@ -31,6 +34,35 @@ describe('fmt3 Anzeige: wertKlartext', () => {
           schlecht.push(`${me.kennung} ${x.merkmal}: ${t}`);
       }
     expect(schlecht).toEqual([]);
+  });
+
+  it('zusammengesetzte Werte 3.2 (F17, F18, F20, F31, F33, F49, F51, F52) im Klartext ohne rohe Schlüssel', () => {
+    const roh = /\b(bereich|modus|halter|groesse|condition|mechanism|source_ref|recipient_ref|target_ref|activity_ref|purpose|no_follow_up|reason|kind|reference_practice|relevant_deviations|sectors|local_label):/;
+    const schlecht: string[] = [];
+    for (const me of F3.methoden) for (const x of me.merkmale) if (roh.test(wertKlartext(x, F3))) schlecht.push(`${me.kennung} ${x.merkmal}: ${wertKlartext(x, F3)}`);
+    expect(schlecht.slice(0, 5)).toEqual([]);
+    expect(wertKlartext(a('F17', { bereich: 'decision.organization', modus: 'authority.sole', halter: ['lehrkraft', 'lernende'] }), F3)).toBe('Organisation: Alleinige Entscheidung (Lehrkraft und Lernende)');
+    expect(wertKlartext(a('F18', { groesse: { min: 2, max: 3 } }), F3)).toBe('Gruppen von 2 bis 3 Personen');
+    expect(wertKlartext(a('F20', { condition: 'positive_interdependence', mechanism: 'Rederecht wechselt' }), F3)).toBe('Positive Abhängigkeit: Rederecht wechselt');
+    expect(wertKlartext(a('F31', { source_ref: 'peer', recipient_ref: 'lernende', target_ref: 'textentwurf' }), F3)).toBe('von Mitlernenden an Lernende, zu: Textentwurf');
+    expect(wertKlartext(a('F33', { activity_ref: 'ueberarbeitung', purpose: 'Text verbessern' }), F3)).toBe('Überarbeitung: Text verbessern');
+    expect(wertKlartext(a('F33', { no_follow_up: true, reason: 'summative Bewertung' }), F3)).toBe('keine Weiterarbeit vorgesehen: summative Bewertung');
+    expect(wertKlartext(a('F49', { kind: 'context.simulated', reference_practice: 'Debatte', relevant_deviations: 'feste Redezeit' }), F3)).toBe(
+      'Ausdrücklich simulierte Situation; Bezugspraxis: Debatte; Abweichungen: feste Redezeit'
+    );
+    expect(wertKlartext(a('F51', { sectors: ['sector.higher'] }), F3)).toBe('Hochschule');
+    expect(wertKlartext(a('F52', { local_label: 'Kunst' }), F3)).toBe('Kunst');
+  });
+
+  it('suchstand nach den Aussagen 3.2.7: Setzung vor vorläufig vor Vorschlag; bekannt leer ist „keine“', () => {
+    const zahl: Record<string, number> = {};
+    for (const me of F3.methoden) zahl[suchstand(me)] = (zahl[suchstand(me)] ?? 0) + 1;
+    expect(zahl.pilot).toBe(22);
+    expect(zahl.keine).toBe(1);
+    expect(zahl.nein ?? 0).toBe(0);
+    expect((zahl.vorlaeufig ?? 0) + (zahl.vorschlag ?? 0)).toBe(314 - 23);
+    expect(suchstand(m('gruppenbildung-zufall'))).toBe('keine');
+    expect(suchstandKlartext('vorlaeufig')).toMatch(/vorläufig/);
   });
 
   it('Begriffe aus dem Vokabular mit pref_label_de', () => {
@@ -153,13 +185,26 @@ describe('fmt3 Anzeige: Sichten und Klartexte', () => {
     expect(suchfaehigKlartext('nein')).toBe('keine Lernhandlung, noch nicht suchfähig');
   });
 
-  it('lernhandlungen: F03 mit Setzung oder Vorschlag', () => {
-    expect(lernhandlungen(m('productive-failure'))).toEqual([{ handlung: 'act.investigate', status: 'setzung' }]);
-    const vorschlag = F3.methoden.find((x) => x.suchfaehig === 'vorschlag')!;
-    const l = lernhandlungen(vorschlag);
-    expect(l.length).toBeGreaterThan(0);
-    expect(l.every((x) => x.status === 'vorschlag')).toBe(true);
-    expect(lernhandlungen(F3.methoden.find((x) => x.suchfaehig === 'nein')!)).toEqual([]);
+  it('lernhandlungen: F03 mit Setzung, Vorschlag oder vorläufig (ki_geprueft, Datenbank 3.2.7)', () => {
+    expect(lernhandlungen(m('productive-failure'))).toEqual([
+      { handlung: 'act.investigate', status: 'setzung' },
+      { handlung: 'act.compare', status: 'vorlaeufig' },
+      { handlung: 'act.create', status: 'vorlaeufig' }
+    ]);
+    // Ein Vorschlag (2.3), den die KI-Prüfung bestätigt hat, ist vorläufig.
+    expect(lernhandlungen(m('egg-race'))).toEqual([
+      { handlung: 'act.create', status: 'vorlaeufig' },
+      { handlung: 'act.investigate', status: 'vorlaeufig' },
+      { handlung: 'act.plan', status: 'vorlaeufig' }
+    ]);
+    // Methoden ohne Lernhandlung in 3.0 haben seit 3.2.7 vorläufige.
+    const nein = lernhandlungen(F3.methoden.find((x) => x.suchfaehig === 'nein' && x.kennung !== 'gruppenbildung-zufall')!);
+    expect(nein.length).toBeGreaterThan(0);
+    expect(nein.every((x) => x.status === 'vorlaeufig')).toBe(true);
+    // Bekannte leere Lernhandlung ist eine Angabe, keine Lücke.
+    expect(lernhandlungen(m('gruppenbildung-zufall'))).toEqual([]);
+    expect(lernhandlungLeerBekannt(m('gruppenbildung-zufall'))).toBe(true);
+    expect(lernhandlungLeerBekannt(m('productive-failure'))).toBe(false);
     // Jede Pilotmethode hat eine gesetzte Lernhandlung.
     expect(F3.methoden.filter((x) => x.suchfaehig === 'pilot').every((x) => lernhandlungen(x).some((y) => y.status === 'setzung'))).toBe(true);
   });

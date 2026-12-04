@@ -1,0 +1,20 @@
+{
+ "id": "S328-06",
+ "absicht": "zielpassung",
+ "text": "Mathematik Klasse 7, Bruchrechnen üben, wenn es geht mit Tablets; ob das WLAN reicht, ist unklar. 25 Lernende, 30 Minuten im Klassenraum.",
+ "angaben": {
+  "handlung": "act.execute_procedure",
+  "fach": "mathematik",
+  "stufe": "sek1-7",
+  "anzahl": 25,
+  "zeit": 30,
+  "lernort": "klassenraum",
+  "zweck": "ueben",
+  "geraete_nutzung": "pflicht",
+  "netz": true
+ },
+ "verbindlichkeit": {
+  "geraete_nutzung": "wunsch",
+  "netz": "rueckfrage"
+ }
+}

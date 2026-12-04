@@ -73,6 +73,22 @@ describe('Rechnung der Binnendifferenzierungsmatrix', () => {
     expect(csv[0].split(';').length).toBe(3 + e.merkmale.length + 2);
     expect(csv[1].startsWith(e.massnahmen[0].massnahme.name)).toBe(true);
   });
+
+  it('Zugangsausschluss (3.2.4) wie im Kern: ausgeschlossene Maßnahmen nie unter den Maßnahmen, zuerst unter „vermeiden“', () => {
+    let geprueft = 0;
+    for (const v of VORLAGEN)
+      for (const z of ['foerderbedarf-sehen-deutlich', 'foerderbedarf-hoeren-taub', 'foerderbedarf-koerperlich-deutlich']) {
+        const merkmal = z.replace(/-[a-z]+$/, '');
+        const werte = { ...v.werte, [merkmal]: z };
+        const e = bewerte(werte, 15);
+        const kern = scoreDifferentiationMatrix({ selectedValues: werte });
+        const aus = e.vermeiden.filter((b) => b.ausgeschlossenDurch).map((b) => b.massnahme.id).sort();
+        expect(aus, `${v.id}+${z}`).toEqual(kern.ausgeschlossen.map((m) => m.id).sort());
+        for (const id of aus) expect(e.massnahmen.map((b) => b.massnahme.id)).not.toContain(id);
+        geprueft += aus.length;
+      }
+    expect(geprueft).toBeGreaterThan(0);
+  });
 });
 
 describe('Seite „Binnendifferenzierungsmatrix“', () => {

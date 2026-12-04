@@ -1,0 +1,47 @@
+{
+ "id": "derivation_rules",
+ "version": "3.2.0",
+ "label_de": "Zulässige Ableitungen",
+ "closure": "closed",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "structural",
+ "notes_de": "Planwert im Feld regel.art einer abgeleiteten Angabe.",
+ "terms": [
+  {
+   "id": "derive.stunden_in_minuten",
+   "pref_label_de": "Stunden in Minuten",
+   "definition_de": "Eine Zahl von Zeitstunden mal 60.",
+   "counterexample_de": "Schulstunden, deren Länge je Schule verschieden ist.",
+   "aliases": [],
+   "distinctions_de": "Unterrichtsstunden sind eine Annahme.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "derive.summe",
+   "pref_label_de": "Summe",
+   "definition_de": "Summe aller im Beleg genannten Zahlen der Regel.",
+   "counterexample_de": "Summe mit einer nicht genannten Zahl.",
+   "aliases": [],
+   "distinctions_de": "Jeder Summand steht im Beleg.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "derive.produkt",
+   "pref_label_de": "Produkt",
+   "definition_de": "Produkt zweier im Beleg genannter Zahlen.",
+   "counterexample_de": "Anzahl der Termine mal übliche Stundenlänge.",
+   "aliases": [],
+   "distinctions_de": "Beide Faktoren stehen im Beleg.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  }
+ ]
+}

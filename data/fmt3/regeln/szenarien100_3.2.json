@@ -1,0 +1,9607 @@
+{
+ "id": "fmt-szenarien100",
+ "version": "3.2.0",
+ "stand": "2026-12-03",
+ "eingefroren_sha256": "35439e144631c14ddc5c00dacf94d44d60d6f5b3c44b8b4f636058395d965af9",
+ "zweck": "100 Prüfszenarien über Fächer und Bildungsbereiche. Texte, Golddaten und Erwartungen vor dem ersten Lauf geschrieben und eingefroren. Konstruierte Texte einer Person, keine erhobenen Nutzereingaben. Golddaten der Texte: freitext/goldsatz_3.2.json.",
+ "bausteine": [
+  {
+   "id": "abruf",
+   "version": "1",
+   "name": "Abruf mit Rückmeldung",
+   "handlungen": [
+    "act.recall"
+   ],
+   "braucht": [
+    "cap.create_text"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 5,
+    "typisch": 8
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "einzeln"
+   ],
+   "produziert": [
+    {
+     "id": "abrufstand",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "ankerfall",
+   "version": "3.1.0",
+   "name": "Ankerfall (Problemaufriss)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.analyse",
+    "act.justify"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "plenum (lehrergeleitet)",
+    "kleingruppe (ohne Struktur)"
+   ],
+   "gruppe": {
+    "min": 5,
+    "max": 35
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 45
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 5
+    }
+   }
+  },
+  {
+   "id": "debattieren",
+   "version": "1",
+   "name": "Debattieren",
+   "handlungen": [
+    "act.justify",
+    "act.negotiate"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": 10
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 20
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "argumente"
+   ]
+  },
+  {
+   "id": "demonstration-nachmachen",
+   "version": "3.1.0",
+   "name": "Bewegungsdemonstration & Angeleitetes Nachmachen",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.execute_procedure"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "plenum (lehrergeleitet)",
+    "einzeln"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 35
+   },
+   "dauer": {
+    "min": 5,
+    "typisch": 15
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "denken",
+   "version": "1",
+   "name": "Einzeln nachdenken",
+   "handlungen": [
+    "act.explain"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 2,
+    "typisch": 4
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "einzeln"
+   ],
+   "produziert": [
+    {
+     "id": "notiz",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "dilemmadiskussion",
+   "version": "3.1.0",
+   "name": "Dilemmadiskussion (Konstanzer Methode)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "plenum (lernendengeleitet)"
+   ],
+   "gruppe": {
+    "min": 10,
+    "max": 35
+   },
+   "dauer": {
+    "min": 45,
+    "typisch": 90
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "eduscrum",
+   "version": "3.1.0",
+   "name": "eduScrum (Agiles Projektlernen in Sprints)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 8,
+    "max": 36
+   },
+   "dauer": {
+    "min": 180,
+    "typisch": 540
+   },
+   "ressourcen": {
+    "lokal:wandflaeche": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "sequence",
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 5
+    }
+   }
+  },
+  {
+   "id": "egg-race",
+   "version": "3.1.0",
+   "name": "Egg-Race (Konstruktionswettbewerb)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.create"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 35
+   },
+   "dauer": {
+    "min": 35,
+    "typisch": 75
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 4
+    }
+   }
+  },
+  {
+   "id": "erlebnispaedagogik",
+   "version": "3.1.0",
+   "name": "Erlebnispädagogische Kooperationsaufgabe",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 8,
+    "max": 30
+   },
+   "dauer": {
+    "min": 45,
+    "typisch": 120
+   },
+   "granularitaet": "sequence"
+  },
+  {
+   "id": "exit",
+   "version": "1",
+   "name": "Exit-Ticket",
+   "handlungen": [
+    "act.recall"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 3,
+    "typisch": 5
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "produziert": [
+    {
+     "id": "diagnose",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "exkursion",
+   "version": "3.1.0",
+   "name": "Exkursion (Außerschulischer Lernort)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.explore"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "paar"
+   ],
+   "gruppe": {
+    "min": 5,
+    "max": 35
+   },
+   "dauer": {
+    "min": 120,
+    "typisch": 480
+   },
+   "ressourcen": {
+    "lokal:aussenort": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "sequence",
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 4
+    }
+   }
+  },
+  {
+   "id": "experiment",
+   "version": "3.1.0",
+   "name": "Geleitetes Experiment in Kleingruppen",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.investigate",
+    "act.observe"
+   ],
+   "braucht": [
+    "cap.create_text"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 32
+   },
+   "dauer": {
+    "min": 30,
+    "typisch": 90
+   },
+   "ressourcen": {
+    "lokal:fachausstattung": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 4
+    }
+   }
+  },
+  {
+   "id": "expertenarbeit",
+   "version": "1",
+   "name": "Expertengruppe",
+   "handlungen": [
+    "act.analyse"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 9,
+    "max": 36
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 15
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "textnotiz"
+   ],
+   "produziert": [
+    {
+     "id": "expertenwissen",
+     "reichweite": "eigen"
+    }
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 5
+    },
+    "regel": "zufaellig"
+   },
+   "konstitutiv": [
+    "gruppierung"
+   ]
+  },
+  {
+   "id": "fehleranalyse",
+   "version": "3.1.0",
+   "name": "Produktive Fehleranalyse (Fehlersuche)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "einzeln",
+    "paar",
+    "plenum (lehrergeleitet)"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 35
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 30
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 1,
+     "max": 2
+    }
+   }
+  },
+  {
+   "id": "fishbowl",
+   "version": "3.1.0",
+   "name": "Fishbowl-Diskussion",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.justify"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "plenum (lernendengeleitet)"
+   ],
+   "gruppe": {
+    "min": 12,
+    "max": 45
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "cap.standing_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "forschendes-lernen",
+   "version": "3.1.0",
+   "name": "Offenes Forschendes Lernen",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [
+    "cap.create_text"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "einzeln"
+   ],
+   "gruppe": {
+    "min": 2,
+    "max": 30
+   },
+   "dauer": {
+    "min": 180,
+    "typisch": 900
+   },
+   "ressourcen": {
+    "cap.network_access": {
+     "menge": 1,
+     "je": "plan"
+    },
+    "geraet": {
+     "menge": 1,
+     "je": "gruppe"
+    }
+   },
+   "granularitaet": "sequence",
+   "gruppierung": {
+    "groesse": {
+     "min": 1,
+     "max": 4
+    }
+   }
+  },
+  {
+   "id": "galeriemethode",
+   "version": "3.1.0",
+   "name": "Galeriemethode (Skizzen-Galerie)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.create"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "einzeln",
+    "plenum (lernendengeleitet)"
+   ],
+   "gruppe": {
+    "min": 2,
+    "max": 35
+   },
+   "dauer": {
+    "min": 25,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "lokal:wandflaeche": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "gebundene-musik-rhythmus",
+   "version": "3.1.0",
+   "name": "Bodypercussion & Rhythmische Erarbeitung",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "plenum (lehrergeleitet)",
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 4,
+    "max": 40
+   },
+   "dauer": {
+    "min": 5,
+    "typisch": 15
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "godly-play",
+   "version": "3.1.0",
+   "name": "Godly Play (Bodenbild-Erzählung & Ergründungsgespräch)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "plenum (lehrergeleitet)",
+    "einzeln"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 25
+   },
+   "dauer": {
+    "min": 35,
+    "typisch": 55
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "gruppenpuzzle",
+   "version": "1",
+   "name": "Gruppenpuzzle",
+   "handlungen": [
+    "act.analyse",
+    "act.explain"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 9,
+    "max": 36
+   },
+   "dauer": {
+    "min": 38,
+    "typisch": 55
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konstitutiv": [
+    "handlungen"
+   ],
+   "ablauf": {
+    "id": "puzzle",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "lesen",
+      "art": "verwendung",
+      "baustein": "text"
+     },
+     {
+      "id": "experten",
+      "art": "verwendung",
+      "baustein": "expertenarbeit"
+     },
+     {
+      "id": "stamm",
+      "art": "verwendung",
+      "baustein": "stammgruppe"
+     },
+     {
+      "id": "sicherung",
+      "art": "verwendung",
+      "baustein": "abruf"
+     }
+    ]
+   }
+  },
+  {
+   "id": "juniorfirma-schuelerfirma",
+   "version": "3.1.0",
+   "name": "Schülerfirma / Übungsfirma (Langzeit-Projektmodul)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [
+    "cap.create_text"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "plenum (lernendengeleitet)"
+   ],
+   "gruppe": {
+    "min": 8,
+    "max": 32
+   },
+   "dauer": {
+    "min": 360,
+    "typisch": 1800
+   },
+   "ressourcen": {
+    "cap.work_surface": {
+     "menge": 1,
+     "je": "plan"
+    },
+    "cap.visual_output": {
+     "menge": 1,
+     "je": "plan"
+    },
+    "cap.network_access": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "programme",
+   "gruppierung": {
+    "groesse": {
+     "min": 4,
+     "max": 8
+    }
+   }
+  },
+  {
+   "id": "jury",
+   "version": "1",
+   "name": "Beobachten und Rückmeldung geben",
+   "handlungen": [
+    "act.give_feedback"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 20
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity"
+  },
+  {
+   "id": "ki-prompt-werkstatt",
+   "version": "3.1.0",
+   "name": "KI-Prompt-Werkstatt & Output-Kritik",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [
+    "cap.read_content",
+    "cap.create_text"
+   ],
+   "sozialform": [
+    "paar",
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 2,
+    "max": 35
+   },
+   "dauer": {
+    "min": 25,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "cap.work_surface": {
+     "menge": 1,
+     "je": "plan"
+    },
+    "cap.network_access": {
+     "menge": 1,
+     "je": "plan"
+    },
+    "geraet": {
+     "menge": 1,
+     "je": "gruppe"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "klassenmusizieren",
+   "version": "3.1.0",
+   "name": "Klassenmusizieren",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "plenum (lehrergeleitet)",
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 8,
+    "max": 35
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "lokal:fachausstattung": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "kollegiale-fallberatung",
+   "version": "3.1.0",
+   "name": "Kollegiale Fallberatung",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 4,
+    "max": 10
+   },
+   "dauer": {
+    "min": 35,
+    "typisch": 60
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "kugellager",
+   "version": "3.1.0",
+   "name": "Kugellager",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.describe",
+    "act.explain"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "paar"
+   ],
+   "gruppe": {
+    "min": 8,
+    "max": 40
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 15
+   },
+   "ressourcen": {
+    "cap.standing_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 2
+    }
+   }
+  },
+  {
+   "id": "lautleseverfahren",
+   "version": "3.1.0",
+   "name": "Lautleseverfahren (Tandem- & Chorlesen)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "sozialform": [
+    "paar"
+   ],
+   "gruppe": {
+    "min": 2,
+    "max": 35
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 20
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "lehrervortrag",
+   "version": "3.1.0",
+   "name": "Lehrervortrag (klassisch)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.listen_watch"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "plenum (lehrergeleitet)"
+   ],
+   "gruppe": {
+    "min": 5,
+    "max": 300
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 45
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "leittextmethode",
+   "version": "3.1.0",
+   "name": "Leittextmethode",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "sozialform": [
+    "einzeln",
+    "paar"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 30
+   },
+   "dauer": {
+    "min": 120,
+    "typisch": 360
+   },
+   "granularitaet": "sequence"
+  },
+  {
+   "id": "lerntheke",
+   "version": "3.1.0",
+   "name": "Lerntheke (Lernbuffet)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "sozialform": [
+    "einzeln",
+    "paar"
+   ],
+   "gruppe": {
+    "min": 5,
+    "max": 35
+   },
+   "dauer": {
+    "min": 30,
+    "typisch": 90
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "loesungsbeispiele",
+   "version": "3.1.0",
+   "name": "Lösungsbeispiele mit Fading",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.analyse",
+    "act.execute_procedure"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "einzeln",
+    "paar"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 35
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 45
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 1,
+     "max": 2
+    }
+   }
+  },
+  {
+   "id": "makerspace-tueftelwerkstatt",
+   "version": "3.1.0",
+   "name": "Makerspace / Tüftelwerkstatt (FabLab)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.create"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (ohne Struktur)",
+    "paar",
+    "einzeln"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 35
+   },
+   "dauer": {
+    "min": 60,
+    "typisch": 240
+   },
+   "ressourcen": {
+    "lokal:fachausstattung": {
+     "menge": 1,
+     "je": "plan"
+    },
+    "geraet": {
+     "menge": 1,
+     "je": "person"
+    }
+   },
+   "granularitaet": "sequence"
+  },
+  {
+   "id": "messen",
+   "version": "1",
+   "name": "Messstation",
+   "handlungen": [
+    "act.investigate"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": 8
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 12
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "ressourcen": {
+    "messplatz": {
+     "menge": 1,
+     "je": "gruppe"
+    }
+   },
+   "gruppierung": {
+    "groesse": {
+     "min": 1,
+     "max": 4
+    },
+    "regel": "frei"
+   },
+   "produziert": [
+    {
+     "id": "messwert",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "methodische-uebungsreihe",
+   "version": "3.1.0",
+   "name": "Methodische Übungsreihe",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.perform_movement"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "einzeln",
+    "paar",
+    "plenum (lehrergeleitet)"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 35
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "cap.movement_space": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "microlearning-spaced",
+   "version": "3.1.0",
+   "name": "Microlearning mit verteiltem Abruf (Spaced Micro-Units)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "sozialform": [
+    "einzeln"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 500
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "cap.network_access": {
+     "menge": 1,
+     "je": "plan"
+    },
+    "geraet": {
+     "menge": 1,
+     "je": "person"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "microteaching",
+   "version": "3.1.0",
+   "name": "Microteaching",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 4,
+    "max": 12
+   },
+   "dauer": {
+    "min": 30,
+    "typisch": 60
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "modell",
+   "version": "1",
+   "name": "Modellstation",
+   "handlungen": [
+    "act.explain"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": 8
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 12
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity"
+  },
+  {
+   "id": "murmelgruppe",
+   "version": "3.1.0",
+   "name": "Murmelgruppe (Buzz Group)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "paar",
+    "kleingruppe (ohne Struktur)"
+   ],
+   "gruppe": {
+    "min": 4,
+    "max": 300
+   },
+   "dauer": {
+    "min": 3,
+    "typisch": 8
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 3
+    }
+   }
+  },
+  {
+   "id": "museumsgang",
+   "version": "3.1.0",
+   "name": "Museumsgang (Gallery Walk)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.judge"
+   ],
+   "braucht": [
+    "cap.create_text"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "paar"
+   ],
+   "gruppe": {
+    "min": 8,
+    "max": 40
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "lokal:wandflaeche": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 4
+    }
+   }
+  },
+  {
+   "id": "paar",
+   "version": "1",
+   "name": "Zu zweit vergleichen",
+   "handlungen": [
+    "act.compare"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "dauer": {
+    "min": 3,
+    "typisch": 5
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "paar"
+   ],
+   "konsumiert": [
+    "notiz"
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 3
+    },
+    "regel": "frei"
+   }
+  },
+  {
+   "id": "pair-programming",
+   "version": "3.1.0",
+   "name": "Pair Programming mit Live Coding",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.create"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "paar"
+   ],
+   "gruppe": {
+    "min": 2,
+    "max": 32
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "geraet": {
+     "menge": 1,
+     "je": "gruppe"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "peer-instruction",
+   "version": "3.1.0",
+   "name": "Peer Instruction (nach Mazur)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "einzeln",
+    "paar",
+    "plenum (lehrergeleitet)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 300
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 15
+   },
+   "ressourcen": {
+    "cap.visual_output": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 2
+    }
+   }
+  },
+  {
+   "id": "planspiel",
+   "version": "3.1.0",
+   "name": "Planspiel",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "plenum (lernendengeleitet)"
+   ],
+   "gruppe": {
+    "min": 12,
+    "max": 40
+   },
+   "dauer": {
+    "min": 180,
+    "typisch": 600
+   },
+   "granularitaet": "sequence",
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 6
+    }
+   }
+  },
+  {
+   "id": "problem",
+   "version": "1",
+   "name": "Problem klären",
+   "handlungen": [
+    "act.describe"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 10
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "produziert": [
+    {
+     "id": "frage",
+     "reichweite": "gemeinsam"
+    }
+   ]
+  },
+  {
+   "id": "projektmethode",
+   "version": "3.1.0",
+   "name": "Projektmethode (Frey)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.create",
+    "act.plan"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 35
+   },
+   "dauer": {
+    "min": 180,
+    "typisch": 1800
+   },
+   "granularitaet": "sequence",
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 5
+    }
+   }
+  },
+  {
+   "id": "rahmen:direkte-instruktion",
+   "version": "3.1.0",
+   "name": "Direkte Instruktion (explizite Instruktion): Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:direkte-instruktion.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "modellieren",
+      "art": "platz",
+      "name": "Modellieren",
+      "lernfunktion": [
+       "function.acquisition",
+       "function.understanding"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "gefuehrte-uebung",
+      "art": "platz",
+      "name": "Geleitete Übung",
+      "lernfunktion": [
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "selbststaendige-uebung",
+      "art": "platz",
+      "name": "Selbstständige Übung",
+      "lernfunktion": [
+       "function.consolidation",
+       "function.application_production"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "wiederholung",
+      "art": "platz",
+      "name": "Wiederholung",
+      "lernfunktion": [
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:exkursion",
+   "version": "3.1.0",
+   "name": "Exkursion (Außerschulischer Lernort): Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:exkursion.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "exkursion"
+     },
+     {
+      "id": "nachbereitung",
+      "art": "platz",
+      "name": "Auswertung & Sicherung",
+      "lernfunktion": [
+       "function.understanding",
+       "function.reflection"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:forschendes-lernen",
+   "version": "3.1.0",
+   "name": "Offenes Forschendes Lernen: Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:forschendes-lernen.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "forschendes-lernen"
+     },
+     {
+      "id": "sicherung",
+      "art": "platz",
+      "name": "Fachliche Einordnung",
+      "lernfunktion": [
+       "function.understanding",
+       "function.reflection"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:planspiel",
+   "version": "3.1.0",
+   "name": "Planspiel: Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:planspiel.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "planspiel"
+     },
+     {
+      "id": "debriefing",
+      "art": "platz",
+      "name": "Auswertung & Transfer",
+      "lernfunktion": [
+       "function.reflection",
+       "function.understanding"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:productive-failure",
+   "version": "3.1.0",
+   "name": "Productive Failure: Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:productive-failure.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "generierung",
+      "art": "platz",
+      "name": "Generierungsphase",
+      "lernfunktion": [
+       "function.problem_transfer",
+       "function.understanding"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "konsolidierung",
+      "art": "platz",
+      "name": "Konsolidierungsphase",
+      "lernfunktion": [
+       "function.understanding",
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "recherche",
+   "version": "1",
+   "name": "Recherchieren",
+   "handlungen": [
+    "act.investigate",
+    "act.read"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 30
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "frage"
+   ],
+   "produziert": [
+    {
+     "id": "befund",
+     "reichweite": "eigen"
+    }
+   ],
+   "ressourcen": {
+    "tablet": {
+     "menge": 1,
+     "je": "person"
+    }
+   }
+  },
+  {
+   "id": "rechnen",
+   "version": "1",
+   "name": "Rechenstation",
+   "handlungen": [
+    "act.execute_procedure"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": 8
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 10
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity"
+  },
+  {
+   "id": "reflexion",
+   "version": "1",
+   "name": "Reflexion",
+   "handlungen": [
+    "act.monitor_adjust"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 4,
+    "typisch": 6
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "einzeln"
+   ]
+  },
+  {
+   "id": "rollenspiel",
+   "version": "3.1.0",
+   "name": "Rollenspiel",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.create"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "plenum (lernendengeleitet)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 35
+   },
+   "dauer": {
+    "min": 30,
+    "typisch": 60
+   },
+   "ressourcen": {
+    "cap.standing_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 6
+    }
+   }
+  },
+  {
+   "id": "schnitzeljagd",
+   "version": "3.1.0",
+   "name": "Lern-Schnitzeljagd (Rallye / EduBreakout)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 4,
+    "max": 35
+   },
+   "dauer": {
+    "min": 30,
+    "typisch": 60
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 5
+    }
+   }
+  },
+  {
+   "id": "schreibkonferenz",
+   "version": "3.1.0",
+   "name": "Schreibkonferenz",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.create"
+   ],
+   "braucht": [
+    "cap.read_content",
+    "cap.create_text"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 32
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 40
+   },
+   "ressourcen": {
+    "cap.work_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 4
+    }
+   }
+  },
+  {
+   "id": "siebensprung-pbl",
+   "version": "3.1.0",
+   "name": "Siebensprung (Maastrichter PBL-Verfahren)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "einzeln"
+   ],
+   "gruppe": {
+    "min": 5,
+    "max": 32
+   },
+   "dauer": {
+    "min": 120,
+    "typisch": 270
+   },
+   "ressourcen": {
+    "cap.visual_output": {
+     "menge": 1,
+     "je": "plan"
+    },
+    "cap.network_access": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "sequence",
+   "gruppierung": {
+    "groesse": {
+     "min": 5,
+     "max": 10
+    }
+   }
+  },
+  {
+   "id": "sokratisches-gespraech",
+   "version": "3.1.0",
+   "name": "Sokratisches Gespräch",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.justify"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "plenum (lernendengeleitet)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 24
+   },
+   "dauer": {
+    "min": 40,
+    "typisch": 90
+   },
+   "ressourcen": {
+    "cap.standing_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "spielform-zielspiel",
+   "version": "3.1.0",
+   "name": "Spielform / Zielspiel (Anwenden im Spiel)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.perform_movement"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 35
+   },
+   "dauer": {
+    "min": 5,
+    "typisch": 30
+   },
+   "ressourcen": {
+    "cap.movement_space": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "stammgruppe",
+   "version": "1",
+   "name": "Stammgruppe: gegenseitig erklären",
+   "handlungen": [
+    "act.explain"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 9,
+    "max": 36
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 20
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "expertenwissen"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 4
+    },
+    "regel": "neu_mischen",
+    "bezug": "experten",
+    "themen": 3
+   }
+  },
+  {
+   "id": "standbild",
+   "version": "3.1.0",
+   "name": "Standbild (Szenisches Spiel)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "plenum (lehrergeleitet)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 35
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "cap.standing_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 6
+    }
+   }
+  },
+  {
+   "id": "stationen",
+   "version": "1",
+   "name": "Stationenlernen mit Abruf",
+   "handlungen": [
+    "act.investigate",
+    "act.execute_procedure"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 3,
+    "max": null
+   },
+   "dauer": {
+    "min": 30,
+    "typisch": 40
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "ablauf": {
+    "id": "st",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "rotation",
+      "art": "flow.parallel",
+      "modus": "rotation",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "messen"
+       },
+       {
+        "id": "b",
+        "art": "verwendung",
+        "baustein": "rechnen"
+       },
+       {
+        "id": "c",
+        "art": "verwendung",
+        "baustein": "modell"
+       }
+      ]
+     },
+     {
+      "id": "sichern",
+      "art": "verwendung",
+      "baustein": "abruf"
+     }
+    ]
+   }
+  },
+  {
+   "id": "stationstraining-bewegung",
+   "version": "3.1.0",
+   "name": "Zirkel- & Bewegungstraining (Motorische Stationen)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "paar",
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 35
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "lokal:fachausstattung": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "teilen",
+   "version": "1",
+   "name": "Im Plenum teilen",
+   "handlungen": [
+    "act.present"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "dauer": {
+    "min": 4,
+    "typisch": 6
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "plenum (lehrergeleitet)"
+   ]
+  },
+  {
+   "id": "text",
+   "version": "1",
+   "name": "Text lesen",
+   "handlungen": [
+    "act.read"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 12
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "einzeln"
+   ],
+   "produziert": [
+    {
+     "id": "textnotiz",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "textlupe",
+   "version": "3.1.0",
+   "name": "Textlupe (Peer-Textüberarbeitung)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.give_feedback",
+    "act.read"
+   ],
+   "braucht": [
+    "cap.read_content",
+    "cap.create_text"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "einzeln"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 35
+   },
+   "dauer": {
+    "min": 25,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "cap.work_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 4
+    }
+   }
+  },
+  {
+   "id": "tps",
+   "version": "1",
+   "name": "Think-Pair-Share",
+   "handlungen": [
+    "act.explain",
+    "act.compare"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "dauer": {
+    "min": 9,
+    "typisch": 15
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "ablauf": {
+    "id": "tps",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "think",
+      "art": "verwendung",
+      "baustein": "denken"
+     },
+     {
+      "id": "pair",
+      "art": "verwendung",
+      "baustein": "paar"
+     },
+     {
+      "id": "share",
+      "art": "verwendung",
+      "baustein": "teilen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "transfer",
+   "version": "1",
+   "name": "Transferaufgabe",
+   "handlungen": [
+    "act.execute_procedure"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 12
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "diagnose"
+   ]
+  },
+  {
+   "id": "uebung",
+   "version": "1",
+   "name": "Übung mit Beispiel",
+   "handlungen": [
+    "act.execute_procedure"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 10
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "diagnose"
+   ]
+  },
+  {
+   "id": "vier-ecken-methode",
+   "version": "3.1.0",
+   "name": "Vier-Ecken-Methode",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (ohne Struktur)",
+    "plenum (lehrergeleitet)"
+   ],
+   "gruppe": {
+    "min": 8,
+    "max": 35
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 20
+   },
+   "ressourcen": {
+    "cap.standing_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "vier-stufen-methode",
+   "version": "3.1.0",
+   "name": "Vier-Stufen-Methode (Unterweisung)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.execute_procedure",
+    "act.observe"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "einzeln",
+    "paar"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 12
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "lokal:fachausstattung": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "vorbereiten",
+   "version": "1",
+   "name": "Argumente vorbereiten",
+   "handlungen": [
+    "act.justify"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 4,
+    "max": null
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 15
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "produziert": [
+    {
+     "id": "argumente",
+     "reichweite": "gemeinsam"
+    }
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 5
+    },
+    "regel": "frei"
+   }
+  },
+  {
+   "id": "vorlesen-lesung",
+   "version": "3.1.0",
+   "name": "Vorlesen / Lehrervorlesung (rezeptiv)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [],
+   "braucht": [],
+   "sozialform": [
+    "plenum (lehrergeleitet)"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 35
+   },
+   "dauer": {
+    "min": 5,
+    "typisch": 20
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "waldpaedagogik",
+   "version": "3.1.0",
+   "name": "Waldpädagogische Naturerkundung",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.explore"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 2,
+    "max": 35
+   },
+   "dauer": {
+    "min": 90,
+    "typisch": 240
+   },
+   "ressourcen": {
+    "lokal:aussenort": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "sequence"
+  }
+ ],
+ "szenarien": [
+  {
+   "id": "T001",
+   "bereich": "Kita",
+   "fach": "Bewegung",
+   "ansatz": "Bewegungsspiel",
+   "vollstaendigkeit": 1,
+   "auftrag": {
+    "id": "T001",
+    "text": "Kita, Bewegungsspiel für Regentage",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "elementar"
+      },
+      "stand": "genannt",
+      "beleg": "Kita"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": "handlungen"
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T002",
+   "bereich": "Kita",
+   "fach": "Naturwissen",
+   "ansatz": "entdeckend",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T002",
+    "text": "Kindergarten, 12 Kinder sollen ausprobieren, was schwimmt, 30 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "elementar"
+      },
+      "stand": "genannt",
+      "beleg": "Kindergarten"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 12,
+      "stand": "genannt",
+      "beleg": "12 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F24",
+       "wert": "enaktiv"
+      },
+      "stand": "genannt",
+      "beleg": "ausprobieren"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "ausprobieren"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": null
+   },
+   "suche": [
+    "experiment:alltag"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T003",
+   "bereich": "Kita",
+   "fach": "Musik",
+   "ansatz": "gemeinsames Singen",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T003",
+    "text": "Vorschulgruppe, 15 Kinder, 20 Minuten, zusammen ein Lied singen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "elementar"
+      },
+      "stand": "genannt",
+      "beleg": "Vorschulgruppe"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 15,
+      "stand": "genannt",
+      "beleg": "15 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "musik"
+      },
+      "stand": "genannt",
+      "beleg": "Lied"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.perform_artistic"
+      ],
+      "stand": "genannt",
+      "beleg": "ein Lied singen"
+     }
+    ],
+    "ablauf": {
+     "id": "gebundene-musik-rhythmus",
+     "art": "verwendung",
+     "baustein": "gebundene-musik-rhythmus"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T004",
+   "bereich": "Kita",
+   "fach": "Sprache",
+   "ansatz": "dialogisches Vorlesen",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T004",
+    "text": "Kita, 6 Kinder, 15 Minuten Vorlesen, zwei Kinder sprechen kaum Deutsch",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "elementar"
+      },
+      "stand": "genannt",
+      "beleg": "Kita"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 6,
+      "stand": "genannt",
+      "beleg": "6 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 15,
+      "stand": "genannt",
+      "beleg": "15 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.listen_watch"
+      ],
+      "stand": "genannt",
+      "beleg": "Vorlesen"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "daz",
+        "bedarf": [
+         "cap.hear_spoken"
+        ],
+        "anzahl": 2
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "zwei Kinder sprechen kaum Deutsch"
+     }
+    ],
+    "ablauf": {
+     "id": "vorlesen-lesung",
+     "art": "verwendung",
+     "baustein": "vorlesen-lesung"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     },
+     {
+      "regel": "K6",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T005",
+   "bereich": "Kita",
+   "fach": "Mathematik",
+   "ansatz": "spielerisch",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T005",
+    "text": "Zahlen von 1 bis 5, Kita, 10 Kinder",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "elementar"
+      },
+      "stand": "genannt",
+      "beleg": "Kita"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 10,
+      "stand": "genannt",
+      "beleg": "10 Kinder"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "mathematik"
+      },
+      "stand": "genannt",
+      "beleg": "Zahlen"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": "handlungen"
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T006",
+   "bereich": "Kita",
+   "fach": "Soziales Lernen",
+   "ansatz": "Gesprächskreis",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T006",
+    "text": "Morgenkreis, wir brauchen nur Ideen, 18 Kinder, Kita",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "elementar"
+      },
+      "stand": "genannt",
+      "beleg": "Kita"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 18,
+      "stand": "genannt",
+      "beleg": "18 Kinder"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": "handlungen"
+   },
+   "suche": "ideen",
+   "absicht": "suche"
+  },
+  {
+   "id": "T007",
+   "bereich": "Kita",
+   "fach": "Natur",
+   "ansatz": "Exkursion",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T007",
+    "text": "Waldtag mit 20 Kindern aus der Kita, 3 Stunden, die Kinder erkunden den Wald",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "elementar"
+      },
+      "stand": "genannt",
+      "beleg": "Kita"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Kindern"
+     },
+     {
+      "feld": "zeit",
+      "wert": 180,
+      "stand": "abgeleitet",
+      "beleg": "3 Stunden",
+      "regel": {
+       "art": "stunden_in_minuten",
+       "werte": [
+        3
+       ]
+      }
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explore"
+      ],
+      "stand": "genannt",
+      "beleg": "erkunden"
+     }
+    ],
+    "ablauf": {
+     "id": "waldpaedagogik",
+     "art": "verwendung",
+     "baustein": "waldpaedagogik"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource",
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     },
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T008",
+   "bereich": "Grundschule",
+   "fach": "Deutsch",
+   "ansatz": "Lautleseverfahren",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T008",
+    "text": "2. Klasse, 24 Kinder lesen sich im Tandem vor, 20 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-2"
+      },
+      "stand": "genannt",
+      "beleg": "2. Klasse"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "deutsch"
+      },
+      "stand": "genannt",
+      "beleg": "lesen"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F19",
+       "wert": "exchange"
+      },
+      "stand": "genannt",
+      "beleg": "im Tandem"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read"
+      ],
+      "stand": "genannt",
+      "beleg": "lesen sich im Tandem vor"
+     }
+    ],
+    "ablauf": {
+     "id": "lautleseverfahren",
+     "art": "verwendung",
+     "baustein": "lautleseverfahren"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "textlupe"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T009",
+   "bereich": "Grundschule",
+   "fach": "Deutsch",
+   "ansatz": "Schreibkonferenz",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T009",
+    "text": "Klasse 4 Deutsch, 22 Kinder, 45 Minuten, sie geben sich gegenseitig Rückmeldung zu ihren Geschichten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-4"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 4"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "deutsch"
+      },
+      "stand": "genannt",
+      "beleg": "Deutsch"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 22,
+      "stand": "genannt",
+      "beleg": "22 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F19",
+       "wert": "exchange"
+      },
+      "stand": "genannt",
+      "beleg": "gegenseitig"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.give_feedback"
+      ],
+      "stand": "genannt",
+      "beleg": "geben sich gegenseitig Rückmeldung"
+     }
+    ],
+    "ablauf": {
+     "id": "schreibkonferenz",
+     "art": "verwendung",
+     "baustein": "schreibkonferenz"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource",
+    "befunde": [
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "textlupe"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T010",
+   "bereich": "Grundschule",
+   "fach": "Mathematik",
+   "ansatz": "handelnd",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T010",
+    "text": "Mathe Klasse 1, Zehnerübergang, 45 Minuten, 21 Kinder, Verfahren üben",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "mathematik"
+      },
+      "stand": "genannt",
+      "beleg": "Mathe"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-1"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 1"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 21,
+      "stand": "genannt",
+      "beleg": "21 Kinder"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "Verfahren üben"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": null
+   },
+   "suche": [
+    "direkte-instruktion",
+    "loesungsbeispiele"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T011",
+   "bereich": "Grundschule",
+   "fach": "Mathematik",
+   "ansatz": "Übung nach Diagnose",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T011",
+    "text": "3. Klasse Mathe, 20 Kinder, 30 Minuten: erst kurzer Test, dann schriftlich addieren üben",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-3"
+      },
+      "stand": "genannt",
+      "beleg": "3. Klasse"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "mathematik"
+      },
+      "stand": "genannt",
+      "beleg": "Mathe"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "schriftlich addieren üben"
+     }
+    ],
+    "ablauf": {
+     "id": "a",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "exit",
+       "art": "verwendung",
+       "baustein": "exit"
+      },
+      {
+       "id": "uebung",
+       "art": "verwendung",
+       "baustein": "uebung"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K4",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "direkte-instruktion",
+    "loesungsbeispiele"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T012",
+   "bereich": "Grundschule",
+   "fach": "Sachunterricht",
+   "ansatz": "Experiment",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T012",
+    "text": "Sachunterricht Klasse 3: 23 Kinder untersuchen in 45 Minuten, welche Dinge magnetisch sind",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "sachunterricht"
+      },
+      "stand": "genannt",
+      "beleg": "Sachunterricht"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-3"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 3"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 23,
+      "stand": "genannt",
+      "beleg": "23 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "untersuchen"
+     }
+    ],
+    "ablauf": {
+     "id": "experiment",
+     "art": "verwendung",
+     "baustein": "experiment"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource"
+   },
+   "suche": [
+    "experiment:alltag"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T013",
+   "bereich": "Grundschule",
+   "fach": "Sachunterricht",
+   "ansatz": "Verkehrserziehung, Vormachen",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T013",
+    "text": "Fahrradprüfung Klasse 4: ich mache das Linksabbiegen vor, 24 Kinder machen es nach, 2 Stunden",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-4"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 4"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F05",
+       "wert": "vormachen"
+      },
+      "stand": "genannt",
+      "beleg": "ich mache das Linksabbiegen vor"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 120,
+      "stand": "abgeleitet",
+      "beleg": "2 Stunden",
+      "regel": {
+       "art": "stunden_in_minuten",
+       "werte": [
+        2
+       ]
+      }
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "sachunterricht"
+      },
+      "stand": "genannt",
+      "beleg": "Fahrradprüfung"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "machen es nach"
+     }
+    ],
+    "ablauf": {
+     "id": "demonstration-nachmachen",
+     "art": "verwendung",
+     "baustein": "demonstration-nachmachen"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "direkte-instruktion"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T014",
+   "bereich": "Grundschule",
+   "fach": "Englisch",
+   "ansatz": "Chorsprechen",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T014",
+    "text": "Englisch in der 3. Klasse, 25 Kinder, 10 Minuten Vokabeln wiederholen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "englisch"
+      },
+      "stand": "genannt",
+      "beleg": "Englisch"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-3"
+      },
+      "stand": "genannt",
+      "beleg": "3. Klasse"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 25,
+      "stand": "genannt",
+      "beleg": "25 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 10,
+      "stand": "genannt",
+      "beleg": "10 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.recall"
+      ],
+      "stand": "genannt",
+      "beleg": "Vokabeln wiederholen"
+     }
+    ],
+    "ablauf": {
+     "id": "abruf",
+     "art": "verwendung",
+     "baustein": "abruf"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "abrufquiz"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T015",
+   "bereich": "Grundschule",
+   "fach": "Kunst",
+   "ansatz": "Galeriemethode über drei Stunden",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T015",
+    "text": "Kunst Klasse 4, 22 Kinder, Galeriemethode: erst skizzieren, dann Rundgang, dann überarbeiten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "kunst"
+      },
+      "stand": "genannt",
+      "beleg": "Kunst"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-4"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 4"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 22,
+      "stand": "genannt",
+      "beleg": "22 Kinder"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "beleg": "skizzieren"
+     },
+     {
+      "feld": "phasen",
+      "wert": [
+       {
+        "id": "t1",
+        "minuten": 45
+       },
+       {
+        "id": "t2",
+        "minuten": 45
+       },
+       {
+        "id": "t3",
+        "minuten": 45
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "lokal:wandflaeche",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "k",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "g1",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "gal",
+       "abschnitt": "skizze",
+       "phase": "t1",
+       "bindung": {
+        "dauer": {
+         "min": 30
+        }
+       }
+      },
+      {
+       "id": "g2",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "gal",
+       "abschnitt": "rundgang",
+       "phase": "t2",
+       "bindung": {
+        "dauer": {
+         "min": 20
+        }
+       }
+      },
+      {
+       "id": "g3",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "gal",
+       "abschnitt": "ueberarbeitung",
+       "phase": "t3",
+       "bindung": {
+        "dauer": {
+         "min": 30
+        }
+       }
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K19",
+      "ergebnisse": [
+       "erfuellt"
+      ],
+      "ort": "gal"
+     }
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T016",
+   "bereich": "Grundschule",
+   "fach": "Kunst",
+   "ansatz": "Galeriemethode",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T016",
+    "text": "Galeriemethode Klasse 3, erst skizzieren, später überarbeiten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-3"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 3"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "beleg": "skizzieren"
+     }
+    ],
+    "ablauf": {
+     "id": "k",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "g1",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "gal",
+       "abschnitt": "skizze",
+       "phase": "t1"
+      },
+      {
+       "id": "g2",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "gal",
+       "abschnitt": "ueberarbeitung",
+       "phase": "t2"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "skizze",
+    "befunde": [
+     {
+      "regel": "K19",
+      "ergebnisse": [
+       "offen"
+      ],
+      "ort": "gal"
+     }
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T017",
+   "bereich": "Grundschule",
+   "fach": "Musik",
+   "ansatz": "Klassenmusizieren",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T017",
+    "text": "Musik Klasse 2, 24 Kinder musizieren 40 Minuten zusammen, es gibt 12 Trommeln",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "musik"
+      },
+      "stand": "genannt",
+      "beleg": "Musik"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-2"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 2"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 40,
+      "stand": "genannt",
+      "beleg": "40 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.perform_artistic"
+      ],
+      "stand": "genannt",
+      "beleg": "musizieren"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "trommel",
+       "kapazitaet": 12
+      },
+      "stand": "genannt",
+      "beleg": "12 Trommeln"
+     }
+    ],
+    "ablauf": {
+     "id": "klassenmusizieren",
+     "art": "verwendung",
+     "baustein": "klassenmusizieren"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource"
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T018",
+   "bereich": "Grundschule",
+   "fach": "Sport",
+   "ansatz": "Bewegungsstationen",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T018",
+    "text": "Sport Klasse 4, Turnhalle, 26 Kinder, 45 Minuten, Rolle vorwärts üben",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "sport"
+      },
+      "stand": "genannt",
+      "beleg": "Sport"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-4"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 4"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 26,
+      "stand": "genannt",
+      "beleg": "26 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.perform_movement"
+      ],
+      "stand": "genannt",
+      "beleg": "Rolle vorwärts üben"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "cap.movement_space",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "methodische-uebungsreihe",
+     "art": "verwendung",
+     "baustein": "methodische-uebungsreihe"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T019",
+   "bereich": "Grundschule",
+   "fach": "Religion",
+   "ansatz": "Godly Play",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T019",
+    "text": "Religion Klasse 2, Geschichte von der Arche, 14 Kinder",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "religion"
+      },
+      "stand": "genannt",
+      "beleg": "Religion"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-2"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 2"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 14,
+      "stand": "genannt",
+      "beleg": "14 Kinder"
+     }
+    ],
+    "ablauf": {
+     "id": "godly-play",
+     "art": "verwendung",
+     "baustein": "godly-play"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "handlungen"
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T020",
+   "bereich": "Grundschule",
+   "fach": "Ethik",
+   "ansatz": "Philosophieren mit Kindern",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T020",
+    "text": "Ethik Klasse 3, 16 Kinder, 30 Minuten, Meinungen begründen: Ist Lügen immer falsch?",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "ethik"
+      },
+      "stand": "genannt",
+      "beleg": "Ethik"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-3"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 3"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 16,
+      "stand": "genannt",
+      "beleg": "16 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "beleg": "Meinungen begründen"
+     }
+    ],
+    "ablauf": {
+     "id": "sokratisches-gespraech",
+     "art": "verwendung",
+     "baustein": "sokratisches-gespraech"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ],
+    "hinweise": [
+     "H5"
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T021",
+   "bereich": "Grundschule",
+   "fach": "Werken",
+   "ansatz": "Nachbauen",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T021",
+    "text": "Werken, Klasse 3, 18 Kinder bauen ein Vogelhaus, 4 mal 45 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "werken"
+      },
+      "stand": "genannt",
+      "beleg": "Werken"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-3"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 3"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 18,
+      "stand": "genannt",
+      "beleg": "18 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 180,
+      "stand": "abgeleitet",
+      "beleg": "4 mal 45 Minuten",
+      "regel": {
+       "art": "produkt",
+       "werte": [
+        4,
+        45
+       ]
+      }
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "beleg": "bauen ein Vogelhaus"
+     }
+    ],
+    "ablauf": {
+     "id": "makerspace-tueftelwerkstatt",
+     "art": "verwendung",
+     "baustein": "makerspace-tueftelwerkstatt"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource"
+   },
+   "suche": [
+    "projektmethode"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T022",
+   "bereich": "Grundschule",
+   "fach": "Sachunterricht",
+   "ansatz": "Stationenlernen",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T022",
+    "text": "Klasse 4, Stationen zum Strom mit 3 Minuten Wechsel, 18 Kinder, 60 Minuten, 3 Messplätze, sie untersuchen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-4"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 4"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 18,
+      "stand": "genannt",
+      "beleg": "18 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 60,
+      "stand": "genannt",
+      "beleg": "60 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "sachunterricht"
+      },
+      "stand": "genannt",
+      "beleg": "Strom"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "untersuchen"
+     },
+     {
+      "feld": "wechselzeit",
+      "wert": 3,
+      "stand": "genannt",
+      "beleg": "3 Minuten Wechsel"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "messplatz",
+       "kapazitaet": 3
+      },
+      "stand": "genannt",
+      "beleg": "3 Messplätze"
+     }
+    ],
+    "ablauf": {
+     "id": "stationen",
+     "art": "verwendung",
+     "baustein": "stationen"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K17",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "stationenlernen"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T023",
+   "bereich": "Grundschule",
+   "fach": "Mathematik",
+   "ansatz": "offene Differenzierung",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T023",
+    "text": "Klasse 2, Einmaleins, 24 Kinder, 45 Minuten, einige können es schon, andere noch gar nicht, sie rechnen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-2"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 2"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "mathematik"
+      },
+      "stand": "genannt",
+      "beleg": "Einmaleins"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "rechnen"
+     },
+     {
+      "feld": "vorwissen",
+      "wert": "gemischt",
+      "stand": "genannt",
+      "beleg": "einige können es schon, andere noch gar nicht"
+     }
+    ],
+    "ablauf": {
+     "id": "lerntheke",
+     "art": "verwendung",
+     "baustein": "lerntheke"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null,
+    "hinweise": [
+     "H1"
+    ]
+   },
+   "suche": [
+    "direkte-instruktion",
+    "loesungsbeispiele",
+    "stationenlernen"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T024",
+   "bereich": "Grundschule",
+   "fach": "Deutsch",
+   "ansatz": "Erstlesen",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T024",
+    "text": "1. Klasse, 20 Kinder lesen einen kurzen Text, 15 Minuten, 4 Kinder können noch nicht lesen, für sie wird vorgelesen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-1"
+      },
+      "stand": "genannt",
+      "beleg": "1. Klasse"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 15,
+      "stand": "genannt",
+      "beleg": "15 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read"
+      ],
+      "stand": "genannt",
+      "beleg": "lesen einen kurzen Text"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "lesen",
+        "bedarf": [
+         "cap.read_content"
+        ],
+        "anzahl": 4
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "4 Kinder können noch nicht lesen"
+     }
+    ],
+    "ablauf": {
+     "id": "text",
+     "art": "verwendung",
+     "baustein": "text"
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "lesen",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "Text vorgelesen und mit Glossar",
+      "uebernimmt": [],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "konstruiertes Beispiel"
+      }
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "teilgruppen": {
+     "lesen": "gestützt"
+    }
+   },
+   "suche": [
+    "textlupe"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T025",
+   "bereich": "Grundschule",
+   "fach": "Medienbildung",
+   "ansatz": "Regelgespräch",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T025",
+    "text": "Vertretung 3b, 45 Minuten, irgendwas zu Handys, 25 Kinder",
+    "angaben": [
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 25,
+      "stand": "genannt",
+      "beleg": "25 Kinder"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "primar-3"
+      },
+      "stand": "genannt",
+      "beleg": "3b"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": "handlungen"
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T026",
+   "bereich": "Sek I",
+   "fach": "Mathematik",
+   "ansatz": "Lösungsbeispiele",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T026",
+    "text": "Mathe Klasse 8, Terme umformen, kein Vorwissen, 27 Lernende, 45 Minuten, sie analysieren Lösungsbeispiele",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "mathematik"
+      },
+      "stand": "genannt",
+      "beleg": "Mathe"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-8"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 8"
+     },
+     {
+      "feld": "vorwissen",
+      "wert": "keins",
+      "stand": "genannt",
+      "beleg": "kein Vorwissen"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 27,
+      "stand": "genannt",
+      "beleg": "27 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.analyse"
+      ],
+      "stand": "genannt",
+      "beleg": "analysieren Lösungsbeispiele"
+     }
+    ],
+    "ablauf": {
+     "id": "loesungsbeispiele",
+     "art": "verwendung",
+     "baustein": "loesungsbeispiele"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "loesungsbeispiele"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T027",
+   "bereich": "Sek I",
+   "fach": "Mathematik",
+   "ansatz": "produktives Scheitern",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T027",
+    "text": "Klasse 9 Mathe, gutes Vorwissen, Problem zuerst selbst untersuchen, dann Auflösung, 90 Minuten, 24 Lernende",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-9"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 9"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "mathematik"
+      },
+      "stand": "genannt",
+      "beleg": "Mathe"
+     },
+     {
+      "feld": "vorwissen",
+      "wert": "solide",
+      "stand": "genannt",
+      "beleg": "gutes Vorwissen"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Lernende"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "Problem zuerst selbst untersuchen"
+     }
+    ],
+    "ablauf": {
+     "id": "pf",
+     "art": "verwendung",
+     "baustein": "rahmen:productive-failure",
+     "belegung": {
+      "generierung": {
+       "id": "p1",
+       "art": "verwendung",
+       "baustein": "tps",
+       "lernfunktion": "function.understanding"
+      },
+      "konsolidierung": {
+       "id": "p2",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "lernfunktion": "function.consolidation"
+      }
+     }
+    }
+   },
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K16",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     },
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "erfindungsaufgabe",
+    "productive-failure"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T028",
+   "bereich": "Sek I",
+   "fach": "Deutsch",
+   "ansatz": "Debatte",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T028",
+    "text": "Deutsch Klasse 9, Pro und Contra Handyverbot, 8 Lernende debattieren, 45 Minuten, sie begründen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "deutsch"
+      },
+      "stand": "genannt",
+      "beleg": "Deutsch"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-9"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 9"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 8,
+      "stand": "genannt",
+      "beleg": "8 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "beleg": "begründen"
+     }
+    ],
+    "ablauf": {
+     "id": "d",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "vorbereiten",
+       "art": "verwendung",
+       "baustein": "vorbereiten"
+      },
+      {
+       "id": "debattieren",
+       "art": "verwendung",
+       "baustein": "debattieren"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "befunde": [
+     {
+      "regel": "K6",
+      "ergebnisse": [
+       "erfuellt"
+      ],
+      "ort": "d/vorbereiten"
+     },
+     {
+      "regel": "K6",
+      "ergebnisse": [
+       "erfuellt"
+      ],
+      "ort": "d/debattieren"
+     }
+    ]
+   },
+   "suche": [
+    "ankerfall"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T029",
+   "bereich": "Sek I",
+   "fach": "Deutsch",
+   "ansatz": "Textlupe",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T029",
+    "text": "Klasse 7, Inhaltsangaben gegenseitig überarbeiten, 26 Lernende, 45 Minuten, jeder gibt Feedback",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-7"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 7"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 26,
+      "stand": "genannt",
+      "beleg": "26 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F19",
+       "wert": "exchange"
+      },
+      "stand": "genannt",
+      "beleg": "gegenseitig"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "deutsch"
+      },
+      "stand": "genannt",
+      "beleg": "Inhaltsangaben"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.give_feedback"
+      ],
+      "stand": "genannt",
+      "beleg": "gibt Feedback"
+     }
+    ],
+    "ablauf": {
+     "id": "textlupe",
+     "art": "verwendung",
+     "baustein": "textlupe"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource"
+   },
+   "suche": [
+    "textlupe"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T030",
+   "bereich": "Sek I",
+   "fach": "Englisch",
+   "ansatz": "Kugellager",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T030",
+    "text": "English grade 6, 28 Kinder beschreiben sich im Kugellager ihr Zimmer, 10 Minuten, Platz zum Stehen ist da",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "englisch"
+      },
+      "stand": "genannt",
+      "beleg": "English"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-6"
+      },
+      "stand": "genannt",
+      "beleg": "grade 6"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 28,
+      "stand": "genannt",
+      "beleg": "28 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 10,
+      "stand": "genannt",
+      "beleg": "10 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F19",
+       "wert": "exchange"
+      },
+      "stand": "genannt",
+      "beleg": "beschreiben sich im Kugellager"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.describe"
+      ],
+      "stand": "genannt",
+      "beleg": "beschreiben sich"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "cap.standing_surface",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "kugellager",
+     "art": "verwendung",
+     "baustein": "kugellager"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "kugellager"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T031",
+   "bereich": "Sek I",
+   "fach": "Französisch",
+   "ansatz": "Abruf verteilt",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T031",
+    "text": "Französisch Vokabeln an drei Tagen abrufen, mindestens 2 Tage dazwischen, 22 Lernende",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "franzoesisch"
+      },
+      "stand": "genannt",
+      "beleg": "Französisch"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 22,
+      "stand": "genannt",
+      "beleg": "22 Lernende"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.recall"
+      ],
+      "stand": "genannt",
+      "beleg": "abrufen"
+     },
+     {
+      "feld": "phasen",
+      "wert": [
+       {
+        "id": "t1",
+        "minuten": 10,
+        "tag": 0
+       },
+       {
+        "id": "t2",
+        "minuten": 10,
+        "tag": 3
+       },
+       {
+        "id": "t3",
+        "minuten": 10,
+        "tag": 4
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "abstaende",
+      "wert": [
+       {
+        "von": "r/a1",
+        "bis": "r/a2",
+        "min_tage": 2
+       },
+       {
+        "von": "r/a2",
+        "bis": "r/a3",
+        "min_tage": 2
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "mindestens 2 Tage dazwischen"
+     }
+    ],
+    "ablauf": {
+     "id": "r",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "a1",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "t1",
+       "lernfunktion": "function.diagnosis"
+      },
+      {
+       "id": "a2",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "t2",
+       "lernfunktion": "function.consolidation"
+      },
+      {
+       "id": "a3",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "t3",
+       "lernfunktion": "function.consolidation"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K18",
+      "ergebnisse": [
+       "erfuellt"
+      ],
+      "ort": "r/a1→r/a2"
+     },
+     {
+      "regel": "K18",
+      "ergebnisse": [
+       "konflikt"
+      ],
+      "ort": "r/a2→r/a3"
+     }
+    ]
+   },
+   "suche": [
+    "abrufquiz"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T032",
+   "bereich": "Sek I",
+   "fach": "Spanisch",
+   "ansatz": "Dialog",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T032",
+    "text": "Spanisch Anfänger Klasse 8, Dialoge im Café, 20 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "spanisch"
+      },
+      "stand": "genannt",
+      "beleg": "Spanisch"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-8"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 8"
+     },
+     {
+      "feld": "zeit",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Minuten"
+     }
+    ],
+    "ablauf": {
+     "id": "rollenspiel",
+     "art": "verwendung",
+     "baustein": "rollenspiel"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "anzahl",
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T033",
+   "bereich": "Sek I",
+   "fach": "Latein",
+   "ansatz": "Übersetzung in Partnerarbeit",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T033",
+    "text": "Latein Klasse 7, keine Gruppenarbeit, 19 Lernende, 30 Minuten, Text lesen und analysieren",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "latein"
+      },
+      "stand": "genannt",
+      "beleg": "Latein"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-7"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 7"
+     },
+     {
+      "feld": "ausschluss",
+      "wert": {
+       "art": "sozialform",
+       "wert": "kleingruppe (kooperativ)"
+      },
+      "stand": "genannt",
+      "beleg": "keine Gruppenarbeit"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 19,
+      "stand": "genannt",
+      "beleg": "19 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read",
+       "act.analyse"
+      ],
+      "stand": "genannt",
+      "beleg": "Text lesen und analysieren"
+     }
+    ],
+    "ablauf": {
+     "id": "text",
+     "art": "verwendung",
+     "baustein": "text"
+    }
+   },
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "AU7",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     },
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "erfuellt",
+       "konflikt"
+      ]
+     }
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T034",
+   "bereich": "Sek I",
+   "fach": "Biologie",
+   "ansatz": "Mikroskopieren",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T034",
+    "text": "Bio Klasse 6, Zwiebelzellen untersuchen, 24 Lernende, 45 Minuten, 8 Mikroskope",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "biologie"
+      },
+      "stand": "genannt",
+      "beleg": "Bio"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-6"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 6"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "untersuchen"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "mikroskop",
+       "kapazitaet": 8
+      },
+      "stand": "genannt",
+      "beleg": "8 Mikroskope"
+     }
+    ],
+    "ablauf": {
+     "id": "messen",
+     "art": "verwendung",
+     "baustein": "messen",
+     "bindung": {
+      "ressourcen": {
+       "mikroskop": {
+        "menge": 1,
+        "je": "gruppe"
+       }
+      },
+      "gruppe": {
+       "min": 1,
+       "max": 30
+      },
+      "gruppierung": {
+       "groesse": {
+        "min": 3,
+        "max": 3
+       },
+       "regel": "frei"
+      }
+     }
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K3",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "experiment:labor"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T035",
+   "bereich": "Sek I",
+   "fach": "Chemie",
+   "ansatz": "Sicherheitsunterweisung und Experiment",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T035",
+    "text": "Chemie 8. Klasse im Fachraum, Gefahrstoffe, 22 Lernende, 90 Minuten, Säuren untersuchen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "chemie"
+      },
+      "stand": "genannt",
+      "beleg": "Chemie"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-8"
+      },
+      "stand": "genannt",
+      "beleg": "8. Klasse"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F44",
+       "wert": "gefahrstoff"
+      },
+      "stand": "genannt",
+      "beleg": "Gefahrstoffe"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 22,
+      "stand": "genannt",
+      "beleg": "22 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "untersuchen"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "lokal:fachausstattung",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "cap.work_surface",
+       "kapazitaet": 24
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "experiment",
+     "art": "verwendung",
+     "baustein": "experiment"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": null
+   },
+   "suche": [
+    "experiment:labor"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T036",
+   "bereich": "Sek I",
+   "fach": "Physik",
+   "ansatz": "Schülerexperiment",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T036",
+    "text": "Physik 9, Ohmsches Gesetz, 24 Lernende, 2 Messplätze, 45 Minuten, messen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "physik"
+      },
+      "stand": "genannt",
+      "beleg": "Physik"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-9"
+      },
+      "stand": "genannt",
+      "beleg": "Physik 9"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "messen"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "messplatz",
+       "kapazitaet": 2
+      },
+      "stand": "genannt",
+      "beleg": "2 Messplätze"
+     }
+    ],
+    "ablauf": {
+     "id": "stationen",
+     "art": "verwendung",
+     "baustein": "stationen"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "experiment:labor",
+    "stationenlernen"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T037",
+   "bereich": "Sek I",
+   "fach": "Physik",
+   "ansatz": "Schülerexperiment",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T037",
+    "text": "Physik 8, 24 Lernende, 1 Messplatz, 45 Minuten, messen an Stationen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "physik"
+      },
+      "stand": "genannt",
+      "beleg": "Physik"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-8"
+      },
+      "stand": "genannt",
+      "beleg": "Physik 8"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "messen"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "messplatz",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "beleg": "1 Messplatz"
+     }
+    ],
+    "ablauf": {
+     "id": "stationen",
+     "art": "verwendung",
+     "baustein": "stationen"
+    }
+   },
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K3",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "experiment:labor",
+    "stationenlernen"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T038",
+   "bereich": "Sek I",
+   "fach": "Informatik",
+   "ansatz": "Pair Programming",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T038",
+    "text": "Informatik Klasse 10, 24 Lernende programmieren zu zweit, 12 Laptops, 90 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "informatik"
+      },
+      "stand": "genannt",
+      "beleg": "Informatik"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-10"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 10"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "beleg": "programmieren"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "geraet",
+       "kapazitaet": 12
+      },
+      "stand": "genannt",
+      "beleg": "12 Laptops"
+     }
+    ],
+    "ablauf": {
+     "id": "pair-programming",
+     "art": "verwendung",
+     "baustein": "pair-programming"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T039",
+   "bereich": "Sek I",
+   "fach": "Geschichte",
+   "ansatz": "Quellenanalyse",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T039",
+    "text": "Geschichte Klasse 8, zwei Quellen zur Revolution vergleichen und das Urteil begründen, 26 Lernende, 60 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "geschichte"
+      },
+      "stand": "genannt",
+      "beleg": "Geschichte"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-8"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 8"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 26,
+      "stand": "genannt",
+      "beleg": "26 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 60,
+      "stand": "genannt",
+      "beleg": "60 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.compare",
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "beleg": "vergleichen und das Urteil begründen"
+     }
+    ],
+    "ablauf": {
+     "id": "q",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "text",
+       "art": "verwendung",
+       "baustein": "text"
+      },
+      {
+       "id": "tps",
+       "art": "verwendung",
+       "baustein": "tps"
+      },
+      {
+       "id": "vorbereiten",
+       "art": "verwendung",
+       "baustein": "vorbereiten"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "vergleichende-instruktion"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T040",
+   "bereich": "Sek I",
+   "fach": "Geographie",
+   "ansatz": "Gruppenpuzzle",
+   "vollstaendigkeit": 5,
+   "auftrag": {
+    "id": "T040",
+    "text": "Geographie Klasse 9, 27 Lernende, 60 Minuten, Gruppenpuzzle zu Klimazonen, sie erklären sich die Zonen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "geographie"
+      },
+      "stand": "genannt",
+      "beleg": "Geographie"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-9"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 9"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 27,
+      "stand": "genannt",
+      "beleg": "27 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 60,
+      "stand": "genannt",
+      "beleg": "60 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F20",
+       "wert": "expertengruppen"
+      },
+      "stand": "genannt",
+      "beleg": "Gruppenpuzzle"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F19",
+       "wert": "exchange"
+      },
+      "stand": "genannt",
+      "beleg": "erklären sich"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explain"
+      ],
+      "stand": "genannt",
+      "beleg": "erklären sich"
+     }
+    ],
+    "ablauf": {
+     "id": "gruppenpuzzle",
+     "art": "verwendung",
+     "baustein": "gruppenpuzzle"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "gruppenpuzzle"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T041",
+   "bereich": "Sek I",
+   "fach": "Geographie",
+   "ansatz": "Gruppenpuzzle",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T041",
+    "text": "Geographie 7, 27 Lernende, 35 Minuten, Gruppenpuzzle, erklären",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "geographie"
+      },
+      "stand": "genannt",
+      "beleg": "Geographie"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-7"
+      },
+      "stand": "genannt",
+      "beleg": "Geographie 7"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 27,
+      "stand": "genannt",
+      "beleg": "27 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 35,
+      "stand": "genannt",
+      "beleg": "35 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F20",
+       "wert": "expertengruppen"
+      },
+      "stand": "genannt",
+      "beleg": "Gruppenpuzzle"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explain"
+      ],
+      "stand": "genannt",
+      "beleg": "erklären"
+     }
+    ],
+    "ablauf": {
+     "id": "gruppenpuzzle",
+     "art": "verwendung",
+     "baustein": "gruppenpuzzle"
+    }
+   },
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T042",
+   "bereich": "Sek I",
+   "fach": "Politik",
+   "ansatz": "Planspiel",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T042",
+    "text": "Politik Klasse 10, Planspiel Gemeinderat, 25 Lernende, 4 Stunden, sie verhandeln",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "politik"
+      },
+      "stand": "genannt",
+      "beleg": "Politik"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-10"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 10"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 25,
+      "stand": "genannt",
+      "beleg": "25 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 240,
+      "stand": "abgeleitet",
+      "beleg": "4 Stunden",
+      "regel": {
+       "art": "stunden_in_minuten",
+       "werte": [
+        4
+       ]
+      }
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.negotiate"
+      ],
+      "stand": "genannt",
+      "beleg": "verhandeln"
+     }
+    ],
+    "ablauf": {
+     "id": "ps",
+     "art": "verwendung",
+     "baustein": "rahmen:planspiel",
+     "belegung": {
+      "debriefing": {
+       "id": "deb",
+       "art": "verwendung",
+       "baustein": "reflexion",
+       "lernfunktion": "function.reflection"
+      }
+     }
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K16",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     },
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T043",
+   "bereich": "Sek I",
+   "fach": "Wirtschaft",
+   "ansatz": "Schülerfirma",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T043",
+    "text": "Wirtschaft, Schülerfirma gründen, 15 Leute, über das Halbjahr",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "wirtschaft"
+      },
+      "stand": "genannt",
+      "beleg": "Wirtschaft"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 15,
+      "stand": "genannt",
+      "beleg": "15 Leute"
+     }
+    ],
+    "ablauf": {
+     "id": "juniorfirma-schuelerfirma",
+     "art": "verwendung",
+     "baustein": "juniorfirma-schuelerfirma"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "handlungen"
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T044",
+   "bereich": "Sek I",
+   "fach": "Religion",
+   "ansatz": "Dilemmadiskussion",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T044",
+    "text": "Religion 9, 20 Lernende, 45 Minuten, Dilemma diskutieren und Position begründen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "religion"
+      },
+      "stand": "genannt",
+      "beleg": "Religion"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-9"
+      },
+      "stand": "genannt",
+      "beleg": "Religion 9"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "beleg": "Position begründen"
+     }
+    ],
+    "ablauf": {
+     "id": "dilemmadiskussion",
+     "art": "verwendung",
+     "baustein": "dilemmadiskussion"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "ankerfall"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T045",
+   "bereich": "Sek I",
+   "fach": "Ethik",
+   "ansatz": "Vier-Ecken",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T045",
+    "text": "Ethik 7, Meinungsbild Tierversuche, 24 Lernende, 10 Minuten, Ecken im Raum",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "ethik"
+      },
+      "stand": "genannt",
+      "beleg": "Ethik"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-7"
+      },
+      "stand": "genannt",
+      "beleg": "Ethik 7"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 10,
+      "stand": "genannt",
+      "beleg": "10 Minuten"
+     }
+    ],
+    "ablauf": {
+     "id": "vier-ecken-methode",
+     "art": "verwendung",
+     "baustein": "vier-ecken-methode"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "handlungen"
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T046",
+   "bereich": "Sek I",
+   "fach": "Musik",
+   "ansatz": "Ensemble",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T046",
+    "text": "Musik Klasse 5, Bandprobe, 12 Lernende",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "musik"
+      },
+      "stand": "genannt",
+      "beleg": "Musik"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-5"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 5"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 12,
+      "stand": "genannt",
+      "beleg": "12 Lernende"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": "handlungen"
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T047",
+   "bereich": "Sek I",
+   "fach": "Theater",
+   "ansatz": "Standbild",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T047",
+    "text": "Theater-AG, 14 Jugendliche, Standbilder zu Romeo und Julia, 40 Minuten, sie stellen dar",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 14,
+      "stand": "genannt",
+      "beleg": "14 Jugendliche"
+     },
+     {
+      "feld": "zeit",
+      "wert": 40,
+      "stand": "genannt",
+      "beleg": "40 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "theater"
+      },
+      "stand": "genannt",
+      "beleg": "Theater-AG"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.perform_artistic"
+      ],
+      "stand": "genannt",
+      "beleg": "stellen dar"
+     }
+    ],
+    "ablauf": {
+     "id": "standbild",
+     "art": "verwendung",
+     "baustein": "standbild"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource"
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T048",
+   "bereich": "Sek I",
+   "fach": "Sport",
+   "ansatz": "Zielspiel",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T048",
+    "text": "Sport 7, Basketball, 30 Lernende, 45 Minuten, zwei haben Gips, Bewegungen üben",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "sport"
+      },
+      "stand": "genannt",
+      "beleg": "Sport"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-7"
+      },
+      "stand": "genannt",
+      "beleg": "Sport 7"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.perform_movement"
+      ],
+      "stand": "genannt",
+      "beleg": "Bewegungen üben"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "bewegung",
+        "anzahl": 2,
+        "bedarf": [
+         "cap.relocate"
+        ]
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "zwei haben Gips"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "cap.movement_space",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "spielform-zielspiel",
+     "art": "verwendung",
+     "baustein": "spielform-zielspiel"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": null,
+    "teilgruppen": {
+     "bewegung": "zu klären"
+    }
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T049",
+   "bereich": "Sek I",
+   "fach": "Technik",
+   "ansatz": "Egg Race",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T049",
+    "text": "Technik Klasse 8, 24 Lernende bauen eine Brücke aus Papier, 60 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "technik"
+      },
+      "stand": "genannt",
+      "beleg": "Technik"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-8"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 8"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 60,
+      "stand": "genannt",
+      "beleg": "60 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "beleg": "bauen eine Brücke"
+     }
+    ],
+    "ablauf": {
+     "id": "egg-race",
+     "art": "verwendung",
+     "baustein": "egg-race"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "erfindungsaufgabe"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T050",
+   "bereich": "Sek I",
+   "fach": "Hauswirtschaft",
+   "ansatz": "Vier-Stufen-Methode",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T050",
+    "text": "Hauswirtschaft Klasse 9, 10 Lernende, Schneidetechnik vormachen und nachmachen, 30 Minuten, Lehrküche",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "hauswirtschaft"
+      },
+      "stand": "genannt",
+      "beleg": "Hauswirtschaft"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-9"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 9"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 10,
+      "stand": "genannt",
+      "beleg": "10 Lernende"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F05",
+       "wert": "vormachen"
+      },
+      "stand": "genannt",
+      "beleg": "vormachen"
+     },
+     {
+      "feld": "zeit",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "nachmachen"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "lokal:fachausstattung",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "vier-stufen-methode",
+     "art": "verwendung",
+     "baustein": "vier-stufen-methode"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "direkte-instruktion",
+    "vier-stufen-methode"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T051",
+   "bereich": "Sek I",
+   "fach": "fächerübergreifend",
+   "ansatz": "Projekt",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T051",
+    "text": "Projekt Nachhaltigkeit Klasse 7, Biologie und Kunst zusammen, 28 Lernende, 6 mal 90 Minuten, sie planen und erstellen ein Produkt",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-7"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 7"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "biologie"
+      },
+      "stand": "genannt",
+      "beleg": "Biologie"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 28,
+      "stand": "genannt",
+      "beleg": "28 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 540,
+      "stand": "abgeleitet",
+      "beleg": "6 mal 90 Minuten",
+      "regel": {
+       "art": "produkt",
+       "werte": [
+        6,
+        90
+       ]
+      }
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.plan",
+       "act.create"
+      ],
+      "stand": "genannt",
+      "beleg": "planen und erstellen ein Produkt"
+     }
+    ],
+    "ablauf": {
+     "id": "projektmethode",
+     "art": "verwendung",
+     "baustein": "projektmethode"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "projektmethode"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T052",
+   "bereich": "Sek II",
+   "fach": "Mathematik",
+   "ansatz": "direkte Instruktion",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T052",
+    "text": "Mathe Klasse 11, Ableitungsregeln, 22 Lernende, 45 Minuten, vormachen, gemeinsam üben, allein üben; Diagnose liegt vor",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "mathematik"
+      },
+      "stand": "genannt",
+      "beleg": "Mathe"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek2-11"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 11"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 22,
+      "stand": "genannt",
+      "beleg": "22 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F05",
+       "wert": "vormachen"
+      },
+      "stand": "genannt",
+      "beleg": "vormachen"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "üben"
+     },
+     {
+      "feld": "startartefakte",
+      "wert": [
+       "diagnose"
+      ],
+      "stand": "genannt",
+      "beleg": "Diagnose liegt vor"
+     }
+    ],
+    "ablauf": {
+     "id": "di",
+     "art": "verwendung",
+     "baustein": "rahmen:direkte-instruktion",
+     "belegung": {
+      "modellieren": {
+       "id": "m",
+       "art": "verwendung",
+       "baustein": "tps",
+       "lernfunktion": "function.acquisition"
+      },
+      "gefuehrte-uebung": {
+       "id": "u",
+       "art": "verwendung",
+       "baustein": "uebung",
+       "lernfunktion": "function.consolidation"
+      },
+      "selbststaendige-uebung": {
+       "id": "x",
+       "art": "verwendung",
+       "baustein": "transfer",
+       "lernfunktion": "function.application_production"
+      }
+     }
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K16",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     },
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "direkte-instruktion",
+    "loesungsbeispiele"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T053",
+   "bereich": "Sek II",
+   "fach": "Mathematik",
+   "ansatz": "Abruf",
+   "vollstaendigkeit": 1,
+   "auftrag": {
+    "id": "T053",
+    "text": "Analysis wiederholen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "mathematik"
+      },
+      "stand": "genannt",
+      "beleg": "Analysis"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.recall"
+      ],
+      "stand": "genannt",
+      "beleg": "wiederholen"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": "zeit"
+   },
+   "suche": [
+    "abrufquiz"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T054",
+   "bereich": "Sek II",
+   "fach": "Deutsch",
+   "ansatz": "Literaturgespräch",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T054",
+    "text": "Q1 Deutsch, Faust, 21 Leute, 90 Minuten, deuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "deutsch"
+      },
+      "stand": "genannt",
+      "beleg": "Deutsch"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 21,
+      "stand": "genannt",
+      "beleg": "21 Leute"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek2-12"
+      },
+      "stand": "genannt",
+      "beleg": "Q1"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.analyse"
+      ],
+      "stand": "genannt",
+      "beleg": "deuten"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": null
+   },
+   "suche": [
+    "gruppenpuzzle"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T055",
+   "bereich": "Sek II",
+   "fach": "Englisch",
+   "ansatz": "Fishbowl",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T055",
+    "text": "English Sek II, 24 students, 45 minutes, discuss Brexit, everyone has to justify an opinion",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "englisch"
+      },
+      "stand": "genannt",
+      "beleg": "English"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 students"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 minutes"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F54",
+       "wert": "en"
+      },
+      "stand": "genannt",
+      "beleg": "English"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "beleg": "justify an opinion"
+     }
+    ],
+    "ablauf": {
+     "id": "fishbowl",
+     "art": "verwendung",
+     "baustein": "fishbowl"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource"
+   },
+   "suche": [
+    "ankerfall"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T056",
+   "bereich": "Sek II",
+   "fach": "Biologie",
+   "ansatz": "bilingual, Text",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T056",
+    "text": "Bio Klasse 12 auf Englisch, 18 Lernende, 20 Minuten, Text lesen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "biologie"
+      },
+      "stand": "genannt",
+      "beleg": "Bio"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek2-12"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 12"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F54",
+       "wert": "en"
+      },
+      "stand": "genannt",
+      "beleg": "auf Englisch"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 18,
+      "stand": "genannt",
+      "beleg": "18 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read"
+      ],
+      "stand": "genannt",
+      "beleg": "Text lesen"
+     }
+    ],
+    "ablauf": {
+     "id": "text",
+     "art": "verwendung",
+     "baustein": "text"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "textlupe"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T057",
+   "bereich": "Sek II",
+   "fach": "Chemie",
+   "ansatz": "forschend",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T057",
+    "text": "Chemie Klasse 12, offenes Forschen, 14 Lernende, 3 mal 90 Minuten, untersuchen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "chemie"
+      },
+      "stand": "genannt",
+      "beleg": "Chemie"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek2-12"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 12"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 14,
+      "stand": "genannt",
+      "beleg": "14 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 270,
+      "stand": "abgeleitet",
+      "beleg": "3 mal 90 Minuten",
+      "regel": {
+       "art": "produkt",
+       "werte": [
+        3,
+        90
+       ]
+      }
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "untersuchen"
+     }
+    ],
+    "ablauf": {
+     "id": "fl",
+     "art": "verwendung",
+     "baustein": "rahmen:forschendes-lernen"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "skizze",
+    "befunde": [
+     {
+      "regel": "K16",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "experiment:labor"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T058",
+   "bereich": "Sek II",
+   "fach": "Physik",
+   "ansatz": "Concept-Check",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T058",
+    "text": "Physik 12, 5 Minuten, wer hat Interferenz verstanden? jede Person schriftlich",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "physik"
+      },
+      "stand": "genannt",
+      "beleg": "Physik"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek2-12"
+      },
+      "stand": "genannt",
+      "beleg": "Physik 12"
+     },
+     {
+      "feld": "zeit",
+      "wert": 5,
+      "stand": "genannt",
+      "beleg": "5 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F30",
+       "wert": "evidence.response"
+      },
+      "stand": "genannt",
+      "beleg": "schriftlich"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F29",
+       "wert": "einzeln"
+      },
+      "stand": "genannt",
+      "beleg": "jede Person"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F28",
+       "wert": "diagnose"
+      },
+      "stand": "genannt",
+      "beleg": "wer hat Interferenz verstanden"
+     }
+    ],
+    "ablauf": {
+     "id": "exit",
+     "art": "verwendung",
+     "baustein": "exit"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "handlungen"
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T059",
+   "bereich": "Sek II",
+   "fach": "Geschichte",
+   "ansatz": "Archivarbeit",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T059",
+    "text": "Geschichte Klasse 13, Exkursion ins Stadtarchiv, 16 Lernende, 4 Stunden, Quellen analysieren",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "geschichte"
+      },
+      "stand": "genannt",
+      "beleg": "Geschichte"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek2-13"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 13"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 16,
+      "stand": "genannt",
+      "beleg": "16 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 240,
+      "stand": "abgeleitet",
+      "beleg": "4 Stunden",
+      "regel": {
+       "art": "stunden_in_minuten",
+       "werte": [
+        4
+       ]
+      }
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.analyse"
+      ],
+      "stand": "genannt",
+      "beleg": "analysieren"
+     }
+    ],
+    "ablauf": {
+     "id": "ex",
+     "art": "verwendung",
+     "baustein": "rahmen:exkursion",
+     "belegung": {
+      "nachbereitung": {
+       "id": "n",
+       "art": "verwendung",
+       "baustein": "reflexion",
+       "lernfunktion": "function.reflection"
+      }
+     }
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource",
+    "befunde": [
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T060",
+   "bereich": "Sek II",
+   "fach": "Politik",
+   "ansatz": "Debatte",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T060",
+    "text": "PoWi Klasse 11, 24 Lernende, 45 Minuten, Debatte mit Jury, alle begründen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "politik"
+      },
+      "stand": "genannt",
+      "beleg": "PoWi"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek2-11"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 11"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "beleg": "begründen"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "A",
+        "anzahl": 8,
+        "bedarf": []
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "d",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "vorbereiten",
+       "art": "verwendung",
+       "baustein": "vorbereiten"
+      },
+      {
+       "id": "p",
+       "art": "flow.parallel",
+       "modus": "teilgruppen",
+       "zuweisung": {
+        "deb": [
+         "A"
+        ],
+        "jur": [
+         "rest"
+        ]
+       },
+       "kinder": [
+        {
+         "id": "deb",
+         "art": "verwendung",
+         "baustein": "debattieren"
+        },
+        {
+         "id": "jur",
+         "art": "verwendung",
+         "baustein": "jury"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "befunde": [
+     {
+      "regel": "K6",
+      "ergebnisse": [
+       "erfuellt"
+      ],
+      "ort": "d/p/deb"
+     },
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "ankerfall"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T061",
+   "bereich": "Sek II",
+   "fach": "Philosophie",
+   "ansatz": "sokratisches Gespräch",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T061",
+    "text": "Philosophie, Klasse 12, 12 Lernende, 45 Minuten, sie begründen im sokratischen Gespräch",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "philosophie"
+      },
+      "stand": "genannt",
+      "beleg": "Philosophie"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek2-12"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 12"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 12,
+      "stand": "genannt",
+      "beleg": "12 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "beleg": "begründen"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "cap.standing_surface",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "sokratisches-gespraech",
+     "art": "verwendung",
+     "baustein": "sokratisches-gespraech"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "ankerfall"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T062",
+   "bereich": "Sek II",
+   "fach": "Pädagogik",
+   "ansatz": "Fallanalyse",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T062",
+    "text": "Pädagogik Klasse 12, 20 Lernende analysieren einen Erziehungsfall, 90 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "paedagogik"
+      },
+      "stand": "genannt",
+      "beleg": "Pädagogik"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek2-12"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 12"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F49",
+       "wert": "simuliert"
+      },
+      "stand": "genannt",
+      "beleg": "Erziehungsfall"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.analyse"
+      ],
+      "stand": "genannt",
+      "beleg": "analysieren"
+     }
+    ],
+    "ablauf": {
+     "id": "ankerfall",
+     "art": "verwendung",
+     "baustein": "ankerfall"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "ankerfall"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T063",
+   "bereich": "Sek II",
+   "fach": "Psychologie",
+   "ansatz": "Blended",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T063",
+    "text": "Psychologie-Kurs, zu Hause ein Video sehen, in der Stunde besprechen, 18 Lernende",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "psychologie"
+      },
+      "stand": "genannt",
+      "beleg": "Psychologie-Kurs"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 18,
+      "stand": "genannt",
+      "beleg": "18 Lernende"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explain"
+      ],
+      "stand": "genannt",
+      "beleg": "besprechen"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": "zeit"
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T064",
+   "bereich": "Sek II",
+   "fach": "Kunst",
+   "ansatz": "Museumsgang",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T064",
+    "text": "Kunst Oberstufe, 22 Lernende beurteilen ihre Plakate im Museumsgang, 30 Minuten, Stellwände vorhanden",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "kunst"
+      },
+      "stand": "genannt",
+      "beleg": "Kunst"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 22,
+      "stand": "genannt",
+      "beleg": "22 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.judge"
+      ],
+      "stand": "genannt",
+      "beleg": "beurteilen"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "lokal:wandflaeche",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "museumsgang",
+     "art": "verwendung",
+     "baustein": "museumsgang"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T065",
+   "bereich": "Sek II",
+   "fach": "Informatik",
+   "ansatz": "KI-Nutzung untersagt",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T065",
+    "text": "Informatik Klasse 13, KI ist verboten, 15 Lernende, 90 Minuten, Algorithmus entwerfen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "informatik"
+      },
+      "stand": "genannt",
+      "beleg": "Informatik"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek2-13"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 13"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F44",
+       "wert": "False"
+      },
+      "stand": "genannt",
+      "beleg": "KI ist verboten"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 15,
+      "stand": "genannt",
+      "beleg": "15 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "beleg": "entwerfen"
+     },
+     {
+      "feld": "ausschluss",
+      "wert": {
+       "art": "baustein",
+       "wert": "ki-prompt-werkstatt"
+      },
+      "stand": "genannt",
+      "beleg": "KI ist verboten"
+     }
+    ],
+    "ablauf": {
+     "id": "ki-prompt-werkstatt",
+     "art": "verwendung",
+     "baustein": "ki-prompt-werkstatt"
+    }
+   },
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "AU7",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "erfindungsaufgabe"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T066",
+   "bereich": "Förderschule",
+   "fach": "Deutsch",
+   "ansatz": "Zugangshilfe",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T066",
+    "text": "Förderschule Lernen, 9 Lernende, 20 Minuten lesen, 3 können kaum lesen",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 9,
+      "stand": "genannt",
+      "beleg": "9 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read"
+      ],
+      "stand": "genannt",
+      "beleg": "lesen"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "lesen",
+        "bedarf": [
+         "cap.read_content"
+        ],
+        "anzahl": 3
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "3 können kaum lesen"
+     }
+    ],
+    "ablauf": {
+     "id": "text",
+     "art": "verwendung",
+     "baustein": "text"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "teilgruppen": {
+     "lesen": "nicht gedeckt"
+    }
+   },
+   "suche": [
+    "textlupe"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T067",
+   "bereich": "Förderschule",
+   "fach": "Hauswirtschaft",
+   "ansatz": "Vormachen",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T067",
+    "text": "Förderschule geistige Entwicklung, 6 Jugendliche, Pizza backen, Schritte vormachen und nachmachen, 2 Stunden",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 6,
+      "stand": "genannt",
+      "beleg": "6 Jugendliche"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F05",
+       "wert": "vormachen"
+      },
+      "stand": "genannt",
+      "beleg": "vormachen"
+     },
+     {
+      "feld": "zeit",
+      "wert": 120,
+      "stand": "abgeleitet",
+      "beleg": "2 Stunden",
+      "regel": {
+       "art": "stunden_in_minuten",
+       "werte": [
+        2
+       ]
+      }
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "hauswirtschaft"
+      },
+      "stand": "genannt",
+      "beleg": "Pizza backen"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "nachmachen"
+     }
+    ],
+    "ablauf": {
+     "id": "vier-stufen-methode",
+     "art": "verwendung",
+     "baustein": "vier-stufen-methode"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource"
+   },
+   "suche": [
+    "direkte-instruktion",
+    "vier-stufen-methode"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T068",
+   "bereich": "Inklusion",
+   "fach": "Englisch",
+   "ansatz": "kooperativ",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T068",
+    "text": "Klasse 6 Englisch inklusiv, 22 Kinder, eine Schülerin hört schlecht, 20 Minuten, sich etwas erklären",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-6"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 6"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "englisch"
+      },
+      "stand": "genannt",
+      "beleg": "Englisch"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 22,
+      "stand": "genannt",
+      "beleg": "22 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F19",
+       "wert": "exchange"
+      },
+      "stand": "genannt",
+      "beleg": "sich etwas erklären"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explain"
+      ],
+      "stand": "genannt",
+      "beleg": "erklären"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "hoeren",
+        "anzahl": 1,
+        "bedarf": [
+         "cap.hear_spoken"
+        ]
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "eine Schülerin hört schlecht"
+     }
+    ],
+    "ablauf": {
+     "id": "tps",
+     "art": "verwendung",
+     "baustein": "tps"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "teilgruppen": {
+     "hoeren": "zu klären"
+    }
+   },
+   "suche": [
+    "tps"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T069",
+   "bereich": "Inklusion",
+   "fach": "Sport",
+   "ansatz": "angepasster Sport",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T069",
+    "text": "Sport Klasse 5, 24 Kinder, drei im Rollstuhl, 45 Minuten, Bewegungen üben in der Halle",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "sport"
+      },
+      "stand": "genannt",
+      "beleg": "Sport"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-5"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 5"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.perform_movement"
+      ],
+      "stand": "genannt",
+      "beleg": "Bewegungen üben"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "bewegung",
+        "anzahl": 3,
+        "bedarf": [
+         "cap.relocate"
+        ]
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "drei im Rollstuhl"
+     }
+    ],
+    "ablauf": {
+     "id": "stationstraining-bewegung",
+     "art": "verwendung",
+     "baustein": "stationstraining-bewegung"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource",
+    "teilgruppen": {
+     "bewegung": "zu klären"
+    }
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T070",
+   "bereich": "Inklusion",
+   "fach": "Mathematik",
+   "ansatz": "Parallelwege",
+   "vollstaendigkeit": 5,
+   "auftrag": {
+    "id": "T070",
+    "text": "Klasse 5 Mathe, 24 Kinder, 45 Minuten, 8 brauchen Übung, der Rest bekommt eine Transferaufgabe, vorher Test; alle rechnen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-5"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 5"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "mathematik"
+      },
+      "stand": "genannt",
+      "beleg": "Mathe"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "rechnen"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "A",
+        "bedarf": [],
+        "anzahl": 8
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "8 brauchen Übung"
+     }
+    ],
+    "ablauf": {
+     "id": "a",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "exit",
+       "art": "verwendung",
+       "baustein": "exit"
+      },
+      {
+       "id": "p",
+       "art": "flow.parallel",
+       "modus": "teilgruppen",
+       "zuweisung": {
+        "u": [
+         "A"
+        ],
+        "x": [
+         "rest"
+        ]
+       },
+       "kinder": [
+        {
+         "id": "u",
+         "art": "verwendung",
+         "baustein": "uebung",
+         "lernfunktion": "function.consolidation"
+        },
+        {
+         "id": "x",
+         "art": "verwendung",
+         "baustein": "transfer",
+         "lernfunktion": "function.problem_transfer"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "direkte-instruktion",
+    "loesungsbeispiele"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T071",
+   "bereich": "Inklusion",
+   "fach": "Biologie",
+   "ansatz": "autismussensibel",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T071",
+    "text": "Klasse 7 Bio, ein Kind mit Autismus, feste Abläufe, 25 Lernende, 45 Minuten, Text lesen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-7"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 7"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "biologie"
+      },
+      "stand": "genannt",
+      "beleg": "Bio"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 25,
+      "stand": "genannt",
+      "beleg": "25 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read"
+      ],
+      "stand": "genannt",
+      "beleg": "Text lesen"
+     },
+     {
+      "feld": "frei",
+      "wert": "ein Kind mit Autismus, feste Abläufe",
+      "stand": "genannt",
+      "beleg": "ein Kind mit Autismus, feste Abläufe"
+     }
+    ],
+    "ablauf": {
+     "id": "text",
+     "art": "verwendung",
+     "baustein": "text"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "textlupe"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T072",
+   "bereich": "Förderschule",
+   "fach": "Sachunterricht",
+   "ansatz": "Unterstützte Kommunikation",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T072",
+    "text": "5 Kinder, unterstützte Kommunikation, Wetter",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 5,
+      "stand": "genannt",
+      "beleg": "5 Kinder"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": "handlungen"
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T073",
+   "bereich": "Inklusion",
+   "fach": "Deutsch",
+   "ansatz": "Größe der Teilgruppe unbekannt",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T073",
+    "text": "Klasse 8, 26 Lernende, 25 Minuten Text lesen, mehrere mit LRS",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "sek1-8"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 8"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 26,
+      "stand": "genannt",
+      "beleg": "26 Lernende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 25,
+      "stand": "genannt",
+      "beleg": "25 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read"
+      ],
+      "stand": "genannt",
+      "beleg": "Text lesen"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "lesen",
+        "bedarf": [
+         "cap.read_content"
+        ]
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "mehrere mit LRS"
+     }
+    ],
+    "ablauf": {
+     "id": "text",
+     "art": "verwendung",
+     "baustein": "text"
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "lesen",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "Text vorgelesen und mit Glossar",
+      "uebernimmt": [],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "konstruiertes Beispiel"
+      }
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "teilgruppen",
+    "teilgruppen": {
+     "lesen": "zu klären"
+    }
+   },
+   "suche": [
+    "textlupe"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T074",
+   "bereich": "Berufsschule",
+   "fach": "Metall",
+   "ansatz": "Vier-Stufen-Methode",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T074",
+    "text": "Betrieb, 4 Azubis, Bohren an der Maschine vormachen und nachmachen, 45 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "beruf"
+      },
+      "stand": "genannt",
+      "beleg": "Azubis"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 4,
+      "stand": "genannt",
+      "beleg": "4 Azubis"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F05",
+       "wert": "vormachen"
+      },
+      "stand": "genannt",
+      "beleg": "vormachen"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "metall"
+      },
+      "stand": "genannt",
+      "beleg": "Bohren an der Maschine"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "nachmachen"
+     }
+    ],
+    "ablauf": {
+     "id": "vier-stufen-methode",
+     "art": "verwendung",
+     "baustein": "vier-stufen-methode"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource"
+   },
+   "suche": [
+    "direkte-instruktion",
+    "vier-stufen-methode"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T075",
+   "bereich": "Berufsschule",
+   "fach": "Elektro",
+   "ansatz": "Fehlersuche",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T075",
+    "text": "Elektroniker 2. Lehrjahr, 16 Azubis suchen Fehler in einer Schaltung, 90 Minuten, sie analysieren",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "beruf"
+      },
+      "stand": "genannt",
+      "beleg": "2. Lehrjahr"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "elektrotechnik"
+      },
+      "stand": "genannt",
+      "beleg": "Elektroniker"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 16,
+      "stand": "genannt",
+      "beleg": "16 Azubis"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.analyse"
+      ],
+      "stand": "genannt",
+      "beleg": "analysieren"
+     }
+    ],
+    "ablauf": {
+     "id": "fehleranalyse",
+     "art": "verwendung",
+     "baustein": "fehleranalyse"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "ankerfall",
+    "loesungsbeispiele"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T076",
+   "bereich": "Berufsschule",
+   "fach": "Kfz",
+   "ansatz": "Leittext",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T076",
+    "text": "Kfz-Klasse, 20 Azubis, Leittextmethode Bremsen, 4 Stunden, Arbeitsablauf planen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "beruf"
+      },
+      "stand": "genannt",
+      "beleg": "Azubis"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "kfz"
+      },
+      "stand": "genannt",
+      "beleg": "Kfz-Klasse"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Azubis"
+     },
+     {
+      "feld": "zeit",
+      "wert": 240,
+      "stand": "abgeleitet",
+      "beleg": "4 Stunden",
+      "regel": {
+       "art": "stunden_in_minuten",
+       "werte": [
+        4
+       ]
+      }
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.plan"
+      ],
+      "stand": "genannt",
+      "beleg": "Arbeitsablauf planen"
+     }
+    ],
+    "ablauf": {
+     "id": "leittextmethode",
+     "art": "verwendung",
+     "baustein": "leittextmethode"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "projektmethode"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T077",
+   "bereich": "Berufsschule",
+   "fach": "Pflege",
+   "ansatz": "Fallarbeit",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T077",
+    "text": "Pflegeschule, 18 Auszubildende, Fall lesen, Argumente für das Vorgehen begründen, 40 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "beruf"
+      },
+      "stand": "genannt",
+      "beleg": "Pflegeschule"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "pflege"
+      },
+      "stand": "genannt",
+      "beleg": "Pflegeschule"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 18,
+      "stand": "genannt",
+      "beleg": "18 Auszubildende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 40,
+      "stand": "genannt",
+      "beleg": "40 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F49",
+       "wert": "simuliert"
+      },
+      "stand": "genannt",
+      "beleg": "Fall"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "beleg": "begründen"
+     }
+    ],
+    "ablauf": {
+     "id": "f",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "text",
+       "art": "verwendung",
+       "baustein": "text"
+      },
+      {
+       "id": "vorbereiten",
+       "art": "verwendung",
+       "baustein": "vorbereiten"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "ankerfall"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T078",
+   "bereich": "Berufsschule",
+   "fach": "Gastronomie",
+   "ansatz": "Rollenspiel",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T078",
+    "text": "Hotelfach, Check-in Gespräch spielen, 14 Azubis, eine Doppelstunde",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "beruf"
+      },
+      "stand": "genannt",
+      "beleg": "Azubis"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "gastronomie"
+      },
+      "stand": "genannt",
+      "beleg": "Hotelfach"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 14,
+      "stand": "genannt",
+      "beleg": "14 Azubis"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "angenommen",
+      "begruendung": "Doppelstunde, Dauer je Schule verschieden"
+     },
+     {
+      "feld": "handlungen",
+      "stand": "unbekannt"
+     }
+    ],
+    "ablauf": {
+     "id": "rollenspiel",
+     "art": "verwendung",
+     "baustein": "rollenspiel"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "vorschau": "bedingt",
+    "befunde": [
+     {
+      "regel": "AU4",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T079",
+   "bereich": "Berufsschule",
+   "fach": "Kaufmännisch",
+   "ansatz": "Lernsituation",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T079",
+    "text": "Industriekaufleute, Angebot vergleichen, 23 Azubis, 90 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "beruf"
+      },
+      "stand": "genannt",
+      "beleg": "Azubis"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "wirtschaft"
+      },
+      "stand": "genannt",
+      "beleg": "Industriekaufleute"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 23,
+      "stand": "genannt",
+      "beleg": "23 Azubis"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.compare"
+      ],
+      "stand": "genannt",
+      "beleg": "vergleichen"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": null
+   },
+   "suche": [
+    "vergleichende-instruktion"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T080",
+   "bereich": "Berufsschule",
+   "fach": "Erzieher",
+   "ansatz": "kollegiale Fallberatung",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T080",
+    "text": "Fachschule für Erzieher, 8 Studierende, kollegiale Fallberatung, 60 Minuten, sie geben Feedback",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "beruf"
+      },
+      "stand": "genannt",
+      "beleg": "Fachschule"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "erziehungswissenschaft"
+      },
+      "stand": "genannt",
+      "beleg": "Erzieher"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 8,
+      "stand": "genannt",
+      "beleg": "8 Studierende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 60,
+      "stand": "genannt",
+      "beleg": "60 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.give_feedback"
+      ],
+      "stand": "genannt",
+      "beleg": "geben Feedback"
+     }
+    ],
+    "ablauf": {
+     "id": "kollegiale-fallberatung",
+     "art": "verwendung",
+     "baustein": "kollegiale-fallberatung"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "textlupe"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T081",
+   "bereich": "Berufsschule",
+   "fach": "IT",
+   "ansatz": "Projekt mit Scrum",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T081",
+    "text": "Fachinformatiker, 24 Azubis, eduScrum über 5 mal 90 Minuten, Produkt herstellen, Wand vorhanden",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "beruf"
+      },
+      "stand": "genannt",
+      "beleg": "Azubis"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "it"
+      },
+      "stand": "genannt",
+      "beleg": "Fachinformatiker"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Azubis"
+     },
+     {
+      "feld": "zeit",
+      "wert": 450,
+      "stand": "abgeleitet",
+      "beleg": "5 mal 90 Minuten",
+      "regel": {
+       "art": "produkt",
+       "werte": [
+        5,
+        90
+       ]
+      }
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "beleg": "Produkt herstellen"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "lokal:wandflaeche",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "eduscrum",
+     "art": "verwendung",
+     "baustein": "eduscrum"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "projektmethode"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T082",
+   "bereich": "Berufsschule",
+   "fach": "Bau",
+   "ansatz": "Widerspruch in der Zeit",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T082",
+    "text": "Maurer, 12 Azubis, 45 Minuten, nein doch 90 Minuten, Mauerverband herstellen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "beruf"
+      },
+      "stand": "genannt",
+      "beleg": "Azubis"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "bau"
+      },
+      "stand": "genannt",
+      "beleg": "Maurer"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 12,
+      "stand": "genannt",
+      "beleg": "12 Azubis"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "beleg": "Mauerverband herstellen"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": "widerspruch",
+    "widerspruch": [
+     "zeit"
+    ]
+   },
+   "suche": [
+    "projektmethode"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T083",
+   "bereich": "Berufsschule",
+   "fach": "Friseur",
+   "ansatz": "abzuweisen",
+   "vollstaendigkeit": 1,
+   "auftrag": {
+    "id": "T083",
+    "text": "Friseurhandwerk 3. Lehrjahr, Farbe mischen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "beruf"
+      },
+      "stand": "genannt",
+      "beleg": "3. Lehrjahr"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "Farbe mischen"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 15,
+      "stand": "genannt",
+      "beleg": "3. Lehrjahr"
+     }
+    ]
+   },
+   "erwartung": {
+    "fehler": "steht nicht im Beleg"
+   },
+   "suche": [
+    "direkte-instruktion",
+    "loesungsbeispiele",
+    "vier-stufen-methode"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T084",
+   "bereich": "Hochschule",
+   "fach": "Medizin",
+   "ansatz": "PBL Siebensprung",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T084",
+    "text": "Medizin 3. Semester, 8 Studierende, Siebensprung zu einem Fall, 120 Minuten, sie analysieren",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "hochschule"
+      },
+      "stand": "genannt",
+      "beleg": "Studierende"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "medizin"
+      },
+      "stand": "genannt",
+      "beleg": "Medizin"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 8,
+      "stand": "genannt",
+      "beleg": "8 Studierende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 120,
+      "stand": "genannt",
+      "beleg": "120 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F49",
+       "wert": "simuliert"
+      },
+      "stand": "genannt",
+      "beleg": "Fall"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.analyse"
+      ],
+      "stand": "genannt",
+      "beleg": "analysieren"
+     }
+    ],
+    "ablauf": {
+     "id": "siebensprung-pbl",
+     "art": "verwendung",
+     "baustein": "siebensprung-pbl"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource"
+   },
+   "suche": [
+    "ankerfall"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T085",
+   "bereich": "Hochschule",
+   "fach": "Jura",
+   "ansatz": "Moot Court",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T085",
+    "text": "Jura, Verhandlung nachstellen, 20 Studierende",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "hochschule"
+      },
+      "stand": "genannt",
+      "beleg": "Studierende"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "jura"
+      },
+      "stand": "genannt",
+      "beleg": "Jura"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Studierende"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F49",
+       "wert": "simuliert"
+      },
+      "stand": "genannt",
+      "beleg": "Verhandlung nachstellen"
+     }
+    ],
+    "ablauf": {
+     "id": "rollenspiel",
+     "art": "verwendung",
+     "baustein": "rollenspiel"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "handlungen"
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T086",
+   "bereich": "Hochschule",
+   "fach": "Informatik",
+   "ansatz": "Vorlesung mit Abstimmung",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T086",
+    "text": "Vorlesung Informatik, 250 Studierende, Peer Instruction, 10 Minuten, sie erklären es dem Sitznachbarn",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "hochschule"
+      },
+      "stand": "genannt",
+      "beleg": "Studierende"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "informatik"
+      },
+      "stand": "genannt",
+      "beleg": "Informatik"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 250,
+      "stand": "genannt",
+      "beleg": "250 Studierende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 10,
+      "stand": "genannt",
+      "beleg": "10 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F19",
+       "wert": "exchange"
+      },
+      "stand": "genannt",
+      "beleg": "Sitznachbarn"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explain"
+      ],
+      "stand": "genannt",
+      "beleg": "erklären es dem Sitznachbarn"
+     }
+    ],
+    "ablauf": {
+     "id": "peer-instruction",
+     "art": "verwendung",
+     "baustein": "peer-instruction"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource",
+    "befunde": [
+     {
+      "regel": "K6",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "tps"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T087",
+   "bereich": "Hochschule",
+   "fach": "BWL",
+   "ansatz": "Spanne",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T087",
+    "text": "BWL-Übung, 20 bis 45 Studierende, 60 Minuten, Gruppenpuzzle, erklären",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "hochschule"
+      },
+      "stand": "genannt",
+      "beleg": "Studierende"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "wirtschaft"
+      },
+      "stand": "genannt",
+      "beleg": "BWL-Übung"
+     },
+     {
+      "feld": "zeit",
+      "wert": 60,
+      "stand": "genannt",
+      "beleg": "60 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F20",
+       "wert": "expertengruppen"
+      },
+      "stand": "genannt",
+      "beleg": "Gruppenpuzzle"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explain"
+      ],
+      "stand": "genannt",
+      "beleg": "erklären"
+     },
+     {
+      "feld": "anzahl",
+      "wert": {
+       "min": 20,
+       "max": 45
+      },
+      "stand": "genannt",
+      "beleg": "20 bis 45 Studierende"
+     }
+    ],
+    "ablauf": {
+     "id": "gruppenpuzzle",
+     "art": "verwendung",
+     "baustein": "gruppenpuzzle"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "ohne_konflikt": [
+     [
+      20,
+      36
+     ]
+    ]
+   },
+   "suche": [
+    "gruppenpuzzle"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T088",
+   "bereich": "Hochschule",
+   "fach": "Lehramt",
+   "ansatz": "Microteaching",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T088",
+    "text": "Lehramt, 10 Studierende, Microteaching, 90 Minuten, Feedback geben",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "hochschule"
+      },
+      "stand": "genannt",
+      "beleg": "Studierende"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "erziehungswissenschaft"
+      },
+      "stand": "genannt",
+      "beleg": "Lehramt"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 10,
+      "stand": "genannt",
+      "beleg": "10 Studierende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.give_feedback"
+      ],
+      "stand": "genannt",
+      "beleg": "Feedback geben"
+     }
+    ],
+    "ablauf": {
+     "id": "microteaching",
+     "art": "verwendung",
+     "baustein": "microteaching"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "textlupe"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T089",
+   "bereich": "Hochschule",
+   "fach": "Maschinenbau",
+   "ansatz": "Laborpraktikum",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T089",
+    "text": "Maschinenbau Praktikum, 12 Studierende, 2 Messplätze, 3 mal 90 Minuten, messen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "hochschule"
+      },
+      "stand": "genannt",
+      "beleg": "Studierende"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "maschinenbau"
+      },
+      "stand": "genannt",
+      "beleg": "Maschinenbau"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 12,
+      "stand": "genannt",
+      "beleg": "12 Studierende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 270,
+      "stand": "abgeleitet",
+      "beleg": "3 mal 90 Minuten",
+      "regel": {
+       "art": "produkt",
+       "werte": [
+        3,
+        90
+       ]
+      }
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "messen"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "messplatz",
+       "kapazitaet": 2
+      },
+      "stand": "genannt",
+      "beleg": "2 Messplätze"
+     }
+    ],
+    "ablauf": {
+     "id": "stationen",
+     "art": "verwendung",
+     "baustein": "stationen"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "experiment:labor",
+    "stationenlernen"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T090",
+   "bereich": "Hochschule",
+   "fach": "Psychologie",
+   "ansatz": "Lerntagebuch",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T090",
+    "text": "Seminar Psychologie, 25 Studierende, über das eigene Lernen schriftlich nachdenken, 15 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "hochschule"
+      },
+      "stand": "genannt",
+      "beleg": "Seminar"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "psychologie"
+      },
+      "stand": "genannt",
+      "beleg": "Psychologie"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 25,
+      "stand": "genannt",
+      "beleg": "25 Studierende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 15,
+      "stand": "genannt",
+      "beleg": "15 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F30",
+       "wert": "evidence.response"
+      },
+      "stand": "genannt",
+      "beleg": "schriftlich"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.monitor_adjust"
+      ],
+      "stand": "genannt",
+      "beleg": "über das eigene Lernen schriftlich nachdenken"
+     }
+    ],
+    "ablauf": {
+     "id": "reflexion",
+     "art": "verwendung",
+     "baustein": "reflexion"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "lerntagebuch",
+    "reflexionsprompt"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T091",
+   "bereich": "Hochschule",
+   "fach": "Germanistik",
+   "ansatz": "Literaturrecherche",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T091",
+    "text": "Germanistik-Seminar, 20 Studierende, erst Frage klären, dann recherchieren, 20 Tablets, 60 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "hochschule"
+      },
+      "stand": "genannt",
+      "beleg": "Seminar"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "germanistik"
+      },
+      "stand": "genannt",
+      "beleg": "Germanistik-Seminar"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Studierende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 60,
+      "stand": "genannt",
+      "beleg": "60 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "recherchieren"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "tablet",
+       "kapazitaet": 20
+      },
+      "stand": "genannt",
+      "beleg": "20 Tablets"
+     }
+    ],
+    "ablauf": {
+     "id": "r",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "problem",
+       "art": "verwendung",
+       "baustein": "problem"
+      },
+      {
+       "id": "recherche",
+       "art": "verwendung",
+       "baustein": "recherche"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K3",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     },
+     {
+      "regel": "K4",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T092",
+   "bereich": "Erwachsenenbildung",
+   "fach": "DaZ",
+   "ansatz": "Rollenspiel mündlich",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T092",
+    "text": "Integrationskurs B1, 16 Teilnehmende, Arzttermin vereinbaren, 45 Minuten, zu zweit sprechen, alle erklären ihr Anliegen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "erwachsene"
+      },
+      "stand": "genannt",
+      "beleg": "Integrationskurs"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "daz"
+      },
+      "stand": "genannt",
+      "beleg": "Integrationskurs"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F54",
+       "wert": "B1"
+      },
+      "stand": "genannt",
+      "beleg": "B1"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 16,
+      "stand": "genannt",
+      "beleg": "16 Teilnehmende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F19",
+       "wert": "exchange"
+      },
+      "stand": "genannt",
+      "beleg": "zu zweit sprechen"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explain"
+      ],
+      "stand": "genannt",
+      "beleg": "erklären ihr Anliegen"
+     }
+    ],
+    "ablauf": {
+     "id": "tps",
+     "art": "verwendung",
+     "baustein": "tps"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "kugellager",
+    "tps"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T093",
+   "bereich": "Erwachsenenbildung",
+   "fach": "Alphabetisierung",
+   "ansatz": "ohne Schrift",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T093",
+    "text": "Alphabetisierungskurs, 7 Erwachsene können nicht lesen, 30 Minuten, Wörter abrufen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "erwachsene"
+      },
+      "stand": "genannt",
+      "beleg": "Erwachsene"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 7,
+      "stand": "genannt",
+      "beleg": "7 Erwachsene"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F15",
+       "wert": "False"
+      },
+      "stand": "genannt",
+      "beleg": "können nicht lesen"
+     },
+     {
+      "feld": "zeit",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Minuten"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "alphabetisierung"
+      },
+      "stand": "genannt",
+      "beleg": "Alphabetisierungskurs"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.recall"
+      ],
+      "stand": "genannt",
+      "beleg": "Wörter abrufen"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "lesen",
+        "bedarf": [
+         "cap.read_content",
+         "cap.create_text"
+        ],
+        "anzahl": 7
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "7 Erwachsene können nicht lesen"
+     }
+    ],
+    "ablauf": {
+     "id": "abruf",
+     "art": "verwendung",
+     "baustein": "abruf"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "teilgruppen": {
+     "lesen": "nicht gedeckt"
+    }
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T094",
+   "bereich": "Erwachsenenbildung",
+   "fach": "Gesundheit",
+   "ansatz": "Kochkurs",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T094",
+    "text": "VHS Kochkurs, 10 bis 12 Leute, 3 Stunden, Gerichte herstellen",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "erwachsene"
+      },
+      "stand": "genannt",
+      "beleg": "VHS"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "hauswirtschaft"
+      },
+      "stand": "genannt",
+      "beleg": "Kochkurs"
+     },
+     {
+      "feld": "zeit",
+      "wert": 180,
+      "stand": "abgeleitet",
+      "beleg": "3 Stunden",
+      "regel": {
+       "art": "stunden_in_minuten",
+       "werte": [
+        3
+       ]
+      }
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "beleg": "herstellen"
+     },
+     {
+      "feld": "anzahl",
+      "wert": {
+       "min": 10,
+       "max": 12
+      },
+      "stand": "genannt",
+      "beleg": "10 bis 12 Leute"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": null
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T095",
+   "bereich": "Erwachsenenbildung",
+   "fach": "Arbeitsschutz",
+   "ansatz": "Unterweisung",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T095",
+    "text": "Betriebliche Schulung, 30 Mitarbeitende, 20 Minuten Vortrag, danach Quiz 5 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "erwachsene"
+      },
+      "stand": "genannt",
+      "beleg": "Betriebliche Schulung"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Mitarbeitende"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.listen_watch",
+       "act.recall"
+      ],
+      "stand": "genannt",
+      "beleg": "Vortrag, danach Quiz"
+     },
+     {
+      "feld": "zeit",
+      "wert": 25,
+      "stand": "abgeleitet",
+      "beleg": "20 Minuten Vortrag, danach Quiz 5 Minuten",
+      "regel": {
+       "art": "summe",
+       "werte": [
+        20,
+        5
+       ]
+      }
+     }
+    ],
+    "ablauf": {
+     "id": "u",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "lehrervortrag",
+       "art": "verwendung",
+       "baustein": "lehrervortrag"
+      },
+      {
+       "id": "exit",
+       "art": "verwendung",
+       "baustein": "exit"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T096",
+   "bereich": "außerschulisch",
+   "fach": "Museumspädagogik",
+   "ansatz": "Museumsrallye",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T096",
+    "text": "Museum, Schulklasse mit 28 Kindern, 90 Minuten, Rallye, sie erkunden die Ausstellung",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 28,
+      "stand": "genannt",
+      "beleg": "28 Kindern"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explore"
+      ],
+      "stand": "genannt",
+      "beleg": "erkunden"
+     }
+    ],
+    "ablauf": {
+     "id": "schnitzeljagd",
+     "art": "verwendung",
+     "baustein": "schnitzeljagd"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T097",
+   "bereich": "außerschulisch",
+   "fach": "Jugendarbeit",
+   "ansatz": "Erlebnispädagogik",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T097",
+    "text": "Ferienfreizeit, Teamaufgabe im Wald, 5 bis 40 Jugendliche",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": {
+       "min": 5,
+       "max": 40
+      },
+      "stand": "genannt",
+      "beleg": "5 bis 40 Jugendliche"
+     }
+    ],
+    "ablauf": {
+     "id": "erlebnispaedagogik",
+     "art": "verwendung",
+     "baustein": "erlebnispaedagogik"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "handlungen",
+    "befunde": [
+     {
+      "regel": "K6",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T098",
+   "bereich": "außerschulisch",
+   "fach": "Nachhilfe",
+   "ansatz": "Einzelförderung",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "T098",
+    "text": "Nachhilfe Mathe, ein Schüler, 30 Minuten, Diagnose liegt vor, Verfahren üben",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "mathematik"
+      },
+      "stand": "genannt",
+      "beleg": "Mathe"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 1,
+      "stand": "genannt",
+      "beleg": "ein Schüler"
+     },
+     {
+      "feld": "zeit",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "Verfahren üben"
+     },
+     {
+      "feld": "startartefakte",
+      "wert": [
+       "diagnose"
+      ],
+      "stand": "genannt",
+      "beleg": "Diagnose liegt vor"
+     }
+    ],
+    "ablauf": {
+     "id": "uebung",
+     "art": "verwendung",
+     "baustein": "uebung"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null
+   },
+   "suche": [
+    "direkte-instruktion",
+    "loesungsbeispiele"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T099",
+   "bereich": "Online",
+   "fach": "Statistik",
+   "ansatz": "asynchron",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "T099",
+    "text": "Onlinekurs ohne gemeinsame Zeit, 400 Teilnehmende, Grundbegriffe abrufen, eigene Geräte, 15 Minuten",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F27",
+       "wert": "unabhaengig"
+      },
+      "stand": "genannt",
+      "beleg": "ohne gemeinsame Zeit"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F26",
+       "wert": "verteilt"
+      },
+      "stand": "genannt",
+      "beleg": "Onlinekurs"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 400,
+      "stand": "genannt",
+      "beleg": "400 Teilnehmende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 15,
+      "stand": "genannt",
+      "beleg": "15 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.recall"
+      ],
+      "stand": "genannt",
+      "beleg": "abrufen"
+     }
+    ],
+    "ablauf": {
+     "id": "microlearning-spaced",
+     "art": "verwendung",
+     "baustein": "microlearning-spaced"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K6",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": [
+    "ki-tutor"
+   ],
+   "absicht": "zielpassung"
+  },
+  {
+   "id": "T100",
+   "bereich": "Online",
+   "fach": "Fortbildung",
+   "ansatz": "synchron, Zeit egal",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "T100",
+    "text": "Webinar für Lehrkräfte, 60 Teilnehmende, Dauer ist egal, Methode Murmelgruppe",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 60,
+      "stand": "genannt",
+      "beleg": "60 Teilnehmende"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F26",
+       "wert": "verteilt"
+      },
+      "stand": "genannt",
+      "beleg": "Webinar"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "erwachsene"
+      },
+      "stand": "genannt",
+      "beleg": "Lehrkräfte"
+     },
+     {
+      "feld": "zeit",
+      "stand": "egal"
+     },
+     {
+      "feld": "wunsch",
+      "wert": {
+       "art": "baustein",
+       "wert": "murmelgruppe"
+      },
+      "stand": "genannt",
+      "beleg": "Murmelgruppe"
+     }
+    ],
+    "ablauf": {
+     "id": "murmelgruppe",
+     "art": "verwendung",
+     "baustein": "murmelgruppe"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "handlungen",
+    "befunde": [
+     {
+      "regel": "AU7",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "suche": "rueckfrage",
+   "absicht": "zielpassung"
+  }
+ ]
+}

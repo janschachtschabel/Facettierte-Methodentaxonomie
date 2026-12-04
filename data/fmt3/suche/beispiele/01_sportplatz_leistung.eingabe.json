@@ -1,0 +1,14 @@
+{
+ "id": "S327-01",
+ "absicht": "zielpassung",
+ "text": "Sport Klasse 9 auf dem Sportplatz, Ausdauerleistung benoten, 28 Lernende, 45 Minuten.",
+ "angaben": {
+  "handlung": "act.perform_movement",
+  "fach": "sport",
+  "stufe": "sek1-9",
+  "anzahl": 28,
+  "zeit": 45,
+  "lernort": "sportplatz",
+  "zweck": "bewertung"
+ }
+}

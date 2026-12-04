@@ -618,9 +618,9 @@ export function SystematikPage() {
         </p>
         <div className="fmt3-nebeneinander">
           <div>
-            <h3>Suchfähigkeit der Einträge</h3>
+            <h3>Lernhandlung der Einträge</h3>
             <SuchfaehigkeitBalken
-              segmente={(['pilot', 'vorschlag', 'nein'] as const).map((s) => ({ id: s, label: fmt3.suchfaehigKlartext(s), anzahl: best.suchfaehig[s] ?? 0 }))}
+              segmente={fmt3.SUCHSTAENDE.map((s) => ({ id: s, label: fmt3.suchstandKlartext(s), anzahl: best.suchfaehig[s] ?? 0 }))}
             />
           </div>
           <div>
@@ -638,8 +638,9 @@ export function SystematikPage() {
             Klasse „gestützt“.
           </li>
           <li>
-            Die Kuration steht aus: {zahl(best.suchfaehig.nein ?? 0)} Einträge haben keine Lernhandlung, {zahl(best.suchfaehig.vorschlag ?? 0)} nur
-            einen Vorschlag; Gruppengröße, Raum, Geräte und Schriftbedarf sind noch nicht kuratiert.
+            Die fachliche Kuration steht aus: {zahl(best.suchfaehig.vorlaeufig ?? 0)} Einträge haben eine Lernhandlung, die nur eine KI
+            geprüft hat (vorläufig), {zahl(best.suchfaehig.vorschlag ?? 0)} nur einen Vorschlag, {zahl(best.suchfaehig.nein ?? 0)} keine. Die
+            neuen Aussagen aus 3.2 sind ebenso nur von einer KI geprüft; die Prüfung durch Fachpersonen steht aus.
           </li>
           <li>Eine unabhängige Validierung mit einem eingefrorenen Fallsatz und die Erprobung mit Lehrkräften stehen aus.</li>
           <li>

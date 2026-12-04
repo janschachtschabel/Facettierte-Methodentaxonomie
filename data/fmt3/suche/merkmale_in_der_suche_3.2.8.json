@@ -1,0 +1,2276 @@
+{
+ "id": "fmt-merkmale-in-der-suche",
+ "stand": "2026-12-04",
+ "referenzpaket_sha256": "3859b89d402443c836d33b1ab6af53b8af61f59a99295e754791a94a987b7c8b",
+ "bestand": [
+  {
+   "merkmal": "F01",
+   "name": "Anliegen oder Ziel in eigenen Worten",
+   "vertragskategorien": [
+    "ziel_haltung"
+   ],
+   "pruefschluessel": [
+    "ext:ziel_haltung"
+   ],
+   "kraft": [
+    "kontext"
+   ],
+   "katalog_3_0": 0,
+   "katalog_3_2_6": 0,
+   "katalog_3_2_7": 0,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F02",
+   "name": "Bestimmtheit des Ziels",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F03",
+   "name": "Verlangte oder angebotene Handlung",
+   "vertragskategorien": [
+    "handlung",
+    "handlung2",
+    "handlung_zuhause",
+    "lehrkraft_handlung"
+   ],
+   "pruefschluessel": [
+    "actions"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 73,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 314,
+   "methodendatenbank_3_1": 72,
+   "methodendatenbank_3_2_7": 313,
+   "ki_kuration_3_2_3": 314,
+   "benchmark_szenarien": 97
+  },
+  {
+   "merkmal": "F04",
+   "name": "Gegenstand der Handlung",
+   "vertragskategorien": [
+    "handlung",
+    "handlung2",
+    "handlung_zuhause"
+   ],
+   "pruefschluessel": [
+    "actions"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 73,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 314,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 97
+  },
+  {
+   "merkmal": "F05",
+   "name": "Ausführende Personen oder Akteure",
+   "vertragskategorien": [
+    "handlung",
+    "handlung2",
+    "handlung_zuhause",
+    "lehrkraft_handlung"
+   ],
+   "pruefschluessel": [
+    "actions"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 73,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 314,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 97
+  },
+  {
+   "merkmal": "F06",
+   "name": "Teilnahmeauftrag",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F07",
+   "name": "Auftrag zur Erhebung oder Beurteilung",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F08",
+   "name": "Gebundener Zielbeitrag",
+   "vertragskategorien": [
+    "funktion"
+   ],
+   "pruefschluessel": [
+    "methods"
+   ],
+   "kraft": [
+    "weich"
+   ],
+   "katalog_3_0": 315,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 315,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F09",
+   "name": "Benötigte Informationseigenschaft",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F10",
+   "name": "Vorgabe des Bearbeitungswegs",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 149,
+   "ki_kuration_3_2_3": 149,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F11",
+   "name": "Situative Bedingung für öffentliche oder persönliche Beteiligung",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F12",
+   "name": "Akteursart",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F13",
+   "name": "Auswertbare Personenmenge",
+   "vertragskategorien": [
+    "teilgruppe_bewegung",
+    "teilgruppe_hoeren"
+   ],
+   "pruefschluessel": [
+    "supports_hearing",
+    "supports_movement"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 0,
+   "katalog_3_2_6": 0,
+   "katalog_3_2_7": 0,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F14",
+   "name": "Anzahl der bezeichneten Menge",
+   "vertragskategorien": [
+    "anzahl",
+    "lehrende"
+   ],
+   "pruefschluessel": [
+    "participants",
+    "supervisors"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 315,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 315,
+   "methodendatenbank_3_1": 314,
+   "methodendatenbank_3_2_7": 314,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 84
+  },
+  {
+   "merkmal": "F15",
+   "name": "Konkrete Personenfähigkeit unter Bedingungen",
+   "vertragskategorien": [
+    "faehigkeit_lesen",
+    "faehigkeit_schreiben",
+    "teilgruppe_bewegung",
+    "teilgruppe_hoeren"
+   ],
+   "pruefschluessel": [
+    "supports_hearing",
+    "supports_movement",
+    "supports_reading",
+    "supports_writing"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 96,
+   "katalog_3_2_6": 96,
+   "katalog_3_2_7": 96,
+   "methodendatenbank_3_1": 122,
+   "methodendatenbank_3_2_7": 122,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F16",
+   "name": "Funktion eines Akteurs in einer Tätigkeit",
+   "vertragskategorien": [
+    "lehrende"
+   ],
+   "pruefschluessel": [
+    "supervisors"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 0,
+   "katalog_3_2_6": 0,
+   "katalog_3_2_7": 0,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F17",
+   "name": "Entscheidungsrecht nach Bereich",
+   "vertragskategorien": [
+    "wahl"
+   ],
+   "pruefschluessel": [
+    "choice_options"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 2,
+   "katalog_3_2_6": 184,
+   "katalog_3_2_7": 184,
+   "methodendatenbank_3_1": 314,
+   "methodendatenbank_3_2_7": 314,
+   "ki_kuration_3_2_3": 314,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F18",
+   "name": "Konkrete Arbeitsgruppierung",
+   "vertragskategorien": [
+    "ausschluss"
+   ],
+   "pruefschluessel": [
+    "grouping"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 315,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 315,
+   "methodendatenbank_3_1": 314,
+   "methodendatenbank_3_2_7": 314,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F19",
+   "name": "Gerichteter oder gemeinsamer Austausch",
+   "vertragskategorien": [
+    "austausch"
+   ],
+   "pruefschluessel": [
+    "grouping"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 315,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 315,
+   "methodendatenbank_3_1": 232,
+   "methodendatenbank_3_2_7": 232,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 3
+  },
+  {
+   "merkmal": "F20",
+   "name": "Kernbedingung kooperativer Struktur",
+   "vertragskategorien": [
+    "struktur"
+   ],
+   "pruefschluessel": [
+    "methods"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 1,
+   "katalog_3_2_6": 1,
+   "katalog_3_2_7": 1,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 56,
+   "ki_kuration_3_2_3": 56,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F21",
+   "name": "Funktion einer Hilfe",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 54,
+   "ki_kuration_3_2_3": 54,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F22",
+   "name": "Zulässigkeit einer Hilfe je Handlung",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F23",
+   "name": "Konkrete Anpassung mit Auslöser",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F24",
+   "name": "Darstellungsform",
+   "vertragskategorien": [
+    "darstellung"
+   ],
+   "pruefschluessel": [
+    "methods"
+   ],
+   "kraft": [
+    "weich"
+   ],
+   "katalog_3_0": 315,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 315,
+   "methodendatenbank_3_1": 314,
+   "methodendatenbank_3_2_7": 314,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F25",
+   "name": "Konkreter Zugriffs- oder Kommunikationskanal",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F26",
+   "name": "Räumliche Teilnahmebeziehung",
+   "vertragskategorien": [
+    "teilnahme_ort"
+   ],
+   "pruefschluessel": [
+    "allowed_contexts"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 315,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 315,
+   "methodendatenbank_3_1": 314,
+   "methodendatenbank_3_2_7": 314,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 2
+  },
+  {
+   "merkmal": "F27",
+   "name": "Zeitliche Teilnahmebeziehung",
+   "vertragskategorien": [
+    "teilnahme_zeit"
+   ],
+   "pruefschluessel": [
+    "allowed_contexts"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 315,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 315,
+   "methodendatenbank_3_1": 308,
+   "methodendatenbank_3_2_7": 308,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 2
+  },
+  {
+   "merkmal": "F28",
+   "name": "Zielbezug einer Erhebung",
+   "vertragskategorien": [
+    "nachweis_zweck"
+   ],
+   "pruefschluessel": [
+    "methods"
+   ],
+   "kraft": [
+    "weich"
+   ],
+   "katalog_3_0": 1,
+   "katalog_3_2_6": 12,
+   "katalog_3_2_7": 12,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F29",
+   "name": "Zuordnung eines Nachweises",
+   "vertragskategorien": [
+    "nachweis_bezug"
+   ],
+   "pruefschluessel": [
+    "ext:nachweis_bezug"
+   ],
+   "kraft": [
+    "kontext"
+   ],
+   "katalog_3_0": 0,
+   "katalog_3_2_6": 0,
+   "katalog_3_2_7": 0,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F30",
+   "name": "Art der Erhebung",
+   "vertragskategorien": [
+    "nachweis"
+   ],
+   "pruefschluessel": [
+    "evidence_channels"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 96,
+   "katalog_3_2_6": 157,
+   "katalog_3_2_7": 157,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 95,
+   "ki_kuration_3_2_3": 95,
+   "benchmark_szenarien": 5
+  },
+  {
+   "merkmal": "F31",
+   "name": "Quelle, Empfänger und Bezug der Rückmeldung",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 118,
+   "ki_kuration_3_2_3": 118,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F32",
+   "name": "Konkreter Informationsgehalt",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F33",
+   "name": "Geplante Nutzung der Rückmeldung",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 74,
+   "ki_kuration_3_2_3": 74,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F34",
+   "name": "Beurteilungsentscheidung und Folgen",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F35",
+   "name": "Kompositionsoperator mit Kindern",
+   "vertragskategorien": [
+    "angebotsgroesse"
+   ],
+   "pruefschluessel": [
+    "granularity"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 0,
+   "katalog_3_2_6": 0,
+   "katalog_3_2_7": 0,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 7
+  },
+  {
+   "merkmal": "F36",
+   "name": "Vorgänger- oder Materialabhängigkeit",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F37",
+   "name": "Dauer mit Bezugsgröße",
+   "vertragskategorien": [
+    "zeit",
+    "zeit_zuhause"
+   ],
+   "pruefschluessel": [
+    "available_time_seconds"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 315,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 315,
+   "methodendatenbank_3_1": 314,
+   "methodendatenbank_3_2_7": 314,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 91
+  },
+  {
+   "merkmal": "F38",
+   "name": "Kalenderfenster oder Frist",
+   "vertragskategorien": [
+    "handlung_zuhause",
+    "zeit_zuhause"
+   ],
+   "pruefschluessel": [
+    "actions",
+    "available_time_seconds"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 315,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 315,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F39",
+   "name": "Grenze und Abstand von Wiederholung",
+   "vertragskategorien": [
+    "termine"
+   ],
+   "pruefschluessel": [],
+   "kraft": [
+    "kontext"
+   ],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 21,
+   "methodendatenbank_3_2_7": 71,
+   "ki_kuration_3_2_3": 71,
+   "benchmark_szenarien": 6
+  },
+  {
+   "merkmal": "F40",
+   "name": "Leistung einer Ressource",
+   "vertragskategorien": [
+    "geraete_nutzung",
+    "netz",
+    "netz_zuhause"
+   ],
+   "pruefschluessel": [
+    "material_types",
+    "network"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 35,
+   "katalog_3_2_6": 35,
+   "katalog_3_2_7": 35,
+   "methodendatenbank_3_1": 155,
+   "methodendatenbank_3_2_7": 155,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 5
+  },
+  {
+   "merkmal": "F41",
+   "name": "Nutzbare Kapazität",
+   "vertragskategorien": [
+    "geraete",
+    "raum"
+   ],
+   "pruefschluessel": [
+    "devices",
+    "resource_capabilities"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 129,
+   "katalog_3_2_6": 129,
+   "katalog_3_2_7": 129,
+   "methodendatenbank_3_1": 35,
+   "methodendatenbank_3_2_7": 35,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 77
+  },
+  {
+   "merkmal": "F42",
+   "name": "Maßstab oder Qualitätsbedingung",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F43",
+   "name": "Konkrete Ressourcenbindung",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F44",
+   "name": "Prüfbare Bedingung",
+   "vertragskategorien": [
+    "ki",
+    "rechtsraum",
+    "risiko"
+   ],
+   "pruefschluessel": [
+    "ai_use",
+    "ext:rechtsraum",
+    "safety_cleared"
+   ],
+   "kraft": [
+    "hart",
+    "kontext"
+   ],
+   "katalog_3_0": 315,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 315,
+   "methodendatenbank_3_1": 7,
+   "methodendatenbank_3_2_7": 7,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 2
+  },
+  {
+   "merkmal": "F45",
+   "name": "Verbindlichkeit der Bedingung",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F46",
+   "name": "Konkrete Musterverwendung",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 314,
+   "methodendatenbank_3_2_7": 314,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F47",
+   "name": "Benannte interpretierende oder beschreibende Klassifikation",
+   "vertragskategorien": [
+    "funktion"
+   ],
+   "pruefschluessel": [
+    "methods"
+   ],
+   "kraft": [
+    "weich"
+   ],
+   "katalog_3_0": 315,
+   "katalog_3_2_6": 315,
+   "katalog_3_2_7": 315,
+   "methodendatenbank_3_1": 314,
+   "methodendatenbank_3_2_7": 314,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F48",
+   "name": "Zusätzlicher Wissensbezug",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 300,
+   "methodendatenbank_3_2_7": 300,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F49",
+   "name": "Aufgabenrahmen und Bezugspraktik",
+   "vertragskategorien": [
+    "aufgabenrahmen"
+   ],
+   "pruefschluessel": [
+    "methods"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 2,
+   "katalog_3_2_6": 34,
+   "katalog_3_2_7": 34,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 60,
+   "ki_kuration_3_2_3": 60,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F50",
+   "name": "Geprüfter Bezug einer Änderung zum Zielvertrag",
+   "vertragskategorien": [],
+   "pruefschluessel": [],
+   "kraft": [],
+   "katalog_3_0": null,
+   "katalog_3_2_6": null,
+   "katalog_3_2_7": null,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F51",
+   "name": "Bildungskontext",
+   "vertragskategorien": [
+    "stufe"
+   ],
+   "pruefschluessel": [
+    "education_context"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 2,
+   "katalog_3_2_6": 2,
+   "katalog_3_2_7": 2,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 51,
+   "ki_kuration_3_2_3": 51,
+   "benchmark_szenarien": 100
+  },
+  {
+   "merkmal": "F52",
+   "name": "Fach- oder Themenbereich",
+   "vertragskategorien": [
+    "fach"
+   ],
+   "pruefschluessel": [
+    "ext:fach"
+   ],
+   "kraft": [
+    "kontext"
+   ],
+   "katalog_3_0": 0,
+   "katalog_3_2_6": 0,
+   "katalog_3_2_7": 0,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 72,
+   "ki_kuration_3_2_3": 72,
+   "benchmark_szenarien": 98
+  },
+  {
+   "merkmal": "F53",
+   "name": "Vorwissen zu einem Inhalt",
+   "vertragskategorien": [
+    "vorwissen"
+   ],
+   "pruefschluessel": [
+    "prior_knowledge"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 3,
+   "katalog_3_2_6": 3,
+   "katalog_3_2_7": 3,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  },
+  {
+   "merkmal": "F54",
+   "name": "Sprache einer Aktivität oder eines Materials",
+   "vertragskategorien": [
+    "sprache_unterricht",
+    "sprachniveau"
+   ],
+   "pruefschluessel": [
+    "ext:sprache_unterricht",
+    "ext:sprachniveau"
+   ],
+   "kraft": [
+    "kontext"
+   ],
+   "katalog_3_0": 0,
+   "katalog_3_2_6": 0,
+   "katalog_3_2_7": 0,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 1
+  },
+  {
+   "merkmal": "F55",
+   "name": "Lizenz- oder Zugänglichkeitsaussage zu Material",
+   "vertragskategorien": [
+    "lizenz",
+    "offenlegung"
+   ],
+   "pruefschluessel": [
+    "ext:lizenz",
+    "ext:offenlegung"
+   ],
+   "kraft": [
+    "hart"
+   ],
+   "katalog_3_0": 0,
+   "katalog_3_2_6": 0,
+   "katalog_3_2_7": 0,
+   "methodendatenbank_3_1": 0,
+   "methodendatenbank_3_2_7": 0,
+   "ki_kuration_3_2_3": 0,
+   "benchmark_szenarien": 0
+  }
+ ],
+ "ablation": {
+  "A": {
+   "basis": {
+    "gut": 14,
+    "annehmbar": 42,
+    "unzureichend": 44
+   },
+   "ohne": {
+    "angebotsgroesse": {
+     "szenarien": 7,
+     "gut": 15,
+     "annehmbar": 41,
+     "unzureichend": 44,
+     "besser": 1,
+     "schlechter": 0,
+     "besser_ids": [
+      "B038"
+     ],
+     "schlechter_ids": []
+    },
+    "anzahl": {
+     "szenarien": 84,
+     "gut": 12,
+     "annehmbar": 44,
+     "unzureichend": 44,
+     "besser": 1,
+     "schlechter": 3,
+     "besser_ids": [
+      "B019"
+     ],
+     "schlechter_ids": [
+      "B016",
+      "B052",
+      "B062"
+     ]
+    },
+    "austausch": {
+     "szenarien": 3,
+     "gut": 14,
+     "annehmbar": 42,
+     "unzureichend": 44,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "fach": {
+     "szenarien": 98,
+     "gut": 14,
+     "annehmbar": 42,
+     "unzureichend": 44,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "geraete": {
+     "szenarien": 5,
+     "gut": 14,
+     "annehmbar": 42,
+     "unzureichend": 44,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "handlung": {
+     "szenarien": 97,
+     "gut": 2,
+     "annehmbar": 14,
+     "unzureichend": 84,
+     "besser": 7,
+     "schlechter": 47,
+     "besser_ids": [
+      "B001",
+      "B005",
+      "B019",
+      "B025",
+      "B034",
+      "B072",
+      "B082"
+     ],
+     "schlechter_ids": [
+      "B003",
+      "B004",
+      "B006",
+      "B008",
+      "B011",
+      "B014",
+      "B015",
+      "B016",
+      "B018",
+      "B021",
+      "B022",
+      "B024",
+      "B028",
+      "B029",
+      "B030",
+      "B033",
+      "B035",
+      "B036",
+      "B037",
+      "B039",
+      "B040",
+      "B043",
+      "B044",
+      "B046",
+      "B047",
+      "B049",
+      "B050",
+      "B052",
+      "B056",
+      "B057",
+      "B060",
+      "B062",
+      "B063",
+      "B064",
+      "B067",
+      "B069",
+      "B074",
+      "B077",
+      "B078",
+      "B080",
+      "B084",
+      "B089",
+      "B091",
+      "B092",
+      "B095",
+      "B096",
+      "B100"
+     ]
+    },
+    "handlung2": {
+     "szenarien": 35,
+     "gut": 15,
+     "annehmbar": 51,
+     "unzureichend": 34,
+     "besser": 12,
+     "schlechter": 3,
+     "besser_ids": [
+      "B019",
+      "B023",
+      "B025",
+      "B031",
+      "B032",
+      "B041",
+      "B053",
+      "B059",
+      "B072",
+      "B080",
+      "B081",
+      "B083"
+     ],
+     "schlechter_ids": [
+      "B001",
+      "B043",
+      "B062"
+     ]
+    },
+    "lernort": {
+     "szenarien": 77,
+     "gut": 12,
+     "annehmbar": 48,
+     "unzureichend": 40,
+     "besser": 6,
+     "schlechter": 4,
+     "besser_ids": [
+      "B007",
+      "B017",
+      "B056",
+      "B076",
+      "B085",
+      "B097"
+     ],
+     "schlechter_ids": [
+      "B022",
+      "B046",
+      "B052",
+      "B077"
+     ]
+    },
+    "nachweis": {
+     "szenarien": 5,
+     "gut": 13,
+     "annehmbar": 43,
+     "unzureichend": 44,
+     "besser": 0,
+     "schlechter": 1,
+     "besser_ids": [],
+     "schlechter_ids": [
+      "B008"
+     ]
+    },
+    "netz": {
+     "szenarien": 5,
+     "gut": 14,
+     "annehmbar": 42,
+     "unzureichend": 44,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "risiko": {
+     "szenarien": 2,
+     "gut": 14,
+     "annehmbar": 41,
+     "unzureichend": 45,
+     "besser": 0,
+     "schlechter": 1,
+     "besser_ids": [],
+     "schlechter_ids": [
+      "B022"
+     ]
+    },
+    "sprachniveau": {
+     "szenarien": 1,
+     "gut": 14,
+     "annehmbar": 42,
+     "unzureichend": 44,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "stufe": {
+     "szenarien": 100,
+     "gut": 14,
+     "annehmbar": 42,
+     "unzureichend": 44,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "teilnahme_ort": {
+     "szenarien": 2,
+     "gut": 14,
+     "annehmbar": 42,
+     "unzureichend": 44,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "teilnahme_zeit": {
+     "szenarien": 2,
+     "gut": 14,
+     "annehmbar": 42,
+     "unzureichend": 44,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "termine": {
+     "szenarien": 6,
+     "gut": 14,
+     "annehmbar": 41,
+     "unzureichend": 45,
+     "besser": 0,
+     "schlechter": 1,
+     "besser_ids": [],
+     "schlechter_ids": [
+      "B093"
+     ]
+    },
+    "zeit": {
+     "szenarien": 91,
+     "gut": 13,
+     "annehmbar": 46,
+     "unzureichend": 41,
+     "besser": 5,
+     "schlechter": 3,
+     "besser_ids": [
+      "B025",
+      "B065",
+      "B070",
+      "B071",
+      "B076"
+     ],
+     "schlechter_ids": [
+      "B035",
+      "B039",
+      "B052"
+     ]
+    }
+   }
+  },
+  "D": {
+   "basis": {
+    "gut": 15,
+    "annehmbar": 62,
+    "unzureichend": 23
+   },
+   "ohne": {
+    "angebotsgroesse": {
+     "szenarien": 7,
+     "gut": 15,
+     "annehmbar": 62,
+     "unzureichend": 23,
+     "besser": 1,
+     "schlechter": 1,
+     "besser_ids": [
+      "B038"
+     ],
+     "schlechter_ids": [
+      "B083"
+     ]
+    },
+    "anzahl": {
+     "szenarien": 84,
+     "gut": 16,
+     "annehmbar": 61,
+     "unzureichend": 23,
+     "besser": 3,
+     "schlechter": 2,
+     "besser_ids": [
+      "B067",
+      "B068",
+      "B088"
+     ],
+     "schlechter_ids": [
+      "B063",
+      "B090"
+     ]
+    },
+    "austausch": {
+     "szenarien": 3,
+     "gut": 15,
+     "annehmbar": 62,
+     "unzureichend": 23,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "fach": {
+     "szenarien": 98,
+     "gut": 15,
+     "annehmbar": 65,
+     "unzureichend": 20,
+     "besser": 14,
+     "schlechter": 11,
+     "besser_ids": [
+      "B001",
+      "B010",
+      "B012",
+      "B014",
+      "B017",
+      "B018",
+      "B030",
+      "B035",
+      "B047",
+      "B048",
+      "B061",
+      "B075",
+      "B094",
+      "B097"
+     ],
+     "schlechter_ids": [
+      "B002",
+      "B006",
+      "B011",
+      "B016",
+      "B027",
+      "B044",
+      "B055",
+      "B066",
+      "B067",
+      "B069",
+      "B099"
+     ]
+    },
+    "geraete": {
+     "szenarien": 5,
+     "gut": 15,
+     "annehmbar": 62,
+     "unzureichend": 23,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "handlung": {
+     "szenarien": 97,
+     "gut": 2,
+     "annehmbar": 19,
+     "unzureichend": 79,
+     "besser": 2,
+     "schlechter": 59,
+     "besser_ids": [
+      "B001",
+      "B062"
+     ],
+     "schlechter_ids": [
+      "B002",
+      "B004",
+      "B005",
+      "B006",
+      "B007",
+      "B008",
+      "B009",
+      "B011",
+      "B013",
+      "B014",
+      "B015",
+      "B016",
+      "B020",
+      "B021",
+      "B022",
+      "B023",
+      "B024",
+      "B026",
+      "B028",
+      "B029",
+      "B031",
+      "B032",
+      "B033",
+      "B035",
+      "B036",
+      "B037",
+      "B039",
+      "B043",
+      "B044",
+      "B046",
+      "B049",
+      "B050",
+      "B051",
+      "B052",
+      "B053",
+      "B055",
+      "B056",
+      "B057",
+      "B058",
+      "B059",
+      "B060",
+      "B063",
+      "B064",
+      "B066",
+      "B067",
+      "B069",
+      "B070",
+      "B074",
+      "B077",
+      "B083",
+      "B084",
+      "B089",
+      "B091",
+      "B092",
+      "B093",
+      "B095",
+      "B096",
+      "B099",
+      "B100"
+     ]
+    },
+    "handlung2": {
+     "szenarien": 35,
+     "gut": 18,
+     "annehmbar": 52,
+     "unzureichend": 30,
+     "besser": 8,
+     "schlechter": 11,
+     "besser_ids": [
+      "B020",
+      "B025",
+      "B038",
+      "B040",
+      "B062",
+      "B068",
+      "B072",
+      "B080"
+     ],
+     "schlechter_ids": [
+      "B013",
+      "B019",
+      "B029",
+      "B031",
+      "B032",
+      "B070",
+      "B081",
+      "B083",
+      "B086",
+      "B087",
+      "B093"
+     ]
+    },
+    "lernort": {
+     "szenarien": 77,
+     "gut": 14,
+     "annehmbar": 64,
+     "unzureichend": 22,
+     "besser": 2,
+     "schlechter": 3,
+     "besser_ids": [
+      "B017",
+      "B097"
+     ],
+     "schlechter_ids": [
+      "B016",
+      "B055",
+      "B066"
+     ]
+    },
+    "nachweis": {
+     "szenarien": 5,
+     "gut": 15,
+     "annehmbar": 61,
+     "unzureichend": 24,
+     "besser": 0,
+     "schlechter": 1,
+     "besser_ids": [],
+     "schlechter_ids": [
+      "B082"
+     ]
+    },
+    "netz": {
+     "szenarien": 5,
+     "gut": 15,
+     "annehmbar": 62,
+     "unzureichend": 23,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "risiko": {
+     "szenarien": 2,
+     "gut": 15,
+     "annehmbar": 62,
+     "unzureichend": 23,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "sprachniveau": {
+     "szenarien": 1,
+     "gut": 15,
+     "annehmbar": 62,
+     "unzureichend": 23,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "stufe": {
+     "szenarien": 100,
+     "gut": 15,
+     "annehmbar": 62,
+     "unzureichend": 23,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "teilnahme_ort": {
+     "szenarien": 2,
+     "gut": 15,
+     "annehmbar": 62,
+     "unzureichend": 23,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "teilnahme_zeit": {
+     "szenarien": 2,
+     "gut": 15,
+     "annehmbar": 61,
+     "unzureichend": 24,
+     "besser": 0,
+     "schlechter": 1,
+     "besser_ids": [],
+     "schlechter_ids": [
+      "B093"
+     ]
+    },
+    "termine": {
+     "szenarien": 6,
+     "gut": 15,
+     "annehmbar": 61,
+     "unzureichend": 24,
+     "besser": 0,
+     "schlechter": 1,
+     "besser_ids": [],
+     "schlechter_ids": [
+      "B093"
+     ]
+    },
+    "zeit": {
+     "szenarien": 91,
+     "gut": 16,
+     "annehmbar": 62,
+     "unzureichend": 22,
+     "besser": 5,
+     "schlechter": 3,
+     "besser_ids": [
+      "B042",
+      "B065",
+      "B072",
+      "B076",
+      "B096"
+     ],
+     "schlechter_ids": [
+      "B032",
+      "B064",
+      "B090"
+     ]
+    }
+   }
+  },
+  "I": {
+   "basis": {
+    "gut": 20,
+    "annehmbar": 60,
+    "unzureichend": 20
+   },
+   "ohne": {
+    "angebotsgroesse": {
+     "szenarien": 7,
+     "gut": 19,
+     "annehmbar": 61,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 1,
+     "besser_ids": [],
+     "schlechter_ids": [
+      "B083"
+     ]
+    },
+    "anzahl": {
+     "szenarien": 84,
+     "gut": 20,
+     "annehmbar": 60,
+     "unzureichend": 20,
+     "besser": 2,
+     "schlechter": 2,
+     "besser_ids": [
+      "B068",
+      "B088"
+     ],
+     "schlechter_ids": [
+      "B063",
+      "B090"
+     ]
+    },
+    "austausch": {
+     "szenarien": 3,
+     "gut": 20,
+     "annehmbar": 60,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "fach": {
+     "szenarien": 98,
+     "gut": 16,
+     "annehmbar": 62,
+     "unzureichend": 22,
+     "besser": 10,
+     "schlechter": 14,
+     "besser_ids": [
+      "B007",
+      "B009",
+      "B010",
+      "B014",
+      "B018",
+      "B030",
+      "B047",
+      "B048",
+      "B061",
+      "B075"
+     ],
+     "schlechter_ids": [
+      "B002",
+      "B003",
+      "B006",
+      "B011",
+      "B016",
+      "B022",
+      "B027",
+      "B038",
+      "B044",
+      "B055",
+      "B067",
+      "B069",
+      "B085",
+      "B099"
+     ]
+    },
+    "geraete": {
+     "szenarien": 5,
+     "gut": 20,
+     "annehmbar": 60,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "handlung": {
+     "szenarien": 97,
+     "gut": 3,
+     "annehmbar": 19,
+     "unzureichend": 78,
+     "besser": 2,
+     "schlechter": 63,
+     "besser_ids": [
+      "B062",
+      "B082"
+     ],
+     "schlechter_ids": [
+      "B002",
+      "B003",
+      "B004",
+      "B006",
+      "B007",
+      "B008",
+      "B009",
+      "B011",
+      "B012",
+      "B013",
+      "B014",
+      "B015",
+      "B016",
+      "B017",
+      "B020",
+      "B021",
+      "B022",
+      "B023",
+      "B024",
+      "B026",
+      "B028",
+      "B029",
+      "B031",
+      "B032",
+      "B033",
+      "B035",
+      "B036",
+      "B037",
+      "B038",
+      "B039",
+      "B041",
+      "B043",
+      "B044",
+      "B046",
+      "B049",
+      "B050",
+      "B051",
+      "B052",
+      "B053",
+      "B055",
+      "B056",
+      "B057",
+      "B058",
+      "B059",
+      "B060",
+      "B063",
+      "B064",
+      "B067",
+      "B069",
+      "B070",
+      "B074",
+      "B077",
+      "B083",
+      "B084",
+      "B085",
+      "B089",
+      "B091",
+      "B092",
+      "B095",
+      "B096",
+      "B097",
+      "B099",
+      "B100"
+     ]
+    },
+    "handlung2": {
+     "szenarien": 35,
+     "gut": 22,
+     "annehmbar": 54,
+     "unzureichend": 24,
+     "besser": 8,
+     "schlechter": 11,
+     "besser_ids": [
+      "B020",
+      "B025",
+      "B040",
+      "B062",
+      "B068",
+      "B072",
+      "B080",
+      "B082"
+     ],
+     "schlechter_ids": [
+      "B001",
+      "B013",
+      "B019",
+      "B029",
+      "B032",
+      "B041",
+      "B070",
+      "B081",
+      "B083",
+      "B086",
+      "B087"
+     ]
+    },
+    "lernort": {
+     "szenarien": 77,
+     "gut": 15,
+     "annehmbar": 64,
+     "unzureichend": 21,
+     "besser": 1,
+     "schlechter": 7,
+     "besser_ids": [
+      "B017"
+     ],
+     "schlechter_ids": [
+      "B012",
+      "B016",
+      "B022",
+      "B023",
+      "B026",
+      "B035",
+      "B055"
+     ]
+    },
+    "nachweis": {
+     "szenarien": 5,
+     "gut": 20,
+     "annehmbar": 60,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "netz": {
+     "szenarien": 5,
+     "gut": 20,
+     "annehmbar": 60,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "risiko": {
+     "szenarien": 2,
+     "gut": 20,
+     "annehmbar": 60,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "sprachniveau": {
+     "szenarien": 1,
+     "gut": 20,
+     "annehmbar": 60,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "stufe": {
+     "szenarien": 100,
+     "gut": 20,
+     "annehmbar": 60,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "teilnahme_ort": {
+     "szenarien": 2,
+     "gut": 20,
+     "annehmbar": 60,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "teilnahme_zeit": {
+     "szenarien": 2,
+     "gut": 20,
+     "annehmbar": 60,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "termine": {
+     "szenarien": 6,
+     "gut": 20,
+     "annehmbar": 59,
+     "unzureichend": 21,
+     "besser": 0,
+     "schlechter": 1,
+     "besser_ids": [],
+     "schlechter_ids": [
+      "B093"
+     ]
+    },
+    "zeit": {
+     "szenarien": 91,
+     "gut": 21,
+     "annehmbar": 55,
+     "unzureichend": 24,
+     "besser": 5,
+     "schlechter": 8,
+     "besser_ids": [
+      "B042",
+      "B049",
+      "B072",
+      "B076",
+      "B096"
+     ],
+     "schlechter_ids": [
+      "B032",
+      "B035",
+      "B037",
+      "B039",
+      "B041",
+      "B064",
+      "B090",
+      "B097"
+     ]
+    }
+   }
+  },
+  "K": {
+   "basis": {
+    "gut": 19,
+    "annehmbar": 61,
+    "unzureichend": 20
+   },
+   "ohne": {
+    "angebotsgroesse": {
+     "szenarien": 7,
+     "gut": 18,
+     "annehmbar": 62,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 1,
+     "besser_ids": [],
+     "schlechter_ids": [
+      "B083"
+     ]
+    },
+    "anzahl": {
+     "szenarien": 84,
+     "gut": 19,
+     "annehmbar": 61,
+     "unzureichend": 20,
+     "besser": 2,
+     "schlechter": 2,
+     "besser_ids": [
+      "B068",
+      "B088"
+     ],
+     "schlechter_ids": [
+      "B063",
+      "B090"
+     ]
+    },
+    "austausch": {
+     "szenarien": 3,
+     "gut": 19,
+     "annehmbar": 61,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "fach": {
+     "szenarien": 98,
+     "gut": 15,
+     "annehmbar": 63,
+     "unzureichend": 22,
+     "besser": 10,
+     "schlechter": 14,
+     "besser_ids": [
+      "B007",
+      "B009",
+      "B010",
+      "B014",
+      "B018",
+      "B030",
+      "B047",
+      "B048",
+      "B061",
+      "B075"
+     ],
+     "schlechter_ids": [
+      "B002",
+      "B003",
+      "B006",
+      "B011",
+      "B016",
+      "B022",
+      "B027",
+      "B038",
+      "B044",
+      "B055",
+      "B067",
+      "B069",
+      "B085",
+      "B099"
+     ]
+    },
+    "geraete": {
+     "szenarien": 5,
+     "gut": 19,
+     "annehmbar": 61,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "handlung": {
+     "szenarien": 97,
+     "gut": 3,
+     "annehmbar": 19,
+     "unzureichend": 78,
+     "besser": 2,
+     "schlechter": 63,
+     "besser_ids": [
+      "B062",
+      "B082"
+     ],
+     "schlechter_ids": [
+      "B002",
+      "B003",
+      "B004",
+      "B006",
+      "B007",
+      "B008",
+      "B009",
+      "B011",
+      "B012",
+      "B013",
+      "B014",
+      "B015",
+      "B016",
+      "B017",
+      "B020",
+      "B021",
+      "B022",
+      "B023",
+      "B024",
+      "B026",
+      "B028",
+      "B029",
+      "B031",
+      "B032",
+      "B033",
+      "B035",
+      "B036",
+      "B037",
+      "B038",
+      "B039",
+      "B041",
+      "B043",
+      "B044",
+      "B046",
+      "B049",
+      "B050",
+      "B051",
+      "B052",
+      "B053",
+      "B055",
+      "B056",
+      "B057",
+      "B058",
+      "B059",
+      "B060",
+      "B063",
+      "B064",
+      "B067",
+      "B069",
+      "B070",
+      "B074",
+      "B077",
+      "B083",
+      "B084",
+      "B085",
+      "B089",
+      "B091",
+      "B092",
+      "B095",
+      "B096",
+      "B097",
+      "B099",
+      "B100"
+     ]
+    },
+    "handlung2": {
+     "szenarien": 35,
+     "gut": 22,
+     "annehmbar": 54,
+     "unzureichend": 24,
+     "besser": 8,
+     "schlechter": 10,
+     "besser_ids": [
+      "B020",
+      "B025",
+      "B040",
+      "B062",
+      "B068",
+      "B072",
+      "B080",
+      "B082"
+     ],
+     "schlechter_ids": [
+      "B001",
+      "B013",
+      "B019",
+      "B029",
+      "B041",
+      "B070",
+      "B081",
+      "B083",
+      "B086",
+      "B087"
+     ]
+    },
+    "lernort": {
+     "szenarien": 77,
+     "gut": 14,
+     "annehmbar": 65,
+     "unzureichend": 21,
+     "besser": 1,
+     "schlechter": 7,
+     "besser_ids": [
+      "B017"
+     ],
+     "schlechter_ids": [
+      "B012",
+      "B016",
+      "B022",
+      "B023",
+      "B026",
+      "B035",
+      "B055"
+     ]
+    },
+    "nachweis": {
+     "szenarien": 5,
+     "gut": 19,
+     "annehmbar": 61,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "netz": {
+     "szenarien": 5,
+     "gut": 19,
+     "annehmbar": 61,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "risiko": {
+     "szenarien": 2,
+     "gut": 19,
+     "annehmbar": 61,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "sprachniveau": {
+     "szenarien": 1,
+     "gut": 19,
+     "annehmbar": 61,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "stufe": {
+     "szenarien": 100,
+     "gut": 19,
+     "annehmbar": 61,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "teilnahme_ort": {
+     "szenarien": 2,
+     "gut": 19,
+     "annehmbar": 61,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "teilnahme_zeit": {
+     "szenarien": 2,
+     "gut": 19,
+     "annehmbar": 61,
+     "unzureichend": 20,
+     "besser": 0,
+     "schlechter": 0,
+     "besser_ids": [],
+     "schlechter_ids": []
+    },
+    "termine": {
+     "szenarien": 6,
+     "gut": 19,
+     "annehmbar": 60,
+     "unzureichend": 21,
+     "besser": 0,
+     "schlechter": 1,
+     "besser_ids": [],
+     "schlechter_ids": [
+      "B093"
+     ]
+    },
+    "zeit": {
+     "szenarien": 91,
+     "gut": 21,
+     "annehmbar": 55,
+     "unzureichend": 24,
+     "besser": 5,
+     "schlechter": 7,
+     "besser_ids": [
+      "B042",
+      "B049",
+      "B072",
+      "B076",
+      "B096"
+     ],
+     "schlechter_ids": [
+      "B032",
+      "B035",
+      "B037",
+      "B039",
+      "B041",
+      "B090",
+      "B097"
+     ]
+    }
+   }
+  }
+ }
+}

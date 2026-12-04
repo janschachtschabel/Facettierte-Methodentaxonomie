@@ -1,0 +1,657 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fmt:auftrag-antwort:3.2.0",
+ "title": "FMT 3.2: Antwort auf einen Planungsauftrag",
+ "type": "object",
+ "properties": {
+  "regelversion": {
+   "const": "3.2.0"
+  },
+  "status": {
+   "enum": [
+    "konflikt",
+    "bedingt",
+    "im geprüften Umfang durchführbar"
+   ]
+  },
+  "full_plan_validated": {
+   "type": "boolean"
+  },
+  "stufe": {
+   "enum": [
+    "idee",
+    "skizze",
+    "teilplan",
+    "plan"
+   ]
+  },
+  "befunde": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "regel": {
+      "type": "string",
+      "pattern": "^(K([1-9]|1[0-9])|AU([1-9]|10))$"
+     },
+     "ergebnis": {
+      "enum": [
+       "erfuellt",
+       "offen",
+       "konflikt"
+      ]
+     },
+     "ort": {
+      "type": "string",
+      "minLength": 1
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     },
+     "ursache": {
+      "enum": [
+       "widerspruch",
+       "angabe",
+       "entscheidung",
+       "entwurf",
+       "katalog"
+      ]
+     },
+     "gegenstand": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "regel",
+     "ergebnis",
+     "ort",
+     "text"
+    ],
+    "additionalProperties": false,
+    "if": {
+     "properties": {
+      "ergebnis": {
+       "const": "offen"
+      }
+     }
+    },
+    "then": {
+     "required": [
+      "ursache"
+     ]
+    },
+    "else": {
+     "properties": {
+      "ursache": false
+     }
+    }
+   }
+  },
+  "offen_nach_ursache": {
+   "type": "object",
+   "properties": {
+    "widerspruch": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "angabe": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "entscheidung": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "entwurf": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "katalog": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "widerspruch",
+    "angabe",
+    "entscheidung",
+    "entwurf",
+    "katalog"
+   ],
+   "additionalProperties": false
+  },
+  "naechste_frage": {
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "feld": {
+       "enum": [
+        "widerspruch",
+        "handlungen",
+        "zeit",
+        "anzahl",
+        "ressource",
+        "teilgruppen",
+        "entscheidung",
+        "phasen",
+        "abstaende"
+       ]
+      },
+      "gegenstand": {
+       "anyOf": [
+        {
+         "type": "string",
+         "minLength": 1
+        },
+        {
+         "type": "null"
+        }
+       ]
+      },
+      "frage": {
+       "type": "string",
+       "minLength": 1
+      },
+      "haelt_offen": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "weitere": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "feld": {
+          "enum": [
+           "widerspruch",
+           "handlungen",
+           "zeit",
+           "anzahl",
+           "ressource",
+           "teilgruppen",
+           "entscheidung",
+           "phasen",
+           "abstaende"
+          ]
+         },
+         "gegenstand": {
+          "anyOf": [
+           {
+            "type": "string",
+            "minLength": 1
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "frage": {
+          "type": "string",
+          "minLength": 1
+         },
+         "haelt_offen": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "required": [
+         "feld",
+         "gegenstand",
+         "frage",
+         "haelt_offen"
+        ],
+        "additionalProperties": false
+       },
+       "maxItems": 3
+      }
+     },
+     "required": [
+      "feld",
+      "gegenstand",
+      "frage",
+      "haelt_offen",
+      "weitere"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "angaben": {
+   "type": "object",
+   "properties": {
+    "gesichert": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "angenommen": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "egal": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "unbekannt": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "widerspruch": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "nicht_geprueft": {
+     "type": "array",
+     "items": {
+      "type": "string",
+      "minLength": 1
+     }
+    }
+   },
+   "required": [
+    "gesichert",
+    "angenommen",
+    "egal",
+    "unbekannt",
+    "widerspruch",
+    "nicht_geprueft"
+   ],
+   "additionalProperties": false
+  },
+  "vorschau": {
+   "anyOf": [
+    {
+     "type": "object",
+     "properties": {
+      "status": {
+       "enum": [
+        "konflikt",
+        "bedingt",
+        "im geprüften Umfang durchführbar"
+       ]
+      },
+      "annahmen": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "feld": {
+          "type": "string",
+          "minLength": 1
+         },
+         "wert": {}
+        },
+        "required": [
+         "feld",
+         "wert"
+        ],
+        "additionalProperties": false
+       }
+      },
+      "abweichungen": {
+       "type": "array",
+       "items": {
+        "type": "object",
+        "properties": {
+         "regel": {
+          "type": "string",
+          "pattern": "^(K([1-9]|1[0-9])|AU([1-9]|10))$"
+         },
+         "ort": {
+          "type": "string",
+          "minLength": 1
+         },
+         "gesichert": {
+          "anyOf": [
+           {
+            "enum": [
+             "erfuellt",
+             "offen",
+             "konflikt"
+            ]
+           },
+           {
+            "type": "null"
+           }
+          ]
+         },
+         "vorschau": {
+          "anyOf": [
+           {
+            "enum": [
+             "erfuellt",
+             "offen",
+             "konflikt"
+            ]
+           },
+           {
+            "type": "null"
+           }
+          ]
+         }
+        },
+        "required": [
+         "regel",
+         "ort",
+         "gesichert",
+         "vorschau"
+        ],
+        "additionalProperties": false
+       }
+      }
+     },
+     "required": [
+      "status",
+      "annahmen",
+      "abweichungen"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "null"
+    }
+   ]
+  },
+  "pruefbereich": {
+   "type": "object",
+   "properties": {
+    "anzahl": {
+     "type": "array",
+     "items": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "minItems": 2,
+     "maxItems": 2
+    },
+    "genannt": {
+     "type": "boolean"
+    },
+    "ohne_konflikt": {
+     "type": "array",
+     "items": {
+      "type": "array",
+      "items": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "minItems": 2,
+      "maxItems": 2
+     }
+    }
+   },
+   "required": [
+    "anzahl",
+    "genannt",
+    "ohne_konflikt"
+   ],
+   "additionalProperties": false
+  },
+  "teilgruppen": {
+   "type": "object",
+   "additionalProperties": {
+    "enum": [
+     "gestützt",
+     "zu klären",
+     "nicht gedeckt"
+    ]
+   }
+  },
+  "ungepruefte_bausteine": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "ableitung": {
+   "type": "object",
+   "properties": {
+    "angebotsgroesse": {
+     "enum": [
+      "activity",
+      "sequence",
+      "programme"
+     ]
+    },
+    "einbettungstiefe": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "verwendungen": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "minuten_je_phase": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "minuten_je_sozialform": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "minuten_je_lernfunktion": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "hinweis": {
+     "type": "string",
+     "minLength": 1
+    },
+    "je_phase": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "object",
+      "properties": {
+       "wechsel": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "gleichzeitige_wege": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "reserve_minuten": {
+        "anyOf": [
+         {
+          "type": "integer"
+         },
+         {
+          "type": "null"
+         }
+        ]
+       }
+      },
+      "required": [
+       "wechsel",
+       "gleichzeitige_wege",
+       "reserve_minuten"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "angebotsgroesse",
+    "einbettungstiefe",
+    "verwendungen",
+    "minuten_je_phase",
+    "minuten_je_sozialform",
+    "minuten_je_lernfunktion",
+    "hinweis",
+    "je_phase"
+   ],
+   "additionalProperties": false
+  },
+  "hinweise": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "enum": [
+       "H1",
+       "H2",
+       "H3",
+       "H4",
+       "H5"
+      ]
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "id",
+     "text"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "zusagegrenze": {
+   "type": "string",
+   "minLength": 1
+  },
+  "einsaetze": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "einsatz": {
+      "type": "string",
+      "minLength": 1
+     },
+     "baustein": {
+      "type": "string",
+      "minLength": 1
+     },
+     "minuten": {
+      "type": [
+       "integer",
+       "null"
+      ],
+      "minimum": 1
+     },
+     "abschnitte": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+       "type": "object",
+       "properties": {
+        "ort": {
+         "type": "string",
+         "minLength": 1
+        },
+        "abschnitt": {
+         "type": "string",
+         "minLength": 1
+        },
+        "phase": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "lernfunktion": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "minuten": {
+         "type": [
+          "integer",
+          "null"
+         ],
+         "minimum": 1
+        }
+       },
+       "required": [
+        "ort",
+        "abschnitt",
+        "phase",
+        "lernfunktion",
+        "minuten"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "einsatz",
+     "baustein",
+     "minuten",
+     "abschnitte"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "regelversion",
+  "status",
+  "full_plan_validated",
+  "stufe",
+  "befunde",
+  "offen_nach_ursache",
+  "naechste_frage",
+  "angaben",
+  "vorschau",
+  "pruefbereich",
+  "teilgruppen",
+  "ungepruefte_bausteine",
+  "ableitung",
+  "hinweise",
+  "zusagegrenze",
+  "einsaetze"
+ ],
+ "additionalProperties": false,
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "full_plan_validated": {
+      "const": true
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "status": {
+      "const": "im geprüften Umfang durchführbar"
+     },
+     "vorschau": {
+      "type": "null"
+     }
+    }
+   }
+  }
+ ]
+}

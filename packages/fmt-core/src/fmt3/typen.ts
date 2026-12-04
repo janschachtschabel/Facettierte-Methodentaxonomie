@@ -6,7 +6,7 @@
 
 /* ---------- Taxonomie: Merkmale F01–F55 und Sichten ---------- */
 
-/** Wertetyp eines Merkmals (merkmale_3.0.json, value_type). */
+/** Wertetyp eines Merkmals (merkmale_3.2.json, value_type). */
 export interface Wertetyp {
   kind: 'text' | 'term_ref' | 'count' | 'record' | string;
   vocabulary_id?: string;
@@ -46,7 +46,7 @@ export interface Merkmal3 {
   [k: string]: unknown;
 }
 
-/** Datei merkmale_3.0.json. */
+/** Datei merkmale_3.2.json. */
 export interface MerkmaleDatei {
   version: string;
   registry_sha256: string;
@@ -71,7 +71,7 @@ export interface SichtZuordnung {
   display_rule?: string;
 }
 
-/** Datei sichten_3.0.json. */
+/** Datei sichten_3.2.json. */
 export interface Sichten {
   version: string;
   views: Record<SichtId, Sicht>;
@@ -93,7 +93,7 @@ export interface Begriff {
   [k: string]: unknown;
 }
 
-/** Ein Vokabular (vokabulare/<id>_3.0.json); 36 Stück, wie im Register vokabulare_3.0.json. */
+/** Ein Vokabular (vokabulare/<id>_<version>.json); 54 Stück, wie im Register vokabulare_3.2.json. */
 export interface Vokabular {
   id: string;
   version: string;
@@ -119,7 +119,11 @@ export interface Eingabevokabulare {
 /* ---------- Methodendatenbank ---------- */
 
 export type Rolle3 = 'bedingung' | 'angebot' | 'interpretation' | 'hinweis';
-export type AussageStatus = 'migriert' | 'korrigiert' | 'abgeleitet' | 'setzung (Pilot)' | 'vorschlag';
+/**
+ * Status einer Aussage. `ki_geprueft` (seit Methodendatenbank 3.2.7): von einer KI geprüft, keine Fachperson (K-3); bleibt
+ * `unreviewed` und erscheint in der App immer als „vorläufig“, nie als geprüft.
+ */
+export type AussageStatus = 'migriert' | 'korrigiert' | 'abgeleitet' | 'setzung (Pilot)' | 'vorschlag' | 'ki_geprueft';
 export type Review3 = 'unreviewed' | 'reviewed';
 export type Suchfaehig = 'pilot' | 'vorschlag' | 'nein';
 
@@ -146,6 +150,50 @@ export interface Aussage {
   status: AussageStatus;
   quelle: string;
   hinweis?: string;
+  /** Version, seit der die Aussage in der Datenbank steht (3.1.0 …). */
+  seit?: string;
+  /** Prüfung durch eine KI (ki_pruefung_3.2.7), bei Aussagen mit Status ki_geprueft. */
+  pruefung?: string;
+  /** Bestehende Aussage, die die KI-Prüfung 3.2.7 bestätigt hat (bleibt ungeprüft im Sinn von K-3). */
+  ki_bestaetigt?: string;
+}
+
+/** Abgelöste Aussage (Datenbank 3.2.7): Nachweis, kein aktueller Wert; nie als aktueller Wert anzeigen. */
+export interface AbgeloesteAussage extends Aussage {
+  abgeloest_durch: string;
+  grund: string;
+}
+
+/** Schritt einer Methode mit Lernhandlungen und Anforderungsbereich (KI-Kuration 3.2.5, ungeprüft). */
+export interface Schritt325 {
+  nr: number;
+  text: string;
+  akteur: 'lernende' | 'lehrkraft_leitet' | 'organisation' | string;
+  handlungen: string[];
+  afb: 1 | 2 | 3 | null;
+  review: Review3;
+  quelle: string;
+}
+
+/** KI-Kuration einer Methode (Datenbank 3.2.7): Status ki_geprueft, review unreviewed. */
+export interface KiKuration {
+  status: string;
+  review: Review3;
+  pruefung: string;
+  pruefer: string;
+  baustein_3_2_2: Record<string, unknown> | null;
+  schritte_3_2_5: Schritt325[];
+  suche_3_2_6: { zweck_bewertung: boolean; feine_lernhandlungen: string[] } | null;
+}
+
+/** Kompositionsangaben einer Methode (Datenbank 3.1/3.2.7, alle ungeprüft). */
+export interface Komposition3 {
+  konstitutiv: string[];
+  kernkomponenten_vorschlag: { kennung: string; name: string; review: Review3 }[];
+  plaetze: Record<string, unknown>[];
+  rahmen: string | null;
+  schritte_2_1: string[];
+  variantennamen_2_1: unknown;
 }
 
 export interface Zusammenfuehrung {
@@ -230,6 +278,12 @@ export interface Methode3 {
   evidenz: Evidenz3[];
   operativ: OperativeVariante[];
   kuration_offen: string[];
+  /** Seit Datenbank 3.1. */
+  komposition?: Komposition3;
+  /** Seit Datenbank 3.2.7. */
+  ki_kuration?: KiKuration;
+  /** Seit Datenbank 3.2.7: ersetzte Aussagen mit Grund (nicht anzeigen). */
+  abgeloeste_merkmale?: AbgeloesteAussage[];
   /**
    * Nur vom Lader gesetzt, nicht Teil der gelieferten Datei: die Kennung steht in data/weiterleitungen.json, die Methode
    * ist in einer anderen aufgegangen (Zusammenführung Z1–Z3). Bündel, REST, MCP und Suche der App führen sie nicht mehr.
@@ -250,7 +304,8 @@ export interface MethodendatenbankKopf {
   bedeutung: string;
   zaehlung: { methoden: number; suchfaehig: Record<Suchfaehig, number>; aussagen: number };
   reihenfolge: string[];
-  lieferung: { datei: string; sha256: string };
+  /** Datei, Prüfsumme und Schlüsselreihenfolge der gelieferten Datenbank (zum Zusammensetzen). */
+  lieferung: { datei: string; sha256: string; schluessel?: string[] };
   [k: string]: unknown;
 }
 
@@ -290,7 +345,7 @@ export interface Eingabevertrag {
   [k: string]: unknown;
 }
 
-/** Verbindliche Oberflächentexte (regeln/ui_texte_3.0.json). */
+/** Verbindliche Oberflächentexte (regeln/ui_texte_3.1.json). */
 export interface UiTexte {
   id: string;
   version: string;
@@ -401,6 +456,8 @@ export interface Fmt3Data {
   };
   katalog: { datenkorrekturen: Regeldatei; katalogstand: Regeldatei };
   taxonomie: { kennungenHistorie: Regeldatei; kompatibilitaet: Regeldatei };
+  /** Suche 3.2.8: Ergänzung des Eingabevertrags (Lernort, Zweck, feine Handlungen, Rangfolge) und Merkmalsbestand. */
+  suche32?: { vertragErgaenzung: Regeldatei; merkmaleInDerSuche: Regeldatei };
   /** JSON-Schemas des Pakets, nach Dateiname. */
   schemas: Record<string, Record<string, unknown>>;
   kopf: MethodendatenbankKopf;

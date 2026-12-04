@@ -1,0 +1,71 @@
+{
+ "id": "statement_status",
+ "version": "3.2.0",
+ "label_de": "Herkunft einer Angabe",
+ "closure": "closed",
+ "max_terms_in_this_release": 5,
+ "default_decision_use": "structural",
+ "notes_de": "Planwert im Feld stand einer Angabe.",
+ "terms": [
+  {
+   "id": "statement.genannt",
+   "pref_label_de": "Genannt",
+   "definition_de": "Die Angabe steht im Text der Lehrkraft oder wurde von ihr in ein Feld eingetragen.",
+   "counterexample_de": "Eine Klassenstärke, die zur Klassenstufe passt, aber nirgends steht.",
+   "aliases": [],
+   "distinctions_de": "Im Text braucht sie einen wörtlichen Beleg; Zahlen müssen im Beleg vorkommen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "statement.abgeleitet",
+   "pref_label_de": "Abgeleitet",
+   "definition_de": "Die Angabe folgt durch eine benannte Rechnung aus einem wörtlichen Beleg.",
+   "counterexample_de": "90 Minuten aus dem Wort Doppelstunde.",
+   "aliases": [],
+   "distinctions_de": "Zulässig sind nur Regeln aus derivation_rules; alles andere ist angenommen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "statement.angenommen",
+   "pref_label_de": "Angenommen",
+   "definition_de": "Die Angabe ist ein Vorschlag ohne Beleg, mit Begründung.",
+   "counterexample_de": "Eine Annahme, die wie eine Angabe der Lehrkraft geprüft wird.",
+   "aliases": [],
+   "distinctions_de": "Wirkt nur in der Vorschau; nie im gesicherten Stand.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "statement.egal",
+   "pref_label_de": "Freigegeben",
+   "definition_de": "Die Lehrkraft überlässt diese Entscheidung ausdrücklich.",
+   "counterexample_de": "Das Feld ist leer.",
+   "aliases": [],
+   "distinctions_de": "Löst keine Rückfrage aus; der Punkt bleibt offen, bis er entschieden ist.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "statement.unbekannt",
+   "pref_label_de": "Nicht bekannt",
+   "definition_de": "Die Lehrkraft sagt, dass sie es nicht weiß.",
+   "counterexample_de": "Das Feld ist leer.",
+   "aliases": [],
+   "distinctions_de": "Löst keine Rückfrage aus; der Punkt bleibt offen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  }
+ ]
+}

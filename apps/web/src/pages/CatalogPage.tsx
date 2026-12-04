@@ -14,7 +14,7 @@ import { Fmt3Bestand } from '../components/fmt3/Fmt3Bestand.js';
 import { STAND3_LABEL, lernhandlungText, passtZuFmt3Filter } from '../components/fmt3/fmt3Ansicht.js';
 import '../styles/katalog.css';
 
-/** Labels and W-questions of the six views, until the 3.0 data are loaded (sichten_3.0.json). */
+/** Labels and W-questions of the six views, until the 3.0 data are loaded (sichten_3.2.json). */
 const SICHT_ERSATZ: Record<string, { label: string; w: string[] }> = {
   goals_contents: { label: 'Ziele und Inhalte', w: ['Wozu', 'Was'] },
   participants: { label: 'Lernende und Teilhabe', w: ['Wer'] },
@@ -135,10 +135,11 @@ export function CatalogPage() {
     const m = f3.methode(kennung);
     const lh = m ? fmt3.lernhandlungen(m) : [];
     if (!m || !f3.fmt3 || !lh.length) return <div className="method-card-lh">{' '}</div>;
-    const vorschlag = lh.every((l) => l.status === 'vorschlag');
+    // Ohne Setzung im Pilot ist die Lernhandlung nur Vorschlag oder vorläufig (KI-Kuration 3.2.7, nicht fachlich geprüft).
+    const vorlaeufig = lh.every((l) => l.status !== 'setzung');
     return (
       <div className="method-card-lh" title={`Lernhandlung: ${lhText(kennung)}`}>
-        <strong>{vorschlag ? 'Lernhandlung (Vorschlag):' : 'Lernhandlung:'}</strong> {lh.map((l) => fmt3.begriffLabel(l.handlung, f3.fmt3!)).join(', ')}
+        <strong>{vorlaeufig ? 'Lernhandlung (vorläufig):' : 'Lernhandlung:'}</strong> {lh.map((l) => fmt3.begriffLabel(l.handlung, f3.fmt3!)).join(', ')}
       </div>
     );
   };
@@ -472,8 +473,8 @@ export function CatalogPage() {
                   key: 'stand3',
                   label: 'Stand in FMT 3.0',
                   leer: 'alle',
-                  werte: (['pilot', 'vorschlag', 'nein'] as const).map((s) => ({ id: s, label: STAND3_LABEL[s] })),
-                  info: 'Suchfähigkeit in der Methodendatenbank 3.0: Lernhandlung gesetzt (Pilot), nur als Vorschlag oder keine Lernhandlung.',
+                  werte: fmt3.SUCHSTAENDE.map((s) => ({ id: s, label: STAND3_LABEL[s] })),
+                  info: 'Stand der Lernhandlung in der Methodendatenbank 3.2.7: gesetzt (Pilot), vorläufig (von einer KI geprüft), nur als Vorschlag, bekannt ohne oder keine Lernhandlung.',
                   disabled: !f3.fmt3
                 })}
                 {auswahl({

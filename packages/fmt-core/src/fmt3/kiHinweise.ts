@@ -1,7 +1,7 @@
 /**
  * Hinweise an KI-Clients für FMT 3.0 (Entscheidung D6). Der MCP-Server nennt sie in der Beschreibung von fmt3_search und
  * gibt sie in jeder Antwort von fmt3_search als Feld `hinweise` mit. Der Satz „alle Katalogangaben ungeprüft“ steht nur,
- * solange er stimmt: Der Aufrufer leitet `alleUngeprueft` mit `katalogAlleUngeprueft` aus den Daten ab. Die Sprachregeln kommen aus regeln/ui_texte_3.0.json
+ * solange er stimmt: Der Aufrufer leitet `alleUngeprueft` mit `katalogAlleUngeprueft` aus den Daten ab. Die Sprachregeln kommen aus regeln/ui_texte_3.1.json
  * (regel, verbotene_wendungen, nicht_gestuetzt_verboten); ein Test prüft, dass die Regelsätze selbst keine der Wendungen
  * enthalten, die sie verbieten (außer den erlaubten Ausnahmen).
  */

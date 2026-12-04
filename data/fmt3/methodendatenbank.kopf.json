@@ -1,10 +1,10 @@
 {
  "id": "fmt-methodendatenbank",
- "version": "3.0.0",
- "stand": "2026-12-02",
- "taxonomie": "FMT 3.0.0 (F01–F55)",
- "quelle": "Methodendaten App 2.1, Revision 633e460 (314 Methoden), Datenkorrekturen 1–25, Prüfliste FMT 2.2 (303 Methoden), Handlungsvorschläge 2.3",
- "bedeutung": "Alle Aussagen sind ungeprüft (review 'unreviewed'). Die Datenbank ersetzt keine Kuration; sie stellt den Bestand im Modell 3.0 dar und benennt je Methode, was zu entscheiden ist.",
+ "version": "3.2.7",
+ "stand": "2026-12-04",
+ "taxonomie": "FMT 3.1.0 (F01–F55, Kompositionsmerkmale KM01–KM20)",
+ "quelle": "Methodendaten App 2.1, Revision 633e460 (314 Methoden), Datenkorrekturen 1–25, Prüfliste FMT 2.2 (303 Methoden), Handlungsvorschläge 2.3; Kompositionsangaben aus der App 2.1 (Steuerung, Gruppengröße, Adaptivität, Sequenz, Vor- und Nachbedingung, Kernkomponenten, Plätze, Schritte, Variantennamen); KI-Kurationen 3.2.2 (Bausteine, Lernhandlungen), 3.2.3 (Merkmale), 3.2.5 (Schritte), 3.2.6 (Suchlisten), geprüft und eingefügt in 3.2.7 von einer KI (keine Fachperson)",
+ "bedeutung": "Alle Aussagen sind ungeprüft (review 'unreviewed'). Die Datenbank ersetzt keine Kuration; sie stellt den Bestand im Modell 3.0 dar und benennt je Methode, was zu entscheiden ist. Seit 3.2.7 enthält die Datenbank die KI-Kurationen. Ihr Status ist \"ki_geprueft\": eine KI hat sie geprüft, keine Fachperson. Sie bleiben \"unreviewed\" und wirken nie als Zusage (K-3). Abgelöste Angaben stehen je Methode unter \"abgeloeste_merkmale\" mit Grund.",
  "zaehlung": {
   "methoden": 314,
   "suchfaehig": {
@@ -12,7 +12,601 @@
    "vorschlag": 50,
    "nein": 242
   },
-  "aussagen": 6011
+  "aussagen": 9439,
+  "neu_seit_3_1": {
+   "F17": 1570,
+   "F18": 76,
+   "F47": 1782
+  },
+  "rahmen": 16,
+  "plaetze": 35,
+  "ki_pruefung_3_2_7": {
+   "bestätigt": 929,
+   "3.2.3 abgelöst": 662,
+   "F03 neu": 643,
+   "3.2.3 neu": 1553,
+   "methoden": 314,
+   "F03 abgelöst": 5
+  },
+  "katalog_ergaenzt": {
+   "actions": 644,
+   "choice_options": 237,
+   "evidence_channels": 92,
+   "methods:rahmen": 32,
+   "actions_fein": 26,
+   "methods:zweck": 11
+  }
+ },
+ "rahmen": [
+  {
+   "id": "rahmen:direkte-instruktion",
+   "version": "3.1.0",
+   "name": "Direkte Instruktion (explizite Instruktion): Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:direkte-instruktion.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "modellieren",
+      "art": "platz",
+      "name": "Modellieren",
+      "lernfunktion": [
+       "function.acquisition",
+       "function.understanding"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "gefuehrte-uebung",
+      "art": "platz",
+      "name": "Geleitete Übung",
+      "lernfunktion": [
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "selbststaendige-uebung",
+      "art": "platz",
+      "name": "Selbstständige Übung",
+      "lernfunktion": [
+       "function.consolidation",
+       "function.application_production"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "wiederholung",
+      "art": "platz",
+      "name": "Wiederholung",
+      "lernfunktion": [
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:exkursion",
+   "version": "3.1.0",
+   "name": "Exkursion (Außerschulischer Lernort): Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:exkursion.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "exkursion"
+     },
+     {
+      "id": "nachbereitung",
+      "art": "platz",
+      "name": "Auswertung & Sicherung",
+      "lernfunktion": [
+       "function.understanding",
+       "function.reflection"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:experiment",
+   "version": "3.1.0",
+   "name": "Geleitetes Experiment in Kleingruppen: Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:experiment.json#slot",
+   "granularitaet": "activity",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "experiment"
+     },
+     {
+      "id": "sicherung",
+      "art": "platz",
+      "name": "Sicherung",
+      "lernfunktion": [
+       "function.diagnosis",
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:flipped",
+   "version": "3.1.0",
+   "name": "Flipped Classroom: Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:flipped.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "vorbereitung",
+      "art": "platz",
+      "name": "Vorbereitung (asynchron)",
+      "lernfunktion": [
+       "function.acquisition"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "check",
+      "art": "platz",
+      "name": "Abruf zu Beginn",
+      "lernfunktion": [
+       "function.consolidation",
+       "function.diagnosis"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "praesenz",
+      "art": "platz",
+      "name": "Präsenzphase",
+      "lernfunktion": [
+       "function.application_production",
+       "function.understanding",
+       "function.problem_transfer"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:forschendes-lernen",
+   "version": "3.1.0",
+   "name": "Offenes Forschendes Lernen: Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:forschendes-lernen.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "forschendes-lernen"
+     },
+     {
+      "id": "sicherung",
+      "art": "platz",
+      "name": "Fachliche Einordnung",
+      "lernfunktion": [
+       "function.understanding",
+       "function.reflection"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:freiarbeit",
+   "version": "3.1.0",
+   "name": "Freiarbeit (offene Arbeitsphase): Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:freiarbeit.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "freiarbeit"
+     },
+     {
+      "id": "sicherung",
+      "art": "platz",
+      "name": "Reflexion & Sicherung",
+      "lernfunktion": [
+       "function.reflection",
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:fuenf-e-zyklus",
+   "version": "3.1.0",
+   "name": "5E-Lernzyklus (Engage–Explore–Explain–Elaborate–Evaluate): Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:fuenf-e-zyklus.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "engage",
+      "art": "platz",
+      "name": "Engage (Orientierung)",
+      "lernfunktion": [
+       "function.orientation_motivation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "explore",
+      "art": "platz",
+      "name": "Explore (Erkunden)",
+      "lernfunktion": [
+       "function.problem_transfer",
+       "function.understanding"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "explain",
+      "art": "platz",
+      "name": "Explain (Klären)",
+      "lernfunktion": [
+       "function.understanding",
+       "function.acquisition"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "elaborate",
+      "art": "platz",
+      "name": "Elaborate (Transfer)",
+      "lernfunktion": [
+       "function.application_production",
+       "function.problem_transfer"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "evaluate",
+      "art": "platz",
+      "name": "Evaluate (Diagnose)",
+      "lernfunktion": [
+       "function.diagnosis"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:gruppenpuzzle",
+   "version": "3.1.0",
+   "name": "Gruppenpuzzle (Jigsaw): Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:gruppenpuzzle.json#slot",
+   "granularitaet": "activity",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "gruppenpuzzle"
+     },
+     {
+      "id": "sicherung",
+      "art": "platz",
+      "name": "Sicherung",
+      "lernfunktion": [
+       "function.consolidation",
+       "function.diagnosis"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:handlungsorientiertes-projekt",
+   "version": "3.1.0",
+   "name": "Handlungsorientierter Unterricht (Vollständige Handlung): Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:handlungsorientiertes-projekt.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "handlungsorientiertes-projekt"
+     },
+     {
+      "id": "reflexion",
+      "art": "platz",
+      "name": "Fachliche Sicherung & Reflexion",
+      "lernfunktion": [
+       "function.consolidation",
+       "function.reflection"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:lehrgang",
+   "version": "3.1.0",
+   "name": "Lehrgang: Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:lehrgang.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "lehrgang"
+     },
+     {
+      "id": "sicherung",
+      "art": "platz",
+      "name": "Abschlusssicherung",
+      "lernfunktion": [
+       "function.consolidation",
+       "function.diagnosis"
+      ],
+      "granularitaet": "activity",
+      "pflicht": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:planspiel",
+   "version": "3.1.0",
+   "name": "Planspiel: Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:planspiel.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "planspiel"
+     },
+     {
+      "id": "debriefing",
+      "art": "platz",
+      "name": "Auswertung & Transfer",
+      "lernfunktion": [
+       "function.reflection",
+       "function.understanding"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:problemorientiertes-lernen",
+   "version": "3.1.0",
+   "name": "Problemorientiertes Lernen (POL / PBL): Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:problemorientiertes-lernen.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "problemorientiertes-lernen"
+     },
+     {
+      "id": "sicherung",
+      "art": "platz",
+      "name": "Konzeptsicherung",
+      "lernfunktion": [
+       "function.understanding",
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:productive-failure",
+   "version": "3.1.0",
+   "name": "Productive Failure: Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:productive-failure.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "generierung",
+      "art": "platz",
+      "name": "Generierungsphase",
+      "lernfunktion": [
+       "function.problem_transfer",
+       "function.understanding"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "konsolidierung",
+      "art": "platz",
+      "name": "Konsolidierungsphase",
+      "lernfunktion": [
+       "function.understanding",
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:projektmethode",
+   "version": "3.1.0",
+   "name": "Projektmethode (Frey): Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:projektmethode.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "projektmethode"
+     },
+     {
+      "id": "praesentation",
+      "art": "platz",
+      "name": "Präsentation",
+      "lernfunktion": [
+       "function.application_production"
+      ],
+      "granularitaet": "activity",
+      "pflicht": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:service-learning",
+   "version": "3.1.0",
+   "name": "Service Learning (Lernen durch Engagement): Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:service-learning.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "service-learning"
+     },
+     {
+      "id": "reflexion",
+      "art": "platz",
+      "name": "Begleitende Reflexion",
+      "lernfunktion": [
+       "function.reflection"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  },
+  {
+   "id": "rahmen:werkstattunterricht",
+   "version": "3.1.0",
+   "name": "Werkstattunterricht: Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:werkstattunterricht.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "kern",
+      "art": "verwendung",
+      "baustein": "werkstattunterricht"
+     },
+     {
+      "id": "sicherung",
+      "art": "platz",
+      "name": "Werkstattkonferenz",
+      "lernfunktion": [
+       "function.understanding",
+       "function.reflection"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     }
+    ]
+   }
+  }
+ ],
+ "grundlage": {
+  "version": "3.0.0",
+  "aussagen_unveraendert": 6011,
+  "sha256": "5bbb51d0d9a8a248cc4a19a5e97b4a10c270f9b02896d443f63fa609818fef59"
  },
  "reihenfolge": [
   "abc-liste",
@@ -331,7 +925,19 @@
   "zwei-sterne-ein-wunsch"
  ],
  "lieferung": {
-  "datei": "methodendatenbank_3.0.json",
-  "sha256": "5bbb51d0d9a8a248cc4a19a5e97b4a10c270f9b02896d443f63fa609818fef59"
+  "datei": "methodendatenbank_3.2.7.json",
+  "sha256": "19c814a4c761a56c3b4ae7566c2e7e42ae6b292b77c53401e152cc097a172003",
+  "schluessel": [
+   "id",
+   "version",
+   "stand",
+   "taxonomie",
+   "quelle",
+   "bedeutung",
+   "zaehlung",
+   "methoden",
+   "rahmen",
+   "grundlage"
+  ]
  }
 }

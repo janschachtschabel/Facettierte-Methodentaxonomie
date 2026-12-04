@@ -1,6 +1,48 @@
 {
- "version": "3.0.0",
+ "version": "3.2.0",
  "registry_sha256": "0d71e3eeac0ad5c57ebc9bd4968f8515f3644d855e43c930d67a7ccd75c46b1d",
+ "aggregationsklassen": {
+  "G": {
+   "label_de": "nur Ganzes",
+   "regel_de": "Das Ganze braucht eine eigene Aussage; nichts wird von Teilen übernommen.",
+   "review": "proposal_unreviewed"
+  },
+  "S": {
+   "label_de": "Summe oder Intervall",
+   "regel_de": "Nacheinander summieren, gleichzeitig das Maximum, bei Auswahl ein Intervall.",
+   "review": "proposal_unreviewed"
+  },
+  "V": {
+   "label_de": "enthält",
+   "regel_de": "Das Ganze enthält die Werte der Teile, es ist sie nicht.",
+   "review": "proposal_unreviewed"
+  },
+  "X": {
+   "label_de": "Existenz",
+   "regel_de": "Am Ganzen steht nur, dass ein Teil eine Erhebung oder Rückmeldung enthält.",
+   "review": "proposal_unreviewed"
+  },
+  "R": {
+   "label_de": "Anforderung",
+   "regel_de": "Anforderungen der Teile, vermindert um das, was vorher im Ablauf erzeugt wird.",
+   "review": "proposal_unreviewed"
+  },
+  "K": {
+   "label_de": "kontextgebunden",
+   "regel_de": "Gilt nur an der einzelnen Verwendung.",
+   "review": "proposal_unreviewed"
+  },
+  "D": {
+   "label_de": "abgeleitetes Profil",
+   "regel_de": "Am Ganzen nur als Zeitanteil ableitbar.",
+   "review": "proposal_unreviewed"
+  },
+  "-": {
+   "label_de": "keine",
+   "regel_de": "Das Merkmal ist selbst Struktur, Relation oder Ergebnis einer Prüfung.",
+   "review": "proposal_unreviewed"
+  }
+ },
  "attributes": [
   {
    "id": "F01",
@@ -39,7 +81,20 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "ziel_haltung"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "G",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": [
+     "KM22"
+    ]
+   }
   },
   {
    "id": "F02",
@@ -81,7 +136,18 @@
    "canonical_owner_area": "goals",
    "canonical_owner_label_de": "Ziele und Anliegen",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "G",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F03",
@@ -163,7 +229,18 @@
     "handlung2",
     "handlung_zuhause",
     "lehrkraft_handlung"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F04",
@@ -206,7 +283,18 @@
     "handlung",
     "handlung2",
     "handlung_zuhause"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F05",
@@ -250,7 +338,20 @@
     "handlung2",
     "handlung_zuhause",
     "lehrkraft_handlung"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "K",
+    "kompositionsmerkmale": [
+     "KM16"
+    ],
+    "erweiterung": "Beteiligung an der Verwendung; siehe KM16.",
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F06",
@@ -288,7 +389,20 @@
    "canonical_owner_area": "participants",
    "canonical_owner_label_de": "Lernende und Teilhabe",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "K",
+    "kompositionsmerkmale": [
+     "KM16"
+    ],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F07",
@@ -329,7 +443,18 @@
    "canonical_owner_area": "goals",
    "canonical_owner_label_de": "Ziele und Anliegen",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "X",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F08",
@@ -374,7 +499,18 @@
    "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
    "eingabekategorien_3_0": [
     "funktion"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "R",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F09",
@@ -412,7 +548,18 @@
    "canonical_owner_area": "contents",
    "canonical_owner_label_de": "Inhalte und Gegenstände",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "R",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F10",
@@ -455,7 +602,18 @@
    "canonical_owner_area": "activities",
    "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "K",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F11",
@@ -493,7 +651,18 @@
    "canonical_owner_area": "participants",
    "canonical_owner_label_de": "Lernende und Teilhabe",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "K",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F12",
@@ -534,7 +703,18 @@
    "canonical_owner_area": "activities",
    "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F13",
@@ -575,7 +755,20 @@
    "eingabekategorien_3_0": [
     "teilgruppe_bewegung",
     "teilgruppe_hoeren"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "K",
+    "kompositionsmerkmale": [
+     "KM03"
+    ],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F14",
@@ -617,7 +810,22 @@
    "eingabekategorien_3_0": [
     "anzahl",
     "lehrende"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "S",
+    "kompositionsmerkmale": [
+     "KM10"
+    ],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": [
+     "KM23"
+    ]
+   }
   },
   {
    "id": "F15",
@@ -673,7 +881,18 @@
     "faehigkeit_schreiben",
     "teilgruppe_bewegung",
     "teilgruppe_hoeren"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "R",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F16",
@@ -712,7 +931,18 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "lehrende"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "K",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F17",
@@ -756,7 +986,20 @@
    "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
    "eingabekategorien_3_0": [
     "wahl"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "G",
+    "kompositionsmerkmale": [
+     "KM05"
+    ],
+    "erweiterung": "Im Ablauf an Auswahl, freier Reihenfolge und Wiederholung; siehe KM05.",
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F18",
@@ -795,7 +1038,23 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "ausschluss"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "D",
+    "kompositionsmerkmale": [
+     "KM10",
+     "KM13"
+    ],
+    "erweiterung": "Größe der Arbeitsgruppe und Regel der Gruppenbildung; siehe KM13.",
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": [
+     "KM26"
+    ]
+   }
   },
   {
    "id": "F19",
@@ -835,7 +1094,18 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "austausch"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "D",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F20",
@@ -875,7 +1145,18 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "struktur"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "G",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F21",
@@ -919,7 +1200,18 @@
    "canonical_owner_area": "activities",
    "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F22",
@@ -958,7 +1250,18 @@
    "canonical_owner_area": "activities",
    "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "K",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F23",
@@ -995,7 +1298,20 @@
    "canonical_owner_area": "activities",
    "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Anpassung mit Geltung",
+    "aggregation": "-",
+    "kompositionsmerkmale": [
+     "KM17"
+    ],
+    "erweiterung": "Geltung am Knoten und darunter; siehe KM17.",
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F24",
@@ -1039,7 +1355,18 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "darstellung"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F25",
@@ -1083,7 +1410,18 @@
    "canonical_owner_area": "activities",
    "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F26",
@@ -1126,7 +1464,18 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "teilnahme_ort"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F27",
@@ -1169,7 +1518,18 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "teilnahme_zeit"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F28",
@@ -1209,7 +1569,18 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "nachweis_zweck"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "X",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F29",
@@ -1250,7 +1621,18 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "nachweis_bezug"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "K",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F30",
@@ -1299,7 +1681,18 @@
    "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
    "eingabekategorien_3_0": [
     "nachweis"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "X",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F31",
@@ -1337,7 +1730,18 @@
    "canonical_owner_area": "feedback",
    "canonical_owner_label_de": "Rückmeldung und Beurteilung",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "X",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F32",
@@ -1374,7 +1778,18 @@
    "canonical_owner_area": "feedback",
    "canonical_owner_label_de": "Rückmeldung und Beurteilung",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "K",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F33",
@@ -1418,7 +1833,18 @@
    "canonical_owner_label_de": "Rückmeldung und Beurteilung",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "K",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F34",
@@ -1456,7 +1882,18 @@
    "canonical_owner_area": "feedback",
    "canonical_owner_label_de": "Rückmeldung und Beurteilung",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "G",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F35",
@@ -1495,7 +1932,23 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "angebotsgroesse"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Struktur (Ablaufknoten)",
+    "aggregation": "-",
+    "kompositionsmerkmale": [
+     "KM02",
+     "KM03",
+     "KM04",
+     "KM07"
+    ],
+    "erweiterung": "Werte flow.select und flow.any_order; siehe KM02 bis KM07.",
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F36",
@@ -1532,7 +1985,21 @@
    "canonical_owner_area": "time",
    "canonical_owner_label_de": "Ablauf und Zeit",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Relation zwischen Verwendungen",
+    "aggregation": "-",
+    "kompositionsmerkmale": [
+     "KM14",
+     "KM15"
+    ],
+    "erweiterung": "Artefakte mit Reichweite; siehe KM14 und KM15.",
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F37",
@@ -1576,7 +2043,24 @@
    "eingabekategorien_3_0": [
     "zeit",
     "zeit_zuhause"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "S",
+    "kompositionsmerkmale": [
+     "KM10"
+    ],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": [
+     "KM23",
+     "KM24",
+     "KM28"
+    ]
+   }
   },
   {
    "id": "F38",
@@ -1620,7 +2104,24 @@
    "eingabekategorien_3_0": [
     "handlung_zuhause",
     "zeit_zuhause"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "K",
+    "kompositionsmerkmale": [
+     "KM07",
+     "KM19"
+    ],
+    "erweiterung": "Phase je Teil; siehe KM19.",
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": [
+     "KM24",
+     "KM25"
+    ]
+   }
   },
   {
    "id": "F39",
@@ -1659,7 +2160,22 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "termine"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "S",
+    "kompositionsmerkmale": [
+     "KM06"
+    ],
+    "erweiterung": "Grenzen der Wiederholung am Knoten; siehe KM06.",
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": [
+     "KM25"
+    ]
+   }
   },
   {
    "id": "F40",
@@ -1732,7 +2248,22 @@
     "geraete_nutzung",
     "netz",
     "netz_zuhause"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [
+     "KM10"
+    ],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": [
+     "KM26"
+    ]
+   }
   },
   {
    "id": "F41",
@@ -1775,7 +2306,20 @@
    "eingabekategorien_3_0": [
     "geraete",
     "raum"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "S",
+    "kompositionsmerkmale": [
+     "KM10"
+    ],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F42",
@@ -1813,7 +2357,18 @@
    "canonical_owner_area": "goals",
    "canonical_owner_label_de": "Ziele und Anliegen",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "G",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F43",
@@ -1854,7 +2409,20 @@
    "canonical_owner_area": "resources",
    "canonical_owner_label_de": "Rahmen und Ressourcen",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [
+     "KM10"
+    ],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F44",
@@ -1901,7 +2469,18 @@
     "ki",
     "rechtsraum",
     "risiko"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Bedingung",
+    "aggregation": "-",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F45",
@@ -1940,7 +2519,23 @@
    "canonical_owner_area": "crosscut_contract",
    "canonical_owner_label_de": "Querliegend: Auftrag und Bedingungen",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Qualifier einer Bedingung",
+    "aggregation": "-",
+    "kompositionsmerkmale": [
+     "KM11"
+    ],
+    "erweiterung": "Konstitutive Felder eines Bausteins; siehe KM11.",
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": [
+     "KM21",
+     "KM26"
+    ]
+   }
   },
   {
    "id": "F46",
@@ -1978,7 +2573,29 @@
    "canonical_owner_area": "activities",
    "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Struktur (Verwendung)",
+    "aggregation": "-",
+    "kompositionsmerkmale": [
+     "KM01",
+     "KM08",
+     "KM09",
+     "KM11",
+     "KM12",
+     "KM20"
+    ],
+    "erweiterung": "Verwendung mit Bindung, Platz und Belegung; siehe KM01, KM08 bis KM12.",
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": [
+     "KM26",
+     "KM27",
+     "KM28"
+    ]
+   }
   },
   {
    "id": "F47",
@@ -2027,7 +2644,21 @@
    "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
    "eingabekategorien_3_0": [
     "funktion"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Klassifikation (nie Bedingung)",
+    "aggregation": "D",
+    "kompositionsmerkmale": [
+     "KM08",
+     "KM18"
+    ],
+    "erweiterung": "Neue Klassifikationen differentiation_dimensions, sequencing_patterns, learning_states; siehe KM18.",
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F48",
@@ -2072,7 +2703,18 @@
    "canonical_owner_area": "contents",
    "canonical_owner_label_de": "Inhalte und Gegenstände",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F49",
@@ -2111,7 +2753,18 @@
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "eingabekategorien_3_0": [
     "aufgabenrahmen"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "G",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F50",
@@ -2157,7 +2810,20 @@
    "canonical_owner_label_de": "Aufgaben, Zusammenarbeit und Begleitung",
    "value_schema_note": "Fragment im Kontext der gemeinsamen $defs aus coding_schema; alleinige Typprüfung bestätigt keine semantische Passung.",
    "handoff_note": "Abschlusspräzisierung; keine Änderung der F-ID, Subjekttypen oder zulässigen Wertform. Fachliche Aussagen erhalten durch die Konsolidierung keinen neuen Reviewstatus.",
-   "eingabekategorien_3_0": []
+   "eingabekategorien_3_0": [],
+   "komposition_3_1": {
+    "merkmalsart": "Ergebnis einer Prüfung",
+    "aggregation": "-",
+    "kompositionsmerkmale": [
+     "KM17"
+    ],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F51",
@@ -2339,7 +3005,18 @@
    "canonical_owner_area": "participants",
    "eingabekategorien_3_0": [
     "stufe"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "K",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F52",
@@ -2445,7 +3122,18 @@
    "canonical_owner_area": "contents",
    "eingabekategorien_3_0": [
     "fach"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F53",
@@ -2596,7 +3284,18 @@
    "canonical_owner_area": "participants",
    "eingabekategorien_3_0": [
     "vorwissen"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "R",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F54",
@@ -2640,7 +3339,18 @@
    "eingabekategorien_3_0": [
     "sprache_unterricht",
     "sprachniveau"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   },
   {
    "id": "F55",
@@ -2824,7 +3534,18 @@
    "eingabekategorien_3_0": [
     "lizenz",
     "offenlegung"
-   ]
+   ],
+   "komposition_3_1": {
+    "merkmalsart": "Aussage",
+    "aggregation": "V",
+    "kompositionsmerkmale": [],
+    "erweiterung": null,
+    "review": "proposal_unreviewed",
+    "quelle": "FMT-K, Abschnitte 4.7 und 5"
+   },
+   "auftrag_3_2": {
+    "kompositionsmerkmale": []
+   }
   }
  ]
 }

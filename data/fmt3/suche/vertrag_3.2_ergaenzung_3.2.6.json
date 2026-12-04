@@ -1,0 +1,296 @@
+{
+ "id": "fmt-eingabevertrag-3.2-ergaenzung",
+ "version": "3.2.6",
+ "basis": "regeln/eingabevertrag_3.0.json (unverändert, Kern 3.0.0)",
+ "bedeutung": "Ergänzungen des Eingabevertrags, die die Suchschicht baukasten/suche32.py auf den Kern 3.0 abbildet",
+ "kategorien": {
+  "lernort": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "aussen",
+    "betrieb",
+    "bewegungsraum",
+    "computerraum",
+    "fachraum",
+    "hoersaal",
+    "klassenraum",
+    "kunstraum",
+    "labor",
+    "musikraum",
+    "online",
+    "seminarraum",
+    "sportplatz",
+    "stuhlkreis",
+    "turnhalle",
+    "werkstatt"
+   ],
+   "merkmal": "F41+F26",
+   "abbildung": "Ortsprofil -> raum (und je nach Ort geraete, netz, teilnahme_ort, wenn nicht genannt)",
+   "profile": {
+    "klassenraum": {
+     "name": "Klassenraum",
+     "raum": [
+      "schreibplatz",
+      "stellflaeche",
+      "wandflaeche"
+     ],
+     "dazu": []
+    },
+    "seminarraum": {
+     "name": "Seminarraum",
+     "raum": [
+      "schreibplatz",
+      "stellflaeche",
+      "wandflaeche"
+     ],
+     "dazu": []
+    },
+    "hoersaal": {
+     "name": "Hörsaal",
+     "raum": [
+      "schreibplatz",
+      "wandflaeche"
+     ],
+     "dazu": []
+    },
+    "fachraum": {
+     "name": "Fachraum",
+     "raum": [
+      "fachausstattung",
+      "schreibplatz",
+      "wandflaeche"
+     ],
+     "dazu": []
+    },
+    "labor": {
+     "name": "Labor",
+     "raum": [
+      "fachausstattung",
+      "schreibplatz",
+      "stellflaeche"
+     ],
+     "dazu": []
+    },
+    "computerraum": {
+     "name": "Computerraum",
+     "raum": [
+      "schreibplatz",
+      "wandflaeche"
+     ],
+     "dazu": [
+      [
+       "geraete",
+       "je_person"
+      ],
+      [
+       "netz",
+       true
+      ]
+     ]
+    },
+    "kunstraum": {
+     "name": "Kunstraum",
+     "raum": [
+      "fachausstattung",
+      "schreibplatz",
+      "wandflaeche"
+     ],
+     "dazu": []
+    },
+    "musikraum": {
+     "name": "Musikraum",
+     "raum": [
+      "bewegungsflaeche",
+      "fachausstattung",
+      "stellflaeche"
+     ],
+     "dazu": []
+    },
+    "werkstatt": {
+     "name": "Werkstatt oder Lehrküche",
+     "raum": [
+      "fachausstattung",
+      "schreibplatz",
+      "stellflaeche"
+     ],
+     "dazu": []
+    },
+    "betrieb": {
+     "name": "Arbeitsplatz im Betrieb",
+     "raum": [
+      "fachausstattung",
+      "schreibplatz",
+      "stellflaeche"
+     ],
+     "dazu": []
+    },
+    "turnhalle": {
+     "name": "Turnhalle",
+     "raum": [
+      "bewegungsflaeche",
+      "stellflaeche"
+     ],
+     "dazu": []
+    },
+    "sportplatz": {
+     "name": "Sportplatz",
+     "raum": [
+      "aussenort",
+      "bewegungsflaeche",
+      "stellflaeche"
+     ],
+     "dazu": []
+    },
+    "bewegungsraum": {
+     "name": "Bewegungsraum",
+     "raum": [
+      "bewegungsflaeche",
+      "stellflaeche"
+     ],
+     "dazu": []
+    },
+    "stuhlkreis": {
+     "name": "Stuhl- oder Morgenkreis",
+     "raum": [
+      "stellflaeche"
+     ],
+     "dazu": []
+    },
+    "aussen": {
+     "name": "außerschulischer Ort (Natur, Museum, Gedenkstätte)",
+     "raum": [
+      "aussenort",
+      "bewegungsflaeche",
+      "stellflaeche"
+     ],
+     "dazu": []
+    },
+    "online": {
+     "name": "online",
+     "raum": null,
+     "dazu": [
+      [
+       "teilnahme_ort",
+       "verteilt"
+      ],
+      [
+       "netz",
+       true
+      ],
+      [
+       "geraete",
+       "je_person"
+      ]
+     ]
+    }
+   }
+  },
+  "zweck": {
+   "typ": "aufzaehlung",
+   "werte": [
+    "anwenden",
+    "bewertung",
+    "diagnose",
+    "einfuehren",
+    "erarbeiten",
+    "reflektieren",
+    "ueben",
+    "wiederholen"
+   ],
+   "merkmal": "F08+F28+F47",
+   "kraft": "rang",
+   "abbildung": {
+    "einfuehren": [
+     "erwerb",
+     "orientierung"
+    ],
+    "erarbeiten": [
+     "erwerb",
+     "problemloesen",
+     "verstehen"
+    ],
+    "ueben": [
+     "anwendung",
+     "konsolidierung"
+    ],
+    "wiederholen": [
+     "konsolidierung"
+    ],
+    "anwenden": [
+     "anwendung"
+    ],
+    "reflektieren": [
+     "metakognition"
+    ],
+    "diagnose": [
+     "diagnose"
+    ],
+    "bewertung": "kuration/ki_kuration_suche_3.2.6.json (zweck:bewertung)"
+   }
+  },
+  "handlung": {
+   "neue_werte": {
+    "act.write": "act.create",
+    "act.translate": "act.describe"
+   },
+   "hinweis": "feine Lernhandlung: geprüft als bisherige Handlung, Rangfolge bevorzugt Methoden mit der feinen Handlung"
+  },
+  "handlung2": {
+   "neue_werte": {
+    "act.write": "act.create",
+    "act.translate": "act.describe"
+   }
+  },
+  "risiko": {
+   "neue_werte": [
+    "maschine"
+   ],
+   "abbildung": "Sicherheitsfreigabe als Vorbehalt wie gefahrstoff und offene_flamme"
+  },
+  "nachweis_zweck": {
+   "neue_werte": [
+    "bewertung"
+   ],
+   "abbildung": "wie zweck = bewertung"
+  },
+  "funktion": {
+   "umleitung": {
+    "erarbeitung": "erwerb",
+    "reflexion": "metakognition",
+    "transfer": "anwendung"
+   },
+   "hinweis": "Diese Werte des Vertrags 3.0 kommen im Katalog nicht vor; die Rangfolge nutzt die Lernfunktion des Katalogs"
+  },
+  "raum": {
+   "neue_werte": [
+    "bewegungsflaeche",
+    "aussenort",
+    "wandflaeche"
+   ]
+  }
+ },
+ "rangfolge": {
+  "schluessel": [
+   "zusageklasse",
+   "konflikte_ohne_erschlossene_groesse",
+   "vorlaeufig_verletzte_pflichten",
+   "erfuellte_praeferenzen_negativ",
+   "vorlaeufig_erfuellte_pflichten_negativ",
+   "offene_klaerungen_anfrage",
+   "passung_negativ",
+   "fachpassung_negativ",
+   "wuensche_negativ",
+   "namensnaehe_negativ",
+   "offene_klaerungen_nur_muster",
+   "vorbereitung",
+   "kennung"
+  ],
+  "gleichstand": "gleich in allen Schlüsseln außer vorbereitung und kennung; Antwort nennt platz, gleichrang und gleichstand_spitze",
+  "bedeutung": {
+   "passung_negativ": "Zweck, feine Lernhandlung oder Bildungsbereich passen schlechter",
+   "fachpassung_negativ": "Fach passt schlechter (Unterrichtsfach 3.2.3 vor Fachbereich 2.1)",
+   "wuensche_negativ": "weniger Wünsche im Katalog belegt (Angaben mit Verbindlichkeit wunsch)",
+   "namensnaehe_negativ": "Name, Alternativnamen und Kurzbeschreibung ähneln der Anfrage weniger"
+  }
+ }
+}

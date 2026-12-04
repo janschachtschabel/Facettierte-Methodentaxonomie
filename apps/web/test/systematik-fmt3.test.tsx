@@ -76,7 +76,7 @@ describe('Systematik nach FMT 3.0', () => {
   it('Kopf und Abschnitte: Zahlen aus den Daten, 11 Abschnitte mit Sprungnavigation in der Reihenfolge der Seite', () => {
     zeige();
     expect(FMT3.merkmale.length).toBe(55);
-    expect(FMT3.vokabulare.length).toBe(36);
+    expect(FMT3.vokabulare.length).toBe(54);
     const kopf = screen.getByRole('heading', { level: 1 }).nextElementSibling?.textContent ?? '';
     expect(kopf).toContain(`${FMT3.merkmale.length} Merkmale`);
     expect(kopf).toContain('6 Sichten');
@@ -159,7 +159,7 @@ describe('Systematik nach FMT 3.0', () => {
     }
   });
 
-  it('die fünf Zusageklassen stehen wörtlich aus ui_texte_3.0.json auf der Seite', () => {
+  it('die fünf Zusageklassen stehen wörtlich aus ui_texte_3.1.json auf der Seite', () => {
     zeige();
     const liste = document.getElementById('zusageklasse')!.querySelector('dl[aria-label="Zusageklassen"]') as HTMLElement;
     expect(liste).not.toBeNull();
@@ -258,7 +258,7 @@ describe('Systematik nach FMT 3.0', () => {
 
     fireEvent.click(within(sec).getByLabelText('nur Merkmale mit Aussagen in der Methodendatenbank'));
     const mitAussagen = new Set(FMT3.methoden.flatMap((m) => m.merkmale.map((a) => a.merkmal))).size;
-    expect(mitAussagen).toBe(16);
+    expect(mitAussagen).toBe(26);
     expect(zeilen().length).toBe(mitAussagen);
 
     fireEvent.click(within(tabelle).getByRole('button', { name: 'F14 aufklappen' }));

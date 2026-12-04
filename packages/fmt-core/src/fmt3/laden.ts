@@ -34,10 +34,11 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
   const lies = <T>(rel: string): T => JSON.parse(fs.readFileSync(path.join(basis, rel), 'utf8')) as T;
   const text = (rel: string) => fs.readFileSync(path.join(basis, rel), 'utf8');
 
-  const merkmale = lies<MerkmaleDatei>('taxonomie/merkmale_3.0.json');
-  const register = lies<{ registry_sha256: string; vocabularies: { id: string }[] }>('vokabulare/vokabulare_3.0.json');
+  const merkmale = lies<MerkmaleDatei>('taxonomie/merkmale_3.2.json');
+  // Register 3.2: 54 Vokabulare; die Datei eines Vokabulars trägt seine Version (3.0, 3.1 oder 3.2) im Namen.
+  const register = lies<{ registry_sha256: string; vocabularies: { id: string; version: string }[] }>('vokabulare/vokabulare_3.2.json');
   const vokabulare = register.vocabularies
-    .map((v) => lies<Vokabular>(`vokabulare/${v.id}_3.0.json`))
+    .map((v) => lies<Vokabular>(`vokabulare/${v.id}_${v.version.split('.').slice(0, 2).join('.')}.json`))
     .sort((a, b) => a.id.localeCompare(b.id));
   const kopf = lies<MethodendatenbankKopf>('methodendatenbank.kopf.json');
   // Methoden, deren Kennung in data/weiterleitungen.json steht, sind in einer anderen aufgegangen (Zusammenführungen):
@@ -85,18 +86,18 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
     referenzSha256: text('REFERENZ.sha256').trim().split(/\s+/)[0],
     merkmale: merkmale.attributes,
     merkmaleRegisterSha256: merkmale.registry_sha256,
-    sichten: lies<Sichten>('taxonomie/sichten_3.0.json'),
+    sichten: lies<Sichten>('taxonomie/sichten_3.2.json'),
     vokabulare,
     vokabulareRegisterSha256: register.registry_sha256,
     eingabevokabulare: lies<Eingabevokabulare>('vokabulare/eingabevokabulare_3.0.json'),
     eingabevertrag: lies<Eingabevertrag>('regeln/eingabevertrag_3.0.json'),
-    uiTexte: lies<UiTexte>('regeln/ui_texte_3.0.json'),
+    uiTexte: lies<UiTexte>('regeln/ui_texte_3.1.json'),
     regeln: {
       suche: lies<Regeldatei>('regeln/suche_regeln_3.0.json'),
       projektion: lies<Regeldatei>('regeln/projektion_3.0.json'),
-      baukasten: lies<Regeldatei>('regeln/baukasten_regeln_3.0.json'),
+      baukasten: lies<Regeldatei>('regeln/baukasten_regeln_3.1.json'),
       differenzierungFaelle: lies<Regeldatei>('regeln/differenzierung_faelle_3.0.json'),
-      konformitaet: lies<Regeldatei>('regeln/konformitaet_3.0.json'),
+      konformitaet: lies<Regeldatei>('regeln/konformitaet_3.2.json'),
       gegenproben: lies<Regeldatei>('regeln/gegenproben_3.0.json'),
       kuration: lies<Regeldatei>('regeln/kurationsregeln_3.0.json'),
       teilgruppenBedarf: lies<TeilgruppenBedarfTabelle>('regeln/teilgruppen_bedarf.json')
@@ -107,7 +108,11 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
     },
     taxonomie: {
       kennungenHistorie: lies<Regeldatei>('taxonomie/kennungen_historie_3.0.json'),
-      kompatibilitaet: lies<Regeldatei>('taxonomie/kompatibilitaet_3.0.json')
+      kompatibilitaet: lies<Regeldatei>('taxonomie/kompatibilitaet_3.2.json')
+    },
+    suche32: {
+      vertragErgaenzung: lies<Regeldatei>('suche/vertrag_3.2_ergaenzung_3.2.6.json'),
+      merkmaleInDerSuche: lies<Regeldatei>('suche/merkmale_in_der_suche_3.2.8.json')
     },
     schemas,
     kopf,

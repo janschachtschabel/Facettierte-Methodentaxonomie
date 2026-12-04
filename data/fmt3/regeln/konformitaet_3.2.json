@@ -1,0 +1,435 @@
+{
+ "id": "fmt-konformitaet",
+ "version": "3.2.0",
+ "stand": "2026-12-04",
+ "zweck": "Jede normative Regel der Suche (Stufe 1) mit ausführbaren Konformitätstests: positiver Fall (Regel lässt Zulässiges zu), negativer Fall (Regel verhindert Unzulässiges), kombinierter Fall (Regel hält im Zusammenspiel). QA-Test Q5 verlangt für jede Regel alle drei Arten mit bestandenen Tests. Die Regeln der Stufe 2 stehen unter komposition.",
+ "testkennungen": "qa30:<Test> oder normtests30:<Test>; Komposition: test_komposition31:<Test> und abnahmefaelle_komposition_3.1.json",
+ "regeln": {
+  "SR-01": {
+   "regel": "Eingabevertrag geschlossen und typisiert; keine Reparatur",
+   "positiv": [
+    "qa30:E1",
+    "qa30:E2"
+   ],
+   "negativ": [
+    "qa30:E9"
+   ],
+   "kombiniert": [
+    "qa30:S15"
+   ]
+  },
+  "SR-02": {
+   "regel": "Arbeitsabsicht geschlossen",
+   "positiv": [
+    "qa30:E10"
+   ],
+   "negativ": [
+    "qa30:E10",
+    "qa30:A2"
+   ],
+   "kombiniert": [
+    "qa30:S15"
+   ]
+  },
+  "SR-03": {
+   "regel": "Jede Kategorie höchstens einmal; Widersprüche sind Fehler",
+   "positiv": [
+    "qa30:E2"
+   ],
+   "negativ": [
+    "qa30:E8"
+   ],
+   "kombiniert": [
+    "qa30:S15"
+   ]
+  },
+  "SR-04": {
+   "regel": "Phasen und Zeitfenster nur aus ausdrücklicher Angabe",
+   "positiv": [
+    "qa30:S12"
+   ],
+   "negativ": [
+    "qa30:S12",
+    "qa30:A1"
+   ],
+   "kombiniert": [
+    "qa30:S15",
+    "qa30:S14"
+   ]
+  },
+  "SR-05": {
+   "regel": "Mehrere verlangte Lernhandlungen sind alle bindend",
+   "positiv": [
+    "qa30:S2"
+   ],
+   "negativ": [
+    "qa30:S13"
+   ],
+   "kombiniert": [
+    "qa30:S15"
+   ]
+  },
+  "SR-06": {
+   "regel": "Gate nach Arbeitsabsicht; nur ausdrückliche Lernhandlungen zählen",
+   "positiv": [
+    "normtests30:T_gate_idee"
+   ],
+   "negativ": [
+    "qa30:S1",
+    "normtests30:T_gate_planung"
+   ],
+   "kombiniert": [
+    "qa30:A2"
+   ]
+  },
+  "SR-07": {
+   "regel": "Symmetrisches Vertrauen; Bestätigung nur aus geprüften Katalogfakten",
+   "positiv": [
+    "qa30:D4"
+   ],
+   "negativ": [
+    "qa30:S6"
+   ],
+   "kombiniert": [
+    "qa30:M2"
+   ]
+  },
+  "SR-08": {
+   "regel": "Jede Bedingung in ihrem Geltungsbereich",
+   "positiv": [
+    "qa30:S3"
+   ],
+   "negativ": [
+    "qa30:S14"
+   ],
+   "kombiniert": [
+    "qa30:S15"
+   ]
+  },
+  "SR-09": {
+   "regel": "Teilgruppen gebunden und je Teilgruppe geprüft; keine Zusage ohne alle Teilgruppennachweise",
+   "positiv": [
+    "qa30:B1"
+   ],
+   "negativ": [
+    "qa30:B4"
+   ],
+   "kombiniert": [
+    "qa30:B3",
+    "qa30:S15"
+   ]
+  },
+  "SR-10": {
+   "regel": "Angebotsgröße: genannt bindet, erschlossen ist Hinweis",
+   "positiv": [
+    "qa30:S4"
+   ],
+   "negativ": [
+    "qa30:S4"
+   ],
+   "kombiniert": [
+    "normtests30:T_groesse"
+   ]
+  },
+  "SR-11": {
+   "regel": "Zusageklassen geschlossen; ‚gestützt‘ nur bei vollständigem Nachweis",
+   "positiv": [
+    "qa30:S11"
+   ],
+   "negativ": [
+    "qa30:S13"
+   ],
+   "kombiniert": [
+    "qa30:S15"
+   ]
+  },
+  "SR-12": {
+   "regel": "Didaktikachse meldet nie ‚erfüllt‘; unknown ergibt offen",
+   "positiv": [
+    "qa30:S9"
+   ],
+   "negativ": [
+    "qa30:A2"
+   ],
+   "kombiniert": [
+    "qa30:A1"
+   ]
+  },
+  "SR-13": {
+   "regel": "Präferenzkonflikt und Katalogvorbehalt getrennt; Vorbehalt nie Vorzug",
+   "positiv": [
+    "qa30:S7"
+   ],
+   "negativ": [
+    "normtests30:T_herkunft"
+   ],
+   "kombiniert": [
+    "qa30:S9"
+   ]
+  },
+  "SR-14": {
+   "regel": "Rangfolge: Klasse zuerst, Text nur innerhalb, kein Sonderzweig",
+   "positiv": [
+    "normtests30:T_text_in_klasse"
+   ],
+   "negativ": [
+    "normtests30:T_einheitlich"
+   ],
+   "kombiniert": [
+    "normtests30:T_praeferenz_entwurf"
+   ]
+  },
+  "SR-15": {
+   "regel": "Ausgabe mit Anfrageverweis, Originaleingabe, Nachweisen und vollständigem Entscheidungsnachweis",
+   "positiv": [
+    "qa30:D2"
+   ],
+   "negativ": [
+    "qa30:D5"
+   ],
+   "kombiniert": [
+    "qa30:S15"
+   ]
+  },
+  "SR-16": {
+   "regel": "Fehlende Angaben sind nie ein Fehler und schließen nie aus; die Antwort nennt die wirksamste Rückfrage",
+   "positiv": [
+    "qa30:U1",
+    "qa30:U3"
+   ],
+   "negativ": [
+    "qa30:U2"
+   ],
+   "kombiniert": [
+    "qa30:U4"
+   ]
+  },
+  "SR-17": {
+   "regel": "Nur geprüfte Katalogaussagen wirken (Modus kuratiert); ungeprüfte, auch KI-vorgeprüfte, nie",
+   "positiv": [
+    "qa30:K1"
+   ],
+   "negativ": [
+    "qa30:K2"
+   ],
+   "kombiniert": [
+    "qa30:K1",
+    "qa30:S6"
+   ]
+  },
+  "SR-18": {
+   "regel": "Rang: nicht belegte Wünsche zählen wie nicht erfüllte; Rang deterministisch mit benannten Bestandteilen",
+   "positiv": [
+    "qa30:W12"
+   ],
+   "negativ": [
+    "qa30:W10"
+   ],
+   "kombiniert": [
+    "qa30:W11"
+   ]
+  },
+  "SR-19": {
+   "regel": "Ausgabe nennt Datengrundlage, Katalogstand, Quellen je Befund und Zusagegrenzen",
+   "positiv": [
+    "qa30:W6",
+    "qa30:W15"
+   ],
+   "negativ": [
+    "qa30:W16"
+   ],
+   "kombiniert": [
+    "qa30:W13",
+    "qa30:W14"
+   ]
+  },
+  "SR-20": {
+   "regel": "Nicht belegte Wünsche: Klasse 'gestützt mit Vorbehalt', je Eintrag benannt; Ursachenlisten aus den Nachweiszeilen nachrechenbar",
+   "positiv": [
+    "qa30:W14"
+   ],
+   "negativ": [
+    "qa30:W10"
+   ],
+   "kombiniert": [
+    "qa30:W11"
+   ]
+  },
+  "SR-21": {
+   "regel": "Austausch verlustfrei (JSON-LD); Freigabelauf bricht bei jedem Fehler mit Bericht und Exit 3 ab",
+   "positiv": [
+    "qa30:W18"
+   ],
+   "negativ": [
+    "qa30:W19"
+   ],
+   "kombiniert": [
+    "qa30:W20"
+   ]
+  },
+  "SR-22": {
+   "regel": "Strukturierte Angaben gehen vor: Der Originaltext ordnet nur innerhalb einer Klasse und ändert nie eine Bedingung, Klasse oder Zusage; ein Freitextleser liefert strukturierte Angaben nach dem Eingabevertrag und wird gegen freitext/goldsatz_3.0.json abgenommen",
+   "positiv": [
+    "qa30:W11"
+   ],
+   "negativ": [
+    "qa30:W37"
+   ],
+   "kombiniert": [
+    "normtests30:T_text_in_klasse"
+   ]
+  }
+ },
+ "nicht_umgesetzt": {
+  "K7 fachlich": "Ob ein Teilplan besser ist als ein Abbruch (Q-P06)",
+  "Stufe 2": "Q-P13 Nachweise je Person, Q-P14 Sicherheitsfreigaben je Phase, Q-N17 und Q-D08 fachlich"
+ },
+ "komposition": {
+  "K1": [
+   "test_komposition31:test_teile_eines_bausteins_in_verschiedenen_phasen",
+   "test_komposition31:test_freie_reihenfolge_nur_in_einer_phase"
+  ],
+  "K2": [
+   "test_komposition31:test_P1_zeit",
+   "test_komposition31:test_unbekannte_dauer_ist_offen"
+  ],
+  "K3": [
+   "test_komposition31:test_P2_gleichzeitige_ressource",
+   "test_komposition31:test_B8b_anpassung_und_baustein_teilen_ressource",
+   "test_komposition31:test_person_in_zwei_wegen"
+  ],
+  "K4": [
+   "test_komposition31:test_P3_offener_anschluss",
+   "test_komposition31:test_artefakt_je_person"
+  ],
+  "K5": [
+   "test_komposition31:test_P4_zielhandlung",
+   "test_komposition31:test_QP04_ziel_gilt_fuer_jede_person"
+  ],
+  "K6": [
+   "test_komposition31:test_P5_gruppengroesse"
+  ],
+  "K7": [
+   "test_komposition31:test_P3_offener_anschluss",
+   "test_komposition31:test_platz_im_plan_selbst_ist_teilplan"
+  ],
+  "K8": [
+   "test_komposition31:test_P6_block"
+  ],
+  "K9": [
+   "test_komposition31:test_K9_vorlage"
+  ],
+  "K10": [
+   "test_komposition31:test_zyklen",
+   "test_komposition31:test_mehrfachverwendung_nennt_funktion"
+  ],
+  "K11": [
+   "test_komposition31:test_auswahl_lehrkraft_vermeidbar_lernende_nicht",
+   "test_komposition31:test_nur_der_ganze_plan_zaehlt_als_vermeidbar",
+   "test_komposition31:test_k_von_n_und_optional",
+   "test_komposition31:test_freie_reihenfolge_zeit_und_ressource"
+  ],
+  "K12": [
+   "test_komposition31:test_gruppenbildung"
+  ],
+  "K13": [
+   "test_komposition31:test_konstitutives_ist_nicht_bindbar",
+   "test_komposition31:test_variante_und_neues_muster"
+  ],
+  "K14": [
+   "test_komposition31:test_QP15_QD10_anpassung_bleibt_in_tiefer_verschachtelung",
+   "test_komposition31:test_anpassung_nur_an_einem_teil_reicht_nicht"
+  ],
+  "K15": [
+   "test_komposition31:test_rotation_dauer_und_ressource"
+  ],
+  "K16": [
+   "test_komposition31:test_K16_platz",
+   "test_komposition31:test_K16_optionaler_platz_entfaellt",
+   "test_komposition31:test_K16_granularitaet_und_unbekannter_platz"
+  ]
+ },
+ "auftrag": {
+  "AU1": [
+   "test_auftrag32:test_angaben_abgewiesen"
+  ],
+  "AU2": [
+   "test_auftrag32:test_angaben_abgewiesen",
+   "test_auftrag32:test_ableitung_rechnet_nach",
+   "test_auftrag32:test_zahlwort_und_kein_sind_belege"
+  ],
+  "AU3": [
+   "test_auftrag32:test_leerer_auftrag_ist_idee_und_nie_zusage",
+   "test_auftrag32:test_ohne_diese_angabe_keine_zusage",
+   "test_auftrag32:test_weglassen_macht_nie_besser",
+   "test_auftrag32:test_platzhalter_handlung_erscheint_nie",
+   "test_auftrag32:test_ohne_zielhandlung_keine_teilgruppenzusage"
+  ],
+  "AU4": [
+   "test_auftrag32:test_annahme_wirkt_nur_in_der_vorschau",
+   "test_auftrag32:test_genannt_schlaegt_annahme",
+   "test_auftrag32:test_angenommene_bindung_muss_gebunden_sein"
+  ],
+  "AU5": [
+   "test_auftrag32:test_spanne_prueft_jeden_wert",
+   "test_auftrag32:test_spanne_nicht_nur_an_den_raendern",
+   "test_auftrag32:test_zeitspanne",
+   "test_auftrag32:test_teilgruppe_unbekannter_groesse_auf_eigenem_weg",
+   "test_auftrag32:test_genannte_zahlen_die_nicht_passen_sind_eingabefehler",
+   "test_auftrag32:test_spanne_ohne_konflikt_nennt_den_katalog"
+  ],
+  "AU6": [
+   "test_auftrag32:test_widerspruch_wird_gefragt_nicht_entschieden",
+   "test_auftrag32:test_gesamtzeit_gegen_phasen",
+   "test_auftrag32:test_zwei_kapazitaeten"
+  ],
+  "AU7": [
+   "test_auftrag32:test_ausschluss_verschachtelt_und_als_variante",
+   "test_auftrag32:test_ausschluss_bei_offener_stelle_nicht_entschieden"
+  ],
+  "AU8": [
+   "test_auftrag32:test_ungeprueftes_bleibt_sichtbar"
+  ],
+  "AU9": [
+   "test_auftrag32:test_keine_frage_nach_egal_unbekannt_und_ausgeschlossenem",
+   "test_auftrag32:test_groesste_wirkung_zuerst",
+   "test_auftrag32:test_antwort_auf_die_frage_schliesst_befunde",
+   "test_auftrag32:test_katalogluecken_loesen_keine_frage_aus"
+  ],
+  "AU10": [
+   "test_auftrag32:test_ursachen",
+   "test_auftrag32:test_jeder_offene_befund_hat_eine_ursache",
+   "test_auftrag32:test_idee_nennt_fehlenden_ablauf"
+  ],
+  "AU11": [
+   "test_auftrag32:test_nicht_erfasster_bedarf_wird_nicht_zugesagt"
+  ],
+  "AU12": [
+   "test_auftrag32:test_methode_laenger_als_ein_termin_ist_nicht_erfuellt"
+  ],
+  "AU13": [
+   "test_auftrag32:test_ressource_je_person",
+   "test_auftrag32:test_ressource_vorhanden_ohne_zahl"
+  ],
+  "K17": [
+   "test_auftrag32:test_wechselzeit"
+  ],
+  "K18": [
+   "test_auftrag32:test_abstand",
+   "test_auftrag32:test_wiederholung_mit_abstand_in_einer_phase_ist_offen"
+  ],
+  "K19": [
+   "test_auftrag32:test_platz_auf_getrenntem_weg_gilt_nicht_als_gemeinsam",
+   "test_auftrag32:test_reihenfolge_der_plaetze_bestimmt_der_rahmen",
+   "test_auftrag32:test_galerie_ueber_drei_phasen_zaehlt_als_ein_einsatz",
+   "test_auftrag32:test_abschnitte_tragen_verschiedene_lernfunktionen",
+   "test_auftrag32:test_ohne_abschnitte_meldet_3_1_vier_volle_einsaetze",
+   "test_auftrag32:test_abschnitte_auf_verschiedenen_wegen_sichern_keine_handlung",
+   "test_auftrag32:test_k19_wirkt",
+   "test_auftrag32:test_einsatz_und_einzelverwendung_derselben_methode_brauchen_lernfunktion",
+   "test_auftrag32:test_abschnitte_innerhalb_desselben_wegs_gehoeren_zusammen",
+   "test_auftrag32:test_abschnitt_ohne_einsatz_und_doppelter_abschnitt",
+   "test_auftrag32:test_angenommene_abschnittsdauer_bleibt_offen"
+  ]
+ }
+}

@@ -5,7 +5,7 @@
  * Projektion; die Suche liest genau diese Projektion. Über POST /api/v3/suche?modus=streng zeigt der Baukasten die
  * Antwort, die auch die API liefert (gleiche Eingabe, gleiche Antwort), ohne das Bündel zu vergrößern.
  *
- * Die Klartexte kommen aus ui_texte_3.0.json (Klassen, Ursachen, Rückfragen, Zusagegrenzen); nichts wird umgedeutet:
+ * Die Klartexte kommen aus ui_texte_3.1.json (Klassen, Ursachen, Rückfragen, Zusagegrenzen); nichts wird umgedeutet:
  * „offen“ bleibt offen, ungeprüfte Katalogangaben heißen ungeprüft.
  */
 import { useEffect, useState } from 'react';

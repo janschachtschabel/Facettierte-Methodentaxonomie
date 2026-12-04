@@ -15,7 +15,19 @@ import { TECH_RANK, techLimitRank } from './technik.js';
 export type { MeasureEffort, MeasureEnrichment, MeasureLevel, MeasureTech };
 export { getMeasureEnrichment, MEASURE_EFFORT_ORDER, MEASURE_LEVEL_ORDER };
 
-export type MeasureRelevance = 'kern' | 'ergaenzend' | 'neutral' | 'vermeiden';
+export type MeasureRelevance = 'kern' | 'ergaenzend' | 'neutral' | 'vermeiden' | 'ausgeschlossen';
+
+/**
+ * Matrixwerte mit Zugangsbedarf (FMT 3.2.4; wie data/fmt3/regeln/teilgruppen_bedarf.json, bedarf.werte mit bedarf):
+ * Bewertet einer davon eine Maßnahme mit -2, ist sie ausgeschlossen, gleich wie die übrigen Werte sie bewerten.
+ */
+export const ZUGANGSWERTE: Readonly<Record<string, readonly string[]>> = {
+  'foerderbedarf-koerperlich-deutlich': ['cap.relocate'],
+  'foerderbedarf-hoeren-beeintraechtigung': ['cap.hear_spoken'],
+  'foerderbedarf-hoeren-taub': ['cap.hear_spoken'],
+  'foerderbedarf-sehen-leicht': ['cap.see_visual'],
+  'foerderbedarf-sehen-deutlich': ['cap.see_visual']
+};
 
 export interface MatrixAuspraegung {
   id: string;
@@ -52,6 +64,10 @@ export interface MatrixRecommendation {
   normalizedScore: number;
   relevanz: MeasureRelevance;
   meta: MeasureEnrichment;
+  /** Nur bei relevanz 'ausgeschlossen': die Zugangswerte, die die Maßnahme mit -2 bewerten. */
+  ausgeschlossenDurch?: string[];
+  /** Nur bei relevanz 'ausgeschlossen': die Relevanz nach Punkten allein. */
+  relevanzOhneRegel?: MeasureRelevance;
 }
 
 export interface MatrixScoreResult {
@@ -63,6 +79,8 @@ export interface MatrixScoreResult {
     measures: MatrixRecommendation[];
   }>;
   avoidMeasures: MatrixRecommendation[];
+  /** Durch einen Zugangswert ausgeschlossene Maßnahmen (Zugangsausschluss 3.2.4), in der Reihenfolge der Matrix. */
+  ausgeschlossen: MatrixRecommendation[];
   didacticProfile: {
     preferredGuidance: 'explizit' | 'geleitet' | 'offen';
     needsScaffolding: boolean;
@@ -265,6 +283,7 @@ export function scoreDifferentiationMatrix(input: ScoreMatrixInput = {}): Matrix
   const activeAuspraegungen = Object.values(merged).filter((v) => typeof v === 'string' && Boolean(MATRIX_LOOKUP[v]));
   const selectedCount = activeAuspraegungen.length;
 
+  const zugang = activeAuspraegungen.filter((v) => Object.hasOwn(ZUGANGSWERTE, v));
   const scores = new Int32Array(MEASURE_INDEX.length);
   for (const auspId of activeAuspraegungen) {
     const row = MATRIX_LOOKUP[auspId];
@@ -286,6 +305,24 @@ export function scoreDifferentiationMatrix(input: ScoreMatrixInput = {}): Matrix
   ).map((m) => {
     const raw = scores[m.idx];
     const normalizedScore = selectedCount > 0 ? Math.round((raw / maxPossible) * 100) : 0;
+    const relevanz = classifyRelevance(normalizedScore);
+    const durch = zugang.filter((w) => MATRIX_LOOKUP[w].charCodeAt(m.idx) === 48); // '0' heißt -2
+    if (durch.length) {
+      return {
+        id: m.id,
+        name: m.name,
+        kategorieId: m.kategorieId,
+        kategorieName: m.kategorieName,
+        oberKategorieId: m.oberKategorieId,
+        oberKategorieName: m.oberKategorieName,
+        score: raw,
+        normalizedScore,
+        relevanz: 'ausgeschlossen' as const,
+        meta: MEASURE_ENRICHMENT_BY_ID.get(m.id)!,
+        ausgeschlossenDurch: durch,
+        relevanzOhneRegel: relevanz
+      };
+    }
     return {
       id: m.id,
       name: m.name,
@@ -295,10 +332,11 @@ export function scoreDifferentiationMatrix(input: ScoreMatrixInput = {}): Matrix
       oberKategorieName: m.oberKategorieName,
       score: raw,
       normalizedScore,
-      relevanz: classifyRelevance(normalizedScore),
+      relevanz,
       meta: MEASURE_ENRICHMENT_BY_ID.get(m.id)!
     };
   });
+  const ausgeschlossen = allScored.filter((x) => x.relevanz === 'ausgeschlossen');
 
   // Group by oberKategorie -> kategorie, selecting top measures per subcategory
   const selectedRecs: MatrixRecommendation[] = [];
@@ -307,7 +345,7 @@ export function scoreDifferentiationMatrix(input: ScoreMatrixInput = {}): Matrix
   for (const ok of DIFF_MATRIX_MEASURES) {
     const okMeasures: MatrixRecommendation[] = [];
     for (const kat of ok.kategorien) {
-      const katItems = allScored.filter((x) => x.oberKategorieId === ok.id && x.kategorieId === kat.id);
+      const katItems = allScored.filter((x) => x.oberKategorieId === ok.id && x.kategorieId === kat.id && x.relevanz !== 'ausgeschlossen');
       if (!katItems.length) continue;
       katItems.sort(compareRecommendations);
       const top = katItems[0];
@@ -332,10 +370,13 @@ export function scoreDifferentiationMatrix(input: ScoreMatrixInput = {}): Matrix
   selectedRecs.sort(compareRecommendations);
   const topRecommendations = selectedRecs.slice(0, limit);
 
-  const avoidMeasures = allScored
-    .filter((x) => x.normalizedScore <= -15)
-    .sort((a, b) => a.normalizedScore - b.normalizedScore || a.score - b.score || a.name.localeCompare(b.name, 'de'))
-    .slice(0, 6);
+  // Ausgeschlossene zuerst und immer vollständig; danach die übrigen zu vermeidenden bis sechs Einträge.
+  const avoidMeasures = [
+    ...ausgeschlossen,
+    ...allScored
+      .filter((x) => x.relevanz !== 'ausgeschlossen' && x.normalizedScore <= -15)
+      .sort((a, b) => a.normalizedScore - b.normalizedScore || a.score - b.score || a.name.localeCompare(b.name, 'de'))
+  ].slice(0, Math.max(6, ausgeschlossen.length));
 
   // Derive didactic alignment signals for bridging to FMT methods
   const scoreOf = (id: string) => {
@@ -384,6 +425,7 @@ export function scoreDifferentiationMatrix(input: ScoreMatrixInput = {}): Matrix
     topRecommendations,
     byOberKategorie: [...byOkMap.values()],
     avoidMeasures,
+    ausgeschlossen,
     didacticProfile: {
       preferredGuidance,
       needsScaffolding,

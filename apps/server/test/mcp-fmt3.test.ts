@@ -16,7 +16,7 @@ import { loadConfig } from '../src/config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt3', rel), 'utf8'));
-const UI = roh('regeln/ui_texte_3.0.json');
+const UI = roh('regeln/ui_texte_3.1.json');
 const B01 = roh('beispiele/01_suche_zielpassung.eingabe.json');
 
 type Ergebnis = { isError?: boolean; content: Array<{ type: string; text: string }> };
@@ -97,7 +97,10 @@ describe('MCP FMT 3.0', () => {
       const andere = liste.filter((e) => e.taetigkeit.includes('Der Katalog nennt sie für die Methode nicht'));
       const ohne = liste.filter((e) => e.taetigkeit.includes('keine Angabe'));
       expect(mit.map((e) => e.kennung)).toContain('tps');
-      expect(ohne.map((e) => e.kennung)).toContain('ampelabfrage');
+      // Seit Datenbank 3.2.7 trägt der Katalog für jede Methode eine Tätigkeitsangabe; die Gruppenbildung hat bekannt keine
+      // Lernhandlung (leere Angabe) und nennt damit eine andere als die verlangte.
+      expect(ohne).toEqual([]);
+      expect(andere.map((e) => e.kennung)).toContain('gruppenbildung-zufall');
       expect(andere.length).toBeGreaterThan(0);
       expect(mit.length + andere.length + ohne.length).toBe(liste.length);
       expect(json.katalogabdeckung).toContain(`Nur für ${mit.length} von ${json.liste_gesamt} Einträgen nennt der Katalog die verlangte Tätigkeit`);
@@ -188,6 +191,23 @@ describe('MCP FMT 3.0', () => {
       const { json } = await rufe('fmt3_search', { ...B01, umfang: 'voll' });
       const rest = (await app.inject({ method: 'POST', url: '/api/v3/suche', payload: B01 })).json();
       expect(json).toEqual(rest);
+    });
+
+    it('Suche 3.2.8: Lernort, Verbindlichkeit, Platz und Gleichstand in der kompakten Antwort', async () => {
+      const eingabe = roh('suche/beispiele/05_hoeren_gleichstand.eingabe.json');
+      const { fehler, json } = await rufe('fmt3_search', eingabe);
+      expect(fehler).toBe(false);
+      const rest = (await app.inject({ method: 'POST', url: '/api/v3/suche', payload: eingabe })).json();
+      expect(json.quittung_3_2).toEqual(rest.quittung_3_2);
+      expect(json.gleichstand_spitze).toBe(rest.gleichstand_spitze);
+      expect(json.liste[0].platz).toBe(1);
+      if (rest.gleichstand_spitze > 1) {
+        expect(json.hinweis_gleichstand).toBe(rest.hinweis_gleichstand);
+        expect(json.liste[0].gleichrang).toBe(rest.gleichstand_spitze);
+      }
+      const v = await rufe('fmt3_search', { id: 'V1', angaben: { handlung: 'act.recall' }, verbindlichkeit: { zeit: 'vielleicht' } });
+      expect(v.fehler).toBe(true);
+      expect(v.json.kategorie).toBe('verbindlichkeit');
     });
 
     it('Eingabefehler: isError mit der Meldung des Kerns', async () => {

@@ -1110,7 +1110,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
     'fmt3_search',
     {
       description:
-        `Methodensuche FMT 3.0 (Stufe 1) nach dem Eingabevertrag: prüft jede Methode des Katalogs und ordnet sie in eine Zusageklasse ein (gestützt, gestützt mit Vorbehalt, zu klären, Idee, Konflikt). Gleiche Prüfung wie REST POST /api/v3/suche. Den Vertrag (Kategorien, Werte, Lernhandlungen) liefert fmt3_contract; Merkmale und Vokabulare fmt3_features; die Aussagen einer Methode fmt3_method. Ohne Lernhandlung (angaben.handlung) und mit absicht zielpassung antwortet die Suche mit einer Rückfrage. Antwort kompakt: ergebnis, naechste_frage, zusagegrenzen, katalogstand (modus, varianten), hinweise und je Eintrag (die ersten limit) Kennung, Name, Klasse mit Erklärung, Datengrundlage, offene Punkte als Rückfrage und Vorbehalte nach Ursache; umfang voll liefert die Rohantwort mit Entscheidungsnachweis (mit limit wie REST gekürzt, liste_gesamt nennt dann die Anzahl davor). Unbekannte Argumente und unzulässige Werte sind Eingabefehler wie bei REST. Hinweise für deine Antwort:\n${fmt3.fmt3KiHinweise(f3.alleUngeprueft).map((h) => `- ${h}`).join('\n')}`,
+        `Methodensuche FMT 3.2.8 (Kern 3.0 mit Schicht 3.2) nach dem Eingabevertrag: prüft jede Methode des Katalogs und ordnet sie in eine Zusageklasse ein (gestützt, gestützt mit Vorbehalt, zu klären, Idee, Konflikt). Gleiche Prüfung wie REST POST /api/v3/suche. Den Vertrag (Kategorien, Werte, Lernhandlungen) liefert fmt3_contract; Merkmale und Vokabulare fmt3_features; die Aussagen einer Methode fmt3_method. Ohne Lernhandlung (angaben.handlung) und mit absicht zielpassung antwortet die Suche mit einer Rückfrage. Zusätzlich zu 3.0: angaben.lernort (${Object.keys(fmt3.FMT3_LERNORTE).join(', ')}) und angaben.zweck (${Object.keys(fmt3.FMT3_ZWECKE).join(', ')}) sowie verbindlichkeit { kategorie: bedingung|wunsch|kontext|rueckfrage } (Standard: geraete_nutzung kontext, funktion wunsch, sonst bedingung). Gleich gute Methoden teilen sich einen Platz: platz, gleichrang, gleichstand_spitze und hinweis_gleichstand sagen, wie viele vorn gleichauf liegen; nenne sie dann als gleichwertig statt nach Listenplatz. quittung_3_2 sagt je Angabe, wie die Suche sie verwendet hat; rueckfragen nennt Angaben mit Verbindlichkeit rueckfrage. Antwort kompakt: ergebnis, naechste_frage, zusagegrenzen, katalogstand (modus, varianten), hinweise und je Eintrag (die ersten limit) Kennung, Name, Klasse mit Erklärung, Datengrundlage, offene Punkte als Rückfrage und Vorbehalte nach Ursache; umfang voll liefert die Rohantwort mit Entscheidungsnachweis (mit limit wie REST gekürzt, liste_gesamt nennt dann die Anzahl davor). Unbekannte Argumente und unzulässige Werte sind Eingabefehler wie bei REST. Hinweise für deine Antwort:\n${fmt3.fmt3KiHinweise(f3.alleUngeprueft).map((h) => `- ${h}`).join('\n')}`,
       inputSchema: z.looseObject({
         id: z.string().max(80).optional().describe('Kennung der Anfrage (A–Z a–z 0–9 . _ : -); ohne Angabe „mcp“'),
         text: z.string().max(MAX_TEXT_CHARS).optional().describe('Text der Anfrage (höchstens 4000 Zeichen); Angaben gehen vor dem Text, eine Lernhandlung wird nie aus dem Text erzeugt'),
@@ -1127,6 +1127,10 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
             return v;
           }, z.unknown()) // Form (nur Objekt) und Inhalt (Kategorien, Werte) prüft der Kern wie bei REST.
           .describe('Objekt mit Angaben nach dem Eingabevertrag (fmt3_contract), z. B. { "handlung": "act.explain", "anzahl": 26, "zeit": 15, "raum": ["schreibplatz"] }; andere Formen, unbekannte Kategorien und Werte sind Eingabefehler'),
+        verbindlichkeit: z
+          .unknown()
+          .optional()
+          .describe('Objekt { kategorie: bedingung | wunsch | kontext | rueckfrage } (Suche 3.2.8); wunsch reiht nur, kontext wird weitergegeben und nicht geprüft, rueckfrage fragt nach. Unbekannte Kategorien oder Werte sind Eingabefehler'),
         umfang: z.enum(['kompakt', 'voll']).optional().default('kompakt').describe('kompakt (Standard) oder voll (Rohantwort des Kerns wie REST, mit Nachweisen)'),
         limit: z
           .number()
@@ -1138,9 +1142,9 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
       })
     },
     async ({ umfang, limit, id, ...rest }) => {
-      let antwort: fmt3.Fmt3Antwort;
+      let antwort: fmt3.Fmt3Antwort32;
       try {
-        antwort = f3.suche.beantworten({ id: id ?? 'mcp', ...rest } as fmt3.Fmt3Eingabe, f3.modusStandard);
+        antwort = f3.suche32.sucheJson({ id: id ?? 'mcp', ...rest } as fmt3.Fmt3Eingabe32, f3.modusStandard);
       } catch (e) {
         if (e instanceof fmt3.Fmt3EingabeFehler) return fmt3Fehler(fmt3.fehlerAntwort(e));
         return fmt3Intern(e);
@@ -1155,7 +1159,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
   // 17. fmt3_contract
   server.tool(
     'fmt3_contract',
-    'Eingabevertrag der Methodensuche FMT 3.0 (wie REST GET /api/v3/vertrag, kompakt): Form der Anfrage, Absichten, Kategorien mit Typ, Werten, Grenzen und Hinweis, Widersprüche, die Lernhandlungen (Vokabular actions) mit deutschem Label und Definition und eine gültige Beispielanfrage. Damit baust du gültige Anfragen für fmt3_search; frag den Nutzer nach der Lernhandlung, statt sie zu raten.',
+    'Eingabevertrag der Methodensuche FMT 3.0 (wie REST GET /api/v3/vertrag, kompakt): Form der Anfrage, Absichten, Kategorien mit Typ, Werten, Grenzen und Hinweis, Widersprüche, die Lernhandlungen (Vokabular actions) mit deutschem Label und Definition und eine gültige Beispielanfrage; ergaenzung_3_2 nennt, was die Suche 3.2.8 zusätzlich annimmt (lernort, zweck, feine Handlungen, verbindlichkeit). Damit baust du gültige Anfragen für fmt3_search; frag den Nutzer nach der Lernhandlung, statt sie zu raten.',
     {},
     async () => textResult(fmt3Vertrag(f3))
   );

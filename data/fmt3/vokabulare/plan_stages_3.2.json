@@ -1,0 +1,59 @@
+{
+ "id": "plan_stages",
+ "version": "3.2.0",
+ "label_de": "Bearbeitungsstand eines Auftrags",
+ "closure": "closed",
+ "max_terms_in_this_release": 4,
+ "default_decision_use": "structural",
+ "notes_de": "Abgeleiteter Wert im Feld stufe; nie gespeichert.",
+ "terms": [
+  {
+   "id": "stage.idee",
+   "pref_label_de": "Idee",
+   "definition_de": "Es gibt Angaben, aber keinen Ablauf.",
+   "counterexample_de": "Ein Ablauf mit leeren Plätzen.",
+   "aliases": [],
+   "distinctions_de": "Nächster Schritt ist die Wahl eines Bausteins oder Rahmens.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "stage.skizze",
+   "pref_label_de": "Skizze",
+   "definition_de": "Der Ablauf hat offene Pflichtplätze oder Schritte ohne Phase oder Dauer.",
+   "counterexample_de": "Alle Schritte stehen, nur die Anzahl fehlt.",
+   "aliases": [],
+   "distinctions_de": "Sagt nichts über die Güte des Entwurfs.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "stage.teilplan",
+   "pref_label_de": "Teilplan",
+   "definition_de": "Der Ablauf steht; Angaben, Entscheidungen oder Anschlüsse sind offen oder widersprechen sich.",
+   "counterexample_de": "Nur Katalogwerte sind ungeprüft.",
+   "aliases": [],
+   "distinctions_de": "Entspricht dem Teilplan nach K7.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "stage.plan",
+   "pref_label_de": "Plan",
+   "definition_de": "Offen sind höchstens ungeprüfte Katalogwerte.",
+   "counterexample_de": "Eine Annahme ist noch unbestätigt.",
+   "aliases": [],
+   "distinctions_de": "Keine Zusage; die gibt nur full_plan_validated.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  }
+ ]
+}

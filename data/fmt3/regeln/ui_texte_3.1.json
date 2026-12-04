@@ -1,8 +1,8 @@
 {
  "id": "fmt-ui-texte",
- "version": "3.0.0",
+ "version": "3.1.0",
  "stand": "2026-12-02",
- "zweck": "Verbindliche Oberflächentexte für die Methodensuche (Q-R07, Q-Z09). Die App zeigt Klassen, Ursachen, Datengrundlage, Zusagegrenzen und Rückfragen mit diesen Texten oder mit Texten, die dieselbe Prüfung bestehen (verbotene_wendungen, Klassenregel).",
+ "zweck": "Verbindliche Oberflächentexte für die Methodensuche (Q-R07, Q-Z09). Die App zeigt Klassen, Ursachen, Datengrundlage, Zusagegrenzen und Rückfragen mit diesen Texten oder mit Texten, die dieselbe Prüfung bestehen (verbotene_wendungen, Klassenregel). 3.1: Texte für Planprüfung und Bausteine (komposition).",
  "regel": [
   "Die Klassenbezeichnung ist der Name der Zusageklasse; keine Umbenennung in Eignungs- oder Empfehlungsworte.",
   "Nur 'gestützt' darf als Passung beschrieben werden; 'zu klären', 'Idee' und 'Konflikt' nie mit 'passt', 'geeignet' oder 'empfohlen'.",
@@ -129,5 +129,62 @@
   "hinweis_freitext": "Bitte keine Namen oder persönlichen Angaben zu einzelnen Lernenden eintragen. Für Bedarfe genügt die Anzahl, zum Beispiel „2 Lernende nutzen einen Rollstuhl“.",
   "beispiel_zulaessig": "2 Lernende hören schlecht.",
   "beispiel_unzulaessig": "Max hat ADHS und Lisa eine Lese-Rechtschreib-Schwäche."
+ },
+ "komposition": {
+  "regel": [
+   "Nur der Status 'im geprüften Umfang durchführbar' darf als geprüfter Plan angezeigt werden, und nur wenn full_plan_validated wahr ist.",
+   "Jeder offene Punkt nennt Regel und Ort; offene Punkte werden nie ausgeblendet.",
+   "Ein nicht belegter Pflichtplatz wird als offene Stelle gezeigt, nie automatisch gefüllt.",
+   "Vorschläge aus der Methodendatenbank (Plätze, Kernkomponenten, Differenzierung) tragen den Zusatz 'ungeprüft'."
+  ],
+  "status": {
+   "im geprüften Umfang durchführbar": {
+    "label": "Im geprüften Umfang durchführbar",
+    "erklaerung": "Zeit, Ressourcen, Anschlüsse, Zielhandlung und Anpassungen sind mit den angegebenen Werten geprüft. Das sagt nichts über die Lernwirksamkeit."
+   },
+   "bedingt": {
+    "label": "Teilplan mit offenen Punkten",
+    "erklaerung": "Kein Widerspruch gefunden, aber einzelne Punkte sind offen oder ungeprüft. Sie stehen darunter."
+   },
+   "konflikt": {
+    "label": "Konflikt im Plan",
+    "erklaerung": "Mindestens eine festgelegte Angabe widerspricht einer Regel. Der Plan wird nicht verändert."
+   }
+  },
+  "ergebnis": {
+   "erfuellt": "Erfüllt",
+   "offen": "Offen",
+   "konflikt": "Konflikt"
+  },
+  "regeln": {
+   "K1": "Phasen",
+   "K2": "Zeit je Phase",
+   "K3": "Räume, Geräte und Aufsicht",
+   "K4": "Anschlüsse zwischen Schritten",
+   "K5": "Zielhandlung je Person",
+   "K6": "Gruppengröße",
+   "K7": "Teilplan",
+   "K8": "Angebotsgröße",
+   "K9": "Vorlage aus 2.1",
+   "K10": "Verwendung von Bausteinen",
+   "K11": "Auswahl und Reihenfolge",
+   "K12": "Gruppenbildung",
+   "K13": "Kern der Methode",
+   "K14": "Anpassungen je Teilgruppe",
+   "K15": "Zusammenführung",
+   "K16": "Plätze im Ablauf"
+  },
+  "bausteine": {
+   "platz_leer": "Offene Stelle: {name}. Gebraucht wird: {lernfunktion}.",
+   "platz_optional": "Optionale Stelle: {name}.",
+   "k_aus_n": "{min} bis {max} von {n} Wegen, {entscheidet} entscheidet.",
+   "freie_reihenfolge": "Alle Teile, Reihenfolge frei, {entscheidet} entscheidet.",
+   "ungeprueft": "ungeprüft"
+  },
+  "aenderung": {
+   "zurueckgezogen": "Durch diese Änderung gilt nicht mehr als geprüft: {liste}.",
+   "neu_offen": "Durch diese Änderung neu offen: {liste}.",
+   "unveraendert": "Die Änderung berührt keinen Befund."
+  }
  }
 }

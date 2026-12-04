@@ -44,12 +44,12 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     const etag = r.headers.etag as string;
     expect(etag).toMatch(/^"[0-9a-f]{64}"$/);
     const b = r.json();
-    expect(b.version).toBe('3.0.0');
+    expect(b.version).toBe('3.2.8');
     // 314 gelieferte Methoden, davon 3 in Z1–Z3 aufgegangen.
     expect(b.methoden.length).toBe(311);
     expect(b.methoden.some((m: object) => 'operativ' in m)).toBe(false);
     expect(b.merkmale.length).toBe(55);
-    expect(b.vokabulare.length).toBe(36);
+    expect(b.vokabulare.length).toBe(54);
 
     const nicht = await get('/api/v3/katalog', { 'if-none-match': etag });
     expect(nicht.statusCode).toBe(304);
@@ -63,7 +63,7 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     expect(r.headers['cache-control']).toBe('no-cache');
     const v = r.json();
     const etag = (await get('/api/v3/katalog')).headers.etag as string;
-    expect(v).toEqual({ version: '3.0.0', versionHash: etag.slice(1, -1), katalog: `/api/v3/katalog?v=${etag.slice(1, -1)}` });
+    expect(v).toEqual({ version: '3.2.8', versionHash: etag.slice(1, -1), katalog: `/api/v3/katalog?v=${etag.slice(1, -1)}` });
     expect(r.body.length).toBeLessThan(300);
     const fest = await get(v.katalog);
     expect(fest.statusCode).toBe(200);
@@ -78,15 +78,15 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
 
   it('GET /api/v3/merkmale und /api/v3/sichten', async () => {
     const m = (await get('/api/v3/merkmale')).json();
-    expect(m.map((x: { id: string }) => x.id)).toEqual(roh('taxonomie/merkmale_3.0.json').attributes.map((x: { id: string }) => x.id));
+    expect(m.map((x: { id: string }) => x.id)).toEqual(roh('taxonomie/merkmale_3.2.json').attributes.map((x: { id: string }) => x.id));
     expect(m[13]).toMatchObject({ id: 'F14', label_de: 'Anzahl der bezeichneten Menge' });
     const s = (await get('/api/v3/sichten')).json();
-    expect(s).toEqual(roh('taxonomie/sichten_3.0.json'));
+    expect(s).toEqual(roh('taxonomie/sichten_3.2.json'));
   });
 
   it('GET /api/v3/vokabulare: Kennungen mit Label; /api/v3/vokabulare/:id ganz; 404 bei unbekannter Kennung', async () => {
     const liste = (await get('/api/v3/vokabulare')).json();
-    expect(liste.length).toBe(36);
+    expect(liste.length).toBe(54);
     expect(liste.find((v: { id: string }) => v.id === 'actions')).toEqual({
       id: 'actions',
       label_de: 'Handlungen: erster fachübergreifender Bestand',
@@ -101,15 +101,15 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
   });
 
   it('GET /api/v3/texte liefert die Oberflächentexte', async () => {
-    expect((await get('/api/v3/texte')).json()).toEqual(roh('regeln/ui_texte_3.0.json'));
+    expect((await get('/api/v3/texte')).json()).toEqual(roh('regeln/ui_texte_3.1.json'));
   });
 
   it('GET /api/v3/methoden: Liste mit Kennung, Name, Suchfähigkeit, Lernhandlungen und Zahlen', async () => {
     const r = await get('/api/v3/methoden');
     expect(r.statusCode).toBe(200);
     const liste = r.json();
-    // 314 gelieferte Methoden ohne die 3 in Z1–Z3 aufgegangenen (partnerinterview: vorschlag, 19 Aussagen;
-    // quellenkritik-check: vorschlag, 27; kopfstandmethode: nein, 18).
+    // 314 gelieferte Methoden ohne die 3 in Z1–Z3 aufgegangenen (Datenbank 3.2.7: partnerinterview: vorschlag, 29 Aussagen;
+    // quellenkritik-check: vorschlag, 43; kopfstandmethode: nein, 30).
     expect(liste.length).toBe(311);
     for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode']) expect(liste.some((x: { kennung: string }) => x.kennung === k), k).toBe(false);
     const pf = liste.find((x: { kennung: string }) => x.kennung === 'productive-failure');
@@ -118,14 +118,20 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
       kennung: 'productive-failure',
       name: 'Productive Failure',
       suchfaehig: 'pilot',
-      lernhandlungen: [{ handlung: 'act.investigate', label: 'Untersuchung durchführen', status: 'setzung' }],
+      suchstand: 'pilot',
+      // Seit Datenbank 3.2.7 dazu vorläufige Lernhandlungen (KI-Kuration, von einer KI geprüft, nicht fachlich).
+      lernhandlungen: [
+        { handlung: 'act.investigate', label: 'Untersuchung durchführen', status: 'setzung' },
+        { handlung: 'act.compare', label: 'Vergleichen', status: 'vorlaeufig' },
+        { handlung: 'act.create', label: 'Ergebnis gestalten oder herstellen', status: 'vorlaeufig' }
+      ],
       aussagen: datei.merkmale.length,
       kuration_offen: datei.kuration_offen.length
     });
     const z = { pilot: 0, vorschlag: 0, nein: 0 } as Record<string, number>;
     for (const x of liste) z[x.suchfaehig]++;
     expect(z).toEqual({ pilot: 22, vorschlag: 48, nein: 241 });
-    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(6011 - 19 - 27 - 18);
+    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(10968 - 29 - 43 - 30);
   });
 
   it('GET /api/v3/methoden/:kennung: ganze 3.0-Datei, frühere Kennung aufgelöst, sonst 404', async () => {

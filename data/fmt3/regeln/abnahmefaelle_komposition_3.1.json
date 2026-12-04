@@ -1,0 +1,3374 @@
+{
+ "id": "fmt-abnahmefaelle-komposition",
+ "version": "3.1.0",
+ "stand": "2026-12-02",
+ "zweck": "Abnahme der Komposition (Stufe 2) unabhängig von der Programmiersprache. Erwartung von Hand gesetzt; die Referenz erfüllt alle Fälle (komposition31.py --faelle). fehler: die Eingabe wird abgewiesen, die Meldung nennt die Regel.",
+ "faelle": [
+  {
+   "id": "P1",
+   "titel": "Zwei Module überschreiten die Phasenzeit",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "s",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b"
+      }
+     ],
+     "phase": "p"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 30,
+      "typisch": 30
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 30,
+      "typisch": 30
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "P2",
+   "titel": "Zwei gleichzeitige Module brauchen dieselbe Stellfläche",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {
+        "stellflaeche": 1
+       }
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "x",
+     "art": "flow.parallel",
+     "modus": "aufteilung",
+     "phase": "p",
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b"
+      }
+     ]
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ressourcen": {
+      "stellflaeche": {
+       "menge": 1,
+       "je": "plan"
+      }
+     }
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ressourcen": {
+      "stellflaeche": {
+       "menge": 1,
+       "je": "plan"
+      }
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K3",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "P2b",
+   "titel": "Dieselben Module nacheinander",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {
+        "stellflaeche": 1
+       }
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "s",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b"
+      }
+     ],
+     "phase": "p"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ressourcen": {
+      "stellflaeche": {
+       "menge": 1,
+       "je": "plan"
+      }
+     }
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ressourcen": {
+      "stellflaeche": {
+       "menge": 1,
+       "je": "plan"
+      }
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "befunde": [
+     {
+      "regel": "K3",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "P2c",
+   "titel": "Verfügbarkeit nicht angegeben",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "x",
+     "art": "flow.parallel",
+     "modus": "aufteilung",
+     "phase": "p",
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b"
+      }
+     ]
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ressourcen": {
+      "stellflaeche": {
+       "menge": 1,
+       "je": "plan"
+      }
+     }
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ressourcen": {
+      "stellflaeche": {
+       "menge": 1,
+       "je": "plan"
+      }
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K3",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "P3",
+   "titel": "Offener Anschluss",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "konsumiert": [
+      "plakat"
+     ]
+    }
+   ],
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K4",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "P4",
+   "titel": "Kein Modul enthält die Zielhandlung",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.justify"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "P4b",
+   "titel": "Zuschauen zählt nicht",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p",
+     "beteiligung": "beobachten"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "P5",
+   "titel": "Gruppengröße nach der Modulwahl verletzt",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": 4
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K6",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "P5u",
+   "titel": "Ungeprüfte Gruppengröße verletzt nie",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": 4
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "unreviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K6",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "P6",
+   "titel": "Block mit nur einer Aktivität",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 200,
+       "ressourcen": {}
+      }
+     ],
+     "angebotsgroesse": {
+      "termine": 1,
+      "minuten_je_termin": 200
+     }
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K8",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "B6",
+   "titel": "Hilfe übernimmt den Prüfgegenstand",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ],
+     "teilgruppen": [
+      {
+       "id": "t",
+       "anzahl": 3,
+       "bedarf": [
+        "cap.read_content"
+       ]
+      }
+     ],
+     "pruefbezug": [
+      "cap.read_content"
+     ]
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p"
+    },
+    "anpassungen": [
+     {
+      "id": "A",
+      "teilgruppe": "t",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "Hilfe",
+      "uebernimmt": [
+       "cap.read_content"
+      ],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "Beispiel"
+      }
+     }
+    ]
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "c",
+     "version": "1",
+     "name": "c",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "ab",
+     "version": "1",
+     "name": "ab",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 10,
+      "typisch": 10
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "x",
+      "art": "flow.sequence",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "a"
+       },
+       {
+        "id": "b",
+        "art": "verwendung",
+        "baustein": "b"
+       }
+      ]
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [],
+    "teilgruppen": {
+     "t": "nicht gedeckt"
+    }
+   }
+  },
+  {
+   "id": "B7",
+   "titel": "Passive Rolle",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ],
+     "teilgruppen": [
+      {
+       "id": "t",
+       "anzahl": 3,
+       "bedarf": [
+        "cap.read_content"
+       ]
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p"
+    },
+    "anpassungen": [
+     {
+      "id": "A",
+      "teilgruppe": "t",
+      "art": "rolle",
+      "deckt": "cap.read_content",
+      "mittel": "Hilfe",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.observe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "Beispiel"
+      }
+     }
+    ]
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "c",
+     "version": "1",
+     "name": "c",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "ab",
+     "version": "1",
+     "name": "ab",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 10,
+      "typisch": 10
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "x",
+      "art": "flow.sequence",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "a"
+       },
+       {
+        "id": "b",
+        "art": "verwendung",
+        "baustein": "b"
+       }
+      ]
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [],
+    "teilgruppen": {
+     "t": "nicht gedeckt"
+    }
+   }
+  },
+  {
+   "id": "B8",
+   "titel": "Zwei Anpassungen teilen sich die Aufsicht",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ],
+     "teilgruppen": [
+      {
+       "id": "t",
+       "anzahl": 2,
+       "bedarf": [
+        "cap.read_content"
+       ]
+      },
+      {
+       "id": "v",
+       "anzahl": 2,
+       "bedarf": [
+        "cap.read_content"
+       ]
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p"
+    },
+    "anpassungen": [
+     {
+      "id": "A",
+      "teilgruppe": "t",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "Hilfe",
+      "uebernimmt": [],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "Beispiel"
+      },
+      "ressourcen": [
+       {
+        "id": "aufsicht"
+       }
+      ]
+     },
+     {
+      "id": "B",
+      "teilgruppe": "v",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "Hilfe",
+      "uebernimmt": [],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "Beispiel"
+      },
+      "ressourcen": [
+       {
+        "id": "aufsicht"
+       }
+      ]
+     }
+    ]
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "c",
+     "version": "1",
+     "name": "c",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "ab",
+     "version": "1",
+     "name": "ab",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 10,
+      "typisch": 10
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "x",
+      "art": "flow.sequence",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "a"
+       },
+       {
+        "id": "b",
+        "art": "verwendung",
+        "baustein": "b"
+       }
+      ]
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K3",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ],
+    "teilgruppen": {
+     "t": "zu klären",
+     "v": "zu klären"
+    }
+   }
+  },
+  {
+   "id": "B9",
+   "titel": "Zugestimmte Zieländerung ergibt keine Zusage",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ],
+     "teilgruppen": [
+      {
+       "id": "t",
+       "anzahl": 3,
+       "bedarf": [
+        "cap.read_content"
+       ]
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p"
+    },
+    "anpassungen": [
+     {
+      "id": "A",
+      "teilgruppe": "t",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "Hilfe",
+      "uebernimmt": [],
+      "handlung_nachher": [
+       "act.describe"
+      ],
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "Beispiel"
+      },
+      "zustimmung_lehrkraft": true
+     }
+    ]
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "c",
+     "version": "1",
+     "name": "c",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "ab",
+     "version": "1",
+     "name": "ab",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 10,
+      "typisch": 10
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "x",
+      "art": "flow.sequence",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "a"
+       },
+       {
+        "id": "b",
+        "art": "verwendung",
+        "baustein": "b"
+       }
+      ]
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K5",
+      "ort": "t:act.explain",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ],
+    "teilgruppen": {
+     "t": "zu klären"
+    }
+   }
+  },
+  {
+   "id": "K14a",
+   "titel": "Anpassung am Ganzen wirkt an allen Teilen",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ],
+     "teilgruppen": [
+      {
+       "id": "t",
+       "anzahl": 3,
+       "bedarf": [
+        "cap.read_content"
+       ]
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "o",
+     "art": "verwendung",
+     "baustein": "ab",
+     "phase": "p"
+    },
+    "anpassungen": [
+     {
+      "id": "A",
+      "teilgruppe": "t",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "Hilfe",
+      "uebernimmt": [],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "Beispiel"
+      },
+      "gilt_fuer": "o"
+     }
+    ]
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "c",
+     "version": "1",
+     "name": "c",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "ab",
+     "version": "1",
+     "name": "ab",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 10,
+      "typisch": 10
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "x",
+      "art": "flow.sequence",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "a"
+       },
+       {
+        "id": "b",
+        "art": "verwendung",
+        "baustein": "b"
+       }
+      ]
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "befunde": [],
+    "teilgruppen": {
+     "t": "gestützt"
+    }
+   }
+  },
+  {
+   "id": "K14b",
+   "titel": "Anpassung an nur einem Teil reicht nicht",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ],
+     "teilgruppen": [
+      {
+       "id": "t",
+       "anzahl": 3,
+       "bedarf": [
+        "cap.read_content"
+       ]
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "o",
+     "art": "verwendung",
+     "baustein": "ab",
+     "phase": "p"
+    },
+    "anpassungen": [
+     {
+      "id": "A",
+      "teilgruppe": "t",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "Hilfe",
+      "uebernimmt": [],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "Beispiel"
+      },
+      "gilt_fuer": "o/x/a"
+     }
+    ]
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [
+      "cap.read_content"
+     ],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "c",
+     "version": "1",
+     "name": "c",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "ab",
+     "version": "1",
+     "name": "ab",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 10,
+      "typisch": 10
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "x",
+      "art": "flow.sequence",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "a"
+       },
+       {
+        "id": "b",
+        "art": "verwendung",
+        "baustein": "b"
+       }
+      ]
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [],
+    "teilgruppen": {
+     "t": "nicht gedeckt"
+    }
+   }
+  },
+  {
+   "id": "K5a",
+   "titel": "Ziel gilt für jede Person",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ],
+     "teilgruppen": [
+      {
+       "id": "t",
+       "anzahl": 4,
+       "bedarf": []
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "g",
+     "art": "flow.parallel",
+     "modus": "teilgruppen",
+     "phase": "p",
+     "zuweisung": {
+      "a": [
+       "t"
+      ],
+      "j": [
+       "rest"
+      ]
+     },
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "j",
+       "art": "verwendung",
+       "baustein": "j"
+      }
+     ]
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "j",
+     "version": "1",
+     "name": "j",
+     "handlungen": [
+      "act.observe"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K5",
+      "ort": "rest:act.explain",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "K10a",
+   "titel": "Zyklus",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "x",
+      "art": "verwendung",
+      "baustein": "b"
+     }
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "y",
+      "art": "verwendung",
+      "baustein": "a"
+     }
+    }
+   ],
+   "erwartung": {
+    "fehler": "K10"
+   }
+  },
+  {
+   "id": "K11a",
+   "titel": "Lehrkraft kann den Konflikt vermeiden",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "w",
+     "art": "flow.choice",
+     "entscheidet": "lehrkraft",
+     "phase": "p",
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b"
+      }
+     ]
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 10,
+      "typisch": 10
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 90,
+      "typisch": 90
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "K11b",
+   "titel": "Lernende wählen: jeder Weg muss tragen",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "w",
+     "art": "flow.choice",
+     "entscheidet": "lernende",
+     "phase": "p",
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b"
+      }
+     ]
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 10,
+      "typisch": 10
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 90,
+      "typisch": 90
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "K11c",
+   "titel": "Optionale Aktivität",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "s",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "w",
+       "art": "flow.select",
+       "min": 0,
+       "max": 1,
+       "entscheidet": "lernende",
+       "kinder": [
+        {
+         "id": "b",
+         "art": "verwendung",
+         "baustein": "b"
+        }
+       ]
+      }
+     ],
+     "phase": "p"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "befunde": []
+   }
+  },
+  {
+   "id": "K11d",
+   "titel": "flow.select ohne Grenzen",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "w",
+     "art": "flow.select",
+     "entscheidet": "lehrkraft",
+     "phase": "p",
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b"
+      }
+     ]
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "fehler": "K11"
+   }
+  },
+  {
+   "id": "K11e",
+   "titel": "Freie Reihenfolge sichert keinen Anschluss",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "f",
+     "art": "flow.any_order",
+     "entscheidet": "lernende",
+     "phase": "p",
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b"
+      }
+     ]
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "produziert": [
+      {
+       "id": "n",
+       "reichweite": "gemeinsam"
+      }
+     ]
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "konsumiert": [
+      "n"
+     ]
+    }
+   ],
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K4",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "K11f",
+   "titel": "Freie Reihenfolge: gleichzeitiger Zugriff möglich",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {
+        "x": 1
+       }
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "f",
+     "art": "flow.any_order",
+     "entscheidet": "lernende",
+     "phase": "p",
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b"
+      }
+     ]
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ressourcen": {
+      "x": {
+       "menge": 1,
+       "je": "plan"
+      }
+     }
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ressourcen": {
+      "x": {
+       "menge": 1,
+       "je": "plan"
+      }
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K3",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "K11g",
+   "titel": "Freie Reihenfolge, Lehrkraft legt fest",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {
+        "x": 1
+       }
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "f",
+     "art": "flow.any_order",
+     "entscheidet": "lehrkraft",
+     "phase": "p",
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b"
+      }
+     ]
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ressourcen": {
+      "x": {
+       "menge": 1,
+       "je": "plan"
+      }
+     }
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ressourcen": {
+      "x": {
+       "menge": 1,
+       "je": "plan"
+      }
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "befunde": [
+     {
+      "regel": "K3",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "K12a",
+   "titel": "Gruppen gehen nicht auf",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 5,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p",
+     "bindung": {
+      "gruppierung": {
+       "groesse": {
+        "min": 3,
+        "max": 4
+       }
+      }
+     }
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K12",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "K13a",
+   "titel": "Handlungen sind nicht bindbar",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "a",
+     "art": "verwendung",
+     "baustein": "a",
+     "phase": "p",
+     "bindung": {
+      "handlungen": [
+       "act.read"
+      ]
+     }
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "fehler": "K13"
+   }
+  },
+  {
+   "id": "K16a",
+   "titel": "Pflichtplatz leer",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.justify"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "o",
+     "art": "verwendung",
+     "baustein": "r",
+     "phase": "p"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.justify"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "r",
+     "version": "1",
+     "name": "r",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "x",
+      "art": "flow.sequence",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "a"
+       },
+       {
+        "id": "pl",
+        "art": "platz",
+        "lernfunktion": [
+         "function.reflection"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K16",
+      "ergebnisse": [
+       "offen"
+      ]
+     },
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "K16b",
+   "titel": "Pflichtplatz belegt",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "o",
+     "art": "verwendung",
+     "baustein": "r",
+     "phase": "p",
+     "belegung": {
+      "pl": {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b",
+       "lernfunktion": "function.reflection"
+      }
+     }
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.justify"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "r",
+     "version": "1",
+     "name": "r",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "x",
+      "art": "flow.sequence",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "a"
+       },
+       {
+        "id": "pl",
+        "art": "platz",
+        "lernfunktion": [
+         "function.reflection"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "befunde": [
+     {
+      "regel": "K16",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "K16c",
+   "titel": "Lernfunktion passt nicht",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "o",
+     "art": "verwendung",
+     "baustein": "r",
+     "phase": "p",
+     "belegung": {
+      "pl": {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b",
+       "lernfunktion": "function.diagnosis"
+      }
+     }
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.justify"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "r",
+     "version": "1",
+     "name": "r",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "x",
+      "art": "flow.sequence",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "a"
+       },
+       {
+        "id": "pl",
+        "art": "platz",
+        "lernfunktion": [
+         "function.reflection"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K16",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "K16d",
+   "titel": "Optionaler Platz entfällt",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "o",
+     "art": "verwendung",
+     "baustein": "r",
+     "phase": "p"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "r",
+     "version": "1",
+     "name": "r",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "x",
+      "art": "flow.sequence",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "a"
+       },
+       {
+        "id": "pl",
+        "art": "platz",
+        "lernfunktion": [
+         "function.reflection"
+        ],
+        "pflicht": false
+       }
+      ]
+     }
+    }
+   ],
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "befunde": []
+   }
+  },
+  {
+   "id": "K16e",
+   "titel": "Unbekannter Platz",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "o",
+     "art": "verwendung",
+     "baustein": "r",
+     "phase": "p",
+     "belegung": {
+      "fehlt": {
+       "id": "b",
+       "art": "verwendung",
+       "baustein": "b"
+      }
+     }
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "b",
+     "version": "1",
+     "name": "b",
+     "handlungen": [
+      "act.justify"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    },
+    {
+     "id": "r",
+     "version": "1",
+     "name": "r",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity",
+     "ablauf": {
+      "id": "x",
+      "art": "flow.sequence",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "a"
+       },
+       {
+        "id": "pl",
+        "art": "platz",
+        "lernfunktion": [
+         "function.reflection"
+        ]
+       }
+      ]
+     }
+    }
+   ],
+   "erwartung": {
+    "fehler": "K16"
+   }
+  },
+  {
+   "id": "K16f",
+   "titel": "Platz im Plan selbst ist ein Teilplan",
+   "plan": {
+    "id": "t",
+    "version": "1",
+    "anfrage": {
+     "anzahl": 10,
+     "handlungen": [
+      "act.explain"
+     ],
+     "phasen": [
+      {
+       "id": "p",
+       "minuten": 45,
+       "ressourcen": {}
+      }
+     ]
+    },
+    "ablauf": {
+     "id": "s",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "a",
+       "art": "verwendung",
+       "baustein": "a"
+      },
+      {
+       "id": "pl",
+       "art": "platz",
+       "lernfunktion": [
+        "function.reflection"
+       ]
+      }
+     ],
+     "phase": "p"
+    }
+   },
+   "bausteine": [
+    {
+     "id": "a",
+     "version": "1",
+     "name": "a",
+     "handlungen": [
+      "act.explain"
+     ],
+     "braucht": [],
+     "gruppe": {
+      "min": 1,
+      "max": null
+     },
+     "dauer": {
+      "min": 5,
+      "typisch": 5
+     },
+     "review": "reviewed",
+     "granularitaet": "activity"
+    }
+   ],
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K16",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  }
+ ]
+}

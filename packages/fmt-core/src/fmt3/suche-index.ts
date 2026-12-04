@@ -42,3 +42,22 @@ export {
 export { pythonJson, MAX_TIEFE as FMT3_MAX_TIEFE, MAX_MELDUNG as FMT3_MAX_MELDUNG } from './pythonform.js';
 export { suchdatenAusFmt3, hatGepruefteAussagen, type Fmt3SuchdatenQuelle, type Fmt3SuchdatenOptionen } from './suche-daten.js';
 export { sha256Hex } from './sha256.js';
+export {
+  erstelleSuche32,
+  SUCHE32_VERSION,
+  LERNORTE as FMT3_LERNORTE,
+  ZWECKE as FMT3_ZWECKE,
+  FEINE_HANDLUNGEN as FMT3_FEINE_HANDLUNGEN,
+  VERBINDLICHKEITEN as FMT3_VERBINDLICHKEITEN,
+  VERBINDLICHKEIT_STANDARD as FMT3_VERBINDLICHKEIT_STANDARD,
+  WUNSCH_MOEGLICH as FMT3_WUNSCH_MOEGLICH,
+  RANG_32 as FMT3_RANG_32,
+  RANG_TEXT_32 as FMT3_RANG_TEXT_32,
+  type Baustein32,
+  type Fmt3Eingabe32,
+  type Fmt3Antwort32,
+  type Fmt3Quittung32,
+  type Fmt3Suche32,
+  type Fmt3Suchdaten32Quelle,
+  type Verbindlichkeit as Fmt3Verbindlichkeit
+} from './suche32.js';

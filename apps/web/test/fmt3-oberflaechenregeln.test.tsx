@@ -1,5 +1,5 @@
 /**
- * Oberflächenregeln FMT 3.0 (D9, ui_texte_3.0.json): Die sichtbaren Texte von Methodendetail, Katalog und Vergleich,
+ * Oberflächenregeln FMT 3.0 (D9, ui_texte_3.1.json): Die sichtbaren Texte von Methodendetail, Katalog und Vergleich,
  * gerendert mit dem echten Bündel, enthalten keine verbotene Wendung. Ausgenommen sind wörtliche Katalogdaten
  * (im DOM mit data-katalogtext markiert: Namen, Beschreibungen, Durchführung, Befundtexte, Quellen …) und die
  * erlaubten Ausnahmen. In den neuen 3.0-Bereichen (data-fmt3-bereich) gilt zusätzlich: keine Passungsworte
@@ -194,7 +194,7 @@ describe('Oberflächenregeln FMT 3.0 im Baukasten', () => {
   ];
 
   it.each(ANFRAGEN)('Schritt 2 „%s“: keine verbotene Wendung, kein Passungswort', (n, angaben, rahmen) => {
-    const antwort = SUCHE.beantworten({ id: 'baukasten', angaben }, 'streng');
+    const antwort = SUCHE.sucheJson({ id: 'baukasten', angaben } as never, 'streng');
     const zustand: SucheZustand = antwort.ergebnis === 'rueckfrage' ? { art: 'rueckfrage', frage: antwort.frage, antwort } : { art: 'liste', antwort };
     const abbildung = abbildungFmt3(rahmen, { aktionen: AKTIONEN });
     render(

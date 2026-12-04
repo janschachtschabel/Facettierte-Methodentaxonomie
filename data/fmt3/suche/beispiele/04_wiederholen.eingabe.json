@@ -1,0 +1,14 @@
+{
+ "id": "S327-04",
+ "absicht": "zielpassung",
+ "text": "Biologie Klasse 8, Fachbegriffe vom letzten Mal wiederholen, 27 Lernende, 10 Minuten.",
+ "angaben": {
+  "handlung": "act.recall",
+  "fach": "biologie",
+  "stufe": "sek1-8",
+  "anzahl": 27,
+  "zeit": 10,
+  "lernort": "klassenraum",
+  "zweck": "wiederholen"
+ }
+}

@@ -3,7 +3,7 @@ import type { Fmt3Store } from './catalog-store.js';
 
 /**
  * Antwortbausteine für die MCP-Werkzeuge von FMT 3.0 (D6): kompakte Suchantwort, Eingabevertrag, Merkmale, Methode im
- * Klartext. Alle Texte zu Klassen, Ursachen, Datengrundlage und Rückfragen kommen wörtlich aus ui_texte_3.0.json.
+ * Klartext. Alle Texte zu Klassen, Ursachen, Datengrundlage und Rückfragen kommen wörtlich aus ui_texte_3.1.json.
  */
 
 const OPERATOR: Record<string, string> = { ne: 'nicht', eq: 'gleich', ge: 'mindestens', le: 'höchstens', contains: 'enthält' };
@@ -154,11 +154,12 @@ function taetigkeitText(f3: Fmt3Store, befunde: TaetigkeitBefund[]): string {
 }
 
 /** Kompakte Antwort der Methodensuche für fmt3_search (die ersten `limit` Einträge). */
-export function fmt3SucheKompakt(f3: Fmt3Store, antwort: fmt3.Fmt3Antwort, limit: number) {
+export function fmt3SucheKompakt(f3: Fmt3Store, antwort: fmt3.Fmt3Antwort32, limit: number) {
   const ui = f3.data.uiTexte;
   const hinweise = fmt3.fmt3KiHinweise(f3.alleUngeprueft);
+  const schicht32 = { quittung_3_2: antwort.quittung_3_2, ...(antwort.rueckfragen.length ? { rueckfragen: antwort.rueckfragen } : {}) };
   if (antwort.ergebnis === 'rueckfrage') {
-    return { ergebnis: antwort.ergebnis, frage: antwort.frage, anfrage: antwort.anfrage, hinweise };
+    return { ergebnis: antwort.ergebnis, frage: antwort.frage, anfrage: antwort.anfrage, ...schicht32, hinweise };
   }
   const befunde = antwort.liste.map((e) => taetigkeitImKatalog(f3, e));
   const mitFrage = befunde.filter((b) => b.length);
@@ -177,14 +178,20 @@ export function fmt3SucheKompakt(f3: Fmt3Store, antwort: fmt3.Fmt3Antwort, limit
     naechste_frage: antwort.naechste_frage,
     zusagegrenzen: antwort.zusagegrenzen,
     katalogstand: { modus: antwort.katalogstand.modus, varianten: antwort.katalogstand.varianten },
+    ...schicht32,
+    gleichstand_spitze: antwort.gleichstand_spitze,
+    ...(antwort.hinweis_gleichstand ? { hinweis_gleichstand: antwort.hinweis_gleichstand } : {}),
     liste_gesamt: antwort.liste.length,
     ...(abdeckung ? { katalogabdeckung: abdeckung } : {}),
     liste: antwort.liste.slice(0, limit).map((e, i) => {
       const v = f3.variantenById.get(e.variant_id);
       const klasse = ui.klassen[e.klasse];
+      const r = e as typeof e & { platz?: number; gleichrang?: number };
       return {
         kennung: e.variant_id,
         methode: e.variant_id.split(':')[0],
+        platz: r.platz,
+        ...(r.gleichrang && r.gleichrang > 1 ? { gleichrang: r.gleichrang } : {}),
         name: v?.methode.name ?? e.variant_id,
         ...(v && v.variante.label !== v.methode.name ? { variante: v.variante.label } : {}),
         klasse: { name: e.klasse, label: klasse?.label ?? e.klasse, erklaerung: klasse?.erklaerung ?? '' },
@@ -233,8 +240,48 @@ export function fmt3Vertrag(f3: Fmt3Store) {
     ),
     widersprueche: v.widersprueche,
     lernhandlungen: (actions?.terms ?? []).map((t) => ({ id: t.id, label: t.pref_label_de, definition: t.definition_de })),
-    beispiel: f3.data.beispiele[0]?.eingabe
+    beispiel: f3.data.beispiele[0]?.eingabe,
+    ergaenzung_3_2: ergaenzungKompakt(f3)
   };
+}
+
+const VERBINDLICHKEIT_TEXT: Record<string, string> = {
+  bedingung: 'muss erfüllt sein (Prüfung wie Vertrag 3.0)',
+  wunsch: 'wäre schön: wird nicht geprüft, reiht Methoden mit belegtem Wert nach vorn',
+  kontext: 'weitergegeben, nicht geprüft',
+  rueckfrage: 'unklar: wird nicht geprüft, die Antwort fragt nach (rueckfragen)'
+};
+
+function verbindlichkeitTeil() {
+  return {
+    werte: Object.fromEntries(fmt3.FMT3_VERBINDLICHKEITEN.map((w) => [w, VERBINDLICHKEIT_TEXT[w] ?? w])),
+    standard: { ...fmt3.FMT3_VERBINDLICHKEIT_STANDARD, sonst: 'bedingung' },
+    wunsch_moeglich: fmt3.FMT3_WUNSCH_MOEGLICH
+  };
+}
+
+/** Kurzfassung der Ergänzung 3.2 für fmt3_contract: neue Kategorien, neue Werte, Verbindlichkeit, Gleichstand. */
+function ergaenzungKompakt(f3: Fmt3Store) {
+  const e = f3.data.suche32?.vertragErgaenzung as { kategorien?: Record<string, Record<string, unknown>>; rangfolge?: { gleichstand?: string } } | undefined;
+  const k = e?.kategorien ?? {};
+  return {
+    form: '{ id, text?, absicht?, angaben: { …, lernort?, zweck? }, verbindlichkeit?: { kategorie: bedingung | wunsch | kontext | rueckfrage } }',
+    lernort: { werte: Object.keys(fmt3.FMT3_LERNORTE), hinweis: 'Ortsprofil: setzt raum (und je nach Ort geraete, netz, teilnahme_ort, wenn nicht genannt)' },
+    zweck: { werte: Object.keys(fmt3.FMT3_ZWECKE), hinweis: 'wirkt auf die Rangfolge; diagnose setzt zusätzlich nachweis_zweck diagnose als Bedingung (dann nachweis_zweck nicht selbst angeben)' },
+    feine_handlungen: { ...fmt3.FMT3_FEINE_HANDLUNGEN, hinweis: 'geprüft als die bisherige Handlung, Rangfolge bevorzugt Methoden mit der feinen Handlung' },
+    neue_werte: Object.fromEntries(
+      Object.entries(k)
+        .filter(([, v]) => Array.isArray(v.neue_werte))
+        .map(([n, v]) => [n, v.neue_werte])
+    ),
+    verbindlichkeit: verbindlichkeitTeil(),
+    gleichstand: e?.rangfolge?.gleichstand ?? ''
+  };
+}
+
+/** GET /api/v3/vertrag/ergaenzung: die gelieferte Ergänzung 3.2 und die Verbindlichkeit der Suchschicht. */
+export function fmt3VertragErgaenzung(f3: Fmt3Store) {
+  return { ...(f3.data.suche32?.vertragErgaenzung ?? {}), suche_version: fmt3.SUCHE32_VERSION, verbindlichkeit: verbindlichkeitTeil() };
 }
 
 /** Merkmale kompakt für fmt3_features (optional gefiltert nach Sicht oder Kennung). */
@@ -294,7 +341,9 @@ export function fmt3Methode(f3: Fmt3Store, m: fmt3.Methode3, angefragt: string) 
     name: m.name,
     alternativnamen: m.alternativnamen,
     kurzbeschreibung: m.kurzbeschreibung,
-    suchfaehig: { wert: m.suchfaehig, text: fmt3.suchfaehigKlartext(m.suchfaehig) },
+    suchfaehig: { wert: m.suchfaehig, text: fmt3.suchfaehigKlartext(m.suchfaehig), hinweis: 'Feld aus der Datenbank 3.0, veraltet; den Stand der Lernhandlung nach 3.2.7 nennt suchstand.' },
+    // Stand der Lernhandlung nach den Aussagen 3.2.7 (das gelieferte Feld suchfaehig stammt aus 3.0).
+    suchstand: { wert: fmt3.suchstand(m), text: fmt3.suchstandKlartext(fmt3.suchstand(m)) },
     lernhandlungen: fmt3.lernhandlungen(m).map((l) => ({ id: l.handlung, label: fmt3.begriffLabel(l.handlung, d), status: l.status })),
     // Aus den Daten der Methode abgeleitet: „alle ungeprüft“ nur, solange keine ihrer Angaben geprüft ist.
     hinweis: fmt3.methodeAlleUngeprueft(m, d.kuratiert) ? ALLE_UNGEPRUEFT : TEILS_GEPRUEFT,

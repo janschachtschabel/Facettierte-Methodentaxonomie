@@ -5,9 +5,21 @@
  * Jede erzeugte Eingabe muss die Prüfung des Vertrags bestehen (dieselbe Prüfung wie POST /api/v3/suche).
  */
 import { describe, it, expect } from 'vitest';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import Ajv2020 from 'ajv/dist/2020.js';
 import { fmt3 } from '@fmt/core';
 import { FMT3 } from './katalogMock.js';
 import { abbildungFmt3, SPRUNGZIEL, STUFEN_3, stufeLabel, type Fmt3Rahmen } from '../src/planner/fmt3Eingabe.js';
+
+const SCHEMA_32 = JSON.parse(
+  fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'fmt3', 'schemas', 'suche_eingabe_3.2.8.schema.json'), 'utf8')
+);
+const schema32 = new Ajv2020({ strict: false, allErrors: true }).compile(SCHEMA_32);
+/** Vertrag 3.0 mit den Raumwerten der Ergänzung 3.2 (wie die Suche 3.2.8 ihn dem Kern gibt). */
+const V32 = JSON.parse(JSON.stringify(FMT3.eingabevertrag)) as { kategorien: Record<string, { werte?: string[] }> };
+V32.kategorien.raum.werte = [...new Set([...(V32.kategorien.raum.werte ?? []), 'bewegungsflaeche', 'aussenort', 'wandflaeche'])];
 
 const aktionen = new Map(FMT3.vokabulare.find((v) => v.id === 'actions')!.terms.map((t) => [t.id, t.pref_label_de]));
 const K = { aktionen };
@@ -20,8 +32,12 @@ const AKTIONEN = new Set(aktionen.keys());
  */
 const gueltig = (r: Fmt3Rahmen) => {
   const a = bilde(r);
-  if (Object.keys(a.eingabe.angaben).length) expect(() => fmt3.pruefeEingabe(a.eingabe, FMT3.eingabevertrag as never, AKTIONEN)).not.toThrow();
-  else expect(() => fmt3.pruefeEingabe(a.eingabe, FMT3.eingabevertrag as never, AKTIONEN)).toThrow(/keine Angabe/);
+  if (Object.keys(a.eingabe.angaben).length) {
+    expect(schema32(a.eingabe), JSON.stringify(schema32.errors)).toBe(true);
+    // Der Kern sieht die Angaben ohne zweck (wirkt nur auf die Rangfolge) und ohne verbindlichkeit.
+    const { zweck: _z, ...rest } = a.eingabe.angaben;
+    if (Object.keys(rest).length) expect(() => fmt3.pruefeEingabe({ id: a.eingabe.id, text: a.eingabe.text, angaben: rest }, V32 as never, AKTIONEN)).not.toThrow();
+  } else expect(() => fmt3.pruefeEingabe(a.eingabe, FMT3.eingabevertrag as never, AKTIONEN)).toThrow(/keine Angabe/);
   return a;
 };
 
@@ -93,16 +109,37 @@ describe('abbildungFmt3: Rahmen aus Schritt 1', () => {
     expect(gueltig({ zeitErgaenzt: '30' }).eingabe.angaben).toEqual({ zeit: 30 });
   });
 
-  it('Raum: die angezeigten Eigenschaften, soweit der Vertrag sie kennt; der Rest ist nicht Teil der Prüfung', () => {
+  it('Raum: die angezeigten Eigenschaften, soweit der Vertrag 3.2 sie kennt (alle sechs); Unbekanntes ist nicht Teil der Prüfung', () => {
     const a = gueltig({ raum: 'klassenraum', raumBietet: ['wandflaeche', 'stellflaeche', 'schreibplatz'] });
-    expect(a.eingabe.angaben).toEqual({ raum: ['schreibplatz', 'stellflaeche'] });
-    expect(a.nichtTeil).toEqual([expect.objectContaining({ feld: 'Raum: Wand oder Tafel' })]);
+    expect(a.eingabe.angaben).toEqual({ raum: ['schreibplatz', 'stellflaeche', 'wandflaeche'] });
+    expect(a.nichtTeil).toEqual([]);
     // Ohne gewählten Raum gibt es keine Raumangabe.
     expect(gueltig({ raumBietet: ['schreibplatz'] }).eingabe.angaben).toEqual({});
+    // Draußen und Bewegungsfläche gehen seit 3.2 mit.
+    expect(gueltig({ raum: 'draussen', raumBietet: ['aussenort', 'bewegungsflaeche'] }).eingabe.angaben).toEqual({ raum: ['bewegungsflaeche', 'aussenort'] });
     // Ein Raum ohne bekannte Eigenschaft: keine Angabe (der Vertrag kennt keine leere Menge).
-    const leer = gueltig({ raum: 'draussen', raumBietet: ['aussenort'] });
+    const leer = gueltig({ raum: 'x', raumBietet: [] });
     expect(leer.eingabe.angaben).toEqual({});
-    expect(leer.nichtTeil.map((n) => n.feld)).toContain('Raum: draußen');
+    expect(leer.nichtTeil.map((n) => n.feld)).toContain('Raum');
+  });
+
+  it('Zweck der Einheit (3.2.8) geht als zweck mit; ein unbekannter Wert nicht', () => {
+    const a = gueltig({ handlung: 'act.recall', pruef: { zweck: 'wiederholen' } });
+    expect(a.eingabe.angaben).toEqual({ handlung: 'act.recall', zweck: 'wiederholen' });
+    expect(a.uebertragen.find((u) => u.kategorie === 'zweck')?.klartext).toBe('Wiederholen');
+    const b = gueltig({ handlung: 'act.recall', pruef: { zweck: 'spass' } });
+    expect(b.eingabe.angaben).toEqual({ handlung: 'act.recall' });
+    expect(b.nichtTeil.map((n) => n.feld)).toEqual(['Zweck der Einheit']);
+  });
+
+  it('„noch nicht sicher“ bei Geräten oder Internet: Verbindlichkeit rueckfrage, nur für übertragene Angaben', () => {
+    const a = gueltig({ handlung: 'act.recall', pruef: { geraete: 'je_person', netz: 'ja', unsicher: ['netz'] } });
+    expect(a.eingabe.verbindlichkeit).toEqual({ netz: 'rueckfrage' });
+    expect(a.uebertragen.find((u) => u.kategorie === 'netz')?.klartext).toMatch(/noch nicht sicher/);
+    // Ohne Angabe oder für andere Kategorien: keine Verbindlichkeit.
+    expect(gueltig({ handlung: 'act.recall', pruef: { unsicher: ['netz', 'geraete', 'stufe'] } }).eingabe.verbindlichkeit).toBeUndefined();
+    // Stammt der Wert aus einem anderen Feld (Häkchen „Ohne Internet“, Verfügbare Technik), gilt der Haken nicht.
+    expect(gueltig({ handlung: 'act.recall', ohneInternet: true, technik: 't-einzeln', pruef: { unsicher: ['netz', 'geraete'] } }).eingabe.verbindlichkeit).toBeUndefined();
   });
 
   it('Häkchen „ohne“ werden zu ausdrücklichen Nein-Angaben; ohne Häkchen bleibt alles offen', () => {

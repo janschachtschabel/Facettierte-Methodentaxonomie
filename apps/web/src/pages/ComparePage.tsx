@@ -105,7 +105,7 @@ export function ComparePage() {
 
   const gruppen = a3 && b3 && f3.fmt3 ? vergleichGruppen(a3, b3, f3.fmt3) : null;
   const stand = (m: fmt3.Methode3Anzeige) => ({
-    such: fmt3.suchfaehigKlartext(m.suchfaehig),
+    such: fmt3.suchstandKlartext(fmt3.suchstand(m)),
     lh: (f3.fmt3 && lernhandlungText(m, f3.fmt3)) || 'keine angegeben',
     aussagen: `${m.merkmale.length} Aussagen`,
     kuration: `${m.kuration_offen.length} offene Kurationspunkte`

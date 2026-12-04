@@ -105,6 +105,72 @@ function textwert(w: string, data: Fmt3Anzeigedaten): string {
   return GRUPPIERUNG_KLARTEXT[w] ?? AUSTAUSCH_KLARTEXT[w] ?? w;
 }
 
+/* ---------- zusammengesetzte Werte 3.2 (F17, F18, F20, F31, F33, F49, F51, F52) ---------- */
+
+const PERSONEN_NOM: Record<string, string> = { lehrkraft: 'Lehrkraft', lernende: 'Lernende', gruppe: 'die Gruppe' };
+const QUELLE_DAT: Record<string, string> = {
+  peer: 'Mitlernenden',
+  lehrkraft: 'der Lehrkraft',
+  selbst: 'sich selbst',
+  software: 'einer Software',
+  lernende: 'Lernenden',
+  gruppe: 'der Gruppe',
+  publikum: 'dem Publikum',
+  fachperson: 'einer Fachperson'
+};
+const KOOPERATION: Record<string, string> = { positive_interdependence: 'Positive Abhängigkeit', individual_responsibility: 'Individuelle Verantwortlichkeit' };
+/** Wörter mit Umlaut oder Bindestrich; sonst großgeschrieben, Unterstriche als Leerzeichen. */
+const WORT: Record<string, string> = {
+  ausfuehrung: 'Ausführung', begruendung: 'Begründung', erklaerung: 'Erklärung', erklaerungsentwurf: 'Erklärungsentwurf', loesung: 'Lösung',
+  uebungsaufgabe: 'Übungsaufgabe', verstaendnis: 'Verständnis', buddy_book: 'Buddy Book', concept_map: 'Concept-Map', mind_map: 'Mind-Map',
+  peer_aufgabe: 'Peer-Aufgabe', ergaenzung: 'Ergänzung', erneute_erprobung: 'Erneute Erprobung', fortfuehrung: 'Fortführung', klaerung: 'Klärung',
+  ueberarbeitung: 'Überarbeitung', ueberpruefung: 'Überprüfung'
+};
+const wort = (w: string) => WORT[w] ?? (w.charAt(0).toUpperCase() + w.slice(1)).replace(/_/g, ' ');
+const und = (xs: string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} und ${xs[xs.length - 1]}`);
+
+function zusammengesetzt32(w: Record<string, unknown>, data: Fmt3Anzeigedaten): string | null {
+  // F17 Entscheidungsrecht: Bereich, Modus, wer entscheidet.
+  if (hat(w, 'bereich', 'modus') && typeof w.bereich === 'string' && typeof w.modus === 'string') {
+    const halter = Array.isArray(w.halter) ? und(w.halter.map((h) => PERSONEN_NOM[String(h)] ?? String(h))) : '';
+    return `${kurzform(w.bereich, data)}: ${kurzform(w.modus, data)}${halter ? ` (${halter})` : ''}`;
+  }
+  // F18 Gruppengröße.
+  if (hat(w, 'groesse') && istObjekt(w.groesse) && typeof w.groesse.min === 'number') {
+    const { min, max } = w.groesse as { min: number; max?: number | null };
+    if (max === null || max === undefined) return `Gruppen ab ${min} Personen`;
+    return min === max ? `Gruppen von ${min} Personen` : `Gruppen von ${min} bis ${max} Personen`;
+  }
+  // F20 Kernbedingung kooperativer Struktur.
+  if (hat(w, 'condition') && typeof w.condition === 'string') {
+    const m = typeof w.mechanism === 'string' && w.mechanism ? `: ${w.mechanism}` : '';
+    return `${KOOPERATION[w.condition] ?? kurzform(w.condition, data)}${m}`;
+  }
+  // F31 Rückmeldung: von wem, an wen, wozu.
+  if (hat(w, 'source_ref', 'recipient_ref') && typeof w.source_ref === 'string' && typeof w.recipient_ref === 'string') {
+    const ziel = typeof w.target_ref === 'string' ? `, zu: ${wort(w.target_ref)}` : '';
+    return `von ${QUELLE_DAT[w.source_ref] ?? w.source_ref} an ${PERSONEN_NOM[w.recipient_ref] ?? w.recipient_ref}${ziel}`;
+  }
+  // F33 Nutzung der Rückmeldung (oder ausdrücklich keine).
+  if (hat(w, 'activity_ref') && typeof w.activity_ref === 'string') {
+    return `${wort(w.activity_ref)}${typeof w.purpose === 'string' && w.purpose ? `: ${w.purpose}` : ''}`;
+  }
+  if (hat(w, 'no_follow_up') && w.no_follow_up === true) {
+    return `keine Weiterarbeit vorgesehen${typeof w.reason === 'string' && w.reason ? `: ${w.reason}` : ''}`;
+  }
+  // F49 Aufgabenrahmen und Bezugspraktik.
+  if (hat(w, 'kind') && typeof w.kind === 'string') {
+    const teile = [kurzform(w.kind, data)];
+    if (typeof w.reference_practice === 'string' && w.reference_practice) teile.push(`Bezugspraxis: ${w.reference_practice}`);
+    if (typeof w.relevant_deviations === 'string' && w.relevant_deviations) teile.push(`Abweichungen: ${w.relevant_deviations}`);
+    return teile.join('; ');
+  }
+  // F51 Bildungskontext, F52 Fach- oder Themenbereich.
+  if (hat(w, 'sectors') && Array.isArray(w.sectors)) return kurzform(w.sectors, data);
+  if (hat(w, 'local_label') && typeof w.local_label === 'string') return w.local_label;
+  return null;
+}
+
 /**
  * Deutscher Klartext für den Wert einer Aussage. Deckt jede Wertform der 314 Methodendateien ab:
  * Begriffe (pref_label_de), lokale Begriffe, F14 Anzahl, F37 Dauer, F39 Wiederholung, F41 Kapazität, F44 Bedingung,
@@ -156,35 +222,59 @@ export function wertKlartext(
     // Endnutzer brauchen die Herkunft nicht (Jan, 2026-12-03); sie steht in den Angaben zur Kuration.
     return optionen.endnutzer ? `${name}: ${wert}` : `${name} (Altwert aus FMT 2.1): ${wert}`;
   }
-  return kurzform(w, data);
+  return zusammengesetzt32(w, data) ?? kurzform(w, data);
 }
 
 /* ---------- Rolle, Kraft, Status, Prüfstand, Suchfähigkeit ---------- */
 
 const ROLLE: Record<Rolle3, string> = { bedingung: 'Bedingung', angebot: 'Angebot', interpretation: 'Interpretation', hinweis: 'Hinweis' };
-export const rolleKlartext = (rolle: Rolle3 | string): string => ROLLE[rolle as Rolle3] ?? rolle;
+export const rolleKlartext = (rolle: Rolle3 | string): string => (Object.hasOwn(ROLLE, rolle) ? (ROLLE as Record<string, string>)[rolle] : rolle);
 
 const KRAFT: Record<string, string> = { hart: 'hart', weich: 'weich' };
-export const kraftKlartext = (kraft: string): string => KRAFT[kraft] ?? kraft;
+export const kraftKlartext = (kraft: string): string => (Object.hasOwn(KRAFT, kraft) ? (KRAFT as Record<string, string>)[kraft] : kraft);
 
 const STATUS: Record<AussageStatus, string> = {
   migriert: 'aus FMT 2.1 übernommen',
   korrigiert: 'korrigiert (Datenkorrektur)',
   abgeleitet: 'abgeleitet',
   'setzung (Pilot)': 'Setzung (Pilot)',
-  vorschlag: 'Vorschlag, ungeprüft'
+  vorschlag: 'Vorschlag, ungeprüft',
+  ki_geprueft: 'vorläufig (von einer KI geprüft, nicht fachlich)'
 };
-export const statusKlartext = (status: AussageStatus | string): string => STATUS[status as AussageStatus] ?? status;
+export const statusKlartext = (status: AussageStatus | string): string => (Object.hasOwn(STATUS, status) ? (STATUS as Record<string, string>)[status] : status);
 
 const REVIEW: Record<Review3, string> = { unreviewed: 'ungeprüft', reviewed: 'geprüft' };
-export const reviewKlartext = (review: Review3 | string): string => REVIEW[review as Review3] ?? review;
+export const reviewKlartext = (review: Review3 | string): string => (Object.hasOwn(REVIEW, review) ? (REVIEW as Record<string, string>)[review] : review);
 
 const SUCHFAEHIG: Record<Suchfaehig, string> = {
   pilot: 'suchfähig (Pilot, Lernhandlung gesetzt)',
   vorschlag: 'Lernhandlung nur als Vorschlag',
   nein: 'keine Lernhandlung, noch nicht suchfähig'
 };
-export const suchfaehigKlartext = (s: Suchfaehig | string): string => SUCHFAEHIG[s as Suchfaehig] ?? s;
+export const suchfaehigKlartext = (s: Suchfaehig | string): string => (Object.hasOwn(SUCHFAEHIG, s) ? (SUCHFAEHIG as Record<string, string>)[s] : s);
+
+/**
+ * Stand der Lernhandlung nach den Aussagen (3.2.7), nicht nach dem gelieferten Feld `suchfaehig`: das stammt aus 3.0 und
+ * nennt 241 Methoden „nein“, obwohl die KI-Kuration 3.2.2 ihnen eine Lernhandlung gibt. Setzung vor vorläufig vor
+ * Vorschlag; ohne F03 „nein“ (bei bekannt leerer Lernhandlung „keine“).
+ */
+export type Suchstand = 'pilot' | 'vorlaeufig' | 'vorschlag' | 'keine' | 'nein';
+export function suchstand(methode: Pick<Methode3Anzeige, 'merkmale' | 'ki_kuration'>): Suchstand {
+  const st = new Set(lernhandlungen(methode).map((l) => l.status));
+  if (st.has('setzung')) return 'pilot';
+  if (st.has('vorlaeufig')) return 'vorlaeufig';
+  if (st.has('vorschlag')) return 'vorschlag';
+  return lernhandlungLeerBekannt(methode) ? 'keine' : 'nein';
+}
+const SUCHSTAND: Record<Suchstand, string> = {
+  pilot: 'Lernhandlung gesetzt (Pilot)',
+  vorlaeufig: 'Lernhandlung vorläufig (von einer KI geprüft, nicht fachlich)',
+  vorschlag: 'Lernhandlung nur als Vorschlag',
+  keine: 'bekannt ohne Lernhandlung (etwa Gruppenbildung)',
+  nein: 'keine Lernhandlung, noch nicht suchfähig'
+};
+export const SUCHSTAENDE = Object.keys(SUCHSTAND) as Suchstand[];
+export const suchstandKlartext = (s: Suchstand | string): string => (Object.hasOwn(SUCHSTAND, s) ? (SUCHSTAND as Record<string, string>)[s] : s);
 
 /* ---------- Gruppierung nach Sichten ---------- */
 
@@ -238,15 +328,31 @@ export function aussagenNachSicht(methode: Pick<Methode3Anzeige, 'merkmale'>, da
 export interface Lernhandlung {
   /** Begriff aus dem Vokabular actions (act.*). */
   handlung: string;
-  /** Setzung (Pilot) oder Vorschlag (aus 2.3, wirkt nie als Filter). */
-  status: 'setzung' | 'vorschlag';
+  /**
+   * Setzung (Pilot), Vorschlag (aus 2.3, wirkt nie als Filter) oder vorläufig (KI-Kuration 3.2.2, von einer KI geprüft,
+   * nicht fachlich; Status ki_geprueft). Alle drei sind ungeprüft.
+   */
+  status: 'setzung' | 'vorschlag' | 'vorlaeufig';
 }
 
 /** Die Lernhandlungen (F03) einer Methode mit ihrem Status. */
 export function lernhandlungen(methode: Pick<Methode3Anzeige, 'merkmale'>): Lernhandlung[] {
   return methode.merkmale
     .filter((a) => a.merkmal === 'F03' && typeof a.wert === 'string')
-    .map((a) => ({ handlung: a.wert as string, status: a.status === 'vorschlag' ? 'vorschlag' : 'setzung' }));
+    .map((a) => ({
+      handlung: a.wert as string,
+      // Ein Vorschlag, den die KI-Prüfung 3.2.7 bestätigt hat, ist vorläufig wie eine KI-Kuration (beides nicht fachlich geprüft).
+      status: a.status === 'ki_geprueft' || (a.status === 'vorschlag' && a.ki_bestaetigt) ? 'vorlaeufig' : a.status === 'vorschlag' ? 'vorschlag' : 'setzung'
+    }));
+}
+
+/**
+ * true, wenn die Methode bekannt keine Lernhandlung hat (etwa Gruppenbildung): keine F03-Aussage und die KI-Kuration 3.2.2
+ * nennt ausdrücklich eine leere Liste. Das ist eine Angabe, keine Lücke; die App zeigt sie nicht als „offen“.
+ */
+export function lernhandlungLeerBekannt(methode: Pick<Methode3Anzeige, 'merkmale' | 'ki_kuration'>): boolean {
+  const h = methode.ki_kuration?.baustein_3_2_2?.handlungen;
+  return Array.isArray(h) && h.length === 0 && !methode.merkmale.some((a) => a.merkmal === 'F03');
 }
 
 /* ---------- Operative Merkmale der Suche ---------- */
