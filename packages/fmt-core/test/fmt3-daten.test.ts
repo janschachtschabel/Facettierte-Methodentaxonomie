@@ -15,10 +15,10 @@ const D = loadFmtData(DATA);
 const alleAussagen = F3.methoden.flatMap((m) => m.merkmale.map((a) => ({ kennung: m.kennung, ...a })));
 
 describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
-  it('lädt Version 3.2.8 und die Prüfsumme des Referenzpakets; Paket- und Datenversion der App sind 3.2.8', () => {
-    expect(F3.version).toBe('3.2.8');
-    expect(D.VERSION).toBe('3.2.8');
-    expect((JSON.parse(fs.readFileSync(path.join(DATA, '..', 'package.json'), 'utf8')) as { version: string }).version).toBe('3.2.8');
+  it('lädt Version 3.2.9 und die Prüfsumme des Referenzpakets; Paket- und Datenversion der App sind 3.2.9', () => {
+    expect(F3.version).toBe('3.2.9');
+    expect(D.VERSION).toBe('3.2.9');
+    expect((JSON.parse(fs.readFileSync(path.join(DATA, '..', 'package.json'), 'utf8')) as { version: string }).version).toBe('3.2.9');
     expect(F3.referenzSha256).toBe('3859b89d402443c836d33b1ab6af53b8af61f59a99295e754791a94a987b7c8b');
     expect(fs.readFileSync(path.join(DATA, 'fmt3', 'REFERENZ.sha256'), 'utf8')).toContain(
       '3859b89d402443c836d33b1ab6af53b8af61f59a99295e754791a94a987b7c8b'

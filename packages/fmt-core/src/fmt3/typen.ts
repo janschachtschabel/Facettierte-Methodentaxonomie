@@ -429,6 +429,51 @@ export type Regeldatei = { id?: string; version: string; [k: string]: unknown };
  */
 export type Altwerte = Record<string, { titel: string; werte: Record<string, string> }>;
 
+/* ---------- Typisierung der Planungsinstrumente 3.2.9 ---------- */
+
+/**
+ * Typisierung einer Methode (FMT 3.2.9, methodendatenbank/typisierung_3.2.9.json): Klasse, Einsatzzwecke, Handlungsebene
+ * und bei Ablaufgerüsten der Ansatz. Ein KI-Vorschlag (review unreviewed): Anzeige und Filter, nie Rangfolge der Suche.
+ */
+export interface Typisierung3 {
+  kennung: string;
+  name: string;
+  /** klasse.methode, klasse.geruest oder klasse.plan */
+  klasse: string;
+  klasse_grund?: string;
+  /** ein bis drei Oberzwecke (instrument_purposes); der erste ist der Hauptzweck */
+  zwecke: string[];
+  /** abgeleitet aus Merkmalen oder von der KI korrigiert */
+  zweck_quelle: string;
+  zweck_gruende: Record<string, string[]>;
+  korrektur_grund?: string;
+  /** Handlungsebene (action_levels) */
+  ebene: string;
+  dauer_typisch_min: number | null;
+  /** bei Ablaufgerüsten der didaktische Ansatz (sequence_approaches) */
+  ansatz: string | null;
+  pattern: boolean;
+  probleme: string[];
+  review: string;
+  status: string;
+}
+
+/** Vokabulare, Entscheidungsregel und Zuordnung der Typisierung 3.2.9. */
+export interface TypisierungDaten {
+  version: string;
+  stand: string;
+  review: string;
+  /** Bezeichnung des Vokabulars („Didaktische Planungsinstrumente“) und Synonyme */
+  label_de: string;
+  alt_labels_de: string[];
+  entscheidungsregel: string[];
+  felder: Record<string, string>;
+  /** instrument_classes, instrument_purposes, action_levels, sequence_approaches, design_problems */
+  vokabulare: Vokabular[];
+  /** je Kennung der Methodendatenbank */
+  methoden: Record<string, Typisierung3>;
+}
+
 export interface Fmt3Data {
   /** Paketversion (data/fmt3/VERSION). */
   version: string;
@@ -468,6 +513,8 @@ export interface Fmt3Data {
   beispiele: Fmt3Beispiel[];
   /** Kuration für den Modus kuratiert (data/fmt3/kuratiert.json), nur wenn die Datei existiert. */
   kuratiert?: { katalogrevision: number | null; assertions: Fmt3Kurationsaussage[] };
+  /** Typisierung der Planungsinstrumente 3.2.9 (data/fmt3/typisierung), nur wenn die Dateien da sind. */
+  typisierung?: TypisierungDaten;
 }
 
 /** Eine Beispielanfrage (`<name>.eingabe.json`) mit der Referenzantwort des Pakets (`<name>.antwort.json`). */

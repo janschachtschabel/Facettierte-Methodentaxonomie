@@ -416,7 +416,7 @@ describe('API-Seite und Fußzeile (App-Nachzug N5)', () => {
     expect(fuss).toContain(`Version ${BUNDLE.version}`);
     expect(fuss).not.toContain('1.0.0');
     // FMT 3.0 (D12): Paket- und Datenversion 3.0.0.
-    expect(fuss).toContain('Version 3.2.8');
+    expect(fuss).toContain('Version 3.2.9');
   });
 });
 

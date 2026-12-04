@@ -44,7 +44,7 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     const etag = r.headers.etag as string;
     expect(etag).toMatch(/^"[0-9a-f]{64}"$/);
     const b = r.json();
-    expect(b.version).toBe('3.2.8');
+    expect(b.version).toBe('3.2.9');
     // 314 gelieferte Methoden, davon 3 in Z1–Z3 aufgegangen.
     expect(b.methoden.length).toBe(311);
     expect(b.methoden.some((m: object) => 'operativ' in m)).toBe(false);
@@ -63,7 +63,7 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     expect(r.headers['cache-control']).toBe('no-cache');
     const v = r.json();
     const etag = (await get('/api/v3/katalog')).headers.etag as string;
-    expect(v).toEqual({ version: '3.2.8', versionHash: etag.slice(1, -1), katalog: `/api/v3/katalog?v=${etag.slice(1, -1)}` });
+    expect(v).toEqual({ version: '3.2.9', versionHash: etag.slice(1, -1), katalog: `/api/v3/katalog?v=${etag.slice(1, -1)}` });
     expect(r.body.length).toBeLessThan(300);
     const fest = await get(v.katalog);
     expect(fest.statusCode).toBe(200);
@@ -126,7 +126,9 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
         { handlung: 'act.create', label: 'Ergebnis gestalten oder herstellen', status: 'vorlaeufig' }
       ],
       aussagen: datei.merkmale.length,
-      kuration_offen: datei.kuration_offen.length
+      kuration_offen: datei.kuration_offen.length,
+      // Typisierung 3.2.9 (Vorschlag einer KI)
+      typisierung: { klasse: 'klasse.geruest', zwecke: expect.any(Array), ebene: expect.any(String) }
     });
     const z = { pilot: 0, vorschlag: 0, nein: 0 } as Record<string, number>;
     for (const x of liste) z[x.suchfaehig]++;

@@ -78,6 +78,7 @@ describe('API-Seite: FMT 3.0 oben, Ablaufplanung darunter', () => {
       'GET /api/v3/katalog',
       'GET /api/v3/version',
       'GET /api/v3/beispiele',
+      'GET /api/v3/typisierung',
       'GET /api/v3/openapi',
       'POST /api/v3/differenzierung/pruefen',
       'POST /api/v3/baukasten/pruefen',

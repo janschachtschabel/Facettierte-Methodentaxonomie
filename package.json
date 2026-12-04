@@ -1,6 +1,6 @@
 {
   "name": "fmt-methodendatenbank",
-  "version": "3.2.8",
+  "version": "3.2.9",
   "private": true,
   "description": "Facettierte Methodentaxonomie (FMT) – Methodendatenbank, Web-App, REST/Linked-Data-API & MCP-Server (Autor Inhalte: Jan Schachtschabel, CC-BY 4.0)",
   "license": "Apache-2.0",

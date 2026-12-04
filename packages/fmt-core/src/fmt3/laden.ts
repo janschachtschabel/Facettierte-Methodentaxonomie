@@ -18,6 +18,8 @@ import type {
   Regeldatei,
   Sichten,
   TeilgruppenBedarfTabelle,
+  Typisierung3,
+  TypisierungDaten,
   UiTexte,
   Vokabular
 } from './typen.js';
@@ -78,6 +80,7 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
       const eingabe = lies<Record<string, unknown>>(`beispiele/${f}`);
       return { id: String(eingabe.id), name, eingabe, antwort: lies<Record<string, unknown>>(`beispiele/${name}.antwort.json`) };
     });
+  const typisierung = ladeTypisierung(basis);
   const kurationsPfad = path.join(basis, 'kuratiert.json');
   const kuratiertRoh = fs.existsSync(kurationsPfad) ? lies<Partial<NonNullable<Fmt3Data['kuratiert']>>>('kuratiert.json') : undefined;
 
@@ -119,7 +122,39 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
     methoden,
     altwerte,
     beispiele,
+    ...(typisierung ? { typisierung } : {}),
     ...(kuratiertRoh ? { kuratiert: { katalogrevision: kuratiertRoh.katalogrevision ?? null, assertions: kuratiertRoh.assertions ?? [] } } : {})
+  };
+}
+
+/**
+ * Typisierung der Planungsinstrumente 3.2.9 aus `<fmt3>/typisierung`: Vokabulare und Entscheidungsregel
+ * (planungsinstrumente_3.2.9.json) und die Zuordnung der Methoden (typisierung_3.2.9.json). Ohne die Dateien: undefined.
+ */
+function ladeTypisierung(basis: string): TypisierungDaten | undefined {
+  const ordner = path.join(basis, 'typisierung');
+  const vokPfad = path.join(ordner, 'planungsinstrumente_3.2.9.json');
+  const datPfad = path.join(ordner, 'typisierung_3.2.9.json');
+  if (!fs.existsSync(vokPfad) || !fs.existsSync(datPfad)) return undefined;
+  const vok = JSON.parse(fs.readFileSync(vokPfad, 'utf8')) as {
+    version: string;
+    label_de: string;
+    alt_labels_de?: string[];
+    entscheidungsregel?: string[];
+    felder?: Record<string, string>;
+    vocabularies: Vokabular[];
+  };
+  const dat = JSON.parse(fs.readFileSync(datPfad, 'utf8')) as { version: string; stand: string; review: string; methoden: Record<string, Typisierung3> };
+  return {
+    version: dat.version,
+    stand: dat.stand,
+    review: dat.review,
+    label_de: vok.label_de,
+    alt_labels_de: vok.alt_labels_de ?? [],
+    entscheidungsregel: vok.entscheidungsregel ?? [],
+    felder: vok.felder ?? {},
+    vokabulare: vok.vocabularies,
+    methoden: dat.methoden
   };
 }
 
@@ -129,8 +164,20 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
  */
 export function baueFmt3Bundle(data: Fmt3Data): Fmt3Bundle {
   const { kuratiert: _kuratiert, ...rest } = data;
+  const methoden = rest.methoden.filter((m) => !m.aufgegangenIn);
+  // Typisierung nur für die Methoden des Bündels, ohne Punkte der Ableitung (die nennt die Datei des Pakets).
+  const typisierung = rest.typisierung && {
+    ...rest.typisierung,
+    methoden: Object.fromEntries(
+      methoden.filter((m) => rest.typisierung!.methoden[m.kennung]).map((m) => {
+        const { punkte: _punkte, quelle: _quelle, ...t } = rest.typisierung!.methoden[m.kennung] as Typisierung3 & { punkte?: unknown; quelle?: unknown };
+        return [m.kennung, t];
+      })
+    )
+  };
   return {
     ...rest,
-    methoden: rest.methoden.filter((m) => !m.aufgegangenIn).map(({ operativ: _operativ, ...anzeige }) => anzeige)
+    ...(typisierung ? { typisierung } : {}),
+    methoden: methoden.map(({ operativ: _operativ, ...anzeige }) => anzeige)
   };
 }
