@@ -11,6 +11,7 @@ export function Typisierung({ daten, kennung }: { daten: fmt3.TypisierungDaten; 
   if (!t) return <p className="muted">Für diesen Eintrag liegt keine Typisierung vor.</p>;
   const label = (id: string) => fmt3.typLabel(daten, id);
   const link = (feld: string, id: string) => <Link to={`/?${feld}=${encodeURIComponent(id)}`}>{label(id)}</Link>;
+  const zweckGrund = t.zweck_quelle === 'nachgeprueft' ? t.nachpruefung?.grund : t.korrektur_grund;
   return (
     <div className="typisierung" data-testid="typisierung">
       <dl className="typ-liste">
@@ -39,7 +40,9 @@ export function Typisierung({ daten, kennung }: { daten: fmt3.TypisierungDaten; 
       </dl>
       <p className="muted typ-hinweis">
         Vorschlag einer KI, von keiner Fachperson geprüft. Die Zwecke sind {fmt3.zweckQuelleKlartext(t.zweck_quelle)}
-        {t.korrektur_grund ? ` (${t.korrektur_grund})` : ''}. Die Typisierung ändert die Reihenfolge der Vorschläge nicht.
+        {zweckGrund ? ` (${zweckGrund})` : ''}.
+        {t.nachpruefung && t.zweck_quelle !== 'nachgeprueft' ? ` Art oder Ebene wurden an der Beschreibung nachgeprüft: ${t.nachpruefung.grund}` : ''} Die
+        Typisierung ändert die Reihenfolge der Vorschläge nicht.
       </p>
     </div>
   );

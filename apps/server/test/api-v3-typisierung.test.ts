@@ -47,7 +47,8 @@ describe('REST /api/v3/typisierung', () => {
 
   it('filtert nach Art, Zweck (jede Position) und Ebene', async () => {
     const g = (await get('/api/v3/typisierung?klasse=klasse.geruest')).json();
-    expect(g.anzahl).toBe(6);
+    expect(g.anzahl).toBeGreaterThan(6);
+    expect(g.anzahl).toBe(g.methoden.length);
     expect(g.methoden.every((m: { ansatz?: unknown }) => m.ansatz)).toBe(true);
     const z = (await get('/api/v3/typisierung?zweck=zweck.einstieg')).json();
     expect(z.methoden.map((m: { kennung: string }) => m.kennung)).toContain('brainstorming');

@@ -23,11 +23,23 @@ describe('Typisierung 3.2.9: Daten', () => {
     expect(F3.methoden.every((m) => T.methoden[m.kennung])).toBe(true);
     expect(Object.values(T.methoden).every((t) => t.review === 'unreviewed' && t.zwecke.length >= 1 && t.zwecke.length <= 3)).toBe(true);
   });
-  it('sechs Ablaufgerüste mit Ansatz, sonst Methoden ohne Ansatz', () => {
+  it('Ablaufgerüste mit Ansatz (die sechs des Pakets und die der Nachprüfung), sonst Methoden ohne Ansatz', () => {
     const geruest = Object.values(T.methoden).filter((t) => t.klasse === 'klasse.geruest');
-    expect(geruest.map((t) => t.kennung).sort()).toEqual(['direkte-instruktion', 'flipped', 'fuenf-e-zyklus', 'productive-failure', 'projektmethode', 'stationenlernen']);
+    const kennungen = geruest.map((t) => t.kennung);
+    for (const k of ['direkte-instruktion', 'flipped', 'fuenf-e-zyklus', 'productive-failure', 'projektmethode', 'stationenlernen']) expect(kennungen).toContain(k);
+    expect(kennungen).toContain('wochenplanarbeit');
     expect(geruest.every((t) => t.ansatz)).toBe(true);
     expect(Object.values(T.methoden).filter((t) => t.klasse === 'klasse.methode').every((t) => t.ansatz === null)).toBe(true);
+  });
+  it('die Nachprüfung (2026-12-04) nennt Grund und den Stand davor; geänderte Zwecke heißen nachgeprüft', () => {
+    const np = Object.values(T.methoden).filter((t) => t.nachpruefung);
+    expect(np.length).toBeGreaterThan(100);
+    for (const t of np) {
+      expect(t.nachpruefung!.grund.length, t.kennung).toBeGreaterThan(0);
+      const vorher = t.nachpruefung!.vorher;
+      expect([vorher.klasse, vorher.zwecke.join(), vorher.ebene, vorher.ansatz], t.kennung).not.toEqual([t.klasse, t.zwecke.join(), t.ebene, t.ansatz]);
+      expect(t.zweck_quelle === 'nachgeprueft', t.kennung).toBe(vorher.zwecke.join() !== t.zwecke.join());
+    }
   });
   it('das Bündel trägt die Typisierung nur der angezeigten Methoden und ohne Punkte', () => {
     const b = baueFmt3Bundle(F3);
@@ -51,6 +63,7 @@ describe('Typisierung 3.2.9: Filter', () => {
     expect(typWerte(T, 'klasse')).toHaveLength(3);
     expect(typWerte(T, 'ebene')).toHaveLength(6);
     expect(typLabel(T, 'klasse.geruest')).toBe('Ablaufgerüst');
-    expect(typAnzahlen(Object.values(T.methoden), 'zweck').get('zweck.erarbeitung')).toBe(109);
+    const alle = Object.values(T.methoden);
+    expect(typAnzahlen(alle, 'zweck').get('zweck.erarbeitung')).toBe(alle.filter((t) => t.zwecke.includes('zweck.erarbeitung')).length);
   });
 });
