@@ -15,7 +15,8 @@ import {
   type MatchResult,
   type PhasenAntwort,
   waehlePlanungsprofil,
-  fmt3
+  fmt3,
+  pruefeAblauf
 } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { PartiturView } from '../components/PartiturView.js';
@@ -71,6 +72,7 @@ import {
   replaceNodeAtPath
 } from '../planner/arrangementOps.js';
 import { explainValidationMessage } from '../planner/validationHelpers.js';
+import { AblaufPruefung } from '../components/baukasten/AblaufPruefung.js';
 import { addExtraPhase, removeExtraPhase, shiftAdjustmentKeys, shiftStepKeys, type AddedPhase } from '../planner/extraPhases.js';
 import { begleitstrangAlsMaterial, begleitstrangAlsPhase, begleitstrangMaterialId, begleitzielHinweise } from '../planner/begleitziele.js';
 import {
@@ -237,6 +239,12 @@ export function PlannerPage() {
 
   // Optional structured context fields (aligned with Lernpfadeditor & directly wired to Matcher, Matrix, WLO & KI!)
   const [fach, setFach] = useState('');
+  // Wurde das Fach aus dem Szenariotext gelesen? Dann gilt es nur, solange der Text es nennt.
+  const fachAusText = useRef(false);
+  const setFachVonHand = (v: string) => {
+    fachAusText.current = false;
+    setFach(v);
+  };
   const [thema, setThema] = useState('');
   const [ansatzCodes, setAnsatzCodes] = useState<string[]>([]);
   const [showAllApproaches, setShowAllApproaches] = useState(false);
@@ -442,7 +450,7 @@ export function PlannerPage() {
         const draft = loadActivePlannerDraft();
         if (draft) {
           setArrangement(migrateKennungen(draft.arrangement, bundle?.weiterleitungen));
-          setFach(draft.fach || '');
+          setFachVonHand(draft.fach || '');
           setThema(draft.thema || '');
           setScenarioText(draft.scenarioText || '');
           clearErgaenzungen();
@@ -514,6 +522,12 @@ export function PlannerPage() {
     return validator.validate(arrangement, exampleRegistry);
   }, [validator, arrangement, exampleRegistry]);
 
+  // Prüfung des Ablaufs (Jan, 2026-12-04), auch nach eigenen Änderungen; mit dem Feld Fach auch der Titel.
+  const ablaufBefunde = useMemo(() => {
+    if (!arrangement || !bundle) return [];
+    const titelFachbereich = matcher && fach.trim() ? (matcher.lesen(fach).kriterien.fachbereich as string | undefined) : undefined;
+    return pruefeAblauf(arrangement, bundle, { ...(titelFachbereich ? { titelFachbereich, titelFach: fach.trim() } : {}) });
+  }, [arrangement, bundle, matcher, fach]);
   const explainedMessages = useMemo(() => {
     if (!validation || !arrangement || !bundle) return [];
     return validation.meldungen.map((m) =>
@@ -678,7 +692,7 @@ export function PlannerPage() {
     }
     if (presetContextSource) {
       setPresetContextSource(null);
-      setFach('');
+      setFachVonHand('');
       setThema('');
       setAnsatzCodes([]);
       setCustomAnsatzText('');
@@ -961,7 +975,7 @@ export function PlannerPage() {
    * the chain, the methods and every check come from the matcher. What was set before is replaced by the example.
    */
   const applyBeispiel = (ex: BeispielAnfrage) => {
-    setFach(ex.fach);
+    setFachVonHand(ex.fach);
     setThema(ex.thema);
     setScenarioText(ex.text);
     setAnsatzCodes([...ex.ansatz]);
@@ -993,7 +1007,14 @@ export function PlannerPage() {
     const topicChanged =
       (nextThema && nextThema.toLowerCase() !== thema.trim().toLowerCase()) ||
       (nextFach && nextFach.toLowerCase() !== fach.trim().toLowerCase());
-    if (nextFach) setFach(nextFach);
+    if (nextFach) {
+      setFach(nextFach);
+      fachAusText.current = true;
+    } else if (!themaBehalten && fachAusText.current && fach) {
+      // Der neue Text nennt kein Fach: das aus dem alten Text gelesene gilt nicht mehr (sonst „Kunst:“ über Erdkunde).
+      setFach('');
+      fachAusText.current = false;
+    }
     if (nextThema) setThema(nextThema);
     if (topicChanged) {
       setThematicRows(null);
@@ -1314,7 +1335,7 @@ export function PlannerPage() {
   const applyImportedScenario = (p: Partial<SavedScenario> & { arrangement: Arrangement }, label: string, savedId: string | null = null) => {
     // Plans saved before a method was merged or renamed keep working.
     setArrangement(migrateKennungen(p.arrangement, bundle?.weiterleitungen));
-    if (p.fach !== undefined) setFach(p.fach);
+    if (p.fach !== undefined) setFachVonHand(p.fach);
     if (p.thema !== undefined) setThema(p.thema);
     if (p.hinweise !== undefined) setHinweise(p.hinweise);
     if (p.scenarioText !== undefined) setScenarioText(p.scenarioText);
@@ -1970,7 +1991,7 @@ export function PlannerPage() {
     lernziele,
     problemstellung,
     hinweise,
-    onFachChange: setFach,
+    onFachChange: setFachVonHand,
     onThemaChange: setThema,
     onHinweiseChange: setHinweise,
     groups,
@@ -2371,7 +2392,7 @@ export function PlannerPage() {
                                 value={fach}
                                 onChange={(e) => {
                                   setPresetContextSource(null);
-                                  setFach(e.target.value);
+                                  setFachVonHand(e.target.value);
                                 }}
                               />
                             )}
@@ -2804,6 +2825,7 @@ export function PlannerPage() {
               </section>
             )}
 
+            {hasFlow && <AblaufPruefung befunde={ablaufBefunde} />}
             {hasFlow && (
               <div className="bk-hinweiszeile no-print">
                 <div className="bk-hinweiszeile-kopf">

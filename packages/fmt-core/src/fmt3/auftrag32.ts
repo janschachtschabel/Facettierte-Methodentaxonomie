@@ -17,7 +17,7 @@
 import {
   blaetter, dict, erstelleKomposition31Intern, Fmt3KompositionFehler, ganzzahl, hatK, hole, istDict, MAX_PFADE, oder, pfadeVon,
   plaetze, schluessel, sortiere, STAND, tupelVergleich, vertrauen, wahlInWiederholung, wahr, Zeitplan, zusammenfassen,
-  ZUSAGEGRENZE_KOMPOSITION, type Katalog31, type Komposition31Daten
+  KOMPOSITION_GRENZEN, ZUSAGEGRENZE_KOMPOSITION, type Katalog31, type Komposition31Daten
 } from './komposition31.js';
 import { pyFloatRepr, pyGleich, pyRepr, pyStr, pyVergleich } from './pythonform.js';
 
@@ -577,6 +577,8 @@ export function erstelleAuftrag32(daten: Komposition31Daten): Auftrag32Pruefung 
     const ablauf = ablaufVon(auftrag, !mitAnnahmen);
     const unbekannteTg = (hole(w, 'teilgruppen', []) as any[]).filter((t) => !hatK(t, 'anzahl')).map((t) => t.id);
     const [mi, ma] = 'anzahl' in w ? spanne(w.anzahl, 'anzahl') : PRUEFBEREICH;
+    // Grenze der App (Review PR 2); die Spanne begrenzt schon die Referenz.
+    if (ma > KOMPOSITION_GRENZEN.anzahl) throw new Fehler(`anzahl: höchstens ${KOMPOSITION_GRENZEN.anzahl} Lernende (Grenze der App)`);
     const zeiten: (number | null)[] = 'zeit' in w ? [...new Set(spanne(w.zeit, 'zeit'))].sort((a, b) => a - b) : [null];
     const laeufe: { n: number; z: number | null; r: any; bs: any[] }[] = [], fehler = new Map<number, string>();
     let plan0: any = null;

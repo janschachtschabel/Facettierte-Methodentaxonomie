@@ -325,3 +325,25 @@ describe('Komposition 3.1: Regeln (aus test_komposition31.py)', () => {
     expect(erg(plan(u('a', null, { phase: 'p' })), kat(ohne), 'K2')).toEqual(['offen']);
   });
 });
+
+describe('Grenzen der App (Review PR 2): keine Eingabe sprengt Speicher oder Rechenzeit', () => {
+  const ordner = path.join(HIER, 'komposition', 'beispiele');
+  const KAT: Katalog31 = Object.fromEntries(lies(path.join(ordner, 'bausteine.json')).bausteine.map((b: { id: string }) => [b.id, b]));
+
+  it('höchstens 500 Lernende, 500 gehen noch und schnell', () => {
+    const p = lies(path.join(ordner, '03-stationen.json'));
+    p.anfrage.anzahl = 20_000_000;
+    expect(() => K.pruefePlan(p, KAT)).toThrow(Fmt3KompositionFehler);
+    p.anfrage.anzahl = 500;
+    const t = Date.now();
+    K.pruefePlan(p, KAT);
+    expect(Date.now() - t).toBeLessThan(3000);
+  });
+
+  it('höchstens 50 Wiederholungen', () => {
+    const p = lies(path.join(ordner, '06-adaptiv.json'));
+    const suche = (n: any): any => (n?.art === 'flow.repeat' ? n : (n?.kinder || []).map(suche).find(Boolean));
+    suche(p.ablauf).anzahl.max = 10_000_000;
+    expect(() => K.pruefePlan(p, KAT)).toThrow(/höchstens 50 Wiederholungen/);
+  });
+});

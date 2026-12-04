@@ -41,10 +41,15 @@ export interface Textdauer {
   typisch: number;
 }
 
-// A clock time (6:40 min) is no minute statement: the number must not follow a colon or another digit.
-const MINUTEN = /(?<![:\d])(\d+)\s*(?:[–-]|bis)\s*(\d+)\s*(?:min\b|minuten)|(?<![:\d])(\d+)\s*(?:min\b|minuten)/i;
+// A clock time (6:40 min) is no minute statement: the number must not follow a colon or another digit. Decimals
+// (1,5 min) count with their value; hours count as 60 minutes.
+const ZAHL = '(\\d+(?:[.,]\\d+)?)';
+const EINHEIT = '(min\\b|minuten?\\b|stunden?\\b)';
+const MINUTEN = new RegExp(`(?<![:\\d.,])${ZAHL}\\s*(?:[–-]|bis)\\s*${ZAHL}\\s*${EINHEIT}|(?<![:\\d.,])${ZAHL}\\s*${EINHEIT}`, 'i');
 const RUNDEN = /(\d+)\s*(?:[–-]|bis)\s*(\d+)\s*runden|(\d+)\s*runden/i;
-const INSGESAMT = /insgesamt|gesamtdauer|gesamt\b/i;
+// "insgesamt" counts only right before the duration ("insgesamt 20–30 Minuten"), not anywhere in the step.
+const INSGESAMT = /(?:insgesamt|gesamtdauer|gesamt)\W*(?:\w+\W+){0,2}$/i;
+const zahl = (x: string) => Number(x.replace(',', '.'));
 
 /**
  * Liest die Minuten aus der Durchführung („Kurze Einarbeitung (5–10 min)“, „In 1–2 Minuten … (3–4 Runden)“).
@@ -63,9 +68,10 @@ export function textdauer(b: Pick<Baustein, 'durchfuehrung'>): Textdauer | null 
       continue;
     }
     genannt = true;
-    const lo = Number(m[1] ?? m[3]);
-    const hi = Number(m[2] ?? m[3]);
-    if (INSGESAMT.test(s)) return { min: lo, typisch: hi };
+    const faktor = /^stunde/i.test(m[3] ?? m[5]) ? 60 : 1;
+    const lo = Math.round(zahl(m[1] ?? m[4]) * faktor);
+    const hi = Math.round(zahl(m[2] ?? m[4]) * faktor);
+    if (INSGESAMT.test(s.slice(0, m.index))) return { min: lo, typisch: hi };
     const r = RUNDEN.exec(s);
     const rLo = r ? Number(r[1] ?? r[3]) : 1;
     const rHi = r ? Number(r[2] ?? r[3]) : 1;
@@ -78,10 +84,10 @@ export function textdauer(b: Pick<Baustein, 'durchfuehrung'>): Textdauer | null 
 export type Vorprodukt = 'text' | 'produkt';
 
 const SCHRITTE = (b: Pick<Baustein, 'durchfuehrung'>) => (b.durchfuehrung || []).map((s) => s.toLowerCase());
-const BRAUCHT_TEXT = /textentwurf|erstentwurf|entwürfe|eigene[nr]? text\b/;
+const BRAUCHT_TEXT = /textentwurf|erstentwurf|entwürfe|eigene[nr]? texte?\b/;
 const BRAUCHT_PRODUKT = /\bprodukte\b|\bplakate\b|peer-produkte|eigenes produkt/;
-const ERSTELLT_TEXT = /verfass|(?:text|entwurf|geschichte|dialog|brief|bericht)\w* (?:\w+ )?(?:schreiben|schreibt)|(?:schreiben|schreibt) (?:\w+ ){0,3}(?:text|entwurf|geschichte|dialog|brief|bericht)|schreibphase|niederschreiben/;
-const ERSTELLT_PRODUKT = /gestalt|erstell|anfertig|\bbau(?:en|t)\b|entwerf|\bausarbeit|zeichn|\bmal(?:en|t)\b|herstell|produkt entwickeln/;
+const ERSTELLT_TEXT = /\bverfass(?:en|t|e|st)\b|(?:text|entwurf|geschichte|dialog|brief|bericht)\w* (?:\w+ )?(?:schreiben|schreibt)|(?:schreiben|schreibt) (?:\w+ ){0,3}(?:text|entwurf|geschichte|dialog|brief|bericht)|schreibphase|niederschreiben/;
+const ERSTELLT_PRODUKT = /gestalt|erstell|anfertig|\bbau(?:en|t)\b|entwerf|\bausarbeit|\bzeichne[nt]?\b|\bzeichnung|\bmal(?:en|t)\b|herstell|produkt entwickeln/;
 
 /**
  * Vorprodukt, das die Methode voraussetzt: ein Schritt arbeitet mit einem Textentwurf oder mit Produkten, ohne dass ein
@@ -91,7 +97,7 @@ export function brauchtVorprodukt(b: Pick<Baustein, 'durchfuehrung'>): Vorproduk
   const s = SCHRITTE(b);
   for (let i = 0; i < s.length; i++) {
     const vorher = s.slice(0, i);
-    if (BRAUCHT_TEXT.test(s[i]) && !vorher.some((x) => ERSTELLT_TEXT.test(x)) && !/verfass/.test(s[i])) return 'text';
+    if (BRAUCHT_TEXT.test(s[i]) && !vorher.some((x) => ERSTELLT_TEXT.test(x)) && !ERSTELLT_TEXT.test(s[i])) return 'text';
     if (BRAUCHT_PRODUKT.test(s[i]) && !vorher.some((x) => ERSTELLT_PRODUKT.test(x)) && !ERSTELLT_PRODUKT.test(s[i])) return 'produkt';
   }
   return null;
@@ -181,14 +187,14 @@ function einsaetze(a: Arrangement, blocks: Map<string, Baustein>, kette?: Funkti
   return { plaetze, wiederkehr };
 }
 
-const fachbereichLabel = (data: FmtData, code: string) => {
+const fachbereichLabel = (data: Pick<FmtData, 'schemes'>, code: string) => {
   const s = data.schemes.find((x) => x.id === 'fachbereich');
   const werte = s ? s.werte || (s.gruppen || []).flatMap((g) => g.werte) : [];
   return werte.find((w) => w.id === code)?.label || code;
 };
 
 /** Prüft einen Ablaufvorschlag. Die Reihenfolge der Befunde folgt dem Ablauf, je Stelle in der Reihenfolge der Arten. */
-export function pruefeAblauf(a: Arrangement, data: FmtData, k: AblaufPruefKontext = {}): AblaufBefund[] {
+export function pruefeAblauf(a: Arrangement, data: Pick<FmtData, 'bausteine' | 'ketten' | 'schemes'>, k: AblaufPruefKontext = {}): AblaufBefund[] {
   const blocks = new Map(data.bausteine.map((b) => [b.kennung, b]));
   const kette = a.zieltyp ? data.ketten.find((x) => x.id === a.zieltyp) : undefined;
   const fb = a.kontext?.fachbereich;
@@ -241,7 +247,7 @@ export function pruefeAblauf(a: Arrangement, data: FmtData, k: AblaufPruefKontex
         text: `${stelle(p)} setzt ${VORPRODUKT_WORT[braucht]} voraus. Keine frühere Phase lässt ${braucht === 'text' ? 'ihn' : 'sie'} entstehen.`
       });
     }
-    erzeugtVorprodukt(p.b).forEach((x) => erzeugt.add(x));
+    erzeugteVorprodukte([p.node], blocks).forEach((x) => erzeugt.add(x));
 
     // zeit
     if (dauer < p.b.dauerMin) {

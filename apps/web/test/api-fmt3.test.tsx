@@ -80,12 +80,13 @@ describe('API-Seite: FMT 3.0 oben, Ablaufplanung darunter', () => {
       'GET /api/v3/beispiele',
       'GET /api/v3/openapi',
       'POST /api/v3/differenzierung/pruefen',
-      'POST /api/v3/baukasten/pruefen'
+      'POST /api/v3/baukasten/pruefen',
+      'POST /api/v3/auftrag/pruefen'
     ];
     expect(pfade).toEqual(soll);
     const baukasten = within(tabelle).getByText('POST /api/v3/baukasten/pruefen').closest('tr')!.textContent || '';
-    expect(baukasten).toContain('501');
-    expect(baukasten).toMatch(/Stufe 2/);
+    expect(baukasten).not.toContain('501');
+    expect(baukasten).toMatch(/Komposition 3\.1/);
     const fehler = screen.getByLabelText('Fehler FMT 3.0').textContent || '';
     expect(fehler).toContain('422');
     expect(fehler).toContain(FMT3_BEISPIEL_FEHLER.meldung);
@@ -136,7 +137,9 @@ describe('API-Seite: FMT 3.0 oben, Ablaufplanung darunter', () => {
       'fmt3_contract',
       'fmt3_features',
       'fmt3_method',
-      'fmt3_check_differentiation'
+      'fmt3_check_differentiation',
+      'fmt3_check_plan',
+      'fmt3_check_order'
     ]);
     for (const l of eintraege) {
       const satz = (l.textContent || '').split(' – ')[1] ?? '';

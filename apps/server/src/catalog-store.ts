@@ -97,6 +97,11 @@ export interface Fmt3Store {
   alleUngeprueft: boolean;
   /** Binnendifferenzierung (E50/F50) mit den Vokabularen actions und capabilities. */
   differenzierung: fmt3.Differenzierungspruefung;
+  /** Komposition 3.1 (K1–K16) und Planungsauftrag 3.2 (K17–K19), zustandslos. */
+  komposition: fmt3.Komposition31;
+  auftrag: ReturnType<typeof fmt3.erstelleAuftrag32>;
+  /** Bausteine der Methodendatenbank (Adapter baustein_aus_datenbank), Katalog für Plan- und Auftragsprüfung. */
+  katalog31: fmt3.Katalog31;
   /** Operative Varianten nach variant_id mit ihrer Methode (Namen in der kompakten Suchantwort). */
   variantenById: Map<string, { methode: fmt3.Methode3; variante: fmt3.OperativeVariante }>;
   /** Bedingungen der operativen Varianten nach ihrer Kennung (Vorbehalte des Methodenkatalogs im Klartext). */
@@ -126,6 +131,8 @@ export function loadFmt3Store(
     }
   }
   const begriffe = (id: string) => (data.vokabulare.find((v) => v.id === id)?.terms ?? []).map((t) => t.id);
+  const kompDaten = { aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities'), lernfunktionen: begriffe('legacy_learning_functions') };
+  const komposition = fmt3.erstelleKomposition31(kompDaten);
   return {
     data,
     bundle,
@@ -142,6 +149,9 @@ export function loadFmt3Store(
     modusStandard: fmt3.hatGepruefteAussagen(data.kuratiert) ? 'kuratiert' : 'streng',
     alleUngeprueft: fmt3.katalogAlleUngeprueft(data),
     differenzierung: fmt3.erstelleDifferenzierungspruefung({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities') }),
+    komposition,
+    auftrag: fmt3.erstelleAuftrag32(kompDaten),
+    katalog31: komposition.bausteineAusDatenbank({ methoden: data.methoden.filter((m) => !m.aufgegangenIn) } as never),
     variantenById,
     bedingungen
   };

@@ -221,3 +221,11 @@ describe('Auftrag 3.2: Regeln (aus test_auftrag32.py)', () => {
     expect(JSON.stringify(KAT)).toBe(vorher);
   });
 });
+
+describe('Grenzen der App (Review PR 2)', () => {
+  it('eine riesige Anzahl oder Spanne ist ein Eingabefehler, kein endloser Prüflauf', () => {
+    const a = (anzahl: unknown) => ({ angaben: [form('anzahl', anzahl), form('zeit', 20), form('handlungen', ['act.compare'])], ablauf: auftrag('S10').ablauf });
+    expect(fehler(() => pruefe(a(1_000_000_000) as Auftrag32))).toContain('Grenze der App');
+    expect(fehler(() => pruefe(a({ min: 450, max: 540 }) as Auftrag32))).toContain('Grenze der App');
+  });
+});

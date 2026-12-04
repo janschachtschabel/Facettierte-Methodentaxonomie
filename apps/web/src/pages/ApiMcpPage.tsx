@@ -189,7 +189,15 @@ export const FMT3_ENDPUNKTE: Array<[string, ReactNode]> = [
   [
     'POST /api/v3/baukasten/pruefen',
     <>
-      Antwortet mit HTTP <code>501</code>, bis Stufe 2 (Komposition, Regeln K1–K9) abgenommen ist.
+      Prüft einen Stundenplan nach Komposition 3.1 (Regeln K1–K9, Zeit, Übergänge). Körper: <code>plan</code>, optional{' '}
+      <code>bausteine</code> als eigener Katalog; ein ungültiger Plan antwortet mit HTTP <code>422</code>.
+    </>
+  ],
+  [
+    'POST /api/v3/auftrag/pruefen',
+    <>
+      Prüft einen Auftrag nach Auftrag 3.2: Phasen, Teilgruppen und Ressourcen gegen die Methoden. Körper:{' '}
+      <code>auftrag</code>, optional <code>bausteine</code>; ein ungültiger Auftrag antwortet mit HTTP <code>422</code>.
     </>
   ]
 ];
@@ -206,7 +214,9 @@ export const FMT3_MCP: Array<[string, ReactNode]> = [
   ['fmt3_contract', 'Liefert den Eingabevertrag mit allen Kategorien, Typen und erlaubten Werten.'],
   ['fmt3_features', 'Liefert die Merkmale mit Sicht, Träger, Werttyp, Beispiel und Gegenbeispiel.'],
   ['fmt3_method', 'Liefert einen Eintrag der Methodendatenbank mit allen Aussagen, ihrer Herkunft und ihrem Prüfstand.'],
-  ['fmt3_check_differentiation', 'Prüft Anpassungen für Teilgruppen nach E50 und nennt die drei Befunde und die Zielwirkung (F50).']
+  ['fmt3_check_differentiation', 'Prüft Anpassungen für Teilgruppen nach E50 und nennt die drei Befunde und die Zielwirkung (F50).'],
+  ['fmt3_check_plan', 'Prüft einen Stundenplan nach Komposition 3.1 (Regeln K1–K9) und nennt jeden Befund mit Regel.'],
+  ['fmt3_check_order', 'Prüft einen Auftrag nach Auftrag 3.2 mit Phasen, Teilgruppen und Ressourcen.']
 ];
 
 /** Rückfrage bei fehlender Lernhandlung, wörtlich aus ui_texte_3.1.json (rueckfragen.actions). */

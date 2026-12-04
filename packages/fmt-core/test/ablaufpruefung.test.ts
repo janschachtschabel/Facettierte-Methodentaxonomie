@@ -87,6 +87,11 @@ describe('Textdauer und Vorprodukt aus der Beschreibung der Methode', () => {
     expect(textdauer(blocks.get('blitz-anwendung')!)).toEqual({ min: 7, typisch: 9 });
     expect(textdauer(blocks.get('ampelspiel')!)).toBeNull();
     expect(textdauer({ durchfuehrung: ['Gesamtdauer insgesamt 20–30 Minuten', 'Auswerten'] })).toEqual({ min: 20, typisch: 30 });
+    // Review PR 2: eine Minute, Dezimalzahlen, Stunden, „insgesamt“ nur direkt vor der Dauer.
+    expect(textdauer({ durchfuehrung: ['1 Minute nachdenken'] })).toEqual({ min: 1, typisch: 1 });
+    expect(textdauer({ durchfuehrung: ['1,5 min vorstellen'] })).toEqual({ min: 2, typisch: 2 });
+    expect(textdauer({ durchfuehrung: ['Gruppenarbeit (1 Stunde)'] })).toEqual({ min: 60, typisch: 60 });
+    expect(textdauer({ durchfuehrung: ['Arbeiten (20 min)', 'Insgesamt drei Gruppen, danach 3 min Feedback'] })).toEqual({ min: 23, typisch: 23 });
   });
 
   it('erkennt Methoden, die einen Textentwurf oder Produkte voraussetzen', () => {
@@ -97,6 +102,9 @@ describe('Textdauer und Vorprodukt aus der Beschreibung der Methode', () => {
     // Verfasst ihren Entwurf selbst.
     expect(brauchtVorprodukt(blocks.get('ki-textfeedback')!)).toBeNull();
     expect(brauchtVorprodukt(blocks.get('ampelspiel')!)).toBeNull();
+    // Review PR 2: wer selbst schreibt, braucht keinen Entwurf; „eigene Texte“ ist ein Entwurf.
+    expect(brauchtVorprodukt({ durchfuehrung: ['Die Lernenden schreiben einen eigenen Text'] })).toBeNull();
+    expect(brauchtVorprodukt({ durchfuehrung: ['Lesen', 'Die Lernenden tauschen ihre eigenen Texte'] })).toBe('text');
   });
 
   it('erkennt, was eine Methode erzeugt', () => {
@@ -104,6 +112,10 @@ describe('Textdauer und Vorprodukt aus der Beschreibung der Methode', () => {
     expect(erzeugtVorprodukt(blocks.get('gestaltungsaufgabe-gruppen')!).has('produkt')).toBe(true);
     expect(erzeugtVorprodukt(blocks.get('entdeckendes-lernen')!).size).toBe(0);
     expect(erzeugtVorprodukt(blocks.get('vortrag-prompts')!).size).toBe(0);
+    // Review PR 2: bezeichnen, kennzeichnen und die Verfassung erzeugen nichts.
+    expect(erzeugtVorprodukt({ durchfuehrung: ['Die Lernenden bezeichnen die Teile', 'Sie kennzeichnen Fehler'] }).size).toBe(0);
+    expect(erzeugtVorprodukt({ durchfuehrung: ['Artikel der Verfassung lesen'] }).size).toBe(0);
+    expect(erzeugtVorprodukt({ durchfuehrung: ['Sie zeichnen eine Skizze'] }).has('produkt')).toBe(true);
   });
 });
 

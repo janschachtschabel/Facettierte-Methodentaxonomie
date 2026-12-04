@@ -106,6 +106,12 @@ export function wahr(x: unknown): boolean {
 /** a or b @internal */
 export const oder = <T>(a: any, b: T): any => (wahr(a) ? a : b);
 /** _ganzzahl der Referenz @internal */
+/**
+ * Grenzen der App (keine Regel der Referenz): sie schützen den Server vor Eingaben, die Speicher oder Rechenzeit
+ * sprengen (Review PR 2). Die Referenz rechnet jede endliche Zahl; reale Lerngruppen und Wiederholungen liegen weit darunter.
+ */
+export const KOMPOSITION_GRENZEN = { anzahl: 500, wiederholungen: 50 } as const;
+
 export const ganzzahl = (w: unknown, mindestens = 1): w is number => typeof w === 'number' && Number.isInteger(w) && w >= mindestens;
 /** sorted() über Texte @internal */
 export const sortiere = (xs: Iterable<string>): string[] => [...xs].sort(pyVergleich);
@@ -623,6 +629,9 @@ export function erstelleKomposition31Intern(daten: Komposition31Daten): Komposit
         if (!ganzzahl(hole(a, 'min')) || !ganzzahl(hole(a, 'max')) || a.min > a.max) {
           throw new Fehler(`${pfad}: Wiederholung braucht anzahl.min ≤ anzahl.max (F39, endlich)`);
         }
+        if (a.max > KOMPOSITION_GRENZEN.wiederholungen) {
+          throw new Fehler(`${pfad}: höchstens ${KOMPOSITION_GRENZEN.wiederholungen} Wiederholungen (Grenze der App)`);
+        }
       } else if (kinder.length < (['flow.parallel', 'flow.choice', 'flow.any_order'].includes(art) ? 2 : 1)) {
         throw new Fehler(`${pfad}: zu wenige Kinder`);
       }
@@ -758,6 +767,9 @@ export function erstelleKomposition31Intern(daten: Komposition31Daten): Komposit
   }
 
   function validiereAnfrage(a: any): void {
+    if (typeof hole(a, 'anzahl') === 'number' && a.anzahl > KOMPOSITION_GRENZEN.anzahl) {
+      throw new Fehler(`anzahl: höchstens ${KOMPOSITION_GRENZEN.anzahl} Lernende (Grenze der App)`);
+    }
     const ids = liste(hole(a, 'phasen', [])).map((p: any) => hole(p, 'id'));
     if (!ids.length || ids.length !== new Set(ids).size) throw new Fehler('phasen: mindestens eine, Kennungen eindeutig (K1)');
     for (const p of a.phasen) {

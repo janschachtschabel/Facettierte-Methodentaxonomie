@@ -1407,7 +1407,12 @@ ${materialPagesHtml}
  */
 function mitBegriff(text: string, options: ExportOptions): string {
   const wort = options.profil?.lehrende;
-  return wort && wort !== 'Lehrkraft' ? text.replace(/\bLehrkraft\b/g, wort) : text;
+  if (!wort || wort === 'Lehrkraft') return text;
+  // Only text between tags: attributes (href, src) stay as they are; a function keeps "$" in the word literal.
+  return text
+    .split(/(<[^>]*>)/)
+    .map((teil) => (teil.startsWith('<') ? teil : teil.replace(/\bLehrkraft\b/g, () => wort)))
+    .join('');
 }
 
 type ExportFn = (arr: Arrangement, blocksById: Map<string, Baustein>, validation: ValidationResult, options?: ExportOptions) => string;

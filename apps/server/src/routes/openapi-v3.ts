@@ -45,8 +45,8 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
       version: '3.2.8',
       description:
         'Suche 3.2.8 (Kern 3.0 mit Suchschicht 3.2: Lernort, Zweck, Verbindlichkeit, Gleichstand) mit Zusageklassen nach dem Eingabevertrag 3.0 und seiner Ergänzung 3.2, Binnendifferenzierung (E50/F50) und die Daten der ' +
-        'Taxonomie. Stufe 2 (Komposition) ist spezifiziert (regeln/baukasten_regeln_3.1.json), aber nicht umgesetzt; ' +
-        'POST /api/v3/baukasten/pruefen antwortet bis dahin mit 501. Keine Aussage über Lernwirksamkeit; ' +
+        'Taxonomie. Stufe 2: POST /api/v3/baukasten/pruefen prüft einen Kompositionsplan (Komposition 3.1, K1–K16), ' +
+        'POST /api/v3/auftrag/pruefen einen Planungsauftrag (3.2, K17–K19); beide geben keine Planzusage. Keine Aussage über Lernwirksamkeit; ' +
         (alleUngeprueft ? 'alle Katalogangaben sind derzeit ungeprüft. ' : 'den Prüfstand der Katalogangaben nennt jeder Eintrag (datengrundlage). ') +
         'Eingabefehler: HTTP 422 mit Fehlerobjekt.'
     },
@@ -114,13 +114,35 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
       },
       '/api/v3/baukasten/pruefen': {
         post: {
-          summary: 'Plan prüfen (Stufe 2)',
-          requestBody: { required: false, content: json({ type: 'object', description: 'composition_3.0.schema.json' }) },
-          responses: {
-            '501': {
-              description: 'noch nicht umgesetzt; Abnahmekriterien in regeln/baukasten_regeln_3.1.json. Für Anpassungen je Teilgruppe: /api/v3/differenzierung/pruefen'
-            }
-          }
+          summary: 'Kompositionsplan prüfen (Komposition 3.1, Regeln K1–K16)',
+          description:
+            'plan nach kompositionsplan_3.1.schema.json. Ohne bausteine gilt die Methodendatenbank (Adapter baustein_aus_datenbank, alles ungeprüft); ' +
+            'mitgeschickte Bausteine (baustein_3.1.schema.json) ergänzen oder ersetzen sie. Antwort nach baukasten_antwort_3.1.schema.json.',
+          requestBody: {
+            required: true,
+            content: json({
+              type: 'object',
+              required: ['plan'],
+              properties: { plan: { type: 'object' }, bausteine: { type: 'array', items: { type: 'object' } } }
+            })
+          },
+          responses: { ...ok('Befunde, Zeitplan und Zusagegrenze (baukasten_antwort_3.1)'), '413': fehler413, '415': fehler415, '422': fehler422, '429': fehler429 }
+        }
+      },
+      '/api/v3/auftrag/pruefen': {
+        post: {
+          summary: 'Planungsauftrag prüfen (Auftrag 3.2, Regeln K17–K19)',
+          description:
+            'auftrag nach planungsauftrag_3.2.schema.json, bausteine wie bei /api/v3/baukasten/pruefen. Antwort nach auftrag_antwort_3.2.schema.json.',
+          requestBody: {
+            required: true,
+            content: json({
+              type: 'object',
+              required: ['auftrag'],
+              properties: { auftrag: { type: 'object' }, bausteine: { type: 'array', items: { type: 'object' } } }
+            })
+          },
+          responses: { ...ok('Befunde des Auftrags (auftrag_antwort_3.2)'), '413': fehler413, '415': fehler415, '422': fehler422, '429': fehler429 }
         }
       },
       '/api/v3/beispiele': {

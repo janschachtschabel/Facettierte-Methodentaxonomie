@@ -19,7 +19,8 @@ import {
   type Arrangement,
   type MatchRequest,
   type ValidationResult,
-  FmtRequestError
+  FmtRequestError,
+  pruefeAblauf
 } from '@fmt/core';
 import { schemeValues, type CatalogStore } from '../catalog-store.js';
 import {
@@ -1088,6 +1089,15 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     skalenVorfilterung: classification.skalen,
     erkannteMatrixSignale: detectedTraits.signals,
     pruefung: matched.pruefung,
+    // Ablaufprüfung (Jan, 2026-12-04): Vorprodukt, Dauer, fachfremde Vorlage, Wiederholung, Phasenpassung; mit dem
+    // genannten Fach auch, ob es zum Fachbereich des Ablaufs passt.
+    ...(matched.modus === 'ablauf' && matched.arrangement
+      ? {
+          ablaufBefunde: pruefeAblauf(matched.arrangement, store.data, {
+            ...(args.fach?.trim() ? { titelFach: args.fach.trim(), titelFachbereich: store.matcher.lesen(args.fach).kriterien.fachbereich as string | undefined } : {})
+          })
+        }
+      : {}),
     verankert: matched.verankert || [],
     nichtVerankert: matched.nichtVerankert || [],
     // Helps named in the text: never a phase, they go to the phases in step 3 (hinweise says so).
