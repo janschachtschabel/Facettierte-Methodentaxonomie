@@ -51,6 +51,7 @@ import {
 import { bewegungsKette, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, ZIELART_NACH_HANDLUNG, type Kettenwahl } from './zielart.js';
 import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
 import { liesLernhandlungen } from './lernhandlung.js';
+import { liesTypisierung, TYP_LESEN_HINWEIS, type GeleseneTypisierung } from './typLesen.js';
 import { wiederkehrZeile } from './wiederkehr.js';
 
 const GRADE_ORDER: EvidenceGrade[] = ['A', 'B', 'C'];
@@ -210,6 +211,8 @@ export interface FmtMatcher {
     offen: string[];
     /** Subject named in the text, with its OEH URI (school subject or Destatis university subject). */
     fach?: DetectedSubject;
+    /** Einsatzzweck und Handlungsebene (Typisierung 3.2.9), nur für Filter und Hinweise. */
+    typisierung?: GeleseneTypisierung;
   };
   felder(): MatchFieldDef[];
   schema(): Record<string, unknown>;
@@ -1156,7 +1159,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const offen = FIELDS.filter((f) => f.stufe && !(f.feld in kriterien))
       .map((f) => f.feld)
       .filter((f) => !(f === 'zieltyp' && 'zielart' in kriterien) && !(f === 'zielart' && 'zieltyp' in kriterien));
-    return fach ? { kriterien, erkannt, offen, fach } : { kriterien, erkannt, offen };
+    // Typisierung 3.2.9: Zweck und Ebene neben den Kriterien, nie in ihnen (ändert die Rangfolge nicht).
+    const typisierung = liesTypisierung(tPos, kriterien, erkannt);
+    return fach ? { kriterien, erkannt, offen, fach, typisierung } : { kriterien, erkannt, offen, typisierung };
   }
 
   /** First need of the method the situation does not cover (bedarf.ts), or null. */
@@ -2600,7 +2605,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     try {
       const gelesen: ReturnType<typeof lesen> = given(anfrage.text)
         ? lesen(String(anfrage.text), given(anfrage.bildungsstufe) ? String(anfrage.bildungsstufe) : undefined)
-        : { kriterien: {}, erkannt: [], offen: [] };
+        : { kriterien: {}, erkannt: [], offen: [], typisierung: { zwecke: [] } };
       if (begleitGelesen?.codes.length) {
         gelesen.kriterien.begleitziel = begleitGelesen.codes;
         gelesen.erkannt.push({ feld: 'begleitziel', wert: begleitGelesen.codes, beleg: begleitGelesen.belege.join(', ') });
@@ -2772,6 +2777,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         erkannt: gelesen.erkannt,
         offen: FIELDS.filter((f) => f.stufe && !given(a[f.feld])).map((f) => f.feld),
         ...(gelesen.fach ? { fach: gelesen.fach } : {}),
+        ...(gelesen.typisierung && (gelesen.typisierung.zwecke.length || gelesen.typisierung.ebene)
+          ? { typisierung: { ...gelesen.typisierung, hinweis: TYP_LESEN_HINWEIS } }
+          : {}),
         ...(profilWahl ? { planungsprofil: profilWahl.profil.id } : {})
       };
       // Required details and what was assumed, read from the request as the caller sent it (before any assumed time).

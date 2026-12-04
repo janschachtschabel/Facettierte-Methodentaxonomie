@@ -61,6 +61,16 @@ describe('REST /api/v3/typisierung', () => {
     expect(r.json().erlaubt).toContain('ebene.stunde');
   });
 
+  it('Klassifikation und Zuordnung nennen Zweck und Ebene aus dem Text', async () => {
+    const text = 'Englisch Klasse 6, 26 Lernende, Vokabeln wiederholen und üben, 20 Minuten';
+    const k = (await app.inject({ method: 'POST', url: '/api/v1/classify', payload: { text } })).json();
+    expect(k.typisierung.zwecke[0].id).toBe('zweck.uebung');
+    expect(k.typisierung.ebene.id).toBe('ebene.phase');
+    expect(k.typisierung.hinweis).toMatch(/Rangfolge/);
+    const m = (await app.inject({ method: 'POST', url: '/api/v1/match', payload: { text } })).json();
+    expect(m.typisierung.zwecke[0].id).toBe('zweck.uebung');
+  });
+
   it('die Methodenliste nennt Art, Zwecke und Ebene', async () => {
     const l = (await get('/api/v3/methoden')).json();
     const b = l.find((m: { kennung: string }) => m.kennung === 'brainstorming');

@@ -3,6 +3,7 @@ import {
   DIFF_MATRIX_PERSONAS,
   FMT_GUARDRAILS,
   PFLICHTANGABEN_NAMEN,
+  TYP_LESEN_HINWEIS,
   einordnungInKetten,
   istHilfe,
   passungImArrangement,
@@ -86,6 +87,7 @@ export function klassifikationsAntwort(store: CatalogStore, text: string) {
   const cls = store.classifyText(text);
   // Required details the text leaves open (ask back) and the ones assumed (state them), as the matcher reads them.
   const pflichtangaben = store.matcher.zuordnen({ text }).pflichtangaben;
+  const typ = store.matcher.lesen(text).typisierung;
   const weiter =
     cls.kriterien.modus === 'phase'
       ? 'match_scenario (modus: "phase") oder search_methods aufrufen'
@@ -95,6 +97,8 @@ export function klassifikationsAntwort(store: CatalogStore, text: string) {
     ...cls,
     erkanntesFach: extracted.fach,
     erkanntesThema: extracted.thema,
+    // Typisierung 3.2.9: Zweck und Ebene aus dem Text, nur für Filter und Hinweise (ändert keine Rangfolge).
+    ...(typ && (typ.zwecke.length || typ.ebene) ? { typisierung: { ...typ, hinweis: TYP_LESEN_HINWEIS } } : {}),
     pflichtangaben,
     empfohlenerNaechsterSchritt: fehlt.length
       ? `Frage zuerst in einer kurzen Frage nach: ${fehlt.join(', ')}. Danach ${weiter}; nenne pflichtangaben.angenommen als Annahmen.`
