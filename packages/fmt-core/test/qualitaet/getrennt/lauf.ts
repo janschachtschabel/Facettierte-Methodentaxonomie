@@ -24,20 +24,33 @@ export function ladeGetrennt(root: string): Getrennt {
   return { gold, handlungenVon: (m) => h.get(m) ?? [] };
 }
 
+type Zaehler = Record<string, { ja: number; anwendbar: number }>;
 interface Summe {
   faelle: number;
   gut: number;
-  kriterien: Record<string, { ja: number; anwendbar: number }>;
+  kriterien: Zaehler;
+  /** dieselben Zahlen getrennt nach Form des Ergebnisses (Ablauf oder einzelne Phase) */
+  jeArt: Record<'ablauf' | 'phase', { faelle: number; gut: number; kriterien: Zaehler }>;
 }
+const leer = (): Zaehler => Object.fromEntries(KRITERIEN.map((k) => [k, { ja: 0, anwendbar: 0 }]));
 const summe = (us: ZuordnungsUrteil[]): Summe => {
-  const kriterien = Object.fromEntries(KRITERIEN.map((k) => [k, { ja: 0, anwendbar: 0 }]));
-  for (const u of us)
+  const kriterien = leer();
+  const jeArt = { ablauf: { faelle: 0, gut: 0, kriterien: leer() }, phase: { faelle: 0, gut: 0, kriterien: leer() } };
+  for (const u of us) {
+    const a = u.art === 'keins' ? undefined : jeArt[u.art];
+    if (a) {
+      a.faelle++;
+      if (u.gut) a.gut++;
+    }
     for (const k of KRITERIEN) {
       if (u.kriterien[k] === null) continue;
-      kriterien[k].anwendbar++;
-      if (u.kriterien[k]) kriterien[k].ja++;
+      for (const z of a ? [kriterien, a.kriterien] : [kriterien]) {
+        z[k].anwendbar++;
+        if (u.kriterien[k]) z[k].ja++;
+      }
     }
-  return { faelle: us.length, gut: us.filter((u) => u.gut).length, kriterien };
+  }
+  return { faelle: us.length, gut: us.filter((u) => u.gut).length, kriterien, jeArt };
 };
 const zaehle = (xs: string[]) => {
   const m = new Map<string, number>();

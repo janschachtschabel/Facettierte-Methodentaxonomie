@@ -4,39 +4,56 @@ Goldsatz 3.2.0: 199 Texte mit den Angaben, die im Text stehen (Entwicklerpaket F
 
 ## Aussage zur Qualität
 
-**Lesen: gut bei den Zahlen, blind für die Lernhandlung.** Zeit (92 %), Klassenstufe (92 %), Anzahl (79 %) und Fach (79 %) liest die App zuverlässig, und sie erfindet kaum etwas: 13 Angaben in 199 Texten, meist Auslegungen (siehe unten). Die Lernhandlung (F03) liest sie dagegen gar nicht. Sie fehlt in allen 156 Texten, die eine nennen, und ist im Goldsatz eine kritische Kategorie. Nach der Abnahmeregel der Referenz (`pruefe_leser_32.py`: nichts erfinden, nichts Kritisches verlieren) ist der Leser damit **nicht abnahmefähig**. Dazu kommen gut 30 seltene Kategorien, die die App nie liest: Austausch, Geräte, Risiko, Ausschluss, Teilgruppen und andere. Insgesamt trifft sie 58 % der verlangten Angaben.
+**Lesen: gut bei den Zahlen, blind für die Lernhandlung.**
+- Zeit (92 %), Klassenstufe (92 %), Fach (83 %) und Anzahl (79 %) liest die App zuverlässig.
+- Nach der Regel E der Referenz stehen 29 gelesene Angaben nicht so im Text:
+  - 13 betreffen Kategorien, die der Text gar nicht nennt.
+  - 16 haben einen anderen Wert als erwartet. Meist sind das Auslegungen (siehe unten).
+- Die Lernhandlung (F03) liest die App gar nicht. Sie fehlt in allen 156 Texten, die eine nennen, und ist im Goldsatz eine kritische Kategorie. Nach der Abnahmeregel der Referenz (`pruefe_leser_32.py`: nichts erfinden, nichts Kritisches verlieren) ist der Leser damit **nicht abnahmefähig**.
+- Dazu kommen gut 30 seltene Kategorien, die die App nie liest, etwa Austausch, Geräte, Risiko, Ausschluss und Teilgruppen.
+- Insgesamt trifft die App 58 % der verlangten Angaben.
 
-Die erfundenen und falsch gelesenen Werte sind meist Auslegungsfragen:
+Die abweichenden Werte sind meist Auslegungsfragen:
 - „4 Stunden“ liest die App als vier Schulstunden zu 45 Minuten (180 min), der Goldsatz als 240 min.
-- Mehrere Termine („4 mal 45 Minuten“, „6 mal 90 Minuten“) zählen nur einmal.
-- Bei einer Spanne („20 bis 45 Studierende“) nimmt die App die Obergrenze.
+- Mehrere Termine („4 mal 45 Minuten“) zählen nur einmal.
+- „Deutsch A2“ im VHS-Kurs wird zu Deutsch statt DaZ.
 
-**Fachnamen:** 67 % der Schreibweisen werden erkannt. Es fehlen vor allem Kürzel (Ma, De, E, Ch, Ph, Info, Reli, Ek, BK, SU, HSU), dazu „Technik“ und „Werte und Normen“. „Politik und Wirtschaft“ wird zu Wirtschaft.
+**Fachnamen:** 67 % der Schreibweisen werden erkannt.
+- Es fehlen vor allem Kürzel (Ma, De, E, Ch, Ph, Info, Reli, Ek, BK, SU, HSU) sowie „Technik“ und „Werte und Normen“.
+- „Politik und Wirtschaft“ wird zu Wirtschaft.
 
-**Zuordnung: solide, sobald eine Ablaufvorlage gewählt ist; die Lernhandlung allein wählt aber oft keine.** Sind die Werte vorgegeben, bestehen 48 % der Ergebnisse alle Prüfungen.
-- Wenn ein Ablauf entsteht, stimmt die Form fast immer: Zeitbudget 99 %, Validator 99 %, Ablaufprüfung ohne Warnung 100 %, kein fachfremdes Element 100 %.
-- Die Schwächen liegen an zwei Stellen:
-  - In 23 % aller Fälle entsteht trotz 30 Minuten oder mehr nur eine einzelne Phase. Die Lernhandlung (etwa erklären, lesen, Rückmeldung geben, das eigene Lernen steuern) führt zu keiner Ablaufvorlage.
-  - Nur in 53 % der Fälle enthält der Ablauf eine Methode mit der verlangten Lernhandlung, weil viele Methoden in der Datenbank noch keine Lernhandlung tragen.
+**Zuordnung: solide, sobald eine Ablaufvorlage gewählt ist; die Lernhandlung allein steuert aber zu wenig.** Bei vorgegebenen Werten bestehen 48 % der Ergebnisse alle Prüfungen.
 
-**Der Freitext liefert heute bessere Abläufe als die vorgegebenen Werte** (64 % gegenüber 48 %). Der Grund: Die Ablaufplanung stützt sich noch auf die älteren Signale aus dem Text (Zielart, Ansatz, Verben), die der Eingabevertrag nicht enthält. Von den 71 schlechten Ergebnissen aus dem Text gehen 24 auf das Lesen zurück: Aus den Werten wäre der Ablauf gut. Die übrigen 47 liegen an der Zuordnung, denn auch aus den Werten ist der Ablauf schlecht.
+Wenn ein Ablauf entsteht (95 Fälle), stimmt die Form:
+- Zeitbudget 99 %
+- Validator 99 %
+- keine Warnung der Ablaufprüfung 100 %
+- kein fachfremdes Element 100 %
 
-**Grenzen der Prüfung:** Der Goldsatz besteht aus konstruierten Texten einer Person, ohne Zweitprüfung. Die Kriterien sind automatisch prüfbar, sie sagen also nichts über die didaktische Güte; dafür braucht es eine Fachperson oder ein Bewertungsraster. Ein Teil der Lernhandlungen in den Methodendaten ist nur von einer KI geprüft.
+Die Schwächen liegen an zwei Stellen:
+- **Keine Ablaufvorlage:** In 45 Fällen mit 30 Minuten oder mehr entsteht nur eine einzelne Phase. Die Lernhandlung (etwa erklären, lesen, Rückmeldung geben, das eigene Lernen steuern) führt allein zu keiner Ablaufvorlage.
+- **Lernhandlung fehlt im Ablauf:** Nur in 56 % der Abläufe steckt eine Methode mit der verlangten Lernhandlung. An fehlenden Daten liegt das nicht, denn 313 von 314 Methoden tragen eine Lernhandlung und jede verlangte Handlung hat mindestens 9 Methoden. Es liegt an der Auswahl: Die Ablaufvorlage und ihre Schritte bestimmen die Kandidaten, die Lernhandlung ordnet sie nur nach.
+
+**Der Freitext liefert heute bessere Ergebnisse als die vorgegebenen Werte** (64 % gegenüber 48 %). Die Ablaufplanung stützt sich noch auf ältere Signale aus dem Text (Zielart, Ansatz, Verben), die der Eingabevertrag nicht enthält. Von den 71 schlechten Ergebnissen aus dem Text sind 24 aus den Werten gut, was auf das Lesen deutet. 47 sind auch aus den Werten schlecht, was auf die Zuordnung deutet. Das ist ein Hinweis, kein Beweis, weil der Text mehr Signale trägt als die Werte.
+
+**Grenzen der Prüfung:**
+- Der Goldsatz besteht aus konstruierten Texten einer Person, ohne Zweitprüfung.
+- Die Kriterien sind automatisch prüfbar und sagen nichts über die didaktische Güte. Dafür braucht es eine Fachperson oder ein Bewertungsraster.
+- Die Lernhandlungen der Methoden sind überwiegend nur von einer KI geprüft (643 von 726 Aussagen).
 
 **Hebel, nach Wirkung geordnet:**
 1. Die Lernhandlung aus dem Text lesen. Die Verben stehen mit Beleg im Goldsatz und können als Grundlage für eine Tabelle Verb → Lernhandlung dienen.
-2. Jede Lernhandlung auf eine Ablaufvorlage abbilden, damit auch die Lernhandlung allein einen Ablauf ergibt.
-3. Lernhandlung (F03) für die übrigen Methoden ergänzen. Das ist eine Datenerweiterung und braucht Freigabe.
-4. Kürzel der Fächer ergänzen.
-5. Mehrere Termine und die Bedeutung von „Stunden“ klären: Schulstunden oder Zeitstunden?
+2. Jede Lernhandlung auf eine Ablaufvorlage abbilden und in den Schritten bevorzugt Methoden mit der verlangten Lernhandlung wählen.
+3. Kürzel der Fächer ergänzen.
+4. Mehrere Termine und die Bedeutung von „Stunden“ klären: Schulstunden oder Zeitstunden?
 
 ## Ergebnis
 
-- **Lesen:** 58 % der verlangten Angaben getroffen (513 von 892), 13 erfundene Angaben, 207 kritische Angaben verloren. 31 von 199 Texten ohne Fehler (nur Übersehenes zählt nicht als Fehler).
+- **Lesen:** 58 % der verlangten Angaben getroffen (515 von 892). Nach der Regel E der Referenz 29 Angaben ohne Grundlage im Text, davon 13 in Kategorien, die der Text nicht nennt, und 16 mit anderem Wert. 207 kritische Angaben verloren. 31 von 199 Texten fehlerfrei (Übersehenes zählt nur, wenn es kritisch ist).
 - **Fachnamen:** 67 % erkannt (53 von 79).
-- **Zuordnung aus vorgegebenen Werten:** 48 % der Ergebnisse bestehen alle Prüfungen (96 von 199).
+- **Zuordnung aus vorgegebenen Werten:** 48 % der Ergebnisse bestehen alle Prüfungen (96 von 199; 95 Abläufe, 104 einzelne Phasen).
 - **Zuordnung aus dem Freitext (ganze Kette):** 64 % (128 von 199).
-- **Ursache schlechter Abläufe aus dem Text:** 24 am Lesen (aus den Werten gut, aus dem Text nicht), 47 an der Zuordnung (auch aus den Werten schlecht), 56 Fälle sind nur aus dem Text gut.
+- **Schlechte Ergebnisse aus dem Text:** in 24 Fällen ist das Ergebnis aus den Werten gut, aus dem Text nicht (Hinweis auf das Lesen); in 47 Fällen ist es auch aus den Werten schlecht (Hinweis auf die Zuordnung). 56 Fälle sind nur aus dem Text gut: der Text trägt Signale, die die Werte nicht haben, die Zuordnung ist also kein sauberer Vergleich mit perfektem Lesen.
 
 ## 1 Lesen je Kategorie
 
@@ -46,7 +63,7 @@ Die erfundenen und falsch gelesenen Werte sind meist Auslegungsfragen:
 | stufe | 168 | 154 | 1 | 13 | 0 | 92 % |
 | handlung | 156 | 0 | 0 | 156 | 0 | 0 % |
 | anzahl | 146 | 115 | 0 | 31 | 2 | 79 % |
-| fach | 92 | 74 | 3 | 15 | 3 | 80 % |
+| fach | 92 | 76 | 1 | 15 | 3 | 83 % |
 | austausch | 18 | 0 | 0 | 18 | 0 | 0 % |
 | handlung2 | 14 | 0 | 0 | 14 | 0 | 0 % |
 | termine | 10 | 1 | 0 | 9 | 0 | 10 % |
@@ -123,10 +140,8 @@ Kritisch verloren je Kategorie:
 | neu:T080 | Fachschule für Erzieher, 8 Studierende, kollegiale Fallberatung, 60 Minuten, sie geben Feedback | stufe | beruf | hochschule |
 | neu:T081 | Fachinformatiker, 24 Azubis, eduScrum über 5 mal 90 Minuten, Produkt herstellen, Wand vorhanden | zeit | 450 | 90 |
 | neu:T082 | Maurer, 12 Azubis, 45 Minuten, nein doch 90 Minuten, Mauerverband herstellen | zeit | 90 | 45 |
-| neu:T084 | Medizin 3. Semester, 8 Studierende, Siebensprung zu einem Fall, 120 Minuten, sie analysieren | fach | medizin | medizinallgemeinmedizin |
 | neu:T087 | BWL-Übung, 20 bis 45 Studierende, 60 Minuten, Gruppenpuzzle, erklären | anzahl | – | 45 |
 | neu:T089 | Maschinenbau Praktikum, 12 Studierende, 2 Messplätze, 3 mal 90 Minuten, messen | zeit | 270 | 90 |
-| neu:T091 | Germanistik-Seminar, 20 Studierende, erst Frage klären, dann recherchieren, 20 Tablets, 60 Minuten | fach | germanistik | germanistikdeutsch |
 | neu:T093 | Alphabetisierungskurs, 7 Erwachsene können nicht lesen, 30 Minuten, Wörter abrufen | faehigkeit_schreiben | – | false |
 | neu:T094 | VHS Kochkurs, 10 bis 12 Leute, 3 Stunden, Gerichte herstellen | zeit | 180 | 135 |
 | neu:T095 | Betriebliche Schulung, 30 Mitarbeitende, 20 Minuten Vortrag, danach Quiz 5 Minuten | zeit | 25 | 20 |
@@ -159,14 +174,16 @@ Kritisch verloren je Kategorie:
 
 Die Werte des Goldsatzes gehen als feste Felder in die Ablaufplanung, ohne Text. Dieselben Prüfungen laufen auf dem Ablauf aus dem Freitext.
 
-| Prüfung | aus Werten erfüllt | aus Text erfüllt | anwendbar (Werte) |
-|---|---:|---:|---:|
-| form | 77 % | 90 % | 199 |
-| gueltig | 99 % | 99 % | 95 |
-| zeit | 99 % | 94 % | 169 |
-| handlung | 53 % | 70 % | 156 |
-| pruefung | 100 % | 100 % | 95 |
-| fach | 100 % | 97 % | 95 |
+| Prüfung | aus Werten | davon Abläufe | davon einzelne Phasen | aus Text |
+|---|---:|---:|---:|---:|
+| form | 77 % (154/199) | 100 % (95/95) | 57 % (59/104) | 90 % (180/199) |
+| gueltig | 99 % (94/95) | 99 % (94/95) | – | 99 % (132/133) |
+| zeit | 99 % (168/169) | 99 % (83/84) | 100 % (85/85) | 94 % (159/169) |
+| handlung | 53 % (83/156) | 56 % (53/95) | 49 % (30/61) | 70 % (109/156) |
+| pruefung | 100 % (95/95) | 100 % (95/95) | – | 100 % (133/133) |
+| fach | 100 % (95/95) | 100 % (95/95) | – | 97 % (129/133) |
+
+Bei einer einzelnen Phase ist die Prüfung leichter: Zeit heißt, die erste Methode passt; Lernhandlung heißt, einer der ersten drei Vorschläge hat sie.
 
 Gründe, aus vorgegebenen Werten (Anzahl Abläufe):
 
@@ -186,5 +203,5 @@ Gründe, aus vorgegebenen Werten (Anzahl Abläufe):
 - keine Methode mit act.explain: 4
 - keine Methode mit act.describe: 2
 
-Angaben ohne Feld in der Ablaufplanung (gehen nicht in den Ablauf ein): austausch (18), handlung2 (14), geraete (10), lehrkraft_handlung (9), stufe (7), teilnahme_ort (6), risiko (5), wahl (5), aufgabenrahmen (5), teilgruppe_bewegung (5), struktur (4), nachweis_bezug (4), ausschluss (4), teilnahme_zeit (4), teilgruppe_hoeren (4), netz (4), nachweis_zweck (3), nachweis (3), netz_zuhause (2), geraete_nutzung (2), offenlegung (2), sprache_unterricht (2), lizenz (1), ziel_haltung (1), rechtsraum (1), faehigkeit_lesen (1), handlung_zuhause (1), zeit_zuhause (1), raum (1).
+Angaben ohne Feld in der Ablaufplanung (gehen nicht in den Ablauf ein; stufe = Elementarbereich, den die App bewusst nicht führt): austausch (18), handlung2 (14), geraete (10), lehrkraft_handlung (9), stufe (7), teilnahme_ort (6), risiko (5), wahl (5), aufgabenrahmen (5), teilgruppe_bewegung (5), struktur (4), nachweis_bezug (4), ausschluss (4), teilnahme_zeit (4), teilgruppe_hoeren (4), netz (4), nachweis_zweck (3), nachweis (3), netz_zuhause (2), geraete_nutzung (2), offenlegung (2), sprache_unterricht (2), lizenz (1), ziel_haltung (1), rechtsraum (1), faehigkeit_lesen (1), handlung_zuhause (1), zeit_zuhause (1), raum (1).
 

@@ -62,9 +62,9 @@ const FACH_KENNUNG: Record<string, string> = {
   kunsterziehung: 'kunst',
   rechtswissenschaft: 'jura'
 };
-/** Hochschulfächer (Destatis) tragen eine Unterteilung nach dem Komma („Medizin, Allgemeinmedizin“): es zählt der erste Teil. */
+/** Hochschulfächer (Destatis) tragen eine Unterteilung („Medizin (Allgemein-Medizin)“, „Germanistik/Deutsch“): es zählt der erste Teil. */
 export const fachKennung = (label: string) => {
-  const f = fold(label.split(',')[0]);
+  const f = fold(label.split(/[,(/]/)[0]);
   return FACH_KENNUNG[f] ?? f;
 };
 
@@ -141,9 +141,12 @@ export interface LeseErgebnis {
   gefunden: number;
   /** T: gefunden / verlangt */
   trefferquote: number;
+  /** gelesen, obwohl der Text die Kategorie nicht nennt (oder mit anderem Wert als erlaubt) */
   erfunden: number;
+  /** E nach pruefe_leser_32.py: jede gelesene Angabe ohne gleichen Wert unter angaben oder erlaubt (erfunden + falsch) */
+  eReferenz: number;
   kritischVerloren: number;
-  /** Fälle ohne erfundene, falsche und kritisch verlorene Angabe */
+  /** Fälle ohne erfundene, falsche und kritisch verlorene Angabe (Übersehenes zählt nur, wenn es kritisch ist) */
   faelleSauber: number;
   kategorien: Record<string, KategorieStand>;
   befunde: LeseBefund[];
@@ -204,6 +207,7 @@ export function bewerteLesen(gold: Goldsatz, lies: (text: string) => Angabe[]): 
     gefunden,
     trefferquote: verlangt ? gefunden / verlangt : 0,
     erfunden: befunde.filter((b) => b.art === 'erfunden').length,
+    eReferenz: befunde.filter((b) => b.art === 'erfunden' || b.art === 'falsch').length,
     kritischVerloren: befunde.filter((b) => b.art === 'kritisch_verloren').length,
     faelleSauber: sauber,
     kategorien,

@@ -27,15 +27,15 @@ export function bericht(e: GetrenntErgebnis): string {
     ''
   );
   z.push('## Ergebnis', '');
-  z.push(`- **Lesen:** ${pct(L.gefunden, L.verlangt)} der verlangten Angaben getroffen (${L.gefunden} von ${L.verlangt}), ${L.erfunden} erfundene Angaben, ${L.kritischVerloren} kritische Angaben verloren. ${L.faelleSauber} von ${L.faelle} Texten ohne Fehler (nur Übersehenes zählt nicht als Fehler).`);
+  z.push(`- **Lesen:** ${pct(L.gefunden, L.verlangt)} der verlangten Angaben getroffen (${L.gefunden} von ${L.verlangt}). Nach der Regel E der Referenz ${L.eReferenz} Angaben ohne Grundlage im Text, davon ${L.erfunden} in Kategorien, die der Text nicht nennt, und ${L.eReferenz - L.erfunden} mit anderem Wert. ${L.kritischVerloren} kritische Angaben verloren. ${L.faelleSauber} von ${L.faelle} Texten fehlerfrei (Übersehenes zählt nur, wenn es kritisch ist).`);
   z.push(`- **Fachnamen:** ${pct(e.fachnamen.treffer, e.fachnamen.gesamt)} erkannt (${e.fachnamen.treffer} von ${e.fachnamen.gesamt}).`);
   const W = e.zuordnung.ausWerten;
   const T = e.zuordnung.ausText;
-  z.push(`- **Zuordnung aus vorgegebenen Werten:** ${pct(W.gut, W.faelle)} der Ergebnisse bestehen alle Prüfungen (${W.gut} von ${W.faelle}).`);
+  z.push(`- **Zuordnung aus vorgegebenen Werten:** ${pct(W.gut, W.faelle)} der Ergebnisse bestehen alle Prüfungen (${W.gut} von ${W.faelle}; ${W.jeArt.ablauf.faelle} Abläufe, ${W.jeArt.phase.faelle} einzelne Phasen).`);
   z.push(`- **Zuordnung aus dem Freitext (ganze Kette):** ${pct(T.gut, T.faelle)} (${T.gut} von ${T.faelle}).`);
   const u = e.zuordnung.ursache;
   z.push(
-    `- **Ursache schlechter Abläufe aus dem Text:** ${u.lesen} am Lesen (aus den Werten gut, aus dem Text nicht), ${u.zuordnung} an der Zuordnung (auch aus den Werten schlecht), ${u.textBesser} Fälle sind nur aus dem Text gut.`,
+    `- **Schlechte Ergebnisse aus dem Text:** in ${u.lesen} Fällen ist das Ergebnis aus den Werten gut, aus dem Text nicht (Hinweis auf das Lesen); in ${u.zuordnung} Fällen ist es auch aus den Werten schlecht (Hinweis auf die Zuordnung). ${u.textBesser} Fälle sind nur aus dem Text gut: der Text trägt Signale, die die Werte nicht haben, die Zuordnung ist also kein sauberer Vergleich mit perfektem Lesen.`,
     ''
   );
 
@@ -58,12 +58,14 @@ export function bericht(e: GetrenntErgebnis): string {
 
   z.push('', '## 3 Zuordnung', '');
   z.push('Die Werte des Goldsatzes gehen als feste Felder in die Ablaufplanung, ohne Text. Dieselben Prüfungen laufen auf dem Ablauf aus dem Freitext.', '');
-  z.push('| Prüfung | aus Werten erfüllt | aus Text erfüllt | anwendbar (Werte) |', '|---|---:|---:|---:|');
+  const zelle = (x: { ja: number; anwendbar: number }) => (x.anwendbar ? `${pct(x.ja, x.anwendbar)} (${x.ja}/${x.anwendbar})` : '–');
+  z.push('| Prüfung | aus Werten | davon Abläufe | davon einzelne Phasen | aus Text |', '|---|---:|---:|---:|---:|');
   for (const k of Object.keys(W.kriterien))
-    z.push(`| ${k} | ${pct(W.kriterien[k].ja, W.kriterien[k].anwendbar)} | ${pct(T.kriterien[k].ja, T.kriterien[k].anwendbar)} | ${W.kriterien[k].anwendbar} |`);
+    z.push(`| ${k} | ${zelle(W.kriterien[k])} | ${zelle(W.jeArt.ablauf.kriterien[k])} | ${zelle(W.jeArt.phase.kriterien[k])} | ${zelle(T.kriterien[k])} |`);
+  z.push('', 'Bei einer einzelnen Phase ist die Prüfung leichter: Zeit heißt, die erste Methode passt; Lernhandlung heißt, einer der ersten drei Vorschläge hat sie.');
   z.push('', 'Gründe, aus vorgegebenen Werten (Anzahl Abläufe):', '');
   for (const [g, n] of e.zuordnung.gruendeWerte.slice(0, 15)) z.push(`- ${g}: ${n}`);
-  z.push('', `Angaben ohne Feld in der Ablaufplanung (gehen nicht in den Ablauf ein): ${e.zuordnung.ohneFeld.map(([k, n]) => `${k} (${n})`).join(', ')}.`, '');
+  z.push('', `Angaben ohne Feld in der Ablaufplanung (gehen nicht in den Ablauf ein; stufe = Elementarbereich, den die App bewusst nicht führt): ${e.zuordnung.ohneFeld.map(([k, n]) => `${k} (${n})`).join(', ')}.`, '');
   return z.join('\n') + '\n';
 }
 

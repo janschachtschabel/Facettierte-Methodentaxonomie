@@ -71,6 +71,8 @@ export function anfrageAusAngaben(angaben: Angabe[]): { anfrage: MatchRequest; o
 }
 
 export interface ZuordnungsUrteil {
+  /** Form des Ergebnisses: Ablauf, Vorschläge für eine Phase oder nichts */
+  art: 'ablauf' | 'phase' | 'keins';
   /** je Kriterium: true erfüllt, false verfehlt, null nicht anwendbar */
   kriterien: Record<Kriterium, boolean | null>;
   gut: boolean;
@@ -110,7 +112,7 @@ export function beurteile(r: MatchResult, soll: { zeit?: number; handlung?: stri
       k.handlung = vorschlaege.slice(0, 3).some((v) => handlungenVon(v.baustein).includes(soll.handlung!));
       if (!k.handlung) gruende.push(`keine Methode mit ${soll.handlung}`);
     }
-    return { kriterien: k, gut: Object.values(k).every((x) => x !== false), methoden: vorschlaege.slice(0, 3).map((v) => v.baustein), gruende };
+    return { art: vorschlaege.length ? 'phase' : 'keins', kriterien: k, gut: Object.values(k).every((x) => x !== false), methoden: vorschlaege.slice(0, 3).map((v) => v.baustein), gruende };
   }
   k.form = true;
   k.gueltig = Boolean(a.pruefung?.gueltig);
@@ -130,7 +132,7 @@ export function beurteile(r: MatchResult, soll: { zeit?: number; handlung?: stri
   k.fach = !bs.some((b) => b.art === 'fachfremd');
   if (!k.fach) gruende.push('fachfremde Methode oder Vorlage');
   const gut = Object.values(k).every((x) => x !== false);
-  return { kriterien: k, gut, methoden, gruende };
+  return { art: 'ablauf', kriterien: k, gut, methoden, gruende };
 }
 
 export interface FallUrteil {

@@ -3,7 +3,7 @@
  * Test hält die Untergrenzen des Stands vom 2026-12-04, damit eine Änderung am Leser oder an der Zuordnung sie nicht
  * unbemerkt unterschreitet. Steigt ein Wert, die Grenze im selben Commit anheben.
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, beforeAll } from 'vitest';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
@@ -35,7 +35,9 @@ describe('Bewertung nach pruefe_leser_32.py', () => {
     expect([r.verlangt, r.gefunden, r.erfunden, r.kritischVerloren]).toEqual([2, 1, 1, 1]);
     expect(r.kategorien.handlung.uebersehen).toBe(1);
     const f = bewerteLesen(gold, () => [['zeit', 90], ['handlung', 'act.recall']]);
-    expect([f.gefunden, f.kategorien.zeit.falsch, f.faelleSauber]).toEqual([1, 1, 0]);
+    expect([f.gefunden, f.kategorien.zeit.falsch, f.eReferenz, f.faelleSauber]).toEqual([1, 1, 1, 0]);
+    // Ein erlaubter Schluss mit anderem Wert ist erfunden.
+    expect(bewerteLesen(gold, () => [['fach', 'physik']]).erfunden).toBe(1);
   });
 
   it('liest die Klassenstufe aus dem Beleg und das Fach wie das Feld „Fach“', () => {
@@ -55,17 +57,20 @@ describe('Bewertung nach pruefe_leser_32.py', () => {
 });
 
 describe('Untergrenzen (Stand 2026-12-04)', () => {
-  const e = pruefeGetrennt(M, G);
+  let e: ReturnType<typeof pruefeGetrennt>;
+  beforeAll(() => {
+    e = pruefeGetrennt(M, G);
+  }, 120000);
   it('Lesen', () => {
     expect(e.lesen.faelle).toBe(199);
     expect(e.lesen.gefunden).toBeGreaterThanOrEqual(UNTERGRENZEN.gefunden);
-    expect(e.lesen.erfunden).toBeLessThanOrEqual(UNTERGRENZEN.erfundenHoechstens);
+    expect(e.lesen.eReferenz).toBeLessThanOrEqual(UNTERGRENZEN.erfundenHoechstens);
     expect(e.fachnamen.treffer).toBeGreaterThanOrEqual(UNTERGRENZEN.fachnamen);
   });
   it('Zuordnung', () => {
     expect(e.zuordnung.ausWerten.gut).toBeGreaterThanOrEqual(UNTERGRENZEN.ausWerten);
     expect(e.zuordnung.ausText.gut).toBeGreaterThanOrEqual(UNTERGRENZEN.ausText);
   });
-}, 120000);
+});
 
-const UNTERGRENZEN = { gefunden: 513, erfundenHoechstens: 13, fachnamen: 53, ausWerten: 96, ausText: 128 };
+const UNTERGRENZEN = { gefunden: 515, erfundenHoechstens: 29, fachnamen: 53, ausWerten: 96, ausText: 128 };
