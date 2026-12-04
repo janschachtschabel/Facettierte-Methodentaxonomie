@@ -177,6 +177,258 @@
    "review": "unreviewed",
    "status": "abgeleitet",
    "quelle": "app-2.1@633e460:deliberation.json#reichweite"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.organization",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:deliberation.json#steuerung.organisation",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:deliberation.json#steuerung.lernweg",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.content",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:deliberation.json#steuerung.inhalt",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.uniform",
+    "wert_2_1": "uniform"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:deliberation.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "sequencing_patterns",
+    "wert": "seq.instruction_first",
+    "wert_2_1": "instruktion-vor-problem"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:deliberation.json#sequenz",
+   "seit": "3.1.0"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "sequencing_patterns",
+    "wert": "seq.blocked",
+    "wert_2_1": "geblockt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:deliberation.json#sequenz",
+   "seit": "3.1.0"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "sequencing_patterns",
+    "wert": "seq.massed",
+    "wert_2_1": "massiert"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:deliberation.json#sequenz",
+   "seit": "3.1.0"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.prior_knowledge_activated",
+    "wert_2_1": "vorwissen-aktiviert",
+    "lage": "vorher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:deliberation.json#vorbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.concept_secured",
+    "wert_2_1": "konzept-gesichert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:deliberation.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.transfer_shown",
+    "wert_2_1": "transfer-gezeigt",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:deliberation.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.judge",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.negotiate",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.read",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F20",
+   "wert": {
+    "condition": "positive_interdependence",
+    "mechanism": "gemeinsame Empfehlung der Gruppe mit Minderheitenvotum"
+   },
+   "rolle": "bedingung",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F49",
+   "wert": {
+    "kind": "context.simulated",
+    "reference_practice": "Bürgerrat",
+    "relevant_deviations": "ausgeloste Gruppen beraten ohne politische Wirkung"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F52",
+   "wert": {
+    "local_label": "Politik"
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F52",
+   "wert": {
+    "local_label": "Gesellschaftslehre"
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
   }
  ],
  "vorschlaege_2_2": {
@@ -255,23 +507,30 @@
      "value": [
       "funktion:verstehen",
       "funktion:problemloesen",
-      "darstellung:symbolisch"
+      "darstellung:symbolisch",
+      "rahmen:fall"
      ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.3",
+      "ki_pruefung_3.2.7",
       "repo:deliberation.json"
      ],
      "coverage": "complete"
     },
     {
      "key": "choice_options",
-     "value": [],
+     "value": [
+      "reihenfolge"
+     ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.3",
+      "ki_pruefung_3.2.7",
       "repo:deliberation.json"
      ],
      "coverage": "complete"
@@ -317,6 +576,34 @@
      "review": "unreviewed",
      "source_refs": [
       "repo:deliberation.json"
+     ],
+     "coverage": "complete"
+    },
+    {
+     "key": "actions",
+     "value": [
+      {
+       "actor": "learners",
+       "action": "act.judge",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.negotiate",
+       "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.read",
+       "object": "param:gegenstand"
+      }
+     ],
+     "scope": {},
+     "state": "known",
+     "review": "unreviewed",
+     "source_refs": [
+      "ki_kuration_3.2.2",
+      "ki_pruefung_3.2.7"
      ],
      "coverage": "complete"
     }
@@ -378,6 +665,164 @@
   "F14 Obergrenze prüfen (Verdacht Standardwert)",
   "Vorschlag 2.2 weicht ab bei raumbedarf: fachlich entscheiden",
   "Fach- oder Stufenausschluss aus 2.1/2.2 prüfen (in 3.0 Hinweis, keine Suchbedingung)",
-  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
- ]
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+  "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+ ],
+ "komposition": {
+  "konstitutiv": [],
+  "kernkomponenten_vorschlag": [
+   {
+    "kennung": "dossier",
+    "name": "Ausgewogene Sachgrundlage vor der Beratung",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "abwaegung",
+    "name": "Begründete Empfehlung statt bloßer Abstimmung",
+    "review": "unreviewed"
+   }
+  ],
+  "plaetze": [],
+  "rahmen": null,
+  "schritte_2_1": [
+   "Ausgewogene Fakten- und Perspektiven-Dossiers einführen",
+   "In gelosten Kleingruppen Argumente, Werte und Folgen abwägen",
+   "Gemeinsame Handlungsempfehlung mit Minderheitenvotum formulieren",
+   "Empfehlungen im Plenum vergleichen und begründen"
+  ],
+  "variantennamen_2_1": []
+ },
+ "abgeloeste_merkmale": [
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:deliberation.json#steuerung.sozial",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:deliberation.json#steuerung.bewertung",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  }
+ ],
+ "ki_kuration": {
+  "status": "ki_geprueft",
+  "review": "unreviewed",
+  "pruefung": "ki_pruefung_3.2.7",
+  "pruefer": "KI (keine Fachperson, K-3)",
+  "baustein_3_2_2": {
+   "handlungen": [
+    "act.read",
+    "act.judge",
+    "act.negotiate"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "plenum (lernendengeleitet)"
+   ],
+   "gruppe": {
+    "min": 10,
+    "max": 35
+   },
+   "dauer": {
+    "min": 45,
+    "typisch": 90
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 4,
+     "max": 6
+    },
+    "regel": "zufaellig"
+   },
+   "produziert": [
+    {
+     "id": "empfehlung",
+     "reichweite": "gemeinsam"
+    }
+   ]
+  },
+  "schritte_3_2_5": [
+   {
+    "nr": 1,
+    "text": "Ausgewogene Fakten- und Perspektiven-Dossiers einführen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.read"
+    ],
+    "afb": 1,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 2,
+    "text": "In gelosten Kleingruppen Argumente, Werte und Folgen abwägen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.judge",
+     "act.negotiate"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 3,
+    "text": "Gemeinsame Handlungsempfehlung mit Minderheitenvotum formulieren",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.negotiate",
+     "act.create",
+     "act.justify"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 4,
+    "text": "Empfehlungen im Plenum vergleichen und begründen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.compare",
+     "act.justify"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   }
+  ],
+  "suche_3_2_6": {
+   "zweck_bewertung": false,
+   "feine_lernhandlungen": []
+  }
+ }
 }

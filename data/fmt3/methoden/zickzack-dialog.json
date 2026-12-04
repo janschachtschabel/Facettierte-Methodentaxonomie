@@ -18,7 +18,8 @@
    "rolle": "angebot",
    "review": "unreviewed",
    "status": "vorschlag",
-   "quelle": "vorschlag:2.3-handlungsart"
+   "quelle": "vorschlag:2.3-handlungsart",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
   },
   {
    "merkmal": "F14",
@@ -205,6 +206,183 @@
    "review": "unreviewed",
    "status": "abgeleitet",
    "quelle": "app-2.1@633e460:zickzack-dialog.json#reichweite"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.organization",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:zickzack-dialog.json#steuerung.organisation",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:zickzack-dialog.json#steuerung.lernweg",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.content",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:zickzack-dialog.json#steuerung.inhalt",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:zickzack-dialog.json#steuerung.sozial",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.udl",
+    "wert_2_1": "udl"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:zickzack-dialog.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.content",
+    "wert_2_1": "diff-inhalt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:zickzack-dialog.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.initial_unsecured",
+    "wert_2_1": "erstwissen-ungesichert",
+    "lage": "vorher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:zickzack-dialog.json#vorbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.knowledge_consolidated",
+    "wert_2_1": "wissen-konsolidiert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:zickzack-dialog.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F03",
+   "wert": "act.ask",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_3.2.2",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F21",
+   "wert": "support.scaffold",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F52",
+   "wert": {
+    "local_label": "Fremdsprachen"
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F52",
+   "wert": {
+    "local_label": "Deutsch als Zweitsprache"
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
   }
  ],
  "vorschlaege_2_2": {
@@ -256,12 +434,19 @@
        "actor": "learners",
        "action": "act.explain",
        "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.ask",
+       "object": "param:gegenstand"
       }
      ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.2",
+      "ki_pruefung_3.2.7",
       "vorschlag:2.3-handlungsart"
      ],
      "coverage": "complete"
@@ -421,6 +606,136 @@
  "kuration_offen": [
   "F03 prüfen: nur Vorschlag aus der Handlungsart 2.3",
   "Vorschlag 2.2 weicht ab bei raumbedarf, schriftbedarf: fachlich entscheiden",
-  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
- ]
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+  "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+ ],
+ "komposition": {
+  "konstitutiv": [],
+  "kernkomponenten_vorschlag": [
+   {
+    "kennung": "gegenueberreihen",
+    "name": "Zwei einander zugewandte Reihen (A und B)",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "zickzackkette",
+    "name": "Fortlaufende Frage-Antwort-Kette diagonal durch beide Reihen (A1 → B1 → A2 → B2 …)",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "redehilfen",
+    "name": "Sichtbare Redemittel zur Verständnissicherung und Rückfrage",
+    "review": "unreviewed"
+   }
+  ],
+  "plaetze": [],
+  "rahmen": null,
+  "schritte_2_1": [
+   "Lerngruppe in zwei gegenüberliegende Reihen A und B (je 4–8 Personen) aufteilen; Redemittel sichtbar anbringen",
+   "Person A1 richtet eine Frage, These oder Aufgabe an B1; B1 antwortet und gibt einen neuen Impuls an A2 weiter",
+   "Die Kette läuft im Zickzack bis zum Ende der Reihe und ggf. mit neuer Rolle zurück",
+   "Nach einem Durchgang kurz sprachliche/fachliche Rückmeldung geben und eine schnellere zweite Runde starten"
+  ],
+  "variantennamen_2_1": [
+   "Mehrere parallele Kleinketten (je 6–8 Personen) bei großen Klassen, damit niemand lange warten muss"
+  ]
+ },
+ "abgeloeste_merkmale": [
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:zickzack-dialog.json#steuerung.bewertung",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  }
+ ],
+ "ki_kuration": {
+  "status": "ki_geprueft",
+  "review": "unreviewed",
+  "pruefung": "ki_pruefung_3.2.7",
+  "pruefer": "KI (keine Fachperson, K-3)",
+  "baustein_3_2_2": {
+   "handlungen": [
+    "act.explain",
+    "act.ask"
+   ],
+   "braucht": [
+    "cap.hear_spoken"
+   ],
+   "sozialform": [
+    "paar",
+    "plenum (lehrergeleitet)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 24
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 15
+   },
+   "granularitaet": "activity"
+  },
+  "schritte_3_2_5": [
+   {
+    "nr": 1,
+    "text": "Lerngruppe in zwei gegenüberliegende Reihen A und B (je 4–8 Personen) aufteilen; Redemittel sichtbar anbringen",
+    "akteur": "organisation",
+    "handlungen": [],
+    "afb": null,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 2,
+    "text": "Person A1 richtet eine Frage, These oder Aufgabe an B1; B1 antwortet und gibt einen neuen Impuls an A2 weiter",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.ask",
+     "act.explain"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 3,
+    "text": "Die Kette läuft im Zickzack bis zum Ende der Reihe und ggf. mit neuer Rolle zurück",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.ask",
+     "act.explain"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 4,
+    "text": "Nach einem Durchgang kurz sprachliche/fachliche Rückmeldung geben und eine schnellere zweite Runde starten",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.monitor_adjust"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   }
+  ],
+  "suche_3_2_6": {
+   "zweck_bewertung": false,
+   "feine_lernhandlungen": []
+  }
+ }
 }

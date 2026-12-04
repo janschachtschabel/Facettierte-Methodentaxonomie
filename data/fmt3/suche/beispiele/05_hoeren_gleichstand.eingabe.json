@@ -1,0 +1,13 @@
+{
+ "id": "S327-05",
+ "absicht": "zielpassung",
+ "text": "Französisch Klasse 7, 24 Lernende im Klassenraum, 45 Minuten Hörverstehen mit einem Audiotext.",
+ "angaben": {
+  "handlung": "act.listen_watch",
+  "fach": "franzoesisch",
+  "stufe": "sek1-7",
+  "anzahl": 24,
+  "zeit": 45,
+  "lernort": "klassenraum"
+ }
+}

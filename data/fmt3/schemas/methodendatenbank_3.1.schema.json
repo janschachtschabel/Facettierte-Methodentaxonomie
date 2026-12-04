@@ -1,0 +1,1127 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fmt:methodendatenbank:3.1.0",
+ "title": "FMT-Methodendatenbank 3.1",
+ "type": "object",
+ "required": [
+  "id",
+  "version",
+  "grundlage",
+  "zaehlung",
+  "methoden",
+  "rahmen"
+ ],
+ "$defs": {
+  "knoten": {
+   "oneOf": [
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[^/]+$"
+      },
+      "phase": {
+       "type": "string",
+       "minLength": 1
+      },
+      "art": {
+       "const": "verwendung"
+      },
+      "baustein": {
+       "type": "string",
+       "minLength": 1
+      },
+      "version": {
+       "type": "string",
+       "minLength": 1
+      },
+      "bindung": {
+       "type": "object",
+       "properties": {
+        "dauer": {
+         "type": "object",
+         "properties": {
+          "min": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "typisch": {
+           "type": "integer",
+           "minimum": 1
+          }
+         },
+         "required": [],
+         "additionalProperties": false,
+         "minProperties": 1
+        },
+        "gruppierung": {
+         "type": "object",
+         "properties": {
+          "groesse": {
+           "type": "object",
+           "properties": {
+            "min": {
+             "type": "integer",
+             "minimum": 1
+            },
+            "max": {
+             "type": "integer",
+             "minimum": 1
+            }
+           },
+           "required": [
+            "min",
+            "max"
+           ],
+           "additionalProperties": false
+          },
+          "regel": {
+           "enum": [
+            "zufaellig",
+            "heterogen",
+            "homogen",
+            "frei",
+            "neu_mischen",
+            "zurueck_zu"
+           ]
+          },
+          "bezug": {
+           "type": "string",
+           "minLength": 1
+          },
+          "themen": {
+           "type": "integer",
+           "minimum": 1
+          }
+         },
+         "required": [
+          "groesse"
+         ],
+         "additionalProperties": false
+        },
+        "ressourcen": {
+         "type": "object",
+         "additionalProperties": {
+          "type": "object",
+          "properties": {
+           "menge": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "je": {
+            "enum": [
+             "plan",
+             "person",
+             "gruppe"
+            ]
+           }
+          },
+          "required": [
+           "menge",
+           "je"
+          ],
+          "additionalProperties": false
+         }
+        },
+        "sozialform": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "minLength": 1
+         }
+        },
+        "material": {},
+        "gruppe": {
+         "type": "object",
+         "properties": {
+          "min": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "max": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          }
+         },
+         "required": [
+          "min"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "required": [],
+       "additionalProperties": false
+      },
+      "beteiligung": {
+       "enum": [
+        "ausfuehren",
+        "beobachten"
+       ]
+      },
+      "lernfunktion": {
+       "type": "string",
+       "pattern": "^function\\."
+      },
+      "belegung": {
+       "type": "object",
+       "additionalProperties": {
+        "$ref": "#/$defs/knoten"
+       },
+       "minProperties": 1
+      },
+      "phasen": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "string",
+        "minLength": 1
+       },
+       "minProperties": 1
+      }
+     },
+     "required": [
+      "id",
+      "art",
+      "baustein"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[^/]+$"
+      },
+      "phase": {
+       "type": "string",
+       "minLength": 1
+      },
+      "art": {
+       "const": "flow.sequence"
+      },
+      "kinder": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/knoten"
+       },
+       "minItems": 1
+      }
+     },
+     "required": [
+      "id",
+      "art",
+      "kinder"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[^/]+$"
+      },
+      "phase": {
+       "type": "string",
+       "minLength": 1
+      },
+      "art": {
+       "const": "flow.parallel"
+      },
+      "modus": {
+       "enum": [
+        "teilgruppen",
+        "aufteilung",
+        "rotation"
+       ]
+      },
+      "zuweisung": {
+       "type": "object",
+       "additionalProperties": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        },
+        "minItems": 1
+       }
+      },
+      "kinder": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/knoten"
+       },
+       "minItems": 2
+      }
+     },
+     "required": [
+      "id",
+      "art",
+      "modus",
+      "kinder"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[^/]+$"
+      },
+      "phase": {
+       "type": "string",
+       "minLength": 1
+      },
+      "art": {
+       "const": "flow.choice"
+      },
+      "entscheidet": {
+       "enum": [
+        "lehrkraft",
+        "lernende",
+        "gemeinsam"
+       ]
+      },
+      "bedingung": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinder": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/knoten"
+       },
+       "minItems": 2
+      }
+     },
+     "required": [
+      "id",
+      "art",
+      "entscheidet",
+      "kinder"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[^/]+$"
+      },
+      "phase": {
+       "type": "string",
+       "minLength": 1
+      },
+      "art": {
+       "const": "flow.repeat"
+      },
+      "anzahl": {
+       "type": "object",
+       "properties": {
+        "min": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "max": {
+         "type": "integer",
+         "minimum": 1
+        }
+       },
+       "required": [
+        "min",
+        "max"
+       ],
+       "additionalProperties": false
+      },
+      "entscheidet": {
+       "enum": [
+        "lehrkraft",
+        "lernende",
+        "gemeinsam"
+       ]
+      },
+      "abstand_tage": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "kinder": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/knoten"
+       },
+       "minItems": 1,
+       "maxItems": 1
+      }
+     },
+     "required": [
+      "id",
+      "art",
+      "anzahl",
+      "kinder"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[^/]+$"
+      },
+      "phase": {
+       "type": "string",
+       "minLength": 1
+      },
+      "art": {
+       "const": "flow.select"
+      },
+      "min": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "max": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "entscheidet": {
+       "enum": [
+        "lehrkraft",
+        "lernende",
+        "gemeinsam"
+       ]
+      },
+      "bedingung": {
+       "type": "string",
+       "minLength": 1
+      },
+      "kinder": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/knoten"
+       },
+       "minItems": 1
+      }
+     },
+     "required": [
+      "id",
+      "art",
+      "min",
+      "max",
+      "entscheidet",
+      "kinder"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[^/]+$"
+      },
+      "phase": {
+       "type": "string",
+       "minLength": 1
+      },
+      "art": {
+       "const": "flow.any_order"
+      },
+      "entscheidet": {
+       "enum": [
+        "lehrkraft",
+        "lernende",
+        "gemeinsam"
+       ]
+      },
+      "kinder": {
+       "type": "array",
+       "items": {
+        "$ref": "#/$defs/knoten"
+       },
+       "minItems": 2
+      }
+     },
+     "required": [
+      "id",
+      "art",
+      "entscheidet",
+      "kinder"
+     ],
+     "additionalProperties": false
+    },
+    {
+     "type": "object",
+     "properties": {
+      "id": {
+       "type": "string",
+       "pattern": "^[^/]+$"
+      },
+      "phase": {
+       "type": "string",
+       "minLength": 1
+      },
+      "art": {
+       "const": "platz"
+      },
+      "name": {
+       "type": "string",
+       "minLength": 1
+      },
+      "lernfunktion": {
+       "type": "array",
+       "items": {
+        "type": "string",
+        "pattern": "^function\\."
+       },
+       "uniqueItems": true
+      },
+      "granularitaet": {
+       "enum": [
+        "activity",
+        "sequence",
+        "programme"
+       ]
+      },
+      "pflicht": {
+       "type": "boolean"
+      }
+     },
+     "required": [
+      "id",
+      "art"
+     ],
+     "additionalProperties": false
+    }
+   ]
+  }
+ },
+ "properties": {
+  "version": {
+   "const": "3.1.0"
+  },
+  "rahmen": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string",
+      "minLength": 1
+     },
+     "version": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "handlungen": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^act\\."
+      }
+     },
+     "braucht": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^cap\\."
+      }
+     },
+     "dauer": {
+      "type": "object",
+      "properties": {
+       "min": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "typisch": {
+        "type": "integer",
+        "minimum": 1
+       }
+      },
+      "required": [],
+      "additionalProperties": false,
+      "minProperties": 1
+     },
+     "gruppierung": {
+      "type": "object",
+      "properties": {
+       "groesse": {
+        "type": "object",
+        "properties": {
+         "min": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "max": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "required": [
+         "min",
+         "max"
+        ],
+        "additionalProperties": false
+       },
+       "regel": {
+        "enum": [
+         "zufaellig",
+         "heterogen",
+         "homogen",
+         "frei",
+         "neu_mischen",
+         "zurueck_zu"
+        ]
+       },
+       "bezug": {
+        "type": "string",
+        "minLength": 1
+       },
+       "themen": {
+        "type": "integer",
+        "minimum": 1
+       }
+      },
+      "required": [
+       "groesse"
+      ],
+      "additionalProperties": false
+     },
+     "ressourcen": {
+      "type": "object",
+      "additionalProperties": {
+       "type": "object",
+       "properties": {
+        "menge": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "je": {
+         "enum": [
+          "plan",
+          "person",
+          "gruppe"
+         ]
+        }
+       },
+       "required": [
+        "menge",
+        "je"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "sozialform": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "material": {},
+     "gruppe": {
+      "type": "object",
+      "properties": {
+       "min": {
+        "type": "integer",
+        "minimum": 1
+       },
+       "max": {
+        "type": [
+         "integer",
+         "null"
+        ]
+       }
+      },
+      "required": [
+       "min"
+      ],
+      "additionalProperties": false
+     },
+     "konsumiert": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "produziert": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "id": {
+         "type": "string",
+         "minLength": 1
+        },
+        "reichweite": {
+         "enum": [
+          "eigen",
+          "gemeinsam"
+         ]
+        }
+       },
+       "required": [
+        "id",
+        "reichweite"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "konstitutiv": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "review": {
+      "enum": [
+       "reviewed",
+       "unreviewed"
+      ]
+     },
+     "herkunft": {
+      "type": "string",
+      "minLength": 1
+     },
+     "granularitaet": {
+      "enum": [
+       "activity",
+       "sequence",
+       "programme"
+      ]
+     },
+     "ablauf": {
+      "$ref": "#/$defs/knoten"
+     },
+     "variante_von": {
+      "type": "string",
+      "minLength": 1
+     },
+     "delta": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": false,
+      "properties": {
+       "name": {
+        "type": "string",
+        "minLength": 1
+       },
+       "handlungen": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^act\\."
+        }
+       },
+       "braucht": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "pattern": "^cap\\."
+        }
+       },
+       "dauer": {
+        "type": "object",
+        "properties": {
+         "min": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "typisch": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "required": [],
+        "additionalProperties": false,
+        "minProperties": 1
+       },
+       "gruppierung": {
+        "type": "object",
+        "properties": {
+         "groesse": {
+          "type": "object",
+          "properties": {
+           "min": {
+            "type": "integer",
+            "minimum": 1
+           },
+           "max": {
+            "type": "integer",
+            "minimum": 1
+           }
+          },
+          "required": [
+           "min",
+           "max"
+          ],
+          "additionalProperties": false
+         },
+         "regel": {
+          "enum": [
+           "zufaellig",
+           "heterogen",
+           "homogen",
+           "frei",
+           "neu_mischen",
+           "zurueck_zu"
+          ]
+         },
+         "bezug": {
+          "type": "string",
+          "minLength": 1
+         },
+         "themen": {
+          "type": "integer",
+          "minimum": 1
+         }
+        },
+        "required": [
+         "groesse"
+        ],
+        "additionalProperties": false
+       },
+       "ressourcen": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "object",
+         "properties": {
+          "menge": {
+           "type": "integer",
+           "minimum": 1
+          },
+          "je": {
+           "enum": [
+            "plan",
+            "person",
+            "gruppe"
+           ]
+          }
+         },
+         "required": [
+          "menge",
+          "je"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "sozialform": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "material": {},
+       "gruppe": {
+        "type": "object",
+        "properties": {
+         "min": {
+          "type": "integer",
+          "minimum": 1
+         },
+         "max": {
+          "type": [
+           "integer",
+           "null"
+          ]
+         }
+        },
+        "required": [
+         "min"
+        ],
+        "additionalProperties": false
+       },
+       "konsumiert": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "produziert": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string",
+           "minLength": 1
+          },
+          "reichweite": {
+           "enum": [
+            "eigen",
+            "gemeinsam"
+           ]
+          }
+         },
+         "required": [
+          "id",
+          "reichweite"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "konstitutiv": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "herkunft": {
+        "type": "string",
+        "minLength": 1
+       },
+       "granularitaet": {
+        "enum": [
+         "activity",
+         "sequence",
+         "programme"
+        ]
+       },
+       "ablauf": {
+        "$ref": "#/$defs/knoten"
+       }
+      }
+     }
+    },
+    "required": [
+     "id",
+     "version"
+    ],
+    "additionalProperties": false,
+    "dependentRequired": {
+     "variante_von": [
+      "delta"
+     ],
+     "delta": [
+      "variante_von"
+     ]
+    }
+   }
+  },
+  "methoden": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "kennung",
+     "name",
+     "merkmale",
+     "operativ",
+     "kuration_offen",
+     "komposition"
+    ],
+    "properties": {
+     "kennung": {
+      "type": "string",
+      "minLength": 1
+     },
+     "name": {
+      "type": "string",
+      "minLength": 1
+     },
+     "merkmale": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "merkmal": {
+         "type": "string",
+         "pattern": "^F(0[1-9]|[1-4][0-9]|5[0-5])$"
+        },
+        "wert": {},
+        "rolle": {
+         "enum": [
+          "bedingung",
+          "angebot",
+          "interpretation",
+          "hinweis"
+         ]
+        },
+        "review": {
+         "const": "unreviewed"
+        },
+        "status": {
+         "type": "string",
+         "minLength": 1
+        },
+        "quelle": {
+         "type": "string",
+         "minLength": 1
+        },
+        "kraft": {
+         "type": "string",
+         "minLength": 1
+        },
+        "hinweis": {
+         "type": "string"
+        },
+        "seit": {
+         "const": "3.1.0"
+        }
+       },
+       "required": [
+        "merkmal",
+        "wert",
+        "rolle",
+        "review",
+        "status",
+        "quelle"
+       ],
+       "additionalProperties": false
+      }
+     },
+     "kuration_offen": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "minLength": 1
+      }
+     },
+     "komposition": {
+      "type": "object",
+      "properties": {
+       "konstitutiv": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "kernkomponenten_vorschlag": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "kennung": {
+           "type": "string",
+           "minLength": 1
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1
+          },
+          "review": {
+           "const": "unreviewed"
+          }
+         },
+         "required": [
+          "kennung",
+          "name",
+          "review"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "plaetze": {
+        "type": "array",
+        "items": {
+         "type": "object",
+         "properties": {
+          "id": {
+           "type": "string",
+           "pattern": "^[^/]+$"
+          },
+          "art": {
+           "const": "platz"
+          },
+          "name": {
+           "type": "string",
+           "minLength": 1
+          },
+          "lernfunktion": {
+           "type": "array",
+           "items": {
+            "type": "string",
+            "pattern": "^function\\."
+           },
+           "uniqueItems": true
+          },
+          "granularitaet": {
+           "enum": [
+            "activity",
+            "sequence",
+            "programme"
+           ]
+          },
+          "pflicht": {
+           "type": "boolean"
+          },
+          "lage": {
+           "enum": [
+            "teil",
+            "nach_kern",
+            "unbestimmt"
+           ]
+          },
+          "review": {
+           "const": "unreviewed"
+          }
+         },
+         "required": [
+          "id",
+          "art",
+          "name",
+          "lernfunktion",
+          "granularitaet",
+          "pflicht",
+          "lage",
+          "review"
+         ],
+         "additionalProperties": false
+        }
+       },
+       "rahmen": {
+        "anyOf": [
+         {
+          "type": "string",
+          "minLength": 1
+         },
+         {
+          "type": "null"
+         }
+        ]
+       },
+       "schritte_2_1": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       },
+       "variantennamen_2_1": {
+        "type": "array",
+        "items": {
+         "type": "string",
+         "minLength": 1
+        }
+       }
+      },
+      "required": [
+       "konstitutiv",
+       "kernkomponenten_vorschlag",
+       "plaetze",
+       "rahmen",
+       "schritte_2_1",
+       "variantennamen_2_1"
+      ],
+      "additionalProperties": false
+     }
+    }
+   }
+  }
+ }
+}

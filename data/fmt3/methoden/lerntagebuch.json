@@ -19,7 +19,8 @@
    "rolle": "angebot",
    "review": "unreviewed",
    "status": "setzung (Pilot)",
-   "quelle": "setzung:fmt07-pilot"
+   "quelle": "setzung:fmt07-pilot",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
   },
   {
    "merkmal": "F14",
@@ -65,17 +66,6 @@
    "status": "migriert",
    "quelle": "app-2.1@633e460:lerntagebuch.json#schriftbedarf",
    "kraft": "hart"
-  },
-  {
-   "merkmal": "F39",
-   "wert": {
-    "termine_min": 2
-   },
-   "rolle": "hinweis",
-   "review": "unreviewed",
-   "status": "migriert",
-   "quelle": "app-2.1@633e460:lerntagebuch.json#termineMin",
-   "hinweis": "Mindestzahl der Termine; ein notwendiger Abstand ist nicht belegt"
   },
   {
    "merkmal": "F18",
@@ -191,6 +181,189 @@
    "review": "unreviewed",
    "status": "abgeleitet",
    "quelle": "app-2.1@633e460:lerntagebuch.json#reichweite"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.organization",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lerntagebuch.json#steuerung.organisation",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.sole",
+    "halter": [
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lerntagebuch.json#steuerung.lernweg",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.content",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lerntagebuch.json#steuerung.inhalt",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.joint",
+    "halter": [
+     "lehrkraft",
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lerntagebuch.json#steuerung.bewertung",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.macro",
+    "wert_2_1": "makro"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lerntagebuch.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.pace",
+    "wert_2_1": "diff-tempo"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lerntagebuch.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "sequencing_patterns",
+    "wert": "seq.distributed",
+    "wert_2_1": "verteilt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lerntagebuch.json#sequenz",
+   "seit": "3.1.0"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.learning_reflected",
+    "wert_2_1": "lernen-reflektiert",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lerntagebuch.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F30",
+   "wert": "evidence.self_report",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F31",
+   "wert": {
+    "source_ref": "lehrkraft",
+    "recipient_ref": "lernende",
+    "target_ref": "eintrag"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F33",
+   "wert": {
+    "activity_ref": "anwendung",
+    "purpose": "Einträge für die eigene Lernplanung nutzen"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F39",
+   "wert": {
+    "termine_min": 4
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
   }
  ],
  "vorschlaege_2_2": {
@@ -241,12 +414,19 @@
        "actor": "learners",
        "action": "act.monitor_adjust",
        "object": "param:gegenstand"
+      },
+      {
+       "actor": "learners",
+       "action": "act.write",
+       "object": "param:gegenstand"
       }
      ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.6",
+      "ki_pruefung_3.2.7",
       "repo:lerntagebuch.json"
      ],
      "coverage": "complete"
@@ -307,11 +487,16 @@
     },
     {
      "key": "choice_options",
-     "value": [],
+     "value": [
+      "reihenfolge",
+      "thema"
+     ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.3",
+      "ki_pruefung_3.2.7",
       "repo:lerntagebuch.json"
      ],
      "coverage": "complete"
@@ -330,12 +515,15 @@
     {
      "key": "evidence_channels",
      "value": [
-      "response"
+      "response",
+      "self_report"
      ],
      "scope": {},
      "state": "known",
      "review": "unreviewed",
      "source_refs": [
+      "ki_kuration_3.2.3",
+      "ki_pruefung_3.2.7",
       "repo:lerntagebuch.json"
      ],
      "coverage": "complete"
@@ -431,6 +619,161 @@
   "F03 fachlich bestätigen (Pilotsetzung, ungeprüft)",
   "F14 Obergrenze prüfen (Verdacht Standardwert)",
   "Vorschlag 2.2 weicht ab bei termineMin: fachlich entscheiden",
-  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
- ]
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+  "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+ ],
+ "komposition": {
+  "konstitutiv": [],
+  "kernkomponenten_vorschlag": [
+   {
+    "kennung": "prompts",
+    "name": "Kognitive und metakognitive Prompts",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "regelmaessig",
+    "name": "Regelmäßige Einträge",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "rueckmeldung",
+    "name": "Rückmeldung",
+    "review": "unreviewed"
+   }
+  ],
+  "plaetze": [],
+  "rahmen": null,
+  "schritte_2_1": [
+   "Schriftliche Leitfragen (Prompts) und Schreib-Rhythmus vereinbaren",
+   "Regelmäßig Einträge im Papier-Heft oder digitalen Journal schreiben",
+   "Rückmeldung zu ausgewählten Einträgen geben",
+   "Einträge für die eigene Lernplanung nutzen"
+  ],
+  "variantennamen_2_1": [
+   "Portfolio mit ausgewählten Arbeiten"
+  ]
+ },
+ "abgeloeste_merkmale": [
+  {
+   "merkmal": "F39",
+   "wert": {
+    "termine_min": 2
+   },
+   "rolle": "hinweis",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lerntagebuch.json#termineMin",
+   "hinweis": "Mindestzahl der Termine; ein notwendiger Abstand ist nicht belegt",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lernende"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:lerntagebuch.json#steuerung.sozial",
+   "seit": "3.1.0",
+   "abgeloest_durch": "ki_pruefung_3.2.7",
+   "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+  }
+ ],
+ "ki_kuration": {
+  "status": "ki_geprueft",
+  "review": "unreviewed",
+  "pruefung": "ki_pruefung_3.2.7",
+  "pruefer": "KI (keine Fachperson, K-3)",
+  "baustein_3_2_2": {
+   "handlungen": [
+    "act.monitor_adjust"
+   ],
+   "braucht": [
+    "cap.read_content",
+    "cap.create_text"
+   ],
+   "sozialform": [
+    "einzeln"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 35
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 15
+   },
+   "ressourcen": {
+    "cap.work_surface": {
+     "menge": 1,
+     "je": "person"
+    }
+   },
+   "granularitaet": "sequence",
+   "produziert": [
+    {
+     "id": "lerntagebuch",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  "schritte_3_2_5": [
+   {
+    "nr": 1,
+    "text": "Schriftliche Leitfragen (Prompts) und Schreib-Rhythmus vereinbaren",
+    "akteur": "organisation",
+    "handlungen": [],
+    "afb": null,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 2,
+    "text": "Regelmäßig Einträge im Papier-Heft oder digitalen Journal schreiben",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.create",
+     "act.monitor_adjust"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 3,
+    "text": "Rückmeldung zu ausgewählten Einträgen geben",
+    "akteur": "lehrkraft_leitet",
+    "handlungen": [
+     "act.read"
+    ],
+    "afb": 1,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 4,
+    "text": "Einträge für die eigene Lernplanung nutzen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.plan",
+     "act.monitor_adjust"
+    ],
+    "afb": 3,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   }
+  ],
+  "suche_3_2_6": {
+   "zweck_bewertung": false,
+   "feine_lernhandlungen": [
+    "act.write"
+   ]
+  }
+ }
 }

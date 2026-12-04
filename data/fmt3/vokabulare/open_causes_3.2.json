@@ -1,0 +1,71 @@
+{
+ "id": "open_causes",
+ "version": "3.2.0",
+ "label_de": "Ursache eines offenen Punkts",
+ "closure": "closed",
+ "max_terms_in_this_release": 5,
+ "default_decision_use": "structural",
+ "notes_de": "Planwert im Feld ursache eines offenen Befunds.",
+ "terms": [
+  {
+   "id": "cause.widerspruch",
+   "pref_label_de": "Widerspruch",
+   "definition_de": "Zu einem Feld stehen verschiedene gesicherte Angaben.",
+   "counterexample_de": "Eine Annahme weicht von einer Angabe ab.",
+   "aliases": [],
+   "distinctions_de": "Schließt die Lehrkraft; die Prüfung wählt nie.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "cause.angabe",
+   "pref_label_de": "Fehlende Angabe",
+   "definition_de": "Es fehlt eine Angabe, die die Lehrkraft machen kann.",
+   "counterexample_de": "Die Dauer einer Methode ist im Katalog unbekannt.",
+   "aliases": [],
+   "distinctions_de": "Schließt die Lehrkraft durch eine Antwort.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "cause.entscheidung",
+   "pref_label_de": "Offene Entscheidung",
+   "definition_de": "Das Ergebnis hängt von einer Entscheidung im Ablauf oder von einer unbestätigten Annahme ab.",
+   "counterexample_de": "Eine Zahl fehlt.",
+   "aliases": [],
+   "distinctions_de": "Schließt die Lehrkraft durch eine Wahl oder Bestätigung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "cause.entwurf",
+   "pref_label_de": "Unfertiger Entwurf",
+   "definition_de": "Im Ablauf fehlt etwas, zum Beispiel ein Baustein, ein Anschluss oder eine Anpassung.",
+   "counterexample_de": "Die Lehrkraft hat die Zeit nicht genannt.",
+   "aliases": [],
+   "distinctions_de": "Schließt, wer den Ablauf entwirft.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  },
+  {
+   "id": "cause.katalog",
+   "pref_label_de": "Ungeprüfter Katalog",
+   "definition_de": "Das Ergebnis beruht auf fehlenden oder ungeprüften Werten eines Bausteins.",
+   "counterexample_de": "Die Lehrkraft hat einen Wert lokal festgelegt.",
+   "aliases": [],
+   "distinctions_de": "Schließt die Kuration; eine Frage an die Lehrkraft hilft nicht.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.2"
+   ]
+  }
+ ]
+}

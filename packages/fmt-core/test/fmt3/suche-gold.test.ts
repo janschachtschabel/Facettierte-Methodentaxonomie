@@ -9,7 +9,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { ladeSuche } from '../../src/fmt3/suche-laden.js';
 import { loadFmt3Data } from '../../src/fmt3/laden.js';
-import { suchdatenAusFmt3 } from '../../src/fmt3/suche-daten.js';
+import { suchdatenAusFmt3, type Fmt3SuchdatenQuelle } from '../../src/fmt3/suche-daten.js';
 import { erstelleSuche } from '../../src/fmt3/suche.js';
 import { Fmt3EingabeFehler } from '../../src/fmt3/vertrag.js';
 import type { Fmt3Suche, Fmt3Paareingabe } from '../../src/fmt3/suche.js';
@@ -53,7 +53,12 @@ beforeAll(() => {
   }).bausteine;
   const baustein = (k: string) =>
     ersatz[k] ?? (JSON.parse(fs.readFileSync(path.join(DATA, 'bausteine', `${k}.json`), 'utf8')) as { kurzbeschreibung?: unknown; durchfuehrung?: unknown });
-  suche = erstelleSuche(suchdatenAusFmt3(loadFmt3Data(DATA), baustein, { mitAufgegangenen: true }));
+  // Seit FMT 3.2 führt data/fmt3 die Methodendatenbank 3.2.7. Die Goldantworten stammen vom Katalog 3.0: Dessen operative
+  // Varianten liegen dafür unverändert in katalog_3.0.operativ.json.gz (Vertrag und Vokabulare sind in 3.2 byteidentisch).
+  const katalog30 = (JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(HERE, 'katalog_3.0.operativ.json.gz'))).toString('utf8')) as {
+    methoden: Fmt3SuchdatenQuelle['methoden'];
+  }).methoden;
+  suche = erstelleSuche(suchdatenAusFmt3({ ...loadFmt3Data(DATA), methoden: katalog30 }, baustein, { mitAufgegangenen: true }));
 });
 
 describe('Methodensuche FMT 3.0: Goldfälle des Referenzkerns', () => {

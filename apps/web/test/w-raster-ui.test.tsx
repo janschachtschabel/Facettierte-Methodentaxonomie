@@ -343,7 +343,7 @@ describe('Systematik nach FMT 2.0 (Paket D, D7)', () => {
   it('Grenzen: die offenen Punkte von FMT 3.0 stehen auf der Seite, die Grenzen der FMT 2.0 sind abgelöst', () => {
     zeige();
     expect(screen.queryByRole('heading', { name: 'Grenzen der FMT 2.0' })).toBeNull();
-    const sec = sectionOf('Grenzen und offene Punkte von FMT 3.0.0');
+    const sec = sectionOf('Grenzen und offene Punkte von FMT 3.2.8');
     const liste = within(sec).getByRole('list', { name: 'Grenzen' });
     for (const t of [/Aussagen der Methodendatenbank sind ungeprüft/, /Kuration steht aus/, /unabhängige Validierung/, /Komposition \(Stufe 2, Regeln K1–K9\)/, /Lernwirksamkeit/])
       expect(within(liste).getAllByText(t).length, String(t)).toBeGreaterThan(0);

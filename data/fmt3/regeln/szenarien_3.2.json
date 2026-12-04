@@ -1,0 +1,4660 @@
+{
+ "id": "fmt-szenarien",
+ "version": "3.2.0",
+ "stand": "2026-12-02",
+ "zweck": "Beispielszenarien unterschiedlicher Vollständigkeit für auftrag32.py (1 = ein Stichwort, 5 = vollständig). Konstruierte Texte, keine erhobenen Nutzereingaben.",
+ "bausteine": [
+  {
+   "id": "denken",
+   "version": "1",
+   "name": "Einzeln nachdenken",
+   "handlungen": [
+    "act.explain"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 2,
+    "typisch": 4
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "einzeln"
+   ],
+   "produziert": [
+    {
+     "id": "notiz",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "paar",
+   "version": "1",
+   "name": "Zu zweit vergleichen",
+   "handlungen": [
+    "act.compare"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "dauer": {
+    "min": 3,
+    "typisch": 5
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "paar"
+   ],
+   "konsumiert": [
+    "notiz"
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 3
+    },
+    "regel": "frei"
+   }
+  },
+  {
+   "id": "teilen",
+   "version": "1",
+   "name": "Im Plenum teilen",
+   "handlungen": [
+    "act.present"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "dauer": {
+    "min": 4,
+    "typisch": 6
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "plenum (lehrergeleitet)"
+   ]
+  },
+  {
+   "id": "tps",
+   "version": "1",
+   "name": "Think-Pair-Share",
+   "handlungen": [
+    "act.explain",
+    "act.compare"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "dauer": {
+    "min": 9,
+    "typisch": 15
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "ablauf": {
+    "id": "tps",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "think",
+      "art": "verwendung",
+      "baustein": "denken"
+     },
+     {
+      "id": "pair",
+      "art": "verwendung",
+      "baustein": "paar"
+     },
+     {
+      "id": "share",
+      "art": "verwendung",
+      "baustein": "teilen"
+     }
+    ]
+   }
+  },
+  {
+   "id": "tps-quartett",
+   "version": "1",
+   "name": "Think-Pair-Square",
+   "variante_von": "tps",
+   "review": "reviewed",
+   "delta": {
+    "ablauf": {
+     "id": "tps",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "think",
+       "art": "verwendung",
+       "baustein": "denken"
+      },
+      {
+       "id": "pair",
+       "art": "verwendung",
+       "baustein": "paar"
+      },
+      {
+       "id": "square",
+       "art": "verwendung",
+       "baustein": "paar",
+       "bindung": {
+        "gruppierung": {
+         "groesse": {
+          "min": 4,
+          "max": 5
+         },
+         "regel": "frei"
+        }
+       }
+      },
+      {
+       "id": "share",
+       "art": "verwendung",
+       "baustein": "teilen"
+      }
+     ]
+    }
+   }
+  },
+  {
+   "id": "text",
+   "version": "1",
+   "name": "Text lesen",
+   "handlungen": [
+    "act.read"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 12
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "einzeln"
+   ],
+   "produziert": [
+    {
+     "id": "textnotiz",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "expertenarbeit",
+   "version": "1",
+   "name": "Expertengruppe",
+   "handlungen": [
+    "act.analyse"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 9,
+    "max": 36
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 15
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "textnotiz"
+   ],
+   "produziert": [
+    {
+     "id": "expertenwissen",
+     "reichweite": "eigen"
+    }
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 5
+    },
+    "regel": "zufaellig"
+   },
+   "konstitutiv": [
+    "gruppierung"
+   ]
+  },
+  {
+   "id": "stammgruppe",
+   "version": "1",
+   "name": "Stammgruppe: gegenseitig erklären",
+   "handlungen": [
+    "act.explain"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 9,
+    "max": 36
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 20
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "expertenwissen"
+   ],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 4
+    },
+    "regel": "neu_mischen",
+    "bezug": "experten",
+    "themen": 3
+   }
+  },
+  {
+   "id": "abruf",
+   "version": "1",
+   "name": "Abruf mit Rückmeldung",
+   "handlungen": [
+    "act.recall"
+   ],
+   "braucht": [
+    "cap.create_text"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 5,
+    "typisch": 8
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "einzeln"
+   ],
+   "produziert": [
+    {
+     "id": "abrufstand",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "gruppenpuzzle",
+   "version": "1",
+   "name": "Gruppenpuzzle",
+   "handlungen": [
+    "act.analyse",
+    "act.explain"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 9,
+    "max": 36
+   },
+   "dauer": {
+    "min": 38,
+    "typisch": 55
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konstitutiv": [
+    "handlungen"
+   ],
+   "ablauf": {
+    "id": "puzzle",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "lesen",
+      "art": "verwendung",
+      "baustein": "text"
+     },
+     {
+      "id": "experten",
+      "art": "verwendung",
+      "baustein": "expertenarbeit"
+     },
+     {
+      "id": "stamm",
+      "art": "verwendung",
+      "baustein": "stammgruppe"
+     },
+     {
+      "id": "sicherung",
+      "art": "verwendung",
+      "baustein": "abruf"
+     }
+    ]
+   }
+  },
+  {
+   "id": "messen",
+   "version": "1",
+   "name": "Messstation",
+   "handlungen": [
+    "act.investigate"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": 8
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 12
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "ressourcen": {
+    "messplatz": {
+     "menge": 1,
+     "je": "gruppe"
+    }
+   },
+   "gruppierung": {
+    "groesse": {
+     "min": 1,
+     "max": 4
+    },
+    "regel": "frei"
+   },
+   "produziert": [
+    {
+     "id": "messwert",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "rechnen",
+   "version": "1",
+   "name": "Rechenstation",
+   "handlungen": [
+    "act.execute_procedure"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": 8
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 10
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity"
+  },
+  {
+   "id": "modell",
+   "version": "1",
+   "name": "Modellstation",
+   "handlungen": [
+    "act.explain"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": 8
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 12
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity"
+  },
+  {
+   "id": "stationen",
+   "version": "1",
+   "name": "Stationenlernen mit Abruf",
+   "handlungen": [
+    "act.investigate",
+    "act.execute_procedure"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 3,
+    "max": null
+   },
+   "dauer": {
+    "min": 30,
+    "typisch": 40
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "ablauf": {
+    "id": "st",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "rotation",
+      "art": "flow.parallel",
+      "modus": "rotation",
+      "kinder": [
+       {
+        "id": "a",
+        "art": "verwendung",
+        "baustein": "messen"
+       },
+       {
+        "id": "b",
+        "art": "verwendung",
+        "baustein": "rechnen"
+       },
+       {
+        "id": "c",
+        "art": "verwendung",
+        "baustein": "modell"
+       }
+      ]
+     },
+     {
+      "id": "sichern",
+      "art": "verwendung",
+      "baustein": "abruf"
+     }
+    ]
+   }
+  },
+  {
+   "id": "vorbereiten",
+   "version": "1",
+   "name": "Argumente vorbereiten",
+   "handlungen": [
+    "act.justify"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 4,
+    "max": null
+   },
+   "dauer": {
+    "min": 10,
+    "typisch": 15
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "produziert": [
+    {
+     "id": "argumente",
+     "reichweite": "gemeinsam"
+    }
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 5
+    },
+    "regel": "frei"
+   }
+  },
+  {
+   "id": "debattieren",
+   "version": "1",
+   "name": "Debattieren",
+   "handlungen": [
+    "act.justify",
+    "act.negotiate"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": 10
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 20
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "argumente"
+   ]
+  },
+  {
+   "id": "jury",
+   "version": "1",
+   "name": "Beobachten und Rückmeldung geben",
+   "handlungen": [
+    "act.give_feedback"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 15,
+    "typisch": 20
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity"
+  },
+  {
+   "id": "problem",
+   "version": "1",
+   "name": "Problem klären",
+   "handlungen": [
+    "act.describe"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 10
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "produziert": [
+    {
+     "id": "frage",
+     "reichweite": "gemeinsam"
+    }
+   ]
+  },
+  {
+   "id": "recherche",
+   "version": "1",
+   "name": "Recherchieren",
+   "handlungen": [
+    "act.investigate",
+    "act.read"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 30
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "frage"
+   ],
+   "produziert": [
+    {
+     "id": "befund",
+     "reichweite": "eigen"
+    }
+   ],
+   "ressourcen": {
+    "tablet": {
+     "menge": 1,
+     "je": "person"
+    }
+   }
+  },
+  {
+   "id": "loesung",
+   "version": "1",
+   "name": "Lösung entwickeln",
+   "handlungen": [
+    "act.create",
+    "act.justify"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 25
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "befund"
+   ],
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 4
+    },
+    "regel": "frei"
+   },
+   "produziert": [
+    {
+     "id": "loesung",
+     "reichweite": "gemeinsam"
+    }
+   ]
+  },
+  {
+   "id": "exit",
+   "version": "1",
+   "name": "Exit-Ticket",
+   "handlungen": [
+    "act.recall"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 3,
+    "typisch": 5
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "produziert": [
+    {
+     "id": "diagnose",
+     "reichweite": "eigen"
+    }
+   ]
+  },
+  {
+   "id": "uebung",
+   "version": "1",
+   "name": "Übung mit Beispiel",
+   "handlungen": [
+    "act.execute_procedure"
+   ],
+   "braucht": [
+    "cap.read_content"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 10
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "diagnose"
+   ]
+  },
+  {
+   "id": "transfer",
+   "version": "1",
+   "name": "Transferaufgabe",
+   "handlungen": [
+    "act.execute_procedure"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 12
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "konsumiert": [
+    "diagnose"
+   ]
+  },
+  {
+   "id": "reflexion",
+   "version": "1",
+   "name": "Reflexion",
+   "handlungen": [
+    "act.monitor_adjust"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 1,
+    "max": null
+   },
+   "dauer": {
+    "min": 4,
+    "typisch": 6
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "activity",
+   "sozialform": [
+    "einzeln"
+   ]
+  },
+  {
+   "id": "projektrahmen",
+   "version": "1",
+   "name": "Projektrahmen mit Plätzen",
+   "handlungen": [
+    "act.describe",
+    "act.investigate"
+   ],
+   "braucht": [],
+   "gruppe": {
+    "min": 2,
+    "max": null
+   },
+   "review": "reviewed",
+   "herkunft": "konstruiertes Beispiel, keine fachliche Prüfung",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "pr",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "klaeren",
+      "art": "verwendung",
+      "baustein": "problem"
+     },
+     {
+      "id": "forschen",
+      "art": "verwendung",
+      "baustein": "recherche"
+     },
+     {
+      "id": "sicherung",
+      "art": "platz",
+      "name": "Ergebnisse sichern",
+      "lernfunktion": [
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "abschluss",
+      "art": "platz",
+      "name": "Rückblick",
+      "lernfunktion": [
+       "function.reflection"
+      ],
+      "granularitaet": "activity",
+      "pflicht": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "exit-ticket",
+   "version": "3.1.0",
+   "name": "Exit-Ticket",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.describe",
+    "act.recall"
+   ],
+   "braucht": [
+    "cap.create_text"
+   ],
+   "sozialform": [
+    "einzeln"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 300
+   },
+   "dauer": {
+    "min": 3,
+    "typisch": 7
+   },
+   "ressourcen": {
+    "cap.work_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "fishbowl",
+   "version": "3.1.0",
+   "name": "Fishbowl-Diskussion",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.justify"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "plenum (lernendengeleitet)"
+   ],
+   "gruppe": {
+    "min": 12,
+    "max": 45
+   },
+   "dauer": {
+    "min": 20,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "cap.standing_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "exkursion",
+   "version": "3.1.0",
+   "name": "Exkursion (Außerschulischer Lernort)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.explore"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)",
+    "paar"
+   ],
+   "gruppe": {
+    "min": 5,
+    "max": 35
+   },
+   "dauer": {
+    "min": 120,
+    "typisch": 480
+   },
+   "ressourcen": {
+    "lokal:aussenort": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "sequence",
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 4
+    }
+   }
+  },
+  {
+   "id": "projektmethode",
+   "version": "3.1.0",
+   "name": "Projektmethode (Frey)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.create",
+    "act.plan"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "kleingruppe (kooperativ)"
+   ],
+   "gruppe": {
+    "min": 6,
+    "max": 35
+   },
+   "dauer": {
+    "min": 180,
+    "typisch": 1800
+   },
+   "granularitaet": "sequence",
+   "gruppierung": {
+    "groesse": {
+     "min": 3,
+     "max": 5
+    }
+   }
+  },
+  {
+   "id": "abrufquiz",
+   "version": "3.1.0",
+   "name": "Abrufquiz (ohne Notendruck)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.recall"
+   ],
+   "braucht": [
+    "cap.create_text"
+   ],
+   "sozialform": [
+    "einzeln"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 300
+   },
+   "dauer": {
+    "min": 5,
+    "typisch": 10
+   },
+   "ressourcen": {
+    "cap.work_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "kugellager",
+   "version": "3.1.0",
+   "name": "Kugellager",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.describe",
+    "act.explain"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "paar"
+   ],
+   "gruppe": {
+    "min": 8,
+    "max": 40
+   },
+   "dauer": {
+    "min": 8,
+    "typisch": 15
+   },
+   "ressourcen": {
+    "cap.standing_surface": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity",
+   "gruppierung": {
+    "groesse": {
+     "min": 2,
+     "max": 2
+    }
+   }
+  },
+  {
+   "id": "galeriemethode",
+   "version": "3.1.0",
+   "name": "Galeriemethode (Skizzen-Galerie)",
+   "review": "unreviewed",
+   "herkunft": "methodendatenbank",
+   "handlungen": [
+    "act.create"
+   ],
+   "braucht": [],
+   "sozialform": [
+    "einzeln",
+    "plenum (lernendengeleitet)"
+   ],
+   "gruppe": {
+    "min": 2,
+    "max": 35
+   },
+   "dauer": {
+    "min": 25,
+    "typisch": 45
+   },
+   "ressourcen": {
+    "lokal:wandflaeche": {
+     "menge": 1,
+     "je": "plan"
+    }
+   },
+   "granularitaet": "activity"
+  },
+  {
+   "id": "rahmen:direkte-instruktion",
+   "version": "3.1.0",
+   "name": "Direkte Instruktion (explizite Instruktion): Rahmen mit Plätzen",
+   "review": "unreviewed",
+   "herkunft": "app-2.1@633e460:direkte-instruktion.json#slot",
+   "granularitaet": "sequence",
+   "ablauf": {
+    "id": "ablauf",
+    "art": "flow.sequence",
+    "kinder": [
+     {
+      "id": "modellieren",
+      "art": "platz",
+      "name": "Modellieren",
+      "lernfunktion": [
+       "function.acquisition",
+       "function.understanding"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "gefuehrte-uebung",
+      "art": "platz",
+      "name": "Geleitete Übung",
+      "lernfunktion": [
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "selbststaendige-uebung",
+      "art": "platz",
+      "name": "Selbstständige Übung",
+      "lernfunktion": [
+       "function.consolidation",
+       "function.application_production"
+      ],
+      "granularitaet": "activity",
+      "pflicht": true
+     },
+     {
+      "id": "wiederholung",
+      "art": "platz",
+      "name": "Wiederholung",
+      "lernfunktion": [
+       "function.consolidation"
+      ],
+      "granularitaet": "activity",
+      "pflicht": false
+     }
+    ]
+   }
+  }
+ ],
+ "szenarien": [
+  {
+   "id": "S01",
+   "bereich": "Grundschule",
+   "vollstaendigkeit": 1,
+   "auftrag": {
+    "id": "S01",
+    "text": "Idee für Bruchrechnung",
+    "angaben": [
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F52",
+       "wert": "Bruchrechnung"
+      },
+      "stand": "genannt",
+      "beleg": "Bruchrechnung"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": "handlungen"
+   }
+  },
+  {
+   "id": "S02",
+   "bereich": "Vertretung Sek I",
+   "vollstaendigkeit": 1,
+   "auftrag": {
+    "id": "S02",
+    "text": "Vertretung 5. Stunde, irgendwas mit Lesen",
+    "angaben": [
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read"
+      ],
+      "stand": "genannt",
+      "beleg": "Lesen"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": "zeit"
+   }
+  },
+  {
+   "id": "S03",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 1,
+   "auftrag": {
+    "id": "S03",
+    "text": "Exit-Ticket",
+    "angaben": [
+     {
+      "feld": "wunsch",
+      "wert": {
+       "art": "baustein",
+       "wert": "exit-ticket"
+      },
+      "stand": "genannt",
+      "beleg": "Exit-Ticket"
+     }
+    ],
+    "ablauf": {
+     "id": "exit-ticket",
+     "art": "verwendung",
+     "baustein": "exit-ticket"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "teilplan",
+    "frage": "handlungen",
+    "befunde": [
+     {
+      "regel": "AU7",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S04",
+   "bereich": "Kita",
+   "vollstaendigkeit": 1,
+   "auftrag": {
+    "id": "S04",
+    "text": "Morgenkreis mit 18 Kindern",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 18,
+      "stand": "genannt",
+      "beleg": "18 Kindern"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": "handlungen"
+   }
+  },
+  {
+   "id": "S05",
+   "bereich": "Hochschule",
+   "vollstaendigkeit": 1,
+   "auftrag": {
+    "id": "S05",
+    "text": "gruppenpuzzle, weiß nicht wie viele kommen",
+    "angaben": [
+     {
+      "feld": "wunsch",
+      "wert": {
+       "art": "baustein",
+       "wert": "gruppenpuzzle"
+      },
+      "stand": "genannt",
+      "beleg": "gruppenpuzzle"
+     },
+     {
+      "feld": "anzahl",
+      "stand": "unbekannt"
+     }
+    ],
+    "ablauf": {
+     "id": "gruppenpuzzle",
+     "art": "verwendung",
+     "baustein": "gruppenpuzzle"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "handlungen",
+    "ohne_konflikt": [
+     [
+      9,
+      36
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S28",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 1,
+   "auftrag": {
+    "id": "S28",
+    "text": "Physik Klasse 8, kurz prüfen, wer es verstanden hat",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 27,
+      "stand": "genannt",
+      "beleg": "Klasse 8"
+     }
+    ],
+    "ablauf": {
+     "id": "abruf",
+     "art": "verwendung",
+     "baustein": "abruf"
+    }
+   },
+   "erwartung": {
+    "fehler": "steht nicht im Beleg"
+   }
+  },
+  {
+   "id": "S06",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "S06",
+    "text": "Klasse 7 Bio, 45 min, 28 SuS, Mikroskopieren",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 28,
+      "stand": "genannt",
+      "beleg": "28 SuS"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 min"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "Mikroskopieren"
+     },
+     {
+      "feld": "kontext",
+      "wert": {
+       "merkmal": "F51",
+       "wert": "Klasse 7"
+      },
+      "stand": "genannt",
+      "beleg": "Klasse 7"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "idee",
+    "frage": null
+   }
+  },
+  {
+   "id": "S07",
+   "bereich": "Sek II",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "S07",
+    "text": "90 min Debatte Sek II, 24 Leute, Thema Kernkraft",
+    "angaben": [
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 min"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Leute"
+     }
+    ],
+    "ablauf": {
+     "id": "d",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "vorbereiten",
+       "art": "verwendung",
+       "baustein": "vorbereiten"
+      },
+      {
+       "id": "debattieren",
+       "art": "verwendung",
+       "baustein": "debattieren"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "konflikt",
+    "frage": "handlungen",
+    "befunde": [
+     {
+      "regel": "K6",
+      "ergebnisse": [
+       "erfuellt"
+      ],
+      "ort": "d/vorbereiten"
+     },
+     {
+      "regel": "K6",
+      "ergebnisse": [
+       "konflikt"
+      ],
+      "ort": "d/debattieren"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S08",
+   "bereich": "Berufsschule",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "S08",
+    "text": "Azubis Metall, 12 Leute, Stationen, 2 Messplätze, eine Doppelstunde",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 12,
+      "stand": "genannt",
+      "beleg": "12 Leute"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "messplatz",
+       "kapazitaet": 2
+      },
+      "stand": "genannt",
+      "beleg": "2 Messplätze"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "angenommen",
+      "begruendung": "Doppelstunde, Dauer je Schule verschieden"
+     }
+    ],
+    "ablauf": {
+     "id": "stationen",
+     "art": "verwendung",
+     "baustein": "stationen"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "vorschau": "bedingt",
+    "frage": "handlungen",
+    "befunde": [
+     {
+      "regel": "AU4",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S09",
+   "bereich": "Erwachsenenbildung",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "S09",
+    "text": "Abendkurs Spanisch, 8 bis 14 Teilnehmende, 90 Minuten, jeder soll erklären",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": {
+       "min": 8,
+       "max": 14
+      },
+      "stand": "genannt",
+      "beleg": "8 bis 14 Teilnehmende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explain"
+      ],
+      "stand": "genannt",
+      "beleg": "erklären"
+     }
+    ],
+    "ablauf": {
+     "id": "tps",
+     "art": "verwendung",
+     "baustein": "tps"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null,
+    "hinweise": [
+     "H4"
+    ]
+   }
+  },
+  {
+   "id": "S10",
+   "bereich": "Hochschule",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "S10",
+    "text": "Gruppenpuzzle mit 6 bis 40 Studierenden, 90 Minuten",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": {
+       "min": 6,
+       "max": 40
+      },
+      "stand": "genannt",
+      "beleg": "6 bis 40 Studierenden"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     }
+    ],
+    "ablauf": {
+     "id": "gruppenpuzzle",
+     "art": "verwendung",
+     "baustein": "gruppenpuzzle"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "handlungen",
+    "ohne_konflikt": [
+     [
+      9,
+      36
+     ]
+    ]
+   }
+  },
+  {
+   "id": "S11",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "S11",
+    "text": "45 min, ach nein 60 min für alles, 24 Kinder",
+    "angaben": [
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 min"
+     },
+     {
+      "feld": "zeit",
+      "wert": 60,
+      "stand": "genannt",
+      "beleg": "60 min"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Kinder"
+     }
+    ],
+    "ablauf": {
+     "id": "tps",
+     "art": "verwendung",
+     "baustein": "tps"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "widerspruch",
+    "widerspruch": [
+     "zeit"
+    ]
+   }
+  },
+  {
+   "id": "S12",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "S12",
+    "text": "Kl. 5, kein Gruppenpuzzle, 24 Kinder, 45 Minuten, vergleichen",
+    "angaben": [
+     {
+      "feld": "ausschluss",
+      "wert": {
+       "art": "baustein",
+       "wert": "gruppenpuzzle"
+      },
+      "stand": "genannt",
+      "beleg": "kein Gruppenpuzzle"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.compare"
+      ],
+      "stand": "genannt",
+      "beleg": "vergleichen"
+     }
+    ],
+    "ablauf": {
+     "id": "tps",
+     "art": "verwendung",
+     "baustein": "tps"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "befunde": [
+     {
+      "regel": "AU7",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S13",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "S13",
+    "text": "ohne Tablets, 30 Minuten recherchieren",
+    "angaben": [
+     {
+      "feld": "ausschluss",
+      "wert": {
+       "art": "ressource",
+       "wert": "tablet"
+      },
+      "stand": "genannt",
+      "beleg": "ohne Tablets"
+     },
+     {
+      "feld": "zeit",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "recherchieren"
+     }
+    ],
+    "ablauf": {
+     "id": "recherche",
+     "art": "verwendung",
+     "baustein": "recherche"
+    }
+   },
+   "erwartung": {
+    "status": "konflikt",
+    "frage": "anzahl",
+    "befunde": [
+     {
+      "regel": "AU7",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S26",
+   "bereich": "außerschulisch",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "S26",
+    "text": "Exkursion mit 30 Leuten, 4 Stunden",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Leuten"
+     },
+     {
+      "feld": "zeit",
+      "wert": 240,
+      "stand": "abgeleitet",
+      "beleg": "4 Stunden",
+      "regel": {
+       "art": "stunden_in_minuten",
+       "werte": [
+        4
+       ]
+      }
+     }
+    ],
+    "ablauf": {
+     "id": "exkursion",
+     "art": "verwendung",
+     "baustein": "exkursion"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "handlungen",
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S29",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "S29",
+    "text": "24 Leute, Doppelstunde",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Leute"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "abgeleitet",
+      "beleg": "Doppelstunde",
+      "regel": {
+       "art": "produkt",
+       "werte": [
+        2,
+        45
+       ]
+      }
+     }
+    ],
+    "ablauf": {
+     "id": "tps",
+     "art": "verwendung",
+     "baustein": "tps"
+    }
+   },
+   "erwartung": {
+    "fehler": "alles andere ist eine Annahme"
+   }
+  },
+  {
+   "id": "S30",
+   "bereich": "Sek II",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "S30",
+    "text": "Zeit ist egal, 20 Leute, Fishbowl",
+    "angaben": [
+     {
+      "feld": "zeit",
+      "stand": "egal"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Leute"
+     }
+    ],
+    "ablauf": {
+     "id": "fishbowl",
+     "art": "verwendung",
+     "baustein": "fishbowl"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "handlungen",
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S42",
+   "bereich": "Kunst Sek I",
+   "vollstaendigkeit": 2,
+   "auftrag": {
+    "id": "S42",
+    "text": "Galerie über zwei Stunden, Klasse hat 24",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24"
+     },
+     {
+      "feld": "handlungen",
+      "stand": "unbekannt"
+     }
+    ],
+    "ablauf": {
+     "id": "g",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "g1",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "skizze",
+       "phase": "t1"
+      },
+      {
+       "id": "g2",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "rest",
+       "phase": "t2"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "skizze",
+    "frage": "ressource",
+    "befunde": [
+     {
+      "regel": "K19",
+      "ergebnisse": [
+       "offen"
+      ],
+      "ort": "galerie"
+     }
+    ]
+   },
+   "geaendert": "Erste Rückfrage ist die Wandfläche, die Aufteilung der Zeit folgt; erwartet war die umgekehrte Reihenfolge."
+  },
+  {
+   "id": "S14",
+   "bereich": "Grundschule",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S14",
+    "text": "3. Klasse, 22 Kinder, 45 Minuten, Text lesen, 3 können kaum lesen",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 22,
+      "stand": "genannt",
+      "beleg": "22 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read"
+      ],
+      "stand": "genannt",
+      "beleg": "lesen"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "lesen",
+        "anzahl": 3,
+        "bedarf": [
+         "cap.read_content"
+        ]
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "3 können kaum lesen"
+     }
+    ],
+    "ablauf": {
+     "id": "text",
+     "art": "verwendung",
+     "baustein": "text"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": null,
+    "teilgruppen": {
+     "lesen": "nicht gedeckt"
+    }
+   }
+  },
+  {
+   "id": "S16",
+   "bereich": "Grundschule",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S16",
+    "text": "22 Kinder, 45 Minuten, Text lesen, ein paar mit Leseschwierigkeiten",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 22,
+      "stand": "genannt",
+      "beleg": "22 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read"
+      ],
+      "stand": "genannt",
+      "beleg": "lesen"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "lesen",
+        "bedarf": [
+         "cap.read_content"
+        ]
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "ein paar mit Leseschwierigkeiten"
+     }
+    ],
+    "ablauf": {
+     "id": "text",
+     "art": "verwendung",
+     "baustein": "text"
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "lesen",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "Text vorgelesen und mit Glossar",
+      "uebernimmt": [],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "konstruiertes Beispiel"
+      }
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "teilgruppen",
+    "teilgruppen": {
+     "lesen": "zu klären"
+    }
+   }
+  },
+  {
+   "id": "S17",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S17",
+    "text": "26 Leute, 45 Minuten Brüche rechnen, manche haben das noch nie gemacht, andere sind fit, Diagnose liegt vor",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 26,
+      "stand": "genannt",
+      "beleg": "26 Leute"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "rechnen"
+     },
+     {
+      "feld": "vorwissen",
+      "wert": "gemischt",
+      "stand": "genannt",
+      "beleg": "manche haben das noch nie gemacht, andere sind fit"
+     },
+     {
+      "feld": "startartefakte",
+      "wert": [
+       "diagnose"
+      ],
+      "stand": "genannt",
+      "beleg": "Diagnose liegt vor"
+     }
+    ],
+    "ablauf": {
+     "id": "uebung",
+     "art": "verwendung",
+     "baustein": "uebung"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "hinweise": [
+     "H1"
+    ]
+   }
+  },
+  {
+   "id": "S18",
+   "bereich": "Berufsschule",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S18",
+    "text": "24 Azubis, 45 Minuten, Stationen mit 3 Minuten Wechsel, 2 Messplätze, messen",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Azubis"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "wechselzeit",
+      "wert": 3,
+      "stand": "genannt",
+      "beleg": "3 Minuten Wechsel"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "messplatz",
+       "kapazitaet": 2
+      },
+      "stand": "genannt",
+      "beleg": "2 Messplätze"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "messen"
+     }
+    ],
+    "ablauf": {
+     "id": "stationen",
+     "art": "verwendung",
+     "baustein": "stationen"
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "befunde": [
+     {
+      "regel": "K17",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ],
+    "hinweise": []
+   }
+  },
+  {
+   "id": "S19",
+   "bereich": "Berufsschule",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S19",
+    "text": "24 Azubis, 40 Minuten, Stationen mit 6 Minuten Wechsel, 2 Messplätze, messen",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Azubis"
+     },
+     {
+      "feld": "zeit",
+      "wert": 40,
+      "stand": "genannt",
+      "beleg": "40 Minuten"
+     },
+     {
+      "feld": "wechselzeit",
+      "wert": 6,
+      "stand": "genannt",
+      "beleg": "6 Minuten Wechsel"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "messplatz",
+       "kapazitaet": 2
+      },
+      "stand": "genannt",
+      "beleg": "2 Messplätze"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.investigate"
+      ],
+      "stand": "genannt",
+      "beleg": "messen"
+     }
+    ],
+    "ablauf": {
+     "id": "stationen",
+     "art": "verwendung",
+     "baustein": "stationen"
+    }
+   },
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     },
+     {
+      "regel": "K17",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S24",
+   "bereich": "Hochschule",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S24",
+    "text": "Seminar 15 Studierende, 90 Minuten, soll Spaß machen, Positionen begründen",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 15,
+      "stand": "genannt",
+      "beleg": "15 Studierende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "frei",
+      "wert": "soll Spaß machen",
+      "stand": "genannt",
+      "beleg": "soll Spaß machen"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "beleg": "begründen"
+     }
+    ],
+    "ablauf": {
+     "id": "tps",
+     "art": "verwendung",
+     "baustein": "tps"
+    }
+   },
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S25",
+   "bereich": "Online-Kurs",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S25",
+    "text": "asynchroner Kurs, 200 Teilnehmende, 20 Minuten Quiz",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 200,
+      "stand": "genannt",
+      "beleg": "200 Teilnehmende"
+     },
+     {
+      "feld": "zeit",
+      "wert": 20,
+      "stand": "genannt",
+      "beleg": "20 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.recall"
+      ],
+      "stand": "genannt",
+      "beleg": "Quiz"
+     }
+    ],
+    "ablauf": {
+     "id": "abrufquiz",
+     "art": "verwendung",
+     "baustein": "abrufquiz"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "ressource"
+   }
+  },
+  {
+   "id": "S27",
+   "bereich": "Sek II Projekt",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S27",
+    "text": "Projekt, 4 mal 45 Minuten, 25 Leute, etwas herstellen",
+    "angaben": [
+     {
+      "feld": "zeit",
+      "wert": 180,
+      "stand": "abgeleitet",
+      "beleg": "4 mal 45 Minuten",
+      "regel": {
+       "art": "produkt",
+       "werte": [
+        4,
+        45
+       ]
+      }
+     },
+     {
+      "feld": "anzahl",
+      "wert": 25,
+      "stand": "genannt",
+      "beleg": "25 Leute"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "beleg": "herstellen"
+     }
+    ],
+    "ablauf": {
+     "id": "projektmethode",
+     "art": "verwendung",
+     "baustein": "projektmethode"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null
+   }
+  },
+  {
+   "id": "S31",
+   "bereich": "Sek II",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S31",
+    "text": "Einstieg weiß ich noch nicht, dann Gruppenpuzzle, 24 Leute, 90 Minuten, erklären",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Leute"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explain"
+      ],
+      "stand": "genannt",
+      "beleg": "erklären"
+     }
+    ],
+    "ablauf": {
+     "id": "p",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "einstieg",
+       "art": "platz",
+       "name": "Einstieg"
+      },
+      {
+       "id": "gruppenpuzzle",
+       "art": "verwendung",
+       "baustein": "gruppenpuzzle"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "skizze",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K16",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S32",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S32",
+    "text": "25 Leute, 10 Minuten, üben oder Transfer, sie wählen selbst, Diagnose liegt vor",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 25,
+      "stand": "genannt",
+      "beleg": "25 Leute"
+     },
+     {
+      "feld": "zeit",
+      "wert": 10,
+      "stand": "genannt",
+      "beleg": "10 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "üben"
+     },
+     {
+      "feld": "startartefakte",
+      "wert": [
+       "diagnose"
+      ],
+      "stand": "genannt",
+      "beleg": "Diagnose liegt vor"
+     }
+    ],
+    "ablauf": {
+     "id": "w",
+     "art": "flow.choice",
+     "entscheidet": "lernende",
+     "kinder": [
+      {
+       "id": "uebung",
+       "art": "verwendung",
+       "baustein": "uebung"
+      },
+      {
+       "id": "transfer",
+       "art": "verwendung",
+       "baustein": "transfer"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "frage": null
+   }
+  },
+  {
+   "id": "S33",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S33",
+    "text": "25 Leute, 9 Minuten, üben oder Transfer, ich entscheide, Transfer braucht 15, Diagnose liegt vor",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 25,
+      "stand": "genannt",
+      "beleg": "25 Leute"
+     },
+     {
+      "feld": "zeit",
+      "wert": 9,
+      "stand": "genannt",
+      "beleg": "9 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "üben"
+     },
+     {
+      "feld": "startartefakte",
+      "wert": [
+       "diagnose"
+      ],
+      "stand": "genannt",
+      "beleg": "Diagnose liegt vor"
+     }
+    ],
+    "ablauf": {
+     "id": "w",
+     "art": "flow.choice",
+     "entscheidet": "lehrkraft",
+     "kinder": [
+      {
+       "id": "uebung",
+       "art": "verwendung",
+       "baustein": "uebung"
+      },
+      {
+       "id": "transfer",
+       "art": "verwendung",
+       "baustein": "transfer",
+       "bindung": {
+        "dauer": {
+         "typisch": 15
+        }
+       }
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "entscheidung"
+   }
+  },
+  {
+   "id": "S37",
+   "bereich": "Förderschule",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S37",
+    "text": "6 Schülerinnen, 2 im Rollstuhl, 30 Minuten",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 6,
+      "stand": "genannt",
+      "beleg": "6 Schülerinnen"
+     },
+     {
+      "feld": "zeit",
+      "wert": 30,
+      "stand": "genannt",
+      "beleg": "30 Minuten"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "bewegung",
+        "anzahl": 2,
+        "bedarf": [
+         "cap.relocate"
+        ]
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "2 im Rollstuhl"
+     }
+    ],
+    "ablauf": {
+     "id": "kugellager",
+     "art": "verwendung",
+     "baustein": "kugellager"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "handlungen",
+    "befunde": [
+     {
+      "regel": "K6",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ],
+    "teilgruppen": {
+     "bewegung": "zu klären"
+    }
+   }
+  },
+  {
+   "id": "S38",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S38",
+    "text": "24 Leute, 90 Minuten insgesamt auf zwei Stunden, erklären",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Leute"
+     },
+     {
+      "feld": "zeit",
+      "wert": 90,
+      "stand": "genannt",
+      "beleg": "90 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explain"
+      ],
+      "stand": "genannt",
+      "beleg": "erklären"
+     }
+    ],
+    "ablauf": {
+     "id": "z",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "tps",
+       "art": "verwendung",
+       "baustein": "tps",
+       "phase": "a"
+      },
+      {
+       "id": "abruf",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "b"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "phasen",
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "erfuellt"
+      ],
+      "ort": "gesamt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S43",
+   "bereich": "Kunst Sek I",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S43",
+    "text": "Galeriemethode in 2 Teilen, aber nur 5 und 10 Minuten",
+    "angaben": [
+     {
+      "feld": "phasen",
+      "wert": [
+       {
+        "id": "t1",
+        "minuten": 45
+       },
+       {
+        "id": "t2",
+        "minuten": 45
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "lokal:wandflaeche",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "g",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "g1",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "skizze",
+       "bindung": {
+        "dauer": {
+         "min": 5
+        }
+       },
+       "phase": "t1"
+      },
+      {
+       "id": "g2",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "rest",
+       "bindung": {
+        "dauer": {
+         "min": 10
+        }
+       },
+       "phase": "t2"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K19",
+      "ergebnisse": [
+       "offen"
+      ],
+      "ort": "galerie"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S47",
+   "bereich": "Kunst Sek I",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S47",
+    "text": "Galeriemethode in einer 20-Minuten-Phase, 24 Leute, gestalten",
+    "angaben": [
+     {
+      "feld": "zeit",
+      "wert": 20,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "lokal:wandflaeche",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "gal",
+     "art": "verwendung",
+     "baustein": "galeriemethode"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "hinweise": [
+     "H5"
+    ]
+   }
+  },
+  {
+   "id": "S48",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S48",
+    "text": "Gruppenpuzzle (mit Teilen) über zwei Stunden, 24 Leute",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "g1",
+     "art": "verwendung",
+     "baustein": "gruppenpuzzle",
+     "einsatz": "p",
+     "abschnitt": "experten",
+     "bindung": {
+      "dauer": {
+       "min": 20
+      }
+     }
+    }
+   },
+   "erwartung": {
+    "fehler": "hat eigene Teile"
+   }
+  },
+  {
+   "id": "S49",
+   "bereich": "Kunst Sek I",
+   "vollstaendigkeit": 3,
+   "auftrag": {
+    "id": "S49",
+    "text": "Galerie halb, dann Think-Pair-Share als zweite Hälfte desselben Einsatzes",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "g",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "g1",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "skizze",
+       "bindung": {
+        "dauer": {
+         "min": 20
+        }
+       }
+      },
+      {
+       "id": "g2",
+       "art": "verwendung",
+       "baustein": "tps",
+       "einsatz": "galerie",
+       "abschnitt": "rest",
+       "bindung": {
+        "dauer": {
+         "min": 20
+        }
+       }
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "fehler": "ein Baustein"
+   }
+  },
+  {
+   "id": "S15",
+   "bereich": "Grundschule",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S15",
+    "text": "3. Klasse, 22 Kinder, 45 Minuten, Text lesen, 3 können kaum lesen",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 22,
+      "stand": "genannt",
+      "beleg": "22 Kinder"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read"
+      ],
+      "stand": "genannt",
+      "beleg": "lesen"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "lesen",
+        "anzahl": 3,
+        "bedarf": [
+         "cap.read_content"
+        ]
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "3 können kaum lesen"
+     }
+    ],
+    "ablauf": {
+     "id": "text",
+     "art": "verwendung",
+     "baustein": "text"
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "lesen",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "Text vorgelesen und mit Glossar",
+      "uebernimmt": [],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "konstruiertes Beispiel"
+      }
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "teilgruppen": {
+     "lesen": "gestützt"
+    }
+   }
+  },
+  {
+   "id": "S20",
+   "bereich": "Sek I Vokabeln",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S20",
+    "text": "dreimal Vokabeln abrufen, mindestens zwei Tage Abstand",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.recall"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "phasen",
+      "wert": [
+       {
+        "id": "t1",
+        "minuten": 10,
+        "tag": 0
+       },
+       {
+        "id": "t2",
+        "minuten": 10,
+        "tag": 2
+       },
+       {
+        "id": "t3",
+        "minuten": 10,
+        "tag": 7
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "abstaende",
+      "wert": [
+       {
+        "von": "r/a1",
+        "bis": "r/a2",
+        "min_tage": 2
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "r",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "a1",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "t1",
+       "lernfunktion": "function.diagnosis"
+      },
+      {
+       "id": "a2",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "t2",
+       "lernfunktion": "function.consolidation"
+      },
+      {
+       "id": "a3",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "t3",
+       "lernfunktion": "function.consolidation"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "befunde": [
+     {
+      "regel": "K18",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S21",
+   "bereich": "Sek I Vokabeln",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S21",
+    "text": "dreimal Vokabeln abrufen, mindestens zwei Tage Abstand",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.recall"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "phasen",
+      "wert": [
+       {
+        "id": "t1",
+        "minuten": 10,
+        "tag": 0
+       },
+       {
+        "id": "t2",
+        "minuten": 10,
+        "tag": 1
+       },
+       {
+        "id": "t3",
+        "minuten": 10,
+        "tag": 7
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "abstaende",
+      "wert": [
+       {
+        "von": "r/a1",
+        "bis": "r/a2",
+        "min_tage": 2
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "r",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "a1",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "t1",
+       "lernfunktion": "function.diagnosis"
+      },
+      {
+       "id": "a2",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "t2",
+       "lernfunktion": "function.consolidation"
+      },
+      {
+       "id": "a3",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "t3",
+       "lernfunktion": "function.consolidation"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K18",
+      "ergebnisse": [
+       "konflikt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S22",
+   "bereich": "Sek I Vokabeln",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S22",
+    "text": "dreimal Vokabeln abrufen, mindestens zwei Tage Abstand",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.recall"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "phasen",
+      "wert": [
+       {
+        "id": "t1",
+        "minuten": 10
+       },
+       {
+        "id": "t2",
+        "minuten": 10
+       },
+       {
+        "id": "t3",
+        "minuten": 10
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "abstaende",
+      "wert": [
+       {
+        "von": "r/a1",
+        "bis": "r/a2",
+        "min_tage": 2
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "r",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "a1",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "t1",
+       "lernfunktion": "function.diagnosis"
+      },
+      {
+       "id": "a2",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "t2",
+       "lernfunktion": "function.consolidation"
+      },
+      {
+       "id": "a3",
+       "art": "verwendung",
+       "baustein": "abruf",
+       "phase": "t3",
+       "lernfunktion": "function.consolidation"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "abstaende",
+    "befunde": [
+     {
+      "regel": "K18",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S23",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S23",
+    "text": "24 Leute, 10 Minuten, abrufen",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Leute"
+     },
+     {
+      "feld": "zeit",
+      "wert": 10,
+      "stand": "genannt",
+      "beleg": "10 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.recall"
+      ],
+      "stand": "genannt",
+      "beleg": "abrufen"
+     }
+    ],
+    "ablauf": {
+     "id": "exit",
+     "art": "verwendung",
+     "baustein": "exit",
+     "bindung": {
+      "dauer": {
+       "typisch": 20
+      }
+     }
+    },
+    "annahmen_bindung": [
+     {
+      "ort": "exit",
+      "feld": "dauer"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "vorschau": "konflikt",
+    "frage": "entscheidung",
+    "befunde": [
+     {
+      "regel": "AU4",
+      "ergebnisse": [
+       "offen"
+      ]
+     },
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S34",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S34",
+    "text": "24 Leute, 45 Minuten, zweimal in Gruppe A mit 8 und Rest üben, Diagnose liegt vor",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "beleg": "24 Leute"
+     },
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "beleg": "45 Minuten"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.execute_procedure"
+      ],
+      "stand": "genannt",
+      "beleg": "üben"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "A",
+        "anzahl": 8,
+        "bedarf": []
+       }
+      ],
+      "stand": "genannt",
+      "beleg": "Gruppe A mit 8"
+     },
+     {
+      "feld": "startartefakte",
+      "wert": [
+       "diagnose"
+      ],
+      "stand": "genannt",
+      "beleg": "Diagnose liegt vor"
+     }
+    ],
+    "ablauf": {
+     "id": "s",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "x",
+       "art": "flow.parallel",
+       "modus": "teilgruppen",
+       "zuweisung": {
+        "xü": [
+         "A"
+        ],
+        "xt": [
+         "rest"
+        ]
+       },
+       "kinder": [
+        {
+         "id": "xü",
+         "art": "verwendung",
+         "baustein": "uebung",
+         "lernfunktion": "function.consolidation"
+        },
+        {
+         "id": "xt",
+         "art": "verwendung",
+         "baustein": "transfer",
+         "lernfunktion": "function.problem_transfer"
+        }
+       ]
+      },
+      {
+       "id": "y",
+       "art": "flow.parallel",
+       "modus": "teilgruppen",
+       "zuweisung": {
+        "yü": [
+         "A"
+        ],
+        "yt": [
+         "rest"
+        ]
+       },
+       "kinder": [
+        {
+         "id": "yü",
+         "art": "verwendung",
+         "baustein": "uebung",
+         "lernfunktion": "function.consolidation"
+        },
+        {
+         "id": "yt",
+         "art": "verwendung",
+         "baustein": "transfer",
+         "lernfunktion": "function.problem_transfer"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "hinweise": [
+     "H2",
+     "H4"
+    ]
+   }
+  },
+  {
+   "id": "S36",
+   "bereich": "Sek I Reihe",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S36",
+    "text": "Reihe über drei Doppelstunden, alles geplant, Klassengröße noch offen",
+    "angaben": [
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read",
+       "act.analyse",
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "phasen",
+      "wert": [
+       {
+        "id": "d1",
+        "minuten": 90,
+        "ort": "raum",
+        "ressourcen": {
+         "tablet": 24
+        }
+       },
+       {
+        "id": "d2",
+        "minuten": 90,
+        "ort": "raum",
+        "ressourcen": {
+         "tablet": 24
+        }
+       },
+       {
+        "id": "d3",
+        "minuten": 90,
+        "ort": "raum",
+        "ressourcen": {
+         "tablet": 24
+        }
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "lesen",
+        "anzahl": 4,
+        "bedarf": [
+         "cap.read_content"
+        ]
+       },
+       {
+        "id": "schreiben",
+        "anzahl": 3,
+        "bedarf": [
+         "cap.create_text"
+        ]
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "ueberlappungen",
+      "wert": [
+       {
+        "teilgruppen": [
+         "lesen",
+         "schreiben"
+        ],
+        "anzahl": 1
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "reihe",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "eins",
+       "art": "flow.sequence",
+       "kinder": [
+        {
+         "id": "problem",
+         "art": "verwendung",
+         "baustein": "problem"
+        },
+        {
+         "id": "tps",
+         "art": "verwendung",
+         "baustein": "tps",
+         "lernfunktion": "function.orientation_motivation"
+        },
+        {
+         "id": "lesen",
+         "art": "verwendung",
+         "baustein": "text",
+         "lernfunktion": "function.acquisition"
+        }
+       ],
+       "phase": "d1"
+      },
+      {
+       "id": "zwei",
+       "art": "flow.sequence",
+       "kinder": [
+        {
+         "id": "puzzle",
+         "art": "verwendung",
+         "baustein": "gruppenpuzzle",
+         "lernfunktion": "function.understanding"
+        },
+        {
+         "id": "refl1",
+         "art": "verwendung",
+         "baustein": "reflexion",
+         "lernfunktion": "function.reflection"
+        }
+       ],
+       "phase": "d2"
+      },
+      {
+       "id": "drei",
+       "art": "flow.sequence",
+       "kinder": [
+        {
+         "id": "rech",
+         "art": "verwendung",
+         "baustein": "recherche"
+        },
+        {
+         "id": "loes",
+         "art": "verwendung",
+         "baustein": "loesung"
+        },
+        {
+         "id": "wege",
+         "art": "flow.select",
+         "min": 1,
+         "max": 2,
+         "entscheidet": "lernende",
+         "kinder": [
+          {
+           "id": "refl2",
+           "art": "verwendung",
+           "baustein": "reflexion",
+           "lernfunktion": "function.reflection"
+          },
+          {
+           "id": "abruf",
+           "art": "verwendung",
+           "baustein": "abruf",
+           "lernfunktion": "function.consolidation"
+          }
+         ]
+        }
+       ],
+       "phase": "d3"
+      }
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "lesen",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "Text in größerer Schrift mit Glossar",
+      "uebernimmt": [],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "konstruiertes Beispiel"
+      },
+      "gilt_fuer": "reihe"
+     },
+     {
+      "id": "A2",
+      "teilgruppe": "schreiben",
+      "art": "zugang",
+      "deckt": "cap.create_text",
+      "mittel": "Antwort diktieren",
+      "uebernimmt": [],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "konstruiertes Beispiel"
+      },
+      "gilt_fuer": "reihe"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "frage": "anzahl"
+   }
+  },
+  {
+   "id": "S39",
+   "bereich": "Kunst Sek I",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S39",
+    "text": "Galeriemethode am Stück in 45 Minuten, 24 Kinder, gestalten",
+    "angaben": [
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "lokal:wandflaeche",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "gal",
+     "art": "verwendung",
+     "baustein": "galeriemethode",
+     "lernfunktion": "function.problem_transfer"
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "geaendert": "Wandfläche ergänzt: im ersten Lauf fragte das System zu Recht danach, weil der Katalog sie für die Galeriemethode verlangt."
+  },
+  {
+   "id": "S40",
+   "bereich": "Kunst Sek I",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S40",
+    "text": "Galeriemethode in einer Stunde: Skizze als Erarbeitung, Rundgang, Überarbeitung, Vorstellung als Sicherung; 24 Kinder, 45 Minuten",
+    "angaben": [
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "lokal:wandflaeche",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "g",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "g1",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "skizze",
+       "bindung": {
+        "dauer": {
+         "min": 10
+        }
+       },
+       "lernfunktion": "function.acquisition"
+      },
+      {
+       "id": "g2",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "rundgang",
+       "bindung": {
+        "dauer": {
+         "min": 10
+        }
+       },
+       "lernfunktion": "function.understanding"
+      },
+      {
+       "id": "g3",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "ueberarbeitung",
+       "bindung": {
+        "dauer": {
+         "min": 10
+        }
+       },
+       "lernfunktion": "function.application_production"
+      },
+      {
+       "id": "g4",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "vorstellung",
+       "bindung": {
+        "dauer": {
+         "min": 5
+        }
+       },
+       "lernfunktion": "function.consolidation"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K19",
+      "ergebnisse": [
+       "erfuellt"
+      ],
+      "ort": "galerie"
+     },
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "geaendert": "Wandfläche ergänzt: im ersten Lauf fragte das System zu Recht danach, weil der Katalog sie für die Galeriemethode verlangt."
+  },
+  {
+   "id": "S41",
+   "bereich": "Kunst Sek I",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S41",
+    "text": "Galeriemethode über drei Stunden, dazwischen Input: Stunde 1 Skizze, Stunde 2 Rundgang und Überarbeitung, Stunde 3 Vorstellung",
+    "angaben": [
+     {
+      "feld": "phasen",
+      "wert": [
+       {
+        "id": "t1",
+        "minuten": 45
+       },
+       {
+        "id": "t2",
+        "minuten": 45
+       },
+       {
+        "id": "t3",
+        "minuten": 45
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "lokal:wandflaeche",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "g",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "g1",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "skizze",
+       "bindung": {
+        "dauer": {
+         "min": 15
+        }
+       },
+       "phase": "t1"
+      },
+      {
+       "id": "inp",
+       "art": "verwendung",
+       "baustein": "tps",
+       "phase": "t2"
+      },
+      {
+       "id": "g2",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "rundgang",
+       "bindung": {
+        "dauer": {
+         "min": 10
+        }
+       },
+       "phase": "t2"
+      },
+      {
+       "id": "g3",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "ueberarbeitung",
+       "bindung": {
+        "dauer": {
+         "min": 15
+        }
+       },
+       "phase": "t2"
+      },
+      {
+       "id": "g4",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "vorstellung",
+       "bindung": {
+        "dauer": {
+         "min": 10
+        }
+       },
+       "phase": "t3"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K19",
+      "ergebnisse": [
+       "erfuellt"
+      ],
+      "ort": "galerie"
+     }
+    ]
+   },
+   "geaendert": "Wandfläche ergänzt: im ersten Lauf fragte das System zu Recht danach, weil der Katalog sie für die Galeriemethode verlangt."
+  },
+  {
+   "id": "S44",
+   "bereich": "Kunst Sek I",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S44",
+    "text": "Alle skizzieren, dann überarbeitet nur Gruppe A die Skizze, der Rest macht etwas anderes",
+    "angaben": [
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "lokal:wandflaeche",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "A",
+        "anzahl": 8,
+        "bedarf": []
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "g",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "g1",
+       "art": "verwendung",
+       "baustein": "galeriemethode",
+       "einsatz": "galerie",
+       "abschnitt": "skizze",
+       "bindung": {
+        "dauer": {
+         "min": 15
+        }
+       }
+      },
+      {
+       "id": "p",
+       "art": "flow.parallel",
+       "modus": "teilgruppen",
+       "zuweisung": {
+        "g2": [
+         "A"
+        ],
+        "x": [
+         "rest"
+        ]
+       },
+       "kinder": [
+        {
+         "id": "g2",
+         "art": "verwendung",
+         "baustein": "galeriemethode",
+         "einsatz": "galerie",
+         "abschnitt": "ueberarbeitung",
+         "bindung": {
+          "dauer": {
+           "min": 15
+          }
+         }
+        },
+        {
+         "id": "x",
+         "art": "verwendung",
+         "baustein": "tps"
+        }
+       ]
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "befunde": [
+     {
+      "regel": "K19",
+      "ergebnisse": [
+       "offen"
+      ],
+      "ort": "galerie"
+     },
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "offen"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "S45",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S45",
+    "text": "Lösung entwickeln als Klammer: vor dem Austausch beginnen, danach fertigstellen, 24 Leute, 60 Minuten, begründen, Befund liegt vor",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "zeit",
+      "wert": 60,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "startartefakte",
+      "wert": [
+       "befund"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "g",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "g1",
+       "art": "verwendung",
+       "baustein": "loesung",
+       "einsatz": "l",
+       "abschnitt": "entwurf",
+       "bindung": {
+        "dauer": {
+         "min": 10
+        }
+       },
+       "lernfunktion": "function.acquisition"
+      },
+      {
+       "id": "inp",
+       "art": "verwendung",
+       "baustein": "tps"
+      },
+      {
+       "id": "g2",
+       "art": "verwendung",
+       "baustein": "loesung",
+       "einsatz": "l",
+       "abschnitt": "fertigstellen",
+       "bindung": {
+        "dauer": {
+         "min": 15
+        }
+       },
+       "lernfunktion": "function.consolidation"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K19",
+      "ergebnisse": [
+       "erfuellt"
+      ],
+      "ort": "l"
+     },
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "geaendert": "Baustein ersetzt (Think-Pair-Share hat eigene Teile). Startartefakt befund ergänzt: im ersten Lauf meldete K4 zu Recht den offenen Anschluss des Bausteins."
+  },
+  {
+   "id": "S46",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S46",
+    "text": "Lösung entwickeln, erst 5 Minuten, in der nächsten Stunde 5 Minuten, 24 Leute, begründen",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "phasen",
+      "wert": [
+       {
+        "id": "t1",
+        "minuten": 45
+       },
+       {
+        "id": "t2",
+        "minuten": 45
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "g",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "g1",
+       "art": "verwendung",
+       "baustein": "loesung",
+       "einsatz": "l",
+       "abschnitt": "entwurf",
+       "bindung": {
+        "dauer": {
+         "min": 5
+        }
+       },
+       "phase": "t1"
+      },
+      {
+       "id": "g2",
+       "art": "verwendung",
+       "baustein": "loesung",
+       "einsatz": "l",
+       "abschnitt": "rest",
+       "bindung": {
+        "dauer": {
+         "min": 5
+        }
+       },
+       "phase": "t2"
+      }
+     ]
+    }
+   },
+   "erwartung": {
+    "status": "konflikt",
+    "befunde": [
+     {
+      "regel": "K19",
+      "ergebnisse": [
+       "konflikt"
+      ],
+      "ort": "l"
+     }
+    ]
+   },
+   "geaendert": "Baustein ersetzt: Think-Pair-Share hat eigene Teile und lässt sich nicht über Abschnitte teilen."
+  },
+  {
+   "id": "S50",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S50",
+    "text": "Nur der erste Teil der Galeriemethode in dieser Stunde, 24 Leute, 45 Minuten, gestalten",
+    "angaben": [
+     {
+      "feld": "zeit",
+      "wert": 45,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.create"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "ressource",
+      "wert": {
+       "id": "lokal:wandflaeche",
+       "kapazitaet": 1
+      },
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "g1",
+     "art": "verwendung",
+     "baustein": "galeriemethode",
+     "einsatz": "galerie",
+     "abschnitt": "skizze",
+     "bindung": {
+      "dauer": {
+       "min": 15
+      }
+     }
+    }
+   },
+   "erwartung": {
+    "status": "bedingt",
+    "stufe": "teilplan",
+    "befunde": [
+     {
+      "regel": "K19",
+      "ergebnisse": [
+       "offen"
+      ],
+      "ort": "galerie"
+     }
+    ]
+   }
+  },
+  {
+   "id": "S51",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S51",
+    "text": "Gruppenpuzzle mit Teilen über zwei Stunden: Text und Expertenrunde, dann Stammgruppe und Sicherung, 24 Leute, erklären",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.explain"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "phasen",
+      "wert": [
+       {
+        "id": "t1",
+        "minuten": 45
+       },
+       {
+        "id": "t2",
+        "minuten": 45
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "puzzle",
+     "art": "verwendung",
+     "baustein": "gruppenpuzzle",
+     "phasen": {
+      "lesen": "t1",
+      "experten": "t1",
+      "stamm": "t2",
+      "sicherung": "t2"
+     }
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K2",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "geaendert": "K1 meldet nur Offenes; die Erwartung eines erfüllten K1 war falsch."
+  },
+  {
+   "id": "S52",
+   "bereich": "Sek I",
+   "vollstaendigkeit": 4,
+   "auftrag": {
+    "id": "S52",
+    "text": "Rahmen direkte Instruktion, Lösung entwickeln belegt die geleitete und die selbstständige Übung, 24 Leute, 60 Minuten, begründen, Befund liegt vor",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "zeit",
+      "wert": 60,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "startartefakte",
+      "wert": [
+       "befund"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "di",
+     "art": "verwendung",
+     "baustein": "rahmen:direkte-instruktion",
+     "belegung": {
+      "modellieren": {
+       "id": "m",
+       "art": "verwendung",
+       "baustein": "tps",
+       "lernfunktion": "function.acquisition"
+      },
+      "gefuehrte-uebung": {
+       "id": "g1",
+       "art": "verwendung",
+       "baustein": "loesung",
+       "einsatz": "l",
+       "abschnitt": "geleitet",
+       "bindung": {
+        "dauer": {
+         "min": 15
+        }
+       },
+       "lernfunktion": "function.consolidation"
+      },
+      "selbststaendige-uebung": {
+       "id": "g2",
+       "art": "verwendung",
+       "baustein": "loesung",
+       "einsatz": "l",
+       "abschnitt": "selbst",
+       "bindung": {
+        "dauer": {
+         "min": 15
+        }
+       },
+       "lernfunktion": "function.application_production"
+      }
+     }
+    }
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "frage": null,
+    "befunde": [
+     {
+      "regel": "K19",
+      "ergebnisse": [
+       "erfuellt"
+      ],
+      "ort": "l"
+     },
+     {
+      "regel": "K16",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     },
+     {
+      "regel": "K5",
+      "ergebnisse": [
+       "erfuellt"
+      ]
+     }
+    ]
+   },
+   "geaendert": "Startartefakt befund ergänzt (K4 meldete zu Recht den offenen Anschluss); damit ist nichts mehr offen."
+  },
+  {
+   "id": "S35",
+   "bereich": "Sek I Reihe",
+   "vollstaendigkeit": 5,
+   "auftrag": {
+    "id": "S35",
+    "text": "Reihe über drei Doppelstunden, vollständig geplant",
+    "angaben": [
+     {
+      "feld": "anzahl",
+      "wert": 24,
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "handlungen",
+      "wert": [
+       "act.read",
+       "act.analyse",
+       "act.justify"
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "phasen",
+      "wert": [
+       {
+        "id": "d1",
+        "minuten": 90,
+        "ort": "raum",
+        "ressourcen": {
+         "tablet": 24
+        }
+       },
+       {
+        "id": "d2",
+        "minuten": 90,
+        "ort": "raum",
+        "ressourcen": {
+         "tablet": 24
+        }
+       },
+       {
+        "id": "d3",
+        "minuten": 90,
+        "ort": "raum",
+        "ressourcen": {
+         "tablet": 24
+        }
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "teilgruppen",
+      "wert": [
+       {
+        "id": "lesen",
+        "anzahl": 4,
+        "bedarf": [
+         "cap.read_content"
+        ]
+       },
+       {
+        "id": "schreiben",
+        "anzahl": 3,
+        "bedarf": [
+         "cap.create_text"
+        ]
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     },
+     {
+      "feld": "ueberlappungen",
+      "wert": [
+       {
+        "teilgruppen": [
+         "lesen",
+         "schreiben"
+        ],
+        "anzahl": 1
+       }
+      ],
+      "stand": "genannt",
+      "quelle": "formular"
+     }
+    ],
+    "ablauf": {
+     "id": "reihe",
+     "art": "flow.sequence",
+     "kinder": [
+      {
+       "id": "eins",
+       "art": "flow.sequence",
+       "kinder": [
+        {
+         "id": "problem",
+         "art": "verwendung",
+         "baustein": "problem"
+        },
+        {
+         "id": "tps",
+         "art": "verwendung",
+         "baustein": "tps",
+         "lernfunktion": "function.orientation_motivation"
+        },
+        {
+         "id": "lesen",
+         "art": "verwendung",
+         "baustein": "text",
+         "lernfunktion": "function.acquisition"
+        }
+       ],
+       "phase": "d1"
+      },
+      {
+       "id": "zwei",
+       "art": "flow.sequence",
+       "kinder": [
+        {
+         "id": "puzzle",
+         "art": "verwendung",
+         "baustein": "gruppenpuzzle",
+         "lernfunktion": "function.understanding"
+        },
+        {
+         "id": "refl1",
+         "art": "verwendung",
+         "baustein": "reflexion",
+         "lernfunktion": "function.reflection"
+        }
+       ],
+       "phase": "d2"
+      },
+      {
+       "id": "drei",
+       "art": "flow.sequence",
+       "kinder": [
+        {
+         "id": "rech",
+         "art": "verwendung",
+         "baustein": "recherche"
+        },
+        {
+         "id": "loes",
+         "art": "verwendung",
+         "baustein": "loesung"
+        },
+        {
+         "id": "wege",
+         "art": "flow.select",
+         "min": 1,
+         "max": 2,
+         "entscheidet": "lernende",
+         "kinder": [
+          {
+           "id": "refl2",
+           "art": "verwendung",
+           "baustein": "reflexion",
+           "lernfunktion": "function.reflection"
+          },
+          {
+           "id": "abruf",
+           "art": "verwendung",
+           "baustein": "abruf",
+           "lernfunktion": "function.consolidation"
+          }
+         ]
+        }
+       ],
+       "phase": "d3"
+      }
+     ]
+    },
+    "anpassungen": [
+     {
+      "id": "A1",
+      "teilgruppe": "lesen",
+      "art": "zugang",
+      "deckt": "cap.read_content",
+      "mittel": "Text in größerer Schrift mit Glossar",
+      "uebernimmt": [],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "konstruiertes Beispiel"
+      },
+      "gilt_fuer": "reihe"
+     },
+     {
+      "id": "A2",
+      "teilgruppe": "schreiben",
+      "art": "zugang",
+      "deckt": "cap.create_text",
+      "mittel": "Antwort diktieren",
+      "uebernimmt": [],
+      "handlung_nachher": "wie_baustein",
+      "beleg": {
+       "review": "reviewed",
+       "quelle": "konstruiertes Beispiel"
+      },
+      "gilt_fuer": "reihe"
+     }
+    ]
+   },
+   "erwartung": {
+    "status": "im geprüften Umfang durchführbar",
+    "stufe": "plan",
+    "frage": null,
+    "teilgruppen": {
+     "lesen": "gestützt",
+     "schreiben": "gestützt"
+    }
+   }
+  }
+ ]
+}

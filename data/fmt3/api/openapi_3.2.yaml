@@ -1,0 +1,226 @@
+openapi: 3.1.0
+info:
+  title: FMT 3.2 Methodensuche und Baukasten
+  version: 3.2.0
+  description: 'Suche (Stufe 1): Kern unverändert nach 3.0, darüber die Suchschicht baukasten/suche32.py (3.2.8) mit Methodendatenbank 3.2.7.
+    Baukasten (Stufe 2) mit ausführbaren Referenzen baukasten/komposition31.py und baukasten/auftrag32.py; bis zur Abnahme der App-Umsetzung antworten
+    die Endpunkte mit 501.'
+paths:
+  /v3/suche:
+    post:
+      summary: Methodensuche mit Zusageklassen (Suchschicht 3.2.8 über dem Kern 3.0)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/suche_eingabe_3.2.8.schema.json
+      responses:
+        '200':
+          description: Liste oder Rückfrage
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/suche_antwort_3.2.8.schema.json
+        '422':
+          description: Eingabefehler (geschlossener Vertrag)
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/fehler_3.0.schema.json
+      description: 'Referenz baukasten/suche32.py: Suche(..., db=methodendatenbank_3.2.7).suche_json(eingabe). Ergänzungen des Eingabevertrags:
+        suche/vertrag_3.2_ergaenzung_3.2.6.json. Verbindlichkeit je Angabe (bedingung, wunsch, kontext, rueckfrage) seit 3.2.8. Kuratierte Angaben
+        (Status ki_geprueft) wirken nur in der Rangfolge, nie als Zusage. Beispiele: suche/beispiele/.'
+  /v3/baukasten/pruefen:
+    post:
+      summary: Plan prüfen (K1–K16, D1–D7)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/kompositionsplan_3.1.schema.json
+      responses:
+        '200':
+          description: Befunde, Stand je Teilgruppe und Status; auch bei Konflikt
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/baukasten_antwort_3.1.schema.json
+        '422': &id001
+          description: Eingabefehler; die Meldung nennt die Regel, nichts wird repariert
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/fehler_3.0.schema.json
+        '501': &id002
+          description: Stufe 2 in dieser App noch nicht abgenommen
+  /v3/vertrag:
+    get:
+      summary: Eingabevertrag 3.0
+      responses:
+        '200':
+          description: regeln/eingabevertrag_3.0.json
+  /v3/merkmale:
+    get:
+      summary: Merkmale F01–F55
+      responses:
+        '200':
+          description: taxonomie/merkmale_3.2.json
+  /v3/vokabulare/{id}:
+    get:
+      summary: Ein Vokabular
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+          enum:
+          - accessibility_features
+          - actions
+          - actor_kinds
+          - adaptation_types
+          - artifact_reach
+          - assessment_mandate
+          - assessment_reference
+          - authority_modes
+          - capabilities
+          - channels
+          - choice_holders
+          - condition_force
+          - decision_domains
+          - derivation_rules
+          - differentiation_dimensions
+          - duration_kinds
+          - education_sectors
+          - evidence_methods
+          - exposure_features
+          - feedback_focus
+          - feedback_information
+          - finding_results
+          - goal_determination
+          - goal_effect
+          - goal_profile_kinds
+          - granularity
+          - grouping_rules
+          - guidance_profile
+          - icap
+          - interaction_relations
+          - knowledge_reference
+          - learning_states
+          - legacy_learning_functions
+          - material_properties
+          - open_causes
+          - parallel_modes
+          - participation_mandate
+          - participation_modes
+          - plan_stages
+          - plan_status
+          - prior_knowledge_levels
+          - representation_forms
+          - role_functions
+          - sequencing_patterns
+          - solution_path
+          - spatial_participation
+          - statement_status
+          - subgroup_status
+          - support_types
+          - task_context
+          - temporal_participation
+          - variant_effects
+          - workflow_operators
+          - world_reference
+      responses:
+        '200':
+          description: vokabulare/<id>_3.2.json, sonst unverändert <id>_3.1.json oder <id>_3.0.json
+  /v3/baukasten/aenderung:
+    post:
+      summary: Wirkung einer Planänderung auf Befunde und Zusagen
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required:
+              - alt
+              - neu
+              additionalProperties: false
+              properties:
+                alt:
+                  $ref: ../schemas/kompositionsplan_3.1.schema.json
+                neu:
+                  $ref: ../schemas/kompositionsplan_3.1.schema.json
+      responses:
+        '200':
+          description: Geänderte Befunde und zurückgezogene Zusagen
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/planaenderung_antwort_3.1.schema.json
+        '422': *id001
+        '501': *id002
+  /v3/bausteine:
+    get:
+      summary: Bausteine für den Baukasten
+      responses:
+        '200':
+          description: methodendatenbank/bausteine_3.1.json
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  bausteine:
+                    type: array
+                    items:
+                      $ref: ../schemas/baustein_3.1.schema.json
+  /v3/bausteine/{id}:
+    get:
+      summary: Ein Baustein
+      parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      responses:
+        '200':
+          description: Baustein
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/baustein_3.1.schema.json
+        '404':
+          description: unbekannter Baustein
+  /v3/kompositionsmerkmale:
+    get:
+      summary: Kompositionsmerkmale KM01–KM28
+      responses:
+        '200':
+          description: taxonomie/kompositionsmerkmale_3.2.json
+  /v3/auftrag/pruefen:
+    post:
+      summary: Auftrag beliebiger Vollständigkeit prüfen (AU1–AU13, K1–K19)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: ../schemas/planungsauftrag_3.2.schema.json
+      responses:
+        '200':
+          description: Gesicherter Stand, Vorschau, offene Punkte mit Ursache, nächste Frage
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/auftrag_antwort_3.2.schema.json
+        '422':
+          description: Eingabefehler; die Meldung nennt die Regel, nichts wird repariert
+          content:
+            application/json:
+              schema:
+                $ref: ../schemas/fehler_3.0.schema.json
+        '501':
+          description: in dieser App noch nicht abgenommen

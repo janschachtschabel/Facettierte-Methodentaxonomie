@@ -1,0 +1,13 @@
+{
+ "id": "S327-03",
+ "absicht": "zielpassung",
+ "text": "Online-Seminar an der Hochschule, Studierende vergleichen zwei Theorien und begründen ihre Wahl, 20 Personen, 60 Minuten.",
+ "angaben": {
+  "handlung": "act.compare",
+  "handlung2": "act.justify",
+  "stufe": "hochschule",
+  "anzahl": 20,
+  "zeit": 60,
+  "lernort": "online"
+ }
+}

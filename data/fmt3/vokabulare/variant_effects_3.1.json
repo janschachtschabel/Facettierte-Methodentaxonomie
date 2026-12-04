@@ -1,0 +1,47 @@
+{
+ "id": "variant_effects",
+ "version": "3.1.0",
+ "label_de": "Wirkung einer Variante auf die Identität",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "structural",
+ "notes_de": "Rückgabewert von variantenwirkung.",
+ "terms": [
+  {
+   "id": "variant.variante",
+   "pref_label_de": "Variante",
+   "definition_de": "Nur variable Felder weichen von der Basis ab.",
+   "counterexample_de": "Ein konstitutives Feld ist geändert.",
+   "aliases": [],
+   "distinctions_de": "Der Prüfstand der Basis geht nicht über.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "variant.konstitutiv",
+   "pref_label_de": "Konstitutive Änderung",
+   "definition_de": "Mindestens ein konstitutives Feld, der Ablauf oder ein Anschluss weicht ab.",
+   "counterexample_de": "Nur die Dauer weicht ab.",
+   "aliases": [],
+   "distinctions_de": "Die Identität ist fachlich neu zu prüfen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "variant.neues_muster",
+   "pref_label_de": "Neues Muster",
+   "definition_de": "Mindestens eine Handlung der Basis entfällt.",
+   "counterexample_de": "Eine Handlung kommt hinzu.",
+   "aliases": [],
+   "distinctions_de": "Der Bezug zur Basis bleibt nur als Herkunft.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  }
+ ]
+}

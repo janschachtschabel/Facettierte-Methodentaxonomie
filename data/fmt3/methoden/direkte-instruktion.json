@@ -20,7 +20,8 @@
    "rolle": "angebot",
    "review": "unreviewed",
    "status": "setzung (Pilot)",
-   "quelle": "setzung:fmt07-pilot"
+   "quelle": "setzung:fmt07-pilot",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
   },
   {
    "merkmal": "F03",
@@ -28,7 +29,8 @@
    "rolle": "angebot",
    "review": "unreviewed",
    "status": "setzung (Pilot)",
-   "quelle": "setzung:fmt07-pilot"
+   "quelle": "setzung:fmt07-pilot",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
   },
   {
    "merkmal": "F14",
@@ -215,6 +217,198 @@
    "review": "unreviewed",
    "status": "abgeleitet",
    "quelle": "app-2.1@633e460:direkte-instruktion.json#reichweite"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.organization",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:direkte-instruktion.json#steuerung.organisation",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.path",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:direkte-instruktion.json#steuerung.lernweg",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.content",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:direkte-instruktion.json#steuerung.inhalt",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.social",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:direkte-instruktion.json#steuerung.sozial",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F17",
+   "wert": {
+    "bereich": "decision.assessment",
+    "modus": "authority.sole",
+    "halter": [
+     "lehrkraft"
+    ]
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:direkte-instruktion.json#steuerung.bewertung",
+   "seit": "3.1.0",
+   "ki_bestaetigt": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.micro",
+    "wert_2_1": "mikro"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:direkte-instruktion.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "differentiation_dimensions",
+    "wert": "diff.process",
+    "wert_2_1": "diff-prozess"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:direkte-instruktion.json#adaptivitaet",
+   "seit": "3.1.0",
+   "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "sequencing_patterns",
+    "wert": "seq.instruction_first",
+    "wert_2_1": "instruktion-vor-problem"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:direkte-instruktion.json#sequenz",
+   "seit": "3.1.0"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "sequencing_patterns",
+    "wert": "seq.distributed",
+    "wert_2_1": "verteilt"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:direkte-instruktion.json#sequenz",
+   "seit": "3.1.0"
+  },
+  {
+   "merkmal": "F47",
+   "wert": {
+    "vokabular": "learning_states",
+    "wert": "state.procedure_fluent",
+    "wert_2_1": "prozedur-gelaeufig",
+    "lage": "nachher"
+   },
+   "rolle": "interpretation",
+   "review": "unreviewed",
+   "status": "migriert",
+   "quelle": "app-2.1@633e460:direkte-instruktion.json#nachbedingung",
+   "seit": "3.1.0",
+   "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+  },
+  {
+   "merkmal": "F10",
+   "wert": "path.prescribed",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F21",
+   "wert": "support.guidance",
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F31",
+   "wert": {
+    "source_ref": "lehrkraft",
+    "recipient_ref": "lernende",
+    "target_ref": "uebungsaufgabe"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
+  },
+  {
+   "merkmal": "F33",
+   "wert": {
+    "activity_ref": "erneute_erprobung",
+    "purpose": "selbstständig üben und regelmäßig wiederholen"
+   },
+   "rolle": "angebot",
+   "review": "unreviewed",
+   "status": "ki_geprueft",
+   "quelle": "ki_kuration_merkmale_3.2.3",
+   "pruefung": "ki_pruefung_3.2.7"
   }
  ],
  "vorschlaege_2_2": {
@@ -449,6 +643,187 @@
   "F03 fachlich bestätigen (Pilotsetzung, ungeprüft)",
   "F14 Obergrenze prüfen (Verdacht Standardwert)",
   "Vorschlag 2.2 weicht ab bei termineMin: fachlich entscheiden",
-  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)"
- ]
+  "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+  "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen",
+  "Komposition: Reihenfolge der Plätze bestätigen (aus der Feldreihenfolge der App 2.1)"
+ ],
+ "komposition": {
+  "konstitutiv": [],
+  "kernkomponenten_vorschlag": [
+   {
+    "kennung": "kleine-schritte",
+    "name": "Kleine Schritte",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "modellieren",
+    "name": "Modellieren",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "gefuehrte-uebung",
+    "name": "Geleitete Übung mit hoher Erfolgsquote",
+    "review": "unreviewed"
+   },
+   {
+    "kennung": "wiederholung",
+    "name": "Regelmäßige Wiederholung",
+    "review": "unreviewed"
+   }
+  ],
+  "plaetze": [
+   {
+    "id": "modellieren",
+    "art": "platz",
+    "name": "Modellieren",
+    "lernfunktion": [
+     "function.acquisition",
+     "function.understanding"
+    ],
+    "granularitaet": "activity",
+    "pflicht": true,
+    "lage": "teil",
+    "review": "unreviewed"
+   },
+   {
+    "id": "gefuehrte-uebung",
+    "art": "platz",
+    "name": "Geleitete Übung",
+    "lernfunktion": [
+     "function.consolidation"
+    ],
+    "granularitaet": "activity",
+    "pflicht": true,
+    "lage": "teil",
+    "review": "unreviewed"
+   },
+   {
+    "id": "selbststaendige-uebung",
+    "art": "platz",
+    "name": "Selbstständige Übung",
+    "lernfunktion": [
+     "function.consolidation",
+     "function.application_production"
+    ],
+    "granularitaet": "activity",
+    "pflicht": true,
+    "lage": "teil",
+    "review": "unreviewed"
+   },
+   {
+    "id": "wiederholung",
+    "art": "platz",
+    "name": "Wiederholung",
+    "lernfunktion": [
+     "function.consolidation"
+    ],
+    "granularitaet": "activity",
+    "pflicht": false,
+    "lage": "teil",
+    "review": "unreviewed"
+   }
+  ],
+  "rahmen": "rahmen:direkte-instruktion",
+  "schritte_2_1": [
+   "Kurz wiederholen",
+   "In kleinen Schritten vormachen und dabei laut denken",
+   "Geleitet üben mit hoher Erfolgsquote",
+   "Selbstständig üben",
+   "Regelmäßig wiederholen"
+  ],
+  "variantennamen_2_1": [
+   "Ich – Wir – Du"
+  ]
+ },
+ "ki_kuration": {
+  "status": "ki_geprueft",
+  "review": "unreviewed",
+  "pruefung": "ki_pruefung_3.2.7",
+  "pruefer": "KI (keine Fachperson, K-3)",
+  "baustein_3_2_2": {
+   "handlungen": [
+    "act.listen_watch",
+    "act.execute_procedure"
+   ],
+   "braucht": [
+    "cap.hear_spoken",
+    "cap.see_visual"
+   ],
+   "sozialform": [
+    "plenum (lehrergeleitet)",
+    "einzeln"
+   ],
+   "gruppe": {
+    "min": 1,
+    "max": 35
+   },
+   "dauer": {
+    "min": 30,
+    "typisch": 45
+   },
+   "granularitaet": "sequence"
+  },
+  "schritte_3_2_5": [
+   {
+    "nr": 1,
+    "text": "Kurz wiederholen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.recall"
+    ],
+    "afb": 1,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 2,
+    "text": "In kleinen Schritten vormachen und dabei laut denken",
+    "akteur": "lehrkraft_leitet",
+    "handlungen": [
+     "act.listen_watch",
+     "act.observe"
+    ],
+    "afb": 1,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 3,
+    "text": "Geleitet üben mit hoher Erfolgsquote",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.execute_procedure"
+    ],
+    "afb": 1,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 4,
+    "text": "Selbstständig üben",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.execute_procedure"
+    ],
+    "afb": 2,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   },
+   {
+    "nr": 5,
+    "text": "Regelmäßig wiederholen",
+    "akteur": "lernende",
+    "handlungen": [
+     "act.recall"
+    ],
+    "afb": 1,
+    "review": "unreviewed",
+    "quelle": "ki_kuration_schritte_3.2.5"
+   }
+  ],
+  "suche_3_2_6": {
+   "zweck_bewertung": false,
+   "feine_lernhandlungen": []
+  }
+ }
 }

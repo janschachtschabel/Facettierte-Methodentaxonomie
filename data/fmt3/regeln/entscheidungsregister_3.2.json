@@ -1,0 +1,2637 @@
+{
+ "version": "3.2.0",
+ "date": "2026-12-02",
+ "basis": {
+  "core": "3.0.0",
+  "integration_profile": "3.0.0",
+  "herkunft": "Kern aus Arbeitsfassung 0.6-feedback, Integrationsprofil aus 0.7-feedback"
+ },
+ "scope": "Maschinenlesbares aktives Entscheidungsregister FMT 3.1. Felder evidence_ref und herkunft_fassung nennen historische Dokumente und Arbeitsfassungen; Einträge mit since 3.0.0 gelten unverändert weiter.",
+ "fields": {
+  "stage": "Geltung: S1 Methodensuche, S2 Settingplanung, S3 Planrevision, ALL",
+  "since": "Version, ab der die Entscheidung gilt (3.0.0 oder 3.1.0)",
+  "test_refs": "ausführbar: <datei>::<Test>; Dokumentbezug: doc:<Titel>; nur ausführbare Bezüge zählen als Testabdeckung",
+  "status": "active | active_scoped_decision | planned | superseded",
+  "normen": "maschinenlesbarer Inhalt: Liste von {gegenstand, wert}; zwei aktive Entscheidungen mit gleichem Gegenstand, anderem Wert und überlappender Geltung sind ein Widerspruch",
+  "ausnahme": "Objekt mit grund, eigentuemer, risiko (kritisch|hoch|mittel|niedrig), geltung, pruefen_bis (Datum); nur befristet und nie für kritische Entscheidungen gültig",
+  "herkunft_fassung": "Arbeitsfassung, in der die Entscheidung entstand (Historie; keine gültige Versionsnummer)",
+  "umkehrbar": "wie die Entscheidung ohne Datenverlust zurückgenommen werden kann"
+ },
+ "decisions": [
+  {
+   "id": "G01",
+   "priority": "P1",
+   "decision": "retain",
+   "title": "55 Merkmale, sechs Sichten und drei Verträge beibehalten",
+   "rationale": "Es liegt kein belegter Bedarf für eine erneute Grundumordnung vor. Sichten bleiben Navigation auf denselben Aussagen.",
+   "implementation_footprint": "Registry unverändert in der Bedeutung; UI-Auffindbarkeit empirisch offen.",
+   "question_refs": [
+    "Q012",
+    "Q031",
+    "Q032"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "retained_core",
+   "implementation_paths": [
+    "base_06_feedback/registry/fmt_registry.json"
+   ],
+   "supersedes": [],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [
+    {
+     "gegenstand": "kern.unveraendert",
+     "wert": true
+    }
+   ],
+   "ausnahme": {
+    "grund": "Bestandsentscheidung über das Modell (55 Merkmale, 6 Sichten, 3 Verträge); geprüft durch Registerdurchsicht, nicht automatisch",
+    "eigentuemer": "Produktverantwortung",
+    "risiko": "mittel",
+    "geltung": "technische Referenzfreigabe Methodensuche",
+    "pruefen_bis": "2027-03-31"
+   },
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G02",
+   "priority": "P1",
+   "decision": "change",
+   "title": "Methodensuche, Settingplanung und Planrevision als Arbeitsweisen unterscheiden",
+   "rationale": "Unterschiedliche Aufträge benötigen unterschiedliche Mindestinformationen. Ein pauschaler Pflichtbogen würde unnötige Eingabehürden erzeugen.",
+   "implementation_footprint": "Modusbezogene Anforderungen und UI, kein zusätzliches fachliches Merkmal.",
+   "question_refs": [
+    "Q001",
+    "Q004",
+    "Q028"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "design_decision",
+   "implementation_paths": [
+    "FMT_0_7_feedback_Bewertung.md"
+   ],
+   "supersedes": [],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_gate_planung",
+    "normtests30.py::T_gate_idee",
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G03",
+   "priority": "P0",
+   "decision": "change",
+   "title": "Zielbezogenes Angebot aus gebundenen Modulen als Produktergebnis",
+   "rationale": "Der Nutzer benötigt ein ausführbares Setting; ein hoher Rang eines Methodennamens reicht nicht.",
+   "implementation_footprint": "Abgeleitete Angebotsansicht auf Anfrage, Variantenverwendungen, Plan und Prüfbefunde.",
+   "question_refs": [
+    "Q001",
+    "Q043",
+    "Q063",
+    "Q067"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "partial_reference",
+   "implementation_paths": [
+    "reference/composition.py",
+    "reference/pipeline.py"
+   ],
+   "supersedes": [],
+   "stage": "S2",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G04",
+   "priority": "P0",
+   "decision": "change",
+   "title": "Erhaltung des Quellauftrags vor der Projektion prüfen",
+   "rationale": "Eine Zählung erzeugter Prüfzeilen erkennt verschwundene Eingaben und ID-basierte Ergänzungen nicht.",
+   "implementation_footprint": "Originaltext, Quellpaare, Mappingreceipt und durchgängige Anforderungs-IDs.",
+   "question_refs": [
+    "Q015",
+    "Q017",
+    "Q059",
+    "Q086"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "bounded_reference",
+   "implementation_paths": [
+    "reference/intake.py"
+   ],
+   "supersedes": [
+    "0.7:anfrage ID-dependent amendments and output-only coverage"
+   ],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::E4",
+    "qa30.py::E5",
+    "qa30.py::D2",
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G05",
+   "priority": "P0",
+   "decision": "change",
+   "title": "Katalogfakten und Katalogbedarfe nach derselben Vertrauenslogik behandeln",
+   "rationale": "Ein ungeprüfter Bedarf darf keinen bestätigten Ausschluss erzeugen, ebenso wenig wie ein ungeprüftes Angebot eine positive Bestätigung.",
+   "implementation_footprint": "Review- und Quellenbindung auch an Katalognormen; Pilotfreigabe nur hypothetisch.",
+   "question_refs": [
+    "Q008",
+    "Q041",
+    "Q046",
+    "Q052"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "bounded_reference",
+   "implementation_paths": [
+    "reference/pipeline.py"
+   ],
+   "supersedes": [
+    "0.7:catalogue need builder with unreviewed hard bounds"
+   ],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_symmetrie",
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [
+    {
+     "gegenstand": "ungeprueft.bestaetigter_ausschluss",
+     "wert": false
+    },
+    {
+     "gegenstand": "ungeprueft.bestaetigte_eignung",
+     "wert": false
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G06",
+   "priority": "P0",
+   "decision": "change",
+   "title": "Entwurfsbefunde als explorative Hypothesen führen",
+   "rationale": "Ungeprüfte Daten können Auswahl und Klärung unterstützen, bleiben aber auch beim Ranking unbestätigt.",
+   "implementation_footprint": "Getrennte bestätigte und explorative Befunde mit unverändertem Status.",
+   "question_refs": [
+    "Q051",
+    "Q052",
+    "Q057"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "bounded_reference",
+   "implementation_paths": [
+    "reference/ranking.py"
+   ],
+   "supersedes": [
+    "0.7:R1 as-if-reviewed interpretation"
+   ],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_symmetrie",
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [
+    {
+     "gegenstand": "ungeprueft.bestaetigte_eignung",
+     "wert": false
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G07",
+   "priority": "P0",
+   "decision": "change",
+   "title": "Rangwirkung an semantische Unterschiede und offengelegte Policy binden",
+   "rationale": "Redundante Daten und unvollständige Dokumentation dürfen keine zusätzliche behauptete Überlegenheit erzeugen.",
+   "implementation_footprint": "Deduplikation mit Geltung, Vergleichsprotokoll, mögliche Unvergleichbarkeit und offener technischer Tie-Break.",
+   "question_refs": [
+    "Q005",
+    "Q054",
+    "Q056",
+    "Q058",
+    "Q064"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "bounded_reference",
+   "implementation_paths": [
+    "reference/ranking.py"
+   ],
+   "supersedes": [
+    "0.7:R2 scalar/lexicographic soft conflict order",
+    "0.7:R3 key-only deduplication"
+   ],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::M5",
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G08",
+   "priority": "P0",
+   "decision": "correct",
+   "title": "Lernfunktion als Suchlabel erhalten und F08 nicht umdeuten",
+   "rationale": "F08 ist ein gebundener Zielbeitrag. Ein allgemeiner Altdatenwert enthält nicht automatisch Zielprofil, Durchführung und Bedingungen.",
+   "implementation_footprint": "Suchprojektion mit Herkunft; F08 nur als vollständiges Beitragstupel.",
+   "question_refs": [
+    "Q033",
+    "Q034",
+    "Q047"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "bounded_reference",
+   "implementation_paths": [
+    "reference/intake.py",
+    "reference/extensions.py"
+   ],
+   "supersedes": [
+    "0.7:A1 automatic lernfunktion-to-F08 statement"
+   ],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::S10",
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [
+    {
+     "gegenstand": "lernfunktion.ist_f08",
+     "wert": false
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G09",
+   "priority": "P0",
+   "decision": "change",
+   "title": "Parameter nur ausdrücklich und je Verwendung binden",
+   "rationale": "Ein globaler erster Gegenstand kann mehrere Aufträge falsch vereinheitlichen.",
+   "implementation_footprint": "Parameterdeklaration, Typ, Rolle, Geltung und vollständiges Bindungsreceipt.",
+   "question_refs": [
+    "Q020",
+    "Q036",
+    "Q037",
+    "Q060"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "syntactic_reference_only",
+   "implementation_paths": [
+    "reference/binding.py"
+   ],
+   "supersedes": [
+    "0.7:P1 first-object global binding"
+   ],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::E7",
+    "normtests30.py::T_geraete_reichen",
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G10",
+   "priority": "P0",
+   "decision": "change",
+   "title": "Komposition nach der Modulwahl erneut prüfen",
+   "rationale": "Einzeln passende Module können Ressourcen, Voraussetzungen oder Übergaben verletzen.",
+   "implementation_footprint": "Instanziierung von F35/F36/F39/F46; erneute Planprüfung innerhalb eines benannten Profils.",
+   "question_refs": [
+    "Q039",
+    "Q043",
+    "Q044",
+    "Q061",
+    "Q063"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "bounded_reference",
+   "implementation_paths": [
+    "reference/composition.py",
+    "reference/extensions.py"
+   ],
+   "supersedes": [
+    "0.7:G1 described-only granularity/session comparison"
+   ],
+   "stage": "S2",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G11",
+   "priority": "P0",
+   "decision": "change",
+   "title": "Ressourcenverfügbarkeit und konkrete Nutzung getrennt prüfen",
+   "rationale": "Die Anwesenheit eines Geräts erfüllt keinen Auftrag zur eigenen Gerätenutzung.",
+   "implementation_footprint": "Nutzungsbindung an Aktivität, Akteur, Gegenstand und Zeit sowie zusätzliche Kapazitätsprüfung.",
+   "question_refs": [
+    "Q042",
+    "Q062"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "bounded_reference",
+   "implementation_paths": [
+    "reference/extensions.py"
+   ],
+   "supersedes": [
+    "0.7:G2 described-only resource use distinction"
+   ],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_nutzung",
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [
+    {
+     "gegenstand": "verfuegbarkeit.gleich_nutzung",
+     "wert": false
+    },
+    {
+     "gegenstand": "geraetenutzung.als_anforderung_an_variante",
+     "wert": true
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G12",
+   "priority": "P0",
+   "decision": "retain_and_apply",
+   "title": "Zielwirkung, Entscheidungsrecht und Übernahme einer Änderung getrennt halten",
+   "rationale": "Eine praktikable oder angenommene Alternative kann dennoch die verlangte Eigenleistung verändern.",
+   "implementation_footprint": "F50 vollständig in Reparatur- und Auswahlabläufe übernehmen; Folgeprüfungen auslösen.",
+   "question_refs": [
+    "Q013",
+    "Q065",
+    "Q071",
+    "Q078"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "retained_contract_and_partial_reference",
+   "implementation_paths": [
+    "base_06_feedback/reference/scheduling.py",
+    "base_06_feedback/registry/fmt_registry.json"
+   ],
+   "supersedes": [],
+   "stage": "S3",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G13",
+   "priority": "P1",
+   "decision": "change",
+   "title": "Theoriebezug in konkrete Tätigkeiten und Bedingungen übersetzen",
+   "rationale": "ICAP, Selbstregulation und Lernen durch Lehren liefern keine universellen Methodenboni.",
+   "implementation_footprint": "Konkrete Lernhandlungen, Hilfen, Interaktionen und beobachtete versus angebotene Beteiligung beschreiben.",
+   "question_refs": [
+    "Q069",
+    "Q070",
+    "Q072",
+    "Q073",
+    "Q074",
+    "Q075"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "source_supported_design",
+   "implementation_paths": [
+    "docs/Quellenregister_APA.json"
+   ],
+   "supersedes": [],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [],
+   "ausnahme": {
+    "grund": "fachliche Übersetzungsregel; Urteil durch Fachpersonen",
+    "eigentuemer": "Fachdidaktik",
+    "risiko": "mittel",
+    "geltung": "technische Referenzfreigabe Methodensuche",
+    "pruefen_bis": "2027-03-31"
+   },
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G14",
+   "priority": "P0",
+   "decision": "change",
+   "title": "Strukturierte Evidenz und ihre Anwendbarkeit getrennt prüfen",
+   "rationale": "Vollständige Studienmetadaten belegen noch keine Übertragbarkeit auf Ziel, Population und Variante einer Anfrage.",
+   "implementation_footprint": "Evidenzstatement plus eigenes Anwendbarkeitsurteil; negative und offene Befunde erhalten.",
+   "question_refs": [
+    "Q047",
+    "Q080",
+    "Q081"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "design_decision_not_operational_ranking",
+   "implementation_paths": [
+    "docs/Quellenregister_APA.json"
+   ],
+   "supersedes": [],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_einheitlich",
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [
+    {
+     "gegenstand": "evidenz.rangbonus",
+     "wert": false
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G15",
+   "priority": "P1",
+   "decision": "change",
+   "title": "Passung, Umsetzbarkeit und Prüfgrundlage verständlich zeigen",
+   "rationale": "Zwei Qualitätsachsen können unbestätigte Annahmen verdecken, wenn die Belegbasis unsichtbar bleibt.",
+   "implementation_footprint": "Anspruchsbezogene Erläuterungen; keine erfundene Prozentkonfidenz und keine allgemeine grüne Gesamtfreigabe.",
+   "question_refs": [
+    "Q012",
+    "Q027",
+    "Q057",
+    "Q064"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "data_contract_and_UI_design",
+   "implementation_paths": [
+    "reference/ranking.py",
+    "FMT_0_7_feedback_Bewertung.md"
+   ],
+   "supersedes": [],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::S9",
+    "qa30.py::D2",
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G16",
+   "priority": "P0",
+   "decision": "change",
+   "title": "Aktives Regelregister und getrennte Versionsbezüge pflegen",
+   "rationale": "Historische Begründungen und breite Fortgeltungsformulierungen sind keine eindeutige Implementierungsvorgabe.",
+   "implementation_footprint": "Regel-ID, Geltung, Vorgänger, Status, Quelle und benannte Prüfung; Daten-, Schema- und Policyversionen referenzieren.",
+   "question_refs": [
+    "Q048",
+    "Q093",
+    "Q094"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "packaged_version_contract",
+   "implementation_paths": [
+    "profiles/compatibility.json",
+    "profiles/active_rules.json"
+   ],
+   "supersedes": [
+    "0.7:0.5 documents remain valid unless contradicted"
+   ],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "pruefe_register.py",
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [
+    {
+     "gegenstand": "register.einzige_anweisung",
+     "wert": true
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G17",
+   "priority": "P1",
+   "decision": "change",
+   "title": "Eignung und Produktnutzen über Methodennamen hinaus evaluieren",
+   "rationale": "Die bisherigen Goldlisten sind eng und teilweise mit den deklarierten Handlungen unvereinbar. Technische Treffer sind keine Unterrichtsqualität.",
+   "implementation_footprint": "Mehrere zulässige Lösungen, korrekte Abstinenz, unabhängige Fachurteile, Gesamtaufwand und Nutzungsverständnis erfassen.",
+   "question_refs": [
+    "Q002",
+    "Q006",
+    "Q007",
+    "Q066",
+    "Q088",
+    "Q089"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "evaluation_design_and_component_checks",
+   "implementation_paths": [
+    "docs/Fragen_100_Bearbeitung.json",
+    "tests/run_checks.py"
+   ],
+   "supersedes": [],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [],
+   "ausnahme": {
+    "grund": "Evaluationsgrundsatz; Nachweis nur empirisch (G6, G7)",
+    "eigentuemer": "Pilotteam",
+    "risiko": "mittel",
+    "geltung": "technische Referenzfreigabe Methodensuche",
+    "pruefen_bis": "2027-03-31"
+   },
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "G18",
+   "priority": "P1",
+   "decision": "change",
+   "title": "Kuration nach realen Nutzungslücken priorisieren",
+   "rationale": "Ein großer formal migrierter Katalog ersetzt keinen brauchbaren bestätigten Mindestbestand.",
+   "implementation_footprint": "Pilotvarianten nach Abdeckung wählen; Kodieraufwand, Differenzen und Referenzurteile protokollieren.",
+   "question_refs": [
+    "Q011",
+    "Q050",
+    "Q097",
+    "Q100"
+   ],
+   "status": "active_scoped_decision",
+   "evidence_ref": "validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md",
+   "not_a_claim": "Keine Aussage, dass dieser gesamte Produktumfang bereits implementiert oder empirisch validiert ist.",
+   "implementation_status": "curation_design",
+   "implementation_paths": [
+    "FMT_0_7_feedback_Bewertung.md"
+   ],
+   "supersedes": [],
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:validation/audit_gesamtbild/Gesamtbild_und_Entscheidungen.md"
+   ],
+   "normen": [
+    {
+     "gegenstand": "kuration.prioritaet_grundlage",
+     "wert": "reale_nutzungsluecken"
+    }
+   ],
+   "ausnahme": {
+    "grund": "Kurationsgrundsatz; Nachweis nur empirisch",
+    "eigentuemer": "Kuratierung",
+    "risiko": "mittel",
+    "geltung": "technische Referenzfreigabe Methodensuche",
+    "pruefen_bis": "2027-03-31"
+   },
+   "herkunft_fassung": "Arbeitsfassung 0.7-feedback"
+  },
+  {
+   "id": "V01",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Modellstopp bis nach dem Piloten; Ausnahmen nur bei sicherheits- oder rechtsrelevanten Fehlern und nachgewiesenem Bedeutungsverlust",
+   "rationale": "siehe FMT 0.9",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:FMT 0.8 K1",
+    "doc:Feedback zu 0.8"
+   ],
+   "supersedes": [],
+   "evidence_ref": "FMT 0.9: Validierung, Zusagegrenzen und Pilot als Vergleichstest",
+   "normen": [
+    {
+     "gegenstand": "kern.unveraendert",
+     "wert": true
+    }
+   ],
+   "ausnahme": {
+    "grund": "Verfahrensentscheidung (Modellstopp)",
+    "eigentuemer": "Produktverantwortung",
+    "risiko": "mittel",
+    "geltung": "technische Referenzfreigabe Methodensuche",
+    "pruefen_bis": "2027-03-31"
+   },
+   "herkunft_fassung": "Arbeitsfassung 0.9.0"
+  },
+  {
+   "id": "V02",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Dieses Register ist die einzige Umsetzungsanweisung; Änderungsdokumente sind Historie",
+   "rationale": "siehe FMT 0.9",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "pruefe_register.py"
+   ],
+   "supersedes": [],
+   "evidence_ref": "FMT 0.9: Validierung, Zusagegrenzen und Pilot als Vergleichstest",
+   "normen": [
+    {
+     "gegenstand": "register.einzige_anweisung",
+     "wert": true
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.9.0"
+  },
+  {
+   "id": "V03",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Drei Stufen mit Zusagegrenzen: S1 sagt nur Passung der Handlung (bestätigt oder vorläufig) und offene bindende Anforderungen zu; Ablaufvorlagen in S1 sind als ungeprüft gekennzeichnet",
+   "rationale": "siehe FMT 0.9",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:FMT 0.9 Abschnitt Zusagegrenzen"
+   ],
+   "supersedes": [],
+   "evidence_ref": "FMT 0.9: Validierung, Zusagegrenzen und Pilot als Vergleichstest",
+   "normen": [
+    {
+     "gegenstand": "stufe1.ablaufzusage",
+     "wert": false
+    }
+   ],
+   "ausnahme": {
+    "grund": "Zusagegrenzen teilweise getestet (Gate, Klassen); Ablaufvorlagen sind im Referenzkern nicht umgesetzt",
+    "eigentuemer": "Produktverantwortung",
+    "risiko": "mittel",
+    "geltung": "technische Referenzfreigabe Methodensuche",
+    "pruefen_bis": "2027-03-31"
+   },
+   "herkunft_fassung": "Arbeitsfassung 0.9.0"
+  },
+  {
+   "id": "V04",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Zielerhaltung schon in S1: Akteur, Handlung und Gegenstand einer verlangten Lernhandlung werden geprüft, nicht als Suchwort behandelt",
+   "rationale": "siehe FMT 0.9",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_umfang",
+    "doc:praxistest07 actions contains"
+   ],
+   "supersedes": [],
+   "evidence_ref": "FMT 0.9: Validierung, Zusagegrenzen und Pilot als Vergleichstest",
+   "normen": [
+    {
+     "gegenstand": "handlung.als_suchwort",
+     "wert": false
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.9.0"
+  },
+  {
+   "id": "V05",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Symmetrisches Vertrauen auf allen Ausgabeschichten: ungeprüfte Angaben erzeugen weder bestätigte Eignung noch bestätigten Ausschluss, dürfen aber gekennzeichnet ordnen",
+   "rationale": "siehe FMT 0.9",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_symmetrie",
+    "doc:kern09.py Modus streng"
+   ],
+   "supersedes": [],
+   "evidence_ref": "FMT 0.9: Validierung, Zusagegrenzen und Pilot als Vergleichstest",
+   "normen": [
+    {
+     "gegenstand": "ungeprueft.bestaetigter_ausschluss",
+     "wert": false
+    },
+    {
+     "gegenstand": "ungeprueft.bestaetigte_eignung",
+     "wert": false
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.9.0"
+  },
+  {
+   "id": "V06",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Dauer und Gruppengrenzen aus Altdaten ordnen nur, bis sie geprüft sind; typische Dauer ist nie hart, nur eine geprüfte unteilbare Mindestzeit",
+   "rationale": "siehe FMT 0.9",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_symmetrie",
+    "doc:kern09.py Ausschlussliste"
+   ],
+   "supersedes": [],
+   "evidence_ref": "FMT 0.9: Validierung, Zusagegrenzen und Pilot als Vergleichstest",
+   "normen": [
+    {
+     "gegenstand": "typische_dauer.hart",
+     "wert": false
+    },
+    {
+     "gegenstand": "ungeprueft.bestaetigter_ausschluss",
+     "wert": false
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.9.0"
+  },
+  {
+   "id": "V07",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Qualität getrennt berichten: Passung, Verlässlichkeit, Nutzbarkeit; keine Verrechnung zu einer Zahl; Nichtfreigaben getrennt von Suchtreffern",
+   "rationale": "siehe FMT 0.9",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_symmetrie"
+   ],
+   "supersedes": [],
+   "evidence_ref": "FMT 0.9: Validierung, Zusagegrenzen und Pilot als Vergleichstest",
+   "normen": [
+    {
+     "gegenstand": "nichtfreigabe.als_suchtreffer",
+     "wert": false
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.9.0"
+  },
+  {
+   "id": "V08",
+   "priority": "P2",
+   "decision": "adopt",
+   "title": "Startreihenfolge der Kuration aus der konstruierten Messung (Handlung; Fähigkeiten und Lernstand; Zusammenarbeit; Raum und Technik; Anzahl und Zeit nach Datenprüfung; Suchlabels) bis Pilotdaten vorliegen; danach gilt G18",
+   "rationale": "siehe FMT 0.9",
+   "status": "active_scoped_decision",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:FMT 0.9 Messungen (shapley09.py)"
+   ],
+   "supersedes": [
+    "FMT 0.8 K4"
+   ],
+   "evidence_ref": "FMT 0.9: Validierung, Zusagegrenzen und Pilot als Vergleichstest",
+   "normen": [
+    {
+     "gegenstand": "kuration.prioritaet_grundlage",
+     "wert": "reale_nutzungsluecken"
+    },
+    {
+     "gegenstand": "kuration.startreihenfolge",
+     "wert": "konstruierte_messung_bis_pilot"
+    }
+   ],
+   "ausnahme": {
+    "grund": "Messverfahren (Shapley); Ergebnis im Messbericht, kein Funktionstest",
+    "eigentuemer": "QA",
+    "risiko": "mittel",
+    "geltung": "technische Referenzfreigabe Methodensuche",
+    "pruefen_bis": "2027-03-31"
+   },
+   "herkunft_fassung": "Arbeitsfassung 0.9.0"
+  },
+  {
+   "id": "V09",
+   "priority": "P2",
+   "decision": "adopt",
+   "title": "Validierungsprotokoll: reihenfolgeunabhängige Beiträge (Shapley, Weglassen), Bootstrap-Intervalle, Anfrageseite isoliert",
+   "rationale": "siehe FMT 0.9",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:FMT 0.9 Validierungsprotokoll"
+   ],
+   "supersedes": [],
+   "evidence_ref": "FMT 0.9: Validierung, Zusagegrenzen und Pilot als Vergleichstest",
+   "normen": [],
+   "ausnahme": {
+    "grund": "Messverfahren; Ergebnis im Messbericht",
+    "eigentuemer": "QA",
+    "risiko": "mittel",
+    "geltung": "technische Referenzfreigabe Methodensuche",
+    "pruefen_bis": "2027-03-31"
+   },
+   "herkunft_fassung": "Arbeitsfassung 0.9.0"
+  },
+  {
+   "id": "V10",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Pilot als Vergleichstest gegen einfache Katalogsuche mit blinden Urteilen zweier Fachpersonen und Aufwandsprotokoll; Ergebnisse gelten als explorativ",
+   "rationale": "siehe FMT 0.9",
+   "status": "planned",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:FMT 0.9 Pilotprotokoll"
+   ],
+   "supersedes": [
+    "FMT 0.8 K8"
+   ],
+   "evidence_ref": "FMT 0.9: Validierung, Zusagegrenzen und Pilot als Vergleichstest",
+   "normen": [],
+   "herkunft_fassung": "Arbeitsfassung 0.9.0"
+  },
+  {
+   "id": "V11",
+   "priority": "P3",
+   "decision": "adopt",
+   "title": "Agentenschnittstelle erst nach stabiler Ein- und Ausgabe; Pflichtfelder Status, Befunde, offene Punkte",
+   "rationale": "siehe FMT 0.9",
+   "status": "planned",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:FMT 0.8 K7"
+   ],
+   "supersedes": [],
+   "evidence_ref": "FMT 0.9: Validierung, Zusagegrenzen und Pilot als Vergleichstest",
+   "normen": [
+    {
+     "gegenstand": "agentenschnittstelle.vor_stabiler_io",
+     "wert": false
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.9.0"
+  },
+  {
+   "id": "V12",
+   "priority": "P2",
+   "decision": "adopt",
+   "title": "Evidenz nur als geprüfte, an Varianten gebundene Aussage; nie als Qualitätsbonus im Rang",
+   "rationale": "siehe FMT 0.9",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_einheitlich",
+    "doc:FMT 0.8 K6"
+   ],
+   "supersedes": [],
+   "evidence_ref": "FMT 0.9: Validierung, Zusagegrenzen und Pilot als Vergleichstest",
+   "normen": [
+    {
+     "gegenstand": "evidenz.rangbonus",
+     "wert": false
+    }
+   ],
+   "herkunft_fassung": "Arbeitsfassung 0.9.0"
+  },
+  {
+   "id": "V13",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Eine einzige Prüfstufe enthält das symmetrische Vertrauen; kein Weg ruft den Prüfer daran vorbei auf",
+   "rationale": "siehe FMT 0.9.1",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_symmetrie"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "pruefung.einzige_stufe",
+     "wert": true
+    }
+   ],
+   "evidence_ref": "FMT 0.9.1: Kritik geprüft, Verbesserungen getestet",
+   "herkunft_fassung": "Arbeitsfassung 0.9.1"
+  },
+  {
+   "id": "V14",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Zusageklassen mit getrennten Ursachen: Präferenzkonflikt (Anfrage) und Katalogvorbehalt (Katalog) einzeln ausgewiesen; beide führen zu „gestützt mit Vorbehalt“",
+   "rationale": "siehe FMT 0.9.1",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_herkunft",
+    "normtests30.py::T_umfang"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "vorbehalt.ursachen_getrennt",
+     "wert": true
+    }
+   ],
+   "evidence_ref": "FMT 0.9.1: Kritik geprüft, Verbesserungen getestet",
+   "herkunft_fassung": "Arbeitsfassung 0.9.1"
+  },
+  {
+   "id": "V15",
+   "priority": "P2",
+   "decision": "adopt",
+   "title": "Erhaltener Freitext ordnet nachrangig nach allen Prüfungen, vor dem Vorbereitungsaufwand",
+   "rationale": "siehe FMT 0.9.1",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_text_in_klasse",
+    "normtests30.py::T_einheitlich"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "freitext.rang",
+     "wert": "nachrangig"
+    }
+   ],
+   "evidence_ref": "FMT 0.9.1: Kritik geprüft, Verbesserungen getestet",
+   "herkunft_fassung": "Arbeitsfassung 0.9.1"
+  },
+  {
+   "id": "V16",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Weiche Katalogbedingungen sind Vorbehalte (nur herabstufend); nur Präferenzen der Anfrage stufen herauf",
+   "rationale": "siehe FMT 0.9.1",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_kein_vorzug"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "katalog_weich.ist_vorzug",
+     "wert": false
+    }
+   ],
+   "evidence_ref": "FMT 0.9.1: Kritik geprüft, Verbesserungen getestet",
+   "herkunft_fassung": "Arbeitsfassung 0.9.1"
+  },
+  {
+   "id": "V17",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Fehlt die verlangte Handlung, fragt Stufe 1 nach, statt eine Empfehlung zu raten",
+   "rationale": "siehe FMT 0.9.1",
+   "status": "superseded",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:FMT 0.9.1 Abschnitt Eigene Verbesserungen, H7"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "handlung_fehlt.verhalten",
+     "wert": "rueckfrage"
+    }
+   ],
+   "evidence_ref": "FMT 0.9.1: Kritik geprüft, Verbesserungen getestet",
+   "herkunft_fassung": "Arbeitsfassung 0.9.1"
+  },
+  {
+   "id": "V18",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Handlungsgate nach Arbeitsabsicht: verbindliche Planung ohne Handlung fragt nach; Ideensuche liefert Optionen der Klasse „Idee“ ohne Eignungszusage",
+   "rationale": "siehe FMT 0.9.2",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_gate_planung",
+    "normtests30.py::T_gate_idee"
+   ],
+   "supersedes": [
+    "V17"
+   ],
+   "normen": [
+    {
+     "gegenstand": "handlung_fehlt.verhalten",
+     "wert": "nach_absicht"
+    }
+   ],
+   "evidence_ref": "FMT 0.9.2",
+   "herkunft_fassung": "Arbeitsfassung 0.9.2"
+  },
+  {
+   "id": "V19",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "„Gestützt“ nur, wenn die verlangte Lernhandlung geprüft und erfüllt ist (Mindestumfang der Zusage)",
+   "rationale": "siehe FMT 0.9.2",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_umfang"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "zusage.mindestumfang",
+     "wert": "handlung_geprueft"
+    }
+   ],
+   "evidence_ref": "FMT 0.9.2",
+   "herkunft_fassung": "Arbeitsfassung 0.9.2"
+  },
+  {
+   "id": "V20",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Eine Rangfolge für alle Anfragen; kein Sonderzweig ohne Handlung; Zusageklasse zuerst, Freitext nur innerhalb der Klasse",
+   "rationale": "siehe FMT 0.9.2",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_einheitlich",
+    "normtests30.py::T_text_in_klasse"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "rang.sonderzweig_ohne_handlung",
+     "wert": false
+    },
+    {
+     "gegenstand": "freitext.rang",
+     "wert": "nachrangig"
+    }
+   ],
+   "evidence_ref": "FMT 0.9.2",
+   "herkunft_fassung": "Arbeitsfassung 0.9.2"
+  },
+  {
+   "id": "V21",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Anfragezustand nie global: jede Funktion erhält die Anfrage ausdrücklich",
+   "rationale": "siehe FMT 0.9.2",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_zustandsfrei"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "anfrage.global",
+     "wert": false
+    }
+   ],
+   "evidence_ref": "FMT 0.9.2",
+   "herkunft_fassung": "Arbeitsfassung 0.9.2"
+  },
+  {
+   "id": "V22",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Eine Klärung je sachlich identischer Anforderung: Identität aus Merkmal, Träger und Geltungsbereich (Korrektur von R3, präzisiert in 0.9.3)",
+   "rationale": "siehe FMT 0.9.2",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_klaerung_einmal",
+    "normtests30.py::T_identitaet"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "klaerung.identitaet",
+     "wert": "merkmal_traeger_geltung"
+    }
+   ],
+   "evidence_ref": "FMT 0.9.2",
+   "herkunft_fassung": "Arbeitsfassung 0.9.2"
+  },
+  {
+   "id": "V23",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Ungeprüfte weiche Katalogvorbehalte stufen herab (vorläufiger Vorbehalt); nur ungeprüfte harte Bedarfe werden offen statt verletzt",
+   "rationale": "siehe FMT 0.9.2",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_weich_stuft_herab"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "ungeprueft_weich.stuft_herab",
+     "wert": true
+    }
+   ],
+   "evidence_ref": "FMT 0.9.2",
+   "herkunft_fassung": "Arbeitsfassung 0.9.2"
+  },
+  {
+   "id": "V24",
+   "priority": "P2",
+   "decision": "adopt",
+   "title": "Negation im Freitext nur als Suchheuristik für die Textnähe; nie zur Erkennung von Anforderungen oder Ausschlüssen",
+   "rationale": "siehe FMT 0.9.2",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_negation"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "freitext.negation_beachtet",
+     "wert": true
+    },
+    {
+     "gegenstand": "negation.als_anforderungsquelle",
+     "wert": false
+    }
+   ],
+   "evidence_ref": "FMT 0.9.2",
+   "herkunft_fassung": "Arbeitsfassung 0.9.2"
+  },
+  {
+   "id": "V25",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Fehlerzahlen mit Nennern und Intervall: falsche Zusagen über Kandidaten, an erster Stelle, als vorbehaltlos gestützt; Warnungen und Alternativen getrennt",
+   "rationale": "siehe FMT 0.9.2",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:Auswertungsbericht eval30"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "bericht.nenner_ausgewiesen",
+     "wert": true
+    }
+   ],
+   "evidence_ref": "FMT 0.9.2",
+   "ausnahme": {
+    "grund": "Berichtsregel der Auswertung; geprüft durch den Auswertungsbericht eval094",
+    "eigentuemer": "QA",
+    "risiko": "mittel",
+    "geltung": "technische Referenzfreigabe Methodensuche",
+    "pruefen_bis": "2027-03-31"
+   },
+   "herkunft_fassung": "Arbeitsfassung 0.9.2"
+  },
+  {
+   "id": "V26",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Vergleichssuche korrekt (Geräte numerisch, unbekannt offen) und mit eigener Zusagepolitik ausgewertet",
+   "rationale": "siehe FMT 0.9.2",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:Auswertungsbericht eval30"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "vergleich.zusagepolitik_getrennt",
+     "wert": true
+    }
+   ],
+   "evidence_ref": "FMT 0.9.2",
+   "ausnahme": {
+    "grund": "Regel der Vergleichssuche; geprüft durch den Auswertungsbericht eval094",
+    "eigentuemer": "QA",
+    "risiko": "mittel",
+    "geltung": "technische Referenzfreigabe Methodensuche",
+    "pruefen_bis": "2027-03-31"
+   },
+   "herkunft_fassung": "Arbeitsfassung 0.9.2"
+  },
+  {
+   "id": "V27",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Normtests werden ausgeführt; je Regel mit Schalter eine Mutation, die den Test scheitern lassen muss",
+   "rationale": "siehe FMT 0.9.2",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "pruefe_register.py",
+    "normtests30.py"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "normtest.mutation_pflicht",
+     "wert": true
+    }
+   ],
+   "evidence_ref": "FMT 0.9.2",
+   "herkunft_fassung": "Arbeitsfassung 0.9.2"
+  },
+  {
+   "id": "V28",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Präferenzen der Anfrage werden für die Reihenfolge auch gegen ungeprüfte Katalogdaten vorläufig ausgewertet (Erweiterung von R1); der Status bleibt unberührt",
+   "rationale": "siehe FMT 0.9.2",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_praeferenz_entwurf"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "entwurf.praeferenzen_ordnen",
+     "wert": true
+    }
+   ],
+   "evidence_ref": "FMT 0.9.2",
+   "herkunft_fassung": "Arbeitsfassung 0.9.2"
+  },
+  {
+   "id": "V29",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Geräteangaben exakt: nichtnegative Ganzzahl bleibt erhalten, „je Person“ wird an die Teilnehmerzahl gebunden, unbekannt bleibt unbekannt, Ungültiges wird abgewiesen",
+   "rationale": "siehe FMT 0.9.3",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_geraete_exakt",
+    "normtests30.py::T_geraete_reichen"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "geraete.exakt",
+     "wert": true
+    }
+   ],
+   "evidence_ref": "FMT 0.9.3",
+   "herkunft_fassung": "Arbeitsfassung 0.9.3"
+  },
+  {
+   "id": "V30",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Medien- und Gerätenutzung erzeugt keine Lernhandlung; das Gate zählt nur ausdrücklich genannte Handlungen der Lernenden",
+   "rationale": "siehe FMT 0.9.3",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_keine_erzeugte_handlung"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "geraetenutzung.erzeugt_handlung",
+     "wert": false
+    },
+    {
+     "gegenstand": "gate.zaehlt",
+     "wert": "nur_ausdrueckliche_lernhandlung"
+    }
+   ],
+   "evidence_ref": "FMT 0.9.3",
+   "herkunft_fassung": "Arbeitsfassung 0.9.3"
+  },
+  {
+   "id": "V31",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Eine genannte Handlung der Lehrkraft („ich zeige vor“) bleibt eine Handlung mit Akteur Lehrkraft, kein Suchwort",
+   "rationale": "siehe FMT 0.9.3",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_lehrkraft_akteur"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "lehrkrafthandlung.akteur_erhalten",
+     "wert": true
+    }
+   ],
+   "evidence_ref": "FMT 0.9.3",
+   "herkunft_fassung": "Arbeitsfassung 0.9.3"
+  },
+  {
+   "id": "V32",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Ein genannter Aufgabenrahmen („Kundenfall analysieren“) gehört zur Aufgabe und ist bindend",
+   "rationale": "siehe FMT 0.9.3",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_rahmen_bindend"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "aufgabenrahmen.bindend",
+     "wert": true
+    }
+   ],
+   "evidence_ref": "FMT 0.9.3",
+   "herkunft_fassung": "Arbeitsfassung 0.9.3"
+  },
+  {
+   "id": "V33",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Angebotsgröße: viel Zeit je Termin (Block) verlangt eine Sequenz; viele kurze Termine (Reihe) lassen auch wiederholbare Aktivitäten zu",
+   "rationale": "siehe FMT 0.9.3",
+   "status": "superseded",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_groesse"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "angebotsgroesse.geprueft",
+     "wert": true
+    }
+   ],
+   "evidence_ref": "FMT 0.9.3",
+   "herkunft_fassung": "Arbeitsfassung 0.9.3"
+  },
+  {
+   "id": "V34",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Quellerhaltung: keine Angabe still verworfen, keine Anforderung nach Szenario-Kennung eingespeist; Zahl der Lehrenden wird übertragen",
+   "rationale": "siehe FMT 0.9.3",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_quellerhaltung"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "eingabe.still_veraendert",
+     "wert": false
+    }
+   ],
+   "evidence_ref": "FMT 0.9.3",
+   "herkunft_fassung": "Arbeitsfassung 0.9.3"
+  },
+  {
+   "id": "V35",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Jeder Normtest, der einen Ausschluss prüft, prüft auch das positive Gegenstück (die richtige Variante bleibt)",
+   "rationale": "siehe FMT 0.9.3",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "normtests30.py::T_lehrkraft_akteur",
+    "normtests30.py::T_rahmen_bindend"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "normtest.positives_gegenstueck",
+     "wert": true
+    }
+   ],
+   "evidence_ref": "FMT 0.9.3",
+   "herkunft_fassung": "Arbeitsfassung 0.9.3"
+  },
+  {
+   "id": "V36",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Typisierte Eingabe: Wertebereiche für alle Zahlen, Wahrheitswerte nur wahr/falsch; Eingabefehler statt stiller Korrektur",
+   "rationale": "siehe FMT-QA 1.0 (korrigiert)",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::E1",
+    "qa30.py::E2",
+    "qa30.py::E3"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT-QA 1.0",
+   "herkunft_fassung": "Arbeitsfassung 0.9.4"
+  },
+  {
+   "id": "V37",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Originaleingabe und Projektionsquittung im Anfragevertrag; jede Angabe orakelgleich abgebildet und bis in die Ausgabe verfolgbar",
+   "rationale": "siehe FMT-QA 1.0 (korrigiert)",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::E4",
+    "qa30.py::E5",
+    "qa30.py::D2"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT-QA 1.0",
+   "herkunft_fassung": "Arbeitsfassung 0.9.4"
+  },
+  {
+   "id": "V38",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Kennungen steuern kein Verhalten und bleiben unverändert",
+   "rationale": "siehe FMT-QA 1.0 (korrigiert)",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::E6"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT-QA 1.0",
+   "herkunft_fassung": "Arbeitsfassung 0.9.4"
+  },
+  {
+   "id": "V39",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Angebotsgröße: genannt bindet, erschlossen ist Hinweis",
+   "rationale": "siehe FMT-QA 1.0 (korrigiert)",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::S4",
+    "normtests30.py::T_groesse"
+   ],
+   "supersedes": [
+    "V33"
+   ],
+   "normen": [],
+   "evidence_ref": "FMT-QA 1.0",
+   "herkunft_fassung": "Arbeitsfassung 0.9.4"
+  },
+  {
+   "id": "V40",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Eine Bindungsfunktion für alle Wege (Gegenstand, Gerätebedarf je Teilnehmendem, Teilgruppen); ungültige Prüfeingabe löst Fehler aus",
+   "rationale": "siehe FMT-QA 1.0 (korrigiert)",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::E7",
+    "qa30.py::D1",
+    "qa30.py::D3"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT-QA 1.0",
+   "herkunft_fassung": "Arbeitsfassung 0.9.4"
+  },
+  {
+   "id": "V41",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Drei Achsen je Vorschlag: Zielpassung, Durchführbarkeit, didaktische Hinweise und Vorbehalte (keine didaktische Eignungsprüfung; unknown ergibt offen)",
+   "rationale": "siehe FMT-QA 1.0 (korrigiert)",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::S9"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT-QA 1.0",
+   "herkunft_fassung": "Arbeitsfassung 0.9.4"
+  },
+  {
+   "id": "V42",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Binnendifferenzierung, Mindeststufe für die Methodensuche: Teilgruppen mit eigener Geltung und Personenzahl, keine Zusage ohne Teilgruppennachweis",
+   "rationale": "siehe FMT-QA 1.0 (korrigiert)",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::B1",
+    "qa30.py::B3",
+    "qa30.py::B4"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT-QA 1.0",
+   "herkunft_fassung": "Arbeitsfassung 0.9.4"
+  },
+  {
+   "id": "V43",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Binnendifferenzierung, Planungsstufe: Anpassungen nach E50 mit Zielerhaltung",
+   "rationale": "siehe FMT-QA 1.0 (korrigiert)",
+   "status": "active",
+   "stage": "S2",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::B2"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT-QA 1.0",
+   "herkunft_fassung": "Arbeitsfassung 0.9.4"
+  },
+  {
+   "id": "V44",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Freigabe nur je Profil (Methodensuche, Settingplanung, Gesamt); Exit-Code 0 nur bei bestandenem Profil; G5 nur durch den Freigabelauf",
+   "rationale": "siehe FMT-QA 1.0 (korrigiert)",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:FMT-QA 1.0"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT-QA 1.0",
+   "ausnahme": {
+    "grund": "Verfahrensentscheidung; wirksam im Freigabelauf release_lauf.py, dessen Ergebnis im Freigabebericht steht",
+    "eigentuemer": "QA",
+    "risiko": "mittel",
+    "geltung": "technische Referenzfreigabe Methodensuche",
+    "pruefen_bis": "2027-03-31"
+   },
+   "herkunft_fassung": "Arbeitsfassung 0.9.4"
+  },
+  {
+   "id": "R01",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Geschlossener, typisierter Eingabevertrag als gemeinsame Datei von Spezifikation und Referenzkern (ADR-A); unbekannte Kategorien, Werte, Typen und Absichten sind Eingabefehler",
+   "rationale": "FMT 3.0, Architekturentscheidungen aus dem Review",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::E9",
+    "qa30.py::E10",
+    "qa30.py::A1",
+    "qa30.py::A2",
+    "qa30.py::Q4"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R02",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "FMT-Aussagen sind die kanonischen Fachdaten; die Prüferprojektion ist ein ausdrücklicher, versionierter Adapter mit Quittung und Verlustklassen (ADR-B)",
+   "rationale": "FMT 3.0, Architekturentscheidungen aus dem Review",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::E5",
+    "qa30.py::D2",
+    "qa30.py::Q4"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R03",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Bestätigungen nur als geltungsbezogene, referenzierbare Befunde; Didaktikachse meldet nie ‚erfüllt‘ (ADR-C)",
+   "rationale": "FMT 3.0, Architekturentscheidungen aus dem Review",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::S9",
+    "qa30.py::S14",
+    "qa30.py::B4",
+    "qa30.py::D4"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R04",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Freigabe durch Testgraph mit strenger Auflösung, befristeten Ausnahmen und externem Freigabelauf (ADR-D)",
+   "rationale": "FMT 3.0, Architekturentscheidungen aus dem Review",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::Q1",
+    "qa30.py::Q2",
+    "qa30.py::Q3"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R05",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Profile mit Negativversprechen: Methodensuche sagt keine Planung für Teilgruppen, keine Lernwirksamkeit, keine fachliche Produktfreigabe zu (ADR-E)",
+   "rationale": "FMT 3.0, Architekturentscheidungen aus dem Review",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:FMT 3.0"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0",
+   "ausnahme": {
+    "grund": "Produktversprechen; geprüft durch die Profildefinition im Freigabebericht",
+    "eigentuemer": "Produktverantwortung",
+    "risiko": "hoch",
+    "geltung": "alle Profile",
+    "pruefen_bis": "2027-03-31"
+   }
+  },
+  {
+   "id": "R06",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Nutzenaussagen nur nach unabhängigen Fachurteilen und fairer Vergleichssuche (ADR-F)",
+   "rationale": "FMT 3.0, Architekturentscheidungen aus dem Review",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:FMT 3.0"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0",
+   "ausnahme": {
+    "grund": "empirischer Nachweis (G6, G7); kein Funktionstest möglich",
+    "eigentuemer": "Pilotteam",
+    "risiko": "hoch",
+    "geltung": "Gesamtprofil",
+    "pruefen_bis": "2027-06-30"
+   }
+  },
+  {
+   "id": "R07",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Mehrere Lernhandlungen sind alle bindend und ausdrücklich: handlung2 (gleiche Phase), handlung_zuhause (eigene Phase)",
+   "rationale": "FMT 3.0, Architekturentscheidungen aus dem Review",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::S13"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R08",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Phasen und Zeitfenster nur aus ausdrücklicher Angabe; keine Struktur aus dem Wert einer Handlung",
+   "rationale": "FMT 3.0, Architekturentscheidungen aus dem Review",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::S12",
+    "qa30.py::A1"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R09",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Datenminimierung: keine Angaben über einzelne Lernende; Teilgruppen nur als Anzahl mit Bedarf; Originaltext wird nicht für Profile genutzt",
+   "rationale": "FMT 3.0, Architekturentscheidungen aus dem Review",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:FMT 3.0"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0",
+   "ausnahme": {
+    "grund": "Datenschutz; Prüfung durch Datenschutzverantwortliche vor dem Pilot, technisch durch den geschlossenen Vertrag gestützt",
+    "eigentuemer": "Datenschutz",
+    "risiko": "hoch",
+    "geltung": "alle Profile",
+    "pruefen_bis": "2027-01-31"
+   }
+  },
+  {
+   "id": "R10",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Vollständiger Entscheidungsnachweis je Angabe: Originalangabe → Vertragsaussage → Prüfbefund → Ergebnis → Wirkung auf den Status",
+   "rationale": "Rückmeldung zu FMT 3.0",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::D5",
+    "qa30.py::S15"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R11",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Jede normative Suchregel hat eine Kennung und bestandene positive, negative und kombinierte Konformitätstests",
+   "rationale": "Rückmeldung zu FMT 3.0",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::Q5"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R12",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Referenzpaket (Laufzeit, Prüfstandard) und Entwicklerpaket (Spezifikation, Austauschdateien, Paketprüfer) sind getrennte Liefergegenstände; technisch erzwungen",
+   "rationale": "Rückmeldung zu FMT 3.0",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::Q6"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R13",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Fehlende Angaben schließen nie aus und sind kein Fehler; eine Teilgruppe ohne Gesamtzahl hält die Gesamtzahl offen",
+   "rationale": "Rückmeldung: Nutzende geben nicht alle Angaben",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::U1",
+    "qa30.py::U2",
+    "qa30.py::U4"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R14",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Priorisierte Rückfrage: die fehlende Angabe, die die meisten Varianten offen hält",
+   "rationale": "Rückmeldung: Nutzende geben nicht alle Angaben",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::U3"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R15",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Kurationsfreigabe nur mit gesicherter Nachweiskette (K-1 bis K-14): Identität, Unverändertheit, Datum, Mindestpfad, verankertes KI-Protokoll, signierter Freigabenachweis, Import ohne Hochstufung",
+   "rationale": "Kritik an Kurationsrunde 1",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "doc:kuration/tests/test_kuration.py (18 Fälle) und tests/test_integritaet.py (14 Fälle)"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0",
+   "ausnahme": {
+    "grund": "Prüfung im Kurationswerkzeug (eigene Testsuiten mit 32 Fällen), nicht im Referenzkern",
+    "eigentuemer": "QA",
+    "risiko": "hoch",
+    "geltung": "Kurationsprozess",
+    "pruefen_bis": "2027-03-31"
+   }
+  },
+  {
+   "id": "R16",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Nur geprüfte Aussagen wirken im Katalog (Modus kuratiert); Import hebt nie hoch (K-9)",
+   "rationale": "Kritik an Kurationsrunde 1",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::K1",
+    "qa30.py::K2"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R17",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Ausgabe mit Datengrundlage, Katalogstand, Quellen je Befund, benannten Rangbestandteilen und Zusagegrenzen; Quittung mit Bedeutung je Angabe",
+   "rationale": "Nachweisrunde Methodensuche 02.12.2026",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W1",
+    "qa30.py::W6",
+    "qa30.py::W12",
+    "qa30.py::W13",
+    "qa30.py::W15",
+    "qa30.py::W16"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R18",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Nicht belegte Wünsche zählen im Rang wie nicht erfüllte; schwächere Dokumentation bringt keinen Vorteil",
+   "rationale": "Nachweisrunde Methodensuche 02.12.2026",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W10"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R19",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Vergleichsaussagen nur gegen eine gleich ausgestattete Filtersuche (alle bindenden Angaben als Filter) und ohne Methodennamen in den Texten",
+   "rationale": "Nachweisrunde Methodensuche 02.12.2026",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W21",
+    "qa30.py::W22"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R20",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Namenskollisionen im Katalog werden vor der Übernahme gemeldet und kuratiert",
+   "rationale": "Nachweisrunde Methodensuche 02.12.2026",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W5"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R21",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Nicht belegte Wünsche der Anfrage machen eine Zusage zu 'gestützt mit Vorbehalt' und werden je Eintrag benannt (wuensche_unbelegt)",
+   "rationale": "Nachprüfung 02.12.2026: Entfernen eines Fakts hob Z09/abrufquiz von 'gestützt mit Vorbehalt' auf 'gestützt' (W10)",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W10",
+    "qa30.py::W14"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R22",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Ein unerwarteter Fehler im Freigabelauf ergibt Exit 3 mit Bericht, nie einen Absturz ohne Bericht",
+   "rationale": "Nachprüfung 02.12.2026: unvollständiger Fragenbericht führte zu Exit 1 ohne Freigabebericht (W19)",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W19"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R23",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Vokabulare werden verlustfrei als JSON-LD ausgetauscht (SKOS-Kern plus fmt:-Felder); Turtle bleibt eine SKOS-Teilansicht",
+   "rationale": "Nachprüfung 02.12.2026: bisheriger Austausch verlor Felder (W18)",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W18"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R24",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Datenkorrekturen vor der App-Übergabe: 21 Namen und Alternativnamen eindeutig, drei Altwerte zur Gruppengröße (keine Lernhandlung, kein Gegenstand, kein Akteur); Zusammenführungen nur empfohlen",
+   "rationale": "Namensprüfung fand 19 Kollisionen (14 bekannte, 5 nach erweiterter Prüfung); Daten- statt Modelländerung (Q-K15)",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W24"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R25",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Gate G2 an die 7 benannten strittigen Zusagen gebunden und aus zwei unabhängigen Fachurteilen berechnet",
+   "rationale": "G2 nannte die Zahl 7 ohne Liste und war fest eingetragen",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W38"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R26",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Binnendifferenzierung als ausführbare Referenzregeln (D1–D7, E50, F50) mit Abnahmefällen; die App liefert die Anpassungen, die Regeln prüfen sie",
+   "rationale": "Die App hat bereits eine Differenzierung; Fall B5 der Baukastenregeln war rechnerisch falsch",
+   "status": "active",
+   "stage": "S2",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::B2",
+    "qa30.py::B5",
+    "qa30.py::B6",
+    "qa30.py::B7",
+    "qa30.py::B8",
+    "qa30.py::B9"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R27",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Oberflächentexte verbindlich (Klassen, Ursachen, Datengrundlage, Zusagegrenzen, Rückfragen, Differenzierung, Datenschutz) mit Liste verbotener Wendungen",
+   "rationale": "Q-R07, Q-Z09: Die App darf die Entscheidungsnormen in der Oberfläche nicht umdeuten",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W35"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R28",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Strukturierte Angaben gehen vor; Text ordnet nur. Ein Freitextleser wird gegen den Goldsatz abgenommen: nichts erfinden, nichts Kritisches verlieren, stabil über Schritte",
+   "rationale": "Q-E13, Q-E14, Q-E17, Q-G13: Der Referenzkern hat keinen Freitextleser",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W11",
+    "qa30.py::W37"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R29",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Binnendifferenzierung mit drei getrennten Befunden (Zielerhaltung, Durchführbarkeit, fachliche Eignung); Zusage nur, wenn alle drei gegeben sind; fachliche Eignung nur mit geprüftem Beleg; Eingaben strikt validiert",
+   "rationale": "Prüfung 02.12.2026: Ressourcenkonflikt ließ Zusagen stehen, doppelte Teilgruppen überschrieben Bedarfe, Wahrheitswerte und umgekehrte Zeitintervalle wurden angenommen",
+   "status": "active",
+   "stage": "S2",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::B10",
+    "qa30.py::B11",
+    "qa30.py::B12"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R30",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Migrationsprüfung mit zwei Betriebsarten: Abnahme (Standard) lehnt leere oder unvollständige Exporte und ungeklärte Abweichungen ab; Abweichungen gelten nur mit dokumentierter Entscheidung; Diagnose liefert immer einen Bericht. Bereits in der App umgesetzte Korrekturen gelten als erledigt",
+   "rationale": "Prüfung 02.12.2026: leerer Export bestand die Abnahme mit Exit 0",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W42"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R31",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Methodendatenbank auf FMT 3.0: alle 314 Methoden mit Aussagen je Merkmal, ungeprüft gekennzeichnet; Vorschläge aus FMT 2.2 und Handlungsvorschläge aus 2.3 nur als Vorschläge, nie als Bedingung; offene Kurationspunkte je Methode",
+   "rationale": "Nachtrag 02.12.2026: Bestand der App auf den aktuellen Taxonomiestand bringen, ohne ungeprüfte Daten als geprüft auszugeben",
+   "status": "active",
+   "stage": "S1",
+   "since": "3.0.0",
+   "test_refs": [
+    "qa30.py::W40",
+    "qa30.py::W41"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.0"
+  },
+  {
+   "id": "R32",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Modellstopp: F01–F55 behalten Kennung und Bedeutung; die Komposition ist eine eigene Schicht KM01–KM20 mit eigenem Namensraum",
+   "rationale": "Kompatibilität 3.0: Bedeutungen und Kennungen bleiben; Komposition braucht Angaben am Knoten, nicht an der Methode",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.1.0",
+   "test_refs": [
+    "test_komposition31.py::test_bestand_unveraendert_33_faelle"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.1",
+   "umkehrbar": "KM-Schicht kann entfallen, ohne F01–F55 zu berühren"
+  },
+  {
+   "id": "R33",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Ablaufoperatoren: flow.choice bleibt genau ein Weg; neu sind flow.select (k aus n, min 0 optional) und flow.any_order (freie Reihenfolge)",
+   "rationale": "Eine stabile Kennung darf ihre Bedeutung nicht ändern; k aus n und freie Reihenfolge fehlten in 3.0",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.1.0",
+   "test_refs": [
+    "test_komposition31.py::test_k_von_n_und_optional",
+    "test_komposition31.py::test_freie_reihenfolge_anschluss_steht_nicht_fest",
+    "test_komposition31.py::test_freie_reihenfolge_zeit_und_ressource",
+    "test_komposition31.py::test_freie_reihenfolge_nebenlaeufig_ist_nicht_widerlegt",
+    "test_komposition31.py::test_freie_reihenfolge_nur_in_einer_phase"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "operator.flow.choice",
+     "wert": "genau ein Weg"
+    }
+   ],
+   "evidence_ref": "FMT 3.1",
+   "umkehrbar": "Beide Operatoren lassen sich durch Auflösen in Sequenzen und flow.choice ersetzen"
+  },
+  {
+   "id": "R34",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Konstitutive Felder bleiben leer, bis zwei Fachpersonen sie nach dem Mindestpfad festlegen; Kernkomponenten aus 2.1 sind ungeprüfte Vorschläge. Handlungen, Ablauf und Anschlüsse sind immer konstitutiv",
+   "rationale": "Aus Beschreibungstexten lässt sich nicht sicher ablesen, was die Identität einer Methode ausmacht",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.1.0",
+   "test_refs": [
+    "test_komposition31.py::test_konstitutives_ist_nicht_bindbar",
+    "test_komposition31.py::test_variante_und_neues_muster"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.1",
+   "umkehrbar": "Die Kuration kann jedes Feld später setzen"
+  },
+  {
+   "id": "R35",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Plätze (K16): ein zusammengesetzter Baustein benennt Stellen, die erst die Verwendung belegt; nichts wird automatisch belegt",
+   "rationale": "21 Methoden der App 2.1 haben Plätze; ohne Belegung bleibt ein Pflichtplatz offen statt erfunden",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.1.0",
+   "test_refs": [
+    "test_komposition31.py::test_K16_platz",
+    "test_komposition31.py::test_K16_optionaler_platz_entfaellt",
+    "test_komposition31.py::test_K16_granularitaet_und_unbekannter_platz",
+    "test_komposition31.py::test_K16_platz_in_platz_und_zyklus",
+    "test_komposition31.py::test_platz_im_plan_selbst_ist_teilplan",
+    "test_komposition31.py::test_teile_eines_bausteins_in_verschiedenen_phasen"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.1",
+   "umkehrbar": "Ein Rahmen lässt sich durch einen ausgeschriebenen Ablauf ersetzen"
+  },
+  {
+   "id": "R36",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Kompositionsregeln K1–K16 mit ausführbarer Referenz; D1–D7, E50 und F50 werden je Verwendung unverändert aufgerufen",
+   "rationale": "3.0 hatte K1–K9 nur als Spezifikation",
+   "status": "active",
+   "stage": "S2",
+   "since": "3.1.0",
+   "test_refs": [
+    "test_komposition31.py::test_P1_zeit",
+    "test_komposition31.py::test_P2_gleichzeitige_ressource",
+    "test_komposition31.py::test_P3_offener_anschluss",
+    "test_komposition31.py::test_P4_zielhandlung",
+    "test_komposition31.py::test_P5_gruppengroesse",
+    "test_komposition31.py::test_P6_block",
+    "test_komposition31.py::test_QP04_ziel_gilt_fuer_jede_person",
+    "test_komposition31.py::test_QP15_QD10_anpassung_bleibt_in_tiefer_verschachtelung"
+   ],
+   "supersedes": [],
+   "normen": [
+    {
+     "gegenstand": "komposition.ungeprueft",
+     "wert": "ungeprüfte Katalogwerte ergeben höchstens offen"
+    }
+   ],
+   "evidence_ref": "FMT 3.1"
+  },
+  {
+   "id": "R37",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Planänderungen werden auf geänderte Befunde und zurückgezogene Zusagen zurückgeführt",
+   "rationale": "Q-P08",
+   "status": "active",
+   "stage": "S3",
+   "since": "3.1.0",
+   "test_refs": [
+    "test_komposition31.py::test_QP08_planaenderung_zieht_zusage_zurueck"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.1"
+  },
+  {
+   "id": "R38",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Methodendatenbank 3.1: alle 6.011 Aussagen aus 3.0 unverändert, neue Aussagen nur aus Feldern der App 2.1, alle ungeprüft; Plätze ohne bekannte Stelle werden nicht eingeordnet",
+   "rationale": "Bestand kompositionsfähig machen, ohne Angaben zu erfinden",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.1.0",
+   "test_refs": [
+    "test_komposition31.py::test_datenbank_31"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.1"
+  },
+  {
+   "id": "R39",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Vor- und Nachbedingungen aus 2.1 sind Erwartungen über Lernstände (F47), nie Artefakte (F36) und nie Anschluss nach K4",
+   "rationale": "Ein erwarteter Lernstand ist kein vorliegendes Ergebnis; sonst entstünde eine Wirkungsaussage",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.1.0",
+   "test_refs": [
+    "test_komposition31.py::test_datenbank_31"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.1"
+  },
+  {
+   "id": "R40",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Versionierung: geänderte und neue Dateien tragen 3.1; unveränderte Dateien bleiben byteidentisch mit 3.0.0 und stehen mit Prüfsumme in kompatibilitaet_3.1.json. Suche (Stufe 1) und Referenzpaket bleiben 3.0.0",
+   "rationale": "Unveränderte Vokabulare behalten ihre Version; ein Umstempeln ist ausgeschlossen",
+   "status": "active",
+   "stage": "ALL",
+   "since": "3.1.0",
+   "test_refs": [
+    "pruefe_paket.py::Unveränderte Dateien byteidentisch"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "FMT 3.1"
+  },
+  {
+   "id": "R41",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Auftragsschicht über der unveränderten Komposition 3.1: auch der Baukasten nimmt unvollständige Anfragen an",
+   "rationale": "Der Eingabevertrag 3.0 sagt, dass fehlende Angaben nie ein Fehler sind; die Planprüfung 3.1 wies sie ab",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_auftrag32.py::test_vollstaendiger_auftrag_ergibt_dieselben_befunde_wie_3_1",
+    "test_auftrag32.py::test_leerer_auftrag_ist_idee_und_nie_zusage"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md",
+   "umkehrbar": "auftrag32.py kann entfallen; komposition31.py ist unverändert"
+  },
+  {
+   "id": "R42",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Jede Angabe nennt Herkunft und Beleg; Zahlen werden gegen den Text geprüft",
+   "rationale": "Ein Textleser kann Zahlen ergänzen, die niemand genannt hat; der Goldsatz 3.0 prüft das nicht, weil er auch Formularangaben enthält",
+   "status": "active",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_auftrag32.py::test_angaben_abgewiesen",
+    "test_auftrag32.py::test_ableitung_rechnet_nach"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md"
+  },
+  {
+   "id": "R43",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Annahmen wirken nur in einer Vorschau; Rückfragen enthalten keinen vorbelegten Wert",
+   "rationale": "Vorauswahlen lenken Entscheidungen deutlich (d = 0,68); Fehler von Vorschlagssystemen werden leicht übernommen",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_auftrag32.py::test_annahme_wirkt_nur_in_der_vorschau",
+    "test_auftrag32.py::test_genannt_schlaegt_annahme"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md",
+   "umkehrbar": "Die Vorschau lässt sich abschalten"
+  },
+  {
+   "id": "R44",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Spannen und fehlende Anzahl werden über alle Werte geprüft statt mit einem angenommenen Wert",
+   "rationale": "Gruppenteilbarkeit ist nicht monoton; Ränder genügen nicht",
+   "status": "active",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_auftrag32.py::test_spanne_nicht_nur_an_den_raendern",
+    "test_auftrag32.py::test_spanne_prueft_jeden_wert"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md"
+  },
+  {
+   "id": "R45",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Eine Rückfrage nach Wirkung, höchstens drei weitere; jeder offene Punkt nennt seine Ursache",
+   "rationale": "Schlechte Rückfragen schaden mehr als keine; Katalogfragen kann die Lehrkraft nicht beantworten",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_auftrag32.py::test_groesste_wirkung_zuerst",
+    "test_auftrag32.py::test_katalogluecken_loesen_keine_frage_aus",
+    "test_auftrag32.py::test_ursachen"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md",
+   "umkehrbar": "Reihenfolge und Zahl der Fragen sind frei änderbar"
+  },
+  {
+   "id": "R46",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Wechselzeit (K17) und Abstand (K18) nur mit genannten Werten, keine Standardwerte",
+   "rationale": "Gemessene Zeitverluste streuen und hängen vom Ort ab; der günstige Abstand hängt vom Prüfzeitpunkt ab",
+   "status": "active",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_auftrag32.py::test_wechselzeit",
+    "test_auftrag32.py::test_abstand"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md"
+  },
+  {
+   "id": "R47",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Hinweise H1–H5 ohne Wirkung auf Befunde, Status und Rang",
+   "rationale": "Die Befunde der Recherche sind gemischt oder stammen aus anderen Zusammenhängen; sie tragen keine Bedingung",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_auftrag32.py::test_hinweise_aendern_nichts",
+    "test_auftrag32.py::test_hinweis_konstitutive_variante"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md",
+   "umkehrbar": "Einzelne Hinweise lassen sich abschalten"
+  },
+  {
+   "id": "R48",
+   "priority": "P1",
+   "decision": "defer",
+   "title": "Zurückgestellt: weitere Lernfunktionen und Zielarten, Moderatoren als Bedingung, Grenzen für Wahlmöglichkeiten, Prüfung auf Universal Design, Schwellen für Orchestrierungslast",
+   "rationale": "Die Recherche trägt sie nicht als Regel; alte Recherchen wurden nur als Daten genutzt",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_auftrag32.py::test_hinweise_aendern_nichts"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md",
+   "umkehrbar": "Jeder Punkt kann mit eigener Entscheidung aufgenommen werden"
+  },
+  {
+   "id": "R49",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Eine Methode darf sich über mehrere Phasen erstrecken (K19); die Aufteilung nennt die Lehrkraft, der Katalog liefert keine Dauer je Schritt",
+   "rationale": "Frage der Produktverantwortung zur Galeriemethode; in 3.1 hatte jede Verwendung einer Methode ohne Teile genau eine Phase und eine Lernfunktion",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_auftrag32.py::test_galerie_ueber_drei_phasen_zaehlt_als_ein_einsatz",
+    "test_auftrag32.py::test_ohne_abschnitte_meldet_3_1_vier_volle_einsaetze"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md",
+   "umkehrbar": "Die Felder einsatz und abschnitt sind freiwillig"
+  },
+  {
+   "id": "R50",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Bedarfe, die der Katalog nicht erfasst, werden nie zugesagt (AU11)",
+   "rationale": "Szenario T068: Eine Teilgruppe mit Hörbedarf galt als gestützt, nur weil kein Baustein etwas zum Hören sagt",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_auftrag32.py::test_nicht_erfasster_bedarf_wird_nicht_zugesagt"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md",
+   "umkehrbar": "Die Liste der erfassten Bedarfe wächst mit dem Katalog"
+  },
+  {
+   "id": "R51",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Zeit aus Anzahl mal Minuten gilt nicht als ein Zeitblock (AU12)",
+   "rationale": "Beim Lesen der Antwort auf T021 gefunden: 4 mal 45 Minuten wurden wie 180 Minuten am Stück geprüft",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_auftrag32.py::test_methode_laenger_als_ein_termin_ist_nicht_erfuellt"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md",
+   "umkehrbar": "Entfällt, sobald Phasen genannt sind"
+  },
+  {
+   "id": "R52",
+   "priority": "P1",
+   "decision": "adopt",
+   "title": "Ressourcen ohne Zahl: je_person und vorhanden (AU13)",
+   "rationale": "Lehrkräfte schreiben „jeder hat ein Tablet“ oder „Rechner sind da“; eine Zahl müsste die Maschine sonst erfinden",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_auftrag32.py::test_ressource_je_person",
+    "test_auftrag32.py::test_ressource_vorhanden_ohne_zahl"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md",
+   "umkehrbar": "Zahlen bleiben zulässig"
+  },
+  {
+   "id": "R53",
+   "priority": "P0",
+   "decision": "adopt",
+   "title": "Goldsatz 3.2 trennt Text, erlaubten Schluss und Formular; was nicht im Text steht, gilt beim Leser als erfunden",
+   "rationale": "Der Goldsatz 3.0 enthält Formularwerte, die ein Leser nicht finden kann; sein Prüfer bestraft Weglassen unkritischer Angaben nicht",
+   "status": "active_scoped_decision",
+   "stage": "S2",
+   "since": "3.2.0",
+   "test_refs": [
+    "test_goldsatz32.py::test_beleg_zahl_und_vertrag",
+    "test_goldsatz32.py::test_formularwert_gilt_als_erfunden",
+    "test_goldsatz32.py::test_schlechter_leser_wird_abgewiesen"
+   ],
+   "supersedes": [],
+   "normen": [],
+   "evidence_ref": "doku/Recherche_3.2.md",
+   "umkehrbar": "Goldsatz und Prüfer 3.0 bleiben im Paket"
+  }
+ ]
+}

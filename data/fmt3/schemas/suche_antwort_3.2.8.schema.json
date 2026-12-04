@@ -1,0 +1,423 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fmt:suche-antwort:3.2.7",
+ "title": "FMT 3.2.7 Antwort der Suche (Antwort 3.0 mit Ergänzungen 3.2)",
+ "type": "object",
+ "required": [
+  "anfrage",
+  "anfrage_ref",
+  "original_input",
+  "version",
+  "ergebnis",
+  "liste",
+  "suche_version",
+  "quittung_3_2",
+  "gleichstand_spitze",
+  "hinweis_gleichstand",
+  "rueckfragen"
+ ],
+ "if": {
+  "properties": {
+   "ergebnis": {
+    "const": "liste"
+   }
+  }
+ },
+ "then": {
+  "required": [
+   "katalogstand",
+   "zusagegrenzen",
+   "naechste_frage"
+  ]
+ },
+ "properties": {
+  "anfrage": {
+   "type": "string"
+  },
+  "anfrage_ref": {
+   "type": "string"
+  },
+  "version": {
+   "const": "3.0.0"
+  },
+  "original_input": {
+   "type": "object"
+  },
+  "ergebnis": {
+   "enum": [
+    "liste",
+    "rueckfrage"
+   ]
+  },
+  "frage": {
+   "type": "string"
+  },
+  "katalogstand": {
+   "type": "object",
+   "required": [
+    "modus",
+    "sha256",
+    "varianten",
+    "katalogrevision"
+   ],
+   "properties": {
+    "modus": {
+     "enum": [
+      "streng",
+      "pilot",
+      "kuratiert"
+     ]
+    },
+    "sha256": {
+     "type": "string",
+     "pattern": "^[0-9a-f]{64}$"
+    },
+    "varianten": {
+     "type": "integer"
+    },
+    "katalogrevision": {
+     "type": [
+      "integer",
+      "null"
+     ]
+    }
+   }
+  },
+  "zusagegrenzen": {
+   "type": "object",
+   "required": [
+    "profil",
+    "plan",
+    "teilgruppen",
+    "lernwirksamkeit",
+    "didaktik"
+   ]
+  },
+  "naechste_frage": {
+   "oneOf": [
+    {
+     "type": "null"
+    },
+    {
+     "type": "object",
+     "required": [
+      "merkmal",
+      "geltung",
+      "frage",
+      "haelt_offen",
+      "weitere"
+     ],
+     "properties": {
+      "merkmal": {
+       "type": "string"
+      },
+      "geltung": {
+       "type": "object"
+      },
+      "frage": {
+       "type": "string"
+      },
+      "haelt_offen": {
+       "type": "integer",
+       "minimum": 1
+      },
+      "weitere": {
+       "type": "array"
+      }
+     }
+    }
+   ]
+  },
+  "liste": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "variant_id",
+     "status",
+     "klasse",
+     "achsen",
+     "datengrundlage",
+     "rang",
+     "entscheidungsnachweis",
+     "nachweise",
+     "praeferenzkonflikte",
+     "katalogvorbehalte",
+     "wuensche_unbelegt",
+     "offen",
+     "platz",
+     "gleichrang"
+    ],
+    "properties": {
+     "variant_id": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "feasible",
+       "conditional",
+       "unknown",
+       "not_checked",
+       "infeasible"
+      ]
+     },
+     "klasse": {
+      "enum": [
+       "gestützt",
+       "zu klären",
+       "gestützt mit Vorbehalt",
+       "Idee",
+       "Konflikt"
+      ]
+     },
+     "achsen": {
+      "type": "object",
+      "properties": {
+       "zielpassung": {
+        "enum": [
+         "verletzt",
+         "vorbehalt",
+         "offen",
+         "erfüllt",
+         "ohne_befund"
+        ]
+       },
+       "durchfuehrbarkeit": {
+        "enum": [
+         "verletzt",
+         "vorbehalt",
+         "offen",
+         "erfüllt",
+         "ohne_befund"
+        ]
+       },
+       "didaktik": {
+        "enum": [
+         "vorbehalt",
+         "offen",
+         "kein_bekannter_vorbehalt",
+         "ohne_befund"
+        ]
+       }
+      }
+     },
+     "datengrundlage": {
+      "enum": [
+       "geprüft",
+       "teilweise geprüft",
+       "ungeprüft"
+      ]
+     },
+     "rang": {
+      "type": "object",
+      "required": [
+       "zusageklasse",
+       "kennung"
+      ]
+     },
+     "nachweise": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "anforderung",
+        "merkmal",
+        "kraft",
+        "ergebnis",
+        "herkunft",
+        "quelle",
+        "fakt_quelle"
+       ],
+       "additionalProperties": false,
+       "properties": {
+        "anforderung": {
+         "type": "string"
+        },
+        "merkmal": {
+         "type": "string"
+        },
+        "kraft": {
+         "enum": [
+          "hard",
+          "soft",
+          "context",
+          "unresolved"
+         ]
+        },
+        "ergebnis": {
+         "enum": [
+          "pass",
+          "fail",
+          "unknown",
+          "not_checked"
+         ]
+        },
+        "herkunft": {
+         "enum": [
+          "request",
+          "catalog"
+         ]
+        },
+        "quelle": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         },
+         "minItems": 1
+        },
+        "fakt_quelle": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        }
+       }
+      }
+     },
+     "entscheidungsnachweis": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "angabe",
+        "kategorie",
+        "wert",
+        "ziele",
+        "befunde",
+        "wirkung"
+       ],
+       "properties": {
+        "angabe": {
+         "type": "integer"
+        },
+        "kategorie": {
+         "type": "string"
+        },
+        "wert": {},
+        "ziele": {
+         "type": "array",
+         "items": {
+          "type": "string"
+         }
+        },
+        "befunde": {
+         "type": "array",
+         "items": {
+          "type": "object",
+          "required": [
+           "ziel",
+           "befund",
+           "herkunft",
+           "kraft",
+           "ergebnis",
+           "wirkung"
+          ]
+         }
+        },
+        "wirkung": {
+         "type": "array",
+         "items": {
+          "enum": [
+           "schliesst_aus",
+           "haelt_offen",
+           "vorbehalt",
+           "praeferenz_erfuellt",
+           "erfuellt",
+           "ohne_wirkung"
+          ]
+         }
+        }
+       }
+      }
+     },
+     "praeferenzkonflikte": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "katalogvorbehalte": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "wuensche_unbelegt": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      },
+      "description": "weiche Anfragebedingungen ohne Beleg (unknown, not_checked); machen die Zusage zu 'gestützt mit Vorbehalt' (SR-20)"
+     },
+     "offen": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "platz": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "gleicher Platz bei Gleichstand"
+     },
+     "gleichrang": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "Zahl der Methoden auf diesem Platz"
+     }
+    }
+   }
+  },
+  "suche_version": {
+   "const": "3.2.8"
+  },
+  "anfrage_3_0": {
+   "type": "array",
+   "description": "Anfrage, wie der Kern 3.0 sie geprüft hat",
+   "items": {
+    "type": "array",
+    "minItems": 2,
+    "maxItems": 2
+   }
+  },
+  "quittung_3_2": {
+   "type": "array",
+   "description": "wie jede Angabe 3.2 gewirkt hat",
+   "items": {
+    "type": "object",
+    "required": [
+     "kategorie",
+     "wert",
+     "wirkung"
+    ],
+    "properties": {
+     "kategorie": {
+      "type": "string"
+     },
+     "wert": {},
+     "wirkung": {
+      "type": "string"
+     }
+    }
+   }
+  },
+  "gleichstand_spitze": {
+   "type": "integer",
+   "minimum": 0,
+   "description": "Zahl der Methoden auf Platz 1"
+  },
+  "rueckfragen": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "Angaben mit Verbindlichkeit rueckfrage; nicht geprüft"
+  },
+  "hinweis_gleichstand": {
+   "type": [
+    "string",
+    "null"
+   ]
+  }
+ }
+}

@@ -1,11 +1,11 @@
 {
  "id": "workflow_operators",
- "version": "3.0.0",
+ "version": "3.1.0",
  "label_de": "Grundoperatoren eines Ablaufs",
  "closure": "extensible",
- "max_terms_in_this_release": 4,
+ "max_terms_in_this_release": 6,
  "default_decision_use": "descriptive",
- "notes_de": "",
+ "notes_de": "3.1: flow.select und flow.any_order ergänzt; die vier Operatoren aus 3.0 sind unverändert.",
  "terms": [
   {
    "id": "flow.sequence",
@@ -77,6 +77,30 @@
    "review_status": "proposal_unreviewed",
    "source_refs": [
     "architecture"
+   ]
+  },
+  {
+   "id": "flow.select",
+   "pref_label_de": "Auswahl mehrerer Wege",
+   "definition_de": "Unter den angegebenen Bedingungen werden mindestens min und höchstens max der bezeichneten Wege ausgeführt; min 0 heißt optional.",
+   "counterexample_de": "Eine Wahl zwischen genau zwei Wegen wird als Auswahl mehrerer Wege geführt.",
+   "aliases": [],
+   "distinctions_de": "Genau ein Weg ist flow.choice. Wer entscheidet, ist anzugeben (F17).",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "flow.any_order",
+   "pref_label_de": "Freie Reihenfolge",
+   "definition_de": "Alle bezeichneten Kinder werden innerhalb einer Phase ausgeführt; welche Reihenfolge gilt, steht nicht fest.",
+   "counterexample_de": "Ein Teil setzt das Ergebnis eines anderen Teils voraus, beide stehen in freier Reihenfolge.",
+   "aliases": [],
+   "distinctions_de": "Kein Teil zählt als Vorgänger eines anderen (K4). Gleichzeitigkeit ist flow.parallel.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
    ]
   }
  ]

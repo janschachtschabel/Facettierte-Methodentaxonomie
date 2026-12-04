@@ -1,0 +1,14 @@
+{
+ "id": "S327-02",
+ "absicht": "zielpassung",
+ "text": "Deutsch Klasse 6, die Lernenden schreiben eine eigene Geschichte und überarbeiten sie, 25 Lernende, 90 Minuten im Klassenraum.",
+ "angaben": {
+  "handlung": "act.write",
+  "handlung2": "act.give_feedback",
+  "fach": "deutsch",
+  "stufe": "sek1-6",
+  "anzahl": 25,
+  "zeit": 90,
+  "lernort": "klassenraum"
+ }
+}

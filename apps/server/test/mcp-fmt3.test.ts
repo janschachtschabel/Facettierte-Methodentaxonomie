@@ -16,7 +16,7 @@ import { loadConfig } from '../src/config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt3', rel), 'utf8'));
-const UI = roh('regeln/ui_texte_3.0.json');
+const UI = roh('regeln/ui_texte_3.1.json');
 const B01 = roh('beispiele/01_suche_zielpassung.eingabe.json');
 
 type Ergebnis = { isError?: boolean; content: Array<{ type: string; text: string }> };
@@ -97,7 +97,10 @@ describe('MCP FMT 3.0', () => {
       const andere = liste.filter((e) => e.taetigkeit.includes('Der Katalog nennt sie für die Methode nicht'));
       const ohne = liste.filter((e) => e.taetigkeit.includes('keine Angabe'));
       expect(mit.map((e) => e.kennung)).toContain('tps');
-      expect(ohne.map((e) => e.kennung)).toContain('ampelabfrage');
+      // Seit Datenbank 3.2.7 trägt der Katalog für jede Methode eine Tätigkeitsangabe; die Gruppenbildung hat bekannt keine
+      // Lernhandlung (leere Angabe) und nennt damit eine andere als die verlangte.
+      expect(ohne).toEqual([]);
+      expect(andere.map((e) => e.kennung)).toContain('gruppenbildung-zufall');
       expect(andere.length).toBeGreaterThan(0);
       expect(mit.length + andere.length + ohne.length).toBe(liste.length);
       expect(json.katalogabdeckung).toContain(`Nur für ${mit.length} von ${json.liste_gesamt} Einträgen nennt der Katalog die verlangte Tätigkeit`);

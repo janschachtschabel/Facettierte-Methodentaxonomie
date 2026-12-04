@@ -1,0 +1,47 @@
+{
+ "id": "granularity",
+ "version": "3.1.0",
+ "label_de": "Angebotsgröße eines Bausteins",
+ "closure": "extensible",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "structural",
+ "notes_de": "Planwert im Feld granularitaet (F46).",
+ "terms": [
+  {
+   "id": "granularity.activity",
+   "pref_label_de": "Aktivität",
+   "definition_de": "Ein Baustein, der üblicherweise innerhalb eines Termins abgeschlossen wird.",
+   "counterexample_de": "Ein Projekt über mehrere Wochen.",
+   "aliases": [],
+   "distinctions_de": "Aus der Reichweite 2.1 abgeleitet (r1, r2); keine Zeitgrenze.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "granularity.sequence",
+   "pref_label_de": "Sequenz",
+   "definition_de": "Ein Baustein aus mehreren aufeinander bezogenen Teilen.",
+   "counterexample_de": "Ein einzelner Arbeitsschritt.",
+   "aliases": [],
+   "distinctions_de": "Reichweite 2.1: r3.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "granularity.programme",
+   "pref_label_de": "Programm",
+   "definition_de": "Ein Baustein, der mehrere Sequenzen oder Termine umfasst.",
+   "counterexample_de": "Eine Stunde mit mehreren Phasen.",
+   "aliases": [],
+   "distinctions_de": "Reichweite 2.1: r4.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  }
+ ]
+}

@@ -1,0 +1,219 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "urn:fmt:baukasten-antwort:3.1.0",
+ "title": "FMT-Baukasten 3.1: Antwort der Planprüfung",
+ "type": "object",
+ "properties": {
+  "regelversion": {
+   "const": "3.1.0"
+  },
+  "status": {
+   "enum": [
+    "konflikt",
+    "bedingt",
+    "im geprüften Umfang durchführbar"
+   ]
+  },
+  "full_plan_validated": {
+   "type": "boolean"
+  },
+  "befunde": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "regel": {
+      "type": "string",
+      "pattern": "^K([1-9]|1[0-6])$"
+     },
+     "ergebnis": {
+      "enum": [
+       "erfuellt",
+       "offen",
+       "konflikt"
+      ]
+     },
+     "ort": {
+      "type": "string",
+      "minLength": 1
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1
+     }
+    },
+    "required": [
+     "regel",
+     "ergebnis",
+     "ort",
+     "text"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "teilgruppen": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "properties": {
+     "stand": {
+      "enum": [
+       "gestützt",
+       "zu klären",
+       "nicht gedeckt"
+      ]
+     },
+     "verwendungen": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "ort": {
+         "type": "string",
+         "minLength": 1
+        },
+        "stand": {
+         "enum": [
+          "gestützt",
+          "zu klären",
+          "nicht gedeckt"
+         ]
+        },
+        "gruende": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "minLength": 1
+         }
+        },
+        "vorrang": {
+         "type": "array",
+         "items": {
+          "type": "string",
+          "minLength": 1
+         }
+        }
+       },
+       "required": [
+        "ort",
+        "stand",
+        "gruende",
+        "vorrang"
+       ],
+       "additionalProperties": false
+      }
+     }
+    },
+    "required": [
+     "stand",
+     "verwendungen"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "wege": {
+   "type": "integer",
+   "minimum": 1
+  },
+  "wege_vollstaendig": {
+   "type": "boolean"
+  },
+  "ungepruefte_bausteine": {
+   "type": "array",
+   "items": {
+    "type": "string",
+    "minLength": 1
+   }
+  },
+  "ableitung": {
+   "type": "object",
+   "properties": {
+    "angebotsgroesse": {
+     "enum": [
+      "activity",
+      "sequence",
+      "programme"
+     ]
+    },
+    "einbettungstiefe": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "verwendungen": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "minuten_je_phase": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "minuten_je_sozialform": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "minuten_je_lernfunktion": {
+     "type": "object",
+     "additionalProperties": {
+      "type": "integer"
+     }
+    },
+    "hinweis": {
+     "type": "string",
+     "minLength": 1
+    }
+   },
+   "required": [
+    "angebotsgroesse",
+    "einbettungstiefe",
+    "verwendungen",
+    "minuten_je_phase",
+    "minuten_je_sozialform",
+    "minuten_je_lernfunktion",
+    "hinweis"
+   ],
+   "additionalProperties": false
+  },
+  "zusagegrenze": {
+   "type": "string",
+   "minLength": 1
+  }
+ },
+ "required": [
+  "regelversion",
+  "status",
+  "full_plan_validated",
+  "befunde",
+  "teilgruppen",
+  "wege",
+  "wege_vollstaendig",
+  "ungepruefte_bausteine",
+  "ableitung",
+  "zusagegrenze"
+ ],
+ "additionalProperties": false,
+ "allOf": [
+  {
+   "if": {
+    "properties": {
+     "full_plan_validated": {
+      "const": true
+     }
+    }
+   },
+   "then": {
+    "properties": {
+     "status": {
+      "const": "im geprüften Umfang durchführbar"
+     },
+     "wege_vollstaendig": {
+      "const": true
+     }
+    }
+   }
+  }
+ ]
+}

@@ -1,16 +1,20 @@
 {
  "id": "fmt-baukasten-regeln",
- "version": "3.0.0",
- "stand": "2026-12-01",
+ "version": "3.1.0",
+ "stand": "2026-12-02",
  "stufe": "2 Settingplanung (Baukasten)",
- "status": "Komposition (K1–K9): Spezifikation mit Abnahmekriterien, im Referenzkern nicht umgesetzt. Binnendifferenzierung (D1–D7, E50, F50): ausführbare Referenzregeln mit 20 Abnahmefällen (differenzierung30.py). Die Methodensuche (Stufe 1) gibt keine Planzusage.",
+ "status": "Komposition K1–K16: ausführbare Referenz (baukasten/komposition31.py). Binnendifferenzierung D1–D7, E50, F50: differenzierung30.py unverändert, je Verwendung aufgerufen. Die Methodensuche (Stufe 1) gibt weiterhin keine Planzusage.",
  "begriffe": {
   "baustein": "Katalogvariante (F46 Musterverwendung) mit Granularität activity | sequence | programme",
   "phase": "ausdrücklich angegebenes Zeitfenster (F38, time_window_ref), z. B. phase:praesenz, phase:zuhause",
   "modul": "Vorkommen eines Bausteins in einer Phase mit gebundenen Parametern (F46, F35)",
   "anschluss": "Abhängigkeit zwischen Modulen: Material, Produkt, Vorwissen (F36)",
   "plan": "Komposition nach composition.schema (flacher, endlicher Ablauf mit Artefakten, Anschlüssen, Vorkommen)",
-  "teilgruppe": "benannte Personenmenge (F13) mit Anzahl (F14) und Bedarf (F15); Überlappungen ausdrücklich"
+  "teilgruppe": "benannte Personenmenge (F13) mit Anzahl (F14) und Bedarf (F15); Überlappungen ausdrücklich",
+  "verwendung": "Knoten, der auf eine Version eines Bausteins verweist (F46, KM01)",
+  "platz": "benannte Stelle im Ablauf, die erst die Verwendung belegt (KM08)",
+  "rahmen": "zusammengesetzter Baustein mit Plätzen",
+  "artefakt": "erzeugtes Ergebnis mit Reichweite (F36, KM14)"
  },
  "komposition": [
   {
@@ -48,6 +52,41 @@
   {
    "id": "K9",
    "regel": "Ablaufvorlagen aus Ketten der App 2.1 sind ungeprüfte Vorlagen, bis K1–K8 bestanden sind."
+  },
+  {
+   "id": "K10",
+   "regel": "Teil-Ganzes läuft über Verwendungen (F46) mit Kennung und Version; Definitionen werden nie kopiert. Verwendungs- und Variantenketten sind zyklenfrei; Wiederholung nur über flow.repeat. Wird derselbe Baustein mehrfach verwendet, nennt jede Verwendung ihre Lernfunktion (E47).",
+   "seit": "3.1.0"
+  },
+  {
+   "id": "K11",
+   "regel": "flow.choice wählt genau einen Weg, flow.select k aus n (0 ≤ min ≤ max ≤ Anzahl der Wege, min 0 heißt optional), flow.any_order führt alle Teile in freier Reihenfolge innerhalb einer Phase aus. Jede dieser Stellen nennt, wer entscheidet (F17). Ein Konflikt auf einem Weg ist nur dann vermeidbar, wenn die Lehrkraft so entscheiden kann, dass der ganze Plan konfliktfrei bleibt; freie Wahl der Lernenden muss auf jedem Weg tragen. In freier Reihenfolge zählt kein Teil als Vorgänger eines anderen; legen Lernende die Reihenfolge fest, müssen die Ressourcen auch bei gleichzeitiger Ausführung reichen, sonst offen.",
+   "seit": "3.1.0"
+  },
+  {
+   "id": "K12",
+   "regel": "Eine Gruppenbildung ist nur gültig, wenn sich die anwesenden Personen in die verlangten Größen teilen lassen, Themen und Gruppengröße zusammenpassen und eine Bezugsgruppierung vorher vorkommt.",
+   "seit": "3.1.0"
+  },
+  {
+   "id": "K13",
+   "regel": "Lokale Bindungen (Dauer, Gruppierung, Ressourcen, Sozialform, Material, Gruppengröße) ändern die Definition nicht. Konstitutive Felder sind nicht bindbar; dafür braucht es eine Variante (variante_von, delta). Entfällt eine Lernhandlung der Basis, ist es ein neues Muster.",
+   "seit": "3.1.0"
+  },
+  {
+   "id": "K14",
+   "regel": "Eine Anpassung gilt an ihrem Knoten und an jeder Verwendung darunter, die ihren Bedarf auslöst, außer sie ist dort ausdrücklich ausgenommen. D1–D7 werden je Verwendung geprüft. Der schwächste Stand bestimmt den Stand der Teilgruppe; ungeprüfte Bedarfe tragen keine Zusage.",
+   "seit": "3.1.0"
+  },
+  {
+   "id": "K15",
+   "regel": "Parallele Wege werden zusammengeführt, wenn alle beendet sind; die Wartezeit wird ausgewiesen. Andere Zusammenführungen (k von n, Frist) sind nicht definiert und werden abgewiesen.",
+   "seit": "3.1.0"
+  },
+  {
+   "id": "K16",
+   "regel": "Ein Platz nennt Lernfunktionen, Pflicht und größte Granularität einer Stelle im Ablauf. Die Verwendung belegt ihn über belegung. Ein nicht belegter Pflichtplatz ist offen und hält Zeit und Zielhandlung offen; ein nicht belegter optionaler Platz entfällt. Passt keine genannte Lernfunktion, ist es beim geprüften Baustein ein Konflikt, sonst offen. Ein unbekannter Platz wird abgewiesen. Ein Platz wird nie automatisch belegt. Die Verwendung kann Teile eines zusammengesetzten Bausteins über phasen verschiedenen Phasen zuordnen (K1).",
+   "seit": "3.1.0"
   }
  ],
  "binnendifferenzierung": {
@@ -179,8 +218,33 @@
   }
  ],
  "schemas": [
+  "schemas/kompositionsplan_3.1.schema.json",
+  "schemas/baustein_3.1.schema.json",
+  "schemas/baukasten_antwort_3.1.schema.json",
+  "schemas/planaenderung_antwort_3.1.schema.json",
   "schemas/composition_3.0.schema.json",
   "schemas/plan_3.0.schema.json",
   "schemas/integration-envelope_3.0.schema.json"
- ]
+ ],
+ "operatoren": {
+  "flow.sequence": "Die bezeichneten Kinder werden in der angegebenen Reihenfolge ausgeführt.",
+  "flow.parallel": "Die bezeichneten Aktivitäten dürfen oder sollen in überlappenden Zeitfenstern stattfinden.",
+  "flow.choice": "Unter den angegebenen Bedingungen wird genau einer der bezeichneten Wege gewählt.",
+  "flow.repeat": "Ein benannter Teil wird nach einer Regel erneut ausgeführt; eine obere Grenze ist für endliche Zeitgarantien nötig.",
+  "flow.select": "Unter den angegebenen Bedingungen werden mindestens min und höchstens max der bezeichneten Wege ausgeführt; min 0 heißt optional.",
+  "flow.any_order": "Alle bezeichneten Kinder werden innerhalb einer Phase ausgeführt; welche Reihenfolge gilt, steht nicht fest."
+ },
+ "ergebniswerte": {
+  "erfuellt": "im angegebenen Umfang nachgewiesen",
+  "konflikt": "durch festgelegte oder geprüfte Angaben widerlegt",
+  "offen": "Angabe fehlt, ist ungeprüft oder nur bei bestimmten Entscheidungen erfüllt",
+  "nicht anwendbar": "kein Befund zu dieser Regel"
+ },
+ "grundsaetze": [
+  "Fehlende Angaben sind weder erfüllt noch widerlegt.",
+  "Ungeprüfte Katalogwerte ergeben höchstens offen; lokale Angaben der Lehrkraft gelten als festgelegt.",
+  "Nichts wird still repariert; ungültige Eingaben werden abgewiesen.",
+  "Geprüft werden bis zu 256 Wege; mehr wird als nicht vollständig geprüft ausgewiesen."
+ ],
+ "abnahme": "regeln/abnahmefaelle_komposition_3.1.json (python baukasten/komposition31.py --faelle) und regeln/differenzierung_faelle_3.0.json"
 }

@@ -172,7 +172,8 @@ const STATUS: Record<AussageStatus, string> = {
   korrigiert: 'korrigiert (Datenkorrektur)',
   abgeleitet: 'abgeleitet',
   'setzung (Pilot)': 'Setzung (Pilot)',
-  vorschlag: 'Vorschlag, ungeprüft'
+  vorschlag: 'Vorschlag, ungeprüft',
+  ki_geprueft: 'vorläufig (von einer KI geprüft, nicht fachlich)'
 };
 export const statusKlartext = (status: AussageStatus | string): string => STATUS[status as AussageStatus] ?? status;
 
@@ -238,15 +239,31 @@ export function aussagenNachSicht(methode: Pick<Methode3Anzeige, 'merkmale'>, da
 export interface Lernhandlung {
   /** Begriff aus dem Vokabular actions (act.*). */
   handlung: string;
-  /** Setzung (Pilot) oder Vorschlag (aus 2.3, wirkt nie als Filter). */
-  status: 'setzung' | 'vorschlag';
+  /**
+   * Setzung (Pilot), Vorschlag (aus 2.3, wirkt nie als Filter) oder vorläufig (KI-Kuration 3.2.2, von einer KI geprüft,
+   * nicht fachlich; Status ki_geprueft). Alle drei sind ungeprüft.
+   */
+  status: 'setzung' | 'vorschlag' | 'vorlaeufig';
 }
 
 /** Die Lernhandlungen (F03) einer Methode mit ihrem Status. */
 export function lernhandlungen(methode: Pick<Methode3Anzeige, 'merkmale'>): Lernhandlung[] {
   return methode.merkmale
     .filter((a) => a.merkmal === 'F03' && typeof a.wert === 'string')
-    .map((a) => ({ handlung: a.wert as string, status: a.status === 'vorschlag' ? 'vorschlag' : 'setzung' }));
+    .map((a) => ({
+      handlung: a.wert as string,
+      // Ein Vorschlag, den die KI-Prüfung 3.2.7 bestätigt hat, ist vorläufig wie eine KI-Kuration (beides nicht fachlich geprüft).
+      status: a.status === 'ki_geprueft' || (a.status === 'vorschlag' && a.ki_bestaetigt) ? 'vorlaeufig' : a.status === 'vorschlag' ? 'vorschlag' : 'setzung'
+    }));
+}
+
+/**
+ * true, wenn die Methode bekannt keine Lernhandlung hat (etwa Gruppenbildung): keine F03-Aussage und die KI-Kuration 3.2.2
+ * nennt ausdrücklich eine leere Liste. Das ist eine Angabe, keine Lücke; die App zeigt sie nicht als „offen“.
+ */
+export function lernhandlungLeerBekannt(methode: Pick<Methode3Anzeige, 'merkmale' | 'ki_kuration'>): boolean {
+  const h = methode.ki_kuration?.baustein_3_2_2?.handlungen;
+  return Array.isArray(h) && h.length === 0 && !methode.merkmale.some((a) => a.merkmal === 'F03');
 }
 
 /* ---------- Operative Merkmale der Suche ---------- */

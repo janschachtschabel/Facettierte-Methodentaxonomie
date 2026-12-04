@@ -1,6 +1,6 @@
 /**
  * Referenzregeln der Binnendifferenzierung in FMT 3.0 (Stufe 2, Regeln D1–D7 und E50/F50 aus
- * regeln/baukasten_regeln_3.0.json), portiert aus der Python-Referenz baukasten/differenzierung30.py.
+ * regeln/baukasten_regeln_3.1.json), portiert aus der Python-Referenz baukasten/differenzierung30.py.
  *
  * Zweck: Die App schlägt Anpassungen für Teilgruppen vor; dieses Modul sagt, ausführbar und prüfbar, was eine Anpassung
  * erfüllen muss, bevor die App sie zeigen darf. Je Anpassung und je Teilgruppe gibt es drei getrennte Befunde und eine

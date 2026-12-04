@@ -1,0 +1,35 @@
+{
+ "id": "participation_modes",
+ "version": "3.1.0",
+ "label_de": "Beteiligung an einer Verwendung",
+ "closure": "extensible",
+ "max_terms_in_this_release": 2,
+ "default_decision_use": "structural",
+ "notes_de": "Planwert im Feld beteiligung (F05, F06).",
+ "terms": [
+  {
+   "id": "participation.ausfuehren",
+   "pref_label_de": "Ausführen",
+   "definition_de": "Die anwesenden Personen führen die Handlungen des Bausteins selbst aus.",
+   "counterexample_de": "Die Personen schauen nur zu.",
+   "aliases": [],
+   "distinctions_de": "Nur Ausführen zählt für die Zielhandlung (K5).",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "participation.beobachten",
+   "pref_label_de": "Beobachten",
+   "definition_de": "Die anwesenden Personen verfolgen die Ausführung, ohne sie selbst zu leisten.",
+   "counterexample_de": "Beobachten ist selbst die verlangte Handlung; dann gehört es als Handlung in den Baustein.",
+   "aliases": [],
+   "distinctions_de": "Ersetzt nie die Zielhandlung (D6).",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  }
+ ]
+}

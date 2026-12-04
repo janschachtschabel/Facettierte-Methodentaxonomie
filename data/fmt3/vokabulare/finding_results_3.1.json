@@ -1,0 +1,47 @@
+{
+ "id": "finding_results",
+ "version": "3.1.0",
+ "label_de": "Ergebnis eines Befunds",
+ "closure": "closed",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "structural",
+ "notes_de": "Planwert im Feld befunde.ergebnis.",
+ "terms": [
+  {
+   "id": "finding.erfuellt",
+   "pref_label_de": "Erfüllt",
+   "definition_de": "Die Regel ist im angegebenen Umfang nachgewiesen.",
+   "counterexample_de": "Eine Angabe fehlt.",
+   "aliases": [],
+   "distinctions_de": "Keine Aussage über Lernwirksamkeit.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "finding.offen",
+   "pref_label_de": "Offen",
+   "definition_de": "Eine Angabe fehlt, ist ungeprüft oder gilt nur bei bestimmten Entscheidungen.",
+   "counterexample_de": "Eine festgelegte Angabe widerspricht der Regel.",
+   "aliases": [],
+   "distinctions_de": "Fehlend ist weder erfüllt noch widerlegt.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "finding.konflikt",
+   "pref_label_de": "Konflikt",
+   "definition_de": "Festgelegte oder geprüfte Angaben widersprechen der Regel.",
+   "counterexample_de": "Ein ungeprüfter Katalogwert widerspricht der Regel.",
+   "aliases": [],
+   "distinctions_de": "Kein Befund heißt nicht anwendbar.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  }
+ ]
+}

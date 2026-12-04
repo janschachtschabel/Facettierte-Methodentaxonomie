@@ -1,5 +1,5 @@
 /**
- * Oberflächenregeln FMT 3.0 (D9, ui_texte_3.0.json): Die sichtbaren Texte von Methodendetail, Katalog und Vergleich,
+ * Oberflächenregeln FMT 3.0 (D9, ui_texte_3.1.json): Die sichtbaren Texte von Methodendetail, Katalog und Vergleich,
  * gerendert mit dem echten Bündel, enthalten keine verbotene Wendung. Ausgenommen sind wörtliche Katalogdaten
  * (im DOM mit data-katalogtext markiert: Namen, Beschreibungen, Durchführung, Befundtexte, Quellen …) und die
  * erlaubten Ausnahmen. In den neuen 3.0-Bereichen (data-fmt3-bereich) gilt zusätzlich: keine Passungsworte

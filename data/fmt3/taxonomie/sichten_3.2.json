@@ -1,5 +1,5 @@
 {
- "version": "3.0.0",
+ "version": "3.2.0",
  "views": {
   "goals_contents": {
    "label": "Ziele und Inhalte",
@@ -421,5 +421,119 @@
    "display_rule": "Eine Aussage, eine ID; am konkreten Träger anzeigen. Weitere Sichten verweisen darauf."
   }
  ],
- "rule": "Navigation ist keine ontologische Trennung. Qualifikatoren bleiben im Datenmodell und werden im Zeit-/Bedingungsüberblick wiederverwendet."
+ "rule": "Navigation ist keine ontologische Trennung. Qualifikatoren bleiben im Datenmodell und werden im Zeit-/Bedingungsüberblick wiederverwendet.",
+ "kompositionsmerkmale": [
+  {
+   "attribute_id": "KM01",
+   "default_view": "activities"
+  },
+  {
+   "attribute_id": "KM02",
+   "default_view": "time"
+  },
+  {
+   "attribute_id": "KM03",
+   "default_view": "time"
+  },
+  {
+   "attribute_id": "KM04",
+   "default_view": "time"
+  },
+  {
+   "attribute_id": "KM05",
+   "default_view": "activities"
+  },
+  {
+   "attribute_id": "KM06",
+   "default_view": "time"
+  },
+  {
+   "attribute_id": "KM07",
+   "default_view": "time"
+  },
+  {
+   "attribute_id": "KM08",
+   "default_view": "activities"
+  },
+  {
+   "attribute_id": "KM09",
+   "default_view": "activities"
+  },
+  {
+   "attribute_id": "KM10",
+   "default_view": "resources"
+  },
+  {
+   "attribute_id": "KM11",
+   "default_view": "activities"
+  },
+  {
+   "attribute_id": "KM12",
+   "default_view": "activities"
+  },
+  {
+   "attribute_id": "KM13",
+   "default_view": "activities"
+  },
+  {
+   "attribute_id": "KM14",
+   "default_view": "resources"
+  },
+  {
+   "attribute_id": "KM15",
+   "default_view": "resources"
+  },
+  {
+   "attribute_id": "KM16",
+   "default_view": "participants"
+  },
+  {
+   "attribute_id": "KM17",
+   "default_view": "participants"
+  },
+  {
+   "attribute_id": "KM18",
+   "default_view": "goals_contents"
+  },
+  {
+   "attribute_id": "KM19",
+   "default_view": "time"
+  },
+  {
+   "attribute_id": "KM20",
+   "default_view": "time"
+  },
+  {
+   "attribute_id": "KM21",
+   "default_view": "participants"
+  },
+  {
+   "attribute_id": "KM22",
+   "default_view": "goals_contents"
+  },
+  {
+   "attribute_id": "KM23",
+   "default_view": "participants"
+  },
+  {
+   "attribute_id": "KM24",
+   "default_view": "time"
+  },
+  {
+   "attribute_id": "KM25",
+   "default_view": "time"
+  },
+  {
+   "attribute_id": "KM26",
+   "default_view": "activities"
+  },
+  {
+   "attribute_id": "KM27",
+   "default_view": "activities"
+  },
+  {
+   "attribute_id": "KM28",
+   "default_view": "time"
+  }
+ ]
 }

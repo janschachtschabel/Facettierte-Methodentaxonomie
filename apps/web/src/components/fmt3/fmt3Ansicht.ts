@@ -47,9 +47,10 @@ export function lernhandlungText(m: Pick<Methode, 'merkmale'>, data: Bundle): st
   const lh = fmt3.lernhandlungen(m);
   if (!lh.length) return null;
   const teile: string[] = [];
-  for (const status of ['setzung', 'vorschlag'] as const) {
+  const TEXT = { setzung: 'Setzung im Pilot', vorschlag: 'Vorschlag, ungeprüft', vorlaeufig: 'vorläufig, von einer KI geprüft' } as const;
+  for (const status of ['setzung', 'vorschlag', 'vorlaeufig'] as const) {
     const namen = lh.filter((l) => l.status === status).map((l) => fmt3.begriffLabel(l.handlung, data));
-    if (namen.length) teile.push(`${namen.join(', ')} (${status === 'setzung' ? 'Setzung im Pilot' : 'Vorschlag, ungeprüft'})`);
+    if (namen.length) teile.push(`${namen.join(', ')} (${TEXT[status]})`);
   }
   return teile.join('; ');
 }

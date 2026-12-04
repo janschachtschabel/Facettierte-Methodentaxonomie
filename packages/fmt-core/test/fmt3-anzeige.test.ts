@@ -6,6 +6,7 @@ import {
   aussagenNachSicht,
   kraftKlartext,
   lernhandlungen,
+  lernhandlungLeerBekannt,
   reviewKlartext,
   rolleKlartext,
   statusKlartext,
@@ -153,13 +154,26 @@ describe('fmt3 Anzeige: Sichten und Klartexte', () => {
     expect(suchfaehigKlartext('nein')).toBe('keine Lernhandlung, noch nicht suchfähig');
   });
 
-  it('lernhandlungen: F03 mit Setzung oder Vorschlag', () => {
-    expect(lernhandlungen(m('productive-failure'))).toEqual([{ handlung: 'act.investigate', status: 'setzung' }]);
-    const vorschlag = F3.methoden.find((x) => x.suchfaehig === 'vorschlag')!;
-    const l = lernhandlungen(vorschlag);
-    expect(l.length).toBeGreaterThan(0);
-    expect(l.every((x) => x.status === 'vorschlag')).toBe(true);
-    expect(lernhandlungen(F3.methoden.find((x) => x.suchfaehig === 'nein')!)).toEqual([]);
+  it('lernhandlungen: F03 mit Setzung, Vorschlag oder vorläufig (ki_geprueft, Datenbank 3.2.7)', () => {
+    expect(lernhandlungen(m('productive-failure'))).toEqual([
+      { handlung: 'act.investigate', status: 'setzung' },
+      { handlung: 'act.compare', status: 'vorlaeufig' },
+      { handlung: 'act.create', status: 'vorlaeufig' }
+    ]);
+    // Ein Vorschlag (2.3), den die KI-Prüfung bestätigt hat, ist vorläufig.
+    expect(lernhandlungen(m('egg-race'))).toEqual([
+      { handlung: 'act.create', status: 'vorlaeufig' },
+      { handlung: 'act.investigate', status: 'vorlaeufig' },
+      { handlung: 'act.plan', status: 'vorlaeufig' }
+    ]);
+    // Methoden ohne Lernhandlung in 3.0 haben seit 3.2.7 vorläufige.
+    const nein = lernhandlungen(F3.methoden.find((x) => x.suchfaehig === 'nein' && x.kennung !== 'gruppenbildung-zufall')!);
+    expect(nein.length).toBeGreaterThan(0);
+    expect(nein.every((x) => x.status === 'vorlaeufig')).toBe(true);
+    // Bekannte leere Lernhandlung ist eine Angabe, keine Lücke.
+    expect(lernhandlungen(m('gruppenbildung-zufall'))).toEqual([]);
+    expect(lernhandlungLeerBekannt(m('gruppenbildung-zufall'))).toBe(true);
+    expect(lernhandlungLeerBekannt(m('productive-failure'))).toBe(false);
     // Jede Pilotmethode hat eine gesetzte Lernhandlung.
     expect(F3.methoden.filter((x) => x.suchfaehig === 'pilot').every((x) => lernhandlungen(x).some((y) => y.status === 'setzung'))).toBe(true);
   });

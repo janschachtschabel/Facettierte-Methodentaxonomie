@@ -1,0 +1,58 @@
+{
+ "id": "fmt-ui-texte-auftrag",
+ "version": "3.2.0",
+ "stand": {
+  "genannt": "von dir genannt",
+  "abgeleitet": "aus deiner Angabe berechnet",
+  "angenommen": "Annahme, noch nicht bestätigt",
+  "egal": "von dir freigegeben",
+  "unbekannt": "dir nicht bekannt"
+ },
+ "regel": [
+  "Gezeigt wird zuerst der gesicherte Stand; die Vorschau ist als solche beschriftet und nie Grundlage einer Zusage.",
+  "Offene Punkte werden nach Ursache gruppiert: zu beantworten, zu entscheiden, zu entwerfen, im Katalog ungeprüft.",
+  "Eine Rückfrage zeigt kein vorausgefülltes Feld. 'Weiß ich nicht' und 'Entscheide du' sind immer wählbar.",
+  "Nicht geprüfte Angaben stehen wörtlich unter 'Nicht geprüft'."
+ ],
+ "stufe": {
+  "idee": "Idee",
+  "skizze": "Skizze",
+  "teilplan": "Teilplan",
+  "plan": "Plan"
+ },
+ "ursache": {
+  "widerspruch": "Widersprüchliche Angaben",
+  "angabe": "Dazu fehlt eine Angabe",
+  "entscheidung": "Das ist noch zu entscheiden",
+  "entwurf": "Hier ist der Ablauf noch nicht fertig",
+  "katalog": "Dieser Wert im Katalog ist ungeprüft"
+ },
+ "regeln": {
+  "AU1": "Herkunft",
+  "AU2": "Beleg",
+  "AU3": "Fehlendes",
+  "AU4": "Annahmen",
+  "AU5": "Spannen",
+  "AU6": "Widerspruch",
+  "AU7": "Ausschluss und Wunsch",
+  "AU8": "Nicht Prüfbares",
+  "AU9": "Rückfrage",
+  "AU10": "Ursache",
+  "AU11": "Nicht erfasster Bedarf",
+  "AU12": "Mehrere Termine",
+  "AU13": "Ressource ohne Zahl",
+  "K17": "Wechselzeit",
+  "K18": "Abstand",
+  "K19": "Methode über mehrere Phasen"
+ },
+ "hinweise": {
+  "H1": "Gemischtes Vorwissen",
+  "H2": "Feste Aufteilung",
+  "H3": "Kern geändert",
+  "H4": "Wechsel ohne Wechselzeit",
+  "H5": "Methode länger als ihre Phase"
+ },
+ "einsatz": "Teil eines Einsatzes, der sich über mehrere Phasen erstreckt: {abschnitt}.",
+ "vorschau": "So sähe es aus, wenn die Annahmen stimmen.",
+ "spanne": "Für {bereiche} Lernende ohne Konflikt."
+}

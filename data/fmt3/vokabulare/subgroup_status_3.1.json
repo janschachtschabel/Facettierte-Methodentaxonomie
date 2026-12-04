@@ -1,0 +1,47 @@
+{
+ "id": "subgroup_status",
+ "version": "3.1.0",
+ "label_de": "Stand einer Teilgruppe",
+ "closure": "closed",
+ "max_terms_in_this_release": 3,
+ "default_decision_use": "structural",
+ "notes_de": "Rückgabewert teilgruppen.stand (D7).",
+ "terms": [
+  {
+   "id": "subgroup.gestuetzt",
+   "pref_label_de": "Gestützt",
+   "definition_de": "Zielerhaltung, Durchführbarkeit und belegte fachliche Eignung gelten an jeder Verwendung.",
+   "counterexample_de": "Eine Verwendung ist ohne Anpassung geblieben.",
+   "aliases": [],
+   "distinctions_de": "Keine Eignungsaussage über Personen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "subgroup.zu_klaeren",
+   "pref_label_de": "Zu klären",
+   "definition_de": "Mindestens eine Voraussetzung ist offen oder nicht belegt.",
+   "counterexample_de": "Es gibt keine zulässige Anpassung.",
+   "aliases": [],
+   "distinctions_de": "Die Gründe werden genannt.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "subgroup.nicht_gedeckt",
+   "pref_label_de": "Nicht gedeckt",
+   "definition_de": "Für mindestens einen Bedarf liegt an einer Verwendung keine zulässige Anpassung vor.",
+   "counterexample_de": "Eine Anpassung ist nur noch nicht belegt.",
+   "aliases": [],
+   "distinctions_de": "Andere Teilgruppen behalten ihren Stand.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  }
+ ]
+}

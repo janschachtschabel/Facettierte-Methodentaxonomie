@@ -47,7 +47,8 @@ describe('Profilvergleich: Status je Merkmal (reine Funktion)', () => {
     expect(status('F14')).toBe('verschieden');
     expect(status('F19')).toBe('gleich');
     expect(status('F48')).toBe('gleich');
-    expect(status('F03')).toBe('nurA');
+    expect(status('F03')).toBe('verschieden');
+    expect(status('F30')).toBe('nurA');
     expect(status('F15')).toBe('nurB');
     // F47 (Altwerte) steht nur in der Tabelle darunter.
     expect(alle.some((z) => z.id === 'F47')).toBe(false);
@@ -89,7 +90,7 @@ describe('Profilvergleich: Darstellung', () => {
     // Spanne als zwei Balken auf gemeinsamer Skala.
     expect(f14.querySelectorAll('[data-balken]')).toHaveLength(2);
     expect(zeileVon('F19').textContent).toContain('gleich');
-    expect(zeileVon('F03').textContent).toContain('nur A');
+    expect(zeileVon('F30').textContent).toContain('nur A');
     expect(zeileVon('F15').textContent).toContain('nur B');
     // Werte tragen den Namen der Methode für Screenreader.
     expect(within(f14).getAllByText(/Gruppenpuzzle/).length).toBeGreaterThan(0);
@@ -127,14 +128,14 @@ describe('Profilvergleich: Darstellung', () => {
     expect(knopf(/^Alle/).getAttribute('aria-pressed')).toBe('false');
     expect(screen.queryByTestId('profil-F19')).toBeNull();
     expect(screen.getByTestId('profil-F14')).toBeTruthy();
-    expect(screen.getByTestId('profil-F03')).toBeTruthy();
+    expect(screen.getByTestId('profil-F30')).toBeTruthy();
     fireEvent.click(knopf(/^Nur Gemeinsames/));
     expect(screen.getByTestId('profil-F19')).toBeTruthy();
     expect(screen.getByTestId('profil-F14')).toBeTruthy();
-    expect(screen.queryByTestId('profil-F03')).toBeNull();
+    expect(screen.queryByTestId('profil-F30')).toBeNull();
     expect(screen.queryByTestId('profil-F15')).toBeNull();
     fireEvent.click(knopf(/^Alle/));
-    expect(screen.getByTestId('profil-F03')).toBeTruthy();
+    expect(screen.getByTestId('profil-F30')).toBeTruthy();
   });
 
   it('keine wertenden Wörter; Hinweis auf ungeprüfte Daten hinter dem Info-Knopf', () => {

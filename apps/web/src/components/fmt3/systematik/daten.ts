@@ -11,7 +11,7 @@ type SichtId = fmt3.SichtId;
 /* ---------- Träger ---------- */
 
 /**
- * Klartext der Trägertypen (subject_types der Merkmale). Die Kennungen stammen aus merkmale_3.0.json; die deutschen
+ * Klartext der Trägertypen (subject_types der Merkmale). Die Kennungen stammen aus merkmale_3.2.json; die deutschen
  * Namen folgen den Definitionen der Merkmale in Taxonomie_F01_F55_3.0.md (z. B. F13/F14 „Personenmenge“, F43
  * „Ressourcenbindung“, F35 „Ablaufknoten“). Ein Typ ohne Eintrag erscheint mit seiner Kennung.
  */
@@ -260,7 +260,7 @@ export function werttypKlartext(m: fmt3.Merkmal3, b: Pick<Bundle, 'vokabulare'>)
 /* ---------- Oberflächenregeln ---------- */
 
 /**
- * Prüft einen Text auf verbotene Wendungen (ui_texte_3.0.json): Wortanfang gleich der Wendung, auch in
+ * Prüft einen Text auf verbotene Wendungen (ui_texte_3.1.json): Wortanfang gleich der Wendung, auch in
  * Zusammensetzungen am Wortende („Lernwirksamkeit“) und mit Beugungsendung; erlaubte Ausnahmen werden vorher
  * entfernt. Liefert die gefundenen Stellen.
  */

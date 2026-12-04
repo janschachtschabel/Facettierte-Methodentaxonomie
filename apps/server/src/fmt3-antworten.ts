@@ -3,7 +3,7 @@ import type { Fmt3Store } from './catalog-store.js';
 
 /**
  * Antwortbausteine für die MCP-Werkzeuge von FMT 3.0 (D6): kompakte Suchantwort, Eingabevertrag, Merkmale, Methode im
- * Klartext. Alle Texte zu Klassen, Ursachen, Datengrundlage und Rückfragen kommen wörtlich aus ui_texte_3.0.json.
+ * Klartext. Alle Texte zu Klassen, Ursachen, Datengrundlage und Rückfragen kommen wörtlich aus ui_texte_3.1.json.
  */
 
 const OPERATOR: Record<string, string> = { ne: 'nicht', eq: 'gleich', ge: 'mindestens', le: 'höchstens', contains: 'enthält' };

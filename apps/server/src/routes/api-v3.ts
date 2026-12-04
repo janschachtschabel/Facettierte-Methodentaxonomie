@@ -171,7 +171,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     reply.code(501).send({
       fehler: 'nicht umgesetzt',
       meldung:
-        'Stufe 2 (Komposition) ist spezifiziert (regeln/baukasten_regeln_3.0.json), aber nicht umgesetzt; es gibt keine Planzusage. ' +
+        'Stufe 2 (Komposition) ist spezifiziert (regeln/baukasten_regeln_3.1.json), aber nicht umgesetzt; es gibt keine Planzusage. ' +
         'Anpassungen je Teilgruppe prüft POST /api/v3/differenzierung/pruefen.'
     })
   );

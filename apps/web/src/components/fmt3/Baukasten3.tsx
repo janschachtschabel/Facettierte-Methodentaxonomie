@@ -4,7 +4,7 @@
  * - Schritt 2: Ergebnis der Methodensuche (Zusageklasse, offene Punkte, nicht erfüllte Bedingungen, nächste Rückfrage,
  *   Zusagegrenzen), Etikett je geplanter Methode, Hinweis „Ablaufvorlage, ungeprüft“.
  * - Schritt 3: Befunde der Prüfung der Binnendifferenzierung je Phase und Teilgruppe (Adapter, D7).
- * Alle Texte zu Klassen, Ursachen, Rückfragen, Zusagegrenzen und Differenzierung kommen wörtlich aus ui_texte_3.0.json.
+ * Alle Texte zu Klassen, Ursachen, Rückfragen, Zusagegrenzen und Differenzierung kommen wörtlich aus ui_texte_3.1.json.
  * Jeder Bereich trägt data-fmt3-bereich (Prüfung gegen verbotene Wendungen und Passungsworte, D9); wörtliche
  * Katalog- und Vokabulardaten tragen data-katalogtext.
  */

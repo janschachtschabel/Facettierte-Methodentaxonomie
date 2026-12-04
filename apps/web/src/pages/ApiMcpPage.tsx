@@ -205,7 +205,7 @@ export const FMT3_MCP: Array<[string, ReactNode]> = [
   ['fmt3_check_differentiation', 'Prüft Anpassungen für Teilgruppen nach E50 und nennt die drei Befunde und die Zielwirkung (F50).']
 ];
 
-/** Rückfrage bei fehlender Lernhandlung, wörtlich aus ui_texte_3.0.json (rueckfragen.actions). */
+/** Rückfrage bei fehlender Lernhandlung, wörtlich aus ui_texte_3.1.json (rueckfragen.actions). */
 export const FMT3_RUECKFRAGE_HANDLUNG = 'Welche Tätigkeit sollen die Lernenden selbst ausführen?';
 
 function Fmt3Teil({ origin }: { origin: string }) {
@@ -219,7 +219,7 @@ function Fmt3Teil({ origin }: { origin: string }) {
         <code>fmt3_</code> auf demselben Server erreichbar (Adresse oben im Abschnitt MCP-Server).
       </p>
       <p style={{ maxWidth: 'var(--prosa)' }} aria-label="Stand FMT 3.0">
-        Stand: 55 Merkmale in sechs Sichten, 36 Vokabulare und 311 Einträge (307 Methoden, 4 Hilfen). Der MCP-Server bietet
+        Stand: 55 Merkmale in sechs Sichten, 54 Vokabulare und 311 Einträge (307 Methoden, 4 Hilfen). Der MCP-Server bietet
         20 Werkzeuge: 15 für die Ablaufplanung und 5 für FMT 3.0 (<code>fmt3_*</code>). Alle Katalogaussagen sind ungeprüft,
         bis die Kuration läuft.
       </p>

@@ -1,5 +1,5 @@
 /**
- * OpenAPI-Beschreibung von /api/v3, angepasst aus api/openapi_3.0.yaml des Entwicklerpakets (data/fmt3/api):
+ * OpenAPI-Beschreibung von /api/v3, angepasst aus api/openapi_3.2.yaml des Entwicklerpakets (data/fmt3/api):
  * Pfade unter /api/v3, alle Endpunkte von routes/api-v3.ts, die Schemas der Suche als Komponenten (aus data/fmt3/schemas).
  * GET /api/v3/openapi liefert sie; ein Test prüft, dass jeder beschriebene Pfad eine Route hat.
  */
@@ -45,7 +45,7 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
       version: '3.0.0',
       description:
         'Suche (Stufe 1) mit Zusageklassen nach dem Eingabevertrag 3.0, Binnendifferenzierung (E50/F50) und die Daten der ' +
-        'Taxonomie. Stufe 2 (Komposition) ist spezifiziert (regeln/baukasten_regeln_3.0.json), aber nicht umgesetzt; ' +
+        'Taxonomie. Stufe 2 (Komposition) ist spezifiziert (regeln/baukasten_regeln_3.1.json), aber nicht umgesetzt; ' +
         'POST /api/v3/baukasten/pruefen antwortet bis dahin mit 501. Keine Aussage über Lernwirksamkeit; ' +
         (alleUngeprueft ? 'alle Katalogangaben sind derzeit ungeprüft. ' : 'den Prüfstand der Katalogangaben nennt jeder Eintrag (datengrundlage). ') +
         'Eingabefehler: HTTP 422 mit Fehlerobjekt.'
@@ -111,7 +111,7 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
           requestBody: { required: false, content: json({ type: 'object', description: 'composition_3.0.schema.json' }) },
           responses: {
             '501': {
-              description: 'noch nicht umgesetzt; Abnahmekriterien in regeln/baukasten_regeln_3.0.json. Für Anpassungen je Teilgruppe: /api/v3/differenzierung/pruefen'
+              description: 'noch nicht umgesetzt; Abnahmekriterien in regeln/baukasten_regeln_3.1.json. Für Anpassungen je Teilgruppe: /api/v3/differenzierung/pruefen'
             }
           }
         }
@@ -137,9 +137,9 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
         }
       },
       '/api/v3/vertrag': { get: { summary: 'Eingabevertrag 3.0', responses: ok('regeln/eingabevertrag_3.0.json') } },
-      '/api/v3/merkmale': { get: { summary: 'Merkmale F01–F55', responses: ok('taxonomie/merkmale_3.0.json (attributes)', { type: 'array' }) } },
-      '/api/v3/sichten': { get: { summary: 'Sechs Sichten mit W-Fragen und Zuordnung der Merkmale', responses: ok('taxonomie/sichten_3.0.json') } },
-      '/api/v3/texte': { get: { summary: 'Verbindliche Oberflächentexte', responses: ok('regeln/ui_texte_3.0.json') } },
+      '/api/v3/merkmale': { get: { summary: 'Merkmale F01–F55', responses: ok('taxonomie/merkmale_3.2.json (attributes)', { type: 'array' }) } },
+      '/api/v3/sichten': { get: { summary: 'Sechs Sichten mit W-Fragen und Zuordnung der Merkmale', responses: ok('taxonomie/sichten_3.2.json') } },
+      '/api/v3/texte': { get: { summary: 'Verbindliche Oberflächentexte', responses: ok('regeln/ui_texte_3.1.json') } },
       '/api/v3/vokabulare': { get: { summary: 'Übersicht der 36 Vokabulare', responses: ok('Liste {id, label_de, begriffe}', { type: 'array' }) } },
       '/api/v3/vokabulare/{id}': {
         get: {

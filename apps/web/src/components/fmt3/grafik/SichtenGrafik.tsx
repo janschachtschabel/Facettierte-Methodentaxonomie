@@ -14,7 +14,7 @@ export interface SichtKachel {
   weitere: string[];
 }
 
-/** Kacheln der sechs Sichten aus sichten_3.0.json, in fester Reihenfolge. */
+/** Kacheln der sechs Sichten aus sichten_3.2.json, in fester Reihenfolge. */
 export function sichtKacheln(sichten: fmt3.Sichten): SichtKachel[] {
   const nr = (id: string) => Number(id.replace(/\D/g, ''));
   return fmt3.SICHT_REIHENFOLGE.map((s) => ({
