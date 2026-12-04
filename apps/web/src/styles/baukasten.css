@@ -391,17 +391,19 @@ textarea.bk-feld {
   margin: var(--s4) 0 var(--s5);
   display: flex;
   align-items: stretch;
+  gap: var(--s4);
   border-bottom: 1px solid var(--rule);
-  overflow-x: auto;
   position: relative;
 }
 .bk-schritt {
   display: flex;
   align-items: center;
   gap: var(--s2);
+  /* Fünf Schritte teilen sich die feste Breite; lange Zusätze kürzen sich statt eine Rollleiste zu erzeugen. */
+  flex: 0 1 auto;
+  min-width: 0;
   min-height: 38px;
-  padding: 0 var(--s4) 0 0;
-  margin-right: var(--s5);
+  padding: 0 var(--s2) 0 0;
   background: none;
   border: 0;
   border-bottom: 3px solid transparent;
@@ -437,11 +439,21 @@ textarea.bk-feld {
 .bk-schritt-sub {
   font: 500 12px var(--display);
   color: var(--ink-2);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bk-schritt-nr,
+.bk-schritt > span:nth-child(2) {
+  flex: none;
 }
 @media (max-width: 760px) {
+  .bk-schritte {
+    overflow-x: auto;
+  }
   .bk-schritt {
-    margin-right: var(--s3);
-    padding-right: var(--s2);
+    padding-right: var(--s1);
   }
   .bk-schritt-sub {
     display: none;
@@ -1733,18 +1745,16 @@ textarea.bk-feld {
 }
 .bk-pt-tabelle {
   width: 100%;
-  min-width: 920px;
+  /* Bis zwei Teilgruppen passt der Plan in die feste Seitenbreite (1280 px); erst ab drei rollt er waagrecht. */
+  min-width: 0;
   border-collapse: separate;
   border-spacing: 0;
   font-size: 13px;
 }
-.bk-pt-tabelle[data-gruppen='2'] {
-  min-width: 1180px;
-}
 .bk-pt-tabelle[data-gruppen='3'],
 .bk-pt-tabelle[data-gruppen='4'],
 .bk-pt-tabelle[data-gruppen='5'] {
-  min-width: 1440px;
+  min-width: 1300px;
 }
 .bk-pt-tabelle th,
 .bk-pt-tabelle td {
@@ -1763,7 +1773,7 @@ textarea.bk-feld {
   border-bottom: 0;
 }
 .bk-pt-tabelle td[data-katalogtext] {
-  min-width: 190px;
+  min-width: 140px;
 }
 .bk-pt-fix {
   position: sticky;
@@ -1771,14 +1781,16 @@ textarea.bk-feld {
 }
 .bk-pt-zeit {
   left: 0;
+  /* Feste Breite = left der Phasenspalte. „72–90 min“ passt in eine Zeile; längere Angaben wie „100–120 min“
+     brechen um, statt die Zelle zu verbreitern und unter die feste Phasenspalte zu rutschen. */
   width: 92px;
   min-width: 92px;
-  white-space: nowrap;
+  max-width: 92px;
 }
 .bk-pt-phase {
   left: 92px;
-  width: 200px;
-  min-width: 200px;
+  width: 170px;
+  min-width: 170px;
   border-right: 1px solid var(--rule);
   font-weight: 400;
 }
@@ -1792,7 +1804,7 @@ textarea.bk-feld {
   margin-top: 2px;
 }
 .bk-pt-tabelle thead th.bk-pt-gruppe {
-  min-width: 230px;
+  min-width: 190px;
   color: var(--ink);
   background: var(--group-soft);
   border-top: 3px solid var(--group);
