@@ -275,7 +275,8 @@ export function tokens(text: string, negation = true): string[] {
   return out;
 }
 
-function vektor(ws: string[], df: Map<string, number>, n: number): Map<string, number> {
+/** TF-IDF-Vektor wie kern30._vec (auch für die Namensnähe der Suche 3.2.8). */
+export function vektor(ws: string[], df: Map<string, number>, n: number): Map<string, number> {
   const tf = new Map<string, number>();
   for (const w of ws) tf.set(w, (tf.get(w) ?? 0) + 1);
   const out = new Map<string, number>();
