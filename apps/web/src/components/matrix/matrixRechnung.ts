@@ -3,6 +3,7 @@ import {
   DIFF_MATRIX_PERSONAS,
   DIFF_MATRIX_VARIABLES,
   GESPERRTE_MATRIX_KATEGORIEN,
+  ZUGANGSWERTE,
   getMeasureEnrichment,
   type MatrixOberkategorie
 } from '@fmt/core';
@@ -112,6 +113,8 @@ export interface Bewertung {
   prozent: number;
   /** Zellwerte je gewähltem Merkmal (Reihenfolge wie gewaehlteMerkmale). */
   werte: number[];
+  /** Zugangsausschluss (FMT 3.2.4): die gewählten Ausprägungen mit Zugangsbedarf, die die Maßnahme mit −2 bewerten. */
+  ausgeschlossenDurch?: string[];
 }
 
 export interface MatrixErgebnis {
@@ -136,18 +139,23 @@ export function bewerte(auswahl: MatrixAuswahl, mindestProzent: number): MatrixE
   const alle: Bewertung[] = MASSNAHMEN.map((m) => {
     const werte = merkmale.map((g) => zellwert(g.auspraegungId, m));
     const summe = werte.reduce((s, w) => s + w, 0);
-    return { massnahme: m, summe, prozent: Math.round((summe / hoechst) * 100), werte };
+    const durch = merkmale.filter((g, i) => werte[i] === -2 && Object.hasOwn(ZUGANGSWERTE, g.auspraegungId)).map((g) => g.auspraegungId);
+    return { massnahme: m, summe, prozent: Math.round((summe / hoechst) * 100), werte, ...(durch.length ? { ausgeschlossenDurch: durch } : {}) };
   });
   const mindest = Math.max(1, mindestProzent);
   const massnahmen: Bewertung[] = [];
   const jeKategorie = new Map<string, Bewertung[]>();
   for (const b of alle) jeKategorie.set(b.massnahme.kategorieId, [...(jeKategorie.get(b.massnahme.kategorieId) ?? []), b]);
   for (const liste of jeKategorie.values()) {
-    const best = Math.max(...liste.map((b) => b.summe));
-    for (const b of liste) if (b.summe === best && b.prozent >= mindest) massnahmen.push(b);
+    const best = Math.max(...liste.filter((b) => !b.ausgeschlossenDurch).map((b) => b.summe));
+    for (const b of liste) if (b.summe === best && b.prozent >= mindest && !b.ausgeschlossenDurch) massnahmen.push(b);
   }
   massnahmen.sort(vergleich);
-  const vermeiden = alle.filter((b) => b.summe < 0 && b.prozent <= -mindest).sort((a, b) => a.summe - b.summe || a.massnahme.index - b.massnahme.index);
+  // Ausgeschlossene zuerst (gleich wie hoch ihr Matrixwert ist), danach die übrigen zu vermeidenden.
+  const vermeiden = [
+    ...alle.filter((b) => b.ausgeschlossenDurch),
+    ...alle.filter((b) => !b.ausgeschlossenDurch && b.summe < 0 && b.prozent <= -mindest).sort((a, b) => a.summe - b.summe || a.massnahme.index - b.massnahme.index)
+  ];
   return { merkmale, massnahmen, vermeiden };
 }
 
@@ -178,7 +186,12 @@ export function matrixMarkdown(ergebnis: MatrixErgebnis, massnahmen: Bewertung[]
   for (const b of massnahmen) z.push(`- [ ] **${b.massnahme.name}** (${b.massnahme.bereich}, Matrixwert ${mitVorzeichen(b.prozent)} %): ${b.massnahme.umsetzung}`);
   if (vermeiden.length) {
     z.push('', '## Eher vermeiden');
-    for (const b of vermeiden) z.push(`- **${b.massnahme.name}** (${b.massnahme.bereich}, Matrixwert ${mitVorzeichen(b.prozent)} %)`);
+    for (const b of vermeiden)
+      z.push(
+        b.ausgeschlossenDurch
+          ? `- **${b.massnahme.name}** (${b.massnahme.bereich}, ausgeschlossen: Zugang für die Lerngruppe nicht gegeben)`
+          : `- **${b.massnahme.name}** (${b.massnahme.bereich}, Matrixwert ${mitVorzeichen(b.prozent)} %)`
+      );
   }
   return z.join('\n') + '\n';
 }

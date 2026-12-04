@@ -19,7 +19,7 @@
  */
 import { erstelleSuche, tokens, vektor, basis, type Fmt3Antwort, type Fmt3Modus, type Fmt3Suche, type Fmt3Variante } from './suche.js';
 import { suchdatenAusFmt3, type Fmt3SuchdatenQuelle, type Fmt3SuchdatenOptionen } from './suche-daten.js';
-import { Fmt3EingabeFehler, type Fmt3Eingabevertrag, type Fmt3Paar } from './vertrag.js';
+import { Fmt3EingabeFehler, pruefeEingabe, type Fmt3Eingabevertrag, type Fmt3Paar, type Fmt3PruefOptionen } from './vertrag.js';
 import { pyRepr, pyRound, pySumme, pyVergleich } from './pythonform.js';
 
 export const SUCHE32_VERSION = '3.2.8';
@@ -71,7 +71,7 @@ export const VERBINDLICHKEIT_STANDARD: Record<string, Verbindlichkeit> = { gerae
 /** Angaben, die als Wunsch wirken können: Katalogfakt und gesuchter Wert. Angaben über die Lerngruppe wirken nur als Bedingung. */
 const WUNSCH_PRUEFUNG: Record<string, (w: unknown) => [string, string]> = {
   geraete_nutzung: () => ['material_types', 'geraet'],
-  funktion: (w) => ['methods', 'funktion:' + (FUNKTION_ALIAS[String(w)] ?? String(w))],
+  funktion: (w) => ['methods', 'funktion:' + ((Object.hasOwn(FUNKTION_ALIAS, String(w)) ? FUNKTION_ALIAS[String(w)] : undefined) ?? String(w))],
   darstellung: (w) => ['methods', 'darstellung:' + String(w)],
   aufgabenrahmen: () => ['methods', 'rahmen:fall'],
   struktur: (w) => ['methods', 'struktur:' + String(w)],
@@ -167,7 +167,8 @@ export type Fmt3Antwort32 = Fmt3Antwort & {
 export interface Fmt3Suche32 {
   /** Kern 3.0 mit Katalog und Vertrag 3.2 (für Prüfungen, die die Schicht nicht braucht). */
   readonly kern: Fmt3Suche;
-  sucheJson(eingabe: Fmt3Eingabe32, modus?: Fmt3Modus): Fmt3Antwort32;
+  /** `optionen.vorlaeufig` reicht der Kern durch (Merkmale vorläufig verletzter Pflichten, Erweiterung der App). */
+  sucheJson(eingabe: Fmt3Eingabe32, modus?: Fmt3Modus, optionen?: Pick<Fmt3PruefOptionen, 'vorlaeufig'>): Fmt3Antwort32;
 }
 
 export const RANG_32 = ['zusageklasse', 'konflikte_ohne_erschlossene_groesse', 'vorlaeufig_verletzte_pflichten', 'erfuellte_praeferenzen_negativ',
@@ -259,8 +260,8 @@ function profil32(b: Baustein32 | undefined, m323: Merkmal323[]): Profil {
 /** 2 = Unterrichtsfach passt (F52), 1 = Fachbereich passt (2.1), 0 = übergreifend oder ohne Angabe, -1 = anderer Fachbereich. */
 function fachpassung(fach: string | null, pr: Profil | undefined): number {
   if (!fach || !pr) return 0;
-  if (pr.faecher.size && (FACH_F52[fach] ?? [pyCapitalize(fach)]).some((f) => pr.faecher.has(f))) return 2;
-  const ziel = FACHBEREICH[fach];
+  if (pr.faecher.size && ((Object.hasOwn(FACH_F52, fach) ? FACH_F52[fach] : undefined) ?? [pyCapitalize(fach)]).some((f) => pr.faecher.has(f))) return 2;
+  const ziel = Object.hasOwn(FACHBEREICH, fach) ? FACHBEREICH[fach] : undefined;
   if (!ziel || !pr.fachbereich.size) return 0;
   return pr.fachbereich.has(ziel) ? 1 : pr.fachbereich.has('uebergreifend') ? 0 : -1;
 }
@@ -365,7 +366,7 @@ export function erstelleSuche32(
       const v = verb[k];
       if (k === 'funktion' && zweckGenannt && v !== 'bedingung') {
         quittung.push({ kategorie: k, wert: w, wirkung: 'nicht gezählt: Zweck der Einheit ist genannt und deckt die Lernfunktion ab (keine Doppelzählung)' });
-      } else if (v === 'wunsch' && k in WUNSCH_PRUEFUNG) {
+      } else if (v === 'wunsch' && Object.hasOwn(WUNSCH_PRUEFUNG, k)) {
         rang.wuensche.push(WUNSCH_PRUEFUNG[k](w));
         quittung.push({ kategorie: k, wert: w, wirkung: 'Wunsch: nicht im Kern geprüft; Rangfolge nach Passung und Fach bevorzugt Methoden, bei denen der Katalog es belegt' });
       } else if (v === 'kontext' && k !== 'lernort' && k !== 'zweck') {
@@ -394,9 +395,12 @@ export function erstelleSuche32(
         const dazu = `[${(p.dazu ?? []).map(([a, b]) => `(${pyRepr(a)}, ${pyRepr(b)})`).join(', ')}]`;
         quittung.push({ kategorie: k, wert: w, wirkung: `Ortsprofil ${p.name}: Raum ${pyRepr([...(p.raum ?? [])].sort(pyVergleich))}, dazu ${dazu}` });
       } else if (k === 'raum') {
-        if (!Array.isArray(w)) throw new Fmt3EingabeFehler(`${e.id}: raum muss eine Liste sein`, 'raum');
+        if (!Array.isArray(w)) {
+          kern.beantworten({ id: e.id, angaben: { raum: w } } as never); // wirft mit der Meldung des Kerns
+          throw new Fmt3EingabeFehler(`${e.id}: raum muss eine Liste sein`, 'raum');
+        }
         for (const r of w) raum.add(r as string);
-      } else if ((k === 'handlung' || k === 'handlung2') && typeof w === 'string' && w in FEINE_HANDLUNGEN) {
+      } else if ((k === 'handlung' || k === 'handlung2') && typeof w === 'string' && Object.hasOwn(FEINE_HANDLUNGEN, w)) {
         anf30.push([k, FEINE_HANDLUNGEN[w]]);
         rang.fein.push(w);
         quittung.push({ kategorie: k, wert: w, wirkung: `Prüfung als ${FEINE_HANDLUNGEN[w]}, Rangfolge bevorzugt Methoden mit ${w}` });
@@ -406,7 +410,7 @@ export function erstelleSuche32(
         rang.zweck = w as string;
         if (w === 'diagnose') anf30.push(['nachweis_zweck', 'diagnose']);
         quittung.push({ kategorie: k, wert: w, wirkung: 'Rangfolge nach Zweck der Einheit' });
-      } else if (k === 'funktion' && typeof w === 'string' && w in FUNKTION_ALIAS) {
+      } else if (k === 'funktion' && typeof w === 'string' && Object.hasOwn(FUNKTION_ALIAS, w)) {
         anf30.push([k, w]);
         rang.zweck_funktion = FUNKTION_ALIAS[w];
         quittung.push({ kategorie: k, wert: w, wirkung: `Katalog führt diese Lernfunktion als ${FUNKTION_ALIAS[w]}; Rangfolge nutzt diese` });
@@ -460,8 +464,11 @@ export function erstelleSuche32(
     ];
   }
 
-  function sucheJson(e: Fmt3Eingabe32, modus: Fmt3Modus = 'streng'): Fmt3Antwort32 {
-    if (!istObjekt(e)) throw new Fmt3EingabeFehler('Eingabe muss ein Objekt sein');
+  function sucheJson(e: Fmt3Eingabe32, modus: Fmt3Modus = 'streng', optionen: Pick<Fmt3PruefOptionen, 'vorlaeufig'> = {}): Fmt3Antwort32 {
+    if (!istObjekt(e)) {
+      kern.beantworten(e as never, modus); // wirft mit der Meldung des Kerns
+      throw new Fmt3EingabeFehler('Eingabe muss ein Objekt sein');
+    }
     const fremd = Object.keys(e).filter((k) => !OBERSTE_32.has(k));
     if (fremd.length || !istObjekt(e.angaben)) {
       // Struktur prüft der Kern (gleiche Meldungen wie die Suche 3.0); verbindlichkeit ist hier schon herausgenommen.
@@ -469,8 +476,15 @@ export function erstelleSuche32(
       kern.beantworten(rest as never, modus);
       throw new Fmt3EingabeFehler(`${String(e.id)}: Eingabe ungültig`);
     }
+    // Werte prüft der Kern nach dem Vertrag 3.2 für alle Angaben, auch für Wunsch, Kontext und Rückfrage, die er dann nicht
+    // anwendet (die Referenz verlässt sich hier auf das Schema suche_eingabe_3.2.8; die App prüft selbst, Prüfbericht 2026-12-04).
+    // Lernort und Zweck prüft die Projektion; feine Handlungen gelten als ihre bisherige Handlung.
+    const pruefbar = Object.entries(e.angaben)
+      .filter(([k, w]) => k !== 'lernort' && k !== 'zweck' && !(k === 'nachweis_zweck' && w === 'bewertung'))
+      .map(([k, w]) => [k, (k === 'handlung' || k === 'handlung2') && typeof w === 'string' && Object.hasOwn(FEINE_HANDLUNGEN, w) ? FEINE_HANDLUNGEN[w] : w]);
+    if (pruefbar.length) pruefeEingabe({ id: e.id, ...(e.text !== undefined ? { text: e.text } : {}), ...(e.absicht !== undefined ? { absicht: e.absicht } : {}), angaben: Object.fromEntries(pruefbar) }, vertrag, kern.aktionen);
     const { a30, rang, quittung } = projizieren(e);
-    const antwort = kern.beantworten({ id: a30.id, text: a30.text, absicht: a30.absicht, angaben: a30.anf }, modus, { paarform: true }) as unknown as Record<string, unknown>;
+    const antwort = kern.beantworten({ id: a30.id, text: a30.text, absicht: a30.absicht, angaben: a30.anf }, modus, { ...(optionen.vorlaeufig ? { vorlaeufig: true } : {}), paarform: true }) as unknown as Record<string, unknown>;
     const liste = ((antwort.liste as Eintrag[] | undefined) ?? []).slice();
     const qv = vektor(tokens(a30.text), df, n);
     const schl = new Map(liste.map((c) => [c.variant_id, schluessel(c, a30, rang, qv)]));

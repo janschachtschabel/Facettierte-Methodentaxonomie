@@ -473,8 +473,8 @@ export function CatalogPage() {
                   key: 'stand3',
                   label: 'Stand in FMT 3.0',
                   leer: 'alle',
-                  werte: (['pilot', 'vorschlag', 'nein'] as const).map((s) => ({ id: s, label: STAND3_LABEL[s] })),
-                  info: 'Suchfähigkeit in der Methodendatenbank 3.0: Lernhandlung gesetzt (Pilot), nur als Vorschlag oder keine Lernhandlung.',
+                  werte: fmt3.SUCHSTAENDE.map((s) => ({ id: s, label: STAND3_LABEL[s] })),
+                  info: 'Stand der Lernhandlung in der Methodendatenbank 3.2.7: gesetzt (Pilot), vorläufig (von einer KI geprüft), nur als Vorschlag, bekannt ohne oder keine Lernhandlung.',
                   disabled: !f3.fmt3
                 })}
                 {auswahl({

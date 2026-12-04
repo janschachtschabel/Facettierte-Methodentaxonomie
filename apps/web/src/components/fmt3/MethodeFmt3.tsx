@@ -30,7 +30,7 @@ export function Fmt3Stand({ methode, data }: { methode: Methode; data: Bundle })
       </p>
       <ul className="fmt3-stand-liste">
         <li>
-          <span className="muted">Suchfähigkeit:</span> {fmt3.suchfaehigKlartext(methode.suchfaehig)}
+          <span className="muted">Lernhandlung:</span> {fmt3.suchstandKlartext(fmt3.suchstand(methode))}
         </li>
         <li>
           <span className="muted">Umfang:</span> {methode.merkmale.length} Aussagen zu Merkmalen

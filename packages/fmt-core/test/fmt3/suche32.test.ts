@@ -103,6 +103,20 @@ describe('Suche 3.2.8: Eingabe', () => {
     expect((k as Fmt3EingabeFehler).kategorie).toBe('verbindlichkeit');
   });
 
+  it('Werte werden auch bei Wunsch, Kontext und Rückfrage nach dem Vertrag geprüft; Prototyp-Schlüssel und Nicht-Zeichenketten werfen keinen TypeError', () => {
+    for (const e of [
+      { ...basis, angaben: { ...basis.angaben, raum: ['schreibplatz', 1] } },
+      { ...basis, angaben: { ...basis.angaben, raum: [1, 2] } },
+      { ...basis, angaben: { ...basis.angaben, funktion: 'quatsch' } },
+      { ...basis, angaben: { ...basis.angaben, geraete_nutzung: 'quatsch' } },
+      { ...basis, angaben: { ...basis.angaben, netz: 'vielleicht' }, verbindlichkeit: { netz: 'rueckfrage' } },
+      { ...basis, angaben: { ...basis.angaben, handlung: 'constructor' } }
+    ])
+      expect(fehler(e), JSON.stringify(e)).toBeInstanceOf(Fmt3EingabeFehler);
+    expect(fehler({ ...basis, angaben: { ...basis.angaben, fach: 'constructor' } })).toBeNull();
+    expect(fehler({ ...basis, angaben: { ...basis.angaben, handlung: 'act.write', raum: ['wandflaeche'] } })).toBeNull();
+  });
+
   it('Rückfrage ohne Lernhandlung: leere Liste, kein Gleichstand', () => {
     const a = suche.sucheJson({ id: 'T2', angaben: { anzahl: 20, lernort: 'klassenraum' } } as never) as unknown as Record<string, unknown>;
     expect(a.ergebnis).toBe('rueckfrage');

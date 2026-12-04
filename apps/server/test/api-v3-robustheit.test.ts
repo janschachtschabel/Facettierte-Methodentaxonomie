@@ -102,7 +102,7 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
       ['Fmt3PrueferFehler', () => new fmt3.Fmt3PrueferFehler(PRUEFER_GEHEIM), PRUEFER_GEHEIM]
     ] as const) {
       it(`(c) ${name} in POST /api/v3/suche: 500 mit neutraler Meldung, Logeintrag, keine internen Details`, async () => {
-        vi.spyOn(app.fmtStore.fmt3.suche, 'beantworten').mockImplementation(() => {
+        vi.spyOn(app.fmtStore.fmt3.suche32.kern, 'beantworten').mockImplementation(() => {
           throw fehler();
         });
         const r = await postRoh('/api/v3/suche', JSON.stringify({ id: 'T2', angaben: { handlung: 'act.explain' } }));
@@ -119,7 +119,7 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
       const r = await postRoh('/api/v3/suche?modus=pilot', JSON.stringify({ id: 'T3', angaben: { handlung: 'act.explain' } }));
       expect(r.statusCode).toBe(422);
       expect(r.json()).toMatchObject({ fehler: 'EingabeFehler', kategorie: 'modus' });
-      vi.spyOn(app.fmtStore.fmt3.suche, 'beantworten').mockImplementation(() => {
+      vi.spyOn(app.fmtStore.fmt3.suche32.kern, 'beantworten').mockImplementation(() => {
         throw new fmt3.Fmt3EingabeFehler('Modus x wird nicht angeboten', 'modus');
       });
       const k = await postRoh('/api/v3/suche', JSON.stringify({ id: 'T3', angaben: { handlung: 'act.explain' } }));
@@ -188,7 +188,7 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
       ['Fmt3PrueferFehler', () => new fmt3.Fmt3PrueferFehler(PRUEFER_GEHEIM)]
     ] as const) {
       it(`fmt3_search bei ${name}: isError mit verständlicher, neutraler Meldung und Logeintrag`, async () => {
-        vi.spyOn(app.fmtStore.fmt3.suche, 'beantworten').mockImplementation(() => {
+        vi.spyOn(app.fmtStore.fmt3.suche32.kern, 'beantworten').mockImplementation(() => {
           throw fehler();
         });
         const r = await rufe('fmt3_search', { id: 'M2', angaben: { handlung: 'act.explain' } });

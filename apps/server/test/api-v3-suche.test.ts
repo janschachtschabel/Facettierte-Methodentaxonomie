@@ -5,7 +5,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import type { FastifyInstance } from 'fastify';
-import { ladeSuche } from '@fmt/core/fmt3-suche-laden';
+import { ladeSuche32 } from '@fmt/core/fmt3-suche-laden';
 import { buildApp } from '../src/app.js';
 
 // REST /api/v3: Suche, Differenzierung, Baukasten (501), Beispiele und OpenAPI (Entscheidung D5).
@@ -103,12 +103,33 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
     }
   });
 
-  it('die Suche des Servers (aus dist-data) antwortet wie die Suche aus data/ (ladeSuche)', async () => {
-    const ausData = ladeSuche(path.join(ROOT, 'data'));
+  it('die Suche des Servers (aus dist-data) antwortet wie die Suche 3.2.8 aus data/ (ladeSuche32)', async () => {
+    const ausData = ladeSuche32(path.join(ROOT, 'data'));
     for (const fall of BEISPIELE.filter((f) => f.fehler === undefined)) {
       const r = await post('/api/v3/suche', objektform(fall.eingabe));
-      expect(r.json(), fall.eingabe.id).toEqual(JSON.parse(JSON.stringify(ausData.beantworten(objektform(fall.eingabe)))));
+      expect(r.json(), fall.eingabe.id).toEqual(JSON.parse(JSON.stringify(ausData.sucheJson(objektform(fall.eingabe) as never))));
     }
+  });
+
+  it('Suche 3.2.8 ist Standard; ?kern=3.0 liefert die Suche 3.0, andere Werte sind Eingabefehler', async () => {
+    const eingabe = objektform(BEISPIELE[0].eingabe);
+    expect((await post('/api/v3/suche', eingabe)).json().suche_version).toBeTruthy();
+    const alt = await post('/api/v3/suche?kern=3.0', eingabe);
+    expect(alt.statusCode).toBe(200);
+    expect(alt.json().suche_version).toBeUndefined();
+    expect((await post('/api/v3/suche?kern=9', eingabe)).statusCode).toBe(422);
+  });
+
+  it('GET /api/v3/vertrag/ergaenzung: Ergänzung 3.2 mit Lernort, Zweck und Verbindlichkeit', async () => {
+    const r = await app.inject({ method: 'GET', url: '/api/v3/vertrag/ergaenzung' });
+    expect(r.statusCode).toBe(200);
+    const e = r.json();
+    expect(e.kategorien.lernort.werte).toEqual(roh('suche/vertrag_3.2_ergaenzung_3.2.6.json').kategorien.lernort.werte);
+    expect(Object.keys(e.verbindlichkeit.werte)).toEqual(['bedingung', 'wunsch', 'kontext', 'rueckfrage']);
+    expect(e.verbindlichkeit.standard).toMatchObject({ geraete_nutzung: 'kontext', funktion: 'wunsch' });
+    const o = (await app.inject({ method: 'GET', url: '/api/v3/openapi' })).json();
+    expect(o.info.version).toBe('3.2.8');
+    expect(o.paths['/api/v3/vertrag/ergaenzung']).toBeTruthy();
   });
 
   it('Query limit kürzt nur liste und nennt liste_gesamt; Antwort bleibt schemagültig', async () => {
@@ -265,7 +286,7 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
     expect(r.statusCode).toBe(200);
     const o = r.json();
     expect(o.openapi).toMatch(/^3\.1/);
-    expect(o.info.version).toBe('3.0.0');
+    expect(o.info.version).toBe('3.2.8');
     const pfade = Object.keys(o.paths).sort();
     expect(pfade).toEqual(
       [
@@ -282,6 +303,7 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
         '/api/v3/texte',
         '/api/v3/version',
         '/api/v3/vertrag',
+        '/api/v3/vertrag/ergaenzung',
         '/api/v3/vokabulare',
         '/api/v3/vokabulare/{id}'
       ].sort()

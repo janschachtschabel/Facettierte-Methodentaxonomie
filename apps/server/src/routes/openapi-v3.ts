@@ -41,10 +41,10 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
   return {
     openapi: '3.1.0',
     info: {
-      title: 'FMT 3.0 Methodensuche, Binnendifferenzierung und Baukasten (REST /api/v3)',
-      version: '3.0.0',
+      title: 'FMT 3.2 Methodensuche, Binnendifferenzierung und Baukasten (REST /api/v3)',
+      version: '3.2.8',
       description:
-        'Suche (Stufe 1) mit Zusageklassen nach dem Eingabevertrag 3.0, Binnendifferenzierung (E50/F50) und die Daten der ' +
+        'Suche 3.2.8 (Kern 3.0 mit Suchschicht 3.2: Lernort, Zweck, Verbindlichkeit, Gleichstand) mit Zusageklassen nach dem Eingabevertrag 3.0 und seiner Ergänzung 3.2, Binnendifferenzierung (E50/F50) und die Daten der ' +
         'Taxonomie. Stufe 2 (Komposition) ist spezifiziert (regeln/baukasten_regeln_3.1.json), aber nicht umgesetzt; ' +
         'POST /api/v3/baukasten/pruefen antwortet bis dahin mit 501. Keine Aussage über Lernwirksamkeit; ' +
         (alleUngeprueft ? 'alle Katalogangaben sind derzeit ungeprüft. ' : 'den Prüfstand der Katalogangaben nennt jeder Eintrag (datengrundlage). ') +
@@ -53,8 +53,15 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
     paths: {
       '/api/v3/suche': {
         post: {
-          summary: 'Methodensuche mit Zusageklassen',
+          summary: 'Methodensuche mit Zusageklassen (Suche 3.2.8; mit kern=3.0 der Kern 3.0 allein)',
           parameters: [
+            {
+              name: 'kern',
+              in: 'query',
+              required: false,
+              description: 'Ohne Angabe die Suche 3.2.8 (Eingabe nach suche_eingabe_3.2.8, Antwort nach suche_antwort_3.2.8). 3.0: der Kern 3.0 allein (Eingabe und Antwort nach eingabe_3.0/antwort_3.0). Andere Werte: 422.',
+              schema: { type: 'string', enum: ['3.0'] }
+            },
             {
               name: 'modus',
               in: 'query',
@@ -70,9 +77,9 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
               schema: { type: 'integer', minimum: 1, maximum: SUCHE_LIMIT_MAX }
             }
           ],
-          requestBody: { required: true, content: json(ref('Eingabe')) },
+          requestBody: { required: true, content: json({ oneOf: [ref('Eingabe'), ref('Eingabe30')] }) },
           responses: {
-            ...ok('Liste oder Rückfrage (Antwort des Kerns unverändert; mit limit zusätzlich liste_gesamt)', ref('Antwort')),
+            ...ok('Liste oder Rückfrage (Antwort der Suche unverändert; mit limit zusätzlich liste_gesamt)', { oneOf: [ref('Antwort'), ref('Antwort30')] }),
             '413': fehler413,
             '415': fehler415,
             '422': fehler422,
@@ -137,18 +144,21 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
         }
       },
       '/api/v3/vertrag': { get: { summary: 'Eingabevertrag 3.0', responses: ok('regeln/eingabevertrag_3.0.json') } },
+      '/api/v3/vertrag/ergaenzung': {
+        get: { summary: 'Ergänzung 3.2 des Eingabevertrags (Lernort, Zweck, feine Handlungen, Rangfolge) und Verbindlichkeit der Suche 3.2.8', responses: ok('suche/vertrag_3.2_ergaenzung_3.2.6.json mit suche_version und verbindlichkeit') }
+      },
       '/api/v3/merkmale': { get: { summary: 'Merkmale F01–F55', responses: ok('taxonomie/merkmale_3.2.json (attributes)', { type: 'array' }) } },
       '/api/v3/sichten': { get: { summary: 'Sechs Sichten mit W-Fragen und Zuordnung der Merkmale', responses: ok('taxonomie/sichten_3.2.json') } },
       '/api/v3/texte': { get: { summary: 'Verbindliche Oberflächentexte', responses: ok('regeln/ui_texte_3.1.json') } },
-      '/api/v3/vokabulare': { get: { summary: 'Übersicht der 36 Vokabulare', responses: ok('Liste {id, label_de, begriffe}', { type: 'array' }) } },
+      '/api/v3/vokabulare': { get: { summary: 'Übersicht der 54 Vokabulare', responses: ok('Liste {id, label_de, begriffe}', { type: 'array' }) } },
       '/api/v3/vokabulare/{id}': {
         get: {
           summary: 'Ein Vokabular',
           parameters: [{ name: 'id', in: 'path', required: true, schema: { type: 'string', enum: vokabulare } }],
-          responses: { ...ok('vokabulare/<id>_3.0.json'), '404': { description: 'unbekanntes Vokabular' } }
+          responses: { ...ok('vokabulare/<id>_3.x.json'), '404': { description: 'unbekanntes Vokabular' } }
         }
       },
-      '/api/v3/methoden': { get: { summary: 'Methodendatenbank 3.0 (Übersicht)', responses: ok('Liste {kennung, name, suchfaehig, lernhandlungen, aussagen, kuration_offen}', { type: 'array' }) } },
+      '/api/v3/methoden': { get: { summary: 'Methodendatenbank 3.2.7 (Übersicht)', responses: ok('Liste {kennung, name, suchfaehig (Feld aus 3.0), suchstand (Lernhandlung nach den Aussagen 3.2.7: pilot, vorlaeufig, vorschlag, keine, nein), lernhandlungen, aussagen, kuration_offen}', { type: 'array' }) } },
       '/api/v3/methoden/{kennung}': {
         get: {
           summary: 'Eine Methode mit ihren 3.0-Aussagen; frühere Kennungen führen zur aktuellen Methode',
@@ -170,8 +180,10 @@ export function openapiV3(schemas: Record<string, Schema>, vokabulare: string[],
     },
     components: {
       schemas: {
-        Eingabe: komponente(schemas['eingabe_3.0.schema.json']),
-        Antwort: komponente(schemas['antwort_3.0.schema.json']),
+        Eingabe: komponente(schemas['suche_eingabe_3.2.8.schema.json']),
+        Antwort: komponente(schemas['suche_antwort_3.2.8.schema.json']),
+        Eingabe30: komponente(schemas['eingabe_3.0.schema.json']),
+        Antwort30: komponente(schemas['antwort_3.0.schema.json']),
         Fehler: komponente(schemas['fehler_3.0.schema.json'])
       }
     }

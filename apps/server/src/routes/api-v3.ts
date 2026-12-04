@@ -1,7 +1,7 @@
 import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { fmt3 } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
-import { fmt3InterneMeldung, fmt3KennungHinweis } from '../fmt3-antworten.js';
+import { fmt3InterneMeldung, fmt3KennungHinweis, fmt3VertragErgaenzung } from '../fmt3-antworten.js';
 import { beispieleHinweis, openapiV3, SUCHE_LIMIT_MAX, V3_KOERPER_MAX } from './openapi-v3.js';
 
 /** Fehlerobjekt nach fehler_3.0.schema.json. */
@@ -64,6 +64,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     kennung: m.kennung,
     name: m.name,
     suchfaehig: m.suchfaehig,
+    suchstand: fmt3.suchstand(m),
     lernhandlungen: fmt3.lernhandlungen(m).map((l) => ({ handlung: l.handlung, label: fmt3.begriffLabel(l.handlung, f3.data), status: l.status })),
     aussagen: m.merkmale.length,
     kuration_offen: m.kuration_offen.length
@@ -86,6 +87,8 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   });
 
   app.get('/api/v3/vertrag', async () => f3.data.eingabevertrag);
+  // Suche 3.2.8: was die Suchschicht über den Vertrag 3.0 hinaus annimmt (Lernort, Zweck, feine Handlungen, Verbindlichkeit).
+  app.get('/api/v3/vertrag/ergaenzung', async () => fmt3VertragErgaenzung(f3));
   app.get('/api/v3/merkmale', async () => f3.data.merkmale);
   app.get('/api/v3/sichten', async () => f3.data.sichten);
   app.get('/api/v3/texte', async () => f3.data.uiTexte);
@@ -121,8 +124,10 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   app.post(
     '/api/v3/suche',
     POST_OPTIONEN,
-    async (req: FastifyRequest<{ Querystring: { modus?: unknown; limit?: unknown; vorlaeufig?: unknown } }>, reply) => {
+    async (req: FastifyRequest<{ Querystring: { modus?: unknown; limit?: unknown; vorlaeufig?: unknown; kern?: unknown } }>, reply) => {
       const q = req.query ?? {};
+      // Standard: Suche 3.2.8 (Eingabe und Antwort nach suche_eingabe/suche_antwort_3.2.8); kern=3.0 nur der Kern 3.0.
+      if (q.kern !== undefined && q.kern !== '3.0') return reply.code(422).send(eingabeFehler(`kern ${String(q.kern)} wird nicht angeboten (zulässig: 3.0)`, 'kern'));
       let modus: fmt3.Fmt3Modus = f3.modusStandard;
       if (q.modus !== undefined) {
         if (q.modus !== 'streng' && q.modus !== 'kuratiert') {
@@ -141,7 +146,8 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
       let antwort: fmt3.Fmt3Antwort;
       try {
         // vorlaeufig=1: Merkmale vorläufig verletzter Pflichten je Methode (Baukasten; Musterszenarien 2026-12-03, M3).
-        antwort = f3.suche.beantworten(req.body as fmt3.Fmt3Eingabe, modus, q.vorlaeufig === '1' ? { vorlaeufig: true } : {});
+        const opt = q.vorlaeufig === '1' ? { vorlaeufig: true } : {};
+        antwort = q.kern === '3.0' ? f3.suche.beantworten(req.body as fmt3.Fmt3Eingabe, modus, opt) : f3.suche32.sucheJson(req.body as fmt3.Fmt3Eingabe32, modus, opt);
       } catch (e) {
         if (e instanceof fmt3.Fmt3EingabeFehler) return reply.code(422).send(fmt3.fehlerAntwort(e));
         throw e;

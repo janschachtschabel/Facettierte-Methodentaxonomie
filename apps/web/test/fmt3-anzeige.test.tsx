@@ -43,7 +43,7 @@ describe('Methodendetail nach FMT 3.0 (D10)', () => {
     const m = m3('gruppenpuzzle');
     zeigeMethode('gruppenpuzzle');
     const stand = screen.getByRole('region', { name: 'Stand im Modell FMT 3.0' });
-    expect(stand.textContent).toContain(fmt3.suchfaehigKlartext('pilot'));
+    expect(stand.textContent).toContain(fmt3.suchstandKlartext('pilot'));
     expect(stand.textContent).toContain(`${m.merkmale.length} Aussagen`);
     expect(stand.textContent).toContain(FMT3.uiTexte.datengrundlage['ungeprüft']);
     expect(stand.textContent).toContain('Alle Angaben ungeprüft');
@@ -51,10 +51,10 @@ describe('Methodendetail nach FMT 3.0 (D10)', () => {
     expect(stand.textContent).toContain(`${m.kuration_offen.length} offene Kurationspunkte`);
   });
 
-  it('Kopf: eine Lernhandlung als Vorschlag heißt „Vorschlag, ungeprüft“', () => {
+  it('Kopf: ein von der KI bestätigter Vorschlag heißt vorläufig', () => {
     zeigeMethode('egg-race');
     const stand = screen.getByRole('region', { name: 'Stand im Modell FMT 3.0' });
-    expect(stand.textContent).toContain(fmt3.suchfaehigKlartext('vorschlag'));
+    expect(stand.textContent).toContain(fmt3.suchstandKlartext('vorlaeufig'));
     expect(stand.textContent).toContain('Lernhandlung: Ergebnis gestalten oder herstellen, Untersuchung durchführen, Planen (vorläufig, von einer KI geprüft)');
   });
 
@@ -240,13 +240,13 @@ describe('Katalog nach FMT 3.0', () => {
     expect(hinweis.textContent).toMatch(/ungeprüft/);
   }, 60_000);
 
-  it('Filter „Stand in FMT 3.0“: suchfähig Pilot, Lernhandlung als Vorschlag, ohne Lernhandlung', () => {
+  it('Filter „Stand in FMT 3.0“: Stand der Lernhandlung nach den Aussagen 3.2.7', () => {
     zeigeKatalog();
     fireEvent.click(screen.getByRole('button', { name: 'Tabelle' }));
     const sel = screen.getByLabelText('Stand in FMT 3.0') as HTMLSelectElement;
-    for (const s of ['pilot', 'vorschlag', 'nein'] as const) {
+    for (const s of fmt3.SUCHSTAENDE) {
       fireEvent.change(sel, { target: { value: s } });
-      expect(anzahl(), s).toBe(FMT3.methoden.filter((m) => m.suchfaehig === s).length);
+      expect(anzahl(), s).toBe(FMT3.methoden.filter((m) => !m.aufgegangenIn && fmt3.suchstand(m) === s).length);
       expect(screen.getByTestId('ort').textContent).toContain(`stand3=${s}`);
     }
   }, 60_000);

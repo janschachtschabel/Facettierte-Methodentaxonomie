@@ -193,6 +193,23 @@ describe('MCP FMT 3.0', () => {
       expect(json).toEqual(rest);
     });
 
+    it('Suche 3.2.8: Lernort, Verbindlichkeit, Platz und Gleichstand in der kompakten Antwort', async () => {
+      const eingabe = roh('suche/beispiele/05_hoeren_gleichstand.eingabe.json');
+      const { fehler, json } = await rufe('fmt3_search', eingabe);
+      expect(fehler).toBe(false);
+      const rest = (await app.inject({ method: 'POST', url: '/api/v3/suche', payload: eingabe })).json();
+      expect(json.quittung_3_2).toEqual(rest.quittung_3_2);
+      expect(json.gleichstand_spitze).toBe(rest.gleichstand_spitze);
+      expect(json.liste[0].platz).toBe(1);
+      if (rest.gleichstand_spitze > 1) {
+        expect(json.hinweis_gleichstand).toBe(rest.hinweis_gleichstand);
+        expect(json.liste[0].gleichrang).toBe(rest.gleichstand_spitze);
+      }
+      const v = await rufe('fmt3_search', { id: 'V1', angaben: { handlung: 'act.recall' }, verbindlichkeit: { zeit: 'vielleicht' } });
+      expect(v.fehler).toBe(true);
+      expect(v.json.kategorie).toBe('verbindlichkeit');
+    });
+
     it('Eingabefehler: isError mit der Meldung des Kerns', async () => {
       const { fehler, json } = await rufe('fmt3_search', { id: 'B06', angaben: { handlung: 'act.recall', raum: 'labor' } });
       expect(fehler).toBe(true);

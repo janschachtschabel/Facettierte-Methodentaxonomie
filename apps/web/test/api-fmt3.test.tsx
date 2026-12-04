@@ -67,6 +67,7 @@ describe('API-Seite: FMT 3.0 oben, Ablaufplanung darunter', () => {
     const soll = [
       'POST /api/v3/suche',
       'GET /api/v3/vertrag',
+      'GET /api/v3/vertrag/ergaenzung',
       'GET /api/v3/merkmale',
       'GET /api/v3/sichten',
       'GET /api/v3/vokabulare',

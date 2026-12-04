@@ -194,7 +194,7 @@ describe('Oberflächenregeln FMT 3.0 im Baukasten', () => {
   ];
 
   it.each(ANFRAGEN)('Schritt 2 „%s“: keine verbotene Wendung, kein Passungswort', (n, angaben, rahmen) => {
-    const antwort = SUCHE.beantworten({ id: 'baukasten', angaben }, 'streng');
+    const antwort = SUCHE.sucheJson({ id: 'baukasten', angaben } as never, 'streng');
     const zustand: SucheZustand = antwort.ergebnis === 'rueckfrage' ? { art: 'rueckfrage', frage: antwort.frage, antwort } : { art: 'liste', antwort };
     const abbildung = abbildungFmt3(rahmen, { aktionen: AKTIONEN });
     render(

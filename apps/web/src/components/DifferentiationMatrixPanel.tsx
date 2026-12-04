@@ -627,7 +627,7 @@ export function DifferentiationMatrixPanel({
                           ✓ Hilft: {k.staerkendFuer.map((x) => `${x.label} (+${x.normalizedScore} %)`).join(', ')}
                         </span>
                         <span className="diff-pill diff-pill-neg">
-                          ⚠ Hemmt: {k.hemmendFuer.map((x) => `${x.label} (${x.normalizedScore} %)`).join(', ')}
+                          ⚠ Hemmt: {k.hemmendFuer.map((x) => `${x.label} (${x.ausgeschlossen ? 'ausgeschlossen: Zugang' : `${x.normalizedScore} %`})`).join(', ')}
                         </span>
                       </div>
                       <p style={{ margin: 0, fontSize: 13.5, lineHeight: 1.5 }}>
@@ -844,8 +844,8 @@ export function DifferentiationMatrixPanel({
                         </div>
                         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                           {activeMatrix.avoidMeasures.slice(0, 4).map((rec) => (
-                            <span key={rec.id} className="diff-pill diff-pill-neg">
-                              {rec.normalizedScore} % · {rec.name}
+                            <span key={rec.id} className="diff-pill diff-pill-neg" data-relevanz={rec.relevanz}>
+                              {rec.relevanz === 'ausgeschlossen' ? 'ausgeschlossen (Zugang)' : `${rec.normalizedScore} %`} · {rec.name}
                             </span>
                           ))}
                         </div>

@@ -160,11 +160,11 @@ export function bestand(b: Pick<Bundle, 'methoden'>): Bestand {
   let geprueft = 0;
   let hart = 0;
   let weich = 0;
-  const suchfaehig: Record<string, number> = { pilot: 0, vorschlag: 0, nein: 0 };
+  const suchfaehig: Record<string, number> = Object.fromEntries(fmt3.SUCHSTAENDE.map((s) => [s, 0]));
   let kp = 0;
   let alsHilfe = 0;
   for (const m of b.methoden) {
-    suchfaehig[m.suchfaehig] = (suchfaehig[m.suchfaehig] ?? 0) + 1;
+    suchfaehig[fmt3.suchstand(m)]++;
     kp += m.kuration_offen.length;
     if (m.kuration_offen.some((k) => /^Als Hilfe/.test(k))) alsHilfe++;
     for (const a of m.merkmale) {

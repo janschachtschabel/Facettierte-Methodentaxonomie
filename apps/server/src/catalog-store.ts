@@ -86,6 +86,11 @@ export interface Fmt3Store {
    * Vertrag und Aktionen aus `data`, Dokumenttexte aus den Bausteinen des Katalogbündels (nicht aus data/).
    */
   suche: fmt3.Fmt3Suche;
+  /**
+   * Suche 3.2.8 (Design 2026-12-04, E3): Schicht über dem Kern mit Katalog 3.2 (Methodendatenbank 3.2.7), Lernort, Zweck,
+   * Verbindlichkeit und Gleichstand. Zustandslos; Profil und Namensnähe aus den Bausteinen des Katalogbündels.
+   */
+  suche32: fmt3.Fmt3Suche32;
   /** Standardmodus der Suche: kuratiert, sobald die Kuration geprüfte Aussagen enthält, sonst streng. */
   modusStandard: fmt3.Fmt3Modus;
   /** Ob alle Katalogangaben ungeprüft sind (aus den Daten abgeleitet); nur dann sagen Texte „alles ungeprüft“. */
@@ -105,7 +110,7 @@ export interface Fmt3Store {
 export function loadFmt3Store(
   distDataDir: string,
   weiterleitungen: Record<string, string> | undefined,
-  bausteine: ReadonlyArray<{ kennung: string; kurzbeschreibung?: unknown; durchfuehrung?: unknown }>
+  bausteine: ReadonlyArray<{ kennung: string } & fmt3.Baustein32>
 ): Fmt3Store {
   const data = JSON.parse(fs.readFileSync(path.join(distDataDir, 'fmt3.data.json'), 'utf8')) as fmt3.Fmt3Data;
   const bundle = baueFmt3Bundle(data);
@@ -132,7 +137,8 @@ export function loadFmt3Store(
       data.methoden.filter((m) => !m.aufgegangenIn).map((m) => [m.kennung, m] as const),
       weiterleitungen
     ),
-    suche: fmt3.erstelleSuche(fmt3.suchdatenAusFmt3(data, (k) => bausteinById.get(k))),
+    suche: fmt3.erstelleSuche(fmt3.suchdatenAusFmt3(data, (k) => bausteinById.get(k) as never)),
+    suche32: fmt3.erstelleSuche32(data, (k) => bausteinById.get(k)),
     modusStandard: fmt3.hatGepruefteAussagen(data.kuratiert) ? 'kuratiert' : 'streng',
     alleUngeprueft: fmt3.katalogAlleUngeprueft(data),
     differenzierung: fmt3.erstelleDifferenzierungspruefung({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities') }),

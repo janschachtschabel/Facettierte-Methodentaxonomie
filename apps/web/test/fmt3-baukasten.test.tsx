@@ -228,6 +228,29 @@ describe('Schritt 2: Prüfung nach FMT 3.0', () => {
     for (const t of Object.values(antwort.zusagegrenzen)) expect(screen.getByText(t)).toBeTruthy();
   });
 
+  it('Suche 3.2.8: Platz und Gleichstand, „noch nicht sicher“ als Rückfrage, Verwendung der Angaben eingeklappt', () => {
+    const angaben = { handlung: 'act.recall', anzahl: 20, netz: true, zweck: 'wiederholen' };
+    const antwort = antwortFuer(angaben, undefined, { netz: 'rueckfrage' }) as unknown as fmt3.Fmt3Antwort32 & fmt3.Fmt3Liste;
+    const onSprung = pruefung({ art: 'liste', antwort }, abbildung({ handlung: 'act.recall', klassengroesse: 20, pruef: { netz: 'ja', zweck: 'wiederholen', unsicher: ['netz'] } }));
+    // Jeder Eintrag nennt seinen Platz; gleichauf liegende teilen ihn.
+    const plaetze = [...document.querySelectorAll('[data-platz]')].map((x) => Number(x.getAttribute('data-platz')));
+    expect(plaetze.length).toBeGreaterThan(0);
+    expect(plaetze.every((p) => p >= 1)).toBe(true);
+    const g = document.querySelector('[data-fmt3-gleichstand]');
+    if (antwort.hinweis_gleichstand) expect(g?.textContent).toContain(antwort.hinweis_gleichstand);
+    else expect(g).toBeNull();
+    // Rückfrage der Schicht 3.2: das Feld der Lehrkraft im Klartext, mit Sprung.
+    const unsicher = screen.getByLabelText('Noch nicht sicher');
+    expect(unsicher.textContent).toContain('Internetzugang');
+    fireEvent.click(within(unsicher).getByRole('button', { name: 'In Schritt 1 klären' }));
+    expect(onSprung).toHaveBeenCalledWith(SPRUNGZIEL.netz);
+    // Quittung eingeklappt, je Angabe die Wirkung.
+    const q = screen.getByText(/^So hat die Suche deine Angaben verwendet/).closest('details')!;
+    expect(q.open).toBe(false);
+    expect(q.textContent).toContain('Rückfrage: noch offen, nicht geprüft');
+    expect(q.textContent).toContain('Rangfolge nach Zweck der Einheit');
+  });
+
   it('eine fehlende Angabe erscheint als Rückfrage mit Sprung; verletzte Bedingungen vorläufig mit Zahl', () => {
     const antwort = antwortFuer({ handlung: 'act.explain', anzahl: 200, zeit: 3 }) as fmt3.Fmt3Liste;
     const onSprung = pruefung({ art: 'liste', antwort }, abbildung({ handlung: 'act.explain', klassengroesse: 200, zeitMin: 3 }));

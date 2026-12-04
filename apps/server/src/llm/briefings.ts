@@ -726,7 +726,7 @@ export function compactScenarioPlan<T extends Record<string, unknown>>(plan: T):
  * and a ready-to-use LLM briefing packet for the caller's own LLM.
  */
 /**
- * Methods whose learning action (FMT 3.0, F03) fits the stated one, in the order of the 3.0 search; empty without a
+ * Methods whose learning action (FMT 3.0, F03) fits the stated one, in the order of the 3.2.8 search; empty without a
  * learning action. An unknown action is an input error. Only methods with zielpassung erfüllt count: the data names a
  * learning action for few methods, the others are not moved.
  */
@@ -743,7 +743,7 @@ export function bevorzugtNachHandlung(store: CatalogStore, args: Pick<ScenarioPl
   }
   const angaben: Record<string, unknown> = { handlung: args.handlung };
   if (args.handlung2 && args.handlung2 !== args.handlung) angaben.handlung2 = args.handlung2;
-  return fmt3.bevorzugtAusSuche(f3.suche.beantworten({ id: 'plan', angaben } as never, 'streng'));
+  return fmt3.bevorzugtAusSuche(f3.suche32.sucheJson({ id: 'plan', angaben } as never, 'streng'));
 }
 
 /** Phase words that, opening the text with a colon ("Einstieg: …", "Abschluss: …"), ask for one phase. */

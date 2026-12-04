@@ -12,7 +12,7 @@ import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { fmt3 } from '@fmt/core';
 import { useFmt3 } from '../../data/Fmt3Context.js';
-import { FELD, SPRUNGZIEL, STUFEN_3, VORWISSEN_3, stufeLabel, type Fmt3Abbildung, type Fmt3Pruefangaben } from '../../planner/fmt3Eingabe.js';
+import { FELD, SPRUNGZIEL, STUFEN_3, UNSICHER_MOEGLICH, VORWISSEN_3, ZWECK_3, stufeLabel, type Fmt3Abbildung, type Fmt3Pruefangaben } from '../../planner/fmt3Eingabe.js';
 import { eintragTexte, klassenSchluessel, methodeVon, type SucheZustand } from './baukastenSuche.js';
 import { InfoKnopf } from '../InfoKnopf.js';
 import '../../styles/fmt3-baukasten.css';
@@ -114,10 +114,25 @@ export function Fmt3Schritt1({
   const aktionen = b.vokabulare.find((v) => v.id === 'actions')?.terms ?? [];
   const vorwissen = b.vokabulare.find((v) => v.id === 'prior_knowledge')?.terms ?? [];
   const definition = (id: string) => aktionen.find((t) => t.id === id)?.definition_de;
-  const setPruef = (k: keyof Fmt3Pruefangaben, v: string) => onChange({ ...werte, pruef: { ...werte.pruef, [k]: v } });
+  // Wird ein Feld geleert, gilt auch „noch nicht sicher“ dafür nicht mehr (sonst bliebe der Haken unsichtbar gesetzt).
+  const setPruef = (k: Exclude<keyof Fmt3Pruefangaben, 'unsicher'>, v: string) =>
+    onChange({
+      ...werte,
+      pruef: { ...werte.pruef, [k]: v, ...(!v && werte.pruef?.unsicher?.includes(k) ? { unsicher: werte.pruef.unsicher.filter((x) => x !== k) } : {}) }
+    });
+  const setUnsicher = (k: string, an: boolean) => {
+    const alt = (werte.pruef?.unsicher ?? []).filter((x) => x !== k);
+    onChange({ ...werte, pruef: { ...werte.pruef, unsicher: an ? [...alt, k] : alt } });
+  };
+  const unsicherHaken = (k: keyof typeof UNSICHER_MOEGLICH, gesetzt: boolean) => (
+    <label className="fmt3-bk-haken">
+      <input type="checkbox" disabled={!gesetzt} checked={gesetzt && (p.unsicher ?? []).includes(k)} onChange={(e) => setUnsicher(k, e.target.checked)} />
+      noch nicht sicher (die Suche fragt nach, statt zu prüfen)
+    </label>
+  );
   const p = werte.pruef;
   const vorwissenLabel = (w: string) => vorwissen.find((t) => t.id === `prior.${w === 'keins' ? 'none' : 'solid'}`)?.pref_label_de ?? VORWISSEN_3[w];
-  const nPruef = Object.values(p).filter(Boolean).length;
+  const nPruef = Object.entries(p).filter(([k, v]) => k !== 'unsicher' && Boolean(v)).length;
   return (
     <fieldset className="fmt3-bk-schritt1" data-fmt3-bereich="lernhandlung">
       <legend>Was sollen die Lernenden selbst tun?</legend>
@@ -206,6 +221,7 @@ export function Fmt3Schritt1({
               <input type="checkbox" checked={p.geraete === 'je_person'} onChange={(e) => setPruef('geraete', e.target.checked ? 'je_person' : '')} />
               ein Gerät je Person
             </label>
+            {unsicherHaken('geraete', Boolean(p.geraete))}
           </div>
           {(
             [
@@ -214,8 +230,8 @@ export function Fmt3Schritt1({
               ['schreiben', FELD.schreiben, 'Können alle Lernenden schreiben?']
             ] as const
           ).map(([k, id, label]) => (
-            <label key={k} className="fmt3-bk-feld">
-              {label}
+            <div key={k} className="fmt3-bk-feld">
+              <label htmlFor={id}>{label}</label>
               <select id={id} value={p[k] ?? ''} onChange={(e) => setPruef(k, e.target.value)}>
                 {JANEIN.map((o) => (
                   <option key={o.id} value={o.id}>
@@ -223,8 +239,20 @@ export function Fmt3Schritt1({
                   </option>
                 ))}
               </select>
-            </label>
+              {k === 'netz' && unsicherHaken('netz', Boolean(p.netz))}
+            </div>
           ))}
+          <label className="fmt3-bk-feld">
+            Zweck der Einheit
+            <select id={FELD.zweck} value={p.zweck ?? ''} onChange={(e) => setPruef('zweck', e.target.value)}>
+              <option value="">nicht angegeben</option>
+              {Object.entries(ZWECK_3).map(([w, l]) => (
+                <option key={w} value={w}>
+                  {l}
+                </option>
+              ))}
+            </select>
+          </label>
         </div>
         <p className="muted fmt3-bk-klein" style={{ margin: '6px 0 0' }}>
           Leer heißt: nicht angegeben.
@@ -325,8 +353,15 @@ export function EintragKarte({
   const k = ui.klassen[e.klasse];
   const t = eintragTexte(e, ui, angabeText, verletzt);
   const kennung = methodeVon(e.variant_id);
+  const rang = e as typeof e & { platz?: number; gleichrang?: number };
   const kopf = (
     <>
+      {rang.platz !== undefined && (
+        <span className="fmt3-bk-platz muted" data-platz={rang.platz}>
+          Platz {rang.platz}
+          {rang.gleichrang && rang.gleichrang > 1 ? ` (gleichauf mit ${rang.gleichrang - 1} ${rang.gleichrang === 2 ? 'weiteren Methode' : 'weiteren'})` : ''}
+        </span>
+      )}
       <span className="fmt3-bk-name">
         <Link to={`/methoden/${kennung}`} data-katalogtext>
           {name(kennung)}
@@ -483,6 +518,8 @@ export function Fmt3BaukastenPruefung({
       break;
     case 'liste': {
       const a = zustand.antwort;
+      const a32 = a as typeof a & Partial<Pick<fmt3.Fmt3Antwort32, 'quittung_3_2' | 'rueckfragen' | 'hinweis_gleichstand' | 'gleichstand_spitze'>>;
+      const feldVon = (kategorie: string) => abbildung.uebertragen.find((u) => u.kategorie === kategorie)?.feld ?? kategorie;
       const zahl = new Map<string, number>();
       for (const e of a.liste) zahl.set(e.klasse, (zahl.get(e.klasse) ?? 0) + 1);
       const geplanteKennungen = new Set(geplant.map((g) => g.methodId));
@@ -518,6 +555,34 @@ export function Fmt3BaukastenPruefung({
             {[...zahl.entries()].map(([k, n]) => `${n} × ${ui.klassen[k]?.label ?? k}`).join(' · ')}
             <span className="muted"> · Modus {a.katalogstand.modus}, Katalogstand ungeprüft</span>
           </p>
+          {a32.hinweis_gleichstand && (
+            <p className="fmt3-bk-klein" role="note" data-fmt3-gleichstand={a32.gleichstand_spitze}>
+              <strong>Gleichstand:</strong> {a32.hinweis_gleichstand} Wähle unter ihnen nach deinem Vorhaben.
+            </p>
+          )}
+          {(a32.rueckfragen?.length ?? 0) > 0 && (
+            <div className="fmt3-bk-rueckfrage" aria-label="Noch nicht sicher">
+              <p style={{ margin: 0 }}>
+                <strong>Noch nicht sicher:</strong> {a32.rueckfragen!.map(feldVon).join(', ')}. Diese Angaben prüft die Suche nicht; klärst du sie,
+                prüft sie sie mit.
+              </p>
+              <SprungKnopf ziel={SPRUNGZIEL[a32.rueckfragen![0]]} onSprung={onSprung}>
+                In Schritt 1 klären
+              </SprungKnopf>
+            </div>
+          )}
+          {(a32.quittung_3_2?.length ?? 0) > 0 && (
+            <details className="fmt3-bk-mehr fmt3-bk-quittung">
+              <summary>So hat die Suche deine Angaben verwendet ({a32.quittung_3_2!.length})</summary>
+              <ul className="fmt3-bk-liste">
+                {a32.quittung_3_2!.map((q, i) => (
+                  <li key={i}>
+                    <span className="muted">{feldVon(q.kategorie)}:</span> {q.wirkung}
+                  </li>
+                ))}
+              </ul>
+            </details>
+          )}
           {geplant.length > 0 && (
             <>
               <h4 className="fmt3-bk-h4">Methoden deiner Ablaufvorlage</h4>
@@ -536,8 +601,8 @@ export function Fmt3BaukastenPruefung({
           )}
           <h4 className="fmt3-bk-h4">Alle Methoden in der Rangfolge der Suche</h4>
           <p className="muted fmt3-bk-klein" style={{ margin: '0 0 6px' }}>
-            Die Rangfolge ordnet nach Zusageklasse, Vorbehalten, vorläufig verletzten und offenen Bedingungen, dann nach Textnähe.
-            Sie ist keine Rangordnung der Qualität.
+            Die Rangfolge ordnet nach Zusageklasse, Vorbehalten, vorläufig verletzten und offenen Bedingungen, dann nach Zweck, Fach
+            und Textnähe. Gleich gute Methoden teilen sich einen Platz. Sie ist keine Rangordnung der Qualität.
           </p>
           <div className="fmt3-bk-eintraege">
             {rest.slice(0, anzahl).map((e) => (

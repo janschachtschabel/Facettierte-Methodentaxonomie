@@ -110,6 +110,10 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
       kennungenHistorie: lies<Regeldatei>('taxonomie/kennungen_historie_3.0.json'),
       kompatibilitaet: lies<Regeldatei>('taxonomie/kompatibilitaet_3.2.json')
     },
+    suche32: {
+      vertragErgaenzung: lies<Regeldatei>('suche/vertrag_3.2_ergaenzung_3.2.6.json'),
+      merkmaleInDerSuche: lies<Regeldatei>('suche/merkmale_in_der_suche_3.2.8.json')
+    },
     schemas,
     kopf,
     methoden,

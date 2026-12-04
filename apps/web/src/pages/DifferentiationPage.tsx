@@ -163,8 +163,8 @@ export function DifferentiationPage() {
     <li key={b.massnahme.id} className="mx-massnahme">
       <div className="mx-massnahme-kopf">
         <strong className="mx-massnahme-name">{b.massnahme.name}</strong>
-        <span className={`mx-wert mx-wert--${art}`}>
-          Matrixwert {mitVorzeichen(b.prozent)} %
+        <span className={`mx-wert mx-wert--${art}`} data-ausgeschlossen={b.ausgeschlossenDurch ? 'ja' : undefined}>
+          {b.ausgeschlossenDurch ? 'ausgeschlossen: Zugang nicht gegeben' : <>Matrixwert {mitVorzeichen(b.prozent)} %</>}
         </span>
       </div>
       <div className="mx-massnahme-bereich">

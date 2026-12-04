@@ -135,16 +135,17 @@ export const richtungKlartext = (r: string) => RICHTUNG[r] ?? r;
 export interface BestandZahlen {
   methoden: number;
   aussagen: number;
-  suchfaehig: Record<fmt3.Suchfaehig, number>;
+  /** Stand der Lernhandlung nach den Aussagen (fmt3.suchstand), nicht nach dem Feld suchfaehig aus 3.0. */
+  suchfaehig: Record<fmt3.Suchstand, number>;
   kuration: number;
 }
 
-export function bestandZahlen(methoden: ReadonlyArray<Pick<Methode, 'merkmale' | 'suchfaehig' | 'kuration_offen'>>): BestandZahlen {
-  const suchfaehig: Record<fmt3.Suchfaehig, number> = { pilot: 0, vorschlag: 0, nein: 0 };
+export function bestandZahlen(methoden: ReadonlyArray<Pick<Methode, 'merkmale' | 'ki_kuration' | 'kuration_offen'>>): BestandZahlen {
+  const suchfaehig = Object.fromEntries(fmt3.SUCHSTAENDE.map((s) => [s, 0])) as Record<fmt3.Suchstand, number>;
   let aussagen = 0;
   let kuration = 0;
   for (const m of methoden) {
-    suchfaehig[m.suchfaehig] = (suchfaehig[m.suchfaehig] ?? 0) + 1;
+    suchfaehig[fmt3.suchstand(m)]++;
     aussagen += m.merkmale.length;
     kuration += m.kuration_offen.length;
   }
@@ -154,9 +155,11 @@ export function bestandZahlen(methoden: ReadonlyArray<Pick<Methode, 'merkmale' |
 /* ---------- Katalogfilter ---------- */
 
 /** Stand in FMT 3.0 als Filterwerte (Suchfähigkeit). */
-export const STAND3_LABEL: Record<fmt3.Suchfaehig, string> = {
-  pilot: 'suchfähig (Pilot)',
+export const STAND3_LABEL: Record<fmt3.Suchstand, string> = {
+  pilot: 'Lernhandlung gesetzt (Pilot)',
+  vorlaeufig: 'Lernhandlung vorläufig',
   vorschlag: 'Lernhandlung als Vorschlag',
+  keine: 'bekannt ohne Lernhandlung',
   nein: 'ohne Lernhandlung'
 };
 
@@ -164,7 +167,7 @@ export const STAND3_LABEL: Record<fmt3.Suchfaehig, string> = {
 export function passtZuFmt3Filter(m: Methode | undefined, f: { lernhandlung?: string; stand3?: string }): boolean {
   if (!f.lernhandlung && !f.stand3) return true;
   if (!m) return false;
-  if (f.stand3 && m.suchfaehig !== f.stand3) return false;
+  if (f.stand3 && fmt3.suchstand(m) !== f.stand3) return false;
   if (f.lernhandlung && !fmt3.lernhandlungen(m).some((l) => l.handlung === f.lernhandlung)) return false;
   return true;
 }

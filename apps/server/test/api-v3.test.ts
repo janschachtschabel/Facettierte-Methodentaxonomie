@@ -118,6 +118,7 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
       kennung: 'productive-failure',
       name: 'Productive Failure',
       suchfaehig: 'pilot',
+      suchstand: 'pilot',
       // Seit Datenbank 3.2.7 dazu vorläufige Lernhandlungen (KI-Kuration, von einer KI geprüft, nicht fachlich).
       lernhandlungen: [
         { handlung: 'act.investigate', label: 'Untersuchung durchführen', status: 'setzung' },

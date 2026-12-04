@@ -5,30 +5,31 @@
  */
 import path from 'node:path';
 import { fmt3, teilgruppenAntworten, type MethodAdjustmentGroup } from '@fmt/core';
-import { ladeSuche } from '@fmt/core/fmt3-suche-laden';
+import { ladeSuche32 } from '@fmt/core/fmt3-suche-laden';
 import { BUNDLE, CATALOG, FMT3, ROOT } from './katalogMock.js';
 import type { SucheAbruf } from '../src/components/fmt3/baukastenSuche.js';
 import { pruefeTeilgruppen3 } from '../src/planner/fmt3Teilgruppen.js';
 
-export const SUCHE = ladeSuche(path.join(ROOT, 'data'));
+/** Die Suche 3.2.8 wie der Server sie baut (POST /api/v3/suche ohne kern). */
+export const SUCHE = ladeSuche32(path.join(ROOT, 'data'));
 
 /** Aufrufe des Abrufs (URL und Körper) für Prüfungen im Test. */
 export const AUFRUFE: { url: string; body: unknown }[] = [];
 
 /** Antwortet wie die REST-Route: gleiche Suche, Eingabefehler als 422 mit fehlerAntwort. */
 export const abrufWieApi: SucheAbruf = async (url, init) => {
-  const body = JSON.parse(init.body) as fmt3.Fmt3Eingabe;
+  const body = JSON.parse(init.body) as fmt3.Fmt3Eingabe32;
   AUFRUFE.push({ url, body });
   try {
-    const antwort = SUCHE.beantworten(body, 'streng', url.includes('vorlaeufig=1') ? { vorlaeufig: true } : {});
+    const antwort = SUCHE.sucheJson(body, 'streng', url.includes('vorlaeufig=1') ? { vorlaeufig: true } : {});
     return { ok: true, status: 200, json: async () => JSON.parse(JSON.stringify(antwort)) };
   } catch (e) {
     return { ok: false, status: 422, json: async () => fmt3.fehlerAntwort(e) };
   }
 };
 
-export const antwortFuer = (angaben: Record<string, unknown>, text?: string) =>
-  SUCHE.beantworten({ id: 'baukasten', ...(text ? { text } : {}), angaben }, 'streng', { vorlaeufig: true });
+export const antwortFuer = (angaben: Record<string, unknown>, text?: string, verbindlichkeit?: Record<string, string>) =>
+  SUCHE.sucheJson({ id: 'baukasten', ...(text ? { text } : {}), angaben, ...(verbindlichkeit ? { verbindlichkeit } : {}) } as never, 'streng', { vorlaeufig: true });
 
 /** Vollständiger Katalog-Kontext für die Baukasten-Seite (derselbe wie für Katalog und Methodendetail). */
 export const PLANNER_CATALOG = CATALOG;

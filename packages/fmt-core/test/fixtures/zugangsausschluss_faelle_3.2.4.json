@@ -1,0 +1,1178 @@
+{
+ "id": "fmt-app-zugangsausschluss-faelle",
+ "version": "3.2.4",
+ "stand": "2026-12-03",
+ "quelle": {
+  "repository": "https://github.com/janschachtschabel/Facettierte-Methodentaxonomie",
+  "commit": "290b44407fa2a149c574dba4bb8c50a72b0a04e0"
+ },
+ "regel": "Bewertet ein gewählter Matrixwert mit Zugangsbedarf (teilgruppen_bedarf.json, bedarf.werte mit bedarf) eine Maßnahme mit -2, ist sie ausgeschlossen (relevanz 'ausgeschlossen'); Punkte und Normierung bleiben wie in scoreDifferentiationMatrix.",
+ "zugangswerte": {
+  "foerderbedarf-koerperlich-deutlich": [
+   "cap.relocate"
+  ],
+  "foerderbedarf-hoeren-beeintraechtigung": [
+   "cap.hear_spoken"
+  ],
+  "foerderbedarf-hoeren-taub": [
+   "cap.hear_spoken"
+  ],
+  "foerderbedarf-sehen-leicht": [
+   "cap.see_visual"
+  ],
+  "foerderbedarf-sehen-deutlich": [
+   "cap.see_visual"
+  ]
+ },
+ "rechnung": "Summe der Bewertungen, normiert = Math.round(punkte / max(1, 2 * Anzahl Werte) * 100); kern ab 45, ergaenzend ab 15, vermeiden ab -15 abwärts; Kategorie sensorische gesperrt.",
+ "faelle": [
+  {
+   "id": "ohne+foerderbedarf-hoeren-beeintraechtigung",
+   "persona": "ohne",
+   "zugangswert": "foerderbedarf-hoeren-beeintraechtigung",
+   "auswahl": {
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-beeintraechtigung"
+   },
+   "erwartet": {}
+  },
+  {
+   "id": "ohne+foerderbedarf-hoeren-taub",
+   "persona": "ohne",
+   "zugangswert": "foerderbedarf-hoeren-taub",
+   "auswahl": {
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-taub"
+   },
+   "erwartet": {
+    "medienformate-audiovisuell": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-hoeren-taub"
+     ],
+     "normiert": -100,
+     "relevanz_ohne_regel": "vermeiden"
+    },
+    "feedbackformen-muendlich": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-hoeren-taub"
+     ],
+     "normiert": -100,
+     "relevanz_ohne_regel": "vermeiden"
+    }
+   }
+  },
+  {
+   "id": "ohne+foerderbedarf-koerperlich-deutlich",
+   "persona": "ohne",
+   "zugangswert": "foerderbedarf-koerperlich-deutlich",
+   "auswahl": {
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-deutlich"
+   },
+   "erwartet": {
+    "medienformate-haptisch": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-koerperlich-deutlich"
+     ],
+     "normiert": -100,
+     "relevanz_ohne_regel": "vermeiden"
+    }
+   }
+  },
+  {
+   "id": "ohne+foerderbedarf-sehen-deutlich",
+   "persona": "ohne",
+   "zugangswert": "foerderbedarf-sehen-deutlich",
+   "auswahl": {
+    "foerderbedarf-sehen": "foerderbedarf-sehen-deutlich"
+   },
+   "erwartet": {
+    "medienformate-text": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-sehen-deutlich"
+     ],
+     "normiert": -100,
+     "relevanz_ohne_regel": "vermeiden"
+    },
+    "medienformate-visuell": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-sehen-deutlich"
+     ],
+     "normiert": -100,
+     "relevanz_ohne_regel": "vermeiden"
+    }
+   }
+  },
+  {
+   "id": "ohne+foerderbedarf-sehen-leicht",
+   "persona": "ohne",
+   "zugangswert": "foerderbedarf-sehen-leicht",
+   "auswahl": {
+    "foerderbedarf-sehen": "foerderbedarf-sehen-leicht"
+   },
+   "erwartet": {}
+  },
+  {
+   "id": "average+foerderbedarf-hoeren-beeintraechtigung",
+   "persona": "average",
+   "zugangswert": "foerderbedarf-hoeren-beeintraechtigung",
+   "auswahl": {
+    "vorwissen": "vorwissen-mittel",
+    "leistungsniveau": "leistungsniveau-durchschnittlich",
+    "metakognitive": "metakognitive-mittel",
+    "lernstrategien": "lernstrategien-gelegentlich",
+    "denkverarbeitung": "denkverarbeitung-durchschnittlich",
+    "sensorische": "sensorische-multimodal",
+    "arbeitsformen": "arbeitsformen-partner",
+    "strukturierung": "strukturierung-moderat",
+    "methoden": "methoden-direkt",
+    "interessen": "interessen-fachspezifisch",
+    "werte": "werte-kompetenz",
+    "engagement": "engagement-mittel",
+    "relevanz": "relevanz-extrinsisch",
+    "selbstwirksamkeit": "selbstwirksamkeit-mittel",
+    "soziale-kompetenzen": "soziale-kompetenzen-angemessen",
+    "resilienz": "resilienz-mittel",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-stabil",
+    "herausforderungen": "herausforderungen-anpassungsfaehig",
+    "sprachkompetenz": "sprachkompetenz-mittel",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-angemessen",
+    "kultureller-hintergrund": "kultureller-hintergrund-teilweise",
+    "soziooekonomisch": "soziooekonomisch-durchschnittlich",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-durchschnittlich",
+    "lernressourcen": "lernressourcen-ausreichend",
+    "tech-kompetenz": "tech-kompetenz-mittel",
+    "methodenkompetenz": "methodenkompetenz-mittel",
+    "gesundheitsstatus": "gesundheitsstatus-stabil",
+    "psychische-gesundheit": "psychische-gesundheit-gelegentlich",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-kein",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-keine",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-unauffaellig",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-normbereich",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-uneingeschraenkt",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-beeintraechtigung",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-keine",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {}
+  },
+  {
+   "id": "average+foerderbedarf-hoeren-taub",
+   "persona": "average",
+   "zugangswert": "foerderbedarf-hoeren-taub",
+   "auswahl": {
+    "vorwissen": "vorwissen-mittel",
+    "leistungsniveau": "leistungsniveau-durchschnittlich",
+    "metakognitive": "metakognitive-mittel",
+    "lernstrategien": "lernstrategien-gelegentlich",
+    "denkverarbeitung": "denkverarbeitung-durchschnittlich",
+    "sensorische": "sensorische-multimodal",
+    "arbeitsformen": "arbeitsformen-partner",
+    "strukturierung": "strukturierung-moderat",
+    "methoden": "methoden-direkt",
+    "interessen": "interessen-fachspezifisch",
+    "werte": "werte-kompetenz",
+    "engagement": "engagement-mittel",
+    "relevanz": "relevanz-extrinsisch",
+    "selbstwirksamkeit": "selbstwirksamkeit-mittel",
+    "soziale-kompetenzen": "soziale-kompetenzen-angemessen",
+    "resilienz": "resilienz-mittel",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-stabil",
+    "herausforderungen": "herausforderungen-anpassungsfaehig",
+    "sprachkompetenz": "sprachkompetenz-mittel",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-angemessen",
+    "kultureller-hintergrund": "kultureller-hintergrund-teilweise",
+    "soziooekonomisch": "soziooekonomisch-durchschnittlich",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-durchschnittlich",
+    "lernressourcen": "lernressourcen-ausreichend",
+    "tech-kompetenz": "tech-kompetenz-mittel",
+    "methodenkompetenz": "methodenkompetenz-mittel",
+    "gesundheitsstatus": "gesundheitsstatus-stabil",
+    "psychische-gesundheit": "psychische-gesundheit-gelegentlich",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-kein",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-keine",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-unauffaellig",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-normbereich",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-uneingeschraenkt",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-taub",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-keine",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {
+    "medienformate-audiovisuell": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-hoeren-taub"
+     ],
+     "normiert": 67,
+     "relevanz_ohne_regel": "kern"
+    },
+    "feedbackformen-muendlich": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-hoeren-taub"
+     ],
+     "normiert": 60,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "average+foerderbedarf-koerperlich-deutlich",
+   "persona": "average",
+   "zugangswert": "foerderbedarf-koerperlich-deutlich",
+   "auswahl": {
+    "vorwissen": "vorwissen-mittel",
+    "leistungsniveau": "leistungsniveau-durchschnittlich",
+    "metakognitive": "metakognitive-mittel",
+    "lernstrategien": "lernstrategien-gelegentlich",
+    "denkverarbeitung": "denkverarbeitung-durchschnittlich",
+    "sensorische": "sensorische-multimodal",
+    "arbeitsformen": "arbeitsformen-partner",
+    "strukturierung": "strukturierung-moderat",
+    "methoden": "methoden-direkt",
+    "interessen": "interessen-fachspezifisch",
+    "werte": "werte-kompetenz",
+    "engagement": "engagement-mittel",
+    "relevanz": "relevanz-extrinsisch",
+    "selbstwirksamkeit": "selbstwirksamkeit-mittel",
+    "soziale-kompetenzen": "soziale-kompetenzen-angemessen",
+    "resilienz": "resilienz-mittel",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-stabil",
+    "herausforderungen": "herausforderungen-anpassungsfaehig",
+    "sprachkompetenz": "sprachkompetenz-mittel",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-angemessen",
+    "kultureller-hintergrund": "kultureller-hintergrund-teilweise",
+    "soziooekonomisch": "soziooekonomisch-durchschnittlich",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-durchschnittlich",
+    "lernressourcen": "lernressourcen-ausreichend",
+    "tech-kompetenz": "tech-kompetenz-mittel",
+    "methodenkompetenz": "methodenkompetenz-mittel",
+    "gesundheitsstatus": "gesundheitsstatus-stabil",
+    "psychische-gesundheit": "psychische-gesundheit-gelegentlich",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-kein",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-keine",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-unauffaellig",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-normbereich",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-deutlich",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-keine",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-keine",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {
+    "medienformate-haptisch": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-koerperlich-deutlich"
+     ],
+     "normiert": 56,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "average+foerderbedarf-sehen-deutlich",
+   "persona": "average",
+   "zugangswert": "foerderbedarf-sehen-deutlich",
+   "auswahl": {
+    "vorwissen": "vorwissen-mittel",
+    "leistungsniveau": "leistungsniveau-durchschnittlich",
+    "metakognitive": "metakognitive-mittel",
+    "lernstrategien": "lernstrategien-gelegentlich",
+    "denkverarbeitung": "denkverarbeitung-durchschnittlich",
+    "sensorische": "sensorische-multimodal",
+    "arbeitsformen": "arbeitsformen-partner",
+    "strukturierung": "strukturierung-moderat",
+    "methoden": "methoden-direkt",
+    "interessen": "interessen-fachspezifisch",
+    "werte": "werte-kompetenz",
+    "engagement": "engagement-mittel",
+    "relevanz": "relevanz-extrinsisch",
+    "selbstwirksamkeit": "selbstwirksamkeit-mittel",
+    "soziale-kompetenzen": "soziale-kompetenzen-angemessen",
+    "resilienz": "resilienz-mittel",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-stabil",
+    "herausforderungen": "herausforderungen-anpassungsfaehig",
+    "sprachkompetenz": "sprachkompetenz-mittel",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-angemessen",
+    "kultureller-hintergrund": "kultureller-hintergrund-teilweise",
+    "soziooekonomisch": "soziooekonomisch-durchschnittlich",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-durchschnittlich",
+    "lernressourcen": "lernressourcen-ausreichend",
+    "tech-kompetenz": "tech-kompetenz-mittel",
+    "methodenkompetenz": "methodenkompetenz-mittel",
+    "gesundheitsstatus": "gesundheitsstatus-stabil",
+    "psychische-gesundheit": "psychische-gesundheit-gelegentlich",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-kein",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-keine",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-unauffaellig",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-normbereich",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-uneingeschraenkt",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-keine",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-deutlich",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {
+    "medienformate-text": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-sehen-deutlich"
+     ],
+     "normiert": 63,
+     "relevanz_ohne_regel": "kern"
+    },
+    "medienformate-visuell": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-sehen-deutlich"
+     ],
+     "normiert": 89,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "average+foerderbedarf-sehen-leicht",
+   "persona": "average",
+   "zugangswert": "foerderbedarf-sehen-leicht",
+   "auswahl": {
+    "vorwissen": "vorwissen-mittel",
+    "leistungsniveau": "leistungsniveau-durchschnittlich",
+    "metakognitive": "metakognitive-mittel",
+    "lernstrategien": "lernstrategien-gelegentlich",
+    "denkverarbeitung": "denkverarbeitung-durchschnittlich",
+    "sensorische": "sensorische-multimodal",
+    "arbeitsformen": "arbeitsformen-partner",
+    "strukturierung": "strukturierung-moderat",
+    "methoden": "methoden-direkt",
+    "interessen": "interessen-fachspezifisch",
+    "werte": "werte-kompetenz",
+    "engagement": "engagement-mittel",
+    "relevanz": "relevanz-extrinsisch",
+    "selbstwirksamkeit": "selbstwirksamkeit-mittel",
+    "soziale-kompetenzen": "soziale-kompetenzen-angemessen",
+    "resilienz": "resilienz-mittel",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-stabil",
+    "herausforderungen": "herausforderungen-anpassungsfaehig",
+    "sprachkompetenz": "sprachkompetenz-mittel",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-angemessen",
+    "kultureller-hintergrund": "kultureller-hintergrund-teilweise",
+    "soziooekonomisch": "soziooekonomisch-durchschnittlich",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-durchschnittlich",
+    "lernressourcen": "lernressourcen-ausreichend",
+    "tech-kompetenz": "tech-kompetenz-mittel",
+    "methodenkompetenz": "methodenkompetenz-mittel",
+    "gesundheitsstatus": "gesundheitsstatus-stabil",
+    "psychische-gesundheit": "psychische-gesundheit-gelegentlich",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-kein",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-keine",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-unauffaellig",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-normbereich",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-uneingeschraenkt",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-keine",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-leicht",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {}
+  },
+  {
+   "id": "foerderEmSoz+foerderbedarf-hoeren-beeintraechtigung",
+   "persona": "foerderEmSoz",
+   "zugangswert": "foerderbedarf-hoeren-beeintraechtigung",
+   "auswahl": {
+    "vorwissen": "vorwissen-mittel",
+    "strukturierung": "strukturierung-stark",
+    "engagement": "engagement-gering",
+    "resilienz": "resilienz-gering",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-schwankend",
+    "soziale-kompetenzen": "soziale-kompetenzen-eingeschraenkt",
+    "herausforderungen": "herausforderungen-vermeidend",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-deutlich",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-beeintraechtigung"
+   },
+   "erwartet": {}
+  },
+  {
+   "id": "foerderEmSoz+foerderbedarf-hoeren-taub",
+   "persona": "foerderEmSoz",
+   "zugangswert": "foerderbedarf-hoeren-taub",
+   "auswahl": {
+    "vorwissen": "vorwissen-mittel",
+    "strukturierung": "strukturierung-stark",
+    "engagement": "engagement-gering",
+    "resilienz": "resilienz-gering",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-schwankend",
+    "soziale-kompetenzen": "soziale-kompetenzen-eingeschraenkt",
+    "herausforderungen": "herausforderungen-vermeidend",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-deutlich",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-taub"
+   },
+   "erwartet": {
+    "medienformate-audiovisuell": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-hoeren-taub"
+     ],
+     "normiert": 50,
+     "relevanz_ohne_regel": "kern"
+    },
+    "feedbackformen-muendlich": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-hoeren-taub"
+     ],
+     "normiert": 56,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "foerderEmSoz+foerderbedarf-koerperlich-deutlich",
+   "persona": "foerderEmSoz",
+   "zugangswert": "foerderbedarf-koerperlich-deutlich",
+   "auswahl": {
+    "vorwissen": "vorwissen-mittel",
+    "strukturierung": "strukturierung-stark",
+    "engagement": "engagement-gering",
+    "resilienz": "resilienz-gering",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-schwankend",
+    "soziale-kompetenzen": "soziale-kompetenzen-eingeschraenkt",
+    "herausforderungen": "herausforderungen-vermeidend",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-deutlich",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-deutlich"
+   },
+   "erwartet": {
+    "medienformate-haptisch": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-koerperlich-deutlich"
+     ],
+     "normiert": 39,
+     "relevanz_ohne_regel": "ergaenzend"
+    }
+   }
+  },
+  {
+   "id": "foerderEmSoz+foerderbedarf-sehen-deutlich",
+   "persona": "foerderEmSoz",
+   "zugangswert": "foerderbedarf-sehen-deutlich",
+   "auswahl": {
+    "vorwissen": "vorwissen-mittel",
+    "strukturierung": "strukturierung-stark",
+    "engagement": "engagement-gering",
+    "resilienz": "resilienz-gering",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-schwankend",
+    "soziale-kompetenzen": "soziale-kompetenzen-eingeschraenkt",
+    "herausforderungen": "herausforderungen-vermeidend",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-deutlich",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-deutlich"
+   },
+   "erwartet": {
+    "medienformate-text": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-sehen-deutlich"
+     ],
+     "normiert": 17,
+     "relevanz_ohne_regel": "ergaenzend"
+    },
+    "medienformate-visuell": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-sehen-deutlich"
+     ],
+     "normiert": 78,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "foerderEmSoz+foerderbedarf-sehen-leicht",
+   "persona": "foerderEmSoz",
+   "zugangswert": "foerderbedarf-sehen-leicht",
+   "auswahl": {
+    "vorwissen": "vorwissen-mittel",
+    "strukturierung": "strukturierung-stark",
+    "engagement": "engagement-gering",
+    "resilienz": "resilienz-gering",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-schwankend",
+    "soziale-kompetenzen": "soziale-kompetenzen-eingeschraenkt",
+    "herausforderungen": "herausforderungen-vermeidend",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-deutlich",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-leicht"
+   },
+   "erwartet": {}
+  },
+  {
+   "id": "foerderLernen+foerderbedarf-hoeren-beeintraechtigung",
+   "persona": "foerderLernen",
+   "zugangswert": "foerderbedarf-hoeren-beeintraechtigung",
+   "auswahl": {
+    "vorwissen": "vorwissen-gering",
+    "leistungsniveau": "leistungsniveau-gering",
+    "metakognitive": "metakognitive-gering",
+    "lernstrategien": "lernstrategien-kaum",
+    "denkverarbeitung": "denkverarbeitung-langsam",
+    "strukturierung": "strukturierung-stark",
+    "methoden": "methoden-direkt",
+    "engagement": "engagement-mittel",
+    "selbstwirksamkeit": "selbstwirksamkeit-gering",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-eingeschraenkt",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-umfassend",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-beeintraechtigung"
+   },
+   "erwartet": {}
+  },
+  {
+   "id": "foerderLernen+foerderbedarf-hoeren-taub",
+   "persona": "foerderLernen",
+   "zugangswert": "foerderbedarf-hoeren-taub",
+   "auswahl": {
+    "vorwissen": "vorwissen-gering",
+    "leistungsniveau": "leistungsniveau-gering",
+    "metakognitive": "metakognitive-gering",
+    "lernstrategien": "lernstrategien-kaum",
+    "denkverarbeitung": "denkverarbeitung-langsam",
+    "strukturierung": "strukturierung-stark",
+    "methoden": "methoden-direkt",
+    "engagement": "engagement-mittel",
+    "selbstwirksamkeit": "selbstwirksamkeit-gering",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-eingeschraenkt",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-umfassend",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-taub"
+   },
+   "erwartet": {
+    "medienformate-audiovisuell": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-hoeren-taub"
+     ],
+     "normiert": 63,
+     "relevanz_ohne_regel": "kern"
+    },
+    "feedbackformen-muendlich": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-hoeren-taub"
+     ],
+     "normiert": 79,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "foerderLernen+foerderbedarf-koerperlich-deutlich",
+   "persona": "foerderLernen",
+   "zugangswert": "foerderbedarf-koerperlich-deutlich",
+   "auswahl": {
+    "vorwissen": "vorwissen-gering",
+    "leistungsniveau": "leistungsniveau-gering",
+    "metakognitive": "metakognitive-gering",
+    "lernstrategien": "lernstrategien-kaum",
+    "denkverarbeitung": "denkverarbeitung-langsam",
+    "strukturierung": "strukturierung-stark",
+    "methoden": "methoden-direkt",
+    "engagement": "engagement-mittel",
+    "selbstwirksamkeit": "selbstwirksamkeit-gering",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-eingeschraenkt",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-umfassend",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-deutlich"
+   },
+   "erwartet": {
+    "medienformate-haptisch": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-koerperlich-deutlich"
+     ],
+     "normiert": 54,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "foerderLernen+foerderbedarf-sehen-deutlich",
+   "persona": "foerderLernen",
+   "zugangswert": "foerderbedarf-sehen-deutlich",
+   "auswahl": {
+    "vorwissen": "vorwissen-gering",
+    "leistungsniveau": "leistungsniveau-gering",
+    "metakognitive": "metakognitive-gering",
+    "lernstrategien": "lernstrategien-kaum",
+    "denkverarbeitung": "denkverarbeitung-langsam",
+    "strukturierung": "strukturierung-stark",
+    "methoden": "methoden-direkt",
+    "engagement": "engagement-mittel",
+    "selbstwirksamkeit": "selbstwirksamkeit-gering",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-eingeschraenkt",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-umfassend",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-deutlich"
+   },
+   "erwartet": {
+    "medienformate-text": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-sehen-deutlich"
+     ],
+     "normiert": 8,
+     "relevanz_ohne_regel": "neutral"
+    },
+    "medienformate-visuell": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-sehen-deutlich"
+     ],
+     "normiert": 83,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "foerderLernen+foerderbedarf-sehen-leicht",
+   "persona": "foerderLernen",
+   "zugangswert": "foerderbedarf-sehen-leicht",
+   "auswahl": {
+    "vorwissen": "vorwissen-gering",
+    "leistungsniveau": "leistungsniveau-gering",
+    "metakognitive": "metakognitive-gering",
+    "lernstrategien": "lernstrategien-kaum",
+    "denkverarbeitung": "denkverarbeitung-langsam",
+    "strukturierung": "strukturierung-stark",
+    "methoden": "methoden-direkt",
+    "engagement": "engagement-mittel",
+    "selbstwirksamkeit": "selbstwirksamkeit-gering",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-eingeschraenkt",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-umfassend",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-leicht"
+   },
+   "erwartet": {}
+  },
+  {
+   "id": "highPerforming+foerderbedarf-hoeren-beeintraechtigung",
+   "persona": "highPerforming",
+   "zugangswert": "foerderbedarf-hoeren-beeintraechtigung",
+   "auswahl": {
+    "vorwissen": "vorwissen-hoch",
+    "leistungsniveau": "leistungsniveau-hoch",
+    "metakognitive": "metakognitive-stark",
+    "lernstrategien": "lernstrategien-regelmaessig",
+    "denkverarbeitung": "denkverarbeitung-schnell",
+    "sensorische": "sensorische-multimodal",
+    "arbeitsformen": "arbeitsformen-projekt",
+    "strukturierung": "strukturierung-offen",
+    "methoden": "methoden-entdeckend",
+    "interessen": "interessen-fachspezifisch",
+    "werte": "werte-kompetenz",
+    "engagement": "engagement-hoch",
+    "relevanz": "relevanz-hoch",
+    "selbstwirksamkeit": "selbstwirksamkeit-hoch",
+    "soziale-kompetenzen": "soziale-kompetenzen-ausgepraegt",
+    "resilienz": "resilienz-hoch",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-sehr-stabil",
+    "herausforderungen": "herausforderungen-problemloesend",
+    "sprachkompetenz": "sprachkompetenz-hoch",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-differenziert",
+    "kultureller-hintergrund": "kultureller-hintergrund-vertraut",
+    "soziooekonomisch": "soziooekonomisch-umfangreich",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-flexibel",
+    "lernressourcen": "lernressourcen-vielfaeltig",
+    "tech-kompetenz": "tech-kompetenz-hoch",
+    "methodenkompetenz": "methodenkompetenz-stark",
+    "gesundheitsstatus": "gesundheitsstatus-stabil",
+    "psychische-gesundheit": "psychische-gesundheit-ausgeglichen",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-kein",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-keine",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-unauffaellig",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-normbereich",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-uneingeschraenkt",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-beeintraechtigung",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-keine",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {}
+  },
+  {
+   "id": "highPerforming+foerderbedarf-hoeren-taub",
+   "persona": "highPerforming",
+   "zugangswert": "foerderbedarf-hoeren-taub",
+   "auswahl": {
+    "vorwissen": "vorwissen-hoch",
+    "leistungsniveau": "leistungsniveau-hoch",
+    "metakognitive": "metakognitive-stark",
+    "lernstrategien": "lernstrategien-regelmaessig",
+    "denkverarbeitung": "denkverarbeitung-schnell",
+    "sensorische": "sensorische-multimodal",
+    "arbeitsformen": "arbeitsformen-projekt",
+    "strukturierung": "strukturierung-offen",
+    "methoden": "methoden-entdeckend",
+    "interessen": "interessen-fachspezifisch",
+    "werte": "werte-kompetenz",
+    "engagement": "engagement-hoch",
+    "relevanz": "relevanz-hoch",
+    "selbstwirksamkeit": "selbstwirksamkeit-hoch",
+    "soziale-kompetenzen": "soziale-kompetenzen-ausgepraegt",
+    "resilienz": "resilienz-hoch",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-sehr-stabil",
+    "herausforderungen": "herausforderungen-problemloesend",
+    "sprachkompetenz": "sprachkompetenz-hoch",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-differenziert",
+    "kultureller-hintergrund": "kultureller-hintergrund-vertraut",
+    "soziooekonomisch": "soziooekonomisch-umfangreich",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-flexibel",
+    "lernressourcen": "lernressourcen-vielfaeltig",
+    "tech-kompetenz": "tech-kompetenz-hoch",
+    "methodenkompetenz": "methodenkompetenz-stark",
+    "gesundheitsstatus": "gesundheitsstatus-stabil",
+    "psychische-gesundheit": "psychische-gesundheit-ausgeglichen",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-kein",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-keine",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-unauffaellig",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-normbereich",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-uneingeschraenkt",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-taub",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-keine",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {
+    "medienformate-audiovisuell": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-hoeren-taub"
+     ],
+     "normiert": 46,
+     "relevanz_ohne_regel": "kern"
+    },
+    "feedbackformen-muendlich": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-hoeren-taub"
+     ],
+     "normiert": 47,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "highPerforming+foerderbedarf-koerperlich-deutlich",
+   "persona": "highPerforming",
+   "zugangswert": "foerderbedarf-koerperlich-deutlich",
+   "auswahl": {
+    "vorwissen": "vorwissen-hoch",
+    "leistungsniveau": "leistungsniveau-hoch",
+    "metakognitive": "metakognitive-stark",
+    "lernstrategien": "lernstrategien-regelmaessig",
+    "denkverarbeitung": "denkverarbeitung-schnell",
+    "sensorische": "sensorische-multimodal",
+    "arbeitsformen": "arbeitsformen-projekt",
+    "strukturierung": "strukturierung-offen",
+    "methoden": "methoden-entdeckend",
+    "interessen": "interessen-fachspezifisch",
+    "werte": "werte-kompetenz",
+    "engagement": "engagement-hoch",
+    "relevanz": "relevanz-hoch",
+    "selbstwirksamkeit": "selbstwirksamkeit-hoch",
+    "soziale-kompetenzen": "soziale-kompetenzen-ausgepraegt",
+    "resilienz": "resilienz-hoch",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-sehr-stabil",
+    "herausforderungen": "herausforderungen-problemloesend",
+    "sprachkompetenz": "sprachkompetenz-hoch",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-differenziert",
+    "kultureller-hintergrund": "kultureller-hintergrund-vertraut",
+    "soziooekonomisch": "soziooekonomisch-umfangreich",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-flexibel",
+    "lernressourcen": "lernressourcen-vielfaeltig",
+    "tech-kompetenz": "tech-kompetenz-hoch",
+    "methodenkompetenz": "methodenkompetenz-stark",
+    "gesundheitsstatus": "gesundheitsstatus-stabil",
+    "psychische-gesundheit": "psychische-gesundheit-ausgeglichen",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-kein",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-keine",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-unauffaellig",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-normbereich",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-deutlich",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-keine",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-keine",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {
+    "medienformate-haptisch": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-koerperlich-deutlich"
+     ],
+     "normiert": 51,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "highPerforming+foerderbedarf-sehen-deutlich",
+   "persona": "highPerforming",
+   "zugangswert": "foerderbedarf-sehen-deutlich",
+   "auswahl": {
+    "vorwissen": "vorwissen-hoch",
+    "leistungsniveau": "leistungsniveau-hoch",
+    "metakognitive": "metakognitive-stark",
+    "lernstrategien": "lernstrategien-regelmaessig",
+    "denkverarbeitung": "denkverarbeitung-schnell",
+    "sensorische": "sensorische-multimodal",
+    "arbeitsformen": "arbeitsformen-projekt",
+    "strukturierung": "strukturierung-offen",
+    "methoden": "methoden-entdeckend",
+    "interessen": "interessen-fachspezifisch",
+    "werte": "werte-kompetenz",
+    "engagement": "engagement-hoch",
+    "relevanz": "relevanz-hoch",
+    "selbstwirksamkeit": "selbstwirksamkeit-hoch",
+    "soziale-kompetenzen": "soziale-kompetenzen-ausgepraegt",
+    "resilienz": "resilienz-hoch",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-sehr-stabil",
+    "herausforderungen": "herausforderungen-problemloesend",
+    "sprachkompetenz": "sprachkompetenz-hoch",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-differenziert",
+    "kultureller-hintergrund": "kultureller-hintergrund-vertraut",
+    "soziooekonomisch": "soziooekonomisch-umfangreich",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-flexibel",
+    "lernressourcen": "lernressourcen-vielfaeltig",
+    "tech-kompetenz": "tech-kompetenz-hoch",
+    "methodenkompetenz": "methodenkompetenz-stark",
+    "gesundheitsstatus": "gesundheitsstatus-stabil",
+    "psychische-gesundheit": "psychische-gesundheit-ausgeglichen",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-kein",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-keine",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-unauffaellig",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-normbereich",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-uneingeschraenkt",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-keine",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-deutlich",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {
+    "medienformate-text": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-sehen-deutlich"
+     ],
+     "normiert": 81,
+     "relevanz_ohne_regel": "kern"
+    },
+    "medienformate-visuell": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-sehen-deutlich"
+     ],
+     "normiert": 61,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "highPerforming+foerderbedarf-sehen-leicht",
+   "persona": "highPerforming",
+   "zugangswert": "foerderbedarf-sehen-leicht",
+   "auswahl": {
+    "vorwissen": "vorwissen-hoch",
+    "leistungsniveau": "leistungsniveau-hoch",
+    "metakognitive": "metakognitive-stark",
+    "lernstrategien": "lernstrategien-regelmaessig",
+    "denkverarbeitung": "denkverarbeitung-schnell",
+    "sensorische": "sensorische-multimodal",
+    "arbeitsformen": "arbeitsformen-projekt",
+    "strukturierung": "strukturierung-offen",
+    "methoden": "methoden-entdeckend",
+    "interessen": "interessen-fachspezifisch",
+    "werte": "werte-kompetenz",
+    "engagement": "engagement-hoch",
+    "relevanz": "relevanz-hoch",
+    "selbstwirksamkeit": "selbstwirksamkeit-hoch",
+    "soziale-kompetenzen": "soziale-kompetenzen-ausgepraegt",
+    "resilienz": "resilienz-hoch",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-sehr-stabil",
+    "herausforderungen": "herausforderungen-problemloesend",
+    "sprachkompetenz": "sprachkompetenz-hoch",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-differenziert",
+    "kultureller-hintergrund": "kultureller-hintergrund-vertraut",
+    "soziooekonomisch": "soziooekonomisch-umfangreich",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-flexibel",
+    "lernressourcen": "lernressourcen-vielfaeltig",
+    "tech-kompetenz": "tech-kompetenz-hoch",
+    "methodenkompetenz": "methodenkompetenz-stark",
+    "gesundheitsstatus": "gesundheitsstatus-stabil",
+    "psychische-gesundheit": "psychische-gesundheit-ausgeglichen",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-kein",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-keine",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-unauffaellig",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-normbereich",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-uneingeschraenkt",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-keine",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-leicht",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {}
+  },
+  {
+   "id": "languageAndCulture+foerderbedarf-hoeren-beeintraechtigung",
+   "persona": "languageAndCulture",
+   "zugangswert": "foerderbedarf-hoeren-beeintraechtigung",
+   "auswahl": {
+    "sprachkompetenz": "sprachkompetenz-gering",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-eingeschraenkt",
+    "kultureller-hintergrund": "kultureller-hintergrund-neu",
+    "vorwissen": "vorwissen-gering",
+    "leistungsniveau": "leistungsniveau-gering",
+    "metakognitive": "metakognitive-gering",
+    "lernstrategien": "lernstrategien-kaum",
+    "denkverarbeitung": "denkverarbeitung-langsam",
+    "sensorische": "sensorische-visuell",
+    "arbeitsformen": "arbeitsformen-einzel",
+    "strukturierung": "strukturierung-stark",
+    "methoden": "methoden-direkt",
+    "interessen": "interessen-situativ",
+    "werte": "werte-vermeidung",
+    "engagement": "engagement-gering",
+    "relevanz": "relevanz-gering",
+    "selbstwirksamkeit": "selbstwirksamkeit-gering",
+    "soziale-kompetenzen": "soziale-kompetenzen-eingeschraenkt",
+    "resilienz": "resilienz-gering",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-schwankend",
+    "herausforderungen": "herausforderungen-vermeidend",
+    "soziooekonomisch": "soziooekonomisch-gering",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-eingeschraenkt",
+    "lernressourcen": "lernressourcen-begrenzt",
+    "tech-kompetenz": "tech-kompetenz-gering",
+    "methodenkompetenz": "methodenkompetenz-gering",
+    "gesundheitsstatus": "gesundheitsstatus-gelegentlich",
+    "psychische-gesundheit": "psychische-gesundheit-haeufig",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-umfassend",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-erheblich",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-deutlich",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-leicht",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-uneingeschraenkt",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-beeintraechtigung",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-keine",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {}
+  },
+  {
+   "id": "languageAndCulture+foerderbedarf-hoeren-taub",
+   "persona": "languageAndCulture",
+   "zugangswert": "foerderbedarf-hoeren-taub",
+   "auswahl": {
+    "sprachkompetenz": "sprachkompetenz-gering",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-eingeschraenkt",
+    "kultureller-hintergrund": "kultureller-hintergrund-neu",
+    "vorwissen": "vorwissen-gering",
+    "leistungsniveau": "leistungsniveau-gering",
+    "metakognitive": "metakognitive-gering",
+    "lernstrategien": "lernstrategien-kaum",
+    "denkverarbeitung": "denkverarbeitung-langsam",
+    "sensorische": "sensorische-visuell",
+    "arbeitsformen": "arbeitsformen-einzel",
+    "strukturierung": "strukturierung-stark",
+    "methoden": "methoden-direkt",
+    "interessen": "interessen-situativ",
+    "werte": "werte-vermeidung",
+    "engagement": "engagement-gering",
+    "relevanz": "relevanz-gering",
+    "selbstwirksamkeit": "selbstwirksamkeit-gering",
+    "soziale-kompetenzen": "soziale-kompetenzen-eingeschraenkt",
+    "resilienz": "resilienz-gering",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-schwankend",
+    "herausforderungen": "herausforderungen-vermeidend",
+    "soziooekonomisch": "soziooekonomisch-gering",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-eingeschraenkt",
+    "lernressourcen": "lernressourcen-begrenzt",
+    "tech-kompetenz": "tech-kompetenz-gering",
+    "methodenkompetenz": "methodenkompetenz-gering",
+    "gesundheitsstatus": "gesundheitsstatus-gelegentlich",
+    "psychische-gesundheit": "psychische-gesundheit-haeufig",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-umfassend",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-erheblich",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-deutlich",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-leicht",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-uneingeschraenkt",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-taub",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-keine",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {
+    "medienformate-audiovisuell": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-hoeren-taub"
+     ],
+     "normiert": 69,
+     "relevanz_ohne_regel": "kern"
+    },
+    "feedbackformen-muendlich": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-hoeren-taub"
+     ],
+     "normiert": 70,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "languageAndCulture+foerderbedarf-koerperlich-deutlich",
+   "persona": "languageAndCulture",
+   "zugangswert": "foerderbedarf-koerperlich-deutlich",
+   "auswahl": {
+    "sprachkompetenz": "sprachkompetenz-gering",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-eingeschraenkt",
+    "kultureller-hintergrund": "kultureller-hintergrund-neu",
+    "vorwissen": "vorwissen-gering",
+    "leistungsniveau": "leistungsniveau-gering",
+    "metakognitive": "metakognitive-gering",
+    "lernstrategien": "lernstrategien-kaum",
+    "denkverarbeitung": "denkverarbeitung-langsam",
+    "sensorische": "sensorische-visuell",
+    "arbeitsformen": "arbeitsformen-einzel",
+    "strukturierung": "strukturierung-stark",
+    "methoden": "methoden-direkt",
+    "interessen": "interessen-situativ",
+    "werte": "werte-vermeidung",
+    "engagement": "engagement-gering",
+    "relevanz": "relevanz-gering",
+    "selbstwirksamkeit": "selbstwirksamkeit-gering",
+    "soziale-kompetenzen": "soziale-kompetenzen-eingeschraenkt",
+    "resilienz": "resilienz-gering",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-schwankend",
+    "herausforderungen": "herausforderungen-vermeidend",
+    "soziooekonomisch": "soziooekonomisch-gering",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-eingeschraenkt",
+    "lernressourcen": "lernressourcen-begrenzt",
+    "tech-kompetenz": "tech-kompetenz-gering",
+    "methodenkompetenz": "methodenkompetenz-gering",
+    "gesundheitsstatus": "gesundheitsstatus-gelegentlich",
+    "psychische-gesundheit": "psychische-gesundheit-haeufig",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-umfassend",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-erheblich",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-deutlich",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-leicht",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-deutlich",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-keine",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-keine",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {
+    "medienformate-haptisch": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-koerperlich-deutlich"
+     ],
+     "normiert": 63,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "languageAndCulture+foerderbedarf-sehen-deutlich",
+   "persona": "languageAndCulture",
+   "zugangswert": "foerderbedarf-sehen-deutlich",
+   "auswahl": {
+    "sprachkompetenz": "sprachkompetenz-gering",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-eingeschraenkt",
+    "kultureller-hintergrund": "kultureller-hintergrund-neu",
+    "vorwissen": "vorwissen-gering",
+    "leistungsniveau": "leistungsniveau-gering",
+    "metakognitive": "metakognitive-gering",
+    "lernstrategien": "lernstrategien-kaum",
+    "denkverarbeitung": "denkverarbeitung-langsam",
+    "sensorische": "sensorische-visuell",
+    "arbeitsformen": "arbeitsformen-einzel",
+    "strukturierung": "strukturierung-stark",
+    "methoden": "methoden-direkt",
+    "interessen": "interessen-situativ",
+    "werte": "werte-vermeidung",
+    "engagement": "engagement-gering",
+    "relevanz": "relevanz-gering",
+    "selbstwirksamkeit": "selbstwirksamkeit-gering",
+    "soziale-kompetenzen": "soziale-kompetenzen-eingeschraenkt",
+    "resilienz": "resilienz-gering",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-schwankend",
+    "herausforderungen": "herausforderungen-vermeidend",
+    "soziooekonomisch": "soziooekonomisch-gering",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-eingeschraenkt",
+    "lernressourcen": "lernressourcen-begrenzt",
+    "tech-kompetenz": "tech-kompetenz-gering",
+    "methodenkompetenz": "methodenkompetenz-gering",
+    "gesundheitsstatus": "gesundheitsstatus-gelegentlich",
+    "psychische-gesundheit": "psychische-gesundheit-haeufig",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-umfassend",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-erheblich",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-deutlich",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-leicht",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-uneingeschraenkt",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-keine",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-deutlich",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {
+    "medienformate-text": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-sehen-deutlich"
+     ],
+     "normiert": 19,
+     "relevanz_ohne_regel": "ergaenzend"
+    },
+    "medienformate-visuell": {
+     "relevanz": "ausgeschlossen",
+     "ausgeschlossen_durch": [
+      "foerderbedarf-sehen-deutlich"
+     ],
+     "normiert": 87,
+     "relevanz_ohne_regel": "kern"
+    }
+   }
+  },
+  {
+   "id": "languageAndCulture+foerderbedarf-sehen-leicht",
+   "persona": "languageAndCulture",
+   "zugangswert": "foerderbedarf-sehen-leicht",
+   "auswahl": {
+    "sprachkompetenz": "sprachkompetenz-gering",
+    "ausdrucksfaehigkeit": "ausdrucksfaehigkeit-eingeschraenkt",
+    "kultureller-hintergrund": "kultureller-hintergrund-neu",
+    "vorwissen": "vorwissen-gering",
+    "leistungsniveau": "leistungsniveau-gering",
+    "metakognitive": "metakognitive-gering",
+    "lernstrategien": "lernstrategien-kaum",
+    "denkverarbeitung": "denkverarbeitung-langsam",
+    "sensorische": "sensorische-visuell",
+    "arbeitsformen": "arbeitsformen-einzel",
+    "strukturierung": "strukturierung-stark",
+    "methoden": "methoden-direkt",
+    "interessen": "interessen-situativ",
+    "werte": "werte-vermeidung",
+    "engagement": "engagement-gering",
+    "relevanz": "relevanz-gering",
+    "selbstwirksamkeit": "selbstwirksamkeit-gering",
+    "soziale-kompetenzen": "soziale-kompetenzen-eingeschraenkt",
+    "resilienz": "resilienz-gering",
+    "emotionale-stabilitaet": "emotionale-stabilitaet-schwankend",
+    "herausforderungen": "herausforderungen-vermeidend",
+    "soziooekonomisch": "soziooekonomisch-gering",
+    "zeitliche-verfuegbarkeit": "zeitliche-verfuegbarkeit-eingeschraenkt",
+    "lernressourcen": "lernressourcen-begrenzt",
+    "tech-kompetenz": "tech-kompetenz-gering",
+    "methodenkompetenz": "methodenkompetenz-gering",
+    "gesundheitsstatus": "gesundheitsstatus-gelegentlich",
+    "psychische-gesundheit": "psychische-gesundheit-haeufig",
+    "foerderbedarf-lernen": "foerderbedarf-lernen-umfassend",
+    "foerderbedarf-sprache": "foerderbedarf-sprache-erheblich",
+    "foerderbedarf-emotional-sozial": "foerderbedarf-emotional-sozial-deutlich",
+    "foerderbedarf-geistig": "foerderbedarf-geistig-leicht",
+    "foerderbedarf-koerperlich": "foerderbedarf-koerperlich-uneingeschraenkt",
+    "foerderbedarf-hoeren": "foerderbedarf-hoeren-keine",
+    "foerderbedarf-sehen": "foerderbedarf-sehen-leicht",
+    "foerderbedarf-autismus": "foerderbedarf-autismus-nicht"
+   },
+   "erwartet": {}
+  }
+ ]
+}

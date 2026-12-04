@@ -456,6 +456,8 @@ export interface Fmt3Data {
   };
   katalog: { datenkorrekturen: Regeldatei; katalogstand: Regeldatei };
   taxonomie: { kennungenHistorie: Regeldatei; kompatibilitaet: Regeldatei };
+  /** Suche 3.2.8: Ergänzung des Eingabevertrags (Lernort, Zweck, feine Handlungen, Rangfolge) und Merkmalsbestand. */
+  suche32?: { vertragErgaenzung: Regeldatei; merkmaleInDerSuche: Regeldatei };
   /** JSON-Schemas des Pakets, nach Dateiname. */
   schemas: Record<string, Record<string, unknown>>;
   kopf: MethodendatenbankKopf;

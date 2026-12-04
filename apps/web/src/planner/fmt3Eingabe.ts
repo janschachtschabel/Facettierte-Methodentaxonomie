@@ -28,6 +28,10 @@ export interface Fmt3Pruefangaben {
   lesen?: string;
   /** Können alle Lernenden schreiben? 'ja' | 'nein'. */
   schreiben?: string;
+  /** Zweck der Einheit (Suche 3.2.8, Kategorie zweck; wirkt nur auf die Rangfolge). */
+  zweck?: string;
+  /** Angaben, bei denen die Lehrkraft noch nicht sicher ist ('geraete', 'netz'): Verbindlichkeit rueckfrage. */
+  unsicher?: string[];
 }
 
 /** Die Rahmenbedingungen aus Schritt 1, wie die Felder sie halten (leer heißt nicht angegeben). */
@@ -86,7 +90,7 @@ export interface Fmt3NichtTeil {
 }
 
 export interface Fmt3Abbildung {
-  eingabe: { id: string; text?: string; angaben: Record<string, unknown> };
+  eingabe: { id: string; text?: string; angaben: Record<string, unknown>; verbindlichkeit?: Record<string, string> };
   uebertragen: Fmt3Uebertragen[];
   nichtTeil: Fmt3NichtTeil[];
   hatHandlung: boolean;
@@ -136,8 +140,24 @@ const STUFE_AUS_2X: Record<string, string> = {
 const bereichVon = (stufe: string) => stufe.split('-')[0];
 
 export const VORWISSEN_3: Record<string, string> = { keins: 'kein Vorwissen', solide: 'solides Vorwissen' };
-const RAUM_3 = ['schreibplatz', 'stellflaeche', 'fachausstattung'];
-const RAUM_KLARTEXT: Record<string, string> = { schreibplatz: 'Schreibplätze', stellflaeche: 'Stellfläche', fachausstattung: 'Fachausstattung' };
+/** Raumeigenschaften des Vertrags mit Ergänzung 3.2 (bewegungsflaeche, aussenort, wandflaeche). */
+const RAUM_3 = ['schreibplatz', 'stellflaeche', 'bewegungsflaeche', 'wandflaeche', 'aussenort', 'fachausstattung'];
+const RAUM_KLARTEXT: Record<string, string> = RAUM_EIGENSCHAFT_KLARTEXT;
+
+/** Zweck der Einheit (Suche 3.2.8, Ergänzung des Vertrags 3.2) mit Klartext. */
+export const ZWECK_3: Record<string, string> = {
+  einfuehren: 'Einführen',
+  erarbeiten: 'Erarbeiten',
+  ueben: 'Üben',
+  wiederholen: 'Wiederholen',
+  anwenden: 'Anwenden',
+  reflektieren: 'Reflektieren',
+  diagnose: 'Lernstand erheben',
+  bewertung: 'Leistung bewerten'
+};
+/** Angaben, die die Lehrkraft als „noch nicht sicher“ markieren kann (Verbindlichkeit rueckfrage). */
+export const UNSICHER_MOEGLICH: Record<string, string> = { geraete: 'Geräte', netz: 'Internet' };
+export const UNSICHER_TEXT = 'noch nicht sicher: nicht geprüft, die Suche fragt nach';
 const TECHNIK_3: Record<string, number | 'je_person'> = { 't-einzeln': 'je_person', 't-keine': 0 };
 
 /**
@@ -160,7 +180,8 @@ export const FELD = {
   schreiben: 'fmt3-feld-schreiben',
   ki: 'planner-feld-ohne-ki',
   sprachniveau: 'planner-feld-sprachniveau',
-  text: 'planner-feld-text'
+  text: 'planner-feld-text',
+  zweck: 'fmt3-feld-zweck'
 } as const;
 
 export const SPRUNGZIEL: Record<string, string> = {
@@ -192,7 +213,9 @@ export const SPRUNGZIEL: Record<string, string> = {
   faehigkeit_schreiben: FELD.schreiben,
   ki: FELD.ki,
   sprachniveau: FELD.sprachniveau,
-  text: FELD.text
+  text: FELD.text,
+  zweck: FELD.zweck,
+  verbindlichkeit: FELD.geraete
 };
 
 const ganzzahl = (v: unknown, min: number, max: number): number | null => {
@@ -275,7 +298,7 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
     const bekannt = RAUM_3.filter((x) => bietet.includes(x));
     for (const x of bietet.filter((y) => !RAUM_3.includes(y))) nicht(`Raum: ${r.raumLabel ? r.raumLabel(x) : (eigen(RAUM_EIGENSCHAFT_KLARTEXT, x) ?? x)}`, NICHT_TEIL);
     if (bekannt.length) setze('raum', bekannt, 'Raum', bekannt.map((x) => RAUM_KLARTEXT[x]).join(', '));
-    else nicht('Raum', 'ohne Schreibplätze, Stellfläche oder Fachausstattung: keine Raumangabe für die 3.0-Prüfung');
+    else nicht('Raum', 'ohne angekreuzte Eigenschaft: keine Raumangabe für die Prüfung');
   }
 
   const p = r.pruef ?? {};
@@ -339,7 +362,26 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
     else nicht('Sprachniveau', 'unbekannter Wert; nicht übertragen');
   }
 
+  if (gesetzt(p.zweck)) {
+    const zweck = eigen(ZWECK_3, p.zweck!);
+    if (zweck !== undefined) setze('zweck', p.zweck, 'Zweck der Einheit', zweck);
+    else nicht('Zweck der Einheit', 'unbekannter Wert; nicht übertragen');
+  }
+
   for (const s of r.sonstige ?? []) if (gesetzt(s.wert)) nicht(s.feld, NICHT_TEIL);
+
+  // Verbindlichkeit (Suche 3.2.8): „noch nicht sicher“ nur für eine übertragene Angabe; sonst bleibt alles Bedingung.
+  const verbindlichkeit: Record<string, string> = {};
+  for (const kat of p.unsicher ?? []) {
+    // Nur wenn der Wert aus dem Prüffeld selbst stammt (nicht aus „Verfügbare Technik“ oder „Ohne Internet“): sonst wäre der
+    // Haken unsichtbar und nicht abwählbar.
+    const u0 = uebertragen.find((x) => x.kategorie === kat);
+    const ausFeld = kat === 'geraete' ? u0?.feld === 'Geräte für die Lernenden' : u0?.feld === 'Internetzugang';
+    if (!Object.hasOwn(UNSICHER_MOEGLICH, kat) || !Object.hasOwn(angaben, kat) || !ausFeld) continue;
+    verbindlichkeit[kat] = 'rueckfrage';
+    const u = uebertragen.find((x) => x.kategorie === kat);
+    if (u) u.klartext = `${u.klartext} (${UNSICHER_TEXT})`;
+  }
 
   // Text zuletzt: wörtlich, nur innerhalb der Grenze des Vertrags.
   const text = r.text?.trim() ? r.text : undefined;
@@ -348,7 +390,12 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
   // Reihenfolge der Angaben: die der Felder in Schritt 1 (Reihenfolge der setze-Aufrufe oben), nicht die der Kategorien im
   // Vertrag. Sie ist die Reihenfolge der Paare und geht so in die Antwort ein (original_input).
   return {
-    eingabe: { id: 'baukasten', ...(text !== undefined && text.length <= TEXT_MAX ? { text } : {}), angaben },
+    eingabe: {
+      id: 'baukasten',
+      ...(text !== undefined && text.length <= TEXT_MAX ? { text } : {}),
+      angaben,
+      ...(Object.keys(verbindlichkeit).length ? { verbindlichkeit } : {})
+    },
     uebertragen,
     nichtTeil,
     hatHandlung: Object.hasOwn(angaben, 'handlung')

@@ -11,7 +11,9 @@ import {
   rolleKlartext,
   statusKlartext,
   suchfaehigKlartext,
-  wertKlartext
+  wertKlartext,
+  suchstand,
+  suchstandKlartext
 } from '../src/fmt3/anzeige.js';
 import { SICHT_REIHENFOLGE, type Aussage } from '../src/fmt3/typen.js';
 
@@ -32,6 +34,35 @@ describe('fmt3 Anzeige: wertKlartext', () => {
           schlecht.push(`${me.kennung} ${x.merkmal}: ${t}`);
       }
     expect(schlecht).toEqual([]);
+  });
+
+  it('zusammengesetzte Werte 3.2 (F17, F18, F20, F31, F33, F49, F51, F52) im Klartext ohne rohe Schlüssel', () => {
+    const roh = /\b(bereich|modus|halter|groesse|condition|mechanism|source_ref|recipient_ref|target_ref|activity_ref|purpose|no_follow_up|reason|kind|reference_practice|relevant_deviations|sectors|local_label):/;
+    const schlecht: string[] = [];
+    for (const me of F3.methoden) for (const x of me.merkmale) if (roh.test(wertKlartext(x, F3))) schlecht.push(`${me.kennung} ${x.merkmal}: ${wertKlartext(x, F3)}`);
+    expect(schlecht.slice(0, 5)).toEqual([]);
+    expect(wertKlartext(a('F17', { bereich: 'decision.organization', modus: 'authority.sole', halter: ['lehrkraft', 'lernende'] }), F3)).toBe('Organisation: Alleinige Entscheidung (Lehrkraft und Lernende)');
+    expect(wertKlartext(a('F18', { groesse: { min: 2, max: 3 } }), F3)).toBe('Gruppen von 2 bis 3 Personen');
+    expect(wertKlartext(a('F20', { condition: 'positive_interdependence', mechanism: 'Rederecht wechselt' }), F3)).toBe('Positive Abhängigkeit: Rederecht wechselt');
+    expect(wertKlartext(a('F31', { source_ref: 'peer', recipient_ref: 'lernende', target_ref: 'textentwurf' }), F3)).toBe('von Mitlernenden an Lernende, zu: Textentwurf');
+    expect(wertKlartext(a('F33', { activity_ref: 'ueberarbeitung', purpose: 'Text verbessern' }), F3)).toBe('Überarbeitung: Text verbessern');
+    expect(wertKlartext(a('F33', { no_follow_up: true, reason: 'summative Bewertung' }), F3)).toBe('keine Weiterarbeit vorgesehen: summative Bewertung');
+    expect(wertKlartext(a('F49', { kind: 'context.simulated', reference_practice: 'Debatte', relevant_deviations: 'feste Redezeit' }), F3)).toBe(
+      'Ausdrücklich simulierte Situation; Bezugspraxis: Debatte; Abweichungen: feste Redezeit'
+    );
+    expect(wertKlartext(a('F51', { sectors: ['sector.higher'] }), F3)).toBe('Hochschule');
+    expect(wertKlartext(a('F52', { local_label: 'Kunst' }), F3)).toBe('Kunst');
+  });
+
+  it('suchstand nach den Aussagen 3.2.7: Setzung vor vorläufig vor Vorschlag; bekannt leer ist „keine“', () => {
+    const zahl: Record<string, number> = {};
+    for (const me of F3.methoden) zahl[suchstand(me)] = (zahl[suchstand(me)] ?? 0) + 1;
+    expect(zahl.pilot).toBe(22);
+    expect(zahl.keine).toBe(1);
+    expect(zahl.nein ?? 0).toBe(0);
+    expect((zahl.vorlaeufig ?? 0) + (zahl.vorschlag ?? 0)).toBe(314 - 23);
+    expect(suchstand(m('gruppenbildung-zufall'))).toBe('keine');
+    expect(suchstandKlartext('vorlaeufig')).toMatch(/vorläufig/);
   });
 
   it('Begriffe aus dem Vokabular mit pref_label_de', () => {
