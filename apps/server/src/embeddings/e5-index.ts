@@ -40,6 +40,8 @@ export interface E5Analyse {
 export interface E5Index {
   modelId: string;
   pruefsumme: string;
+  /** Number of texts encoded while building (0 when every vector came precomputed). */
+  neuBerechnet: number;
   analyse(text: string): Promise<E5Analyse>;
   vektoren(): E5Vektoren;
 }
@@ -94,6 +96,7 @@ export async function buildE5Index(encoder: TextEncoder, data: Pick<FmtData, 'ba
   return {
     modelId: encoder.modelId,
     pruefsumme: encoder.pruefsumme,
+    neuBerechnet: fehlend.length,
     async analyse(text: string): Promise<E5Analyse> {
       const t0 = Date.now();
       if (!text || !text.trim()) return { zielart: [], methods: {}, werte: {}, dauerMs: 0 };

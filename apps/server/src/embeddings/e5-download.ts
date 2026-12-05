@@ -1,0 +1,55 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
+import type { ReadableStream as WebStream } from 'node:stream/web';
+import { E5_DATEIEN, type E5Variante } from './e5.js';
+
+type Abruf = (url: string) => Promise<{ ok: boolean; status: number; body?: unknown; arrayBuffer(): Promise<ArrayBuffer> }>;
+
+export interface DownloadOptionen {
+  /** Hugging Face repository in the Transformers.js ONNX layout (default Xenova/multilingual-e5-small, MIT). */
+  modelId?: string;
+  /** Branch or commit of the repository (default main). */
+  revision?: string;
+  abruf?: Abruf;
+  log?: (zeile: string) => void;
+}
+
+/** Files E5 needs for one variant. */
+export const e5Dateien = (variante: E5Variante) => ['config.json', 'tokenizer.json', 'tokenizer_config.json', E5_DATEIEN[variante]];
+
+const vorhanden = (datei: string) => fs.existsSync(datei) && fs.statSync(datei).size > 50;
+
+/** True when every file of the variant is there. */
+export const e5Vollstaendig = (dir: string, variante: E5Variante) => e5Dateien(variante).every((f) => vorhanden(path.join(dir, f)));
+
+/**
+ * Downloads the missing files of a variant. Each file goes to a temporary name first and is renamed when complete,
+ * so an interrupted download never looks like a model.
+ */
+export async function ladeE5Herunter(dir: string, variante: E5Variante, o: DownloadOptionen = {}): Promise<void> {
+  const modelId = o.modelId || 'Xenova/multilingual-e5-small';
+  const revision = o.revision || 'main';
+  const abruf: Abruf = o.abruf || ((url) => fetch(url, { redirect: 'follow' }));
+  for (const name of e5Dateien(variante)) {
+    const ziel = path.join(dir, name);
+    if (vorhanden(ziel)) continue;
+    fs.mkdirSync(path.dirname(ziel), { recursive: true });
+    const url = `https://huggingface.co/${modelId}/resolve/${revision}/${name}`;
+    o.log?.(`E5: lade ${name} …`);
+    const res = await abruf(url);
+    if (!res.ok) throw new Error(`HTTP ${res.status} beim Laden von ${url}`);
+    const tmp = `${ziel}.teil`;
+    try {
+      // The model file is large: streamed to disk instead of held in memory.
+      if (res.body) await pipeline(Readable.fromWeb(res.body as WebStream), fs.createWriteStream(tmp));
+      else fs.writeFileSync(tmp, Buffer.from(await res.arrayBuffer()));
+      fs.renameSync(tmp, ziel);
+    } catch (err) {
+      fs.rmSync(tmp, { force: true });
+      throw err;
+    }
+    o.log?.(`E5: ${name} gespeichert (${(fs.statSync(ziel).size / 1024 / 1024).toFixed(1)} MB)`);
+  }
+}

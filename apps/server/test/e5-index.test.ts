@@ -124,4 +124,17 @@ describe('E5 laden', () => {
     expect(r.zielart).toHaveLength(9);
     expect(Object.keys(r.werte).length).toBeGreaterThan(20);
   });
+
+  it('legt selbst berechnete Vektoren neben dem Modell ab und nutzt sie beim nächsten Start', async () => {
+    const { ladeE5 } = await import('../src/embeddings/e5-laden.js');
+    const modell = fs.mkdtempSync(path.join(os.tmpdir(), 'e5-modell-'));
+    fs.cpSync(MINI, modell, { recursive: true });
+    const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'e5-dist-'));
+    const env = { FMT_E5_MODEL_DIR: modell, FMT_E5_DTYPE: 'q8' };
+    const erster = await ladeE5(dist, data, env, () => {});
+    expect(erster!.neuBerechnet).toBe(e5Texte(data).length);
+    expect(fs.existsSync(path.join(modell, 'fmt-vektoren.q8.json'))).toBe(true);
+    const zweiter = await ladeE5(dist, data, env, () => {});
+    expect(zweiter!.neuBerechnet).toBe(0);
+  });
 });

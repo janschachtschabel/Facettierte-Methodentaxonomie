@@ -30,6 +30,10 @@ LABEL org.opencontainers.image.source="https://github.com/janschachtschabel/Face
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=8080
+# E5 (multilingual-e5-small, fp32) is not part of the image: the server downloads it in the background at the first
+# start into the volume /app/models and keeps answering meanwhile (FMT_E5_DOWNLOAD=0 or FMT_E5_MODEL_DIR=none turn it off).
+ENV FMT_E5_DOWNLOAD=1
+ENV FMT_E5_DTYPE=fp32
 ENV HOST=0.0.0.0
 
 COPY --from=builder /app/package.json ./

@@ -12,7 +12,10 @@ const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
 async function main() {
   const distDataDir = process.env.FMT_DATA_DIR || path.join(ROOT, 'dist-data');
   const store = loadCatalogStore(distDataDir);
-  store.e5 = await ladeE5(distDataDir, store.data);
+  // In the background, as in the HTTP server; log lines go to stderr (stdout belongs to the protocol).
+  void ladeE5(distDataDir, store.data, process.env, (z) => console.error(`[FMT] ${z}`)).then((index) => {
+    store.e5 = index;
+  });
   // stdout belongs to the protocol; errors of the tools go to stderr.
   const server = createFmtMcpServer(store, undefined, { log: { error: (obj, msg) => console.error(msg ?? '', obj) } });
   const transport = new StdioServerTransport();

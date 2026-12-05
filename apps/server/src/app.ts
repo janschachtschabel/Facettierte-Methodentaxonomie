@@ -31,14 +31,20 @@ export interface BuildAppOptions {
   logger?: boolean;
   /** Ziel der Logzeilen (Standard: stdout); z. B. für Tests. */
   logStream?: NodeJS.WritableStream;
-  /** E5 index to use instead of loading the model (tests); null turns E5 off. */
+  /** E5 index to use instead of loading the model in the background (tests); null turns E5 off. */
   e5?: E5Index | null;
 }
 
 export async function buildApp(options: BuildAppOptions): Promise<FastifyInstance & { fmtStore: CatalogStore }> {
   const config = options.config ?? loadConfig();
   const store = loadCatalogStore(options.distDataDir);
-  store.e5 = options.e5 !== undefined ? options.e5 : await ladeE5(options.distDataDir, store.data);
+  // E5 loads in the background (a missing model may be downloaded first): the server answers at once with the
+  // rules and Model2Vec/BM25, and uses E5 as soon as it is ready.
+  if (options.e5 !== undefined) store.e5 = options.e5;
+  else
+    void ladeE5(options.distDataDir, store.data).then((index) => {
+      store.e5 = index;
+    });
 
   const trustProxy =
     typeof config.trustProxy === 'number'
