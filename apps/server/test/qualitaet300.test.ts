@@ -13,7 +13,7 @@ import { ladeFaelle300, pruefe300, type Ergebnis300 } from './qualitaet300/pruef
  * Experiment 8/19, Sprechen 6/21, Sicherheit 16/24, ohne Schrift 1/7, Stufenverstöße nach heutigen Daten 48.
  */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const GRENZEN = { stufe: 294, fach: 282, zeit: 296, fehlbesetztHoechstens: 381, experiment: 15, sprechen: 18, sicherheit: 22, ohneSchrift: 5 };
+const GRENZEN = { stufe: 294, fach: 282, zeit: 296, fehlbesetztHoechstens: 373, experiment: 15, sprechen: 18, sicherheit: 22, ohneSchrift: 5 };
 
 describe('Test 300: Planungsqualität ohne LLM', () => {
   let app: FastifyInstance;

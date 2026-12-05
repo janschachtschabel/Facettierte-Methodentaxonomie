@@ -141,6 +141,7 @@
     "massiert"
   ],
   "ungeeignetBeiStufe": [
+    "sek1",
     "sek2",
     "berufsbildung",
     "hochschule",
@@ -148,7 +149,7 @@
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Oberstufe wirkt sie kindlich.",
+      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Sekundarstufe wirkt sie kindlich.",
       "grundlage": "S"
     }
   }

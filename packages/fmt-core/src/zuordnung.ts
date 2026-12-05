@@ -2792,9 +2792,6 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         list(a.raumzeit).some((r) => r === 'distanz' || r === 'asynchron') ||
         /\b(?:digital\w*|online|internet|app|apps)\b/.test(currentRawText) ||
         KI_ALS_WERKZEUG.test(currentRawText);
-      // Test 300 (2026-12-05): "Künstliche Intelligenz und Verantwortung" or "KI" as the topic planned AI methods without
-      // devices. An AI method fills a step only when AI is asked for as a tool.
-      currentKiAsked = list(a.ansatz).includes('digital-ki') || KI_ALS_WERKZEUG.test(currentRawText);
       const fromText = (feld: string) => (given(anfrage[feld]) ? undefined : gelesen.erkannt.find((e) => e.feld === feld));
       const guessedFn = Boolean(fromText('lernfunktion')?.beleg.startsWith('semantisch'));
       // The topic names the subject only by a topic word: no subject in the request, none from the core's detector, no
@@ -2807,6 +2804,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         !given(anfrage.fach) &&
         !(fachText && !fachText.beleg.startsWith('Thema:'));
       currentGuessedAnsatz = Boolean(fromText('ansatz')?.beleg.startsWith('semantisch'));
+      // Test 300 (2026-12-05): "Künstliche Intelligenz und Verantwortung" or "KI" as the topic planned AI methods without
+      // devices. An AI method fills a step only when AI is asked for as a tool; an approach only guessed from the topic
+      // words ("semantisch: Digitales & KI-gestütztes Lernen") does not ask for it.
+      currentKiAsked = (list(a.ansatz).includes('digital-ki') && !currentGuessedAnsatz) || KI_ALS_WERKZEUG.test(currentRawText);
       // "… mit anschließender Leistungskontrolle, 45 Minuten" plans a lesson that ends with a check, not the check alone.
       const checkInLesson = Boolean(fromText('liefert')) && given(a.zeitMin) && Number(a.zeitMin) >= 30;
       // "Lesen üben, 45 min" names an activity for the whole lesson; only a phase word ("Einstieg", "Sicherung") asks for one phase.
