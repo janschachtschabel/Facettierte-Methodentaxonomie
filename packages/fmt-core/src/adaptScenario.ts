@@ -484,6 +484,60 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
     signalLabel: 'Förderbedarf Lernen'
   },
   {
+    // Test 300 (2026-12-05, Fall 4): Rechenschwäche als eigene Teilgruppe, nicht als allgemeiner Förderbedarf Lernen.
+    id: 'dyskalkulie',
+    label: 'Dyskalkulie & Rechenschwäche',
+    re: /\b(?:dyskalkul\w*|rechenschw[aä]ch\w*|rechenst[oö]rung\w*)/i,
+    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:dyskalkul\w*|rechenschw[aä]ch\w*)/i,
+    selectedValues: {
+      'foerderbedarf-lernen': 'foerderbedarf-lernen-leicht',
+      strukturierung: 'strukturierung-stark',
+      denkverarbeitung: 'denkverarbeitung-langsam'
+    },
+    kern: ['foerderbedarf-lernen-leicht', 'strukturierung-stark'],
+    signalLabel: 'Dyskalkulie / Rechenschwäche'
+  },
+  {
+    // Test 300 (Fälle 287, 261): der Förderschwerpunkt als Gruppe; eine Fallvignette „zu einem Kind mit …“ ist ein Inhalt.
+    id: 'emotional-sozial',
+    label: 'Emotional-soziale Entwicklung & Verlässlichkeit',
+    re: /(?<!\bzu\s+einem\s+kind\s+mit\s+(?:f[oö]rderbedarf\s+)?)\b(?:emotional\w*[-\s]+(?:und\s+)?soziale?\w*\s+entwicklung|f[oö]rderschwerpunkt\s+ese\b|verhaltensauff[aä]llig\w*|geringe\w*\s+frustrationstoleranz)/i,
+    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus|jungen|m[aä]dchen)?\s*(?:mit\s+)?(?:verhaltensauff[aä]llig\w*)/i,
+    selectedValues: {
+      'foerderbedarf-emotional-sozial': 'foerderbedarf-emotional-sozial-deutlich',
+      strukturierung: 'strukturierung-stark'
+    },
+    kern: ['foerderbedarf-emotional-sozial-deutlich'],
+    signalLabel: 'Förderschwerpunkt emotional-soziale Entwicklung'
+  },
+  {
+    // Test 300 (Fall 286): Lernende, die mit Unterstützter Kommunikation (Talker, Gebärden, Symbolkarten) arbeiten.
+    id: 'unterstuetzte-kommunikation',
+    label: 'Unterstützte Kommunikation',
+    re: /\b(?:unterst[uü]tzte\w*\s+kommunikation|mit\s+uk\b|talker\w*|nicht\s*sprechend\w*|mutismus|mutistisch\w*)/i,
+    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:arbeiten\s+)?(?:mit\s+)?(?:uk\b|unterst[uü]tzte\w*\s+kommunikation|talker)/i,
+    selectedValues: {
+      'foerderbedarf-sprache': 'foerderbedarf-sprache-erheblich',
+      ausdrucksfaehigkeit: 'ausdrucksfaehigkeit-eingeschraenkt'
+    },
+    kern: ['foerderbedarf-sprache-erheblich'],
+    signalLabel: 'Unterstützte Kommunikation'
+  },
+  {
+    // Test 300 (Fall 286): Förderschwerpunkt geistige Entwicklung als Merkmal der Gruppe (keine eigene Bildungsstufe, Jan 2026-11-25).
+    id: 'geistige-entwicklung',
+    label: 'Geistige Entwicklung & Elementarisierung',
+    re: /\b(?:f[oö]rder(?:schule|schwerpunkt)\s+geistige\w*\s+entwicklung|geistige\w*\s+(?:behinderung|beeintr[aä]cht\w*)|trisomie\s*21|down-?syndrom)/i,
+    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:geistige\w*\s+(?:behinderung|beeintr[aä]cht\w*)|trisomie|down)/i,
+    selectedValues: {
+      'foerderbedarf-geistig': 'foerderbedarf-geistig-deutlich',
+      strukturierung: 'strukturierung-stark',
+      denkverarbeitung: 'denkverarbeitung-langsam'
+    },
+    kern: ['foerderbedarf-geistig-deutlich'],
+    signalLabel: 'Förderschwerpunkt geistige Entwicklung'
+  },
+  {
     id: 'vorwissen-gering',
     label: 'Geringes Vorwissen (Basis)',
     re: /\b(?:(?:sehr\s+)?(?:gering\w*|wenig|kaum|fehlend\w*)\s+(?:vorwissen|vorkenntnis\w*|vorerfahrung\w*)|einsteiger\w*|grundlagenbedarf|basisunterst[uü]tz\w*)/i,
@@ -528,8 +582,8 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   {
     id: 'motorik',
     label: 'Körperlich-motorische Unterstützung',
-    re: new RegExp(String.raw`\b(?:motorisch\w*|feinmotorik|k[oö]rperlich\w*\s+(?:beeintr[aä]cht\w*|einschr[aä]nk\w*|f[oö]rderbedarf)|schreibmotorik)|${ROLLSTUHL_LERNENDE}`, 'i'),
-    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:motorisch\w*|k[oö]rperlich\w*)/i,
+    re: new RegExp(String.raw`\b(?:motorisch\w*|feinmotori\w*|grobmotori\w*|k[oö]rperlich\w*\s+(?:beeintr[aä]cht\w*|einschr[aä]nk\w*|f[oö]rderbedarf)|schreibmotorik)|${ROLLSTUHL_LERNENDE}`, 'i'),
+    countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:(?:fein|grob)?motorisch\w*|k[oö]rperlich\w*)/i,
     selectedValues: {
       'foerderbedarf-koerperlich': 'foerderbedarf-koerperlich-deutlich',
       'zeitliche-verfuegbarkeit': 'zeitliche-verfuegbarkeit-eingeschraenkt'
@@ -540,7 +594,7 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
   {
     id: 'hoeren',
     label: 'Hörbeeinträchtigung (visuelle Sicherung)',
-    re: /\b(?:h[oö]rbeeintr[aä]cht\w*|schwerh[oö]rig\w*|geh[oö]rlos\w*|h[oö]rsch[aä]dig\w*)/i,
+    re: /\b(?:h[oö]rbeeintr[aä]cht\w*|h[oö]rbehinder\w*|schwerh[oö]rig\w*|geh[oö]rlos\w*|h[oö]rsch[aä]dig\w*|f[oö]rderschule\s+h[oö]ren)/i,
     countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:h[oö]rbeeintr[aä]cht\w*|schwerh[oö]rig\w*)/i,
     selectedValues: {
       'foerderbedarf-hoeren': 'foerderbedarf-hoeren-beeintraechtigung'
@@ -552,7 +606,7 @@ const SUBGROUP_PATTERNS: SubgroupPattern[] = [
     id: 'sehen',
     label: 'Sehbeeinträchtigung (Kontrast & Audio)',
     // „der blinde Fleck“ (Biologie) ist keine Sehbeeinträchtigung.
-    re: /\b(?:sehbeeintr[aä]cht\w*|sehbehindert\w*|blind(?!e[nrs]?\s+fleck)\w*|sehschw[aä]ch\w*)/i,
+    re: /\b(?:sehbeeintr[aä]cht\w*|sehbehinder\w*|blind(?!e[nrs]?\s+fleck)\w*|sehschw[aä]ch\w*|f[oö]rderschule\s+sehen)/i,
     countRe: /(\d{1,2})\s*(?:kinder|sch[uü]ler\w*|lernende\w*|sus)?\s*(?:mit\s+)?(?:sehbeeintr[aä]cht\w*|sehbehindert\w*)/i,
     selectedValues: {
       'foerderbedarf-sehen': 'foerderbedarf-sehen-deutlich'
