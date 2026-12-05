@@ -1,0 +1,784 @@
+{
+  "kennung": "lernspiel",
+  "name": "Lernspiel",
+  "alternativnamen": [
+    "Lerndomino",
+    "Lernmemory"
+  ],
+  "kurzbeschreibung": "Lernende üben oder wiederholen Stoff in einem Regelspiel (z. B. Memory, Domino, Brett-, Karten- oder Würfelspiel), dessen Spielzüge nur mit einer fachlichen Leistung gelingen.",
+  "status_2_1": "entwurf",
+  "suchfaehig": "nein",
+  "korrekturen": [],
+  "zusammenfuehrung": null,
+  "merkmale": [
+    {
+      "merkmal": "F14",
+      "wert": {
+        "min": 2,
+        "max": 36
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#gruppeMin/gruppeMax",
+      "kraft": "hart",
+      "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)"
+    },
+    {
+      "merkmal": "F37",
+      "wert": {
+        "art": "duration.active",
+        "min_s": 600,
+        "max_s": 1800
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#dauerMin/dauerMax",
+      "kraft": "hart",
+      "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+    },
+    {
+      "merkmal": "F40",
+      "wert": "cap.work_surface",
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#raumbedarf",
+      "kraft": "hart"
+    },
+    {
+      "merkmal": "F18",
+      "wert": "paar",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#interaktion"
+    },
+    {
+      "merkmal": "F18",
+      "wert": "kleingruppe (ohne Struktur)",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#interaktion"
+    },
+    {
+      "merkmal": "F19",
+      "wert": "austausch",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#interaktion",
+      "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen"
+    },
+    {
+      "merkmal": "F24",
+      "wert": "repr.symbolic",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#repraesentation"
+    },
+    {
+      "merkmal": "F24",
+      "wert": "repr.iconic",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#repraesentation"
+    },
+    {
+      "merkmal": "F24",
+      "wert": "repr.enactive",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#repraesentation"
+    },
+    {
+      "merkmal": "F26",
+      "wert": "space.co_located",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#raumzeit"
+    },
+    {
+      "merkmal": "F27",
+      "wert": "timing.simultaneous",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#raumzeit"
+    },
+    {
+      "merkmal": "F48",
+      "wert": "knowledge.factual",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#aufgabe"
+    },
+    {
+      "merkmal": "F48",
+      "wert": "knowledge.procedural",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#aufgabe"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "legacy_learning_functions",
+        "wert_2_1": "konsolidierung"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#lernfunktion",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "icap",
+        "wert_2_1": "aktiv"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#engagement",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "world_reference",
+        "wert_2_1": "gegenstand"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#weltbezug",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "world_reference",
+        "wert_2_1": "andere"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#weltbezug",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "guidance_profile",
+        "wert_2_1": "explizit"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#anleitung",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F46",
+      "wert": {
+        "granularitaet": "activity",
+        "reichweite_2_1": "r2"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#reichweite"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.organization",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#steuerung.organisation",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.path",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#steuerung.lernweg",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.content",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#steuerung.inhalt",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#steuerung.sozial",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.assessment",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#steuerung.bewertung",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F18",
+      "wert": {
+        "groesse": {
+          "min": 2,
+          "max": 4
+        }
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#teamMin/teamMax",
+      "hinweis": "Größe der Arbeitsgruppe; bindet nur, wenn die Lehrkraft sie festlegt oder sie geprüft ist"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "differentiation_dimensions",
+        "wert": "diff.macro",
+        "wert_2_1": "makro"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#adaptivitaet",
+      "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "differentiation_dimensions",
+        "wert": "diff.content",
+        "wert_2_1": "diff-inhalt"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#adaptivitaet",
+      "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "sequencing_patterns",
+        "wert": "seq.instruction_first",
+        "wert_2_1": "instruktion-vor-problem"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#sequenz"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "learning_states",
+        "wert": "state.initial_unsecured",
+        "wert_2_1": "erstwissen-ungesichert",
+        "lage": "vorher"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#vorbedingung",
+      "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "learning_states",
+        "wert": "state.knowledge_consolidated",
+        "wert_2_1": "wissen-konsolidiert",
+        "lage": "nachher"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:lernspiel.json#nachbedingung",
+      "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.recall",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.execute_procedure",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.give_feedback",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F10",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F30",
+      "wert": "evidence.response",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F31",
+      "wert": {
+        "source_ref": "peer",
+        "recipient_ref": "lernende",
+        "target_ref": "antwort"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    }
+  ],
+  "vorschlaege_2_2": null,
+  "evidenz": [
+    {
+      "grad": "C",
+      "befund": "Verbreitete Praxis vor allem in Primarstufe und Fremdsprachenunterricht; zu analogen Lernspielen im Unterricht liegen nur wenige und uneinheitliche kontrollierte Studien vor.",
+      "geltung": "Praxisliteratur, vor allem Primarstufe und Sekundarstufe I",
+      "quelle": "Einsiedler 1999",
+      "richtung_vorschlag": "gemischt",
+      "review": "unreviewed"
+    },
+    {
+      "grad": "B",
+      "befund": "Wiederholtes Abrufen aus dem Gedächtnis mit Rückmeldung festigt Wissen besser als erneutes Lesen. Das Lernspiel nutzt dieses Prinzip nur, wenn der Spielzug tatsächlich einen Abruf verlangt.",
+      "geltung": "Abrufübung allgemein, Schule und Hochschule; nicht am Spielformat selbst untersucht",
+      "quelle": "Roediger & Karpicke 2006; Adesope, Trevisan & Sundararajan 2017",
+      "richtung_vorschlag": "unklar",
+      "review": "unreviewed"
+    }
+  ],
+  "operativ": [
+    {
+      "variant_id": "lernspiel",
+      "pattern_id": "lernspiel",
+      "granularity": "activity",
+      "source_refs": [
+        "repo:lernspiel.json"
+      ],
+      "label": "Lernspiel",
+      "facts": [
+        {
+          "key": "actions",
+          "value": [
+            {
+              "actor": "learners",
+              "action": "act.recall",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.execute_procedure",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.give_feedback",
+              "object": "param:gegenstand"
+            }
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "grouping",
+          "value": [
+            "austausch",
+            "kleingruppe-unstrukturiert",
+            "nur-gruppe",
+            "partner"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:lernspiel.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "allowed_contexts",
+          "value": [
+            "praesenz",
+            "synchron"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:lernspiel.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "methods",
+          "value": [
+            "funktion:konsolidierung",
+            "darstellung:symbolisch",
+            "darstellung:ikonisch",
+            "darstellung:enaktiv"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:lernspiel.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "choice_options",
+          "value": [
+            "reihenfolge"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04",
+            "repo:lernspiel.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "ai_use",
+          "value": false,
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:lernspiel.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "evidence_channels",
+          "value": [
+            "response"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04",
+            "repo:lernspiel.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "scope_complete",
+          "value": true,
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:lernspiel.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "material_types",
+          "value": [],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:lernspiel.json"
+          ],
+          "coverage": "complete"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "lernspiel:zeit",
+          "key": "available_time_seconds",
+          "operator": "ge",
+          "expected": 600,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:lernspiel.json"
+          ]
+        },
+        {
+          "id": "lernspiel:gruppe-max",
+          "key": "participants",
+          "operator": "le",
+          "expected": 36,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:lernspiel.json"
+          ]
+        },
+        {
+          "id": "lernspiel:gruppe-min",
+          "key": "participants",
+          "operator": "ge",
+          "expected": 2,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:lernspiel.json"
+          ]
+        },
+        {
+          "id": "lernspiel:raum-schreibplatz",
+          "key": "resource_capabilities",
+          "operator": "contains",
+          "expected": "schreibplatz",
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:lernspiel.json"
+          ]
+        }
+      ],
+      "coverage": {
+        "key": "scope_complete",
+        "value": true,
+        "scope": {},
+        "state": "known",
+        "review": "unreviewed",
+        "source_refs": [
+          "methodendatenbank:3.0"
+        ],
+        "coverage": "complete"
+      },
+      "_vorbereitung": 30
+    }
+  ],
+  "kuration_offen": [
+    "Neu aufgenommen am 2026-12-04: Beschreibung von einer KI verfasst und von einer zweiten KI geprüft, fachlich noch nicht geprüft",
+    "F14 Obergrenze prüfen (Verdacht Standardwert)",
+    "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+    "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+  ],
+  "komposition": {
+    "konstitutiv": [],
+    "kernkomponenten_vorschlag": [
+      {
+        "kennung": "fachlicher-spielzug",
+        "name": "Jeder Spielzug verlangt eine fachliche Leistung (abrufen, zuordnen, rechnen, formulieren)",
+        "review": "unreviewed"
+      },
+      {
+        "kennung": "regelwerk",
+        "name": "Einfaches Regelwerk mit Spielziel, das in zwei Minuten erklärt ist",
+        "review": "unreviewed"
+      },
+      {
+        "kennung": "loesungskontrolle",
+        "name": "Lösungskontrolle im Spiel (Rückseite, Lösungskarte, Mitspielende)",
+        "review": "unreviewed"
+      }
+    ],
+    "plaetze": [],
+    "rahmen": null,
+    "schritte_2_1": [
+      "Spielmaterial je Gruppe ausgeben und die Regeln an einem Beispielzug zeigen",
+      "In Gruppen von zwei bis vier Personen spielen; jeder Zug wird mit Lösungskarte oder durch die Mitspielenden geprüft",
+      "Falsch gelöste Karten gehen zurück ins Spiel und kommen erneut an die Reihe",
+      "Die Lehrkraft beobachtet, welche Aufgaben häufig misslingen",
+      "Kurze Auswertung: Was war schwierig, was muss noch geübt werden?"
+    ],
+    "variantennamen_2_1": [
+      "Lernende stellen die Spielkarten selbst her und spielen das Spiel einer anderen Gruppe",
+      "Kooperative Fassung: die Gruppe spielt gemeinsam gegen die Zeit statt gegeneinander",
+      "Kettendomino mit der ganzen Klasse („Ich habe …, wer hat …?“)"
+    ]
+  },
+  "ki_kuration": {
+    "status": "ki_geprueft",
+    "review": "unreviewed",
+    "pruefung": "ki_pruefung_2026-12-04",
+    "pruefer": "KI (keine Fachperson, K-3)",
+    "baustein_3_2_2": {
+      "handlungen": [
+        "act.recall",
+        "act.execute_procedure",
+        "act.give_feedback"
+      ],
+      "braucht": [],
+      "sozialform": [
+        "paar",
+        "kleingruppe (ohne Struktur)"
+      ],
+      "gruppe": {
+        "min": 2,
+        "max": 36
+      },
+      "dauer": {
+        "min": 10,
+        "typisch": 20
+      },
+      "ressourcen": {
+        "cap.work_surface": {
+          "menge": 1,
+          "je": "gruppe"
+        }
+      },
+      "granularitaet": "activity"
+    },
+    "schritte_3_2_5": [
+      {
+        "nr": 1,
+        "text": "Die Lehrkraft gibt das Spielmaterial aus und zeigt die Regeln an einem Beispielzug",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 2,
+        "text": "In Gruppen spielen; jeder Zug verlangt das Abrufen, Zuordnen oder Lösen einer Aufgabe",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.execute_procedure"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 3,
+        "text": "Jeden Zug mit Lösungskarte oder durch die Mitspielenden prüfen; falsch gelöste Karten kommen erneut an die Reihe",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.give_feedback",
+          "act.compare"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 4,
+        "text": "Kurz auswerten, welche Aufgaben schwierig waren und was noch geübt werden muss",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      }
+    ],
+    "suche_3_2_6": {
+      "zweck_bewertung": false,
+      "feine_lernhandlungen": []
+    }
+  },
+  "ergaenzung": {
+    "stand": "2026-12-04",
+    "grund": "Fehlte im Katalog (Abgleich mit einer Methodenliste von 500 Begriffen); Aufnahme entschieden von Jan Schachtschabel am 2026-12-04",
+    "verfasst": "KI (keine Fachperson)",
+    "pruefung": "ki_pruefung_2026-12-04"
+  }
+}

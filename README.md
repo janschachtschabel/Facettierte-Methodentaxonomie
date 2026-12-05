@@ -11,8 +11,8 @@ Eine offene, maschinenlesbare **Datenbank für 307 Unterrichtsmethoden und 4 Hil
 
 ## Funktionsumfang
 
-- **FMT 3.0 (aktueller Stand):** 55 Merkmale in sechs Sichten, 36 Vokabulare, Methodendatenbank 3.0 mit qualifizierten Aussagen (Wert, Rolle, Kraft, Geltung, Prüfstand, Herkunft) zu 311 Einträgen (307 Methoden, 4 Hilfen). Die Methodensuche nach dem Eingabevertrag ordnet jede Methode in eine Zusageklasse ein (gestützt, gestützt mit Vorbehalt, zu klären, Idee, Konflikt) und nennt offene Punkte und die nächste Rückfrage; dazu die Binnendifferenzierung nach E50/F50. Alle Katalogaussagen sind ungeprüft, bis die Kuration läuft; die App gibt keine Planzusage. REST unter `/api/v3`, fünf MCP-Werkzeuge `fmt3_*`. Design: [docs/superpowers/specs/2026-12-02-fmt3-design.md](docs/superpowers/specs/2026-12-02-fmt3-design.md), Abnahme: [docs/fmt3/ABNAHME.md](docs/fmt3/ABNAHME.md).
-- **Methodenkatalog (307 Methoden, 4 Hilfen, 36 SKOS-Vokabulare):** Kuratierte Kernbausteine + breit gestreute Ersterfassungen über alle 12 didaktischen Ansätze, Granularitätsebenen (`R1`–`R4`) und Facetten – jeweils mit vollständigem 13-Facetten-Profil, 5-Achsen-Steuerungsprofil, Durchführungsschritten, Kernkomponenten, Qualitätsrisiken, Evidenzgrad (mit Geltung & Gegenposition), Piktogramm, Mini-Ablaufgrafik und geprüften freien Quellen.
+- **FMT 3.0 (aktueller Stand):** 55 Merkmale in sechs Sichten, 36 Vokabulare, Methodendatenbank 3.0 mit qualifizierten Aussagen (Wert, Rolle, Kraft, Geltung, Prüfstand, Herkunft) zu 345 Einträgen (341 Methoden, 4 Hilfen). Die Methodensuche nach dem Eingabevertrag ordnet jede Methode in eine Zusageklasse ein (gestützt, gestützt mit Vorbehalt, zu klären, Idee, Konflikt) und nennt offene Punkte und die nächste Rückfrage; dazu die Binnendifferenzierung nach E50/F50. Alle Katalogaussagen sind ungeprüft, bis die Kuration läuft; die App gibt keine Planzusage. REST unter `/api/v3`, fünf MCP-Werkzeuge `fmt3_*`. Design: [docs/superpowers/specs/2026-12-02-fmt3-design.md](docs/superpowers/specs/2026-12-02-fmt3-design.md), Abnahme: [docs/fmt3/ABNAHME.md](docs/fmt3/ABNAHME.md).
+- **Methodenkatalog (341 Methoden, 4 Hilfen, 36 SKOS-Vokabulare):** Kuratierte Kernbausteine + breit gestreute Ersterfassungen über alle 12 didaktischen Ansätze, Granularitätsebenen (`R1`–`R4`) und Facetten – jeweils mit vollständigem 13-Facetten-Profil, 5-Achsen-Steuerungsprofil, Durchführungsschritten, Kernkomponenten, Qualitätsrisiken, Evidenzgrad (mit Geltung & Gegenposition), Piktogramm, Mini-Ablaufgrafik und geprüften freien Quellen.
 - **Zero-LLM-First (`< 5 ms`, 0 € Betriebskosten):**
   - Facettierte Suche, 5-Stufen-Zuordnung (`lesen()` + `zuordnen()`), 13-Regeln-Validator (`R-00`–`R-12`), Binnendifferenzierungsmatrix (115 Variablen × 172 Maßnahmen), 7 druckfertige Material-Strukturvorlagen und hybride Freitext-Klassifikation (`POST /api/v1/classify`, `POST /api/v1/plan`) laufen **komplett ohne Sprachmodell**.
   - Optionales statisches deutsches Bildungs-Embedding (**`JanSchachtschabel/m2v-qwen3-4b-256-edu`**, Apache-2.0) direkt in reinem Node.js ohne Python/ONNX nachladbar (`npm run download:m2v`).
@@ -93,7 +93,7 @@ git clone https://github.com/janschachtschabel/Facettierte-Methodentaxonomie.git
 cd Facettierte-Methodentaxonomie
 
 npm ci
-npm run build      # baut @fmt/core, dist-data/ (311 Einträge: 307 Methoden und 4 Hilfen, 36 SKOS-Vokabulare), @fmt/web und @fmt/server
+npm run build      # baut @fmt/core, dist-data/ (345 Einträge: 341 Methoden und 4 Hilfen, 36 SKOS-Vokabulare), @fmt/web und @fmt/server
 npm test           # führt alle 1607 automatisierten Tests aus (Kern 986, Server 274, Web 347)
 
 # Optional: lokale Konfiguration anlegen (wird beim Start automatisch aus ./.env geladen)
@@ -291,7 +291,7 @@ Erlaubte Werte stehen als Enum im Tool-Schema. `match_scenario` liefert im Modus
 
 **Die 20 Tools** (`/mcp` und `stdio`; 1–15 Ablaufplanung, 16–20 FMT 3.0):
 
-1. `search_methods` – Facettierte Suche im Katalog (307 Methoden und 4 Hilfen): Freitext, 13 Facetten, Fach bzw. Fachbereich, Zeit, Gruppengröße, Technik, Evidenzgrad, Bedarf, Eintragsart sowie Kette (`zieltyp`) und Kettenschritt (`kettenschritt`); Treffer mit Bedarf, Eignung, Evidenzbezug und `einordnung`
+1. `search_methods` – Facettierte Suche im Katalog (341 Methoden und 4 Hilfen): Freitext, 13 Facetten, Fach bzw. Fachbereich, Zeit, Gruppengröße, Technik, Evidenzgrad, Bedarf, Eintragsart sowie Kette (`zieltyp`) und Kettenschritt (`kettenschritt`); Treffer mit Bedarf, Eignung, Evidenzbezug und `einordnung`
 2. `get_method` – Vollständiger Eintrag einer Methode oder Hilfe: 13-Facetten-Profil, Durchführung, Schnittstellen, Kernkomponenten, Risiken, Bedarf, Eignung, Evidenz mit Geltung und Evidenzbezug, Quellen und `einordnung` (Kettenschritte)
 3. `compare_methods` – Vergleicht zwei Einträge Facette für Facette, dazu Eintragsart, Bedarf, Eignung und Evidenzbezug (`unterschiede`, `verglichen`)
 4. `match_scenario` – Deterministische 5-Stufen-Zuordnung für eine Phase oder einen geprüften Ablauf mit `pflichtangaben`, `regelmeldungen`, `begleitstrang` und `planungsprofil`
@@ -343,7 +343,7 @@ Die Planungswerkzeuge (`match_scenario` im Modus `ablauf`, `build_scenario_plan`
 
 ## Architektur, Verzeichnisse & Skripte
 
-- `data/` – Single Source of Truth unter **CC BY 4.0** (`meta.json`, `vocab.json`, `ketten.json`, `crosswalk/`, `beispiele/`, `bausteine/*.json` mit **311 Einträgen**: 307 Methoden und 4 Hilfen), dazu die Regelsätze `regeln.json` (Passungsregeln), `teilgruppen.json` (Tausch oder Hilfe), `planungsprofile.json` und `weiterleitungen.json`
+- `data/` – Single Source of Truth unter **CC BY 4.0** (`meta.json`, `vocab.json`, `ketten.json`, `crosswalk/`, `beispiele/`, `bausteine/*.json` mit **345 Einträgen**: 341 Methoden und 4 Hilfen), dazu die Regelsätze `regeln.json` (Passungsregeln), `teilgruppen.json` (Tausch oder Hilfe), `planungsprofile.json` und `weiterleitungen.json`
 - `data/crosswalk/oeh-faecher.json` – Erkennungsschicht: 70 OEH-Schulfächer und 344 Hochschulfächer (Destatis) mit Zuordnung zu den acht FMT-Fachbereichen. Ein im Text genanntes Fach liefert Fachbereich und OEH-Kennung; an Methoden hängen keine Einzelfächer.
 - `data/fmt3/` – FMT 3.0: Taxonomie (Merkmale, Sichten), Vokabulare, Methodendatenbank 3.0 (`methoden/<kennung>.json`), Regeln (Eingabevertrag, Suchregeln, Oberflächentexte, Baukastenregeln, Abnahmefälle), Schemas und Beispiele
 - `packages/fmt-core/` – Abhängigkeitsfreier TypeScript-Kern (`validate`, `suche`, `zuordnung`, `semantic`, `differentiationMatrix`; unter `src/fmt3/` Suche, Prüfer und Binnendifferenzierung von FMT 3.0) & Artefakt-Generator (`dist-data/`)

@@ -73,4 +73,6 @@ describe('Untergrenzen (Stand 2026-12-04)', () => {
   });
 });
 
-const UNTERGRENZEN = { gefunden: 765, erfundenHoechstens: 33, fachnamen: 77, ausWerten: 147, ausText: 159 };
+// ausText 159 → 158 (2026-12-04, 35 neue Methoden): drei Fälle „untersuchen/messen“ bekommen statt der Computersimulation
+// das Gedankenexperiment (ohne act.investigate), drei andere Fälle werden dafür gültig; ausWerten bleibt bei 147.
+const UNTERGRENZEN = { gefunden: 765, erfundenHoechstens: 33, fachnamen: 77, ausWerten: 147, ausText: 158 };

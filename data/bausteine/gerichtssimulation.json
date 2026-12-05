@@ -1,0 +1,176 @@
+{
+  "status": "entwurf",
+  "kennung": "gerichtssimulation",
+  "name": "Gerichtssimulation",
+  "kurzbeschreibung": "Lernende spielen als Gericht, Anklage, Verteidigung, Angeklagte und Zeugen eine Verhandlung zu einem realen oder historischen Fall durch, fällen ein begründetes Urteil und vergleichen es mit der tatsächlichen Entscheidung.",
+  "alternativname": [
+    "Gerichtsverhandlung spielen",
+    "Moot Court"
+  ],
+  "piktogramm": "debatte",
+  "ansatz": [
+    "spiel-simulation",
+    "diskurs"
+  ],
+  "fachbereich": [
+    "gesellschaft"
+  ],
+  "schriftbedarf": [
+    "liest"
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Moot Court",
+      "url": "https://de.wikipedia.org/wiki/Moot_Court",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Mock trial (englisch)",
+      "url": "https://en.wikipedia.org/wiki/Mock_trial",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Frech, Siegfried; Kuhn, Hans-Werner; Massing, Peter (Hrsg.) (2004): Methodentraining für den Politikunterricht. Schwalbach am Taunus: Wochenschau Verlag",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r3",
+  "lernfunktion": [
+    "anwendung",
+    "verstehen",
+    "problemloesen"
+  ],
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "gesellschaft",
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "makro",
+    "diff-prozess"
+  ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "prozessebene",
+    "formativ"
+  ],
+  "interaktion": [
+    "kleingruppe-kooperativ",
+    "plenum-lernendengeleitet"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator",
+    "coach",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "einstellungen",
+    "afb2",
+    "afb3",
+    "fall",
+    "simulation"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
+  "vorbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "nachbedingung": [
+    "transfer-gezeigt",
+    "lernen-reflektiert"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "fallakte",
+      "name": "Fallakte mit Sachverhalt, Zeugenaussagen und den einschlägigen Rechtsnormen"
+    },
+    {
+      "kennung": "prozessrollen",
+      "name": "Prozessrollen und fester Verhandlungsablauf (Anklage, Beweisaufnahme, Plädoyers, Beratung, Urteil)"
+    },
+    {
+      "kennung": "urteil",
+      "name": "Begründetes Urteil des gespielten Gerichts und Vergleich mit der realen Entscheidung"
+    }
+  ],
+  "dauerMin": 90,
+  "dauerMax": 180,
+  "problem": "Recht erscheint Lernenden als Sammlung von Paragrafen; wie aus einem strittigen Sachverhalt in einem geregelten Verfahren ein begründetes Urteil wird, bleibt unanschaulich.",
+  "durchfuehrung": [
+    "Fall und Verfahrensablauf vorstellen; Rollen für Gericht, Anklage, Verteidigung, Angeklagte, Zeugen und Prozessbeobachtung verteilen",
+    "Rollengruppen arbeiten die Fallakte durch und bereiten Anklage, Verteidigung, Aussagen, Fragen und Beobachtungsaufträge vor",
+    "Verhandlung spielen: Eröffnung und Anklage, Vernehmung der Angeklagten und Zeugen, Plädoyers",
+    "Das Gericht berät sich, verkündet das Urteil und begründet es",
+    "Rollen ablegen; Verfahren, Argumente und Urteil auswerten und mit der tatsächlichen Entscheidung und Rechtslage vergleichen"
+  ],
+  "material": [
+    "Fallakte mit Sachverhalt und Aussagen",
+    "Rollenkarten",
+    "Auszüge der einschlägigen Gesetze",
+    "Ablaufplan der Verhandlung und Beobachtungsbögen"
+  ],
+  "raumhinweis": "Tische als Gerichtssaal stellen: Richterbank, Anklage, Verteidigung, Zeugenplatz, Zuschauerreihen",
+  "gruppeMin": 10,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 5,
+  "vorbereitungMin": 90,
+  "technik": "t-keine",
+  "internet": false,
+  "variante": [
+    "Historisches Tribunal zu einem geschichtlichen Fall mit Quellen als Beweismitteln",
+    "Zivil- oder arbeitsrechtlicher Streitfall statt Strafprozess",
+    "Besuch einer echten Verhandlung vor oder nach der Simulation"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-1"
+  ],
+  "hinweis": "Der Fall muss rechtlich offen genug sein, dass beide Seiten tragfähige Argumente haben. Gegenüber der Pro-Contra-Debatte ist das Verfahren durch Prozessrollen und Beweisaufnahme geregelt und endet mit einem Urteil nach Rechtsnormen statt mit einer Abstimmung; gegenüber dem Planspiel bleibt es bei einem einzelnen Fall und einer Verhandlung ohne mehrere Spielrunden.",
+  "qualitaetsrisiko": [
+    "Die Verhandlung gerät nach dem Vorbild von Fernsehformaten zur Show, die Rechtsnormen spielen keine Rolle",
+    "Zuschauende ohne Beobachtungsauftrag bleiben unbeteiligt",
+    "Der Vergleich mit der realen Rechtslage unterbleibt, sodass falsche Vorstellungen vom Verfahren bestehen bleiben"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Verbreitete Praxis in politischer Bildung und Rechtskunde sowie als Moot Court in der Juristenausbildung; Erfahrungsberichte und einzelne Evaluationen, keine belastbare kontrollierte Studienlage zur Methode selbst",
+      "quelle": "Frech, Kuhn & Massing 2004",
+      "geltung": "Sekundarstufe, Berufsbildung und Hochschule (Rechtswissenschaft)"
+    }
+  ],
+  "plot": {
+    "x": 0.42,
+    "y": 2.85
+  }
+}

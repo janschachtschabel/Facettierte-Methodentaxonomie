@@ -10,6 +10,10 @@ import { erstelleRegeln } from '../src/regeln.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const D = loadFmtData(path.resolve(HERE, '..', '..', '..', 'data'));
+/** Neue Methoden der App vom 2026-12-04 (data/fmt3/ergaenzungen): jünger als die Fixtures der Durchsicht. */
+const ERGAENZUNGEN = new Set(
+  (JSON.parse(fs.readFileSync(path.resolve(HERE, '..', '..', '..', 'data', 'fmt3', 'ergaenzungen', 'ergaenzungen.json'), 'utf8')) as { reihenfolge: string[] }).reihenfolge
+);
 /** Old room fields before Durchsicht 1 (lernort, raum), kept as a test fixture for plausibility checks. */
 const ALT = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'vor-durchsicht-1.json'), 'utf8')) as Record<
   string,
@@ -74,9 +78,9 @@ describe('FMT 2.0: Daten nach Durchsicht 1', () => {
     expect(ohne).toEqual(BEWUSST_LEER);
     // The other values of D1 (AFB, structure, authenticity) stay untouched. The fixture predates the eleven entries
     // adopted after Tor D3 (Task D7); exactly those have no row and are left out of the comparison.
-    expect(D.bausteine.filter((b) => !ALT[b.kennung]).map((b) => b.kennung).sort()).toEqual([...NEU_D3].sort());
+    expect(D.bausteine.filter((b) => !ALT[b.kennung] && !ERGAENZUNGEN.has(b.kennung)).map((b) => b.kennung).sort()).toEqual([...NEU_D3].sort());
     for (const b of D.bausteine) {
-      if (NEU_D3.includes(b.kennung)) continue;
+      if (NEU_D3.includes(b.kennung) || ERGAENZUNGEN.has(b.kennung)) continue;
       const rest = (x: string[]) => x.filter((y) => !WISSENSARTEN.includes(y));
       expect(rest(b.aufgabe || []), b.kennung).toEqual(rest(ALT[b.kennung].aufgabe));
     }

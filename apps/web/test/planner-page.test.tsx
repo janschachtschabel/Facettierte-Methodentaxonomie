@@ -17,6 +17,9 @@ const validator = createValidator(DATA);
 const labels = new Map<string, string>();
 for (const s of BUNDLE.schemes) for (const w of s.werte || (s.gruppen || []).flatMap((g) => g.werte)) labels.set(`${s.id}:${w.id}`, w.label);
 
+/** Text as a literal regular expression (method names may contain brackets). */
+const wortlich = (t: string) => t.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
 const CATALOG = {
   bundle: BUNDLE,
   meta: null,
@@ -722,7 +725,7 @@ describe('Schritt 5: Entwurf mit sieben Kernfeldern nach Planungsprofil (Paket D
     propose('Englisch Klasse 5, Wortschatz Tiere, 45 Minuten, soziales Lernen stärken');
     const strang = (CATALOG.matcher.zuordnen({ text: 'Englisch Klasse 5, Wortschatz Tiere, 45 Minuten, soziales Lernen stärken' }) as { begleitstrang?: Array<{ name: string; dauerMin: number }> }).begleitstrang![0];
     const box = screen.getByRole('region', { name: 'Begleitziele' });
-    expect(within(box).getByText(new RegExp(`Vorschlag: ${strang.name}, ${strang.dauerMin} min am Ende`))).toBeTruthy();
+    expect(within(box).getByText(new RegExp(`Vorschlag: ${wortlich(strang.name)}, ${strang.dauerMin} min am Ende`))).toBeTruthy();
     expect(within(box).getByText(/Ein Vorschlag zum Übernehmen/)).toBeTruthy();
     // Nothing is taken over until you click.
     const rows = () => within(screen.getByRole('table')).getAllByRole('row').length;
@@ -734,7 +737,7 @@ describe('Schritt 5: Entwurf mit sieben Kernfeldern nach Planungsprofil (Paket D
 
     zuSchritt(4);
     const mat = screen.getByRole('region', { name: 'Begleitstrang für Begleitziele' });
-    expect(within(mat).getAllByText(new RegExp(strang.name)).length).toBeGreaterThan(0);
+    expect(within(mat).getAllByText(new RegExp(wortlich(strang.name))).length).toBeGreaterThan(0);
     fireEvent.click(within(mat).getByRole('button', { name: `${strang.name} als Material anhängen` }));
     expect(within(screen.getByRole('region', { name: 'Begleitstrang für Begleitziele' })).getByRole('button', { name: `Material zu ${strang.name} zurücknehmen` })).toBeTruthy();
 

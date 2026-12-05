@@ -234,7 +234,7 @@ function Fmt3Teil({ origin }: { origin: string }) {
         <code>fmt3_</code> auf demselben Server erreichbar (Adresse oben im Abschnitt MCP-Server).
       </p>
       <p style={{ maxWidth: 'var(--prosa)' }} aria-label="Stand FMT 3.0">
-        Stand: 55 Merkmale in sechs Sichten, 54 Vokabulare und 311 Einträge (307 Methoden, 4 Hilfen). Der MCP-Server bietet
+        Stand: 55 Merkmale in sechs Sichten, 54 Vokabulare und 345 Einträge (341 Methoden, 4 Hilfen). Der MCP-Server bietet
         20 Werkzeuge: 15 für die Ablaufplanung und 5 für FMT 3.0 (<code>fmt3_*</code>). Alle Katalogaussagen sind ungeprüft,
         bis die Kuration läuft.
       </p>

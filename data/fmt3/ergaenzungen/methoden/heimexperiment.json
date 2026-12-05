@@ -1,0 +1,824 @@
+{
+  "kennung": "heimexperiment",
+  "name": "Heimexperiment",
+  "alternativnamen": [
+    "Küchenexperiment",
+    "Hausexperiment"
+  ],
+  "kurzbeschreibung": "Lernende führen zu Hause mit ungefährlichen Alltagsmaterialien einen Versuch durch, dokumentieren ihn mit Foto oder Protokoll und bringen ihre Ergebnisse zur gemeinsamen Auswertung in die Stunde ein.",
+  "status_2_1": "entwurf",
+  "suchfaehig": "nein",
+  "korrekturen": [],
+  "zusammenfuehrung": null,
+  "merkmale": [
+    {
+      "merkmal": "F14",
+      "wert": {
+        "min": 1,
+        "max": 40
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#gruppeMin/gruppeMax",
+      "kraft": "hart"
+    },
+    {
+      "merkmal": "F37",
+      "wert": {
+        "art": "duration.active",
+        "min_s": 1800,
+        "max_s": 5400
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#dauerMin/dauerMax",
+      "kraft": "hart",
+      "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+    },
+    {
+      "merkmal": "F39",
+      "wert": {
+        "termine_min": 2
+      },
+      "rolle": "hinweis",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#termineMin",
+      "hinweis": "Mindestzahl der Termine; ein notwendiger Abstand ist nicht belegt"
+    },
+    {
+      "merkmal": "F18",
+      "wert": "einzeln",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#interaktion"
+    },
+    {
+      "merkmal": "F18",
+      "wert": "plenum (lehrergeleitet)",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#interaktion"
+    },
+    {
+      "merkmal": "F24",
+      "wert": "repr.enactive",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#repraesentation"
+    },
+    {
+      "merkmal": "F24",
+      "wert": "repr.iconic",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#repraesentation"
+    },
+    {
+      "merkmal": "F24",
+      "wert": "repr.symbolic",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#repraesentation"
+    },
+    {
+      "merkmal": "F26",
+      "wert": "space.distributed",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#raumzeit"
+    },
+    {
+      "merkmal": "F27",
+      "wert": "timing.independent",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#raumzeit"
+    },
+    {
+      "merkmal": "F26",
+      "wert": "space.co_located",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#raumzeit"
+    },
+    {
+      "merkmal": "F27",
+      "wert": "timing.simultaneous",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#raumzeit"
+    },
+    {
+      "merkmal": "F48",
+      "wert": "knowledge.conceptual",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#aufgabe"
+    },
+    {
+      "merkmal": "F48",
+      "wert": "knowledge.procedural",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#aufgabe"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "legacy_learning_functions",
+        "wert_2_1": "orientierung"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#lernfunktion",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "legacy_learning_functions",
+        "wert_2_1": "anwendung"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#lernfunktion",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "icap",
+        "wert_2_1": "aktiv"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#engagement",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "icap",
+        "wert_2_1": "konstruktiv"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#engagement",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "world_reference",
+        "wert_2_1": "gegenstand"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#weltbezug",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "world_reference",
+        "wert_2_1": "selbst"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#weltbezug",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "guidance_profile",
+        "wert_2_1": "geleitet"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#anleitung",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F46",
+      "wert": {
+        "granularitaet": "activity",
+        "reichweite_2_1": "r2"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#reichweite"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.organization",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#steuerung.organisation",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.path",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#steuerung.lernweg",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.content",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#steuerung.inhalt",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.sole",
+        "halter": [
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#steuerung.sozial",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.assessment",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#steuerung.bewertung",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "differentiation_dimensions",
+        "wert": "diff.pace",
+        "wert_2_1": "diff-tempo"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#adaptivitaet",
+      "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "differentiation_dimensions",
+        "wert": "diff.product",
+        "wert_2_1": "diff-produkt"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#adaptivitaet",
+      "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "learning_states",
+        "wert": "state.solution_attempts",
+        "wert_2_1": "loesungsversuche",
+        "lage": "nachher"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#nachbedingung",
+      "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "learning_states",
+        "wert": "state.initial_unsecured",
+        "wert_2_1": "erstwissen-ungesichert",
+        "lage": "nachher"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#nachbedingung",
+      "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.investigate",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.observe",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.describe",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F10",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F30",
+      "wert": "evidence.work_sample",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F31",
+      "wert": {
+        "source_ref": "lehrkraft",
+        "recipient_ref": "lernende",
+        "target_ref": "versuchsprotokoll"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F33",
+      "wert": {
+        "activity_ref": "auswertung",
+        "purpose": "mitgebrachte Ergebnisse in der Stunde vergleichen und deuten"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F39",
+      "wert": {
+        "termine_min": 2
+      },
+      "rolle": "hinweis",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F49",
+      "wert": {
+        "kind": "context.actual",
+        "reference_practice": "naturwissenschaftliches Experiment",
+        "relevant_deviations": "Alltagsmaterialien zu Hause, ohne Aufsicht und ohne Laborausstattung"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F51",
+      "wert": {
+        "sectors": [
+          "sector.school"
+        ]
+      },
+      "rolle": "hinweis",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F52",
+      "wert": {
+        "local_label": "Naturwissenschaften"
+      },
+      "rolle": "hinweis",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    }
+  ],
+  "vorschlaege_2_2": null,
+  "evidenz": [
+    {
+      "grad": "C",
+      "befund": "Verbreitete fachdidaktische Praxis; keine kontrollierte Studie zur Methode selbst",
+      "geltung": "Naturwissenschaftlicher Unterricht in Primar- und Sekundarstufe; deutschsprachige Praxisliteratur",
+      "quelle": "Praxisliteratur zu Freihand- und Hausexperimenten, z. B. Hilscher 2004",
+      "richtung_vorschlag": "unklar",
+      "review": "unreviewed"
+    }
+  ],
+  "operativ": [
+    {
+      "variant_id": "heimexperiment",
+      "pattern_id": "heimexperiment",
+      "granularity": "activity",
+      "source_refs": [
+        "repo:heimexperiment.json"
+      ],
+      "label": "Heimexperiment",
+      "facts": [
+        {
+          "key": "actions",
+          "value": [
+            {
+              "actor": "learners",
+              "action": "act.investigate",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.observe",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.describe",
+              "object": "param:gegenstand"
+            }
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "grouping",
+          "value": [
+            "einzel",
+            "plenum-lehrergeleitet"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:heimexperiment.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "allowed_contexts",
+          "value": [
+            "asynchron",
+            "distanz",
+            "praesenz",
+            "synchron"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:heimexperiment.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "methods",
+          "value": [
+            "funktion:orientierung",
+            "funktion:anwendung",
+            "darstellung:enaktiv",
+            "darstellung:ikonisch",
+            "darstellung:symbolisch"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:heimexperiment.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "choice_options",
+          "value": [
+            "reihenfolge"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04",
+            "repo:heimexperiment.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "ai_use",
+          "value": false,
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:heimexperiment.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "evidence_channels",
+          "value": [
+            "work_sample"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04",
+            "repo:heimexperiment.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "scope_complete",
+          "value": true,
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:heimexperiment.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "material_types",
+          "value": [],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:heimexperiment.json"
+          ],
+          "coverage": "complete"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "heimexperiment:zeit",
+          "key": "available_time_seconds",
+          "operator": "ge",
+          "expected": 1800,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:heimexperiment.json"
+          ]
+        },
+        {
+          "id": "heimexperiment:gruppe-max",
+          "key": "participants",
+          "operator": "le",
+          "expected": 40,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:heimexperiment.json"
+          ]
+        }
+      ],
+      "coverage": {
+        "key": "scope_complete",
+        "value": true,
+        "scope": {},
+        "state": "known",
+        "review": "unreviewed",
+        "source_refs": [
+          "methodendatenbank:3.0"
+        ],
+        "coverage": "complete"
+      },
+      "_vorbereitung": 30
+    }
+  ],
+  "kuration_offen": [
+    "Neu aufgenommen am 2026-12-04: Beschreibung von einer KI verfasst und von einer zweiten KI geprüft, fachlich noch nicht geprüft",
+    "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+    "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+  ],
+  "komposition": {
+    "konstitutiv": [],
+    "kernkomponenten_vorschlag": [
+      {
+        "kennung": "alltagsmaterial",
+        "name": "Ungefährliche, überall verfügbare Alltagsmaterialien",
+        "review": "unreviewed"
+      },
+      {
+        "kennung": "dokumentation",
+        "name": "Dokumentation mit Foto oder Protokoll",
+        "review": "unreviewed"
+      },
+      {
+        "kennung": "auswertung",
+        "name": "Gemeinsame Auswertung der mitgebrachten Ergebnisse in der Stunde",
+        "review": "unreviewed"
+      }
+    ],
+    "plaetze": [],
+    "rahmen": null,
+    "schritte_2_1": [
+      "Versuchsauftrag, Beobachtungsfrage und Sicherheitsregeln in der Stunde klären",
+      "Versuch zu Hause mit Alltagsmaterialien durchführen",
+      "Aufbau und Beobachtung mit Foto oder Protokoll festhalten",
+      "Ergebnisse in der Stunde vergleichen, Abweichungen klären und fachlich deuten"
+    ],
+    "variantennamen_2_1": [
+      "Langzeitversuch über mehrere Tage, etwa Keimung oder Kristallzucht",
+      "Abgabe als kurzes Video statt Protokoll",
+      "Versuch zu zweit mit geteilter Dokumentation"
+    ]
+  },
+  "ki_kuration": {
+    "status": "ki_geprueft",
+    "review": "unreviewed",
+    "pruefung": "ki_pruefung_2026-12-04",
+    "pruefer": "KI (keine Fachperson, K-3)",
+    "baustein_3_2_2": {
+      "handlungen": [
+        "act.investigate",
+        "act.observe",
+        "act.describe"
+      ],
+      "braucht": [
+        "cap.read_content"
+      ],
+      "sozialform": [
+        "einzeln",
+        "plenum (lehrergeleitet)"
+      ],
+      "gruppe": {
+        "min": 1,
+        "max": 40
+      },
+      "dauer": {
+        "min": 30,
+        "typisch": 60
+      },
+      "granularitaet": "sequence",
+      "produziert": [
+        {
+          "id": "versuchsprotokoll",
+          "reichweite": "eigen"
+        }
+      ]
+    },
+    "schritte_3_2_5": [
+      {
+        "nr": 1,
+        "text": "Versuchsauftrag, Beobachtungsfrage und Sicherheitsregeln in der Stunde klären",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch",
+          "act.ask"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 2,
+        "text": "Versuch zu Hause mit Alltagsmaterialien durchführen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate",
+          "act.observe"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 3,
+        "text": "Aufbau und Beobachtung mit Foto oder Protokoll festhalten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 4,
+        "text": "Ergebnisse in der Stunde vergleichen, Abweichungen klären und fachlich deuten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      }
+    ],
+    "suche_3_2_6": {
+      "zweck_bewertung": false,
+      "feine_lernhandlungen": []
+    }
+  },
+  "ergaenzung": {
+    "stand": "2026-12-04",
+    "grund": "Fehlte im Katalog (Abgleich mit einer Methodenliste von 500 Begriffen); Aufnahme entschieden von Jan Schachtschabel am 2026-12-04",
+    "verfasst": "KI (keine Fachperson)",
+    "pruefung": "ki_pruefung_2026-12-04"
+  }
+}

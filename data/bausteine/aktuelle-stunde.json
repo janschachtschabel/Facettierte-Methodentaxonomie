@@ -1,0 +1,158 @@
+{
+  "status": "entwurf",
+  "kennung": "aktuelle-stunde",
+  "name": "Aktuelle Stunde",
+  "alternativname": [
+    "Nachrichtenrunde",
+    "Zeitungsrunde"
+  ],
+  "kurzbeschreibung": "Lernende stellen reihum in einem festen, wiederkehrenden Zeitfenster eine selbst gewählte aktuelle Nachricht vor, ordnen sie ein und leiten ein kurzes Gespräch der Klasse dazu.",
+  "piktogramm": "diskurs",
+  "ansatz": [
+    "diskurs"
+  ],
+  "fachbereich": [
+    "gesellschaft"
+  ],
+  "quellen": [
+    {
+      "titel": "Sander, W. & Pohl, K. (Hrsg.) (2022): Handbuch politische Bildung. 5. Auflage. Wochenschau Verlag",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Wehling, H.-G. (1977): Konsens à la Beutelsbach? In: Schiele, S. & Schneider, H. (Hrsg.): Das Konsensproblem in der politischen Bildung. Klett",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
+      "url": "https://www.bpb.de/lernen/",
+      "quelltyp": "institution"
+    }
+  ],
+  "reichweite": "r1",
+  "lernfunktion": [
+    "orientierung",
+    "verstehen"
+  ],
+  "engagement": [
+    "aktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gesellschaft",
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lernende",
+    "sozial": "geteilt",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar"
+  ],
+  "interaktion": [
+    "plenum-lernendengeleitet"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "fakten",
+    "einstellungen",
+    "afb2",
+    "authentisch"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "problem-erschlossen"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "ritual",
+      "name": "Festes, wiederkehrendes Zeitfenster mit rotierender Zuständigkeit"
+    },
+    {
+      "kennung": "einordnung",
+      "name": "Nachricht wird zusammengefasst und eingeordnet, nicht nur vorgelesen"
+    },
+    {
+      "kennung": "gespraechsleitung",
+      "name": "Die vorstellende Person leitet das Anschlussgespräch"
+    }
+  ],
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "problem": "Das Tagesgeschehen kommt im Fachunterricht kaum vor, und Lernende üben selten, Nachrichten auszuwählen, zusammenzufassen und einzuordnen.",
+  "durchfuehrung": [
+    "Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle",
+    "Sie fassen die Nachricht in wenigen Minuten zusammen (wer, was, wo, wann, warum) und nennen die Quelle",
+    "Sie ordnen die Nachricht ein: Hintergrund, Betroffene, Bezug zum Unterricht oder zur eigenen Lebenswelt",
+    "Sie stellen der Klasse eine Gesprächsfrage und leiten das kurze Gespräch",
+    "Die Lehrkraft ergänzt oder berichtigt Sachverhalte und hält offene Fragen für den Unterricht fest"
+  ],
+  "material": [
+    "Terminliste mit den Zuständigen",
+    "Leitfragen-Karte für Zusammenfassung und Einordnung",
+    "Optional Projektion für Schlagzeile, Bild oder Karte"
+  ],
+  "gruppeMin": 8,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "variante": [
+    "Nachrichtenrunde in Kleingruppen, eine Gruppe stellt je Termin vor",
+    "Wochenrückblick mit drei Schlagzeilen statt einer Nachricht",
+    "Themengebundene Runde, etwa nur Wirtschafts- oder Wissenschaftsnachrichten"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11"
+  ],
+  "hinweis": "Gemeint ist das Unterrichtsritual, nicht die parlamentarische Aktuelle Stunde. Kontroverse Themen bleiben im Gespräch kontrovers (Beutelsbacher Konsens); Auswahlkriterien und Quellenprüfung vorher einführen.",
+  "qualitaetsrisiko": [
+    "Nachricht wird nur nacherzählt, Einordnung und Gespräch entfallen",
+    "Auswahl bleibt bei Sensations- und Unglücksmeldungen",
+    "Belastende Nachrichten werden ohne Auffangen besprochen"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Verbreitete Praxis im Politik- und Sachunterricht; keine kontrollierte Studie zur Methode selbst.",
+      "quelle": "Praxisberichte aus Politik- und Sachunterricht; keine Wirksamkeitsstudie bekannt",
+      "geltung": "Schule und Berufsschule, DACH"
+    },
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Ein offenes Gesprächsklima zu politischen und gesellschaftlichen Streitfragen hängt in den internationalen Vergleichsstudien mit höherem politischem Wissen und höherer Beteiligungsbereitschaft zusammen; die Befunde sind korrelativ.",
+      "quelle": "Torney-Purta et al. 2001 (IEA Civic Education Study); Schulz et al. 2018 (ICCS 2016)",
+      "geltung": "Sekundarstufe I, international"
+    }
+  ],
+  "plot": {
+    "x": 0.5,
+    "y": 2.2
+  },
+  "technik": "t-keine",
+  "internet": false,
+  "sequenz": []
+}

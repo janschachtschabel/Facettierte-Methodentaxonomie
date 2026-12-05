@@ -10,7 +10,7 @@ const F3 = loadFmt3Data(DATA);
 const T = F3.typisierung!;
 
 describe('Typisierung 3.2.9: Daten', () => {
-  it('lädt fünf Vokabulare und alle 314 Methoden, alles unreviewed', () => {
+  it('lädt fünf Vokabulare und alle 314 gelieferten Methoden und die 35 Ergänzungen der App, alles unreviewed', () => {
     expect(T.version).toBe('3.2.9');
     expect(T.vokabulare.map((v) => [v.id, v.terms.length])).toEqual([
       ['instrument_classes', 3],
@@ -19,7 +19,7 @@ describe('Typisierung 3.2.9: Daten', () => {
       ['sequence_approaches', 11],
       ['design_problems', 47]
     ]);
-    expect(Object.keys(T.methoden)).toHaveLength(314);
+    expect(Object.keys(T.methoden)).toHaveLength(314 + 35);
     expect(F3.methoden.every((m) => T.methoden[m.kennung])).toBe(true);
     expect(Object.values(T.methoden).every((t) => t.review === 'unreviewed' && t.zwecke.length >= 1 && t.zwecke.length <= 3)).toBe(true);
   });

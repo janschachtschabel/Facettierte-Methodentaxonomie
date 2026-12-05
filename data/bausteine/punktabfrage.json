@@ -1,0 +1,146 @@
+{
+  "status": "entwurf",
+  "kennung": "punktabfrage",
+  "name": "Punktabfrage",
+  "alternativname": [
+    "Klebepunkte",
+    "Dot Voting",
+    "Mehrpunktabfrage"
+  ],
+  "kurzbeschreibung": "Lernende gewichten gesammelte Themen, Fragen oder Vorschläge, indem sie einen oder mehrere Klebepunkte verteilen, und machen so die Prioritäten der Gruppe auf einen Blick sichtbar.",
+  "piktogramm": "visualisierung",
+  "ansatz": [
+    "visualisierung",
+    "diagnose-feedback"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "quellen": [
+    {
+      "titel": "Klebert, K., Schrader, E. & Straub, W. G. (2002): ModerationsMethode. Das Standardwerk. Windmühle",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Seifert, J. W. (2011): Visualisieren, Präsentieren, Moderieren. Gabal",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r1",
+  "lernfunktion": [
+    "orientierung"
+  ],
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "selbst",
+    "andere"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "geteilt",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "feedback": [
+    "unmittelbar",
+    "diagnostisch"
+  ],
+  "interaktion": [
+    "einzel",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "einstellungen",
+    "metakognitiv",
+    "afb1"
+  ],
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [],
+  "kernkomponente": [
+    {
+      "kennung": "liste",
+      "name": "Sichtbare Liste klar getrennter Optionen"
+    },
+    {
+      "kennung": "punktbudget",
+      "name": "Festes Punktbudget je Person (ein Punkt oder mehrere)"
+    },
+    {
+      "kennung": "rangfolge",
+      "name": "Auszählen zu einer Rangfolge, die das weitere Vorgehen bestimmt"
+    }
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "problem": "Aus vielen gesammelten Themen oder Vorschlägen soll schnell und ohne lange Aussprache sichtbar werden, was der Gruppe am wichtigsten ist.",
+  "durchfuehrung": [
+    "Optionen gut lesbar untereinander an Tafel oder Pinnwand schreiben, Doppelungen zusammenfassen",
+    "Entscheidungsfrage und Regel nennen: Zahl der Punkte, ob mehrere Punkte auf eine Option erlaubt sind",
+    "Alle kleben ihre Punkte, möglichst gleichzeitig und ohne Absprache",
+    "Punkte auszählen, Rangfolge notieren, Auffälligkeiten kurz besprechen",
+    "Festhalten, wie mit dem Ergebnis weitergearbeitet wird"
+  ],
+  "material": [
+    "Klebepunkte oder Stifte",
+    "Tafel, Pinnwand oder Plakat mit den Optionen"
+  ],
+  "raumhinweis": "Frei zugängliche Tafel, Pinnwand oder Wandfläche",
+  "gruppeMin": 4,
+  "gruppeMax": 60,
+  "vorbereitungMin": 3,
+  "variante": [
+    "Einpunktabfrage auf einer Skala oder in einem Koordinatenfeld als Stimmungsbild",
+    "Verdeckte Abfrage: Tafel umdrehen oder Punkte erst auf Zuruf gleichzeitig kleben",
+    "Digitale Punktvergabe auf einem geteilten Board"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3"
+  ],
+  "hinweis": "Faustregel für das Punktbudget: etwa die Hälfte der Optionen, höchstens fünf Punkte. Abgrenzung: Die Pinnwandmoderation sammelt und ordnet Karten, die Punktabfrage gewichtet das Gesammelte; das Zielscheiben-Feedback bewertet Unterricht nach festen Kriterien; die Live-Abstimmung prüft Fachfragen mit richtigen und falschen Antworten.",
+  "qualitaetsrisiko": [
+    "Offenes Kleben erzeugt Mitläufereffekte: frühe Punkte ziehen weitere an",
+    "Ähnliche Optionen teilen sich die Punkte und fallen gemeinsam zurück",
+    "Ergebnis wird als Mehrheitsbeschluss behandelt, obwohl es nur ein Meinungsbild ist"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Standardtechnik der Moderationsmethode; verbreitete Praxis, keine kontrollierte Studie zur Lernwirkung.",
+      "quelle": "Klebert, Schrader & Straub 2002; Seifert 2011",
+      "geltung": "Schule, Hochschule, Erwachsenenbildung, DACH"
+    }
+  ],
+  "plot": {
+    "x": 0.74,
+    "y": 1.15
+  },
+  "technik": "t-keine",
+  "internet": false,
+  "sequenz": []
+}

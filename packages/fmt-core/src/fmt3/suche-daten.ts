@@ -16,14 +16,15 @@ import type { Fmt3Eingabevertrag } from './vertrag.js';
 export interface Fmt3SuchdatenQuelle {
   eingabevertrag: unknown;
   vokabulare: { id: string; terms: { id: string }[] }[];
-  methoden: { kennung: string; name?: string; alternativnamen?: string[]; operativ?: unknown[]; aufgegangenIn?: string }[];
+  methoden: { kennung: string; name?: string; alternativnamen?: string[]; operativ?: unknown[]; aufgegangenIn?: string; ergaenzung?: unknown }[];
   kuratiert?: Partial<Fmt3Kuration> | null;
 }
 
 export interface Fmt3SuchdatenOptionen {
   /**
    * Auch die Varianten aufgegangener Methoden (Zusammenführung, `aufgegangenIn`) aufnehmen. Nur für die Abnahme gegen
-   * den vollständigen gelieferten Katalog (Goldtest); die App führt aufgegangene Methoden nicht mehr.
+   * den vollständigen gelieferten Katalog (Goldtest); die App führt aufgegangene Methoden nicht mehr. Ergänzungen der App
+   * (`ergaenzung`) gehören nicht zur Lieferung und fehlen dann.
    */
   mitAufgegangenen?: boolean;
 }
@@ -42,6 +43,7 @@ export function suchdatenAusFmt3(
   /** Je behaltener Methode die Namen der in sie aufgegangenen (nur im produktiven Aufbau). */
   const alteNamen = new Map<string, string[]>();
   for (const m of quelle.methoden) {
+    if (m.ergaenzung && optionen.mitAufgegangenen) continue;
     if (m.aufgegangenIn && !optionen.mitAufgegangenen) {
       const namen = [m.name, ...(m.alternativnamen ?? [])].filter((n): n is string => typeof n === 'string' && n.length > 0);
       alteNamen.set(m.aufgegangenIn, [...(alteNamen.get(m.aufgegangenIn) ?? []), ...namen]);

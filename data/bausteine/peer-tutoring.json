@@ -1,0 +1,176 @@
+{
+  "status": "entwurf",
+  "kennung": "peer-tutoring",
+  "name": "Peer-Tutoring",
+  "kurzbeschreibung": "Lernende üben einen bereits eingeführten Stoff in festen Tutor-Tutand-Paaren: Eine Person stellt die Aufgaben und korrigiert nach einer festen Routine, die andere antwortet, dann wechseln die Rollen.",
+  "alternativname": [
+    "Peer-Teaching",
+    "Tutorensystem",
+    "Lernpatenschaft"
+  ],
+  "piktogramm": "kooperativ",
+  "ansatz": [
+    "kooperativ",
+    "uebung"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "quellen": [
+    {
+      "titel": "Cohen, P. A., Kulik, J. A. & Kulik, C.-L. C. (1982): Educational outcomes of tutoring: A meta-analysis of findings. American Educational Research Journal 19(2)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Greenwood, C. R., Delquadri, J. C. & Hall, R. V. (1989): Longitudinal effects of classwide peer tutoring. Journal of Educational Psychology 81(3)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Fuchs, D., Fuchs, L. S., Mathes, P. G. & Simmons, D. C. (1997): Peer-Assisted Learning Strategies: Making classrooms more responsive to diversity. American Educational Research Journal 34(1)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Topping, K. J. (1996): The effectiveness of peer tutoring in further and higher education: A typology and review of the literature. Higher Education 32(3)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Leung, K. C. (2015): Preliminary empirical model of crucial determinants of best practice for peer tutoring on academic achievement. Journal of Educational Psychology 107(2)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "konsolidierung",
+    "verstehen"
+  ],
+  "engagement": [
+    "aktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "andere"
+  ],
+  "anleitung": [
+    "explizit",
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "makro",
+    "diff-inhalt"
+  ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr",
+    "formativ"
+  ],
+  "interaktion": [
+    "partner"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "fakten",
+    "prozeduren",
+    "afb1",
+    "afb2",
+    "wohlstrukturiert"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
+  "vorbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "nachbedingung": [
+    "wissen-konsolidiert",
+    "prozedur-gelaeufig"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "feste-paare-rollenwechsel",
+      "name": "Feste Paare mit Tutor- und Tutandenrolle und Rollenwechsel nach festgelegter Zeit"
+    },
+    {
+      "kennung": "korrekturroutine",
+      "name": "Eingeübte Korrekturroutine: Fehler benennen, richtige Lösung zeigen, Aufgabe erneut lösen lassen"
+    },
+    {
+      "kennung": "loesungsmaterial",
+      "name": "Aufgaben mit Lösungen in der Hand der tutorierenden Person"
+    }
+  ],
+  "dauerMin": 15,
+  "dauerMax": 30,
+  "problem": "In der Übungsphase kommt die einzelne Person im Klassenverband selten zu Wort und erhält kaum sofortige Rückmeldung auf ihre Antworten.",
+  "durchfuehrung": [
+    "Rollen und Korrekturroutine an einem Beispielpaar vormachen und einüben",
+    "Feste Paare bilden und Aufgabenmaterial mit Lösungen ausgeben",
+    "Tutorin oder Tutor stellt Aufgaben, die andere Person antwortet; bei Fehlern greift die Korrekturroutine",
+    "Auf Signal nach etwa zehn Minuten die Rollen tauschen",
+    "Paare notieren hartnäckige Fehler; die Lehrkraft greift diese im Plenum auf"
+  ],
+  "material": [
+    "Aufgabenkarten oder Aufgabenblatt mit Lösungen",
+    "Karte mit der Korrekturroutine",
+    "Timer oder Signal für den Rollenwechsel"
+  ],
+  "raumhinweis": "Paare sitzen nebeneinander oder gegenüber; die Lehrkraft geht herum und hört zu",
+  "gruppeMin": 2,
+  "gruppeMax": 40,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 20,
+  "technik": "t-keine",
+  "internet": false,
+  "variante": [
+    "Klassenweites Peer-Tutoring (CWPT): alle Paare arbeiten gleichzeitig, Punkte für richtige Antworten fließen in zwei Klassenteams",
+    "PALS: leistungsgemischte Lesepaare mit den Schritten Partnerlesen, Zusammenfassen von Abschnitten und Vorhersagen",
+    "Altersübergreifend: ältere Lernende tutorieren jüngere, hier ohne Rollenwechsel"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
+  ],
+  "hinweis": "Abgrenzung: Bei Lernen durch Lehren gestalten Teams eine ganze Unterrichtssequenz zu neuem Stoff für die Klasse; beim Partnerpuzzle vermitteln sich zwei Personen unterschiedliche neue Teilgebiete; das Lerntempo-Duett paart nach Arbeitstempo zum Abgleich von Ergebnissen. Peer-Tutoring dient dem Üben bereits eingeführten Stoffs mit Lösungsmaterial. Die Routine muss vorab geübt werden, sonst bleibt es bei bloßem Abfragen.",
+  "qualitaetsrisiko": [
+    "Tutorin oder Tutor sagt die Lösung vor, statt die Aufgabe nach der Korrektur erneut lösen zu lassen",
+    "Dauerhaft feste Rollen (stark hilft schwach) ohne Rollenwechsel beschämen und nehmen der stärkeren Person Übungszeit",
+    "Aufgaben ohne eindeutige Lösung überfordern die Korrektur durch Gleichaltrige"
+  ],
+  "evidenz": [
+    {
+      "grad": "A",
+      "evidenzBezug": "methode",
+      "befund": "Metaanalysen finden kleine bis mittlere positive Effekte auf die Leistung der Tutanden (Cohen, Kulik & Kulik 1982: etwa 0,40 Standardabweichungen) und kleinere, ebenfalls positive Effekte für die Tutorinnen und Tutoren (etwa 0,33). Strukturierte Programme mit Rollenwechsel wie CWPT und PALS sind in kontrollierten Studien belegt.",
+      "quelle": "Cohen, Kulik & Kulik 1982; Leung 2015; Greenwood, Delquadri & Hall 1989; Fuchs et al. 1997",
+      "geltung": "Vor allem Lesen, Rechtschreiben und Mathematik in Primarstufe und Sekundarstufe I; strukturierte, vorab trainierte Programme",
+      "umstritten": "Effekte hängen an Struktur, Training und Aufgabenart; für offene, wenig strukturierte Paararbeit gelten sie nicht"
+    }
+  ],
+  "plot": {
+    "x": 0.5,
+    "y": 2.6
+  },
+  "schriftbedarf": [
+    "liest"
+  ]
+}

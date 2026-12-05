@@ -1,5 +1,5 @@
 {
- "zweck": "Kurzbeschreibung und Durchführung der in Z1–Z3 aufgegangenen Bausteine (Stand vor der Zusammenführung, Commit 216efb4). Nur für den Goldtest der Suche, der gegen den vollständigen gelieferten Katalog (315 Varianten) läuft: die Textnähe braucht die Dokumenttexte aller Varianten.",
+ "zweck": "Kurzbeschreibung und Durchführung der in Z1–Z3 (Stand vor der Zusammenführung, Commit 216efb4) und in der Simulations-Dublette (2026-12-04, Stand a5c411b) aufgegangenen Bausteine. Nur für den Goldtest der Suche, der gegen den vollständigen gelieferten Katalog (315 Varianten) läuft: die Textnähe braucht die Dokumenttexte aller Varianten.",
  "bausteine": {
   "partnerinterview": {
    "kurzbeschreibung": "Zwei Personen befragen sich wechselseitig zu einem Thema und stellen anschließend die Position ihres Gegenübers in einer Vierergruppe vor.",
@@ -25,6 +25,14 @@
     "Ausgangsfrage ins Gegenteil verkehren („Wie hält man garantiert das schlechteste Referat?“)",
     "5 min lang konkrete Sabotage-Ideen sammeln",
     "Jeden Punkt gezielt in ein konstruktives Qualitätskriterium umkehren und ordnen"
+   ]
+  },
+  "simulationsspiel-digital": {
+   "kurzbeschreibung": "Lernende variieren Parameter in einer interaktiven Simulation (z. B. PhET, Klimamodell) und überprüfen eigene Vorhersagen unmittelbar am Modell.",
+   "durchfuehrung": [
+    "Simulation am Beamer kurz demonstrieren und erste Leitfrage stellen",
+    "Lernende testen eigene Hypothesen systematisch durch Parametervariation",
+    "Beobachtete Zusammenhänge festhalten und im Plenum als Regel sichern"
    ]
   }
  }

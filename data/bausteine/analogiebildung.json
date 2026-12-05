@@ -1,0 +1,161 @@
+{
+  "status": "entwurf",
+  "kennung": "analogiebildung",
+  "name": "Analogiebildung",
+  "kurzbeschreibung": "Lernende erklären einen neuen Sachverhalt über eine Analogie zu Bekanntem, ordnen die Entsprechungen einander zu und prüfen, wo die Analogie trägt und wo sie an Grenzen stößt.",
+  "alternativname": [
+    "Analogien nutzen"
+  ],
+  "piktogramm": "forschen",
+  "ansatz": [
+    "forschend",
+    "instruktion"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "quellen": [
+    {
+      "titel": "Duit, R. (1991): On the role of analogies and metaphors in learning science. Science Education 75(6)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Glynn, S. M. (1991): Explaining science concepts: A Teaching-with-Analogies model. In: Glynn, Yeany & Britton (Hrsg.): The Psychology of Learning Science. Erlbaum",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Gentner, D. (1983): Structure-mapping: A theoretical framework for analogy. Cognitive Science 7(2)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Gentner, D., Loewenstein, J. & Thompson, L. (2003): Learning and transfer: A general role for analogical encoding. Journal of Educational Psychology 95(2)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Alfieri, L., Nokes-Malach, T. J. & Schunn, C. D. (2013): Learning through case comparisons: A meta-analytic review. Educational Psychologist 48(2)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "verstehen",
+    "erwerb"
+  ],
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "fb-elaboriert",
+    "formativ"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "symbolisch",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator",
+    "instrukteur",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "afb3"
+  ],
+  "sequenz": [],
+  "vorbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "nachbedingung": [
+    "konzept-gesichert"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "zuordnung",
+      "name": "Ausdrückliche Zuordnung: Welches Element des Bekannten entspricht welchem Element des Neuen?"
+    },
+    {
+      "kennung": "grenzen",
+      "name": "Prüfung der Grenzen: Wo passt die Analogie nicht und führt in die Irre?"
+    },
+    {
+      "kennung": "rueckuebersetzung",
+      "name": "Rückübersetzung in die Fachsprache ohne das Bild"
+    }
+  ],
+  "dauerMin": 15,
+  "dauerMax": 30,
+  "problem": "Abstrakte oder nicht beobachtbare Sachverhalte bleiben unverbunden mit dem Vorwissen, und ungeprüfte Vergleiche erzeugen Fehlvorstellungen.",
+  "durchfuehrung": [
+    "Neuen Sachverhalt knapp darstellen und einen vertrauten Vergleichsbereich vorgeben oder suchen lassen",
+    "Einzeln oder zu zweit die Analogie ausformulieren und in einer Tabelle Entsprechungen zuordnen",
+    "Grenzen benennen: Was hat im Bekannten keine Entsprechung, was wäre ein falscher Schluss?",
+    "Analogien im Plenum vergleichen und die tragfähigste begründet auswählen",
+    "Den Sachverhalt ohne das Bild in Fachsprache formulieren"
+  ],
+  "material": [
+    "Zuordnungstabelle (Bekanntes, Neues, passt, passt nicht)",
+    "Ggf. Bild oder Gegenstand zum Vergleichsbereich"
+  ],
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "variante": [
+    "Vorgegebene Analogie prüfen: Die Lehrkraft liefert das Bild (z. B. Wasserkreislauf für den Stromkreis), die Lernenden ordnen zu und suchen die Grenzen",
+    "Zwei Analogien zum selben Sachverhalt vergleichen und ihre jeweiligen Stärken benennen"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
+  ],
+  "hinweis": "Abgrenzung zur Synektik: Dort verfremden Analogien ein Problem, um neue Lösungsideen zu finden; hier dient die Analogie dem Verstehen eines Sachverhalts und wird ausdrücklich auf ihre Grenzen geprüft. Der Vergleichsbereich muss den Lernenden wirklich vertraut sein.",
+  "qualitaetsrisiko": [
+    "Die Analogie wird nicht auf Grenzen geprüft und verfestigt eine Fehlvorstellung",
+    "Der Vergleichsbereich ist den Lernenden selbst nicht vertraut",
+    "Es bleibt beim Bild; die Rückübersetzung in die Fachsprache fehlt"
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Das angeleitete Vergleichen und Zuordnen von Strukturen fördert Verstehen und Transfer (Metaanalyse zu Fallvergleichen: mittlerer Effekt). Analogien im Unterricht helfen, wenn die Entsprechungen ausdrücklich zugeordnet und die Grenzen besprochen werden.",
+      "quelle": "Alfieri, Nokes-Malach & Schunn 2013; Gentner, Loewenstein & Thompson 2003; Duit 1991",
+      "geltung": "Vor allem naturwissenschaftlicher und mathematischer Unterricht sowie Hochschule; überwiegend vorgegebene, nicht von Lernenden selbst gebildete Analogien",
+      "umstritten": "Analogien können Fehlvorstellungen erzeugen, wenn Oberflächenmerkmale übertragen werden; zu selbst gebildeten Analogien ist die Studienlage dünn"
+    }
+  ],
+  "plot": {
+    "x": 0.5,
+    "y": 2.3
+  }
+}

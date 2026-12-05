@@ -313,7 +313,7 @@ export const REIHE5: Qualitaetsfall[] = [
     id: 'hs-labor-titration',
     text: 'Laborpraktikum Chemie im 1. Semester: Säure-Base-Titration, 180 Minuten, 16 Studierende, Labor',
     erwartet: { regeln: ['sicherheitshinweis'], hinweisNicht: ['Positionslinie', 'Klassenspaziergang'], nicht: ['jenaplan-kreis'], thema: '1. Semester' },
-    bekannt: { hinweis: Q4, nicht: QD2 }
+    bekannt: { hinweis: Q4 }
   },
   // Erwachsenenbildung
   {

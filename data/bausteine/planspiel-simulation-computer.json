@@ -21,7 +21,11 @@
   "kurzbeschreibung": "Interaktive digitale Simulation (z. B. PhET, Ökosystem-, Wirtschaftsmodell), in der Lernende Parameter gezielt variieren, Hypothesen testen und Daten auswerten.",
   "alternativname": [
     "Virtuelles Experiment",
-    "Interaktive Simulation"
+    "Interaktive Simulation",
+    "Interaktive Computersimulation / Virtuelles Labor",
+    "Virtuelles Labor",
+    "PhET-Simulation",
+    "Modell-Exploration"
   ],
   "reichweite": "r2",
   "dauerMin": 20,
@@ -125,6 +129,10 @@
     {
       "kennung": "modellkritik",
       "name": "Reflexion der Grenzen des Simulationsmodells"
+    },
+    {
+      "kennung": "vorhersage",
+      "name": "Vorhersage vor dem Verstellen der Parameter formulieren"
     }
   ],
   "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
@@ -142,6 +150,12 @@
     {
       "titel": "Wikipedia: Computersimulation",
       "url": "https://de.wikipedia.org/wiki/Computersimulation",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Simulation",
+      "url": "https://de.wikipedia.org/wiki/Simulation",
       "quelltyp": "wikipedia",
       "lizenz": "CC BY-SA 4.0"
     }

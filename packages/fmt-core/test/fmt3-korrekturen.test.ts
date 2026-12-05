@@ -32,30 +32,40 @@ describe('FMT 3.0: Datenkorrekturen 1–25 (D2)', () => {
   // Zusammenführungen Z1–Z3 (entschieden von Jan Schachtschabel am 2026-12-02): die behaltenen Methoden tragen zusätzlich
   // Name und Aliase der aufgegangenen als Alternativnamen; ihre 3.0-Methodendateien bleiben wie geliefert. Für sie gilt
   // daher „Baustein-Aliase ⊇ 3.0-Aliase“, für alle übrigen Gleichheit.
-  const BEHALTEN = new Set(['drei-schritt-interview', 'quellenkritik-faktencheck', 'reverse-brainstorming']);
+  // Dazu die Zusammenführung der Katalog-Dublette simulationsspiel-digital → planspiel-simulation-computer (2026-12-04).
+  const BEHALTEN = new Set(['drei-schritt-interview', 'quellenkritik-faktencheck', 'reverse-brainstorming', 'planspiel-simulation-computer']);
+  // Alternativnamen, die die App am 2026-12-04 ergänzt hat (Abgleich mit der Methodenliste), und neue Methoden der App.
+  const ERGAENZT = (
+    JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'ergaenzungen', 'alternativnamen.json'), 'utf8')) as { methoden: Record<string, string[]> }
+  ).methoden;
+  const methodendatei = (k: string) => {
+    const geliefert = path.join(DATA, 'fmt3', 'methoden', `${k}.json`);
+    const p = fs.existsSync(geliefert) ? geliefert : path.join(DATA, 'fmt3', 'ergaenzungen', 'methoden', `${k}.json`);
+    return JSON.parse(fs.readFileSync(p, 'utf8')) as { name: string; alternativnamen: string[] };
+  };
 
-  it('Name und Alternativnamen jedes Bausteins stimmen mit der 3.0-Methodendatei überein (behaltene Methoden aus Z1–Z3: Obermenge)', () => {
+  it('Name und Alternativnamen jedes Bausteins stimmen mit der 3.0-Methodendatei überein, ergänzt um die Alternativnamen der App (behaltene Methoden: Obermenge)', () => {
     const abweichend: string[] = [];
     for (const b of D.bausteine) {
-      const m = JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'methoden', `${b.kennung}.json`), 'utf8')) as {
-        name: string;
-        alternativnamen: string[];
-      };
+      const m = methodendatei(b.kennung);
       if (m.name !== b.name) abweichend.push(`${b.kennung}: name`);
       const alt = b.alternativname || [];
+      const soll = [...m.alternativnamen, ...(ERGAENZT[b.kennung] ?? [])];
       if (BEHALTEN.has(b.kennung)) {
-        if (!m.alternativnamen.every((a) => alt.includes(a))) abweichend.push(`${b.kennung}: alternativname ⊉ 3.0`);
-      } else if (JSON.stringify(m.alternativnamen) !== JSON.stringify(alt)) abweichend.push(`${b.kennung}: alternativname`);
+        if (!soll.every((a) => alt.includes(a))) abweichend.push(`${b.kennung}: alternativname ⊉ 3.0 + ergänzt`);
+      } else if (JSON.stringify(soll) !== JSON.stringify(alt)) abweichend.push(`${b.kennung}: alternativname`);
     }
     expect(abweichend).toEqual([]);
+    expect(Object.values(ERGAENZT).flat().length).toBe(70);
   });
 
-  it('Z1–Z3: die behaltene Methode trägt Name und Aliase der aufgegangenen; kein Name führt zu zwei Methoden', () => {
+  it('Z1–Z3 und Simulations-Dublette: die behaltene Methode trägt Name und Aliase der aufgegangenen; kein Name führt zu zwei Methoden', () => {
     const lies = (k: string) => JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'methoden', `${k}.json`), 'utf8')) as { name: string; alternativnamen: string[] };
     const erwartet: Record<string, string[]> = {
       'drei-schritt-interview': ['Partnerinterview', ...lies('partnerinterview').alternativnamen],
       'quellenkritik-faktencheck': [lies('quellenkritik-check').name, ...lies('quellenkritik-check').alternativnamen],
-      'reverse-brainstorming': [lies('kopfstandmethode').name, 'Kopfstandmethode', ...lies('kopfstandmethode').alternativnamen]
+      'reverse-brainstorming': [lies('kopfstandmethode').name, 'Kopfstandmethode', ...lies('kopfstandmethode').alternativnamen],
+      'planspiel-simulation-computer': [lies('simulationsspiel-digital').name, ...lies('simulationsspiel-digital').alternativnamen]
     };
     for (const [k, namen] of Object.entries(erwartet)) {
       const alt = D.bausteine.find((b) => b.kennung === k)!.alternativname;

@@ -14,6 +14,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const DIST_DATA = path.join(ROOT, 'dist-data');
 const FMT3 = path.join(ROOT, 'data', 'fmt3');
 const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(FMT3, rel), 'utf8'));
+/** Neue Methoden der App (2026-12-04): nicht in den Goldantworten der Lieferung. */
+const ERGAENZUNGEN = new Set<string>(roh('ergaenzungen/ergaenzungen.json').reihenfolge);
 
 type Paar = [string, unknown];
 type Eintrag = { variant_id: string; klasse: string; status: string };
@@ -89,12 +91,13 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
           return;
         }
         expect(ist.katalogstand.modus).toBe('streng');
-        // 315 gelieferte Varianten ohne die der drei in Z1–Z3 aufgegangenen Methoden.
-        expect(ist.katalogstand.varianten).toBe(312);
+        // 315 gelieferte Varianten ohne die der vier aufgegangenen Methoden, dazu 35 Ergänzungen der App.
+        expect(ist.katalogstand.varianten).toBe(346);
         const gold = new Map(soll.liste.map((e) => [e.variant_id, e]));
         // Aufgegangene Methoden (Zusammenführung) führt die App nicht mehr; alle übrigen Varianten sind dabei.
         expect(ist.liste.length).toBe(ist.katalogstand.varianten);
         for (const e of ist.liste as Eintrag[]) {
+          if (ERGAENZUNGEN.has(e.variant_id.split(':')[0])) continue;
           const g = gold.get(e.variant_id);
           expect(g, e.variant_id).toBeDefined();
           expect([e.klasse, e.status], e.variant_id).toEqual([g!.klasse, g!.status]);

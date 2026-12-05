@@ -1,0 +1,155 @@
+{
+  "status": "entwurf",
+  "kennung": "gedankenexperiment",
+  "name": "Gedankenexperiment",
+  "kurzbeschreibung": "Lernende durchdenken einen idealisierten, praktisch nicht durchführbaren Versuch Schritt für Schritt und leiten daraus begründete Folgerungen für ein Konzept oder eine Position ab.",
+  "alternativname": [],
+  "piktogramm": "forschen",
+  "ansatz": [
+    "forschend",
+    "diskurs"
+  ],
+  "fachbereich": [
+    "nawi-technik",
+    "gesellschaft"
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Gedankenexperiment",
+      "url": "https://de.wikipedia.org/wiki/Gedankenexperiment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Reiner & Gilbert (2000): Epistemological resources for thought experimentation in science learning. International Journal of Science Education 22(5)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Engels (2004): „Nehmen wir an …“. Das Gedankenexperiment in didaktischer Absicht. Beltz",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "verstehen",
+    "problemloesen"
+  ],
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "afb3",
+    "abstrakt"
+  ],
+  "sequenz": [
+    "problem-vor-instruktion"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "fehlvorstellungen-sichtbar",
+    "loesungsversuche"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "szenario",
+      "name": "Idealisiertes Szenario mit ausdrücklich genannten Annahmen"
+    },
+    {
+      "kennung": "durchdenken",
+      "name": "Schrittweises gedankliches Durchspielen der Folgen"
+    },
+    {
+      "kennung": "folgerung",
+      "name": "Begründete Folgerung und Prüfung der Annahmen"
+    }
+  ],
+  "dauerMin": 15,
+  "dauerMax": 40,
+  "problem": "Manche Zusammenhänge lassen sich nicht real untersuchen, weil der Versuch unmöglich, zu aufwendig oder ethisch nicht vertretbar ist.",
+  "durchfuehrung": [
+    "Szenario und Annahmen vorstellen und Verständnisfragen klären",
+    "Einzeln eine Vorhersage mit Begründung notieren",
+    "Das Szenario Schritt für Schritt durchdenken und die Folgen festhalten",
+    "Folgerungen im Paar oder Plenum vergleichen und Widersprüche prüfen",
+    "Ergebnis auf das Konzept oder die Streitfrage zurückbeziehen und Grenzen der Idealisierung benennen"
+  ],
+  "material": [
+    "Szenariotext oder Skizze",
+    "Leitfragen zum Durchdenken"
+  ],
+  "gruppeMin": 1,
+  "gruppeMax": 100,
+  "vorbereitungMin": 20,
+  "technik": "t-keine",
+  "internet": false,
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Theoretisch begründet und in Fallstudien beschrieben; keine kontrollierte Studie zur Wirksamkeit der Methode selbst",
+      "quelle": "Reiner & Gilbert 2000; Engels 2004",
+      "geltung": "Naturwissenschaftlicher Unterricht und Philosophiedidaktik, Sekundarstufe und Hochschule"
+    }
+  ],
+  "plot": {
+    "x": 0.6,
+    "y": 2.15
+  },
+  "qualitaetsrisiko": [
+    "Die Lehrkraft trägt Szenario und Lösung vor, sodass niemand selbst durchdenkt",
+    "Idealisierende Annahmen bleiben unausgesprochen und die Folgerung wird für eine Tatsache gehalten",
+    "Ohne ausreichendes Vorwissen wird geraten statt gefolgert"
+  ],
+  "hinweis": "Ein Gedankenexperiment ersetzt keine Messung; die Folgerung gilt nur unter den genannten Annahmen. Klassische Beispiele sind Galileis fallende Körper oder das Trolley-Problem.",
+  "variante": [
+    "Zwei konkurrierende Annahmen durchspielen und die Folgen gegenüberstellen",
+    "Historisches Gedankenexperiment nachvollziehen und seine Rolle im Streit der Theorien klären",
+    "Anschließend mit Realexperiment oder Simulation prüfen, soweit möglich"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-2"
+  ]
+}

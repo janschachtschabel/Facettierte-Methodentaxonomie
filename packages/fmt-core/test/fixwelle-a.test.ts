@@ -46,12 +46,16 @@ describe('Fix wave Paket A', () => {
   it('6: der Satz zur praktischen Methode des Fachbereichs spricht ohne Fachjargon', () => {
     // Fixture: the subject areas of vier-stufen-methode as before Tor D2 (without nawi-technik), so that no method of the
     // subject carries the bound step and the stand-in sentence appears.
-    const vorher = mitEintraegen(D, { 'vier-stufen-methode': { fachbereich: ['beruf-praxis', 'sport', 'aesthetik'] } });
+    // Seit 2026-12-04 trägt der Laborführerschein (nawi-technik) den Schritt; für den Satz bekommt er hier einen fremden Fachbereich.
+    const vorher = mitEintraegen(D, {
+      'vier-stufen-methode': { fachbereich: ['beruf-praxis', 'sport', 'aesthetik'] },
+      laborfuehrerschein: { fachbereich: ['beruf-praxis'] }
+    });
     const r = createMatcher(vorher, createValidator(vorher)).zuordnen({ text: 'Biologie Klasse 6 Mikroskopieren lernen: Zwiebelhaut, 90 Minuten' });
     const satz = ((r.modus === 'ablauf' && r.annahmen) || []).find((x) => x.includes('praktische Methode des Fachbereichs'));
     expect(satz).toBeDefined();
     expect(satz).not.toMatch(/Wissensart|trägt/);
-    expect(satz).toContain('„Demonstrationsexperiment“ ist eine praktische Methode des Fachbereichs');
+    expect(satz).toMatch(/„(Demonstrationsexperiment|Kriteriengeleitete Beobachtung)“ ist eine praktische Methode des Fachbereichs/);
   });
 
   it('10: eine Zielart ohne eigene Kette nennt sich im Grund, statt „keine Zielart angegeben“', () => {

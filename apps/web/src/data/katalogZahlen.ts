@@ -6,7 +6,7 @@ export function katalogZahlen(bausteine: ReadonlyArray<Pick<Baustein, 'eintragsa
   return { methoden: bausteine.length - hilfen, hilfen, gesamt: bausteine.length };
 }
 
-/** "307 Methoden und 4 Hilfen" (without helps: "307 Methoden"). */
+/** "341 Methoden und 4 Hilfen" (without helps: "341 Methoden"). */
 export function katalogZahlenText(bausteine: ReadonlyArray<Pick<Baustein, 'eintragsart'>>): string {
   const z = katalogZahlen(bausteine);
   return z.hilfen ? `${z.methoden} Methoden und ${z.hilfen} ${z.hilfen === 1 ? 'Hilfe' : 'Hilfen'}` : `${z.methoden} Methoden`;
