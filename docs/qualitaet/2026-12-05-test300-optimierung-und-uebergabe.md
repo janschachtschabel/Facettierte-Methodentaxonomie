@@ -99,3 +99,49 @@ Auf Basis eines festen Korpus aus 300 realistischen deutschsprachigen Lehrendena
 3. **Spezifische Produktions-/Praxis-Bausteine für `gestalten` und `erwachsenenbildung`:** Insbesondere für Coding/PC-Raum (Scratch/Python), bildnerisches Gestalten/Handwerk, Schreibwerkstatt und Erwachsenenbildung/Workshops (Retrospektive, Kochkurs, Elternabend) fehlen in den Ketten noch breit einsetzbare Praxis-Kernmethoden.
 4. **`ohneSchrift`-Filter auf `teilgruppenHilfen`:** Wenn `ohneSchrift` (`lesen`/`schreiben`) aktiv ist, schriftsprachliche Hilfen (z. B. *Wortspeicher*, *Satzanfänge*) herausfiltern und nur mündlich/visuell/enaktiv gestützte Hilfen ausgeben.
 5. **Inklusions-Signale vervollständigen:** `Hörgerät` / `FM-Anlage`, `Farbenblindheit`, `Nichtschwimmer vs. Seepferdchen`, `Jahrgangsmischung (JüL)` und sensible Themen (`Mobbing`, `Sexualaufklärung`, `Prüfungsangst`) in `differentiationMatrix.ts` / `adaptScenario.ts` erfassen.
+
+## 5. Übernahme durch die App-Entwicklung (2026-12-05)
+
+Die Branch wurde geprüft, die 28 roten Tests behoben und der Stand gegen FMT 3.0 abgeglichen. Kern 1598, Server 367 und Web 502 Tests sind grün, der Build läuft durch.
+
+### 5.1 Korrekturen an der Branch
+
+- **Tor D2:** `kooperatives-skript`, `peer-instruction` und `sq3r-lesemethode` tragen keinen Primar-Eintrag in `ungeeignetBeiStufe` mehr; die Regeln `evidenz-geltung` und `problemloesen-vor-instruktion-primar` decken die Primarstufe schon ab.
+- **Merkmal `spezialisiert`** in `data/vocab.json` ergänzt (raster.test verlangt für jedes Methodenfeld ein Merkmal).
+- **Fachbereiche zurückgenommen:** Lese- und Schreibverfahren (reziprokes Lesen, SQ3R, kooperatives Skript, Schreibrahmen, Freewriting) gelten wieder fachübergreifend, Vokabeltest-Kurzkontrolle ebenso; die Verengung auf Sprachen/Gesellschaft war fachdidaktisch nicht haltbar (Lesen von Sachtexten in Biologie, Physik usw.). `demonstration-nachmachen` bleibt in Sport, Ästhetik und Beruf/Praxis.
+- **`kooperatives-skript`** ist nicht mehr `spezialisiert`; sonst blieben 90-Minuten-Pläne bei 72 Minuten stehen.
+- **Ampelspiel** gilt in der Erwachsenenbildung wieder als geeignet (Grundbildung, Kurse ohne Schrift), nur Sek II und Hochschule bleiben ausgeschlossen. Das beseitigt die Stufenverstöße.
+- **Raumregel „im Betrieb / am Arbeitsplatz“** in `raumwoerter.ts` wiederhergestellt (Golden-Lesefälle).
+- **Darbietungsobergrenze** gilt wieder auch ohne strenges Zeitbudget (keine 32-Minuten-Vorlesungsblöcke).
+- **`taxonomieKonflikt`** zählt Konflikte statt nur 0/1 und greift nicht, wenn die Anfrage die Methode selbst nennt.
+- **Gewicht `ohnePraxisImHauptschritt`** 1,5 → 2,5 (Ausgangsvergleich ohne Verschlechterung).
+- **Briefing:** Teilgruppenhinweis erscheint immer, wenn der Text eine Gruppe nennt; der fest verdrahtete Hinweis „1. Klasse … Erörterung“ ist entfernt.
+- **Web:** Die Regelprüfung im Baukasten bekommt den Anfragetext, damit der textbasierte Sicherheitshinweis (Werkzeuge, Maschinen) im Entwurf bleibt.
+
+### 5.2 Abweichungen von der FMT-3.0-Referenz
+
+20 kuratierte Methoden weichen jetzt von der abgeleiteten FMT-3.0-Referenz ab. Sie stehen mit Begründung in `data/fmt3/ergaenzungen/abweichungen.json`; der Test `fmt3/ergaenzungen.test.ts` verlangt, dass genau diese Liste abweicht. Neue Abweichungen müssen dort begründet werden.
+
+### 5.3 Messung (300 Fälle, ohne LLM, ohne externe E5-Werte)
+
+| Messgröße | main (PR 40) | diese Branch |
+|---|---|---|
+| Stufe passend | 294/294 | 294/294 |
+| Fach passend | 282/299 | 292/299 |
+| Fehlbesetzungen | 368 | 190 |
+| Experiment-Kette | 15/19 | 14/19 |
+| Sprechen-Kette | 18/21 | 16/21 |
+| Sicherheit | 22/24 | 22/24 |
+| ohne Schrift | 5/7 | 5/7 |
+| Stufenverstöße | 0 | 0 |
+
+Die Grenzen in `apps/server/test/qualitaet300.test.ts` sind auf diesen Stand gesetzt.
+
+### 5.4 Review-Befunde (offen)
+
+- **E5-Werte nur im Benchmark:** Die Note 3,22 wurde mit extern eingespeisten E5-Werten gemessen (`e5Zielart`, `e5Methods` in `briefings.ts`). Im Betrieb liefert niemand diese Felder; dort greift Model2Vec. Die Felder sind als Benchmark-Eingang zu verstehen, bis E5 per ONNX im Server läuft.
+- **Korpusnahe Wendungen** in `thema.ts` (z. B. „ziemlich müde“, „schamfreier Raum“, „Sicherheit hat oberste Priorität“) sind auf die 300 Fälle zugeschnitten und sollten verallgemeinert werden.
+- **`teilgruppenHilfen`** filtert mit regulären Ausdrücken auf dem Rohtext statt über die erkannten Teilgruppen.
+- **Doppelte Abbildung** `methodenDetails` im Server.
+- Ein großer Teil des Diffs ist Umformatierung.
+- Experiment- und Sprechen-Kette verlieren je ein bis zwei Fälle gegenüber main.

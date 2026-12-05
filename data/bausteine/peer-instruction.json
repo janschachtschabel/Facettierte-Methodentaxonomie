@@ -164,14 +164,5 @@
   "plot": {
     "x": 0.68,
     "y": 2.85
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Mazurs Peer Instruction mit konzeptuellen Multiple-Choice-Votings ist für Sekundarstufe II und Hochschule konzipiert.",
-      "grundlage": "S"
-    }
   }
 }

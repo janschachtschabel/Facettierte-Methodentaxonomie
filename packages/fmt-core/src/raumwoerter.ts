@@ -42,7 +42,7 @@ export const RAUM_REGELN: ReadonlyArray<readonly [string, RegExp]> = [
   ],
   [
     'ausserschulisch',
-    /\b(?:am|an\s+einem|im)\s+ausserschulisch\w*\s+lernort\w*|\bausserschulisch\w*\s+lernort\w*|\bim\s+museum\b/
+    /\b(?:am|an\s+einem|im)\s+ausserschulisch\w*\s+lernort\w*|\bausserschulisch\w*\s+lernort\w*|\bim\s+(?:ausbildungs)?betrieb\b|\bam\s+arbeitsplatz\b|\bim\s+museum\b/
   ],
   // Only when no other room is named (the first raum rule that matches wins); a theatre's seating is a topic.
   ['hoersaal', /\bfester?\s+bestuhlung\b(?!\s+(?:im|in\s+der|des|der)\s+(?:theater|oper|kino|kirche|konzert)\w*)|\bfestgeschraubt\w*\s+tisch\w*|\btische\s+sind\s+festgeschraubt\b/]

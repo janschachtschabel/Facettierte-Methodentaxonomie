@@ -15,8 +15,7 @@
     "uebung"
   ],
   "fachbereich": [
-    "sprachen",
-    "gesellschaft"
+    "uebergreifend"
   ],
   "schriftbedarf": [
     "liest"
@@ -144,15 +143,5 @@
   "plot": {
     "x": 0.34,
     "y": 2.72
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Das stark formalisierte wechselseitige Zusammenfassungs- und Korrekturskript überfordert das Leseverständnis und die Selbststeuerung in der Grundschule.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true
+  }
 }

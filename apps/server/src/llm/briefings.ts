@@ -677,11 +677,11 @@ export function teilgruppenHinweise(
   const out: string[] = [];
   for (const { stichwort, gruppe } of teilgruppenStichworte(args.text)) {
     if (gruppe && geprueft.has(gruppe)) {
-      if (!mitMethoden.has(gruppe)) {
-        out.push(
-          `Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nur aus dem Text gelesen, die Prüfung der Methoden ergab für sie keinen Tausch und keine Hilfe. Für Anzahl und genaue Angaben als Teilgruppe im Feld gruppen angeben.`
-        );
-      }
+      out.push(
+        mitMethoden.has(gruppe)
+          ? `Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nur aus dem Text gelesen, Methoden oder Hilfen für sie stehen unter teilgruppenMethoden und teilgruppenHilfen. Für Anzahl und genaue Angaben als Teilgruppe im Feld gruppen angeben.`
+          : `Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nur aus dem Text gelesen, die Prüfung der Methoden ergab für sie keinen Tausch und keine Hilfe. Für Anzahl und genaue Angaben als Teilgruppe im Feld gruppen angeben.`
+      );
       continue;
     }
     out.push(`Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nicht in die Planung eingegangen. Als Teilgruppe im Feld gruppen angeben.`);
@@ -881,7 +881,8 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
       const zeitAngenommen = (matched.pflichtangaben?.angenommen || []).some((x) => x.feld === 'zeit');
       return {
         modus: 'phase' as const,
-        hinweis: !zuKurz
+        // A text that names the phase asks for it, also when the time would not hold a whole plan anyway.
+        hinweis: phaseWort
           ? `Der Text fragt nach einer Phase („${phaseWort}“): Vorschläge für diese Phase, kein ganzer Ablauf.`
           : zeitAngenommen
             ? `Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${matched.pruefung?.dauerMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
@@ -1259,9 +1260,6 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     // Subgroups the text names: read from the text and checked, or not in the plan (Task B5).
     hinweise: [
       ...(matchedPhase.hinweis ? [matchedPhase.hinweis] : []),
-      ...(/\b(?:1\.|erste)\s*klasse\b/i.test(args.text) && /\b(?:wissenschaftlich\w*\s+quellen|erörterung|2-seitige|fachliteratur)\b/i.test(args.text)
-        ? ['Hinweis zur Altersangemessenheit: Wissenschaftliche Internetrecherche und eine mehrseitige Erörterung übersteigen die Lernvoraussetzungen der 1. Klasse deutlich – bitte Lernziel altersgerecht anpassen.']
-        : []),
       ...(matched.hinweise || []),
       // Named methods the flow could not take, with the reason: the web shows them as „Genannt, aber nicht eingeplant“,
       // REST and MCP clients read them here (Musterszenarien 2026-12-03, M7).

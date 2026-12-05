@@ -1991,6 +1991,14 @@
       "grundlage": "A"
     },
     {
+      "feld": "spezialisiert",
+      "wfeld": "methode",
+      "art": "einordnung",
+      "situation": [],
+      "wirkung": "ordnet",
+      "grundlage": "A"
+    },
+    {
       "feld": "faecher",
       "wfeld": "lerninhalte",
       "art": "einordnung",

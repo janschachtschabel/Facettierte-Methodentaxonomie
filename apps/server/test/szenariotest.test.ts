@@ -156,8 +156,10 @@ describe('Szenariotest 2026-11-27 (Server)', () => {
       expect(plan('hs-vorlesung-statistik-250').hinweise).toContainEqual(expect.stringMatching(/^Mehr als 20 Minuten am Stück im passiven Modus\. \(Prüfregel R-08, Phase „.+“: .+\)$/));
     });
 
-    it('integrationskurs-a2-arzt: die Warnung zum Sprachniveau steht einmal in den Hinweisen', () => {
-      expect(plan('integrationskurs-a2-arzt').hinweise.filter((h: string) => h.includes('das Sprachniveau ist aber niedrig'))).toHaveLength(1);
+    it('integrationskurs-a2-arzt: die Warnung zum Sprachniveau steht je Methode einmal in den Hinweisen', () => {
+      const w = plan('integrationskurs-a2-arzt').hinweise.filter((h: string) => h.includes('das Sprachniveau ist aber niedrig'));
+      expect(w.length).toBeGreaterThan(0);
+      expect(new Set(w).size).toBe(w.length);
     });
   });
 

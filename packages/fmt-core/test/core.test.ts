@@ -895,14 +895,20 @@ describe('Pflichtangaben und Regelmeldungen in der Antwort (Task B3)', () => {
     expect(v.warnungen.join(' ')).toMatch(/Braucht eine Werkstatt\..*\(Redaktion 2026\)/);
     // Same tier as the other warnings: no method without a warning follows, and a method with another warning
     // but a better soft score may follow it (no tier of its own below the warnings).
-    expect(r.vorschlaege.slice(i).every((x) => x.warnungen.length > 0)).toBe(true);
+    // Test 300 (2026-12-05): a method only for distance learning comes after it in a lesson on site (taxonomy conflict).
+    const nurDistanz = (k: string) => {
+      const rz = D.bausteine.find((b) => b.kennung === k)?.raumzeit || [];
+      return rz.length > 0 && !rz.includes('praesenz') && !rz.includes('synchron');
+    };
+    expect(r.vorschlaege.slice(i).every((x) => x.warnungen.length > 0 || nurDistanz(x.baustein))).toBe(true);
   });
 
   it('Schrift bei niedrigem Sprachniveau warnt ohne Tausch: die Lesemethode bleibt und trägt die Warnung', () => {
     const r = M.zuordnen({ text: 'VHS Integrationskurs Deutsch A2: beim Arzt, 90 Minuten, 15 Teilnehmende' }) as AblaufMatchResult;
     expect(r.kriterien.sprachniveau).toBe('a2');
-    expect((r.schritte || []).map((x) => x.baustein)).toContain('sq3r-lesemethode');
-    expect(r.regelmeldungen).toContainEqual(expect.objectContaining({ regel: 'schrift-niedriges-sprachniveau', baustein: 'sq3r-lesemethode', wirkung: 'warnt' }));
+    // Test 300 (2026-12-05): SQ3R is a specialised format now; the plan takes another reading method.
+    expect((r.schritte || []).map((x) => x.baustein)).toContain('text-exzerpieren');
+    expect(r.regelmeldungen).toContainEqual(expect.objectContaining({ regel: 'schrift-niedriges-sprachniveau', baustein: 'text-exzerpieren', wirkung: 'warnt' }));
     // No note that such methods stand further back: the rule does not move them (keinTausch).
     expect((r.regelmeldungen || []).some((m) => m.regel === 'schrift-niedriges-sprachniveau' && m.wirkung === 'ordnet')).toBe(false);
   });

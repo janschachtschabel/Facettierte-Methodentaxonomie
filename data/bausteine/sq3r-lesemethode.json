@@ -14,7 +14,8 @@
   ],
   "fachbereich": [
     "sprachen",
-    "gesellschaft"
+    "gesellschaft",
+    "uebergreifend"
   ],
   "raumbedarf": [
     "schreibplatz"
@@ -151,15 +152,6 @@
   "plot": {
     "x": 0.72,
     "y": 2.15
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die fünfstufige Sachtext-Studiertechnik (Survey, Question, Read, Recite, Review) ist für Sekundarstufe und Hochschule konzipiert.",
-      "grundlage": "S"
-    }
   },
   "spezialisiert": true
 }

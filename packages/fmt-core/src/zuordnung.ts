@@ -1363,33 +1363,21 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
    * - cross-subject mismatch (`b.fachbereich` when a subject area is recognized).
    */
   function taxonomieKonflikt(b: Baustein, a: MatchRequest): number {
+    // Counted, not only flagged: when every method of a step conflicts with an online room, the one that also does not
+    // fit the stage comes last (Test 300, 273: a traffic-light game opened an adult workshop).
+    let n = 0;
     const rz = b.raumzeit || [];
     const reqRz = list(a.raumzeit);
     const wantsDistanz = reqRz.includes('asynchron') || reqRz.includes('distanz') || a.raum === 'digital';
-    if (rz.length > 0 && !rz.includes('praesenz') && !rz.includes('synchron') && !wantsDistanz) {
-      return 1;
-    }
+    if (rz.length > 0 && !rz.includes('praesenz') && !rz.includes('synchron') && !wantsDistanz) n++;
     const rb = b.raumbedarf || [];
-    if (a.raum === 'digital' && (rb.some((x) => PHYSISCHE_FLAECHEN.has(x)) || (rz.length > 0 && !rz.includes('distanz') && !rz.includes('asynchron') && !rz.includes('digital')))) {
-      return 1;
-    }
-    if (a.raum === 'hoersaal' && rb.some((x) => x === 'bewegungsflaeche' || x === 'stellflaeche')) {
-      return 1;
-    }
-    if (given(a.bildungsstufe) && (b.ungeeignetBeiStufe || []).includes(String(a.bildungsstufe))) {
-      return 1;
-    }
-    if (
-      b.termineMin != null &&
-      b.termineMin >= 2 &&
-      !given(a.termine) &&
-      typeof a.zeitMin === 'number' &&
-      a.zeitMin <= 120
-    ) {
-      return 1;
-    }
-    return 0;
+    if (a.raum === 'digital' && (rb.some((x) => PHYSISCHE_FLAECHEN.has(x)) || (rz.length > 0 && !rz.includes('distanz') && !rz.includes('asynchron') && !rz.includes('digital')))) n++;
+    if (a.raum === 'hoersaal' && rb.some((x) => x === 'bewegungsflaeche' || x === 'stellflaeche')) n++;
+    if (given(a.bildungsstufe) && (b.ungeeignetBeiStufe || []).includes(String(a.bildungsstufe))) n++;
+    if (b.termineMin != null && b.termineMin >= 2 && !given(a.termine) && typeof a.zeitMin === 'number' && a.zeitMin <= 120) n++;
+    return n;
   }
+
 
 
   /**
@@ -1455,7 +1443,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // In a problem-solving step, a method that does not fit the step's share of the time is no better than such a
         // technique (the later tiers and the soft score decide between them).
         // Purely taxonomy-driven hard tier (raumzeit, raumbedarf vs room, fachbereich)
-        !genanntHier && taxonomieKonflikt(b, a) > 0 ? 1 : 0,
+        !genanntHier ? taxonomieKonflikt(b, a) : 0,
         kreativFremd(b, genanntHier) ||
           (kreativNichtHier() &&
             wantedFunctions.includes('problemloesen') &&
@@ -1505,7 +1493,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
               ? 'neutral'
               : 'fremd',
         textRelevance: currentSemanticScores.get(b.kennung) ?? 0,
-        spezialisiertOhneAnlass: Boolean(b.spezialisiert) && !genanntHier,
+        // A typical method of the chain step (experiment, speaking) has its occasion in the step.
+        spezialisiertOhneAnlass: Boolean(b.spezialisiert) && !genanntHier && !currentStepMethoden.has(b.kennung),
         evidence: rankingGrade(b.evidenz),
         draft: b.status !== 'kuratiert',
         functionPosition: wantedFunctions.length
@@ -1840,8 +1829,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const primarDarbietung =
         a.bildungsstufe === 'primar' && (b.interaktion || [])[0] === 'plenum-lehrergeleitet' && (b.rolle || []).includes('instrukteur');
       let max = primarDarbietung ? Math.min(b.dauerMax, (b.engagement || []).includes('passiv') ? 10 : 15) : b.dauerMax;
+      // A lecture by the teacher stays within DARBIETUNG_MAX also when filling a lesson (Test 300: a 32-minute talk filled
+      // a history lesson); the minutes stay open instead.
+      if (darbietung(b) && !LANGE_DARBIETUNG_STUFEN.has(String(a.bildungsstufe || ''))) max = Math.min(max, Math.max(b.dauerMin, DARBIETUNG_MAX));
       if (!streng) return max;
-      if (darbietung(b) && !LANGE_DARBIETUNG_STUFEN.has(String(a.bildungsstufe || ''))) max = Math.min(max, DARBIETUNG_MAX);
       const td = textdauer(b);
       if (td) max = Math.min(max, td.typisch);
       return Math.max(b.dauerMin, max);

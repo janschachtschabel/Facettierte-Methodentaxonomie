@@ -65,7 +65,7 @@ export const SOFT_WEIGHTS = {
   mentioned: -10,
   raumUngenutztHaupt: 4,
   raumUngenutztRand: 1.5,
-  ohnePraxisImHauptschritt: 1.5,
+  ohnePraxisImHauptschritt: 2.5,
   begleitziel: -0.5,
   bevorzugt: -5,
   spezialisiertOhneAnlass: 4.0

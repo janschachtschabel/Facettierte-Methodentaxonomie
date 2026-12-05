@@ -141,12 +141,11 @@
   },
   "ungeeignetBeiStufe": [
     "sek2",
-    "hochschule",
-    "erwachsenenbildung"
+    "hochschule"
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Das spielerische Ampel-Kartenformat ist für Primar- und Sekundarstufe I konzipiert und wirkt in Sek II, Hochschule und Erwachsenenbildung unangemessen.",
+      "text": "Das spielerische Ampel-Kartenformat ist für Primar- und Sekundarstufe I konzipiert und wirkt in Sek II und Hochschule unangemessen. In der Erwachsenenbildung (etwa Grundbildung, Kurse ohne Schrift) sind Ampelkarten als schnelle Abfrage verbreitet.",
       "grundlage": "S"
     }
   }
