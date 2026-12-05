@@ -890,7 +890,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ],
     [
       'zieltyp',
-      /\b(?:anamnese|beratungs|verkaufs|reklamations|mitarbeiter|entwicklungs|konflikt|kunden|eltern|bewerbungs|vorstellungs|telefon)gesprach\w*|\b\w*gesprach\w*\s+(?:\w+\s+){0,3}(?:fuhren|uben|durchspielen|simulieren)\b|\bgesprachsfuhrung\b|\bdialog\w*\s+(?:\w+\s+){0,4}(?:uben|fuhren|spielen)\b|\bsprechen\s+(?:uben|trainieren)\b|\bfokus\s+auf\s+(?:dem\s+)?sprechen\b|\bsprechubung\w*|\bsprechfertigkeit\w*|\bconversation\b|\bsmall\s*talk\b|\bsich\s+vorstellen\b|\bbestellen\s+(?:und\s+(?:\w+\s+)?)?(?:bezahlen|zahlen)\b|\bim\s+(?:cafe|restaurant)\s+bestellen\b|\bwegbeschreibung\w*|\bmundlich\w*\s+\w*prufung\w*(?:\s+\S+){0,5}?\s+simulier\w*|\w*beratung\w*(?:\s+\S+){0,7}?\s+durchspiel\w*|\bargumentationstraining\w*/,
+      /\b(?:anamnese|beratungs|verkaufs|reklamations|mitarbeiter|entwicklungs|konflikt|kunden|eltern|bewerbungs|vorstellungs|telefon)gesprach\w*|\b\w*gesprach\w*\s+(?:\w+\s+){0,3}(?:fuhren|uben|durchspielen|simulieren)\b|\bgesprachsfuhrung\b|\bdialog\w*\s+(?:\w+\s+){0,4}(?:uben|fuhren|spielen)\b|\bsprechen\s+(?:uben|trainieren)\b|\bfokus\s+auf\s+(?:dem\s+)?sprechen\b|\bsprechubung\w*|\bsprechfertigkeit\w*|\bconversation\b|\bsmall\s*talk\b|\bsich\s+(?:selbst\s+|gegenseitig\s+)?vorstellen\b(?!,?\s+(?:wie|was|wo|warum|dass|ob)\b)|\bbestellen\s+(?:und\s+(?:\w+\s+)?)?(?:bezahlen|zahlen)\b|\bim\s+(?:cafe|restaurant)\s+bestellen\b|\bwegbeschreibung\w*|\bmundlich\w*\s+\w*prufung\w*(?:\s+\S+){0,5}?\s+simulier\w*|\w*beratung\w*(?:\s+\S+){0,7}?\s+durchspiel\w*|\bargumentationstraining\w*/,
       () => 'sprechen'
     ],
     ['zielart', /\bfaktenwissen\b/, () => 'fakten'],
@@ -1045,7 +1045,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       (/\b(?:titration\w*|titrier\w*|pipettier\w*)/.test(t) || ['aesthetik', 'sport', 'sprachen'].includes(String(kriterien.fachbereich)))
     ) {
       delete kriterien.zieltyp;
-      erkannt.splice(erkannt.findIndex((e) => e.feld === 'zieltyp' && e.wert === 'experiment'), 1);
+      const ze = erkannt.findIndex((e) => e.feld === 'zieltyp');
+      if (ze >= 0) erkannt.splice(ze, 1);
     }
     // „… im (Ausbildungs-)Betrieb“ in einer Berufsschulstunde ist das Thema, nicht der Ort (Test 300, Fälle 206 und 221).
     const rb = erkannt.findIndex((e) => e.feld === 'raum' && /betrieb/.test(e.beleg));

@@ -54,6 +54,7 @@ describe('Aufgabenwörter wählen die Kette', () => {
     expect(M.lesen('Universität Physik Experimentalvorlesung Thermodynamik, 90 Min, 140 Studierende').kriterien.zieltyp).toBeUndefined();
     expect(M.lesen('Kunst Klasse 5: mit Primärfarben experimentieren, 90 Minuten').kriterien.zieltyp).toBeUndefined();
     expect(kette('Chemie Q1 Titration im Labor, Schülerversuch, Doppelstunde')).toBe('fertigkeit-bewegung');
+    expect(M.lesen('Geschichte Klasse 6: sich vorstellen, wie Kinder im Mittelalter lebten, 45 Minuten').kriterien.zieltyp).toBeUndefined();
   });
   it('der Experiment-Schritt nimmt ein echtes Experiment, der Sprechschritt Nachsprechen oder Rollenspiel', () => {
     const r = M.zuordnen({ text: 'Physik Klasse 9, Ohmsches Gesetz experimentell herleiten, 90 min, Physikraum' });
