@@ -335,6 +335,16 @@
     },
     {
       "merkmal": "F03",
+      "wert": "act.investigate",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
       "wert": "act.observe",
       "rolle": "angebot",
       "review": "unreviewed",
@@ -461,6 +471,11 @@
         {
           "key": "actions",
           "value": [
+            {
+              "actor": "learners",
+              "action": "act.investigate",
+              "object": "param:gegenstand"
+            },
             {
               "actor": "learners",
               "action": "act.observe",
@@ -685,6 +700,7 @@
     "pruefer": "KI (keine Fachperson, K-3)",
     "baustein_3_2_2": {
       "handlungen": [
+        "act.investigate",
         "act.observe",
         "act.describe",
         "act.compare"
@@ -764,6 +780,7 @@
         "text": "Befunde auf die Frage beziehen und deuten",
         "akteur": "lernende",
         "handlungen": [
+          "act.investigate",
           "act.explain"
         ],
         "afb": 2,

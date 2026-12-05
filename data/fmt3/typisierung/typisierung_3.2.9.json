@@ -13804,7 +13804,7 @@
      "Kern ist das kurze Gespräch über eine eingeordnete Nachricht (Diskurs); daneben verortet die Runde das Tagesgeschehen für die Klasse (Orientierung)."
     ],
     "zweck.orientierung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Kern ist das kurze Gespräch über eine eingeordnete Nachricht (Diskurs); daneben verortet die Runde das Tagesgeschehen für die Klasse (Orientierung)."
     ]
    },
    "ebene": "ebene.phase",
@@ -13854,7 +13854,7 @@
      "Kern ist das Begründen und Abwägen von Standpunkten (Argumentation); daneben wird die Struktur eines Streitstands analysierend erschlossen. Eine Lernstandserhebung ist in den Schritten nicht angelegt."
     ],
     "zweck.erarbeitung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Kern ist das Begründen und Abwägen von Standpunkten (Argumentation); daneben wird die Struktur eines Streitstands analysierend erschlossen. Eine Lernstandserhebung ist in den Schritten nicht angelegt."
     ]
    },
    "ebene": "ebene.phase",
@@ -13904,7 +13904,7 @@
      "Lernende erschließen den verborgenen Aufbau selbst und entdeckend und tun dies durch eigenes Experimentieren an der Box; Kleingruppe ist nur Sozialform."
     ],
     "zweck.erfahrung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernende erschließen den verborgenen Aufbau selbst und entdeckend und tun dies durch eigenes Experimentieren an der Box; Kleingruppe ist nur Sozialform."
     ]
    },
    "ebene": "ebene.phase",
@@ -13931,7 +13931,7 @@
      "Lernende messen selbst an einem realen Vorgang (Erfahrung) und erschließen aus den Daten einen fachlichen Zusammenhang (Erarbeitung); die Arbeit im Team ist nur Sozialform."
     ],
     "zweck.erarbeitung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernende messen selbst an einem realen Vorgang (Erfahrung) und erschließen aus den Daten einen fachlichen Zusammenhang (Erarbeitung); die Arbeit im Team ist nur Sozialform."
     ]
    },
    "ebene": "ebene.stunde",
@@ -13958,7 +13958,7 @@
      "Lernende erschließen neue Inhalte durch eigenes Erheben und Auswerten (Erarbeitung) in der Begegnung mit einer realen Person (Erfahrung); die Vorbereitungsgruppen sind nur Sozialform, keine kooperative Struktur."
     ],
     "zweck.erfahrung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernende erschließen neue Inhalte durch eigenes Erheben und Auswerten (Erarbeitung) in der Begegnung mit einer realen Person (Erfahrung); die Vorbereitungsgruppen sind nur Sozialform, keine kooperative Struktur."
     ]
    },
    "ebene": "ebene.einheit",
@@ -13986,10 +13986,10 @@
      "Szenisches Erproben von Handlungsweisen in einer gespielten Konfliktsituation trägt Erfahrung und Anwendung; das Forum wägt die Versuche gemeinsam ab (Diskurs), neue Inhalte werden nicht erschlossen."
     ],
     "zweck.anwendung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Szenisches Erproben von Handlungsweisen in einer gespielten Konfliktsituation trägt Erfahrung und Anwendung; das Forum wägt die Versuche gemeinsam ab (Diskurs), neue Inhalte werden nicht erschlossen."
     ],
     "zweck.diskurs": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Szenisches Erproben von Handlungsweisen in einer gespielten Konfliktsituation trägt Erfahrung und Anwendung; das Forum wägt die Versuche gemeinsam ab (Diskurs), neue Inhalte werden nicht erschlossen."
     ]
    },
    "ebene": "ebene.stunde",
@@ -14016,7 +14016,7 @@
      "Das kurze Phänomen weckt Interesse und wirft eine Frage auf; Beschreiben und Erklärungsversuche sind der Beginn der Erarbeitung, eigenes Experimentieren der Lernenden ist nur eine Variante."
     ],
     "zweck.erarbeitung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Das kurze Phänomen weckt Interesse und wirft eine Frage auf; Beschreiben und Erklärungsversuche sind der Beginn der Erarbeitung, eigenes Experimentieren der Lernenden ist nur eine Variante."
     ]
    },
    "ebene": "ebene.phase",
@@ -14066,7 +14066,7 @@
      "Lernende erschließen einen Zusammenhang durch eigenes Folgern (Erarbeitung) und begründen und prüfen ihre Folgerungen im Gespräch (Diskurs); Erfahrung trifft nicht zu, weil nichts real getan oder beobachtet wird."
     ],
     "zweck.diskurs": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernende erschließen einen Zusammenhang durch eigenes Folgern (Erarbeitung) und begründen und prüfen ihre Folgerungen im Gespräch (Diskurs); Erfahrung trifft nicht zu, weil nichts real getan oder beobachtet wird."
     ]
    },
    "ebene": "ebene.phase",
@@ -14094,10 +14094,10 @@
      "Simulation eines Verfahrens in Rollen (Erfahrung), in der Rechtsnormen auf einen Fall angewendet werden (Anwendung); das geregelte Streiten und Abwägen bis zum Urteil trägt Diskurs als dritten Zweck."
     ],
     "zweck.anwendung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Simulation eines Verfahrens in Rollen (Erfahrung), in der Rechtsnormen auf einen Fall angewendet werden (Anwendung); das geregelte Streiten und Abwägen bis zum Urteil trägt Diskurs als dritten Zweck."
     ],
     "zweck.diskurs": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Simulation eines Verfahrens in Rollen (Erfahrung), in der Rechtsnormen auf einen Fall angewendet werden (Anwendung); das geregelte Streiten und Abwägen bis zum Urteil trägt Diskurs als dritten Zweck."
     ]
    },
    "ebene": "ebene.block",
@@ -14125,10 +14125,10 @@
      "Hauptzweck ist Ankommen und Lernklima zu Tagesbeginn (Einstieg); als Routine mit Tagesplanung dient der Kreis der Lernorganisation, als Abschlusskreis dem Rückblick (Reflexion)."
     ],
     "zweck.organisation": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Hauptzweck ist Ankommen und Lernklima zu Tagesbeginn (Einstieg); als Routine mit Tagesplanung dient der Kreis der Lernorganisation, als Abschlusskreis dem Rückblick (Reflexion)."
     ],
     "zweck.reflexion": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Hauptzweck ist Ankommen und Lernklima zu Tagesbeginn (Einstieg); als Routine mit Tagesplanung dient der Kreis der Lernorganisation, als Abschlusskreis dem Rückblick (Reflexion)."
     ]
    },
    "ebene": "ebene.phase",
@@ -14155,7 +14155,7 @@
      "Im Kern steht das eigene Experimentieren am Phänomen (Erfahrung); die Deutung der mitgebrachten Ergebnisse in der Stunde ist Erarbeitung."
     ],
     "zweck.erarbeitung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Im Kern steht das eigene Experimentieren am Phänomen (Erfahrung); die Deutung der mitgebrachten Ergebnisse in der Stunde ist Erarbeitung."
     ]
    },
    "ebene": "ebene.stunde",
@@ -14182,7 +14182,7 @@
      "Lernende erkunden einen realen Raum durch eigene Erhebung vor Ort (Erfahrung) und erschließen aus der Karte räumliche Muster (Erarbeitung); die Arbeitsteilung dient der Erhebung, nicht dem kooperativen Lernen als Zweck."
     ],
     "zweck.erarbeitung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernende erkunden einen realen Raum durch eigene Erhebung vor Ort (Erfahrung) und erschließen aus der Karte räumliche Muster (Erarbeitung); die Arbeitsteilung dient der Erhebung, nicht dem kooperativen Lernen als Zweck."
     ]
    },
    "ebene": "ebene.block",
@@ -14209,7 +14209,7 @@
      "Kern ist das Erfinden und Inszenieren einer Klanggestaltung (Gestaltung), getragen vom gemeinsamen Musizieren und Spielen (Erfahrung); die Gruppenphase ist nur Sozialform, keine kooperative Struktur."
     ],
     "zweck.erfahrung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Kern ist das Erfinden und Inszenieren einer Klanggestaltung (Gestaltung), getragen vom gemeinsamen Musizieren und Spielen (Erfahrung); die Gruppenphase ist nur Sozialform, keine kooperative Struktur."
     ]
    },
    "ebene": "ebene.stunde",
@@ -14259,7 +14259,7 @@
      "Lernende erschließen Merkmale und Zusammenhänge angeleitet aus eigenen Befunden (Erarbeitung) und gewinnen diese am realen Objekt oder Vorgang selbst (Erfahrung)."
     ],
     "zweck.erfahrung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernende erschließen Merkmale und Zusammenhänge angeleitet aus eigenen Befunden (Erarbeitung) und gewinnen diese am realen Objekt oder Vorgang selbst (Erfahrung)."
     ]
    },
    "ebene": "ebene.phase",
@@ -14286,7 +14286,7 @@
      "Kern ist das Einüben sicherer Handgriffe bis zur Beherrschung (Übung); die praktische Prüfung erhebt und bescheinigt den Stand (Lernstand)."
     ],
     "zweck.lernstand": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Kern ist das Einüben sicherer Handgriffe bis zur Beherrschung (Übung); die praktische Prüfung erhebt und bescheinigt den Stand (Lernstand)."
     ]
    },
    "ebene": "ebene.stunde",
@@ -14336,7 +14336,7 @@
      "Das gemeinsame Erschließen und Deuten eines Buches ist Erarbeitung; die verteilten, wechselnden Gesprächsrollen sind eine kooperative Struktur und nicht bloß Sozialform."
     ],
     "zweck.kooperation": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Das gemeinsame Erschließen und Deuten eines Buches ist Erarbeitung; die verteilten, wechselnden Gesprächsrollen sind eine kooperative Struktur und nicht bloß Sozialform."
     ]
    },
    "ebene": "ebene.einheit",
@@ -14363,7 +14363,7 @@
      "Kern ist das Erklären, Begründen und Abwägen von Lösungswegen (Argumentation); dabei erschließen sich die Kinder weitere Strategien (Erarbeitung). Kooperation ist nicht gesetzt, weil die Gruppe kein arbeitsteiliges Produkt herstellt."
     ],
     "zweck.erarbeitung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Kern ist das Erklären, Begründen und Abwägen von Lösungswegen (Argumentation); dabei erschließen sich die Kinder weitere Strategien (Erarbeitung). Kooperation ist nicht gesetzt, weil die Gruppe kein arbeitsteiliges Produkt herstellt."
     ]
    },
    "ebene": "ebene.phase",
@@ -14413,7 +14413,7 @@
      "Lernende messen selbst und erschließen aus den eigenen Daten einen Zusammenhang; die Kleingruppe ist nur Sozialform, keine kooperative Struktur."
     ],
     "zweck.erarbeitung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernende messen selbst und erschließen aus den eigenen Daten einen Zusammenhang; die Kleingruppe ist nur Sozialform, keine kooperative Struktur."
     ]
    },
    "ebene": "ebene.stunde",
@@ -14440,7 +14440,7 @@
      "Lernende erschließen eine Erklärung selbst, indem sie ein Modell bilden, und wenden es an, wenn sie Vorhersagen ableiten und prüfen; Kleingruppe ist nur Sozialform."
     ],
     "zweck.anwendung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernende erschließen eine Erklärung selbst, indem sie ein Modell bilden, und wenden es an, wenn sie Vorhersagen ableiten und prüfen; Kleingruppe ist nur Sozialform."
     ]
    },
    "ebene": "ebene.stunde",
@@ -14467,7 +14467,7 @@
      "Lernende experimentieren selbst an einem Stellvertreter und erschließen durch Übertragung und Modellkritik den Vorgang im Original; Kleingruppe ist nur Sozialform."
     ],
     "zweck.erarbeitung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernende experimentieren selbst an einem Stellvertreter und erschließen durch Übertragung und Modellkritik den Vorgang im Original; Kleingruppe ist nur Sozialform."
     ]
    },
    "ebene": "ebene.stunde",
@@ -14494,7 +14494,7 @@
      "Hauptzweck ist das Einüben bereits eingeführten Stoffs mit sofortiger Korrektur (Übung); feste, wechselnde Rollen und gegenseitige Korrektur sind eine kooperative Struktur und nicht bloß Sozialform (Kooperation). Neues wird nicht erschlossen."
     ],
     "zweck.kooperation": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Hauptzweck ist das Einüben bereits eingeführten Stoffs mit sofortiger Korrektur (Übung); feste, wechselnde Rollen und gegenseitige Korrektur sind eine kooperative Struktur und nicht bloß Sozialform (Kooperation). Neues wird nicht erschlossen."
     ]
    },
    "ebene": "ebene.phase",
@@ -14544,7 +14544,7 @@
      "Lernen durch eigenes Handeln im Spiel ist Hauptzweck (wie bei Computersimulation und Planspiel); in der Auswertung wird der Sachverhalt aus der Spielerfahrung erschlossen."
     ],
     "zweck.erarbeitung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernen durch eigenes Handeln im Spiel ist Hauptzweck (wie bei Computersimulation und Planspiel); in der Auswertung wird der Sachverhalt aus der Spielerfahrung erschlossen."
     ]
    },
    "ebene": "ebene.stunde",
@@ -14594,7 +14594,7 @@
      "Ziel ist das Erschließen und Deuten eines Textes (Erarbeitung), der Weg dorthin ist szenisches Spiel in Rollen (Erfahrung); eine Übertragung auf andere Fälle ist nicht beschrieben."
     ],
     "zweck.erfahrung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Ziel ist das Erschließen und Deuten eines Textes (Erarbeitung), der Weg dorthin ist szenisches Spiel in Rollen (Erfahrung); eine Übertragung auf andere Fälle ist nicht beschrieben."
     ]
    },
    "ebene": "ebene.einheit",
@@ -14622,10 +14622,10 @@
      "Lernende erschließen durch eine eigene Erhebung neue Befunde zu ihrer Frage (Erarbeitung), erheben dazu selbst bei realen Personen (Erfahrung) und wenden statistische Verfahren auf eigene Daten an (Anwendung); Teamarbeit ist nur Sozialform."
     ],
     "zweck.erfahrung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernende erschließen durch eine eigene Erhebung neue Befunde zu ihrer Frage (Erarbeitung), erheben dazu selbst bei realen Personen (Erfahrung) und wenden statistische Verfahren auf eigene Daten an (Anwendung); Teamarbeit ist nur Sozialform."
     ],
     "zweck.anwendung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernende erschließen durch eine eigene Erhebung neue Befunde zu ihrer Frage (Erarbeitung), erheben dazu selbst bei realen Personen (Erfahrung) und wenden statistische Verfahren auf eigene Daten an (Anwendung); Teamarbeit ist nur Sozialform."
     ]
    },
    "ebene": "ebene.einheit",
@@ -14652,7 +14652,7 @@
      "Lernende übertragen ihr Wissen auf ein Untersuchungsproblem und entwerfen dafür einen Plan; dabei erarbeiten sie die Variablenkontrolle als Verfahren. Kleingruppe ist nur Sozialform, keine kooperative Struktur."
     ],
     "zweck.erarbeitung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Lernende übertragen ihr Wissen auf ein Untersuchungsproblem und entwerfen dafür einen Plan; dabei erarbeiten sie die Variablenkontrolle als Verfahren. Kleingruppe ist nur Sozialform, keine kooperative Struktur."
     ]
    },
    "ebene": "ebene.phase",
@@ -14679,7 +14679,7 @@
      "Das getrennte Festhalten von Beobachtung und Deutung und die Auswertung erschließen das Ergebnis des Versuchs; das fertige Protokoll dient als Arbeitsprobe für den Lernstand."
     ],
     "zweck.lernstand": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Das getrennte Festhalten von Beobachtung und Deutung und die Auswertung erschließen das Ergebnis des Versuchs; das fertige Protokoll dient als Arbeitsprobe für den Lernstand."
     ]
    },
    "ebene": "ebene.phase",
@@ -14707,10 +14707,10 @@
      "Kern ist die Medienproduktion (Gestaltung) in arbeitsteiligen Produktionsrollen (Kooperation); der Film überträgt Gelerntes in ein Produkt für ein Publikum (Anwendung), wie bei Podcast-Produktion und Stop-Motion-Erklärfilm."
     ],
     "zweck.kooperation": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Kern ist die Medienproduktion (Gestaltung) in arbeitsteiligen Produktionsrollen (Kooperation); der Film überträgt Gelerntes in ein Produkt für ein Publikum (Anwendung), wie bei Podcast-Produktion und Stop-Motion-Erklärfilm."
     ],
     "zweck.anwendung": [
-     "bei der Aufnahme der Methode festgelegt"
+     "Kern ist die Medienproduktion (Gestaltung) in arbeitsteiligen Produktionsrollen (Kooperation); der Film überträgt Gelerntes in ein Produkt für ein Publikum (Anwendung), wie bei Podcast-Produktion und Stop-Motion-Erklärfilm."
     ]
    },
    "ebene": "ebene.block",

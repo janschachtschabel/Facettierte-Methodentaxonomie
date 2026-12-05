@@ -58,9 +58,14 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
   const ergPfad = path.join(basis, 'ergaenzungen', 'ergaenzungen.json');
   if (fs.existsSync(ergPfad)) {
     const erg = JSON.parse(fs.readFileSync(ergPfad, 'utf8')) as { reihenfolge: string[] };
+    const gesehen = new Set<string>();
     for (const k of erg.reihenfolge) {
       if (kopf.reihenfolge.includes(k)) throw new Error(`FMT 3: Ergänzung ${k} steht schon in der gelieferten Datenbank`);
-      methoden.push(lies<Methode3>(`ergaenzungen/methoden/${k}.json`));
+      if (gesehen.has(k)) throw new Error(`FMT 3: Ergänzung ${k} steht doppelt in ergaenzungen.json`);
+      gesehen.add(k);
+      // Eine später zusammengeführte Ergänzung wird markiert wie eine gelieferte.
+      const m = lies<Methode3>(`ergaenzungen/methoden/${k}.json`);
+      methoden.push(Object.hasOwn(weiterleitungen, k) ? { ...m, aufgegangenIn: resolveKennung(k, weiterleitungen) } : m);
     }
   }
   const schemas = Object.fromEntries(

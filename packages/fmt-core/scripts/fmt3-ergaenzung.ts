@@ -169,7 +169,9 @@ export function merkmaleAusBaustein(b: Obj, quelle: (feld: string) => string, st
   // 3.1
   const st = (b.steuerung ?? {}) as Record<string, string>;
   for (const [feld, bereich] of BEREICH) {
-    const [modus, halter] = HALTER[st[feld]];
+    const h = HALTER[st[feld]];
+    if (!h) throw new Error(`${String(b.kennung)}: steuerung.${feld} fehlt oder ist unbekannt („${st[feld]}“)`);
+    const [modus, halter] = h;
     a('F17', { bereich, modus, halter }, 'angebot', `steuerung.${feld}`);
   }
   if (b.teamMin)
@@ -227,12 +229,12 @@ export function projektion(k: string, b: Obj, aktionen: string[], aktionsQuelle:
   };
 }
 
-/** Werte an einen Fakt anhängen (wie `ergaenze` der Suche 3.2.8). */
+/** Werte an einen Fakt anhängen, den `projektion` angelegt hat (anders als `ergaenze` der Suche 3.2.8 legt sie keinen neuen an). */
 function ergaenze(v: Obj, key: string, werte: unknown[], quelle: string): void {
   if (!werte.length) return;
   const facts = v.facts as Obj[];
   const f = facts.find((x) => x.key === key);
-  if (!f) return;
+  if (!f) throw new Error(`Fakt ${key} fehlt in der Projektion`);
   const bisher = (f.value as unknown[]) ?? [];
   const neu = werte.filter((w) => !bisher.some((x) => JSON.stringify(x) === JSON.stringify(w)));
   if (neu.length) {
@@ -340,7 +342,8 @@ export function typisierungAusEntwurf(e: Entwurf): Obj {
     klasse_grund: t.klasse_grund,
     zwecke: t.zwecke,
     zweck_quelle: 'ergaenzung',
-    zweck_gruende: Object.fromEntries(t.zwecke.map((z, i) => [z, i === 0 ? [t.zweck_grund] : ['bei der Aufnahme der Methode festgelegt']])),
+    // Die Begründung im Entwurf gilt für alle Zwecke zusammen.
+    zweck_gruende: Object.fromEntries(t.zwecke.map((z) => [z, [t.zweck_grund]])),
     ebene: t.ebene,
     dauer_typisch_min: t.dauer_typisch_min ?? e.ki.dauer?.typisch ?? null,
     ansatz: t.ansatz,
@@ -365,13 +368,26 @@ export function schreibeErgaenzungen(entwurfOrdner: string, dataDir: string): st
   fs.mkdirSync(path.join(ziel, 'methoden'), { recursive: true });
   const typPfad = path.join(dataDir, 'fmt3', 'typisierung', 'typisierung_3.2.9.json');
   const typ = JSON.parse(fs.readFileSync(typPfad, 'utf8')) as { methoden: Record<string, Obj> };
+  const listePfad = path.join(ziel, 'ergaenzungen.json');
+  const bisher = fs.existsSync(listePfad) ? ((JSON.parse(fs.readFileSync(listePfad, 'utf8')) as { reihenfolge: string[] }).reihenfolge ?? []) : [];
+  const geliefert = new Set(
+    (JSON.parse(fs.readFileSync(path.join(dataDir, 'fmt3', 'methodendatenbank.kopf.json'), 'utf8')) as { reihenfolge: string[] }).reihenfolge
+  );
+  // Erst alles prüfen, dann schreiben: ein Fehler lässt die Daten unverändert.
+  for (const e of entwuerfe) {
+    if (geliefert.has(e.kennung)) throw new Error(`${e.kennung} gehört zur gelieferten Datenbank`);
+    if (!bisher.includes(e.kennung) && fs.existsSync(path.join(dataDir, 'bausteine', `${e.kennung}.json`)))
+      throw new Error(`${e.kennung}: Baustein besteht schon und ist keine Ergänzung`);
+    methodeAusEntwurf(e);
+  }
   for (const e of entwuerfe) {
     fs.writeFileSync(path.join(dataDir, 'bausteine', `${e.kennung}.json`), json(e.baustein));
     fs.writeFileSync(path.join(ziel, 'methoden', `${e.kennung}.json`), json(methodeAusEntwurf(e)));
     typ.methoden[e.kennung] = typisierungAusEntwurf(e);
   }
   fs.writeFileSync(typPfad, JSON.stringify(typ, null, 1) + '\n');
-  const reihenfolge = entwuerfe.map((e) => e.kennung);
+  // Frühere Ergänzungen bleiben; neue kommen hinten dazu.
+  const reihenfolge = [...bisher, ...entwuerfe.map((e) => e.kennung).filter((k) => !bisher.includes(k))];
   fs.writeFileSync(
     path.join(ziel, 'ergaenzungen.json'),
     json({

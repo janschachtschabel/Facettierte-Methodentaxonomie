@@ -5,7 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../../src/load-data.js';
 import { loadFmt3Data } from '../../src/fmt3/laden.js';
 import { suchdatenAusFmt3 } from '../../src/fmt3/suche-daten.js';
-import { merkmaleAusBaustein, projektion, KI_PRUEFUNG, STAND } from '../../scripts/fmt3-ergaenzung.js';
+import os from 'node:os';
+import { merkmaleAusBaustein, projektion, schreibeErgaenzungen, KI_PRUEFUNG, STAND } from '../../scripts/fmt3-ergaenzung.js';
 
 /**
  * Neue Methoden der App nach der Lieferung 3.2.7 (data/fmt3/ergaenzungen, aufgenommen 2026-12-04 nach Entscheidung von
@@ -111,5 +112,63 @@ describe('Ergänzungen der App', () => {
       expect(app.katalog.some((c) => c.variant_id === m.kennung), m.kennung).toBe(true);
       expect(lieferung.katalog.some((c) => c.variant_id === m.kennung), m.kennung).toBe(false);
     }
+  });
+});
+
+describe('Erzeugung und Laden der Ergänzungen', () => {
+  /** Kopie der Daten, die eine Probe verändern darf. */
+  const kopie = () => {
+    const ziel = fs.mkdtempSync(path.join(os.tmpdir(), 'erg-'));
+    fs.cpSync(DATA, ziel, { recursive: true });
+    return ziel;
+  };
+  /** Ein Entwurf aus den heutigen Daten der Ergänzung `k`, als Ordner mit dieser einen Datei. */
+  const entwurfOrdner = (k: string, aendern: (e: Record<string, any>) => void = () => {}) => {
+    const m = F3.methoden.find((x) => x.kennung === k)!;
+    const t = F3.typisierung!.methoden[k] as unknown as Record<string, any>;
+    const kk = m.ki_kuration as unknown as Record<string, any>;
+    const e: Record<string, any> = {
+      kennung: k,
+      baustein: baustein(k),
+      ki: { ...kk.baustein_3_2_2, handlungen: [], schritte: kk.schritte_3_2_5, merkmale: [], suche: kk.suche_3_2_6 },
+      typisierung: { klasse: t.klasse, klasse_grund: t.klasse_grund, zwecke: t.zwecke, zweck_grund: 'x', ebene: t.ebene, ansatz: t.ansatz ?? null }
+    };
+    aendern(e);
+    const ordner = fs.mkdtempSync(path.join(os.tmpdir(), 'entwurf-'));
+    fs.writeFileSync(path.join(ordner, `${k}.json`), JSON.stringify(e));
+    return ordner;
+  };
+  const reihenfolge = (d: string) => (JSON.parse(fs.readFileSync(path.join(d, 'fmt3', 'ergaenzungen', 'ergaenzungen.json'), 'utf8')) as { reihenfolge: string[] }).reihenfolge;
+
+  it('ein zweiter Lauf behält frühere Ergänzungen und hängt neue nur einmal an', () => {
+    const d = kopie();
+    const k = ergDatei.reihenfolge[0];
+    expect(schreibeErgaenzungen(entwurfOrdner(k), d)).toEqual(ergDatei.reihenfolge);
+    expect(reihenfolge(d)).toEqual(ergDatei.reihenfolge);
+  });
+
+  it('verweigert eine gelieferte Kennung, einen fremden Baustein und eine unvollständige Steuerung, ohne etwas zu schreiben', () => {
+    const d = kopie();
+    const vorher = fs.readFileSync(path.join(d, 'fmt3', 'typisierung', 'typisierung_3.2.9.json'), 'utf8');
+    const k = ergDatei.reihenfolge[0];
+    expect(() => schreibeErgaenzungen(entwurfOrdner(k, (e) => (e.kennung = 'experiment')), d)).toThrow(/gelieferten Datenbank/);
+    fs.writeFileSync(path.join(d, 'bausteine', 'neu-ohne-ergaenzung.json'), '{}');
+    expect(() => schreibeErgaenzungen(entwurfOrdner(k, (e) => (e.kennung = 'neu-ohne-ergaenzung')), d)).toThrow(/Baustein besteht schon/);
+    expect(() => schreibeErgaenzungen(entwurfOrdner(k, (e) => delete e.baustein.steuerung.bewertung), d)).toThrow(/steuerung\.bewertung/);
+    expect(fs.readFileSync(path.join(d, 'fmt3', 'typisierung', 'typisierung_3.2.9.json'), 'utf8')).toBe(vorher);
+    expect(reihenfolge(d)).toEqual(ergDatei.reihenfolge);
+  });
+
+  it('der Lader weist doppelte Ergänzungen ab und markiert eine weitergeleitete Ergänzung als aufgegangen', () => {
+    const d = kopie();
+    const pfad = path.join(d, 'fmt3', 'ergaenzungen', 'ergaenzungen.json');
+    const erg = JSON.parse(fs.readFileSync(pfad, 'utf8'));
+    const [a, b] = erg.reihenfolge as string[];
+    fs.writeFileSync(pfad, JSON.stringify({ ...erg, reihenfolge: [...erg.reihenfolge, a] }));
+    expect(() => loadFmt3Data(d)).toThrow(/doppelt/);
+    fs.writeFileSync(pfad, JSON.stringify(erg));
+    const wl = path.join(d, 'weiterleitungen.json');
+    fs.writeFileSync(wl, JSON.stringify({ ...JSON.parse(fs.readFileSync(wl, 'utf8')), [a]: b }));
+    expect(loadFmt3Data(d).methoden.find((m) => m.kennung === a)?.aufgegangenIn).toBe(b);
   });
 });

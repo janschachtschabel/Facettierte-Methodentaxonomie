@@ -143,8 +143,11 @@ wenn das Ergebnis dadurch nicht schlechter wird.
 - Qualitätsfall `hs-labor-titration` (Laborpraktikum Titration): Der Laborführerschein ersetzt das Demonstrationsexperiment,
   der Jenaplan-Kreis fällt weg. Einstieg (Klassenspaziergang) und Abschluss (Erlebnispädagogik) bleiben schwach; der
   Fall behält den bekannten Befund Q4.
-- Lernhandlung aus Text (getrennter Test): 158 statt 159 Treffer. Das Gedankenexperiment steht in drei Fällen vor der
-  Simulation, drei andere Fälle wurden besser; die Untergrenze ist mit Begründung auf 158 gesetzt.
+- Lernhandlung aus Text (getrennter Test): 158 statt 159 Treffer. Ein Fall wird schlechter: „Bio Klasse 6, Zwiebelzellen
+  untersuchen, 45 Minuten, 8 Mikroskope“ füllt den Schritt Explore jetzt mit dem Gedankenexperiment statt der
+  Computersimulation, weil es weniger über die Zeit des Schritts geht. Beide passen nicht zu einer Mikroskopierstunde; die
+  Lücke liegt beim Lesen der Ausstattung und bei kurzen Untersuchungsmethoden. Die Untergrenze ist mit dieser Begründung
+  auf 158 gesetzt.
 - Begleitstrang „soziales Lernen“ im Planer: Fünf-Finger-Feedback schließt die Beispielstunde ab, daher schlägt der
   Begleitstrang nun Votum-Ei statt Blitzlicht-Runde vor.
 

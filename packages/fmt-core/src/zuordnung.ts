@@ -2943,9 +2943,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         const tried = ketten[0].label;
         const retry = ablauf(a, general);
         if (retry.pruefung?.gueltig && !(res.pruefung?.gueltig && fremdBesetzt(retry))) {
-          res = Object.assign(retry, {
-            annahmen: [...(retry.annahmen || []), `Ablauf „${tried}“ war mit diesem Rahmen nicht vollständig planbar; stattdessen „${general.label}“.`]
-          });
+          const grund = res.pruefung?.gueltig
+            ? `Ablauf „${tried}“ ließ sich hier nur mit einer Methode eines anderen Fachs füllen`
+            : `Ablauf „${tried}“ war mit diesem Rahmen nicht vollständig planbar`;
+          res = Object.assign(retry, { annahmen: [...(retry.annahmen || []), `${grund}; stattdessen „${general.label}“.`] });
           ketten = [general];
         }
       }

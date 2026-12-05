@@ -73,6 +73,9 @@ describe('Untergrenzen (Stand 2026-12-04)', () => {
   });
 });
 
-// ausText 159 → 158 (2026-12-04, 35 neue Methoden): drei Fälle „untersuchen/messen“ bekommen statt der Computersimulation
-// das Gedankenexperiment (ohne act.investigate), drei andere Fälle werden dafür gültig; ausWerten bleibt bei 147.
+// ausText 159 → 158 (2026-12-04, 35 neue Methoden): Ein Fall wird schlechter. T034 („Bio Klasse 6, Zwiebelzellen untersuchen,
+// 45 Minuten, 8 Mikroskope“) füllt den Schritt Explore (Problemlösen, etwa 14 min) jetzt mit dem Gedankenexperiment (15 min)
+// statt der Computersimulation (20 min): Es überschreitet die Zeit weniger, und keine Methode mit act.investigate passt in die
+// Zeit dieses Schritts. Beide passen nicht zu einer Mikroskopierstunde; die Lücke liegt beim Lesen der Ausstattung („Mikroskope“)
+// und bei kurzen Untersuchungsmethoden, nicht bei den Daten des Gedankenexperiments. ausWerten bleibt bei 147.
 const UNTERGRENZEN = { gefunden: 765, erfundenHoechstens: 33, fachnamen: 77, ausWerten: 147, ausText: 158 };
