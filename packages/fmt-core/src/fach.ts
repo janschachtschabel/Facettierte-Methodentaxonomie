@@ -102,13 +102,15 @@ const BOUNDARY_AFTER = /^\s*(?:[,;:.]|$)/;
 const BOUNDARY_BEFORE = /(?:^|[,;:.])\s*$/;
 const NOT_A_GRADE = '(?!\\s*(?:min\\b|minuten|std\\b|stunden|kinder|schuler|lernende|studierende|teilnehm|x\\b|×|%|[.,]\\d))';
 const FRAME_AFTER = new RegExp(
-  '^\\s*,?\\s*(?:(?:in|fur)\\s+(?:der\\s+|die\\s+)?)?(?:' +
+  // „Werken / Textil Klasse 3“: ein zweiter Fachname nach einem Schrägstrich stört den Rahmen nicht (Test 300, Fall 19).
+  '^(?:\\s*/\\s*[\\w-]+)?\\s*,?\\s*(?:(?:in|fur)\\s+(?:der\\s+|die\\s+)?)?(?:' +
     'klasse|klassenstufe|kurs\\b|jahrgang|jg\\b|stufe|oberstufe|unterstufe|mittelstufe|grundschule|sek\\b|sekundarstufe|berufsschule|' +
     'vorlesung|seminar|leistungskurs|grundkurs|lk\\b|gk\\b|bachelor|master|\\d\\.?\\s*semester|an\\s+der\\s+(?:uni|hochschule|fh)|' +
     '[abc][12]\\b|\\d{1,2}\\.\\s*klasse|\\d{1,2}[a-e]?\\b' + NOT_A_GRADE +
     ')'
 );
-const COURSE_BEFORE = /\b(?:seminar|vorlesung|ubung|tutorium|kurs|fach|studiengang|lehrveranstaltung|modul|leistungskurs|grundkurs|lk|gk|vhs|unterricht\s+in|ausbildung(?:\s+(?:zur|zum|in))?)\s+$/;
+// „Hochschule Sportwissenschaft: …“, „FH Bauingenieurwesen: …“ (Test 300): die Hochschule vor dem Fach rahmt es wie ein Kurs.
+const COURSE_BEFORE = /\b(?:seminar|vorlesung|ubung|tutorium|kurs|fach|studiengang|lehrveranstaltung|modul|leistungskurs|grundkurs|lk|gk|vhs|unterricht\s+in|ausbildung(?:\s+(?:zur|zum|in))?|hochschule|universitat|uni|fh|tu|studium|master|bachelor)\s+$/;
 
 interface Entry {
   re: RegExp;

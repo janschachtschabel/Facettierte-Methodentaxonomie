@@ -264,6 +264,11 @@ export interface KettenSchritt {
   zeitanteil?: number;
   /** Knowledge types (D1) the step asks for; without it (edge steps) the step does not bind. */
   wissensart?: string[];
+  /**
+   * Methods that typically fill this step (Test 300: the experiment and the speaking chain). Among the methods that fit
+   * the step, these come first; the list excludes nothing.
+   */
+  methoden?: string[];
 }
 
 export interface Funktionskette {

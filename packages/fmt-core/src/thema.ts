@@ -3,6 +3,7 @@
  * show the same topic. The topic is what remains after all frame information
  * (grade, time, group size, learner groups, technology, approach) is removed.
  */
+import { ohnePersonenangaben } from './datenschutz.js';
 import { liesBegleitziele } from './begleitziel.js';
 import { nurRaumangabe } from './raumwoerter.js';
 
@@ -15,7 +16,8 @@ const SUBJECT_PATTERNS: Array<[RegExp, RegExp | null, string]> = [
   [/\bphysik(?:unterricht|stunde)?\b/i, /\bdichte\b|\belektrizit|\bmechanik|\boptik/i, 'Physik'],
   [/\bbiologie(?:unterricht|stunde)?\b|\bbio\b/i, /\bökosystem|\boekosystem|\bfotosynthese|\bzelle\b|\bgenetik/i, 'Biologie'],
   [/\bchemie(?:unterricht|stunde)?\b/i, /\bsäure|\blauge|\batom|\bmolekül|\breaktion/i, 'Chemie'],
-  [/\bdeutsch(?:unterricht|stunde)?\b(?!\s+als\s+zweitsprache)/i, /\bargumentier|\bgedicht|\brechtschreib|\baufsatz|\blerntext/i, 'Deutsch'],
+  // „viele sprechen wenig Deutsch“ beschreibt die Lernenden, nicht das Fach (Test 300, Fall 275).
+  [/(?<!\b(?:wenig|kaum|kein|keine|geringe[mn]?|gebrochene[mn]?|sprechen|spricht|ohne)\s)\bdeutsch(?:unterricht|stunde)?\b(?!\s+als\s+zweitsprache)(?!kenntnis)/i, /\bargumentier|\bgedicht|\brechtschreib|\baufsatz|\blerntext/i, 'Deutsch'],
   [/\benglisch(?:unterricht|stunde)?\b|\benglish\b/i, null, 'Englisch'],
   [/\bfranzösisch(?:unterricht|stunde)?\b|\bfranzoesisch\b/i, null, 'Französisch'],
   [/\bspanisch(?:unterricht|stunde)?\b/i, null, 'Spanisch'],
@@ -33,12 +35,18 @@ const SUBJECT_PATTERNS: Array<[RegExp, RegExp | null, string]> = [
   [/\bhauswirtschaft\b|\bernährung\b/i, /\blebensmittel|\bverbraucherbildung/i, 'Ernährung & Verbraucherbildung'],
   [/\bbne\b/i, /\bnachhaltigkeit\b/i, 'Nachhaltigkeit (BNE)'],
   [/\bsachunterricht\b/i, null, 'Sachunterricht'],
+  [/\bwerken\b|\btextiles\s+gestalten\b|\bwerkunterricht\b/i, null, 'Werken'],
+  [/\btechnik(?:unterricht|stunde)?\b(?=\s+(?:\d|klasse|kl\.))|\bnwt\b|\bnaturwissenschaft\s+und\s+technik\b/i, null, 'Technik'],
+  [/\blinguistik\b|\bsprachwissenschaft\b/i, null, 'Sprachwissenschaft'],
+  [/\bbuchführung\b|\brechnungswesen\b|\bbuchhaltung\b/i, null, 'Rechnungswesen'],
   // Last, so that DaZ as a learner trait in another subject's lesson does not win
-  [/\bdeutsch als zweitsprache\b|\bdaz\b/i, null, 'Deutsch als Zweitsprache']
+  // … und nur, wenn DaZ die Klasse oder den Kurs meint („DaZ-Intensivklasse“), nicht Lernende („viele mit geringen
+  // Deutschkenntnissen (DaZ)“, „6 DaZ-Kinder“; Test 300, Fall 191).
+  [/\bdeutsch als zweitsprache\b(?!\s*\))|(?<!\(\s*|\d\s|viele\s|einige\s|mit\s)\bdaz\b(?!\s*\))(?!-(?:kinder|schüler|lernende|jugendliche))/i, null, 'Deutsch als Zweitsprache']
 ];
 
 const PEOPLE =
-  '(?:schülerinnen und schüler[n]?|schüler(?:innen|n)?|lernende[nr]?|kinder[n]?|sus|studierende[nr]?|teilnehmende[nr]?|teilnehmer(?:innen)?|azubis|auszubildende[nr]?|personen)';
+  '(?:schülerinnen und schüler[n]?|schüler(?:innen|n)?|lernende[nr]?|kinder[n]?|sus|studierende[nr]?|teilnehmende[nr]?|teilnehmer(?:innen)?|azubis|auszubildende[nr]?|personen|jugendliche[n]?|erwachsene[n]?|jungen|mädchen|teammitglieder[n]?|mitarbeitende[n]?|\\w+mitarbeitende[n]?|kinder\\s*\\(halbgruppe\\))';
 const DEVICES = '(?:geräte[n]?|tablets?|ipads?|laptops?|computer[n]?|handys?|smartphones?|beamer|internet|wlan|ki|strom|technik|digitale[nr]?\\s+(?:geräte[n]?|medien))';
 const LEARNER_TRAIT =
   '(?:daz|deutsch als zweitsprache|lrs|legasthen\\w*|adhs|ads|autis\\w*|förderbedarf(?:\\s+\\w+)?|lernschw\\w*|leistungsstark\\w*|leistungsschwach\\w*|hochbegabt\\w*|schüchtern\\w*|unmotiviert\\w*|sprachförder\\w*|hörbeeinträcht\\w*|sehbeeinträcht\\w*)';
@@ -59,7 +67,7 @@ const INLINE_FRAME: RegExp[] = [
   /\b\d+(?:[.,]\d)?\s*(?:minuten|min\b\.?|stunden|unterrichtsstunden|doppelstunden|wochen|tage)\b/gi,
   // Counted learner groups: "davon 5 mit DaZ", "4 sehr leistungsstarke Kinder"
   new RegExp(`\\b(?:davon\\s+)?\\d+\\s*(?:${PEOPLE}\\s+)?(?:mit\\s+)?(?:sehr\\s+)?${LEARNER_TRAIT}(?:[-\\s]*${PEOPLE})?`, 'gi'),
-  /\b(?:für\s+|in\s+(?:der\s+|einer\s+)?|im\s+)?(?:klasse|klassenstufe|jahrgang(?:sstufe)?|jg\.?|stufe)\s*\d+(?:\s*[-–/]\s*\d+)?\.?/gi,
+  /\b(?:für\s+|in\s+(?:der\s+|einer\s+)?|im\s+)?(?:klasse|klassenstufe|jahrgang(?:sstufe)?|jg\.?|kl\.?|stufe)\s*\d+(?:\s*[-–/]\s*\d+)?\.?/gi,
   /\b(?:für\s+|in\s+(?:der\s+)?)?\d+\.\s*klasse\b/gi,
   /\b(?:für\s+(?:die\s+)?|in\s+der\s+)?(?:sekundarstufe\s*(?:i{1,2}|1|2)|grundschule|oberstufe|mittelstufe|berufsschule)\b/gi,
   /\b(?:sehr\s+)?(?:geringes?|wenig|kaum|kein|mittleres?|hohes?|viel)\s+vorwissen\b/gi,
@@ -110,7 +118,7 @@ export function extractSubjectAndTopic(raw: string): SubjectAndTopic {
   let text = firstLine;
   for (const re of INLINE_FRAME) text = text.replace(re, ' ');
 
-  const trim = (p: string) => p.replace(/\s{2,}/g, ' ').replace(/\s+([:?!])/g, '$1').replace(/^[\s.:;–-]+|[\s.:;–-]+$/g, '').trim();
+  const trim = (p: string) => p.replace(/\(\s*\)/g, ' ').replace(/\s{2,}/g, ' ').replace(/\s+([:?!])/g, '$1').replace(/^[\s.:;–-]+|[\s.:;–-]+$/g, '').trim();
   const cleanPart = (p: string) => {
     // Colon-separated segments of a part that name only the subject, a room or a phase go; the others stay as written.
     let out = trim(
@@ -132,6 +140,9 @@ export function extractSubjectAndTopic(raw: string): SubjectAndTopic {
     .map(cleanPart)
     .filter((p) => p.length >= 2 && !DANGLING.test(p) && /[a-zäöüß]{2}/i.test(p));
 
-  const thema = parts.join(', ').slice(0, 110).trim();
+  // Höchstens 140 Zeichen, geschnitten an einer Wortgrenze (Test 300: „…Gedächtnismodelle“ fiel ab, „Schul“ blieb stehen).
+  // Test 300 (Fall 299): Namen mit Diagnosen gehören nicht ins Thema (Datenschutz).
+  const voll = ohnePersonenangaben(parts.join(', '));
+  const thema = (voll.length > 140 ? voll.slice(0, 140).replace(/[\s,;:(–-]+\S*$/, '') : voll).trim();
   return { fach, thema: thema.length >= 3 ? thema : null, ...(guessed ? { fachAusThema: true } : {}) };
 }

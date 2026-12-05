@@ -167,7 +167,8 @@ describe('Stundenart aus dem Text', () => {
 
   it('„üben“ in einer ganzen Stunde ergibt einen Ablauf, mit Phasenwort eine Einzelphase', () => {
     expect(chainOf('Klasse 2 Deutsch, Lesen üben mit Silben, 45 min, 22 Kinder')).toBe('prozedur');
-    expect(chainOf('Englisch Klasse 7: Dialoge beim Einkaufen üben, 45 Minuten')).toBe('prozedur');
+    // Test 300 (2026-12-05): Dialoge üben ist Sprechen üben, mit eigener Kette.
+    expect(chainOf('Englisch Klasse 7: Dialoge beim Einkaufen üben, 45 Minuten')).toBe('sprechen');
     expect(M.zuordnen({ text: 'Englisch Klasse 7: Dialoge üben in der Sicherungsphase, 45 Minuten' }).modus).toBe('phase');
   });
 

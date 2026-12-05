@@ -86,7 +86,8 @@ describe('B4: Fehllesungen des Ziels', () => {
     const { r, k } = zielGeraten('Chemie Klasse 9, 24 Lernende, 90 Minuten, Säuren und Basen experimentell untersuchen, Gefahrstoffe, Fachraum');
     expect(k.lernfunktion || []).not.toContain('diagnose');
     expect(k.ansatz || []).not.toContain('diagnose-feedback');
-    expect(r.pflichtangaben?.fehlt).toContain('ziel');
+    // Test 300 (2026-12-05): „experimentell untersuchen“ nennt die Aufgabe, die Kette Experimentieren ist das Ziel.
+    expect(r.modus === 'ablauf' && r.kette?.id).toBe('experiment');
     expect((r.pflichtangaben?.angenommen || []).some((x) => x.wert === 'diagnose')).toBe(false);
   });
 

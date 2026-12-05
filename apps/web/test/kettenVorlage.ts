@@ -241,6 +241,42 @@ export function createChainPreset(zieltyp: string, bundle: CatalogBundle): Arran
     };
   }
 
+  if (zieltyp === 'experiment') {
+    return {
+      ...base,
+      kontext: { bildungsstufe: 'sek1', fachbereich: 'nawi-technik', zeitbudgetMin: 110 },
+      ablauf: {
+        typ: 'Sequenz',
+        teile: [
+          E('freihandexperiment', 5, { kettenschritt: 'x1' }),
+          E('versuchsplanung', 20, { kettenschritt: 'x2' }),
+          E('experiment', 40, { kettenschritt: 'x3' }),
+          E('versuchsprotokoll', 20, { kettenschritt: 'x4' }),
+          E('brain-dump', 5, { kettenschritt: 'x5' }),
+          { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 3, abstand: 'P2D', dauerMin: 6 }
+        ]
+      }
+    };
+  }
+
+  if (zieltyp === 'sprechen') {
+    return {
+      ...base,
+      kontext: { bildungsstufe: 'sek1', fachbereich: 'sprachen', zeitbudgetMin: 110 },
+      ablauf: {
+        typ: 'Sequenz',
+        teile: [
+          E('kugellager', 13, { kettenschritt: 's1' }),
+          E('chorsprechen', 8, { kettenschritt: 's2' }),
+          E('zickzack-dialog', 15, { kettenschritt: 's3' }),
+          E('rollenspiel', 30, { kettenschritt: 's4' }),
+          E('schuelercoaching', 15, { kettenschritt: 's5' }),
+          { typ: 'Wiederkehr', baustein: 'abrufquiz', anzahl: 3, abstand: 'P2D', dauerMin: 6 }
+        ]
+      }
+    };
+  }
+
   if (zieltyp === 'produktion') {
     return {
       ...base,

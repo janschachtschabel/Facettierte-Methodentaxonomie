@@ -61,7 +61,13 @@ export const REIHE2: Qualitaetsfall[] = [
 
   // Hochschule
   { id: 'r2-hs-jura-fall-90', text: 'Jura Uni Seminar: Fallbearbeitung Kaufrecht, 90 Minuten, 30 Studierende', erwartet: { kriterien: { bildungsstufe: 'hochschule', gruppe: 30 } } },
-  { id: 'r2-hs-medizin-anamnese-90', text: 'Medizinstudium: Anamnesegespräch mit Simulationspatienten üben, 90 Minuten', erwartet: { kriterien: { bildungsstufe: 'hochschule' } } },
+  {
+    id: 'r2-hs-medizin-anamnese-90',
+    text: 'Medizinstudium: Anamnesegespräch mit Simulationspatienten üben, 90 Minuten',
+    erwartet: { kriterien: { bildungsstufe: 'hochschule' } },
+    // Test 300 (2026-12-05): die Kette Sprechen üben nennt das Rollenspiel als typische freie Anwendung, auch in der Medizin.
+    bekannt: { fachpassung: 'gewollt: Rollenspiel ist die typische Methode des Schritts „Frei anwenden“ der Kette Sprechen üben' }
+  },
   { id: 'r2-hs-ingenieur-vorlesung-90', text: 'Vorlesung Technische Mechanik, 250 Studierende, 90 Minuten, aktivierend', erwartet: { kriterien: { gruppe: 250, bildungsstufe: 'hochschule' } } },
   { id: 'r2-hs-lehramt-mikro-90', text: 'Lehramtsstudium Seminar: Unterrichtseinstiege erproben (Microteaching), 90 Minuten', erwartet: { enthaelt: 'microteaching' } },
   { id: 'r2-hs-bwl-klausur-60', text: 'BWL Tutorium: Klausuraufgaben Kostenrechnung durchrechnen, 60 Minuten', erwartet: { nichtKriterien: { liefert: ['lernstand-diagnostiziert'] } } },
