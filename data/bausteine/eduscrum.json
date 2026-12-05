@@ -150,5 +150,14 @@
   "plot": {
     "x": 0.78,
     "y": 2.75
+  },
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
   }
 }

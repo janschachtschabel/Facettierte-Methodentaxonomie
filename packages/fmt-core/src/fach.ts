@@ -1,8 +1,9 @@
 /**
  * Subject recognition on top of the OEH/WLO vocabularies (data/crosswalk/oeh-faecher.json).
  * A subject named in a request is mapped to one of the FMT subject areas and to its OEH URI.
- * Methods never carry single subjects: with 70 school and 344 university subjects per-method
- * tags would be sparse and would distort the ranking towards the few subjects that got tagged.
+ * Methods carry their subject areas. Only methods bound to single subjects inside an area (Klanggeschichte: Musik,
+ * not Kunst) name those school subjects in `faecher` (Jan, 2026-12-05, after Test 300); all others stay open, so the
+ * few tagged methods never get a bonus, only a recognised other subject of the same area counts as foreign.
  */
 export interface OehSubject {
   id: string;
@@ -102,13 +103,15 @@ const BOUNDARY_AFTER = /^\s*(?:[,;:.]|$)/;
 const BOUNDARY_BEFORE = /(?:^|[,;:.])\s*$/;
 const NOT_A_GRADE = '(?!\\s*(?:min\\b|minuten|std\\b|stunden|kinder|schuler|lernende|studierende|teilnehm|x\\b|×|%|[.,]\\d))';
 const FRAME_AFTER = new RegExp(
-  '^\\s*,?\\s*(?:(?:in|fur)\\s+(?:der\\s+|die\\s+)?)?(?:' +
+  // „Werken / Textil Klasse 3“: ein zweiter Fachname nach einem Schrägstrich stört den Rahmen nicht (Test 300, Fall 19).
+  '^(?:\\s*/\\s*[\\w-]+)?\\s*,?\\s*(?:(?:in|fur)\\s+(?:der\\s+|die\\s+)?)?(?:' +
     'klasse|klassenstufe|kurs\\b|jahrgang|jg\\b|stufe|oberstufe|unterstufe|mittelstufe|grundschule|sek\\b|sekundarstufe|berufsschule|' +
     'vorlesung|seminar|leistungskurs|grundkurs|lk\\b|gk\\b|bachelor|master|\\d\\.?\\s*semester|an\\s+der\\s+(?:uni|hochschule|fh)|' +
     '[abc][12]\\b|\\d{1,2}\\.\\s*klasse|\\d{1,2}[a-e]?\\b' + NOT_A_GRADE +
     ')'
 );
-const COURSE_BEFORE = /\b(?:seminar|vorlesung|ubung|tutorium|kurs|fach|studiengang|lehrveranstaltung|modul|leistungskurs|grundkurs|lk|gk|vhs|unterricht\s+in|ausbildung(?:\s+(?:zur|zum|in))?)\s+$/;
+// „Hochschule Sportwissenschaft: …“, „FH Bauingenieurwesen: …“ (Test 300): die Hochschule vor dem Fach rahmt es wie ein Kurs.
+const COURSE_BEFORE = /\b(?:seminar|vorlesung|ubung|tutorium|kurs|fach|studiengang|lehrveranstaltung|modul|leistungskurs|grundkurs|lk|gk|vhs|unterricht\s+in|ausbildung(?:\s+(?:zur|zum|in))?|hochschule|universitat|uni|fh|tu|studium|master|bachelor)\s+$/;
 
 interface Entry {
   re: RegExp;

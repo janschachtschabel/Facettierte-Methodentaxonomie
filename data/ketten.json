@@ -932,5 +932,191 @@
         "zeitanteil": 12
       }
     ]
+  },
+  {
+    "id": "experiment",
+    "label": "Experimentieren (Frage – Planen – Durchführen – Auswerten – Sichern)",
+    "schritte": [
+      {
+        "id": "x1",
+        "label": "Frage stellen und Vermutung äußern",
+        "funktion": [
+          "orientierung"
+        ],
+        "ziel": "problem-erschlossen",
+        "rolle": "rand",
+        "zeitanteil": 10,
+        "methoden": [
+          "freihandexperiment",
+          "stummer-impuls"
+        ]
+      },
+      {
+        "id": "x2",
+        "label": "Versuch planen",
+        "funktion": [
+          "problemloesen",
+          "anwendung"
+        ],
+        "ziel": "loesungsversuche",
+        "rolle": "haupt",
+        "zeitanteil": 15,
+        "wissensart": [
+          "prozeduren",
+          "konzepte"
+        ],
+        "methoden": [
+          "versuchsplanung"
+        ]
+      },
+      {
+        "id": "x3",
+        "label": "Durchführen und beobachten",
+        "funktion": [
+          "anwendung",
+          "problemloesen",
+          "verstehen"
+        ],
+        "ziel": "loesungsversuche",
+        "rolle": "haupt",
+        "zeitanteil": 40,
+        "wissensart": [
+          "konzepte",
+          "prozeduren"
+        ],
+        "methoden": [
+          "experiment",
+          "heimexperiment",
+          "digitale-messwerterfassung",
+          "black-box-experiment",
+          "egg-race",
+          "entdeckendes-lernen"
+        ]
+      },
+      {
+        "id": "x4",
+        "label": "Auswerten und deuten",
+        "funktion": [
+          "verstehen",
+          "anwendung"
+        ],
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "sicherung",
+        "zeitanteil": 25,
+        "wissensart": [
+          "konzepte",
+          "prozeduren"
+        ],
+        "methoden": [
+          "messreihe-auswertung",
+          "versuchsprotokoll"
+        ]
+      },
+      {
+        "id": "x5",
+        "label": "Ergebnis sichern und Lernstand prüfen",
+        "funktion": [
+          "konsolidierung",
+          "diagnose"
+        ],
+        "ziel": "wissen-konsolidiert",
+        "rolle": "rand",
+        "zeitanteil": 10
+      }
+    ]
+  },
+  {
+    "id": "sprechen",
+    "label": "Sprechen üben (Situation – Vorbild – gelenkte Übung – freie Anwendung – Rückmeldung)",
+    "schritte": [
+      {
+        "id": "s1",
+        "label": "Situation klären und Redemittel sammeln",
+        "funktion": [
+          "orientierung",
+          "verstehen"
+        ],
+        "ziel": "vorwissen-aktiviert",
+        "rolle": "rand",
+        "zeitanteil": 12,
+        "methoden": [
+          "kugellager",
+          "drei-schritt-interview",
+          "cocktail-party"
+        ]
+      },
+      {
+        "id": "s2",
+        "label": "Vorbild hören und nachsprechen",
+        "funktion": [
+          "erwerb"
+        ],
+        "ziel": "erstwissen-ungesichert",
+        "rolle": "haupt",
+        "zeitanteil": 15,
+        "wissensart": [
+          "prozeduren",
+          "psychomotorik",
+          "fakten"
+        ],
+        "methoden": [
+          "chorsprechen",
+          "lernen-am-modell"
+        ]
+      },
+      {
+        "id": "s3",
+        "label": "Gelenkt üben",
+        "funktion": [
+          "konsolidierung",
+          "anwendung"
+        ],
+        "ziel": "wissen-konsolidiert",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "prozeduren",
+          "fakten",
+          "konzepte"
+        ],
+        "methoden": [
+          "zickzack-dialog",
+          "elevator-pitch"
+        ]
+      },
+      {
+        "id": "s4",
+        "label": "Frei anwenden",
+        "funktion": [
+          "anwendung"
+        ],
+        "ziel": "transfer-gezeigt",
+        "rolle": "haupt",
+        "zeitanteil": 30,
+        "wissensart": [
+          "prozeduren",
+          "konzepte",
+          "einstellungen"
+        ],
+        "methoden": [
+          "rollenspiel",
+          "stegreiftheater",
+          "switch-rollentausch",
+          "tandem-lernen",
+          "simulation-globale"
+        ]
+      },
+      {
+        "id": "s5",
+        "label": "Rückmeldung geben und reflektieren",
+        "funktion": [
+          "metakognition",
+          "diagnose"
+        ],
+        "ziel": "lernen-reflektiert",
+        "rolle": "rand",
+        "zeitanteil": 13
+      }
+    ]
   }
 ]

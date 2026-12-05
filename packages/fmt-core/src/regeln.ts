@@ -324,6 +324,48 @@ export function sicherheitsRegelmeldung(
   return [{ ...maschine.meldung(regel.id, praktisch[0], text)!, bausteine: praktisch.map((b) => b.kennung) }];
 }
 
+/**
+ * Sources of danger the request text names (folded text), whatever the methods do: substances, heat, electricity,
+ * blood, moving people, water, tools and food hygiene (Test 300, 2026-12-05: Knallgas, Schwefelsäure, Esterbildung,
+ * FI-Schutzschalter, Blutentnahme, Kinästhetik, Hallenbad). A lab, workshop or kitchen named as the room counts too.
+ */
+const GEFAHREN: ReadonlyArray<readonly [RegExp, string]> = [
+  [/\bknallgas\w*|\bwasserstoff\w*/, 'Knallgas'],
+  [/\b\w*(?:salz|schwefel|salpeter|essig|zitronen|ameisen)saure\w*|\bsauren\s+und\s+(?:basen|laugen)\b|\blauge\w*|\bbasen\b(?=.*\b(?:labor|chemie|indikator))/, 'Säuren und Laugen'],
+  [/\bester\w*|\berhitz\w*|\beindampf\w*|\b(?:bunsen|gas)?brenner\w*|\boffene\w*\s+flamme\w*|\bverbrennung\w*|\bheizplatte\w*/, 'Erhitzen und offene Flammen'],
+  [/\bgefahrstoff\w*|\bchemikalie\w*/, 'Gefahrstoffe'],
+  [/\belektrisch\w*\s+schlag\w*|\bfi-?schutz\w*|\bnetzspannung\b|\b230\s*v\b|\bschutzleiter\w*|\belektro(?:labor|installation)\w*/, 'elektrische Spannung'],
+  [/\bblutentnahme\w*|\bkanule\w*|\binjektion\w*|\bblutzucker\s+messen\b/, 'Blut und spitze Gegenstände'],
+  [/\bkinasthetik\w*|\bmobilisation\w*|\btransfer\b(?=.*\bpflegebett)|\bpatient\w*\s+(?:heben|lagern|umlagern)\b/, 'das Bewegen von Menschen'],
+  [/\bhallenbad\w*|\bschwimm(?:unterricht|bad|halle|becken)\w*|\bnichtschwimmer\w*/, 'Wasser'],
+  [/\b(?:stich|kreis|band|hand)sage\w*|\b(?:holz|metall|brett|leiste)\w*\s+(?:\w+\s+)?(?:anreissen\s+und\s+)?sagen\b|\bbohrmaschine\w*|\bcuttermesser\w*|\blotkolben\w*|\bloten\b|\bwerkzeugmaschine\w*/, 'Werkzeuge und Maschinen'],
+  [/\bhaccp\b|\bkuhlkette\w*|\blebensmittelhygiene\b|\bkochkurs\w*|\b(?:lehr|schul)kuche\b/, 'Küche und Lebensmittelhygiene'],
+  [/\b(?:chemie|physik|elektro(?:nik)?|bio(?:logie)?)-?(?:labor|fachraum|raum)\b|\blaborpraktikum\b|\bim\s+labor\b|\bwerkraum\b|\bwerkstatt\b/, 'die Arbeit im Labor, in der Werkstatt oder im Fachraum']
+];
+
+/** The sources of danger the text names, at most three, in the order of GEFAHREN. */
+export function textGefahren(text: string | undefined): string[] {
+  const t = fold(text || '');
+  return GEFAHREN.filter(([re]) => re.test(t)).map(([, name]) => name).slice(0, 3);
+}
+
+/**
+ * A sicherheitshinweis from the request text when no hands-on method of the plan gave one: the text itself names a
+ * source of danger. A text that also says the safety equipment is missing („ohne Abzug“, „ohne Schutzbrille“) gets a
+ * sharper sentence.
+ */
+export function textSicherheitsRegelmeldung(maschine: Regelmaschine, text: string | undefined): Regelmeldung[] {
+  const regel = maschine.regel('sicherheitshinweis');
+  const gefahren = textGefahren(text);
+  if (!regel || !gefahren.length) return [];
+  const t = fold(text || '');
+  const fehlt = /\bohne\s+(?:abzug|schutzbrille\w*|schutzausrustung|fachraum)|\bkein(?:e|en)?\s+(?:abzug|schutzbrille\w*|fachraum)/.test(t);
+  const satz = fehlt
+    ? `Die Anfrage nennt ${undListe(gefahren)}, aber keine Schutzausstattung. So nicht durchführen: Versuche mit Gefahrstoffen nur im Fachraum mit Abzug und Schutzbrillen, nach Gefährdungsbeurteilung.`
+    : `Die Anfrage nennt ${undListe(gefahren)}. Kläre vorher Sicherheit und Aufsicht (Gefährdungsbeurteilung, Schutzausrüstung, Betriebsanweisung).`;
+  return [maschine.meldung(regel.id, undefined, satz)!];
+}
+
 /** nachweis-passt-zum-ziel when the method at the plan's check step yields none of the wanted forms of proof. */
 export function nachweisRegelmeldung(
   maschine: Regelmaschine,
@@ -386,7 +428,10 @@ export function regelmeldungenNeuPruefen(
   const einmal = methoden.filter((b) => !gesehen.has(b.kennung) && Boolean(gesehen.add(b.kennung)));
   const warnungen = einmal.flatMap((b) => maschine.warnungen(b, lage));
   const raum = optionen.raum ?? (given(a.raum) ? a.raum : a.lernort);
-  const sicherheit = sicherheitsRegelmeldung(maschine, einmal, raumKlasse(raum), lage.fachbereich || '', optionen.modus);
+  const ausMethoden = sicherheitsRegelmeldung(maschine, einmal, raumKlasse(raum), lage.fachbereich || '', optionen.modus);
+  // As in the matcher: the request text can name the danger itself (Test 300).
+  const ausText = textSicherheitsRegelmeldung(maschine, typeof a.text === 'string' ? a.text : undefined);
+  const sicherheit = (ausText[0]?.text || '').includes('So nicht durchführen') || !ausMethoden.length ? ausText : ausMethoden;
   const schema = data.schemes.find((s) => s.id === 'begleitziel');
   const begleit = schema?.werte || (schema?.gruppen || []).flatMap((g) => g.werte);
   const imSatz = (code: string) => begleit.find((w) => w.id === code)?.imSatz || label('begleitziel', code);

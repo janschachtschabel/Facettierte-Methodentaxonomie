@@ -22,7 +22,7 @@ import type {
   VocabValue
 } from './types.js';
 import type { FmtValidator } from './validate.js';
-import { begleitzielRegelmeldung, erstelleRegeln, lageRegelmeldungen, nachweisRegelmeldung, regelLageAus, sicherheitsRegelmeldung } from './regeln.js';
+import { begleitzielRegelmeldung, erstelleRegeln, lageRegelmeldungen, nachweisRegelmeldung, regelLageAus, sicherheitsRegelmeldung, textSicherheitsRegelmeldung } from './regeln.js';
 import { createSemanticClassifier } from './semantic.js';
 import { detectMatrixTraitsFromText } from './differentiationMatrix.js';
 import { teilgruppeOhneSchrift } from './adaptScenario.js';
@@ -51,6 +51,7 @@ import {
 import { bewegungsKette, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, ZIELART_NACH_HANDLUNG, type Kettenwahl } from './zielart.js';
 import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
 import { liesLernhandlungen } from './lernhandlung.js';
+import { datenschutzHinweis } from './datenschutz.js';
 import { liesTypisierung, TYP_LESEN_HINWEIS, type GeleseneTypisierung } from './typLesen.js';
 import { wiederkehrZeile } from './wiederkehr.js';
 
@@ -170,6 +171,11 @@ const NEGATABLE_METHODS: Array<[RegExp, string[]]> = [
   [/^quiz\w*$/, ['abrufquiz']],
   [/^(?:lehr)?film\w*$|^video\w*$/, ['lehrfilm-rezeption', 'erklaervideo', 'stop-motion-erklaerfilm']]
 ];
+/** Chains a task word in the text picks (Test 300): they name the activity of the learners. */
+const AUFGABEN_KETTEN = new Set(['experiment', 'sprechen']);
+/** AI named as a tool of the lesson, not as its topic (folded text). */
+const KI_ALS_WERKZEUG =
+  /\b(?:chatgpt|chatbot\w*|sprachmodell\w*|fobizz|telli|ki-?(?:tools?|werkzeug\w*|assistent\w*|gestutzt\w*|unterstutzt\w*|feedback|chat\w*))\b|\bmit\s+(?:hilfe\s+(?:von\s+|einer\s+)?)?(?:einer\s+)?ki\b|\bki\s+(?:nutzen|einsetzen|verwenden|ausprobieren)\b|\b(?:nutzung|einsatz)\s+von\s+ki\b/;
 const LIMITING = /^(?:zu|lange|langen|langer|viel|viele|vielen|grosse|grossen|ausufernde\w*|reine\w*)$/;
 
 /** Methods a negated phrase rules out by name: "statt Lehrervortrag" → lehrervortrag, vortrag-prompts, … */
@@ -651,7 +657,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const NIEMAND_KANN = String.raw`\b(?:niemand|kein(?:e[rsn]?)?)\b(?:\s+[\w-]+){0,3}?\s+(?:kann|konnen)\s+(?:(?:schon|bisher|richtig)\s+)?`;
   /** Lesen ist laut Text noch unsicher („nicht gut/sicher/flüssig lesen“): kein ohneSchrift, nur ein Hinweis. */
   const LESEN_UNSICHER =
-    /\bnicht\s+(?:so\s+|sehr\s+|ganz\s+)?(?:gut|sicher|flussig|richtig)\s+lesen\b|\b(?:lesen|liest)\s+(?:noch\s+)?nicht\s+(?:so\s+|sehr\s+|ganz\s+)?(?:gut|sicher|flussig|richtig)\b/;
+    /\bleseanfanger\w*|\bnicht\s+(?:so\s+|sehr\s+|ganz\s+)?(?:gut|sicher|flussig|richtig)\s+lesen\b|\b(?:lesen|liest)\s+(?:noch\s+)?nicht\s+(?:so\s+|sehr\s+|ganz\s+)?(?:gut|sicher|flussig|richtig)\b/;
   const RULES: Array<[string, RegExp, (m: RegExpExecArray) => unknown]> = [
     // Eine Gesamtdauer („insgesamt 45 Minuten“, „Gesamtdauer 90 Minuten“, „zusammen 45 Minuten“) hat Vorrang vor
     // früheren Teilzeiten („nach 20 Minuten Wiederholung“, „Einstieg 10 Minuten“); „insgesamt“ vor „zusammen“.
@@ -674,7 +680,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['zeitMin', /(\d{1,2})[.,]5\s*stunden\b/, (m) => Math.round((Number(m[1]) + 0.5) * 60)],
     ['zeitMin', /(\d{1,2})\s*stunden\b/, (m) => Number(m[1]) * 60],
     ['zeitMin', /\b(?:eine|einer|einzel|unterrichts|schul)\s?stunde\b/, () => 45],
-    ['bildungsstufe', /(?:klasse|klassenstufe|jahrgang|jahrgangsstufe|jg\.?)\s*(\d{1,2})\b/, (m) => stageOfGrade(Number(m[1]))],
+    ['bildungsstufe', /(?:klasse|klassenstufe|jahrgang|jahrgangsstufe|jg\.?|\bkl\.?|\bklase)\s*(\d{1,2})\b/, (m) => stageOfGrade(Number(m[1]))],
     ['bildungsstufe', /\b(\d{1,2})\.\s*(?:klasse|jahrgang)/, (m) => stageOfGrade(Number(m[1]))],
     ['bildungsstufe', /grundschul|primarstufe/, () => 'primar'],
     ['bildungsstufe', /sekundarstufe\s*(?:i|1)\b|sek\.?\s*(?:i|1)\b|mittelstufe|realschule|gesamtschule|hauptschule/, () => 'sek1'],
@@ -683,9 +689,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       /oberstufe|sekundarstufe\s*(?:ii|2)\b|sek\.?\s*(?:ii|2)\b|gymnasiale\s+oberstufe|\bq[12]\b|\be-?phase\b|einfuhrungsphase|qualifikationsphase|leistungskurs|grundkurs|\b(?:lk|gk)\b|\babitur\w*/,
       () => 'sek2'
     ],
+    // Feuerwehr, Elternabend, Familienbildung, Coaching im Betrieb, Erste-Hilfe-Kurs für Erwachsene (Test 300): Erwachsene,
+    // auch wenn ein Wort wie „Grundausbildung“ nach Berufsbildung klingt.
     [
       'bildungsstufe',
-      /berufsschul|\bberufskolleg\w*|\bfachschule\b|\bpflegeschule\w*|berufsbildung|auszubildende|azubi|\blehrjahr\b|\w+ausbildung\b|\bausbildung\b|\blernfeld\b|fachinformatiker|kaufleute|kaufmann|kauffrau|mechatroniker|elektroniker|\w+fachleute\b|uberbetrieblich\w*/,
+      /\bfreiwillige\w*\s+feuerwehr\b|\belternabend\w*|\bfamilienbildung\b|\b(?:agile\w*-?|betriebliche\w*\s+)coaching\b|\bteammitglieder\b|[(/]\s*erwachsene\b|\berste-?hilfe-?kurs\w*(?=.*erwachsen)/,
+      () => 'erwachsenenbildung'
+    ],
+    [
+      'bildungsstufe',
+      /\bberufsvorbereitungsjahr\b|\bbvj\b|\bausbildungsvorbereitung\b|\bmeisterschule\b|\bausbildereignung\b|\bada-schein\b|berufsschul|\bberufskolleg\w*|\bfachschule\b|\bpflegeschule\w*|berufsbildung|auszubildende|azubi|\blehrjahr\b|\w+ausbildung\b|\bausbildung\b|\blernfeld\b|fachinformatiker|kaufleute|kaufmann|kauffrau|mechatroniker|elektroniker|\w+fachleute\b|uberbetrieblich\w*/,
       () => 'berufsbildung'
     ],
     ['bildungsstufe', /\w*studium\b|\buni\b|\btutorium\b|studiengang|\bsemester\b/, () => 'hochschule'],
@@ -776,11 +789,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // Subject nouns only: adjectives ("französische Revolution") and everyday words ("Pflege von …") are no subject.
     ['fachbereich', /\bberufsschul\w*|\b(?:lehr|schul)kuche\b|\bberufskolleg\b|\bausbildung\b|\bauszubildende\w*|\bazubis?\b|\blernfeld\w*|\bpflege(?:schule|ausbildung|fachkr\w*|kurs)\b|\bpraxisanleit\w*|\bunterweisung\b|\blehrjahr\b|\w+ausbildung\b|kaufleute|kaufmann|kauffrau|restaurantfach\w*|fachinformatiker|mechatroniker|elektroniker|friseur\w*|\berste[-\s]hilfe\w*|uberbetrieblich\w*/, () => 'beruf-praxis'],
     ['fachbereich', /\bsport(?:unterricht|stunde|verein)?\b|\bschwimmunterricht\b|\byoga\b|\bpilates\b|\bfitnesskurs\b|\bruckenfit\w*|\bruckenschule\w*|\bfunktionsgymnastik\w*/, () => 'sport'],
-    ['fachbereich', /\bkunst(?:unterricht)?\b|\bmusik(?:unterricht)?\b|\bdarstellendes\s+spiel\b|\btheater(?:unterricht|-ag)\b|\bwerkunterricht\b|\btextiles\s+gestalten\b/, () => 'aesthetik'],
-    ['fachbereich', /\b(?:deutsch|englisch|franzosisch|spanisch|latein|italienisch|russisch)(?:unterricht|stunde)?\b(?!-)|(?<!\b(?:mit|haben|hat|und|oder|viele|einige|mehrere|wenige|\d+)\s)(?<!,\s)\bda[zf]\b(?!-?\s?(?:kind|schuler|lernend|sus\b|anteil|hintergrund))(?!\s+(?:und|oder)\s)|\bfremdsprach\w*/, () => 'sprachen'],
-    ['fachbereich', /\bmathe(?:matik)?(?:unterricht|stunde)?\b|\binformatik(?:unterricht)?\b|\bgeometrie\b|\balgebra\b|\beinmaleins\b|\banalysis\b|\blineare\s+algebra\b|\bstatistik\b|\bmaths?\b|\bexcel\b|\btabellenkalkulation\w*/, () => 'mathe-informatik'],
-    ['fachbereich', /\b(?:physik|chemie|biologie|bio)(?:unterricht|stunde)?\b|\bnaturwissenschaft\w*|\bnawi\b|\bsachunterricht\b|\bastronomie\b|\btechnik\s+klasse\b|\btechnikunterricht\b|\bmedizin(?!ethik)\w*|\btechnische\s+mechanik\b|\bingenieur\w*|\b(?:biology|chemistry|physics|science)\b/, () => 'nawi-technik'],
-    ['fachbereich', /\bgeschichte\b(?!\s+(?:schreiben|erzahlen|lesen|vom|von|uber|zu[mr]?)\b)|\bgeschichtsunterricht\b|\bpolitik(?:unterricht)?\b|\bsozialkunde\b|\bgemeinschaftskunde\b|\bgesellschaftslehre\b|\berdkunde\b|\bgeogra(?:f|ph)ie\b|\bwirtschaft(?:slehre|skunde)?\b|\bethik(?:unterricht)?\b|\breligion(?:sunterricht|slehre)?\b|\bphilosophie(?:unterricht)?\b|\bsowi\b|\bjura\b|\brechtswissenschaft\w*|\bbwl\b|\bvwl\b|\bhistory\b|\bsoziologie\b|\bpsychologie\b|\bpadagogik\b/, () => 'gesellschaft'],
+    ['fachbereich', /\bkunst(?:unterricht)?\b|\bmusik(?:unterricht)?\b|\bdarstellendes\s+spiel\b|\btheater(?:unterricht|-ag)\b|\bwerkunterricht\b|\btextiles\s+gestalten\b|\bwerken\b|\bfotografie\b|\barchitektur\b|\bentwurfsstudio\b/, () => 'aesthetik'],
+    ['fachbereich', /(?<!\b(?:wenig|kaum|kein|keine|geringe[mn]?|sprechen|spricht|ohne)\s)\b(?:deutsch|englisch|franzosisch|spanisch|latein|italienisch|russisch)(?:unterricht|stunde)?\b(?!-)(?!kenntnis)|(?<!\b(?:mit|haben|hat|und|oder|viele|einige|mehrere|wenige|\d+)\s)(?<!,\s)\bda[zf]\b(?!-?\s?(?:kind|schuler|lernend|sus\b|anteil|hintergrund))(?!\s+(?:und|oder)\s)|\bfremdsprach\w*|\blinguisti\w*|\bsprachwissenschaft\w*|\bgermanistik\b|\banglistik\b|\bromanistik\b/, () => 'sprachen'],
+    ['fachbereich', /\bmathe(?:matik)?(?:unterricht|stunde)?\b|\b\w*informatik(?:unterricht)?\b|\bsoftware\s+engineering\b|\bsmartphone-?grundlagen\b|\bki-tools?\b|\bgeometrie\b|\balgebra\b|\beinmaleins\b|\banalysis\b|\blineare\s+algebra\b|\bstatistik\b|\bmaths?\b|\bexcel\b|\btabellenkalkulation\w*/, () => 'mathe-informatik'],
+    ['fachbereich', /\b(?:physik|chemie|biologie|bio)(?:unterricht|stunde)?\b|\bnaturwissenschaft\w*|\bnawi\b|\bsachunterricht\b|\bastronomie\b|\btechnik\s+(?:klasse|kl\.?\s*\d|\d{1,2}\.\s*klasse)|\btechnikunterricht\b|\bnwt\b|\boszilloskop\w*|\belektrotechnik\w*|\bmetalltechnik\b|\bmedizin(?!ethik)\w*|\btechnische\s+mechanik\b|\bingenieur\w*|\b(?:biology|chemistry|physics|science)\b/, () => 'nawi-technik'],
+    ['fachbereich', /\bgeschichte\b(?!\s+(?:schreiben|erzahlen|lesen|vom|von|uber|zu[mr]?)\b)|\bgeschichtsunterricht\b|\bpolitik(?:unterricht)?\b|\bsozialkunde\b|\bgemeinschaftskunde\b|\bgesellschaftslehre\b|\berdkunde\b|\bgeogra(?:f|ph)ie\b|\bwirtschaft(?:slehre|skunde)?\b|\bethik(?:unterricht)?\b|\breligion(?:sunterricht|slehre)?\b|\bphilosophie(?:unterricht)?\b|\bsowi\b|\bjura\b|\brechtswissenschaft\w*|\bbwl\b|\bvwl\b|\bhistory\b|\bsoziologie\b|\bpsychologie\b|\b\w*padagogik\b|\berziehungswissenschaft\w*|\bbuchfuhrung\b|\brechnungswesen\b|\bbuchhaltung\b|\bsoziale\s+arbeit\b|\bsozialforschung\b|\btheologie\b|\bexegese\b|\bbioethik\b|\bdatenschutz\b|\bdsgvo\b|\bstammtischparole\w*/, () => 'gesellschaft'],
     ['maxVorbereitung', /ohne\s+vorbereitung|sofort\s+einsetzbar|spontan/, () => 5],
     ['maxVorbereitung', /wenig\s+vorbereitung|kurz\w*\s+vorbereitung/, () => 15],
     ['raumzeit', /asynchron|selbstlernphase/, () => ['asynchron']],
@@ -822,7 +835,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     [
       'ohneSchrift',
       new RegExp(
-        String.raw`(?:konnen|kann)\s+(?:noch\s+)?nicht\s+lesen|${NIEMAND_KANN}lesen\b|\bnichtleser\w*|\bleseanfanger\w*|\bnicht\s+alphabetisiert\b|\balphabetisierung\w*|\bvor\s+dem\s+schriftspracherwerb\b|\banalphabet\w*`
+        String.raw`(?:konnen|kann)\s+(?:noch\s+)?(?:gar\s+)?nicht\s+lesen|${NIEMAND_KANN}lesen\b|\bnichtleser\w*|\bnicht\s+alphabetisiert\b|(?<!\b(?:\d{1,3}|zwei|drei|vier|funf|sechs|einige|wenige)\s+(?:noch\s+)?)\bkaum\s+alphabetisiert\b|\balphabetisierung\w*|\bvor\s+dem\s+schriftspracherwerb\b|\banalphabet\w*`
       ),
       () => ['lesen', 'schreiben']
     ],
@@ -833,6 +846,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       /\bohne\s+lesen\s+und\s+schreiben\b|(?:^|[,.;:]\s*)(?:die\s+|alle\s+)?(?:kinder|lernenden|schuler\w*|teilnehmenden)\s+lesen\s+und\s+schreiben\s+(?:noch\s+)?nicht\b/,
       () => ['lesen', 'schreiben']
     ],
+    // „kaum Lesekompetenz“, „kein Lesen voraussetzen“ (Test 300, Fälle 39 und 286): nur das Lesen fällt weg.
+    ['ohneSchrift', /\bkaum\s+lese(?:kompetenz|fahigkeit)\w*|\b(?:kein|ohne)\s+lesen\s+voraussetz\w*/, () => ['lesen']],
+    // „kein Schreiben“, „rein mündlich“ (Test 300, Fall 5): nur das Schreiben fällt weg.
+    ['ohneSchrift', /\bkein(?:e|en)?\s+schreiben\b|\brein\s+mundlich\w*/, () => ['schreiben']],
     [
       'ohneSchrift',
       new RegExp(
@@ -864,6 +881,18 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // Goal kinds named in the text (FMT 2.0); they come before the knowledge-type words below and win over them.
     ['zielart', /problemlos|probleme?\s+losen|offene\s+aufgabe|transferaufgabe/, () => 'problemloesen'],
     ['zieltyp', /\b5\s?e\b|forschend/, () => 'fuenf-e'],
+    // Test 300 (2026-12-05): an experiment or speaking practice named as the task picks its own chain. A thought
+    // experiment and a lecture with demonstrations are no experiment of the learners.
+    [
+      'zieltyp',
+      /(?<!gedanken|-)\bexperiment(?!alvorlesung|ell\s+herleit)\w*|\bexperimentell\s+herleit\w*|\bexperimentier\w*|\b(?:schuler|modell|zufalls)versuch\w*|\bversuche?\s+(?:\w+\s+)?(?:durchfuhr|aufbau|plan)\w*|\b(?:spannung|stromstarke|temperatur|dichte|ph-?wert|konzentration)\w*\s+(?:\w+\s+){0,3}(?:messen|bestimmen)\b|\b(?:aufbauen|bauen)\s+und\s+(?:\w+\s+)?messen\b|\btitration\w*|\bals\s+indikator\b|\bmessreihe\w*|\bstromkreis\w*\s+(?:\w+\s+){0,2}bau(?:en|t)\b|\bstofftrenn\w*(?:\s+\S+){0,8}?\s+durchfuhr\w*/,
+      () => 'experiment'
+    ],
+    [
+      'zieltyp',
+      /\b(?:anamnese|beratungs|verkaufs|reklamations|mitarbeiter|entwicklungs|konflikt|kunden|eltern|bewerbungs|vorstellungs|telefon)gesprach\w*|\b\w*gesprach\w*\s+(?:\w+\s+){0,3}(?:fuhren|uben|durchspielen|simulieren)\b|\bgesprachsfuhrung\b|\bdialog\w*\s+(?:\w+\s+){0,4}(?:uben|fuhren|spielen)\b|\bsprechen\s+(?:uben|trainieren)\b|\bfokus\s+auf\s+(?:dem\s+)?sprechen\b|\bsprechubung\w*|\bsprechfertigkeit\w*|\bconversation\b|\bsmall\s*talk\b|\bsich\s+(?:selbst\s+|gegenseitig\s+)?vorstellen\b(?!,?\s+(?:wie|was|wo|warum|dass|ob)\b)|\bbestellen\s+(?:und\s+(?:\w+\s+)?)?(?:bezahlen|zahlen)\b|\bim\s+(?:cafe|restaurant)\s+bestellen\b|\bwegbeschreibung\w*|\bmundlich\w*\s+\w*prufung\w*(?:\s+\S+){0,5}?\s+simulier\w*|\w*beratung\w*(?:\s+\S+){0,7}?\s+durchspiel\w*|\bargumentationstraining\w*/,
+      () => 'sprechen'
+    ],
     ['zielart', /\bfaktenwissen\b/, () => 'fakten'],
     // Debate words only: plain "diskutieren" or "Diskussion" describe a moment in any lesson, not its goal.
     [
@@ -885,7 +914,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ],
     [
       'zielart',
-      /\bbewegungs(?:fertigkeit|lernen|aufgabe|schulung)\w*|\b(?:volleyball|basketball|handball|fussball|badminton|tischtennis|turnen|schwimmen|leichtathletik|weitsprung|hochsprung|kugelstossen|sprint|zuspiel|aufschlag|wurftechnik|bewegungsablauf|bewegungsfolge|tanz(?:en|choreografie)?)\b|\b(?:ausdauer|kondition|kraft|fitness|zirkel|lauf|intervall|koordinations|zirkel)training\b|\bausdauer(?:lauf|leistung|fahigkeit)?\b|\bdauerlauf\w*|\bkoordination\w*|\baufwarm\w*|\bkleine\s+spiele\b|\bstaffel(?:lauf|spiele?)?\b|\bzirkeltraining\b|\b(?:klatsch|trommel|musizier)\w*|\bbodypercussion\b|\bsingen\b|\b(?:instrument|gitarre|klavier|flote|blockflote|keyboard)\w*\s+spielen\b|\bhandgriff\w*|\b(?:in\s+der\s+werkstatt|praktisch)\s+uben\b|\bmontier\w*|\bvier-?stufen-?methode\b|\bpflegehandlung\w*|\bblutdruck\s+messen\b|\berste[-\s]hilfe\w*|\breanimation\b|\bhaare\s+schneiden\b|\b(?:zubereiten|backen|loten|feilen|bohren|mikroskopier\w*|servieren|eindecken|einstudieren)\b|\b(?:holz|metall|brett|leiste)\w*\s+(?:\w+\s+)?sagen\b|\bnahmaschine\w*|\b(?:gericht|suppe|rezept|menu)\w*\s+(?:\w+\s+)?kochen\b|\bkoch(?:praxis|kurs|unterricht)\b|\b(?:seitenlage|herzdruckmassage|handedesinfektion|ballgewohnung|yoga|pilates)\b|\b(?:an\s+ubungskopfen|am\s+modell\s+uben|an\s+der\s+puppe)\b|\blied\w*\s+singen\b|\bimprovisation(?:s(?:theater|ubung\w*|spiel\w*))?\b|\bimprotheater\b|\bszenenarbeit\b|\bszenisch\w*\s+(?:spiel|darstell|arbeit|gestalt)\w*|\bschauspiel(?:en|erisch\w*|unterricht|ubung\w*|training)\b|\btheater\s+spielen\b|\b(?:bunsen)?brenner\w*\s+(?:\w+\s+)?(?:anzunden|bedienen|handhaben)\b|\bpipettier\w*|\b\w+perspektive\s+zeichnen\b|\bzeichentechnik\w*|\bschraffier\w*|\btitrier\w*|\btitration\b|\breifen\w*wechsel\w*|\breifen\s+(?:\w+\s+)?wechseln\b|\b(?:smartphone|handy|tablet)s?\b(?:\s+[\w-]+){0,2}?\s+(?:bedienen|bedienung|einrichten)\b|\b(?:smartphone|handy|tablet)s?-?\s*grundlagen\s*(?:,|\.|$|fur|kurs)/,
+      /\bbewegungs(?:fertigkeit|lernen|aufgabe|schulung)\w*|\b(?:volleyball|basketball|handball|fussball|badminton|tischtennis|turnen|schwimmen(?!\s+und\s+sinken)|leichtathletik|weitsprung|hochsprung|kugelstossen|(?<!\b(?:einem|dem|den|im|letzten|nachsten|schwierigen|ersten)\s+(?:\w+\s+)?)sprint(?!\s*(?:-?retro|-?review|-?planning|-?planung|-?ziel))|zuspiel|aufschlag|wurftechnik|bewegungsablauf|bewegungsfolge|tanz(?:en|choreografie)?)\b|\b(?:ausdauer|kondition|kraft|fitness|zirkel|lauf|intervall|koordinations|zirkel)training\b|\bausdauer(?:lauf|leistung|fahigkeit)?\b|\bdauerlauf\w*|\bkoordination\w*|\baufwarm\w*|\bkleine\s+spiele\b|\bstaffel(?:lauf|spiele?)?\b|\bzirkeltraining\b|\b(?:klatsch|trommel|musizier)\w*|\bbodypercussion\b|\bsingen\b|\b(?:instrument|gitarre|klavier|flote|blockflote|keyboard)\w*\s+spielen\b|\bhandgriff\w*|\b(?:in\s+der\s+werkstatt|praktisch)\s+uben\b|\bmontier\w*|\bvier-?stufen-?methode\b|\bpflegehandlung\w*|\bblutdruck\s+messen\b|\berste[-\s]hilfe\w*|\breanimation\b|\bhaare\s+schneiden\b|\b(?:zubereiten|backen|loten|feilen|bohren|mikroskopier\w*|servieren|eindecken|einstudieren)\b|\b(?:holz|metall|brett|leiste)\w*\s+(?:\w+\s+)?sagen\b|\bnahmaschine\w*|\b(?:gericht|suppe|rezept|menu)\w*\s+(?:\w+\s+)?kochen\b|\bkoch(?:praxis|kurs|unterricht)\b|\b(?:seitenlage|herzdruckmassage|handedesinfektion|ballgewohnung|yoga|pilates)\b|\b(?:an\s+ubungskopfen|am\s+modell\s+uben|an\s+der\s+puppe)\b|\blied\w*\s+singen\b|\bimprovisation(?:s(?:theater|ubung\w*|spiel\w*))?\b|\bimprotheater\b|\bszenenarbeit\b|\bszenisch\w*\s+(?:spiel|darstell|arbeit|gestalt)\w*|\bschauspiel(?:en|erisch\w*|unterricht|ubung\w*|training)\b|\btheater\s+spielen\b|\b(?:bunsen)?brenner\w*\s+(?:\w+\s+)?(?:anzunden|bedienen|handhaben)\b|\bpipettier\w*|\b\w+perspektive\s+zeichnen\b|\bzeichentechnik\w*|\bschraffier\w*|\btitrier\w*|\btitration\b|\breifen\w*wechsel\w*|\breifen\s+(?:\w+\s+)?wechseln\b|\b(?:smartphone|handy|tablet)s?\b(?:\s+[\w-]+){0,2}?\s+(?:bedienen|bedienung|einrichten)\b|\b(?:smartphone|handy|tablet)s?-?\s*grundlagen\s*(?:,|\.|$|fur|kurs)/,
       () => 'bewegung'
     ],
     ['zielart', /verfahren|rechnen|fertigkeit|prozedur|algorithmus|schrittfolge|kommasetzung|rechtschreib|\b(?:addier|subtrahier|multiplizier|dividier|vereinfach|umform)en\b|\b(?:bruch\w*|terme?)\s+(?:\w+\s+)?kurzen\b|schaltplan\w*\s+lesen|\b(?:arten|baum|baume|pflanzen|tiere|vogel|gesteine|blumen|insekten|pilze)\w*(?:\s+[\w-]+){0,6}?\s+bestimmen\b|\bbestimmungsschlussel\w*|\bexcel\b|\btabellenkalkulation\w*/, () => 'prozeduren'],
@@ -1009,6 +1038,22 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const handlungen = liesLernhandlungen(tPos);
     if (handlungen[0]) take('handlung', handlungen[0].handlung, handlungen[0].beleg);
     if (handlungen[1]) take('handlung2', handlungen[1].handlung, handlungen[1].beleg);
+    // Test 300: the experiment chain is for investigations. A titration practised in the lab is a skill (Runde 5, P6), and
+    // "mit Farben experimentieren" in art, music, sport or a language lesson is trying out, no experiment.
+    if (
+      kriterien.zieltyp === 'experiment' &&
+      (/\b(?:titration\w*|titrier\w*|pipettier\w*)/.test(t) || ['aesthetik', 'sport', 'sprachen'].includes(String(kriterien.fachbereich)))
+    ) {
+      delete kriterien.zieltyp;
+      const ze = erkannt.findIndex((e) => e.feld === 'zieltyp');
+      if (ze >= 0) erkannt.splice(ze, 1);
+    }
+    // „… im (Ausbildungs-)Betrieb“ in einer Berufsschulstunde ist das Thema, nicht der Ort (Test 300, Fälle 206 und 221).
+    const rb = erkannt.findIndex((e) => e.feld === 'raum' && /betrieb/.test(e.beleg));
+    if (rb >= 0 && /berufsschul|berufskolleg/.test(t)) {
+      delete kriterien.raum;
+      erkannt.splice(rb, 1);
+    }
     // "zwei Kinder können noch nicht lesen" names a subgroup, not the whole group: it is no ohneSchrift of the request
     // (subgroups come with the field gruppen; the plan notes the subgroup, Task B5).
     const os = erkannt.findIndex((e) => e.feld === 'ohneSchrift');
@@ -1214,9 +1259,23 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentSeed = '';
   let currentVariante = 0;
   let currentTechAsked = false;
+  /** AI is asked for as a tool (not only as the topic): an AI method may then fill a step without being named. */
+  let currentKiAsked = false;
   let currentArea = '';
-  /** Whether the method's subject areas include the lesson's subject. */
-  const areaFits = (b: Baustein) => (b.fachbereich || []).includes(currentArea);
+  /** OEH id of the school subject the request names ("Kunst", "Musik"); '' when none. */
+  let currentFach = '';
+  const fachBereichVon = new Map((data.faecher?.schulfaecher || []).map((f) => [f.id, f.fachbereich]));
+  /**
+   * Test 300 (Jan, 2026-12-05): a method bound to single subjects of an area (Klanggeschichte: Musik) does not fit
+   * another subject of that area (Kunst, Werken). An area for which the method names no subject stays open.
+   */
+  const fachPasst = (b: Baustein) => {
+    if (!currentFach || !b.faecher?.length) return true;
+    const imBereich = b.faecher.filter((f) => fachBereichVon.get(f) === currentArea);
+    return !imBereich.length || imBereich.includes(currentFach);
+  };
+  /** Whether the method's subject areas include the lesson's subject (and its subjects, if bound, the lesson's). */
+  const areaFits = (b: Baustein) => (b.fachbereich || []).includes(currentArea) && fachPasst(b);
   /** Interaction forms the request rules out ("keine Gruppenarbeit"). */
   let currentNegatedInteractions = new Set<string>();
   /** Methods the request rules out by name ("kein Lehrervortrag"). */
@@ -1232,6 +1291,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   let currentStepRole: 'haupt' | 'rand' | 'sicherung' | 'pruefung' | '' = '';
   /** The chain step being filled binds the knowledge type (main or securing step with a knowledge type). */
   let currentStepGebunden = false;
+  /** Methods the current chain step names as typical (KettenSchritt.methoden); empty when it names none. */
+  let currentStepMethoden: ReadonlySet<string> = new Set();
+  /** Place of a method in the step's list of typical methods: 0 for the first, below 1 for the others, 1 when unlisted. */
+  const stepMethodenRang = (kennung: string) => {
+    const i = [...currentStepMethoden].indexOf(kennung);
+    return i < 0 ? 1 : i / currentStepMethoden.size;
+  };
   /** Szenariotest Runde 2, Vorschlag 1: no method of the outside order (bevorzugt) is in the plan yet, at a main step. */
   let currentBevorzugtOffen = false;
   /** Goal kinds of the chain being planned (empty outside a chain). */
@@ -1360,7 +1426,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // Warnings of fit rules and suitability, one tier for all (W9, also "ungeeignet im Fach"). A method the teacher
         // named comes before warnings (genannter-wunsch-bleibt): it keeps its warning but is not moved back by it.
         // A rule marked keinTausch warns only (schrift-niedriges-sprachniveau: help for the language, no other method).
-        !genanntHier && passung(b, a).some((m) => !regeln.regel(m.regel)?.keinTausch) ? 1 : 0,
+        // An AI method the request does not ask for as a tool counts like a fit warning (test 300, KI as topic).
+        !genanntHier && (passung(b, a).some((m) => !regeln.regel(m.regel)?.keinTausch) || (!currentKiAsked && setztKiEin(b))) ? 1 : 0,
         hasNegativeEvidence(b) ? 1 : 0,
         // A method the teacher named is a wish: its domain does not demote it.
         (currentMentions.has(b.kennung) ? 0 : domainPenalty(b)) ||
@@ -1373,7 +1440,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // At the first main step without a method of the outside order (learning action), such a method comes first
         // among those equal in all tiers above.
         // A whole arrangement (reichweite r3, e.g. Stationenlernen) is no phase to be pulled in this way.
-        currentBevorzugtOffen && (bevorzugtRang(a, b.kennung) === 0 || (rang.get(b.reichweite) ?? 0) > 2) ? 1 : 0
+        currentBevorzugtOffen && (bevorzugtRang(a, b.kennung) === 0 || (rang.get(b.reichweite) ?? 0) > 2) ? 1 : 0,
+        // Test 300: a step that names its typical methods (experiment, speaking) takes one of them before other methods
+        // that fit equally; a named method is a wish.
+        // Graded by the order of the list: the first typical method comes before the later ones.
+        currentStepMethoden.size && !genanntHier ? stepMethodenRang(b.kennung) : 0
       ],
       soft: softScore({
         ansatzMiss: !currentGuessedAnsatz && misses(list(a.ansatz), b.ansatz) === 1,
@@ -1866,6 +1937,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentStepIndex = idx;
       currentStepRole = step.id === checkStepId ? 'pruefung' : step.rolle || '';
       currentStepGebunden = gebunden(step);
+      currentStepMethoden = new Set(step.methoden || []);
       const bevorzugtListe = list(a.bevorzugt);
       currentBevorzugtOffen =
         step.rolle === 'haupt' &&
@@ -1916,6 +1988,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const fremd = (b: Baustein) =>
         Boolean(currentArea) &&
         !currentMentions.has(b.kennung) &&
+        // A method the chain step names as typical (speaking, experiment) belongs to the step, whatever its subject areas.
+        !currentStepMethoden.has(b.kennung) &&
         (b.fachbereich || []).length > 0 &&
         !areaFits(b) &&
         !(b.fachbereich || []).includes('uebergreifend');
@@ -2056,6 +2130,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     });
 
     currentStepIndex = -1;
+    currentStepMethoden = new Set();
     currentStepRole = '';
     currentStepGebunden = false;
     currentBevorzugtOffen = false;
@@ -2341,7 +2416,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
    * - one sicherheitshinweis per answer when methods work hands-on in a practical room or subject: it stands at the first
    *   such method, names up to two others and lists all of them in bausteine.
    */
-  function mitRegelmeldungen(r: MatchResult, lage: { raum: string; area: string; mentions: Set<string>; situation: Situation }): MatchResult {
+  function mitRegelmeldungen(r: MatchResult, lage: { raum: string; area: string; mentions: Set<string>; situation: Situation; text?: string }): MatchResult {
     const a = r.kriterien as MatchRequest;
     const chosen = [...new Set(chosenBlocks(r))].map((id) => blocks.get(id)).filter((b): b is Baustein => Boolean(b));
     const genannt: Regelmeldung[] = [];
@@ -2358,7 +2433,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     }
     // The builders are shared with regelmeldungenNeuPruefen (regeln.ts), which checks an answer again after a change.
     // Runde 2 (Musterszenarien 2026-12-03): an assumed room is no source of danger; only the room the request names counts.
-    const sicherheit = sicherheitsRegelmeldung(regeln, chosen, lage.situation.raumGenannt ? lage.raum : '', lage.area, r.modus);
+    const ausMethoden = sicherheitsRegelmeldung(regeln, chosen, lage.situation.raumGenannt ? lage.raum : '', lage.area, r.modus);
+    // Test 300 (2026-12-05): the text itself can name the danger (Knallgas, Blutentnahme, Hallenbad …) when no chosen method
+    // works hands-on; a text saying the safety equipment is missing always speaks.
+    const ausText = textSicherheitsRegelmeldung(regeln, lage.text);
+    const fehlendeAusstattung = (ausText[0]?.text || '').includes('So nicht durchführen');
+    const sicherheit = fehlendeAusstattung || !ausMethoden.length ? ausText : ausMethoden;
     // M4 (Musterszenarien 2026-12-03): in a plan a situation rule speaks only when a chosen method is concerned; among the
     // proposals of a single phase it says why the catalogue order moved.
     const lageMeldungen = lageRegelmeldungen(regeln, r.modus === 'ablauf' ? chosen : methoden, regelLage(a));
@@ -2416,8 +2496,17 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   }
 
   function zuordnen(anfrage: MatchRequest = {}): MatchResult {
-    const r = mitRegelmeldungen(planen(anfrage), { raum: lastRoom, area: lastArea, mentions: lastMentions, situation: lastSituation });
-    return mitLesehinweis(mitPruefmeldungen(mitSchrifthinweis(mitHilfen(mitBegleitzielen(r, lastSituation), lastNamedHelps), lastSituation)), anfrage.text, lastSituation);
+    const r = mitRegelmeldungen(planen(anfrage), {
+      raum: lastRoom,
+      area: lastArea,
+      mentions: lastMentions,
+      situation: lastSituation,
+      text: typeof anfrage.text === 'string' ? anfrage.text : undefined
+    });
+    const fertig = mitLesehinweis(mitPruefmeldungen(mitSchrifthinweis(mitHilfen(mitBegleitzielen(r, lastSituation), lastNamedHelps), lastSituation)), anfrage.text, lastSituation);
+    const datenschutz = datenschutzHinweis(typeof anfrage.text === 'string' ? anfrage.text : undefined);
+    if (datenschutz && !(fertig.hinweise || []).includes(datenschutz)) fertig.hinweise = [datenschutz, ...(fertig.hinweise || [])];
+    return fertig;
   }
 
   /**
@@ -2675,6 +2764,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         if (a.zielart === 'kondition' && !given(anfrage.zielart)) delete a.zielart;
       }
       currentArea = given(a.fachbereich) ? String(a.fachbereich) : '';
+      {
+        const uri = given(anfrage.fach) ? subjects.schulfachUri(String(anfrage.fach)) : null;
+        const id = uri ? uri.slice(uri.lastIndexOf('/') + 1) : gelesen.fach?.quelle === 'schulfach' ? gelesen.fach.id : '';
+        currentFach = id && fachBereichVon.get(id) === currentArea ? id : '';
+      }
       const themaUndFach = given(anfrage.text) ? extractSubjectAndTopic(String(anfrage.text)) : { fach: null, thema: null };
       if (given(anfrage.thema)) themaUndFach.thema = String(anfrage.thema);
       currentSituationKontext = {
@@ -2713,7 +2807,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         Boolean(a.ohneKI) ||
         list(a.ansatz).includes('digital-ki') ||
         list(a.raumzeit).some((r) => r === 'distanz' || r === 'asynchron') ||
-        /\b(?:digital\w*|online|ki|internet|app|apps)\b/.test(currentRawText);
+        /\b(?:digital\w*|online|internet|app|apps)\b/.test(currentRawText) ||
+        KI_ALS_WERKZEUG.test(currentRawText);
       const fromText = (feld: string) => (given(anfrage[feld]) ? undefined : gelesen.erkannt.find((e) => e.feld === feld));
       const guessedFn = Boolean(fromText('lernfunktion')?.beleg.startsWith('semantisch'));
       // The topic names the subject only by a topic word: no subject in the request, none from the core's detector, no
@@ -2726,6 +2821,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         !given(anfrage.fach) &&
         !(fachText && !fachText.beleg.startsWith('Thema:'));
       currentGuessedAnsatz = Boolean(fromText('ansatz')?.beleg.startsWith('semantisch'));
+      // Test 300 (2026-12-05): "Künstliche Intelligenz und Verantwortung" or "KI" as the topic planned AI methods without
+      // devices. An AI method fills a step only when AI is asked for as a tool; an approach only guessed from the topic
+      // words ("semantisch: Digitales & KI-gestütztes Lernen") does not ask for it.
+      currentKiAsked = (list(a.ansatz).includes('digital-ki') && !currentGuessedAnsatz) || KI_ALS_WERKZEUG.test(currentRawText);
       // "… mit anschließender Leistungskontrolle, 45 Minuten" plans a lesson that ends with a check, not the check alone.
       const checkInLesson = Boolean(fromText('liefert')) && given(a.zeitMin) && Number(a.zeitMin) >= 30;
       // "Lesen üben, 45 min" names an activity for the whole lesson; only a phase word ("Einstieg", "Sicherung") asks for one phase.
@@ -2749,7 +2848,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const modus =
         a.modus ||
         ((given(a.zieltyp) && !zieltypFromText) ||
-        ((a.zielart || a.zieltyp) && (!hasPhase || isFullLessonBudget)) ||
+        // A task chain read from the text (experiment, speaking) names the activity, not a whole lesson: with a phase
+        // word ("Dialoge üben in der Sicherungsphase") the request stays one phase.
+        ((a.zielart || (a.zieltyp && !(zieltypFromText && hasPhase && AUFGABEN_KETTEN.has(String(a.zieltyp))))) && (!hasPhase || isFullLessonBudget)) ||
         isLessonWithoutPhaseWord ||
         isPlanWithoutTime ||
         checkInLesson
@@ -2951,7 +3052,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         }
       }
       // A method the text names but the inferred chain has no time for: try a chain with a step it can fill.
-      const crowdedOut = chainInferred
+      // A task chain read from the text (Test 300) is as open to this as an inferred chain.
+      const crowdedOut = chainInferred || (zieltypFromText && AUFGABEN_KETTEN.has(String(a.zieltyp)))
         ? (res.nichtVerankert || []).filter((n) => n.grund.startsWith('Zeitbudget')).map((n) => blocks.get(n.baustein)!)
         : [];
       const triedChains = new Set<string>();
@@ -3033,10 +3135,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentDroppedMentions = [];
       currentAnchorStep = new Map();
       currentStepIndex = -1;
+      currentStepMethoden = new Set();
       currentSeed = '';
       currentVariante = 0;
       currentTechAsked = false;
+      currentKiAsked = false;
       currentArea = '';
+      currentFach = '';
       currentNegatedInteractions = new Set();
       currentNegatedMethods = new Set();
       currentGuessedAnsatz = false;

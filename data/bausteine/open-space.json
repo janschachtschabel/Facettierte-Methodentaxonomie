@@ -147,5 +147,15 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
+      "grundlage": "S"
+    }
+  }
 }

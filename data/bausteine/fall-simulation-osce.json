@@ -141,5 +141,15 @@
   "plot": {
     "x": 0.72,
     "y": 2.68
+  },
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode setzt berufliche Praxis oder ein Studium voraus.",
+      "grundlage": "S"
+    }
   }
 }

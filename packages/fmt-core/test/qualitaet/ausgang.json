@@ -774,7 +774,7 @@
     "gueltig": true,
     "zeit": true,
     "methodendauer": true,
-    "fachpassung": true,
+    "fachpassung": false,
     "kriterien": true
   },
   "r2-hs-ingenieur-vorlesung-90": {
@@ -931,7 +931,7 @@
     "zeit": true,
     "methodendauer": true,
     "fachpassung": true,
-    "kriterien": false
+    "kriterien": true
   },
   "r3-ort-hoersaal-bwl-90": {
     "modus": true,
@@ -1205,13 +1205,15 @@
     "gueltig": true,
     "zeit": true,
     "methodendauer": true,
-    "kriterien": false
+    "fachpassung": true,
+    "kriterien": true
   },
   "r3-hs-seminar-referat-90": {
     "modus": true,
     "gueltig": true,
     "zeit": true,
     "methodendauer": true,
+    "fachpassung": true,
     "kriterien": true
   },
   "r3-hs-mathe-uebung-90": {
@@ -1245,7 +1247,7 @@
     "methodendauer": true,
     "fachpassung": true,
     "praxis": true,
-    "kriterien": false
+    "kriterien": true
   },
   "r3-eb-workshop-team-180": {
     "modus": true,
@@ -1255,8 +1257,11 @@
     "kriterien": true
   },
   "r3-kurz-bruchrechnung": {
-    "modus": false,
+    "modus": true,
     "gueltig": true,
+    "zeit": true,
+    "methodendauer": true,
+    "fachpassung": true,
     "kriterien": true
   },
   "r3-kurz-einstieg-photosynthese": {

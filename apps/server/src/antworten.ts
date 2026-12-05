@@ -51,6 +51,7 @@ export function methodenTreffer(store: CatalogStore, b: Baustein) {
     nachbedingung: b.nachbedingung,
     fachbereich: b.fachbereich || [],
     fachbereichUngeeignet: b.fachbereichUngeeignet || [],
+    ...(b.faecher?.length ? { faecher: b.faecher } : {}),
     ungeeignetBeiStufe: b.ungeeignetBeiStufe || [],
     ungeeignetBeiVorwissen: b.ungeeignetBeiVorwissen || [],
     ...(b.eignungsgrund ? { eignungsgrund: b.eignungsgrund } : {}),

@@ -441,6 +441,13 @@ export function buildSchema(D: FmtData) {
       ansatz: Object.assign({ minItems: 1 }, vocabProp.ansatz),
       fachbereich: Object.assign({ minItems: 1 }, vocabProp.fachbereich),
       fachbereichUngeeignet: vocabProp.fachbereichUngeeignet,
+      faecher: {
+        type: 'array',
+        items: { type: 'string', pattern: '^[a-z0-9]+$' },
+        minItems: 1,
+        uniqueItems: true,
+        description: 'OEH-Schulfächer (Kennungen aus data/crosswalk/oeh-faecher.json), an die die Methode innerhalb ihrer Fachbereiche gebunden ist'
+      },
       raumbedarf: Object.assign({ minItems: 1 }, vocabProp.raumbedarf),
       fachausstattungArt: vocabProp.fachausstattungArt,
       schriftbedarf: Object.assign({ minItems: 1 }, vocabProp.schriftbedarf),

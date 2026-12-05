@@ -140,5 +140,14 @@
   "plot": {
     "x": 0.86,
     "y": 2.05
+  },
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Ein Vortrag mit schriftlichen Selbsterklärungsprompts setzt sicheres Lesen und Schreiben voraus; im Grundschulalter tragen kurze Erklärungen im Gespräch besser.",
+      "grundlage": "S"
+    }
   }
 }

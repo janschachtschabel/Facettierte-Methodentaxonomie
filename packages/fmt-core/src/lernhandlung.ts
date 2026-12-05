@@ -22,6 +22,10 @@ export interface GeleseneHandlung {
 // Teacher as the subject: "ich erkläre", "die Lehrkraft erklärt", "Dozierende erklären".
 const LEHRKRAFT = String.raw`(?:\bich|\blehrkraft|\blehrer\w*|\bdozent\w*|\bdozierende\w*|\btrainer\w*|\bkursleitung)`;
 
+/** Test 300: „Technische Zeichnungen lesen“, „Syntaxbäume zeichnen“ deuten eine Darstellung, sie lesen keinen Text und gestalten nichts. */
+const DARSTELLUNG_LESEN = String.raw`(?:\w*zeichnung\w*|\w*plane?|schaltbild\w*|diagramm\w*|landkarten?|karten?|noten|tabelle\w*|messwerte|grafik\w*)`;
+const DARSTELLUNG_ZEICHNEN = String.raw`(?:\w*baume?|diagramm\w*|graph\w*|graphen|schaltplan\w*|struktur\w*|modell\w*)`;
+
 /** Reihenfolge = Vorrang bei gleicher Stelle. Muster auf gefaltetem Text (a/o/u statt ä/ö/ü). */
 const MUSTER: Array<[string, RegExp]> = [
   ['act.listen_watch', new RegExp(String.raw`${LEHRKRAFT}\s+(?:\w+\s+){0,2}?erklar\w*|\bvortrag\b|\bvorlesung\b|\bvideo\w*\s+(?:\w+\s+)?(?:ansehen|anschauen|schauen)\b|\bzuhoren\b|\bhoren\s+(?:\w+\s+)?zu\b`)],
@@ -32,7 +36,7 @@ const MUSTER: Array<[string, RegExp]> = [
   ['act.judge', /\bbeurteil(?:en|t|e)\b|\bbewerten\b(?!\s*(?:und\s+)?(?:benoten|noten))/],
   ['act.negotiate', /\bverhandel\w*|\bverhandeln\b|\baushandel\w*|\beinigen\s+sich\b|\bsich\s+einigen\b/],
   ['act.compare', /\bvergleich(?:en|t|e)\b|\w+vergleich\b/],
-  ['act.analyse', /\banalysier\w*|\binterpretier\w*|\bdeuten\b/],
+  ['act.analyse', new RegExp(String.raw`\banalysier\w*|\binterpretier\w*|\bdeuten\b|\b${DARSTELLUNG_LESEN}\s+lesen\b|\b${DARSTELLUNG_ZEICHNEN}(?:\s+\([^)]*\))?\s+zeichnen\b`)],
   ['act.describe', /\bbeschreib(?:en|t|e)\b/],
   ['act.explain', /\berklar(?:en|t|e)\b|\berlauter\w*|\bzusammenfass(?:en|t)\b|\bfassen\s+(?:\w+\s+){0,2}zusammen\b/],
   ['act.investigate', /\buntersuch(?:en|t|e)\b|\bexperimentier\w*|\bversuche?\s+durchfuhr\w*|\bmess(?:en|t)\b|\brecherchier\w*|\bherausfind\w*|\bfinden\s+(?:\w+\s+){0,2}heraus\b|\bausprobier\w*|\bselbst\s+(?:\w+\s+)?losen\b|\bforsch(?:en|t)\b/],
@@ -96,8 +100,13 @@ export function liesLernhandlungen(t: string): GeleseneHandlung[] {
   const sauber = ohne.filter(
     (x) => !(darbietung && x.handlung === 'act.explain' && x.at >= darbietung.at && x.at <= darbietung.at + darbietung.beleg.length)
   );
+  // "Technische Zeichnungen lesen" is one analysing action: the read or create inside it does not count again.
+  const deutung = sauber.find((x) => x.handlung === 'act.analyse');
+  const ohneDoppel = sauber.filter(
+    (x) => !(deutung && (x.handlung === 'act.read' || x.handlung === 'act.create') && x.at > deutung.at && x.at < deutung.at + deutung.beleg.length)
+  );
   // Reading the material, planning the work and taking in a presentation lead to the main action ("Fall lesen,
   // Vorgehen begründen", "planen und bauen ein Produkt"): with another action they come second.
   const rang = (x: GeleseneHandlung) => (VORBEREITEND.has(x.handlung) ? 1 : 0);
-  return sauber.sort((a, b) => rang(a) - rang(b) || a.at - b.at).slice(0, 2);
+  return ohneDoppel.sort((a, b) => rang(a) - rang(b) || a.at - b.at).slice(0, 2);
 }

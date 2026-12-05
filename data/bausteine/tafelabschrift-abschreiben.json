@@ -125,5 +125,14 @@
   "plot": {
     "x": 0.91,
     "y": 0.36
+  },
+  "ungeeignetBeiStufe": [
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
+      "grundlage": "S"
+    }
   }
 }

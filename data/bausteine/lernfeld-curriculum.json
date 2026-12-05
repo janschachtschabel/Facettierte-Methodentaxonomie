@@ -117,11 +117,12 @@
     }
   ],
   "ungeeignetBeiStufe": [
-    "primar"
+    "primar",
+    "sek1"
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Die Methode setzt eine berufliche Handlungssituation voraus; Lernfelder gliedern den Unterricht der Berufsschule.",
+      "text": "Die Methode setzt eine berufliche Handlungssituation voraus; Lernfelder gliedern den Unterricht der Berufsschule. Die Methode setzt berufliche Praxis oder ein Studium voraus.",
       "grundlage": "S",
       "quelle": "KMK 2021"
     }

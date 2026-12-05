@@ -148,5 +148,14 @@
   },
   "technik": "t-keine",
   "internet": false,
-  "sequenz": []
+  "sequenz": [],
+  "ungeeignetBeiStufe": [
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
+      "grundlage": "S"
+    }
+  }
 }

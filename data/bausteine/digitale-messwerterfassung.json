@@ -159,5 +159,14 @@
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
-  ]
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt Messreihen, Diagramme und Variablenkontrolle, die erst in der Sekundarstufe aufgebaut werden.",
+      "grundlage": "S"
+    }
+  }
 }

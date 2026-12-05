@@ -140,7 +140,9 @@ export const REIHE5: Qualitaetsfall[] = [
       hinweisNicht: ['Positionslinie', 'Klassenspaziergang'],
       nicht: ['differenzielles-lernen']
     },
-    bekannt: { hinweis: Q4, nicht: QD2 }
+    // Gelöst mit der Fachbindung (Test 300, 2026-12-05): Differenzielles Lernen ist im Bereich Ästhetik ans
+    // Darstellende Spiel gebunden.
+    bekannt: { hinweis: Q4 }
   },
   {
     id: 's1-musik-songwriting-tablets',
@@ -312,8 +314,8 @@ export const REIHE5: Qualitaetsfall[] = [
   {
     id: 'hs-labor-titration',
     text: 'Laborpraktikum Chemie im 1. Semester: Säure-Base-Titration, 180 Minuten, 16 Studierende, Labor',
-    erwartet: { regeln: ['sicherheitshinweis'], hinweisNicht: ['Positionslinie', 'Klassenspaziergang'], nicht: ['jenaplan-kreis'], thema: '1. Semester' },
-    bekannt: { hinweis: Q4 }
+    erwartet: { regeln: ['sicherheitshinweis'], hinweisNicht: ['Positionslinie', 'Klassenspaziergang'], nicht: ['jenaplan-kreis'], thema: '1. Semester' }
+    // Test 300 (2026-12-05): Klassenspaziergang ist in der Hochschule als ungeeignet markiert (vorher: wartet auf Q4).
   },
   // Erwachsenenbildung
   {

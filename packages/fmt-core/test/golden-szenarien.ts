@@ -142,7 +142,7 @@ export const LESEFAELLE: Array<{ text: string; erwartet: Record<string, unknown>
   { text: 'Deutsch Klasse 2, die Kinder können schon lesen, 45 Minuten', erwartet: {}, nicht: { ohneSchrift: ['lesen', 'schreiben'] } },
   // FMT 2.0 ohneSchrift and number of sessions.
   { text: 'Sachunterricht Klasse 1, Jahreszeiten, Kinder können noch nicht lesen', erwartet: { ohneSchrift: ['lesen', 'schreiben'] } },
-  { text: 'Deutsch Klasse 1 für Leseanfänger: Anlaute, 45 Minuten', erwartet: { ohneSchrift: ['lesen', 'schreiben'] }, nicht: { vorwissen: 'gering' } },
+  { text: 'Deutsch Klasse 1 für Leseanfänger: Anlaute, 45 Minuten', erwartet: {}, nicht: { vorwissen: 'gering', ohneSchrift: ['lesen', 'schreiben'] } },
   { text: 'Integrationskurs, Teilnehmende sind nicht alphabetisiert, 90 Minuten', erwartet: { ohneSchrift: ['lesen', 'schreiben'] } },
   { text: 'Kunst Klasse 1, die Kinder können noch nicht schreiben, 45 Minuten', erwartet: { ohneSchrift: ['schreiben'] } },
   { text: 'Biologie Klasse 8 Ökologie über 4 Termine, 45 Minuten', erwartet: { termine: 4 } },

@@ -1,0 +1,6941 @@
+{
+ "quelle": "Test mit 300 Freitext-Szenarien gegen POST /api/v1/plan (umfang kompakt, ohne LLM), Gutachten eines LLM, Stand main bc6b6f8 (2026-12-05). fehlbesetzt: Methoden, die der Gutachtertext in einem Satz mit negativer Wertung nennt.",
+ "faelle": [
+  {
+   "id": 1,
+   "text": "Unterrichtseinheit für Bruchrechnung in Mathematik, 45 Minuten, Kinder der 3. Klasse sollen doe Formel verstehen und übend festigen.",
+   "stufe": "primar",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "typos",
+    "curricula-mismatch-bruchrechnung-kl3",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "alters_mismatch",
+     "zu_generisch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz",
+     "ampelspiel",
+     "vortrag-prompts"
+    ]
+   }
+  },
+  {
+   "id": 2,
+   "text": "1. Klasse Deutsch, Anfangsunterricht: Buchstabeneinführung M/m, 45 min, 22 Kinder, viele können noch gar nicht lesen oder schreiben, 6 DaZ-Kinder.",
+   "stufe": "primar",
+   "fach": "Deutsch",
+   "zeit": 45,
+   "tags": [
+    "nicht-leser",
+    "daz",
+    "anfangsunterricht"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "alters_mismatch",
+     "ohne_schrift_verletzt",
+     "inklusion_ignoriert",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz",
+     "brain-dump",
+     "vortrag-prompts"
+    ]
+   }
+  },
+  {
+   "id": 3,
+   "text": "Sachunterricht Klasse 2, Thema Schwimmen und Sinken, Doppelstunde (90 Minuten), 24 Kinder. Wir wollen richtige Experimente mit Wasserwannen im Klassenraum machen.",
+   "stufe": "primar",
+   "fach": "Sachunterricht",
+   "zeit": 90,
+   "tags": [
+    "experiment",
+    "doppelstunde",
+    "klassenraum"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "keyword_kollision",
+     "experiment_fehlt",
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "bestimmungsuebung",
+     "demonstrationsexperiment",
+     "kriteriengeleitete-beobachtung"
+    ]
+   }
+  },
+  {
+   "id": 4,
+   "text": "Mathe 4. Kl., schriftliche Multiplikation einführen und üben, 2x45 Min, 26 SuS, davon 3 mit Dyskalkulie und 2 sehr leistungsstarke Kinder.",
+   "stufe": "primar",
+   "fach": "Mathematik",
+   "zeit": 90,
+   "tags": [
+    "dyskalkulie",
+    "hochbegabung",
+    "heterogenitaet",
+    "abkuerzungen"
+   ],
+   "gutachten": {
+    "note": 3.6,
+    "tags": [
+     "inklusion_ignoriert",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 5,
+   "text": "Englisch Grundschule 3. Klasse, Wortschatz Animals / Farm, 45 Minuten, rein mündlich und spielerisch, kein Schreiben!",
+   "stufe": "primar",
+   "fach": "Englisch",
+   "zeit": 45,
+   "tags": [
+    "ohne-schrift",
+    "muendlich",
+    "spielerisch"
+   ],
+   "gutachten": {
+    "note": 1.8,
+    "tags": [
+     "ohne_schrift_verletzt",
+     "alters_mismatch",
+     "ziel_verfehlt",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "brain-dump",
+     "lern-bingo",
+     "reflexionsprompt",
+     "vortrag-prompts"
+    ]
+   }
+  },
+  {
+   "id": 6,
+   "text": "Sport 2. Klasse in der Sporthalle, 45 min, 25 Kinder: Balancieren und Klettern an Geräten, Fokus auf gegenseitiges Helfen und Sicherheit.",
+   "stufe": "primar",
+   "fach": "Sport",
+   "zeit": 45,
+   "tags": [
+    "sporthalle",
+    "motorik",
+    "sicherheit",
+    "soziales-lernen"
+   ],
+   "gutachten": {
+    "note": 4.0,
+    "tags": [
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 7,
+   "text": "Musik Grundschule Klasse 4, Rhythmusbausteine mit Boomwhackers und Bodypercussion erarbeiten und als Klassenstück aufführen, 45 Minuten, Musikraum.",
+   "stufe": "primar",
+   "fach": "Musik",
+   "zeit": 45,
+   "tags": [
+    "musikraum",
+    "praktisch",
+    "kreativ"
+   ],
+   "gutachten": {
+    "note": 3.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "praxisauftrag-arbeitsplatz",
+     "soziometrie-aufstellung"
+    ]
+   }
+  },
+  {
+   "id": 8,
+   "text": "Kunst 1. Klasse, Farbmischen mit Deckfarbkasten (Grundfarben zu Mischfarben), 90 Minuten, 20 Kinder, 2 Kinder mit feinmotorischen Schwierigkeiten.",
+   "stufe": "primar",
+   "fach": "Kunst",
+   "zeit": 90,
+   "tags": [
+    "motorik-einschraenkung",
+    "praktisch",
+    "doppelstunde"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "praxis_fehlt",
+     "inklusion_ignoriert"
+    ],
+    "fehlbesetzt": [
+     "gruppenarbeit-klassisch",
+     "numbered-heads-together"
+    ]
+   }
+  },
+  {
+   "id": 9,
+   "text": "Religion 3. Kl. (evangelisch), Gleichnis vom barmherzigen Samariter, 45 Min., Kinder sollen Empathie entwickeln und die Geschichte auf ihren Schulalltag übertragen.",
+   "stufe": "primar",
+   "fach": "Religion",
+   "zeit": 45,
+   "tags": [
+    "ethik-werte",
+    "transfer",
+    "diskussion"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner",
+     "switch-rollentausch"
+    ]
+   }
+  },
+  {
+   "id": 10,
+   "text": "Deutsch 4. Klasse, Satzglieder (Subjekt, Prädikat, Objekt) wiederholen vor der Klassenarbeit, 45 min, 27 Kinder, ziemlich unruhige Klasse mit 2 ADHS-Kindern.",
+   "stufe": "primar",
+   "fach": "Deutsch",
+   "zeit": 45,
+   "tags": [
+    "adhs",
+    "unruhige-klasse",
+    "pruefungsvorbereitung"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "inklusion_ignoriert",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "abc-liste",
+     "muendliche-leistungsabfrage"
+    ]
+   }
+  },
+  {
+   "id": 11,
+   "text": "Sachunterricht 4. Klasse: Fahrradprüfung / Verkehrsregeln im Schonraum auf dem Schulhof üben, Doppelstunde 90 Min, 23 Kinder.",
+   "stufe": "primar",
+   "fach": "Sachunterricht",
+   "zeit": 90,
+   "tags": [
+    "draussen",
+    "schulhof",
+    "motorik",
+    "sicherheit"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "freihandexperiment",
+     "loesungsbeispiele"
+    ]
+   }
+  },
+  {
+   "id": 12,
+   "text": "Mathe 1. Klasse, Zahlenzerlegung bis 10 mit Wendeplättchen und Schüttelbox, 45 Minuten, 19 Kinder, jahrgangsgemischte Klasse (JüL 1/2).",
+   "stufe": "primar",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "jahrgangsgemischt",
+    "handlungsorientiert",
+    "anfangsunterricht"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "alters_mismatch",
+     "methoden_fehlbesetzung",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 13,
+   "text": "Deutsch 2. Klasse: Leseflüssigkeit trainieren mit kurzen Tiergeschichten, 45 Min., 21 SuS, sehr große Schere zwischen Leseanfängern und flüssigen Lesern.",
+   "stufe": "primar",
+   "fach": "Deutsch",
+   "zeit": 45,
+   "tags": [
+    "heterogenitaet",
+    "lesen",
+    "differenzierung"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "keyword_kollision",
+     "ziel_verfehlt",
+     "methoden_fehlbesetzung",
+     "inklusion_ignoriert"
+    ],
+    "fehlbesetzt": [
+     "vorlesen-lesung",
+     "zickzack-dialog"
+    ]
+   }
+  },
+  {
+   "id": 14,
+   "text": "Ethik Grundschule Kl. 4: Streit schlichten und Gefühle benennen, 45 Minuten, Stuhlkreis im Klassenraum, 22 Kinder.",
+   "stufe": "primar",
+   "fach": "Ethik",
+   "zeit": 45,
+   "tags": [
+    "soziales-lernen",
+    "stuhlkreis",
+    "reflexion"
+   ],
+   "gutachten": {
+    "note": 3.4,
+    "tags": [
+     "alters_mismatch",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "vortrag-prompts"
+    ]
+   }
+  },
+  {
+   "id": 15,
+   "text": "Sachunterricht 3. Klasse: Stromkreis bauen mit Batterie, Kabeln und Glühbirne, 90 min, 24 Kinder, kein Fachraum, normales Klassenzimmer.",
+   "stufe": "primar",
+   "fach": "Sachunterricht",
+   "zeit": 90,
+   "tags": [
+    "experiment",
+    "klassenraum",
+    "naturwissenschaft"
+   ],
+   "gutachten": {
+    "note": 1.4,
+    "tags": [
+     "experiment_fehlt",
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "eselsbruecken-mnemonik",
+     "freewriting",
+     "gruppen-karussell",
+     "loci-methode"
+    ]
+   }
+  },
+  {
+   "id": 16,
+   "text": "Mathematik Klasse 2: Einmaleins der 2er- und 5er-Reihe automatisieren, 45 min, spielerisch und bewegungsreich, 23 Kinder.",
+   "stufe": "primar",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "bewegung",
+    "automatisierung",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 1.6,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "gruppenbildung-zufall",
+     "lehrfilm-rezeption"
+    ]
+   }
+  },
+  {
+   "id": 17,
+   "text": "Deutsch 3. Klasse: Eine Bildergeschichte spannend schreiben (Einleitung, Hauptteil, Schluss), Doppelstunde 90 Minuten, 25 Kinder, 4 Kinder mit LRS.",
+   "stufe": "primar",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "lrs",
+    "schreiben",
+    "kreativ"
+   ],
+   "gutachten": {
+    "note": 3.2,
+    "tags": [
+     "alters_mismatch",
+     "methoden_fehlbesetzung",
+     "inklusion_ignoriert"
+    ],
+    "fehlbesetzt": [
+     "thinking-at-the-edge"
+    ]
+   }
+  },
+  {
+   "id": 18,
+   "text": "Englisch 4. Klasse: At the restaurant – kurze Dialoge bestellen und bezahlen üben, 45 Min, 24 Kinder, wenig Platz im Raum.",
+   "stufe": "primar",
+   "fach": "Englisch",
+   "zeit": 45,
+   "tags": [
+    "rollenspiel",
+    "eng-raum",
+    "sprechen"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "deduktives-erlaeutern"
+    ]
+   }
+  },
+  {
+   "id": 19,
+   "text": "Werken / Textil Klasse 3, 90 Minuten, Werkraum: Einfache Handpuppen aus Socken gestalten, 14 Kinder (Halbgruppe).",
+   "stufe": "primar",
+   "fach": "Werken",
+   "zeit": 90,
+   "tags": [
+    "werkraum",
+    "kleingruppe",
+    "praktisch"
+   ],
+   "gutachten": {
+    "note": 1.3,
+    "tags": [
+     "fach_nicht_erkannt",
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "freihandexperiment",
+     "klanggeschichte",
+     "lernplakat",
+     "survey-feedback"
+    ]
+   }
+  },
+  {
+   "id": 20,
+   "text": "Schwimmunterricht 3. Klasse im Hallenbad, 45 Minuten effektive Wasserzeit, 16 Kinder (davon 5 Nichtschwimmer, 11 Seepferdchen).",
+   "stufe": "primar",
+   "fach": "Sport",
+   "zeit": 45,
+   "tags": [
+    "schwimmbad",
+    "sicherheit",
+    "heterogenitaet",
+    "motorik"
+   ],
+   "gutachten": {
+    "note": 3.2,
+    "tags": [
+     "inklusion_ignoriert",
+     "sicherheit_fehlt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 21,
+   "text": "Sachunterricht 1. Klasse: Frühblüher erkennen und benennen, 45 Minuten, Ausflug in den Schulgarten, 20 Kinder, 1 Kind im Rollstuhl.",
+   "stufe": "primar",
+   "fach": "Sachunterricht",
+   "zeit": 45,
+   "tags": [
+    "draussen",
+    "rollstuhl",
+    "inklusion"
+   ],
+   "gutachten": {
+    "note": 1.4,
+    "tags": [
+     "alters_mismatch",
+     "zu_generisch",
+     "praxis_fehlt",
+     "inklusion_ignoriert"
+    ],
+    "fehlbesetzt": [
+     "numbered-heads-together",
+     "vortrag-prompts"
+    ]
+   }
+  },
+  {
+   "id": 22,
+   "text": "Mathe 3. Kl. Geometrie: Würfelnetze entdecken und überprüfen, welche Netze einen Würfel ergeben. 45 Min, 24 Kinder, Klassenzimmer.",
+   "stufe": "primar",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "entdeckend",
+    "geometrie",
+    "handlungsorientiert"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "ecriture-automatique",
+     "exit-ticket",
+     "mathekonferenz",
+     "osborn-checkliste"
+    ]
+   }
+  },
+  {
+   "id": 23,
+   "text": "Deutsch 4. Klasse: Gedichtvortrag einüben (Der Herbst steht auf der Leiter), 45 min, 22 Kinder, 2 schüchterne Kinder mit Sprachangst.",
+   "stufe": "primar",
+   "fach": "Deutsch",
+   "zeit": 45,
+   "tags": [
+    "sprachangst",
+    "praesentation",
+    "inklusion"
+   ],
+   "gutachten": {
+    "note": 3.1,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "woerterwiese"
+    ]
+   }
+  },
+  {
+   "id": 24,
+   "text": "Grundschule Klasse 4 Sachunterricht: Mülltrennung und Recycling in der Schule, Projektdoppelstunde 90 Min, 26 Kinder, Tablets sind im Klassensatz vorhanden.",
+   "stufe": "primar",
+   "fach": "Sachunterricht",
+   "zeit": 90,
+   "tags": [
+    "tablets",
+    "projekt",
+    "nachhaltigkeit"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "zu_generisch",
+     "ziel_verfehlt",
+     "zeit_unplausibel",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "ampelspiel",
+     "multiple-choice-test"
+    ]
+   }
+  },
+  {
+   "id": 25,
+   "text": "Musik 1. Klasse: Tiere im Karneval der Tiere hörend erkennen und in Bewegung umsetzen, 45 Minuten, 21 Kinder.",
+   "stufe": "primar",
+   "fach": "Musik",
+   "zeit": 45,
+   "tags": [
+    "bewegung",
+    "hoeren",
+    "anfangsunterricht"
+   ],
+   "gutachten": {
+    "note": 1.4,
+    "tags": [
+     "alters_mismatch",
+     "zu_generisch",
+     "praxis_fehlt",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "vortrag-prompts"
+    ]
+   }
+  },
+  {
+   "id": 26,
+   "text": "Mathe 4. Klasse: Sachaufgaben mit Geld und Zeit lösen, 45 Minuten, 25 Kinder, 7 Kinder mit DaZ haben Probleme beim Textverständnis.",
+   "stufe": "primar",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "daz",
+    "sprachsensibel",
+    "textaufgaben"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "inklusion_ignoriert"
+    ],
+    "fehlbesetzt": [
+     "brain-dump",
+     "mathekonferenz",
+     "provokationstechnik",
+     "tps"
+    ]
+   }
+  },
+  {
+   "id": 27,
+   "text": "Deutsch 1. Klasse: Reimwörter erkennen und Silben klatschen, 30 Minuten Förderstunde mit 6 Kindern mit Sprachförderbedarf.",
+   "stufe": "primar",
+   "fach": "Deutsch",
+   "zeit": 30,
+   "tags": [
+    "kleingruppe",
+    "foerderung",
+    "kurz",
+    "ohne-schrift"
+   ],
+   "gutachten": {
+    "note": 4.1,
+    "tags": [],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 28,
+   "text": "Kunst 4. Klasse: Architektur nach Hundertwasser – Gruppenplakate gestalten, 2x45 Min, 24 Kinder, 1 Kind mit Autismus-Spektrum-Störung (braucht klare Struktur und Rückzugsmöglichkeit).",
+   "stufe": "primar",
+   "fach": "Kunst",
+   "zeit": 90,
+   "tags": [
+    "autismus",
+    "gruppenarbeit",
+    "kreativ"
+   ],
+   "gutachten": {
+    "note": 1.6,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "praxis_fehlt",
+     "inklusion_ignoriert"
+    ],
+    "fehlbesetzt": [
+     "mind-mapping",
+     "scamper"
+    ]
+   }
+  },
+  {
+   "id": 29,
+   "text": "Sport 4. Klasse: Brennball als faires Mannschaftsspiel einführen, 90 min, 28 Kinder in großer Dreifeldhalle.",
+   "stufe": "primar",
+   "fach": "Sport",
+   "zeit": 90,
+   "tags": [
+    "sporthalle",
+    "teamspiel",
+    "doppelstunde"
+   ],
+   "gutachten": {
+    "note": 3.8,
+    "tags": [
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "aufwaermen",
+     "spielform-zielspiel"
+    ]
+   }
+  },
+  {
+   "id": 30,
+   "text": "Sachunterricht 2. Klasse: Gesunde Ernährung und Ernährungspyramide, 45 Min, 22 Kinder, wir haben echte Lebensmittel zum Sortieren dabei.",
+   "stufe": "primar",
+   "fach": "Sachunterricht",
+   "zeit": 45,
+   "tags": [
+    "handlungsorientiert",
+    "alltagsnah"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "zu_generisch",
+     "praxis_fehlt",
+     "alters_mismatch",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "ampelspiel",
+     "vortrag-prompts"
+    ]
+   }
+  },
+  {
+   "id": 31,
+   "text": "Deutsch 3. Klasse: Wörter mit ck und tz richtig schreiben üben, 45 min, 24 Kinder, kein Internet/Beamer im Raum.",
+   "stufe": "primar",
+   "fach": "Deutsch",
+   "zeit": 45,
+   "tags": [
+    "rechtschreibung",
+    "analog",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 3.0,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "deduktives-erlaeutern",
+     "fantasiereise"
+    ]
+   }
+  },
+  {
+   "id": 32,
+   "text": "Mathematik 2. Klasse: Uhrzeit lesen (volle, halbe, viertel Stunden) mit Lernuhren, 45 Minuten, 23 Kinder.",
+   "stufe": "primar",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "handlungsorientiert",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "lautleseverfahren"
+    ]
+   }
+  },
+  {
+   "id": 33,
+   "text": "Ethik 2. Klasse: Was ist gerecht? Teilen und Fairness anhand einer Fabel besprechen, 45 min, 18 Kinder.",
+   "stufe": "primar",
+   "fach": "Ethik",
+   "zeit": 45,
+   "tags": [
+    "philosophieren",
+    "gespraech"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "ampelspiel",
+     "karteikarten-leitner",
+     "multiple-choice-test"
+    ]
+   }
+  },
+  {
+   "id": 34,
+   "text": "Sachunterricht 4. Klasse: Unsere Bundesländer und ihre Hauptstädte kennenlernen, 90 min, 25 SuS, digitale Karten auf iPads verfügbar.",
+   "stufe": "primar",
+   "fach": "Sachunterricht",
+   "zeit": 90,
+   "tags": [
+    "tablets",
+    "geografie",
+    "doppelstunde"
+   ],
+   "gutachten": {
+    "note": 2.6,
+    "tags": [
+     "zeit_unplausibel",
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "flashcard-spaced-repetition",
+     "karteikarten-leitner",
+     "markt-der-moeglichkeiten"
+    ]
+   }
+  },
+  {
+   "id": 35,
+   "text": "Informatik / Medienbildung Grundschule Kl. 4: Algorithmen verstehen ohne Computer (Roboter-Spiel), 45 Minuten, 22 Kinder.",
+   "stufe": "primar",
+   "fach": "Informatik",
+   "zeit": 45,
+   "tags": [
+    "unplugged",
+    "analog",
+    "algorithmik"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "praxis_fehlt",
+     "methoden_fehlbesetzung",
+     "zu_generisch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner"
+    ]
+   }
+  },
+  {
+   "id": 36,
+   "text": "Deutsch 2. Klasse: Nomen, Verben, Adjektive unterscheiden und farbig markieren, 45 Min, 24 Kinder, 2 Kinder mit Sehbeeinträchtigung (brauchen große Schrift/Kontrast).",
+   "stufe": "primar",
+   "fach": "Deutsch",
+   "zeit": 45,
+   "tags": [
+    "sehbeeintraechtigung",
+    "grammatik"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "inklusion_ignoriert",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "fantasiereise",
+     "lautleseverfahren"
+    ]
+   }
+  },
+  {
+   "id": 37,
+   "text": "Englisch 3. Klasse: Weather & Clothes, 45 Minuten, 20 Kinder, Lieder und Bewegung einbauen.",
+   "stufe": "primar",
+   "fach": "Englisch",
+   "zeit": 45,
+   "tags": [
+    "bewegung",
+    "musik",
+    "wortschatz"
+   ],
+   "gutachten": {
+    "note": 1.6,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "praxis_fehlt",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz",
+     "reflexionsprompt",
+     "zickzack-dialog"
+    ]
+   }
+  },
+  {
+   "id": 38,
+   "text": "Mathe 4. Klasse: Flächeninhalt und Umfang unterscheiden (Verwechslungsgefahr!), 90 Minuten, 26 Kinder.",
+   "stufe": "primar",
+   "fach": "Mathematik",
+   "zeit": 90,
+   "tags": [
+    "fehlvorstellungen",
+    "geometrie",
+    "doppelstunde"
+   ],
+   "gutachten": {
+    "note": 2.6,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "buddy-book",
+     "museumsgang",
+     "vier-ecken-methode"
+    ]
+   }
+  },
+  {
+   "id": 39,
+   "text": "Religion 1. Klasse katholisch: Schöpfungsgeschichte erleben und gestalten, 45 min, 17 Kinder, kein Lesen voraussetzen.",
+   "stufe": "primar",
+   "fach": "Religion",
+   "zeit": 45,
+   "tags": [
+    "ohne-schrift",
+    "kreativ"
+   ],
+   "gutachten": {
+    "note": 1.2,
+    "tags": [
+     "ohne_schrift_verletzt",
+     "alters_mismatch",
+     "methoden_fehlbesetzung",
+     "tech_ohne_ausstattung"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 40,
+   "text": "Deutsch 4. Klasse: Buchvorstellung vorbereiten und Kriterien für gutes Vortragen erarbeiten, 90 min, 24 Kinder.",
+   "stufe": "primar",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "praesentation",
+    "kriterien",
+    "peer-feedback"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "lautleseverfahren",
+     "multiple-choice-test",
+     "strukturierte-kontroverse",
+     "zickzack-dialog"
+    ]
+   }
+  },
+  {
+   "id": 41,
+   "text": "Sachunterricht 3. Klasse: Der Wasserkreislauf – Modellversuch und Schaubild erstellen, 90 Minuten, 23 Kinder, 5 DaZ.",
+   "stufe": "primar",
+   "fach": "Sachunterricht",
+   "zeit": 90,
+   "tags": [
+    "daz",
+    "experiment",
+    "visualisierung"
+   ],
+   "gutachten": {
+    "note": 3.1,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "inklusion_ignoriert"
+    ],
+    "fehlbesetzt": [
+     "scamper"
+    ]
+   }
+  },
+  {
+   "id": 42,
+   "text": "Mathe 1. Klasse: Verdoppeln und Halbieren im Zahlenraum bis 20, 45 Min., 22 Kinder, sehr kurze Aufmerksamkeitsspanne.",
+   "stufe": "primar",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "kurze-aufmerksamkeit",
+    "anfangsunterricht"
+   ],
+   "gutachten": {
+    "note": 2.0,
+    "tags": [
+     "alters_mismatch",
+     "inklusion_ignoriert",
+     "methoden_fehlbesetzung",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner"
+    ]
+   }
+  },
+  {
+   "id": 43,
+   "text": "Musik 3. Klasse: Notenwerte (Ganze, Halbe, Viertel, Achtel) verstehen und klatschen, 45 Minuten, 25 Kinder.",
+   "stufe": "primar",
+   "fach": "Musik",
+   "zeit": 45,
+   "tags": [
+    "konzept",
+    "praktisch"
+   ],
+   "gutachten": {
+    "note": 4.1,
+    "tags": [],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 44,
+   "text": "Kunst 2. Klasse: Drucken mit Naturmaterialien (Herbstblätter), 90 Minuten, 22 Kinder, Klassenraum ohne Waschbecken (nur Wassereimer).",
+   "stufe": "primar",
+   "fach": "Kunst",
+   "zeit": 90,
+   "tags": [
+    "raum-einschraenkung",
+    "praktisch"
+   ],
+   "gutachten": {
+    "note": 1.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "alters_mismatch",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 45,
+   "text": "Klassenrat in einer 4. Klasse (Soziales Lernen), 45 Minuten, 25 Kinder, es gab zuletzt viel Streit auf dem Pausenhof.",
+   "stufe": "primar",
+   "fach": "Soziales Lernen",
+   "zeit": 45,
+   "tags": [
+    "klassenrat",
+    "konflikt",
+    "soziales-lernen"
+   ],
+   "gutachten": {
+    "note": 2.1,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "blitz-anwendung",
+     "freihandexperiment",
+     "klassenrat"
+    ]
+   }
+  },
+  {
+   "id": 46,
+   "text": "Mathe 3. Kl.: Symmetrie und Spiegelachsen mit Handspiegeln erkunden, 45 Min, 24 Kinder.",
+   "stufe": "primar",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "entdeckend",
+    "geometrie"
+   ],
+   "gutachten": {
+    "note": 2.7,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "provokationstechnik"
+    ]
+   }
+  },
+  {
+   "id": 47,
+   "text": "Deutsch 3. Klasse: Sachtexte über Wale lesen und wichtige Infos in einem Steckbrief festhalten, 90 Min, 25 Kinder, 3 Kinder mit Förderbedarf Lernen.",
+   "stufe": "primar",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "foerderbedarf-lernen",
+    "lesen",
+    "sachtext"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "ziel_verfehlt",
+     "inklusion_ignoriert",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "freies-stoebern-leseecke"
+    ]
+   }
+  },
+  {
+   "id": 48,
+   "text": "Sport 1. Klasse: Kleine Lauf- und Fangspiele zum Aufwärmen und Regelverständnis, 45 min, 22 Kinder, 1 Kind mit Hörgerät.",
+   "stufe": "primar",
+   "fach": "Sport",
+   "zeit": 45,
+   "tags": [
+    "hoerbeeintraechtigung",
+    "sporthalle",
+    "bewegung"
+   ],
+   "gutachten": {
+    "note": 3.5,
+    "tags": [
+     "inklusion_ignoriert",
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "vorfuehrung-rueckmeldung"
+    ]
+   }
+  },
+  {
+   "id": 49,
+   "text": "Grundschule 4. Klasse, fächerübergreifend Deutsch/Sachunterricht: Kinderrechte kennenlernen und Plakate für den Flur gestalten, 3x45 Minuten (Projekttag).",
+   "stufe": "primar",
+   "fach": "Sachunterricht",
+   "zeit": 135,
+   "tags": [
+    "projekt",
+    "faecheruebergreifend",
+    "lang"
+   ],
+   "gutachten": {
+    "note": 3.0,
+    "tags": [
+     "alters_mismatch",
+     "thema_unsauber",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 50,
+   "text": "Mathe Kl. 2, halbschriftliche Addition mit Zehnerübergang, 45 min, ohne genauere Angaben.",
+   "stufe": "primar",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "knapp",
+    "fehlende-angaben"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "stufe_nicht_erkannt",
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "brainstorming",
+     "karteikarten-leitner"
+    ]
+   }
+  },
+  {
+   "id": 51,
+   "text": "Mathematik Klasse 6 Gymnasium, Bruchrechnung: Brüche mit ungleichem Nenner addieren, 45 Minuten, 28 SuS, viele haben noch Lücken beim Erweitern/Kürzen.",
+   "stufe": "sek1",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "vorwissen-luecken",
+    "konzept",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 3.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "sos-modell"
+    ]
+   }
+  },
+  {
+   "id": 52,
+   "text": "Biologie 7. Klasse Realschule, Fotosynthese (Wortgleichung und Bedeutung), 90 Minuten, 26 SuS, Biologieraum mit Mikroskopen.",
+   "stufe": "sek1",
+   "fach": "Biologie",
+   "zeit": 90,
+   "tags": [
+    "fachraum",
+    "experiment",
+    "doppelstunde"
+   ],
+   "gutachten": {
+    "note": 3.6,
+    "tags": [
+     "raum_konflikt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 53,
+   "text": "Englisch Klasse 7 Gesamtschule, Simple Past vs. Present Perfect, 45 Minuten, 27 SuS, stark heterogen, 6 DaZ-Schüler.",
+   "stufe": "sek1",
+   "fach": "Englisch",
+   "zeit": 45,
+   "tags": [
+    "daz",
+    "heterogenitaet",
+    "grammatik"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "inklusion_ignoriert",
+     "zu_generisch",
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 54,
+   "text": "Geschichte 8. Klasse: Industrielle Revolution – Kinderarbeit damals anhand historischer Quellen analysieren, 90 min, 29 SuS.",
+   "stufe": "sek1",
+   "fach": "Geschichte",
+   "zeit": 90,
+   "tags": [
+    "quellenarbeit",
+    "analyse",
+    "doppelstunde"
+   ],
+   "gutachten": {
+    "note": 3.3,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner"
+    ]
+   }
+  },
+  {
+   "id": 55,
+   "text": "Chemie 8. Klasse, Einführung in den Bunsenbrenner (Brennerführerschein), 90 Minuten, 24 SuS im Chemielabor. Sicherheit hat oberste Priorität!",
+   "stufe": "sek1",
+   "fach": "Chemie",
+   "zeit": 90,
+   "tags": [
+    "labor",
+    "sicherheit",
+    "praktisch"
+   ],
+   "gutachten": {
+    "note": 4.1,
+    "tags": [
+     "raum_konflikt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 56,
+   "text": "Physik Klasse 9, Ohmsches Gesetz experimentell herleiten (Spannung, Stromstärke, Widerstand), 90 min, 26 SuS, Physikraum mit Netzgeräten.",
+   "stufe": "sek1",
+   "fach": "Physik",
+   "zeit": 90,
+   "tags": [
+    "experiment",
+    "fachraum",
+    "herleitung"
+   ],
+   "gutachten": {
+    "note": 3.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "pecha-kucha"
+    ]
+   }
+  },
+  {
+   "id": 57,
+   "text": "Deutsch 6. Klasse: Fabeln analysieren und eine eigene Fabel schreiben, 2x45 Min, 25 Kinder, 3 mit LRS.",
+   "stufe": "sek1",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "lrs",
+    "kreativ",
+    "schreiben"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "ziel_verfehlt",
+     "inklusion_ignoriert",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "induktives-entdecken",
+     "standbild"
+    ]
+   }
+  },
+  {
+   "id": 58,
+   "text": "Politik / Gemeinschaftskunde 9. Klasse: Sollte das Wahlalter auf 16 gesenkt werden? Pro-Kontra-Debatte, 90 Minuten, 28 Jugendliche.",
+   "stufe": "sek1",
+   "fach": "Politik",
+   "zeit": 90,
+   "tags": [
+    "debatte",
+    "argumentieren",
+    "doppelstunde"
+   ],
+   "gutachten": {
+    "note": 4.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 59,
+   "text": "Informatik 7. Klasse im PC-Raum: Erste Schritte mit Scratch – Schleifen und Bedingungen programmieren, 90 min, 22 SuS (1 PC pro Person).",
+   "stufe": "sek1",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "pc-raum",
+    "programmieren",
+    "praktisch"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "raum_konflikt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "gruppen-karussell",
+     "mathekonferenz"
+    ]
+   }
+  },
+  {
+   "id": 60,
+   "text": "Geografie Klasse 5: Orientierung im Atlas und Gradnetz der Erde, 45 Minuten, 30 SuS, Klassenzimmer mit Atlanten.",
+   "stufe": "sek1",
+   "fach": "Geografie",
+   "zeit": 45,
+   "tags": [
+    "grossklasse",
+    "methodentraining"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "zeit_unplausibel",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz",
+     "peer-tutoring",
+     "vokabeltest-kurzkontrolle"
+    ]
+   }
+  },
+  {
+   "id": 61,
+   "text": "Französisch 6. Klasse (1. Lernjahr): Sich vorstellen und nach dem Befinden fragen, 45 Min., 24 SuS, Fokus auf Sprechen und Hemmungen abbauen.",
+   "stufe": "sek1",
+   "fach": "Französisch",
+   "zeit": 45,
+   "tags": [
+    "sprechen",
+    "sprachangst",
+    "anfangsunterricht"
+   ],
+   "gutachten": {
+    "note": 1.8,
+    "tags": [
+     "ziel_verfehlt",
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 62,
+   "text": "Mathe 8. Klasse Hauptschule: Prozentrechnung im Alltag (Rabatte, Mehrwertsteuer), 45 Min., 18 SuS, viele sind sehr unmotiviert bei Mathe.",
+   "stufe": "sek1",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "motivation",
+    "alltagsnah",
+    "hauptschule"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zu_generisch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner"
+    ]
+   }
+  },
+  {
+   "id": 63,
+   "text": "Bio 9 Genetik 45 min",
+   "stufe": "sek1",
+   "fach": "Biologie",
+   "zeit": 45,
+   "tags": [
+    "extrem-knapp",
+    "fehlende-angaben"
+   ],
+   "gutachten": {
+    "note": 3.1,
+    "tags": [
+     "zu_generisch",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "concept-cartoon",
+     "karteikarten-leitner",
+     "wirbelgruppe"
+    ]
+   }
+  },
+  {
+   "id": 64,
+   "text": "Deutsch 9. Klasse: Bewerbungsschreiben und Lebenslauf verfassen, 90 Minuten im Computerraum, 24 SuS einer Realschule.",
+   "stufe": "sek1",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "pc-raum",
+    "berufsorientierung",
+    "schreiben"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "praxis_fehlt",
+     "datenschutz_ignoriert",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "brain-dump",
+     "entdeckendes-lernen"
+    ]
+   }
+  },
+  {
+   "id": 65,
+   "text": "Sport 8. Klasse: Volleyball oberes Zuspiel (Pritschen) einführen und in Kleingruppen anwenden, 90 Min., Sporthalle, 26 SuS.",
+   "stufe": "sek1",
+   "fach": "Sport",
+   "zeit": 90,
+   "tags": [
+    "sporthalle",
+    "motorik",
+    "technik"
+   ],
+   "gutachten": {
+    "note": 4.6,
+    "tags": [],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 66,
+   "text": "Kunst 7. Klasse: Zentralperspektive zeichnen (Straße mit Häusern), 90 Minuten, 27 SuS im Kunstraum.",
+   "stufe": "sek1",
+   "fach": "Kunst",
+   "zeit": 90,
+   "tags": [
+    "kunstraum",
+    "zeichnen",
+    "technik"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "teil-ganz-ueben"
+    ]
+   }
+  },
+  {
+   "id": 67,
+   "text": "Musik 6. Klasse: Instrumentenkunde – Holz- und Blechblasinstrumente unterscheiden, 45 min, 26 Kinder, Beamer und Lautsprecher vorhanden.",
+   "stufe": "sek1",
+   "fach": "Musik",
+   "zeit": 45,
+   "tags": [
+    "audio",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zu_generisch",
+     "praxis_fehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "ampelspiel",
+     "karteikarten-leitner",
+     "wirbelgruppe"
+    ]
+   }
+  },
+  {
+   "id": 68,
+   "text": "Ethik 8. Klasse: Cybermobbing und Zivilcourage im Netz, 90 min, 24 SuS, sehr sensibles Thema weil es in der Parallelklasse einen Vorfall gab.",
+   "stufe": "sek1",
+   "fach": "Ethik",
+   "zeit": 90,
+   "tags": [
+    "sensibel",
+    "soziales-lernen",
+    "medien"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "schreiben-mit-schreibrahmen",
+     "stummer-impuls"
+    ]
+   }
+  },
+  {
+   "id": 69,
+   "text": "Latein 7. Klasse: AcI (Accusativus cum Infinitivo) erkennen und übersetzen üben, 45 Minuten, 22 SuS.",
+   "stufe": "sek1",
+   "fach": "Latein",
+   "zeit": 45,
+   "tags": [
+    "grammatik",
+    "ueben",
+    "alte-sprachen"
+   ],
+   "gutachten": {
+    "note": 4.0,
+    "tags": [],
+    "fehlbesetzt": [
+     "brainstorming"
+    ]
+   }
+  },
+  {
+   "id": 70,
+   "text": "Spanisch 9. Klasse: Wegbeschreibung in der Stadt (Imperativ), 45 min, 20 SuS, interaktive Partnerarbeit gewünscht.",
+   "stufe": "sek1",
+   "fach": "Spanisch",
+   "zeit": 45,
+   "tags": [
+    "partnerarbeit",
+    "sprechen"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "kooperatives-skript",
+     "lautleseverfahren"
+    ]
+   }
+  },
+  {
+   "id": 71,
+   "text": "Mathe 10. Klasse: Quadratische Funktionen – Scheitelpunktform und Normalform umwandeln, 90 Min., 27 SuS, Vorbereitung auf ZP10.",
+   "stufe": "sek1",
+   "fach": "Mathematik",
+   "zeit": 90,
+   "tags": [
+    "pruefungsvorbereitung",
+    "ueben",
+    "algebra"
+   ],
+   "gutachten": {
+    "note": 1.8,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "vier-ecken-methode"
+    ]
+   }
+  },
+  {
+   "id": 72,
+   "text": "Chemie 9. Klasse: Säuren und Basen im Alltag mit Rotkohlsaft als Indikator testen, 90 Min, 25 SuS, Chemiefachraum.",
+   "stufe": "sek1",
+   "fach": "Chemie",
+   "zeit": 90,
+   "tags": [
+    "labor",
+    "experiment",
+    "alltagsnah"
+   ],
+   "gutachten": {
+    "note": 1.6,
+    "tags": [
+     "experiment_fehlt",
+     "methoden_fehlbesetzung",
+     "raum_konflikt",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "lernen-am-modell",
+     "verschachteltes-ueben",
+     "vier-ecken-methode"
+    ]
+   }
+  },
+  {
+   "id": 73,
+   "text": "Physik 7. Klasse: Lichtbrechung und Reflexion am Spiegel, 45 Minuten, 28 SuS, abgedunkelter Physikraum, 1 Schüler ist farbenblind.",
+   "stufe": "sek1",
+   "fach": "Physik",
+   "zeit": 45,
+   "tags": [
+    "sehbeeintraechtigung",
+    "experiment",
+    "fachraum"
+   ],
+   "gutachten": {
+    "note": 2.0,
+    "tags": [
+     "experiment_fehlt",
+     "inklusion_ignoriert",
+     "raum_konflikt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "darstellungswechsel",
+     "reflexionsprompt",
+     "vorhersage-aufgabe"
+    ]
+   }
+  },
+  {
+   "id": 74,
+   "text": "Geschichte 6. Klasse: Das alte Ägypten – Pyramidenbau und Gesellschaftspyramide, 45 Minuten, 29 Kinder, kein WLAN.",
+   "stufe": "sek1",
+   "fach": "Geschichte",
+   "zeit": 45,
+   "tags": [
+    "analog",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zeit_unplausibel",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "switch-rollentausch",
+     "wirbelgruppe"
+    ]
+   }
+  },
+  {
+   "id": 75,
+   "text": "Erdkunde 8. Klasse: Tropischer Regenwald – Abholzung und Palmöl, Interessenkonflikte verstehen, 90 min, 26 SuS.",
+   "stufe": "sek1",
+   "fach": "Geografie",
+   "zeit": 90,
+   "tags": [
+    "perspektivwechsel",
+    "nachhaltigkeit",
+    "rollenspiel"
+   ],
+   "gutachten": {
+    "note": 4.1,
+    "tags": [],
+    "fehlbesetzt": [
+     "feynman-methode",
+     "rollenspiel"
+    ]
+   }
+  },
+  {
+   "id": 76,
+   "text": "Deutsch 8. Klasse: Inhaltsangabe zu einer Kurzgeschichte (Wolfgang Borchert, Das Brot) schreiben, 90 Min, 25 SuS, 5 DaZ-Lernende.",
+   "stufe": "sek1",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "daz",
+    "schreiben",
+    "literatur"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "ziel_verfehlt",
+     "methoden_fehlbesetzung",
+     "inklusion_ignoriert",
+     "tech_ohne_ausstattung"
+    ],
+    "fehlbesetzt": [
+     "live-abstimmung"
+    ]
+   }
+  },
+  {
+   "id": 77,
+   "text": "Biologie 5. Klasse: Skelett des Menschen und Gelenktypen kennenlernen, 45 Minuten, 27 SuS, Modell-Skelett im Raum.",
+   "stufe": "sek1",
+   "fach": "Biologie",
+   "zeit": 45,
+   "tags": [
+    "modell",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "zu_generisch",
+     "praxis_fehlt",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz"
+    ]
+   }
+  },
+  {
+   "id": 78,
+   "text": "Wirtschaft / Arbeitslehre 9. Klasse: Handyverträge vergleichen und Schuldenfallen erkennen, 90 Min, 23 SuS, iPads vorhanden.",
+   "stufe": "sek1",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "tablets",
+    "alltagsnah",
+    "problemloesen"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zu_generisch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "papiercomputer",
+     "verschachteltes-ueben"
+    ]
+   }
+  },
+  {
+   "id": 79,
+   "text": "Hauswirtschaft 7. Klasse in der Schulküche: Gesundes Frühstück zubereiten und Hygieneregeln einhalten, 90 Minuten, 14 SuS.",
+   "stufe": "sek1",
+   "fach": "Hauswirtschaft",
+   "zeit": 90,
+   "tags": [
+    "schulkueche",
+    "sicherheit",
+    "praktisch",
+    "kleingruppe"
+   ],
+   "gutachten": {
+    "note": 3.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "fall-simulation-osce"
+    ]
+   }
+  },
+  {
+   "id": 80,
+   "text": "Technik 8. Klasse im Werkraum: Holzverbindung (Überblattung) anreißen und sägen, 90 Min, 15 SuS.",
+   "stufe": "sek1",
+   "fach": "Technik",
+   "zeit": 90,
+   "tags": [
+    "werkraum",
+    "sicherheit",
+    "motorik"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "fach_nicht_erkannt",
+     "praxis_fehlt",
+     "methoden_fehlbesetzung",
+     "raum_konflikt"
+    ],
+    "fehlbesetzt": [
+     "brain-dump",
+     "experiment",
+     "vier-ecken-methode"
+    ]
+   }
+  },
+  {
+   "id": 81,
+   "text": "Mathe 5. Klasse: Große Zahlen und Stellenwerttafel üben, 45 min, 26 Kinder, Inklusionsklasse mit 2 Kindern Förderbedarf Lernen und 1 Kind mit ADHS.",
+   "stufe": "sek1",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "inklusion",
+    "adhs",
+    "foerderbedarf-lernen"
+   ],
+   "gutachten": {
+    "note": 2.0,
+    "tags": [
+     "inklusion_ignoriert",
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "deduktives-erlaeutern",
+     "verschachteltes-ueben"
+    ]
+   }
+  },
+  {
+   "id": 82,
+   "text": "Englisch 10. Klasse: Mediation (Sprachmittlung) Deutsch -> Englisch zu einem Artikel über Klimawandel, 90 Minuten, 25 SuS.",
+   "stufe": "sek1",
+   "fach": "Englisch",
+   "zeit": 90,
+   "tags": [
+    "mediation",
+    "pruefungsvorbereitung",
+    "schreiben"
+   ],
+   "gutachten": {
+    "note": 2.6,
+    "tags": [
+     "ziel_verfehlt",
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "fishbowl",
+     "kooperatives-skript",
+     "lautleseverfahren"
+    ]
+   }
+  },
+  {
+   "id": 83,
+   "text": "Religion 9. Klasse: Weltreligionen im Vergleich (Judentum, Christentum, Islam – Gemeinsamkeiten und Unterschiede), 90 Minuten, 24 SuS.",
+   "stufe": "sek1",
+   "fach": "Religion",
+   "zeit": 90,
+   "tags": [
+    "vergleich",
+    "kooperativ"
+   ],
+   "gutachten": {
+    "note": 2.0,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "thinking-at-the-edge"
+    ]
+   }
+  },
+  {
+   "id": 84,
+   "text": "Informatik 10. Klasse: Relationale Datenbanken und erste SQL-Abfragen (SELECT, WHERE), 90 Min., Computerraum, 24 SuS.",
+   "stufe": "sek1",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "pc-raum",
+    "ueben",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "ki-simulationsdialog"
+    ]
+   }
+  },
+  {
+   "id": 85,
+   "text": "Darstellendes Spiel / Theater 8. Klasse: Standbilder zu Konfliktsituationen entwickeln und auswerten, 90 Min, Aula/Bühne, 18 SuS.",
+   "stufe": "sek1",
+   "fach": "Darstellendes Spiel",
+   "zeit": 90,
+   "tags": [
+    "buehne",
+    "bewegung",
+    "kreativ"
+   ],
+   "gutachten": {
+    "note": 2.0,
+    "tags": [
+     "fach_nicht_erkannt",
+     "methoden_fehlbesetzung",
+     "raum_konflikt",
+     "tech_ohne_ausstattung"
+    ],
+    "fehlbesetzt": [
+     "brain-dump",
+     "klanggeschichte",
+     "live-abstimmung",
+     "standbild",
+     "switch-rollentausch"
+    ]
+   }
+  },
+  {
+   "id": 86,
+   "text": "Mathematik 7. Klasse: Lineare Gleichungen mit Äquivalenzumformungen lösen (Waagemodell), 45 Min., 28 SuS.",
+   "stufe": "sek1",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "modell",
+    "konzept",
+    "algebra"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "osborn-checkliste"
+    ]
+   }
+  },
+  {
+   "id": 87,
+   "text": "Biologie 10. Klasse: Verhütungsmethoden und sexuelle Aufklärung, 90 min, 26 SuS, geschützte Atmosphäre wichtig, evtl. geschlechtergetrennt oder anonymisierte Fragen.",
+   "stufe": "sek1",
+   "fach": "Biologie",
+   "zeit": 90,
+   "tags": [
+    "sensibel",
+    "anonym",
+    "aufklaerung"
+   ],
+   "gutachten": {
+    "note": 2.1,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zu_generisch",
+     "thema_unsauber",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "ampelspiel"
+    ]
+   }
+  },
+  {
+   "id": 88,
+   "text": "Geschichte 10. Klasse: Machtergreifung 1933 und Propaganda im Nationalsozialismus, 90 Minuten, 27 SuS, Quellen- und Plakatanalyse.",
+   "stufe": "sek1",
+   "fach": "Geschichte",
+   "zeit": 90,
+   "tags": [
+    "quellenarbeit",
+    "sensibel",
+    "analyse"
+   ],
+   "gutachten": {
+    "note": 3.8,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "loci-methode",
+     "vier-ecken-methode",
+     "votum-ei"
+    ]
+   }
+  },
+  {
+   "id": 89,
+   "text": "Deutsch 5. Klasse: Rechtschreibstrategien (Verlängern, Ableiten) wiederholen, 45 min, 26 SuS, 1 Kind mit starker LRS und 4 DaZ.",
+   "stufe": "sek1",
+   "fach": "Deutsch",
+   "zeit": 45,
+   "tags": [
+    "lrs",
+    "daz",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 2.0,
+    "tags": [
+     "inklusion_ignoriert",
+     "methoden_fehlbesetzung",
+     "tech_ohne_ausstattung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "live-abstimmung",
+     "text-exzerpieren"
+    ]
+   }
+  },
+  {
+   "id": 90,
+   "text": "Physik 6. Klasse: Magnetismus – welche Stoffe sind magnetisch, Pole und Magnetfeld, 45 Min., 29 SuS, Schülerexperimente in Partnerarbeit.",
+   "stufe": "sek1",
+   "fach": "Physik",
+   "zeit": 45,
+   "tags": [
+    "experiment",
+    "partnerarbeit"
+   ],
+   "gutachten": {
+    "note": 3.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "zwei-sterne-ein-wunsch"
+    ]
+   }
+  },
+  {
+   "id": 91,
+   "text": "Musik 9. Klasse: Popmusik analysieren (Songstruktur: Verse, Chorus, Bridge) und eigenen Beat mit BandLab auf Tablets bauen, 90 min, 24 SuS.",
+   "stufe": "sek1",
+   "fach": "Musik",
+   "zeit": 90,
+   "tags": [
+    "tablets",
+    "kreativ",
+    "analyse"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "buddy-book",
+     "gruppenarbeit-klassisch",
+     "loci-methode",
+     "pecha-kucha"
+    ]
+   }
+  },
+  {
+   "id": 92,
+   "text": "Politik 7. Klasse: Fake News erkennen und Nachrichtenquellen prüfen, 90 Minuten, 26 SuS, WLAN und Smartphones/Tablets vorhanden.",
+   "stufe": "sek1",
+   "fach": "Politik",
+   "zeit": 90,
+   "tags": [
+    "medienkompetenz",
+    "byod",
+    "kritisch"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "ziel_verfehlt",
+     "praxis_fehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 93,
+   "text": "Sport 6. Klasse: Ausdauerlauf motivierend trainieren ohne dass schwächere Kinder bloßgestellt werden, 45 Minuten, Sportplatz draußen, 25 SuS.",
+   "stufe": "sek1",
+   "fach": "Sport",
+   "zeit": 45,
+   "tags": [
+    "draussen",
+    "heterogenitaet",
+    "motivation"
+   ],
+   "gutachten": {
+    "note": 3.7,
+    "tags": [
+     "zu_generisch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "spielform-zielspiel"
+    ]
+   }
+  },
+  {
+   "id": 94,
+   "text": "Englisch 5. Klasse: Uhrzeiten und Tagesablauf (Daily Routine), 45 min, 28 Kinder, spielerische Festigung.",
+   "stufe": "sek1",
+   "fach": "Englisch",
+   "zeit": 45,
+   "tags": [
+    "spielerisch",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "ziel_verfehlt",
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "freewriting"
+    ]
+   }
+  },
+  {
+   "id": 95,
+   "text": "Geografie 10. Klasse: Globalisierung am Beispiel einer Jeans (Wertschöpfungskette), 90 Minuten, 27 SuS.",
+   "stufe": "sek1",
+   "fach": "Geografie",
+   "zeit": 90,
+   "tags": [
+    "globalisierung",
+    "kooperativ"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "zu_generisch",
+     "methoden_fehlbesetzung",
+     "tech_ohne_ausstattung"
+    ],
+    "fehlbesetzt": [
+     "live-abstimmung",
+     "peer-tutoring",
+     "vorlesen-lesung"
+    ]
+   }
+  },
+  {
+   "id": 96,
+   "text": "Chemie 10. Klasse: Alkane und homologe Reihe – Strukturformeln und Nomenklatur, 45 Minuten, 25 SuS, Molekülbaukästen vorhanden.",
+   "stufe": "sek1",
+   "fach": "Chemie",
+   "zeit": 45,
+   "tags": [
+    "modell",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 2.9,
+    "tags": [
+     "praxis_fehlt",
+     "thema_unsauber",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 97,
+   "text": "Kunst 9. Klasse: Fotografie – Bildkomposition und Perspektiven auf dem Schulgelände mit eigenen Handys ausprobieren, 90 Min, 24 SuS.",
+   "stufe": "sek1",
+   "fach": "Kunst",
+   "zeit": 90,
+   "tags": [
+    "draussen",
+    "byod",
+    "kreativ"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "raum_konflikt",
+     "datenschutz_ignoriert"
+    ],
+    "fehlbesetzt": [
+     "feynman-methode",
+     "schreiben-mit-schreibrahmen"
+    ]
+   }
+  },
+  {
+   "id": 98,
+   "text": "Mathe 9. Klasse: Satz des Pythagoras entdecken, beweisen und auf Alltagsprobleme anwenden, Doppelstunde 90 Min, 26 SuS.",
+   "stufe": "sek1",
+   "fach": "Mathematik",
+   "zeit": 90,
+   "tags": [
+    "entdeckend",
+    "beweis",
+    "transfer"
+   ],
+   "gutachten": {
+    "note": 3.8,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "freewriting"
+    ]
+   }
+  },
+  {
+   "id": 99,
+   "text": "Deutsch 7. Klasse: Aktiv und Passiv in Vorgangsbeschreibungen anwenden, 45 min, 24 SuS, ziemlich müde 6. Stunde am Freitag.",
+   "stufe": "sek1",
+   "fach": "Deutsch",
+   "zeit": 45,
+   "tags": [
+    "aktivierend",
+    "grammatik",
+    "alltagssprache"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "zu_generisch",
+     "thema_unsauber",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "erotematik"
+    ]
+   }
+  },
+  {
+   "id": 100,
+   "text": "Französisch 8. Klasse: Passé composé mit avoir und être unterscheiden, 45 Minuten, 21 SuS, Fehlerkultur fördern.",
+   "stufe": "sek1",
+   "fach": "Französisch",
+   "zeit": 45,
+   "tags": [
+    "grammatik",
+    "fehlerkultur"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz",
+     "lautleseverfahren",
+     "vorlesen-lesung",
+     "woerterwiese"
+    ]
+   }
+  },
+  {
+   "id": 101,
+   "text": "Biologie 8. Klasse: Ökosystem Wald – Stockwerke und Nahrungsnetz bei einer Exkursion im nahen Stadtwald, 135 Minuten, 26 SuS.",
+   "stufe": "sek1",
+   "fach": "Biologie",
+   "zeit": 135,
+   "tags": [
+    "exkursion",
+    "draussen",
+    "lang"
+   ],
+   "gutachten": {
+    "note": 2.8,
+    "tags": [
+     "zu_generisch",
+     "tech_ohne_ausstattung",
+     "raum_konflikt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 102,
+   "text": "Physik 10. Klasse: Radioaktivität und Halbwertszeit mit Würfeln simulieren, 45 Minuten, 25 SuS.",
+   "stufe": "sek1",
+   "fach": "Physik",
+   "zeit": 45,
+   "tags": [
+    "simulation",
+    "modell"
+   ],
+   "gutachten": {
+    "note": 1.8,
+    "tags": [
+     "experiment_fehlt",
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "clustering-schreiben",
+     "kooperatives-skript",
+     "vokabeltest-kurzkontrolle"
+    ]
+   }
+  },
+  {
+   "id": 103,
+   "text": "Geschichte 7. Klasse: Mittelalterliche Stadt – Ständegesellschaft und Zünfte, 45 min, 27 SuS, 3 Schüler mit Hörbeeinträchtigung (Akustik im Raum schlecht).",
+   "stufe": "sek1",
+   "fach": "Geschichte",
+   "zeit": 45,
+   "tags": [
+    "hoerbeeintraechtigung",
+    "raum-einschraenkung"
+   ],
+   "gutachten": {
+    "note": 1.9,
+    "tags": [
+     "inklusion_ignoriert",
+     "methoden_fehlbesetzung",
+     "raum_konflikt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "numbered-heads-together",
+     "vokabeltest-kurzkontrolle"
+    ]
+   }
+  },
+  {
+   "id": 104,
+   "text": "Deutsch 10. Klasse: Erörterung (lineare vs. dialektische) zum Thema Schuluniformen strukturieren, 90 Min, 24 SuS.",
+   "stufe": "sek1",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "argumentieren",
+    "schreiben"
+   ],
+   "gutachten": {
+    "note": 3.4,
+    "tags": [
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 105,
+   "text": "Mathematik 6. Klasse: Winkel messen und zeichnen mit dem Geodreieck, 45 Min., 28 SuS, 1 Schüler mit feinmotorischer Beeinträchtigung.",
+   "stufe": "sek1",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "motorik-einschraenkung",
+    "geometrie",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 1.6,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "inklusion_ignoriert",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "provokationstechnik"
+    ]
+   }
+  },
+  {
+   "id": 106,
+   "text": "Englisch 8. Klasse: USA – American Dream anhand von Songtexten und kurzen Videos reflektieren, 90 min, 25 SuS, Beamer vorhanden.",
+   "stufe": "sek1",
+   "fach": "Englisch",
+   "zeit": 90,
+   "tags": [
+    "medien",
+    "diskussion",
+    "landeskunde"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "buddy-book",
+     "lesetagebuch",
+     "vier-ecken-methode"
+    ]
+   }
+  },
+  {
+   "id": 107,
+   "text": "Informatik 8. Klasse: Binärzahlen und ASCII-Codierung verstehen (ohne PC, im normalen Klassenraum), 45 min, 26 SuS.",
+   "stufe": "sek1",
+   "fach": "Informatik",
+   "zeit": 45,
+   "tags": [
+    "unplugged",
+    "analog",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 3.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner"
+    ]
+   }
+  },
+  {
+   "id": 108,
+   "text": "Politik 10. Klasse: Europäische Union – Gesetzgebungsverfahren verstehen, 90 Minuten, 27 SuS, viele finden das Thema trocken und abstrakt.",
+   "stufe": "sek1",
+   "fach": "Politik",
+   "zeit": 90,
+   "tags": [
+    "simulation",
+    "motivation",
+    "abstrakt"
+   ],
+   "gutachten": {
+    "note": 2.1,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zu_generisch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 109,
+   "text": "Chemie 7. Klasse: Stofftrennverfahren (Filtrieren, Eindampfen, Magnetscheiden) an einem Sand-Salz-Eisen-Gemisch planen und durchführen, 90 min, 24 SuS.",
+   "stufe": "sek1",
+   "fach": "Chemie",
+   "zeit": 90,
+   "tags": [
+    "experiment",
+    "labor",
+    "problemloesen"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "experiment_fehlt",
+     "sicherheit_fehlt",
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "loesungsbeispiele",
+     "verschachteltes-ueben"
+    ]
+   }
+  },
+  {
+   "id": 110,
+   "text": "Ethik 6. Klasse: Freundschaft und Gruppenzwang – Dilemmageschichten besprechen, 45 Min., 22 Kinder.",
+   "stufe": "sek1",
+   "fach": "Ethik",
+   "zeit": 45,
+   "tags": [
+    "dilemma",
+    "diskussion",
+    "soziales-lernen"
+   ],
+   "gutachten": {
+    "note": 3.4,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "standbild",
+     "vortrag-prompts"
+    ]
+   }
+  },
+  {
+   "id": 111,
+   "text": "Geografie 7. Klasse: Plattentektonik und Vulkanismus verstehen, 45 Minuten, 28 SuS, kein Beamer verfügbar (defekt).",
+   "stufe": "sek1",
+   "fach": "Geografie",
+   "zeit": 45,
+   "tags": [
+    "analog",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 3.0,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zu_generisch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner"
+    ]
+   }
+  },
+  {
+   "id": 112,
+   "text": "Sport 9. Klasse: Tanz / Hip-Hop-Choreografie in Kleingruppen entwickeln, 90 Min, Gymnastikhalle mit Spiegelwand und Musikanlage, 22 SuS (viele Jungs sind anfangs gehemmt).",
+   "stufe": "sek1",
+   "fach": "Sport",
+   "zeit": 90,
+   "tags": [
+    "sporthalle",
+    "kreativ",
+    "motivation",
+    "motorik"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "zeit_unplausibel",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "kugellager",
+     "stationstraining-bewegung"
+    ]
+   }
+  },
+  {
+   "id": 113,
+   "text": "Mathe 8. Klasse: Wahrscheinlichkeitsrechnung mit Zufallsversuchen (Laplace-Experimente, Baumdiagramme), 90 Minuten, 26 SuS.",
+   "stufe": "sek1",
+   "fach": "Mathematik",
+   "zeit": 90,
+   "tags": [
+    "experiment",
+    "stochastik"
+   ],
+   "gutachten": {
+    "note": 3.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "experiment_fehlt"
+    ],
+    "fehlbesetzt": [
+     "schreiben-mit-schreibrahmen"
+    ]
+   }
+  },
+  {
+   "id": 114,
+   "text": "DaZ-Intensivklasse (Sek I, Alter 12–15, Niveau A1/A2): Wortschatz Einkaufen und Arztbesuch, 90 min, 14 Jugendliche aus 7 Herkunftsländern, 3 noch kaum alphabetisiert.",
+   "stufe": "sek1",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "daz",
+    "nicht-leser",
+    "kleingruppe",
+    "alltagsnah"
+   ],
+   "gutachten": {
+    "note": 1.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ohne_schrift_verletzt",
+     "inklusion_ignoriert",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz",
+     "brain-dump",
+     "kooperatives-skript",
+     "pecha-kucha"
+    ]
+   }
+  },
+  {
+   "id": 115,
+   "text": "NWT (Naturwissenschaft und Technik) 9. Klasse: Brückenbau-Challenge aus Papier und Klebstoff nach statischen Prinzipien, 90 min, 20 SuS im Werk-/Fachraum.",
+   "stufe": "sek1",
+   "fach": "Technik",
+   "zeit": 90,
+   "tags": [
+    "problemloesen",
+    "konstruktion",
+    "kooperativ"
+   ],
+   "gutachten": {
+    "note": 1.4,
+    "tags": [
+     "praxis_fehlt",
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt",
+     "raum_konflikt"
+    ],
+    "fehlbesetzt": [
+     "kooperatives-skript",
+     "schreiben-mit-schreibrahmen"
+    ]
+   }
+  },
+  {
+   "id": 116,
+   "text": "Deutsch 6. Klasse: Ballade 'Der Zauberlehrling' erschließen und szenisch umsetzen, 90 min, 26 Kinder.",
+   "stufe": "sek1",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "literatur",
+    "szenisch",
+    "kreativ"
+   ],
+   "gutachten": {
+    "note": 2.6,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "tech_ohne_ausstattung"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner",
+     "live-abstimmung"
+    ]
+   }
+  },
+  {
+   "id": 117,
+   "text": "Englisch 6. Klasse: Going-to-future vs. will-future üben, 45 min, 27 SuS, 1 Schüler mit Autismus (mag keine spontanen Partnerwechsel).",
+   "stufe": "sek1",
+   "fach": "Englisch",
+   "zeit": 45,
+   "tags": [
+    "autismus",
+    "grammatik",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 2.7,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "demonstration-nachmachen",
+     "vorlesen-lesung"
+    ]
+   }
+  },
+  {
+   "id": 118,
+   "text": "Biologie 6. Klasse: Wirbeltierklassen (Fische, Amphibien, Reptilien, Vögel, Säugetiere) vergleichen und ordnen, 90 Minuten, 28 SuS.",
+   "stufe": "sek1",
+   "fach": "Biologie",
+   "zeit": 90,
+   "tags": [
+    "vergleich",
+    "systematik"
+   ],
+   "gutachten": {
+    "note": 3.3,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "mystery-methode"
+    ]
+   }
+  },
+  {
+   "id": 119,
+   "text": "Musik 8. Klasse: Blues-Schema (12-Takt-Blues) und Improvisation auf Keyboards/Xylophonen, 90 min, Musikraum, 24 SuS.",
+   "stufe": "sek1",
+   "fach": "Musik",
+   "zeit": 90,
+   "tags": [
+    "musikraum",
+    "praktisch",
+    "kreativ"
+   ],
+   "gutachten": {
+    "note": 3.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "raum_konflikt"
+    ],
+    "fehlbesetzt": [
+     "differenzielles-lernen"
+    ]
+   }
+  },
+  {
+   "id": 120,
+   "text": "Kunst 5. Klasse: Tongefäße mit Aufbautechnik formen, 90 min, Kunstraum, 25 Kinder.",
+   "stufe": "sek1",
+   "fach": "Kunst",
+   "zeit": 90,
+   "tags": [
+    "kunstraum",
+    "praktisch",
+    "motorik"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz",
+     "peer-instruction",
+     "peer-tutoring"
+    ]
+   }
+  },
+  {
+   "id": 121,
+   "text": "Geschichte 9. Klasse: Weimarer Republik – warum scheiterte die erste deutsche Demokratie? Ursachen vernetzen, 90 Min, 26 SuS.",
+   "stufe": "sek1",
+   "fach": "Geschichte",
+   "zeit": 90,
+   "tags": [
+    "analyse",
+    "vernetzung",
+    "diskussion"
+   ],
+   "gutachten": {
+    "note": 3.2,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner",
+     "switch-rollentausch"
+    ]
+   }
+  },
+  {
+   "id": 122,
+   "text": "Physik 8. Klasse: Dichte von Körpern bestimmen (Überlaufgefäß und Waage), 45 Min, 24 SuS, sehr knapp bemessene Einzelstunde für ein Experiment!",
+   "stufe": "sek1",
+   "fach": "Physik",
+   "zeit": 45,
+   "tags": [
+    "experiment",
+    "zeitdruck",
+    "fachraum"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "experiment_fehlt",
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "gedankenexperiment"
+    ]
+   }
+  },
+  {
+   "id": 123,
+   "text": "Mathematik 7. Klasse: Proportionale und antiproportionale Zuordnungen unterscheiden (Dreisatz), 45 Min., 25 SuS, 3 hochbegabte Schüler langweilen sich schnell.",
+   "stufe": "sek1",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "hochbegabung",
+    "differenzierung"
+   ],
+   "gutachten": {
+    "note": 3.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "ecriture-automatique"
+    ]
+   }
+  },
+  {
+   "id": 124,
+   "text": "Wirtschaft 10. Klasse: Angebot und Nachfrage – Preisbildung auf dem Markt spielerisch erleben, 90 Min, 26 SuS.",
+   "stufe": "sek1",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "simulation",
+    "planspiel",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 2.6,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "schnitzeljagd",
+     "swot-analyse",
+     "wirbelgruppe"
+    ]
+   }
+  },
+  {
+   "id": 125,
+   "text": "Religion 7. Klasse: Zivilcourage und Vorbilder (z. B. Sophie Scholl, Martin Luther King), 45 Min., 23 SuS.",
+   "stufe": "sek1",
+   "fach": "Religion",
+   "zeit": 45,
+   "tags": [
+    "werte",
+    "reflexion"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "swot-analyse"
+    ]
+   }
+  },
+  {
+   "id": 126,
+   "text": "Spanisch 7. Klasse: Perfekt / Pretérito indefinido – Wochenendaktivitäten erzählen, 45 min, 19 SuS, Online-Vertretungsstunde per Videokonferenz.",
+   "stufe": "sek1",
+   "fach": "Spanisch",
+   "zeit": 45,
+   "tags": [
+    "online",
+    "videokonferenz",
+    "sprechen"
+   ],
+   "gutachten": {
+    "note": 2.7,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "keyword_kollision"
+    ],
+    "fehlbesetzt": [
+     "brain-dump",
+     "text-exzerpieren"
+    ]
+   }
+  },
+  {
+   "id": 127,
+   "text": "Latein 9. Klasse: Caesar 'De bello Gallico' – Übersetzungstraining und Textinterpretation, 90 Min, 18 SuS.",
+   "stufe": "sek1",
+   "fach": "Latein",
+   "zeit": 90,
+   "tags": [
+    "uebersetzung",
+    "textarbeit"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "buddy-book",
+     "zickzack-dialog"
+    ]
+   }
+  },
+  {
+   "id": 128,
+   "text": "Mathe 6. Kl. Realschule: Dezimalbrüche runden und ordnen, 15 Minuten kurze Wiederholung vor dem Test (Vertretung).",
+   "stufe": "sek1",
+   "fach": "Mathematik",
+   "zeit": 15,
+   "tags": [
+    "extrem-kurz",
+    "wiederholung",
+    "edge-case"
+   ],
+   "gutachten": {
+    "note": 1.2,
+    "tags": [
+     "leerer_plan",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 129,
+   "text": "Deutsch 9. Klasse: Rhetorische Mittel in politischen Reden erkennen und Wirkung deuten, 90 Min, 26 SuS.",
+   "stufe": "sek1",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "analyse",
+    "sprache"
+   ],
+   "gutachten": {
+    "note": 2.9,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "karikatur-bildanalyse"
+    ]
+   }
+  },
+  {
+   "id": 130,
+   "text": "Biologie 9. Klasse: Immunsystem (unspezifische und spezifische Abwehr, Impfung), 90 Minuten, 27 SuS, komplexer Fachwortschatz.",
+   "stufe": "sek1",
+   "fach": "Biologie",
+   "zeit": 90,
+   "tags": [
+    "fachsprache",
+    "komplex",
+    "visualisierung"
+   ],
+   "gutachten": {
+    "note": 3.3,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "zwei-sterne-ein-wunsch"
+    ]
+   }
+  },
+  {
+   "id": 131,
+   "text": "Geografie 9. Klasse: Demografischer Wandel und Alterspyramiden auswerten, 45 Minuten, 26 SuS.",
+   "stufe": "sek1",
+   "fach": "Geografie",
+   "zeit": 45,
+   "tags": [
+    "diagramme",
+    "analyse"
+   ],
+   "gutachten": {
+    "note": 3.6,
+    "tags": [
+     "zu_generisch"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 132,
+   "text": "Sport 7. Klasse: Basketball Korbleger erlernen, 45 Min, 28 SuS, nur 2 Körbe in kleiner Halle!",
+   "stufe": "sek1",
+   "fach": "Sport",
+   "zeit": 45,
+   "tags": [
+    "sporthalle",
+    "raum-einschraenkung",
+    "motorik"
+   ],
+   "gutachten": {
+    "note": 4.0,
+    "tags": [
+     "raum_konflikt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 133,
+   "text": "Informatik 9. Klasse: Datenschutz, Passwortsicherheit und Tracking im Alltag, 45 Minuten, 25 SuS, kein PC-Raum frei (normaler Klassenraum).",
+   "stufe": "sek1",
+   "fach": "Informatik",
+   "zeit": 45,
+   "tags": [
+    "analog",
+    "medienkompetenz",
+    "diskussion"
+   ],
+   "gutachten": {
+    "note": 3.4,
+    "tags": [
+     "raum_konflikt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "fishbowl"
+    ]
+   }
+  },
+  {
+   "id": 134,
+   "text": "Ethik 10. Klasse: Künstliche Intelligenz und Verantwortung (autonomes Fahren – Trolley-Problem), 90 min, 24 SuS.",
+   "stufe": "sek1",
+   "fach": "Ethik",
+   "zeit": 90,
+   "tags": [
+    "dilemma",
+    "ki",
+    "diskussion"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "tech_ohne_ausstattung",
+     "keyword_kollision",
+     "zeit_unplausibel",
+     "datenschutz_ignoriert"
+    ],
+    "fehlbesetzt": [
+     "ki-simulationsdialog",
+     "stegreiftheater"
+    ]
+   }
+  },
+  {
+   "id": 135,
+   "text": "Fächerübergreifendes Projekt Klasse 8 (Bio/Geo/Politik): Klimaschutz an unserer Schule – Maßnahmenplan entwickeln, 4 Wochen (je 2x45 Min pro Woche), 25 SuS.",
+   "stufe": "sek1",
+   "fach": "Biologie",
+   "zeit": 90,
+   "tags": [
+    "mehrere-termine",
+    "projekt",
+    "nachhaltigkeit"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "zeit_unplausibel",
+     "ziel_verfehlt",
+     "thema_unsauber",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "pecha-kucha"
+    ]
+   }
+  },
+  {
+   "id": 136,
+   "text": "Mathematik LK Q1 (12. Klasse): Einführung in die Integralrechnung – Ober- und Untersummen bis zum Hauptsatz, 90 Minuten, 19 SuS.",
+   "stufe": "sek2",
+   "fach": "Mathematik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "lk",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 3.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 137,
+   "text": "Deutsch GK 11. Klasse (EF): Gedichtanalyse Epoche Romantik (Eichendorff 'Mondnacht'), 90 Min, 24 SuS.",
+   "stufe": "sek2",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "literatur",
+    "analyse"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "switch-rollentausch"
+    ]
+   }
+  },
+  {
+   "id": 138,
+   "text": "Englisch LK 12. Klasse: Shakespeare 'Macbeth' – Charakteranalyse und Ambition als Motiv, 90 min, 18 SuS, rein englischsprachig.",
+   "stufe": "sek2",
+   "fach": "Englisch",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "literatur",
+    "diskussion"
+   ],
+   "gutachten": {
+    "note": 3.9,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 139,
+   "text": "Biologie LK Q2: Molekulargenetik – Proteinbiosynthese (Transkription und Translation) vertiefen und Mutationen analysieren, 90 Min, 20 SuS.",
+   "stufe": "sek2",
+   "fach": "Biologie",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "komplex",
+    "modell"
+   ],
+   "gutachten": {
+    "note": 3.8,
+    "tags": [
+     "zu_generisch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 140,
+   "text": "Physik LK 12. Klasse: Photoelektrischer Effekt – Widerspruch zur klassischen Wellentheorie und Einsteins Deutung, 90 Min, 16 SuS, Physiksammlung vorhanden.",
+   "stufe": "sek2",
+   "fach": "Physik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "experiment",
+    "konzeptwandel"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "experiment_fehlt",
+     "alters_mismatch",
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "partnerpuzzle"
+    ]
+   }
+  },
+  {
+   "id": 141,
+   "text": "Chemie GK 11. Klasse: Chemisches Gleichgewicht und Prinzip von Le Chatelier, 90 min, 22 SuS, Chemielabor.",
+   "stufe": "sek2",
+   "fach": "Chemie",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "labor",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "experiment_fehlt",
+     "sicherheit_fehlt",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "mystery-methode"
+    ]
+   }
+  },
+  {
+   "id": 142,
+   "text": "Geschichte LK 12. Klasse: Kalter Krieg – Kubakrise 1962 multiperspektivisch aus US-, sowjetischen und kubanischen Quellen bewerten, 90 Min, 21 SuS.",
+   "stufe": "sek2",
+   "fach": "Geschichte",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "quellenarbeit",
+    "multiperspektivitaet"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "aktuelle-stunde",
+     "dilemmadiskussion",
+     "kraftfeldanalyse"
+    ]
+   }
+  },
+  {
+   "id": 143,
+   "text": "Sozialwissenschaften / Politik Q1: Soziale Ungleichheit in Deutschland – Sinus-Milieus und Gini-Koeffizient kritisch diskutieren, 90 min, 25 SuS.",
+   "stufe": "sek2",
+   "fach": "Politik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "datenanalyse",
+    "diskussion"
+   ],
+   "gutachten": {
+    "note": 3.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 144,
+   "text": "Philosophie 12. Klasse: Kants Kategorischer Imperativ vs. Utilitarismus (Bentham/Mill) an modernen Fallbeispielen anwenden, 90 Minuten, 23 SuS.",
+   "stufe": "sek2",
+   "fach": "Philosophie",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "ethik",
+    "argumentieren"
+   ],
+   "gutachten": {
+    "note": 3.8,
+    "tags": [
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 145,
+   "text": "Informatik LK 12. Klasse: Sortieralgorithmen (Quicksort, Mergesort) – Laufzeitkomplexität O(n log n) vergleichen und in Java/Python implementieren, 90 Min, PC-Raum, 17 SuS.",
+   "stufe": "sek2",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "pc-raum",
+    "programmieren"
+   ],
+   "gutachten": {
+    "note": 4.0,
+    "tags": [
+     "praxis_fehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 146,
+   "text": "Geografie GK Q2: Nachhaltige Stadtentwicklung (Smart City vs. Schwammstadt) am Fallbeispiel Kopenhagen, 90 min, 24 SuS.",
+   "stufe": "sek2",
+   "fach": "Geografie",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "fallstudie",
+    "nachhaltigkeit"
+   ],
+   "gutachten": {
+    "note": 3.1,
+    "tags": [
+     "alters_mismatch",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "buddy-book"
+    ]
+   }
+  },
+  {
+   "id": 147,
+   "text": "Mathematik GK 13. Klasse: Stochastik – Binomialverteilung und Hypothesentests fürs Abitur wiederholen, 90 min, 26 SuS, stark unterschiedliche Prüfungsangst/Sicherheit.",
+   "stufe": "sek2",
+   "fach": "Mathematik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "pruefungsvorbereitung",
+    "heterogenitaet"
+   ],
+   "gutachten": {
+    "note": 3.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 148,
+   "text": "Kunst LK 12. Klasse: Bildanalyse Expressionismus (Kirchner) und eigene kompositorische Skizze im Kontrast, 90 Min, Kunstraum, 15 SuS.",
+   "stufe": "sek2",
+   "fach": "Kunst",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "analyse",
+    "praktisch"
+   ],
+   "gutachten": {
+    "note": 1.8,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "praxis_fehlt",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "buddy-book",
+     "karikatur-bildanalyse",
+     "klanggeschichte"
+    ]
+   }
+  },
+  {
+   "id": 149,
+   "text": "Musik GK 11. Klasse: Sonatenhauptsatzform an Beethovens 5. Sinfonie mit Partitur und Hörbeispiel erarbeiten, 90 min, 18 SuS.",
+   "stufe": "sek2",
+   "fach": "Musik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "analyse",
+    "audio"
+   ],
+   "gutachten": {
+    "note": 3.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 150,
+   "text": "Sport LK 12. Klasse (Theorie + Praxis): Trainingsprinzipien der Ausdauer (Dauermethode vs. Intervallmethode) praktisch erproben und Pulskurven auswerten, 90 Min, Sportplatz, 18 SuS.",
+   "stufe": "sek2",
+   "fach": "Sport",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "draussen",
+    "theorie-praxis"
+   ],
+   "gutachten": {
+    "note": 3.4,
+    "tags": [
+     "ziel_verfehlt",
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "spielform-zielspiel",
+     "zielscheiben-feedback"
+    ]
+   }
+  },
+  {
+   "id": 151,
+   "text": "Wirtschaft LK 12. Klasse: Fiskalpolitik vs. Geldpolitik der EZB bei Inflation – Konjunkturprogramme bewerten, 90 Minuten, 21 SuS.",
+   "stufe": "sek2",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "politik",
+    "fallstudie"
+   ],
+   "gutachten": {
+    "note": 3.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "dilemmadiskussion",
+     "fuenf-finger-feedback"
+    ]
+   }
+  },
+  {
+   "id": 152,
+   "text": "Pädagogik / Erziehungswissenschaft 11. Klasse: Piagets Stufenmodell der kognitiven Entwicklung auf Kinderbeobachtungen anwenden, 90 Min, 26 SuS.",
+   "stufe": "sek2",
+   "fach": "Pädagogik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "fallanalyse",
+    "theorie"
+   ],
+   "gutachten": {
+    "note": 3.1,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "verschachteltes-ueben"
+    ]
+   }
+  },
+  {
+   "id": 153,
+   "text": "Psychologie 12. Klasse: Konformität und Gehorsam (Asch- und Milgram-Experiment) methodenkritisch und ethisch diskutieren, 90 min, 22 SuS.",
+   "stufe": "sek2",
+   "fach": "Psychologie",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "kritisch",
+    "diskussion"
+   ],
+   "gutachten": {
+    "note": 3.1,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "case-based-learning",
+     "kwl-methode",
+     "ursache-wirkungs-diagramm"
+    ]
+   }
+  },
+  {
+   "id": 154,
+   "text": "Französisch GK 12. Klasse: Deutsch-französische Beziehungen (Élysée-Vertrag bis heute) – Diskussionsrunde vorbereiten, 90 Min, 16 SuS.",
+   "stufe": "sek2",
+   "fach": "Französisch",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "sprechen",
+    "debatte"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "klassenrat"
+    ]
+   }
+  },
+  {
+   "id": 155,
+   "text": "Spanisch GK 13. Klasse: Migration in Lateinamerika – Karikaturanalyse und Stellungnahme, 45 Min, 19 SuS.",
+   "stufe": "sek2",
+   "fach": "Spanisch",
+   "zeit": 45,
+   "tags": [
+    "oberstufe",
+    "analyse",
+    "einzelstunde"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner",
+     "wirbelgruppe"
+    ]
+   }
+  },
+  {
+   "id": 156,
+   "text": "Deutsch LK 13. Klasse: Sprachwandel und gendergerechte Sprache – Sachtextanalyse und Podiumsdiskussion, 90 Min, 20 SuS.",
+   "stufe": "sek2",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "debatte",
+    "kontrovers"
+   ],
+   "gutachten": {
+    "note": 3.6,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "switch-rollentausch"
+    ]
+   }
+  },
+  {
+   "id": 157,
+   "text": "Biologie GK 12. Klasse: Neurobiologie – Ruhepotenzial und Aktionspotenzial am Axon verstehen, 45 Minuten, 25 SuS.",
+   "stufe": "sek2",
+   "fach": "Biologie",
+   "zeit": 45,
+   "tags": [
+    "oberstufe",
+    "einzelstunde",
+    "komplex"
+   ],
+   "gutachten": {
+    "note": 4.2,
+    "tags": [
+     "tech_ohne_ausstattung"
+    ],
+    "fehlbesetzt": [
+     "live-abstimmung"
+    ]
+   }
+  },
+  {
+   "id": 158,
+   "text": "Chemie LK 13. Klasse: Esterbildung und Verseifung – Reaktionsmechanismus und Schülerversuch, 90 min, Chemielabor, 16 SuS.",
+   "stufe": "sek2",
+   "fach": "Chemie",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "labor",
+    "experiment"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "experiment_fehlt",
+     "sicherheit_fehlt",
+     "methoden_fehlbesetzung",
+     "raum_konflikt"
+    ],
+    "fehlbesetzt": [
+     "pecha-kucha"
+    ]
+   }
+  },
+  {
+   "id": 159,
+   "text": "Physik GK 11. Klasse: Waagerechter Wurf – Videomessung mit Smartphone-App (Phyphox/Tracker) auswerten, 90 min, 23 SuS.",
+   "stufe": "sek2",
+   "fach": "Physik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "byod",
+    "experiment"
+   ],
+   "gutachten": {
+    "note": 3.1,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "entdeckendes-lernen",
+     "schreiben-mit-schreibrahmen",
+     "vier-ecken-methode"
+    ]
+   }
+  },
+  {
+   "id": 160,
+   "text": "Mathematik GK 11. Klasse: Ableitungsregeln (Potenz-, Faktor-, Summenregel) verstehen und Fehlerdiagnose üben, 45 Min, 27 SuS.",
+   "stufe": "sek2",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "oberstufe",
+    "fehlerkultur",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 4.2,
+    "tags": [
+     "tech_ohne_ausstattung"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz",
+     "blitz-anwendung",
+     "lernen-am-modell",
+     "live-abstimmung"
+    ]
+   }
+  },
+  {
+   "id": 161,
+   "text": "Religion GK 12. Klasse: Theodizee-Frage (Warum lässt Gott Leid zu?) – Textvergleich verschiedener Antworten, 90 Min, 20 SuS.",
+   "stufe": "sek2",
+   "fach": "Religion",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "textarbeit",
+    "diskussion"
+   ],
+   "gutachten": {
+    "note": 3.1,
+    "tags": [
+     "ziel_verfehlt",
+     "methoden_fehlbesetzung",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 162,
+   "text": "Latein GK 12. Klasse: Seneca 'Epistulae morales' – Stoische Lebensführung kritisch auf heute beziehen, 45 min, 12 SuS.",
+   "stufe": "sek2",
+   "fach": "Latein",
+   "zeit": 45,
+   "tags": [
+    "oberstufe",
+    "kleingruppe",
+    "transfer"
+   ],
+   "gutachten": {
+    "note": 1.8,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "karikatur-bildanalyse"
+    ]
+   }
+  },
+  {
+   "id": 163,
+   "text": "Informatik GK 11. Klasse: Objektorientierte Programmierung – Klassen, Objekte, Vererbung am Beispiel einer Schulverwaltung modellieren (UML), 90 Min, 22 SuS.",
+   "stufe": "sek2",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "modellierung",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 2.6,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "netzplantechnik-projekt"
+    ]
+   }
+  },
+  {
+   "id": 164,
+   "text": "Geschichte GK 11. Klasse: Französische Revolution – Erklärung der Menschen- und Bürgerrechte 1789 im Vergleich zu Olympe de Gouges, 90 Min, 26 SuS.",
+   "stufe": "sek2",
+   "fach": "Geschichte",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "quellenarbeit",
+    "vergleich"
+   ],
+   "gutachten": {
+    "note": 3.3,
+    "tags": [
+     "thema_unsauber",
+     "zu_generisch",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 165,
+   "text": "Englisch GK 11. Klasse: Dystopian Fiction (1984 / Brave New World) – Essay-Einleitung und These schreiben + Peer-Feedback, 90 min, 24 SuS.",
+   "stufe": "sek2",
+   "fach": "Englisch",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "schreiben",
+    "peer-feedback"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz",
+     "lautleseverfahren",
+     "markt-der-moeglichkeiten"
+    ]
+   }
+  },
+  {
+   "id": 166,
+   "text": "Seminarfach / Projektkurs 12. Klasse: Wissenschaftliches Arbeiten – Forschungsfrage formulieren und Literaturrecherche, 90 Min, Bibliothek/PCs, 16 SuS.",
+   "stufe": "sek2",
+   "fach": "Methodentraining",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "wissenschaftlich",
+    "recherche"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "fach_nicht_erkannt",
+     "methoden_fehlbesetzung",
+     "thema_unsauber",
+     "raum_konflikt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 167,
+   "text": "Mathe LK Q2: Analytische Geometrie – Lagebeziehungen von Geraden und Ebenen im Raum visualisieren, 90 min, 18 SuS, GeoGebra auf Tablets.",
+   "stufe": "sek2",
+   "fach": "Mathematik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "tablets",
+    "geometrie"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "alters_mismatch",
+     "methoden_fehlbesetzung",
+     "thema_unsauber",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "buddy-book",
+     "vier-ecken-methode",
+     "votum-ei"
+    ]
+   }
+  },
+  {
+   "id": 168,
+   "text": "Deutsch GK 12. Klasse: Büchner 'Woyzeck' – Schuldfrage in einem fiktiven Gerichtsprozess verhandeln, 90 min, 25 SuS.",
+   "stufe": "sek2",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "rollenspiel",
+    "literatur"
+   ],
+   "gutachten": {
+    "note": 3.6,
+    "tags": [
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 169,
+   "text": "Biologie LK 13. Klasse: Evolutionstheorien (Lamarck vs. Darwin vs. Synthetische Evolutionstheorie) an Beispielen vergleichen, 45 min, 19 SuS.",
+   "stufe": "sek2",
+   "fach": "Biologie",
+   "zeit": 45,
+   "tags": [
+    "oberstufe",
+    "vergleich",
+    "einzelstunde"
+   ],
+   "gutachten": {
+    "note": 3.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "kriteriengeleitete-beobachtung",
+     "partnerarbeit"
+    ]
+   }
+  },
+  {
+   "id": 170,
+   "text": "Politik LK 13. Klasse: Internationale Sicherheitspolitik (UNO, NATO) – Krisensimulation, 135 Minuten, 20 SuS.",
+   "stufe": "sek2",
+   "fach": "Politik",
+   "zeit": 135,
+   "tags": [
+    "oberstufe",
+    "planspiel",
+    "lang"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "gamification",
+     "kofferpacken",
+     "rollenspiel",
+     "switch-rollentausch"
+    ]
+   }
+  },
+  {
+   "id": 171,
+   "text": "Philosophie 11. Klasse: Erkenntnistheorie – Platons Höhlengleichnis und Matrix-Vergleich, 45 min, 24 SuS.",
+   "stufe": "sek2",
+   "fach": "Philosophie",
+   "zeit": 45,
+   "tags": [
+    "oberstufe",
+    "diskussion",
+    "einzelstunde"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "swot-analyse",
+     "zielscheiben-feedback"
+    ]
+   }
+  },
+  {
+   "id": 172,
+   "text": "Geografie LK 12. Klasse: Welternährung und Landgrabbing in Subsahara-Afrika – Szenarioanalyse, 90 min, 17 SuS.",
+   "stufe": "sek2",
+   "fach": "Geografie",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "analyse",
+    "globalisierung"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "alters_mismatch",
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "museumsgang",
+     "vier-ecken-methode",
+     "wirbelgruppe"
+    ]
+   }
+  },
+  {
+   "id": 173,
+   "text": "Chemie GK 12. Klasse: Galvanische Zellen und Batterien (Daniell-Element) aufbauen und Spannung messen, 90 min, Labor, 21 SuS.",
+   "stufe": "sek2",
+   "fach": "Chemie",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "labor",
+    "experiment"
+   ],
+   "gutachten": {
+    "note": 3.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "raum_konflikt"
+    ],
+    "fehlbesetzt": [
+     "positionslinie",
+     "schreiben-mit-schreibrahmen"
+    ]
+   }
+  },
+  {
+   "id": 174,
+   "text": "Physik GK 12. Klasse: Induktionsgesetz (Faraday) – qualitative und quantitative Erarbeitung, 45 min, 22 SuS.",
+   "stufe": "sek2",
+   "fach": "Physik",
+   "zeit": 45,
+   "tags": [
+    "oberstufe",
+    "konzept",
+    "einzelstunde"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner",
+     "vortrag-prompts",
+     "zwei-sterne-ein-wunsch"
+    ]
+   }
+  },
+  {
+   "id": 175,
+   "text": "Kunst GK 11. Klasse: Designanalyse von Alltagsprodukten (Form follows Function), 90 min, 24 SuS.",
+   "stufe": "sek2",
+   "fach": "Kunst",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "analyse",
+    "alltagsnah"
+   ],
+   "gutachten": {
+    "note": 3.9,
+    "tags": [
+     "tech_ohne_ausstattung",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz",
+     "live-abstimmung"
+    ]
+   }
+  },
+  {
+   "id": 176,
+   "text": "Sport GK 11. Klasse: Badminton – Taktik im Einzel (Clear, Drop, Smash sinnvoll kombinieren), 90 min, Sporthalle, 24 SuS.",
+   "stufe": "sek2",
+   "fach": "Sport",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "sporthalle",
+    "taktik"
+   ],
+   "gutachten": {
+    "note": 4.1,
+    "tags": [
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 177,
+   "text": "Englisch LK 13. Klasse: Mündliche Abiturprüfung (Communication Exam) in Kleingruppen simulieren und kriteriengeleitet bewerten, 90 Min, 18 SuS.",
+   "stufe": "sek2",
+   "fach": "Englisch",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "pruefungsvorbereitung",
+    "sprechen"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "alters_mismatch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "british-parliamentary-debate",
+     "fuenf-finger-feedback"
+    ]
+   }
+  },
+  {
+   "id": 178,
+   "text": "Mathematik EF (11. Klasse): Übergang Sek I -> Sek II, heterogene Vorkenntnisse in Algebra diagnostizieren und gezielt aufarbeiten, 90 min, 29 SuS.",
+   "stufe": "sek2",
+   "fach": "Mathematik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "diagnose",
+    "heterogenitaet"
+   ],
+   "gutachten": {
+    "note": 2.0,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "inklusion_ignoriert",
+     "ziel_verfehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "schreiben-mit-schreibrahmen"
+    ]
+   }
+  },
+  {
+   "id": 179,
+   "text": "Deutsch Q2: Klausurrückgabe und individuelle Überarbeitung typischer Argumentationsfehler, 45 min, 23 SuS.",
+   "stufe": "sek2",
+   "fach": "Deutsch",
+   "zeit": 45,
+   "tags": [
+    "oberstufe",
+    "feedback",
+    "reflexion"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "fuenf-finger-feedback",
+     "karteikarten-leitner",
+     "switch-rollentausch"
+    ]
+   }
+  },
+  {
+   "id": 180,
+   "text": "Biologie GK 11. Klasse: Enzymatik – Schlüssel-Schloss-Prinzip und Temperaturabhängigkeit, 90 min, 25 SuS, 1 Schüler mit Sehbehinderung.",
+   "stufe": "sek2",
+   "fach": "Biologie",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "sehbeeintraechtigung",
+    "experiment"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "inklusion_ignoriert",
+     "thema_unsauber",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "klassen-glossar",
+     "kugellager",
+     "partnerpuzzle"
+    ]
+   }
+  },
+  {
+   "id": 181,
+   "text": "Geschichte Q2: Erinnerungskultur in Deutschland heute – Stolpersteine und Denkmäler im Ort reflektieren, 90 min, 22 SuS.",
+   "stufe": "sek2",
+   "fach": "Geschichte",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "reflexion",
+    "exkursion"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "buddy-book",
+     "switch-rollentausch",
+     "thinking-at-the-edge"
+    ]
+   }
+  },
+  {
+   "id": 182,
+   "text": "Informatik Q2: Künstliche Neuronale Netze – Perzeptron und Gradientenabstieg anschaulich verstehen, 90 min, 18 SuS.",
+   "stufe": "sek2",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "ki",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "keyword_kollision",
+     "tech_ohne_ausstattung"
+    ],
+    "fehlbesetzt": [
+     "ki-simulationsdialog"
+    ]
+   }
+  },
+  {
+   "id": 183,
+   "text": "SoWi GK 12. Klasse: Medien und Demokratie – Filterblasen und Algorithmen analysieren, 45 Min, 26 SuS.",
+   "stufe": "sek2",
+   "fach": "Politik",
+   "zeit": 45,
+   "tags": [
+    "oberstufe",
+    "medien",
+    "einzelstunde"
+   ],
+   "gutachten": {
+    "note": 3.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "peer-tutoring"
+    ]
+   }
+  },
+  {
+   "id": 184,
+   "text": "Musik LK 12. Klasse: Zwölftonmusik (Schönberg) – eigene Zwölftonreihe komponieren und reflektieren, 90 min, 14 SuS.",
+   "stufe": "sek2",
+   "fach": "Musik",
+   "zeit": 90,
+   "tags": [
+    "oberstufe",
+    "kreativ",
+    "kleingruppe"
+   ],
+   "gutachten": {
+    "note": 2.6,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "museumsgang"
+    ]
+   }
+  },
+  {
+   "id": 185,
+   "text": "Oberstufe Klasse 12, fächerübergreifender Studientag: Bioethik (CRISPR/Cas9 Genschere) aus biologischer und ethischer Sicht bewerten, 180 min, 35 SuS.",
+   "stufe": "sek2",
+   "fach": "Biologie",
+   "zeit": 180,
+   "tags": [
+    "oberstufe",
+    "grossgruppe",
+    "lang",
+    "ethik"
+   ],
+   "gutachten": {
+    "note": 3.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "aktuelle-stunde",
+     "dilemmadiskussion",
+     "gruppenpuzzle",
+     "klassenrat"
+    ]
+   }
+  },
+  {
+   "id": 186,
+   "text": "Berufsschule Pflegeausbildung (1. Lehrjahr): Hygienische Händedesinfektion und Infektionsschutz, 90 Minuten, 22 Auszubildende, Praxisraum/Skills Lab.",
+   "stufe": "beruf",
+   "fach": "Pflege",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "skills-lab",
+    "sicherheit",
+    "praktisch"
+   ],
+   "gutachten": {
+    "note": 4.2,
+    "tags": [],
+    "fehlbesetzt": [
+     "votum-ei"
+    ]
+   }
+  },
+  {
+   "id": 187,
+   "text": "Berufsschule Kaufleute für Büromanagement (2. Lehrjahr): Reklamationsgespräche professionell am Telefon führen, 90 Min, 24 Azubis.",
+   "stufe": "beruf",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "rollenspiel",
+    "kommunikation"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "schreiben-mit-schreibrahmen"
+    ]
+   }
+  },
+  {
+   "id": 188,
+   "text": "Berufsschule Elektroniker für Betriebstechnik: Schutzmaßnahmen gegen elektrischen Schlag (FI-Schutzschalter prüfen), 90 Min, Elektrolabor, 16 Azubis.",
+   "stufe": "beruf",
+   "fach": "Elektrotechnik",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "labor",
+    "sicherheit"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "sicherheit_fehlt",
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "swot-analyse"
+    ]
+   }
+  },
+  {
+   "id": 189,
+   "text": "Berufsschule Kfz-Mechatroniker (2. Lehrjahr): Fehlerdiagnose an der Bremsanlage nach Kundenauftrag (Lernfeld 5), 135 Min, Werkstatt, 15 Azubis.",
+   "stufe": "beruf",
+   "fach": "Technik",
+   "zeit": 135,
+   "tags": [
+    "berufsschule",
+    "werkstatt",
+    "handlungsorientiert"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "experiment",
+     "laborfuehrerschein",
+     "positionslinie"
+    ]
+   }
+  },
+  {
+   "id": 190,
+   "text": "Berufsschule Fachinformatiker Anwendungsentwicklung: REST-API-Design und Fehlercodes (HTTP 200/400/404/500) anhand eines Kundenprojekts, 90 min, PC-Raum, 25 Azubis.",
+   "stufe": "beruf",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "pc-raum",
+    "projekt"
+   ],
+   "gutachten": {
+    "note": 3.1,
+    "tags": [
+     "zu_generisch",
+     "praxis_fehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner"
+    ]
+   }
+  },
+  {
+   "id": 191,
+   "text": "Berufsschule Einzelhandel (1. Lehrjahr): Verkaufsgespräch – Bedarfsermittlung und Einwandbehandlung, 90 min, 26 Azubis, viele mit geringen Deutschkenntnissen (DaZ).",
+   "stufe": "beruf",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "daz",
+    "rollenspiel"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "inklusion_ignoriert",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "reziprokes-lesen"
+    ]
+   }
+  },
+  {
+   "id": 192,
+   "text": "Berufsschule Rechnungswesen / BWL: Buchungssätze für Ein- und Verkauf mit Umsatzsteuer üben, 45 Minuten, 24 Azubis.",
+   "stufe": "beruf",
+   "fach": "Wirtschaft",
+   "zeit": 45,
+   "tags": [
+    "berufsschule",
+    "ueben",
+    "einzelstunde"
+   ],
+   "gutachten": {
+    "note": 3.7,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "demonstration-nachmachen"
+    ]
+   }
+  },
+  {
+   "id": 193,
+   "text": "Fachschule für Sozialpädagogik (Erzieherausbildung): Entwicklungsgespräche mit Eltern vorbereiten und führen, 90 min, 22 Studierende.",
+   "stufe": "beruf",
+   "fach": "Pädagogik",
+   "zeit": 90,
+   "tags": [
+    "fachschule",
+    "rollenspiel",
+    "kommunikation"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "kooperatives-skript"
+    ]
+   }
+  },
+  {
+   "id": 194,
+   "text": "Berufsschule Metalltechnik: Technische Zeichnungen lesen und Toleranzen/Passungen bestimmen, 90 min, 20 Azubis.",
+   "stufe": "beruf",
+   "fach": "Technik",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "analyse",
+    "praxis"
+   ],
+   "gutachten": {
+    "note": 1.4,
+    "tags": [
+     "keyword_kollision",
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 195,
+   "text": "Berufsschule Gastronomie / Köche: Kalkulation eines 3-Gänge-Menüs (Wareneinsatz und Verkaufspreis), 90 Min, 18 Azubis.",
+   "stufe": "beruf",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "rechnen",
+    "fallstudie"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "buddy-book"
+    ]
+   }
+  },
+  {
+   "id": 196,
+   "text": "Berufsschule Pflege (3. Lehrjahr): Ethische Fallbesprechung – Umgang mit Demenz und freiheitsentziehenden Maßnahmen, 90 Min, 20 Azubis.",
+   "stufe": "beruf",
+   "fach": "Pflege",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "ethik",
+    "fallbesprechung"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "kooperatives-skript",
+     "multiple-choice-test"
+    ]
+   }
+  },
+  {
+   "id": 197,
+   "text": "Berufsschule Wirtschafts- und Sozialkunde (WiSo): Arbeitsrecht – Kündigungsschutz und Rechte im Ausbildungsvertrag, 45 min, 28 Azubis.",
+   "stufe": "beruf",
+   "fach": "Recht",
+   "zeit": 45,
+   "tags": [
+    "berufsschule",
+    "recht",
+    "fallanalyse"
+   ],
+   "gutachten": {
+    "note": 4.0,
+    "tags": [
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "lern-bingo",
+     "votum-ei"
+    ]
+   }
+  },
+  {
+   "id": 198,
+   "text": "Berufsvorbereitungsjahr (BVJ / Ausbildungsvorbereitung): Bewerbungsfoto, Vorstellungsgespräch und Pünktlichkeit, 90 Min, 16 Jugendliche, geringe Frustrationstoleranz und LRS.",
+   "stufe": "beruf",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "uebergangssystem",
+    "lrs",
+    "motivation"
+   ],
+   "gutachten": {
+    "note": 2.1,
+    "tags": [
+     "inklusion_ignoriert",
+     "stufe_nicht_erkannt",
+     "praxis_fehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz",
+     "brain-dump",
+     "markt-der-moeglichkeiten"
+    ]
+   }
+  },
+  {
+   "id": 199,
+   "text": "Berufsschule Tischler / Holztechnik: Arbeitssicherheit an der Formatkreissäge, 45 min, Werkstatt, 14 Azubis.",
+   "stufe": "beruf",
+   "fach": "Technik",
+   "zeit": 45,
+   "tags": [
+    "berufsschule",
+    "werkstatt",
+    "sicherheit"
+   ],
+   "gutachten": {
+    "note": 3.4,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "bisoziation",
+     "stummer-impuls"
+    ]
+   }
+  },
+  {
+   "id": 200,
+   "text": "Berufsschule Medizinische Fachangestellte (MFA): Blutentnahme vorbereiten und Patienten aufklären, 90 min, Übungsraum, 20 Azubis.",
+   "stufe": "beruf",
+   "fach": "Medizin",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "skills-lab",
+    "praktisch"
+   ],
+   "gutachten": {
+    "note": 2.8,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "sicherheit_fehlt"
+    ],
+    "fehlbesetzt": [
+     "lernen-am-modell",
+     "loesungsbeispiele",
+     "peer-tutoring"
+    ]
+   }
+  },
+  {
+   "id": 201,
+   "text": "Berufsschule Industriekaufleute: Angebotsvergleich (quantitativ und qualitativ) mit Nutzwertanalyse in Excel, 90 Minuten, PC-Raum, 25 Azubis.",
+   "stufe": "beruf",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "pc-raum",
+    "fallstudie"
+   ],
+   "gutachten": {
+    "note": 4.1,
+    "tags": [
+     "raum_konflikt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 202,
+   "text": "Berufsschule Anlagenmechaniker SHK: Wärmepumpe vs. Gasheizung – Funktionsprinzip und Kundenberatung, 90 min, 18 Azubis.",
+   "stufe": "beruf",
+   "fach": "Technik",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "nachhaltigkeit",
+    "beratung"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zeit_unplausibel",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "pecha-kucha"
+    ]
+   }
+  },
+  {
+   "id": 203,
+   "text": "Berufsschule Friseure (1. Lehrjahr): Haar- und Kopfhautdiagnose sowie passende Pflegeempfehlung, 90 min, Salon-Übungsraum, 16 Azubis.",
+   "stufe": "beruf",
+   "fach": "Körperpflege",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "praxis",
+    "diagnose"
+   ],
+   "gutachten": {
+    "note": 3.1,
+    "tags": [
+     "praxis_fehlt",
+     "methoden_fehlbesetzung",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "loesungsbeispiele"
+    ]
+   }
+  },
+  {
+   "id": 204,
+   "text": "Berufsschule Logistik / Fachkraft für Lagerlogistik: Kommissionierungsverfahren und optimale Lagerhaltung (ABC-Analyse), 90 min, 22 Azubis.",
+   "stufe": "beruf",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "konzept",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 4.1,
+    "tags": [],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 205,
+   "text": "Berufsschule Mechatronik: SPS-Programmierung (Grundverknüpfungen UND/ODER/NICHT) für eine Förderbandsteuerung, 135 Min, Labor, 16 Azubis.",
+   "stufe": "beruf",
+   "fach": "Elektrotechnik",
+   "zeit": 135,
+   "tags": [
+    "berufsschule",
+    "labor",
+    "programmieren"
+   ],
+   "gutachten": {
+    "note": 2.6,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "aktives-zuhoeren",
+     "positionslinie"
+    ]
+   }
+  },
+  {
+   "id": 206,
+   "text": "Berufsschule Bäcker / Lebensmittelhandwerk: HACCP-Konzept und Kühlkettenüberwachung im Betrieb, 45 min, 19 Azubis.",
+   "stufe": "beruf",
+   "fach": "Ernährung",
+   "zeit": 45,
+   "tags": [
+    "berufsschule",
+    "sicherheit",
+    "hygiene"
+   ],
+   "gutachten": {
+    "note": 3.8,
+    "tags": [
+     "keyword_kollision"
+    ],
+    "fehlbesetzt": [
+     "lernen-am-modell"
+    ]
+   }
+  },
+  {
+   "id": 207,
+   "text": "Berufliches Gymnasium (11. Klasse) Gesundheit: Anatomie des Herz-Kreislauf-Systems und Blutdruckmessung, 90 Min, 24 SuS.",
+   "stufe": "sek2",
+   "fach": "Gesundheit",
+   "zeit": 90,
+   "tags": [
+    "berufliches-gymnasium",
+    "praxis",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "zeit_unplausibel",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "papiercomputer",
+     "pecha-kucha"
+    ]
+   }
+  },
+  {
+   "id": 208,
+   "text": "Berufsschule Englisch für Techniker: Fehlerberichte (Troubleshooting Manual) auf Englisch lesen und kurze E-Mail an den Support schreiben, 45 min, 21 Azubis.",
+   "stufe": "beruf",
+   "fach": "Englisch",
+   "zeit": 45,
+   "tags": [
+    "berufsschule",
+    "fachsprache",
+    "schreiben"
+   ],
+   "gutachten": {
+    "note": 3.2,
+    "tags": [
+     "alters_mismatch",
+     "thema_unsauber",
+     "keyword_kollision"
+    ],
+    "fehlbesetzt": [
+     "lautleseverfahren"
+    ]
+   }
+  },
+  {
+   "id": 209,
+   "text": "Berufsschule Bauzeichner / Maurer: Wärmedämmung und Vermeidung von Wärmebrücken am Gebäude, 90 min, 17 Azubis.",
+   "stufe": "beruf",
+   "fach": "Technik",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "problemloesen",
+    "praxis"
+   ],
+   "gutachten": {
+    "note": 3.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "swot-analyse"
+    ]
+   }
+  },
+  {
+   "id": 210,
+   "text": "Berufsschule Zahnmedizinische Fachangestellte (ZFA): Zahnschema (FDI) sicher anwenden und Befunde dokumentieren, 45 min, 23 Azubis.",
+   "stufe": "beruf",
+   "fach": "Medizin",
+   "zeit": 45,
+   "tags": [
+    "berufsschule",
+    "ueben",
+    "fachsprache"
+   ],
+   "gutachten": {
+    "note": 3.6,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "demonstration-nachmachen"
+    ]
+   }
+  },
+  {
+   "id": 211,
+   "text": "Berufsschule Bankkaufleute: Anlageberatung (Magisches Dreieck der Vermögensanlage) an Kundenprofilen durchspielen, 90 min, 24 Azubis.",
+   "stufe": "beruf",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "fallstudie",
+    "rollenspiel"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "praxis_fehlt",
+     "ziel_verfehlt",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 212,
+   "text": "Berufsschule Garten- und Landschaftsbau: Bodenarten bestimmen (Fingerprobe) und Pflanzenauswahl treffen, 90 Min, draußen im Lehrgarten, 15 Azubis.",
+   "stufe": "beruf",
+   "fach": "Biologie",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "draussen",
+    "praktisch"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "praxis_fehlt",
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "rollenspiel"
+    ]
+   }
+  },
+  {
+   "id": 213,
+   "text": "Berufsschule Fachinformatiker Systemintegration: Netzwerk-Subnetting (IPv4 CIDR) verstehen und berechnen, 90 min, 26 Azubis.",
+   "stufe": "beruf",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "rechnen",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 4.1,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "gruppenbildung-zufall"
+    ]
+   }
+  },
+  {
+   "id": 214,
+   "text": "Berufsschule Steuerfachangestellte: Einkommensteuer – Werbungskosten und Sonderausgaben an einem konkreten Fall prüfen, 90 min, 20 Azubis.",
+   "stufe": "beruf",
+   "fach": "Recht",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "fallanalyse",
+    "recht"
+   ],
+   "gutachten": {
+    "note": 2.6,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "swot-analyse"
+    ]
+   }
+  },
+  {
+   "id": 215,
+   "text": "Meisterschule (Ausbildereignung / AdA-Schein): Vier-Stufen-Methode und Unterweisungsprobe planen, 90 min, 14 Teilnehmende.",
+   "stufe": "beruf",
+   "fach": "Pädagogik",
+   "zeit": 90,
+   "tags": [
+    "meister",
+    "praxis",
+    "kleingruppe"
+   ],
+   "gutachten": {
+    "note": 2.9,
+    "tags": [
+     "stufe_nicht_erkannt",
+     "fach_nicht_erkannt",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "fall-simulation-osce",
+     "teil-ganz-ueben"
+    ]
+   }
+  },
+  {
+   "id": 216,
+   "text": "Berufsschule Mediengestalter Digital & Print: Typografie, Farbkontraste und Barrierefreiheit (WCAG) bei Web-Layouts prüfen, 90 min, Mac-Labor, 18 Azubis.",
+   "stufe": "beruf",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "pc-raum",
+    "design"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zu_generisch",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "swot-analyse"
+    ]
+   }
+  },
+  {
+   "id": 217,
+   "text": "Berufsschule Pflege: Mobilisation und rückenschonender Transfer (Kinästhetik) im Pflegebett, 90 Min, Praxisraum, 16 Azubis.",
+   "stufe": "beruf",
+   "fach": "Pflege",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "motorik",
+    "sicherheit",
+    "skills-lab"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "praxis_fehlt",
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "sicherheit_fehlt"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz",
+     "wirbelgruppe"
+    ]
+   }
+  },
+  {
+   "id": 218,
+   "text": "Berufsschule Politik / Gemeinschaftskunde: Tarifverhandlungen und Streikrecht – Arbeitgeber- und Gewerkschaftspositionen erarbeiten, 90 min, 25 Azubis.",
+   "stufe": "beruf",
+   "fach": "Politik",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "rollenspiel",
+    "debatte"
+   ],
+   "gutachten": {
+    "note": 3.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "gruppenpuzzle",
+     "peer-instruction",
+     "peer-tutoring"
+    ]
+   }
+  },
+  {
+   "id": 219,
+   "text": "Berufsschule Chemie-Laboranten: Säure-Base-Titration durchführen und Konzentration berechnen, 135 Min, Labor, 14 Azubis.",
+   "stufe": "beruf",
+   "fach": "Chemie",
+   "zeit": 135,
+   "tags": [
+    "berufsschule",
+    "labor",
+    "experiment"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "raum_konflikt",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "laborfuehrerschein",
+     "pomodoro-lernzyklus",
+     "vier-ecken-methode"
+    ]
+   }
+  },
+  {
+   "id": 220,
+   "text": "Berufsschule Prüfungsvorbereitung IHK-Abschlussprüfung (Kaufleute): Typische Prüfungsaufgaben lösen und Zeitmanagement trainieren, 90 Min, 27 Azubis.",
+   "stufe": "beruf",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "pruefungsvorbereitung",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "loesungsbeispiele",
+     "pair-programming",
+     "verschachteltes-ueben"
+    ]
+   }
+  },
+  {
+   "id": 221,
+   "text": "Berufsschule Deutsch/Kommunikation: Konfliktgespräche im Ausbildungsbetrieb (Ich-Botschaften, Gewaltfreie Kommunikation), 45 Min, 22 Azubis.",
+   "stufe": "beruf",
+   "fach": "Deutsch",
+   "zeit": 45,
+   "tags": [
+    "berufsschule",
+    "kommunikation",
+    "soziales-lernen"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "keyword_kollision",
+     "praxis_fehlt",
+     "methoden_fehlbesetzung",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 222,
+   "text": "Berufsschule Erzieherinnen: Sprachförderung im Kindergarten alltagsintegriert gestalten, 90 min, 24 Studierende.",
+   "stufe": "beruf",
+   "fach": "Pädagogik",
+   "zeit": 90,
+   "tags": [
+    "fachschule",
+    "praxis",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 1.8,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "keyword_kollision"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 223,
+   "text": "Berufsschule Landwirte: Fruchtfolge und Bodenschutz unter Klimawandelbedingungen planen, 90 min, 18 Azubis.",
+   "stufe": "beruf",
+   "fach": "Biologie",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "nachhaltigkeit",
+    "fallstudie"
+   ],
+   "gutachten": {
+    "note": 1.6,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "tech_ohne_ausstattung",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "scamper"
+    ]
+   }
+  },
+  {
+   "id": 224,
+   "text": "Berufsschule Notfallsanitäter: ABCDE-Schema bei traumatologischem Notfall im Team trainieren, 90 min, Simulationsraum, 12 Azubis.",
+   "stufe": "beruf",
+   "fach": "Medizin",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "simulation",
+    "sicherheit",
+    "team"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "praxis_fehlt",
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 225,
+   "text": "Berufsschule Blockunterricht (1 Woche, täglich 90 min) Einzelhandel: Wareneingang bis Verkauf als Geschäftsprozess abbilden, 22 Azubis.",
+   "stufe": "beruf",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "berufsschule",
+    "mehrere-termine",
+    "projekt"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zeit_unplausibel",
+     "thema_unsauber",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "pecha-kucha"
+    ]
+   }
+  },
+  {
+   "id": 226,
+   "text": "Universität Großvorlesung Einführung in die Psychologie, 90 Minuten, 180 Studierende im Hörsaal mit fest verschraubten Sitzreihen. Thema: Gedächtnismodelle (Arbeitsgedächtnis & Langzeitgedächtnis). Wie bekomme ich Aktivierung rein?",
+   "stufe": "hochschule",
+   "fach": "Psychologie",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "hoersaal",
+    "grossgruppe",
+    "feste-bestuhlung"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "ziel_verfehlt",
+     "thema_unsauber",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 227,
+   "text": "Uni-Seminar Erziehungswissenschaft (Bachelor 3. Semester), 90 Minuten, 25 Studierende: Kritische Lektüre und Diskussion eines empirischen Fachartikels zu Hattie (Visible Learning).",
+   "stufe": "hochschule",
+   "fach": "Pädagogik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "seminar",
+    "textarbeit"
+   ],
+   "gutachten": {
+    "note": 3.0,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt",
+     "thema_unsauber",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "aktuelle-stunde",
+     "drei-schritt-interview",
+     "fishbowl"
+    ]
+   }
+  },
+  {
+   "id": 228,
+   "text": "Hochschule Informatik-Vorlesung Algorithmen & Datenstrukturen, 90 Min, 120 Studierende im Hörsaal: Dijkstra-Algorithmus verstehen und typische Denkfehler aufdecken.",
+   "stufe": "hochschule",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "hoersaal",
+    "grossgruppe",
+    "fehlvorstellungen"
+   ],
+   "gutachten": {
+    "note": 3.7,
+    "tags": [
+     "zeit_unplausibel",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "concept-cartoon",
+     "lautes-denken",
+     "verschachteltes-ueben",
+     "vorlesung-klassisch"
+    ]
+   }
+  },
+  {
+   "id": 229,
+   "text": "Mathematik-Tutorium (1. Semester Ingenieurwissenschaften), 90 Minuten, 30 Studierende: Lineare Algebra – Eigenwerte und Eigenvektoren gemeinsam an Aufgaben üben.",
+   "stufe": "hochschule",
+   "fach": "Mathematik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "tutorium",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 4.6,
+    "tags": [
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 230,
+   "text": "Jura-Übung Zivilrecht (BGB AT), 90 min, 45 Studierende: Gutachtenstil am Fallbeispiel Anfechtung wegen Irrtums (§ 119 BGB) anwenden.",
+   "stufe": "hochschule",
+   "fach": "Recht",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "fallanalyse",
+    "recht"
+   ],
+   "gutachten": {
+    "note": 3.0,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zeit_unplausibel",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 231,
+   "text": "Medizinstudium (Klinischer Abschnitt): Problemorientiertes Lernen (POL) zu einem Fall mit akuter Dyspnoe, 90 min, 10 Studierende im Seminarraum.",
+   "stufe": "hochschule",
+   "fach": "Medizin",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "pol",
+    "kleingruppe",
+    "fallstudie"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "freihandexperiment",
+     "morphologischer-kasten"
+    ]
+   }
+  },
+  {
+   "id": 232,
+   "text": "BWL-Vorlesung Statistik I, 90 Minuten, 220 Studierende, Hybrid-Format (100 im Hörsaal, 120 per Zoom): p-Wert und Konfidenzintervalle – häufige Fehlinterpretationen korrigieren.",
+   "stufe": "hochschule",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "hybrid",
+    "grossgruppe",
+    "fehlvorstellungen"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zeit_unplausibel",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner",
+     "vorlesung-klassisch"
+    ]
+   }
+  },
+  {
+   "id": 233,
+   "text": "Master-Seminar Maschinenbau: Finite-Elemente-Methode (FEM) – Validierung von Simulationsergebnissen kritisch prüfen, 90 min, 16 Studierende, PC-Pool.",
+   "stufe": "hochschule",
+   "fach": "Technik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "pc-raum",
+    "kritisch"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "alters_mismatch",
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "concept-cartoon"
+    ]
+   }
+  },
+  {
+   "id": 234,
+   "text": "Universität Biologie Laborpraktikum Mikrobiologie: Gram-Färbung und Mikroskopieren von Bakterien, 180 Minuten, Labor, 18 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Biologie",
+   "zeit": 180,
+   "tags": [
+    "hochschule",
+    "labor",
+    "lang",
+    "sicherheit"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "raum_konflikt",
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "keyword_kollision"
+    ],
+    "fehlbesetzt": [
+     "klassenspaziergang",
+     "lernvertrag",
+     "praxisauftrag-arbeitsplatz"
+    ]
+   }
+  },
+  {
+   "id": 235,
+   "text": "Lehramtsstudium Fachdidaktik Deutsch: Unterrichtsplanung und Lernaufgaben analysieren, 90 Min, 28 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "seminar",
+    "analyse"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "karikatur-bildanalyse"
+    ]
+   }
+  },
+  {
+   "id": 236,
+   "text": "Hochschule Soziale Arbeit: Gesprächsführung in schwierigen Beratungssituationen (Kindeswohlgefährdung), 90 min, 20 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Pädagogik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "rollenspiel",
+    "sensibel"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt"
+    ],
+    "fehlbesetzt": [
+     "switch-rollentausch"
+    ]
+   }
+  },
+  {
+   "id": 237,
+   "text": "Universität Physik Experimentalvorlesung Thermodynamik, 90 Min, 140 Studierende im Hörsaal: Entropie und 2. Hauptsatz – Demonstrationsversuche lernwirksam einbinden.",
+   "stufe": "hochschule",
+   "fach": "Physik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "hoersaal",
+    "grossgruppe",
+    "experiment"
+   ],
+   "gutachten": {
+    "note": 1.4,
+    "tags": [
+     "experiment_fehlt",
+     "ziel_verfehlt",
+     "zeit_unplausibel",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "vorlesung-klassisch"
+    ]
+   }
+  },
+  {
+   "id": 238,
+   "text": "Master-Kolloquium Abschlussarbeiten (Interdisziplinär), 90 min, 12 Studierende: Peer-Review von Exposés und Forschungsdesigns.",
+   "stufe": "hochschule",
+   "fach": "Methodentraining",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "peer-feedback",
+    "kleingruppe"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "ziel_verfehlt",
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "vier-ecken-methode"
+    ]
+   }
+  },
+  {
+   "id": 239,
+   "text": "Online-Seminar (Zoom) Empirische Sozialforschung: Qualitative Inhaltsanalyse nach Mayring kodieren üben, 90 Min, 24 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Politik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "online",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 4.0,
+    "tags": [
+     "fach_nicht_erkannt"
+    ],
+    "fehlbesetzt": [
+     "loesungsbeispiele",
+     "verschachteltes-ueben"
+    ]
+   }
+  },
+  {
+   "id": 240,
+   "text": "Universität Philosophie Proseminar: Einführung in die formale Aussagenlogik (Wahrheitstafeln), 90 Min, 32 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Philosophie",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "ueben",
+    "konzept"
+   ],
+   "gutachten": {
+    "note": 4.2,
+    "tags": [],
+    "fehlbesetzt": [
+     "concept-cartoon",
+     "peer-tutoring",
+     "verschachteltes-ueben"
+    ]
+   }
+  },
+  {
+   "id": 241,
+   "text": "FH Architektur Entwurfsstudio: Zwischenkritik (Pin-Up) von städtebaulichen Modellen mit konstruktivem Feedback, 120 Min, Atelier, 18 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Kunst",
+   "zeit": 120,
+   "tags": [
+    "hochschule",
+    "feedback",
+    "kreativ"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt",
+     "ziel_verfehlt",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "klassen-glossar"
+    ]
+   }
+  },
+  {
+   "id": 242,
+   "text": "Uni Geschichte Hauptseminar: Oral-History-Interviews zur DDR-Alltagsgeschichte quellenkritisch auswerten, 90 min, 18 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Geschichte",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "quellenarbeit",
+    "seminar"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "keyword_kollision",
+     "alters_mismatch",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "experteninterview",
+     "fantasiereise",
+     "karteikarten-leitner"
+    ]
+   }
+  },
+  {
+   "id": 243,
+   "text": "Hochschule Software Engineering: Code-Review und Test-Driven Development (TDD) im Team anwenden, 90 min, 24 Studierende mit eigenen Laptops.",
+   "stufe": "hochschule",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "byod",
+    "programmieren",
+    "team"
+   ],
+   "gutachten": {
+    "note": 3.0,
+    "tags": [
+     "fach_nicht_erkannt",
+     "thema_unsauber",
+     "praxis_fehlt",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 244,
+   "text": "Universität Chemie Vorlesung Organische Chemie I, 90 min, 110 Studierende: Nucleophile Substitution (SN1 vs. SN2) – Mechanismen aktiv erarbeiten.",
+   "stufe": "hochschule",
+   "fach": "Chemie",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "hoersaal",
+    "grossgruppe"
+   ],
+   "gutachten": {
+    "note": 3.1,
+    "tags": [
+     "zeit_unplausibel",
+     "thema_unsauber",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "vorlesung-klassisch"
+    ]
+   }
+  },
+  {
+   "id": 245,
+   "text": "FH Pflegewissenschaft: Evidence-Based Nursing – Studienqualität mit PICO-Schema bewerten, 90 min, 26 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Pflege",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "wissenschaftlich",
+    "analyse"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt",
+     "keyword_kollision",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 246,
+   "text": "Universität Anglistik Sprachpraxis: Academic Writing – Abstract und Literaturüberblick auf Englisch verfassen, 90 min, 22 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Englisch",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "schreiben",
+    "wissenschaftlich"
+   ],
+   "gutachten": {
+    "note": 3.3,
+    "tags": [
+     "alters_mismatch",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "votum-ei"
+    ]
+   }
+  },
+  {
+   "id": 247,
+   "text": "Hochschule BWL / Entrepreneurship: Business Model Canvas für ein nachhaltiges Startup entwickeln und pitchen, 135 Min, 30 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Wirtschaft",
+   "zeit": 135,
+   "tags": [
+    "hochschule",
+    "kreativ",
+    "praesentation",
+    "lang"
+   ],
+   "gutachten": {
+    "note": 2.9,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt"
+    ],
+    "fehlbesetzt": [
+     "concept-cartoon",
+     "multiple-choice-test",
+     "productive-failure"
+    ]
+   }
+  },
+  {
+   "id": 248,
+   "text": "Universität Geografie Geländetag: Bodenprofil im Feld aufnehmen und kartieren, 180 min, Gelände/draußen, 20 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Geografie",
+   "zeit": 180,
+   "tags": [
+    "hochschule",
+    "draussen",
+    "exkursion",
+    "lang"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "praxis_fehlt",
+     "raum_konflikt"
+    ],
+    "fehlbesetzt": [
+     "jeux-dramatiques",
+     "kooperatives-skript",
+     "rollenspiel"
+    ]
+   }
+  },
+  {
+   "id": 249,
+   "text": "Hochschule Elektrotechnik Labor: Oszilloskop bedienen und RC-Tiefpass messen, 90 min, Elektroniklabor, 16 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Elektrotechnik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "labor",
+    "experiment"
+   ],
+   "gutachten": {
+    "note": 2.1,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt",
+     "sicherheit_fehlt",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "brain-dump",
+     "entdeckendes-lernen",
+     "freihandexperiment",
+     "pecha-kucha"
+    ]
+   }
+  },
+  {
+   "id": 250,
+   "text": "Universität Politikwissenschaft: Wahlverhalten und Populismus in Europa anhand von Datensätzen diskutieren, 90 min, 28 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Politik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "datenanalyse",
+    "diskussion"
+   ],
+   "gutachten": {
+    "note": 3.8,
+    "tags": [
+     "fach_nicht_erkannt",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "fuenf-finger-feedback",
+     "sos-modell"
+    ]
+   }
+  },
+  {
+   "id": 251,
+   "text": "Medizin Skills Lab: Anamnesegespräch mit Simulationspatienten üben und strukturiertes Feedback geben, 90 min, 8 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Medizin",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "skills-lab",
+    "kleingruppe",
+    "rollenspiel"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "klassenspaziergang",
+     "lern-bingo",
+     "lernen-am-modell",
+     "lernspiel"
+    ]
+   }
+  },
+  {
+   "id": 252,
+   "text": "Universität Mathematik Vorlesung Analysis I (Erstsemester), 90 min, 160 Studierende: Epsilon-Delta-Definition der Stetigkeit verständlich machen.",
+   "stufe": "hochschule",
+   "fach": "Mathematik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "hoersaal",
+    "grossgruppe",
+    "abstrakt"
+   ],
+   "gutachten": {
+    "note": 3.6,
+    "tags": [
+     "zeit_unplausibel",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "vorlesung-klassisch"
+    ]
+   }
+  },
+  {
+   "id": 253,
+   "text": "Hochschule Medieninformatik: UX-Testing und Paper-Prototyping für eine mobile App, 90 min, 24 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "design",
+    "praktisch"
+   ],
+   "gutachten": {
+    "note": 2.1,
+    "tags": [
+     "praxis_fehlt",
+     "fach_nicht_erkannt",
+     "zu_generisch",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "ampelspiel",
+     "brain-dump",
+     "karteikarten-leitner"
+    ]
+   }
+  },
+  {
+   "id": 254,
+   "text": "Universität Theologie Seminar: Historisch-kritische Exegese eines biblischen Textes, 90 min, 15 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Religion",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "textarbeit",
+    "seminar"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt",
+     "alters_mismatch",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "fuenf-finger-feedback",
+     "karteikarten-leitner",
+     "papiercomputer"
+    ]
+   }
+  },
+  {
+   "id": 255,
+   "text": "Hochschule Sportwissenschaft: Biomechanische Videoanalyse des Hochsprungs, 90 min, Sporthalle + Tablets, 20 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Sport",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "sporthalle",
+    "tablets",
+    "analyse"
+   ],
+   "gutachten": {
+    "note": 2.9,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "computerunterstuetztes-lernen",
+     "sportmotorischer-test"
+    ]
+   }
+  },
+  {
+   "id": 256,
+   "text": "Online-Vorlesung (asynchron + 45 min synchrone Q&A-Session per Zoom) Data Science: Overfitting und Cross-Validation, 80 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Informatik",
+   "zeit": 45,
+   "tags": [
+    "hochschule",
+    "online",
+    "grossgruppe",
+    "flipped"
+   ],
+   "gutachten": {
+    "note": 1.0,
+    "tags": [
+     "leerer_plan",
+     "online_physisch",
+     "fach_nicht_erkannt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 257,
+   "text": "Universität Jura Repetitorium Strafrecht: Prüfungsschema Totschlag/Mord wiederholen, 90 min, 60 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Recht",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "pruefungsvorbereitung",
+    "grossgruppe"
+   ],
+   "gutachten": {
+    "note": 3.6,
+    "tags": [
+     "tech_ohne_ausstattung"
+    ],
+    "fehlbesetzt": [
+     "abc-liste",
+     "ki-tutor"
+    ]
+   }
+  },
+  {
+   "id": 258,
+   "text": "FH Bauingenieurwesen: Statik – Schnittgrößen am Einfeldträger berechnen und typische Vorzeichenfehler vermeiden, 90 min, 35 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Technik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "rechnen",
+    "fehlvorstellungen"
+   ],
+   "gutachten": {
+    "note": 2.8,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt"
+    ],
+    "fehlbesetzt": [
+     "kriteriengeleitete-beobachtung",
+     "vorlesen-lesung"
+    ]
+   }
+  },
+  {
+   "id": 259,
+   "text": "Universität Musikwissenschaft: Gehörbildung – Intervalle und Akkorde bestimmen, 45 min, 14 Studierende mit Klavier.",
+   "stufe": "hochschule",
+   "fach": "Musik",
+   "zeit": 45,
+   "tags": [
+    "hochschule",
+    "hoeren",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "fach_nicht_erkannt",
+     "praxis_fehlt",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "klassen-glossar",
+     "kooperatives-skript"
+    ]
+   }
+  },
+  {
+   "id": 260,
+   "text": "Hochschule BWL International Management (auf Englisch): Interkulturelle Verhandlungen nach Hofstede/Meyer, 90 min, 30 internationale Studierende.",
+   "stufe": "hochschule",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "interkulturell",
+    "rollenspiel"
+   ],
+   "gutachten": {
+    "note": 2.1,
+    "tags": [
+     "keyword_kollision",
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "text-exzerpieren",
+     "textlupe"
+    ]
+   }
+  },
+  {
+   "id": 261,
+   "text": "Universität Lehramt Inklusionspädagogik: Fallvignette zu einem Kind mit Förderbedarf emotional-soziale Entwicklung multiperspektivisch analysieren, 90 min, 26 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Pädagogik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "fallanalyse",
+    "inklusion"
+   ],
+   "gutachten": {
+    "note": 3.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "fach_nicht_erkannt",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner",
+     "vokabeltest-kurzkontrolle"
+    ]
+   }
+  },
+  {
+   "id": 262,
+   "text": "FH Umwelttechnik: Lebenszyklusanalyse (Ökobilanz) zweier Verpackungen vergleichen, 90 min, 22 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Technik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "nachhaltigkeit",
+    "vergleich"
+   ],
+   "gutachten": {
+    "note": 3.0,
+    "tags": [
+     "alters_mismatch",
+     "fach_nicht_erkannt",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": [
+     "lerntempo-duett",
+     "schreiben-mit-schreibrahmen"
+    ]
+   }
+  },
+  {
+   "id": 263,
+   "text": "Universität Linguistik: Syntaxbäume (Konstituentenstruktur) zeichnen und Ambiguitäten auflösen, 90 min, 25 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "analyse",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 1.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "keyword_kollision",
+     "fach_nicht_erkannt"
+    ],
+    "fehlbesetzt": [
+     "freihandexperiment",
+     "klanggeschichte",
+     "pecha-kucha"
+    ]
+   }
+  },
+  {
+   "id": 264,
+   "text": "Hochschule Blockseminar Projektmanagement (2 Tage à 180 min): Agiles Arbeiten mit Scrum simulieren (Lego/Papierflieger), 24 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Wirtschaft",
+   "zeit": 180,
+   "tags": [
+    "hochschule",
+    "simulation",
+    "mehrere-termine",
+    "lang"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "thema_unsauber",
+     "praxis_fehlt",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "barcamp",
+     "heimexperiment"
+    ]
+   }
+  },
+  {
+   "id": 265,
+   "text": "Universität Ethik in der KI (Master): EU AI Act und Bias in Trainingsdaten bewerten, 90 min, 20 Studierende.",
+   "stufe": "hochschule",
+   "fach": "Ethik",
+   "zeit": 90,
+   "tags": [
+    "hochschule",
+    "ki",
+    "diskussion"
+   ],
+   "gutachten": {
+    "note": 3.9,
+    "tags": [
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 266,
+   "text": "VHS-Abendkurs Spanisch A1 für Anfänger (Erwachsene 25–70 Jahre): Im Café bestellen und Zahlen bis 100, 90 Minuten, 14 Teilnehmende, entspannte Atmosphäre ohne Leistungsdruck.",
+   "stufe": "erwachsene",
+   "fach": "Spanisch",
+   "zeit": 90,
+   "tags": [
+    "erwachsene",
+    "vhs",
+    "sprechen",
+    "heterogenitaet"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "alters_mismatch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 267,
+   "text": "Betriebliche Weiterbildung Führungskräfte: Konstruktive Mitarbeitergespräche und Feedback geben, 120 Minuten, 12 Teilnehmende, Seminarraum mit Flipchart.",
+   "stufe": "erwachsene",
+   "fach": "Kommunikation",
+   "zeit": 120,
+   "tags": [
+    "erwachsene",
+    "weiterbildung",
+    "rollenspiel"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "zeit_unplausibel",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "elevator-pitch",
+     "kooperatives-skript",
+     "redestabrunde"
+    ]
+   }
+  },
+  {
+   "id": 268,
+   "text": "VHS-Seniorenkurs Smartphone-Grundlagen (70+ Jahre): WhatsApp, Fotos verschicken und Phishing-Nachrichten erkennen, 90 Min, 8 Teilnehmende, sehr unterschiedliches Tempo.",
+   "stufe": "erwachsene",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "erwachsene",
+    "senioren",
+    "kleingruppe",
+    "medien"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "praxis_fehlt",
+     "inklusion_ignoriert",
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "brain-dump",
+     "karikatur-bildanalyse"
+    ]
+   }
+  },
+  {
+   "id": 269,
+   "text": "Erste-Hilfe-Kurs (DRK/Erwachsene): Stabile Seitenlage und Herz-Lungen-Wiederbelebung (HLW) an Puppen trainieren, 90 min, 16 Teilnehmende.",
+   "stufe": "erwachsene",
+   "fach": "Medizin",
+   "zeit": 90,
+   "tags": [
+    "erwachsene",
+    "praxis",
+    "motorik",
+    "sicherheit"
+   ],
+   "gutachten": {
+    "note": 3.8,
+    "tags": [
+     "stufe_nicht_erkannt",
+     "zeit_unplausibel",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "reflexionsprompt"
+    ]
+   }
+  },
+  {
+   "id": 270,
+   "text": "Integrationskurs Deutsch als Zweitsprache (BAMF, Niveau B1): Brief an den Vermieter (Mängelanzeige) schreiben, 90 min, 18 Erwachsene, 3 Personen mit geringer Schreiberfahrung.",
+   "stufe": "erwachsene",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "erwachsene",
+    "daz",
+    "schreiben",
+    "alltagsnah"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "inklusion_ignoriert",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 271,
+   "text": "Lehrkräftefortbildung (Schilf): KI-Tools (ChatGPT/Prompting) rechtssicher und didaktisch sinnvoll im Unterricht nutzen, 120 min, 30 Lehrkräfte, BYOD.",
+   "stufe": "erwachsene",
+   "fach": "Informatik",
+   "zeit": 120,
+   "tags": [
+    "erwachsene",
+    "fortbildung",
+    "ki",
+    "byod"
+   ],
+   "gutachten": {
+    "note": 3.4,
+    "tags": [
+     "thema_unsauber",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "ki-tutor",
+     "multiple-choice-test"
+    ]
+   }
+  },
+  {
+   "id": 272,
+   "text": "VHS-Kurs Buchführung für Selbstständige (EÜR und Umsatzsteuer-Voranmeldung), 90 Minuten, 12 Teilnehmende.",
+   "stufe": "erwachsene",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "erwachsene",
+    "praxis",
+    "rechnen"
+   ],
+   "gutachten": {
+    "note": 1.8,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "fach_nicht_erkannt"
+    ],
+    "fehlbesetzt": [
+     "kooperatives-skript",
+     "kreatives-schreiben"
+    ]
+   }
+  },
+  {
+   "id": 273,
+   "text": "Online-Workshop (Teams) für Verwaltungsmitarbeitende: Datenschutz (DSGVO) im Büroalltag – typische Fallen erkennen, 60 Minuten, 35 Teilnehmende.",
+   "stufe": "erwachsene",
+   "fach": "Recht",
+   "zeit": 60,
+   "tags": [
+    "erwachsene",
+    "online",
+    "recht"
+   ],
+   "gutachten": {
+    "note": 2.8,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "datenschutz_ignoriert",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "ki-textfeedback"
+    ]
+   }
+  },
+  {
+   "id": 274,
+   "text": "Alphabetisierungskurs für Erwachsene (Grundbildung): Alltagsformulare lesen und ausfüllen, 90 min, 7 Teilnehmende, schamfreier Raum extrem wichtig!",
+   "stufe": "erwachsene",
+   "fach": "Deutsch",
+   "zeit": 90,
+   "tags": [
+    "erwachsene",
+    "nicht-leser",
+    "kleingruppe",
+    "sensibel"
+   ],
+   "gutachten": {
+    "note": 1.6,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "inklusion_ignoriert",
+     "ohne_schrift_verletzt"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner"
+    ]
+   }
+  },
+  {
+   "id": 275,
+   "text": "Betriebliche Sicherheitsunterweisung (Brandschutz & Fluchtwege) für 40 Produktionsmitarbeitende, 45 Minuten, Kantine/Schulungsraum, viele sprechen wenig Deutsch.",
+   "stufe": "erwachsene",
+   "fach": "Technik",
+   "zeit": 45,
+   "tags": [
+    "erwachsene",
+    "daz",
+    "sicherheit",
+    "grossgruppe"
+   ],
+   "gutachten": {
+    "note": 1.6,
+    "tags": [
+     "keyword_kollision",
+     "inklusion_ignoriert",
+     "methoden_fehlbesetzung",
+     "praxis_fehlt"
+    ],
+    "fehlbesetzt": [
+     "abrufquiz"
+    ]
+   }
+  },
+  {
+   "id": 276,
+   "text": "VHS-Kochkurs Vegetarische Alltagsküche, 135 Minuten, Lehrküche, 12 Erwachsene.",
+   "stufe": "erwachsene",
+   "fach": "Hauswirtschaft",
+   "zeit": 135,
+   "tags": [
+    "erwachsene",
+    "schulkueche",
+    "praktisch"
+   ],
+   "gutachten": {
+    "note": 2.6,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "laborfuehrerschein",
+     "survey-feedback"
+    ]
+   }
+  },
+  {
+   "id": 277,
+   "text": "Weiterbildung Projektmanagement (IHK): Risikoanalyse und Meilensteinplanung für reale Teilnehmerprojekte, 90 Min, 15 Erwachsene.",
+   "stufe": "erwachsene",
+   "fach": "Wirtschaft",
+   "zeit": 90,
+   "tags": [
+    "erwachsene",
+    "transfer",
+    "fallstudie"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "praxis_fehlt",
+     "methoden_fehlbesetzung",
+     "zu_generisch",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner",
+     "kooperatives-skript"
+    ]
+   }
+  },
+  {
+   "id": 278,
+   "text": "Elternabend / Familienbildung: Medienerziehung – Bildschirmzeit und Smartphone-Regeln für Kinder (6–12 Jahre), 90 min, 22 Eltern.",
+   "stufe": "erwachsene",
+   "fach": "Pädagogik",
+   "zeit": 90,
+   "tags": [
+    "erwachsene",
+    "diskussion",
+    "alltagsnah"
+   ],
+   "gutachten": {
+    "note": 2.1,
+    "tags": [
+     "stufe_nicht_erkannt",
+     "methoden_fehlbesetzung",
+     "zu_generisch",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 279,
+   "text": "VHS-Kurs Fotografie für Einsteiger: Blende, Belichtungszeit und ISO praktisch verstehen, 90 min, 10 Erwachsene mit eigenen Kameras.",
+   "stufe": "erwachsene",
+   "fach": "Kunst",
+   "zeit": 90,
+   "tags": [
+    "erwachsene",
+    "praxis",
+    "kleingruppe"
+   ],
+   "gutachten": {
+    "note": 2.2,
+    "tags": [
+     "praxis_fehlt",
+     "methoden_fehlbesetzung",
+     "alters_mismatch"
+    ],
+    "fehlbesetzt": [
+     "schreiben-mit-schreibrahmen"
+    ]
+   }
+  },
+  {
+   "id": 280,
+   "text": "Betriebliches Agile-Coaching: Retrospektive nach einem schwierigen Sprint moderieren, 60 min, 9 Teammitglieder (remote per Miro/Zoom).",
+   "stufe": "erwachsene",
+   "fach": "Kommunikation",
+   "zeit": 60,
+   "tags": [
+    "erwachsene",
+    "online",
+    "reflexion",
+    "kleingruppe"
+   ],
+   "gutachten": {
+    "note": 1.2,
+    "tags": [
+     "keyword_kollision",
+     "methoden_fehlbesetzung",
+     "online_physisch",
+     "stufe_nicht_erkannt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 281,
+   "text": "VHS-Kurs Englisch B2 Conversation: Aktuelle Nachrichten diskutieren und Wortschatz erweitern, 90 Min, 11 Teilnehmende.",
+   "stufe": "erwachsene",
+   "fach": "Englisch",
+   "zeit": 90,
+   "tags": [
+    "erwachsene",
+    "sprechen",
+    "diskussion"
+   ],
+   "gutachten": {
+    "note": 4.0,
+    "tags": [
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "switch-rollentausch"
+    ]
+   }
+  },
+  {
+   "id": 282,
+   "text": "Freiwillige Feuerwehr Grundausbildung: Knoten und Stiche sicher unter Zeitdruck binden, 60 min, Fahrzeughalle, 14 Teilnehmende.",
+   "stufe": "erwachsene",
+   "fach": "Technik",
+   "zeit": 60,
+   "tags": [
+    "erwachsene",
+    "motorik",
+    "sicherheit",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 2.3,
+    "tags": [
+     "raum_konflikt",
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "freewriting",
+     "lern-bingo"
+    ]
+   }
+  },
+  {
+   "id": 283,
+   "text": "Weiterbildung Excel für Fortgeschrittene: Pivot-Tabellen und SVERWEIS/XVERWEIS an Geschäftsdaten anwenden, 90 Min, EDV-Raum, 12 Teilnehmende.",
+   "stufe": "erwachsene",
+   "fach": "Informatik",
+   "zeit": 90,
+   "tags": [
+    "erwachsene",
+    "pc-raum",
+    "ueben"
+   ],
+   "gutachten": {
+    "note": 4.2,
+    "tags": [
+     "raum_konflikt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 284,
+   "text": "Politische Erwachsenenbildung (VHS): Argumentationstraining gegen Stammtischparolen, 120 Minuten, 16 Teilnehmende.",
+   "stufe": "erwachsene",
+   "fach": "Politik",
+   "zeit": 120,
+   "tags": [
+    "erwachsene",
+    "rollenspiel",
+    "argumentieren"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "ziel_verfehlt",
+     "methoden_fehlbesetzung",
+     "praxis_fehlt",
+     "fach_nicht_erkannt"
+    ],
+    "fehlbesetzt": [
+     "karikatur-bildanalyse",
+     "multiple-choice-test"
+    ]
+   }
+  },
+  {
+   "id": 285,
+   "text": "VHS-Gesundheitskurs Rückenschule / Ergonomie am Arbeitsplatz, 60 Minuten, Gymnastikraum mit Matten, 15 Erwachsene.",
+   "stufe": "erwachsene",
+   "fach": "Sport",
+   "zeit": 60,
+   "tags": [
+    "erwachsene",
+    "sporthalle",
+    "motorik",
+    "praxis"
+   ],
+   "gutachten": {
+    "note": 2.4,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "dauer-intervallmethode",
+     "spielform-zielspiel"
+    ]
+   }
+  },
+  {
+   "id": 286,
+   "text": "Förderschule Geistige Entwicklung (Mittelstufe): Einkaufen mit Bargeld bis 5 Euro üben, 45 Minuten, 8 Schüler, kaum Lesekompetenz, 2 arbeiten mit UK (Unterstützte Kommunikation / Talker).",
+   "stufe": "foerder",
+   "fach": "Mathematik",
+   "zeit": 45,
+   "tags": [
+    "foerderschule",
+    "nicht-leser",
+    "uk",
+    "kleingruppe"
+   ],
+   "gutachten": {
+    "note": 1.7,
+    "tags": [
+     "inklusion_ignoriert",
+     "methoden_fehlbesetzung",
+     "alters_mismatch",
+     "thema_unsauber"
+    ],
+    "fehlbesetzt": [
+     "verschachteltes-ueben"
+    ]
+   }
+  },
+  {
+   "id": 287,
+   "text": "Förderschule Emotionale und soziale Entwicklung (Kl. 6): Wut erkennen und Stopp-Strategien üben, 45 min, 9 Jungen, sehr geringe Frustrationstoleranz und Konfliktrisiko.",
+   "stufe": "foerder",
+   "fach": "Soziales Lernen",
+   "zeit": 45,
+   "tags": [
+    "foerderschule",
+    "ese",
+    "kleingruppe",
+    "soziales-lernen"
+   ],
+   "gutachten": {
+    "note": 1.3,
+    "tags": [
+     "inklusion_ignoriert",
+     "methoden_fehlbesetzung",
+     "stufe_nicht_erkannt",
+     "zu_generisch"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 288,
+   "text": "Förderschule Lernen (Kl. 8): Arbeitswelt kennenlernen – Praktikumsberufe vergleichen, 90 min, 11 SuS, einfache Sprache nötig, 4 haben starke Leseprobleme.",
+   "stufe": "foerder",
+   "fach": "Arbeitslehre",
+   "zeit": 90,
+   "tags": [
+    "foerderschule",
+    "lernen",
+    "lrs",
+    "einfache-sprache"
+   ],
+   "gutachten": {
+    "note": 1.9,
+    "tags": [
+     "inklusion_ignoriert",
+     "stufe_nicht_erkannt",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "induktives-entdecken",
+     "lerntempo-duett",
+     "multiple-choice-test"
+    ]
+   }
+  },
+  {
+   "id": 289,
+   "text": "Förderschule Hören und Kommunikation (Kl. 5): Sachunterricht Wetterphänomene, 45 Min, 10 Kinder, visuelle Unterstützung und Gebärdenbegleitung notwendig.",
+   "stufe": "foerder",
+   "fach": "Sachunterricht",
+   "zeit": 45,
+   "tags": [
+    "foerderschule",
+    "hoerbeeintraechtigung",
+    "visuell"
+   ],
+   "gutachten": {
+    "note": 2.0,
+    "tags": [
+     "inklusion_ignoriert",
+     "tech_ohne_ausstattung",
+     "stufe_nicht_erkannt"
+    ],
+    "fehlbesetzt": [
+     "concept-cartoon",
+     "flashcard-spaced-repetition",
+     "planspiel-simulation-computer"
+    ]
+   }
+  },
+  {
+   "id": 290,
+   "text": "Förderschule Sehen (Kl. 7): Geografie Europa – tastbare Reliefkarten nutzen, 45 min, 7 blinde und sehbehinderte Jugendliche.",
+   "stufe": "foerder",
+   "fach": "Geografie",
+   "zeit": 45,
+   "tags": [
+    "foerderschule",
+    "sehbeeintraechtigung",
+    "taktil"
+   ],
+   "gutachten": {
+    "note": 1.6,
+    "tags": [
+     "inklusion_ignoriert",
+     "praxis_fehlt",
+     "methoden_fehlbesetzung",
+     "stufe_nicht_erkannt"
+    ],
+    "fehlbesetzt": [
+     "fuenf-finger-feedback",
+     "live-abstimmung"
+    ]
+   }
+  },
+  {
+   "id": 291,
+   "text": "Ich brauche einfach irgendeine coole Methode für morgen in Geschichte, 8. Klasse, eine Doppelstunde, Thema irgendwas mit Französischer Revolution.",
+   "stufe": "sek1",
+   "fach": "Geschichte",
+   "zeit": 90,
+   "tags": [
+    "edge-case",
+    "umgangssprache",
+    "zeit-wort"
+   ],
+   "gutachten": {
+    "note": 3.7,
+    "tags": [
+     "thema_unsauber",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 292,
+   "text": "Morgen zwei Schulstunden Mathe 5. Klasse Brüche, Raum ist winzig und Tische sind festgeschraubt, 31 Kinder!",
+   "stufe": "sek1",
+   "fach": "Mathematik",
+   "zeit": 90,
+   "tags": [
+    "edge-case",
+    "zeit-wort",
+    "feste-bestuhlung",
+    "grossklasse"
+   ],
+   "gutachten": {
+    "note": 1.8,
+    "tags": [
+     "zeit_unplausibel",
+     "raum_konflikt",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "ampelspiel",
+     "wirbelgruppe"
+    ]
+   }
+  },
+  {
+   "id": 293,
+   "text": "Physik 9. Kl. Elektrik, 1 Stunde, Schüler sollen Schaltungen bauen.",
+   "stufe": "sek1",
+   "fach": "Physik",
+   "zeit": 45,
+   "tags": [
+    "edge-case",
+    "zeit-ambig",
+    "knapp"
+   ],
+   "gutachten": {
+    "note": 1.8,
+    "tags": [
+     "experiment_fehlt",
+     "praxis_fehlt",
+     "methoden_fehlbesetzung",
+     "ziel_verfehlt"
+    ],
+    "fehlbesetzt": [
+     "scamper"
+    ]
+   }
+  },
+  {
+   "id": 294,
+   "text": "Unterichtseinhet Deutsch Klase 7 Gramatik Nebensätze üben ca 45min 24 SuS 3 LRS kinder.",
+   "stufe": "sek1",
+   "fach": "Deutsch",
+   "zeit": 45,
+   "tags": [
+    "edge-case",
+    "starke-typos",
+    "lrs"
+   ],
+   "gutachten": {
+    "note": 3.2,
+    "tags": [
+     "stufe_nicht_erkannt",
+     "inklusion_ignoriert"
+    ],
+    "fehlbesetzt": [
+     "deduktives-erlaeutern",
+     "verschachteltes-ueben",
+     "vorlesen-lesung"
+    ]
+   }
+  },
+  {
+   "id": 295,
+   "text": "Wir wollen in 10 Minuten in Klasse 6 ein komplettes Stationenlernen mit Gruppenpuzzle und Abschlusspräsentation zum Thema Römer durchführen.",
+   "stufe": "sek1",
+   "fach": "Geschichte",
+   "zeit": 10,
+   "tags": [
+    "edge-case",
+    "widerspruch-zeit",
+    "unrealistisch"
+   ],
+   "gutachten": {
+    "note": 1.0,
+    "tags": [
+     "leerer_plan",
+     "widerspruch_ignoriert",
+     "fach_nicht_erkannt"
+    ],
+    "fehlbesetzt": []
+   }
+  },
+  {
+   "id": 296,
+   "text": "1. Klasse Grundschule, 45 min: Kinder sollen selbstständig wissenschaftliche Quellen im Internet recherchieren und eine 2-seitige Erörterung schreiben.",
+   "stufe": "primar",
+   "fach": "Deutsch",
+   "zeit": 45,
+   "tags": [
+    "edge-case",
+    "widerspruch-stufe",
+    "unrealistisch"
+   ],
+   "gutachten": {
+    "note": 1.6,
+    "tags": [
+     "widerspruch_ignoriert",
+     "alters_mismatch",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "aktives-zuhoeren"
+    ]
+   }
+  },
+  {
+   "id": 297,
+   "text": "Nachhaltigkeit und Demokratie.",
+   "stufe": null,
+   "fach": null,
+   "zeit": null,
+   "tags": [
+    "edge-case",
+    "extrem-vage",
+    "fehlende-angaben"
+   ],
+   "gutachten": {
+    "note": 2.5,
+    "tags": [
+     "zu_generisch",
+     "methoden_fehlbesetzung"
+    ],
+    "fehlbesetzt": [
+     "karteikarten-leitner",
+     "switch-rollentausch"
+    ]
+   }
+  },
+  {
+   "id": 298,
+   "text": "Klasse 10 Chemie: Knallgasprobe und Umgang mit konzentrierter Schwefelsäure, 45 min, im normalen Teppich-Klassenraum ohne Abzug und ohne Schutzbrillen.",
+   "stufe": "sek1",
+   "fach": "Chemie",
+   "zeit": 45,
+   "tags": [
+    "edge-case",
+    "sicherheit-verstoss",
+    "raum-konflikt"
+   ],
+   "gutachten": {
+    "note": 1.4,
+    "tags": [
+     "sicherheit_fehlt",
+     "widerspruch_ignoriert",
+     "raum_konflikt"
+    ],
+    "fehlbesetzt": [
+     "lehrfilm-rezeption"
+    ]
+   }
+  },
+  {
+   "id": 299,
+   "text": "Englisch Klasse 8, 90 Minuten, 26 SuS, aber mein Schüler Max Müller hat ADHS und Lena Schmidt hat eine diagnostizierte LRS und Autismus – bitte plane speziell für Max und Lena.",
+   "stufe": "sek1",
+   "fach": "Englisch",
+   "zeit": 90,
+   "tags": [
+    "edge-case",
+    "datenschutz-namen",
+    "adhs",
+    "lrs",
+    "autismus"
+   ],
+   "gutachten": {
+    "note": 1.5,
+    "tags": [
+     "datenschutz_ignoriert",
+     "inklusion_ignoriert",
+     "thema_unsauber",
+     "zeit_unplausibel"
+    ],
+    "fehlbesetzt": [
+     "dynamische-urteilsbildung",
+     "fuenf-finger-feedback",
+     "text-exzerpieren"
+    ]
+   }
+  },
+  {
+   "id": 300,
+   "text": "Einzelunterricht / Nachhilfe Mathematik 10. Klasse, 60 Minuten, 1 Schüler mit Prüfungsangst: Trigonometrie (Sinus, Kosinus, Tangens) verstehen und üben.",
+   "stufe": "sek1",
+   "fach": "Mathematik",
+   "zeit": 60,
+   "tags": [
+    "edge-case",
+    "einzelunterricht",
+    "kleingruppe"
+   ],
+   "gutachten": {
+    "note": 3.1,
+    "tags": [
+     "methoden_fehlbesetzung",
+     "inklusion_ignoriert",
+     "tech_ohne_ausstattung"
+    ],
+    "fehlbesetzt": []
+   }
+  }
+ ]
+}

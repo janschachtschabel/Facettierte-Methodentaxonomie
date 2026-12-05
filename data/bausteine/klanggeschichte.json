@@ -15,6 +15,9 @@
   "fachbereich": [
     "aesthetik"
   ],
+  "faecher": [
+    "420"
+  ],
   "quellen": [
     {
       "titel": "Wikipedia: Orff-Schulwerk",
@@ -155,5 +158,18 @@
   "plot": {
     "x": 0.48,
     "y": 2.4
+  },
+  "ungeeignetBeiStufe": [
+    "sek1",
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Sekundarstufe wirkt sie kindlich.",
+      "grundlage": "S"
+    }
   }
 }

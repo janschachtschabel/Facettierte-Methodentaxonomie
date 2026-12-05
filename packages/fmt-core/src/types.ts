@@ -264,6 +264,11 @@ export interface KettenSchritt {
   zeitanteil?: number;
   /** Knowledge types (D1) the step asks for; without it (edge steps) the step does not bind. */
   wissensart?: string[];
+  /**
+   * Methods that typically fill this step (Test 300: the experiment and the speaking chain). Among the methods that fit
+   * the step, these come first; the list excludes nothing.
+   */
+  methoden?: string[];
 }
 
 export interface Funktionskette {
@@ -370,6 +375,12 @@ export interface Baustein {
   fachbereich?: string[];
   /** Subject areas where the method does not fit. */
   fachbereichUngeeignet?: string[];
+  /**
+   * OEH school subjects (ids of data/crosswalk/oeh-faecher.json) the method is bound to within its subject areas
+   * (Test 300, 2026-12-05). Per area: when the method names subjects of that area, another subject of it counts as
+   * foreign; an area without named subjects stays open. Absent = no binding.
+   */
+  faecher?: string[];
   /** BD1: room properties the method needs (vocab raumbedarf); all must be met, empty = no special need. */
   raumbedarf?: string[];
   /** Kind of special equipment the method needs; set only when a core component fixes it (vocab fachausstattungart). */
