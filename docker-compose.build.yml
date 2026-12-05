@@ -27,6 +27,9 @@ services:
       LLM_TIMEOUT_MS: "${LLM_TIMEOUT_MS:-90000}"
       LLM_CACHE_MAX: "${LLM_CACHE_MAX:-500}"
       LLM_CACHE_TTL_MS: "${LLM_CACHE_TTL_MS:-3600000}"
+      FMT_E5_MODEL_DIR: "${FMT_E5_MODEL_DIR:-/app/models/multilingual-e5-small}"
+      FMT_E5_DTYPE: "${FMT_E5_DTYPE:-fp32}"
+      FMT_E5_DOWNLOAD: "${FMT_E5_DOWNLOAD:-1}"
       FMT_M2V_MODEL_DIR: "${FMT_M2V_MODEL_DIR:-/app/models/m2v-qwen3-4b-256-edu}"
     volumes:
       - fmt-models:/app/models

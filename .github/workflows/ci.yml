@@ -29,6 +29,8 @@ jobs:
           cache: npm
 
       - name: Install dependencies
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
         run: npm ci
 
       - name: Build all workspaces & data artefacts
@@ -66,7 +68,7 @@ jobs:
 
       - name: Verify Zero-Env first-deploy startup & /healthz + /api/v1/meta
         run: |
-          docker run -d --name fmt-smoke -p 18080:8080 --env-file .env.example fmt-ci-test:local
+          docker run -d --name fmt-smoke -p 18080:8080 --env-file .env.example -e FMT_E5_DOWNLOAD=0 fmt-ci-test:local
           for i in $(seq 1 20); do
             if curl -sf http://127.0.0.1:18080/healthz; then
               break

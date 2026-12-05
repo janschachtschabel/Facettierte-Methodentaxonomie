@@ -1,3 +1,4 @@
+import { textsignale } from './textsignale.js';
 import {
   ENTWURF_LEITPLANKEN,
   FMT_GUARDRAILS,
@@ -793,66 +794,18 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     const bevorzugt = bevorzugtNachHandlung(store, handlungen);
     if (bevorzugt.length) matchReq.bevorzugt = bevorzugt;
   }
-  // Hybrid zielart enrichment (generic verb signals + optional external contextual embedding / Model2Vec fallback)
-  const extZielart = argsRecord.e5Zielart as Array<[string, number]> | undefined;
-  const extMethods = argsRecord.e5Methods as Record<string, number> | undefined;
-  if (!matchReq.zielart && !matchReq.zieltyp && !gelesen.zielart && !gelesen.zieltyp) {
-    const t = args.text;
-    const fb = fachbereich || (gelesen.fachbereich as string | undefined) || '';
-    const isPhysContext = fb === 'sport' || /\b(?:sporthalle|hallenbad|schwimm|werkstatt|werkraum|lehrküche|küche|sägen|löten|bohren|feilen|schweißen|nähen|kochen|backen|balancieren|klettern|turnen)\b/i.test(t);
-    let inferred: string | undefined;
-    if (/\b(?:diskutier\w*|debattier\w*|argumentier\w*|dilemma\w*|stellung\s+bezieh\w*|pro\s+und\s+contra|kontrovers\w*|bewerten|beurteilen|streit\s+schlichten|ethisch\w*\s+(?:frage|konflikt|urteil))\b/i.test(t)) {
-      inferred = 'urteilen';
-    } else if (/\b(?:experiment\w*|versuch\w*\s+(?:durchführen|planen|bauen)|hypothese\w*|forschend\w*|forschungsfrage|phänomen\w*\s+untersuch\w*)\b/i.test(t) && !/\blaplace|zufallsversuch\b/i.test(t)) {
-      inferred = 'problemloesen';
-    } else if (/\b(?:kundengespräch|beratungsgespräch|verkaufsgespräch|bewerbungsgespräch|konfliktgespräch|aufklärungsgespräch|lernfeld|arbeitsauftrag|fallbearbeitung|fallbesprechung|rollenspiel|dialoge?\s+(?:üben|führen|spielen)|patienten\s+aufklären)\b/i.test(t)) {
-      inferred = 'handlung';
-    } else if (/\b(?:gestalten|basteln|malen|töpfern|drucken|farbmischen|komponier\w*|aufsatz\s+schreiben|geschichte\s+schreiben|gedicht\s+schreiben|plakat\s+erstellen|podcast|video\s+(?:drehen|erstellen|produzieren)|programmier\w*|scratch|app\s+entwickeln|entwerfen)\b/i.test(t)) {
-      inferred = 'gestalten';
-    } else if (/\b(?:vokabel\w*|wortschatz|fachbegriffe\s+(?:lernen|merken|wiederholen|abrufen)|auswendig|einprägen)\b/i.test(t)) {
-      inferred = 'fakten';
-    } else if (/\b(?:üben|einüben|trainier\w*|festigen|automatisier\w*|wiederholen\s+vor|rechenverfahren|schriftliche\s+(?:addition|subtraktion|multiplikation|division)|rechtschreibung|einmaleins|leseflüssigkeit)\b/i.test(t) && fb !== 'gesellschaft') {
-      inferred = 'prozeduren';
-    } else if (Array.isArray(extZielart) && extZielart.length) {
-      const isHandlungContext = stufe === 'berufsbildung' || stufe === 'erwachsenenbildung' || fb === 'beruf-praxis' || fb === 'sprachen';
-      const allowedByFb = (code: string): boolean => {
-        if (!isPhysContext && (code === 'bewegung' || code === 'kondition')) return false;
-        if (!isHandlungContext && code === 'handlung') return false;
-        if (fb === 'gesellschaft' && (code === 'prozeduren' || code === 'fakten')) return false;
-        if (fb === 'aesthetik' && (code === 'prozeduren' || code === 'fakten')) return false;
-        if (fb === 'nawi-technik' && code === 'fakten') return false;
-        return true;
-      };
-      const filtered = extZielart.filter(([code]) => allowedByFb(code));
-      const top = filtered[0];
-      const second = filtered[1];
-      const needMargin = top?.[0] === 'fakten' ? 0.018 : 0.004;
-      if (top && (!second || top[1] - second[1] >= needMargin)) {
-        inferred = top[0];
-      } else if (top?.[0] === 'fakten' && second && second[1] >= 0.815) {
-        inferred = second[0];
-      }
-    } else if (store.model2vec) {
-      const zHits = store.model2vec.classifyZielart(t).filter((h) => isPhysContext || (h.code !== 'bewegung' && h.code !== 'kondition'));
-      const top = zHits[0];
-      const second = zHits[1];
-      if (top && top.score >= 0.38 && (!second || top.score - second.score >= 0.05)) {
-        inferred = top.code;
-      }
-    }
-    if (inferred) matchReq.zielart = inferred;
-  }
-  if (extMethods && Object.keys(extMethods).length) {
-    const entries = Object.entries(extMethods).sort((a, b) => b[1] - a[1]);
-    const topScore = entries[0]?.[1] ?? 1;
-    const minScore = Math.max(topScore - 0.035, entries[Math.min(14, entries.length - 1)]?.[1] ?? 0);
-    const span = Math.max(0.005, topScore - minScore);
-    const norm: Record<string, number> = {};
-    for (const [k, sc] of entries.slice(0, 15)) {
-      if (sc >= minScore) norm[k] = Math.round(((sc - minScore) / span) * 45) / 100;
-    }
-    matchReq.semanticScores = norm;
-  }
+  // Learning-goal kind and method scores from the text (verb rules, then E5 or Model2Vec), as in the Baukasten.
+  const signale = await textsignale(store, {
+    text: args.text,
+    fachbereich,
+    stufe,
+    gelesen,
+    vorgegeben: Boolean(matchReq.zielart || matchReq.zieltyp),
+    e5Zielart: argsRecord.e5Zielart as Array<[string, number]> | undefined,
+    e5Methods: argsRecord.e5Methods as Record<string, number> | undefined
+  });
+  if (signale.zielart) matchReq.zielart = signale.zielart;
+  if (signale.semanticScores) matchReq.semanticScores = signale.semanticScores;
   let matched = store.matcher.zuordnen(matchReq);
   let angenommenerZieltyp: string | null = null;
   if (matched.modus !== 'ablauf' || !matched.arrangement) {

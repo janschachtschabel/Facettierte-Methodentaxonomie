@@ -1,3 +1,5 @@
+import { fachbereichAusFach } from '../kandidaten.js';
+import { textsignale } from '../llm/textsignale.js';
 import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
   DIFF_MATRIX_PERSONAS,
@@ -176,8 +178,8 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
       llmModel: config.llmApiKey ? config.llmModel : null,
       llmAllowByok: config.llmAllowByok,
       llmByokProviders: Object.keys(BYOK_PROVIDERS),
-      embeddingsEngine: store.model2vec ? 'hybrid-model2vec' : 'hybrid-bm25-trigram',
-      embeddingsModel: store.model2vec ? store.model2vec.modelId : null,
+      embeddingsEngine: store.e5 ? 'e5' : store.model2vec ? 'hybrid-model2vec' : 'hybrid-bm25-trigram',
+      embeddingsModel: store.e5 ? store.e5.modelId : store.model2vec ? store.model2vec.modelId : null,
       mcpEndpoint: '/mcp'
     };
   });
@@ -342,6 +344,20 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     }
     if (text.length > MAX_TEXT_CHARS) return reply.code(400).send({ fehler: tooLongMessage('text') });
     return klassifikationsAntwort(store, text);
+  });
+
+  // Signals from a free text beyond the core's reading (learning-goal kind, method scores; E5 when loaded), for the
+  // Baukasten, which runs the core in the browser and asks here before a proposal.
+  app.post('/api/v1/textsignale', async (req, reply) => {
+    const body = req.body as { text?: unknown; fach?: unknown; fachbereich?: unknown; bildungsstufe?: unknown } | null;
+    const text = typeof body?.text === 'string' ? body.text.trim() : '';
+    if (!text) return reply.code(400).send({ fehler: 'Bitte ein Feld "text" übergeben.' });
+    if (text.length > MAX_TEXT_CHARS) return reply.code(400).send({ fehler: tooLongMessage('text') });
+    const wort = (v: unknown) => (typeof v === 'string' && v.trim() ? v.trim() : undefined);
+    const gelesen = store.matcher.lesen(text).kriterien;
+    const stufe = wort(body?.bildungsstufe) || (gelesen.bildungsstufe as string | undefined);
+    const fachbereich = wort(body?.fachbereich) || fachbereichAusFach(store, wort(body?.fach), stufe);
+    return textsignale(store, { text, fachbereich, stufe, gelesen });
   });
 
   app.post('/api/v1/plan', async (req, reply) => {

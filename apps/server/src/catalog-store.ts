@@ -28,6 +28,7 @@ import {
 import { KennungIndex, fmt3 } from '@fmt/core';
 import { baueFmt3Bundle } from '@fmt/core/fmt3-laden';
 import { loadModel2VecClassifier, type Model2VecClassifier } from './embeddings/model2vec.js';
+import type { E5Index } from './embeddings/e5-index.js';
 
 export interface HybridTextClassification {
   engine: 'hybrid-model2vec' | 'hybrid-bm25-trigram';
@@ -55,6 +56,8 @@ export interface CatalogStore {
   matcher: FmtMatcher;
   semantic: FmtSemanticClassifier;
   model2vec: Model2VecClassifier | null;
+  /** Contextual embedding (multilingual-e5-small over ONNX), loaded after start when the model is there; else null. */
+  e5: E5Index | null;
   classifyText: (text: string) => HybridTextClassification;
   blocksById: Map<string, Baustein>;
   exampleRegistry: Map<string, Arrangement>;
@@ -408,6 +411,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     semantic,
     subjects,
     model2vec,
+    e5: null,
     classifyText,
     blocksById,
     exampleRegistry,

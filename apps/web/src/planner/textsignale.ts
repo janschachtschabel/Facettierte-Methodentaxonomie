@@ -1,0 +1,48 @@
+import type { MatchRequest } from '@fmt/core';
+
+/** What the server reads from a text beyond the core (POST /api/v1/textsignale): verb rules and, when loaded, E5. */
+export interface Textsignale {
+  text: string;
+  zielart?: string;
+  semanticScores?: Record<string, number>;
+}
+
+type Abruf = (url: string, init: RequestInit) => Promise<Pick<Response, 'ok' | 'json'>>;
+
+/** Asks the server; null when it cannot answer (offline, no server, error). Never throws. */
+export async function holeTextsignale(text: string, fach: string, abruf: Abruf, signal?: AbortSignal): Promise<Textsignale | null> {
+  if (!text.trim()) return null;
+  try {
+    const res = await abruf('/api/v1/textsignale', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({ text, ...(fach.trim() ? { fach: fach.trim() } : {}) }),
+      signal
+    });
+    if (!res.ok) return null;
+    const j = (await res.json()) as { zielart?: unknown; semanticScores?: unknown };
+    const scores =
+      j.semanticScores && typeof j.semanticScores === 'object'
+        ? Object.fromEntries(Object.entries(j.semanticScores as Record<string, unknown>).filter(([, v]) => typeof v === 'number'))
+        : undefined;
+    return {
+      text,
+      ...(typeof j.zielart === 'string' ? { zielart: j.zielart } : {}),
+      ...(scores && Object.keys(scores).length ? { semanticScores: scores as Record<string, number> } : {})
+    };
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Adds the signals to a request of the same text: the learning-goal kind only when neither the request nor the text
+ * sets one (a choice of the teacher always wins), the method scores only as an ordering hint.
+ */
+export function mitTextsignalen(req: MatchRequest, sig: Textsignale | null, ausText: Record<string, unknown>): MatchRequest {
+  if (!sig || sig.text !== req.text) return req;
+  const out: MatchRequest = { ...req };
+  if (sig.zielart && !out.zielart && !out.zieltyp && !ausText.zielart && !ausText.zieltyp) out.zielart = sig.zielart;
+  if (sig.semanticScores && !out.semanticScores) out.semanticScores = sig.semanticScores;
+  return out;
+}
