@@ -304,6 +304,11 @@ export interface Methode3 {
   /** Seit Datenbank 3.2.7: ersetzte Aussagen mit Grund (nicht anzeigen). */
   abgeloeste_merkmale?: AbgeloesteAussage[];
   /**
+   * Nur bei Methoden, die die App nach der Lieferung aufgenommen hat (data/fmt3/ergaenzungen): wann, warum, wer sie
+   * beschrieben und geprüft hat. Alles bleibt ungeprüft.
+   */
+  ergaenzung?: { stand: string; grund: string; verfasst: string; pruefung: string };
+  /**
    * Nur vom Lader gesetzt, nicht Teil der gelieferten Datei: die Kennung steht in data/weiterleitungen.json, die Methode
    * ist in einer anderen aufgegangen (Zusammenführung Z1–Z3). Bündel, REST, MCP und Suche der App führen sie nicht mehr.
    */

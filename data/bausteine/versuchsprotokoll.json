@@ -1,0 +1,165 @@
+{
+  "kennung": "versuchsprotokoll",
+  "status": "entwurf",
+  "piktogramm": "experiment",
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "name": "Versuchsprotokoll",
+  "alternativname": [
+    "Protokoll",
+    "Experimentprotokoll"
+  ],
+  "kurzbeschreibung": "Lernende dokumentieren ein Experiment nach festem Aufbau (Frage, Vermutung, Material und Skizze, Durchführung, Beobachtung, Auswertung) und trennen dabei Beobachtung von Deutung.",
+  "ansatz": [
+    "forschend",
+    "visualisierung"
+  ],
+  "fachbereich": [
+    "nawi-technik"
+  ],
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Versuchsprotokoll",
+      "url": "https://de.wikipedia.org/wiki/Versuchsprotokoll",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Keys, Hand, Prain & Collins (1999): Using the Science Writing Heuristic as a tool for learning from laboratory investigations in secondary science. Journal of Research in Science Teaching 36(10)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Kircher, Girwidz & Häußler (Hrsg.) (2015): Physikdidaktik. Theorie und Praxis. Springer",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r1",
+  "lernfunktion": [
+    "verstehen",
+    "konsolidierung"
+  ],
+  "engagement": [
+    "aktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit",
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "diff-prozess"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene"
+  ],
+  "interaktion": [
+    "einzel"
+  ],
+  "repraesentation": [
+    "symbolisch",
+    "ikonisch"
+  ],
+  "rolle": [
+    "coach",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "afb1",
+    "afb2",
+    "wohlstrukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "gliederung",
+      "name": "Feste Gliederung von der Frage bis zur Auswertung"
+    },
+    {
+      "kennung": "trennung",
+      "name": "Beobachtung und Deutung stehen getrennt"
+    },
+    {
+      "kennung": "nachvollziehbarkeit",
+      "name": "Skizze und Durchführung so genau, dass der Versuch wiederholbar ist"
+    },
+    {
+      "kennung": "rueckbezug",
+      "name": "Auswertung beantwortet die Frage und prüft die Vermutung"
+    }
+  ],
+  "dauerMin": 15,
+  "dauerMax": 45,
+  "problem": "Ohne geordnete Dokumentation gehen Beobachtungen verloren, vermischen sich mit Deutungen und der Versuch bleibt für andere nicht nachvollziehbar.",
+  "durchfuehrung": [
+    "Vor dem Versuch Frage und Vermutung notieren",
+    "Material auflisten und Aufbau beschriftet skizzieren",
+    "Durchführung in knappen Schritten festhalten",
+    "Während des Versuchs Beobachtungen und Messwerte ohne Deutung notieren",
+    "Auswerten: Beobachtungen deuten, Frage beantworten, Vermutung prüfen, Fehlerquellen nennen"
+  ],
+  "material": [
+    "Protokollvorlage oder Heft",
+    "Stift, Lineal"
+  ],
+  "gruppeMin": 1,
+  "gruppeMax": 32,
+  "vorbereitungMin": 10,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
+  ],
+  "hinweis": "Die Dauer bezieht sich auf die Schreibzeit; das Protokoll entsteht vor, während und nach einem Experiment und setzt eines voraus. Die Vorlage schrittweise abbauen: erst mit Satzanfängen, später frei.",
+  "qualitaetsrisiko": [
+    "Abschreibprotokoll: Tafelbild oder Anleitung wird übernommen, ohne eigene Beobachtung",
+    "Beobachtung und Deutung werden vermischt (z. B. „es entsteht Sauerstoff“ statt „es steigen Gasblasen auf“)",
+    "Das Protokollieren verdrängt das Experimentieren und Nachdenken"
+  ],
+  "variante": [
+    "Lückenprotokoll oder Vorlage mit Satzanfängen für die ersten Protokolle",
+    "Gemeinsames Gruppenprotokoll",
+    "Digitales Protokoll mit Fotos und Messdaten"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Fachdidaktisches Standardverfahren; keine kontrollierte Studie zum klassischen Versuchsprotokoll selbst. Studien zu erweiterten Schreibformen beim Experimentieren (Science Writing Heuristic) berichten Vorteile gegenüber dem herkömmlichen Protokoll.",
+      "quelle": "Keys et al. 1999",
+      "geltung": "Naturwissenschaftlicher Unterricht der Sekundarstufe; Einzelstudien"
+    }
+  ],
+  "plot": {
+    "x": 0.8,
+    "y": 1.7
+  }
+}

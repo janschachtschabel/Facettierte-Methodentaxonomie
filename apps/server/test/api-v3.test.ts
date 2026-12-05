@@ -45,8 +45,8 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     expect(etag).toMatch(/^"[0-9a-f]{64}"$/);
     const b = r.json();
     expect(b.version).toBe('3.2.9');
-    // 314 gelieferte Methoden, davon 3 in Z1–Z3 aufgegangen.
-    expect(b.methoden.length).toBe(311);
+    // 314 gelieferte Methoden, davon 4 aufgegangen (Z1–Z3 und die Simulations-Dublette), und 35 Ergänzungen der App.
+    expect(b.methoden.length).toBe(345);
     expect(b.methoden.some((m: object) => 'operativ' in m)).toBe(false);
     expect(b.merkmale.length).toBe(55);
     expect(b.vokabulare.length).toBe(54);
@@ -108,10 +108,10 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     const r = await get('/api/v3/methoden');
     expect(r.statusCode).toBe(200);
     const liste = r.json();
-    // 314 gelieferte Methoden ohne die 3 in Z1–Z3 aufgegangenen (Datenbank 3.2.7: partnerinterview: vorschlag, 29 Aussagen;
+    // 314 gelieferte Methoden ohne die 4 aufgegangenen, dazu 35 Ergänzungen der App (Datenbank 3.2.7: partnerinterview: vorschlag, 29 Aussagen;
     // quellenkritik-check: vorschlag, 43; kopfstandmethode: nein, 30).
-    expect(liste.length).toBe(311);
-    for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode']) expect(liste.some((x: { kennung: string }) => x.kennung === k), k).toBe(false);
+    expect(liste.length).toBe(345);
+    for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode', 'simulationsspiel-digital']) expect(liste.some((x: { kennung: string }) => x.kennung === k), k).toBe(false);
     const pf = liste.find((x: { kennung: string }) => x.kennung === 'productive-failure');
     const datei = roh('methoden/productive-failure.json');
     expect(pf).toEqual({
@@ -132,8 +132,9 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     });
     const z = { pilot: 0, vorschlag: 0, nein: 0 } as Record<string, number>;
     for (const x of liste) z[x.suchfaehig]++;
-    expect(z).toEqual({ pilot: 22, vorschlag: 48, nein: 241 });
-    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(10968 - 29 - 43 - 30);
+    // Die 35 Ergänzungen führen das Feld aus 3.0 als „nein“; ihr Suchstand ist „vorläufig“ (KI-geprüfte Lernhandlung).
+    expect(z).toEqual({ pilot: 22, vorschlag: 48, nein: 240 + 35 });
+    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(10968 - 29 - 43 - 30 - 42 + 1280); // ohne simulationsspiel-digital (42), mit den Aussagen der 35 Ergänzungen (1280)
   });
 
   it('GET /api/v3/methoden/:kennung: ganze 3.0-Datei, frühere Kennung aufgelöst, sonst 404', async () => {

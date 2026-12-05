@@ -135,15 +135,15 @@ describe('Suche 3.2.8: Eingabe', () => {
   });
 });
 
-describe('Suche 3.2.8 im Aufbau der App (data/bausteine, ohne Z1–Z3)', () => {
-  it('312 Varianten, keine aufgegangene Methode in der Liste; Beispiel 01 mit gleichem Kopf wie die Referenz bis auf den Katalogstand', async () => {
+describe('Suche 3.2.8 im Aufbau der App (data/bausteine, ohne aufgegangene, mit den Ergänzungen)', () => {
+  it('346 Varianten (311 geliefert, 35 Ergänzungen), keine aufgegangene Methode in der Liste; Beispiel 01 mit gleichem Kopf wie die Referenz bis auf den Katalogstand', async () => {
     const { ladeSuche32 } = await import('../../src/fmt3/suche-laden.js');
     const app = ladeSuche32(DATA);
     const eingabe = roh<Record<string, unknown>>('suche/beispiele/01_sportplatz_leistung.eingabe.json');
     const a = app.sucheJson(eingabe as never) as unknown as { katalogstand: { varianten: number }; liste: { variant_id: string; platz: number }[]; quittung_3_2: unknown };
-    expect(a.katalogstand.varianten).toBe(312);
+    expect(a.katalogstand.varianten).toBe(346);
     const ids = a.liste.map((e) => e.variant_id.split(':')[0]);
-    for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode']) expect(ids).not.toContain(k);
+    for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode', 'simulationsspiel-digital']) expect(ids).not.toContain(k);
     expect(a.quittung_3_2).toEqual(gz<{ quittung_3_2: unknown }>('01_sportplatz_leistung.antwort.json.gz').quittung_3_2);
     expect(a.liste[0].platz).toBe(1);
   });

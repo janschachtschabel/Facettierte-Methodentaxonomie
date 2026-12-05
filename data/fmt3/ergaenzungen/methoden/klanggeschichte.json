@@ -1,0 +1,800 @@
+{
+  "kennung": "klanggeschichte",
+  "name": "Klanggeschichte",
+  "alternativnamen": [
+    "Verklanglichung",
+    "Geschichte vertonen"
+  ],
+  "kurzbeschreibung": "Lernende vertonen eine Geschichte mit Instrumenten, Stimme und Alltagsgegenständen, ordnen Figuren, Orten und Ereignissen passende Klänge zu und führen die Geschichte gemeinsam auf, um Klangeigenschaften bewusst zu wählen und aufeinander zu hören.",
+  "status_2_1": "entwurf",
+  "suchfaehig": "nein",
+  "korrekturen": [],
+  "zusammenfuehrung": null,
+  "merkmale": [
+    {
+      "merkmal": "F14",
+      "wert": {
+        "min": 4,
+        "max": 30
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#gruppeMin/gruppeMax",
+      "kraft": "hart",
+      "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)"
+    },
+    {
+      "merkmal": "F37",
+      "wert": {
+        "art": "duration.active",
+        "min_s": 1500,
+        "max_s": 3600
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#dauerMin/dauerMax",
+      "kraft": "hart",
+      "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+    },
+    {
+      "merkmal": "F18",
+      "wert": "kleingruppe (ohne Struktur)",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#interaktion"
+    },
+    {
+      "merkmal": "F18",
+      "wert": "plenum (lehrergeleitet)",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#interaktion"
+    },
+    {
+      "merkmal": "F24",
+      "wert": "repr.enactive",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#repraesentation"
+    },
+    {
+      "merkmal": "F24",
+      "wert": "repr.iconic",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#repraesentation"
+    },
+    {
+      "merkmal": "F26",
+      "wert": "space.co_located",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#raumzeit"
+    },
+    {
+      "merkmal": "F27",
+      "wert": "timing.simultaneous",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#raumzeit"
+    },
+    {
+      "merkmal": "F48",
+      "wert": "knowledge.conceptual",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#aufgabe"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "legacy_learning_functions",
+        "wert_2_1": "anwendung"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#lernfunktion",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "legacy_learning_functions",
+        "wert_2_1": "verstehen"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#lernfunktion",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "icap",
+        "wert_2_1": "konstruktiv"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#engagement",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "icap",
+        "wert_2_1": "interaktiv"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#engagement",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "world_reference",
+        "wert_2_1": "gegenstand"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#weltbezug",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "world_reference",
+        "wert_2_1": "andere"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#weltbezug",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "guidance_profile",
+        "wert_2_1": "geleitet"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#anleitung",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F46",
+      "wert": {
+        "granularitaet": "activity",
+        "reichweite_2_1": "r2"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#reichweite"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.organization",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#steuerung.organisation",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.path",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#steuerung.lernweg",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.content",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#steuerung.inhalt",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#steuerung.sozial",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.assessment",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#steuerung.bewertung",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "differentiation_dimensions",
+        "wert": "diff.macro",
+        "wert_2_1": "makro"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#adaptivitaet",
+      "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "differentiation_dimensions",
+        "wert": "diff.product",
+        "wert_2_1": "diff-produkt"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#adaptivitaet",
+      "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "differentiation_dimensions",
+        "wert": "diff.udl",
+        "wert_2_1": "udl"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#adaptivitaet",
+      "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "learning_states",
+        "wert": "state.concept_secured",
+        "wert_2_1": "konzept-gesichert",
+        "lage": "nachher"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:klanggeschichte.json#nachbedingung",
+      "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.explore",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.create",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.perform_artistic",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.justify",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F10",
+      "wert": "path.develop",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F30",
+      "wert": "evidence.performance",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F31",
+      "wert": {
+        "source_ref": "peer",
+        "recipient_ref": "gruppe",
+        "target_ref": "klanggestaltung"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F33",
+      "wert": {
+        "activity_ref": "erneute_erprobung",
+        "purpose": "Geschichte mit geänderten Klängen noch einmal spielen"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F51",
+      "wert": {
+        "sectors": [
+          "sector.early",
+          "sector.school"
+        ]
+      },
+      "rolle": "hinweis",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F52",
+      "wert": {
+        "local_label": "Musik"
+      },
+      "rolle": "hinweis",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    }
+  ],
+  "vorschlaege_2_2": null,
+  "evidenz": [
+    {
+      "grad": "C",
+      "befund": "Verbreitete Praxis der elementaren Musikpädagogik und des Musikunterrichts der Grundschule; keine kontrollierte Studie zur Methode selbst",
+      "geltung": "Elementarbereich und Primarstufe, Musik und fächerverbindend mit Deutsch",
+      "quelle": "Orff & Keetman 1950 bis 1954; Fuchs 2010",
+      "richtung_vorschlag": "unklar",
+      "review": "unreviewed"
+    }
+  ],
+  "operativ": [
+    {
+      "variant_id": "klanggeschichte",
+      "pattern_id": "klanggeschichte",
+      "granularity": "activity",
+      "source_refs": [
+        "repo:klanggeschichte.json"
+      ],
+      "label": "Klanggeschichte",
+      "facts": [
+        {
+          "key": "actions",
+          "value": [
+            {
+              "actor": "learners",
+              "action": "act.explore",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.create",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.perform_artistic",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.justify",
+              "object": "param:gegenstand"
+            }
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "grouping",
+          "value": [
+            "kleingruppe-unstrukturiert",
+            "nur-gruppe",
+            "plenum-lehrergeleitet"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:klanggeschichte.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "allowed_contexts",
+          "value": [
+            "praesenz",
+            "synchron"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:klanggeschichte.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "methods",
+          "value": [
+            "funktion:anwendung",
+            "funktion:verstehen",
+            "darstellung:enaktiv",
+            "darstellung:ikonisch"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:klanggeschichte.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "choice_options",
+          "value": [
+            "reihenfolge"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04",
+            "repo:klanggeschichte.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "ai_use",
+          "value": false,
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:klanggeschichte.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "evidence_channels",
+          "value": [
+            "performance"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04",
+            "repo:klanggeschichte.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "scope_complete",
+          "value": true,
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:klanggeschichte.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "material_types",
+          "value": [],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:klanggeschichte.json"
+          ],
+          "coverage": "complete"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "klanggeschichte:zeit",
+          "key": "available_time_seconds",
+          "operator": "ge",
+          "expected": 1500,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:klanggeschichte.json"
+          ]
+        },
+        {
+          "id": "klanggeschichte:gruppe-max",
+          "key": "participants",
+          "operator": "le",
+          "expected": 30,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:klanggeschichte.json"
+          ]
+        },
+        {
+          "id": "klanggeschichte:gruppe-min",
+          "key": "participants",
+          "operator": "ge",
+          "expected": 4,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:klanggeschichte.json"
+          ]
+        }
+      ],
+      "coverage": {
+        "key": "scope_complete",
+        "value": true,
+        "scope": {},
+        "state": "known",
+        "review": "unreviewed",
+        "source_refs": [
+          "methodendatenbank:3.0"
+        ],
+        "coverage": "complete"
+      },
+      "_vorbereitung": 15
+    }
+  ],
+  "kuration_offen": [
+    "Neu aufgenommen am 2026-12-04: Beschreibung von einer KI verfasst und von einer zweiten KI geprüft, fachlich noch nicht geprüft",
+    "F14 Obergrenze prüfen (Verdacht Standardwert)",
+    "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+    "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+  ],
+  "komposition": {
+    "konstitutiv": [],
+    "kernkomponenten_vorschlag": [
+      {
+        "kennung": "klangzuordnung",
+        "name": "Begründete Zuordnung von Klängen zu Figuren, Orten und Ereignissen",
+        "review": "unreviewed"
+      },
+      {
+        "kennung": "einsatzregel",
+        "name": "Verabredete Einsätze über Erzähltext, Zeichen oder grafische Notation",
+        "review": "unreviewed"
+      },
+      {
+        "kennung": "auffuehrung",
+        "name": "Gemeinsame Aufführung mit Erzählstimme und anschließendem Hörgespräch",
+        "review": "unreviewed"
+      }
+    ],
+    "plaetze": [],
+    "rahmen": null,
+    "schritte_2_1": [
+      "Geschichte vorlesen oder erzählen; gemeinsam Figuren, Orte und Ereignisse sammeln, die klingen sollen",
+      "Instrumente, Stimme und Gegenstände ausprobieren und zu jeder Stelle einen passenden Klang suchen",
+      "Klänge vorstellen, Auswahl begründen und festlegen; Einsätze im Text markieren oder mit Zeichen notieren",
+      "Geschichte mit Erzählstimme und Klängen proben; Lautstärke, Tempo und Pausen abstimmen",
+      "Klanggeschichte aufführen, im Hörgespräch auswerten und bei Bedarf mit geänderten Klängen wiederholen"
+    ],
+    "variantennamen_2_1": [
+      "Kleingruppen vertonen je einen Abschnitt, die Abschnitte werden zur ganzen Geschichte zusammengesetzt",
+      "Die Geschichte wird ohne Erzähltext nur mit Klängen gespielt, die Zuhörenden erraten den Ablauf",
+      "Aufnahme als Hörspiel"
+    ]
+  },
+  "ki_kuration": {
+    "status": "ki_geprueft",
+    "review": "unreviewed",
+    "pruefung": "ki_pruefung_2026-12-04",
+    "pruefer": "KI (keine Fachperson, K-3)",
+    "baustein_3_2_2": {
+      "handlungen": [
+        "act.explore",
+        "act.create",
+        "act.perform_artistic",
+        "act.justify"
+      ],
+      "braucht": [
+        "cap.hear_spoken"
+      ],
+      "sozialform": [
+        "kleingruppe (ohne Struktur)",
+        "plenum (lehrergeleitet)"
+      ],
+      "gruppe": {
+        "min": 4,
+        "max": 30
+      },
+      "dauer": {
+        "min": 25,
+        "typisch": 45
+      },
+      "granularitaet": "activity",
+      "produziert": [
+        {
+          "id": "klanggeschichte",
+          "reichweite": "gemeinsam"
+        }
+      ]
+    },
+    "schritte_3_2_5": [
+      {
+        "nr": 1,
+        "text": "Geschichte hören und Figuren, Orte und Ereignisse sammeln, die klingen sollen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch",
+          "act.recall"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 2,
+        "text": "Instrumente, Stimme und Gegenstände ausprobieren und passende Klänge suchen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explore",
+          "act.compare"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 3,
+        "text": "Klänge vorstellen, Auswahl begründen und Einsätze festlegen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.justify",
+          "act.negotiate"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 4,
+        "text": "Geschichte mit Erzählstimme und Klängen proben und abstimmen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_artistic",
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 5,
+        "text": "Klanggeschichte aufführen und im Hörgespräch auswerten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_artistic",
+          "act.listen_watch",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      }
+    ],
+    "suche_3_2_6": {
+      "zweck_bewertung": false,
+      "feine_lernhandlungen": []
+    }
+  },
+  "ergaenzung": {
+    "stand": "2026-12-04",
+    "grund": "Fehlte im Katalog (Abgleich mit einer Methodenliste von 500 Begriffen); Aufnahme entschieden von Jan Schachtschabel am 2026-12-04",
+    "verfasst": "KI (keine Fachperson)",
+    "pruefung": "ki_pruefung_2026-12-04"
+  }
+}

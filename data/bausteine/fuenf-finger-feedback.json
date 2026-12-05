@@ -1,0 +1,153 @@
+{
+  "status": "entwurf",
+  "kennung": "fuenf-finger-feedback",
+  "name": "Fünf-Finger-Feedback",
+  "alternativname": [
+    "Handfeedback"
+  ],
+  "kurzbeschreibung": "Lernende geben Rückmeldung zu Stunde, Einheit oder Zusammenarbeit entlang der fünf Finger: Das war super, darauf möchte ich hinweisen, das hat mir nicht gefallen, das nehme ich mit, das kam zu kurz.",
+  "piktogramm": "feedback",
+  "ansatz": [
+    "diagnose-feedback",
+    "reflexion"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "quellen": [
+    {
+      "titel": "Bastian, J., Combe, A. & Langer, R. (2003): Feedback-Methoden. Erprobte Konzepte, evaluierte Erfahrungen. Beltz",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Röhl, S. (2021): Effects of Student Feedback on Teaching and Classes: An Overview and Meta-Analysis of Intervention Studies. In: Rollett, W., Bijlsma, H. & Röhl, S. (Hrsg.): Student Feedback on Teaching in Schools. Springer",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r1",
+  "lernfunktion": [
+    "metakognition",
+    "diagnose"
+  ],
+  "engagement": [
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "selbst",
+    "andere"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "geteilt",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "uniform"
+  ],
+  "feedback": [
+    "prozessebene",
+    "formativ"
+  ],
+  "interaktion": [
+    "einzel",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "synchron",
+    "asynchron"
+  ],
+  "rolle": [
+    "moderator",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "metakognitiv",
+    "einstellungen",
+    "afb2"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "lernen-reflektiert"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "fingerimpulse",
+      "name": "Fünf feste Satzanfänge, je Finger einer"
+    },
+    {
+      "kennung": "ausgewogenheit",
+      "name": "Lob, Hinweis, Kritik, Ertrag und Fehlendes kommen alle vor"
+    },
+    {
+      "kennung": "auswertung",
+      "name": "Die Lehrkraft wertet aus und benennt eine Konsequenz"
+    }
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "problem": "Offene Rückmeldefragen liefern oft nur pauschales Lob oder pauschale Kritik; es fehlt eine einfache Struktur für eine ausgewogene, begründete Rückmeldung.",
+  "durchfuehrung": [
+    "Bedeutung der Finger zeigen: Daumen (das war super), Zeigefinger (darauf möchte ich hinweisen), Mittelfinger (das hat mir nicht gefallen), Ringfinger (das nehme ich mit), kleiner Finger (das kam zu kurz)",
+    "Gegenstand der Rückmeldung nennen: Stunde, Einheit, Projekt oder Zusammenarbeit",
+    "Alle notieren zu jedem Finger einen Satz, etwa in einen Handumriss, oder überlegen ihn still",
+    "Blätter einsammeln oder einige Rückmeldungen je Finger im Plenum hören, ohne sie zu kommentieren",
+    "Die Lehrkraft fasst Muster zusammen und nennt, was sie daraus ändert oder beibehält"
+  ],
+  "material": [
+    "Vorlage mit Handumriss oder eigene Hand auf Papier umfahren",
+    "Stifte"
+  ],
+  "gruppeMin": 3,
+  "gruppeMax": 35,
+  "vorbereitungMin": 2,
+  "variante": [
+    "Mündlich reihum mit einem frei gewählten Finger",
+    "Anonym auf Blättern oder digital in einem Formular",
+    "Als Rückmeldung an eine Gruppe nach einer Präsentation"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-2"
+  ],
+  "hinweis": "Die Zuordnung der Finger variiert in der Praxis leicht; in der Klasse eine Fassung beibehalten. Abgrenzung: Die Fingerabfrage (Fist-to-Five) der Ampelabfrage misst Zustimmung auf einer Skala von null bis fünf Fingern, das Zielscheiben-Feedback bewertet vorgegebene Kriterien mit Punkten; hier entstehen fünf frei formulierte Aussagen.",
+  "qualitaetsrisiko": [
+    "Rückmeldungen bleiben folgenlos, weil die Lehrkraft sie nicht aufgreift",
+    "Fünf Sätze werden zur Pflichtübung mit Floskeln",
+    "Offene mündliche Runde hemmt ehrliche Kritik"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Verbreitete Praxis in Schule und Erwachsenenbildung; keine kontrollierte Studie zur Methode selbst.",
+      "quelle": "Praxisliteratur zu Feedback-Methoden (vgl. Bastian, Combe & Langer 2003)",
+      "geltung": "Alle Bildungsstufen, DACH"
+    },
+    {
+      "grad": "B",
+      "evidenzBezug": "prinzip",
+      "befund": "Rückmeldungen von Lernenden an die Lehrkraft verbessern den Unterricht in Interventionsstudien im Mittel nur leicht; der Effekt hängt daran, ob die Lehrkraft die Rückmeldung auswertet und Konsequenzen zieht.",
+      "quelle": "Röhl 2021 (Meta-Analyse)",
+      "geltung": "Schule, überwiegend Sekundarstufe, international",
+      "umstritten": "Kleine und heterogene Effekte; untersucht wurden meist Fragebögen, nicht offene Kurzformate."
+    }
+  ],
+  "plot": {
+    "x": 0.76,
+    "y": 1.1
+  },
+  "technik": "t-keine",
+  "internet": false,
+  "sequenz": []
+}

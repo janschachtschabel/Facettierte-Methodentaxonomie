@@ -1,0 +1,171 @@
+{
+  "status": "entwurf",
+  "kennung": "kartierung",
+  "name": "Kartierung",
+  "kurzbeschreibung": "Lernende erfassen vor Ort Merkmale eines Raums, etwa Nutzung, Arten oder Verkehr, nach einer Legende, tragen sie in eine Karte ein und werten das Verteilungsmuster aus.",
+  "alternativname": [
+    "Raumkartierung",
+    "Nutzungskartierung"
+  ],
+  "piktogramm": "forschen",
+  "ansatz": [
+    "forschend"
+  ],
+  "fachbereich": [
+    "gesellschaft",
+    "nawi-technik"
+  ],
+  "raumbedarf": [
+    "aussenort"
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Kartierung",
+      "url": "https://de.wikipedia.org/wiki/Kartierung",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Rinschede (2007): Geographiedidaktik. 3. Auflage. Schöningh (UTB)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Haubrich (Hrsg.) (2006): Geographie unterrichten lernen. Die neue Didaktik der Geographie konkret. Oldenbourg",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r3",
+  "lernfunktion": [
+    "erwerb",
+    "anwendung"
+  ],
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "gesellschaft"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "geteilt",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "makro",
+    "diff-inhalt"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "verzoegert",
+    "aufgabenebene"
+  ],
+  "interaktion": [
+    "kleingruppe-kooperativ"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "coach",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "afb3",
+    "authentisch"
+  ],
+  "sequenz": [],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "loesungsversuche",
+    "transfer-gezeigt"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "fragestellung",
+      "name": "Raumbezogene Fragestellung"
+    },
+    {
+      "kennung": "legende",
+      "name": "Einheitliche Legende mit klaren Kategorien"
+    },
+    {
+      "kennung": "gelaende",
+      "name": "Eigene Erhebung im Gelände"
+    },
+    {
+      "kennung": "karte",
+      "name": "Gemeinsame Karte mit Auswertung des Musters"
+    }
+  ],
+  "dauerMin": 90,
+  "dauerMax": 240,
+  "problem": "Räumliche Muster und Nutzungen der eigenen Umgebung bleiben abstrakt, solange Lernende nur fertige Karten lesen.",
+  "durchfuehrung": [
+    "Fragestellung, Untersuchungsgebiet und Legende klären, Kategorien an Beispielen abstimmen",
+    "Teilgebiete und Aufgaben auf Teams verteilen, Grundkarte einnorden",
+    "Vor Ort Merkmale nach der Legende erfassen und in die Grundkarte eintragen",
+    "Teilkarten zu einer Gesamtkarte zusammenführen und Zweifelsfälle klären",
+    "Verteilungsmuster beschreiben, erklären und auf die Fragestellung beziehen"
+  ],
+  "material": [
+    "Grundkarte des Gebiets je Team",
+    "Legende und Kartierschlüssel",
+    "Klemmbrett und Farbstifte",
+    "Bei Arten- oder Vegetationskartierung Bestimmungshilfe"
+  ],
+  "raumhinweis": "Untersuchungsgebiet in erreichbarer Nähe, etwa Schulumfeld, Straßenzug, Stadtviertel oder Biotop; Auswertung im Klassenraum",
+  "gruppeMin": 4,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 120,
+  "technik": "t-keine",
+  "internet": false,
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Etablierte geographische und biologische Arbeitsweise im Gelände; keine kontrollierte Studie zur Methode selbst",
+      "quelle": "Rinschede 2007; Haubrich 2006",
+      "geltung": "Geographie- und Biologieunterricht der Sekundarstufe, deutschsprachige Fachdidaktik"
+    }
+  ],
+  "plot": {
+    "x": 0.4,
+    "y": 2.3
+  },
+  "qualitaetsrisiko": [
+    "Uneinheitliche Kategorien machen die Teilkarten nicht vergleichbar",
+    "Die Karte wird gezeichnet, aber nicht ausgewertet",
+    "Das Gebiet ist für die Zeit zu groß, sodass Flächen geschätzt statt erhoben werden"
+  ],
+  "hinweis": "Gebiet vorab abgehen, Aufsicht und Wege klären und die Legende an zwei bis drei Beispielen gemeinsam eichen. Die Kartierung kann Teil einer Exkursion sein, ist aber auf ein Merkmal und ein Kartenprodukt begrenzt.",
+  "variante": [
+    "Legende gemeinsam aus einer Vorbegehung entwickeln",
+    "Digitale Kartierung mit Tablet und Geodaten-App",
+    "Wiederholungskartierung zum Vergleich mit einem früheren Stand"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4"
+  ]
+}

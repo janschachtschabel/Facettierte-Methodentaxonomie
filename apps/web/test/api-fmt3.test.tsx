@@ -124,7 +124,7 @@ describe('API-Seite: FMT 3.0 oben, Ablaufplanung darunter', () => {
     expect(stand).toContain(`${FMT3.merkmale.length} Merkmale in sechs Sichten`);
     expect(sichten).toBe(6);
     expect(stand).toContain(`${FMT3.vokabulare.length} Vokabulare`);
-    expect(stand).toContain('311 Einträge (307 Methoden, 4 Hilfen)');
+    expect(stand).toContain('345 Einträge (341 Methoden, 4 Hilfen)');
     expect(stand).toMatch(/20 Werkzeuge: 15 für die Ablaufplanung und 5 für FMT 3\.0/);
     expect(document.body.textContent).not.toMatch(/\(15 Tools/);
   });

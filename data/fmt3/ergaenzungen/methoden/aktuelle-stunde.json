@@ -1,0 +1,774 @@
+{
+  "kennung": "aktuelle-stunde",
+  "name": "Aktuelle Stunde",
+  "alternativnamen": [
+    "Nachrichtenrunde",
+    "Zeitungsrunde"
+  ],
+  "kurzbeschreibung": "Lernende stellen reihum in einem festen, wiederkehrenden Zeitfenster eine selbst gewählte aktuelle Nachricht vor, ordnen sie ein und leiten ein kurzes Gespräch der Klasse dazu.",
+  "status_2_1": "entwurf",
+  "suchfaehig": "nein",
+  "korrekturen": [],
+  "zusammenfuehrung": null,
+  "merkmale": [
+    {
+      "merkmal": "F14",
+      "wert": {
+        "min": 8,
+        "max": 35
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#gruppeMin/gruppeMax",
+      "kraft": "hart",
+      "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)"
+    },
+    {
+      "merkmal": "F37",
+      "wert": {
+        "art": "duration.active",
+        "min_s": 600,
+        "max_s": 1200
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#dauerMin/dauerMax",
+      "kraft": "hart",
+      "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+    },
+    {
+      "merkmal": "F18",
+      "wert": "plenum (lernendengeleitet)",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#interaktion"
+    },
+    {
+      "merkmal": "F19",
+      "wert": "austausch",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#interaktion",
+      "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen"
+    },
+    {
+      "merkmal": "F24",
+      "wert": "repr.symbolic",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#repraesentation"
+    },
+    {
+      "merkmal": "F26",
+      "wert": "space.co_located",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#raumzeit"
+    },
+    {
+      "merkmal": "F26",
+      "wert": "space.distributed",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#raumzeit"
+    },
+    {
+      "merkmal": "F27",
+      "wert": "timing.simultaneous",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#raumzeit"
+    },
+    {
+      "merkmal": "F48",
+      "wert": "knowledge.factual",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#aufgabe"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "legacy_learning_functions",
+        "wert_2_1": "orientierung"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#lernfunktion",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "legacy_learning_functions",
+        "wert_2_1": "verstehen"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#lernfunktion",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "icap",
+        "wert_2_1": "aktiv"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#engagement",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "icap",
+        "wert_2_1": "konstruktiv"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#engagement",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "world_reference",
+        "wert_2_1": "gesellschaft"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#weltbezug",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "world_reference",
+        "wert_2_1": "andere"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#weltbezug",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "guidance_profile",
+        "wert_2_1": "geleitet"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#anleitung",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F46",
+      "wert": {
+        "granularitaet": "activity",
+        "reichweite_2_1": "r1"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#reichweite"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.organization",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#steuerung.organisation",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.path",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#steuerung.lernweg",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.content",
+        "modus": "authority.sole",
+        "halter": [
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#steuerung.inhalt",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#steuerung.sozial",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.assessment",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#steuerung.bewertung",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "differentiation_dimensions",
+        "wert": "diff.uniform",
+        "wert_2_1": "uniform"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#adaptivitaet",
+      "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "learning_states",
+        "wert": "state.problem_explored",
+        "wert_2_1": "problem-erschlossen",
+        "lage": "nachher"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:aktuelle-stunde.json#nachbedingung",
+      "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.present",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.explain",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.judge",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.ask",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F30",
+      "wert": "evidence.performance",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F49",
+      "wert": {
+        "kind": "context.actual",
+        "reference_practice": "öffentliche Berichterstattung und politische Meinungsbildung",
+        "relevant_deviations": "echte tagesaktuelle Nachricht, in wenigen Minuten verkürzt eingeordnet"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F39",
+      "wert": {
+        "termine_min": 3
+      },
+      "rolle": "hinweis",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F51",
+      "wert": {
+        "sectors": [
+          "sector.school",
+          "sector.vocational"
+        ]
+      },
+      "rolle": "hinweis",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F52",
+      "wert": {
+        "local_label": "Politik"
+      },
+      "rolle": "hinweis",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F52",
+      "wert": {
+        "local_label": "Sachunterricht"
+      },
+      "rolle": "hinweis",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    }
+  ],
+  "vorschlaege_2_2": null,
+  "evidenz": [
+    {
+      "grad": "C",
+      "befund": "Verbreitete Praxis im Politik- und Sachunterricht; keine kontrollierte Studie zur Methode selbst.",
+      "geltung": "Schule und Berufsschule, DACH",
+      "quelle": "Praxisberichte aus Politik- und Sachunterricht; keine Wirksamkeitsstudie bekannt",
+      "richtung_vorschlag": "unklar",
+      "review": "unreviewed"
+    },
+    {
+      "grad": "C",
+      "befund": "Ein offenes Gesprächsklima zu politischen und gesellschaftlichen Streitfragen hängt in den internationalen Vergleichsstudien mit höherem politischem Wissen und höherer Beteiligungsbereitschaft zusammen; die Befunde sind korrelativ.",
+      "geltung": "Sekundarstufe I, international",
+      "quelle": "Torney-Purta et al. 2001 (IEA Civic Education Study); Schulz et al. 2018 (ICCS 2016)",
+      "richtung_vorschlag": "unklar",
+      "review": "unreviewed"
+    }
+  ],
+  "operativ": [
+    {
+      "variant_id": "aktuelle-stunde",
+      "pattern_id": "aktuelle-stunde",
+      "granularity": "activity",
+      "source_refs": [
+        "repo:aktuelle-stunde.json"
+      ],
+      "label": "Aktuelle Stunde",
+      "facts": [
+        {
+          "key": "actions",
+          "value": [
+            {
+              "actor": "learners",
+              "action": "act.present",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.explain",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.judge",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.ask",
+              "object": "param:gegenstand"
+            }
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "grouping",
+          "value": [
+            "austausch",
+            "plenum-lernendengeleitet"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:aktuelle-stunde.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "allowed_contexts",
+          "value": [
+            "distanz",
+            "praesenz",
+            "synchron"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:aktuelle-stunde.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "methods",
+          "value": [
+            "funktion:orientierung",
+            "funktion:verstehen",
+            "darstellung:symbolisch"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:aktuelle-stunde.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "choice_options",
+          "value": [
+            "reihenfolge",
+            "thema"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04",
+            "repo:aktuelle-stunde.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "ai_use",
+          "value": false,
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:aktuelle-stunde.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "evidence_channels",
+          "value": [
+            "performance"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04",
+            "repo:aktuelle-stunde.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "scope_complete",
+          "value": true,
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:aktuelle-stunde.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "material_types",
+          "value": [],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:aktuelle-stunde.json"
+          ],
+          "coverage": "complete"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "aktuelle-stunde:zeit",
+          "key": "available_time_seconds",
+          "operator": "ge",
+          "expected": 600,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:aktuelle-stunde.json"
+          ]
+        },
+        {
+          "id": "aktuelle-stunde:gruppe-max",
+          "key": "participants",
+          "operator": "le",
+          "expected": 35,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:aktuelle-stunde.json"
+          ]
+        },
+        {
+          "id": "aktuelle-stunde:gruppe-min",
+          "key": "participants",
+          "operator": "ge",
+          "expected": 8,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:aktuelle-stunde.json"
+          ]
+        }
+      ],
+      "coverage": {
+        "key": "scope_complete",
+        "value": true,
+        "scope": {},
+        "state": "known",
+        "review": "unreviewed",
+        "source_refs": [
+          "methodendatenbank:3.0"
+        ],
+        "coverage": "complete"
+      },
+      "_vorbereitung": 5
+    }
+  ],
+  "kuration_offen": [
+    "Neu aufgenommen am 2026-12-04: Beschreibung von einer KI verfasst und von einer zweiten KI geprüft, fachlich noch nicht geprüft",
+    "F14 Obergrenze prüfen (Verdacht Standardwert)",
+    "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+    "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+  ],
+  "komposition": {
+    "konstitutiv": [],
+    "kernkomponenten_vorschlag": [
+      {
+        "kennung": "ritual",
+        "name": "Festes, wiederkehrendes Zeitfenster mit rotierender Zuständigkeit",
+        "review": "unreviewed"
+      },
+      {
+        "kennung": "einordnung",
+        "name": "Nachricht wird zusammengefasst und eingeordnet, nicht nur vorgelesen",
+        "review": "unreviewed"
+      },
+      {
+        "kennung": "gespraechsleitung",
+        "name": "Die vorstellende Person leitet das Anschlussgespräch",
+        "review": "unreviewed"
+      }
+    ],
+    "plaetze": [],
+    "rahmen": null,
+    "schritte_2_1": [
+      "Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle",
+      "Sie fassen die Nachricht in wenigen Minuten zusammen (wer, was, wo, wann, warum) und nennen die Quelle",
+      "Sie ordnen die Nachricht ein: Hintergrund, Betroffene, Bezug zum Unterricht oder zur eigenen Lebenswelt",
+      "Sie stellen der Klasse eine Gesprächsfrage und leiten das kurze Gespräch",
+      "Die Lehrkraft ergänzt oder berichtigt Sachverhalte und hält offene Fragen für den Unterricht fest"
+    ],
+    "variantennamen_2_1": [
+      "Nachrichtenrunde in Kleingruppen, eine Gruppe stellt je Termin vor",
+      "Wochenrückblick mit drei Schlagzeilen statt einer Nachricht",
+      "Themengebundene Runde, etwa nur Wirtschafts- oder Wissenschaftsnachrichten"
+    ]
+  },
+  "ki_kuration": {
+    "status": "ki_geprueft",
+    "review": "unreviewed",
+    "pruefung": "ki_pruefung_2026-12-04",
+    "pruefer": "KI (keine Fachperson, K-3)",
+    "baustein_3_2_2": {
+      "handlungen": [
+        "act.present",
+        "act.explain",
+        "act.judge",
+        "act.ask"
+      ],
+      "braucht": [
+        "cap.hear_spoken"
+      ],
+      "sozialform": [
+        "plenum (lernendengeleitet)"
+      ],
+      "gruppe": {
+        "min": 8,
+        "max": 35
+      },
+      "dauer": {
+        "min": 10,
+        "typisch": 15
+      },
+      "granularitaet": "activity"
+    },
+    "schritte_3_2_5": [
+      {
+        "nr": 1,
+        "text": "Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.judge"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 2,
+        "text": "Nachricht zusammenfassen und Quelle nennen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 3,
+        "text": "Nachricht einordnen: Hintergrund, Betroffene, Bezug zum Unterricht",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 4,
+        "text": "Gesprächsfrage stellen und das Gespräch der Klasse leiten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.ask",
+          "act.judge",
+          "act.justify"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 5,
+        "text": "Sachverhalte ergänzen oder berichtigen, offene Fragen festhalten",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      }
+    ],
+    "suche_3_2_6": {
+      "zweck_bewertung": false,
+      "feine_lernhandlungen": []
+    }
+  },
+  "ergaenzung": {
+    "stand": "2026-12-04",
+    "grund": "Fehlte im Katalog (Abgleich mit einer Methodenliste von 500 Begriffen); Aufnahme entschieden von Jan Schachtschabel am 2026-12-04",
+    "verfasst": "KI (keine Fachperson)",
+    "pruefung": "ki_pruefung_2026-12-04"
+  }
+}

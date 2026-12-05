@@ -23,7 +23,7 @@ const m = (k: string) => F3.methoden.find((x) => x.kennung === k)!;
 const a = (merkmal: string, wert: Aussage['wert']): Aussage => ({ merkmal, wert, rolle: 'angebot', review: 'unreviewed', status: 'migriert', quelle: 'test' });
 
 describe('fmt3 Anzeige: wertKlartext', () => {
-  it('für ALLE Aussagen aller 314 Methoden: nicht leer, ohne undefined, [object, rohe act./cap.-Kennung', () => {
+  it('für ALLE Aussagen aller Methoden (314 geliefert, 35 Ergänzungen): nicht leer, ohne undefined, [object, rohe act./cap.-Kennung', () => {
     const schlecht: string[] = [];
     const begriffe = F3.vokabulare.flatMap((v) => v.terms.map((t) => t.id));
     for (const me of F3.methoden)
@@ -60,7 +60,9 @@ describe('fmt3 Anzeige: wertKlartext', () => {
     expect(zahl.pilot).toBe(22);
     expect(zahl.keine).toBe(1);
     expect(zahl.nein ?? 0).toBe(0);
-    expect((zahl.vorlaeufig ?? 0) + (zahl.vorschlag ?? 0)).toBe(314 - 23);
+    expect((zahl.vorlaeufig ?? 0) + (zahl.vorschlag ?? 0)).toBe(314 - 23 + 35);
+    // Die 35 Ergänzungen der App (2026-12-04) sind KI-geprüft wie die KI-Kuration: vorläufig.
+    expect(F3.methoden.filter((x) => x.ergaenzung).every((x) => suchstand(x) === 'vorlaeufig')).toBe(true);
     expect(suchstand(m('gruppenbildung-zufall'))).toBe('keine');
     expect(suchstandKlartext('vorlaeufig')).toMatch(/vorläufig/);
   });

@@ -1,0 +1,177 @@
+{
+  "status": "entwurf",
+  "kennung": "umfrage",
+  "name": "Umfrage mit Fragebogen",
+  "kurzbeschreibung": "Lernende entwickeln einen Fragebogen zu einer eigenen Fragestellung, erheben Daten bei einer Zielgruppe, werten sie aus und stellen die Ergebnisse dar, um eine Vermutung an eigenen Daten zu prüfen.",
+  "alternativname": [
+    "Befragung",
+    "Fragebogenerhebung"
+  ],
+  "piktogramm": "forschen",
+  "ansatz": [
+    "forschend"
+  ],
+  "fachbereich": [
+    "gesellschaft",
+    "mathe-informatik"
+  ],
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Fragebogen",
+      "url": "https://de.wikipedia.org/wiki/Fragebogen",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Porst (2014): Fragebogen. Ein Arbeitsbuch. 4. Auflage. Springer VS",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Wild & Pfannkuch (1999): Statistical Thinking in Empirical Enquiry. International Statistical Review 67(3)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r3",
+  "lernfunktion": [
+    "anwendung",
+    "problemloesen"
+  ],
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "gesellschaft",
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "geteilt",
+    "lernweg": "geteilt",
+    "inhalt": "geteilt",
+    "sozial": "geteilt",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "makro",
+    "diff-inhalt",
+    "diff-produkt"
+  ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "prozessebene",
+    "verzoegert"
+  ],
+  "interaktion": [
+    "kleingruppe-unstrukturiert",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "symbolisch",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron",
+    "asynchron"
+  ],
+  "rolle": [
+    "coach",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "afb3",
+    "schlecht-strukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "loesungsversuche",
+    "transfer-gezeigt"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "fragestellung",
+      "name": "Eigene Fragestellung mit Vermutung"
+    },
+    {
+      "kennung": "fragebogen",
+      "name": "Selbst entwickelter und erprobter Fragebogen"
+    },
+    {
+      "kennung": "erhebung",
+      "name": "Erhebung bei einer festgelegten Zielgruppe"
+    },
+    {
+      "kennung": "auswertung",
+      "name": "Auswertung und Darstellung mit Blick auf die Aussagekraft"
+    }
+  ],
+  "dauerMin": 135,
+  "dauerMax": 360,
+  "problem": "Aussagen über Meinungen und Verhalten bleiben Behauptungen, und Statistik bleibt formal, solange Lernende keine eigenen Daten erheben und prüfen.",
+  "durchfuehrung": [
+    "Fragestellung, Vermutung und Zielgruppe festlegen",
+    "Fragen und Antwortformate entwerfen und zu einem Fragebogen ordnen",
+    "Fragebogen an einer anderen Gruppe erproben und überarbeiten",
+    "Befragung bei der Zielgruppe durchführen",
+    "Antworten auszählen, Kennwerte berechnen und Diagramme erstellen",
+    "Ergebnisse vorstellen und Aussagekraft sowie Stichprobe kritisch prüfen"
+  ],
+  "material": [
+    "Beispiele für gute und schlechte Fragen",
+    "Fragebogenvorlage auf Papier oder Umfragewerkzeug",
+    "Strichliste oder Tabellenkalkulation zur Auswertung"
+  ],
+  "gruppeMin": 4,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 60,
+  "technik": "t-keine",
+  "internet": false,
+  "termineMin": 2,
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Verbreitete Praxis in politischer Bildung und Statistikunterricht, gestützt auf das Modell des statistischen Untersuchungszyklus; keine kontrollierte Studie zur Methode selbst",
+      "quelle": "Wild & Pfannkuch 1999; Porst 2014 (Methodenlehre)",
+      "geltung": "Sekundarstufe und Hochschule, Sozialkunde, Geographie und Stochastik"
+    }
+  ],
+  "plot": {
+    "x": 0.25,
+    "y": 2.4
+  },
+  "qualitaetsrisiko": [
+    "Suggestive oder mehrdeutige Fragen liefern unbrauchbare Daten",
+    "Ergebnisse einer kleinen Gelegenheitsstichprobe werden verallgemeinert",
+    "Die Auswertung endet bei bunten Diagrammen ohne Bezug zur Fragestellung"
+  ],
+  "hinweis": "Anonym erheben, keine sensiblen personenbezogenen Daten abfragen und Befragungen außerhalb der Lerngruppe mit der Schulleitung abstimmen. Wenige, gut erprobte Fragen sind ergiebiger als ein langer Bogen.",
+  "variante": [
+    "Online-Umfrage mit einem datenschutzkonformen Werkzeug",
+    "Mündliche Kurzbefragung mit Strichliste in der Primarstufe",
+    "Vergleich der eigenen Ergebnisse mit einer veröffentlichten Erhebung"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-2"
+  ]
+}

@@ -1,0 +1,937 @@
+{
+  "kennung": "videoprojekt",
+  "name": "Videoprojekt",
+  "alternativnamen": [
+    "Filmprojekt",
+    "Videodreh"
+  ],
+  "kurzbeschreibung": "Kleingruppen planen mit einem Storyboard einen kurzen Film zu einem Unterrichtsthema (Reportage, Spielszene oder Interview), drehen und schneiden ihn und zeigen ihn der Klasse, die nach Kriterien Rückmeldung gibt.",
+  "status_2_1": "entwurf",
+  "suchfaehig": "nein",
+  "korrekturen": [],
+  "zusammenfuehrung": null,
+  "merkmale": [
+    {
+      "merkmal": "F14",
+      "wert": {
+        "min": 3,
+        "max": 30
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#gruppeMin/gruppeMax",
+      "kraft": "hart",
+      "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)"
+    },
+    {
+      "merkmal": "F37",
+      "wert": {
+        "art": "duration.active",
+        "min_s": 8100,
+        "max_s": 21600
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#dauerMin/dauerMax",
+      "kraft": "hart",
+      "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+    },
+    {
+      "merkmal": "F41",
+      "wert": {
+        "ressource": "geraet",
+        "je": "gruppe"
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#technik",
+      "kraft": "hart"
+    },
+    {
+      "merkmal": "F18",
+      "wert": "kleingruppe (kooperativ)",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#interaktion"
+    },
+    {
+      "merkmal": "F18",
+      "wert": "plenum (lernendengeleitet)",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#interaktion"
+    },
+    {
+      "merkmal": "F19",
+      "wert": "austausch",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#interaktion",
+      "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen"
+    },
+    {
+      "merkmal": "F24",
+      "wert": "repr.enactive",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#repraesentation"
+    },
+    {
+      "merkmal": "F24",
+      "wert": "repr.iconic",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#repraesentation"
+    },
+    {
+      "merkmal": "F24",
+      "wert": "repr.symbolic",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#repraesentation"
+    },
+    {
+      "merkmal": "F26",
+      "wert": "space.co_located",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#raumzeit"
+    },
+    {
+      "merkmal": "F27",
+      "wert": "timing.simultaneous",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#raumzeit"
+    },
+    {
+      "merkmal": "F48",
+      "wert": "knowledge.conceptual",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#aufgabe"
+    },
+    {
+      "merkmal": "F48",
+      "wert": "knowledge.procedural",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#aufgabe"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "legacy_learning_functions",
+        "wert_2_1": "anwendung"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#lernfunktion",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "legacy_learning_functions",
+        "wert_2_1": "verstehen"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#lernfunktion",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "legacy_learning_functions",
+        "wert_2_1": "konsolidierung"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#lernfunktion",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "icap",
+        "wert_2_1": "konstruktiv"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#engagement",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "icap",
+        "wert_2_1": "interaktiv"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#engagement",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "world_reference",
+        "wert_2_1": "gegenstand"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#weltbezug",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "world_reference",
+        "wert_2_1": "andere"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#weltbezug",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "world_reference",
+        "wert_2_1": "gesellschaft"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#weltbezug",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "guidance_profile",
+        "wert_2_1": "geleitet"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#anleitung",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "guidance_profile",
+        "wert_2_1": "offen"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#anleitung",
+      "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+    },
+    {
+      "merkmal": "F46",
+      "wert": {
+        "granularitaet": "sequence",
+        "reichweite_2_1": "r3"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#reichweite"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.organization",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#steuerung.organisation",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.path",
+        "modus": "authority.sole",
+        "halter": [
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#steuerung.lernweg",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.content",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#steuerung.inhalt",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.sole",
+        "halter": [
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#steuerung.sozial",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F17",
+      "wert": {
+        "bereich": "decision.assessment",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#steuerung.bewertung",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F18",
+      "wert": {
+        "groesse": {
+          "min": 3,
+          "max": 5
+        }
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#teamMin/teamMax",
+      "hinweis": "Größe der Arbeitsgruppe; bindet nur, wenn die Lehrkraft sie festlegt oder sie geprüft ist"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "differentiation_dimensions",
+        "wert": "diff.macro",
+        "wert_2_1": "makro"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#adaptivitaet",
+      "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "differentiation_dimensions",
+        "wert": "diff.product",
+        "wert_2_1": "diff-produkt"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#adaptivitaet",
+      "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "differentiation_dimensions",
+        "wert": "diff.process",
+        "wert_2_1": "diff-prozess"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#adaptivitaet",
+      "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "sequencing_patterns",
+        "wert": "seq.blocked",
+        "wert_2_1": "geblockt"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#sequenz"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "learning_states",
+        "wert": "state.concept_secured",
+        "wert_2_1": "konzept-gesichert",
+        "lage": "vorher"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#vorbedingung",
+      "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "learning_states",
+        "wert": "state.transfer_shown",
+        "wert_2_1": "transfer-gezeigt",
+        "lage": "nachher"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:videoprojekt.json#nachbedingung",
+      "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.plan",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.create",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.present",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F03",
+      "wert": "act.give_feedback",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F10",
+      "wert": "path.develop",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F20",
+      "wert": {
+        "condition": "positive_interdependence",
+        "mechanism": "ein gemeinsamer Film, der nur mit Regie, Kamera, Ton, Darstellung und Schnitt zusammen entsteht"
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F20",
+      "wert": {
+        "condition": "individual_responsibility",
+        "mechanism": "jede Person verantwortet eine im Storyboard festgehaltene Produktionsaufgabe"
+      },
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F30",
+      "wert": "evidence.work_sample",
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F31",
+      "wert": {
+        "source_ref": "peer",
+        "recipient_ref": "gruppe",
+        "target_ref": "film"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F33",
+      "wert": {
+        "no_follow_up": true,
+        "reason": "Rückmeldung nach der Vorführung; der Film wird in der Regel nicht mehr überarbeitet"
+      },
+      "rolle": "angebot",
+      "review": "unreviewed",
+      "status": "ki_geprueft",
+      "quelle": "ki_ergaenzung_2026-12-04",
+      "pruefung": "ki_pruefung_2026-12-04",
+      "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    }
+  ],
+  "vorschlaege_2_2": null,
+  "evidenz": [
+    {
+      "grad": "C",
+      "befund": "Generatives Lernen durch Erklären und Darstellen für andere ist gut belegt; zur Videoproduktion durch Lernende selbst liegen überwiegend Praxisberichte und kleinere Studien vor, keine belastbare kontrollierte Studienlage",
+      "geltung": "Sekundarstufe, Berufsbildung und Hochschule; Übertragung des Prinzips auf die Filmproduktion ist eine Annahme",
+      "quelle": "Fiorella & Mayer 2016; Schell 2003",
+      "richtung_vorschlag": "unklar",
+      "review": "unreviewed"
+    }
+  ],
+  "operativ": [
+    {
+      "variant_id": "videoprojekt",
+      "pattern_id": "videoprojekt",
+      "granularity": "sequence",
+      "source_refs": [
+        "repo:videoprojekt.json"
+      ],
+      "label": "Videoprojekt",
+      "facts": [
+        {
+          "key": "actions",
+          "value": [
+            {
+              "actor": "learners",
+              "action": "act.plan",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.create",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.present",
+              "object": "param:gegenstand"
+            },
+            {
+              "actor": "learners",
+              "action": "act.give_feedback",
+              "object": "param:gegenstand"
+            }
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "grouping",
+          "value": [
+            "austausch",
+            "kleingruppe-kooperativ",
+            "nur-gruppe",
+            "plenum-lernendengeleitet"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:videoprojekt.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "allowed_contexts",
+          "value": [
+            "praesenz",
+            "synchron"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:videoprojekt.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "methods",
+          "value": [
+            "funktion:anwendung",
+            "funktion:verstehen",
+            "funktion:konsolidierung",
+            "darstellung:enaktiv",
+            "darstellung:ikonisch",
+            "darstellung:symbolisch"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:videoprojekt.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "choice_options",
+          "value": [
+            "reihenfolge",
+            "thema"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04",
+            "repo:videoprojekt.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "ai_use",
+          "value": false,
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:videoprojekt.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "evidence_channels",
+          "value": [
+            "work_sample"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "ki_ergaenzung_2026-12-04",
+            "repo:videoprojekt.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "scope_complete",
+          "value": true,
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:videoprojekt.json"
+          ],
+          "coverage": "complete"
+        },
+        {
+          "key": "material_types",
+          "value": [
+            "geraet"
+          ],
+          "scope": {},
+          "state": "known",
+          "review": "unreviewed",
+          "source_refs": [
+            "repo:videoprojekt.json"
+          ],
+          "coverage": "complete"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "videoprojekt:zeit",
+          "key": "available_time_seconds",
+          "operator": "ge",
+          "expected": 8100,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:videoprojekt.json"
+          ]
+        },
+        {
+          "id": "videoprojekt:gruppe-max",
+          "key": "participants",
+          "operator": "le",
+          "expected": 30,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:videoprojekt.json"
+          ]
+        },
+        {
+          "id": "videoprojekt:gruppe-min",
+          "key": "participants",
+          "operator": "ge",
+          "expected": 3,
+          "force": "hard",
+          "scope": {},
+          "subject": "context",
+          "source_refs": [
+            "repo:videoprojekt.json"
+          ]
+        }
+      ],
+      "coverage": {
+        "key": "scope_complete",
+        "value": true,
+        "scope": {},
+        "state": "known",
+        "review": "unreviewed",
+        "source_refs": [
+          "methodendatenbank:3.0"
+        ],
+        "coverage": "complete"
+      },
+      "_vorbereitung": 45
+    }
+  ],
+  "kuration_offen": [
+    "Neu aufgenommen am 2026-12-04: Beschreibung von einer KI verfasst und von einer zweiten KI geprüft, fachlich noch nicht geprüft",
+    "F14 Obergrenze prüfen (Verdacht Standardwert)",
+    "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+    "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+  ],
+  "komposition": {
+    "konstitutiv": [],
+    "kernkomponenten_vorschlag": [
+      {
+        "kennung": "storyboard",
+        "name": "Storyboard mit Einstellungen, Text und Aufgabenverteilung vor dem Dreh",
+        "review": "unreviewed"
+      },
+      {
+        "kennung": "produktionsrollen",
+        "name": "Verteilte Aufgaben für Regie, Kamera, Ton, Darstellung und Schnitt",
+        "review": "unreviewed"
+      },
+      {
+        "kennung": "vorfuehrung",
+        "name": "Vorführung vor der Klasse mit Rückmeldung nach Kriterien",
+        "review": "unreviewed"
+      }
+    ],
+    "plaetze": [],
+    "rahmen": null,
+    "schritte_2_1": [
+      "Auftrag klären: Thema, Filmform, Länge (zwei bis vier Minuten), Kriterien und Regeln zu Bild- und Urheberrechten",
+      "In der Gruppe Inhalt recherchieren, Storyboard zeichnen, Texte schreiben und Aufgaben verteilen",
+      "Storyboard mit der Lehrkraft abstimmen, dann Einstellungen drehen und Ton aufnehmen",
+      "Material sichten, schneiden und bei Bedarf Titel und Ton ergänzen",
+      "Filme in der Klasse zeigen und nach den vereinbarten Kriterien fachlich und gestalterisch rückmelden"
+    ],
+    "variantennamen_2_1": [
+      "Film in einer einzigen Einstellung ohne Schnitt, wenn wenig Zeit ist",
+      "Straßenumfrage oder Interview mit schriftlicher Einwilligung der Befragten",
+      "Fremdsprachige Spielszene mit Untertiteln"
+    ]
+  },
+  "ki_kuration": {
+    "status": "ki_geprueft",
+    "review": "unreviewed",
+    "pruefung": "ki_pruefung_2026-12-04",
+    "pruefer": "KI (keine Fachperson, K-3)",
+    "baustein_3_2_2": {
+      "handlungen": [
+        "act.plan",
+        "act.create",
+        "act.present",
+        "act.give_feedback"
+      ],
+      "braucht": [
+        "cap.create_text",
+        "cap.see_visual",
+        "cap.hear_spoken",
+        "cap.digital_execution"
+      ],
+      "sozialform": [
+        "kleingruppe (kooperativ)",
+        "plenum (lernendengeleitet)"
+      ],
+      "gruppe": {
+        "min": 3,
+        "max": 30
+      },
+      "dauer": {
+        "min": 135,
+        "typisch": 270
+      },
+      "ressourcen": {
+        "geraet": {
+          "menge": 1,
+          "je": "gruppe"
+        },
+        "lokal:ruhige_ecke": {
+          "menge": 1,
+          "je": "gruppe"
+        },
+        "cap.visual_output": {
+          "menge": 1,
+          "je": "plan"
+        }
+      },
+      "granularitaet": "activity",
+      "produziert": [
+        {
+          "id": "film",
+          "reichweite": "gemeinsam"
+        }
+      ]
+    },
+    "schritte_3_2_5": [
+      {
+        "nr": 1,
+        "text": "Auftrag, Filmform, Länge, Kriterien und Regeln zu Bildrechten klären",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch",
+          "act.ask"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 2,
+        "text": "Inhalt recherchieren, Storyboard zeichnen, Texte schreiben und Aufgaben verteilen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate",
+          "act.plan",
+          "act.create",
+          "act.negotiate"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 3,
+        "text": "Storyboard abstimmen, Einstellungen drehen und Ton aufnehmen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create",
+          "act.present",
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 4,
+        "text": "Material sichten, schneiden und Titel oder Ton ergänzen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      },
+      {
+        "nr": 5,
+        "text": "Filme zeigen und nach den vereinbarten Kriterien Rückmeldung geben",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.listen_watch",
+          "act.give_feedback"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04"
+      }
+    ],
+    "suche_3_2_6": {
+      "zweck_bewertung": false,
+      "feine_lernhandlungen": []
+    }
+  },
+  "ergaenzung": {
+    "stand": "2026-12-04",
+    "grund": "Fehlte im Katalog (Abgleich mit einer Methodenliste von 500 Begriffen); Aufnahme entschieden von Jan Schachtschabel am 2026-12-04",
+    "verfasst": "KI (keine Fachperson)",
+    "pruefung": "ki_pruefung_2026-12-04"
+  }
+}

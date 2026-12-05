@@ -13788,6 +13788,939 @@
    "review": "unreviewed",
    "status": "ki_vorschlag",
    "quelle": "ki_typisierung_3.2.9"
+  },
+  "aktuelle-stunde": {
+   "kennung": "aktuelle-stunde",
+   "name": "Aktuelle Stunde",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutrales Ritual, dessen Schritte (vorstellen, einordnen, Gespräch leiten) selbst festlegen, was die Beteiligten tun; keine Phase wird mit einer anderen Methode gefüllt.",
+   "zwecke": [
+    "zweck.diskurs",
+    "zweck.orientierung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.diskurs": [
+     "Kern ist das kurze Gespräch über eine eingeordnete Nachricht (Diskurs); daneben verortet die Runde das Tagesgeschehen für die Klasse (Orientierung)."
+    ],
+    "zweck.orientierung": [
+     "Kern ist das kurze Gespräch über eine eingeordnete Nachricht (Diskurs); daneben verortet die Runde das Tagesgeschehen für die Klasse (Orientierung)."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 15,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "analogiebildung": {
+   "kennung": "analogiebildung",
+   "name": "Analogiebildung",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, die Schritte (Analogie bilden, zuordnen, Grenzen prüfen, rückübersetzen) legen fest, was die Lernenden tun.",
+   "zwecke": [
+    "zweck.erarbeitung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Die Analogie dient der Begriffsbildung an neuem Stoff; Ideenfindung wie bei der Synektik oder Übung sind in den Schritten nicht angelegt."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 20,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "argumentationsmap": {
+   "kennung": "argumentationsmap",
+   "name": "Argumentationsmap",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Lernenden tun; keine Phase wird mit einer anderen Methode gefüllt.",
+   "zwecke": [
+    "zweck.diskurs",
+    "zweck.erarbeitung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.diskurs": [
+     "Kern ist das Begründen und Abwägen von Standpunkten (Argumentation); daneben wird die Struktur eines Streitstands analysierend erschlossen. Eine Lernstandserhebung ist in den Schritten nicht angelegt."
+    ],
+    "zweck.erarbeitung": [
+     "Kern ist das Begründen und Abwägen von Standpunkten (Argumentation); daneben wird die Struktur eines Streitstands analysierend erschlossen. Eine Lernstandserhebung ist in den Schritten nicht angelegt."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 35,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "bewegungspause": {
+   "kennung": "bewegungspause",
+   "name": "Bewegungspause",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun.",
+   "zwecke": [
+    "zweck.einstieg"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.einstieg": [
+     "Aktivierung und Wiederherstellen der Aufmerksamkeit; nach der Überführungsregel gehören Energizer und Auflockerungsübungen zu Einstieg und Aktivierung, auch wenn sie mitten in der Stunde liegen."
+    ]
+   },
+   "ebene": "ebene.aufgabe",
+   "dauer_typisch_min": 4,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "black-box-experiment": {
+   "kennung": "black-box-experiment",
+   "name": "Black-Box-Experiment",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Themenneutrales Vorgehen, dessen Schritte (untersuchen, Modell bilden, Vorhersage testen, Modelle vergleichen) festlegen, was die Lernenden tun.",
+   "zwecke": [
+    "zweck.erarbeitung",
+    "zweck.erfahrung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Lernende erschließen den verborgenen Aufbau selbst und entdeckend und tun dies durch eigenes Experimentieren an der Box; Kleingruppe ist nur Sozialform."
+    ],
+    "zweck.erfahrung": [
+     "Lernende erschließen den verborgenen Aufbau selbst und entdeckend und tun dies durch eigenes Experimentieren an der Box; Kleingruppe ist nur Sozialform."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 40,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "digitale-messwerterfassung": {
+   "kennung": "digitale-messwerterfassung",
+   "name": "Digitale Messwerterfassung",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral innerhalb der Naturwissenschaften, die Schritte legen fest, was die Lernenden von der Messfrage bis zur Auswertung tun.",
+   "zwecke": [
+    "zweck.erfahrung",
+    "zweck.erarbeitung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erfahrung": [
+     "Lernende messen selbst an einem realen Vorgang (Erfahrung) und erschließen aus den Daten einen fachlichen Zusammenhang (Erarbeitung); die Arbeit im Team ist nur Sozialform."
+    ],
+    "zweck.erarbeitung": [
+     "Lernende messen selbst an einem realen Vorgang (Erfahrung) und erschließen aus den Daten einen fachlichen Zusammenhang (Erarbeitung); die Arbeit im Team ist nur Sozialform."
+    ]
+   },
+   "ebene": "ebene.stunde",
+   "dauer_typisch_min": 60,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "experteninterview": {
+   "kennung": "experteninterview",
+   "name": "Interview (Experten- oder Zeitzeugenbefragung)",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, und die Schritte (Leitfragen, Befragung, quellenkritische Auswertung) legen fest, was die Beteiligten tun.",
+   "zwecke": [
+    "zweck.erarbeitung",
+    "zweck.erfahrung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Lernende erschließen neue Inhalte durch eigenes Erheben und Auswerten (Erarbeitung) in der Begegnung mit einer realen Person (Erfahrung); die Vorbereitungsgruppen sind nur Sozialform, keine kooperative Struktur."
+    ],
+    "zweck.erfahrung": [
+     "Lernende erschließen neue Inhalte durch eigenes Erheben und Auswerten (Erarbeitung) in der Begegnung mit einer realen Person (Erfahrung); die Vorbereitungsgruppen sind nur Sozialform, keine kooperative Struktur."
+    ]
+   },
+   "ebene": "ebene.einheit",
+   "dauer_typisch_min": 135,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "forumtheater": {
+   "kennung": "forumtheater",
+   "name": "Forumtheater (nach Boal)",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun",
+   "zwecke": [
+    "zweck.erfahrung",
+    "zweck.anwendung",
+    "zweck.diskurs"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erfahrung": [
+     "Szenisches Erproben von Handlungsweisen in einer gespielten Konfliktsituation trägt Erfahrung und Anwendung; das Forum wägt die Versuche gemeinsam ab (Diskurs), neue Inhalte werden nicht erschlossen."
+    ],
+    "zweck.anwendung": [
+     "Szenisches Erproben von Handlungsweisen in einer gespielten Konfliktsituation trägt Erfahrung und Anwendung; das Forum wägt die Versuche gemeinsam ab (Diskurs), neue Inhalte werden nicht erschlossen."
+    ],
+    "zweck.diskurs": [
+     "Szenisches Erproben von Handlungsweisen in einer gespielten Konfliktsituation trägt Erfahrung und Anwendung; das Forum wägt die Versuche gemeinsam ab (Diskurs), neue Inhalte werden nicht erschlossen."
+    ]
+   },
+   "ebene": "ebene.stunde",
+   "dauer_typisch_min": 60,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "freihandexperiment": {
+   "kennung": "freihandexperiment",
+   "name": "Freihandexperiment",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Themenneutrales Vorgehen, dessen Schritte (zeigen, beobachten, beschreiben, Erklärungen sammeln) festlegen, was die Beteiligten tun.",
+   "zwecke": [
+    "zweck.einstieg",
+    "zweck.erarbeitung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.einstieg": [
+     "Das kurze Phänomen weckt Interesse und wirft eine Frage auf; Beschreiben und Erklärungsversuche sind der Beginn der Erarbeitung, eigenes Experimentieren der Lernenden ist nur eine Variante."
+    ],
+    "zweck.erarbeitung": [
+     "Das kurze Phänomen weckt Interesse und wirft eine Frage auf; Beschreiben und Erklärungsversuche sind der Beginn der Erarbeitung, eigenes Experimentieren der Lernenden ist nur eine Variante."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 15,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "fuenf-finger-feedback": {
+   "kennung": "fuenf-finger-feedback",
+   "name": "Fünf-Finger-Feedback",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutrale Feedbacktechnik, deren fünf Impulse und Auswertung vollständig festlegen, was die Beteiligten tun.",
+   "zwecke": [
+    "zweck.reflexion"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.reflexion": [
+     "Lernende blicken auf Stunde oder Einheit zurück und geben der Lehrkraft Rückmeldung; ein fachlicher Lernstand wird nicht erhoben."
+    ]
+   },
+   "ebene": "ebene.aufgabe",
+   "dauer_typisch_min": 10,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "gedankenexperiment": {
+   "kennung": "gedankenexperiment",
+   "name": "Gedankenexperiment",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Lernenden vom Szenario bis zur Folgerung tun.",
+   "zwecke": [
+    "zweck.erarbeitung",
+    "zweck.diskurs"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Lernende erschließen einen Zusammenhang durch eigenes Folgern (Erarbeitung) und begründen und prüfen ihre Folgerungen im Gespräch (Diskurs); Erfahrung trifft nicht zu, weil nichts real getan oder beobachtet wird."
+    ],
+    "zweck.diskurs": [
+     "Lernende erschließen einen Zusammenhang durch eigenes Folgern (Erarbeitung) und begründen und prüfen ihre Folgerungen im Gespräch (Diskurs); Erfahrung trifft nicht zu, weil nichts real getan oder beobachtet wird."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 25,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "gerichtssimulation": {
+   "kennung": "gerichtssimulation",
+   "name": "Gerichtssimulation",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: an keinen bestimmten Fall gebunden, und Rollen und Verhandlungsablauf legen fest, was die Beteiligten tun.",
+   "zwecke": [
+    "zweck.erfahrung",
+    "zweck.anwendung",
+    "zweck.diskurs"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erfahrung": [
+     "Simulation eines Verfahrens in Rollen (Erfahrung), in der Rechtsnormen auf einen Fall angewendet werden (Anwendung); das geregelte Streiten und Abwägen bis zum Urteil trägt Diskurs als dritten Zweck."
+    ],
+    "zweck.anwendung": [
+     "Simulation eines Verfahrens in Rollen (Erfahrung), in der Rechtsnormen auf einen Fall angewendet werden (Anwendung); das geregelte Streiten und Abwägen bis zum Urteil trägt Diskurs als dritten Zweck."
+    ],
+    "zweck.diskurs": [
+     "Simulation eines Verfahrens in Rollen (Erfahrung), in der Rechtsnormen auf einen Fall angewendet werden (Anwendung); das geregelte Streiten und Abwägen bis zum Urteil trägt Diskurs als dritten Zweck."
+    ]
+   },
+   "ebene": "ebene.block",
+   "dauer_typisch_min": 135,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "gespraechskreis": {
+   "kennung": "gespraechskreis",
+   "name": "Gesprächskreis",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutrales Ritual mit eigenem Ablauf (Kreis bilden, erzählen, planen oder zurückblicken); keine Kernphase muss mit einer anderen Methode gefüllt werden.",
+   "zwecke": [
+    "zweck.einstieg",
+    "zweck.organisation",
+    "zweck.reflexion"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.einstieg": [
+     "Hauptzweck ist Ankommen und Lernklima zu Tagesbeginn (Einstieg); als Routine mit Tagesplanung dient der Kreis der Lernorganisation, als Abschlusskreis dem Rückblick (Reflexion)."
+    ],
+    "zweck.organisation": [
+     "Hauptzweck ist Ankommen und Lernklima zu Tagesbeginn (Einstieg); als Routine mit Tagesplanung dient der Kreis der Lernorganisation, als Abschlusskreis dem Rückblick (Reflexion)."
+    ],
+    "zweck.reflexion": [
+     "Hauptzweck ist Ankommen und Lernklima zu Tagesbeginn (Einstieg); als Routine mit Tagesplanung dient der Kreis der Lernorganisation, als Abschlusskreis dem Rückblick (Reflexion)."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 15,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "heimexperiment": {
+   "kennung": "heimexperiment",
+   "name": "Heimexperiment",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, die Schritte legen vom Auftrag über den Versuch zu Hause bis zur Auswertung fest, was die Beteiligten tun.",
+   "zwecke": [
+    "zweck.erfahrung",
+    "zweck.erarbeitung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erfahrung": [
+     "Im Kern steht das eigene Experimentieren am Phänomen (Erfahrung); die Deutung der mitgebrachten Ergebnisse in der Stunde ist Erarbeitung."
+    ],
+    "zweck.erarbeitung": [
+     "Im Kern steht das eigene Experimentieren am Phänomen (Erfahrung); die Deutung der mitgebrachten Ergebnisse in der Stunde ist Erarbeitung."
+    ]
+   },
+   "ebene": "ebene.stunde",
+   "dauer_typisch_min": 60,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "kartierung": {
+   "kennung": "kartierung",
+   "name": "Kartierung",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, die Schritte legen von der Legende über die Erhebung bis zur Kartenauswertung fest, was die Lernenden tun.",
+   "zwecke": [
+    "zweck.erfahrung",
+    "zweck.erarbeitung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erfahrung": [
+     "Lernende erkunden einen realen Raum durch eigene Erhebung vor Ort (Erfahrung) und erschließen aus der Karte räumliche Muster (Erarbeitung); die Arbeitsteilung dient der Erhebung, nicht dem kooperativen Lernen als Zweck."
+    ],
+    "zweck.erarbeitung": [
+     "Lernende erkunden einen realen Raum durch eigene Erhebung vor Ort (Erfahrung) und erschließen aus der Karte räumliche Muster (Erarbeitung); die Arbeitsteilung dient der Erhebung, nicht dem kooperativen Lernen als Zweck."
+    ]
+   },
+   "ebene": "ebene.block",
+   "dauer_typisch_min": 150,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "klanggeschichte": {
+   "kennung": "klanggeschichte",
+   "name": "Klanggeschichte",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: an keine bestimmte Geschichte gebunden, und die Schritte (Klänge suchen, zuordnen, proben, aufführen) legen fest, was die Beteiligten tun.",
+   "zwecke": [
+    "zweck.gestaltung",
+    "zweck.erfahrung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.gestaltung": [
+     "Kern ist das Erfinden und Inszenieren einer Klanggestaltung (Gestaltung), getragen vom gemeinsamen Musizieren und Spielen (Erfahrung); die Gruppenphase ist nur Sozialform, keine kooperative Struktur."
+    ],
+    "zweck.erfahrung": [
+     "Kern ist das Erfinden und Inszenieren einer Klanggestaltung (Gestaltung), getragen vom gemeinsamen Musizieren und Spielen (Erfahrung); die Gruppenphase ist nur Sozialform, keine kooperative Struktur."
+    ]
+   },
+   "ebene": "ebene.stunde",
+   "dauer_typisch_min": 45,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "klassendiskussion": {
+   "kennung": "klassendiskussion",
+   "name": "Moderierte Klassendiskussion",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, die Schritte (Frage klären, moderiert diskutieren, bündeln) legen selbst fest, was die Beteiligten tun.",
+   "zwecke": [
+    "zweck.diskurs"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.diskurs": [
+     "Reine Diskussionsform: Standpunkte austauschen, begründen und abwägen; Erarbeitung oder Anwendung sind nicht eigens gedeckt."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 30,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "kriteriengeleitete-beobachtung": {
+   "kennung": "kriteriengeleitete-beobachtung",
+   "name": "Kriteriengeleitete Beobachtung",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Lernenden von der Frage über das Beobachten bis zur Deutung tun.",
+   "zwecke": [
+    "zweck.erarbeitung",
+    "zweck.erfahrung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Lernende erschließen Merkmale und Zusammenhänge angeleitet aus eigenen Befunden (Erarbeitung) und gewinnen diese am realen Objekt oder Vorgang selbst (Erfahrung)."
+    ],
+    "zweck.erfahrung": [
+     "Lernende erschließen Merkmale und Zusammenhänge angeleitet aus eigenen Befunden (Erarbeitung) und gewinnen diese am realen Objekt oder Vorgang selbst (Erfahrung)."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 30,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "laborfuehrerschein": {
+   "kennung": "laborfuehrerschein",
+   "name": "Laborführerschein",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: Anders als beim Stationenlernen ist festgelegt, was an jeder Station geschieht (Handgriffe üben und nachweisen); keine Phase wird erst mit einer anderen Methode gefüllt.",
+   "zwecke": [
+    "zweck.uebung",
+    "zweck.lernstand"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.uebung": [
+     "Kern ist das Einüben sicherer Handgriffe bis zur Beherrschung (Übung); die praktische Prüfung erhebt und bescheinigt den Stand (Lernstand)."
+    ],
+    "zweck.lernstand": [
+     "Kern ist das Einüben sicherer Handgriffe bis zur Beherrschung (Übung); die praktische Prüfung erhebt und bescheinigt den Stand (Lernstand)."
+    ]
+   },
+   "ebene": "ebene.stunde",
+   "dauer_typisch_min": 90,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "lernspiel": {
+   "kennung": "lernspiel",
+   "name": "Lernspiel",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: Das Spielprinzip ist themenneutral und legt mit Regeln und Spielzügen fest, was die Beteiligten tun; erst ein Spiel mit konkretem Kartensatz wäre ein ausgearbeiteter Plan.",
+   "zwecke": [
+    "zweck.uebung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.uebung": [
+     "Die Spielzüge verlangen das Abrufen und Einüben bekannten Stoffs; das Spiel ist Einkleidung, keine Erfahrung eines Sachverhalts, und die Gruppe ist nur Sozialform, keine kooperative Struktur."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 20,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "literaturkreis": {
+   "kennung": "literaturkreis",
+   "name": "Literaturkreis",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: an kein bestimmtes Buch gebunden, und die Schritte (wählen, abschnittsweise lesen, Rolle vorbereiten, Gespräch im Kreis) legen fest, was die Beteiligten tun.",
+   "zwecke": [
+    "zweck.erarbeitung",
+    "zweck.kooperation"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Das gemeinsame Erschließen und Deuten eines Buches ist Erarbeitung; die verteilten, wechselnden Gesprächsrollen sind eine kooperative Struktur und nicht bloß Sozialform."
+    ],
+    "zweck.kooperation": [
+     "Das gemeinsame Erschließen und Deuten eines Buches ist Erarbeitung; die verteilten, wechselnden Gesprächsrollen sind eine kooperative Struktur und nicht bloß Sozialform."
+    ]
+   },
+   "ebene": "ebene.einheit",
+   "dauer_typisch_min": 180,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "mathekonferenz": {
+   "kennung": "mathekonferenz",
+   "name": "Mathekonferenz",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 1 verneint: an das Fach Mathematik gebunden, aber nicht an ein Thema oder Material; Frage 3: die Schritte (vorstellen, nachvollziehen, vergleichen, festhalten) legen selbst fest, was die Beteiligten tun.",
+   "zwecke": [
+    "zweck.diskurs",
+    "zweck.erarbeitung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.diskurs": [
+     "Kern ist das Erklären, Begründen und Abwägen von Lösungswegen (Argumentation); dabei erschließen sich die Kinder weitere Strategien (Erarbeitung). Kooperation ist nicht gesetzt, weil die Gruppe kein arbeitsteiliges Produkt herstellt."
+    ],
+    "zweck.erarbeitung": [
+     "Kern ist das Erklären, Begründen und Abwägen von Lösungswegen (Argumentation); dabei erschließen sich die Kinder weitere Strategien (Erarbeitung). Kooperation ist nicht gesetzt, weil die Gruppe kein arbeitsteiliges Produkt herstellt."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 20,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "meldekette": {
+   "kennung": "meldekette",
+   "name": "Meldekette",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutrale Gesprächstechnik; die Regel legt vollständig fest, wie das Wort weitergegeben wird, und braucht keine weitere Methode.",
+   "zwecke": [
+    "zweck.diskurs"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.diskurs": [
+     "Die Technik verändert allein die Rederechtsverteilung im Gespräch, damit Lernende aufeinander eingehen; weitere Zwecke bringt erst der jeweilige Gesprächsanlass mit."
+    ]
+   },
+   "ebene": "ebene.aufgabe",
+   "dauer_typisch_min": 8,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "messreihe-auswertung": {
+   "kennung": "messreihe-auswertung",
+   "name": "Messreihe mit Datenauswertung",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Themenneutrales Vorgehen, dessen Schritte von der Messung bis zum formulierten Zusammenhang festlegen, was die Lernenden tun.",
+   "zwecke": [
+    "zweck.erfahrung",
+    "zweck.erarbeitung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erfahrung": [
+     "Lernende messen selbst und erschließen aus den eigenen Daten einen Zusammenhang; die Kleingruppe ist nur Sozialform, keine kooperative Struktur."
+    ],
+    "zweck.erarbeitung": [
+     "Lernende messen selbst und erschließen aus den eigenen Daten einen Zusammenhang; die Kleingruppe ist nur Sozialform, keine kooperative Struktur."
+    ]
+   },
+   "ebene": "ebene.stunde",
+   "dauer_typisch_min": 60,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "modellbildung": {
+   "kennung": "modellbildung",
+   "name": "Modellbildung und Modellkritik",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Themenneutrales Vorgehen, dessen Schritte (Modell entwerfen, Vorhersage ableiten, prüfen, Grenzen benennen) festlegen, was die Lernenden tun; der Prüfversuch ist Teil der Methode und kurz.",
+   "zwecke": [
+    "zweck.erarbeitung",
+    "zweck.anwendung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Lernende erschließen eine Erklärung selbst, indem sie ein Modell bilden, und wenden es an, wenn sie Vorhersagen ableiten und prüfen; Kleingruppe ist nur Sozialform."
+    ],
+    "zweck.anwendung": [
+     "Lernende erschließen eine Erklärung selbst, indem sie ein Modell bilden, und wenden es an, wenn sie Vorhersagen ableiten und prüfen; Kleingruppe ist nur Sozialform."
+    ]
+   },
+   "ebene": "ebene.stunde",
+   "dauer_typisch_min": 60,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "modellexperiment": {
+   "kennung": "modellexperiment",
+   "name": "Modellexperiment",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Themenneutrales Vorgehen, dessen Schritte (zuordnen, am Modell experimentieren, übertragen, Grenzen prüfen) festlegen, was die Lernenden tun.",
+   "zwecke": [
+    "zweck.erfahrung",
+    "zweck.erarbeitung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erfahrung": [
+     "Lernende experimentieren selbst an einem Stellvertreter und erschließen durch Übertragung und Modellkritik den Vorgang im Original; Kleingruppe ist nur Sozialform."
+    ],
+    "zweck.erarbeitung": [
+     "Lernende experimentieren selbst an einem Stellvertreter und erschließen durch Übertragung und Modellkritik den Vorgang im Original; Kleingruppe ist nur Sozialform."
+    ]
+   },
+   "ebene": "ebene.stunde",
+   "dauer_typisch_min": 45,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "peer-tutoring": {
+   "kennung": "peer-tutoring",
+   "name": "Peer-Tutoring",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, die Schritte legen mit Rollen, Korrekturroutine und Rollenwechsel fest, was die Beteiligten tun; keine Phase wird mit einer anderen Methode gefüllt.",
+   "zwecke": [
+    "zweck.uebung",
+    "zweck.kooperation"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.uebung": [
+     "Hauptzweck ist das Einüben bereits eingeführten Stoffs mit sofortiger Korrektur (Übung); feste, wechselnde Rollen und gegenseitige Korrektur sind eine kooperative Struktur und nicht bloß Sozialform (Kooperation). Neues wird nicht erschlossen."
+    ],
+    "zweck.kooperation": [
+     "Hauptzweck ist das Einüben bereits eingeführten Stoffs mit sofortiger Korrektur (Übung); feste, wechselnde Rollen und gegenseitige Korrektur sind eine kooperative Struktur und nicht bloß Sozialform (Kooperation). Neues wird nicht erschlossen."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 25,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "punktabfrage": {
+   "kennung": "punktabfrage",
+   "name": "Punktabfrage",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutrale Technik, deren Schritte (Optionen zeigen, punkten, auszählen) vollständig festlegen, was die Beteiligten tun.",
+   "zwecke": [
+    "zweck.organisation"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.organisation": [
+     "Die Abfrage dient der Auswahl und Priorisierung dessen, woran die Gruppe weiterarbeitet (Wahl und Vereinbarung); ein Lernstand wird nicht erhoben."
+    ]
+   },
+   "ebene": "ebene.aufgabe",
+   "dauer_typisch_min": 10,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "serious-game": {
+   "kennung": "serious-game",
+   "name": "Serious Game",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: Beschrieben ist das themenneutrale Vorgehen aus Auftrag, Spielphase und Auswertung; an ein bestimmtes Spiel gebunden wäre es ein ausgearbeiteter Plan.",
+   "zwecke": [
+    "zweck.erfahrung",
+    "zweck.erarbeitung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erfahrung": [
+     "Lernen durch eigenes Handeln im Spiel ist Hauptzweck (wie bei Computersimulation und Planspiel); in der Auswertung wird der Sachverhalt aus der Spielerfahrung erschlossen."
+    ],
+    "zweck.erarbeitung": [
+     "Lernen durch eigenes Handeln im Spiel ist Hauptzweck (wie bei Computersimulation und Planspiel); in der Auswertung wird der Sachverhalt aus der Spielerfahrung erschlossen."
+    ]
+   },
+   "ebene": "ebene.stunde",
+   "dauer_typisch_min": 45,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "stilleuebung": {
+   "kennung": "stilleuebung",
+   "name": "Stilleübung",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun.",
+   "zwecke": [
+    "zweck.einstieg"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.einstieg": [
+     "Ankommen und Sammeln vor einer Arbeitsphase (wie Fantasiereise und Energizer); Reflexion über das eigene Lernen findet nicht statt."
+    ]
+   },
+   "ebene": "ebene.aufgabe",
+   "dauer_typisch_min": 5,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "szenische-interpretation": {
+   "kennung": "szenische-interpretation",
+   "name": "Szenische Interpretation (nach Scheller)",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: an keinen bestimmten Text gebunden, und die Schritte (Rollenbiografie, Rollengespräch, Standbild, Szene, Auswertung am Text) legen selbst fest, was die Beteiligten tun; keine Kernphase bleibt offen.",
+   "zwecke": [
+    "zweck.erarbeitung",
+    "zweck.erfahrung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Ziel ist das Erschließen und Deuten eines Textes (Erarbeitung), der Weg dorthin ist szenisches Spiel in Rollen (Erfahrung); eine Übertragung auf andere Fälle ist nicht beschrieben."
+    ],
+    "zweck.erfahrung": [
+     "Ziel ist das Erschließen und Deuten eines Textes (Erarbeitung), der Weg dorthin ist szenisches Spiel in Rollen (Erfahrung); eine Übertragung auf andere Fälle ist nicht beschrieben."
+    ]
+   },
+   "ebene": "ebene.einheit",
+   "dauer_typisch_min": 180,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "umfrage": {
+   "kennung": "umfrage",
+   "name": "Umfrage mit Fragebogen",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, jede Phase legt fest, was die Lernenden tun (Fragebogen entwickeln, erheben, auswerten, darstellen); keine Kernphase wird erst mit einer anderen Methode gefüllt.",
+   "zwecke": [
+    "zweck.erarbeitung",
+    "zweck.erfahrung",
+    "zweck.anwendung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Lernende erschließen durch eine eigene Erhebung neue Befunde zu ihrer Frage (Erarbeitung), erheben dazu selbst bei realen Personen (Erfahrung) und wenden statistische Verfahren auf eigene Daten an (Anwendung); Teamarbeit ist nur Sozialform."
+    ],
+    "zweck.erfahrung": [
+     "Lernende erschließen durch eine eigene Erhebung neue Befunde zu ihrer Frage (Erarbeitung), erheben dazu selbst bei realen Personen (Erfahrung) und wenden statistische Verfahren auf eigene Daten an (Anwendung); Teamarbeit ist nur Sozialform."
+    ],
+    "zweck.anwendung": [
+     "Lernende erschließen durch eine eigene Erhebung neue Befunde zu ihrer Frage (Erarbeitung), erheben dazu selbst bei realen Personen (Erfahrung) und wenden statistische Verfahren auf eigene Daten an (Anwendung); Teamarbeit ist nur Sozialform."
+    ]
+   },
+   "ebene": "ebene.einheit",
+   "dauer_typisch_min": 225,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "versuchsplanung": {
+   "kennung": "versuchsplanung",
+   "name": "Experiment planen (Variablenkontrolle)",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Themenneutrales Vorgehen, dessen Schritte festlegen, was die Lernenden tun; die Durchführung des Versuchs gehört nicht mehr dazu.",
+   "zwecke": [
+    "zweck.anwendung",
+    "zweck.erarbeitung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.anwendung": [
+     "Lernende übertragen ihr Wissen auf ein Untersuchungsproblem und entwerfen dafür einen Plan; dabei erarbeiten sie die Variablenkontrolle als Verfahren. Kleingruppe ist nur Sozialform, keine kooperative Struktur."
+    ],
+    "zweck.erarbeitung": [
+     "Lernende übertragen ihr Wissen auf ein Untersuchungsproblem und entwerfen dafür einen Plan; dabei erarbeiten sie die Variablenkontrolle als Verfahren. Kleingruppe ist nur Sozialform, keine kooperative Struktur."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 30,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "versuchsprotokoll": {
+   "kennung": "versuchsprotokoll",
+   "name": "Versuchsprotokoll",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Themenneutrales Vorgehen mit festen Schritten, die sagen, was die Lernenden schreiben und tun; es begleitet ein Experiment, füllt aber keine seiner Phasen mit einer anderen Methode.",
+   "zwecke": [
+    "zweck.erarbeitung",
+    "zweck.lernstand"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.erarbeitung": [
+     "Das getrennte Festhalten von Beobachtung und Deutung und die Auswertung erschließen das Ergebnis des Versuchs; das fertige Protokoll dient als Arbeitsprobe für den Lernstand."
+    ],
+    "zweck.lernstand": [
+     "Das getrennte Festhalten von Beobachtung und Deutung und die Auswertung erschließen das Ergebnis des Versuchs; das fertige Protokoll dient als Arbeitsprobe für den Lernstand."
+    ]
+   },
+   "ebene": "ebene.phase",
+   "dauer_typisch_min": 30,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
+  },
+  "videoprojekt": {
+   "kennung": "videoprojekt",
+   "name": "Videoprojekt",
+   "klasse": "klasse.methode",
+   "klasse_grund": "Frage 3: themenneutral, und die Schritte (Storyboard, Dreh, Schnitt, Vorführung) legen fest, was die Beteiligten tun; keine Kernphase wird erst mit einer anderen Methode gefüllt.",
+   "zwecke": [
+    "zweck.gestaltung",
+    "zweck.kooperation",
+    "zweck.anwendung"
+   ],
+   "zweck_quelle": "ergaenzung",
+   "zweck_gruende": {
+    "zweck.gestaltung": [
+     "Kern ist die Medienproduktion (Gestaltung) in arbeitsteiligen Produktionsrollen (Kooperation); der Film überträgt Gelerntes in ein Produkt für ein Publikum (Anwendung), wie bei Podcast-Produktion und Stop-Motion-Erklärfilm."
+    ],
+    "zweck.kooperation": [
+     "Kern ist die Medienproduktion (Gestaltung) in arbeitsteiligen Produktionsrollen (Kooperation); der Film überträgt Gelerntes in ein Produkt für ein Publikum (Anwendung), wie bei Podcast-Produktion und Stop-Motion-Erklärfilm."
+    ],
+    "zweck.anwendung": [
+     "Kern ist die Medienproduktion (Gestaltung) in arbeitsteiligen Produktionsrollen (Kooperation); der Film überträgt Gelerntes in ein Produkt für ein Publikum (Anwendung), wie bei Podcast-Produktion und Stop-Motion-Erklärfilm."
+    ]
+   },
+   "ebene": "ebene.block",
+   "dauer_typisch_min": 270,
+   "ansatz": null,
+   "pattern": false,
+   "probleme": [],
+   "review": "unreviewed",
+   "status": "ki_vorschlag",
+   "quelle": "ki_ergaenzung_2026-12-04"
   }
  }
 }

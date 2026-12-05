@@ -1,0 +1,166 @@
+{
+  "status": "entwurf",
+  "kennung": "serious-game",
+  "name": "Serious Game",
+  "kurzbeschreibung": "Lernende spielen ein Computerspiel mit fachlichem Kern, verfolgen dabei einen Beobachtungsauftrag und werten Spielerfahrung und Sachbezug anschließend gemeinsam aus.",
+  "alternativname": [
+    "Digitales Lernspiel"
+  ],
+  "piktogramm": "digital",
+  "ansatz": [
+    "spiel-simulation",
+    "digital-ki"
+  ],
+  "fachbereich": [
+    "uebergreifend"
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Serious Game",
+      "url": "https://de.wikipedia.org/wiki/Serious_Game",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wouters, P., van Nimwegen, C., van Oostendorp, H. & van der Spek, E. D. (2013): A meta-analysis of the cognitive and motivational effects of serious games. Journal of Educational Psychology 105(2)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Clark, D. B., Tanner-Smith, E. E. & Killingsworth, S. S. (2016): Digital games, design, and learning: A systematic review and meta-analysis. Review of Educational Research 86(1)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Sitzmann, T. (2011): A meta-analytic examination of the instructional effectiveness of computer-based simulation games. Personnel Psychology 64(2)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "erwerb",
+    "verstehen",
+    "anwendung"
+  ],
+  "engagement": [
+    "aktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "gesellschaft"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "lehrkraft",
+    "sozial": "geteilt",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "mikro",
+    "diff-tempo"
+  ],
+  "feedback": [
+    "system",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-lehrkraft",
+    "formativ"
+  ],
+  "interaktion": [
+    "einzel",
+    "partner",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "distanz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator",
+    "coach",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "afb3",
+    "simulation"
+  ],
+  "sequenz": [],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "problem-erschlossen"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "fachlicher-spielkern",
+      "name": "Spielmechanik bildet den Sachverhalt ab: Wer gut spielt, muss fachlich richtig handeln"
+    },
+    {
+      "kennung": "beobachtungsauftrag",
+      "name": "Beobachtungsauftrag, der das Spielen auf den Sachbezug lenkt"
+    },
+    {
+      "kennung": "auswertung",
+      "name": "Auswertung: Spielerfahrung mit dem Sachverhalt abgleichen und die Vereinfachungen des Spielmodells benennen"
+    }
+  ],
+  "dauerMin": 30,
+  "dauerMax": 90,
+  "problem": "Zusammenhänge in Systemen und die Folgen eigener Entscheidungen bleiben im Unterricht abstrakt; ein Spiel ohne Auftrag und Auswertung bleibt dagegen Unterhaltung.",
+  "durchfuehrung": [
+    "Spiel vorab selbst durchspielen, Spielabschnitt festlegen und einen Beobachtungsauftrag formulieren",
+    "Kurz in Steuerung, Spielziel und Auftrag einführen",
+    "Allein oder zu zweit spielen und Beobachtungen zum Auftrag notieren",
+    "Spielerfahrungen im Plenum sammeln: Welche Entscheidungen hatten welche Folgen?",
+    "Mit dem Sachverhalt abgleichen: Was bildet das Spiel zutreffend ab, was vereinfacht oder verzerrt es?"
+  ],
+  "material": [
+    "Spiel (installiert oder im Browser, je nach Spiel mit Internetzugang)",
+    "Beobachtungsbogen",
+    "Kopfhörer bei Spielen mit Ton"
+  ],
+  "raumhinweis": "Raum mit einem Gerät je Person oder Paar",
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 60,
+  "technik": "t-geteilt",
+  "internet": false,
+  "variante": [
+    "Zu zweit an einem Gerät mit den Rollen Spielen und Protokollieren, Wechsel nach der Hälfte",
+    "Spielphase als Hausaufgabe, Auswertung im Unterricht",
+    "Die Lehrkraft spielt am Beamer, die Klasse entscheidet gemeinsam über die Spielzüge"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
+  ],
+  "hinweis": "Abgrenzung: In der Computersimulation und im virtuellen Labor variieren Lernende Parameter eines Modells ohne Spielziel; Gamification legt Spielelemente um gewöhnliche Aufgaben; das Planspiel arbeitet mit verhandelnden Rollen. Beim Serious Game trägt ein fertiges Spiel mit Spielziel, Regeln und Rückmeldung den Inhalt. Altersfreigabe, Datenschutz und Barrierefreiheit des Spiels vorab prüfen.",
+  "qualitaetsrisiko": [
+    "Ohne Auswertung bleibt die Spielerfahrung unverbunden mit dem Fachinhalt",
+    "Spielerfolg ist ohne fachliches Verständnis erreichbar (Ausprobieren, Klickmuster)",
+    "Bedienung und Technik verbrauchen die Lernzeit"
+  ],
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Metaanalysen finden kleine bis mittlere Lernvorteile digitaler Lernspiele gegenüber herkömmlichem Unterricht (Wouters et al. 2013: d etwa 0,29; Clark et al. 2016: g etwa 0,33). Die Effekte sind größer, wenn das Spiel mit anderen Unterrichtsformen verbunden und über mehrere Sitzungen gespielt wird.",
+      "quelle": "Wouters et al. 2013; Clark, Tanner-Smith & Killingsworth 2016; Sitzmann 2011",
+      "geltung": "Schule, Hochschule und berufliche Bildung; sehr unterschiedliche Spiele und Fächer",
+      "umstritten": "Große Streuung zwischen Spielen; ein Motivationsvorteil gegenüber herkömmlichem Unterricht ließ sich bei Wouters et al. nicht sichern"
+    }
+  ],
+  "plot": {
+    "x": 0.45,
+    "y": 2.2
+  }
+}

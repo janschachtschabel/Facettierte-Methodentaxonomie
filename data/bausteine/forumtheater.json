@@ -1,0 +1,161 @@
+{
+  "status": "entwurf",
+  "kennung": "forumtheater",
+  "name": "Forumtheater (nach Boal)",
+  "kurzbeschreibung": "Eine Gruppe spielt eine Konfliktszene mit schlechtem Ausgang; Zuschauende stoppen die Wiederholung, ersetzen die bedrängte Figur und erproben spielend andere Handlungsweisen, deren Wirkung gemeinsam ausgewertet wird.",
+  "alternativname": [
+    "Forumtheater",
+    "Theater der Unterdrückten"
+  ],
+  "piktogramm": "rolle",
+  "ansatz": [
+    "spiel-simulation",
+    "diskurs"
+  ],
+  "fachbereich": [
+    "aesthetik",
+    "gesellschaft"
+  ],
+  "raumbedarf": [
+    "stellflaeche"
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Forumtheater",
+      "url": "https://de.wikipedia.org/wiki/Forumtheater",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Boal, Augusto (1989): Theater der Unterdrückten. Übungen und Spiele für Schauspieler und Nicht-Schauspieler. Frankfurt am Main: Suhrkamp",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "problemloesen",
+    "anwendung",
+    "metakognition"
+  ],
+  "engagement": [
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "andere",
+    "gesellschaft",
+    "selbst"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lernende",
+    "inhalt": "geteilt",
+    "sozial": "geteilt",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "makro",
+    "diff-prozess"
+  ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "prozessebene",
+    "formativ"
+  ],
+  "interaktion": [
+    "kleingruppe-kooperativ",
+    "plenum-lernendengeleitet"
+  ],
+  "repraesentation": [
+    "enaktiv"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "einstellungen",
+    "prozeduren",
+    "afb3",
+    "schlecht-strukturiert",
+    "simulation"
+  ],
+  "sequenz": [],
+  "vorbedingung": [
+    "problem-erschlossen"
+  ],
+  "nachbedingung": [
+    "loesungsversuche",
+    "transfer-gezeigt",
+    "lernen-reflektiert"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "modellszene",
+      "name": "Modellszene mit ungelöstem Konflikt und schlechtem Ausgang"
+    },
+    {
+      "kennung": "einwechseln",
+      "name": "Stopp-Ruf und Einwechseln von Zuschauenden in die Szene"
+    },
+    {
+      "kennung": "spielleitung",
+      "name": "Spielleitung (Joker), die das Forum moderiert, ohne Lösungen zu bewerten"
+    }
+  ],
+  "dauerMin": 45,
+  "dauerMax": 90,
+  "problem": "Über Konflikte und Ungerechtigkeit wird meist nur geredet; ob eine Handlungsidee im Ernstfall trägt, zeigt sich erst, wenn man sie gegen Widerstand ausprobiert.",
+  "durchfuehrung": [
+    "Eine Spielgruppe entwickelt aus einer erlebten oder vorgegebenen Konfliktsituation eine kurze Szene, die für die bedrängte Figur schlecht ausgeht",
+    "Die Szene einmal vollständig vorspielen; die Spielleitung klärt mit dem Publikum, worin der Konflikt besteht",
+    "Die Szene wiederholen; Zuschauende rufen „Stopp“, übernehmen die bedrängte Figur und spielen ihre Idee aus, die übrigen Figuren bleiben bei ihrer Haltung",
+    "Nach jedem Eingriff kurz klären, was sich verändert hat und ob der Versuch realistisch war, dann den nächsten Vorschlag erproben",
+    "Rollen ablegen und im Plenum auswerten, welche Handlungsweisen tragen und wovon ihr Erfolg abhängt"
+  ],
+  "material": [
+    "Kurze Situationsbeschreibung oder gesammelte Konfliktfälle der Gruppe",
+    "Wenige Requisiten oder Stühle zur Markierung der Spielfläche"
+  ],
+  "raumhinweis": "Freie Spielfläche, Publikum im Halbkreis davor",
+  "gruppeMin": 8,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 6,
+  "vorbereitungMin": 20,
+  "technik": "t-keine",
+  "internet": false,
+  "variante": [
+    "Mehrere Kleingruppen entwickeln je eine Szene; das Forum wählt eine für die Bearbeitung aus",
+    "Zuschauende schlagen Lösungen nur vor, die Spielenden setzen sie um (Vorstufe bei großer Spielscheu)"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-2"
+  ],
+  "hinweis": "Ersetzt wird nur die bedrängte Figur, nicht die Gegenseite; sonst löst sich der Konflikt durch bloßes Wunschdenken auf. Anders als beim Rollenspiel steht die Szene fest, und das Publikum greift in das Spiel ein.",
+  "qualitaetsrisiko": [
+    "Die Gegenfiguren geben zu schnell nach, sodass unrealistische Lösungen als Erfolg erscheinen",
+    "Selbst erlebte Konflikte einzelner Lernender werden ohne Schutz und Verfremdung vor der Klasse ausgestellt",
+    "Die Spielleitung bewertet die Vorschläge selbst, statt das Publikum urteilen zu lassen"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Verbreitete Praxis in Theaterpädagogik, politischer Bildung und Gewaltprävention; Erfahrungsberichte und einzelne Evaluationen, keine belastbare kontrollierte Studienlage zur Methode selbst",
+      "quelle": "Boal 1989",
+      "geltung": "Sekundarstufe, Jugend- und Erwachsenenbildung; international"
+    }
+  ],
+  "plot": {
+    "x": 0.38,
+    "y": 2.85
+  }
+}

@@ -7,7 +7,9 @@
     "Unterrichtsgang",
     "Erkundung",
     "Feldstudie",
-    "Außerschulischer Lernort"
+    "Außerschulischer Lernort",
+    "Feldforschung",
+    "Betriebserkundung"
   ],
   "piktogramm": "experiment",
   "ansatz": [

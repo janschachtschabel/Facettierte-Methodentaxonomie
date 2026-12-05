@@ -1,0 +1,164 @@
+{
+  "status": "entwurf",
+  "kennung": "laborfuehrerschein",
+  "name": "Laborführerschein",
+  "kurzbeschreibung": "Lernende üben an Stationen den sicheren Umgang mit Brenner, Glasgeräten, Chemikalien oder Messgeräten und weisen ihn in einer kurzen praktischen Prüfung nach, bevor sie selbstständig experimentieren.",
+  "alternativname": [
+    "Geräteführerschein",
+    "Brennerführerschein"
+  ],
+  "piktogramm": "experiment",
+  "ansatz": [
+    "uebung",
+    "diagnose-feedback"
+  ],
+  "fachbereich": [
+    "nawi-technik",
+    "beruf-praxis"
+  ],
+  "raumbedarf": [
+    "fachausstattung"
+  ],
+  "quellen": [
+    {
+      "titel": "Kultusministerkonferenz: Richtlinie zur Sicherheit im Unterricht (RiSU)",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Deutsche Gesetzliche Unfallversicherung: DGUV Regel 113-018, Unterricht in Schulen mit gefährlichen Stoffen",
+      "quelltyp": "institution"
+    }
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "erwerb",
+    "konsolidierung",
+    "diagnose"
+  ],
+  "engagement": [
+    "aktiv"
+  ],
+  "weltbezug": [
+    "gegenstand"
+  ],
+  "anleitung": [
+    "explizit"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "geteilt",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "diff-tempo"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "bn-kriterial"
+  ],
+  "interaktion": [
+    "partner",
+    "kleingruppe-unstrukturiert"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "instrukteur",
+    "coach",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "psychomotorik",
+    "afb1",
+    "afb2",
+    "wohlstrukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "prozedur-gelaeufig",
+    "lernstand-diagnostiziert"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "stationen",
+      "name": "Übungsstationen zu je einer Handhabung"
+    },
+    {
+      "kennung": "pruefung",
+      "name": "Praktische Prüfung nach festen Kriterien"
+    },
+    {
+      "kennung": "freigabe",
+      "name": "Nachweis als Voraussetzung für selbstständiges Experimentieren"
+    }
+  ],
+  "dauerMin": 45,
+  "dauerMax": 135,
+  "problem": "Ohne sichere Handgriffe und Kenntnis der Regeln ist selbstständiges Experimentieren gefährlich, und die Sicherheitsbelehrung allein bleibt folgenlos.",
+  "durchfuehrung": [
+    "Sicherheitsregeln, Stationen und Prüfkriterien vorstellen und Handgriffe vormachen",
+    "An den Stationen jeden Handgriff nach Anleitung üben und auf dem Laufzettel abzeichnen",
+    "Sich im Paar anhand der Kriterien gegenseitig kontrollieren und korrigieren",
+    "Handgriffe einzeln in der praktischen Prüfung zeigen und Regeln erklären",
+    "Führerschein ausstellen oder die fehlende Station erneut üben und nachprüfen"
+  ],
+  "material": [
+    "Stationskarten mit bebilderter Anleitung",
+    "Geräte und ungefährliche Übungsstoffe je Station",
+    "Laufzettel und Prüfbogen mit Kriterien",
+    "Schutzbrillen",
+    "Führerschein-Vordruck"
+  ],
+  "raumhinweis": "Fachraum mit Gasanschluss, Wasser und Schutzausrüstung",
+  "gruppeMin": 4,
+  "gruppeMax": 30,
+  "teamMin": 2,
+  "teamMax": 3,
+  "vorbereitungMin": 90,
+  "technik": "t-keine",
+  "internet": false,
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Verbreitete Praxis im naturwissenschaftlichen Anfangsunterricht; keine kontrollierte Studie zur Methode selbst",
+      "quelle": "Praxisempfehlung im Rahmen der Sicherheitsunterweisung nach RiSU (Kultusministerkonferenz)",
+      "geltung": "Naturwissenschaftlicher Unterricht in Deutschland, vor allem Jahrgänge 5 bis 8"
+    }
+  ],
+  "plot": {
+    "x": 0.8,
+    "y": 1.5
+  },
+  "qualitaetsrisiko": [
+    "Der Laufzettel wird abgehakt, ohne dass der Handgriff sitzt",
+    "Die Prüfung fragt nur Regeln schriftlich ab statt die Ausführung zu beobachten",
+    "Der Nachweis wird einmal erworben und danach nie wieder aufgefrischt"
+  ],
+  "hinweis": "Der Führerschein ergänzt die vorgeschriebene Sicherheitsunterweisung, er ersetzt sie nicht. Die praktische Prüfung braucht Zeit je Person; Prüfstation parallel zu den Übungsstationen laufen lassen.",
+  "variante": [
+    "Nur ein Gerät, etwa Brenner oder Mikroskop",
+    "Maschinen- oder Werkzeugführerschein in Werkstatt und Technikunterricht",
+    "Stufenmodell mit Erweiterung in höheren Jahrgängen"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-3"
+  ]
+}

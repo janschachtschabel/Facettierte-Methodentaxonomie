@@ -12,7 +12,9 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HERE, '..', '..', '..', 'data');
 const F3 = loadFmt3Data(DATA);
 const D = loadFmtData(DATA);
-const alleAussagen = F3.methoden.flatMap((m) => m.merkmale.map((a) => ({ kennung: m.kennung, ...a })));
+// Zählungen der Lieferung: ohne die Ergänzungen der App (eigene Tests in fmt3/ergaenzungen.test.ts).
+const GELIEFERT = F3.methoden.filter((m) => !m.ergaenzung);
+const alleAussagen = GELIEFERT.flatMap((m) => m.merkmale.map((a) => ({ kennung: m.kennung, ...a })));
 
 describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
   it('lädt Version 3.2.9 und die Prüfsumme des Referenzpakets; Paket- und Datenversion der App sind 3.2.9', () => {
@@ -27,24 +29,39 @@ describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
 
   // Zusammenführungen Z1–Z3 (entschieden von Jan Schachtschabel am 2026-12-02; Z4 Cocktail-Party bleibt eigene Methode):
   // die gelieferten Methodendateien bleiben unverändert, der Lader markiert die aufgegangenen mit aufgegangenIn.
-  const AUFGEGANGEN = { partnerinterview: 'drei-schritt-interview', 'quellenkritik-check': 'quellenkritik-faktencheck', kopfstandmethode: 'reverse-brainstorming' };
+  // Dazu die Katalog-Dublette simulationsspiel-digital → planspiel-simulation-computer (Jan, 2026-12-04; nicht in der Lieferung).
+  const AUFGEGANGEN = {
+    partnerinterview: 'drei-schritt-interview',
+    'quellenkritik-check': 'quellenkritik-faktencheck',
+    kopfstandmethode: 'reverse-brainstorming',
+    'simulationsspiel-digital': 'planspiel-simulation-computer'
+  };
+  const ERGAENZUNGEN = (
+    JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'ergaenzungen', 'ergaenzungen.json'), 'utf8')) as { reihenfolge: string[] }
+  ).reihenfolge;
 
-  it('314 gelieferte Methodendateien, davon 3 aufgegangen, 311 Bausteine mit gleichen Kennungen; Reihenfolge wie im Kopf', () => {
+  it('314 gelieferte Methodendateien, davon 4 aufgegangen, und 35 Ergänzungen der App; Bausteine mit gleichen Kennungen; Reihenfolge wie im Kopf, dann die Ergänzungen', () => {
     const dateien = fs.readdirSync(path.join(DATA, 'fmt3', 'methoden')).filter((f) => f.endsWith('.json'));
     expect(dateien.length).toBe(314);
-    expect(F3.methoden.length).toBe(314);
+    expect(ERGAENZUNGEN.length).toBe(35);
+    expect(F3.methoden.length).toBe(314 + 35);
     const aufgegangen = F3.methoden.filter((m) => m.aufgegangenIn);
     expect(Object.fromEntries(aufgegangen.map((m) => [m.kennung, m.aufgegangenIn]))).toEqual(AUFGEGANGEN);
-    expect(D.bausteine.length).toBe(311);
+    expect(D.bausteine.length).toBe(310 + 35);
     expect(F3.methoden.filter((m) => !m.aufgegangenIn).map((m) => m.kennung).sort()).toEqual(D.bausteine.map((b) => b.kennung).sort());
-    expect(F3.methoden.map((m) => m.kennung)).toEqual(F3.kopf.reihenfolge);
+    expect(F3.methoden.map((m) => m.kennung)).toEqual([...F3.kopf.reihenfolge, ...ERGAENZUNGEN]);
   });
 
   it('aufgegangenIn nur für Kennungen aus weiterleitungen.json; die Zusammenführung der Lieferung stimmt damit überein', () => {
+    const app = (
+      JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'ergaenzungen', 'alternativnamen.json'), 'utf8')) as {
+        zusammenfuehrungen: Record<string, { behalten: string }>;
+      }
+    ).zusammenfuehrungen;
     for (const m of F3.methoden) {
       if (m.aufgegangenIn) {
         expect(D.weiterleitungen?.[m.kennung], m.kennung).toBe(m.aufgegangenIn);
-        expect(m.zusammenfuehrung?.behalten, m.kennung).toBe(m.aufgegangenIn);
+        expect(m.zusammenfuehrung?.behalten ?? app[m.kennung]?.behalten, m.kennung).toBe(m.aufgegangenIn);
       } else expect(D.weiterleitungen?.[m.kennung], m.kennung).toBeUndefined();
     }
   });
@@ -88,7 +105,7 @@ describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
 
   it('Datenbank 3.2.7: Lernhandlung (F03) bei 313 Methoden, alle neuen Aussagen ki_geprueft und unreviewed', () => {
     expect(F3.kopf.version).toBe('3.2.7');
-    expect(F3.methoden.filter((m) => m.merkmale.some((a) => a.merkmal === 'F03')).length).toBe(313);
+    expect(GELIEFERT.filter((m) => m.merkmale.some((a) => a.merkmal === 'F03')).length).toBe(313);
     const ki = alleAussagen.filter((a) => a.status === 'ki_geprueft');
     expect(ki.length).toBe(2196);
     expect(alleAussagen.every((a) => a.review === 'unreviewed')).toBe(true);
@@ -100,7 +117,7 @@ describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
 
   it('Suchfähigkeit 22 Pilot / 50 Vorschlag / 242 nein', () => {
     const z = { pilot: 0, vorschlag: 0, nein: 0 };
-    for (const m of F3.methoden) z[m.suchfaehig]++;
+    for (const m of GELIEFERT) z[m.suchfaehig]++;
     expect(z).toEqual({ pilot: 22, vorschlag: 50, nein: 242 });
     expect(F3.kopf.zaehlung.suchfaehig).toEqual(z);
   });
@@ -145,7 +162,7 @@ describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
   it('Bündel für die Web-App: alles außer operativ', () => {
     const b = baueFmt3Bundle(F3);
     // Aufgegangene Methoden führt die App nicht mehr.
-    expect(b.methoden.length).toBe(311);
+    expect(b.methoden.length).toBe(310 + 35);
     expect(b.methoden.some((m) => m.kennung in AUFGEGANGEN)).toBe(false);
     expect(b.methoden.every((m) => !('operativ' in m))).toBe(true);
     expect(b.methoden[0].merkmale).toEqual(F3.methoden.find((m) => m.kennung === b.methoden[0].kennung)!.merkmale);

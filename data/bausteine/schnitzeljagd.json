@@ -14,7 +14,11 @@
   "alternativname": [
     "Lernrallye",
     "EduBreakout",
-    "Scavenger Hunt"
+    "Scavenger Hunt",
+    "Escape Room",
+    "Breakout",
+    "Schatzsuche",
+    "QR-Code-Rallye"
   ],
   "reichweite": "r2",
   "dauerMin": 30,

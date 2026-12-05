@@ -1,0 +1,161 @@
+{
+  "status": "entwurf",
+  "kennung": "heimexperiment",
+  "name": "Heimexperiment",
+  "kurzbeschreibung": "Lernende führen zu Hause mit ungefährlichen Alltagsmaterialien einen Versuch durch, dokumentieren ihn mit Foto oder Protokoll und bringen ihre Ergebnisse zur gemeinsamen Auswertung in die Stunde ein.",
+  "alternativname": [
+    "Küchenexperiment",
+    "Hausexperiment"
+  ],
+  "piktogramm": "experiment",
+  "ansatz": [
+    "forschend"
+  ],
+  "fachbereich": [
+    "nawi-technik"
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Schülerexperiment",
+      "url": "https://de.wikipedia.org/wiki/Sch%C3%BClerexperiment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Freihandexperiment",
+      "url": "https://de.wikipedia.org/wiki/Freihandexperiment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Hilscher (Hrsg.) (2004): Physikalische Freihandexperimente. Aulis",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "orientierung",
+    "anwendung"
+  ],
+  "engagement": [
+    "aktiv",
+    "konstruktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "selbst"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "geteilt",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "lernende",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "diff-tempo",
+    "diff-produkt"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene"
+  ],
+  "interaktion": [
+    "einzel",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch",
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "distanz",
+    "asynchron",
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb1",
+    "afb2",
+    "authentisch"
+  ],
+  "sequenz": [],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "loesungsversuche",
+    "erstwissen-ungesichert"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "alltagsmaterial",
+      "name": "Ungefährliche, überall verfügbare Alltagsmaterialien"
+    },
+    {
+      "kennung": "dokumentation",
+      "name": "Dokumentation mit Foto oder Protokoll"
+    },
+    {
+      "kennung": "auswertung",
+      "name": "Gemeinsame Auswertung der mitgebrachten Ergebnisse in der Stunde"
+    }
+  ],
+  "dauerMin": 30,
+  "dauerMax": 90,
+  "problem": "Die Experimentierzeit im Unterricht ist knapp, und Phänomene bleiben ohne Bezug zum eigenen Alltag.",
+  "durchfuehrung": [
+    "Versuchsauftrag, Beobachtungsfrage und Sicherheitsregeln in der Stunde klären",
+    "Versuch zu Hause mit Alltagsmaterialien durchführen",
+    "Aufbau und Beobachtung mit Foto oder Protokoll festhalten",
+    "Ergebnisse in der Stunde vergleichen, Abweichungen klären und fachlich deuten"
+  ],
+  "material": [
+    "Schriftlicher Versuchsauftrag mit Materialliste und Sicherheitshinweisen",
+    "Alltagsmaterialien aus dem Haushalt",
+    "Protokollvorlage oder Abgabeort für Fotos"
+  ],
+  "gruppeMin": 1,
+  "gruppeMax": 40,
+  "vorbereitungMin": 30,
+  "technik": "t-keine",
+  "internet": false,
+  "termineMin": 2,
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Verbreitete fachdidaktische Praxis; keine kontrollierte Studie zur Methode selbst",
+      "quelle": "Praxisliteratur zu Freihand- und Hausexperimenten, z. B. Hilscher 2004",
+      "geltung": "Naturwissenschaftlicher Unterricht in Primar- und Sekundarstufe; deutschsprachige Praxisliteratur"
+    }
+  ],
+  "plot": {
+    "x": 0.4,
+    "y": 1.9
+  },
+  "qualitaetsrisiko": [
+    "Versuch wird zu Hause ohne Beobachtungsfrage abgearbeitet und im Unterricht nicht ausgewertet",
+    "Material oder Unterstützung fehlen in einzelnen Haushalten, sodass Lernende ohne Ergebnis kommen",
+    "Ein Versuch ist ohne Aufsicht nicht sicher genug"
+  ],
+  "hinweis": "Nur Versuche ohne offenes Feuer, ätzende Stoffe und Netzspannung wählen und den Auftrag vorher selbst mit Haushaltsmitteln erproben. Wer zu Hause nicht experimentieren kann, braucht eine Ersatzmöglichkeit in der Schule.",
+  "variante": [
+    "Langzeitversuch über mehrere Tage, etwa Keimung oder Kristallzucht",
+    "Abgabe als kurzes Video statt Protokoll",
+    "Versuch zu zweit mit geteilter Dokumentation"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
+  ]
+}

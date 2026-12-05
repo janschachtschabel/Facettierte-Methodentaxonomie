@@ -1,0 +1,159 @@
+{
+  "status": "entwurf",
+  "kennung": "klanggeschichte",
+  "name": "Klanggeschichte",
+  "kurzbeschreibung": "Lernende vertonen eine Geschichte mit Instrumenten, Stimme und Alltagsgegenständen, ordnen Figuren, Orten und Ereignissen passende Klänge zu und führen die Geschichte gemeinsam auf, um Klangeigenschaften bewusst zu wählen und aufeinander zu hören.",
+  "alternativname": [
+    "Verklanglichung",
+    "Geschichte vertonen"
+  ],
+  "piktogramm": "kreativ",
+  "ansatz": [
+    "kreativ",
+    "spiel-simulation"
+  ],
+  "fachbereich": [
+    "aesthetik"
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Orff-Schulwerk",
+      "url": "https://de.wikipedia.org/wiki/Orff-Schulwerk",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Orff, Carl; Keetman, Gunild (1950 bis 1954): Orff-Schulwerk. Musik für Kinder. 5 Bände. Mainz: Schott",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Fuchs, Mechtild (Hrsg.) (2010): Musik in der Grundschule neu denken, neu gestalten. Theorie und Praxis eines aufbauenden Musikunterrichts. Esslingen: Helbling",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r2",
+  "lernfunktion": [
+    "anwendung",
+    "verstehen"
+  ],
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "andere"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "geteilt",
+    "bewertung": "geteilt"
+  },
+  "adaptivitaet": [
+    "makro",
+    "diff-produkt",
+    "udl"
+  ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ"
+  ],
+  "interaktion": [
+    "kleingruppe-unstrukturiert",
+    "plenum-lehrergeleitet"
+  ],
+  "repraesentation": [
+    "enaktiv",
+    "ikonisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator",
+    "coach",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "psychomotorik",
+    "afb2",
+    "afb3"
+  ],
+  "sequenz": [],
+  "vorbedingung": [],
+  "nachbedingung": [
+    "konzept-gesichert"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "klangzuordnung",
+      "name": "Begründete Zuordnung von Klängen zu Figuren, Orten und Ereignissen"
+    },
+    {
+      "kennung": "einsatzregel",
+      "name": "Verabredete Einsätze über Erzähltext, Zeichen oder grafische Notation"
+    },
+    {
+      "kennung": "auffuehrung",
+      "name": "Gemeinsame Aufführung mit Erzählstimme und anschließendem Hörgespräch"
+    }
+  ],
+  "dauerMin": 25,
+  "dauerMax": 60,
+  "problem": "Kinder nutzen Instrumente oft nur zum lauten Ausprobieren; wie Klangfarbe, Lautstärke, Tempo und Tonhöhe etwas ausdrücken, wird ohne Anlass zum gezielten Gestalten nicht erfahrbar.",
+  "durchfuehrung": [
+    "Geschichte vorlesen oder erzählen; gemeinsam Figuren, Orte und Ereignisse sammeln, die klingen sollen",
+    "Instrumente, Stimme und Gegenstände ausprobieren und zu jeder Stelle einen passenden Klang suchen",
+    "Klänge vorstellen, Auswahl begründen und festlegen; Einsätze im Text markieren oder mit Zeichen notieren",
+    "Geschichte mit Erzählstimme und Klängen proben; Lautstärke, Tempo und Pausen abstimmen",
+    "Klanggeschichte aufführen, im Hörgespräch auswerten und bei Bedarf mit geänderten Klängen wiederholen"
+  ],
+  "material": [
+    "Kurze Geschichte, Gedicht oder Bilderbuch",
+    "Orff-Instrumente, kleine Schlaginstrumente oder klingende Alltagsgegenstände",
+    "Papier und Stifte für Klangzeichen"
+  ],
+  "raumhinweis": "Sitzkreis mit Instrumenten in der Mitte; für Gruppenphasen etwas Abstand zwischen den Gruppen",
+  "gruppeMin": 4,
+  "gruppeMax": 30,
+  "vorbereitungMin": 15,
+  "technik": "t-keine",
+  "internet": false,
+  "variante": [
+    "Kleingruppen vertonen je einen Abschnitt, die Abschnitte werden zur ganzen Geschichte zusammengesetzt",
+    "Die Geschichte wird ohne Erzähltext nur mit Klängen gespielt, die Zuhörenden erraten den Ablauf",
+    "Aufnahme als Hörspiel"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110"
+  ],
+  "hinweis": "Ein Stoppzeichen und feste Ablageplätze für Instrumente vorab vereinbaren. Die Methode braucht keinen Musikraum; Stimme, Körperklänge und Alltagsgegenstände genügen. Im Unterschied zur Bodypercussion wird kein vorgegebenes rhythmisches Muster geübt, sondern eine eigene Klanggestaltung zu einer Vorlage erfunden.",
+  "qualitaetsrisiko": [
+    "Geräuschkulisse ohne Auswahl: alle spielen gleichzeitig, ohne aufeinander zu hören",
+    "Die Lehrkraft gibt die Klänge vor, sodass nichts mehr zu gestalten bleibt",
+    "Begehrte Instrumente gehen immer an dieselben Kinder"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Verbreitete Praxis der elementaren Musikpädagogik und des Musikunterrichts der Grundschule; keine kontrollierte Studie zur Methode selbst",
+      "quelle": "Orff & Keetman 1950 bis 1954; Fuchs 2010",
+      "geltung": "Elementarbereich und Primarstufe, Musik und fächerverbindend mit Deutsch"
+    }
+  ],
+  "plot": {
+    "x": 0.48,
+    "y": 2.4
+  }
+}

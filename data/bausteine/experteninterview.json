@@ -1,0 +1,174 @@
+{
+  "status": "entwurf",
+  "kennung": "experteninterview",
+  "name": "Interview (Experten- oder Zeitzeugenbefragung)",
+  "kurzbeschreibung": "Lernende bereiten Leitfragen vor, befragen eine sachkundige Person oder einen Zeitzeugen und werten die Aussagen quellenkritisch aus, um Wissen und Sichtweisen aus erster Hand zu gewinnen und einzuordnen.",
+  "alternativname": [
+    "Interview",
+    "Expertenbefragung",
+    "Zeitzeugengespräch"
+  ],
+  "piktogramm": "dialog",
+  "ansatz": [
+    "forschend",
+    "diskurs"
+  ],
+  "fachbereich": [
+    "gesellschaft",
+    "uebergreifend"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Oral History",
+      "url": "https://de.wikipedia.org/wiki/Oral_History",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Zeitzeuge",
+      "url": "https://de.wikipedia.org/wiki/Zeitzeuge",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Henke-Bockschatz, Gerhard (2014): Oral History im Geschichtsunterricht. Schwalbach am Taunus: Wochenschau Verlag",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Gläser, Jochen; Laudel, Grit (2010): Experteninterviews und qualitative Inhaltsanalyse. 4. Auflage. Wiesbaden: VS Verlag",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "reichweite": "r3",
+  "lernfunktion": [
+    "erwerb",
+    "verstehen",
+    "anwendung"
+  ],
+  "engagement": [
+    "konstruktiv",
+    "interaktiv"
+  ],
+  "weltbezug": [
+    "gegenstand",
+    "andere",
+    "gesellschaft"
+  ],
+  "anleitung": [
+    "geleitet"
+  ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "geteilt",
+    "sozial": "geteilt",
+    "bewertung": "lehrkraft"
+  },
+  "adaptivitaet": [
+    "makro",
+    "diff-prozess"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "prozessebene",
+    "formativ"
+  ],
+  "interaktion": [
+    "kleingruppe-unstrukturiert",
+    "plenum-lernendengeleitet"
+  ],
+  "repraesentation": [
+    "symbolisch"
+  ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
+  "rolle": [
+    "moderator",
+    "coach",
+    "ki-keine"
+  ],
+  "aufgabe": [
+    "fakten",
+    "konzepte",
+    "einstellungen",
+    "afb2",
+    "afb3",
+    "authentisch"
+  ],
+  "sequenz": [],
+  "vorbedingung": [
+    "vorwissen-aktiviert"
+  ],
+  "nachbedingung": [
+    "erstwissen-ungesichert"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "leitfragen",
+      "name": "Von den Lernenden vorbereitete Leitfragen auf der Grundlage von Vorwissen"
+    },
+    {
+      "kennung": "befragung",
+      "name": "Befragung einer realen Person mit verteilten Aufgaben (Fragen, Nachfragen, Protokoll)"
+    },
+    {
+      "kennung": "quellenkritik",
+      "name": "Quellenkritische Auswertung: Aussagen ordnen, mit anderen Quellen abgleichen, Perspektive der Person benennen"
+    }
+  ],
+  "dauerMin": 60,
+  "dauerMax": 180,
+  "termineMin": 2,
+  "problem": "Schulbuchwissen bleibt abstrakt und aus zweiter Hand; Lernende erleben selten, wie man Wissen selbst bei Menschen erhebt und dass auch deren Auskünfte perspektivisch sind.",
+  "durchfuehrung": [
+    "Thema erarbeiten, Person auswählen und einladen; Ziel, Rahmen und Aufzeichnung mit ihr absprechen",
+    "In Gruppen Fragen sammeln, zu einem Leitfaden ordnen und Aufgaben für Begrüßung, Fragen, Nachfragen und Protokoll verteilen",
+    "Befragung führen: offene Fragen stellen, zuhören, nachfragen, mitschreiben oder mit Einwilligung aufzeichnen",
+    "Aussagen zusammenfassen und ordnen: Was wurde berichtet, was bewertet, was blieb offen?",
+    "Aussagen mit Vorwissen und anderen Quellen vergleichen, Standpunkt und Interessen der Person benennen und Ergebnisse festhalten"
+  ],
+  "material": [
+    "Leitfaden mit Fragen",
+    "Protokollbogen; Aufnahmegerät nur mit Einwilligung",
+    "Hintergrundmaterial zur Vorbereitung und für den Quellenvergleich"
+  ],
+  "gruppeMin": 2,
+  "gruppeMax": 60,
+  "vorbereitungMin": 90,
+  "technik": "t-keine",
+  "internet": false,
+  "variante": [
+    "Befragung per Videokonferenz, wenn die Person nicht anreisen kann",
+    "Kleingruppen befragen verschiedene Personen außerhalb der Schule und vergleichen die Ergebnisse",
+    "Arbeit mit aufgezeichneten Zeitzeugeninterviews, wenn keine Zeitzeugen mehr befragt werden können"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
+  ],
+  "hinweis": "Die Auswertung gehört zur Methode: Zeitzeugen berichten Erinnerungen, Fachleute vertreten oft eine Einrichtung oder ein Interesse. Im Unterschied zum Partnerinterview und zum Drei-Schritt-Interview, bei denen Lernende einander befragen, wird hier eine außenstehende Person als Quelle befragt.",
+  "qualitaetsrisiko": [
+    "Die Person hält einen Vortrag, weil Fragen fehlen oder nicht gestellt werden",
+    "Die Aussagen werden als Tatsachen übernommen; die Glaubwürdigkeit des persönlichen Berichts verdrängt die Quellenkritik",
+    "Die Auswertung entfällt aus Zeitmangel"
+  ],
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "In Geschichts- und Politikdidaktik sowie in der Berufsorientierung breit beschriebene Praxis; Erfahrungsberichte und einzelne empirische Arbeiten zu Zeitzeugengesprächen, keine kontrollierte Studie zur Wirkung der Methode selbst",
+      "quelle": "Henke-Bockschatz 2014",
+      "geltung": "Sekundarstufe und Berufsbildung, deutschsprachiger Raum",
+      "umstritten": "In der Geschichtsdidaktik wird diskutiert, dass die Wirkung des persönlichen Berichts die kritische Distanz der Lernenden erschwert"
+    }
+  ],
+  "plot": {
+    "x": 0.46,
+    "y": 2.3
+  }
+}

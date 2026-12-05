@@ -3,7 +3,8 @@
   "name": "Museumsgang mit Kriterien-Feedback (Structured Gallery Walk)",
   "kurzbeschreibung": "Ausstellung von Gruppen- oder Einzelprodukten im Raum mit strukturiertem Rundgang, kriteriengeleiteten Feedback-Notizen und anschließender Überarbeitungsrunde.",
   "alternativname": [
-    "Galerierundgang"
+    "Galerierundgang",
+    "Ausstellungsmethode"
   ],
   "status": "entwurf",
   "piktogramm": "stationen",

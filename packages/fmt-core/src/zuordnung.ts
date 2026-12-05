@@ -2930,13 +2930,23 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       if (zeitAngenommen) res.annahmen = [...(res.annahmen || []), zeitAnnahme];
       // A chain guessed from a verb that the frame cannot fill (e.g. too few people) gives way to the general concept chain.
       const general = chains.get('konzeptaufbau');
-      if (chainGuessed && general && !res.pruefung?.gueltig) {
+      // A step that only a method of another subject fills counts as not planned (a hands-on physics demo is no opener
+      // for a history lesson); the general chain gets its chance, and the guessed chain stays if that is no better.
+      const fremdBesetzt = (r: typeof res) =>
+        given(a.fachbereich) &&
+        (r.schritte || []).some((s) => {
+          const b = blocks.get(s.baustein);
+          const fb = b?.fachbereich || [];
+          return !!b && !currentMentions.has(b.kennung) && fb.length > 0 && !fb.includes(String(a.fachbereich)) && !fb.includes('uebergreifend');
+        });
+      if (chainGuessed && general && (!res.pruefung?.gueltig || fremdBesetzt(res))) {
         const tried = ketten[0].label;
         const retry = ablauf(a, general);
-        if (retry.pruefung?.gueltig) {
-          res = Object.assign(retry, {
-            annahmen: [...(retry.annahmen || []), `Ablauf „${tried}“ war mit diesem Rahmen nicht vollständig planbar; stattdessen „${general.label}“.`]
-          });
+        if (retry.pruefung?.gueltig && !(res.pruefung?.gueltig && fremdBesetzt(retry))) {
+          const grund = res.pruefung?.gueltig
+            ? `Ablauf „${tried}“ ließ sich hier nur mit einer Methode eines anderen Fachs füllen`
+            : `Ablauf „${tried}“ war mit diesem Rahmen nicht vollständig planbar`;
+          res = Object.assign(retry, { annahmen: [...(retry.annahmen || []), `${grund}; stattdessen „${general.label}“.`] });
           ketten = [general];
         }
       }

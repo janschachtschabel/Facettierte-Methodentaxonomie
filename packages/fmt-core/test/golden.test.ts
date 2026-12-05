@@ -182,12 +182,14 @@ describe('Stundenart aus dem Text', () => {
     expect(chainOf('Einführungsphase Mathe: Ableitungen üben, 90 Minuten')).toBe('prozedur');
   });
 
-  it('eine geratene Kette, die der Rahmen nicht füllen kann, weicht dem Konzeptaufbau', () => {
+  it('eine geratene Kette, die der Rahmen nur mit fachfremden Methoden füllt, weicht dem Konzeptaufbau und sagt den Grund', () => {
+    // Mit zwei Lernenden füllt die geratene Kette einen Schritt nur mit dem Freihandexperiment (Naturwissenschaften).
     const r = M.zuordnen({ text: 'Geschichte Klasse 9 Weimarer Republik diskutieren, 45 Minuten, 2 Schüler' });
     expect(r.modus).toBe('ablauf');
     if (r.modus === 'ablauf') {
       expect(r.pruefung?.gueltig).toBe(true);
-      expect((r.annahmen || []).some((x) => x.includes('nicht vollständig planbar'))).toBe(true);
+      expect(r.annahmen).toContainEqual(expect.stringMatching(/nur mit einer Methode eines anderen Fachs füllen; stattdessen „/));
+      expect((r.schritte || []).map((s) => s.baustein)).not.toContain('freihandexperiment');
     }
   });
 

@@ -59,7 +59,10 @@ export function typAnzahlen(methoden: Iterable<Typisierung3>, feld: TypFilterFel
   return z;
 }
 
-/** Herkunft eines Zwecks in Klartext: aus Merkmalen abgeleitet, von der KI mit Grund korrigiert oder an der Beschreibung nachgeprüft. */
+/**
+ * Herkunft eines Zwecks in Klartext: aus Merkmalen abgeleitet, von der KI mit Grund korrigiert, an der Beschreibung
+ * nachgeprüft oder bei der Aufnahme einer neuen Methode (Ergänzung der App) festgelegt.
+ */
 export const zweckQuelleKlartext = (q: string): string =>
   q === 'korrigiert'
     ? 'von einer KI nachgebessert'
@@ -67,4 +70,6 @@ export const zweckQuelleKlartext = (q: string): string =>
       ? 'aus den Merkmalen der Methode abgeleitet'
       : q === 'nachgeprueft'
         ? 'von einer KI an der Methodenbeschreibung nachgeprüft und korrigiert'
-        : q;
+        : q === 'ergaenzung'
+          ? 'von einer KI bei der Aufnahme der Methode festgelegt'
+          : q;
