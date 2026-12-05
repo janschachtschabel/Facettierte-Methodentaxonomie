@@ -16,9 +16,11 @@
     "@fastify/rate-limit": "^10.2.0",
     "@fastify/static": "^10.1.12",
     "@fmt/core": "1.0.0",
+    "@huggingface/tokenizers": "^0.2.0",
     "@modelcontextprotocol/sdk": "^1.12.0",
     "ajv": "^8.17.1",
     "fastify": "^5.2.1",
+    "onnxruntime-node": "^1.30.0",
     "zod": "^4.6.7"
   }
 }

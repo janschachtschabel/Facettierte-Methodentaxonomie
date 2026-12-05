@@ -80,6 +80,17 @@ docker compose restart fmt
 
 Nach dem Neustart meldet `GET /api/v1/meta` automatisch `"embeddingsEngine": "hybrid-model2vec"`.
 
+### 5. Optional: Kontextuelles E5-Embedding (ONNX) aktivieren
+
+`multilingual-e5-small` (MIT) liest Zielart und passende Methoden aus dem Satzzusammenhang, für REST-Plan und Baukasten (`POST /api/v1/textsignale`). Es läuft über ONNX Runtime im Server und hat Vorrang vor Model2Vec. Variante über `FMT_E5_DTYPE`: `fp32` (Standard, ca. 470 MB) oder `q8` (ca. 120 MB).
+
+```bash
+docker compose exec fmt node scripts/download-e5.mjs
+docker compose restart fmt
+```
+
+Danach meldet `GET /api/v1/meta` `"embeddingsEngine": "e5"`. Lokal berechnet `npm run build:e5` die Vektoren für Zielarten, Methoden und alle Vokabelwerte vor (`dist-data/e5-vektoren.<variante>.json`); ohne Datei rechnet der Server sie beim Start selbst.
+
 ---
 
 ## Installation & Nutzung ohne Docker (Node.js)
@@ -176,6 +187,8 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 
 | Variable | Standardwert | Beschreibung |
 |---|---|---|
+| `FMT_E5_MODEL_DIR` | `./models/multilingual-e5-small` (Docker: `/app/models/multilingual-e5-small`) | Verzeichnis für das optionale E5-Modell (`npm run download:e5`). Mit `none` abschaltbar. |
+| `FMT_E5_DTYPE` | `fp32` | Variante des E5-Modells: `fp32` oder `q8`. |
 | `FMT_M2V_MODEL_DIR` | `./models/m2v-qwen3-4b-256-edu` (Docker: `/app/models/m2v-qwen3-4b-256-edu`) | Verzeichnis für das optionale statische Model2Vec-Modell (`npm run download:m2v`). Mit `none` explizit abschaltbar (Fallback: `hybrid-bm25-trigram`). |
 | `FMT_DATA_DIR` | `<repo>/dist-data` | Abweichender Pfad zu den gebauten Katalog-Artefakten (gilt für Server und `mcp:stdio`). |
 | `FMT_WEB_DIR` | `<repo>/apps/web/dist` | Abweichender Pfad zum gebauten Frontend-Bundle. |
@@ -361,6 +374,8 @@ Die Planungswerkzeuge (`match_scenario` im Modus `ablauf`, `build_scenario_plan`
 | `npm run qualitaet:ausgang` | Vergleicht die Reihen 1 bis 3 mit dem Ausgangsstand `ausgang.json`; meldet nur Verschlechterungen |
 | `npm start` | Startet den gebauten Produktionsserver (`apps/server/dist/index.js`) |
 | `npm run mcp:stdio` | Startet den lokalen MCP-Server über `stdin`/`stdout` |
+| `npm run download:e5` | Lädt optional `Xenova/multilingual-e5-small` (ONNX) nach `models/` |
+| `npm run build:e5` | Berechnet die E5-Vektoren für Zielarten, Methoden und Vokabelwerte vor |
 | `npm run download:m2v` | Lädt optional `JanSchachtschabel/m2v-qwen3-4b-256-edu` nach `models/` |
 | `npm run check:links` | Prüft alle freien Quellen-URLs der Methodendatenbank per HTTP |
 

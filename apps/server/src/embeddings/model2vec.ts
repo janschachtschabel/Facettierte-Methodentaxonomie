@@ -9,6 +9,7 @@ import {
   type SemanticMethodHit,
   type SemanticScaleClassification
 } from '@fmt/core';
+import { methodenText, ZIELART_PROTOTYPEN } from './prototypen.js';
 
 // Precomputed IEEE-754 float16 -> float32 lookup table (65,536 entries, instant O(1) decode)
 const F16_TO_F32 = new Float32Array(65536);
@@ -143,71 +144,10 @@ export function loadModel2VecClassifier(modelDir: string, data: FmtData): Model2
   }));
   const scales: ScaleName[] = ['ansatz', 'lernfunktion', 'anleitung', 'engagement', 'interaktion', 'reichweite'];
 
-  const ZIELART_PROTOTYPES: Array<{ code: string; label: string; text: string }> = [
-    {
-      code: 'fakten',
-      label: 'Fakten & Begriffe',
-      text: 'Vokabeln lernen einprägen auswendig abrufen Fachbegriffe benennen Merkwissen Definitionen Grundwortschatz Daten Faktenwissen wiederholen'
-    },
-    {
-      code: 'konzepte',
-      label: 'Konzepte & Zusammenhänge',
-      text: 'verstehen Zusammenhänge erklären Begriff klären Systemverständnis Prinzip Ursache Wirkung Modell deuten Theorie einführen erarbeiten Grundlagen'
-    },
-    {
-      code: 'prozeduren',
-      label: 'Prozeduren & Üben',
-      text: 'üben trainieren festigen automatisieren Rechenverfahren lösen Aufgaben rechnen Rechtschreibung Grammatik anwenden Routine sicher beherrschen Wiederholung vor Klassenarbeit'
-    },
-    {
-      code: 'problemloesen',
-      label: 'Forschen & Problemlösen',
-      text: 'forschen entdecken experimentieren Versuch durchführen untersuchen Hypothese prüfen Phänomen beobachten Forschungsfrage Problem lösen knobeln analysieren'
-    },
-    {
-      code: 'bewegung',
-      label: 'Bewegung & praktische Fertigkeit',
-      text: 'Sport Sporthalle Schwimmbad Hallenbad turnen balancieren klettern tanzen werfen springen sägen löten bohren feilen nähen kochen backen schweißen werkeln'
-    },
-    {
-      code: 'kondition',
-      label: 'Kondition & Ausdauer',
-      text: 'Ausdauer Kraft Schnelligkeit Zirkeltraining Fitness Kondition Intervallmethode Dauermethode Pulskurve Parcours Laufen Sprint'
-    },
-    {
-      code: 'urteilen',
-      label: 'Urteilen & Diskutieren',
-      text: 'diskutieren debattieren argumentieren bewerten urteilen Stellung beziehen ethisches Dilemma abwägen Pro und Contra Streitfrage Perspektiven kritisieren reflektieren'
-    },
-    {
-      code: 'gestalten',
-      label: 'Gestalten & Produzieren',
-      text: 'gestalten erstellen produzieren malen zeichnen basteln komponieren Text schreiben Aufsatz Gedicht Plakat Podcast Video programmieren entwerfen kreativ entwickeln'
-    },
-    {
-      code: 'handlung',
-      label: 'Berufliche Handlung & Kommunikation',
-      text: 'berufliche Handlung Arbeitsauftrag Lernfeld Kundengespräch Beratungsgespräch Verkaufsgespräch Pflege Fallbearbeitung planen ausführen kontrollieren Rollenspiel Praxis Alltagssituation Dialog'
-    }
-  ];
-  const zielartVecs = ZIELART_PROTOTYPES.map((z) => ({ ...z, vec: encode(z.text) }));
+  const zielartVecs = ZIELART_PROTOTYPEN.map((z) => ({ ...z, vec: encode(z.text) }));
 
   // Only methods: a help (eintragsart hilfe) is never a method suggestion (Task D7).
-  const methodVecs = nurMethoden(data.bausteine).map((b) => ({
-    kennung: b.kennung,
-    name: b.name,
-    vec: encode(
-      [
-        b.name,
-        ...(b.alternativname || []),
-        b.kurzbeschreibung,
-        b.problem || '',
-        ...(b.fachbereich || []),
-        ...(b.ansatz || []),
-        ...(b.durchfuehrung || []).slice(0, 3)
-      ].join(' ')
-    )
-  }));
+  const methodVecs = nurMethoden(data.bausteine).map((b) => ({ kennung: b.kennung, name: b.name, vec: encode(methodenText(b)) }));
 
   const loadMs = Date.now() - t0;
 

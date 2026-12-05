@@ -19,6 +19,7 @@ import {
   pruefeAblauf
 } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
+import { holeTextsignale, mitTextsignalen, type Textsignale } from '../planner/textsignale.js';
 import { PartiturView } from '../components/PartiturView.js';
 import { VerlaufsplanView } from '../components/VerlaufsplanView.js';
 import { ScenarioStudioPanel, type StudioTab } from '../components/ScenarioStudioPanel.js';
@@ -360,6 +361,22 @@ export function PlannerPage() {
   const templateFlowRef = useRef<string | null>(null);
   // Core answer for the current request, kept while the request is unchanged (draft parts after a cleared choice).
   const aktuelleAntwortRef = useRef<{ key: string; angaben: EntwurfAngaben } | null>(null);
+  // Signals of the server for the current text (verb rules, E5 when loaded), fetched shortly after typing stops;
+  // a proposal uses them only while the text is the same. Without a server the Baukasten works as before.
+  const textsignaleRef = useRef<Textsignale | null>(null);
+  useEffect(() => {
+    if (!scenarioText.trim() || typeof fetch !== 'function') return;
+    const abbruch = new AbortController();
+    const warte = setTimeout(() => {
+      void holeTextsignale(scenarioText, fach, (url, init) => fetch(url, init), abbruch.signal).then((sig) => {
+        if (sig && !abbruch.signal.aborted) textsignaleRef.current = sig;
+      });
+    }, 400);
+    return () => {
+      clearTimeout(warte);
+      abbruch.abort();
+    };
+  }, [scenarioText, fach]);
   // Arbeitsfläche (Paket 7): Blätter, Auswahl, Alternativen, Tausch und Entscheidungen zu Abweichungen.
   const [detailBlatt, setDetailBlatt] = useState(false);
   const schmal = useSchmal();
@@ -957,7 +974,7 @@ export function PlannerPage() {
     if (fbFeld) req.fachbereich = fbFeld;
     // "Mehr Angaben" are explicit choices of the teacher: they win over the text and over a completion.
     Object.assign(req, mehrAngabenInAnfrage(mehr));
-    return req;
+    return mitTextsignalen(req, textsignaleRef.current, ausText);
   };
 
   /**

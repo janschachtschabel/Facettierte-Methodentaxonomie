@@ -4,6 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { loadCatalogStore } from '../catalog-store.js';
 import { createFmtMcpServer } from './server.js';
+import { ladeE5 } from '../embeddings/e5-laden.js';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
@@ -11,6 +12,7 @@ const ROOT = path.resolve(__dirname, '..', '..', '..', '..');
 async function main() {
   const distDataDir = process.env.FMT_DATA_DIR || path.join(ROOT, 'dist-data');
   const store = loadCatalogStore(distDataDir);
+  store.e5 = await ladeE5(distDataDir, store.data);
   // stdout belongs to the protocol; errors of the tools go to stderr.
   const server = createFmtMcpServer(store, undefined, { log: { error: (obj, msg) => console.error(msg ?? '', obj) } });
   const transport = new StdioServerTransport();

@@ -1,7 +1,10 @@
 # syntax=docker/dockerfile:1
 
-FROM --platform=$BUILDPLATFORM node:22-alpine AS builder
+# Debian slim instead of Alpine: onnxruntime-node (E5 text embedding) ships glibc binaries only.
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim AS builder
 WORKDIR /app
+# The CPU runtime comes with the package; no CUDA download.
+ENV ONNXRUNTIME_NODE_INSTALL=skip
 
 COPY package.json package-lock.json tsconfig.base.json ./
 COPY packages/fmt-core/package.json packages/fmt-core/tsconfig.json ./packages/fmt-core/
@@ -16,9 +19,11 @@ COPY apps/web ./apps/web
 COPY apps/server ./apps/server
 
 RUN npm run build
-RUN npm prune --omit=dev && mkdir -p /app/models
+RUN npm prune --omit=dev && mkdir -p /app/models \
+  && rm -rf node_modules/onnxruntime-node/bin/napi-v*/darwin node_modules/onnxruntime-node/bin/napi-v*/win32 \
+  && find node_modules/onnxruntime-node/bin -name 'libonnxruntime_providers_*' ! -name '*shared*' -delete
 
-FROM node:22-alpine AS runtime
+FROM node:22-bookworm-slim AS runtime
 LABEL org.opencontainers.image.source="https://github.com/janschachtschabel/Facettierte-Methodentaxonomie" \
       org.opencontainers.image.description="FMT Methodendatenbank – Web-App, REST API, Linked Data & MCP-Server (CC BY 4.0 / Apache-2.0)" \
       org.opencontainers.image.licenses="Apache-2.0"
@@ -35,7 +40,7 @@ COPY --from=builder /app/apps/server/package.json ./apps/server/
 COPY --from=builder /app/apps/server/dist ./apps/server/dist
 COPY --from=builder /app/apps/web/dist ./apps/web/dist
 COPY --from=builder /app/dist-data ./dist-data
-COPY scripts/download-m2v.mjs ./scripts/download-m2v.mjs
+COPY scripts/download-m2v.mjs scripts/download-e5.mjs ./scripts/
 COPY --from=builder --chown=node:node /app/models ./models
 
 USER node
