@@ -5,6 +5,7 @@ import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
 import { loadConfig, type ServerConfig } from '../src/config.js';
 import type { E5Analyse, E5Index } from '../src/embeddings/e5-index.js';
+import { E5_SCHWELLEN_STANDARD } from '../src/llm/textsignale.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DIST_DATA = path.join(ROOT, 'dist-data');
@@ -47,10 +48,19 @@ describe('E5 im Server', () => {
   });
 
   it('nimmt die Zielart von E5, wenn keine Wortregel greift', async () => {
+    // Without per-sentence thresholds the whole text is encoded exactly once.
+    app.fmtStore.e5Schwellen = {};
     const vorher = e5.aufrufe;
     const r = await plan({ text: 'Klasse 7, 45 Minuten: Wir befassen uns mit dem Thema Wasser.' });
     expect(e5.aufrufe).toBe(vorher + 1);
     expect(r.erkannteKriterien.zielart).toBe('gestalten');
+    app.fmtStore.e5Schwellen = { ...E5_SCHWELLEN_STANDARD };
+  });
+
+  it('hat gemessene Standardschwellen, satzweise nur wo gemessen', () => {
+    expect(E5_SCHWELLEN_STANDARD.vorwissen).toEqual({ score: 0.84, abstand: 0.01 });
+    expect(E5_SCHWELLEN_STANDARD.handlung.satzweise).toBe(true);
+    expect(E5_SCHWELLEN_STANDARD.sprachniveau).toBeUndefined();
   });
 
   it('fragt E5 nicht, wenn die Anfrage Zielart oder Zieltyp selbst setzt', async () => {
