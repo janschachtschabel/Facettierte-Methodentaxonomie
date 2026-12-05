@@ -87,7 +87,7 @@ function eingabeTexte(f3: Fmt3Quellen): E5Text[] {
 
 /**
  * Everything that gets a precomputed vector: learning-goal kinds, methods (no helps), all vocabulary values and, with
- * FMT 3.0, the values of the input contract's categories.
+ * FMT 3.0, the values of the input contract's categories and every term of every FMT 3.0 vocabulary (fmt3:<id>).
  */
 export function e5Texte(data: Pick<FmtData, 'bausteine' | 'schemes'>, f3?: Fmt3Quellen | null): E5Text[] {
   const texte: E5Text[] = ZIELART_PROTOTYPEN.map((z) => ({ art: 'zielart', code: z.code, text: `${z.label}: ${z.text}` }));
@@ -98,7 +98,10 @@ export function e5Texte(data: Pick<FmtData, 'bausteine' | 'schemes'>, f3?: Fmt3Q
       texte.push({ art: 'wert', code: w.id, schema: s.id, text: `${s.titel}: ${text}` });
     }
   }
-  if (f3) texte.push(...eingabeTexte(f3));
+  if (f3) {
+    texte.push(...eingabeTexte(f3));
+    for (const v of f3.vokabulare) for (const t of v.terms) texte.push({ art: 'wert', code: t.id, schema: `fmt3:${v.id}`, text: `${v.label_de}: ${begriffText(t)}` });
+  }
   return texte;
 }
 

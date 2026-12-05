@@ -1,4 +1,48 @@
 import type { CatalogStore } from '../catalog-store.js';
+import type { E5Analyse } from '../embeddings/e5-index.js';
+
+/** Request field of the core ← vocabulary whose E5 hits may fill it (scheme id, eingabe:<kategorie> or fmt3:<id>). */
+export const E5_FELDER: Record<string, string> = {
+  ansatz: 'ansatz',
+  lernfunktion: 'lernfunktion',
+  anleitung: 'anleitung',
+  engagement: 'engagement',
+  interaktion: 'interaktion',
+  reichweite: 'reichweite',
+  raumzeit: 'raumzeit',
+  vorwissen: 'vorwissen',
+  komplexitaet: 'komplexitaet',
+  sprachniveau: 'sprachniveau',
+  bildungsstufe: 'bildungsstufe',
+  fachbereich: 'fachbereich',
+  planungsprofil: 'planungsprofil',
+  begleitziel: 'begleitziel',
+  raum: 'raumtyp',
+  fachausstattungArt: 'fachausstattungart',
+  nachweis: 'nachweisform',
+  handlung: 'eingabe:handlung'
+};
+
+/** E5 fills a field only above this similarity and this lead over the second value; satzweise: best sentence. */
+export interface E5Schwelle {
+  score: number;
+  abstand: number;
+  satzweise?: boolean;
+}
+
+/**
+ * Fields E5 may fill, with thresholds from the measurement (scripts/e5-messung.ts, docs/qualitaet/e5-messung.md).
+ * A field without an entry is never filled by E5.
+ */
+export const E5_SCHWELLEN_STANDARD: Record<string, E5Schwelle> = {};
+
+const leer = (v: unknown) => v == null || v === '' || (Array.isArray(v) && !v.length);
+
+const segmente = (t: string) =>
+  t
+    .split(/(?<=[.;!?])\s+|,\s+/)
+    .map((s) => s.trim())
+    .filter((s) => s.length > 2);
 
 export interface TextsignalEingang {
   text: string;
@@ -9,6 +53,8 @@ export interface TextsignalEingang {
   gelesen: Record<string, unknown>;
   /** Zielart or zieltyp set by the caller (e.g. the user's LLM over MCP): then no rule and no own embedding runs. */
   vorgegeben?: boolean;
+  /** Fields the request sets itself: E5 never fills them. */
+  gesetzt?: Record<string, unknown>;
   /** Benchmark input: externally computed E5 scores (as in Test 300); the server's own E5 is then not asked. */
   e5Zielart?: Array<[string, number]>;
   e5Methods?: Record<string, number>;
@@ -19,8 +65,32 @@ export interface Textsignale {
   zielart?: string;
   /** Semantic method scores (0 … 0.45) for the ranking. */
   semanticScores?: Record<string, number>;
+  /** Request fields E5 filled because neither the request nor the text set them (thresholds per field). */
+  felder?: Record<string, unknown>;
+  /** The value and similarity behind each filled field. */
+  treffer?: Record<string, [string, number]>;
   /** What the hints come from. */
   engine: 'e5' | 'extern' | 'model2vec' | 'regeln';
+}
+
+/** Fills empty request fields from E5 where a threshold allows it (best of whole text and, if asked, sentences). */
+async function felderAusE5(store: CatalogStore, e: TextsignalEingang, ganz: E5Analyse): Promise<Pick<Textsignale, 'felder' | 'treffer'>> {
+  const schwellen = Object.entries(store.e5Schwellen || {}).filter(([feld]) => E5_FELDER[feld]);
+  if (!schwellen.length || !store.e5) return {};
+  const satz = schwellen.some(([, s]) => s.satzweise) ? await Promise.all(segmente(e.text).map((t) => store.e5!.analyse(t))) : [];
+  const typ = new Map(store.matcher.felder().map((f) => [f.feld, f.typ]));
+  const felder: Record<string, unknown> = {};
+  const treffer: Record<string, [string, number]> = {};
+  for (const [feld, s] of schwellen) {
+    if (!leer(e.gesetzt?.[feld]) || !leer(e.gelesen[feld])) continue;
+    const schema = E5_FELDER[feld];
+    const kandidaten = [ganz, ...(s.satzweise ? satz : [])].map((a) => a.werte[schema]).filter((h) => h?.length);
+    const best = kandidaten.sort((a, b) => b[0][1] - a[0][1])[0];
+    if (!best || best[0][1] < s.score || best[0][1] - (best[1]?.[1] ?? 0) < s.abstand) continue;
+    felder[feld] = typ.get(feld) === 'codes' ? [best[0][0]] : best[0][0];
+    treffer[feld] = best[0];
+  }
+  return Object.keys(felder).length ? { felder, treffer } : {};
 }
 
 /**
@@ -94,5 +164,6 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
     }
     semanticScores = norm;
   }
-  return { ...(zielart ? { zielart } : {}), ...(semanticScores ? { semanticScores } : {}), engine };
+  const ausE5 = e5 ? await felderAusE5(store, e, e5) : {};
+  return { ...(zielart ? { zielart } : {}), ...(semanticScores ? { semanticScores } : {}), ...ausE5, engine };
 }

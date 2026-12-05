@@ -27,6 +27,14 @@ describe('Textsignale im Baukasten', () => {
     expect(mitTextsignalen({ text: 'T' }, sig, { zielart: 'konzepte' }).zielart).toBeUndefined();
   });
 
+  it('übernimmt E5-Felder nur in leere Felder', async () => {
+    const sig = await holeTextsignale('T', '', antwort({ felder: { sprachniveau: 'a2', ansatz: ['kooperativ'], kaputt: 3 } }));
+    expect(sig?.felder).toEqual({ sprachniveau: 'a2', ansatz: ['kooperativ'] });
+    expect(mitTextsignalen({ text: 'T' }, sig, {})).toMatchObject({ sprachniveau: 'a2', ansatz: ['kooperativ'] });
+    expect(mitTextsignalen({ text: 'T', sprachniveau: 'b1' }, sig, {}).sprachniveau).toBe('b1');
+    expect(mitTextsignalen({ text: 'T' }, sig, { ansatz: ['offen'] }).ansatz).toBeUndefined();
+  });
+
   it('nimmt Signale eines anderen Texts nicht', () => {
     expect(mitTextsignalen({ text: 'neu' }, { text: 'alt', zielart: 'urteilen' }, {})).toEqual({ text: 'neu' });
   });

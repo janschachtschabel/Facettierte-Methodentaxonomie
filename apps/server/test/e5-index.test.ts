@@ -55,6 +55,12 @@ describe('E5-Index', () => {
     expect(texte.some((t) => t.schema === 'eingabe:zeit')).toBe(false);
   });
 
+  it('nennt mit FMT 3.0 alle Begriffe aller Vokabulare', () => {
+    const texte = e5Texte(data, f3).filter((t) => t.schema?.startsWith('fmt3:'));
+    expect(texte.length).toBe(f3.vokabulare.reduce((n, v) => n + v.terms.length, 0));
+    expect(texte.find((t) => t.schema === 'fmt3:accessibility_features' && t.code === 'access.captions')?.text).toMatch(/Untertitel/);
+  });
+
   it('ordnet die Zielart nach Ähnlichkeit zum Text', async () => {
     const index = await buildE5Index(fake(), data);
     const r = await index.analyse('Wir diskutieren eine Streitfrage');
