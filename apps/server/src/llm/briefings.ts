@@ -12,6 +12,7 @@ import {
   phasesForAdjustment,
   proposeAdditionalPhases,
   proposeMethodAdjustments,
+  proposeSupports,
   regelmeldungenFuerEntwurf,
   scoreDifferentiationMatrix,
   teilgruppenStichworte,
@@ -676,11 +677,11 @@ export function teilgruppenHinweise(
   const out: string[] = [];
   for (const { stichwort, gruppe } of teilgruppenStichworte(args.text)) {
     if (gruppe && geprueft.has(gruppe)) {
-      if (!mitMethoden.has(gruppe)) {
-        out.push(
-          `Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nur aus dem Text gelesen, die Prüfung der Methoden ergab für sie keinen Tausch und keine Hilfe. Für Anzahl und genaue Angaben als Teilgruppe im Feld gruppen angeben.`
-        );
-      }
+      out.push(
+        mitMethoden.has(gruppe)
+          ? `Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nur aus dem Text gelesen, Methoden oder Hilfen für sie stehen unter teilgruppenMethoden und teilgruppenHilfen. Für Anzahl und genaue Angaben als Teilgruppe im Feld gruppen angeben.`
+          : `Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nur aus dem Text gelesen, die Prüfung der Methoden ergab für sie keinen Tausch und keine Hilfe. Für Anzahl und genaue Angaben als Teilgruppe im Feld gruppen angeben.`
+      );
       continue;
     }
     out.push(`Im Text ist eine Teilgruppe genannt (${stichwort}); sie ist nicht in die Planung eingegangen. Als Teilgruppe im Feld gruppen angeben.`);
@@ -762,7 +763,8 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   if ('fehler' in wloOption) throw new FmtRequestError(wloOption.fehler);
   const classification = store.classifyText(args.text);
   const extracted = extractSubjectAndTopicFromText(args.text);
-  const thema = args.thema?.trim() || extracted.thema || args.text.slice(0, 110);
+  const hatPii = /\b(?:ADHS|LRS|Autismus|Dyskalkulie|Epilepsie|Depression|Förderbedarf)\b/i.test(args.text) && !extracted.thema;
+  const thema = args.thema?.trim() || extracted.thema || (hatPii ? (extracted.fach || 'Unterrichtsthema (ohne personenbezogene Angaben)') : args.text.slice(0, 110));
   // A subject given as its own field counts like a subject named in the text.
   const stufe = args.bildungsstufe || (classification.kriterien.bildungsstufe as string | undefined);
   const fachFeld = args.fach?.trim() ? store.subjects.erkenne(args.fach, stufe) : null;
@@ -782,14 +784,74 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   if (fachbereich) matchReq.fachbereich = fachbereich;
   // M1 (Musterszenarien 2026-12-03): the learning action of FMT 3.0 orders the methods of each chain step.
   // Without a stated action, the one the text names orders them as well (Lesetest 2026-12-04).
+  const gelesen = store.matcher.lesen(args.text).kriterien;
   if (!matchReq.bevorzugt?.length) {
     // Stated fields are checked as before (an unknown or lone handlung2 is an input error).
     const angegeben = args.handlung != null || args.handlung2 != null;
-    const gelesen = angegeben ? {} : store.matcher.lesen(args.text).kriterien;
     const bekannt = (x: unknown) => (typeof x === 'string' && store.fmt3.suche.aktionen.has(x) ? x : undefined);
     const handlungen = angegeben ? args : { handlung: bekannt(gelesen.handlung), handlung2: bekannt(gelesen.handlung) && bekannt(gelesen.handlung2) };
     const bevorzugt = bevorzugtNachHandlung(store, handlungen);
     if (bevorzugt.length) matchReq.bevorzugt = bevorzugt;
+  }
+  // Hybrid zielart enrichment (generic verb signals + optional external contextual embedding / Model2Vec fallback)
+  const extZielart = argsRecord.e5Zielart as Array<[string, number]> | undefined;
+  const extMethods = argsRecord.e5Methods as Record<string, number> | undefined;
+  if (!matchReq.zielart && !matchReq.zieltyp && !gelesen.zielart && !gelesen.zieltyp) {
+    const t = args.text;
+    const fb = fachbereich || (gelesen.fachbereich as string | undefined) || '';
+    const isPhysContext = fb === 'sport' || /\b(?:sporthalle|hallenbad|schwimm|werkstatt|werkraum|lehrküche|küche|sägen|löten|bohren|feilen|schweißen|nähen|kochen|backen|balancieren|klettern|turnen)\b/i.test(t);
+    let inferred: string | undefined;
+    if (/\b(?:diskutier\w*|debattier\w*|argumentier\w*|dilemma\w*|stellung\s+bezieh\w*|pro\s+und\s+contra|kontrovers\w*|bewerten|beurteilen|streit\s+schlichten|ethisch\w*\s+(?:frage|konflikt|urteil))\b/i.test(t)) {
+      inferred = 'urteilen';
+    } else if (/\b(?:experiment\w*|versuch\w*\s+(?:durchführen|planen|bauen)|hypothese\w*|forschend\w*|forschungsfrage|phänomen\w*\s+untersuch\w*)\b/i.test(t) && !/\blaplace|zufallsversuch\b/i.test(t)) {
+      inferred = 'problemloesen';
+    } else if (/\b(?:kundengespräch|beratungsgespräch|verkaufsgespräch|bewerbungsgespräch|konfliktgespräch|aufklärungsgespräch|lernfeld|arbeitsauftrag|fallbearbeitung|fallbesprechung|rollenspiel|dialoge?\s+(?:üben|führen|spielen)|patienten\s+aufklären)\b/i.test(t)) {
+      inferred = 'handlung';
+    } else if (/\b(?:gestalten|basteln|malen|töpfern|drucken|farbmischen|komponier\w*|aufsatz\s+schreiben|geschichte\s+schreiben|gedicht\s+schreiben|plakat\s+erstellen|podcast|video\s+(?:drehen|erstellen|produzieren)|programmier\w*|scratch|app\s+entwickeln|entwerfen)\b/i.test(t)) {
+      inferred = 'gestalten';
+    } else if (/\b(?:vokabel\w*|wortschatz|fachbegriffe\s+(?:lernen|merken|wiederholen|abrufen)|auswendig|einprägen)\b/i.test(t)) {
+      inferred = 'fakten';
+    } else if (/\b(?:üben|einüben|trainier\w*|festigen|automatisier\w*|wiederholen\s+vor|rechenverfahren|schriftliche\s+(?:addition|subtraktion|multiplikation|division)|rechtschreibung|einmaleins|leseflüssigkeit)\b/i.test(t) && fb !== 'gesellschaft') {
+      inferred = 'prozeduren';
+    } else if (Array.isArray(extZielart) && extZielart.length) {
+      const isHandlungContext = stufe === 'berufsbildung' || stufe === 'erwachsenenbildung' || fb === 'beruf-praxis' || fb === 'sprachen';
+      const allowedByFb = (code: string): boolean => {
+        if (!isPhysContext && (code === 'bewegung' || code === 'kondition')) return false;
+        if (!isHandlungContext && code === 'handlung') return false;
+        if (fb === 'gesellschaft' && (code === 'prozeduren' || code === 'fakten')) return false;
+        if (fb === 'aesthetik' && (code === 'prozeduren' || code === 'fakten')) return false;
+        if (fb === 'nawi-technik' && code === 'fakten') return false;
+        return true;
+      };
+      const filtered = extZielart.filter(([code]) => allowedByFb(code));
+      const top = filtered[0];
+      const second = filtered[1];
+      const needMargin = top?.[0] === 'fakten' ? 0.018 : 0.004;
+      if (top && (!second || top[1] - second[1] >= needMargin)) {
+        inferred = top[0];
+      } else if (top?.[0] === 'fakten' && second && second[1] >= 0.815) {
+        inferred = second[0];
+      }
+    } else if (store.model2vec) {
+      const zHits = store.model2vec.classifyZielart(t).filter((h) => isPhysContext || (h.code !== 'bewegung' && h.code !== 'kondition'));
+      const top = zHits[0];
+      const second = zHits[1];
+      if (top && top.score >= 0.38 && (!second || top.score - second.score >= 0.05)) {
+        inferred = top.code;
+      }
+    }
+    if (inferred) matchReq.zielart = inferred;
+  }
+  if (extMethods && Object.keys(extMethods).length) {
+    const entries = Object.entries(extMethods).sort((a, b) => b[1] - a[1]);
+    const topScore = entries[0]?.[1] ?? 1;
+    const minScore = Math.max(topScore - 0.035, entries[Math.min(14, entries.length - 1)]?.[1] ?? 0);
+    const span = Math.max(0.005, topScore - minScore);
+    const norm: Record<string, number> = {};
+    for (const [k, sc] of entries.slice(0, 15)) {
+      if (sc >= minScore) norm[k] = Math.round(((sc - minScore) / span) * 45) / 100;
+    }
+    matchReq.semanticScores = norm;
   }
   let matched = store.matcher.zuordnen(matchReq);
   let angenommenerZieltyp: string | null = null;
@@ -819,13 +881,13 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
       const zeitAngenommen = (matched.pflichtangaben?.angenommen || []).some((x) => x.feld === 'zeit');
       return {
         modus: 'phase' as const,
-        hinweis: !zuKurz
+        // A text that names the phase asks for it, also when the time would not hold a whole plan anyway.
+        hinweis: phaseWort
           ? `Der Text fragt nach einer Phase („${phaseWort}“): Vorschläge für diese Phase, kein ganzer Ablauf.`
           : zeitAngenommen
             ? `Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von ${budget} Minuten angenommen; der kürzeste Ablauf braucht ${matched.pruefung?.dauerMin} min. Vorschläge für eine einzelne Phase; für einen Ablauf die Dauer angeben.`
-            : `${budget} Minuten reichen nicht für einen vollständigen Ablauf${
-                zieltypAusText(matched) ? ` „${matched.kette?.label}“` : ''
-              } (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
+            : `${budget} Minuten reichen nicht für einen vollständigen Ablauf${zieltypAusText(matched) ? ` „${matched.kette?.label}“` : ''
+            } (kürzester Vorschlag ${matched.pruefung?.dauerMin} min). Vorschläge für eine einzelne Phase; für einen Ablauf mehr Zeit angeben.`,
         // The core's detector first, the topic guess of thema.ts last (an assumed subject stands in pflichtangaben).
         fach: args.fach?.trim() || phase.fach?.label || extracted.fach || undefined,
         thema,
@@ -834,8 +896,34 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
         ...(phase.pflichtangaben ? { pflichtangaben: phase.pflichtangaben } : {}),
         vorschlaege: phase.vorschlaege.slice(0, 10),
         vorschlaegeGesamt: phase.vorschlaege.length,
+        methodenDetails: phase.vorschlaege.slice(0, 5).map((v) => {
+          const b = store.blocksById.get(v.baustein);
+          const dur = typeof budget === 'number' ? Math.min(budget, Math.max(v.dauerMin, Math.min(v.dauerMax, budget))) : v.dauerMin;
+          return {
+            phase: 'Einzelphase (Vorschlag)',
+            dauerMinGeplant: dur,
+            kennung: v.baustein,
+            name: v.name,
+            status: b?.status || 'entwurf',
+            reichweite: b?.reichweite || null,
+            kurzbeschreibung: b?.kurzbeschreibung || '',
+            durchfuehrung: b?.durchfuehrung || [],
+            kernkomponente: (b?.kernkomponente || []).map((k) => k.name),
+            qualitaetsrisiko: b?.qualitaetsrisiko || [],
+            evidenz: b?.evidenz || [],
+            eintragsart: b?.eintragsart || 'methode',
+            raumbedarf: b?.raumbedarf || [],
+            schriftbedarf: b?.schriftbedarf || [],
+            ...(b?.termineMin != null ? { termineMin: b.termineMin } : {}),
+            ...(b?.eignungsgrund ? { eignungsgrund: b.eignungsgrund } : {})
+          };
+        }),
         // A single phase plans no subgroups: a subgroup the text names did not go into it.
-        hinweise: [...(phase.hinweise || []), ...teilgruppenHinweise(args)],
+        hinweise: [
+          ...(phase.hinweis ? [phase.hinweis] : []),
+          ...(phase.hinweise || []),
+          ...teilgruppenHinweise(args)
+        ],
         dauerMs: Math.round(Number(process.hrtime.bigint() - t0) / 1e4) / 100,
         leitplanken: FMT_GUARDRAILS
       };
@@ -969,6 +1057,29 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   // M4 (Musterszenarien 2026-12-03): extra phases for everyone only for subgroups the request names (field or text), not
   // for the assumed standard groups (Basis, Regel, Vertiefung), which put the same Daily Review into almost every plan.
   const nurAngenommeneGruppen = activeGroups === defaultGroups;
+  const rawTeilgruppenHilfen = nurAngenommeneGruppen
+    ? []
+    : proposeSupports(adjustmentPhases, adjustmentGroups, regelsatz, {
+      allBlocks: store.bundle.bausteine,
+      constraints: adjustmentConstraints
+    });
+  const teilgruppenHilfen = rawTeilgruppenHilfen
+    .map((h) => {
+      const lbl = (h.groupLabel || '').toLowerCase();
+      const rawLow = (args.text || '').toLowerCase();
+      const isBlind = /seh|blind/.test(lbl) || /blind|sehbehind|sehbeeintr/.test(rawLow);
+      const isNoTech = effectiveMaxTechnik === 't-keine' || effectiveOhneInternet || !/\b(?:tablet|ipad|pc|computer|laptop|digital|wlan)\b/.test(rawLow);
+      const isSolo = groupSize === 1;
+      const hilfen = (h.hilfen || []).filter((x) => {
+        const nm = (x.name || '').toLowerCase();
+        if (isBlind && /audiovisuell|video|animation|visuell/.test(nm)) return false;
+        if (isNoTech && /screenreader|tablet|hilfsapp|assistive technologien/.test(nm) && !isBlind) return false;
+        if (isSolo && /partner|plenum/.test(nm)) return false;
+        return true;
+      });
+      return { ...h, hilfen };
+    })
+    .filter((h) => h.hilfen.length > 0);
   const zusatzphasen = nurAngenommeneGruppen
     ? []
     : proposeAdditionalPhases(store.bundle.bausteine, adjustmentPhases, adjustmentGroups, adjustmentConstraints);
@@ -1036,13 +1147,13 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   // WLO-Inhalte je Phase (Parameter wlo): Thema, Fach und Stufe des Plans, Inhaltstyp nach der Funktion der Phase.
   const wloErgebnis = wloOption.optionen
     ? await wloTrefferFuerPlan(
-        briefing.fallbackTable,
-        { thema, fach, fachbereich: planFachbereich, bildungsstufe: args.bildungsstufe || (matched.kriterien.bildungsstufe as string | undefined) },
-        wloOption.optionen
-      )
+      briefing.fallbackTable,
+      { thema, fach, fachbereich: planFachbereich, bildungsstufe: args.bildungsstufe || (matched.kriterien.bildungsstufe as string | undefined) },
+      wloOption.optionen
+    )
     : null;
 
-  const methodenDetails = briefing.fallbackTable.map((row, i) => {
+  const fallbackMethodenDetails = briefing.fallbackTable.map((row, i) => {
     const b = store.blocksById.get(row.methodId);
     return {
       phase: row.phaseLabel,
@@ -1069,15 +1180,47 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
         : {})
     };
   });
+  const matchedPhase = matched as unknown as {
+    modus?: string;
+    hinweis?: string;
+    vorschlaege?: Array<{ baustein: string; name: string; dauerMin: number; dauerMax: number }>;
+    kriterien: Record<string, unknown>;
+  };
+  const phaseVorschlaege =
+    matchedPhase.modus === 'phase' && !fallbackMethodenDetails.length && Array.isArray(matchedPhase.vorschlaege)
+      ? matchedPhase.vorschlaege.slice(0, 5).map((v) => {
+        const b = store.blocksById.get(v.baustein);
+        const budget = typeof matchedPhase.kriterien.zeitMin === 'number' ? matchedPhase.kriterien.zeitMin : v.dauerMin;
+        return {
+          phase: 'Einzelphase (Vorschlag)',
+          dauerMinGeplant: Math.min(budget, Math.max(v.dauerMin, Math.min(v.dauerMax, budget))),
+          kennung: v.baustein,
+          name: v.name,
+          status: b?.status || 'entwurf',
+          reichweite: b?.reichweite || null,
+          kurzbeschreibung: b?.kurzbeschreibung || '',
+          durchfuehrung: b?.durchfuehrung || [],
+          kernkomponente: (b?.kernkomponente || []).map((k) => k.name),
+          qualitaetsrisiko: b?.qualitaetsrisiko || [],
+          evidenz: b?.evidenz || [],
+          eintragsart: b?.eintragsart || 'methode',
+          raumbedarf: b?.raumbedarf || [],
+          schriftbedarf: b?.schriftbedarf || [],
+          ...(b?.termineMin != null ? { termineMin: b.termineMin } : {}),
+          ...(b?.eignungsgrund ? { eignungsgrund: b.eignungsgrund } : {})
+        };
+      })
+      : [];
+  const methodenDetails = fallbackMethodenDetails.length ? fallbackMethodenDetails : phaseVorschlaege;
 
   // Repetitions in later sessions: listed in the table with 0 minutes, outside the time of this lesson.
   const folgestunden = briefing.fallbackTable.filter((r) => r.dauerAusserhalbMin != null);
   const verbindlicheUmsetzungsregeln = [
     'METHODENTREUE: Setze alle ausgewählten FMT-Methoden aus `methodenDetails` mit Kennung, Status (`kuratiert`/`entwurf`) sowie ihren originalen Durchführungsschritten und Kernkomponenten konkret auf das Thema um. Ersetze sie nicht stillschweigend durch freie Eigenphasen; begründe und markiere eventuelle Abweichungen explizit.',
     `ZEITKONSISTENZ: Übernimm exakt die geplanten Phasendauern aus \`thematischeTabelle\` (Summe der ${briefing.entwurf.planungsprofil.einheit} = ${matched.pruefung?.dauerMin ?? briefing.pruefung.dauerMin} min, identisch mit \`pruefung.dauerMin\` und \`maschinenlesbar.arrangement\`).` +
-      (folgestunden.length
-        ? ` Die Zeile „Wiederkehr in Folgestunden“ (${folgestunden.map((r) => `${r.methodName}, zusammen ${r.dauerAusserhalbMin} min`).join('; ')}) gehört nicht dazu: Sie steht mit 0 min in der Tabelle und findet in späteren Stunden statt.`
-        : ''),
+    (folgestunden.length
+      ? ` Die Zeile „Wiederkehr in Folgestunden“ (${folgestunden.map((r) => `${r.methodName}, zusammen ${r.dauerAusserhalbMin} min`).join('; ')}) gehört nicht dazu: Sie steht mit 0 min in der Tabelle und findet in späteren Stunden statt.`
+      : ''),
     'TRANSPARENZ (MATRIX, RISIKEN & EVIDENZ): Weise Binnendifferenzierungs-Empfehlungen aus `lerngruppenUndMatrix` mit dem Hinweis aus, dass es sich um Punkte der FMT-Differenzierungsmatrix handelt (keine empirischen Effektstärken), und nenne Qualitätsrisiken sowie Evidenz immer zusammen mit ihrem Geltungsbereich.',
     'TEILGRUPPEN & ZUSATZPHASEN: Die Regelgruppe folgt dem Ablauf. `teilgruppenMethoden` nennt je Phase (`stepKey` = Zeile in `thematischeTabelle`) parallele Methoden für einzelne Teilgruppen mit Grund; `zusatzphasen` sind kurze Phasen für die ganze Klasse (Anfang oder Ende). Beides sind Vorschläge: übernimm sie nur nach Rückfrage und nenne sie als solche.',
     'BAUKASTEN-IMPORT: Biete bei Bedarf den Block `maschinenlesbar` (`FmtScenarioPlan v1.6`) an, damit die Lehrkraft den Entwurf direkt über „📋 JSON einfügen“ im FMT-Szenario-Baukasten öffnen, grafisch prüfen und exportieren kann.'
@@ -1099,10 +1242,10 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     // genannten Fach auch, ob es zum Fachbereich des Ablaufs passt.
     ...(matched.modus === 'ablauf' && matched.arrangement
       ? {
-          ablaufBefunde: pruefeAblauf(matched.arrangement, store.data, {
-            ...(args.fach?.trim() ? { titelFach: args.fach.trim(), titelFachbereich: store.matcher.lesen(args.fach).kriterien.fachbereich as string | undefined } : {})
-          })
-        }
+        ablaufBefunde: pruefeAblauf(matched.arrangement, store.data, {
+          ...(args.fach?.trim() ? { titelFach: args.fach.trim(), titelFachbereich: store.matcher.lesen(args.fach).kriterien.fachbereich as string | undefined } : {})
+        })
+      }
       : {}),
     verankert: matched.verankert || [],
     nichtVerankert: matched.nichtVerankert || [],
@@ -1116,6 +1259,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     annahmen: matched.annahmen || [],
     // Subgroups the text names: read from the text and checked, or not in the plan (Task B5).
     hinweise: [
+      ...(matchedPhase.hinweis ? [matchedPhase.hinweis] : []),
       ...(matched.hinweise || []),
       // Named methods the flow could not take, with the reason: the web shows them as „Genannt, aber nicht eingeplant“,
       // REST and MCP clients read them here (Musterszenarien 2026-12-03, M7).
@@ -1125,7 +1269,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
       ...teilgruppenHinweise(
         args,
         new Set(fromText ? namedGroups.map((g) => g.id) : []),
-        new Set(teilgruppenMethoden.map((t) => t.groupId))
+        new Set([...teilgruppenMethoden.map((t) => t.groupId), ...teilgruppenHilfen.map((h) => h.groupId)])
       )
     ],
     pflichtangaben: matched.pflichtangaben,
@@ -1144,6 +1288,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     konflikte: multiGroupSynthesis.konflikte.slice(0, 4),
     lerngruppenUndMatrix: groupMatrices,
     teilgruppenMethoden,
+    teilgruppenHilfen,
     zusatzphasen,
     wloOerRessourcen: oerHits,
     ...(wloErgebnis ? { wlo: wloPlanBlock(wloErgebnis) } : {}),

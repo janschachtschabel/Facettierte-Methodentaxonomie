@@ -113,7 +113,7 @@
   ],
   "raumhinweis": "Fachraum oder Tisch mit Kamera/Projektion",
   "gruppeMin": 4,
-  "gruppeMax": 100,
+  "gruppeMax": 300,
   "vorbereitungMin": 30,
   "technik": "t-keine",
   "internet": false,

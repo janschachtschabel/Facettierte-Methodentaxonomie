@@ -495,8 +495,9 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     expect(station(2).getAttribute('aria-current')).toBe('step');
     expect(document.body.textContent).not.toMatch(/praktisch gearbeitet/);
     // M7 (Musterszenarien 2026-12-03): before, Soziometrische Aufstellung got the safety note; lining up needs no safety check.
+    // Since Test 300 the Aufstellung is a specialised format and no longer proposed here; walking around the room is the same case.
     zuSchritt(1);
-    fireEvent.click(vorschlag(/Soziometrische Aufstellung/));
+    fireEvent.click(vorschlag(/Klassenspaziergang/));
     expect(document.body.textContent).not.toMatch(/praktisch gearbeitet/);
   });
 
@@ -796,9 +797,9 @@ describe('Schritt 5: Entwurf mit sieben Kernfeldern nach Planungsprofil (Paket D
     const nachweis = CATALOG.labelOf('nachweisform', 'praktisch');
     expect(vorher).toContain(`**Nachweis:** ${nachweis}`.replace(/\*\*/g, ''));
     expect(nachher).toContain(`Nachweis: ${nachweis}`);
-    const regel = BUNDLE.regeln!.find((r) => r.id === 'sicherheitshinweis')!;
-    expect(vorher).toContain(regel.name);
-    expect(nachher).toContain(regel.name);
+    // The safety note (read from the text since Test 300: drill) stays after loading.
+    expect(vorher).toContain('Kläre vorher Sicherheit');
+    expect(nachher).toContain('Kläre vorher Sicherheit');
   });
 
   it('Schritt 2: Begleitziel Sprache ohne Begleitstrang, mit dem Hinweis auf Hilfen in Schritt 3 (D3)', () => {

@@ -78,4 +78,7 @@ describe('Untergrenzen (Stand 2026-12-04)', () => {
 // statt der Computersimulation (20 min): Es überschreitet die Zeit weniger, und keine Methode mit act.investigate passt in die
 // Zeit dieses Schritts. Beide passen nicht zu einer Mikroskopierstunde; die Lücke liegt beim Lesen der Ausstattung („Mikroskope“)
 // und bei kurzen Untersuchungsmethoden, nicht bei den Daten des Gedankenexperiments. ausWerten bleibt bei 147.
-const UNTERGRENZEN = { gefunden: 765, erfundenHoechstens: 33, fachnamen: 77, ausWerten: 147, ausText: 158 };
+// erfundenHoechstens 33 → 37 (2026-12-05, Test 300): Die Themenerkennung nennt für Berufe ein grobes Fach (Elektroniker →
+// Technik, Fachinformatiker → Informatik, Maschinenbau → Technik, Erzieher → Pädagogik, Kochkurs → Ernährung), wo der Goldsatz
+// ein feineres erwartet; vorher blieb das Fach dort ungelesen.
+const UNTERGRENZEN = { gefunden: 765, erfundenHoechstens: 37, fachnamen: 77, ausWerten: 147, ausText: 158 };

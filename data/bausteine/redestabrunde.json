@@ -137,5 +137,15 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das symbolische Redestab-Ritual richtet sich an Schulklassen und wirkt in Hochschul- und Erwachsenenbildungskontexten unpassend.",
+      "grundlage": "S"
+    }
+  }
 }

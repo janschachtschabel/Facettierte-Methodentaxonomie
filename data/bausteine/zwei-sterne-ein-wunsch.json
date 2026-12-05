@@ -133,5 +133,15 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das kindgerechte Feedback-Format Zwei Sterne und ein Wunsch richtet sich an Schulklassen.",
+      "grundlage": "S"
+    }
+  }
 }

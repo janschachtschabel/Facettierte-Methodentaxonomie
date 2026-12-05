@@ -154,5 +154,15 @@
   "plot": {
     "x": 0.56,
     "y": 2.85
-  }
+  },
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die vier formalisierten Lesestrategie-Rollen (Zusammenfassen, Fragen, Klären, Vorhersagen) überfordern die Lesekompetenz in der Grundschule.",
+      "grundlage": "S"
+    }
+  },
+  "spezialisiert": true
 }

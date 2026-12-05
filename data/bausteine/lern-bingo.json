@@ -147,11 +147,13 @@
     "y": 1.8
   },
   "ungeeignetBeiStufe": [
-    "hochschule"
+    "sek2",
+    "hochschule",
+    "erwachsenenbildung"
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
+      "text": "Das spielerische Bingo-Format richtet sich an jüngere Lerngruppen und wirkt in Sekundarstufe II, Hochschule und Erwachsenenbildung unangemessen.",
       "grundlage": "S"
     }
   }

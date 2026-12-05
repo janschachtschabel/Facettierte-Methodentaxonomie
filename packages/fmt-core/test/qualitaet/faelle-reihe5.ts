@@ -293,7 +293,8 @@ export const REIHE5: Qualitaetsfall[] = [
   {
     id: 'hs-vorlesung-statistik-250',
     text: 'Vorlesung Statistik I, Hörsaal, 250 Studierende, 90 Minuten, Hypothesentests einführen',
-    erwartet: { kriterien: { raum: 'hoersaal' }, hinweis: [/Mehr als 20 Minuten am Stück im passiven Modus.*Phase/], themaNicht: ['Hörsaal'] }
+    // Test 300 (2026-12-05): the lecture takes 20 minutes at most now, the plan has no passive stretch over 20 minutes.
+    erwartet: { kriterien: { raum: 'hoersaal' }, hinweisNicht: ['Mehr als 20 Minuten am Stück'], themaNicht: ['Hörsaal'] }
   },
   {
     id: 'hs-seminar-soziologie-12',
@@ -345,7 +346,8 @@ export const REIHE5: Qualitaetsfall[] = [
     text: 'Integrationskurs: einen Arzttermin telefonisch vereinbaren',
     anfrage: { fachbereich: 'sprachen', bildungsstufe: 'erwachsenenbildung', zeitMin: 90, gruppe: 18, raum: 'klassenraum', sprachniveau: 'a2', zielart: 'prozeduren', nachweis: 'muendlich' },
     // The language-level warning stands once in the notes (rule message), not again as a check message.
-    erwartet: { kette: 'prozedur', hinweis: [{ muster: 'das Sprachniveau ist aber niedrig', anzahl: 1 }] }
+    // Test 300 (2026-12-05): two methods of the plan carry the warning now; each stands once.
+    erwartet: { kette: 'prozedur', hinweis: [{ muster: 'Tandem-Sprachlernen verlangt Lesen oder Schreiben', anzahl: 1 }] }
   },
   // Vage und lückenhaft
   {

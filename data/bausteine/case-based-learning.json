@@ -140,5 +140,15 @@
   "plot": {
     "x": 0.56,
     "y": 2.58
+  },
+  "spezialisiert": true,
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Komplexe fallbasierte Analyse überfordert die Lese- und Abstraktionsfähigkeit in der Grundschule.",
+      "grundlage": "S"
+    }
   }
 }

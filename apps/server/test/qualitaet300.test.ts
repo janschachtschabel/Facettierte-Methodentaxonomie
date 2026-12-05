@@ -13,7 +13,10 @@ import { ladeFaelle300, pruefe300, type Ergebnis300 } from './qualitaet300/pruef
  * Experiment 8/19, Sprechen 6/21, Sicherheit 16/24, ohne Schrift 1/7, Stufenverstöße nach heutigen Daten 48.
  */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const GRENZEN = { stufe: 294, fach: 282, zeit: 296, fehlbesetztHoechstens: 368, experiment: 15, sprechen: 18, sicherheit: 22, ohneSchrift: 5 };
+// Übernahme der Optimierung (2026-12-05): Fach 282 → 292, Zeit 296 → 297, Fehlbesetzungen 368 → 190. Experiment 15 → 14 und
+// Sprechen 18 → 16: Rollenspiel und Laborführerschein sind Spezialformate und füllen einen Schritt nur noch mit Anlass;
+// die Fälle 52 (Fotosynthese), 219 (Titration: Vier-Stufen-Methode), 75 und 260 hatten sie vorher zufällig.
+const GRENZEN = { stufe: 294, fach: 292, zeit: 297, fehlbesetztHoechstens: 190, experiment: 14, sprechen: 16, sicherheit: 22, ohneSchrift: 5 };
 
 describe('Test 300: Planungsqualität ohne LLM', () => {
   let app: FastifyInstance;

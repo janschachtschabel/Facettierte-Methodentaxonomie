@@ -151,5 +151,15 @@
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-2"
-  ]
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Rein abstraktes hypothetisch-deduktives Durchspielen ohne Anschauungsmaterial überfordert das konkret-operationale Denken in der Grundschule.",
+      "grundlage": "S"
+    }
+  },
+  "spezialisiert": true
 }

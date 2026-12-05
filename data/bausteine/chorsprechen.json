@@ -136,12 +136,16 @@
     "y": 2.48
   },
   "ungeeignetBeiStufe": [
-    "hochschule"
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
+      "text": "Gemeinsames Chorsprechen im Klassenverband richtet sich an Primarstufe und frühe Sekundarstufe I und wirkt bei älteren Jugendlichen und Erwachsenen unangemessen.",
       "grundlage": "S"
     }
-  }
+  },
+  "spezialisiert": true
 }

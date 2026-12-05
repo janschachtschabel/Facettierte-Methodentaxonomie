@@ -20,12 +20,16 @@ const D = loadFmtData(DATA);
 const baustein = (k: string) => JSON.parse(fs.readFileSync(path.join(DATA, 'bausteine', `${k}.json`), 'utf8')) as Record<string, unknown>;
 const norm = (a: Record<string, unknown>) => JSON.stringify([a.merkmal, a.wert, a.rolle, a.kraft ?? null, a.hinweis ?? null]);
 const ERG = F3.methoden.filter((m) => m.ergaenzung);
+/** Test 300 (2026-12-05): Bausteine gelieferter Methoden, die die App korrigiert hat (Vorschläge für die Referenz). */
+const ABWEICHUNGEN = Object.keys(
+  (JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'ergaenzungen', 'abweichungen.json'), 'utf8')) as { methoden: Record<string, string> }).methoden
+);
 const ergDatei = JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'ergaenzungen', 'ergaenzungen.json'), 'utf8')) as { reihenfolge: string[] };
 
 describe('Abbildung Baustein → FMT 3 wie in der Referenz', () => {
   const geliefert = F3.methoden.filter((m) => !m.ergaenzung && !m.aufgegangenIn);
 
-  it('ergibt für alle 310 gelieferten, nicht aufgegangenen Methoden genau die aus dem Baustein übernommenen Aussagen', () => {
+  it('ergibt für alle 310 gelieferten, nicht aufgegangenen Methoden genau die aus dem Baustein übernommenen Aussagen, außer bei den dokumentierten Abweichungen', () => {
     const abweichend: string[] = [];
     for (const m of geliefert) {
       const soll = [...m.merkmale, ...(m.abgeloeste_merkmale ?? [])]
@@ -36,11 +40,12 @@ describe('Abbildung Baustein → FMT 3 wie in der Referenz', () => {
       if (JSON.stringify(soll) !== JSON.stringify(ist)) abweichend.push(m.kennung);
     }
     expect(geliefert.length).toBe(310);
-    expect(abweichend).toEqual([]);
+    // Exactly the documented ones: a listed method that matches again leaves the list.
+    expect(abweichend.sort()).toEqual([...ABWEICHUNGEN].sort());
   });
 
   it('ergibt für die Methoden außerhalb des Pilots die gelieferten Bedingungen und Sozialformen', () => {
-    for (const m of geliefert.filter((x) => x.suchfaehig !== 'pilot')) {
+    for (const m of geliefert.filter((x) => x.suchfaehig !== 'pilot' && !ABWEICHUNGEN.includes(x.kennung))) {
       const p = projektion(m.kennung, baustein(m.kennung), [], []) as { facts: { key: string; value: unknown }[]; requirements: Record<string, unknown>[] };
       const o = m.operativ[0];
       const rq = (r: Record<string, unknown>[]) => r.map((x) => JSON.stringify([x.id, x.key, x.operator, x.expected])).sort();

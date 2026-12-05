@@ -15,7 +15,7 @@
     "Überblicksvortrag"
   ],
   "reichweite": "r2",
-  "dauerMin": 30,
+  "dauerMin": 20,
   "dauerMax": 90,
   "problem": "Große Gruppen benötigen einen geordneten, wissenschaftlich präzisen Überblick über komplexe Strukturen und Forschungsstände.",
   "durchfuehrung": [
@@ -130,5 +130,6 @@
   "plot": {
     "x": 0.94,
     "y": 0.22
-  }
+  },
+  "spezialisiert": true
 }

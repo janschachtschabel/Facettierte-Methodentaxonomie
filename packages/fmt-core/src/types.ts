@@ -351,6 +351,8 @@ export interface Baustein {
   quellen: Quelle[];
   reichweite: string;
   komposit?: boolean;
+  /** Anlass- oder formatgebundene Spezialmethode: nur bei passendem Anlass, Nennung oder Ansatz-Wunsch ohne Malus. */
+  spezialisiert?: boolean;
   ki?: boolean;
   lernfunktion: string[];
   engagement: string[];
@@ -655,6 +657,8 @@ export interface MatchRequest {
   variante?: number;
   /** Method ids in an outside order (FMT 3.0 ranking): orders nearly equivalent methods, excludes nothing. */
   bevorzugt?: string[];
+  /** Optional precomputed semantic similarity scores (0..1) per method kennung (e.g. from Model2Vec). */
+  semanticScores?: Record<string, number>;
   /** Learning action of FMT 3.0 (F03, e.g. act.execute_procedure): without a goal kind it chooses the chain. */
   handlung?: string;
   maxTechnik?: string;

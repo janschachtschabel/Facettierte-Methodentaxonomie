@@ -134,5 +134,15 @@
   "plot": {
     "x": 0.88,
     "y": 1.12
+  },
+  "fachbereichUngeeignet": [
+    "aesthetik",
+    "sport"
+  ],
+  "eignungsgrund": {
+    "fachbereich": {
+      "text": "Geschlossene Multiple-Choice-Tests erfassen weder gestalterische noch motorisch-praktische Kompetenzen in Kunst, Musik oder Sport.",
+      "grundlage": "S"
+    }
   }
 }

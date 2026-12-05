@@ -8,8 +8,7 @@
     "kreativ"
   ],
   "fachbereich": [
-    "aesthetik",
-    "uebergreifend"
+    "aesthetik"
   ],
   "raumbedarf": [
     "wandflaeche"
@@ -139,5 +138,6 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "spezialisiert": true
 }

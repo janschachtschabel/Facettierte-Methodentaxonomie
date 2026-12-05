@@ -93,10 +93,7 @@
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
-  "nachbedingung": [
-    "wissen-konsolidiert",
-    "transfer-gezeigt"
-  ],
+  "nachbedingung": [],
   "kernkomponente": [
     {
       "kennung": "zielkopplung",
@@ -139,5 +136,6 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "eintragsart": "hilfe"
 }

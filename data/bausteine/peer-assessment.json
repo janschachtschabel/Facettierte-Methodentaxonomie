@@ -142,5 +142,15 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "spezialisiert": true,
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Formalisiertes Peer-Assessment mit Bewertungskriterien überfordert die Grundschule.",
+      "grundlage": "S"
+    }
+  }
 }

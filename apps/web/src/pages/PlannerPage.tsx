@@ -1489,7 +1489,9 @@ export function PlannerPage() {
     termine: jetzt('termine'),
     begleitziel: jetzt('begleitziel'),
     raum: jetzt('raum'),
-    lernort: undefined
+    lernort: undefined,
+    // The request text can name the danger itself (tools, machines): the core then keeps its safety note.
+    text: scenarioText || undefined
   };
   const nachweisJetzt = mehr.nachweis ? [mehr.nachweis] : quelleFuer('nachweis')?.nachweis;
   const regelmeldungen = meldungenImAblauf(

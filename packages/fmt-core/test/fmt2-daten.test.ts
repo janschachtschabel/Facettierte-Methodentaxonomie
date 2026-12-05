@@ -164,7 +164,8 @@ describe('FMT 2.0: Daten nach Durchsicht 2 (Tor D2)', () => {
     for (const b of hilfen) expect(b.nachbedingung || [], b.kennung).toEqual([]);
     for (const b of D.bausteine) if (b.eintragsart) expect(['methode', 'hilfe'], b.kennung).toContain(b.eintragsart);
     // Tor D2, part 5: scaffolding-hilfen becomes a Hilfe; Tor D3 adds three new Hilfen (Task D7).
-    expect(hilfen.map((b) => b.kennung).sort()).toEqual(['satzmuster-redemittel', 'scaffolding-hilfen', 'sprachvergleich', 'zielsetzung-planungsbogen']);
+    // Test 300 (2026-12-05): Gamification is a frame over a method, no phase of its own.
+    expect(hilfen.map((b) => b.kennung).sort()).toEqual(['gamification', 'satzmuster-redemittel', 'scaffolding-hilfen', 'sprachvergleich', 'zielsetzung-planungsbogen']);
   });
 
   it('die eingebaute Regel evidenz-geltung deckt die 18 entfallenen Stufen-Einträge', () => {
@@ -205,7 +206,7 @@ describe('FMT 2.0: Daten nach Durchsicht 2 (Tor D2)', () => {
     expect(b('world-cafe').raumbedarf).toEqual(['stellflaeche']);
     expect(b('vier-stufen-methode').fachbereich).toContain('nawi-technik');
     expect(b('vorfuehrung-rueckmeldung').fachbereich).toContain('sport');
-    expect(D.bausteine.filter((x) => x.fachbereichUngeeignet?.length).map((x) => x.kennung).sort()).toEqual(['bestimmungsuebung', 'diktat-klassisch']);
+    expect(D.bausteine.filter((x) => x.fachbereichUngeeignet?.length).map((x) => x.kennung).sort()).toEqual(['bestimmungsuebung', 'diktat-klassisch', 'multiple-choice-test']);
   });
 
   it('geeignetBeiVorwissen wird nirgends mehr gelesen: kein Merkmal, kein Schemafeld; die Suche liest ungeeignetBeiVorwissen', async () => {

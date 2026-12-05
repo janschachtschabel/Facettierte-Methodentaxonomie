@@ -134,5 +134,15 @@
     "instruktion-vor-problem",
     "geblockt",
     "verteilt"
-  ]
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die abstrakte Gedächtnispalast-Technik (Loci) überfordert die metakognitive Steuerung in der Grundschule.",
+      "grundlage": "S"
+    }
+  },
+  "spezialisiert": true
 }

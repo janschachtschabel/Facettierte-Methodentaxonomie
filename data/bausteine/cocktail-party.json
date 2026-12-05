@@ -132,5 +132,9 @@
   "plot": {
     "x": 0.3,
     "y": 2.45
-  }
+  },
+  "spezialisiert": true,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ]
 }
