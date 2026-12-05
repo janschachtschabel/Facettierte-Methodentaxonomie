@@ -14,6 +14,9 @@
   "fachbereich": [
     "aesthetik"
   ],
+  "faecher": [
+    "060"
+  ],
   "termineMin": 2,
   "quellen": [
     {

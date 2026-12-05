@@ -16,6 +16,10 @@
   "fachbereich": [
     "sprachen"
   ],
+  "faecher": [
+    "120",
+    "28002"
+  ],
   "raumbedarf": [
     "wandflaeche"
   ],

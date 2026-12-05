@@ -140,7 +140,9 @@ export const REIHE5: Qualitaetsfall[] = [
       hinweisNicht: ['Positionslinie', 'Klassenspaziergang'],
       nicht: ['differenzielles-lernen']
     },
-    bekannt: { hinweis: Q4, nicht: QD2 }
+    // Gelöst mit der Fachbindung (Test 300, 2026-12-05): Differenzielles Lernen ist im Bereich Ästhetik ans
+    // Darstellende Spiel gebunden.
+    bekannt: { hinweis: Q4 }
   },
   {
     id: 's1-musik-songwriting-tablets',

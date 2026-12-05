@@ -1262,8 +1262,20 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   /** AI is asked for as a tool (not only as the topic): an AI method may then fill a step without being named. */
   let currentKiAsked = false;
   let currentArea = '';
-  /** Whether the method's subject areas include the lesson's subject. */
-  const areaFits = (b: Baustein) => (b.fachbereich || []).includes(currentArea);
+  /** OEH id of the school subject the request names ("Kunst", "Musik"); '' when none. */
+  let currentFach = '';
+  const fachBereichVon = new Map((data.faecher?.schulfaecher || []).map((f) => [f.id, f.fachbereich]));
+  /**
+   * Test 300 (Jan, 2026-12-05): a method bound to single subjects of an area (Klanggeschichte: Musik) does not fit
+   * another subject of that area (Kunst, Werken). An area for which the method names no subject stays open.
+   */
+  const fachPasst = (b: Baustein) => {
+    if (!currentFach || !b.faecher?.length) return true;
+    const imBereich = b.faecher.filter((f) => fachBereichVon.get(f) === currentArea);
+    return !imBereich.length || imBereich.includes(currentFach);
+  };
+  /** Whether the method's subject areas include the lesson's subject (and its subjects, if bound, the lesson's). */
+  const areaFits = (b: Baustein) => (b.fachbereich || []).includes(currentArea) && fachPasst(b);
   /** Interaction forms the request rules out ("keine Gruppenarbeit"). */
   let currentNegatedInteractions = new Set<string>();
   /** Methods the request rules out by name ("kein Lehrervortrag"). */
@@ -2752,6 +2764,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         if (a.zielart === 'kondition' && !given(anfrage.zielart)) delete a.zielart;
       }
       currentArea = given(a.fachbereich) ? String(a.fachbereich) : '';
+      {
+        const uri = given(anfrage.fach) ? subjects.schulfachUri(String(anfrage.fach)) : null;
+        const id = uri ? uri.slice(uri.lastIndexOf('/') + 1) : gelesen.fach?.quelle === 'schulfach' ? gelesen.fach.id : '';
+        currentFach = id && fachBereichVon.get(id) === currentArea ? id : '';
+      }
       const themaUndFach = given(anfrage.text) ? extractSubjectAndTopic(String(anfrage.text)) : { fach: null, thema: null };
       if (given(anfrage.thema)) themaUndFach.thema = String(anfrage.thema);
       currentSituationKontext = {
@@ -3124,6 +3141,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       currentTechAsked = false;
       currentKiAsked = false;
       currentArea = '';
+      currentFach = '';
       currentNegatedInteractions = new Set();
       currentNegatedMethods = new Set();
       currentGuessedAnsatz = false;

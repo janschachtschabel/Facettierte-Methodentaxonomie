@@ -1,8 +1,9 @@
 /**
  * Subject recognition on top of the OEH/WLO vocabularies (data/crosswalk/oeh-faecher.json).
  * A subject named in a request is mapped to one of the FMT subject areas and to its OEH URI.
- * Methods never carry single subjects: with 70 school and 344 university subjects per-method
- * tags would be sparse and would distort the ranking towards the few subjects that got tagged.
+ * Methods carry their subject areas. Only methods bound to single subjects inside an area (Klanggeschichte: Musik,
+ * not Kunst) name those school subjects in `faecher` (Jan, 2026-12-05, after Test 300); all others stay open, so the
+ * few tagged methods never get a bonus, only a recognised other subject of the same area counts as foreign.
  */
 export interface OehSubject {
   id: string;

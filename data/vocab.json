@@ -1991,6 +1991,16 @@
       "grundlage": "A"
     },
     {
+      "feld": "faecher",
+      "wfeld": "lerninhalte",
+      "art": "einordnung",
+      "situation": [
+        "fach"
+      ],
+      "wirkung": "ordnet",
+      "grundlage": "A"
+    },
+    {
       "feld": "gruppeMin",
       "wfeld": "lernende",
       "art": "bedarf",
