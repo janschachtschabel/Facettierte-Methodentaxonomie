@@ -13,8 +13,7 @@
     "diagnose-feedback"
   ],
   "fachbereich": [
-    "nawi-technik",
-    "beruf-praxis"
+    "nawi-technik"
   ],
   "raumbedarf": [
     "fachausstattung"
@@ -160,5 +159,15 @@
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-3"
-  ]
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Der schulische Laborführerschein richtet sich an Sekundarstufe I/II, nicht an Hochschul- oder Erwachsenenbildung.",
+      "grundlage": "S"
+    }
+  }
 }

@@ -37,7 +37,7 @@
   ],
   "raumhinweis": "Werkstatt, Labor oder Fachraum",
   "gruppeMin": 1,
-  "gruppeMax": 12,
+  "gruppeMax": 20,
   "technik": "t-keine",
   "internet": false,
   "vorbereitungMin": 15,

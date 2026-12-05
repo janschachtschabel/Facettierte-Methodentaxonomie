@@ -14,7 +14,8 @@
     "uebung"
   ],
   "fachbereich": [
-    "uebergreifend"
+    "sprachen",
+    "gesellschaft"
   ],
   "raumbedarf": [
     "schreibplatz"
@@ -147,5 +148,6 @@
   "plot": {
     "x": 0.5,
     "y": 2
-  }
+  },
+  "spezialisiert": true
 }

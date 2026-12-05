@@ -118,6 +118,7 @@
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "ungeeignetBeiStufe": [
+    "sek1",
     "sek2",
     "berufsbildung",
     "hochschule",

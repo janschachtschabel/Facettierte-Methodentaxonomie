@@ -164,5 +164,15 @@
   "plot": {
     "x": 0.3,
     "y": 2.6
-  }
+  },
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Systematische Modellbildung über unsichtbare Wirkmechanismen (Black Box) setzt fortgeschrittenes naturwissenschaftliches Denken voraus.",
+      "grundlage": "S"
+    }
+  },
+  "spezialisiert": true
 }

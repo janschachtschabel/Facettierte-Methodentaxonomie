@@ -30,8 +30,7 @@
   "reichweite": "r2",
   "lernfunktion": [
     "diagnose",
-    "metakognition",
-    "anwendung"
+    "metakognition"
   ],
   "engagement": [
     "interaktiv",
@@ -93,7 +92,7 @@
   ],
   "nachbedingung": [
     "lernstand-diagnostiziert",
-    "transfer-gezeigt"
+    "lernen-reflektiert"
   ],
   "kernkomponente": [
     {
@@ -153,5 +152,15 @@
   "plot": {
     "x": 0.6,
     "y": 2.65
+  },
+  "spezialisiert": true,
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Kriteriengeleitete Rubric-Bewertungen überfordern die Lese- und Bewertungskompetenz in der Grundschule.",
+      "grundlage": "S"
+    }
   }
 }

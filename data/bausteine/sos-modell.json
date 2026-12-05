@@ -144,5 +144,15 @@
   "plot": {
     "x": 0.44,
     "y": 2.4
-  }
+  },
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das formalisierte SOS-Analysemodell überfordert Grundschulkinder.",
+      "grundlage": "S"
+    }
+  },
+  "spezialisiert": true
 }

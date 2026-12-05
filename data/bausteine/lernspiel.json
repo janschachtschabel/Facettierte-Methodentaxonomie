@@ -175,5 +175,16 @@
   "plot": {
     "x": 0.6,
     "y": 1.7
+  },
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Klassische spielerische Lernspielformate richten sich vorwiegend an Primar- und Sekundarstufe I.",
+      "grundlage": "S"
+    }
   }
 }

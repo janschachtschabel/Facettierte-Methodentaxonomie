@@ -13,7 +13,6 @@
     "forschend"
   ],
   "fachbereich": [
-    "beruf-praxis",
     "gesellschaft"
   ],
   "raumbedarf": [
@@ -153,8 +152,9 @@
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "text": "Die strategische Vier-Felder-Analyse (Stärken, Schwächen, Chancen, Risiken) erfordert abstraktes Systemdenken über dem Grundschulniveau.",
       "grundlage": "S"
     }
-  }
+  },
+  "spezialisiert": true
 }

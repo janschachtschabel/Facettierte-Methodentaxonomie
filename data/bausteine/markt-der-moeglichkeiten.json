@@ -140,5 +140,9 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "spezialisiert": true
 }

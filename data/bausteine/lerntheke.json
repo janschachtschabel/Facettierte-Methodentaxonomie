@@ -147,5 +147,15 @@
   "plot": {
     "x": 0.48,
     "y": 1.45
+  },
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die klassische schulische Lerntheke mit vorbereiteten Stationen richtet sich an Schulklassen.",
+      "grundlage": "S"
+    }
   }
 }

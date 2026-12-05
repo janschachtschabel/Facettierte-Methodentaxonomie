@@ -161,8 +161,9 @@
   ],
   "eignungsgrund": {
     "stufe": {
-      "text": "Die üblichen KI-Werkzeuge sind erst ab 13 Jahren oder mit Einwilligung der Eltern freigegeben; im Grundschulalter fehlen zudem Lese- und Prüffähigkeit für KI-Ausgaben.",
+      "text": "Eigenständige Dialoge mit KI-Tutoren setzen Lese-, Schreib- und Quellenkritikkompetenz ab der Sekundarstufe voraus.",
       "grundlage": "S"
     }
-  }
+  },
+  "spezialisiert": true
 }

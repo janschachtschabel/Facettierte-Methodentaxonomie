@@ -105,22 +105,6 @@
       "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#raumzeit"
     },
     {
-      "merkmal": "F26",
-      "wert": "space.co_located",
-      "rolle": "angebot",
-      "review": "unreviewed",
-      "status": "abgeleitet",
-      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#raumzeit"
-    },
-    {
-      "merkmal": "F27",
-      "wert": "timing.simultaneous",
-      "rolle": "angebot",
-      "review": "unreviewed",
-      "status": "abgeleitet",
-      "quelle": "app-ergaenzung@2026-12-04:heimexperiment.json#raumzeit"
-    },
-    {
       "merkmal": "F48",
       "wert": "knowledge.conceptual",
       "rolle": "angebot",

@@ -31,7 +31,7 @@
   "raumhinweis": "Klassenraum",
   "gruppeMin": 2,
   "gruppeMax": 35,
-  "technik": "t-keine",
+  "technik": "t-geteilt",
   "internet": false,
   "vorbereitungMin": 10,
   "variante": [],
@@ -136,5 +136,15 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Schriftliche/digitale Fragebogen-Evaluationen sind für Grundschulklassen ungeeignet.",
+      "grundlage": "S"
+    }
+  },
+  "spezialisiert": true
 }

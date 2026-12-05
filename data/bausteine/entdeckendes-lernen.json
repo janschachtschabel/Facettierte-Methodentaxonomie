@@ -15,7 +15,7 @@
     "Angeleitetes Entdecken"
   ],
   "reichweite": "r2",
-  "dauerMin": 30,
+  "dauerMin": 15,
   "dauerMax": 60,
   "problem": "Eigene Erkenntnisprozesse sollen gefördert werden, ohne Novizen durch unangeleitetes Suchen zu überfordern.",
   "durchfuehrung": [

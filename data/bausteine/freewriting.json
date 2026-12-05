@@ -9,7 +9,7 @@
   ],
   "fachbereich": [
     "sprachen",
-    "uebergreifend"
+    "gesellschaft"
   ],
   "raumbedarf": [
     "schreibplatz"
@@ -142,5 +142,15 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Kontinuierliches freies Schreiben unter Zeitdruck setzt flüssige Schreibroutinen voraus, die in der Grundschule noch aufgebaut werden.",
+      "grundlage": "S"
+    }
+  },
+  "spezialisiert": true
 }

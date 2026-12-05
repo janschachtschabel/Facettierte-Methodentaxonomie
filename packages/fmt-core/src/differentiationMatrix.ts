@@ -599,7 +599,7 @@ const MATRIX_TRAIT_RULES: Array<{
   personaHint?: string;
 }> = [
   {
-    re: /\b(?:daz|deutsch als zweitsprache|sprachsensib\w*|sprachfoerder\w*|sprachförder\w*|geringe\s+sprach\w*|wenig\s+deutsch|mehrsprachig\w*|nicht-?muttersprach\w*)/i,
+    re: /\b(?:daz|deutsch als zweitsprache|sprachsensib\w*|geringe\s+sprach\w*|wenig\s+deutsch|mehrsprachig\w*|nicht-?muttersprach\w*)\b|\b(?:sprachfoerder\w*|sprachförder\w*)(?!\s+(?:im\s+kita|in\s+der\s+kita|als\s+thema))/i,
     personaHint: 'languageAndCulture',
     traits: [
       // DaZ is second-language acquisition, not a special need (no foerderbedarf-sprache).
@@ -662,7 +662,7 @@ const MATRIX_TRAIT_RULES: Array<{
     ]
   },
   {
-    re: new RegExp(String.raw`\b(?:k[oö]rperlich\w*\s+beeintr|motorisch\w*\s+einschr)|${ROLLSTUHL_LERNENDE}`, 'i'),
+    re: new RegExp(String.raw`\b(?:k[oö]rperlich\w*\s+beeintr|motorisch\w*\s+(?:einschr|schwierig|problem|schw[aä]ch)|feinmotorisch\w*\s+(?:schwierig|problem|einschr|schw[aä]ch))|${ROLLSTUHL_LERNENDE}`, 'i'),
     traits: [
       { categoryId: 'foerderbedarf-koerperlich', valueId: 'foerderbedarf-koerperlich-deutlich', label: 'Barrierefreie Bewegungs- & Raumgestaltung' }
     ]

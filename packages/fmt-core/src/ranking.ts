@@ -42,6 +42,8 @@ export interface SoftScoreParts {
   begleitziel?: boolean;
   /** Place in an outside order (1 = first, 0 = not listed). */
   bevorzugt?: number;
+  /** Method is an occasion-bound specialist format without a matching trigger/mention/approach in the request. */
+  spezialisiertOhneAnlass?: boolean;
 }
 
 export const SOFT_WEIGHTS = {
@@ -53,19 +55,20 @@ export const SOFT_WEIGHTS = {
   underBudgetPer10Min: 1,
   underBudgetMax: 3,
   techUnasked: 3,
-  textDistance: 2,
+  textDistance: 1.5,
   evidence: { A: 0, B: 0.5, C: 1, none: 1.5 },
   draft: 0.5,
   functionPosition: 0.3,
   vorbereitungPerMin: 0.005,
   fachbereichPasst: -0.5,
-  fachbereichFremd: 3,
+  fachbereichFremd: 5,
   mentioned: -10,
   raumUngenutztHaupt: 4,
   raumUngenutztRand: 1.5,
   ohnePraxisImHauptschritt: 1.5,
   begleitziel: -0.5,
-  bevorzugt: -5
+  bevorzugt: -5,
+  spezialisiertOhneAnlass: 4.0
 } as const;
 
 /**
@@ -103,7 +106,8 @@ export function softScore(p: SoftScoreParts): number {
     (p.raumUngenutzt === 'haupt' ? w.raumUngenutztHaupt : p.raumUngenutzt === 'rand' ? w.raumUngenutztRand : 0) +
     (p.ohnePraxisImHauptschritt ? w.ohnePraxisImHauptschritt : 0) +
     (p.begleitziel ? w.begleitziel : 0) +
-    (p.bevorzugt ?? 0) * w.bevorzugt
+    (p.bevorzugt ?? 0) * w.bevorzugt +
+    (p.spezialisiertOhneAnlass ? w.spezialisiertOhneAnlass : 0)
   );
 }
 

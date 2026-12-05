@@ -33,7 +33,6 @@
   ],
   "reichweite": "r2",
   "lernfunktion": [
-    "anwendung",
     "diagnose",
     "metakognition"
   ],
@@ -95,7 +94,6 @@
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
-    "transfer-gezeigt",
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
   ],
@@ -155,5 +153,6 @@
   "plot": {
     "x": 0.6,
     "y": 2.5
-  }
+  },
+  "spezialisiert": true
 }

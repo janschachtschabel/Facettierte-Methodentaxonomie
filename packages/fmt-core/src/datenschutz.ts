@@ -41,8 +41,8 @@ export function datenschutzHinweis(text: string | undefined): string | undefined
  * The topic without the clauses that name a learner with a diagnosis ("aber mein Schüler Max Müller hat ADHS …",
  * "plane speziell für Max und Lena"). A topic made only of such clauses becomes empty.
  */
-export function ohnePersonenangaben(thema: string): string {
-  const namen = namenMitDiagnose(thema);
+export function ohnePersonenangaben(thema: string, vorabNamen?: string[]): string {
+  const namen = [...new Set([...(vorabNamen || []), ...namenMitDiagnose(thema)])];
   if (!namen.length) return thema;
   const vornamen = new Set(namen.map((n) => n.split(/\s+/)[0]));
   const teile = thema.split(/\s*[,;–]\s*|\s+-\s+/);

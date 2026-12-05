@@ -149,5 +149,15 @@
   },
   "technik": "t-keine",
   "internet": false,
-  "sequenz": []
+  "sequenz": [],
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das spielerische Fünf-Finger-Feedback richtet sich an Schulklassen und wirkt in Hochschule und Erwachsenenbildung unangemessen.",
+      "grundlage": "S"
+    }
+  }
 }

@@ -142,5 +142,15 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "spezialisiert": true,
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Eigenständige Schülerreferate mit Quellenarbeit überfordern die Grundschule.",
+      "grundlage": "S"
+    }
+  }
 }

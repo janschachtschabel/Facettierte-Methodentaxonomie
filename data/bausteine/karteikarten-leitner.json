@@ -16,7 +16,7 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "termineMin": 2,
+  "termineMin": 3,
   "quellen": [
     {
       "titel": "Wikipedia: Lernkartei",
@@ -80,7 +80,6 @@
   ],
   "aufgabe": [
     "fakten",
-    "konzepte",
     "afb1"
   ],
   "sequenz": [

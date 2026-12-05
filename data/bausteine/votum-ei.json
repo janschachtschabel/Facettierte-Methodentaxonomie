@@ -135,5 +135,15 @@
   "plot": {
     "x": 0.32,
     "y": 1.5
+  },
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das spielerische Stimmungsbild-Format ist für Schulklassen konzipiert und wirkt in Hochschule und Erwachsenenbildung unangemessen.",
+      "grundlage": "S"
+    }
   }
 }

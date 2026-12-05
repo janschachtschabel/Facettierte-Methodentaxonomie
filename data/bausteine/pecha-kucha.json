@@ -120,7 +120,7 @@
   "gruppeMin": 2,
   "gruppeMax": 35,
   "vorbereitungMin": 30,
-  "technik": "t-projektion",
+  "technik": "t-geteilt",
   "internet": false,
   "variante": [
     "Pecha Kucha Light (10 Folien à 20 Sekunden)",
@@ -153,5 +153,7 @@
       "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
       "grundlage": "S"
     }
-  }
+  },
+  "termineMin": 2,
+  "spezialisiert": true
 }

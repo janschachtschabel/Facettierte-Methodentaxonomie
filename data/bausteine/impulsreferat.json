@@ -134,5 +134,14 @@
   "plot": {
     "x": 0.88,
     "y": 0.55
+  },
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Ein abstraktes Impulsreferat überfordert die Aufmerksamkeitsspanne und Hörverstehensroutine in der Grundschule.",
+      "grundlage": "S"
+    }
   }
 }

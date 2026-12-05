@@ -42,8 +42,7 @@
   ],
   "lernfunktion": [
     "orientierung",
-    "problemloesen",
-    "metakognition"
+    "problemloesen"
   ],
   "engagement": [
     "interaktiv"
@@ -138,5 +137,6 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "spezialisiert": true
 }

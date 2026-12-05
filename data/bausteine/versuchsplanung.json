@@ -161,5 +161,15 @@
   "plot": {
     "x": 0.36,
     "y": 2.6
-  }
+  },
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Eigenständige Variablenkontrolle und formale Versuchsplanung gehören in die Sekundarstufe; in der Grundschule eignen sich angeleitete Freihandexperimente.",
+      "grundlage": "S"
+    }
+  },
+  "spezialisiert": true
 }
