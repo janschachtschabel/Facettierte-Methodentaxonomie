@@ -801,11 +801,13 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
     stufe,
     gelesen,
     vorgegeben: Boolean(matchReq.zielart || matchReq.zieltyp),
+    gesetzt: matchReq as unknown as Record<string, unknown>,
     e5Zielart: argsRecord.e5Zielart as Array<[string, number]> | undefined,
     e5Methods: argsRecord.e5Methods as Record<string, number> | undefined
   });
   if (signale.zielart) matchReq.zielart = signale.zielart;
   if (signale.semanticScores) matchReq.semanticScores = signale.semanticScores;
+  if (signale.felder) Object.assign(matchReq, signale.felder);
   let matched = store.matcher.zuordnen(matchReq);
   let angenommenerZieltyp: string | null = null;
   if (matched.modus !== 'ablauf' || !matched.arrangement) {

@@ -83,3 +83,58 @@ describe('Server ohne E5', () => {
     await app.close();
   });
 });
+
+describe('E5 füllt Lücken in Anfragefeldern', () => {
+  // Fake E5 that is sure about one value per vocabulary, and less sure for the sentence "egal".
+  const e5Werte = () => {
+    const index = {
+      modelId: 'fake-e5',
+      pruefsumme: 'x',
+      neuBerechnet: 0,
+      async analyse(text: string): Promise<E5Analyse> {
+        const sicher = text.includes('egal') ? 0.5 : 0.92;
+        return {
+          zielart: [],
+          methods: {},
+          werte: { sprachniveau: [['a2', sicher], ['b1', sicher - 0.05]], vorwissen: [['keins', 0.91], ['solide', 0.909]] },
+          dauerMs: 1
+        };
+      },
+      vektoren: () => ({ modelId: 'fake-e5', pruefsumme: 'x', dim: 1, eintraege: {} })
+    };
+    return index as E5Index;
+  };
+  let app: FastifyInstance;
+  beforeAll(async () => {
+    app = await buildApp({ distDataDir: DIST_DATA, config: config(), e5: e5Werte() });
+    app.fmtStore.e5Schwellen = { sprachniveau: { score: 0.88, abstand: 0.01 }, vorwissen: { score: 0.88, abstand: 0.01 } };
+  });
+  afterAll(async () => app.close());
+  const signale = async (payload: Record<string, unknown>) => (await app.inject({ method: 'POST', url: '/api/v1/textsignale', payload })).json();
+
+  it('setzt ein Feld, wenn Score und Abstand reichen und nichts anderes es setzt', async () => {
+    const r = await signale({ text: 'Integrationskurs mit Teilnehmenden ohne viel Deutsch.' });
+    expect(r.felder).toEqual({ sprachniveau: 'a2' });
+    expect(r.treffer.sprachniveau).toEqual(['a2', 0.92]);
+  });
+
+  it('lässt ein Feld frei, wenn der Abstand zum zweiten Wert zu klein ist (vorwissen) oder der Score zu niedrig', async () => {
+    expect((await signale({ text: 'Integrationskurs' })).felder?.vorwissen).toBeUndefined();
+    expect((await signale({ text: 'egal' })).felder).toBeUndefined();
+  });
+
+  it('setzt kein Feld, das der Text schon nennt', async () => {
+    const r = await signale({ text: 'Integrationskurs, Sprachniveau B1.' });
+    expect(r.felder?.sprachniveau).toBeUndefined();
+  });
+
+  it('nimmt die Felder in den Plan', async () => {
+    const r = (await app.inject({ method: 'POST', url: '/api/v1/plan', payload: { umfang: 'kompakt', text: 'Integrationskurs, 90 Minuten, Thema Einkaufen.' } })).json();
+    expect(r.erkannteKriterien.sprachniveau).toBe('a2');
+  });
+
+  it('setzt ohne Schwelle für ein Feld nichts', async () => {
+    app.fmtStore.e5Schwellen = {};
+    expect((await signale({ text: 'Integrationskurs' })).felder).toBeUndefined();
+  });
+});
