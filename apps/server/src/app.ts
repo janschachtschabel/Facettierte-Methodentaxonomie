@@ -42,7 +42,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   // rules and Model2Vec/BM25, and uses E5 as soon as it is ready.
   if (options.e5 !== undefined) store.e5 = options.e5;
   else
-    void ladeE5(options.distDataDir, store.data).then((index) => {
+    void ladeE5(options.distDataDir, store.data, process.env, undefined, store.fmt3.data).then((index) => {
       store.e5 = index;
     });
 

@@ -5,9 +5,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '@fmt/core/load-data';
 import { buildE5Index, e5Texte, leseVektordatei, schreibeVektordatei, type TextEncoder } from '../src/embeddings/e5-index.js';
+import type { fmt3 } from '@fmt/core';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const data = loadFmtData(path.join(ROOT, 'data'));
+const f3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'fmt3.data.json'), 'utf8')) as fmt3.Fmt3Data;
 
 // Fake encoder: one dimension per keyword, so similarity is predictable without a model.
 const WOERTER = ['diskutier', 'experiment', 'vokabel', 'üben', 'sport'];
@@ -40,6 +42,17 @@ describe('E5-Index', () => {
     const werte = texte.filter((t) => t.art === 'wert');
     expect(werte.length).toBeGreaterThan(200);
     expect(werte.every((t) => t.schema && t.text.trim())).toBe(true);
+  });
+
+  it('nennt mit FMT 3.0 die Werte der Kategorien des Eingabevertrags', () => {
+    const texte = e5Texte(data, f3).filter((t) => t.schema?.startsWith('eingabe:'));
+    const handlung = texte.filter((t) => t.schema === 'eingabe:handlung');
+    expect(handlung.length).toBeGreaterThan(20);
+    expect(handlung.find((t) => t.code === 'act.explore')?.text).toMatch(/Offen erkunden/);
+    expect(texte.some((t) => t.schema === 'eingabe:handlung2')).toBe(false);
+    expect(texte.find((t) => t.schema === 'eingabe:raum' && t.code === 'schreibplatz')).toBeTruthy();
+    expect(texte.find((t) => t.schema === 'eingabe:risiko' && t.code === 'offene_flamme')?.text).toMatch(/offene Flamme/i);
+    expect(texte.some((t) => t.schema === 'eingabe:zeit')).toBe(false);
   });
 
   it('ordnet die Zielart nach Ähnlichkeit zum Text', async () => {

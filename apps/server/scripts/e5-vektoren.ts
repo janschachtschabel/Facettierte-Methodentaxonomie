@@ -25,7 +25,7 @@ if (!dir) {
       console.log(`– ${variante}: kein Modell unter ${dir}, übersprungen.`);
       continue;
     }
-    const index = await buildE5Index(encoder, store.data);
+    const index = await buildE5Index(encoder, store.data, null, store.fmt3.data);
     const datei = e5Vektordatei(distDataDir, variante);
     schreibeVektordatei(datei, index.vektoren());
     console.log(`✓ ${variante}: ${Object.keys(index.vektoren().eintraege).length} Vektoren (${encoder.dim} Dim.) → ${path.relative(ROOT, datei)} in ${Date.now() - t0} ms`);

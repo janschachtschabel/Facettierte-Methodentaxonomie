@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { nurMethoden, type FmtData, type VocabValue } from '@fmt/core';
+import { nurMethoden, type FmtData, type VocabValue, type fmt3 } from '@fmt/core';
 import { methodenText, ZIELART_PROTOTYPEN } from './prototypen.js';
 
 /** A sentence encoder: normalised vectors, one per text. */
@@ -50,8 +50,46 @@ const schluessel = (t: E5Text) => `${t.art}:${t.schema || ''}:${t.code}`;
 
 const werteVon = (s: FmtData['schemes'][number]): VocabValue[] => s.werte || (s.gruppen || []).flatMap((g) => g.werte);
 
-/** Everything that gets a precomputed vector: learning-goal kinds, methods (no helps) and all vocabulary values. */
-export function e5Texte(data: Pick<FmtData, 'bausteine' | 'schemes'>): E5Text[] {
+/** FMT 3.0 sources: vocabularies (terms with label and definition) and the categories of the input contract. */
+export type Fmt3Quellen = Pick<fmt3.Fmt3Data, 'vokabulare' | 'eingabevokabulare'>;
+
+const begriffText = (t: fmt3.Begriff) => [t.pref_label_de, ...(t.aliases || []).map((a) => a.label_de), t.definition_de].filter(Boolean).join('. ');
+
+/**
+ * Values of the input contract's enumerations (eingabevokabulare): a value that stands for an FMT 3.0 term gets the
+ * term's label and definition, a plain value its category and word. A category that repeats a vocabulary already
+ * listed (handlung2, handlung_zuhause → actions) is left out: the same vectors serve it.
+ */
+function eingabeTexte(f3: Fmt3Quellen): E5Text[] {
+  const begriffe = new Map(f3.vokabulare.flatMap((v) => v.terms.map((t) => [t.id, t] as const)));
+  const gesehen = new Set<string>();
+  const texte: E5Text[] = [];
+  for (const [kategorie, k] of Object.entries(f3.eingabevokabulare.kategorien)) {
+    if (k.typ !== 'aufzaehlung' && k.typ !== 'menge') continue;
+    const werte = k.werte;
+    if (typeof werte === 'string' && werte.startsWith('vokabular:')) {
+      const vok = f3.vokabulare.find((v) => v.id === werte.slice('vokabular:'.length));
+      if (!vok || gesehen.has(werte)) continue;
+      gesehen.add(werte);
+      for (const t of vok.terms) texte.push({ art: 'wert', code: t.id, schema: `eingabe:${kategorie}`, text: begriffText(t) });
+    } else if (Array.isArray(werte)) {
+      const zuBegriff = (k.fmt_begriffe || {}) as Record<string, string>;
+      for (const w of werte) {
+        if (typeof w !== 'string') continue;
+        const b = begriffe.get(zuBegriff[w]);
+        const wort = w.replace(/[_-]+/g, ' ');
+        texte.push({ art: 'wert', code: w, schema: `eingabe:${kategorie}`, text: b ? `${wort}: ${begriffText(b)}` : `${kategorie.replace(/_/g, ' ')}: ${wort}` });
+      }
+    }
+  }
+  return texte;
+}
+
+/**
+ * Everything that gets a precomputed vector: learning-goal kinds, methods (no helps), all vocabulary values and, with
+ * FMT 3.0, the values of the input contract's categories.
+ */
+export function e5Texte(data: Pick<FmtData, 'bausteine' | 'schemes'>, f3?: Fmt3Quellen | null): E5Text[] {
   const texte: E5Text[] = ZIELART_PROTOTYPEN.map((z) => ({ art: 'zielart', code: z.code, text: `${z.label}: ${z.text}` }));
   for (const b of nurMethoden(data.bausteine)) texte.push({ art: 'methode', code: b.kennung, text: methodenText(b) });
   for (const s of data.schemes) {
@@ -60,6 +98,7 @@ export function e5Texte(data: Pick<FmtData, 'bausteine' | 'schemes'>): E5Text[] 
       texte.push({ art: 'wert', code: w.id, schema: s.id, text: `${s.titel}: ${text}` });
     }
   }
+  if (f3) texte.push(...eingabeTexte(f3));
   return texte;
 }
 
@@ -75,8 +114,13 @@ const rund = (x: number) => Math.round(x * 10000) / 10000;
  * Builds the index. Vectors from `vorberechnet` are taken when they come from the same model (checksum and
  * dimension); every missing text is encoded now, so a stale or partial file never mixes two models.
  */
-export async function buildE5Index(encoder: TextEncoder, data: Pick<FmtData, 'bausteine' | 'schemes'>, vorberechnet?: E5Vektoren | null): Promise<E5Index> {
-  const texte = e5Texte(data);
+export async function buildE5Index(
+  encoder: TextEncoder,
+  data: Pick<FmtData, 'bausteine' | 'schemes'>,
+  vorberechnet?: E5Vektoren | null,
+  f3?: Fmt3Quellen | null
+): Promise<E5Index> {
+  const texte = e5Texte(data, f3);
   const passt = vorberechnet && vorberechnet.pruefsumme === encoder.pruefsumme && vorberechnet.dim === encoder.dim;
   const vek = new Map<string, Float32Array>();
   if (passt) for (const t of texte) {

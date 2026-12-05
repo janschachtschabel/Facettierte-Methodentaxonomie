@@ -1,6 +1,6 @@
 import path from 'node:path';
 import type { FmtData } from '@fmt/core';
-import { buildE5Index, leseVektordatei, schreibeVektordatei, type E5Index } from './e5-index.js';
+import { buildE5Index, leseVektordatei, schreibeVektordatei, type E5Index, type Fmt3Quellen } from './e5-index.js';
 import { e5Vollstaendig, ladeE5Herunter } from './e5-download.js';
 import { loadE5Encoder, type E5Variante } from './e5.js';
 
@@ -37,7 +37,8 @@ export async function ladeE5(
   distDataDir: string,
   data: FmtData,
   env: NodeJS.ProcessEnv = process.env,
-  log: (zeile: string) => void = (z) => console.info(`[FMT] ${z}`)
+  log: (zeile: string) => void = (z) => console.info(`[FMT] ${z}`),
+  f3?: Fmt3Quellen | null
 ): Promise<E5Index | null> {
   const { dir, variante, herunterladen } = e5Einstellung(distDataDir, env);
   if (!dir) return null;
@@ -50,7 +51,7 @@ export async function ladeE5(
     if (!encoder) return null;
     const vorberechnet = leseVektordatei(e5Vektordatei(distDataDir, variante));
     const passt = vorberechnet?.pruefsumme === encoder.pruefsumme ? vorberechnet : leseVektordatei(cacheDatei(dir, variante));
-    const index = await buildE5Index(encoder, data, passt);
+    const index = await buildE5Index(encoder, data, passt, f3);
     if (index.neuBerechnet) {
       try {
         schreibeVektordatei(cacheDatei(dir, variante), index.vektoren());
