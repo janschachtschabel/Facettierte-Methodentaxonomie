@@ -163,5 +163,14 @@
   "plot": {
     "x": 0.4,
     "y": 2.6
+  },
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt Messreihen, Diagramme und Variablenkontrolle, die erst in der Sekundarstufe aufgebaut werden.",
+      "grundlage": "S"
+    }
   }
 }

@@ -312,8 +312,8 @@ export const REIHE5: Qualitaetsfall[] = [
   {
     id: 'hs-labor-titration',
     text: 'Laborpraktikum Chemie im 1. Semester: Säure-Base-Titration, 180 Minuten, 16 Studierende, Labor',
-    erwartet: { regeln: ['sicherheitshinweis'], hinweisNicht: ['Positionslinie', 'Klassenspaziergang'], nicht: ['jenaplan-kreis'], thema: '1. Semester' },
-    bekannt: { hinweis: Q4 }
+    erwartet: { regeln: ['sicherheitshinweis'], hinweisNicht: ['Positionslinie', 'Klassenspaziergang'], nicht: ['jenaplan-kreis'], thema: '1. Semester' }
+    // Test 300 (2026-12-05): Klassenspaziergang ist in der Hochschule als ungeeignet markiert (vorher: wartet auf Q4).
   },
   // Erwachsenenbildung
   {

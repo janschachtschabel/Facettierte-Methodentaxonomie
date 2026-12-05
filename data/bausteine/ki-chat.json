@@ -104,5 +104,14 @@
   "plot": {
     "x": 0.1,
     "y": 0.45
+  },
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die üblichen KI-Werkzeuge sind erst ab 13 Jahren oder mit Einwilligung der Eltern freigegeben; im Grundschulalter fehlen zudem Lese- und Prüffähigkeit für KI-Ausgaben.",
+      "grundlage": "S"
+    }
   }
 }

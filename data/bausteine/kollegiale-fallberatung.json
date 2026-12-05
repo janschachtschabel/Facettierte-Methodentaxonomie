@@ -139,5 +139,15 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode setzt berufliche Praxis oder ein Studium voraus.",
+      "grundlage": "S"
+    }
+  }
 }

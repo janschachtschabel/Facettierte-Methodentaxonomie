@@ -144,5 +144,14 @@
     "instruktion-vor-problem",
     "geblockt",
     "massiert"
-  ]
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt formales Argumentieren nach Regeln (Rollen, Redezeiten, Gegenrede), das erst ab der Sekundarstufe aufgebaut wird.",
+      "grundlage": "S"
+    }
+  }
 }

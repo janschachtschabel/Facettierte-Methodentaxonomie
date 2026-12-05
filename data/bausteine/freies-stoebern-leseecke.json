@@ -140,5 +140,16 @@
   "plot": {
     "x": 0.14,
     "y": 0.95
+  },
+  "ungeeignetBeiStufe": [
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für die Schule beschrieben (Spielform, Klassenorganisation); mit Erwachsenen wirkt sie schulisch.",
+      "grundlage": "S"
+    }
   }
 }
