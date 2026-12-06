@@ -1690,11 +1690,26 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
     }
 
-    // 7. aufgabe / F10 & F48 (AFB level vs. educational stage & fall/authentisch/simulation context)
+    // 7. aufgabe / F10 & F48 (AFB level vs. educational stage, complexity/structure, domain-specific level systems & fall/authentisch/simulation context)
     if (a.bildungsstufe === 'primar' && auf.includes('afb3') && !auf.includes('afb1') && !auf.includes('afb2')) {
       delta += 1.2;
     } else if ((a.bildungsstufe === 'sek2' || a.bildungsstufe === 'hochschule') && currentStepRole === 'haupt' && (auf.includes('afb2') || auf.includes('afb3'))) {
       delta -= 0.25;
+    }
+    if (a.komplexitaet === 'hoch' && (auf.includes('schlecht-strukturiert') || auf.includes('metakognitiv'))) {
+      delta -= 0.3;
+    } else if (a.komplexitaet === 'niedrig' && auf.includes('wohlstrukturiert')) {
+      delta -= 0.3;
+    }
+    if (a.niveau?.system === 'affektiv_krathwohl' && auf.includes('einstellungen')) {
+      delta -= 0.45;
+    }
+    if (
+      a.niveau?.system &&
+      /^(?:psychomotorisch_|motorik_)/.test(a.niveau.system) &&
+      (auf.includes('psychomotorik') || rep.includes('enaktiv'))
+    ) {
+      delta -= 0.45;
     }
     if (raw && /\b(?:fallbeispiel|fallstudie|fallbesprechung|praxisfall|patient\w*|kund\w*gesprach|alltagssituation|simulation)\b/.test(raw)) {
       if (auf.includes('fall') || auf.includes('authentisch') || auf.includes('simulation')) {
@@ -1753,6 +1768,37 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                       : [];
       if (targetDqr.length) {
         delta += targetDqr.some((x) => dqrVals.includes(x)) ? -0.35 : 0.85;
+      }
+    }
+
+    // 10. adaptivitaet (Binnendifferenzierung / UDL / Heterogenität / Inklusion)
+    const adap = b.adaptivitaet || [];
+    if (adap.length) {
+      const brauchtDiff =
+        a.sprachniveau === 'gering' ||
+        ohneSchriftList.length > 0 ||
+        (Array.isArray(a.teilgruppen) && a.teilgruppen.length > 0) ||
+        (Boolean(raw) &&
+          /\b(?:heterogen\w*|inklusi\w*|differenzier\w*|leistungsstark\w*|leistungsschwach\w*|forderbedarf\w*|mehrsprachig\w*|daz|lerntempo|bilingual\w*|unterschiedlich\w*\s+(?:niveau|tempo|leistungsstand))\b/.test(
+            raw
+          ));
+      if (brauchtDiff) {
+        if (adap.includes('udl')) delta -= 0.5;
+        else if (adap.some((x) => x.startsWith('diff-') || x === 'mikro')) delta -= 0.4;
+        else if (adap.length === 1 && adap[0] === 'uniform') delta += 0.3;
+      }
+    }
+
+    // 11. teamMin / teamMax Passung (kooperative Teamgröße vs. Gruppengröße)
+    if (given(a.gruppe) && b.teamMin != null && b.teamMax != null) {
+      const g = Number(a.gruppe);
+      if (g >= b.teamMin && g <= b.teamMax) {
+        delta -= 0.15;
+      } else if (g >= b.teamMin * 2) {
+        // Check whether the group can be partitioned into teams of size [teamMin..teamMax]
+        const minTeams = Math.ceil(g / b.teamMax);
+        const maxTeams = Math.floor(g / b.teamMin);
+        if (minTeams > maxTeams) delta += 0.2;
       }
     }
 

@@ -79,6 +79,8 @@ describe('Taxonomie-Vollausnutzung: Felder, Bloom/DQR, Ranking und Auszeichnungs
     const mitRaum = methoden.filter((b) => (b.raumbedarf || []).length > 0).length;
     const mitFachArt = methoden.filter((b) => Boolean(b.fachausstattungArt)).length;
     const mitSequenz = methoden.filter((b) => (b.sequenz || []).length > 0).length;
+    const mitBetreuung = methoden.filter((b) => Boolean(b.betreuungshinweis)).length;
+    const mitTeam = methoden.filter((b) => b.teamMin != null && b.teamMax != null).length;
 
     expect(mitBloom).toBe(methoden.length);
     expect(mitDqr).toBe(methoden.length);
@@ -86,6 +88,8 @@ describe('Taxonomie-Vollausnutzung: Felder, Bloom/DQR, Ranking und Auszeichnungs
     expect(mitRaum).toBeGreaterThanOrEqual(175);
     expect(mitFachArt).toBeGreaterThanOrEqual(9);
     expect(mitSequenz).toBeGreaterThanOrEqual(270);
+    expect(mitBetreuung).toBeGreaterThanOrEqual(30);
+    expect(mitTeam).toBeGreaterThanOrEqual(150);
   });
 
   it('bildet Niveausysteme ueberlappend auf das 3-Stufen-Anspruchsband ab und haelt DQR/GER/Krathwohl/Dreyfus als Kontext frei', () => {

@@ -155,5 +155,8 @@
     "dqr-5",
     "dqr-6",
     "dqr-7"
-  ]
+  ],
+  "betreuungshinweis": "Gehörschutz-/Lautstärkeregeln beachten und geordnete Instrumentenausgabe begleiten.",
+  "teamMin": 3,
+  "teamMax": 5
 }

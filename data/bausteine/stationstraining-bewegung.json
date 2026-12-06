@@ -160,5 +160,8 @@
     "dqr-5",
     "dqr-6",
     "dqr-7"
-  ]
+  ],
+  "betreuungshinweis": "Gerätesicherheit vor Beginn prüfen; bei komplexen Stationen Hilfestellung/Sicherung einplanen.",
+  "teamMin": 3,
+  "teamMax": 5
 }

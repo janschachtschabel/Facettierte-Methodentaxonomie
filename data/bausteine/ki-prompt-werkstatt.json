@@ -165,5 +165,8 @@
     "dqr-5",
     "dqr-6",
     "dqr-7"
-  ]
+  ],
+  "betreuungshinweis": "Datenschutz- und Urheberrechtsregeln vorab klären; KI-Ergebnisse gemeinsam auf Fehler prüfen.",
+  "teamMin": 2,
+  "teamMax": 4
 }

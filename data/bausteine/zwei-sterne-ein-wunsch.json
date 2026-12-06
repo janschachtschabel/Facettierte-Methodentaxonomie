@@ -155,5 +155,7 @@
     "dqr-2",
     "dqr-3",
     "dqr-4"
-  ]
+  ],
+  "teamMin": 2,
+  "teamMax": 2
 }

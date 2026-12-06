@@ -164,5 +164,8 @@
     "dqr-6",
     "dqr-7",
     "dqr-8"
-  ]
+  ],
+  "betreuungshinweis": "Durchgehende Laboraufsicht und vorab geprüfte Versuchsplanung erforderlich.",
+  "teamMin": 2,
+  "teamMax": 4
 }

@@ -158,5 +158,8 @@
     "dqr-6",
     "dqr-7",
     "dqr-8"
-  ]
+  ],
+  "betreuungshinweis": "Wertschätzende Gesprächsregeln sichern und Minderheitenpositionen vor sozialem Druck schützen.",
+  "teamMin": 3,
+  "teamMax": 5
 }
