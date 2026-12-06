@@ -2637,7 +2637,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n)))), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? Math.max(cur, Math.min(obergrenze(bm(n)), bm(n).dauerMin + RAND_SPIEL)) : cur), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n), false))), ziel: Math.ceil(budget * 0.9) },
-        { max: (n, cur) => Math.max(cur, obergrenze(bm(n), false)), ziel: Math.ceil(budget * 0.9) }
+        {
+          max: (n, cur) =>
+            randSchritt(n)
+              ? Math.max(cur, Math.min(obergrenze(bm(n), false), Math.max(bm(n).dauerMin, Math.round(budget * 0.22))))
+              : Math.max(cur, obergrenze(bm(n), false)),
+          ziel: Math.ceil(budget * 0.9)
+        }
       ];
       for (const st of stufen) {
         const jetzt = validator.validate(arrangement).dauerMin;

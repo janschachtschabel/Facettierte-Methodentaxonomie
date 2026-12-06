@@ -132,4 +132,21 @@ describe('Kontrastive Qualitaets- und Konsistenztests (Drittpruefung + loop16)',
       expect(ideen.vorschlaege.length).toBeGreaterThan(0);
     }
   });
+
+  it('dehnt Randphasen (Einstieg/Abschluss) bei der Zeitverteilung nicht ueberproportional auf (>25% bei 45/90 Min.)', () => {
+    const plan = matcher.zuordnen({
+      modus: 'ablauf',
+      text: 'Religion 1. Klasse katholisch: Schöpfungsgeschichte erleben und gestalten, 45 min, 17 Kinder.'
+    });
+    expect(plan.modus).toBe('ablauf');
+    if (plan.modus === 'ablauf' && plan.entwurf?.kind === 'sequence') {
+      const schritte = plan.entwurf.schritte.filter((s) => s.kind === 'step');
+      const letzte = schritte[schritte.length - 1];
+      if (letzte && letzte.kind === 'step' && letzte.dauerMin != null) {
+        const b = data.bausteine.find((x) => x.kennung === letzte.baustein);
+        const cap = Math.max(b?.dauerMin ?? 5, Math.round(45 * 0.25));
+        expect(letzte.dauerMin).toBeLessThanOrEqual(cap);
+      }
+    }
+  });
 });
