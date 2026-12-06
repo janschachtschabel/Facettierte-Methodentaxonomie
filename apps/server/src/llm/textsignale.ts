@@ -42,15 +42,21 @@ export interface E5Schwelle {
  * A field without an entry is never filled by E5.
  */
 export const E5_SCHWELLEN_STANDARD: Record<string, E5Schwelle> = {
-  // Gemessen 2026-12-05 (docs/qualitaet/e5-schwellen.md): 300 Fälle Fehlbesetzt 132 → 112, Sicherheit 22 → 23, Rest gleich.
+  // Gemessen 2026-12-06 (docs/qualitaet/e5-schwellen.md): 300 Fälle Fehlbesetzt 124 → 96 (main war 132 → 112), 0 Stufenverstöße, keine Verschlechterung.
   ansatz: { score: 0.84, abstand: 0.01 },
   engagement: { score: 0.84, abstand: 0.01, satzweise: true },
   interaktion: { score: 0.84, abstand: 0.01, satzweise: true },
   vorwissen: { score: 0.84, abstand: 0.01 },
+  komplexitaet: { score: 0.86, abstand: 0.01, satzweise: true },
   fachbereich: { score: 0.84, abstand: 0.01 },
   begleitziel: { score: 0.86, abstand: 0.01, satzweise: true },
   raum: { score: 0.84, abstand: 0.01, satzweise: true },
-  handlung: { score: 0.84, abstand: 0.01, satzweise: true }
+  handlung: { score: 0.84, abstand: 0.01, satzweise: true },
+  weltbezug: { score: 0.84, abstand: 0.01, satzweise: true },
+  repraesentation: { score: 0.84, abstand: 0.01, satzweise: true },
+  feedback: { score: 0.84, abstand: 0.01, satzweise: true },
+  rolle: { score: 0.84, abstand: 0.01, satzweise: true },
+  lernzielniveau: { score: 0.84, abstand: 0.01 }
 };
 
 const leer = (v: unknown) => v == null || v === '' || (Array.isArray(v) && !v.length);
