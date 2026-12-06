@@ -17,9 +17,6 @@
     "gesellschaft",
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "aussenort"
-  ],
   "quellen": [
     {
       "titel": "Wikipedia: Lernen durch Engagement (Service Learning)",
@@ -187,5 +184,8 @@
     "dqr-6",
     "dqr-7",
     "dqr-8"
+  ],
+  "raumbedarf": [
+    "aussenort"
   ]
 }

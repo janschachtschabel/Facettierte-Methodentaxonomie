@@ -1597,7 +1597,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // 1. weltbezug (explicit request field or contextual cues)
     const reqWb = list(a.weltbezug);
     if (reqWb.length) {
-      delta += reqWb.some((x) => wb.includes(x)) ? -0.6 : 0.6;
+      delta += reqWb.some((x) => wb.includes(x)) ? -0.4 : 0.35;
     } else if (raw) {
       if (/\b(?:empathie|gefuhl\w*|identitat|selbsteinschatz\w*|prufungsangst|eigene[rn]?\s+lernweg)\b/.test(raw) && wb.includes('selbst')) {
         delta -= 0.45;
@@ -1613,7 +1613,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // 2. repraesentation / F24 (explicit field, sensory inclusion, ohneSchrift, hands-on/visual cues)
     const reqRep = list(a.repraesentation);
     if (reqRep.length) {
-      delta += reqRep.some((x) => rep.includes(x)) ? -0.6 : 0.6;
+      delta += reqRep.some((x) => rep.includes(x)) ? -0.55 : 0.5;
     }
     const hatSehbedarf = Boolean(raw) && /\b(?:blind\w*|sehbehindert\w*|sehbeeintracht\w*|braille|tastbar\w*)\b/.test(raw);
     if (hatSehbedarf) {
@@ -1637,7 +1637,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // 3. feedback / F31/F33
     const reqFb = list(a.feedback);
     if (reqFb.length) {
-      delta += reqFb.some((x) => fb.includes(x)) ? -0.6 : 0.4;
+      delta += reqFb.some((x) => fb.includes(x)) ? -0.4 : 0.25;
     } else if (raw) {
       if (/\b(?:peer-?feedback|peer-?review|gegenseitig\w*\s+(?:ruckmeldung|feedback|helfen|korrigier\w*))\b/.test(raw) && fb.includes('peer')) {
         delta -= 0.55;
@@ -1767,7 +1767,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
                       ? ['dqr-4', 'dqr-5', 'dqr-6']
                       : [];
       if (targetDqr.length) {
-        delta += targetDqr.some((x) => dqrVals.includes(x)) ? -0.35 : 0.85;
+        delta += targetDqr.some((x) => dqrVals.includes(x)) ? -0.25 : 0.45;
       }
     }
 

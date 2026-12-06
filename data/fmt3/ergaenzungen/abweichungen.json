@@ -5,7 +5,6 @@
   "methoden": {
     "abc-liste": "sequenz ergänzt (geblockt)",
     "ampelabfrage": "sequenz ergänzt (instruktion-vor-problem)",
-    "aufwaermen": "raumbedarf ergänzt (bewegungsflaeche, aussenort, fachausstattung); fachausstattungArt=sport",
     "autogrammjagd": "raumbedarf ergänzt (stellflaeche, bewegungsflaeche)",
     "barcamp": "schriftbedarf ergänzt (schreibt)",
     "beobachtungsbogen": "schriftbedarf ergänzt (schreibt); raumbedarf ergänzt (schreibplatz)",
@@ -15,7 +14,6 @@
     "buddy-book": "sequenz ergänzt (geblockt)",
     "catwoe-analyse": "teamMin/teamMax fuer kooperative Gruppenstrukturen ergaenzt (F14)",
     "cocktail-party": "braucht Bewegungsfläche (raumbedarf bewegungsflaeche): nicht im Hörsaal oder online",
-    "cool-down-auswertung": "raumbedarf ergänzt (bewegungsflaeche, aussenort, fachausstattung); fachausstattungArt=sport",
     "cooperatives-offenes-lernen": "schriftbedarf ergänzt (schreibt)",
     "dauer-intervallmethode": "schriftbedarf ergänzt (schreibt); raumbedarf ergänzt (bewegungsflaeche, aussenort, fachausstattung); fachausstattungArt=sport",
     "deliberation": "teamMin/teamMax fuer kooperative Gruppenstrukturen ergaenzt (F14)",
@@ -100,7 +98,6 @@
     "simulation-globale": "teamMin/teamMax fuer kooperative Gruppenstrukturen ergaenzt (F14)",
     "sos-modell": "sequenz ergänzt (instruktion-vor-problem)",
     "spielform-zielspiel": "raumbedarf ergänzt (bewegungsflaeche, aussenort, fachausstattung); fachausstattungArt=sport",
-    "sportmotorischer-test": "raumbedarf ergänzt (bewegungsflaeche, aussenort, fachausstattung); fachausstattungArt=sport",
     "stationenlernen": "braucht Bewegungsfläche (raumbedarf bewegungsflaeche)",
     "stationstraining-bewegung": "raumbedarf ergänzt (fachausstattung, bewegungsflaeche)",
     "stegreiftheater": "teamMin/teamMax fuer kooperative Gruppenstrukturen ergaenzt (F14)",

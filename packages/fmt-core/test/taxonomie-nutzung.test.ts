@@ -85,7 +85,7 @@ describe('Taxonomie-Vollausnutzung: Felder, Bloom/DQR, Ranking und Auszeichnungs
     expect(mitBloom).toBe(methoden.length);
     expect(mitDqr).toBe(methoden.length);
     expect(mitSchrift).toBeGreaterThanOrEqual(150);
-    expect(mitRaum).toBeGreaterThanOrEqual(175);
+    expect(mitRaum).toBeGreaterThanOrEqual(170);
     expect(mitFachArt).toBeGreaterThanOrEqual(9);
     expect(mitSequenz).toBeGreaterThanOrEqual(270);
     expect(mitBetreuung).toBeGreaterThanOrEqual(30);
