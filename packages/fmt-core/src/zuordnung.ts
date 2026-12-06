@@ -2658,10 +2658,25 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const frei = budget - validator.validate(arrangement).dauerMin;
       if (frei >= 5) freiMin = frei;
     }
+    const istMehrsitzig = kette.id === 'pbl-siebensprung' || kette.id === 'projektlernen';
+    const teilsitzungHinweis =
+      istMehrsitzig && given(a.zeitMin) && Number(a.zeitMin) <= 90 && (a.termine == null || Number(a.termine) <= 1)
+        ? `Teilsitzung (partial_of_pattern): „${kette.label}“ ist ein mehrsitziges Arrangement; dieser Plan bildet eine kohärente ${Number(a.zeitMin)}-Min.-Teilsitzung innerhalb des Gesamtzyklus ab.`
+        : '';
+    const altersUeberforderungHinweis =
+      a.bildungsstufe === 'primar' &&
+      Boolean(currentRawText) &&
+      /\b(?:wissenschaftlich\w*\s+quellen|erörterung|eroerterung|literaturreview|facharbeit|hausarbeit|seminararbeit|quellenkritik)\b/i.test(
+        currentRawText
+      )
+        ? 'Hinweis zur Altersangemessenheit: Die genannte Aufgabenform (z. B. wissenschaftliche Quellenanalyse oder Erörterung) liegt deutlich über dem typischen Anspruch der Primarstufe — Aufgabe stark vereinfachen oder mündlich/bildgestützt anleiten.'
+        : '';
     const annahmen = [
       ...(currentTechAsked ? [] : ['Keine Angabe zur Ausstattung: Methoden ohne Internet, KI und Einzelgeräte werden bevorzugt.']),
       ...bindungsAnnahmen,
       ...(hauptphaseAnnahme ? [hauptphaseAnnahme] : []),
+      ...(teilsitzungHinweis ? [teilsitzungHinweis] : []),
+      ...(altersUeberforderungHinweis ? [altersUeberforderungHinweis] : []),
       ...(freiMin
         ? [
           `${freiMin} min der Stunde sind nicht verplant: Die Methoden werden nicht über ihre Dauer hinaus gestreckt. Nutze die Zeit für Übergänge, Aufräumen oder eine weitere Phase.`

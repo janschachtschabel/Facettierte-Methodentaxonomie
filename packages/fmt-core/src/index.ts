@@ -26,6 +26,8 @@ export { raumBietet, raumFehlt, nutztRaum, schriftFehlt, setztKiEin, ungedeckter
 export type { BedarfLuecke } from './bedarf.js';
 export * from './zielart.js';
 export * from './niveau.js';
+export { explainSoftScore, softScore, SOFT_WEIGHTS } from './ranking.js';
+export type { SoftScoreParts, SoftScoreTrace } from './ranking.js';
 export { baueSituation } from './situation.js';
 export type { Situation, Annahme, Pflichtangabe } from './situation.js';
 export * from './raster.js';

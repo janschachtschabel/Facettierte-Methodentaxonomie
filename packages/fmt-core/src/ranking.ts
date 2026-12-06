@@ -88,30 +88,62 @@ export function rankingGrade(
 /** Candidates within this distance of the best soft score count as equivalent. */
 export const EQUIVALENCE_TOLERANCE = 0.75;
 
+export interface SoftScoreTrace {
+  gesamt: number;
+  beitraege: {
+    ansatzMiss: number;
+    softFilterMisses: number;
+    variety: number;
+    overBudget: number;
+    underBudget: number;
+    techUnasked: number;
+    textDistance: number;
+    evidence: number;
+    draft: number;
+    functionPosition: number;
+    vorbereitung: number;
+    fachbereich: number;
+    mentioned: number;
+    raumUngenutzt: number;
+    ohnePraxisImHauptschritt: number;
+    begleitziel: number;
+    bevorzugt: number;
+    spezialisiertOhneAnlass: number;
+    taxonomiePassung: number;
+  };
+}
+
+/** Transparent breakdown of softScore() into individual, inspectable contributions (lower is better). */
+export function explainSoftScore(p: SoftScoreParts): SoftScoreTrace {
+  const w = SOFT_WEIGHTS;
+  const beitraege: SoftScoreTrace['beitraege'] = {
+    ansatzMiss: p.ansatzMiss ? w.ansatzMiss : 0,
+    softFilterMisses: p.softFilterMisses * w.softFilterMiss,
+    variety: p.variety * w.variety,
+    overBudget: Math.min(w.overBudgetMax, Math.ceil(Math.max(0, p.overBudgetMin) / 5) * w.overBudgetPer5Min),
+    underBudget: Math.min(w.underBudgetMax, Math.floor(Math.max(0, p.underBudgetMin ?? 0) / 10) * w.underBudgetPer10Min),
+    techUnasked: p.techUnasked ? w.techUnasked : 0,
+    textDistance: (1 - Math.max(0, Math.min(1, p.textRelevance))) * w.textDistance,
+    evidence: w.evidence[p.evidence ?? 'none'],
+    draft: p.draft ? w.draft : 0,
+    functionPosition: p.functionPosition * w.functionPosition,
+    vorbereitung: Math.min(60, Math.max(0, p.vorbereitungMin)) * w.vorbereitungPerMin,
+    fachbereich: p.fachbereich === 'passt' ? w.fachbereichPasst : p.fachbereich === 'fremd' ? w.fachbereichFremd : 0,
+    mentioned: p.mentioned ? w.mentioned : 0,
+    raumUngenutzt: p.raumUngenutzt === 'haupt' ? w.raumUngenutztHaupt : p.raumUngenutzt === 'rand' ? w.raumUngenutztRand : 0,
+    ohnePraxisImHauptschritt: p.ohnePraxisImHauptschritt ? w.ohnePraxisImHauptschritt : 0,
+    begleitziel: p.begleitziel ? w.begleitziel : 0,
+    bevorzugt: (p.bevorzugt ?? 0) * w.bevorzugt,
+    spezialisiertOhneAnlass: p.spezialisiertOhneAnlass ? w.spezialisiertOhneAnlass : 0,
+    taxonomiePassung: p.taxonomiePassung ?? 0
+  };
+  const gesamt = Object.values(beitraege).reduce((sum, v) => sum + v, 0);
+  return { gesamt, beitraege };
+}
+
 /** Lower is better. */
 export function softScore(p: SoftScoreParts): number {
-  const w = SOFT_WEIGHTS;
-  return (
-    (p.ansatzMiss ? w.ansatzMiss : 0) +
-    p.softFilterMisses * w.softFilterMiss +
-    p.variety * w.variety +
-    Math.min(w.overBudgetMax, Math.ceil(Math.max(0, p.overBudgetMin) / 5) * w.overBudgetPer5Min) +
-    Math.min(w.underBudgetMax, Math.floor(Math.max(0, p.underBudgetMin ?? 0) / 10) * w.underBudgetPer10Min) +
-    (p.techUnasked ? w.techUnasked : 0) +
-    (1 - Math.max(0, Math.min(1, p.textRelevance))) * w.textDistance +
-    w.evidence[p.evidence ?? 'none'] +
-    (p.draft ? w.draft : 0) +
-    p.functionPosition * w.functionPosition +
-    Math.min(60, Math.max(0, p.vorbereitungMin)) * w.vorbereitungPerMin +
-    (p.fachbereich === 'passt' ? w.fachbereichPasst : p.fachbereich === 'fremd' ? w.fachbereichFremd : 0) +
-    (p.mentioned ? w.mentioned : 0) +
-    (p.raumUngenutzt === 'haupt' ? w.raumUngenutztHaupt : p.raumUngenutzt === 'rand' ? w.raumUngenutztRand : 0) +
-    (p.ohnePraxisImHauptschritt ? w.ohnePraxisImHauptschritt : 0) +
-    (p.begleitziel ? w.begleitziel : 0) +
-    (p.bevorzugt ?? 0) * w.bevorzugt +
-    (p.spezialisiertOhneAnlass ? w.spezialisiertOhneAnlass : 0) +
-    (p.taxonomiePassung ?? 0)
-  );
+  return explainSoftScore(p).gesamt;
 }
 
 /** 32-bit FNV-1a mapped to [0, 1). Stable across platforms and runs. */

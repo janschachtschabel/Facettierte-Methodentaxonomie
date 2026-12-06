@@ -5,7 +5,9 @@ import {
   AFFEKTIVE_NIVEAUSYSTEME,
   PROFICIENCY_NIVEAUSYSTEME,
   QUALIFIKATIONS_UND_SPRACHSYSTEME,
-  anspruchsbandAusNiveau
+  anspruchsbandAusNiveau,
+  explainSoftScore,
+  softScore
 } from '../src/index.js';
 import { datenschutzHinweis, ohnePersonenangaben } from '../src/datenschutz.js';
 import { loadFmtData } from '../src/load-data.js';
@@ -185,5 +187,64 @@ describe('Kontrastive Qualitaets- und Konsistenztests (Drittpruefung + loop16)',
       const ids = plan.schritte.map((s) => s.baustein);
       expect(ids).not.toContain('kompetenzraster-diagnose');
     }
+  });
+
+  it('kennzeichnet mehrsitzige Arrangements (POL 90 Min.) als Teilsitzung (partial_of_pattern), normale Einzelstunden nicht', () => {
+    const pol = matcher.zuordnen({
+      modus: 'ablauf',
+      text: 'Medizinstudium (Klinischer Abschnitt): Problemorientiertes Lernen (POL) zu einem Fall mit akuter Dyspnoe, 90 min, 10 Studierende im Seminarraum.'
+    });
+    const normal = matcher.zuordnen({
+      modus: 'ablauf',
+      text: 'Biologie 7. Klasse: Fotosynthese verstehen, 45 min, 26 SuS.'
+    });
+    expect(pol.modus).toBe('ablauf');
+    expect(normal.modus).toBe('ablauf');
+    if (pol.modus === 'ablauf' && normal.modus === 'ablauf') {
+      expect(pol.annahmen.some((x) => x.includes('Teilsitzung (partial_of_pattern)'))).toBe(true);
+      expect(normal.annahmen.some((x) => x.includes('Teilsitzung (partial_of_pattern)'))).toBe(false);
+    }
+  });
+
+  it('warnt bei extremer Altersueberforderung in der Primarstufe (#296), aber nicht in Sek II / Hochschule', () => {
+    const primar = matcher.zuordnen({
+      modus: 'ablauf',
+      text: '1. Klasse Grundschule, 45 min: Kinder sollen selbstständig wissenschaftliche Quellen im Internet recherchieren und eine 2-seitige Erörterung schreiben.'
+    });
+    const sek2 = matcher.zuordnen({
+      modus: 'ablauf',
+      text: 'Deutsch Q1 (11. Klasse), 90 min: Wissenschaftliche Quellen prüfen und eine 2-seitige Erörterung schreiben.'
+    });
+    expect(primar.modus).toBe('ablauf');
+    expect(sek2.modus).toBe('ablauf');
+    if (primar.modus === 'ablauf' && sek2.modus === 'ablauf') {
+      expect(primar.annahmen.some((x) => x.includes('Altersangemessenheit'))).toBe(true);
+      expect(sek2.annahmen.some((x) => x.includes('Altersangemessenheit'))).toBe(false);
+    }
+  });
+
+  it('liefert mit explainSoftScore einen vollstaendigen, summenkonsistenten Score-Trace', () => {
+    const parts = {
+      ansatzMiss: false,
+      softFilterMisses: 1,
+      variety: 0,
+      overBudgetMin: 5,
+      underBudgetMin: 0,
+      techUnasked: false,
+      textRelevance: 0.8,
+      evidence: 'B' as const,
+      draft: false,
+      functionPosition: 1,
+      vorbereitungMin: 20,
+      fachbereich: 'passt' as const,
+      mentioned: false,
+      taxonomiePassung: -0.45
+    };
+    const trace = explainSoftScore(parts);
+    const sum = Object.values(trace.beitraege).reduce((a, b) => a + b, 0);
+    expect(trace.gesamt).toBeCloseTo(softScore(parts), 10);
+    expect(trace.gesamt).toBeCloseTo(sum, 10);
+    expect(trace.beitraege.fachbereich).toBe(-0.5);
+    expect(trace.beitraege.taxonomiePassung).toBe(-0.45);
   });
 });
