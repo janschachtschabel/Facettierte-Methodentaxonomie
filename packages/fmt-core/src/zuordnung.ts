@@ -845,12 +845,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['liefert', LEISTUNGSKONTROLLE, () => ['lernstand-diagnostiziert']],
     // Subject area from the subject named in the text. Order matters: the first rule that matches wins.
     // Subject nouns only: adjectives ("französische Revolution") and everyday words ("Pflege von …") are no subject.
-    ['fachbereich', /\bberufsschul\w*|\b(?:lehr|schul)kuche\b|\bberufskolleg\b|\bausbildung\b|\bauszubildende\w*|\bazubis?\b|\blernfeld\w*|\bpflege(?:schule|ausbildung|fachkr\w*|kurs)\b|\bpraxisanleit\w*|\bunterweisung\b|\blehrjahr\b|\w+ausbildung\b|kaufleute|kaufmann|kauffrau|restaurantfach\w*|fachinformatiker|mechatroniker|elektroniker|friseur\w*|\berste[-\s]hilfe\w*|uberbetrieblich\w*/, () => 'beruf-praxis'],
+    ['fachbereich', /\bberufsschul\w*|\b(?:lehr|schul)kuche\b|\bberufskolleg\b|\bausbildung\b|\bauszubildende\w*|\bazubis?\b|\blernfeld\w*|\bpflege(?:schule|ausbildung|fachkr\w*|kurs)\b|\bpraxisanleit\w*|\bunterweisung\b|\blehrjahr\b|\w+ausbildung\b|kaufleute|kaufmann|kauffrau|restaurantfach\w*|fachinformatiker|mechatroniker|elektroniker|friseur\w*|\berste[-\s]hilfe\w*|\bmedizin(?!ethik)\w*|\bfeuerwehr\w*|\bnotfallsanitater\w*|\bskills?\s*lab\b|uberbetrieblich\w*/, () => 'beruf-praxis'],
     ['fachbereich', /\bsport(?:unterricht|stunde|verein)?\b|\bschwimmunterricht\b|\byoga\b|\bpilates\b|\bfitnesskurs\b|\bruckenfit\w*|\bruckenschule\w*|\bfunktionsgymnastik\w*/, () => 'sport'],
     ['fachbereich', /\bkunst(?:unterricht)?\b|\bmusik(?:unterricht)?\b|\bdarstellendes\s+spiel\b|\btheater(?:unterricht|-ag)\b|\bwerkunterricht\b|\btextiles\s+gestalten\b|\bwerken\b|\bfotografie\b|\barchitektur\b|\bentwurfsstudio\b/, () => 'aesthetik'],
     ['fachbereich', /(?<!\b(?:wenig|kaum|kein|keine|geringe[mn]?|sprechen|spricht|ohne)\s)\b(?:deutsch|englisch|franzosisch|spanisch|latein|italienisch|russisch)(?:unterricht|stunde)?\b(?!-)(?!kenntnis)|(?<!\b(?:mit|haben|hat|und|oder|viele|einige|mehrere|wenige|\d+)\s)(?<!,\s)\bda[zf]\b(?!-?\s?(?:kind|schuler|lernend|sus\b|anteil|hintergrund))(?!\s+(?:und|oder)\s)|\bfremdsprach\w*|\blinguisti\w*|\bsprachwissenschaft\w*|\bgermanistik\b|\banglistik\b|\bromanistik\b/, () => 'sprachen'],
     ['fachbereich', /\bmathe(?:matik)?(?:unterricht|stunde)?\b|\b\w*informatik(?:unterricht)?\b|\bsoftware\s+engineering\b|\bsmartphone-?grundlagen\b|\bki-tools?\b|\bgeometrie\b|\balgebra\b|\beinmaleins\b|\banalysis\b|\blineare\s+algebra\b|\bstatistik\b|\bmaths?\b|\bexcel\b|\btabellenkalkulation\w*/, () => 'mathe-informatik'],
-    ['fachbereich', /\b(?:physik|chemie|biologie|bio)(?:unterricht|stunde)?\b|\bnaturwissenschaft\w*|\bnawi\b|\bsachunterricht\b|\bastronomie\b|\btechnik\s+(?:klasse|kl\.?\s*\d|\d{1,2}\.\s*klasse)|\btechnikunterricht\b|\bnwt\b|\boszilloskop\w*|\belektrotechnik\w*|\bmetalltechnik\b|\bmedizin(?!ethik)\w*|\btechnische\s+mechanik\b|\bingenieur\w*|\b(?:biology|chemistry|physics|science)\b/, () => 'nawi-technik'],
+    ['fachbereich', /\b(?:physik|chemie|biologie|bio)(?:unterricht|stunde)?\b|\bnaturwissenschaft\w*|\bnawi\b|\bsachunterricht\b|\bastronomie\b|\btechnik\s+(?:klasse|kl\.?\s*\d|\d{1,2}\.\s*klasse)|\btechnikunterricht\b|\bnwt\b|\boszilloskop\w*|\belektrotechnik\w*|\bmetalltechnik\b|\btechnische\s+mechanik\b|\bingenieur\w*|\b(?:biology|chemistry|physics|science)\b/, () => 'nawi-technik'],
     ['fachbereich', /\bgeschichte\b(?!\s+(?:schreiben|erzahlen|lesen|vom|von|uber|zu[mr]?)\b)|\bgeschichtsunterricht\b|\bpolitik(?:unterricht)?\b|\bsozialkunde\b|\bgemeinschaftskunde\b|\bgesellschaftslehre\b|\berdkunde\b|\bgeogra(?:f|ph)ie\b|\bwirtschaft(?:slehre|skunde)?\b|\bethik(?:unterricht)?\b|\breligion(?:sunterricht|slehre)?\b|\bphilosophie(?:unterricht)?\b|\bsowi\b|\bjura\b|\brechtswissenschaft\w*|\bbwl\b|\bvwl\b|\bhistory\b|\bsoziologie\b|\bpsychologie\b|\b\w*padagogik\b|\berziehungswissenschaft\w*|\bbuchfuhrung\b|\brechnungswesen\b|\bbuchhaltung\b|\bsoziale\s+arbeit\b|\bsozialforschung\b|\btheologie\b|\bexegese\b|\bbioethik\b|\bdatenschutz\b|\bdsgvo\b|\bstammtischparole\w*/, () => 'gesellschaft'],
     ['maxVorbereitung', /ohne\s+vorbereitung|sofort\s+einsetzbar|spontan/, () => 5],
     ['maxVorbereitung', /wenig\s+vorbereitung|kurz\w*\s+vorbereitung/, () => 15],
@@ -1488,7 +1488,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Hard tiers: reaching the step target / reuse, fit warnings, negative evidence, domain mismatch.
       // Last tier: the method's minimum duration does not fit into what is left of the lesson.
       hard: [
-        extra,
+        extra + (kreativFremd(b, genanntHier) ? 2 : 0),
         // The request rules out the only interaction form the method has ("keine Gruppenarbeit").
         ((b.interaktion || []).length && (b.interaktion || []).every((x) => currentNegatedInteractions.has(x))) ||
           currentNegatedMethods.has(b.kennung)
@@ -1500,12 +1500,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // technique (the later tiers and the soft score decide between them).
         // Purely taxonomy-driven hard tier (raumzeit, raumbedarf vs room, fachbereich)
         !genanntHier ? taxonomieKonflikt(b, a) : 0,
-        kreativFremd(b, genanntHier) ||
-          (kreativNichtHier() &&
-            wantedFunctions.includes('problemloesen') &&
-            ((hardCapMin != null && b.dauerMin > hardCapMin) || (maxStepMin != null && b.dauerMin > maxStepMin + 5)))
-          ? 1
-          : 0,
+        kreativFremd(b, genanntHier)
+          ? 2
+          : kreativNichtHier() &&
+              wantedFunctions.includes('problemloesen') &&
+              ((hardCapMin != null && b.dauerMin > hardCapMin) || (maxStepMin != null && b.dauerMin > maxStepMin + 5))
+            ? 1
+            : 0,
         // Runde 2, Vorschlag 5: in grade 1 or 2 without a writing goal, a method that asks learners to write comes after
         // methods with a fit warning.
         currentSchreibanfang && !genanntHier && (b.schriftbedarf || []).includes('schreibt') ? 1 : 0,

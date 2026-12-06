@@ -93,4 +93,43 @@ describe('Kontrastive Qualitaets- und Konsistenztests (Drittpruefung + loop16)',
       expect(nurGruppe).toBe(false);
     }
   });
+
+  it('ordnet Medizinstudium als beruf-praxis ein und vermeidet Freihandexperiment/Osborn im klinischen POL (#231)', () => {
+    const text =
+      'Medizinstudium (Klinischer Abschnitt): Problemorientiertes Lernen (POL) zu einem Fall mit akuter Dyspnoe, 90 min, 10 Studierende im Seminarraum.';
+    const gelesen = matcher.lesen(text);
+    expect(gelesen.kriterien.fachbereich).toBe('beruf-praxis');
+    const plan = matcher.zuordnen({ modus: 'ablauf', text });
+    expect(plan.modus).toBe('ablauf');
+    if (plan.modus === 'ablauf') {
+      const ids = plan.schritte.map((s) => s.baustein);
+      expect(ids).not.toContain('freihandexperiment');
+      expect(ids).not.toContain('osborn-checkliste');
+      expect(ids).not.toContain('reverse-brainstorming');
+    }
+  });
+
+  it('blockt Kreativitaetstechniken bei untersuchendem Physik-Experiment (#122), erlaubt sie aber bei expliziter Ideenfindung', () => {
+    const dichte = matcher.zuordnen({
+      modus: 'ablauf',
+      text: 'Physik 8. Klasse: Dichte von Körpern bestimmen (Überlaufgefäß und Waage), 45 Min, 24 SuS, Einzelstunde für ein Experiment.'
+    });
+    expect(dichte.modus).toBe('ablauf');
+    if (dichte.modus === 'ablauf') {
+      const ids = dichte.schritte.map((s) => s.baustein);
+      expect(ids).not.toContain('reverse-brainstorming');
+      expect(ids).not.toContain('osborn-checkliste');
+      expect(ids).not.toContain('synektik');
+    }
+
+    const ideen = matcher.zuordnen({
+      modus: 'phase',
+      lernfunktion: ['problemloesen'],
+      text: 'Physik 8. Klasse: Kreative Ideen sammeln und Brainstorming für ein neues Experiment, 45 Min.'
+    });
+    expect(ideen.modus).toBe('phase');
+    if (ideen.modus === 'phase') {
+      expect(ideen.vorschlaege.length).toBeGreaterThan(0);
+    }
+  });
 });
