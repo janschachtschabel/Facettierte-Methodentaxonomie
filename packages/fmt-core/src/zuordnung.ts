@@ -29,6 +29,13 @@ import { teilgruppeOhneSchrift } from './adaptScenario.js';
 import { createMentionDetector } from './mentions.js';
 import { createSubjectDetector, type DetectedSubject } from './fach.js';
 import { pickOrder, rankingGrade, softScore } from './ranking.js';
+import {
+  anspruchsbandAusNiveau,
+  bandPassungScore,
+  methodenMaxBand,
+  pruefeHandlungBandPlausibilitaet,
+  type Anspruchsband
+} from './niveau.js';
 import { KennungIndex } from './kennung.js';
 import { raumBietet, raumFehlt, setztKiEin, ungedeckterBedarf, type BedarfLuecke } from './bedarf.js';
 import { baueSituation, raumKlasse, type Annahme, type Situation } from './situation.js';
@@ -603,7 +610,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   function check(input: MatchRequest): MatchRequest {
     const a = ohneGrossschreibung(input);
     Object.keys(a).forEach((key) => {
-      if (key === 'semanticScores') return;
+      if (key === 'semanticScores' || key === 'niveau') return;
       const f = FIELDS.find((x) => x.feld === (key === 'lernort' ? 'raum' : key));
       if (!f) throw new FmtRequestError(`Unbekanntes Feld „${key}“. Erlaubt: ${FIELDS.map((x) => x.feld).join(', ')}.`);
       const fehler = pruefeFeld(key, a[key]);
@@ -1695,19 +1702,34 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
     }
 
-    // 8. lernzielniveau (Bloom / Anderson & Krathwohl 1..6: explicit request field or cognitive operator cues)
+    // 8. lernzielniveau & niveau tuple (Entwurf 2026-12-04: 3-stage anspruchsband, asymmetric "höher geht nach unten",
+    //    never excludes; abgeleitete Stufen wirken erst nach Bestätigung).
     const bloom = b.lernzielniveau || [];
     const reqBloom = list(a.lernzielniveau);
+    let zielBaender: Anspruchsband[] = [];
+    if (a.niveau && a.niveau.herkunft !== 'abgeleitet') {
+      zielBaender = [...anspruchsbandAusNiveau(a.niveau)];
+    } else if (reqBloom.length) {
+      const bandSet = new Set<Anspruchsband>();
+      for (const st of reqBloom) {
+        for (const band of anspruchsbandAusNiveau({ system: 'bloom_revidiert', stufe: st })) bandSet.add(band);
+      }
+      zielBaender = [...bandSet];
+    }
+    if (zielBaender.length) {
+      const mMax = methodenMaxBand(b.aufgabe, bloom);
+      delta += bandPassungScore(zielBaender, mMax).delta;
+    }
     if (reqBloom.length && bloom.length) {
-      delta += reqBloom.some((x) => bloom.includes(x)) ? -0.65 : 0.55;
-    } else if (raw && bloom.length) {
+      delta += reqBloom.some((x) => bloom.includes(x)) ? -0.35 : 0.25;
+    } else if (raw && bloom.length && !zielBaender.length) {
       if (/\b(?:analysier\w*|untersuch\w*|strukturier\w*|vergleich\w*|zerleg\w*)\b/.test(raw) && bloom.includes('analysieren')) delta -= 0.35;
       if (/\b(?:bewert\w*|beurteil\w*|kritisier\w*|abwag\w*|stellung\s+bezieh\w*)\b/.test(raw) && bloom.includes('bewerten')) delta -= 0.35;
       if (/\b(?:erschaff\w*|entwerf\w*|entwickel\w*|gestalt\w*|komponier\w*|produzier\w*)\b/.test(raw) && bloom.includes('erschaffen')) delta -= 0.35;
       if (/\b(?:auswendig|reproduzier\w*|abruf\w*|einprag\w*)\b/.test(raw) && bloom.includes('erinnern')) delta -= 0.35;
     }
 
-    // 9. dqr / eqr (Niveaustufen 1..8: explicit field, text mention "DQR/EQR <1-8>", or stage mapping)
+    // 9. dqr / eqr (Kontext-System 1..8, bewusst NICHT aufs Anspruchsband abgebildet — Entwurf 2026-12-04)
     const dqrVals = b.dqr || [];
     if (dqrVals.length) {
       const explicitDqr = list(a.dqr);

@@ -50,18 +50,22 @@ Ein systematisches Audit aller 340 Methoden (`data/bausteine/*.json`), aller 349
   5. `sequenz` — Vorwissen (`gering` → `instruktion-vor-problem`, `hoch` → `problem-vor-instruktion`) & Prüfungsvorbereitung (`verschachtelt`/`verteilt`).
   6. `rolle` (`F16`: `moderator`, `coach`, `instrukteur`).
   7. `aufgabe` (`F10`/`F48`): AFB × Bildungsstufe (`primar` wertet rein `afb3` ab; `sek2`/`hochschule` bevorzugt `afb2`/`afb3` in Hauptphasen) + Aufgabenkontext (`fall`, `authentisch`, `simulation`).
-  8. `lernzielniveau` (Bloom 1–6) — explizites Feld oder kognitive Operatoren (`analysieren`, `bewerten`, `erschaffen`, `erinnern`).
-  9. `dqr` (DQR / EQR 1–8) — explizites Feld, Freitext-Erkennung (`DQR 4`, `EQR 6`) oder automatische Abbildung aus `bildungsstufe`.
+  8. `niveau` / `lernzielniveau` über das **gemeinsame 3-Stufen-Anspruchsband** (`1 wiedergeben`, `2 anwenden`, `3 urteilen und gestalten`) — implementiert in `packages/fmt-core/src/niveau.ts` auf Basis von `data/niveausysteme.json`:
+     - **Getrennte Achsen**: Lernhandlung (`F03`) und Niveau (`niveau: { system, stufe, herkunft, beleg }`) sind getrennte Angaben. Stufen mit `herkunft: "abgeleitet"` greifen im Ranking erst nach Bestätigung.
+     - **13 eigenständige Niveausysteme** (`data/niveausysteme.json`, alle System-Zuordnungen mit `review: "unreviewed"`): 9 Anforderungssysteme (`kmk_afb`, `bloom_revidiert`, `psychomotorisch_dave`, `psychomotorisch_simpson`, `psychomotorisch_harrow`, `motorik_meinel_schnabel`, `motorik_fitts_posner`, `miller`, `solo`) bilden mit bewussten Überlappungen (z. B. `bloom_revidiert: verstehen -> [1, 2]`, `analysieren -> [2, 3]`) auf die 3 Bänder ab.
+     - **Asymmetrische Band-Passung („Höher geht nach unten, nicht umgekehrt“)**: Das Niveau ordnet nur weich (Wunsch, niemals harter Ausschluss). Reicht eine Methode nur bis zu einem niedrigeren Band als gewünscht, wird sie moderat abgewertet und liefert den Hinweis *„Anspruch über die Aufgabe heben“*.
+     - **Plausibilitätsprüfung (`pruefeHandlungBandPlausibilitaet`)**: Prüft alle 22 FMT-3.0-Lernhandlungen (`act.*`) gegen ihr typisches Band und liefert bei ungewöhnlicher Kombination (z. B. `act.recall` auf Band 3) eine Rückfrage statt einer Ablehnung.
+  9. `dqr` (sowie `ger`, `affektiv_krathwohl`, `dreyfus`) — **bewusst Kontext-only** (werden **nicht** auf das 3-Stufen-Anspruchsband abgebildet, sondern bleiben eigenständige Kontext- und Einordnungsangaben).
 - **`apps/server/src/llm/briefings.ts`:** `ohneSchrift`-Filter auf `teilgruppenHilfen` ergänzt (keine schriftsprachlichen Hilfen wie *Wortspeicher* oder *Satzanfänge* bei Nicht-Lesern/-Schreibern).
 
 ---
 
 ## 3. Verifikation & Testergebnisse
 
-Alle relevanten Core- und Server-Testsuiten bestehen **100 % grün (68 / 68 Tests)**:
+Alle relevanten Core- und Server-Testsuiten bestehen **100 % grün (70 / 70 Tests)**:
 
 - `@fmt/core`:
-  - `test/taxonomie-nutzung.test.ts` (neu): **4 / 4 bestanden** (alle 7 neuen Anfragefelder, Ranking-Wirkung für `weltbezug`, `repraesentation`, `feedback`, `lernzielniveau`, `dqr`, Sehbehinderungs-Guard gegen `stummer-impuls`, Auszeichnungsquoten 340/340 Bloom & DQR).
+  - `test/taxonomie-nutzung.test.ts` (neu): **6 / 6 bestanden** (alle 7 neuen Anfragefelder, Ranking-Wirkung für `weltbezug`, `repraesentation`, `feedback`, `lernzielniveau`, `dqr`, Sehbehinderungs-Guard gegen `stummer-impuls`, Auszeichnungsquoten 340/340 Bloom & DQR, alle 13 Niveausysteme inkl. Überlappungen, Kontext-only-Schutz für `dqr`/`ger`/`affektiv_krathwohl`/`dreyfus`, asymmetrische Band-Passung, `herkunft: "abgeleitet"`-Guard, `act.*` × Band-Plausibilitätsprüfung).
   - `test/artefacts.test.ts`: **8 / 8 bestanden** (38 SKOS-Schemes, JSON-LD, RDF-Quads, JSON-Schema-Validierung).
   - `test/fmt3/ergaenzungen.test.ts`: **11 / 11 bestanden** (310 Referenzmethoden + `abweichungen.json` + 35 App-Ergänzungen).
   - `test/ranking.test.ts`: **12 / 12 bestanden**.

@@ -1,5 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { createMatcher, createValidator } from '../src/index.js';
+import {
+  anspruchsbandAusNiveau,
+  bandPassungScore,
+  createMatcher,
+  createValidator,
+  pruefeHandlungBandPlausibilitaet
+} from '../src/index.js';
 import { loadFmtData } from '../src/load-data.js';
 import path from 'node:path';
 
@@ -80,5 +86,45 @@ describe('Taxonomie-Vollausnutzung: Felder, Bloom/DQR, Ranking und Auszeichnungs
     expect(mitRaum).toBeGreaterThanOrEqual(175);
     expect(mitFachArt).toBeGreaterThanOrEqual(9);
     expect(mitSequenz).toBeGreaterThanOrEqual(270);
+  });
+
+  it('bildet Niveausysteme ueberlappend auf das 3-Stufen-Anspruchsband ab und haelt DQR/GER/Krathwohl/Dreyfus als Kontext frei', () => {
+    expect(anspruchsbandAusNiveau({ system: 'bloom_revidiert', stufe: 'verstehen' })).toEqual([1, 2]);
+    expect(anspruchsbandAusNiveau({ system: 'bloom_revidiert', stufe: 'analysieren' })).toEqual([2, 3]);
+    expect(anspruchsbandAusNiveau({ system: 'kmk_afb', stufe: 'III' })).toEqual([3]);
+    expect(anspruchsbandAusNiveau({ system: 'psychomotorisch_dave', stufe: 'praezision' })).toEqual([2]);
+    expect(anspruchsbandAusNiveau({ system: 'motorik_meinel_schnabel', stufe: 'feinkoordination' })).toEqual([2]);
+    expect(anspruchsbandAusNiveau({ system: 'miller', stufe: 'zeigt_wie' })).toEqual([2]);
+    expect(anspruchsbandAusNiveau({ system: 'solo', stufe: 'erweitert_abstrakt' })).toEqual([3]);
+
+    // Kontextsysteme werden bewusst NICHT aufs Anspruchsband abgebildet
+    expect(anspruchsbandAusNiveau({ system: 'dqr', stufe: 'dqr-6' })).toEqual([]);
+    expect(anspruchsbandAusNiveau({ system: 'ger', stufe: 'b2' })).toEqual([]);
+    expect(anspruchsbandAusNiveau({ system: 'affektiv_krathwohl', stufe: 'werten' })).toEqual([]);
+    expect(anspruchsbandAusNiveau({ system: 'dreyfus', stufe: 'kompetent' })).toEqual([]);
+  });
+
+  it('wendet die asymmetrische Band-Regel (hoeher geht nach unten) und die Handlung-Band-Plausibilitaet an', () => {
+    // Band 3 Methode auf Band 2 Anfrage -> kein Malus ("hoeher geht nach unten")
+    expect(bandPassungScore([2], 3).delta).toBeLessThanOrEqual(0);
+    // Band 1 Methode auf Band 3 Anfrage -> sanfter Malus + Hinweis "Anspruch ueber die Aufgabe heben"
+    const lowOnHigh = bandPassungScore([3], 1);
+    expect(lowOnHigh.delta).toBeGreaterThan(0);
+    expect(lowOnHigh.hinweis).toContain('Anspruch über die Aufgabe heben');
+
+    // Unplausible Kombination (Abrufen auf Band 3) -> Rueckfrage statt Ausschluss
+    expect(pruefeHandlungBandPlausibilitaet('act.recall', [3])).toContain('Rückfrage zum Niveau');
+    expect(pruefeHandlungBandPlausibilitaet('act.judge', [3])).toBeNull();
+
+    // Matcher akzeptiert strukturiertes niveau-Tupel ohne Fehler (nur Rangfolge, kein Ausschluss)
+    const res = matcher.zuordnen({
+      modus: 'phase',
+      lernfunktion: ['verstehen'],
+      niveau: { system: 'kmk_afb', stufe: 'III', herkunft: 'lehrkraft' }
+    });
+    expect(res.modus).toBe('phase');
+    if (res.modus === 'phase') {
+      expect(res.vorschlaege.length).toBeGreaterThan(0);
+    }
   });
 });

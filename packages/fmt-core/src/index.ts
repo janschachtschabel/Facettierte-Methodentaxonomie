@@ -25,6 +25,7 @@ export * from './gruppe.js';
 export { raumBietet, raumFehlt, nutztRaum, schriftFehlt, setztKiEin, ungedeckterBedarf, mehrTechnikAls } from './bedarf.js';
 export type { BedarfLuecke } from './bedarf.js';
 export * from './zielart.js';
+export * from './niveau.js';
 export { baueSituation } from './situation.js';
 export type { Situation, Annahme, Pflichtangabe } from './situation.js';
 export * from './raster.js';

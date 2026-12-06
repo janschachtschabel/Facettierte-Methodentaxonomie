@@ -666,7 +666,9 @@ export interface MatchRequest {
   rolle?: string | string[];
   /** Gewünschte Lernzielniveaustufe nach Bloom / Anderson & Krathwohl (erinnern..erschaffen). */
   lernzielniveau?: string | string[];
-  /** Gewünschte DQR-/EQR-Niveaustufe (dqr-1..dqr-8). */
+  /** Strukturiertes Lernzielniveau als Tupel (System + Stufe + Herkunft; abgeleitete Stufen wirken erst nach Bestätigung). */
+  niveau?: { system: string; stufe: string; herkunft?: 'lehrplan' | 'lehrkraft' | 'abgeleitet'; beleg?: string };
+  /** Gewünschte DQR-/EQR-Niveaustufe (dqr-1..dqr-8, Kontext — nicht aufs Anspruchsband abgebildet). */
   dqr?: string | string[];
   liefert?: string | string[];
   zeitMin?: number;
