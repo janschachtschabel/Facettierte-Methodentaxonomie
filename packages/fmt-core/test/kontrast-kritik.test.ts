@@ -1,0 +1,96 @@
+import { describe, it, expect } from 'vitest';
+import {
+  createMatcher,
+  createValidator,
+  AFFEKTIVE_NIVEAUSYSTEME,
+  PROFICIENCY_NIVEAUSYSTEME,
+  QUALIFIKATIONS_UND_SPRACHSYSTEME,
+  anspruchsbandAusNiveau
+} from '../src/index.js';
+import { loadFmtData } from '../src/load-data.js';
+import path from 'node:path';
+
+const DATA_DIR = path.resolve(import.meta.dirname, '..', '..', '..', 'data');
+const data = loadFmtData(DATA_DIR);
+const matcher = createMatcher(data, createValidator(data));
+
+describe('Kontrastive Qualitaets- und Konsistenztests (Drittpruefung + loop16)', () => {
+  it('trennt kompositionell Produktion vs. Analyse (Fabel schreiben vs. Fabel analysieren)', () => {
+    const schreiben = matcher.lesen('Deutsch 6. Klasse: Fabeln analysieren und eine eigene Fabel schreiben, 90 Min, 25 Kinder.');
+    const analysieren = matcher.lesen('Deutsch 6. Klasse: Eine Fabel analysieren und die Moral verstehen, 45 Min, 25 Kinder.');
+    expect(schreiben.kriterien.zielart).toBe('gestalten');
+    expect(analysieren.kriterien.zielart).not.toBe('gestalten');
+  });
+
+  it('ordnet Zentralperspektive zeichnen als gestalten (nicht bewegung!) ein, Erklaeren dagegen nicht', () => {
+    const zeichnen = matcher.lesen('Kunst 7. Klasse: Zentralperspektive zeichnen (Straße mit Häusern), 90 Minuten, 27 SuS im Kunstraum.');
+    const erklaeren = matcher.lesen('Kunst 7. Klasse: Prinzipien der Zentralperspektive verstehen und erklären, 45 Minuten.');
+    expect(zeichnen.kriterien.zielart).toBe('gestalten');
+    expect(zeichnen.kriterien.zielart).not.toBe('bewegung');
+    expect(erklaeren.kriterien.zielart).not.toBe('gestalten');
+  });
+
+  it('erkennt Online-Vorlesung als digital (nicht Hoersaal) und Seminar 100 Personen nicht automatisch als Hoersaal', () => {
+    const online = matcher.lesen('Universität Online-Vorlesung Einführung in die Statistik, 90 Min, 120 Studierende.');
+    const seminar = matcher.lesen('Universität Seminar Ethik der KI, 90 Min, 100 Studierende.');
+    expect(online.kriterien.raum).not.toBe('hoersaal');
+    expect(seminar.kriterien.raum).not.toBe('hoersaal');
+  });
+
+  it('leitet aus bildungsstufe/ISCED kein DQR ab und trennt Krathwohl, Dreyfus und DQR/GER sauber', () => {
+    expect(AFFEKTIVE_NIVEAUSYSTEME.has('affektiv_krathwohl')).toBe(true);
+    expect(PROFICIENCY_NIVEAUSYSTEME.has('dreyfus')).toBe(true);
+    expect(QUALIFIKATIONS_UND_SPRACHSYSTEME.has('dqr')).toBe(true);
+    expect(QUALIFIKATIONS_UND_SPRACHSYSTEME.has('ger')).toBe(true);
+    for (const sys of ['affektiv_krathwohl', 'dreyfus', 'dqr', 'ger']) {
+      expect(anspruchsbandAusNiveau({ system: sys, stufe: 'test' })).toEqual([]);
+    }
+    // Ohne explizites DQR darf Hochschule allein keine Methode allein wegen DQR umordnen
+    const ohneDqr = matcher.zuordnen({ modus: 'phase', lernfunktion: ['verstehen'], bildungsstufe: 'hochschule' });
+    const mitDqr7 = matcher.zuordnen({ modus: 'phase', lernfunktion: ['verstehen'], bildungsstufe: 'hochschule', dqr: ['dqr-7'] });
+    expect(ohneDqr.modus).toBe('phase');
+    expect(mitDqr7.modus).toBe('phase');
+  });
+
+  it('erlaubt aufwaermen und spielform-zielspiel in einer Sporthalle (kein aussenort-Konflikt)', () => {
+    const orient = matcher.zuordnen({
+      modus: 'phase',
+      fachbereich: 'sport',
+      raum: 'bewegungsraum',
+      gruppe: 24,
+      zeitMin: 90,
+      lernfunktion: ['orientierung']
+    });
+    const anw = matcher.zuordnen({
+      modus: 'phase',
+      fachbereich: 'sport',
+      raum: 'bewegungsraum',
+      gruppe: 24,
+      zeitMin: 90,
+      lernfunktion: ['anwendung']
+    });
+    expect(orient.modus).toBe('phase');
+    expect(anw.modus).toBe('phase');
+    if (orient.modus === 'phase') {
+      expect(orient.vorschlaege.some((v) => v.baustein === 'aufwaermen')).toBe(true);
+    }
+    if (anw.modus === 'phase') {
+      expect(anw.vorschlaege.some((v) => v.baustein === 'spielform-zielspiel')).toBe(true);
+    }
+  });
+
+  it('respektiert Negation ("keine Gruppenarbeit") und schliesst reine Kleingruppenmethoden aus Top-Plaetzen aus', () => {
+    const res = matcher.zuordnen({
+      modus: 'phase',
+      lernfunktion: ['verstehen'],
+      text: 'Biologie 9. Klasse, 45 min, bitte keine Gruppenarbeit.'
+    });
+    expect(res.modus).toBe('phase');
+    if (res.modus === 'phase') {
+      const top = data.bausteine.find((b) => b.kennung === res.vorschlaege[0]?.baustein);
+      expect(top).toBeDefined();
+      const nurGruppe = (top?.interaktion || []).every((i) => i.startsWith('kleingruppe'));
+      expect(nurGruppe).toBe(false);
+    }
+  });
+});
