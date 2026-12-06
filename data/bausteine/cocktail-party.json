@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "cocktail-party",
   "name": "Cocktail-Party (Aktivierender Kurzaustausch)",
-  "kurzbeschreibung": "Bewegte Einstiegs- und Vernetzungsmethode im Stehen, bei der Lernende frei durch den Raum gehen und sich anhand einer Impulsfrage oder Rollenkarte in rasch wechselnden Zweiergesprächen austauschen.",
   "alternativname": [
     "Stehempfang",
     "Mingle-Methode",
     "Stehcafé"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Bewegte Einstiegs- und Vernetzungsmethode im Stehen, bei der Lernende frei durch den Raum gehen und sich anhand einer Impulsfrage oder Rollenkarte in rasch wechselnden Zweiergesprächen austauschen.",
   "piktogramm": "dialog",
   "ansatz": [
     "kooperativ",
@@ -16,13 +16,10 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch Lernen: Cocktail Party",
-      "url": "https://deutsch-lernen.zum.de/wiki/Cocktail_Party",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-4"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -50,11 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar",
-    "formativ"
-  ],
   "interaktion": [
     "partner"
   ],
@@ -69,6 +61,11 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "formativ"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -77,9 +74,33 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Zu Stundenbeginn oder nach längeren Sitzphasen fehlt oft Aktivierung und Niedrigschwelligkeit für mündlichen Austausch.",
+  "durchfuehrung": [
+    "Leitfrage, Fachbegriff oder Rollenkarte austeilen und Ziel der Gesprächsrunden nennen",
+    "Lernende bewegen sich frei im Raum und finden sich auf Signal paarweise zusammen",
+    "In 1–2 Minuten kurz austauschen, dann auf Signal die nächste Gesprächsperson suchen (3–4 Runden)",
+    "Im Plenum 2–3 besonders interessante Beobachtungen oder Muster kurz zusammentragen"
   ],
   "kernkomponente": [
     {
@@ -91,31 +112,13 @@
       "name": "Mindestens 3–4 kurze Partnerwechsel im Stehen (je 1–2 Minuten)"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 15,
-  "problem": "Zu Stundenbeginn oder nach längeren Sitzphasen fehlt oft Aktivierung und Niedrigschwelligkeit für mündlichen Austausch.",
-  "durchfuehrung": [
-    "Leitfrage, Fachbegriff oder Rollenkarte austeilen und Ziel der Gesprächsrunden nennen",
-    "Lernende bewegen sich frei im Raum und finden sich auf Signal paarweise zusammen",
-    "In 1–2 Minuten kurz austauschen, dann auf Signal die nächste Gesprächsperson suchen (3–4 Runden)",
-    "Im Plenum 2–3 besonders interessante Beobachtungen oder Muster kurz zusammentragen"
-  ],
   "material": [
     "Impuls- oder Rollenkarten (optional)",
     "Freie Bewegungsfläche im Raum"
   ],
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Mit Musik-Stopp als Wechselsignal",
     "Fremdsprachen-Warm-up mit Gesprächskarten"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-4"
   ],
   "hinweis": "Sehr wirksam im Sprachunterricht, als Einstieg oder zum bewegten Wiederholen von Fachbegriffen.",
   "qualitaetsrisiko": [
@@ -129,28 +132,16 @@
       "geltung": "Schule, Fremdsprachen- und Erwachsenenbildung"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch Lernen: Cocktail Party",
+      "url": "https://deutsch-lernen.zum.de/wiki/Cocktail_Party",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.3,
     "y": 2.45
-  },
-  "spezialisiert": true,
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 2,
-  "teamMax": 2
+  }
 }

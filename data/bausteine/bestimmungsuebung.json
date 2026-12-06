@@ -1,7 +1,13 @@
 {
   "kennung": "bestimmungsuebung",
   "name": "Bestimmungsübung mit Bestimmungsschlüssel",
+  "alternativname": [
+    "Arten bestimmen",
+    "Bestimmungsschlüssel",
+    "Freilandbestimmung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende bestimmen echte Objekte (Pflanzen, Tiere, Gesteine) mit einem einfachen Bestimmungsschlüssel in Partnerarbeit und begründen ihre Zuordnung an Merkmalen.",
   "piktogramm": "experiment",
   "ansatz": [
     "forschend",
@@ -10,55 +16,20 @@
   "fachbereich": [
     "nawi-technik"
   ],
-  "faecher": [
-    "080",
-    "28010",
-    "640"
-  ],
   "fachbereichUngeeignet": [
     "sprachen",
     "aesthetik",
     "mathe-informatik"
   ],
-  "eignungsgrund": {
-    "fachbereich": {
-      "text": "Gegenstand der Methode sind echte Naturobjekte und ein Bestimmungsschlüssel.",
-      "grundlage": "S"
-    }
-  },
-  "schriftbedarf": [
-    "schreibt"
+  "faecher": [
+    "080",
+    "28010",
+    "640"
   ],
-  "kurzbeschreibung": "Lernende bestimmen echte Objekte (Pflanzen, Tiere, Gesteine) mit einem einfachen Bestimmungsschlüssel in Partnerarbeit und begründen ihre Zuordnung an Merkmalen.",
-  "alternativname": [
-    "Arten bestimmen",
-    "Bestimmungsschlüssel",
-    "Freilandbestimmung"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 15,
-  "dauerMax": 40,
-  "problem": "Merkmale und Ordnungssysteme bleiben abstrakt, wenn sie nicht am echten Objekt angewendet werden.",
-  "durchfuehrung": [
-    "Bestimmungsschlüssel einführen und an einem Beispiel vormachen",
-    "Paare bestimmen 3–5 Objekte und notieren die entscheidenden Merkmale",
-    "Unsichere Fälle im Plenum am Objekt klären"
-  ],
-  "material": [
-    "Bestimmungsschlüssel",
-    "Objekte oder Fundstellen",
-    "Lupe"
-  ],
-  "raumhinweis": "Schulhof, Schulgarten, Exkursionsort oder Fachraum",
-  "gruppeMin": 2,
-  "gruppeMax": 32,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 20,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "anwendung",
     "konsolidierung"
@@ -85,14 +56,6 @@
     "diff-tempo",
     "diff-inhalt"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner"
   ],
@@ -108,6 +71,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "konzepte",
@@ -117,11 +88,44 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig"
+  ],
+  "eignungsgrund": {
+    "fachbereich": {
+      "text": "Gegenstand der Methode sind echte Naturobjekte und ein Bestimmungsschlüssel.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 40,
+  "gruppeMin": 2,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 20,
+  "raumbedarf": [
+    "aussenort"
+  ],
+  "raumhinweis": "Schulhof, Schulgarten, Exkursionsort oder Fachraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Merkmale und Ordnungssysteme bleiben abstrakt, wenn sie nicht am echten Objekt angewendet werden.",
+  "durchfuehrung": [
+    "Bestimmungsschlüssel einführen und an einem Beispiel vormachen",
+    "Paare bestimmen 3–5 Objekte und notieren die entscheidenden Merkmale",
+    "Unsichere Fälle im Plenum am Objekt klären"
   ],
   "kernkomponente": [
     {
@@ -133,17 +137,23 @@
       "name": "Echte Objekte statt Abbildungen"
     }
   ],
+  "material": [
+    "Bestimmungsschlüssel",
+    "Objekte oder Fundstellen",
+    "Lupe"
+  ],
+  "variante": [],
+  "hinweis": "Ergänzt nach Testreihe 2 der Szenariovorschläge (2026-11-26, Vorschlag S10–S12).",
   "qualitaetsrisiko": [
     "Zu komplexer Schlüssel für die Stufe",
     "Raten statt Merkmalsprüfung"
   ],
-  "hinweis": "Ergänzt nach Testreihe 2 der Szenariovorschläge (2026-11-26, Vorschlag S10–S12).",
   "evidenz": [
     {
       "grad": "C",
+      "evidenzBezug": "methode",
       "befund": "Etablierte Arbeitsweise im Biologieunterricht; Originalbegegnung fördert Artenkenntnis, spezifische Wirksamkeitsstudien zur Methode sind selten.",
       "quelle": "Killermann, Hiering & Starosta 2020 (Biologieunterricht heute)",
-      "evidenzBezug": "methode",
       "geltung": "Biologie und Geographie, Primar bis Sek II",
       "umstritten": "Lernzuwachs hängt stark vom Schlüssel und der Begleitung ab"
     }
@@ -157,24 +167,5 @@
   "plot": {
     "x": 0.33,
     "y": 1.55
-  },
-  "raumbedarf": [
-    "aussenort"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 2,
-  "teamMax": 2
+  }
 }

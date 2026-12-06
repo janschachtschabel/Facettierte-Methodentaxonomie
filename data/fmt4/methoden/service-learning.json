@@ -1,0 +1,1012 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "service-learning",
+  "name": "Service Learning (Lernen durch Engagement)",
+  "alternativnamen": [
+    "Lernen durch Engagement",
+    "LdE",
+    "Service-Learning"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Lernende verbinden fachliches Lernen im Unterricht mit einem realen gemeinnützigen Engagementprojekt außerhalb der Schule und reflektieren ihre Erfahrungen systematisch.",
+    "problem": "Unterricht wirkt lebensfern, und gesellschaftliches Engagement bleibt ohne fachliche Reflexion unverbunden.",
+    "durchfuehrung": [
+      "Bedarf im Umfeld erkunden und Praxispartner gewinnen",
+      "Projekt fachlich vorbereiten und planen",
+      "Engagement vor Ort umsetzen",
+      "Erfahrungen fachlich und persönlich reflektieren und öffentlich würdigen"
+    ],
+    "material": [
+      "Projektplan",
+      "Kooperationsabsprache",
+      "Reflexionsleitfaden"
+    ],
+    "varianten": [
+      "Schulinterne Patenschaftsprojekte"
+    ],
+    "hinweis": "Ohne curriculare Verknüpfung bleibt es bloßes Ehrenamt ohne fachlichen Lernzuwachs.",
+    "qualitaetsrisiken": [
+      "Aktionismus ohne fachliche Vertiefung und Reflexion"
+    ],
+    "raumhinweis": "Schule und außerschulischer Einsatzort"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 270,
+      "max": 1800
+    },
+    "gruppe": {
+      "min": 6,
+      "max": 35
+    },
+    "team": {
+      "min": 3,
+      "max": 6
+    },
+    "vorbereitung_min": 180
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "offen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "spiel-simulation",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "gesellschaft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "anwendung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "problemloesen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "metakognition",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "interaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gesellschaft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "andere",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "selbst",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "offen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "makro",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.object",
+      "wert": "diff-produkt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "peer",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "verzoegert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "selbstregulationsebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "kleingruppe-kooperativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "enaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "einstellungen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "schlecht-strukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.context",
+      "wert": "authentisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.requires",
+      "wert": "erstwissen-ungesichert",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "transfer-gezeigt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "lernen-reflektiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/35-6",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-2",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "analysieren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "bewerten",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erschaffen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.space",
+      "wert": "aussenort",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.execute_procedure",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.explore",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.monitor_adjust",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.plan",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.goals",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "workflow.repetition",
+      "wert": {
+        "termine_min": 4
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F39",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.reference_practice",
+      "wert": {
+        "kind": "context.actual",
+        "reference_practice": "gemeinnütziges Engagement",
+        "relevant_deviations": "echter Bedarf mit Praxispartner"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F49",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "bedarf",
+        "name": "Realer gesellschaftlicher Bedarf mit Praxispartner"
+      },
+      {
+        "kennung": "curriculum",
+        "name": "Explizite Anbindung an Fachinhalte"
+      },
+      {
+        "kennung": "reflexion",
+        "name": "Kontinuierliche Reflexion des Engagements"
+      }
+    ],
+    "plaetze": [
+      {
+        "kennung": "reflexion",
+        "name": "Begleitende Reflexion",
+        "lernfunktion": [
+          "metakognition"
+        ],
+        "reichweite": "r1",
+        "pflicht": true,
+        "nachKernphase": true
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Kleine bis mittlere positive Effekte auf Einstellungen, soziale Kompetenzen und Schulleistung (ES ≈ 0,27–0,43)",
+      "quelle": "Celio, Durlak & Dymnicki 2011",
+      "geltung": "Primar bis Hochschule, überwiegend USA; Qualität der Reflexion moderiert stark",
+      "fmt3": {
+        "richtung_vorschlag": "für",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Lernen durch Engagement (Service Learning)",
+      "url": "https://de.wikipedia.org/wiki/Lernen_durch_Engagement",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Celio, Durlak & Dymnicki (2011): Meta-analysis of service-learning",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "projekt",
+    "plot": {
+      "x": 0.24,
+      "y": 2.65
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 3,
+    "granularitaet_fmt3": "sequence"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "F03 setzen: keine Lernhandlung vorhanden",
+        "F14 Obergrenze prüfen (Verdacht Standardwert)",
+        "Vorschlag 2.2 weicht ab bei raumbedarf, termineMin: fachlich entscheiden",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_3.2.7",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.explore",
+            "act.plan",
+            "act.execute_procedure",
+            "act.monitor_adjust"
+          ],
+          "braucht": [
+            "cap.relocate"
+          ],
+          "sozialform": [
+            "kleingruppe (kooperativ)"
+          ],
+          "gruppe": {
+            "min": 6,
+            "max": 35
+          },
+          "dauer": {
+            "min": 270,
+            "typisch": 1800
+          },
+          "ressourcen": {
+            "lokal:aussenort": {
+              "menge": 1,
+              "je": "plan"
+            }
+          },
+          "granularitaet": "sequence",
+          "gruppierung": {
+            "groesse": {
+              "min": 3,
+              "max": 6
+            }
+          }
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Bedarf im Umfeld erkunden und Praxispartner gewinnen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.explore",
+              "act.investigate",
+              "act.negotiate"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 2,
+            "text": "Projekt fachlich vorbereiten und planen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.plan"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 3,
+            "text": "Engagement vor Ort umsetzen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.execute_procedure"
+            ],
+            "afb": 3,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 4,
+            "text": "Erfahrungen fachlich und persönlich reflektieren und öffentlich würdigen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.monitor_adjust",
+              "act.present"
+            ],
+            "afb": 3,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": {
+        "werte": {
+          "termineMin_vorschlag": "2",
+          "wissensart_d1": "konzepte|einstellungen",
+          "vorwissen_alt": "mittel|hoch"
+        },
+        "pruefstatus": {
+          "raum_pruefstatus": "unknown",
+          "schrift_pruefstatus": "unknown",
+          "termine_pruefstatus": "unreviewed",
+          "fachausstattung_pruefstatus": "unknown",
+          "d1_pruefstatus": "unreviewed"
+        },
+        "harte_filter_freigegeben": false,
+        "pruefreihenfolge": "strukturelle_pruefanlaesse",
+        "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | termineMin stammt aus Reichweite/Dauer-Heuristik; ein notwendiger Abstand zwischen Terminen ist dadurch nicht belegt. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt.",
+        "abweichung_zum_bestand": [
+          "raumbedarf",
+          "termineMin"
+        ],
+        "quelle": "FMT 2.2 Prüfliste 303"
+      },
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "bedarf",
+            "name": "Realer gesellschaftlicher Bedarf mit Praxispartner",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "curriculum",
+            "name": "Explizite Anbindung an Fachinhalte",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "reflexion",
+            "name": "Kontinuierliche Reflexion des Engagements",
+            "review": "unreviewed"
+          }
+        ],
+        "plaetze": [
+          {
+            "id": "reflexion",
+            "art": "platz",
+            "name": "Begleitende Reflexion",
+            "lernfunktion": [
+              "function.reflection"
+            ],
+            "granularitaet": "activity",
+            "pflicht": true,
+            "lage": "nach_kern",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": "rahmen:service-learning",
+        "variantennamen_2_1": [
+          "Schulinterne Patenschaftsprojekte"
+        ]
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/service-learning.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "service-learning",
+        "datei": "data/fmt3/methoden/service-learning.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F14",
+        "facette": "ausfuehrung.gruppe",
+        "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F40",
+        "facette": "requirements.space",
+        "hinweis": "lokaler Begriff (Overlay)",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F19",
+        "facette": "activity.grouping",
+        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F18",
+        "facette": "activity.grouping",
+        "hinweis": "Größe der Arbeitsgruppe; bindet nur, wenn die Lehrkraft sie festlegt oder sie geprüft ist",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.requires",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      }
+    ],
+    "fmt3_abgeloest": [
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.social",
+          "modus": "authority.sole",
+          "halter": [
+            "lernende"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:service-learning.json#steuerung.sozial",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7",
+          "dqr-8"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

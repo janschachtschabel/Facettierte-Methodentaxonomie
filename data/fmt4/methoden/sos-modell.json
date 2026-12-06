@@ -1,0 +1,901 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "sos-modell",
+  "name": "SOS-Modell (Sammeln – Ordnen – Systematisieren)",
+  "alternativnamen": [
+    "S-O-S-Modell",
+    "Sammeln – Ordnen – Systematisieren",
+    "Induktive Regelentdeckung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Induktive Drei-Schritt-Methode zur Regel- und Musterentdeckung: Lernende sammeln authentische Beispiele, ordnen sie nach Gemeinsamkeiten und formulieren daraus eigenständig die zugrunde liegende Regel.",
+    "problem": "Abstrakt vorgegebene Grammatik-, Rechtschreib- oder Fachregeln werden oft auswendig gelernt, aber nicht durchdrungen; die gezielte Beispielanalyse macht Regelmäßigkeiten selbst sichtbar.",
+    "durchfuehrung": [
+      "Sammeln: Lernende untersuchen einen kurzen Text oder Datensatz und markieren alle relevanten Formen/Fälle",
+      "Ordnen: In Partner- oder Kleingruppenarbeit werden die gesammelten Fälle in einer Tabelle nach gemeinsamen Merkmalen gruppiert",
+      "Systematisieren: Gruppen formulieren eine eigene Regel-Hypothese („Immer wenn …, dann …“)",
+      "Plenumssicherung: Lehrkraft gleicht die Hypothesen mit der kanonischen Fachregel ab, klärt Ausnahmen und lässt die Regel an 2–3 neuen Fällen testen"
+    ],
+    "material": [
+      "Kurzer Beispieltext oder vorbereitete Beispielkarten",
+      "Sortiertabelle / Markierstifte"
+    ],
+    "varianten": [
+      "Übertragung auf Mathematik/Naturwissenschaften (Gesetzmäßigkeiten aus Beispielfällen ableiten)",
+      "Differenzierte Beispielsätze mit farblichen Hinweisankern für Basisgruppen"
+    ],
+    "hinweis": "Beispielauswahl gezielt kontrastierend gestalten und die kanonische Regel am Ende explizit sichern.",
+    "qualitaetsrisiken": [
+      "Lernende entdecken eine unvollständige oder falsche Scheinregel, wenn die anschließende Systematisierung und Sicherung zu kurz kommt"
+    ],
+    "raumhinweis": "Regulärer Klassenraum"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 20,
+      "max": 35
+    },
+    "gruppe": {
+      "min": 2,
+      "max": 32
+    },
+    "team": {
+      "min": 2,
+      "max": 3
+    },
+    "vorbereitung_min": 15
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "forschend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "instruktion",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "mathe-informatik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "sprachen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.literacy",
+      "wert": "liest",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "erwerb",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.object",
+      "wert": "diff-inhalt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "mikro",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "peer",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "partner",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "kleingruppe-kooperativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lehrergeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "ikonisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "prozeduren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.order",
+      "wert": "instruktion-vor-problem",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.requires",
+      "wert": "vorwissen-aktiviert",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "erstwissen-ungesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Das formalisierte SOS-Analysemodell überfordert Grundschulkinder.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "analysieren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.analyse",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.compare",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.justify",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.develop",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.assessment",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": {
+        "local_label": "Deutsch"
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F52",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": {
+        "local_label": "Fremdsprachen"
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F52",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "sammeln",
+        "name": "Sammeln (S): Markieren und Herausschreiben passender Beispiele aus einem Kontext"
+      },
+      {
+        "kennung": "ordnen",
+        "name": "Ordnen (O): Sortieren der Beispiele nach auffälligen Merkmalen oder Mustern"
+      },
+      {
+        "kennung": "systematisieren",
+        "name": "Systematisieren (S): Regelformulierung, Fachbegriffszuordnung und Gegenprüfung an neuen Beispielen"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "A",
+      "evidenzBezug": "prinzip",
+      "befund": "Geleitet-induktives Entdecken mit anschließender expliziter Konsolidierung (vergleichbar mit Guided Discovery / Contrasting Cases) fördert nachhaltiges Regelverständnis",
+      "quelle": "Alfieri et al. 2011; Schwartz et al. 2011; Ziebell & Schmidjell 2012",
+      "geltung": "Sprach-, Grammatik-, Rechtschreib- und MINT-Unterricht bei sorgfältiger Beispielauswahl und expliziter Abschlusssicherung",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch-Lernen: S-O-S-Modell (Sammeln – Ordnen – Systematisieren)",
+      "url": "https://deutsch-lernen.zum.de/wiki/S-O-S-Modell",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "experiment",
+    "plot": {
+      "x": 0.44,
+      "y": 2.4
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 2,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "F03 setzen: keine Lernhandlung vorhanden",
+        "F14 Obergrenze prüfen (Verdacht Standardwert)",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_3.2.7",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.analyse",
+            "act.compare",
+            "act.justify"
+          ],
+          "braucht": [
+            "cap.read_content"
+          ],
+          "sozialform": [
+            "paar",
+            "kleingruppe (kooperativ)",
+            "plenum (lehrergeleitet)"
+          ],
+          "gruppe": {
+            "min": 2,
+            "max": 32
+          },
+          "dauer": {
+            "min": 20,
+            "typisch": 35
+          },
+          "granularitaet": "activity",
+          "gruppierung": {
+            "groesse": {
+              "min": 2,
+              "max": 3
+            }
+          }
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Sammeln: Lernende untersuchen einen kurzen Text oder Datensatz und markieren alle relevanten Formen/Fälle",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.read",
+              "act.observe"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 2,
+            "text": "Ordnen: In Partner- oder Kleingruppenarbeit werden die gesammelten Fälle in einer Tabelle nach gemeinsamen Merkmalen gruppiert",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.compare",
+              "act.analyse"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 3,
+            "text": "Systematisieren: Gruppen formulieren eine eigene Regel-Hypothese („Immer wenn …, dann …“)",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.create",
+              "act.justify"
+            ],
+            "afb": 3,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 4,
+            "text": "Plenumssicherung: Lehrkraft gleicht die Hypothesen mit der kanonischen Fachregel ab, klärt Ausnahmen und lässt die Regel an 2–3 neuen Fällen testen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.compare",
+              "act.execute_procedure"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": {
+        "werte": {
+          "schriftbedarf_vorschlag": "liest",
+          "wissensart_d1": "konzepte|prozeduren"
+        },
+        "pruefstatus": {
+          "raum_pruefstatus": "unknown",
+          "schrift_pruefstatus": "unreviewed",
+          "termine_pruefstatus": "unknown",
+          "fachausstattung_pruefstatus": "unknown",
+          "d1_pruefstatus": "unreviewed"
+        },
+        "harte_filter_freigegeben": false,
+        "pruefreihenfolge": "regulaere_feldpruefung",
+        "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht.",
+        "abweichung_zum_bestand": [],
+        "quelle": "FMT 2.2 Prüfliste 303"
+      },
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "sammeln",
+            "name": "Sammeln (S): Markieren und Herausschreiben passender Beispiele aus einem Kontext",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "ordnen",
+            "name": "Ordnen (O): Sortieren der Beispiele nach auffälligen Merkmalen oder Mustern",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "systematisieren",
+            "name": "Systematisieren (S): Regelformulierung, Fachbegriffszuordnung und Gegenprüfung an neuen Beispielen",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null,
+        "variantennamen_2_1": [
+          "Übertragung auf Mathematik/Naturwissenschaften (Gesetzmäßigkeiten aus Beispielfällen ableiten)",
+          "Differenzierte Beispielsätze mit farblichen Hinweisankern für Basisgruppen"
+        ]
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/sos-modell.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "sos-modell",
+        "datei": "data/fmt3/methoden/sos-modell.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F14",
+        "facette": "ausfuehrung.gruppe",
+        "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F19",
+        "facette": "activity.grouping",
+        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F18",
+        "facette": "activity.grouping",
+        "hinweis": "Größe der Arbeitsgruppe; bindet nur, wenn die Lehrkraft sie festlegt oder sie geprüft ist",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.requires",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      }
+    ],
+    "fmt3_abgeloest": [
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.social",
+          "modus": "authority.joint",
+          "halter": [
+            "lehrkraft",
+            "lernende"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:sos-modell.json#steuerung.sozial",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+      },
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.assessment",
+          "modus": "authority.sole",
+          "halter": [
+            "lehrkraft"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:sos-modell.json#steuerung.bewertung",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

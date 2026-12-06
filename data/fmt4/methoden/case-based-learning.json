@@ -1,0 +1,902 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "case-based-learning",
+  "name": "Case-Based Learning (Fallbasiertes Lernen)",
+  "alternativnamen": [
+    "Fallbasiertes Lernen",
+    "Harvard-Fallmethode",
+    "Case Method"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Strukturierte Analyse eines realitätsnahen Entscheidungs- oder Diagnosefalls mit Leitfragen, Kriterienabwägung und begründeter Lösungsempfehlung.",
+    "problem": "Lernende kennen Regeln theoretisch, können sie aber in mehrdeutigen Praxissituationen nicht abwägend anwenden.",
+    "durchfuehrung": [
+      "Authentischen Kurzfall mit Daten, Perspektiven und Entscheidungsdilemma ausgeben.",
+      "Einzel- und Kleingruppenanalyse anhand strukturierter Leitfragen (Problem, Fakten, Optionen, Kriterien).",
+      "Moderierte Plenumsdiskussion der Lösungsvorschläge mit expliziter Sicherung übertragbarer Fachprinzipien."
+    ],
+    "material": [
+      "Fallvignette (1–2 Seiten)",
+      "Analysematrix / Leitfragen"
+    ],
+    "qualitaetsrisiken": [
+      "Ohne abschließende Dekontextualisierung bleibt das Gelernte am konkreten Einzelfall haften."
+    ],
+    "raumhinweis": "Klassen- oder Seminarraum"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 35,
+      "max": 90
+    },
+    "gruppe": {
+      "min": 6,
+      "max": 45
+    },
+    "team": {
+      "min": 3,
+      "max": 5
+    },
+    "vorbereitung_min": 25
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "forschend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "diskurs",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "orientierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "problemloesen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "anwendung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "interaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gesellschaft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "andere",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.object",
+      "wert": "diff-inhalt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.object",
+      "wert": "diff-prozess",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "peer",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "kleingruppe-kooperativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lernendengeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "ikonisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "distanz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "moderator",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "schlecht-strukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.blocking",
+      "wert": "geblockt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.blocking",
+      "wert": "verschachtelt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.requires",
+      "wert": "vorwissen-aktiviert",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "problem-erschlossen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "transfer-gezeigt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "fallarbeit",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "problemloesen",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "diskurs",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Komplexe fallbasierte Analyse überfordert die Lese- und Abstraktionsfähigkeit in der Grundschule.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "analysieren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "bewerten",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erschaffen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.analyse",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.judge",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.justify",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.selectable",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.reference_practice",
+      "wert": {
+        "kind": "context.simulated",
+        "reference_practice": "berufliche Entscheidung oder Diagnose",
+        "relevant_deviations": "realitätsnaher Fall ohne reale Folgen"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F49",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": {
+        "sectors": [
+          "sector.school",
+          "sector.vocational",
+          "sector.higher"
+        ]
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F51",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "kriterien-abwaegung",
+        "name": "Fachlich begründete Abwägung konkurrierender Handlungsoptionen"
+      },
+      {
+        "kennung": "fall-transfer",
+        "name": "Ableitung übertragbarer Prinzipien über den Einzelfall hinaus"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Fallbasiertes Lernen erhöht Motivation und Urteilsfähigkeit bei anwendungsnahen Entscheidungen gegenüber rein theoretischer Darstellung.",
+      "quelle": "Thistlethwaite et al. (2012)",
+      "geltung": "Sekundarstufe II, Berufsbildung und Hochschule (Medizin, Wirtschaft, Politik, MINT).",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Case method",
+      "url": "https://en.wikipedia.org/wiki/Case_method",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "debatte",
+    "plot": {
+      "x": 0.56,
+      "y": 2.58
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 3,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "F03 setzen: keine Lernhandlung vorhanden",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_3.2.7",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.analyse",
+            "act.judge",
+            "act.justify"
+          ],
+          "braucht": [
+            "cap.read_content"
+          ],
+          "sozialform": [
+            "kleingruppe (kooperativ)",
+            "plenum (lernendengeleitet)"
+          ],
+          "gruppe": {
+            "min": 6,
+            "max": 45
+          },
+          "dauer": {
+            "min": 35,
+            "typisch": 90
+          },
+          "granularitaet": "activity",
+          "gruppierung": {
+            "groesse": {
+              "min": 3,
+              "max": 5
+            }
+          }
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Authentischen Kurzfall mit Daten, Perspektiven und Entscheidungsdilemma ausgeben.",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.read"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 2,
+            "text": "Einzel- und Kleingruppenanalyse anhand strukturierter Leitfragen (Problem, Fakten, Optionen, Kriterien).",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.analyse"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 3,
+            "text": "Moderierte Plenumsdiskussion der Lösungsvorschläge mit expliziter Sicherung übertragbarer Fachprinzipien.",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.justify",
+              "act.judge"
+            ],
+            "afb": 3,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": {
+        "werte": {
+          "wissensart_d1": "konzepte",
+          "vorwissen_alt": "mittel|hoch"
+        },
+        "pruefstatus": {
+          "raum_pruefstatus": "unknown",
+          "schrift_pruefstatus": "unknown",
+          "termine_pruefstatus": "unknown",
+          "fachausstattung_pruefstatus": "unknown",
+          "d1_pruefstatus": "unreviewed"
+        },
+        "harte_filter_freigegeben": false,
+        "pruefreihenfolge": "strukturelle_pruefanlaesse",
+        "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt.",
+        "abweichung_zum_bestand": [],
+        "quelle": "FMT 2.2 Prüfliste 303"
+      },
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "kriterien-abwaegung",
+            "name": "Fachlich begründete Abwägung konkurrierender Handlungsoptionen",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "fall-transfer",
+            "name": "Ableitung übertragbarer Prinzipien über den Einzelfall hinaus",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/case-based-learning.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "case-based-learning",
+        "datei": "data/fmt3/methoden/case-based-learning.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F19",
+        "facette": "activity.grouping",
+        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F18",
+        "facette": "activity.grouping",
+        "hinweis": "Größe der Arbeitsgruppe; bindet nur, wenn die Lehrkraft sie festlegt oder sie geprüft ist",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.requires",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      }
+    ],
+    "fmt3_abgeloest": [
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.social",
+          "modus": "authority.joint",
+          "halter": [
+            "lehrkraft",
+            "lernende"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:case-based-learning.json#steuerung.sozial",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7",
+          "dqr-8"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

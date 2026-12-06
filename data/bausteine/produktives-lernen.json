@@ -1,7 +1,12 @@
 {
   "kennung": "produktives-lernen",
   "name": "Produktives Lernen in der Praxis",
+  "alternativname": [
+    "Praxislernen",
+    "Lernen am Praxisplatz"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Individuelles Lernen an realen Praxisplätzen außerhalb der Schule, systematisch verknüpft mit fachlicher Auswertung und Beratung in der Lerngruppe.",
   "piktogramm": "offen",
   "ansatz": [
     "offen",
@@ -10,36 +15,11 @@
   "fachbereich": [
     "beruf-praxis"
   ],
-  "kurzbeschreibung": "Individuelles Lernen an realen Praxisplätzen außerhalb der Schule, systematisch verknüpft mit fachlicher Auswertung und Beratung in der Lerngruppe.",
-  "alternativname": [
-    "Praxislernen",
-    "Lernen am Praxisplatz"
-  ],
-  "reichweite": "r4",
-  "dauerMin": 240,
-  "dauerMax": 900,
-  "problem": "Schulmüde oder praxisorientierte Lernende brauchen reale gesellschaftliche Aufgaben als Lernanlass.",
-  "durchfuehrung": [
-    "Eigenen Praxisplatz suchen und individuelle Lernfragen vereinbaren",
-    "Regelmäßige Mitarbeit am Praxisplatz dokumentieren",
-    "Praxiserfahrungen in der schulischen Auswertungsgruppe fachlich vernetzen",
-    "Bildungsbericht erstellen und beraten"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 60,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
   ],
+  "reichweite": "r4",
   "lernfunktion": [
     "anwendung",
     "problemloesen",
@@ -68,14 +48,6 @@
     "makro",
     "diff-inhalt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "kleingruppe-kooperativ"
@@ -93,12 +65,62 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode setzt selbst gesuchte Praxisplätze außerhalb der Schule voraus.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 240,
+  "dauerMax": 900,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 60,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Schulmüde oder praxisorientierte Lernende brauchen reale gesellschaftliche Aufgaben als Lernanlass.",
+  "durchfuehrung": [
+    "Eigenen Praxisplatz suchen und individuelle Lernfragen vereinbaren",
+    "Regelmäßige Mitarbeit am Praxisplatz dokumentieren",
+    "Praxiserfahrungen in der schulischen Auswertungsgruppe fachlich vernetzen",
+    "Bildungsbericht erstellen und beraten"
   ],
   "kernkomponente": [
     {
@@ -110,19 +132,15 @@
       "name": "Regelmäßige fachliche Auswertung in der Schule"
     }
   ],
-  "ungeeignetBeiStufe": [
-    "primar"
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
   ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode setzt selbst gesuchte Praxisplätze außerhalb der Schule voraus.",
-      "grundlage": "S"
-    }
-  },
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Auseinanderfallen von Praxistätigkeit und schulischen Fachzielen"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -143,31 +161,5 @@
   "plot": {
     "x": 0.26,
     "y": 2.54
-  },
-  "aufgabe": [
-    "konzepte",
-    "prozeduren",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

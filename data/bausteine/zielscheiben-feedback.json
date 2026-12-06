@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "zielscheiben-feedback",
   "name": "Zielscheiben-Feedback",
-  "kurzbeschreibung": "Schnelles, anonymes Unterrichts- oder Prozessfeedback: Lernende kleben Punkte in Segmente einer Zielscheibe (Mitte = volle Zustimmung, Rand = Verbesserungsbedarf).",
   "alternativname": [
     "Feedback-Zielscheibe",
     "Dartscheibe-Evaluation",
     "Zielscheibe"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Schnelles, anonymes Unterrichts- oder Prozessfeedback: Lernende kleben Punkte in Segmente einer Zielscheibe (Mitte = volle Zustimmung, Rand = Verbesserungsbedarf).",
   "piktogramm": "reflexion",
   "ansatz": [
     "diagnose-feedback",
@@ -16,18 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Evaluation",
-      "url": "https://de.wikipedia.org/wiki/Evaluation",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
-      "url": "https://www.bpb.de/lernen/",
-      "quelltyp": "institution"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-2"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -54,13 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -77,6 +61,13 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "metakognitiv",
     "einstellungen",
@@ -85,10 +76,27 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernen-reflektiert",
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 12,
+  "gruppeMin": 5,
+  "gruppeMax": 50,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Am Ende einer Einheit oder Gruppenphase soll zügig ein differenziertes Stimmungs- und Prozessbild eingeholt werden.",
+  "durchfuehrung": [
+    "Zielscheibe mit 4–6 Segmenten (z. B. Verständlichkeit, Tempo, Material, Zusammenarbeit) aushängen",
+    "Alle setzen je Segment anonym einen Klebepunkt oder Strich",
+    "Auffällige Muster kurz im Plenum besprechen und Konsequenzen vereinbaren"
   ],
   "kernkomponente": [
     {
@@ -104,29 +112,12 @@
       "name": "Kurzes Auswertungsgespräch über Konsequenzen"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 12,
-  "problem": "Am Ende einer Einheit oder Gruppenphase soll zügig ein differenziertes Stimmungs- und Prozessbild eingeholt werden.",
-  "durchfuehrung": [
-    "Zielscheibe mit 4–6 Segmenten (z. B. Verständlichkeit, Tempo, Material, Zusammenarbeit) aushängen",
-    "Alle setzen je Segment anonym einen Klebepunkt oder Strich",
-    "Auffällige Muster kurz im Plenum besprechen und Konsequenzen vereinbaren"
-  ],
   "material": [
     "Flipchart mit Zielscheibe",
     "Klebepunkte oder Stifte"
   ],
-  "gruppeMin": 5,
-  "gruppeMax": 50,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Digitale Zielscheibe (z. B. Oncoo)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-2"
   ],
   "hinweis": "Misst Zufriedenheit und Prozesswahrnehmung, nicht den objektiven Lernerfolg.",
   "qualitaetsrisiko": [
@@ -140,21 +131,21 @@
       "geltung": "Alle Bildungsstufen, DACH"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Evaluation",
+      "url": "https://de.wikipedia.org/wiki/Evaluation",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
+      "url": "https://www.bpb.de/lernen/",
+      "quelltyp": "institution"
+    }
+  ],
   "plot": {
     "x": 0.78,
     "y": 1
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

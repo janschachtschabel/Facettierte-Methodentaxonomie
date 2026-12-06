@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "heimexperiment",
   "name": "Heimexperiment",
-  "kurzbeschreibung": "Lernende führen zu Hause mit ungefährlichen Alltagsmaterialien einen Versuch durch, dokumentieren ihn mit Foto oder Protokoll und bringen ihre Ergebnisse zur gemeinsamen Auswertung in die Stunde ein.",
   "alternativname": [
     "Küchenexperiment",
     "Hausexperiment"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende führen zu Hause mit ungefährlichen Alltagsmaterialien einen Versuch durch, dokumentieren ihn mit Foto oder Protokoll und bringen ihre Ergebnisse zur gemeinsamen Auswertung in die Stunde ein.",
   "piktogramm": "experiment",
   "ansatz": [
     "forschend"
@@ -14,23 +14,9 @@
   "fachbereich": [
     "nawi-technik"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Schülerexperiment",
-      "url": "https://de.wikipedia.org/wiki/Sch%C3%BClerexperiment",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Wikipedia: Freihandexperiment",
-      "url": "https://de.wikipedia.org/wiki/Freihandexperiment",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Hilscher (Hrsg.) (2004): Physikalische Freihandexperimente. Aulis",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -59,11 +45,6 @@
     "diff-tempo",
     "diff-produkt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "verzoegert",
-    "aufgabenebene"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -81,6 +62,11 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -88,11 +74,38 @@
     "afb2",
     "authentisch"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "loesungsversuche",
     "erstwissen-ungesichert"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 90,
+  "gruppeMin": 1,
+  "gruppeMax": 40,
+  "vorbereitungMin": 30,
+  "termineMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Ausschließlich ungefährliche Haushaltsmaterialien vorgeben; bei Minderjährigen Erziehungsberechtigte informieren.",
+  "problem": "Die Experimentierzeit im Unterricht ist knapp, und Phänomene bleiben ohne Bezug zum eigenen Alltag.",
+  "durchfuehrung": [
+    "Versuchsauftrag, Beobachtungsfrage und Sicherheitsregeln in der Stunde klären",
+    "Versuch zu Hause mit Alltagsmaterialien durchführen",
+    "Aufbau und Beobachtung mit Foto oder Protokoll festhalten",
+    "Ergebnisse in der Stunde vergleichen, Abweichungen klären und fachlich deuten"
   ],
   "kernkomponente": [
     {
@@ -108,26 +121,22 @@
       "name": "Gemeinsame Auswertung der mitgebrachten Ergebnisse in der Stunde"
     }
   ],
-  "dauerMin": 30,
-  "dauerMax": 90,
-  "problem": "Die Experimentierzeit im Unterricht ist knapp, und Phänomene bleiben ohne Bezug zum eigenen Alltag.",
-  "durchfuehrung": [
-    "Versuchsauftrag, Beobachtungsfrage und Sicherheitsregeln in der Stunde klären",
-    "Versuch zu Hause mit Alltagsmaterialien durchführen",
-    "Aufbau und Beobachtung mit Foto oder Protokoll festhalten",
-    "Ergebnisse in der Stunde vergleichen, Abweichungen klären und fachlich deuten"
-  ],
   "material": [
     "Schriftlicher Versuchsauftrag mit Materialliste und Sicherheitshinweisen",
     "Alltagsmaterialien aus dem Haushalt",
     "Protokollvorlage oder Abgabeort für Fotos"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 40,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
-  "termineMin": 2,
+  "variante": [
+    "Langzeitversuch über mehrere Tage, etwa Keimung oder Kristallzucht",
+    "Abgabe als kurzes Video statt Protokoll",
+    "Versuch zu zweit mit geteilter Dokumentation"
+  ],
+  "hinweis": "Nur Versuche ohne offenes Feuer, ätzende Stoffe und Netzspannung wählen und den Auftrag vorher selbst mit Haushaltsmitteln erproben. Wer zu Hause nicht experimentieren kann, braucht eine Ersatzmöglichkeit in der Schule.",
+  "qualitaetsrisiko": [
+    "Versuch wird zu Hause ohne Beobachtungsfrage abgearbeitet und im Unterricht nicht ausgewertet",
+    "Material oder Unterstützung fehlen in einzelnen Haushalten, sodass Lernende ohne Ergebnis kommen",
+    "Ein Versuch ist ohne Aufsicht nicht sicher genug"
+  ],
   "evidenz": [
     {
       "grad": "C",
@@ -137,45 +146,26 @@
       "geltung": "Naturwissenschaftlicher Unterricht in Primar- und Sekundarstufe; deutschsprachige Praxisliteratur"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Schülerexperiment",
+      "url": "https://de.wikipedia.org/wiki/Sch%C3%BClerexperiment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Freihandexperiment",
+      "url": "https://de.wikipedia.org/wiki/Freihandexperiment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Hilscher (Hrsg.) (2004): Physikalische Freihandexperimente. Aulis",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.4,
     "y": 1.9
-  },
-  "qualitaetsrisiko": [
-    "Versuch wird zu Hause ohne Beobachtungsfrage abgearbeitet und im Unterricht nicht ausgewertet",
-    "Material oder Unterstützung fehlen in einzelnen Haushalten, sodass Lernende ohne Ergebnis kommen",
-    "Ein Versuch ist ohne Aufsicht nicht sicher genug"
-  ],
-  "hinweis": "Nur Versuche ohne offenes Feuer, ätzende Stoffe und Netzspannung wählen und den Auftrag vorher selbst mit Haushaltsmitteln erproben. Wer zu Hause nicht experimentieren kann, braucht eine Ersatzmöglichkeit in der Schule.",
-  "variante": [
-    "Langzeitversuch über mehrere Tage, etwa Keimung oder Kristallzucht",
-    "Abgabe als kurzes Video statt Protokoll",
-    "Versuch zu zweit mit geteilter Dokumentation"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden",
-    "analysieren"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "betreuungshinweis": "Ausschließlich ungefährliche Haushaltsmaterialien vorgeben; bei Minderjährigen Erziehungsberechtigte informieren."
+  }
 }

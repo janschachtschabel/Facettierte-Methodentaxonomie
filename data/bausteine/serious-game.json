@@ -1,11 +1,11 @@
 {
-  "status": "entwurf",
   "kennung": "serious-game",
   "name": "Serious Game",
-  "kurzbeschreibung": "Lernende spielen ein Computerspiel mit fachlichem Kern, verfolgen dabei einen Beobachtungsauftrag und werten Spielerfahrung und Sachbezug anschließend gemeinsam aus.",
   "alternativname": [
     "Digitales Lernspiel"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende spielen ein Computerspiel mit fachlichem Kern, verfolgen dabei einen Beobachtungsauftrag und werten Spielerfahrung und Sachbezug anschließend gemeinsam aus.",
   "piktogramm": "digital",
   "ansatz": [
     "spiel-simulation",
@@ -14,25 +14,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Serious Game",
-      "url": "https://de.wikipedia.org/wiki/Serious_Game",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Wouters, P., van Nimwegen, C., van Oostendorp, H. & van der Spek, E. D. (2013): A meta-analysis of the cognitive and motivational effects of serious games. Journal of Educational Psychology 105(2)",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Clark, D. B., Tanner-Smith, E. E. & Killingsworth, S. S. (2016): Digital games, design, and learning: A systematic review and meta-analysis. Review of Educational Research 86(1)",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Sitzmann, T. (2011): A meta-analytic examination of the instructional effectiveness of computer-based simulation games. Personnel Psychology 64(2)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -62,13 +46,6 @@
     "mikro",
     "diff-tempo"
   ],
-  "feedback": [
-    "system",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-lehrkraft",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "partner",
@@ -88,16 +65,50 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "system",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-lehrkraft",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
     "afb3",
     "simulation"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "problem-erschlossen"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 90,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 60,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Raum mit einem Gerät je Person oder Paar",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-geteilt",
+  "internet": false,
+  "problem": "Zusammenhänge in Systemen und die Folgen eigener Entscheidungen bleiben im Unterricht abstrakt; ein Spiel ohne Auftrag und Auswertung bleibt dagegen Unterhaltung.",
+  "durchfuehrung": [
+    "Spiel vorab selbst durchspielen, Spielabschnitt festlegen und einen Beobachtungsauftrag formulieren",
+    "Kurz in Steuerung, Spielziel und Auftrag einführen",
+    "Allein oder zu zweit spielen und Beobachtungen zum Auftrag notieren",
+    "Spielerfahrungen im Plenum sammeln: Welche Entscheidungen hatten welche Folgen?",
+    "Mit dem Sachverhalt abgleichen: Was bildet das Spiel zutreffend ab, was vereinfacht oder verzerrt es?"
   ],
   "kernkomponente": [
     {
@@ -113,35 +124,15 @@
       "name": "Auswertung: Spielerfahrung mit dem Sachverhalt abgleichen und die Vereinfachungen des Spielmodells benennen"
     }
   ],
-  "dauerMin": 30,
-  "dauerMax": 90,
-  "problem": "Zusammenhänge in Systemen und die Folgen eigener Entscheidungen bleiben im Unterricht abstrakt; ein Spiel ohne Auftrag und Auswertung bleibt dagegen Unterhaltung.",
-  "durchfuehrung": [
-    "Spiel vorab selbst durchspielen, Spielabschnitt festlegen und einen Beobachtungsauftrag formulieren",
-    "Kurz in Steuerung, Spielziel und Auftrag einführen",
-    "Allein oder zu zweit spielen und Beobachtungen zum Auftrag notieren",
-    "Spielerfahrungen im Plenum sammeln: Welche Entscheidungen hatten welche Folgen?",
-    "Mit dem Sachverhalt abgleichen: Was bildet das Spiel zutreffend ab, was vereinfacht oder verzerrt es?"
-  ],
   "material": [
     "Spiel (installiert oder im Browser, je nach Spiel mit Internetzugang)",
     "Beobachtungsbogen",
     "Kopfhörer bei Spielen mit Ton"
   ],
-  "raumhinweis": "Raum mit einem Gerät je Person oder Paar",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 60,
-  "technik": "t-geteilt",
-  "internet": false,
   "variante": [
     "Zu zweit an einem Gerät mit den Rollen Spielen und Protokollieren, Wechsel nach der Hälfte",
     "Spielphase als Hausaufgabe, Auswertung im Unterricht",
     "Die Lehrkraft spielt am Beamer, die Klasse entscheidet gemeinsam über die Spielzüge"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
   ],
   "hinweis": "Abgrenzung: In der Computersimulation und im virtuellen Labor variieren Lernende Parameter eines Modells ohne Spielziel; Gamification legt Spielelemente um gewöhnliche Aufgaben; das Planspiel arbeitet mit verhandelnden Rollen. Beim Serious Game trägt ein fertiges Spiel mit Spielziel, Regeln und Rückmeldung den Inhalt. Altersfreigabe, Datenschutz und Barrierefreiheit des Spiels vorab prüfen.",
   "qualitaetsrisiko": [
@@ -159,30 +150,28 @@
       "umstritten": "Große Streuung zwischen Spielen; ein Motivationsvorteil gegenüber herkömmlichem Unterricht ließ sich bei Wouters et al. nicht sichern"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Serious Game",
+      "url": "https://de.wikipedia.org/wiki/Serious_Game",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wouters, P., van Nimwegen, C., van Oostendorp, H. & van der Spek, E. D. (2013): A meta-analysis of the cognitive and motivational effects of serious games. Journal of Educational Psychology 105(2)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Clark, D. B., Tanner-Smith, E. E. & Killingsworth, S. S. (2016): Digital games, design, and learning: A systematic review and meta-analysis. Review of Educational Research 86(1)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Sitzmann, T. (2011): A meta-analytic examination of the instructional effectiveness of computer-based simulation games. Personnel Psychology 64(2)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.45,
     "y": 2.2
-  },
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

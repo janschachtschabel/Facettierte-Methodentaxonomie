@@ -1,0 +1,871 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "dauer-intervallmethode",
+  "name": "Dauer- und Intervallmethode (Ausdauertraining)",
+  "alternativnamen": [
+    "Dauerlauf",
+    "Intervalltraining",
+    "Fahrtspiel",
+    "Ausdauertraining"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Ausdauerbelastung nach Dauer- oder Intervallmethode mit individueller Belastungssteuerung (Puls, Sprechtest, Lauftempo) und Varianten wie Fahrtspiel oder Pendellauf.",
+    "problem": "Ausdauer verbessert sich nur mit ausreichend langer, individuell passender Belastung; gemeinsames Tempo über- oder unterfordert viele.",
+    "durchfuehrung": [
+      "Methode wählen: gleichmäßiger Dauerlauf, Fahrtspiel oder Intervalle mit Pausen",
+      "Belastung individuell steuern (Pulsbereich, Sprechtest, Tempo-Gruppen)",
+      "Belastung durchführen, Lehrkraft beobachtet und gibt Tempo- und Haltungsrückmeldung",
+      "Belastungsempfinden kurz notieren oder einschätzen lassen"
+    ],
+    "material": [
+      "Stoppuhr",
+      "Markierungen",
+      "Ggf. Pulsuhren oder Pulsmessung per Hand"
+    ],
+    "varianten": [],
+    "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
+    "qualitaetsrisiken": [
+      "Einheitliches Tempo für alle",
+      "Ausdauerlauf als Strafe oder Wettkampf ohne Steuerung"
+    ],
+    "raumhinweis": "Sporthalle, Sportplatz oder Außengelände"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 12,
+      "max": 45
+    },
+    "gruppe": {
+      "min": 1,
+      "max": 35
+    },
+    "vorbereitung_min": 5
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "uebung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "sport",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.space",
+      "wert": "bewegungsflaeche",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "konsolidierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "anwendung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "explizit",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "makro",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.object",
+      "wert": "diff-tempo",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "selbstkontrolle",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-individuell",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "einzel",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "partner",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "enaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "psychomotorik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "prozeduren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.context",
+      "wert": "authentisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.spacing",
+      "wert": "verteilt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.requires",
+      "wert": "vorwissen-aktiviert",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "leistung-trainiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.literacy",
+      "wert": "schreibt",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erinnern",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.monitor_adjust",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.perform_movement",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.assessment",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "support.function",
+      "wert": "support.guidance",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F21",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "evidence.method",
+      "wert": "evidence.self_report",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F30",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "feedback.participants",
+      "wert": {
+        "source_ref": "lehrkraft",
+        "recipient_ref": "lernende",
+        "target_ref": "ausfuehrung"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F31",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": {
+        "local_label": "Sport"
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F52",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "individuelle-belastung",
+        "name": "Belastung individuell gesteuert (Puls, Sprechtest, Tempogruppen)"
+      },
+      {
+        "kennung": "ausreichende-dauer",
+        "name": "Belastungsdauer, die einen Trainingsreiz setzt"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "B",
+      "befund": "Ausdauer- und Intervalltraining im Schulsport verbessert die kardiorespiratorische Fitness von Kindern und Jugendlichen.",
+      "quelle": "Costigan et al. 2015 (Meta-Analyse HIIT bei Jugendlichen)",
+      "evidenzBezug": "prinzip",
+      "geltung": "Schulsport Sek I und Sek II",
+      "umstritten": "Effekte im regulären Schulsport kleiner als in Trainingsstudien",
+      "fmt3": {
+        "richtung_vorschlag": "für",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Weineck, J. (2019): Optimales Training. Spitta",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Wikipedia: Intervalltraining",
+      "url": "https://de.wikipedia.org/wiki/Intervalltraining",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "uebung",
+    "plot": {
+      "x": 0.68,
+      "y": 1.1
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 2,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "F03 setzen: keine Lernhandlung vorhanden",
+        "F14 Obergrenze prüfen (Verdacht Standardwert)",
+        "Vorschlag 2.2 weicht ab bei schriftbedarf: fachlich entscheiden",
+        "Fach- oder Stufenausschluss aus 2.1/2.2 prüfen (in 3.0 Hinweis, keine Suchbedingung)",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_3.2.7",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.perform_movement",
+            "act.monitor_adjust"
+          ],
+          "braucht": [],
+          "sozialform": [
+            "einzeln",
+            "paar"
+          ],
+          "gruppe": {
+            "min": 1,
+            "max": 35
+          },
+          "dauer": {
+            "min": 12,
+            "typisch": 45
+          },
+          "ressourcen": {
+            "cap.movement_space": {
+              "menge": 1,
+              "je": "plan"
+            }
+          },
+          "granularitaet": "activity"
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Methode wählen: gleichmäßiger Dauerlauf, Fahrtspiel oder Intervalle mit Pausen",
+            "akteur": "organisation",
+            "handlungen": [],
+            "afb": null,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 2,
+            "text": "Belastung individuell steuern (Pulsbereich, Sprechtest, Tempo-Gruppen)",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.perform_movement",
+              "act.monitor_adjust"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 3,
+            "text": "Belastung durchführen, Lehrkraft beobachtet und gibt Tempo- und Haltungsrückmeldung",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.perform_movement"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 4,
+            "text": "Belastungsempfinden kurz notieren oder einschätzen lassen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.monitor_adjust"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": {
+        "werte": {
+          "raumbedarf_vorschlag": "bewegungsflaeche",
+          "schriftbedarf_vorschlag": "schreibt",
+          "wissensart_d1": "prozeduren|psychomotorik",
+          "fach_ungeeignet_vorschlag": "mathe-informatik|sprachen|gesellschaft|nawi-technik|beruf-praxis|aesthetik"
+        },
+        "pruefstatus": {
+          "raum_pruefstatus": "unreviewed",
+          "schrift_pruefstatus": "unreviewed",
+          "termine_pruefstatus": "unknown",
+          "fachausstattung_pruefstatus": "unknown",
+          "d1_pruefstatus": "unreviewed"
+        },
+        "harte_filter_freigegeben": false,
+        "pruefreihenfolge": "strukturelle_pruefanlaesse",
+        "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | Verbleibende Fachausschlüsse besitzen in diesem Export keine Eintragsbegründung.",
+        "abweichung_zum_bestand": [
+          "schriftbedarf"
+        ],
+        "quelle": "FMT 2.2 Prüfliste 303"
+      },
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "individuelle-belastung",
+            "name": "Belastung individuell gesteuert (Puls, Sprechtest, Tempogruppen)",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "ausreichende-dauer",
+            "name": "Belastungsdauer, die einen Trainingsreiz setzt",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/dauer-intervallmethode.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "dauer-intervallmethode",
+        "datei": "data/fmt3/methoden/dauer-intervallmethode.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F14",
+        "facette": "ausfuehrung.gruppe",
+        "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F19",
+        "facette": "activity.grouping",
+        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.requires",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      }
+    ],
+    "fmt3_abgeloest": [
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.social",
+          "modus": "authority.joint",
+          "halter": [
+            "lehrkraft",
+            "lernende"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:dauer-intervallmethode.json#steuerung.sozial",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+      },
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.assessment",
+          "modus": "authority.sole",
+          "halter": [
+            "lehrkraft"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:dauer-intervallmethode.json#steuerung.bewertung",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

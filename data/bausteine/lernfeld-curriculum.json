@@ -1,7 +1,12 @@
 {
   "kennung": "lernfeld-curriculum",
   "name": "Lernfeldorientiertes Unterrichtsmodul",
+  "alternativname": [
+    "Lernfeld-Konzept",
+    "Lernsituations-Modul"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Berufsbildendes Modul, das Fachinhalte entlang realer beruflicher Handlungsfelder und authentischer Lernsituationen integriert.",
   "piktogramm": "forschen",
   "ansatz": [
     "forschend",
@@ -10,36 +15,11 @@
   "fachbereich": [
     "beruf-praxis"
   ],
-  "kurzbeschreibung": "Berufsbildendes Modul, das Fachinhalte entlang realer beruflicher Handlungsfelder und authentischer Lernsituationen integriert.",
-  "alternativname": [
-    "Lernfeld-Konzept",
-    "Lernsituations-Modul"
-  ],
-  "reichweite": "r4",
-  "dauerMin": 480,
-  "dauerMax": 1800,
-  "problem": "Getrennte Fächerlogik erschwert den Transfer von Fachwissen auf komplexe berufliche Geschäfts- und Arbeitsprozesse.",
-  "durchfuehrung": [
-    "Authentische berufliche Lernsituation als Rahmenauftrag einführen",
-    "Lernende analysieren Anforderungen und planen Arbeitspakete",
-    "Fachtheorie bedarfsorientiert erarbeiten und im Handlungsprodukt anwenden",
-    "Kompetenzstand kriteriengeleitet diagnostizieren und reflektieren"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 90,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112"
   ],
+  "reichweite": "r4",
   "lernfunktion": [
     "orientierung",
     "problemloesen",
@@ -67,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "einzel"
@@ -91,6 +63,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "konzepte",
@@ -104,17 +84,18 @@
     "geblockt",
     "massiert"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "problem-erschlossen",
     "transfer-gezeigt",
     "lernstand-diagnostiziert"
-  ],
-  "kernkomponente": [
-    {
-      "kennung": "lernsituation",
-      "name": "Verankerung an realer beruflicher Handlungssituation"
-    }
   ],
   "ungeeignetBeiStufe": [
     "primar",
@@ -127,10 +108,36 @@
       "quelle": "KMK 2021"
     }
   },
+  "dauerMin": 480,
+  "dauerMax": 1800,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 90,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Getrennte Fächerlogik erschwert den Transfer von Fachwissen auf komplexe berufliche Geschäfts- und Arbeitsprozesse.",
+  "durchfuehrung": [
+    "Authentische berufliche Lernsituation als Rahmenauftrag einführen",
+    "Lernende analysieren Anforderungen und planen Arbeitspakete",
+    "Fachtheorie bedarfsorientiert erarbeiten und im Handlungsprodukt anwenden",
+    "Kompetenzstand kriteriengeleitet diagnostizieren und reflektieren"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "lernsituation",
+      "name": "Verankerung an realer beruflicher Handlungssituation"
+    }
+  ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Verlust fachlicher Systematik ohne explizite Zwischensicherungen"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",
@@ -151,19 +158,5 @@
   "plot": {
     "x": 0.48,
     "y": 2.32
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

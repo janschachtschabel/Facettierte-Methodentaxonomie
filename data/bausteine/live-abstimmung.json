@@ -1,7 +1,14 @@
 {
   "kennung": "live-abstimmung",
   "name": "Live-Abstimmung (Audience Response)",
+  "alternativname": [
+    "Audience Response",
+    "Clicker-Frage",
+    "ARS-Frage",
+    "Clicker-Methode"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Eine Multiple-Choice-Frage zu typischen Fehlvorstellungen wird im Plenum beantwortet (Abstimmkarten, Handzeichen oder Clicker); das Ergebnis wird sofort gezeigt und besprochen.",
   "piktogramm": "quiz",
   "ansatz": [
     "diagnose-feedback",
@@ -10,37 +17,10 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Eine Multiple-Choice-Frage zu typischen Fehlvorstellungen wird im Plenum beantwortet (Abstimmkarten, Handzeichen oder Clicker); das Ergebnis wird sofort gezeigt und besprochen.",
-  "alternativname": [
-    "Audience Response",
-    "Clicker-Frage",
-    "ARS-Frage",
-    "Clicker-Methode"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 3,
-  "dauerMax": 10,
-  "problem": "In großen Gruppen bleibt unsichtbar, was die Mehrheit denkt und wo Fehlvorstellungen liegen.",
-  "durchfuehrung": [
-    "Frage mit 3–4 Antworten zeigen, Ablenker aus typischen Fehlvorstellungen",
-    "Alle stimmen gleichzeitig ab (Karten, Handzeichen oder App)",
-    "Verteilung zeigen, ein bis zwei Begründungen hören",
-    "Kurz klären oder mit Peer Instruction weitergehen"
-  ],
-  "material": [
-    "Frage auf Folie",
-    "Abstimmkarten A–D oder Abstimmungs-App"
-  ],
-  "raumhinweis": "Hörsaal oder Klassenraum",
-  "gruppeMin": 15,
-  "gruppeMax": 1000,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "diagnose"
@@ -65,12 +45,6 @@
   "adaptivitaet": [
     "mikro"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "einzel"
@@ -86,6 +60,12 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb1",
@@ -94,11 +74,30 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "fehlvorstellungen-sichtbar",
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 3,
+  "dauerMax": 10,
+  "gruppeMin": 15,
+  "gruppeMax": 1000,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Hörsaal oder Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "In großen Gruppen bleibt unsichtbar, was die Mehrheit denkt und wo Fehlvorstellungen liegen.",
+  "durchfuehrung": [
+    "Frage mit 3–4 Antworten zeigen, Ablenker aus typischen Fehlvorstellungen",
+    "Alle stimmen gleichzeitig ab (Karten, Handzeichen oder App)",
+    "Verteilung zeigen, ein bis zwei Begründungen hören",
+    "Kurz klären oder mit Peer Instruction weitergehen"
   ],
   "kernkomponente": [
     {
@@ -110,17 +109,22 @@
       "name": "Alle stimmen gleichzeitig ab"
     }
   ],
+  "material": [
+    "Frage auf Folie",
+    "Abstimmkarten A–D oder Abstimmungs-App"
+  ],
+  "variante": [],
+  "hinweis": "Ergänzt nach Testreihe 2 der Szenariovorschläge (2026-11-26, Vorschlag S10–S12).",
   "qualitaetsrisiko": [
     "Fragen prüfen nur Faktenwissen",
     "Ergebnis wird gezeigt, aber nicht genutzt"
   ],
-  "hinweis": "Ergänzt nach Testreihe 2 der Szenariovorschläge (2026-11-26, Vorschlag S10–S12).",
   "evidenz": [
     {
       "grad": "B",
+      "evidenzBezug": "methode",
       "befund": "Audience-Response-Systeme erhöhen Beteiligung und Leistung in großen Lehrveranstaltungen leicht bis mittel.",
       "quelle": "Hunsu, Adesope & Bayly 2016 (Meta-Analyse Clicker)",
-      "evidenzBezug": "methode",
       "geltung": "Hochschule und Sekundarstufe, große Gruppen",
       "umstritten": "Effekt hängt an der Fragequalität und der Besprechung, nicht an der Technik"
     }
@@ -134,18 +138,5 @@
   "plot": {
     "x": 0.33,
     "y": 1.55
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

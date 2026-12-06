@@ -1,7 +1,12 @@
 {
   "kennung": "papiercomputer",
   "name": "Papiercomputer (Einflussmatrix nach Vester)",
+  "alternativname": [
+    "Einflussmatrix",
+    "Sensitivitätsmodell nach Vester"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Einflussfaktoren eines Systems werden in einer Matrix paarweise bewertet, um aktive, passive, kritische und träge Systemgrößen zu erkennen.",
   "piktogramm": "forschen",
   "ansatz": [
     "forschend",
@@ -11,36 +16,12 @@
     "beruf-praxis",
     "gesellschaft"
   ],
-  "kurzbeschreibung": "Einflussfaktoren eines Systems werden in einer Matrix paarweise bewertet, um aktive, passive, kritische und träge Systemgrößen zu erkennen.",
-  "alternativname": [
-    "Einflussmatrix",
-    "Sensitivitätsmodell nach Vester"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 35,
-  "dauerMax": 60,
-  "problem": "Lernende sollen vernetzte Rückkopplungen statt linearer Ursache-Wirkungs-Ketten analysieren.",
-  "durchfuehrung": [
-    "6–10 zentrale Einflussgrößen des Systems definieren",
-    "Paarweise Einflussstärke (0–3) in der Matrix einschätzen",
-    "Aktiv- und Passivsummen berechnen",
-    "Hebelpunkte (aktiv/kritisch) interpretieren und diskutieren"
-  ],
-  "material": [
-    "Matrix-Vorlage",
-    "Taschenrechner oder Tabellenblatt"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 4,
-  "gruppeMax": 30,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "problemloesen"
@@ -66,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -89,12 +62,64 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb3",
+    "schlecht-strukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "problem-erschlossen"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 35,
+  "dauerMax": 60,
+  "gruppeMin": 4,
+  "gruppeMax": 30,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende sollen vernetzte Rückkopplungen statt linearer Ursache-Wirkungs-Ketten analysieren.",
+  "durchfuehrung": [
+    "6–10 zentrale Einflussgrößen des Systems definieren",
+    "Paarweise Einflussstärke (0–3) in der Matrix einschätzen",
+    "Aktiv- und Passivsummen berechnen",
+    "Hebelpunkte (aktiv/kritisch) interpretieren und diskutieren"
   ],
   "kernkomponente": [
     {
@@ -106,10 +131,15 @@
       "name": "Auswertung von Aktiv- und Passivsummen"
     }
   ],
+  "material": [
+    "Matrix-Vorlage",
+    "Taschenrechner oder Tabellenblatt"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Scheingenauigkeit der Zahlen ohne inhaltliche Begründung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -130,44 +160,5 @@
   "plot": {
     "x": 0.58,
     "y": 2.42
-  },
-  "aufgabe": [
-    "konzepte",
-    "prozeduren",
-    "afb3",
-    "schlecht-strukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "teamMin": 3,
-  "teamMax": 4
+  }
 }

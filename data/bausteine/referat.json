@@ -1,7 +1,14 @@
 {
   "kennung": "referat",
   "name": "Schülerreferat mit Leitfragen",
+  "alternativname": [
+    "Kurzreferat",
+    "Vortrag",
+    "Schülervortrag",
+    "Präsentation"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende bereiten ein abgegrenztes Teilthema auf, präsentieren es kriteriengeleitet und aktivieren das Publikum durch Leitfragen.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion",
@@ -10,38 +17,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Lernende bereiten ein abgegrenztes Teilthema auf, präsentieren es kriteriengeleitet und aktivieren das Publikum durch Leitfragen.",
-  "alternativname": [
-    "Kurzreferat",
-    "Vortrag",
-    "Schülervortrag",
-    "Präsentation"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 15,
-  "dauerMax": 35,
-  "problem": "Teilthemen sollen eigenständig recherchiert, strukturiert und adressatengerecht vorgetragen werden.",
-  "durchfuehrung": [
-    "Thema, Kriterienraster und Zeitlimit klären",
-    "Leitfragen für das Publikum vorab formulieren",
-    "Vortrag strukturiert halten und visualisieren",
-    "Rückfragen klären und Kriterienfeedback geben"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 20,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "erwerb",
     "anwendung"
@@ -66,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lernendengeleitet"
   ],
@@ -90,11 +63,60 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "erstwissen-ungesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Eigenständige Schülerreferate mit Quellenarbeit überfordern die Grundschule.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 20,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Teilthemen sollen eigenständig recherchiert, strukturiert und adressatengerecht vorgetragen werden.",
+  "durchfuehrung": [
+    "Thema, Kriterienraster und Zeitlimit klären",
+    "Leitfragen für das Publikum vorab formulieren",
+    "Vortrag strukturiert halten und visualisieren",
+    "Rückfragen klären und Kriterienfeedback geben"
   ],
   "kernkomponente": [
     {
@@ -106,11 +128,16 @@
       "name": "Klare Vortragskriterien und Zeitgrenze"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Passives Abschalten der Zuhörenden ohne Leitfragen",
     "Unreflektiertes Ablesen ohne eigenes Verständnis"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -131,40 +158,5 @@
   "plot": {
     "x": 0.46,
     "y": 0.78
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true,
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Eigenständige Schülerreferate mit Quellenarbeit überfordern die Grundschule.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

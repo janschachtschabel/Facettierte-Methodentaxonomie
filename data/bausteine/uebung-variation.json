@@ -1,7 +1,12 @@
 {
   "kennung": "uebung-variation",
   "name": "Operatives & variierendes Üben",
+  "alternativname": [
+    "Produktives Üben",
+    "Variationsübung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Aufgabenserien variieren gezielt einzelne Parameter („Was passiert, wenn…?“) statt bloßem Drill, um Flexibilität und Mustererkennung aufzubauen.",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung"
@@ -10,38 +15,11 @@
     "mathe-informatik",
     "sprachen"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "kurzbeschreibung": "Aufgabenserien variieren gezielt einzelne Parameter („Was passiert, wenn…?“) statt bloßem Drill, um Flexibilität und Mustererkennung aufzubauen.",
-  "alternativname": [
-    "Produktives Üben",
-    "Variationsübung"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 15,
-  "dauerMax": 35,
-  "problem": "Mechanisches Wiederholen identischer Aufgabentypen führt zu brüchiger Routine ohne Verständnis.",
-  "durchfuehrung": [
-    "Grundaufgabe sicher beherrschen",
-    "Systematisch einzelne Bedingungen oder Zahlen variieren",
-    "Auswirkungen vorhersagen, berechnen und Muster begründen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "konsolidierung",
     "verstehen"
@@ -65,14 +43,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -88,12 +58,53 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "abstrakt"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "verschachtelt",
+    "verteilt"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig",
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Mechanisches Wiederholen identischer Aufgabentypen führt zu brüchiger Routine ohne Verständnis.",
+  "durchfuehrung": [
+    "Grundaufgabe sicher beherrschen",
+    "Systematisch einzelne Bedingungen oder Zahlen variieren",
+    "Auswirkungen vorhersagen, berechnen und Muster begründen"
   ],
   "kernkomponente": [
     {
@@ -105,10 +116,15 @@
       "name": "Explizites Verbalisieren erkannter Zusammenhänge"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Überforderung, wenn die Basisprozedur noch nicht ansatzweise sitzt"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -129,30 +145,5 @@
   "plot": {
     "x": 0.57,
     "y": 2.08
-  },
-  "aufgabe": [
-    "prozeduren",
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "abstrakt"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "verschachtelt",
-    "verteilt"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

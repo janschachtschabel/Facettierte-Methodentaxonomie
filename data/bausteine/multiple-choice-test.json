@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "multiple-choice-test",
   "name": "Multiple-Choice-Kurztest (Richtig/Falsch-Diagnose)",
-  "kurzbeschreibung": "Standardisierter Auswahltest mit eindeutiger Richtig/Falsch-Rückmeldung (Knowledge of Result) zur schnellen Lernstandserhebung.",
   "alternativname": [
     "Antwort-Wahl-Verfahren",
     "MC-Test"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Standardisierter Auswahltest mit eindeutiger Richtig/Falsch-Rückmeldung (Knowledge of Result) zur schnellen Lernstandserhebung.",
   "piktogramm": "quiz",
   "ansatz": [
     "diagnose-feedback",
@@ -15,13 +15,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Multiple Choice",
-      "url": "https://de.wikipedia.org/wiki/Multiple_Choice",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "fachbereichUngeeignet": [
+    "aesthetik",
+    "sport"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -47,16 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "system",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kr",
-    "summativ",
-    "formativ",
-    "bn-kriterial",
-    "bn-sozial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -71,6 +60,16 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "system",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kr",
+    "summativ",
+    "formativ",
+    "bn-kriterial",
+    "bn-sozial"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -82,6 +81,10 @@
     "instruktion-vor-problem",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -89,34 +92,40 @@
     "lernstand-diagnostiziert",
     "wissen-konsolidiert"
   ],
-  "kernkomponente": [
-    {
-      "kennung": "distraktoren",
-      "name": "Plausible Distraktoren aus typischen Fehlvorstellungen"
+  "eignungsgrund": {
+    "fachbereich": {
+      "text": "Geschlossene Multiple-Choice-Tests erfassen weder gestalterische noch motorisch-praktische Kompetenzen in Kunst, Musik oder Sport.",
+      "grundlage": "S"
     }
-  ],
+  },
   "dauerMin": 5,
   "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 20,
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-projektion",
+  "internet": false,
   "problem": "Bei großen Gruppen ist eine schnelle, objektive Überprüfung von Grundwissen und typischen Fehlkonzepten nötig.",
   "durchfuehrung": [
     "Fragen mit 3–4 plausiblen Antwortoptionen austeilen oder projizieren",
     "Individuelle Auswahl innerhalb fester Zeit",
     "Sofortige Auswertung (Richtig/Falsch) und kurze Klärung der häufigsten Distraktoren"
   ],
+  "kernkomponente": [
+    {
+      "kennung": "distraktoren",
+      "name": "Plausible Distraktoren aus typischen Fehlvorstellungen"
+    }
+  ],
   "material": [
     "MC-Testbogen oder Abstimmkarten",
     "Beamer / Projektion"
   ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 20,
-  "technik": "t-projektion",
-  "internet": false,
   "variante": [],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
-  ],
   "hinweis": "Gezielte Dimensions-Lückenschließung im 240er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Raten ohne Verstehen; bloßes Richtig/Falsch ohne Begründung korrigiert Fehlkonzepte nicht dauerhaft"
@@ -131,34 +140,16 @@
       "umstritten": "Schlecht formulierte Distraktoren prüfen nur Oberflächen-Wiedererkennen"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Multiple Choice",
+      "url": "https://de.wikipedia.org/wiki/Multiple_Choice",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.88,
     "y": 1.12
-  },
-  "fachbereichUngeeignet": [
-    "aesthetik",
-    "sport"
-  ],
-  "eignungsgrund": {
-    "fachbereich": {
-      "text": "Geschlossene Multiple-Choice-Tests erfassen weder gestalterische noch motorisch-praktische Kompetenzen in Kunst, Musik oder Sport.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "schriftbedarf": [
-    "liest"
-  ]
+  }
 }

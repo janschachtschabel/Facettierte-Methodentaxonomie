@@ -1,13 +1,13 @@
 {
   "kennung": "experiment",
   "name": "Geleitetes Experiment in Kleingruppen",
-  "kurzbeschreibung": "Hypothesengeleitetes Schülerexperiment in Kleingruppen mit strukturierter Auswertung und Rückbezug auf das Fachkonzept.",
   "alternativname": [
     "Geleitetes Forschen",
     "Guided Inquiry",
     "Schülerexperiment"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Hypothesengeleitetes Schülerexperiment in Kleingruppen mit strukturierter Auswertung und Rückbezug auf das Fachkonzept.",
   "piktogramm": "experiment",
   "ansatz": [
     "forschend"
@@ -16,24 +16,9 @@
     "nawi-technik",
     "beruf-praxis"
   ],
-  "raumbedarf": [
-    "fachausstattung",
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Schülerexperiment",
-      "url": "https://de.wikipedia.org/wiki/Sch%C3%BClerexperiment",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Lazonder & Harmsen (2016): Meta-analysis of inquiry-based learning",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -61,11 +46,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "prozessebene"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -81,6 +61,11 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "prozessebene"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -92,12 +77,42 @@
     "instruktion-vor-problem",
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "loesungsversuche",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 90,
+  "gruppeMin": 6,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 60,
+  "raumbedarf": [
+    "fachausstattung",
+    "schreibplatz"
+  ],
+  "raumhinweis": "Fachraum oder geeignete Arbeitsplätze",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Sicherheitsunterweisung und aktive Aufsicht bei Geräten, Chemikalien oder Stromquellen erforderlich.",
+  "problem": "Ein Konzept bleibt träge, solange es nicht an einer eigenen Untersuchung geprüft wird.",
+  "durchfuehrung": [
+    "Fragestellung klären",
+    "Hypothese begründen",
+    "Versuch planen und durchführen",
+    "Auswerten und auf das Konzept zurückbeziehen"
   ],
   "kernkomponente": [
     {
@@ -126,30 +141,9 @@
       "nachKernphase": true
     }
   ],
-  "dauerMin": 30,
-  "dauerMax": 90,
-  "problem": "Ein Konzept bleibt träge, solange es nicht an einer eigenen Untersuchung geprüft wird.",
-  "durchfuehrung": [
-    "Fragestellung klären",
-    "Hypothese begründen",
-    "Versuch planen und durchführen",
-    "Auswerten und auf das Konzept zurückbeziehen"
-  ],
   "material": [
     "Versuchsmaterial je Gruppe",
     "Protokollvorlage"
-  ],
-  "raumhinweis": "Fachraum oder geeignete Arbeitsplätze",
-  "gruppeMin": 6,
-  "gruppeMax": 32,
-  "vorbereitungMin": 60,
-  "technik": "t-keine",
-  "internet": false,
-  "teamMin": 2,
-  "teamMax": 4,
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
   ],
   "hinweis": "Anleitung passend zum Kenntnisstand.",
   "qualitaetsrisiko": [
@@ -165,24 +159,20 @@
       "umstritten": "Ob geleitetes Forschen direkter Instruktion überlegen ist, bleibt strittig (de Jong et al. 2023; Sweller et al. 2024)"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Schülerexperiment",
+      "url": "https://de.wikipedia.org/wiki/Sch%C3%BClerexperiment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Lazonder & Harmsen (2016): Meta-analysis of inquiry-based learning",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.48,
     "y": 2.65
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "betreuungshinweis": "Sicherheitsunterweisung und aktive Aufsicht bei Geräten, Chemikalien oder Stromquellen erforderlich."
+  }
 }

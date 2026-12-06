@@ -1,0 +1,939 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "direkte-instruktion",
+  "name": "Direkte Instruktion (explizite Instruktion)",
+  "alternativnamen": [
+    "Explizite Instruktion",
+    "Explicit Instruction",
+    "Rosenshine-Prinzipien"
+  ],
+  "eintragsart": "methode",
+  "status": "kuratiert",
+  "beschreibung": {
+    "kurz": "Kleinschrittiges Modellieren mit anschließendem geleitetem und selbstständigem Üben bei engem Feedback.",
+    "problem": "Novizen sollen ein hierarchisch aufgebautes Verfahren sicher erlernen.",
+    "durchfuehrung": [
+      "Kurz wiederholen",
+      "In kleinen Schritten vormachen und dabei laut denken",
+      "Geleitet üben mit hoher Erfolgsquote",
+      "Selbstständig üben",
+      "Regelmäßig wiederholen"
+    ],
+    "material": [
+      "Gestufte Übungsaufgaben"
+    ],
+    "varianten": [
+      "Ich – Wir – Du"
+    ],
+    "hinweis": "Stark bei Novizen und hierarchisch aufgebautem Stoff. Nicht gleichzusetzen mit Engelmanns skriptbasierten „Direct Instruction“-Programmen.",
+    "qualitaetsrisiken": [
+      "Mechanisches Abarbeiten ohne Verstehensfragen"
+    ]
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 90,
+      "max": 540
+    },
+    "gruppe": {
+      "min": 1,
+      "max": 35
+    },
+    "vorbereitung_min": 60
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "instruktion",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "erwerb",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "konsolidierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "explizit",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "mikro",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.object",
+      "wert": "diff-prozess",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.information",
+      "wert": "fb-elaboriert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lehrergeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "einzel",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "ikonisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "instrukteur",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "prozeduren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "wohlstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.order",
+      "wert": "instruktion-vor-problem",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.spacing",
+      "wert": "verteilt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "prozedur-gelaeufig",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-4",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-5",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erinnern",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.execute_procedure",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:setzung:fmt07-pilot",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "setzung (Pilot)"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.listen_watch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:setzung:fmt07-pilot",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "setzung (Pilot)"
+      }
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "support.function",
+      "wert": "support.guidance",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F21",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "feedback.participants",
+      "wert": {
+        "source_ref": "lehrkraft",
+        "recipient_ref": "lernende",
+        "target_ref": "uebungsaufgabe"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F31",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "feedback.follow_up",
+      "wert": {
+        "activity_ref": "erneute_erprobung",
+        "purpose": "selbstständig üben und regelmäßig wiederholen"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F33",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "kleine-schritte",
+        "name": "Kleine Schritte"
+      },
+      {
+        "kennung": "modellieren",
+        "name": "Modellieren"
+      },
+      {
+        "kennung": "gefuehrte-uebung",
+        "name": "Geleitete Übung mit hoher Erfolgsquote"
+      },
+      {
+        "kennung": "wiederholung",
+        "name": "Regelmäßige Wiederholung"
+      }
+    ],
+    "plaetze": [
+      {
+        "kennung": "modellieren",
+        "name": "Modellieren",
+        "lernfunktion": [
+          "erwerb",
+          "verstehen"
+        ],
+        "reichweite": "r2",
+        "pflicht": true
+      },
+      {
+        "kennung": "gefuehrte-uebung",
+        "name": "Geleitete Übung",
+        "lernfunktion": [
+          "konsolidierung"
+        ],
+        "reichweite": "r2",
+        "pflicht": true
+      },
+      {
+        "kennung": "selbststaendige-uebung",
+        "name": "Selbstständige Übung",
+        "lernfunktion": [
+          "konsolidierung",
+          "anwendung"
+        ],
+        "reichweite": "r2",
+        "pflicht": true
+      },
+      {
+        "kennung": "wiederholung",
+        "name": "Wiederholung",
+        "lernfunktion": [
+          "konsolidierung"
+        ],
+        "reichweite": "r1",
+        "pflicht": false
+      }
+    ],
+    "komposit": true
+  },
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Kleinschrittige Instruktion mit geleiteter Übung: gleichgerichtete Befunde der Prozess-Produkt-Forschung",
+      "quelle": "Rosenshine 2012",
+      "geltung": "Überblick über Prozess-Produkt-Forschung zu lehrergeleitetem Unterricht; gilt dem Muster selbst",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    },
+    {
+      "grad": "B",
+      "evidenzBezug": "programm",
+      "befund": "Eine Meta-Analyse liegt nur für die DI-Curricula vor",
+      "quelle": "Stockard et al. 2018",
+      "geltung": "Stockard et al. betrifft ausschließlich Engelmanns Direct-Instruction-Curricula (v. a. USA), nicht dieses Muster",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Direkte Instruktion",
+      "url": "https://de.wikipedia.org/wiki/Direkte_Instruktion",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Rosenshine (2012): Principles of Instruction (American Educator)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "vortrag",
+    "plot": {
+      "x": 0.8,
+      "y": 1.55
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 2,
+    "granularitaet_fmt3": "sequence"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "pilot",
+      "offen": [
+        "F03 fachlich bestätigen (Pilotsetzung, ungeprüft)",
+        "F14 Obergrenze prüfen (Verdacht Standardwert)",
+        "Vorschlag 2.2 weicht ab bei termineMin: fachlich entscheiden",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen",
+        "Komposition: Reihenfolge der Plätze bestätigen (aus der Feldreihenfolge der App 2.1)"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_3.2.7",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.listen_watch",
+            "act.execute_procedure"
+          ],
+          "braucht": [
+            "cap.hear_spoken",
+            "cap.see_visual"
+          ],
+          "sozialform": [
+            "plenum (lehrergeleitet)",
+            "einzeln"
+          ],
+          "gruppe": {
+            "min": 1,
+            "max": 35
+          },
+          "dauer": {
+            "min": 30,
+            "typisch": 45
+          },
+          "granularitaet": "sequence"
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Kurz wiederholen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.recall"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 2,
+            "text": "In kleinen Schritten vormachen und dabei laut denken",
+            "akteur": "lehrkraft_leitet",
+            "handlungen": [
+              "act.listen_watch",
+              "act.observe"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 3,
+            "text": "Geleitet üben mit hoher Erfolgsquote",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.execute_procedure"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 4,
+            "text": "Selbstständig üben",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.execute_procedure"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 5,
+            "text": "Regelmäßig wiederholen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.recall"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": {
+        "werte": {
+          "termineMin_vorschlag": "2",
+          "wissensart_d1": "konzepte|prozeduren",
+          "vorwissen_alt": "gering|mittel"
+        },
+        "pruefstatus": {
+          "raum_pruefstatus": "unknown",
+          "schrift_pruefstatus": "unknown",
+          "termine_pruefstatus": "unreviewed",
+          "fachausstattung_pruefstatus": "unknown",
+          "d1_pruefstatus": "unreviewed"
+        },
+        "harte_filter_freigegeben": false,
+        "pruefreihenfolge": "strukturelle_pruefanlaesse",
+        "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | termineMin stammt aus Reichweite/Dauer-Heuristik; ein notwendiger Abstand zwischen Terminen ist dadurch nicht belegt. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt.",
+        "abweichung_zum_bestand": [
+          "termineMin"
+        ],
+        "quelle": "FMT 2.2 Prüfliste 303"
+      },
+      "korrekturen": [
+        22
+      ],
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "kleine-schritte",
+            "name": "Kleine Schritte",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "modellieren",
+            "name": "Modellieren",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "gefuehrte-uebung",
+            "name": "Geleitete Übung mit hoher Erfolgsquote",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "wiederholung",
+            "name": "Regelmäßige Wiederholung",
+            "review": "unreviewed"
+          }
+        ],
+        "plaetze": [
+          {
+            "id": "modellieren",
+            "art": "platz",
+            "name": "Modellieren",
+            "lernfunktion": [
+              "function.acquisition",
+              "function.understanding"
+            ],
+            "granularitaet": "activity",
+            "pflicht": true,
+            "lage": "teil",
+            "review": "unreviewed"
+          },
+          {
+            "id": "gefuehrte-uebung",
+            "art": "platz",
+            "name": "Geleitete Übung",
+            "lernfunktion": [
+              "function.consolidation"
+            ],
+            "granularitaet": "activity",
+            "pflicht": true,
+            "lage": "teil",
+            "review": "unreviewed"
+          },
+          {
+            "id": "selbststaendige-uebung",
+            "art": "platz",
+            "name": "Selbstständige Übung",
+            "lernfunktion": [
+              "function.consolidation",
+              "function.application_production"
+            ],
+            "granularitaet": "activity",
+            "pflicht": true,
+            "lage": "teil",
+            "review": "unreviewed"
+          },
+          {
+            "id": "wiederholung",
+            "art": "platz",
+            "name": "Wiederholung",
+            "lernfunktion": [
+              "function.consolidation"
+            ],
+            "granularitaet": "activity",
+            "pflicht": false,
+            "lage": "teil",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": "rahmen:direkte-instruktion",
+        "variantennamen_2_1": [
+          "Ich – Wir – Du"
+        ]
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/direkte-instruktion.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "direkte-instruktion",
+        "datei": "data/fmt3/methoden/direkte-instruktion.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F14",
+        "facette": "ausfuehrung.gruppe",
+        "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)",
+        "status": "korrigiert"
+      },
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

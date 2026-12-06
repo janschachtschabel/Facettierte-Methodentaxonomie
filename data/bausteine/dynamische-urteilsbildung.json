@@ -1,7 +1,11 @@
 {
   "kennung": "dynamische-urteilsbildung",
   "name": "Dynamische Urteilsbildung",
+  "alternativname": [
+    "Urteilsbildung im Dialog"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Systematische Schrittfolge aus Wahrnehmen, Fragen, Abwägen von Wertmaßstäben und revidierbarer Urteilsfindung zu strittigen Fragen.",
   "piktogramm": "diskurs",
   "ansatz": [
     "diskurs",
@@ -11,41 +15,11 @@
     "gesellschaft",
     "sprachen"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Systematische Schrittfolge aus Wahrnehmen, Fragen, Abwägen von Wertmaßstäben und revidierbarer Urteilsfindung zu strittigen Fragen.",
-  "alternativname": [
-    "Urteilsbildung im Dialog"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 30,
-  "dauerMax": 50,
-  "problem": "Spontane Bauchurteile sollen in reflektierte, kriteriengeleitete Sach- und Werturteile überführt werden.",
-  "durchfuehrung": [
-    "Fall oder Streitfrage sachlich beschreiben (ohne Wertung)",
-    "Zentrale Wertmaßstäbe und Betroffene identifizieren",
-    "Argumente für Handlungsoptionen im Dialog prüfen",
-    "Eigenes Urteil schriftlich begründen und mögliche Gegengründe benennen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 6,
-  "gruppeMax": 30,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "metakognition"
@@ -71,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lehrergeleitet"
@@ -94,12 +60,68 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "einstellungen",
+    "afb3",
+    "schlecht-strukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "lernen-reflektiert",
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 30,
+  "dauerMax": 50,
+  "gruppeMin": 6,
+  "gruppeMax": 30,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Spontane Bauchurteile sollen in reflektierte, kriteriengeleitete Sach- und Werturteile überführt werden.",
+  "durchfuehrung": [
+    "Fall oder Streitfrage sachlich beschreiben (ohne Wertung)",
+    "Zentrale Wertmaßstäbe und Betroffene identifizieren",
+    "Argumente für Handlungsoptionen im Dialog prüfen",
+    "Eigenes Urteil schriftlich begründen und mögliche Gegengründe benennen"
   ],
   "kernkomponente": [
     {
@@ -111,10 +133,15 @@
       "name": "Offenlegung von Gegenargumenten und Urteilsgrenzen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Vermischung von Faktenebene und normativer Wertung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -135,41 +162,5 @@
   "plot": {
     "x": 0.49,
     "y": 2.66
-  },
-  "aufgabe": [
-    "einstellungen",
-    "afb3",
-    "schlecht-strukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "teamMin": 3,
-  "teamMax": 5
+  }
 }

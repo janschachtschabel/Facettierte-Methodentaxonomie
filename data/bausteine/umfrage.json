@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "umfrage",
   "name": "Umfrage mit Fragebogen",
-  "kurzbeschreibung": "Lernende entwickeln einen Fragebogen zu einer eigenen Fragestellung, erheben Daten bei einer Zielgruppe, werten sie aus und stellen die Ergebnisse dar, um eine Vermutung an eigenen Daten zu prüfen.",
   "alternativname": [
     "Befragung",
     "Fragebogenerhebung"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende entwickeln einen Fragebogen zu einer eigenen Fragestellung, erheben Daten bei einer Zielgruppe, werten sie aus und stellen die Ergebnisse dar, um eine Vermutung an eigenen Daten zu prüfen.",
   "piktogramm": "forschen",
   "ansatz": [
     "forschend"
@@ -15,25 +15,9 @@
     "gesellschaft",
     "mathe-informatik"
   ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Fragebogen",
-      "url": "https://de.wikipedia.org/wiki/Fragebogen",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Porst (2014): Fragebogen. Ein Arbeitsbuch. 4. Auflage. Springer VS",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Wild & Pfannkuch (1999): Statistical Thinking in Empirical Enquiry. International Statistical Review 67(3)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-2"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -63,12 +47,6 @@
     "diff-inhalt",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "prozessebene",
-    "verzoegert"
-  ],
   "interaktion": [
     "kleingruppe-unstrukturiert",
     "plenum-lehrergeleitet"
@@ -86,6 +64,12 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "prozessebene",
+    "verzoegert"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -97,12 +81,44 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "loesungsversuche",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 135,
+  "dauerMax": 360,
+  "gruppeMin": 4,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 60,
+  "termineMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Aussagen über Meinungen und Verhalten bleiben Behauptungen, und Statistik bleibt formal, solange Lernende keine eigenen Daten erheben und prüfen.",
+  "durchfuehrung": [
+    "Fragestellung, Vermutung und Zielgruppe festlegen",
+    "Fragen und Antwortformate entwerfen und zu einem Fragebogen ordnen",
+    "Fragebogen an einer anderen Gruppe erproben und überarbeiten",
+    "Befragung bei der Zielgruppe durchführen",
+    "Antworten auszählen, Kennwerte berechnen und Diagramme erstellen",
+    "Ergebnisse vorstellen und Aussagekraft sowie Stichprobe kritisch prüfen"
   ],
   "kernkomponente": [
     {
@@ -122,30 +138,22 @@
       "name": "Auswertung und Darstellung mit Blick auf die Aussagekraft"
     }
   ],
-  "dauerMin": 135,
-  "dauerMax": 360,
-  "problem": "Aussagen über Meinungen und Verhalten bleiben Behauptungen, und Statistik bleibt formal, solange Lernende keine eigenen Daten erheben und prüfen.",
-  "durchfuehrung": [
-    "Fragestellung, Vermutung und Zielgruppe festlegen",
-    "Fragen und Antwortformate entwerfen und zu einem Fragebogen ordnen",
-    "Fragebogen an einer anderen Gruppe erproben und überarbeiten",
-    "Befragung bei der Zielgruppe durchführen",
-    "Antworten auszählen, Kennwerte berechnen und Diagramme erstellen",
-    "Ergebnisse vorstellen und Aussagekraft sowie Stichprobe kritisch prüfen"
-  ],
   "material": [
     "Beispiele für gute und schlechte Fragen",
     "Fragebogenvorlage auf Papier oder Umfragewerkzeug",
     "Strichliste oder Tabellenkalkulation zur Auswertung"
   ],
-  "gruppeMin": 4,
-  "gruppeMax": 32,
-  "teamMin": 2,
-  "teamMax": 4,
-  "vorbereitungMin": 60,
-  "technik": "t-keine",
-  "internet": false,
-  "termineMin": 2,
+  "variante": [
+    "Online-Umfrage mit einem datenschutzkonformen Werkzeug",
+    "Mündliche Kurzbefragung mit Strichliste in der Primarstufe",
+    "Vergleich der eigenen Ergebnisse mit einer veröffentlichten Erhebung"
+  ],
+  "hinweis": "Anonym erheben, keine sensiblen personenbezogenen Daten abfragen und Befragungen außerhalb der Lerngruppe mit der Schulleitung abstimmen. Wenige, gut erprobte Fragen sind ergiebiger als ein langer Bogen.",
+  "qualitaetsrisiko": [
+    "Suggestive oder mehrdeutige Fragen liefern unbrauchbare Daten",
+    "Ergebnisse einer kleinen Gelegenheitsstichprobe werden verallgemeinert",
+    "Die Auswertung endet bei bunten Diagrammen ohne Bezug zur Fragestellung"
+  ],
   "evidenz": [
     {
       "grad": "C",
@@ -155,42 +163,24 @@
       "geltung": "Sekundarstufe und Hochschule, Sozialkunde, Geographie und Stochastik"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Fragebogen",
+      "url": "https://de.wikipedia.org/wiki/Fragebogen",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Porst (2014): Fragebogen. Ein Arbeitsbuch. 4. Auflage. Springer VS",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Wild & Pfannkuch (1999): Statistical Thinking in Empirical Enquiry. International Statistical Review 67(3)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.25,
     "y": 2.4
-  },
-  "qualitaetsrisiko": [
-    "Suggestive oder mehrdeutige Fragen liefern unbrauchbare Daten",
-    "Ergebnisse einer kleinen Gelegenheitsstichprobe werden verallgemeinert",
-    "Die Auswertung endet bei bunten Diagrammen ohne Bezug zur Fragestellung"
-  ],
-  "hinweis": "Anonym erheben, keine sensiblen personenbezogenen Daten abfragen und Befragungen außerhalb der Lerngruppe mit der Schulleitung abstimmen. Wenige, gut erprobte Fragen sind ergiebiger als ein langer Bogen.",
-  "variante": [
-    "Online-Umfrage mit einem datenschutzkonformen Werkzeug",
-    "Mündliche Kurzbefragung mit Strichliste in der Primarstufe",
-    "Vergleich der eigenen Ergebnisse mit einer veröffentlichten Erhebung"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-4",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-2"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

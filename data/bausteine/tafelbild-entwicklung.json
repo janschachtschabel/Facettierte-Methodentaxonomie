@@ -1,7 +1,12 @@
 {
   "kennung": "tafelbild-entwicklung",
   "name": "Gemeinsames Struktur-Tafelbild",
+  "alternativname": [
+    "Entwickelndes Tafelbild",
+    "Strukturskizze"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Zentrale Begriffe, Beziehungen und Beispiele werden im Unterrichtsgespräch schrittweise zu einer klaren, logisch gegliederten visuellen Übersicht aufgebaut.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -10,38 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Zentrale Begriffe, Beziehungen und Beispiele werden im Unterrichtsgespräch schrittweise zu einer klaren, logisch gegliederten visuellen Übersicht aufgebaut.",
-  "alternativname": [
-    "Entwickelndes Tafelbild",
-    "Strukturskizze"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Mündliche Erarbeitungen bleiben flüchtig, wenn kein klar strukturiertes visuelles Gerüst entsteht.",
-  "durchfuehrung": [
-    "Grundstruktur (z. B. Gegenüberstellung, Prozess, Schema) anlegen",
-    "Schülerbeiträge gezielt einordnen, verdichten und mit Pfeilen verbinden",
-    "Lernende ergänzen eigenes Beispiel oder kurze Zusammenfassung im Heft"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "erwerb",
     "konsolidierung"
@@ -66,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet"
   ],
@@ -89,12 +59,57 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "konzept-gesichert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Mündliche Erarbeitungen bleiben flüchtig, wenn kein klar strukturiertes visuelles Gerüst entsteht.",
+  "durchfuehrung": [
+    "Grundstruktur (z. B. Gegenüberstellung, Prozess, Schema) anlegen",
+    "Schülerbeiträge gezielt einordnen, verdichten und mit Pfeilen verbinden",
+    "Lernende ergänzen eigenes Beispiel oder kurze Zusammenfassung im Heft"
   ],
   "kernkomponente": [
     {
@@ -106,10 +121,15 @@
       "name": "Aktiver Verarbeitungsanteil beim Übernehmen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Mechanisches Abschreiben ohne Mitdenken"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -130,34 +150,5 @@
   "plot": {
     "x": 0.85,
     "y": 1.38
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

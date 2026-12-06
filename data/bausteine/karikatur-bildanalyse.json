@@ -1,8 +1,6 @@
 {
-  "status": "entwurf",
   "kennung": "karikatur-bildanalyse",
   "name": "Kriteriengeleitete Bild- & Karikaturenanalyse",
-  "kurzbeschreibung": "Dreischrittige Erschließungsmethode (Beschreiben – Deuten – Bewerten) zur systematischen Entschlüsselung politischer, historischer oder gesellschaftlicher Karikaturen, Fotos und Infografiken.",
   "alternativname": [
     "Karikaturenanalyse",
     "Bildanalyse im Dreischritt",
@@ -10,6 +8,8 @@
     "Bildanalyse",
     "Bildinterpretation"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Dreischrittige Erschließungsmethode (Beschreiben – Deuten – Bewerten) zur systematischen Entschlüsselung politischer, historischer oder gesellschaftlicher Karikaturen, Fotos und Infografiken.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -20,16 +20,9 @@
     "aesthetik",
     "sprachen"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Karikatur",
-      "url": "https://de.wikipedia.org/wiki/Karikatur",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -59,12 +52,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner",
@@ -84,6 +71,12 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "fall",
@@ -94,12 +87,37 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "problem-erschlossen",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende springen bei Bildern und Karikaturen häufig sofort zu vorschnellen Deutungen und übersehen zentrale Bildelemente, Symbole oder Kontextangaben.",
+  "durchfuehrung": [
+    "Bildquelle bzw. Karikatur zeigen und zunächst nur objektiv beschreiben lassen (Was ist genau zu sehen? Quelle/Datum?)",
+    "In Partnerarbeit Bildelemente, Übertreibungen, Symbole und Textanteile systematisch deuten",
+    "Zentrale Botschaft und Perspektive der Karikatur in 2–3 Sätzen formulieren",
+    "Im Plenum Deutungen vergleichen und begründet Stellung zur Aussage beziehen"
   ],
   "kernkomponente": [
     {
@@ -115,30 +133,13 @@
       "name": "Begründete kritische Bewertung der Aussageabsicht (AFB III)"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 35,
-  "problem": "Lernende springen bei Bildern und Karikaturen häufig sofort zu vorschnellen Deutungen und übersehen zentrale Bildelemente, Symbole oder Kontextangaben.",
-  "durchfuehrung": [
-    "Bildquelle bzw. Karikatur zeigen und zunächst nur objektiv beschreiben lassen (Was ist genau zu sehen? Quelle/Datum?)",
-    "In Partnerarbeit Bildelemente, Übertreibungen, Symbole und Textanteile systematisch deuten",
-    "Zentrale Botschaft und Perspektive der Karikatur in 2–3 Sätzen formulieren",
-    "Im Plenum Deutungen vergleichen und begründet Stellung zur Aussage beziehen"
-  ],
   "material": [
     "Karikatur / Bildquelle (gedruckt oder projiziert)",
     "Dreischritt-Leitfaden mit Satzstartern"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Ausschnitt-Methode (Karikatur schrittweise aufdecken)",
     "Eigene Gegen-Karikatur skizzieren"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-3"
   ],
   "hinweis": "Klassiker der Gesellschaftswissenschaften, Ethik, Deutsch und Medienbildung; sehr gut über Satzstarter differenzierbar.",
   "qualitaetsrisiko": [
@@ -152,27 +153,16 @@
       "geltung": "Sekundarstufe I & II, Gesellschaftswissenschaften und Deutsch"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Karikatur",
+      "url": "https://de.wikipedia.org/wiki/Karikatur",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.24,
     "y": 2.1
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "gerichtssimulation",
   "name": "Gerichtssimulation",
-  "kurzbeschreibung": "Lernende spielen als Gericht, Anklage, Verteidigung, Angeklagte und Zeugen eine Verhandlung zu einem realen oder historischen Fall durch, fällen ein begründetes Urteil und vergleichen es mit der tatsächlichen Entscheidung.",
   "alternativname": [
     "Gerichtsverhandlung spielen",
     "Moot Court"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende spielen als Gericht, Anklage, Verteidigung, Angeklagte und Zeugen eine Verhandlung zu einem realen oder historischen Fall durch, fällen ein begründetes Urteil und vergleichen es mit der tatsächlichen Entscheidung.",
   "piktogramm": "debatte",
   "ansatz": [
     "spiel-simulation",
@@ -15,26 +15,10 @@
   "fachbereich": [
     "gesellschaft"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Moot Court",
-      "url": "https://de.wikipedia.org/wiki/Moot_Court",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Wikipedia: Mock trial (englisch)",
-      "url": "https://en.wikipedia.org/wiki/Mock_trial",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Frech, Siegfried; Kuhn, Hans-Werner; Massing, Peter (Hrsg.) (2004): Methodentraining für den Politikunterricht. Schwalbach am Taunus: Wochenschau Verlag",
-      "quelltyp": "fachliteratur"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-1"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -64,13 +48,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -88,6 +65,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -100,12 +84,49 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt formales Argumentieren nach Regeln (Rollen, Redezeiten, Gegenrede), das erst ab der Sekundarstufe aufgebaut wird.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 90,
+  "dauerMax": 180,
+  "gruppeMin": 10,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 5,
+  "vorbereitungMin": 90,
+  "raumhinweis": "Tische als Gerichtssaal stellen: Richterbank, Anklage, Verteidigung, Zeugenplatz, Zuschauerreihen",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Recht erscheint Lernenden als Sammlung von Paragrafen; wie aus einem strittigen Sachverhalt in einem geregelten Verfahren ein begründetes Urteil wird, bleibt unanschaulich.",
+  "durchfuehrung": [
+    "Fall und Verfahrensablauf vorstellen; Rollen für Gericht, Anklage, Verteidigung, Angeklagte, Zeugen und Prozessbeobachtung verteilen",
+    "Rollengruppen arbeiten die Fallakte durch und bereiten Anklage, Verteidigung, Aussagen, Fragen und Beobachtungsaufträge vor",
+    "Verhandlung spielen: Eröffnung und Anklage, Vernehmung der Angeklagten und Zeugen, Plädoyers",
+    "Das Gericht berät sich, verkündet das Urteil und begründet es",
+    "Rollen ablegen; Verfahren, Argumente und Urteil auswerten und mit der tatsächlichen Entscheidung und Rechtslage vergleichen"
   ],
   "kernkomponente": [
     {
@@ -121,38 +142,16 @@
       "name": "Begründetes Urteil des gespielten Gerichts und Vergleich mit der realen Entscheidung"
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 180,
-  "problem": "Recht erscheint Lernenden als Sammlung von Paragrafen; wie aus einem strittigen Sachverhalt in einem geregelten Verfahren ein begründetes Urteil wird, bleibt unanschaulich.",
-  "durchfuehrung": [
-    "Fall und Verfahrensablauf vorstellen; Rollen für Gericht, Anklage, Verteidigung, Angeklagte, Zeugen und Prozessbeobachtung verteilen",
-    "Rollengruppen arbeiten die Fallakte durch und bereiten Anklage, Verteidigung, Aussagen, Fragen und Beobachtungsaufträge vor",
-    "Verhandlung spielen: Eröffnung und Anklage, Vernehmung der Angeklagten und Zeugen, Plädoyers",
-    "Das Gericht berät sich, verkündet das Urteil und begründet es",
-    "Rollen ablegen; Verfahren, Argumente und Urteil auswerten und mit der tatsächlichen Entscheidung und Rechtslage vergleichen"
-  ],
   "material": [
     "Fallakte mit Sachverhalt und Aussagen",
     "Rollenkarten",
     "Auszüge der einschlägigen Gesetze",
     "Ablaufplan der Verhandlung und Beobachtungsbögen"
   ],
-  "raumhinweis": "Tische als Gerichtssaal stellen: Richterbank, Anklage, Verteidigung, Zeugenplatz, Zuschauerreihen",
-  "gruppeMin": 10,
-  "gruppeMax": 35,
-  "teamMin": 2,
-  "teamMax": 5,
-  "vorbereitungMin": 90,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Historisches Tribunal zu einem geschichtlichen Fall mit Quellen als Beweismitteln",
     "Zivil- oder arbeitsrechtlicher Streitfall statt Strafprozess",
     "Besuch einer echten Verhandlung vor oder nach der Simulation"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-1"
   ],
   "hinweis": "Der Fall muss rechtlich offen genug sein, dass beide Seiten tragfähige Argumente haben. Gegenüber der Pro-Contra-Debatte ist das Verfahren durch Prozessrollen und Beweisaufnahme geregelt und endet mit einem Urteil nach Rechtsnormen statt mit einer Abstimmung; gegenüber dem Planspiel bleibt es bei einem einzelnen Fall und einer Verhandlung ohne mehrere Spielrunden.",
   "qualitaetsrisiko": [
@@ -169,34 +168,26 @@
       "geltung": "Sekundarstufe, Berufsbildung und Hochschule (Rechtswissenschaft)"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Moot Court",
+      "url": "https://de.wikipedia.org/wiki/Moot_Court",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Mock trial (englisch)",
+      "url": "https://en.wikipedia.org/wiki/Mock_trial",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Frech, Siegfried; Kuhn, Hans-Werner; Massing, Peter (Hrsg.) (2004): Methodentraining für den Politikunterricht. Schwalbach am Taunus: Wochenschau Verlag",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.42,
     "y": 2.85
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt formales Argumentieren nach Regeln (Rollen, Redezeiten, Gegenrede), das erst ab der Sekundarstufe aufgebaut wird.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

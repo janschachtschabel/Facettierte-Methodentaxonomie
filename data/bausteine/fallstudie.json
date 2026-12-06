@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "fallstudie",
   "name": "Fallstudie (Case Study)",
-  "kurzbeschreibung": "Lernende analysieren einen realitätsnahen, dokumentierten Einzelfall, entwickeln Handlungsalternativen, begründen eine Entscheidung und vergleichen sie mit der Realität.",
   "alternativname": [
     "Fallmethode",
     "Case Study",
     "Fallarbeit",
     "Fallanalyse"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende analysieren einen realitätsnahen, dokumentierten Einzelfall, entwickeln Handlungsalternativen, begründen eine Entscheidung und vergleichen sie mit der Realität.",
   "piktogramm": "experiment",
   "ansatz": [
     "forschend"
@@ -16,21 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Fallstudie",
-      "url": "https://de.wikipedia.org/wiki/Fallstudie",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
-      "url": "https://www.bpb.de/lernen/",
-      "quelltyp": "institution"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/33-4"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -60,12 +48,6 @@
     "makro",
     "diff-inhalt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lehrergeleitet"
@@ -84,6 +66,12 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
@@ -95,12 +83,37 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "problem-erschlossen",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 270,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 60,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Abstrakte Regeln und Modelle bleiben ohne Anwendung an realen Entscheidungssituationen unverstanden.",
+  "durchfuehrung": [
+    "Fallmaterial sichten und Problem herausarbeiten",
+    "Fehlende Informationen beschaffen",
+    "Handlungsalternativen entwickeln und kriteriengeleitet bewerten",
+    "Entscheidung begründen, vorstellen und mit der Praxis vergleichen"
   ],
   "kernkomponente": [
     {
@@ -116,32 +129,12 @@
       "name": "Abgleich mit realer Entscheidung oder Fachkriterien"
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 270,
-  "problem": "Abstrakte Regeln und Modelle bleiben ohne Anwendung an realen Entscheidungssituationen unverstanden.",
-  "durchfuehrung": [
-    "Fallmaterial sichten und Problem herausarbeiten",
-    "Fehlende Informationen beschaffen",
-    "Handlungsalternativen entwickeln und kriteriengeleitet bewerten",
-    "Entscheidung begründen, vorstellen und mit der Praxis vergleichen"
-  ],
   "material": [
     "Falldossier (Texte, Daten, Dokumente)"
   ],
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "teamMin": 3,
-  "teamMax": 5,
-  "vorbereitungMin": 60,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Harvard-Methode (ausführliches Dossier)",
     "Incident-Methode (Informationen auf gezielte Nachfrage)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/33-4"
   ],
   "hinweis": "Besonders verbreitet in Politik, Wirtschaft, Ethik, Recht und Berufsbildung.",
   "qualitaetsrisiko": [
@@ -155,24 +148,21 @@
       "geltung": "Sekundarstufe II, Berufsbildung und Hochschule, DACH"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Fallstudie",
+      "url": "https://de.wikipedia.org/wiki/Fallstudie",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
+      "url": "https://www.bpb.de/lernen/",
+      "quelltyp": "institution"
+    }
+  ],
   "plot": {
     "x": 0.44,
     "y": 2.5
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

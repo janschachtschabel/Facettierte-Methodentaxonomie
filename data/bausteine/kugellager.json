@@ -1,7 +1,6 @@
 {
   "kennung": "kugellager",
   "name": "Kugellager",
-  "kurzbeschreibung": "Zwei konzentrische Gesprächskreise rotieren nach fester Zeit, sodass alle mehrfach mit wechselnden Partnern sprechen.",
   "alternativname": [
     "Karussellgespräch",
     "Zwiebelschale",
@@ -10,6 +9,7 @@
     "Speed Dating"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Zwei konzentrische Gesprächskreise rotieren nach fester Zeit, sodass alle mehrfach mit wechselnden Partnern sprechen.",
   "piktogramm": "dialog",
   "ansatz": [
     "kooperativ",
@@ -18,21 +18,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "stellflaeche",
-    "bewegungsflaeche"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Karussellgespräch (Kugellagermethode)",
-      "url": "https://de.wikipedia.org/wiki/Karussellgespr%C3%A4ch",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Baumgartner (2011): Taxonomie von Unterrichtsmethoden",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -49,11 +37,15 @@
   "anleitung": [
     "geleitet"
   ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "geteilt",
+    "bewertung": "geteilt"
+  },
   "adaptivitaet": [
     "uniform"
-  ],
-  "feedback": [
-    "peer"
   ],
   "interaktion": [
     "partner"
@@ -69,14 +61,41 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 15,
+  "gruppeMin": 8,
+  "gruppeMax": 40,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "stellflaeche",
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Freie Fläche für zwei Kreise",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Alle sollen in kurzer Zeit mehrfach zu Wort kommen.",
+  "durchfuehrung": [
+    "Innen- und Außenkreis aufstellen",
+    "Impuls geben; Paare sprechen in fester Zeit",
+    "Ein Kreis rückt weiter",
+    "Zwei bis vier Runden"
   ],
   "kernkomponente": [
     {
@@ -92,33 +111,12 @@
       "name": "Rotation"
     }
   ],
-  "dauerMin": 8,
-  "dauerMax": 15,
-  "problem": "Alle sollen in kurzer Zeit mehrfach zu Wort kommen.",
-  "durchfuehrung": [
-    "Innen- und Außenkreis aufstellen",
-    "Impuls geben; Paare sprechen in fester Zeit",
-    "Ein Kreis rückt weiter",
-    "Zwei bis vier Runden"
-  ],
   "material": [
     "Gesprächsimpulse",
     "Zeitsignal"
   ],
-  "raumhinweis": "Freie Fläche für zwei Kreise",
-  "gruppeMin": 8,
-  "gruppeMax": 40,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
-  "teamMin": 2,
-  "teamMax": 2,
   "variante": [
     "Speed-Dating in Reihen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2"
   ],
   "hinweis": "Klare Gesprächsimpulse nötig.",
   "qualitaetsrisiko": [
@@ -132,28 +130,20 @@
       "geltung": "Theoretische Einordnung, keine Wirksamkeitsstudie"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Karussellgespräch (Kugellagermethode)",
+      "url": "https://de.wikipedia.org/wiki/Karussellgespr%C3%A4ch",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Baumgartner (2011): Taxonomie von Unterrichtsmethoden",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.7,
     "y": 2.9
-  },
-  "steuerung": {
-    "organisation": "lehrkraft",
-    "lernweg": "geteilt",
-    "inhalt": "lehrkraft",
-    "sozial": "geteilt",
-    "bewertung": "geteilt"
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

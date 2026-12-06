@@ -1,7 +1,12 @@
 {
   "kennung": "chorsprechen",
   "name": "Chorsprechen & Strukturierte Nachsprechübung",
+  "alternativname": [
+    "Chorisches Sprechen",
+    "Choral Response"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Gemeinsames, rhythmisches Nachsprechen neuer Fachbegriffe, Formeln oder Fremdsprachen-Sätze im Klassenchor – hemmungsfrei und mit 100 % Sprechzeit.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion",
@@ -11,35 +16,12 @@
     "sprachen",
     "aesthetik"
   ],
-  "kurzbeschreibung": "Gemeinsames, rhythmisches Nachsprechen neuer Fachbegriffe, Formeln oder Fremdsprachen-Sätze im Klassenchor – hemmungsfrei und mit 100 % Sprechzeit.",
-  "alternativname": [
-    "Chorisches Sprechen",
-    "Choral Response"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 3,
-  "dauerMax": 8,
-  "problem": "Neue Fremdsprachenlaute oder komplexe Fachbegriffe werden im Einzelaufruf nur selten und oft gehemmt ausgesprochen.",
-  "durchfuehrung": [
-    "Begriff oder Satz deutlich vorsprechen und visuell zeigen",
-    "Auf klares Handzeichen spricht die gesamte Gruppe gemeinsam nach",
-    "In Tempo, Lautstärke oder Halbklassen-Wechsel variieren"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 4,
-  "gruppeMax": 40,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 2,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "erwerb",
     "konsolidierung"
@@ -64,14 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet"
   ],
@@ -87,6 +61,14 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "fakten",
     "psychomotorik",
@@ -99,10 +81,41 @@
     "geblockt",
     "massiert"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "prozedur-gelaeufig"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Gemeinsames Chorsprechen im Klassenverband richtet sich an Primarstufe und frühe Sekundarstufe I und wirkt bei älteren Jugendlichen und Erwachsenen unangemessen.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 3,
+  "dauerMax": 8,
+  "gruppeMin": 4,
+  "gruppeMax": 40,
+  "vorbereitungMin": 2,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Neue Fremdsprachenlaute oder komplexe Fachbegriffe werden im Einzelaufruf nur selten und oft gehemmt ausgesprochen.",
+  "durchfuehrung": [
+    "Begriff oder Satz deutlich vorsprechen und visuell zeigen",
+    "Auf klares Handzeichen spricht die gesamte Gruppe gemeinsam nach",
+    "In Tempo, Lautstärke oder Halbklassen-Wechsel variieren"
   ],
   "kernkomponente": [
     {
@@ -110,10 +123,15 @@
       "name": "Eindeutiges Einsatzsignal für simultanes Sprechen"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Einzelne Fehler gehen im Chor unter ohne kurze Stichproben"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",
@@ -134,27 +152,5 @@
   "plot": {
     "x": 0.92,
     "y": 2.48
-  },
-  "ungeeignetBeiStufe": [
-    "sek2",
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Gemeinsames Chorsprechen im Klassenverband richtet sich an Primarstufe und frühe Sekundarstufe I und wirkt bei älteren Jugendlichen und Erwachsenen unangemessen.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2"
-  ]
+  }
 }

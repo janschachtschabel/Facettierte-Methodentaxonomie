@@ -1,0 +1,603 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "ki-chat",
+  "name": "Ungeführter KI-Chat zur Aufgabenbearbeitung",
+  "alternativnamen": [
+    "Freie Chatbot-Nutzung",
+    "KI als Antwortmaschine"
+  ],
+  "eintragsart": "methode",
+  "status": "kuratiert",
+  "beschreibung": {
+    "kurz": "Kontrast-Baustein: ungeführtes Auslagern von Aufgaben an einen KI-Chatbot als Antwortgeber (erzeugt keinen verlässlichen Lernzustand).",
+    "problem": "Kein didaktisches Problem: beschreibt eine verbreitete Nutzung, die Lernen ersetzt statt stützt.",
+    "durchfuehrung": [
+      "Aufgabe eingeben",
+      "Antwort übernehmen"
+    ],
+    "material": [
+      "Endgerät",
+      "KI-Chat"
+    ],
+    "hinweis": "Kein didaktisches Muster; erzeugt keinen verlässlichen Lernzustand.",
+    "qualitaetsrisiken": [
+      "Leistungsillusion",
+      "Kognitives Auslagern"
+    ],
+    "betreuungshinweis": "Datenschutz (keine personenbezogenen Daten), Altersfreigabe und fachliche Prüfung von KI-Ausgaben sicherstellen."
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 5,
+      "max": 30
+    },
+    "gruppe": {
+      "min": 1,
+      "max": 300
+    },
+    "vorbereitung_min": 0
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "digital-ki",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.ai",
+      "wert": true,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "method.function",
+      "wert": "problemloesen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "passiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "offen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "system",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.information",
+      "wert": "fb-kcr",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "einzel",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "distanz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "asynchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "antwortgeber",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-einzeln",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": true,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Die üblichen KI-Werkzeuge sind erst ab 13 Jahren oder mit Einwilligung der Eltern freigegeben; im Grundschulalter fehlen zudem Lese- und Prüffähigkeit für KI-Ausgaben.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "analysieren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.ask",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.read",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "feedback.participants",
+      "wert": {
+        "source_ref": "software",
+        "recipient_ref": "lernende",
+        "target_ref": "aufgabe"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F31",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "feedback.follow_up",
+      "wert": {
+        "no_follow_up": true,
+        "reason": "Antwort wird übernommen, nicht genutzt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F33",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": []
+  },
+  "evidenz": [
+    {
+      "grad": "C",
+      "befund": "Übungsleistung +48 %, Prüfungsleistung ohne KI −17 % gegenüber der Kontrollgruppe",
+      "quelle": "Bastani et al. 2025",
+      "geltung": "Mathematik, Sekundarstufe, Türkei",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Bastani et al. (2025): Generative AI without guardrails can harm learning (Preprint / arXiv)",
+      "url": "https://arxiv.org/abs/2407.01850",
+      "quelltyp": "fachliteratur",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "ki",
+    "plot": {
+      "x": 0.1,
+      "y": 0.45
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 2,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "F03 setzen: keine Lernhandlung vorhanden",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_3.2.7",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.ask",
+            "act.read"
+          ],
+          "braucht": [
+            "cap.read_content",
+            "cap.create_text"
+          ],
+          "sozialform": [
+            "einzeln"
+          ],
+          "gruppe": {
+            "min": 1,
+            "max": null
+          },
+          "dauer": {
+            "min": 5,
+            "typisch": 30
+          },
+          "ressourcen": {
+            "cap.network_access": {
+              "menge": 1,
+              "je": "plan"
+            },
+            "geraet": {
+              "menge": 1,
+              "je": "person"
+            }
+          },
+          "granularitaet": "activity"
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Aufgabe eingeben",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.ask"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 2,
+            "text": "Antwort übernehmen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.read"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": {
+        "werte": {},
+        "pruefstatus": {
+          "raum_pruefstatus": "unknown",
+          "schrift_pruefstatus": "unknown",
+          "termine_pruefstatus": "unknown",
+          "fachausstattung_pruefstatus": "unknown",
+          "d1_pruefstatus": "unknown"
+        },
+        "harte_filter_freigegeben": false,
+        "pruefreihenfolge": "belegte_pruefanlaesse_zuerst",
+        "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | D1 enthält keine Wissensart; eine verbindliche Zielart-Zuordnung ist damit nicht dokumentiert. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt. | Der Ausgangsexport markiert die Eintragsart Methode/Hilfe zur Prüfung.",
+        "abweichung_zum_bestand": [],
+        "quelle": "FMT 2.2 Prüfliste 303"
+      },
+      "komposition": {
+        "rahmen": null
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/ki-chat.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "ki-chat",
+        "datei": "data/fmt3/methoden/ki-chat.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      }
+    ],
+    "fmt3_abgeloest": [
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.social",
+          "modus": "authority.sole",
+          "halter": [
+            "lernende"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:ki-chat.json#steuerung.sozial",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

@@ -1,13 +1,13 @@
 {
   "kennung": "rosenshine-daily-review",
   "name": "Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)",
-  "kurzbeschreibung": "Fünf- bis achtminütiger strukturierter Stundenbeginn, der zentrales Vorwissen der letzten Stunden aktiv abruft, bevor neuer Stoff anknüpft.",
   "alternativname": [
     "Täglicher Review",
     "Rosenshine-Einstieg",
     "Warm-up Retrieval"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Fünf- bis achtminütiger strukturierter Stundenbeginn, der zentrales Vorwissen der letzten Stunden aktiv abruft, bevor neuer Stoff anknüpft.",
   "piktogramm": "quiz",
   "ansatz": [
     "instruktion",
@@ -17,12 +17,10 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
+  "kategorie": [
+    "einstieg",
+    "abruf",
+    "instruktion"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -50,10 +48,6 @@
   "adaptivitaet": [
     "diff-tempo"
   ],
-  "feedback": [
-    "unmittelbar",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -69,6 +63,10 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "unmittelbar",
+    "formativ"
+  ],
   "aufgabe": [
     "fakten",
     "prozeduren",
@@ -78,10 +76,36 @@
     "instruktion-vor-problem",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 10,
+  "gruppeMin": 2,
+  "gruppeMax": 120,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Neues Wissen wird schlecht verankert, wenn Voraussetzungen der Vorstunden nicht im Arbeitsgedächtnis aktiviert sind.",
+  "durchfuehrung": [
+    "3–5 kurze Kernfragen aus der letzten Stunde und der Vorwoche sichtbar stellen.",
+    "Lernende beantworten die Fragen 3–4 Minuten still schriftlich oder auf Mini-Whiteboards.",
+    "Antworten kurz abgleichen, Fehlerquellen direkt klären und Brücke zum neuen Stundenthema schlagen."
   ],
   "kernkomponente": [
     {
@@ -93,28 +117,9 @@
       "name": "Sofortige Korrektur häufiger Lücken vor dem Neulernen"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 10,
-  "problem": "Neues Wissen wird schlecht verankert, wenn Voraussetzungen der Vorstunden nicht im Arbeitsgedächtnis aktiviert sind.",
-  "durchfuehrung": [
-    "3–5 kurze Kernfragen aus der letzten Stunde und der Vorwoche sichtbar stellen.",
-    "Lernende beantworten die Fragen 3–4 Minuten still schriftlich oder auf Mini-Whiteboards.",
-    "Antworten kurz abgleichen, Fehlerquellen direkt klären und Brücke zum neuen Stundenthema schlagen."
-  ],
   "material": [
     "Tafel/Folie mit 3–5 Fragen",
     "Heft oder Mini-Whiteboard"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 120,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
-  "kategorie": [
-    "einstieg",
-    "abruf",
-    "instruktion"
   ],
   "qualitaetsrisiko": [
     "Bei zu langen Besprechungen verdrängt der Review die Hauptphase der Stunde."
@@ -145,19 +150,5 @@
   "plot": {
     "x": 0.14,
     "y": 1.55
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

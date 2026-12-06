@@ -1,12 +1,12 @@
 {
   "kennung": "tps",
   "name": "Think-Pair-Share",
-  "kurzbeschreibung": "Dreischritt aus individueller Denkzeit, strukturiertem Partneraustausch und exemplarischer Vorstellung im Plenum.",
   "alternativname": [
     "Ich–Du–Wir",
     "Denken–Austauschen–Vorstellen"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Dreischritt aus individueller Denkzeit, strukturiertem Partneraustausch und exemplarischer Vorstellung im Plenum.",
   "piktogramm": "dialog",
   "ansatz": [
     "kooperativ"
@@ -14,13 +14,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Think-pair-share",
-      "url": "https://de.wikipedia.org/wiki/Think-pair-share",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-7"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -48,11 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar"
-  ],
   "interaktion": [
     "einzel",
     "partner",
@@ -70,14 +61,42 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 12,
+  "gruppeMin": 4,
+  "gruppeMax": 300,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Auf Fragen im Plenum antworten immer dieselben wenigen.",
+  "durchfuehrung": [
+    "Frage stellen; alle denken allein und notieren",
+    "Austausch zu zweit",
+    "Zufällig gewählte Tandems stellen vor"
   ],
   "kernkomponente": [
     {
@@ -93,31 +112,12 @@
       "name": "Rechenschaft im Plenum"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 12,
-  "problem": "Auf Fragen im Plenum antworten immer dieselben wenigen.",
-  "durchfuehrung": [
-    "Frage stellen; alle denken allein und notieren",
-    "Austausch zu zweit",
-    "Zufällig gewählte Tandems stellen vor"
-  ],
   "material": [
     "Eine anspruchsvolle Frage"
   ],
-  "gruppeMin": 4,
-  "gruppeMax": 300,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
-  "teamMin": 2,
-  "teamMax": 2,
   "variante": [
     "Think – Pair – Square: zwei Tandems vergleichen",
     "Placemat als schriftliche Form"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-7"
   ],
   "hinweis": "Braucht eine präzise, kognitiv anspruchsvolle Frage.",
   "qualitaetsrisiko": [
@@ -131,26 +131,16 @@
       "geltung": "Hochschulphysik, ein Standort"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Think-pair-share",
+      "url": "https://de.wikipedia.org/wiki/Think-pair-share",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.66,
     "y": 2.35
-  },
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "verstehen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "laborfuehrerschein",
   "name": "Laborführerschein",
-  "kurzbeschreibung": "Lernende üben an Stationen den sicheren Umgang mit Brenner, Glasgeräten, Chemikalien oder Messgeräten und weisen ihn in einer kurzen praktischen Prüfung nach, bevor sie selbstständig experimentieren.",
   "alternativname": [
     "Geräteführerschein",
     "Brennerführerschein"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende üben an Stationen den sicheren Umgang mit Brenner, Glasgeräten, Chemikalien oder Messgeräten und weisen ihn in einer kurzen praktischen Prüfung nach, bevor sie selbstständig experimentieren.",
   "piktogramm": "experiment",
   "ansatz": [
     "uebung",
@@ -15,18 +15,9 @@
   "fachbereich": [
     "nawi-technik"
   ],
-  "raumbedarf": [
-    "fachausstattung"
-  ],
-  "quellen": [
-    {
-      "titel": "Kultusministerkonferenz: Richtlinie zur Sicherheit im Unterricht (RiSU)",
-      "quelltyp": "institution"
-    },
-    {
-      "titel": "Deutsche Gesetzliche Unfallversicherung: DGUV Regel 113-018, Unterricht in Schulen mit gefährlichen Stoffen",
-      "quelltyp": "institution"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -53,13 +44,6 @@
   "adaptivitaet": [
     "diff-tempo"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-unstrukturiert"
@@ -77,6 +61,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "psychomotorik",
@@ -88,10 +79,48 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "prozedur-gelaeufig",
     "lernstand-diagnostiziert"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Der schulische Laborführerschein richtet sich an Sekundarstufe I/II, nicht an Hochschul- oder Erwachsenenbildung.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 45,
+  "dauerMax": 135,
+  "gruppeMin": 4,
+  "gruppeMax": 30,
+  "teamMin": 2,
+  "teamMax": 3,
+  "vorbereitungMin": 90,
+  "raumbedarf": [
+    "fachausstattung"
+  ],
+  "fachausstattungArt": "labor",
+  "raumhinweis": "Fachraum mit Gasanschluss, Wasser und Schutzausrüstung",
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Durchgehende Sicherheitsaufsicht und dokumentierte Einweisung vor eigenständiger Laborarbeit.",
+  "problem": "Ohne sichere Handgriffe und Kenntnis der Regeln ist selbstständiges Experimentieren gefährlich, und die Sicherheitsbelehrung allein bleibt folgenlos.",
+  "durchfuehrung": [
+    "Sicherheitsregeln, Stationen und Prüfkriterien vorstellen und Handgriffe vormachen",
+    "An den Stationen jeden Handgriff nach Anleitung üben und auf dem Laufzettel abzeichnen",
+    "Sich im Paar anhand der Kriterien gegenseitig kontrollieren und korrigieren",
+    "Handgriffe einzeln in der praktischen Prüfung zeigen und Regeln erklären",
+    "Führerschein ausstellen oder die fehlende Station erneut üben und nachprüfen"
   ],
   "kernkomponente": [
     {
@@ -107,16 +136,6 @@
       "name": "Nachweis als Voraussetzung für selbstständiges Experimentieren"
     }
   ],
-  "dauerMin": 45,
-  "dauerMax": 135,
-  "problem": "Ohne sichere Handgriffe und Kenntnis der Regeln ist selbstständiges Experimentieren gefährlich, und die Sicherheitsbelehrung allein bleibt folgenlos.",
-  "durchfuehrung": [
-    "Sicherheitsregeln, Stationen und Prüfkriterien vorstellen und Handgriffe vormachen",
-    "An den Stationen jeden Handgriff nach Anleitung üben und auf dem Laufzettel abzeichnen",
-    "Sich im Paar anhand der Kriterien gegenseitig kontrollieren und korrigieren",
-    "Handgriffe einzeln in der praktischen Prüfung zeigen und Regeln erklären",
-    "Führerschein ausstellen oder die fehlende Station erneut üben und nachprüfen"
-  ],
   "material": [
     "Stationskarten mit bebilderter Anleitung",
     "Geräte und ungefährliche Übungsstoffe je Station",
@@ -124,14 +143,17 @@
     "Schutzbrillen",
     "Führerschein-Vordruck"
   ],
-  "raumhinweis": "Fachraum mit Gasanschluss, Wasser und Schutzausrüstung",
-  "gruppeMin": 4,
-  "gruppeMax": 30,
-  "teamMin": 2,
-  "teamMax": 3,
-  "vorbereitungMin": 90,
-  "technik": "t-keine",
-  "internet": false,
+  "variante": [
+    "Nur ein Gerät, etwa Brenner oder Mikroskop",
+    "Maschinen- oder Werkzeugführerschein in Werkstatt und Technikunterricht",
+    "Stufenmodell mit Erweiterung in höheren Jahrgängen"
+  ],
+  "hinweis": "Der Führerschein ergänzt die vorgeschriebene Sicherheitsunterweisung, er ersetzt sie nicht. Die praktische Prüfung braucht Zeit je Person; Prüfstation parallel zu den Übungsstationen laufen lassen.",
+  "qualitaetsrisiko": [
+    "Der Laufzettel wird abgehakt, ohne dass der Handgriff sitzt",
+    "Die Prüfung fragt nur Regeln schriftlich ab statt die Ausführung zu beobachten",
+    "Der Nachweis wird einmal erworben und danach nie wieder aufgefrischt"
+  ],
   "evidenz": [
     {
       "grad": "C",
@@ -141,46 +163,18 @@
       "geltung": "Naturwissenschaftlicher Unterricht in Deutschland, vor allem Jahrgänge 5 bis 8"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Kultusministerkonferenz: Richtlinie zur Sicherheit im Unterricht (RiSU)",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Deutsche Gesetzliche Unfallversicherung: DGUV Regel 113-018, Unterricht in Schulen mit gefährlichen Stoffen",
+      "quelltyp": "institution"
+    }
+  ],
   "plot": {
     "x": 0.8,
     "y": 1.5
-  },
-  "qualitaetsrisiko": [
-    "Der Laufzettel wird abgehakt, ohne dass der Handgriff sitzt",
-    "Die Prüfung fragt nur Regeln schriftlich ab statt die Ausführung zu beobachten",
-    "Der Nachweis wird einmal erworben und danach nie wieder aufgefrischt"
-  ],
-  "hinweis": "Der Führerschein ergänzt die vorgeschriebene Sicherheitsunterweisung, er ersetzt sie nicht. Die praktische Prüfung braucht Zeit je Person; Prüfstation parallel zu den Übungsstationen laufen lassen.",
-  "variante": [
-    "Nur ein Gerät, etwa Brenner oder Mikroskop",
-    "Maschinen- oder Werkzeugführerschein in Werkstatt und Technikunterricht",
-    "Stufenmodell mit Erweiterung in höheren Jahrgängen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-3"
-  ],
-  "ungeeignetBeiStufe": [
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Der schulische Laborführerschein richtet sich an Sekundarstufe I/II, nicht an Hochschul- oder Erwachsenenbildung.",
-      "grundlage": "S"
-    }
-  },
-  "fachausstattungArt": "labor",
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4"
-  ],
-  "betreuungshinweis": "Durchgehende Sicherheitsaufsicht und dokumentierte Einweisung vor eigenständiger Laborarbeit."
+  }
 }

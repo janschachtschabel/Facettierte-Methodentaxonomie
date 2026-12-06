@@ -1,7 +1,12 @@
 {
   "kennung": "stationstraining-bewegung",
   "name": "Zirkel- & Bewegungstraining (Motorische Stationen)",
+  "alternativname": [
+    "Zirkeltraining",
+    "Bewegungsstationen"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Zeitlich getakteter Durchlauf durch differenzierte Bewegungs- oder Fertigkeitsstationen mit unmittelbarer Selbst- und Partnerkorrektur.",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung",
@@ -10,42 +15,11 @@
   "fachbereich": [
     "sport"
   ],
-  "raumbedarf": [
-    "fachausstattung",
-    "bewegungsflaeche"
-  ],
-  "fachausstattungArt": "sport",
-  "kurzbeschreibung": "Zeitlich getakteter Durchlauf durch differenzierte Bewegungs- oder Fertigkeitsstationen mit unmittelbarer Selbst- und Partnerkorrektur.",
-  "alternativname": [
-    "Zirkeltraining",
-    "Bewegungsstationen"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Hohe aktive Bewegungs- und Übungszeit für alle Lernenden gleichzeitig ist im Frontalbetrieb kaum erreichbar.",
-  "durchfuehrung": [
-    "Stationen mit klaren Aufgabenkarten und Sicherheitsregeln aufbauen",
-    "Kurze Demonstration der Ausführungsqualität",
-    "Getaktete Übungs- und Wechselintervalle in Kleingruppen",
-    "Gemeinsame Auswertung von Belastung und Technik"
-  ],
-  "material": [
-    "Stationskarten",
-    "Sport-/Übungsgeräte",
-    "Timer"
-  ],
-  "raumhinweis": "Sporthalle oder Fachraum",
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "konsolidierung",
     "anwendung"
@@ -72,14 +46,6 @@
     "diff-tempo",
     "diff-inhalt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-kooperativ"
@@ -97,6 +63,14 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "psychomotorik",
     "prozeduren",
@@ -109,6 +83,10 @@
     "verschachtelt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -117,16 +95,45 @@
     "wissen-konsolidiert",
     "leistung-trainiert"
   ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "fachausstattung",
+    "bewegungsflaeche"
+  ],
+  "fachausstattungArt": "sport",
+  "raumhinweis": "Sporthalle oder Fachraum",
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Gerätesicherheit vor Beginn prüfen; bei komplexen Stationen Hilfestellung/Sicherung einplanen.",
+  "problem": "Hohe aktive Bewegungs- und Übungszeit für alle Lernenden gleichzeitig ist im Frontalbetrieb kaum erreichbar.",
+  "durchfuehrung": [
+    "Stationen mit klaren Aufgabenkarten und Sicherheitsregeln aufbauen",
+    "Kurze Demonstration der Ausführungsqualität",
+    "Getaktete Übungs- und Wechselintervalle in Kleingruppen",
+    "Gemeinsame Auswertung von Belastung und Technik"
+  ],
   "kernkomponente": [
     {
       "kennung": "taktung",
       "name": "Klare Belastungs- und Wechselzeiten mit Ausführungsfokus"
     }
   ],
+  "material": [
+    "Stationskarten",
+    "Sport-/Übungsgeräte",
+    "Timer"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Unsaubere Technik unter Zeitdruck ohne Korrekturschleife"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",
@@ -147,21 +154,5 @@
   "plot": {
     "x": 0.68,
     "y": 1.18
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "betreuungshinweis": "Gerätesicherheit vor Beginn prüfen; bei komplexen Stationen Hilfestellung/Sicherung einplanen.",
-  "teamMin": 3,
-  "teamMax": 5
+  }
 }

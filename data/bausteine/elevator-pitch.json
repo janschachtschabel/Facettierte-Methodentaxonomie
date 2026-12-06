@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "elevator-pitch",
   "name": "Elevator Pitch (60-Sekunden-Kernbotschaft)",
-  "kurzbeschreibung": "Prägnante mündliche Verdichtungsmethode, bei der Lernende ein Konzept, eine Projektidee oder ein Arbeitsergebnis innerhalb von 60 Sekunden klar, adressatengerecht und überzeugend auf den Punkt bringen.",
   "alternativname": [
     "Fahrstuhl-Präsentation",
     "60-Sekunden-Pitch"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Prägnante mündliche Verdichtungsmethode, bei der Lernende ein Konzept, eine Projektidee oder ein Arbeitsergebnis innerhalb von 60 Sekunden klar, adressatengerecht und überzeugend auf den Punkt bringen.",
   "piktogramm": "dialog",
   "ansatz": [
     "diskurs",
@@ -15,19 +15,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Elevator Pitch",
-      "url": "https://de.wikipedia.org/wiki/Elevator_Pitch",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-5"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -56,12 +46,6 @@
     "makro",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "formativ"
-  ],
   "interaktion": [
     "partner",
     "plenum-lernendengeleitet"
@@ -79,6 +63,12 @@
     "feedbackgeber",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
@@ -87,9 +77,46 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "wissen-konsolidiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Nach Arbeits- oder Projektphasen fällt es Lernenden oft schwer, den fachlichen Kern präzise von Nebendetails zu trennen.",
+  "durchfuehrung": [
+    "Dreischritt (Ausgangsfrage – Kernaussage – Beispiel/Begründung) und 60-Sekunden-Limit vorstellen",
+    "Lernende notieren 3–5 Stichworte auf einer Karteikarte (3–4 Minuten)",
+    "Pitches in Partner- oder Kleingruppen mit Stoppuhr vortragen und 1-Satz-Feedback geben",
+    "Optional 2–3 besonders gelungene Pitches im Plenum präsentieren"
   ],
   "kernkomponente": [
     {
@@ -101,30 +128,13 @@
       "name": "Struktur: Problem/Anlass – Kernidee/Lösung – Nutzen/Begründung"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Nach Arbeits- oder Projektphasen fällt es Lernenden oft schwer, den fachlichen Kern präzise von Nebendetails zu trennen.",
-  "durchfuehrung": [
-    "Dreischritt (Ausgangsfrage – Kernaussage – Beispiel/Begründung) und 60-Sekunden-Limit vorstellen",
-    "Lernende notieren 3–5 Stichworte auf einer Karteikarte (3–4 Minuten)",
-    "Pitches in Partner- oder Kleingruppen mit Stoppuhr vortragen und 1-Satz-Feedback geben",
-    "Optional 2–3 besonders gelungene Pitches im Plenum präsentieren"
-  ],
   "material": [
     "Karteikarten",
     "Stoppuhr / Timer"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Pitch-Runde vor Projektstart zur Ideenprüfung",
     "Audio-Pitch als kurze Sprachnotiz"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-5"
   ],
   "hinweis": "Hervorragend zur Ergebnissicherung am Ende einer Gruppen- oder Projektphase.",
   "qualitaetsrisiko": [
@@ -138,35 +148,16 @@
       "geltung": "Sekundarstufe, Berufsbildung und Hochschule"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Elevator Pitch",
+      "url": "https://de.wikipedia.org/wiki/Elevator_Pitch",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.3,
     "y": 2.2
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

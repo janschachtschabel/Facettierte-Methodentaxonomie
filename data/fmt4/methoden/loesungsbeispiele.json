@@ -1,0 +1,857 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "loesungsbeispiele",
+  "name": "Lösungsbeispiele mit Fading",
+  "alternativnamen": [
+    "Worked Examples",
+    "Ausgearbeitete Lösungsbeispiele",
+    "Beispielbasiertes Lernen",
+    "Lernen aus Lösungsbeispielen"
+  ],
+  "eintragsart": "methode",
+  "status": "kuratiert",
+  "beschreibung": {
+    "kurz": "Novizen analysieren vollständig ausgearbeitete Lösungswege und übernehmen schrittweise ausgeblendete Teilschritte (Fading).",
+    "problem": "Problemlösen überfordert Anfänger, weil die Suche nach dem Lösungsweg die Aufmerksamkeit bindet.",
+    "durchfuehrung": [
+      "Vollständig gelöstes Beispiel durcharbeiten",
+      "Lösungsschritte begründen",
+      "Beispiele mit ausgelassenen Schritten ergänzen",
+      "Aufgaben ohne Hilfe lösen"
+    ],
+    "material": [
+      "Beispielserie mit schrittweise ausgeblendeten Lösungsschritten"
+    ],
+    "varianten": [
+      "Fehlerhafte Lösungsbeispiele finden und korrigieren"
+    ],
+    "hinweis": "Novizen; kehrt sich bei Expertise um. Der Zusatznutzen von Selbsterklärungsprompts ist strittig.",
+    "qualitaetsrisiken": [
+      "Expertise-Reversal",
+      "Überfliegen ohne Prompts"
+    ]
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 20,
+      "max": 45
+    },
+    "gruppe": {
+      "min": 1,
+      "max": 35
+    },
+    "team": {
+      "min": 1,
+      "max": 2
+    },
+    "vorbereitung_min": 45
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "instruktion",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "uebung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "mathe-informatik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "nawi-technik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "beruf-praxis",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "konsolidierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "explizit",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "makro",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.object",
+      "wert": "diff-prozess",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "system",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.information",
+      "wert": "fb-kcr",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "einzel",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "partner",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "ikonisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "distanz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "asynchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "feedbackgeber",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "prozeduren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "wohlstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.order",
+      "wert": "instruktion-vor-problem",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.requires",
+      "wert": "erstwissen-ungesichert",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "prozedur-gelaeufig",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learner.prior_knowledge",
+      "wert": "hoch",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Der Vorteil ausgearbeiteter Lösungsbeispiele kehrt sich mit wachsendem Vorwissen um (Expertise-Reversal).",
+        "grundlage": "E",
+        "quelle": "Kalyuga et al. 2003; Tetzlaff et al. 2025"
+      }
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-3",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erinnern",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "kuratiert",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.analyse",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:setzung:fmt07-pilot",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "setzung (Pilot)"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.execute_procedure",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:setzung:fmt07-pilot",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "setzung (Pilot)"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.justify",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "support.function",
+      "wert": "support.scaffold",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F21",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "vollstaendig",
+        "name": "Vollständige Lösung"
+      },
+      {
+        "kennung": "selbsterklaerung",
+        "name": "Selbsterklärung"
+      },
+      {
+        "kennung": "fading",
+        "name": "Schrittweises Ausblenden"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Lösungsbeispiele g ≈ 0,48 auf Mathematikleistung",
+      "quelle": "Barbieri et al. 2023",
+      "geltung": "Mathematik, Primarstufe bis Hochschule",
+      "umstritten": "Selbsterklärungsprompts wirkten dort als negativer Moderator; die Selbsterklärungsforschung findet positive Effekte (Bisra et al. 2018)",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    },
+    {
+      "grad": "A",
+      "evidenzBezug": "prinzip",
+      "befund": "Expertise-Reversal: Der Vorteil starker Anleitung kehrt sich mit wachsendem Vorwissen um",
+      "quelle": "Kalyuga et al. 2003; Tetzlaff et al. 2025",
+      "geltung": "Schule und Hochschule, überwiegend MINT; international",
+      "fmt3": {
+        "richtung_vorschlag": "für",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Lernen aus Lösungsbeispielen",
+      "url": "https://de.wikipedia.org/wiki/Lernen_aus_L%C3%B6sungsbeispielen",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Barbieri et al. (2023): Worked Examples Meta-Analysis",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "visualisierung",
+    "plot": {
+      "x": 0.95,
+      "y": 2.6
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 2,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "pilot",
+      "offen": [
+        "F03 fachlich bestätigen (Pilotsetzung, ungeprüft)",
+        "F14 Obergrenze prüfen (Verdacht Standardwert)",
+        "Fach- oder Stufenausschluss aus 2.1/2.2 prüfen (in 3.0 Hinweis, keine Suchbedingung)",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_3.2.7",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.analyse",
+            "act.justify",
+            "act.execute_procedure"
+          ],
+          "braucht": [
+            "cap.read_content",
+            "cap.create_text"
+          ],
+          "sozialform": [
+            "einzeln",
+            "paar"
+          ],
+          "gruppe": {
+            "min": 1,
+            "max": null
+          },
+          "dauer": {
+            "min": 20,
+            "typisch": 45
+          },
+          "granularitaet": "activity",
+          "gruppierung": {
+            "groesse": {
+              "min": 1,
+              "max": 2
+            }
+          },
+          "ressourcen": {
+            "cap.work_surface": {
+              "menge": 1,
+              "je": "person"
+            }
+          }
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Vollständig gelöstes Beispiel durcharbeiten",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.read",
+              "act.analyse"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 2,
+            "text": "Lösungsschritte begründen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.justify"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 3,
+            "text": "Beispiele mit ausgelassenen Schritten ergänzen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.execute_procedure"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 4,
+            "text": "Aufgaben ohne Hilfe lösen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.execute_procedure"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": {
+        "werte": {
+          "wissensart_d1": "prozeduren",
+          "fach_ungeeignet_vorschlag": "aesthetik",
+          "vorwissen_alt": "gering|mittel"
+        },
+        "pruefstatus": {
+          "raum_pruefstatus": "unknown",
+          "schrift_pruefstatus": "unknown",
+          "termine_pruefstatus": "unknown",
+          "fachausstattung_pruefstatus": "unknown",
+          "d1_pruefstatus": "unreviewed"
+        },
+        "harte_filter_freigegeben": false,
+        "pruefreihenfolge": "strukturelle_pruefanlaesse",
+        "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt. | Verbleibende Fachausschlüsse besitzen in diesem Export keine Eintragsbegründung.",
+        "abweichung_zum_bestand": [],
+        "quelle": "FMT 2.2 Prüfliste 303"
+      },
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "vollstaendig",
+            "name": "Vollständige Lösung",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "selbsterklaerung",
+            "name": "Selbsterklärung",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "fading",
+            "name": "Schrittweises Ausblenden",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null,
+        "variantennamen_2_1": [
+          "Fehlerhafte Lösungsbeispiele finden und korrigieren"
+        ]
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/loesungsbeispiele.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "loesungsbeispiele",
+        "datei": "data/fmt3/methoden/loesungsbeispiele.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F14",
+        "facette": "ausfuehrung.gruppe",
+        "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F19",
+        "facette": "activity.grouping",
+        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F18",
+        "facette": "activity.grouping",
+        "hinweis": "Größe der Arbeitsgruppe; bindet nur, wenn die Lehrkraft sie festlegt oder sie geprüft ist",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.requires",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

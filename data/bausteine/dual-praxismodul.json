@@ -1,7 +1,12 @@
 {
   "kennung": "dual-praxismodul",
   "name": "Begleitetes Praxis- & Reflexionsmodul (Praktikum)",
+  "alternativname": [
+    "Schulpraktikum",
+    "Praxismodul"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Längere Praxisphase an einem realen Arbeits- oder Lernort, gerahmt durch Vorbereitung, Beobachtungsaufträge, Praxisberatung und Theorie-Reflexion.",
   "piktogramm": "reflexion",
   "ansatz": [
     "offen",
@@ -10,37 +15,12 @@
   "fachbereich": [
     "beruf-praxis"
   ],
-  "kurzbeschreibung": "Längere Praxisphase an einem realen Arbeits- oder Lernort, gerahmt durch Vorbereitung, Beobachtungsaufträge, Praxisberatung und Theorie-Reflexion.",
-  "alternativname": [
-    "Schulpraktikum",
-    "Praxismodul"
-  ],
-  "reichweite": "r4",
-  "dauerMin": 600,
-  "dauerMax": 2400,
-  "problem": "Praxiserfahrungen führen erst durch systematische Vorbereitung, Begleitung und theoretische Reflexion zu nachhaltigem Lernen.",
-  "durchfuehrung": [
-    "Beobachtungs- und Lernziele vor Praxisbeginn klären",
-    "Regelmäßige Praxisdokumentation (Logbuch) führen",
-    "Zwischengespräch / Beratung zur Standortdiagnose",
-    "Theoriegeleiteter Praktikumsbericht und Abschlusskolloquium"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 60,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112"
   ],
+  "reichweite": "r4",
   "lernfunktion": [
     "anwendung",
     "metakognition",
@@ -68,14 +48,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -94,6 +66,14 @@
     "ko-lernende",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "metakognitiv",
@@ -106,6 +86,12 @@
     "geblockt",
     "massiert"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -113,12 +99,6 @@
     "transfer-gezeigt",
     "lernen-reflektiert",
     "lernstand-diagnostiziert"
-  ],
-  "kernkomponente": [
-    {
-      "kennung": "theorie-praxis",
-      "name": "Systematische Rückbindung der Praxis an fachliche Konzepte"
-    }
   ],
   "ungeeignetBeiStufe": [
     "primar",
@@ -130,10 +110,36 @@
       "grundlage": "S"
     }
   },
+  "dauerMin": 600,
+  "dauerMax": 2400,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 60,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Praxiserfahrungen führen erst durch systematische Vorbereitung, Begleitung und theoretische Reflexion zu nachhaltigem Lernen.",
+  "durchfuehrung": [
+    "Beobachtungs- und Lernziele vor Praxisbeginn klären",
+    "Regelmäßige Praxisdokumentation (Logbuch) führen",
+    "Zwischengespräch / Beratung zur Standortdiagnose",
+    "Theoriegeleiteter Praktikumsbericht und Abschlusskolloquium"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "theorie-praxis",
+      "name": "Systematische Rückbindung der Praxis an fachliche Konzepte"
+    }
+  ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Unreflektiertes Mitlaufen ohne Lernauftrag"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",
@@ -154,18 +160,5 @@
   "plot": {
     "x": 0.28,
     "y": 2.36
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "anwenden",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

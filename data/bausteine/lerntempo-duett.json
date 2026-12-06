@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "lerntempo-duett",
   "name": "Lerntempo-Duett",
-  "kurzbeschreibung": "Lernende bearbeiten Aufgaben zunächst im eigenen Tempo und finden sich, sobald sie fertig sind, paarweise zum Abgleich und zur Vertiefung zusammen.",
   "alternativname": [
     "Lerntempoduett",
     "Speed-Partnerabgleich"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende bearbeiten Aufgaben zunächst im eigenen Tempo und finden sich, sobald sie fertig sind, paarweise zum Abgleich und zur Vertiefung zusammen.",
   "piktogramm": "dialog",
   "ansatz": [
     "kooperativ",
@@ -15,13 +15,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Binnendifferenzierung",
-      "url": "https://de.wikipedia.org/wiki/Binnendifferenzierung",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/28-1"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -50,12 +46,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -72,6 +62,12 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -81,12 +77,36 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig",
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 6,
+  "gruppeMax": 36,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 15,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Unterschiedliches Arbeitstempo erzeugt Leerlauf bei schnellen und Zeitdruck bei langsameren Lernenden.",
+  "durchfuehrung": [
+    "Aufgabe und optionalen Zusatzauftrag ausgeben",
+    "Jede Person arbeitet im eigenen Tempo",
+    "Wer fertig ist, gibt ein Zeichen und bildet ein Tandem mit der nächsten freien Person",
+    "Ergebnisse vergleichen, Differenzen klären und ggf. Vertiefungsaufgabe bearbeiten"
   ],
   "kernkomponente": [
     {
@@ -102,31 +122,11 @@
       "name": "Vertiefungsauftrag für schnelle Tandems"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 35,
-  "problem": "Unterschiedliches Arbeitstempo erzeugt Leerlauf bei schnellen und Zeitdruck bei langsameren Lernenden.",
-  "durchfuehrung": [
-    "Aufgabe und optionalen Zusatzauftrag ausgeben",
-    "Jede Person arbeitet im eigenen Tempo",
-    "Wer fertig ist, gibt ein Zeichen und bildet ein Tandem mit der nächsten freien Person",
-    "Ergebnisse vergleichen, Differenzen klären und ggf. Vertiefungsaufgabe bearbeiten"
-  ],
   "material": [
     "Aufgabenblatt mit Vertiefungsteil"
   ],
-  "gruppeMin": 6,
-  "gruppeMax": 36,
-  "teamMin": 2,
-  "teamMax": 2,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Mit Musterlösung zur Selbstkontrolle nach dem Partnerabgleich"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/28-1"
   ],
   "hinweis": "Funktioniert besonders gut für Übungs- und Textanalysephasen.",
   "qualitaetsrisiko": [
@@ -140,25 +140,16 @@
       "geltung": "Praxisliteratur Sekundarstufe, keine isolierte Wirksamkeitsstudie"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Binnendifferenzierung",
+      "url": "https://de.wikipedia.org/wiki/Binnendifferenzierung",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.6,
     "y": 2.5
-  },
-  "schriftbedarf": [
-    "liest"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

@@ -1,7 +1,12 @@
 {
   "kennung": "kollegiale-fallberatung",
   "name": "Kollegiale Fallberatung",
+  "alternativname": [
+    "Intervision",
+    "Kollegiale Beratung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Strukturierte, rollenverteilte Gruppenberatung in 6 Phasen zur Lösung eines realen Praxis- oder Lernproblems ohne vorschnelle Ratschläge.",
   "piktogramm": "kooperativ",
   "ansatz": [
     "kooperativ",
@@ -10,37 +15,11 @@
   "fachbereich": [
     "beruf-praxis"
   ],
-  "kurzbeschreibung": "Strukturierte, rollenverteilte Gruppenberatung in 6 Phasen zur Lösung eines realen Praxis- oder Lernproblems ohne vorschnelle Ratschläge.",
-  "alternativname": [
-    "Intervision",
-    "Kollegiale Beratung"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 35,
-  "dauerMax": 60,
-  "problem": "Komplexe Praxisfälle sollen mehrperspektivisch analysiert werden, statt reflexhaft Patentrezepte zu geben.",
-  "durchfuehrung": [
-    "Rollen vergeben (Falleinbringer:in, Moderation, Beratende)",
-    "Fall kurz schildern und Schlüsselfrage formulieren",
-    "Verständnisfragen klären (keine Ratschläge)",
-    "Beratende sammeln Hypothesen & Ideen; Falleinbringer:in hört zu",
-    "Falleinbringer:in wählt passende Handlungsoptionen aus"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 4,
-  "gruppeMax": 10,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "problemloesen",
     "metakognition"
@@ -65,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -87,12 +58,63 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "metakognitiv",
+    "afb3",
+    "schlecht-strukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "lernen-reflektiert",
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode setzt berufliche Praxis oder ein Studium voraus.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 35,
+  "dauerMax": 60,
+  "gruppeMin": 4,
+  "gruppeMax": 10,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Komplexe Praxisfälle sollen mehrperspektivisch analysiert werden, statt reflexhaft Patentrezepte zu geben.",
+  "durchfuehrung": [
+    "Rollen vergeben (Falleinbringer:in, Moderation, Beratende)",
+    "Fall kurz schildern und Schlüsselfrage formulieren",
+    "Verständnisfragen klären (keine Ratschläge)",
+    "Beratende sammeln Hypothesen & Ideen; Falleinbringer:in hört zu",
+    "Falleinbringer:in wählt passende Handlungsoptionen aus"
   ],
   "kernkomponente": [
     {
@@ -104,10 +126,15 @@
       "name": "Geschützte Zuhörphase der fallgebenden Person"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Vorzeitiges Ratschlaggeben in der Fragephase"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -128,39 +155,5 @@
   "plot": {
     "x": 0.48,
     "y": 2.92
-  },
-  "aufgabe": [
-    "metakognitiv",
-    "afb3",
-    "schlecht-strukturiert",
-    "authentisch"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar",
-    "sek1"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode setzt berufliche Praxis oder ein Studium voraus.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "teamMin": 3,
-  "teamMax": 4
+  }
 }

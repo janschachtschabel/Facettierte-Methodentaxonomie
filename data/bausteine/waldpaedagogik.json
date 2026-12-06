@@ -1,7 +1,13 @@
 {
   "kennung": "waldpaedagogik",
   "name": "Waldpädagogische Naturerkundung",
+  "alternativname": [
+    "Waldunterricht",
+    "Naturerkundung",
+    "Waldtag"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Sinnes-, Beobachtungs- und Bestimmungsaufgaben direkt im Ökosystem Wald verbinden unmittelbare Naturerfahrung mit ökologischer Fachbildung.",
   "piktogramm": "forschen",
   "ansatz": [
     "spiel-simulation",
@@ -15,41 +21,11 @@
     "28010",
     "640"
   ],
-  "raumbedarf": [
-    "aussenort"
-  ],
-  "kurzbeschreibung": "Sinnes-, Beobachtungs- und Bestimmungsaufgaben direkt im Ökosystem Wald verbinden unmittelbare Naturerfahrung mit ökologischer Fachbildung.",
-  "alternativname": [
-    "Waldunterricht",
-    "Naturerkundung",
-    "Waldtag"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 90,
-  "dauerMax": 240,
-  "problem": "Ökologische Zusammenhänge und Nachhaltigkeit bleiben im Schulbuch abstrakt ohne reale Naturbegegnung.",
-  "durchfuehrung": [
-    "Beobachtungs- oder Bestimmungsaufträge mit Sicherheitsregeln einführen",
-    "Erkundung und Datenerhebung vor Ort in Kleingruppen",
-    "Funde/Beobachtungen direkt im Wald sichern und vernetzen",
-    "Nachbereitung im Klassenraum"
-  ],
-  "material": [
-    "Bestimmungskarten",
-    "Becherlupen",
-    "Klemmbretter"
-  ],
-  "raumhinweis": "Außerschulischer Lernort (Wald/Park)",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 30,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "verstehen",
     "problemloesen",
@@ -76,14 +52,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -100,6 +68,31 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -107,16 +100,54 @@
     "konzept-gesichert",
     "transfer-gezeigt"
   ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Oberstufe wirkt sie kindlich.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 90,
+  "dauerMax": 240,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 30,
+  "raumbedarf": [
+    "aussenort"
+  ],
+  "raumhinweis": "Außerschulischer Lernort (Wald/Park)",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ökologische Zusammenhänge und Nachhaltigkeit bleiben im Schulbuch abstrakt ohne reale Naturbegegnung.",
+  "durchfuehrung": [
+    "Beobachtungs- oder Bestimmungsaufträge mit Sicherheitsregeln einführen",
+    "Erkundung und Datenerhebung vor Ort in Kleingruppen",
+    "Funde/Beobachtungen direkt im Wald sichern und vernetzen",
+    "Nachbereitung im Klassenraum"
+  ],
   "kernkomponente": [
     {
       "kennung": "beobachtungsauftrag",
       "name": "Konkreter Erkundungs- und Dokumentationsauftrag"
     }
   ],
+  "material": [
+    "Bestimmungskarten",
+    "Becherlupen",
+    "Klemmbretter"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Ausflugscharakter ohne systematische fachliche Auswertung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -137,40 +168,5 @@
   "plot": {
     "x": 0.46,
     "y": 2.5
-  },
-  "aufgabe": [
-    "konzepte",
-    "prozeduren",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "sek2",
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Oberstufe wirkt sie kindlich.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2"
-  ],
-  "teamMin": 2,
-  "teamMax": 4
+  }
 }

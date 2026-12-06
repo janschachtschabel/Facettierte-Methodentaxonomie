@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "wirbelgruppe",
   "name": "Wirbelgruppe",
-  "kurzbeschreibung": "Eine größere Lerngruppe diskutiert ein Thema zunächst in kleinen Untergruppen und wirbelt anschließend durch kontrollierten Gruppenwechsel durch, sodass Zwischenergebnisse zirkulieren und verdichtet werden.",
   "alternativname": [
     "Rotierende Diskussionsgruppen",
     "Durchmischungs-Gruppenarbeit",
     "Gruppenmixverfahren"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Eine größere Lerngruppe diskutiert ein Thema zunächst in kleinen Untergruppen und wirbelt anschließend durch kontrollierten Gruppenwechsel durch, sodass Zwischenergebnisse zirkulieren und verdichtet werden.",
   "piktogramm": "gruppen",
   "ansatz": [
     "kooperativ",
@@ -15,17 +15,6 @@
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch-Lernen: Wirbelgruppe",
-      "url": "https://deutsch-lernen.zum.de/wiki/Wirbelgruppe",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -54,11 +43,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lehrergeleitet"
@@ -74,18 +58,52 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "schlecht-strukturiert",
     "afb2",
     "afb3"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "konzept-gesichert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 30,
+  "gruppeMin": 9,
+  "gruppeMax": 40,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Gruppentische oder Stuhlkreise",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "In Großgruppen scheuen viele Teilnehmende Wortmeldungen, und isolierte Kleingruppen erfahren erst spät von den Ideen der anderen Tische.",
+  "durchfuehrung": [
+    "Zentrale Diskussionsfrage oder Fallproblem vorstellen und Kleingruppen (3–4 Personen) bilden",
+    "Runde 1 (5–8 min): Gruppen sammeln Argumente und halten 2–3 Kernpunkte schriftlich fest",
+    "Verwirbeln: Gruppen werden gezielt neu gemischt (z. B. Durchzählen 1–4), sodass jede neue Gruppe alle Perspektiven vereint",
+    "Runde 2 (6–10 min): Teilnehmende stellen die Kernpunkte ihrer Ursprungsgruppe vor, vergleichen und entwickeln eine gemeinsame Position",
+    "Ergebnisse kurz im Plenum bündeln und fachlich einordnen"
   ],
   "kernkomponente": [
     {
@@ -101,28 +119,10 @@
       "name": "Verdichtung der gewachsenen Positionen im Plenum"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 30,
-  "problem": "In Großgruppen scheuen viele Teilnehmende Wortmeldungen, und isolierte Kleingruppen erfahren erst spät von den Ideen der anderen Tische.",
-  "durchfuehrung": [
-    "Zentrale Diskussionsfrage oder Fallproblem vorstellen und Kleingruppen (3–4 Personen) bilden",
-    "Runde 1 (5–8 min): Gruppen sammeln Argumente und halten 2–3 Kernpunkte schriftlich fest",
-    "Verwirbeln: Gruppen werden gezielt neu gemischt (z. B. Durchzählen 1–4), sodass jede neue Gruppe alle Perspektiven vereint",
-    "Runde 2 (6–10 min): Teilnehmende stellen die Kernpunkte ihrer Ursprungsgruppe vor, vergleichen und entwickeln eine gemeinsame Position",
-    "Ergebnisse kurz im Plenum bündeln und fachlich einordnen"
-  ],
   "material": [
     "Notizkarten oder Tischblätter",
     "Stifte"
   ],
-  "raumhinweis": "Gruppentische oder Stuhlkreise",
-  "gruppeMin": 9,
-  "gruppeMax": 40,
-  "teamMin": 3,
-  "teamMax": 5,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Eine Person bleibt als Tisch-Gastgeber:in sitzen, während die übrigen weiterziehen (Übergang zum World Café)"
   ],
@@ -139,27 +139,16 @@
       "geltung": "Kooperatives Lernen in Schule und Erwachsenenbildung; für die Wirbelgruppe speziell keine eigene Einzelstudie"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch-Lernen: Wirbelgruppe",
+      "url": "https://deutsch-lernen.zum.de/wiki/Wirbelgruppe",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.56,
     "y": 2.5
-  },
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

@@ -1,7 +1,12 @@
 {
   "kennung": "selbstevaluation-bogen",
   "name": "Selbstevaluation & Lernprozess-Bilanz",
+  "alternativname": [
+    "Lernbilanz",
+    "Checkliste Selbstbewertung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende überprüfen am Ende einer Einheit anhand klarer Kriterien ihren eigenen Lernfortschritt, wirksame Strategien und verbleibende Lücken.",
   "piktogramm": "reflexion",
   "ansatz": [
     "reflexion",
@@ -10,41 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Lernende überprüfen am Ende einer Einheit anhand klarer Kriterien ihren eigenen Lernfortschritt, wirksame Strategien und verbleibende Lücken.",
-  "alternativname": [
-    "Lernbilanz",
-    "Checkliste Selbstbewertung"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 15,
-  "problem": "Ohne bewusste Bilanzierung bleibt unklar, was bereits sicher sitzt und wie erfolgreich gelernt wurde.",
-  "durchfuehrung": [
-    "Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg)",
-    "Eine hilfreiche Lernstrategie und eine offene Frage notieren",
-    "Nächsten konkreten Übungsschritt planen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 40,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "metakognition",
     "diagnose"
@@ -68,14 +43,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "unmittelbar",
-    "selbstregulationsebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -90,6 +57,32 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "unmittelbar",
+    "selbstregulationsebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-individuell"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "metakognitiv",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -97,16 +90,41 @@
     "lernen-reflektiert",
     "lernstand-diagnostiziert"
   ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 1,
+  "gruppeMax": 40,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ohne bewusste Bilanzierung bleibt unklar, was bereits sicher sitzt und wie erfolgreich gelernt wurde.",
+  "durchfuehrung": [
+    "Lernziele mit 3–4 Stufen einschätzen (mit konkretem Beleg)",
+    "Eine hilfreiche Lernstrategie und eine offene Frage notieren",
+    "Nächsten konkreten Übungsschritt planen"
+  ],
   "kernkomponente": [
     {
       "kennung": "belegpflicht",
       "name": "Selbsteinschätzung immer an konkreter Aufgabe oder Beispiel belegen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Fehleinschätzung (Dunning-Kruger) ohne Abgleich mit einer Testaufgabe"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -127,32 +145,5 @@
   "plot": {
     "x": 0.39,
     "y": 1.88
-  },
-  "aufgabe": [
-    "konzepte",
-    "metakognitiv",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

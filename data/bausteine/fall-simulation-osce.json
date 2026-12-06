@@ -1,7 +1,12 @@
 {
   "kennung": "fall-simulation-osce",
   "name": "Simulationsstation / OSCE-Praxischeck",
+  "alternativname": [
+    "OSCE-Station",
+    "Standardisierte Praxissimulation"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Standardisierte Kurzsimulation einer realen Berufs- oder Gesprächssituation (5–10 Min.) mit Beobachtungs-Checkliste und unmittelbarem Kriterienfeedback.",
   "piktogramm": "spiel",
   "ansatz": [
     "spiel-simulation",
@@ -10,36 +15,12 @@
   "fachbereich": [
     "beruf-praxis"
   ],
-  "kurzbeschreibung": "Standardisierte Kurzsimulation einer realen Berufs- oder Gesprächssituation (5–10 Min.) mit Beobachtungs-Checkliste und unmittelbarem Kriterienfeedback.",
-  "alternativname": [
-    "OSCE-Station",
-    "Standardisierte Praxissimulation"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 25,
-  "dauerMax": 50,
-  "problem": "Handlungskompetenz (Beratung, Erste Hilfe, Kundengespräch, Labor) lässt sich durch reine Papierklausuren nicht valide überprüfen.",
-  "durchfuehrung": [
-    "Standardisiertes Fallszenario und Beobachtungsbogen bereitstellen",
-    "Lernende handeln in Echtzeit an der Simulationsstation",
-    "Beobachtende protokollieren klar definierte Handlungskriterien",
-    "Unmittelbares, konstruktives Debriefing und ggf. zweiter Durchgang"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 3,
-  "gruppeMax": 24,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 25,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "diagnose",
     "anwendung"
@@ -65,15 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "unmittelbar",
-    "prozessebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-kooperativ"
@@ -91,6 +63,15 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar",
+    "prozessebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "psychomotorik",
@@ -103,12 +84,49 @@
     "geblockt",
     "massiert"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "prozedur-gelaeufig"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernstand-diagnostiziert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode setzt berufliche Praxis oder ein Studium voraus.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 25,
+  "dauerMax": 50,
+  "gruppeMin": 3,
+  "gruppeMax": 24,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 25,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Handlungskompetenz (Beratung, Erste Hilfe, Kundengespräch, Labor) lässt sich durch reine Papierklausuren nicht valide überprüfen.",
+  "durchfuehrung": [
+    "Standardisiertes Fallszenario und Beobachtungsbogen bereitstellen",
+    "Lernende handeln in Echtzeit an der Simulationsstation",
+    "Beobachtende protokollieren klar definierte Handlungskriterien",
+    "Unmittelbares, konstruktives Debriefing und ggf. zweiter Durchgang"
   ],
   "kernkomponente": [
     {
@@ -120,6 +138,11 @@
       "name": "Strukturierte Rückmeldung unmittelbar nach der Station"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
   "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
@@ -141,35 +164,5 @@
   "plot": {
     "x": 0.72,
     "y": 2.68
-  },
-  "ungeeignetBeiStufe": [
-    "primar",
-    "sek1"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode setzt berufliche Praxis oder ein Studium voraus.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "teamMin": 3,
-  "teamMax": 4
+  }
 }

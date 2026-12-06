@@ -1,7 +1,14 @@
 {
   "kennung": "vorfuehrung-rueckmeldung",
   "name": "Vorführung mit Rückmeldung",
+  "alternativname": [
+    "Präsentationsrunde",
+    "Vorspielen",
+    "Vorführrunde",
+    "Werkschau praktisch"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Gruppen oder Einzelne führen das Geübte vor (Lied, Szene, Choreografie, Handgriff); die anderen geben nach vereinbarten Kriterien kurz Rückmeldung.",
   "piktogramm": "rolle",
   "ansatz": [
     "uebung",
@@ -12,37 +19,10 @@
     "beruf-praxis",
     "sport"
   ],
-  "kurzbeschreibung": "Gruppen oder Einzelne führen das Geübte vor (Lied, Szene, Choreografie, Handgriff); die anderen geben nach vereinbarten Kriterien kurz Rückmeldung.",
-  "alternativname": [
-    "Präsentationsrunde",
-    "Vorspielen",
-    "Vorführrunde",
-    "Werkschau praktisch"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 20,
-  "problem": "Nach dem Üben fehlt eine kurze Phase, in der die Fertigkeit vor anderen gezeigt und an Kriterien gespiegelt wird.",
-  "durchfuehrung": [
-    "Zwei bis drei Beobachtungskriterien vereinbaren",
-    "Gruppen oder Einzelne führen nacheinander vor (je 1–3 Minuten)",
-    "Publikum gibt je eine Stärke und einen Tipp zu den Kriterien",
-    "Lehrkraft fasst zusammen, was alle als Nächstes üben"
-  ],
-  "material": [
-    "Kriterienkarte",
-    "ggf. Musik, Requisiten oder Werkzeug"
-  ],
-  "raumhinweis": "Klassenraum, Halle, Bühne oder Fachraum",
-  "gruppeMin": 4,
-  "gruppeMax": 32,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "anwendung",
     "diagnose"
@@ -68,14 +48,6 @@
     "makro",
     "diff-inhalt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lehrergeleitet"
@@ -91,6 +63,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "psychomotorik",
     "afb2",
@@ -99,12 +79,33 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "prozedur-gelaeufig"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 4,
+  "gruppeMax": 32,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum, Halle, Bühne oder Fachraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Nach dem Üben fehlt eine kurze Phase, in der die Fertigkeit vor anderen gezeigt und an Kriterien gespiegelt wird.",
+  "durchfuehrung": [
+    "Zwei bis drei Beobachtungskriterien vereinbaren",
+    "Gruppen oder Einzelne führen nacheinander vor (je 1–3 Minuten)",
+    "Publikum gibt je eine Stärke und einen Tipp zu den Kriterien",
+    "Lehrkraft fasst zusammen, was alle als Nächstes üben"
   ],
   "kernkomponente": [
     {
@@ -116,17 +117,22 @@
       "name": "Kurze Vorführungen, damit alle drankommen"
     }
   ],
+  "material": [
+    "Kriterienkarte",
+    "ggf. Musik, Requisiten oder Werkzeug"
+  ],
+  "variante": [],
+  "hinweis": "Ergänzt nach Testreihe 2 der Szenariovorschläge (2026-11-26, Vorschlag S10–S12).",
   "qualitaetsrisiko": [
     "Bloßstellung einzelner Lernender",
     "Rückmeldung ohne Kriterien („war gut“)"
   ],
-  "hinweis": "Ergänzt nach Testreihe 2 der Szenariovorschläge (2026-11-26, Vorschlag S10–S12).",
   "evidenz": [
     {
       "grad": "C",
+      "evidenzBezug": "prinzip",
       "befund": "Kriterienbezogenes Peer-Feedback zu gezeigten Leistungen verbessert die Leistung; Effekte für Peer-Assessment sind gut belegt.",
       "quelle": "Double, McGrane & Hopfenbeck 2020 (Meta-Analyse Peer Assessment)",
-      "evidenzBezug": "prinzip",
       "geltung": "Schule und Hochschule, praktische und gestalterische Fächer",
       "umstritten": "Wirkung hängt von Kriterien und Schulung der Rückmeldenden ab"
     }
@@ -140,20 +146,5 @@
   "plot": {
     "x": 0.33,
     "y": 1.55
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 3,
-  "teamMax": 4
+  }
 }

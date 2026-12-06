@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "klassenspaziergang",
   "name": "Klassenspaziergang",
-  "kurzbeschreibung": "Lernende bewegen sich frei durch den Raum, bleiben auf ein Signal stehen und tauschen sich paarweise zu einer Aufgabe, Frage oder Karte mit wechselnden Partnern aus.",
   "alternativname": [
     "Walk and Talk",
     "Mingle",
     "Bewegter Austausch",
     "Marktplatz-Gespräch"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende bewegen sich frei durch den Raum, bleiben auf ein Signal stehen und tauschen sich paarweise zu einer Aufgabe, Frage oder Karte mit wechselnden Partnern aus.",
   "piktogramm": "dialog",
   "ansatz": [
     "kooperativ",
@@ -16,18 +16,6 @@
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "raumbedarf": [
-    "stellflaeche",
-    "bewegungsflaeche"
-  ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch-Lernen: Klassenspaziergang",
-      "url": "https://deutsch-lernen.zum.de/wiki/Klassenspaziergang",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -56,11 +44,6 @@
     "uniform",
     "diff-tempo"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar",
-    "formativ"
-  ],
   "interaktion": [
     "partner"
   ],
@@ -76,16 +59,55 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "formativ"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 8,
+  "dauerMax": 15,
+  "gruppeMin": 6,
+  "gruppeMax": 36,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "stellflaeche",
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Klassenraum mit ausreichend Bewegungsfläche zwischen den Tischen",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Bei längeren Sitzphasen sinkt die Aufmerksamkeit und es sprechen im Plenum immer dieselben Personen; der bewegte Partnerwechsel aktiviert alle gleichzeitig.",
+  "durchfuehrung": [
+    "Gesprächsimpuls, Aufgabenkarte oder Leitfrage vorgeben",
+    "Lernende gehen frei im Raum umher (optional mit Musik oder kurzem Geh-Signal)",
+    "Auf Stopp-Signal bildet jede Person mit der nächststehenden Person ein Paar und bearbeitet den Impuls (1–2 min)",
+    "Auf erneutes Signal weitergehen und 2–4 Runden mit neuen Partnern durchführen",
+    "Abschließend 2–3 zentrale Erkenntnisse kurz im Plenum sichern"
   ],
   "kernkomponente": [
     {
@@ -97,28 +119,10 @@
       "name": "Zeitlich begrenzter paarweiser Austausch mit anschließendem Wechsel"
     }
   ],
-  "dauerMin": 8,
-  "dauerMax": 15,
-  "problem": "Bei längeren Sitzphasen sinkt die Aufmerksamkeit und es sprechen im Plenum immer dieselben Personen; der bewegte Partnerwechsel aktiviert alle gleichzeitig.",
-  "durchfuehrung": [
-    "Gesprächsimpuls, Aufgabenkarte oder Leitfrage vorgeben",
-    "Lernende gehen frei im Raum umher (optional mit Musik oder kurzem Geh-Signal)",
-    "Auf Stopp-Signal bildet jede Person mit der nächststehenden Person ein Paar und bearbeitet den Impuls (1–2 min)",
-    "Auf erneutes Signal weitergehen und 2–4 Runden mit neuen Partnern durchführen",
-    "Abschließend 2–3 zentrale Erkenntnisse kurz im Plenum sichern"
-  ],
   "material": [
     "Aufgaben- oder Impulskarten (optional)",
     "Akustisches Stopp-Signal"
   ],
-  "raumhinweis": "Klassenraum mit ausreichend Bewegungsfläche zwischen den Tischen",
-  "gruppeMin": 6,
-  "gruppeMax": 36,
-  "teamMin": 2,
-  "teamMax": 2,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Karten-Tausch-Spaziergang (Quiz-Quiz-Trade): nach jedem Gespräch werden die Fragekarten getauscht",
     "Barrierefreie Variante mit fester Sitzreihe und rotierenden Gesprächspartnern"
@@ -136,28 +140,16 @@
       "geltung": "Schulische Präsenzsettings mit klarer Aufgabenbindung; für den Klassenspaziergang speziell keine isolierte Meta-Analyse"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch-Lernen: Klassenspaziergang",
+      "url": "https://deutsch-lernen.zum.de/wiki/Klassenspaziergang",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.48,
     "y": 2.4
-  },
-  "ungeeignetBeiStufe": [
-    "hochschule"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5"
-  ]
+  }
 }

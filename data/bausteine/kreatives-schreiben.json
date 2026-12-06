@@ -1,7 +1,12 @@
 {
   "kennung": "kreatives-schreiben",
   "name": "Kreatives Schreiben nach Schreibimpuls",
+  "alternativname": [
+    "Produktionsorientiertes Schreiben",
+    "Perspektivschreiben"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende verarbeiten Fachinhalte oder literarische Stoffe in produktiven Textformen (Brief, Tagebucheintrag, Perspektivwechsel, Dialog).",
   "piktogramm": "kreativ",
   "ansatz": [
     "visualisierung",
@@ -10,41 +15,12 @@
   "fachbereich": [
     "sprachen"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Lernende verarbeiten Fachinhalte oder literarische Stoffe in produktiven Textformen (Brief, Tagebucheintrag, Perspektivwechsel, Dialog).",
-  "alternativname": [
-    "Produktionsorientiertes Schreiben",
-    "Perspektivschreiben"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Reine Sachtextanalyse aktiviert oft wenig Empathie und eigenständige Verarbeitung.",
-  "durchfuehrung": [
-    "Klaren Schreibimpuls, Textsorte und fachliche Kriterien vorgeben",
-    "Stille Schreibphase (ggf. mit Formulierungshilfen)",
-    "Vorlesen in Kleingruppen und fachliche Prüfung der Perspektive"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "anwendung",
     "verstehen"
@@ -70,14 +46,6 @@
     "udl",
     "diff-produkt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -93,6 +61,31 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -100,16 +93,41 @@
     "loesungsversuche",
     "transfer-gezeigt"
   ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Reine Sachtextanalyse aktiviert oft wenig Empathie und eigenständige Verarbeitung.",
+  "durchfuehrung": [
+    "Klaren Schreibimpuls, Textsorte und fachliche Kriterien vorgeben",
+    "Stille Schreibphase (ggf. mit Formulierungshilfen)",
+    "Vorlesen in Kleingruppen und fachliche Prüfung der Perspektive"
+  ],
   "kernkomponente": [
     {
       "kennung": "fachkriterien",
       "name": "Klare fachliche Kriterien neben gestalterischer Freiheit"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Reine Fantasiegeschichte ohne fachliche Durchdringung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -130,32 +148,5 @@
   "plot": {
     "x": 0.5,
     "y": 2.26
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

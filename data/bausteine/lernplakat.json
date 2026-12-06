@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "lernplakat",
   "name": "Lernplakat & Posterpräsentation",
-  "kurzbeschreibung": "Kleingruppen verdichten ein Teilthema visuell-textlich auf einem Plakat und präsentieren oder verteidigen die Kernaussagen vor anderen Gruppen.",
   "alternativname": [
     "Plakatgestaltung",
     "Poster-Session",
     "Lernposter"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Kleingruppen verdichten ein Teilthema visuell-textlich auf einem Plakat und präsentieren oder verteidigen die Kernaussagen vor anderen Gruppen.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -17,16 +17,9 @@
     "aesthetik",
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Plakat",
-      "url": "https://de.wikipedia.org/wiki/Plakat",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -55,12 +48,6 @@
     "makro",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -76,17 +63,50 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
     "afb3"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "dauerMin": 35,
+  "dauerMax": 90,
+  "gruppeMin": 4,
+  "gruppeMax": 36,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Gruppentische",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Arbeitsergebnisse von Gruppen bleiben oft unsichtbar oder erschöpfen sich in abgelesenen Textblättern.",
+  "durchfuehrung": [
+    "Inhaltliche Leitfragen und Plakatkriterien klären",
+    "Im Team erst Gliederung skizzieren, dann Plakat arbeitsteilig gestalten",
+    "Ergebnisse vorstellen (z. B. im Museumsgang) und Fragen beantworten"
   ],
   "kernkomponente": [
     {
@@ -102,33 +122,13 @@
       "name": "Präsentation mit Rückfragen oder Museumsgang"
     }
   ],
-  "dauerMin": 35,
-  "dauerMax": 90,
-  "problem": "Arbeitsergebnisse von Gruppen bleiben oft unsichtbar oder erschöpfen sich in abgelesenen Textblättern.",
-  "durchfuehrung": [
-    "Inhaltliche Leitfragen und Plakatkriterien klären",
-    "Im Team erst Gliederung skizzieren, dann Plakat arbeitsteilig gestalten",
-    "Ergebnisse vorstellen (z. B. im Museumsgang) und Fragen beantworten"
-  ],
   "material": [
     "Flipchart-/Tonpapier",
     "Dicke Marker",
     "Bild-/Datenmaterial"
   ],
-  "raumhinweis": "Gruppentische",
-  "gruppeMin": 4,
-  "gruppeMax": 36,
-  "teamMin": 2,
-  "teamMax": 4,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Wissenschaftliche Poster-Session (Sek II / Hochschule)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
   "hinweis": "Erst Inhalt skizzieren lassen, bevor Stifte und Papier ausgegeben werden.",
   "qualitaetsrisiko": [
@@ -142,27 +142,16 @@
       "geltung": "Primar bis Hochschule, DACH"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Plakat",
+      "url": "https://de.wikipedia.org/wiki/Plakat",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.48,
     "y": 2.05
-  },
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

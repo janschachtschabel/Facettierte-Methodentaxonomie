@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "autogrammjagd",
   "name": "Autogrammjagd (Find Someone Who)",
-  "kurzbeschreibung": "Lernende bewegen sich mit einem Suchraster voller Aussagen oder Aufgaben durch den Raum, befragen Mitschüler:innen und sammeln Unterschriften samt kurzem fachlichem Beleg.",
   "alternativname": [
     "Find Someone Who",
     "Finde jemanden, der …",
     "Suchraster-Interview"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende bewegen sich mit einem Suchraster voller Aussagen oder Aufgaben durch den Raum, befragen Mitschüler:innen und sammeln Unterschriften samt kurzem fachlichem Beleg.",
   "piktogramm": "gruppen",
   "ansatz": [
     "kooperativ",
@@ -15,21 +15,6 @@
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "raumbedarf": [
-    "stellflaeche",
-    "bewegungsflaeche"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch-Lernen: Autogrammjagd",
-      "url": "https://deutsch-lernen.zum.de/wiki/Autogrammjagd",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -58,11 +43,6 @@
     "diff-tempo",
     "udl"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar",
-    "diagnostisch"
-  ],
   "interaktion": [
     "partner"
   ],
@@ -77,16 +57,48 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "diagnostisch"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 8,
+  "gruppeMax": 36,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "stellflaeche",
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Klassenraum mit Bewegungsfläche",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Vorwissen und Vorerfahrungen bleiben zu Stundenbeginn oder in neuen Gruppen unsichtbar; die Autogrammjagd bringt alle in strukturierte Kurzgespräche.",
+  "durchfuehrung": [
+    "Raster mit 6–12 Feldern („Finde jemanden, der ein Beispiel für … nennen kann“) austeilen",
+    "Regel erklären: pro Feld eine andere Person befragen, Antwort kurz notieren und gegenzeichnen lassen",
+    "Lernende bewegen sich 8–12 Minuten durch den Raum und tauschen sich paarweise aus",
+    "Gemeinsame Auswertung im Plenum: besonders schwierige oder überraschende Felder klären"
   ],
   "kernkomponente": [
     {
@@ -98,27 +110,10 @@
       "name": "Jede Unterschrift erfordert eine kurze mündliche Erklärung oder Antwort"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Vorwissen und Vorerfahrungen bleiben zu Stundenbeginn oder in neuen Gruppen unsichtbar; die Autogrammjagd bringt alle in strukturierte Kurzgespräche.",
-  "durchfuehrung": [
-    "Raster mit 6–12 Feldern („Finde jemanden, der ein Beispiel für … nennen kann“) austeilen",
-    "Regel erklären: pro Feld eine andere Person befragen, Antwort kurz notieren und gegenzeichnen lassen",
-    "Lernende bewegen sich 8–12 Minuten durch den Raum und tauschen sich paarweise aus",
-    "Gemeinsame Auswertung im Plenum: besonders schwierige oder überraschende Felder klären"
-  ],
   "material": [
     "Kopiertes Suchraster (1 Blatt pro Person)",
     "Stifte"
   ],
-  "raumhinweis": "Klassenraum mit Bewegungsfläche",
-  "gruppeMin": 8,
-  "gruppeMax": 36,
-  "teamMin": 2,
-  "teamMax": 2,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Fachliche Wiederholungs-Autogrammjagd vor Klassenarbeiten",
     "Kennenlern-Autogrammjagd zu Kursbeginn"
@@ -136,21 +131,16 @@
       "geltung": "Schulische und erwachsenenbildnerische Gruppen mit klarem fachlichem Auftrag"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch-Lernen: Autogrammjagd",
+      "url": "https://deutsch-lernen.zum.de/wiki/Autogrammjagd",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.46,
     "y": 2.3
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

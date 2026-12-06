@@ -1,12 +1,12 @@
 {
   "kennung": "cognitive-apprenticeship",
   "name": "Cognitive Apprenticeship (Kognitive Meisterlehre)",
-  "kurzbeschreibung": "Sechs-Stufen-Verfahren (Modeling, Coaching, Scaffolding, Articulation, Reflection, Exploration), das unsichtbare Experten-Denkprozesse schrittweise erlernbar macht.",
   "alternativname": [
     "Kognitive Meisterlehre",
     "Modeling-Coaching-Fading"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Sechs-Stufen-Verfahren (Modeling, Coaching, Scaffolding, Articulation, Reflection, Exploration), das unsichtbare Experten-Denkprozesse schrittweise erlernbar macht.",
   "piktogramm": "dialog",
   "ansatz": [
     "forschend",
@@ -15,6 +15,11 @@
   "fachbereich": [
     "beruf-praxis",
     "uebergreifend"
+  ],
+  "kategorie": [
+    "forschend",
+    "scaffolding",
+    "problemloesen"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -48,11 +53,6 @@
     "diff-prozess",
     "diff-tempo"
   ],
-  "feedback": [
-    "formativ",
-    "unmittelbar",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "partner",
@@ -72,6 +72,11 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "formativ",
+    "unmittelbar",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "konzepte",
@@ -80,6 +85,12 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -87,6 +98,21 @@
     "konzept-gesichert",
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 240,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "vorbereitungMin": 30,
+  "raumhinweis": "Klassen- oder Fachraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Bei komplexen Denk- und Problemlöseaufgaben bleiben die entscheidenden Zwischenschritte von Experten für Lernende unsichtbar.",
+  "durchfuehrung": [
+    "Modeling: Lehrkraft demonstriert eine authentische Aufgabe und verbalisiert Entscheidungen und Irrwege.",
+    "Coaching & Scaffolding: Lernende bearbeiten ähnliche Aufgaben mit gezielten Hilfen, die schrittweise reduziert werden (Fading).",
+    "Articulation & Reflection: Lernende begründen ihr Vorgehen laut und vergleichen es mit Expertenstrategien.",
+    "Exploration: Selbstständiges Bearbeiten neuer, offener Problemstellungen."
   ],
   "kernkomponente": [
     {
@@ -98,29 +124,9 @@
       "name": "Adaptives Ausschleichen der Hilfen (Scaffolding → Fading → Exploration)"
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 240,
-  "problem": "Bei komplexen Denk- und Problemlöseaufgaben bleiben die entscheidenden Zwischenschritte von Experten für Lernende unsichtbar.",
-  "durchfuehrung": [
-    "Modeling: Lehrkraft demonstriert eine authentische Aufgabe und verbalisiert Entscheidungen und Irrwege.",
-    "Coaching & Scaffolding: Lernende bearbeiten ähnliche Aufgaben mit gezielten Hilfen, die schrittweise reduziert werden (Fading).",
-    "Articulation & Reflection: Lernende begründen ihr Vorgehen laut und vergleichen es mit Expertenstrategien.",
-    "Exploration: Selbstständiges Bearbeiten neuer, offener Problemstellungen."
-  ],
   "material": [
     "Authentische Aufgabenreihe",
     "Strategiekarten / Leitfragen"
-  ],
-  "raumhinweis": "Klassen- oder Fachraum",
-  "gruppeMin": 2,
-  "gruppeMax": 30,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
-  "kategorie": [
-    "forschend",
-    "scaffolding",
-    "problemloesen"
   ],
   "qualitaetsrisiko": [
     "Wird das Fading übersprungen, entsteht dauerhafte Abhängigkeit von Hinweisen."
@@ -145,20 +151,5 @@
   "plot": {
     "x": 0.48,
     "y": 2.52
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

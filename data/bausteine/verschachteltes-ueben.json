@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "verschachteltes-ueben",
   "name": "Verschachteltes Üben (Interleaving)",
-  "kurzbeschreibung": "Verschiedene verwandte Aufgabentypen oder Verfahren werden bewusst gemischt statt blockweise geübt, sodass Lernende jeweils erst die passende Strategie erkennen müssen.",
   "alternativname": [
     "Interleaving",
     "Gemischtes Üben",
     "Interleaved Practice"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Verschiedene verwandte Aufgabentypen oder Verfahren werden bewusst gemischt statt blockweise geübt, sodass Lernende jeweils erst die passende Strategie erkennen müssen.",
   "piktogramm": "quiz",
   "ansatz": [
     "uebung"
@@ -17,17 +17,9 @@
     "nawi-technik",
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Interleaving",
-      "url": "https://de.wikipedia.org/wiki/Interleaving",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Brunmair & Richter (2019); Rohrer et al. (2020)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/37-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-2"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -54,13 +46,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -80,6 +65,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr"
+  ],
   "aufgabe": [
     "prozeduren",
     "konzepte",
@@ -90,12 +82,33 @@
     "verschachtelt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "prozedur-gelaeufig"
   ],
   "nachbedingung": [
     "wissen-konsolidiert",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 40,
+  "gruppeMin": 1,
+  "gruppeMax": 300,
+  "vorbereitungMin": 25,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Beim geblockten Üben erkennen Lernende das Verfahren nur an der Überschrift und scheitern in gemischten Klassenarbeiten.",
+  "durchfuehrung": [
+    "Grundverfahren zuvor jeweils einzeln einführen",
+    "Gemischtes Aufgabenblatt ohne Kapitelüberschriften bearbeiten lassen",
+    "Vor dem Rechnen/Lösen jeweils die Verfahrenswahl begründen",
+    "Verwechslungsfehler gezielt besprechen"
   ],
   "kernkomponente": [
     {
@@ -111,29 +124,11 @@
       "name": "Klärung der Unterscheidungsmerkmale"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 40,
-  "problem": "Beim geblockten Üben erkennen Lernende das Verfahren nur an der Überschrift und scheitern in gemischten Klassenarbeiten.",
-  "durchfuehrung": [
-    "Grundverfahren zuvor jeweils einzeln einführen",
-    "Gemischtes Aufgabenblatt ohne Kapitelüberschriften bearbeiten lassen",
-    "Vor dem Rechnen/Lösen jeweils die Verfahrenswahl begründen",
-    "Verwechslungsfehler gezielt besprechen"
-  ],
   "material": [
     "Gemischte Übungsaufgaben mit Lösungsweg"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 300,
-  "vorbereitungMin": 25,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Gemischte Wochen-Rückblicksaufgaben"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/37-4",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-2"
   ],
   "hinweis": "Fühlt sich für Lernende zunächst anstrengender an („desirable difficulty“), steigert aber die spätere Unterscheidungsfähigkeit.",
   "qualitaetsrisiko": [
@@ -149,24 +144,20 @@
       "umstritten": "Für Vokabeln und stark unähnliche Aufgaben deutlich schwächer"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Interleaving",
+      "url": "https://de.wikipedia.org/wiki/Interleaving",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Brunmair & Richter (2019); Rohrer et al. (2020)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.6,
     "y": 2
-  },
-  "schriftbedarf": [
-    "liest"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

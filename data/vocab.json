@@ -2398,19 +2398,12 @@
     {
       "feld": "lernzielniveau",
       "wfeld": "lernziele",
-      "art": "beschreibung",
-      "wirkung": "ordnet",
-      "grundlage": "S"
-    },
-    {
-      "feld": "dqr",
-      "wfeld": "lernende",
       "art": "eignung",
-      "situation": [
-        "bildungsstufe"
-      ],
       "wirkung": "ordnet",
-      "grundlage": "S"
+      "grundlage": "S",
+      "situation": [
+        "lernzielniveau"
+      ]
     }
   ],
   "wfelder": [

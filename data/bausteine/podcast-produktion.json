@@ -1,8 +1,6 @@
 {
-  "status": "entwurf",
   "kennung": "podcast-produktion",
   "name": "Lern-Podcast selbst produzieren",
-  "kurzbeschreibung": "Audiobasierte Produktionsmethode, bei der Lernende in Kleingruppen eine kurze fachliche Radiosendung, ein Experteninterview oder eine Debattenfolge skripten, aufnehmen und als Hörbeitrag veröffentlichen.",
   "alternativname": [
     "Schüler-Podcast",
     "Audio-Reportage",
@@ -10,6 +8,8 @@
     "Podcast",
     "Podcast-Projekt"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Audiobasierte Produktionsmethode, bei der Lernende in Kleingruppen eine kurze fachliche Radiosendung, ein Experteninterview oder eine Debattenfolge skripten, aufnehmen und als Hörbeitrag veröffentlichen.",
   "piktogramm": "digital",
   "ansatz": [
     "kreativ",
@@ -21,19 +21,8 @@
     "sprachen",
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Podcast",
-      "url": "https://de.wikipedia.org/wiki/Podcast",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Lehrerfortbildung BW: Methodensammlung digitales Lernen",
-      "url": "https://lehrerfortbildung-bw.de/st_digital/elearning/methodensammlung/",
-      "quelltyp": "oer",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-5"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -63,12 +52,6 @@
     "makro",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-kooperativ"
@@ -87,6 +70,12 @@
     "feedbackgeber",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "authentisch",
@@ -96,9 +85,32 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "dauerMin": 45,
+  "dauerMax": 135,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 20,
+  "technik": "t-geteilt",
+  "internet": false,
+  "problem": "Schriftliche Ausarbeitungen allein trainieren adressatengerechtes mündliches Erklären und Argumentieren kaum.",
+  "durchfuehrung": [
+    "Zielgruppe, Länge (2–4 Minuten) und Format (z. B. Interview oder 2-Personen-Talk) festlegen",
+    "Inhalte recherchieren, Gliederung und Moderationsskript entwerfen",
+    "Beitrag in ruhiger Ecke mit Aufnahmegerät oder Tablet einsprechen und ggf. kurz schneiden",
+    "Podcasts gegenseitig anhören (z. B. als Hörstationen) und fachliches Feedback geben"
   ],
   "kernkomponente": [
     {
@@ -114,30 +126,13 @@
       "name": "Kriteriengeleitetes Anhören und Rückmelden im Kurs"
     }
   ],
-  "dauerMin": 45,
-  "dauerMax": 135,
-  "problem": "Schriftliche Ausarbeitungen allein trainieren adressatengerechtes mündliches Erklären und Argumentieren kaum.",
-  "durchfuehrung": [
-    "Zielgruppe, Länge (2–4 Minuten) und Format (z. B. Interview oder 2-Personen-Talk) festlegen",
-    "Inhalte recherchieren, Gliederung und Moderationsskript entwerfen",
-    "Beitrag in ruhiger Ecke mit Aufnahmegerät oder Tablet einsprechen und ggf. kurz schneiden",
-    "Podcasts gegenseitig anhören (z. B. als Hörstationen) und fachliches Feedback geben"
-  ],
   "material": [
     "Aufnahmegerät / Tablet / Smartphone",
     "Redaktions- und Skriptvorlage"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 30,
-  "vorbereitungMin": 20,
-  "technik": "t-geteilt",
-  "internet": false,
   "variante": [
     "Fiktives historisches Interview im Geschichtsunterricht",
     "Fremdsprachen-Podcast als Sprechprüfungsvorbereitung"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-5"
   ],
   "hinweis": "Senkt die Hürde gegenüber Video-Aufnahmen, da niemand vor der Kamera stehen muss (auch datenschutzfreundlicher).",
   "qualitaetsrisiko": [
@@ -151,27 +146,22 @@
       "geltung": "Sekundarstufe, Fremdsprachen und Hochschule"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Podcast",
+      "url": "https://de.wikipedia.org/wiki/Podcast",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Lehrerfortbildung BW: Methodensammlung digitales Lernen",
+      "url": "https://lehrerfortbildung-bw.de/st_digital/elearning/methodensammlung/",
+      "quelltyp": "oer",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.4,
     "y": 2.45
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "teamMin": 2,
-  "teamMax": 4
+  }
 }

@@ -1,12 +1,12 @@
 {
   "kennung": "training-sozialer-fertigkeiten",
   "name": "Training sozialer Fertigkeiten",
-  "kurzbeschreibung": "In kurzen, wiederkehrenden Einheiten lernt die Klasse je eine soziale Fertigkeit wie Zuhören, um Hilfe bitten oder Kritik äußern: benennen, vormachen, im Rollenspiel üben und im Unterricht anwenden.",
   "alternativname": [
     "Sozialtraining",
     "Social-Skills-Training"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "In kurzen, wiederkehrenden Einheiten lernt die Klasse je eine soziale Fertigkeit wie Zuhören, um Hilfe bitten oder Kritik äußern: benennen, vormachen, im Rollenspiel üben und im Unterricht anwenden.",
   "piktogramm": "rolle",
   "ansatz": [
     "instruktion",
@@ -14,13 +14,6 @@
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "termineMin": 2,
-  "quellen": [
-    {
-      "titel": "Durlak et al. (2011): The impact of enhancing students’ social and emotional learning. Child Development 82(1)",
-      "quelltyp": "fachliteratur"
-    }
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -50,13 +43,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "unmittelbar",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "partner",
@@ -75,6 +61,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "einstellungen",
     "afb1",
@@ -85,9 +78,34 @@
     "instruktion-vor-problem",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "prozedur-gelaeufig"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 360,
+  "gruppeMin": 4,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 20,
+  "termineMin": 2,
+  "raumhinweis": "Fläche für kurze Rollenspiele zu zweit",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Gruppenarbeit scheitert oft nicht am Fach, sondern daran, dass Lernende nicht wissen, wie sie zuhören, nachfragen oder Kritik äußern.",
+  "durchfuehrung": [
+    "Fertigkeit benennen und in zwei bis vier sichtbare Schritte zerlegen, etwa Blickkontakt, ausreden lassen, nachfragen",
+    "Lehrkraft macht die Fertigkeit vor, dazu ein Gegenbeispiel",
+    "Paare üben in kurzen Rollenspielen und geben sich Rückmeldung zu den Schritten",
+    "Anwendung in der nächsten Gruppenarbeit vereinbaren",
+    "In der folgenden Einheit auswerten und die nächste Fertigkeit einführen"
   ],
   "kernkomponente": [
     {
@@ -103,28 +121,10 @@
       "name": "Anwendung im Unterricht und Auswertung über mehrere Wochen"
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 360,
-  "problem": "Gruppenarbeit scheitert oft nicht am Fach, sondern daran, dass Lernende nicht wissen, wie sie zuhören, nachfragen oder Kritik äußern.",
-  "durchfuehrung": [
-    "Fertigkeit benennen und in zwei bis vier sichtbare Schritte zerlegen, etwa Blickkontakt, ausreden lassen, nachfragen",
-    "Lehrkraft macht die Fertigkeit vor, dazu ein Gegenbeispiel",
-    "Paare üben in kurzen Rollenspielen und geben sich Rückmeldung zu den Schritten",
-    "Anwendung in der nächsten Gruppenarbeit vereinbaren",
-    "In der folgenden Einheit auswerten und die nächste Fertigkeit einführen"
-  ],
   "material": [
     "Karte mit den Schritten der Fertigkeit",
     "Kurze Situationen für Rollenspiele"
   ],
-  "raumhinweis": "Fläche für kurze Rollenspiele zu zweit",
-  "gruppeMin": 4,
-  "gruppeMax": 35,
-  "teamMin": 2,
-  "teamMax": 2,
-  "vorbereitungMin": 20,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Als Teil eines Programms zum sozialen Lernen über ein Schuljahr"
   ],
@@ -143,23 +143,14 @@
       "umstritten": "Die Wirkung hängt an der Umsetzung; Abweichungen vom geprüften Programm sind häufig (Durlak & DuPre 2008)"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Durlak et al. (2011): The impact of enhancing students’ social and emotional learning. Child Development 82(1)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.68,
     "y": 1.93
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

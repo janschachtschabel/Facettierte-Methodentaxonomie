@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "peer-instruction",
   "name": "Peer Instruction (nach Mazur)",
-  "kurzbeschreibung": "Nach einer konzeptuellen Abstimmungsfrage überzeugen Lernende sich paarweise von ihren Begründungen und stimmen erneut ab, bevor die Lehrkraft klärt.",
   "alternativname": [
     "Peer Instruction",
     "ConceptTest-Methode"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Nach einer konzeptuellen Abstimmungsfrage überzeugen Lernende sich paarweise von ihren Begründungen und stimmen erneut ab, bevor die Lehrkraft klärt.",
   "piktogramm": "quiz",
   "ansatz": [
     "kooperativ",
@@ -16,17 +16,10 @@
     "mathe-informatik",
     "nawi-technik"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Peer Instruction",
-      "url": "https://de.wikipedia.org/wiki/Peer_Instruction",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Crouch & Mazur (2001): American Journal of Physics",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-10"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -57,16 +50,6 @@
     "mikro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "system",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ",
-    "diagnostisch",
-    "fb-elaboriert"
-  ],
   "interaktion": [
     "einzel",
     "partner",
@@ -86,13 +69,27 @@
     "instrukteur",
     "werkzeug"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "system",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ",
+    "diagnostisch",
+    "fb-elaboriert"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
     "afb3",
     "wohlstrukturiert"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -101,6 +98,22 @@
     "konzept-gesichert",
     "lernstand-diagnostiziert",
     "problem-erschlossen"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 15,
+  "gruppeMin": 6,
+  "gruppeMax": 300,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 30,
+  "technik": "t-projektion",
+  "internet": false,
+  "problem": "Fehlvorstellungen bleiben nach Erklärungen verborgen und werden erst in Prüfungen sichtbar.",
+  "durchfuehrung": [
+    "Konzeptfrage mit typischen Fehlkonzepten als Antwortoptionen stellen",
+    "Alle stimmen individuell ab (Karten oder Abstimmungstool)",
+    "Bei gemischtem Ergebnis (30–70 % richtig) 2–3 min im Tandem begründen",
+    "Erneut abstimmen und Ergebnis im Plenum fachlich klären"
   ],
   "kernkomponente": [
     {
@@ -120,33 +133,12 @@
       "name": "Zweit-Abstimmung und Klärung"
     }
   ],
-  "dauerMin": 8,
-  "dauerMax": 15,
-  "problem": "Fehlvorstellungen bleiben nach Erklärungen verborgen und werden erst in Prüfungen sichtbar.",
-  "durchfuehrung": [
-    "Konzeptfrage mit typischen Fehlkonzepten als Antwortoptionen stellen",
-    "Alle stimmen individuell ab (Karten oder Abstimmungstool)",
-    "Bei gemischtem Ergebnis (30–70 % richtig) 2–3 min im Tandem begründen",
-    "Erneut abstimmen und Ergebnis im Plenum fachlich klären"
-  ],
   "material": [
     "Ausgearbeitete Konzeptfragen",
     "Abstimmungskarten oder digitales Voting-Tool"
   ],
-  "gruppeMin": 6,
-  "gruppeMax": 300,
-  "teamMin": 2,
-  "teamMax": 2,
-  "vorbereitungMin": 30,
-  "technik": "t-projektion",
-  "internet": false,
   "variante": [
     "Analog mit farbigen A/B/C/D-Karten statt digitalem Clicker"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-10"
   ],
   "hinweis": "Funktioniert auch in sehr großen Hörsälen; die Qualität der Konzeptfrage entscheidet.",
   "qualitaetsrisiko": [
@@ -161,23 +153,20 @@
       "geltung": "Überwiegend Hochschule MINT, international; auch in der gymnasialen Oberstufe erprobt"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Peer Instruction",
+      "url": "https://de.wikipedia.org/wiki/Peer_Instruction",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Crouch & Mazur (2001): American Journal of Physics",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.68,
     "y": 2.85
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "analysieren"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

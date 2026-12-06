@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "sos-modell",
   "name": "SOS-Modell (Sammeln – Ordnen – Systematisieren)",
-  "kurzbeschreibung": "Induktive Drei-Schritt-Methode zur Regel- und Musterentdeckung: Lernende sammeln authentische Beispiele, ordnen sie nach Gemeinsamkeiten und formulieren daraus eigenständig die zugrunde liegende Regel.",
   "alternativname": [
     "S-O-S-Modell",
     "Sammeln – Ordnen – Systematisieren",
     "Induktive Regelentdeckung"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Induktive Drei-Schritt-Methode zur Regel- und Musterentdeckung: Lernende sammeln authentische Beispiele, ordnen sie nach Gemeinsamkeiten und formulieren daraus eigenständig die zugrunde liegende Regel.",
   "piktogramm": "experiment",
   "ansatz": [
     "forschend",
@@ -17,17 +17,7 @@
     "mathe-informatik",
     "sprachen"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch-Lernen: S-O-S-Modell (Sammeln – Ordnen – Systematisieren)",
-      "url": "https://deutsch-lernen.zum.de/wiki/S-O-S-Modell",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
-  ],
+  "spezialisiert": true,
   "reichweite": "r2",
   "lernfunktion": [
     "erwerb",
@@ -53,12 +43,6 @@
     "diff-inhalt",
     "mikro"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "formativ",
-    "aufgabenebene"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-kooperativ",
@@ -76,6 +60,12 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "formativ",
+    "aufgabenebene"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -84,12 +74,46 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "erstwissen-ungesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das formalisierte SOS-Analysemodell überfordert Grundschulkinder.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 20,
+  "dauerMax": 35,
+  "gruppeMin": 2,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 3,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Regulärer Klassenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Abstrakt vorgegebene Grammatik-, Rechtschreib- oder Fachregeln werden oft auswendig gelernt, aber nicht durchdrungen; die gezielte Beispielanalyse macht Regelmäßigkeiten selbst sichtbar.",
+  "durchfuehrung": [
+    "Sammeln: Lernende untersuchen einen kurzen Text oder Datensatz und markieren alle relevanten Formen/Fälle",
+    "Ordnen: In Partner- oder Kleingruppenarbeit werden die gesammelten Fälle in einer Tabelle nach gemeinsamen Merkmalen gruppiert",
+    "Systematisieren: Gruppen formulieren eine eigene Regel-Hypothese („Immer wenn …, dann …“)",
+    "Plenumssicherung: Lehrkraft gleicht die Hypothesen mit der kanonischen Fachregel ab, klärt Ausnahmen und lässt die Regel an 2–3 neuen Fällen testen"
   ],
   "kernkomponente": [
     {
@@ -105,27 +129,10 @@
       "name": "Systematisieren (S): Regelformulierung, Fachbegriffszuordnung und Gegenprüfung an neuen Beispielen"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 35,
-  "problem": "Abstrakt vorgegebene Grammatik-, Rechtschreib- oder Fachregeln werden oft auswendig gelernt, aber nicht durchdrungen; die gezielte Beispielanalyse macht Regelmäßigkeiten selbst sichtbar.",
-  "durchfuehrung": [
-    "Sammeln: Lernende untersuchen einen kurzen Text oder Datensatz und markieren alle relevanten Formen/Fälle",
-    "Ordnen: In Partner- oder Kleingruppenarbeit werden die gesammelten Fälle in einer Tabelle nach gemeinsamen Merkmalen gruppiert",
-    "Systematisieren: Gruppen formulieren eine eigene Regel-Hypothese („Immer wenn …, dann …“)",
-    "Plenumssicherung: Lehrkraft gleicht die Hypothesen mit der kanonischen Fachregel ab, klärt Ausnahmen und lässt die Regel an 2–3 neuen Fällen testen"
-  ],
   "material": [
     "Kurzer Beispieltext oder vorbereitete Beispielkarten",
     "Sortiertabelle / Markierstifte"
   ],
-  "raumhinweis": "Regulärer Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 32,
-  "teamMin": 2,
-  "teamMax": 3,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Übertragung auf Mathematik/Naturwissenschaften (Gesetzmäßigkeiten aus Beispielfällen ableiten)",
     "Differenzierte Beispielsätze mit farblichen Hinweisankern für Basisgruppen"
@@ -143,31 +150,16 @@
       "geltung": "Sprach-, Grammatik-, Rechtschreib- und MINT-Unterricht bei sorgfältiger Beispielauswahl und expliziter Abschlusssicherung"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch-Lernen: S-O-S-Modell (Sammeln – Ordnen – Systematisieren)",
+      "url": "https://deutsch-lernen.zum.de/wiki/S-O-S-Modell",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.44,
     "y": 2.4
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Das formalisierte SOS-Analysemodell überfordert Grundschulkinder.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

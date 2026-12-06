@@ -1,12 +1,12 @@
 {
   "kennung": "station-rotation-blended",
   "name": "Station-Rotation-Modell",
-  "kurzbeschreibung": "Zeitlich getakteter Wechsel zwischen drei Lernstationen: kleingruppenorientierte Lehrkraft-Instruktion, kollaborative Anwendung und adaptives digitales Online-Lernen.",
   "alternativname": [
     "Blended Station Rotation",
     "Rotationsmodell Blended Learning"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Zeitlich getakteter Wechsel zwischen drei Lernstationen: kleingruppenorientierte Lehrkraft-Instruktion, kollaborative Anwendung und adaptives digitales Online-Lernen.",
   "piktogramm": "stationen",
   "ansatz": [
     "digital-ki",
@@ -15,6 +15,11 @@
   ],
   "fachbereich": [
     "uebergreifend"
+  ],
+  "kategorie": [
+    "blended",
+    "differenzierung",
+    "stationen"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -47,11 +52,6 @@
     "diff-prozess",
     "diff-inhalt"
   ],
-  "feedback": [
-    "system",
-    "formativ",
-    "peer"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "einzel",
@@ -70,12 +70,21 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "system",
+    "formativ",
+    "peer"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren"
   ],
   "sequenz": [
     "geblockt"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
   ],
   "vorbedingung": [
     "vorwissen-aktiviert"
@@ -84,6 +93,23 @@
     "konzept-gesichert",
     "prozedur-gelaeufig",
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 60,
+  "dauerMax": 135,
+  "gruppeMin": 9,
+  "gruppeMax": 36,
+  "teamMin": 3,
+  "teamMax": 12,
+  "vorbereitungMin": 30,
+  "raumhinweis": "Klassenraum mit 3 Zonen",
+  "technik": "t-geteilt",
+  "internet": true,
+  "problem": "In großen heterogenen Klassen fehlt bei reinem Plenumsunterricht Zeit für gezielte Kleingruppenförderung.",
+  "durchfuehrung": [
+    "Klasse in drei leistungshomogene oder gemischte Rotationsteams einteilen.",
+    "Station 1 (Lehrkraft-Tisch): Direkte, bedarfsgerechte Instruktion und Klärung von Fehlkonzepten.",
+    "Station 2 (Digital/OER): Interaktive Übungen, Erklärvideos oder adaptive Aufgaben.",
+    "Station 3 (Kollaborativ): Anwendungs- oder Transferaufgabe im Team; Wechsel alle 15–20 Minuten."
   ],
   "kernkomponente": [
     {
@@ -95,32 +121,10 @@
       "name": "Adaptives Online-/OER-Training mit direkter Rückmeldung"
     }
   ],
-  "dauerMin": 60,
-  "dauerMax": 135,
-  "problem": "In großen heterogenen Klassen fehlt bei reinem Plenumsunterricht Zeit für gezielte Kleingruppenförderung.",
-  "durchfuehrung": [
-    "Klasse in drei leistungshomogene oder gemischte Rotationsteams einteilen.",
-    "Station 1 (Lehrkraft-Tisch): Direkte, bedarfsgerechte Instruktion und Klärung von Fehlkonzepten.",
-    "Station 2 (Digital/OER): Interaktive Übungen, Erklärvideos oder adaptive Aufgaben.",
-    "Station 3 (Kollaborativ): Anwendungs- oder Transferaufgabe im Team; Wechsel alle 15–20 Minuten."
-  ],
   "material": [
     "Klassensatz Teil-Endgeräte (1/3 reicht!)",
     "OER-/Übungslinks",
     "Stationskarten"
-  ],
-  "raumhinweis": "Klassenraum mit 3 Zonen",
-  "gruppeMin": 9,
-  "gruppeMax": 36,
-  "teamMin": 3,
-  "teamMax": 12,
-  "vorbereitungMin": 30,
-  "technik": "t-geteilt",
-  "internet": true,
-  "kategorie": [
-    "blended",
-    "differenzierung",
-    "stationen"
   ],
   "qualitaetsrisiko": [
     "Unklare Übergangsroutinen kosten wertvolle Lernzeit beim Stationswechsel."
@@ -145,18 +149,5 @@
   "plot": {
     "x": 0.44,
     "y": 2.28
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

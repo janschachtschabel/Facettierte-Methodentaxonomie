@@ -1,7 +1,6 @@
 {
   "kennung": "stationenlernen",
   "name": "Offenes Stationenlernen",
-  "kurzbeschreibung": "Selbstgesteuertes Üben und Vertiefen an Pflicht- und Wahlstationen mit Laufzettel und Selbstkontrolle im eigenen Tempo.",
   "alternativname": [
     "Lernzirkel",
     "Stationenarbeit",
@@ -11,6 +10,7 @@
     "Experimentierzirkel"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Selbstgesteuertes Üben und Vertiefen an Pflicht- und Wahlstationen mit Laufzettel und Selbstkontrolle im eigenen Tempo.",
   "piktogramm": "stationen",
   "ansatz": [
     "offen",
@@ -19,13 +19,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Lernen an Stationen",
-      "url": "https://de.wikipedia.org/wiki/Lernen_an_Stationen",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/113-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/311-4"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -54,9 +50,6 @@
     "diff-inhalt",
     "diff-tempo"
   ],
-  "feedback": [
-    "selbstkontrolle"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -74,6 +67,9 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle"
+  ],
   "aufgabe": [
     "prozeduren",
     "fakten",
@@ -83,11 +79,35 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 270,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "teamMin": 1,
+  "teamMax": 2,
+  "vorbereitungMin": 180,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Platz für Stationstische",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Unterschiedliches Lerntempo macht gemeinsames Üben im Gleichschritt ineffizient.",
+  "durchfuehrung": [
+    "Stationen und Laufzettel erklären",
+    "Pflicht- und Wahlstationen in eigener Reihenfolge bearbeiten",
+    "An jeder Station selbst kontrollieren",
+    "Gemeinsam auswerten"
   ],
   "kernkomponente": [
     {
@@ -115,33 +135,12 @@
       "pflicht": true
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 270,
-  "problem": "Unterschiedliches Lerntempo macht gemeinsames Üben im Gleichschritt ineffizient.",
-  "durchfuehrung": [
-    "Stationen und Laufzettel erklären",
-    "Pflicht- und Wahlstationen in eigener Reihenfolge bearbeiten",
-    "An jeder Station selbst kontrollieren",
-    "Gemeinsam auswerten"
-  ],
   "material": [
     "Stationsmaterial mit Lösungen",
     "Laufzettel"
   ],
-  "raumhinweis": "Platz für Stationstische",
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "vorbereitungMin": 180,
-  "technik": "t-keine",
-  "internet": false,
-  "teamMin": 1,
-  "teamMax": 2,
   "variante": [
     "Lerntheke"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/113-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/311-4"
   ],
   "hinweis": "Selbstregulation und klare Aufträge nötig.",
   "qualitaetsrisiko": [
@@ -156,24 +155,16 @@
       "geltung": "Deutschland, Grundschule; Übersichtsbeitrag"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Lernen an Stationen",
+      "url": "https://de.wikipedia.org/wiki/Lernen_an_Stationen",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.35,
     "y": 0.95
-  },
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

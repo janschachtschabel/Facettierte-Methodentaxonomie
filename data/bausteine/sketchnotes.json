@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "sketchnotes",
   "name": "Sketchnotes (Visuelle Notizen)",
-  "kurzbeschreibung": "Lernende verarbeiten Vorträge, Texte oder Themen aktiv, indem sie Schlüsselbegriffe mit einfachen Skizzen, Pfeilen und Containern zu einer visuellen Übersicht verbinden.",
   "alternativname": [
     "Visuelle Notizen",
     "Graphic Recording (Schüler)"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende verarbeiten Vorträge, Texte oder Themen aktiv, indem sie Schlüsselbegriffe mit einfachen Skizzen, Pfeilen und Containern zu einer visuellen Übersicht verbinden.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -16,17 +16,9 @@
     "aesthetik",
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Sketchnotes",
-      "url": "https://de.wikipedia.org/wiki/Sketchnotes",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Wammes, Meade & Fernandes (2016): The drawing effect",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-2"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -54,10 +46,6 @@
     "diff-produkt",
     "udl"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "peer"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -76,17 +64,38 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "peer"
+  ],
   "aufgabe": [
     "konzepte",
     "fakten",
     "afb2"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "konzept-gesichert"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 300,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Wortwörtliches Abschreiben erzeugt wenig gedankliche Durchdringung und geringe Behaltensleistung.",
+  "durchfuehrung": [
+    "Grundelemente (Container, Pfeile, einfache Symbole) kurz einführen",
+    "Inhalt in eigene Sketchnote übersetzen (ohne künstlerischen Anspruch)",
+    "Sketchnotes im Tandem gegenseitig erklären und fehlende Zusammenhänge ergänzen"
   ],
   "kernkomponente": [
     {
@@ -102,28 +111,11 @@
       "name": "Erklären der eigenen Sketchnote im Tandem"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Wortwörtliches Abschreiben erzeugt wenig gedankliche Durchdringung und geringe Behaltensleistung.",
-  "durchfuehrung": [
-    "Grundelemente (Container, Pfeile, einfache Symbole) kurz einführen",
-    "Inhalt in eigene Sketchnote übersetzen (ohne künstlerischen Anspruch)",
-    "Sketchnotes im Tandem gegenseitig erklären und fehlende Zusammenhänge ergänzen"
-  ],
   "material": [
     "Blankopapier, Fineliner, ein Akzentmarker (oder Tablet mit Stift)"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 300,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Gemeinsame Tafel-Sketchnote zur Stundensicherung"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-4",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-2"
   ],
   "hinweis": "Es zählt die fachliche Übersetzungsleistung, nicht zeichnerisches Talent.",
   "qualitaetsrisiko": [
@@ -138,22 +130,20 @@
       "geltung": "Schule und Hochschule, überwiegend MINT/Psychologie; Wirkung sinkt bei zu hohem Zeichenaufwand"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Sketchnotes",
+      "url": "https://de.wikipedia.org/wiki/Sketchnotes",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wammes, Meade & Fernandes (2016): The drawing effect",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.46,
     "y": 2.2
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

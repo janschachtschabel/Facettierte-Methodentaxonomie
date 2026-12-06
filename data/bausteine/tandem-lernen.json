@@ -1,7 +1,12 @@
 {
   "kennung": "tandem-lernen",
   "name": "Tandem-Sprachlernen",
+  "alternativname": [
+    "Sprachtandem",
+    "Lern-Tandem"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Zwei Lernende mit unterschiedlichen Erstsprachen oder Stärken unterstützen sich wechselseitig zu gleichen Zeitanteilen beim authentischen Sprechen.",
   "piktogramm": "kooperativ",
   "ansatz": [
     "kooperativ"
@@ -23,41 +28,11 @@
     "20090",
     "28002"
   ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Zwei Lernende mit unterschiedlichen Erstsprachen oder Stärken unterstützen sich wechselseitig zu gleichen Zeitanteilen beim authentischen Sprechen.",
-  "alternativname": [
-    "Sprachtandem",
-    "Lern-Tandem"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 30,
-  "dauerMax": 60,
-  "problem": "Authentische Sprach- oder Fachpraxis kommt im Großplenum kaum zustande.",
-  "durchfuehrung": [
-    "Gemeinsames Gesprächsthema und Feedback-Wunsch klären",
-    "Erste Hälfte konsequent in Zielsprache/Rolle A arbeiten",
-    "Zweite Hälfte konsequent in Zielsprache/Rolle B wechseln",
-    "Neue Begriffe und Korrekturen kurz notieren"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 40,
-  "teamMin": 2,
-  "teamMax": 2,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "anwendung",
     "konsolidierung"
@@ -82,14 +57,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner"
   ],
@@ -105,12 +72,58 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 60,
+  "gruppeMin": 2,
+  "gruppeMax": 40,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Authentische Sprach- oder Fachpraxis kommt im Großplenum kaum zustande.",
+  "durchfuehrung": [
+    "Gemeinsames Gesprächsthema und Feedback-Wunsch klären",
+    "Erste Hälfte konsequent in Zielsprache/Rolle A arbeiten",
+    "Zweite Hälfte konsequent in Zielsprache/Rolle B wechseln",
+    "Neue Begriffe und Korrekturen kurz notieren"
   ],
   "kernkomponente": [
     {
@@ -122,10 +135,15 @@
       "name": "Eigene Lernziele und vereinbarte Korrekturregeln"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Ausweichen in die stärkere gemeinsame Sprache"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -146,32 +164,5 @@
   "plot": {
     "x": 0.56,
     "y": 2.78
-  },
-  "aufgabe": [
-    "prozeduren",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "anwenden",
-    "analysieren"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

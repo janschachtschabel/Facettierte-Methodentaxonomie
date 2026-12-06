@@ -1,7 +1,12 @@
 {
   "kennung": "peer-assessment",
   "name": "Kriteriengeleitetes Peer Assessment",
+  "alternativname": [
+    "Peer-Bewertung",
+    "Schüler-Begutachtung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende begutachten Arbeitsergebnisse von Mitschüler:innen anhand klarer Qualitätskriterien und geben konkrete Überarbeitungshinweise.",
   "piktogramm": "feedback",
   "ansatz": [
     "diagnose-feedback",
@@ -10,36 +15,13 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Lernende begutachten Arbeitsergebnisse von Mitschüler:innen anhand klarer Qualitätskriterien und geben konkrete Überarbeitungshinweise.",
-  "alternativname": [
-    "Peer-Bewertung",
-    "Schüler-Begutachtung"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 40,
-  "problem": "Lehrkräfte können nicht jedes Zwischenprodukt sofort ausführlich kommentieren; zudem schärft Bewerten das eigene Qualitätsverständnis.",
-  "durchfuehrung": [
-    "Bewertungskriterien gemeinsam am Musterbeispiel kalibrieren",
-    "Peer-Produkte kriteriengeleitet prüfen und konkret kommentieren",
-    "Eigene Arbeit auf Basis des Feedbacks überarbeiten"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-2",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "diagnose",
     "metakognition"
@@ -65,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar",
-    "prozessebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-kooperativ"
@@ -88,12 +62,62 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "prozessebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Formalisiertes Peer-Assessment mit Bewertungskriterien überfordert die Grundschule.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 20,
+  "dauerMax": 40,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lehrkräfte können nicht jedes Zwischenprodukt sofort ausführlich kommentieren; zudem schärft Bewerten das eigene Qualitätsverständnis.",
+  "durchfuehrung": [
+    "Bewertungskriterien gemeinsam am Musterbeispiel kalibrieren",
+    "Peer-Produkte kriteriengeleitet prüfen und konkret kommentieren",
+    "Eigene Arbeit auf Basis des Feedbacks überarbeiten"
   ],
   "kernkomponente": [
     {
@@ -105,11 +129,16 @@
       "name": "Verbindliche Überarbeitungszeit nach dem Feedback"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Unpräzises oder sozial gefärbtes Urteil ohne vorheriges Kriterientraining",
     "Ausbleibender Lerneffekt, wenn keine Überarbeitungszeit nach dem Feedback folgt"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "B",
@@ -131,42 +160,5 @@
   "plot": {
     "x": 0.56,
     "y": 2.64
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true,
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Formalisiertes Peer-Assessment mit Bewertungskriterien überfordert die Grundschule.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 2,
-  "teamMax": 4
+  }
 }

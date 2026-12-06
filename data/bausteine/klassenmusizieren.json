@@ -1,12 +1,12 @@
 {
   "kennung": "klassenmusizieren",
   "name": "Klassenmusizieren",
-  "kurzbeschreibung": "Die ganze Klasse spielt ein Stück gemeinsam auf Klasseninstrumenten, mit Stimme und Körper, in verteilten Stimmen unterschiedlicher Schwierigkeit, angeleitet von der Lehrkraft.",
   "alternativname": [
     "Musizieren im Klassenverband",
     "Klassenensemble"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Die ganze Klasse spielt ein Stück gemeinsam auf Klasseninstrumenten, mit Stimme und Körper, in verteilten Stimmen unterschiedlicher Schwierigkeit, angeleitet von der Lehrkraft.",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung",
@@ -17,16 +17,6 @@
   ],
   "faecher": [
     "420"
-  ],
-  "raumbedarf": [
-    "fachausstattung"
-  ],
-  "fachausstattungArt": "musik",
-  "quellen": [
-    {
-      "titel": "Sala & Gobet (2020): Cognitive and academic benefits of music training with children. Memory & Cognition 48",
-      "quelltyp": "fachliteratur"
-    }
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -55,12 +45,6 @@
     "makro",
     "diff-inhalt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "kleingruppe-kooperativ"
@@ -78,6 +62,12 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ"
+  ],
   "aufgabe": [
     "psychomotorik",
     "prozeduren",
@@ -88,9 +78,36 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "prozedur-gelaeufig"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 8,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 30,
+  "raumbedarf": [
+    "fachausstattung"
+  ],
+  "fachausstattungArt": "musik",
+  "raumhinweis": "Musikraum mit Klasseninstrumenten",
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Gehörschutz-/Lautstärkeregeln beachten und geordnete Instrumentenausgabe begleiten.",
+  "problem": "Musikalische Fertigkeiten entstehen im eigenen Musizieren; im Einzelunterricht ist das für eine ganze Klasse nicht möglich.",
+  "durchfuehrung": [
+    "Stück wählen und Stimmen unterschiedlicher Schwierigkeit verteilen",
+    "Stimmen in Gruppen vormachen und abschnittsweise einüben",
+    "Stimmen schrittweise zusammenführen, zunächst langsam",
+    "Das Stück als Ganzes spielen und kurz besprechen, was schon trägt und was noch geübt wird"
   ],
   "kernkomponente": [
     {
@@ -102,25 +119,10 @@
       "name": "Gemeinsames Spiel der ganzen Klasse"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Musikalische Fertigkeiten entstehen im eigenen Musizieren; im Einzelunterricht ist das für eine ganze Klasse nicht möglich.",
-  "durchfuehrung": [
-    "Stück wählen und Stimmen unterschiedlicher Schwierigkeit verteilen",
-    "Stimmen in Gruppen vormachen und abschnittsweise einüben",
-    "Stimmen schrittweise zusammenführen, zunächst langsam",
-    "Das Stück als Ganzes spielen und kurz besprechen, was schon trägt und was noch geübt wird"
-  ],
   "material": [
     "Klasseninstrumente",
     "Stimmenblätter oder Spielkarten"
   ],
-  "raumhinweis": "Musikraum mit Klasseninstrumenten",
-  "gruppeMin": 8,
-  "gruppeMax": 35,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Nur mit Stimme und Bodypercussion, ohne Instrumente",
     "Als Bläser- oder Streicherklasse über ein oder mehrere Schuljahre"
@@ -138,25 +140,14 @@
       "geltung": "Musikunterricht; Angabe „fachintern wenig untersucht; Eigenwert“ aus dem Regelsatz der FMT 2.0"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Sala & Gobet (2020): Cognitive and academic benefits of music training with children. Memory & Cognition 48",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.68,
     "y": 1.93
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "anwenden",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "betreuungshinweis": "Gehörschutz-/Lautstärkeregeln beachten und geordnete Instrumentenausgabe begleiten.",
-  "teamMin": 3,
-  "teamMax": 5
+  }
 }

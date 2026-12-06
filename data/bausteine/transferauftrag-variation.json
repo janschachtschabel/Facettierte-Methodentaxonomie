@@ -1,7 +1,11 @@
 {
   "kennung": "transferauftrag-variation",
   "name": "Transferauftrag in veränderter Situation",
+  "alternativname": [
+    "Variationsaufgabe praktisch"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Die geübte Fertigkeit wird in einer leicht veränderten Situation angewendet (anderes Gerät, anderer Fall, andere Ausgangslage), ohne neue Anleitung.",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung"
@@ -10,33 +14,10 @@
     "beruf-praxis",
     "nawi-technik"
   ],
-  "kurzbeschreibung": "Die geübte Fertigkeit wird in einer leicht veränderten Situation angewendet (anderes Gerät, anderer Fall, andere Ausgangslage), ohne neue Anleitung.",
-  "alternativname": [
-    "Variationsaufgabe praktisch"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 20,
-  "problem": "Geübte Handgriffe bleiben an die Übungssituation gebunden; ohne Variation zeigt sich nicht, ob sie übertragbar sind.",
-  "durchfuehrung": [
-    "Eine Bedingung gegenüber der Übung ändern (Gerät, Fall, Reihenfolge, Störung)",
-    "Lernende arbeiten allein oder im Tandem ohne neue Anleitung",
-    "Kurz vergleichen: Was war gleich, was musste angepasst werden?"
-  ],
-  "material": [
-    "Variationskarte",
-    "Gerät oder Material in veränderter Form"
-  ],
-  "raumhinweis": "Fachraum, Werkstatt oder Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 30,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "anwendung"
   ],
@@ -63,14 +44,6 @@
     "diff-tempo",
     "diff-inhalt"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -86,6 +59,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "psychomotorik",
     "prozeduren",
@@ -96,11 +77,29 @@
     "instruktion-vor-problem",
     "verschachtelt"
   ],
+  "lernzielniveau": [
+    "anwenden",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "prozedur-gelaeufig"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 30,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Fachraum, Werkstatt oder Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Geübte Handgriffe bleiben an die Übungssituation gebunden; ohne Variation zeigt sich nicht, ob sie übertragbar sind.",
+  "durchfuehrung": [
+    "Eine Bedingung gegenüber der Übung ändern (Gerät, Fall, Reihenfolge, Störung)",
+    "Lernende arbeiten allein oder im Tandem ohne neue Anleitung",
+    "Kurz vergleichen: Was war gleich, was musste angepasst werden?"
   ],
   "kernkomponente": [
     {
@@ -108,16 +107,21 @@
       "name": "Genau eine Bedingung gegenüber der Übung verändert"
     }
   ],
+  "material": [
+    "Variationskarte",
+    "Gerät oder Material in veränderter Form"
+  ],
+  "variante": [],
+  "hinweis": "Ergänzt nach Testreihe 2 der Szenariovorschläge (2026-11-26, Vorschlag S10–S12).",
   "qualitaetsrisiko": [
     "Veränderung zu groß, sodass wieder Anleitung nötig ist"
   ],
-  "hinweis": "Ergänzt nach Testreihe 2 der Szenariovorschläge (2026-11-26, Vorschlag S10–S12).",
   "evidenz": [
     {
       "grad": "B",
+      "evidenzBezug": "prinzip",
       "befund": "Variierte Übung (variable practice) fördert Transfer motorischer und prozeduraler Fertigkeiten gegenüber konstanter Übung.",
       "quelle": "Schmidt & Lee 2019 (Motor Learning and Performance); Shea & Morgan 1979",
-      "evidenzBezug": "prinzip",
       "geltung": "Motorisches und prozedurales Lernen, berufliche Bildung",
       "umstritten": "Für Anfänger kann zu frühe Variation das Erlernen verlangsamen"
     }
@@ -131,19 +135,5 @@
   "plot": {
     "x": 0.33,
     "y": 1.55
-  },
-  "lernzielniveau": [
-    "anwenden",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "unangeleitete-gruppenarbeit",
   "name": "Freie Gruppenarbeit (ohne Rollen- oder Strukturvorgabe)",
-  "kurzbeschreibung": "Offene Kleingruppenphase zu einem Thema ohne feste Rollenverteilung oder kooperatives Skript – Kontrastbaustein zu strukturiertem kooperativem Lernen.",
   "alternativname": [
     "Offene Gruppenphase",
     "Unstrukturierte Gruppenarbeit"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Offene Kleingruppenphase zu einem Thema ohne feste Rollenverteilung oder kooperatives Skript – Kontrastbaustein zu strukturiertem kooperativem Lernen.",
   "piktogramm": "gruppen",
   "ansatz": [
     "offen",
@@ -15,13 +15,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Gruppenunterricht",
-      "url": "https://de.wikipedia.org/wiki/Gruppenunterricht",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -48,9 +43,6 @@
   "adaptivitaet": [
     "diff-tempo"
   ],
-  "feedback": [
-    "peer"
-  ],
   "interaktion": [
     "kleingruppe-unstrukturiert"
   ],
@@ -65,6 +57,9 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
@@ -74,11 +69,32 @@
     "problem-vor-instruktion",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "loesungsversuche"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende sollen selbstständig Arbeitsaufteilung und Aushandlung üben.",
+  "durchfuehrung": [
+    "Offenen Arbeitsauftrag und Zeitrahmen nennen",
+    "Gruppen organisieren Arbeitsteilung und Vorgehen selbst",
+    "Ergebnisse im Plenum vergleichen und fachlich sichern (Regel R-05)"
   ],
   "kernkomponente": [
     {
@@ -86,27 +102,10 @@
       "name": "Klares gemeinsames Ergebnisformat am Ende der Phase"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Lernende sollen selbstständig Arbeitsaufteilung und Aushandlung üben.",
-  "durchfuehrung": [
-    "Offenen Arbeitsauftrag und Zeitrahmen nennen",
-    "Gruppen organisieren Arbeitsteilung und Vorgehen selbst",
-    "Ergebnisse im Plenum vergleichen und fachlich sichern (Regel R-05)"
-  ],
   "material": [
     "Plakat oder Arbeitsblatt"
   ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
-  ],
   "hinweis": "Gezielte Dimensions-Lückenschließung im 240er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Soziales Faulenzen (Trittbrettfahren) und Dominanz einzelner Personen ohne individuelle Verantwortlichkeit"
@@ -121,24 +120,16 @@
       "umstritten": "Bei fehlender Gruppenroutine eher strukturierte Formen (Placemat, Gruppenpuzzle, Think-Pair-Share) wählen"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Gruppenunterricht",
+      "url": "https://de.wikipedia.org/wiki/Gruppenunterricht",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.16,
     "y": 1.52
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 2,
-  "teamMax": 4
+  }
 }

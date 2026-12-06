@@ -1,0 +1,1042 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "literaturkreis",
+  "name": "Literaturkreis",
+  "alternativnamen": [
+    "Literature Circles",
+    "Lesekreis"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Kleingruppen lesen dasselbe selbst gewählte Buch abschnittsweise und besprechen es regelmäßig mit verteilten, wechselnden Rollen wie Fragensteller, Zusammenfasser und Wortfinder, um eigene Lesarten zu entwickeln und zu vergleichen.",
+    "problem": "Bei der gemeinsamen Klassenlektüre bestimmt die Lehrkraft Buch, Tempo und Fragen; viele Lernende lesen nur für die Abfrage und kommen kaum selbst über Bücher ins Gespräch.",
+    "durchfuehrung": [
+      "Mehrere Bücher kurz vorstellen; Lernende wählen und bilden Gruppen von drei bis sechs Personen je Buch",
+      "Gruppe teilt das Buch in Abschnitte, legt die Gesprächstermine fest und verteilt die Rollen für den ersten Abschnitt",
+      "Abschnitt allein lesen und die eigene Rolle mit Notizen vorbereiten (zum Beispiel Fragen, Zusammenfassung, auffällige Wörter, Textstellen, Bezüge zur eigenen Erfahrung)",
+      "Im Kreis mit den Rollenbeiträgen über den Abschnitt sprechen; die Lehrkraft hört zu und hält sich zurück",
+      "Rollen wechseln und den nächsten Abschnitt vereinbaren; Schritte drei und vier bis zum Ende des Buches wiederholen",
+      "Buch der Klasse vorstellen und die Gesprächsarbeit der Gruppe auswerten"
+    ],
+    "material": [
+      "Buchauswahl mit mehreren Exemplaren je Titel",
+      "Rollenkarten oder Rollenblätter",
+      "Leseplan der Gruppe"
+    ],
+    "varianten": [
+      "Rollenblätter nach der Einübung weglassen und frei mit eigenen Lesenotizen sprechen",
+      "Alle Gruppen lesen verschiedene Bücher zu einem gemeinsamen Thema und tauschen sich am Ende aus",
+      "Kreise im Fremdsprachenunterricht mit vereinfachten Lektüren"
+    ],
+    "hinweis": "Die Rollen sind ein Einstiegsgerüst für das Gespräch und sollen mit wachsender Übung zurücktreten. Im Unterschied zum reziproken Lesen geht es nicht um das Training von Lesestrategien an kurzen Textabschnitten in einer Stunde, sondern um das Gespräch über eine selbst gewählte Ganzschrift über mehrere Termine.",
+    "qualitaetsrisiken": [
+      "Rollenblätter werden nacheinander vorgelesen, ohne dass ein Gespräch entsteht",
+      "Einzelne lesen den Abschnitt nicht, sodass die Gruppe nicht arbeitsfähig ist",
+      "Die Auswahl enthält keine Bücher für schwächere Lesende"
+    ],
+    "raumhinweis": "Gruppentische oder Stuhlkreise mit etwas Abstand zueinander"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 90,
+      "max": 240
+    },
+    "gruppe": {
+      "min": 3,
+      "max": 36
+    },
+    "team": {
+      "min": 3,
+      "max": 6
+    },
+    "vorbereitung_min": 60,
+    "termine_min": 4
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "kooperativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "diskurs",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "offen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "sprachen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.literacy",
+      "wert": "liest",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.literacy",
+      "wert": "schreibt",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "anwendung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "interaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "andere",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "selbst",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "offen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "makro",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.object",
+      "wert": "diff-inhalt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.object",
+      "wert": "diff-tempo",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "peer",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "verzoegert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "prozessebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "einzel",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "kleingruppe-kooperativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "moderator",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "einstellungen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.context",
+      "wert": "authentisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.spacing",
+      "wert": "verteilt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "lernen-reflektiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.space",
+      "wert": "schreibplatz",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "analysieren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "bewerten",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erschaffen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.read",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.ask",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.explain",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.negotiate",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "cooperation.condition",
+      "wert": {
+        "condition": "positive_interdependence",
+        "mechanism": "jede Rolle bringt einen eigenen vorbereiteten Beitrag in das Gespräch ein"
+      },
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F20",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "cooperation.condition",
+      "wert": {
+        "condition": "individual_responsibility",
+        "mechanism": "jede Person bereitet ihre Rolle zum vereinbarten Abschnitt vor, die Rollen wechseln"
+      },
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F20",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "evidence.method",
+      "wert": "evidence.work_sample",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F30",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "feedback.participants",
+      "wert": {
+        "source_ref": "peer",
+        "recipient_ref": "lernende",
+        "target_ref": "lesart_und_rollenbeitrag"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F31",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": {
+        "sectors": [
+          "sector.school"
+        ]
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F51",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": {
+        "local_label": "Deutsch"
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F52",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": {
+        "local_label": "Fremdsprachen"
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F52",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "buchwahl",
+        "name": "Buchwahl durch die Lernenden; Gruppen bilden sich nach dem gewählten Buch"
+      },
+      {
+        "kennung": "leseplan",
+        "name": "Leseabschnitte und Gesprächstermine, die die Gruppe selbst festlegt"
+      },
+      {
+        "kennung": "gespraechsrollen",
+        "name": "Vorbereitete, wechselnde Gesprächsrollen"
+      },
+      {
+        "kennung": "gruppengespraech",
+        "name": "Von den Lernenden selbst geführtes Gespräch über das Gelesene"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "International verbreitete Praxis der Leseförderung; Praxisberichte und kleinere Studien beschreiben mehr Gesprächsbeteiligung und Lesemotivation, belastbare kontrollierte Studien zur Methode selbst fehlen",
+      "quelle": "Daniels 2002",
+      "geltung": "Primarstufe ab etwa Klasse 3 und Sekundarstufe, Erst- und Fremdsprachenunterricht; überwiegend USA",
+      "umstritten": "Feste Rollenblätter können das Gespräch mechanisch machen; Daniels selbst empfiehlt, sie nur vorübergehend einzusetzen",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Literature circle (englisch)",
+      "url": "https://en.wikipedia.org/wiki/Literature_circle",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Daniels, Harvey (2002): Literature Circles. Voice and Choice in Book Clubs and Reading Groups. 2. Auflage. Portland: Stenhouse",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "sprache",
+    "plot": {
+      "x": 0.4,
+      "y": 2.7
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 3,
+    "granularitaet_fmt3": "sequence"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Neu aufgenommen am 2026-12-04: Beschreibung von einer KI verfasst und von einer zweiten KI geprüft, fachlich noch nicht geprüft",
+        "F14 Obergrenze prüfen (Verdacht Standardwert)",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_2026-12-04",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.read",
+            "act.ask",
+            "act.explain",
+            "act.negotiate"
+          ],
+          "braucht": [
+            "cap.read_content",
+            "cap.create_text",
+            "cap.hear_spoken"
+          ],
+          "sozialform": [
+            "einzeln",
+            "kleingruppe (kooperativ)"
+          ],
+          "gruppe": {
+            "min": 3,
+            "max": 36
+          },
+          "dauer": {
+            "min": 90,
+            "typisch": 180
+          },
+          "ressourcen": {
+            "lokal:buchangebot": {
+              "menge": 1,
+              "je": "plan"
+            }
+          },
+          "granularitaet": "sequence"
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Bücher kennenlernen, eines wählen und Gruppen je Buch bilden",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.explore",
+              "act.negotiate"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 2,
+            "text": "Buch in Abschnitte teilen, Gesprächstermine festlegen und Rollen verteilen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.plan",
+              "act.negotiate"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 3,
+            "text": "Abschnitt allein lesen und die eigene Rolle mit Notizen vorbereiten",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.read",
+              "act.analyse",
+              "act.create"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 4,
+            "text": "Im Kreis mit den Rollenbeiträgen über den Abschnitt sprechen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.ask",
+              "act.explain",
+              "act.justify",
+              "act.negotiate"
+            ],
+            "afb": 3,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 5,
+            "text": "Rollen wechseln, nächsten Abschnitt vereinbaren und den Ablauf bis zum Ende des Buches wiederholen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.plan",
+              "act.read"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 6,
+            "text": "Buch der Klasse vorstellen und die Gesprächsarbeit der Gruppe auswerten",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.present",
+              "act.judge"
+            ],
+            "afb": 3,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": null,
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "buchwahl",
+            "name": "Buchwahl durch die Lernenden; Gruppen bilden sich nach dem gewählten Buch",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "leseplan",
+            "name": "Leseabschnitte und Gesprächstermine, die die Gruppe selbst festlegt",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "gespraechsrollen",
+            "name": "Vorbereitete, wechselnde Gesprächsrollen",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "gruppengespraech",
+            "name": "Von den Lernenden selbst geführtes Gespräch über das Gelesene",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null,
+        "variantennamen_2_1": [
+          "Rollenblätter nach der Einübung weglassen und frei mit eigenen Lesenotizen sprechen",
+          "Alle Gruppen lesen verschiedene Bücher zu einem gemeinsamen Thema und tauschen sich am Ende aus",
+          "Kreise im Fremdsprachenunterricht mit vereinfachten Lektüren"
+        ]
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/literaturkreis.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "literaturkreis",
+        "datei": "data/fmt3/ergaenzungen/methoden/literaturkreis.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F14",
+        "facette": "ausfuehrung.gruppe",
+        "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F39",
+        "facette": "ausfuehrung.termine_min",
+        "hinweis": "Mindestzahl der Termine; ein notwendiger Abstand ist nicht belegt",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F19",
+        "facette": "activity.grouping",
+        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F18",
+        "facette": "activity.grouping",
+        "hinweis": "Größe der Arbeitsgruppe; bindet nur, wenn die Lehrkraft sie festlegt oder sie geprüft ist",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "abgeleitet"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7",
+          "dqr-8"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

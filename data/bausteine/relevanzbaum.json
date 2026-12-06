@@ -1,7 +1,12 @@
 {
   "kennung": "relevanzbaum",
   "name": "Relevanzbaumanalyse",
+  "alternativname": [
+    "Zielbaum",
+    "Problembaum"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ein komplexes Gesamtziel wird hierarchisch in Teilziele, Teilprobleme und konkrete Maßnahmen aufgegliedert und nach Wichtigkeit gewichtet.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -11,41 +16,11 @@
     "beruf-praxis",
     "gesellschaft"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Ein komplexes Gesamtziel wird hierarchisch in Teilziele, Teilprobleme und konkrete Maßnahmen aufgegliedert und nach Wichtigkeit gewichtet.",
-  "alternativname": [
-    "Zielbaum",
-    "Problembaum"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 40,
-  "problem": "Große Fragestellungen wirken unübersichtlich, solange sie nicht in bearbeitbare Teilfragen zerlegt sind.",
-  "durchfuehrung": [
-    "Oberziel oder Kernproblem an die Spitze setzen",
-    "Auf Ebene 2 Hauptbereiche und auf Ebene 3 konkrete Teilmaßnahmen verzweigen",
-    "Äste nach Relevanz oder Dringlichkeit gewichten"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "problemloesen"
@@ -69,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-kooperativ"
@@ -93,11 +60,66 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "konzept-gesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 20,
+  "dauerMax": 40,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Große Fragestellungen wirken unübersichtlich, solange sie nicht in bearbeitbare Teilfragen zerlegt sind.",
+  "durchfuehrung": [
+    "Oberziel oder Kernproblem an die Spitze setzen",
+    "Auf Ebene 2 Hauptbereiche und auf Ebene 3 konkrete Teilmaßnahmen verzweigen",
+    "Äste nach Relevanz oder Dringlichkeit gewichten"
   ],
   "kernkomponente": [
     {
@@ -105,10 +127,15 @@
       "name": "Saubere Zerlegung in Ebenen ohne Vermischung"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Unvollständige Aufgliederung blendet wichtige Teilaspekte aus"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -129,40 +156,5 @@
   "plot": {
     "x": 0.45,
     "y": 2.16
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 2,
-  "teamMax": 4
+  }
 }

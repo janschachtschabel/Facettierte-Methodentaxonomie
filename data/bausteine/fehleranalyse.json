@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "fehleranalyse",
   "name": "Produktive Fehleranalyse (Fehlersuche)",
-  "kurzbeschreibung": "Lernende untersuchen absichtlich fehlerhafte Lösungsbeispiele oder typische Schülerfehler, erklären die Ursache des Fehlers und korrigieren ihn fachlich.",
   "alternativname": [
     "Fehlersuche",
     "Fehlerhafte Lösungsbeispiele",
     "Erroneous Examples",
     "Lieblingsfehler"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende untersuchen absichtlich fehlerhafte Lösungsbeispiele oder typische Schülerfehler, erklären die Ursache des Fehlers und korrigieren ihn fachlich.",
   "piktogramm": "experiment",
   "ansatz": [
     "uebung",
@@ -17,17 +17,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Fehlerkultur",
-      "url": "https://de.wikipedia.org/wiki/Fehlerkultur",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Barbieri et al. (2023); Loibl & Leuders (2019)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-4"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -55,13 +46,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "prozessebene",
-    "fb-elaboriert"
-  ],
   "interaktion": [
     "einzel",
     "partner",
@@ -82,6 +66,13 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "prozessebene",
+    "fb-elaboriert"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -91,12 +82,43 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "fehlvorstellungen-sichtbar",
     "konzept-gesichert"
+  ],
+  "ungeeignetBeiVorwissen": [
+    "gering"
+  ],
+  "eignungsgrund": {
+    "vorwissen": {
+      "text": "Aus fehlerhaften Lösungsbeispielen lernen vor allem Lernende mit Grundwissen; Novizen brauchen zuvor korrekte Beispiele.",
+      "grundlage": "E",
+      "quelle": "Große & Renkl 2007; Barbieri et al. 2023"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 30,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "teamMin": 1,
+  "teamMax": 2,
+  "vorbereitungMin": 20,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Hartnäckige typische Fehler kehren trotz richtiger Beispiele immer wieder.",
+  "durchfuehrung": [
+    "Anonymisierte oder vorbereitete fehlerhafte Lösung präsentieren",
+    "Lernende markieren den Fehler und erklären, welcher Denkfehler dahintersteckt",
+    "Korrekte Lösung ausarbeiten und Merkregel formulieren"
   ],
   "kernkomponente": [
     {
@@ -112,39 +134,11 @@
       "name": "Fachlich korrekte Lösung im Kontrast"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 30,
-  "ungeeignetBeiVorwissen": [
-    "gering"
-  ],
-  "eignungsgrund": {
-    "vorwissen": {
-      "text": "Aus fehlerhaften Lösungsbeispielen lernen vor allem Lernende mit Grundwissen; Novizen brauchen zuvor korrekte Beispiele.",
-      "grundlage": "E",
-      "quelle": "Große & Renkl 2007; Barbieri et al. 2023"
-    }
-  },
-  "problem": "Hartnäckige typische Fehler kehren trotz richtiger Beispiele immer wieder.",
-  "durchfuehrung": [
-    "Anonymisierte oder vorbereitete fehlerhafte Lösung präsentieren",
-    "Lernende markieren den Fehler und erklären, welcher Denkfehler dahintersteckt",
-    "Korrekte Lösung ausarbeiten und Merkregel formulieren"
-  ],
   "material": [
     "Fehlerhafte Lösungsbeispiele"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "teamMin": 1,
-  "teamMax": 2,
-  "vorbereitungMin": 20,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "„Mein Lieblingsfehler der Woche“ im Klassenverband"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-4"
   ],
   "hinweis": "Wirkt am stärksten ab mittlerem Vorwissen; Novizen brauchen zuvor korrekte Beispiele.",
   "qualitaetsrisiko": [
@@ -159,24 +153,20 @@
       "geltung": "Mathematik und MINT, Schule und Hochschule"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Fehlerkultur",
+      "url": "https://de.wikipedia.org/wiki/Fehlerkultur",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Barbieri et al. (2023); Loibl & Leuders (2019)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.56,
     "y": 2.22
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden",
-    "analysieren"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

@@ -1,0 +1,700 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "punktabfrage",
+  "name": "Punktabfrage",
+  "alternativnamen": [
+    "Klebepunkte",
+    "Dot Voting",
+    "Mehrpunktabfrage"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Lernende gewichten gesammelte Themen, Fragen oder Vorschläge, indem sie einen oder mehrere Klebepunkte verteilen, und machen so die Prioritäten der Gruppe auf einen Blick sichtbar.",
+    "problem": "Aus vielen gesammelten Themen oder Vorschlägen soll schnell und ohne lange Aussprache sichtbar werden, was der Gruppe am wichtigsten ist.",
+    "durchfuehrung": [
+      "Optionen gut lesbar untereinander an Tafel oder Pinnwand schreiben, Doppelungen zusammenfassen",
+      "Entscheidungsfrage und Regel nennen: Zahl der Punkte, ob mehrere Punkte auf eine Option erlaubt sind",
+      "Alle kleben ihre Punkte, möglichst gleichzeitig und ohne Absprache",
+      "Punkte auszählen, Rangfolge notieren, Auffälligkeiten kurz besprechen",
+      "Festhalten, wie mit dem Ergebnis weitergearbeitet wird"
+    ],
+    "material": [
+      "Klebepunkte oder Stifte",
+      "Tafel, Pinnwand oder Plakat mit den Optionen"
+    ],
+    "varianten": [
+      "Einpunktabfrage auf einer Skala oder in einem Koordinatenfeld als Stimmungsbild",
+      "Verdeckte Abfrage: Tafel umdrehen oder Punkte erst auf Zuruf gleichzeitig kleben",
+      "Digitale Punktvergabe auf einem geteilten Board"
+    ],
+    "hinweis": "Faustregel für das Punktbudget: etwa die Hälfte der Optionen, höchstens fünf Punkte. Abgrenzung: Die Pinnwandmoderation sammelt und ordnet Karten, die Punktabfrage gewichtet das Gesammelte; das Zielscheiben-Feedback bewertet Unterricht nach festen Kriterien; die Live-Abstimmung prüft Fachfragen mit richtigen und falschen Antworten.",
+    "qualitaetsrisiken": [
+      "Offenes Kleben erzeugt Mitläufereffekte: frühe Punkte ziehen weitere an",
+      "Ähnliche Optionen teilen sich die Punkte und fallen gemeinsam zurück",
+      "Ergebnis wird als Mehrheitsbeschluss behandelt, obwohl es nur ein Meinungsbild ist"
+    ],
+    "raumhinweis": "Frei zugängliche Tafel, Pinnwand oder Wandfläche"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 5,
+      "max": 15
+    },
+    "gruppe": {
+      "min": 4,
+      "max": 60
+    },
+    "vorbereitung_min": 3
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "visualisierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "diagnose-feedback",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "orientierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "selbst",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "andere",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "explizit",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "diagnostisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "einzel",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lehrergeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "ikonisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "moderator",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "einstellungen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "metakognitiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.space",
+      "wert": "wandflaeche",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "sequencing.order",
+      "wert": "instruktion-vor-problem",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.literacy",
+      "wert": "schreibt",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erinnern",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "bewerten",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erschaffen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.judge",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.compare",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "evidence.method",
+      "wert": "evidence.self_report",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F30",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "feedback.follow_up",
+      "wert": {
+        "activity_ref": "fortfuehrung",
+        "purpose": "mit den am höchsten gewichteten Themen oder Vorschlägen weiterarbeiten"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F33",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "liste",
+        "name": "Sichtbare Liste klar getrennter Optionen"
+      },
+      {
+        "kennung": "punktbudget",
+        "name": "Festes Punktbudget je Person (ein Punkt oder mehrere)"
+      },
+      {
+        "kennung": "rangfolge",
+        "name": "Auszählen zu einer Rangfolge, die das weitere Vorgehen bestimmt"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Standardtechnik der Moderationsmethode; verbreitete Praxis, keine kontrollierte Studie zur Lernwirkung.",
+      "quelle": "Klebert, Schrader & Straub 2002; Seifert 2011",
+      "geltung": "Schule, Hochschule, Erwachsenenbildung, DACH",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Klebert, K., Schrader, E. & Straub, W. G. (2002): ModerationsMethode. Das Standardwerk. Windmühle",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Seifert, J. W. (2011): Visualisieren, Präsentieren, Moderieren. Gabal",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "visualisierung",
+    "plot": {
+      "x": 0.74,
+      "y": 1.15
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 3,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Neu aufgenommen am 2026-12-04: Beschreibung von einer KI verfasst und von einer zweiten KI geprüft, fachlich noch nicht geprüft",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_2026-12-04",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.judge",
+            "act.compare"
+          ],
+          "braucht": [
+            "cap.see_visual",
+            "cap.relocate"
+          ],
+          "sozialform": [
+            "einzeln",
+            "plenum (lehrergeleitet)"
+          ],
+          "gruppe": {
+            "min": 4,
+            "max": 60
+          },
+          "dauer": {
+            "min": 5,
+            "typisch": 10
+          },
+          "ressourcen": {
+            "lokal:wandflaeche": {
+              "menge": 1,
+              "je": "plan"
+            }
+          },
+          "granularitaet": "activity",
+          "produziert": [
+            {
+              "id": "rangfolge",
+              "reichweite": "gemeinsam"
+            }
+          ]
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Optionen gut lesbar anschreiben, Doppelungen zusammenfassen, Entscheidungsfrage und Punktregel nennen",
+            "akteur": "organisation",
+            "handlungen": [],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 2,
+            "text": "Alle kleben ihre Punkte, möglichst gleichzeitig und ohne Absprache",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.compare",
+              "act.judge"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 3,
+            "text": "Punkte auszählen, Rangfolge notieren, Auffälligkeiten kurz besprechen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.describe",
+              "act.compare"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 4,
+            "text": "Festhalten, wie mit dem Ergebnis weitergearbeitet wird",
+            "akteur": "lehrkraft_leitet",
+            "handlungen": [
+              "act.listen_watch"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": null,
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "liste",
+            "name": "Sichtbare Liste klar getrennter Optionen",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "punktbudget",
+            "name": "Festes Punktbudget je Person (ein Punkt oder mehrere)",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "rangfolge",
+            "name": "Auszählen zu einer Rangfolge, die das weitere Vorgehen bestimmt",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null,
+        "variantennamen_2_1": [
+          "Einpunktabfrage auf einer Skala oder in einem Koordinatenfeld als Stimmungsbild",
+          "Verdeckte Abfrage: Tafel umdrehen oder Punkte erst auf Zuruf gleichzeitig kleben",
+          "Digitale Punktvergabe auf einem geteilten Board"
+        ]
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/punktabfrage.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "punktabfrage",
+        "datei": "data/fmt3/ergaenzungen/methoden/punktabfrage.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F40",
+        "facette": "requirements.space",
+        "hinweis": "lokaler Begriff (Overlay)",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "abgeleitet"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

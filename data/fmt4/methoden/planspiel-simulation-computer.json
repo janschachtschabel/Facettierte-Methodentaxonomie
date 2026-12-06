@@ -1,0 +1,1761 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "planspiel-simulation-computer",
+  "name": "Computersimulation & Virtuelles Labor",
+  "alternativnamen": [
+    "Virtuelles Experiment",
+    "Interaktive Simulation",
+    "Interaktive Computersimulation / Virtuelles Labor",
+    "Virtuelles Labor",
+    "PhET-Simulation",
+    "Modell-Exploration"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Interaktive digitale Simulation (z. B. PhET, Ökosystem-, Wirtschaftsmodell), in der Lernende Parameter gezielt variieren, Hypothesen testen und Daten auswerten.",
+    "problem": "Viele reale Experimente (Atomphysik, Klimamodelle, Makroökonomie) sind im Klassenraum zu gefährlich, zu teuer oder zu langsam.",
+    "durchfuehrung": [
+      "Forschungsfrage und Hypothese vor dem ersten Klick festhalten",
+      "Systematisch jeweils eine Variable im Modell variieren",
+      "Messreihen dokumentieren und Zusammenhang formulieren",
+      "Modellgrenzen gegenüber der Realität kritisch reflektieren"
+    ],
+    "material": [
+      "Arbeitsmaterial",
+      "Kriterienbogen"
+    ],
+    "varianten": [],
+    "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
+    "raumhinweis": "Klassenraum",
+    "betreuungshinweis": "Technische Begleitung sowie abschließendes Debriefing zur Einordnung der Simulationsergebnisse einplanen."
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 20,
+      "max": 45
+    },
+    "gruppe": {
+      "min": 1,
+      "max": 35
+    },
+    "vorbereitung_min": 15
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "digital-ki",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "forschend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "spiel-simulation",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "nawi-technik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "mathe-informatik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "gesellschaft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.space",
+      "wert": "schreibplatz",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.literacy",
+      "wert": "schreibt",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-geteilt",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": true,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "problemloesen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "interaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "mikro",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.object",
+      "wert": "diff-prozess",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.level",
+      "wert": "aufgabenebene",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.information",
+      "wert": "fb-elaboriert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "partner",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "einzel",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "ikonisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "distanz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "werkzeug",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "wohlstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.context",
+      "wert": "simulation",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.order",
+      "wert": "problem-vor-instruktion",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.blocking",
+      "wert": "verschachtelt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.spacing",
+      "wert": "massiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.requires",
+      "wert": "vorwissen-aktiviert",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "loesungsversuche",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.specialized",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "analysieren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.investigate",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.judge",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.selectable",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.path",
+        "modus": "authority.sole",
+        "halter": [
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.assessment",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.reference_practice",
+      "wert": {
+        "kind": "context.simulated",
+        "reference_practice": "naturwissenschaftliches Experiment",
+        "relevant_deviations": "Modell statt Wirklichkeit, Modellgrenzen reflektiert"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F49",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": {
+        "local_label": "Physik"
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F52",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": {
+        "local_label": "Biologie"
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F52",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": {
+        "local_label": "Wirtschaft"
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F52",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.investigate",
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft",
+        "aus": "simulationsspiel-digital"
+      }
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.selectable",
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft",
+        "aus": "simulationsspiel-digital"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.organization",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft",
+        "aus": "simulationsspiel-digital"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft",
+        "aus": "simulationsspiel-digital"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.assessment",
+        "modus": "authority.joint",
+        "halter": [
+          "lehrkraft",
+          "lernende"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft",
+        "aus": "simulationsspiel-digital"
+      }
+    },
+    {
+      "facette": "feedback.participants",
+      "wert": {
+        "source_ref": "software",
+        "recipient_ref": "lernende",
+        "target_ref": "vorhersage"
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F31",
+        "status": "ki_geprueft",
+        "aus": "simulationsspiel-digital"
+      }
+    },
+    {
+      "facette": "task.reference_practice",
+      "wert": {
+        "kind": "context.simulated",
+        "reference_practice": "naturwissenschaftliches Experiment",
+        "relevant_deviations": "Modell statt Wirklichkeit"
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F49",
+        "status": "ki_geprueft",
+        "aus": "simulationsspiel-digital"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "hypothese",
+        "name": "Gezieltes Hypothesentesten statt wahllosem Regler-Schieben"
+      },
+      {
+        "kennung": "modellkritik",
+        "name": "Reflexion der Grenzen des Simulationsmodells"
+      },
+      {
+        "kennung": "vorhersage",
+        "name": "Vorhersage vor dem Verstellen der Parameter formulieren"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Interaktive Computersimulationen fördern konzeptuelles Verständnis in den Naturwissenschaften, besonders mit klarer Anleitung.",
+      "quelle": "Rutten et al. 2012; D’Angelo et al. 2014",
+      "geltung": "Sekundarstufe und Hochschule, MINT",
+      "umstritten": "Unangeleitetes Ausprobieren führt oft zu oberflächlichem Klicken",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    },
+    {
+      "grad": "A",
+      "befund": "Interaktive Simulationen fördern konzeptuelles Verständnis in MINT-Fächern deutlich (d ≈ 0,5–0,7), besonders in Kombination mit Vorhersagen.",
+      "geltung": "Allgemeinbildende & berufliche Schulen, Hochschulen",
+      "quelle": "Rutten, van Joolingen & van der Veen 2012; D’Angelo et al. 2014",
+      "richtung_vorschlag": "unklar",
+      "review": "unreviewed",
+      "stand": "vorschlag",
+      "herkunft": "fmt3:simulationsspiel-digital"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Computersimulation",
+      "url": "https://de.wikipedia.org/wiki/Computersimulation",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Simulation",
+      "url": "https://de.wikipedia.org/wiki/Simulation",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "digital",
+    "plot": {
+      "x": 0.48,
+      "y": 2.28
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 2,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "F03 setzen: keine Lernhandlung vorhanden",
+        "F14 Obergrenze prüfen (Verdacht Standardwert)",
+        "Vorschlag 2.2 weicht ab bei raumbedarf, schriftbedarf: fachlich entscheiden",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_3.2.7",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.investigate",
+            "act.judge"
+          ],
+          "braucht": [
+            "cap.digital_execution",
+            "cap.create_text"
+          ],
+          "sozialform": [
+            "paar",
+            "einzeln"
+          ],
+          "gruppe": {
+            "min": 1,
+            "max": 35
+          },
+          "dauer": {
+            "min": 20,
+            "typisch": 45
+          },
+          "ressourcen": {
+            "cap.work_surface": {
+              "menge": 1,
+              "je": "gruppe"
+            },
+            "cap.network_access": {
+              "menge": 1,
+              "je": "plan"
+            },
+            "geraet": {
+              "menge": 1,
+              "je": "gruppe"
+            }
+          },
+          "granularitaet": "activity",
+          "produziert": [
+            {
+              "id": "befunde",
+              "reichweite": "eigen"
+            }
+          ],
+          "gruppierung": {
+            "groesse": {
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Forschungsfrage und Hypothese vor dem ersten Klick festhalten",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.plan",
+              "act.ask"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 2,
+            "text": "Systematisch jeweils eine Variable im Modell variieren",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.investigate"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 3,
+            "text": "Messreihen dokumentieren und Zusammenhang formulieren",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.observe",
+              "act.analyse",
+              "act.describe"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 4,
+            "text": "Modellgrenzen gegenüber der Realität kritisch reflektieren",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.judge"
+            ],
+            "afb": 3,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": {
+        "werte": {
+          "wissensart_d1": "konzepte"
+        },
+        "pruefstatus": {
+          "raum_pruefstatus": "unknown",
+          "schrift_pruefstatus": "unknown",
+          "termine_pruefstatus": "unknown",
+          "fachausstattung_pruefstatus": "unknown",
+          "d1_pruefstatus": "unreviewed"
+        },
+        "harte_filter_freigegeben": false,
+        "pruefreihenfolge": "strukturelle_pruefanlaesse",
+        "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt.",
+        "abweichung_zum_bestand": [
+          "raumbedarf",
+          "schriftbedarf"
+        ],
+        "quelle": "FMT 2.2 Prüfliste 303"
+      },
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "hypothese",
+            "name": "Gezieltes Hypothesentesten statt wahllosem Regler-Schieben",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "modellkritik",
+            "name": "Reflexion der Grenzen des Simulationsmodells",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null
+      }
+    },
+    "simulationsspiel-digital": {
+      "merkmale_der_aufgegangenen_methode": [
+        {
+          "merkmal": "F14",
+          "wert": {
+            "min": 1,
+            "max": 35
+          },
+          "rolle": "bedingung",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#gruppeMin/gruppeMax",
+          "kraft": "hart",
+          "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)"
+        },
+        {
+          "merkmal": "F37",
+          "wert": {
+            "art": "duration.active",
+            "min_s": 1200,
+            "max_s": 2700
+          },
+          "rolle": "bedingung",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#dauerMin/dauerMax",
+          "kraft": "hart",
+          "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert"
+        },
+        {
+          "merkmal": "F40",
+          "wert": "cap.work_surface",
+          "rolle": "bedingung",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#raumbedarf",
+          "kraft": "hart"
+        },
+        {
+          "merkmal": "F15",
+          "wert": "cap.create_text",
+          "rolle": "bedingung",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#schriftbedarf",
+          "kraft": "hart"
+        },
+        {
+          "merkmal": "F40",
+          "wert": "cap.visual_output",
+          "rolle": "bedingung",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#technik",
+          "kraft": "hart"
+        },
+        {
+          "merkmal": "F40",
+          "wert": "cap.network_access",
+          "rolle": "bedingung",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#internet",
+          "kraft": "hart"
+        },
+        {
+          "merkmal": "F18",
+          "wert": "einzeln",
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#interaktion"
+        },
+        {
+          "merkmal": "F18",
+          "wert": "paar",
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#interaktion"
+        },
+        {
+          "merkmal": "F19",
+          "wert": "austausch",
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#interaktion",
+          "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen"
+        },
+        {
+          "merkmal": "F24",
+          "wert": "repr.iconic",
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#repraesentation"
+        },
+        {
+          "merkmal": "F24",
+          "wert": "repr.symbolic",
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#repraesentation"
+        },
+        {
+          "merkmal": "F24",
+          "wert": "repr.enactive",
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#repraesentation"
+        },
+        {
+          "merkmal": "F26",
+          "wert": "space.co_located",
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#raumzeit"
+        },
+        {
+          "merkmal": "F26",
+          "wert": "space.distributed",
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#raumzeit"
+        },
+        {
+          "merkmal": "F27",
+          "wert": "timing.simultaneous",
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#raumzeit"
+        },
+        {
+          "merkmal": "F27",
+          "wert": "timing.independent",
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#raumzeit"
+        },
+        {
+          "merkmal": "F48",
+          "wert": "knowledge.conceptual",
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#aufgabe"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "legacy_learning_functions",
+            "wert_2_1": "verstehen"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#lernfunktion",
+          "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "legacy_learning_functions",
+            "wert_2_1": "anwendung"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#lernfunktion",
+          "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "icap",
+            "wert_2_1": "konstruktiv"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#engagement",
+          "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "icap",
+            "wert_2_1": "aktiv"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#engagement",
+          "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "world_reference",
+            "wert_2_1": "gegenstand"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#weltbezug",
+          "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "world_reference",
+            "wert_2_1": "gesellschaft"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#weltbezug",
+          "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "guidance_profile",
+            "wert_2_1": "geleitet"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#anleitung",
+          "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "guidance_profile",
+            "wert_2_1": "offen"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#anleitung",
+          "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung"
+        },
+        {
+          "merkmal": "F46",
+          "wert": {
+            "granularitaet": "activity",
+            "reichweite_2_1": "r2"
+          },
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "abgeleitet",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#reichweite"
+        },
+        {
+          "merkmal": "F17",
+          "wert": {
+            "bereich": "decision.path",
+            "modus": "authority.sole",
+            "halter": [
+              "lernende"
+            ]
+          },
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#steuerung.lernweg",
+          "seit": "3.1.0",
+          "ki_bestaetigt": "ki_pruefung_3.2.7"
+        },
+        {
+          "merkmal": "F17",
+          "wert": {
+            "bereich": "decision.content",
+            "modus": "authority.sole",
+            "halter": [
+              "lehrkraft"
+            ]
+          },
+          "rolle": "angebot",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#steuerung.inhalt",
+          "seit": "3.1.0",
+          "ki_bestaetigt": "ki_pruefung_3.2.7"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "differentiation_dimensions",
+            "wert": "diff.micro",
+            "wert_2_1": "mikro"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#adaptivitaet",
+          "seit": "3.1.0",
+          "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "differentiation_dimensions",
+            "wert": "diff.pace",
+            "wert_2_1": "diff-tempo"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#adaptivitaet",
+          "seit": "3.1.0",
+          "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "sequencing_patterns",
+            "wert": "seq.problem_first",
+            "wert_2_1": "problem-vor-instruktion"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#sequenz",
+          "seit": "3.1.0"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "sequencing_patterns",
+            "wert": "seq.distributed",
+            "wert_2_1": "verteilt"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#sequenz",
+          "seit": "3.1.0"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "learning_states",
+            "wert": "state.prior_knowledge_activated",
+            "wert_2_1": "vorwissen-aktiviert",
+            "lage": "vorher"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#vorbedingung",
+          "seit": "3.1.0",
+          "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "learning_states",
+            "wert": "state.concept_secured",
+            "wert_2_1": "konzept-gesichert",
+            "lage": "nachher"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#nachbedingung",
+          "seit": "3.1.0",
+          "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+        },
+        {
+          "merkmal": "F47",
+          "wert": {
+            "vokabular": "learning_states",
+            "wert": "state.transfer_shown",
+            "wert_2_1": "transfer-gezeigt",
+            "lage": "nachher"
+          },
+          "rolle": "interpretation",
+          "review": "unreviewed",
+          "status": "migriert",
+          "quelle": "app-2.1@633e460:simulationsspiel-digital.json#nachbedingung",
+          "seit": "3.1.0",
+          "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung"
+        }
+      ],
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "F03 setzen: keine Lernhandlung vorhanden",
+        "F14 Obergrenze prüfen (Verdacht Standardwert)",
+        "Vorschlag 2.2 weicht ab bei raumbedarf, schriftbedarf: fachlich entscheiden",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_3.2.7",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.investigate"
+          ],
+          "braucht": [
+            "cap.digital_execution",
+            "cap.create_text"
+          ],
+          "sozialform": [
+            "einzeln",
+            "paar"
+          ],
+          "gruppe": {
+            "min": 1,
+            "max": 35
+          },
+          "dauer": {
+            "min": 20,
+            "typisch": 45
+          },
+          "ressourcen": {
+            "cap.visual_output": {
+              "menge": 1,
+              "je": "plan"
+            },
+            "cap.network_access": {
+              "menge": 1,
+              "je": "plan"
+            },
+            "geraet": {
+              "menge": 1,
+              "je": "gruppe"
+            }
+          },
+          "granularitaet": "activity",
+          "gruppierung": {
+            "groesse": {
+              "min": 1,
+              "max": 2
+            }
+          }
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Simulation am Beamer kurz demonstrieren und erste Leitfrage stellen",
+            "akteur": "lehrkraft_leitet",
+            "handlungen": [
+              "act.observe"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 2,
+            "text": "Lernende testen eigene Hypothesen systematisch durch Parametervariation",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.investigate"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          },
+          {
+            "nr": 3,
+            "text": "Beobachtete Zusammenhänge festhalten und im Plenum als Regel sichern",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.describe",
+              "act.explain"
+            ],
+            "afb": 2,
+            "review": "unreviewed",
+            "quelle": "ki_kuration_schritte_3.2.5"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": {
+        "werte": {
+          "wissensart_d1": "konzepte"
+        },
+        "pruefstatus": {
+          "raum_pruefstatus": "unknown",
+          "schrift_pruefstatus": "unknown",
+          "termine_pruefstatus": "unknown",
+          "fachausstattung_pruefstatus": "unknown",
+          "d1_pruefstatus": "unreviewed"
+        },
+        "harte_filter_freigegeben": false,
+        "pruefreihenfolge": "strukturelle_pruefanlaesse",
+        "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt.",
+        "abweichung_zum_bestand": [
+          "raumbedarf",
+          "schriftbedarf"
+        ],
+        "quelle": "FMT 2.2 Prüfliste 303"
+      },
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "hypothese-test",
+            "name": "Vorhersage vor dem Verstellen der Parameter formulieren",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "uebertragung",
+            "name": "Grenzen des Modells gegenüber der Realität thematisieren",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/planspiel-simulation-computer.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "planspiel-simulation-computer",
+        "datei": "data/fmt3/methoden/planspiel-simulation-computer.json"
+      },
+      {
+        "kennung": "simulationsspiel-digital",
+        "datei": "data/fmt3/methoden/simulationsspiel-digital.json",
+        "zusammengefuehrt_in": "planspiel-simulation-computer"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F14",
+        "facette": "ausfuehrung.gruppe",
+        "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F19",
+        "facette": "activity.grouping",
+        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.requires",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      }
+    ],
+    "fmt3_abgeloest": [
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.path",
+          "modus": "authority.joint",
+          "halter": [
+            "lehrkraft",
+            "lernende"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#steuerung.lernweg",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+      },
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.social",
+          "modus": "authority.joint",
+          "halter": [
+            "lehrkraft",
+            "lernende"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#steuerung.sozial",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+      },
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.assessment",
+          "modus": "authority.sole",
+          "halter": [
+            "lehrkraft"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:planspiel-simulation-computer.json#steuerung.bewertung",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+      },
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.organization",
+          "modus": "authority.joint",
+          "halter": [
+            "lehrkraft",
+            "lernende"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:simulationsspiel-digital.json#steuerung.organisation",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt",
+        "aus": "simulationsspiel-digital"
+      },
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.social",
+          "modus": "authority.joint",
+          "halter": [
+            "lehrkraft",
+            "lernende"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:simulationsspiel-digital.json#steuerung.sozial",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt",
+        "aus": "simulationsspiel-digital"
+      },
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.assessment",
+          "modus": "authority.sole",
+          "halter": [
+            "lernende"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:simulationsspiel-digital.json#steuerung.bewertung",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt",
+        "aus": "simulationsspiel-digital"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7",
+          "dqr-8"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

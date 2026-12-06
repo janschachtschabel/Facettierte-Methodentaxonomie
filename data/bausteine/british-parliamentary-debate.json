@@ -1,7 +1,12 @@
 {
   "kennung": "british-parliamentary-debate",
   "name": "British Parliamentary Style Debatte",
+  "alternativname": [
+    "BPS-Debatte",
+    "Parlamentarisches Debattieren"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Sportlich-strukturiertes Debattierformat mit vier Zweierteams (eröffnende/ergänzende Regierung und Opposition), Zwischenfragen und Jury-Feedback.",
   "piktogramm": "diskurs",
   "ansatz": [
     "diskurs"
@@ -10,36 +15,12 @@
     "gesellschaft",
     "sprachen"
   ],
-  "kurzbeschreibung": "Sportlich-strukturiertes Debattierformat mit vier Zweierteams (eröffnende/ergänzende Regierung und Opposition), Zwischenfragen und Jury-Feedback.",
-  "alternativname": [
-    "BPS-Debatte",
-    "Parlamentarisches Debattieren"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 40,
-  "dauerMax": 60,
-  "problem": "Argumentationsqualität, strategisches Zuhören und Perspektivwechsel sollen unter klaren Spielregeln geschärft werden.",
-  "durchfuehrung": [
-    "Streitfrage (Antrag) und vier Zweierteams zulosen",
-    "Kurze Vorbereitungszeit (15 Min.) für Argumente und Gegenargumente",
-    "Feste Redezeiten (je 3–5 Min.) inkl. Zwischenfragen (Points of Information)",
-    "Kriteriengeleitete Auswertung von Argumentation und Struktur"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 8,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "problemloesen",
     "anwendung"
@@ -64,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -87,12 +60,65 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "einstellungen",
+    "konzepte",
+    "afb3",
+    "schlecht-strukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert",
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 40,
+  "dauerMax": 60,
+  "gruppeMin": 8,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Argumentationsqualität, strategisches Zuhören und Perspektivwechsel sollen unter klaren Spielregeln geschärft werden.",
+  "durchfuehrung": [
+    "Streitfrage (Antrag) und vier Zweierteams zulosen",
+    "Kurze Vorbereitungszeit (15 Min.) für Argumente und Gegenargumente",
+    "Feste Redezeiten (je 3–5 Min.) inkl. Zwischenfragen (Points of Information)",
+    "Kriteriengeleitete Auswertung von Argumentation und Struktur"
   ],
   "kernkomponente": [
     {
@@ -104,10 +130,15 @@
       "name": "Strukturierte Zwischenfragen zur direkten Auseinandersetzung"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Rhetorik überlagert sachliche Richtigkeit ohne Nachbesprechung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -128,43 +159,5 @@
   "plot": {
     "x": 0.52,
     "y": 2.94
-  },
-  "aufgabe": [
-    "einstellungen",
-    "konzepte",
-    "afb3",
-    "schlecht-strukturiert",
-    "authentisch"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar",
-    "sek1"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "teamMin": 3,
-  "teamMax": 5
+  }
 }

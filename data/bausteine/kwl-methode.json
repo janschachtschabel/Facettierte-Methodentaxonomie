@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "kwl-methode",
   "name": "K-W-L-Methode (Wissen – Wollen – Gelernt)",
-  "kurzbeschreibung": "Dreispaltiges Arbeitsraster, in dem Lernende vorab ihr Vorwissen (K) und ihre Fragen (W) sowie abschließend das Gelernte (L) festhalten.",
   "alternativname": [
     "KWL-Tabelle",
     "Know-Want-Learned",
     "W-W-G-Tabelle"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Dreispaltiges Arbeitsraster, in dem Lernende vorab ihr Vorwissen (K) und ihre Fragen (W) sowie abschließend das Gelernte (L) festhalten.",
   "piktogramm": "reflexion",
   "ansatz": [
     "forschend",
@@ -16,23 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia (en): KWL table",
-      "url": "https://en.wikipedia.org/wiki/KWL_table",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Ogle (1986): K-W-L A Teaching Model",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-5",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -60,12 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "fb-lehrkraft",
-    "diagnostisch",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -83,17 +63,47 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "fb-lehrkraft",
+    "diagnostisch",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "konzepte",
     "metakognitiv",
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 15,
+  "gruppeMin": 1,
+  "gruppeMax": 300,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende starten ohne bewusste Anknüpfung an Vorwissen und überblicken am Ende ihren Lernzuwachs nicht.",
+  "durchfuehrung": [
+    "Dreispaltige Tabelle austeilen oder anlegen",
+    "Vor der Einheit Spalte K (Was ich weiß) und W (Was ich wissen will) füllen",
+    "Am Ende der Einheit Spalte L (Was ich gelernt habe) ergänzen und Fehlvorstellungen in K markieren"
   ],
   "kernkomponente": [
     {
@@ -109,28 +119,11 @@
       "name": "Abgleich mit Spalte L am Ende"
     }
   ],
-  "dauerMin": 8,
-  "dauerMax": 15,
-  "problem": "Lernende starten ohne bewusste Anknüpfung an Vorwissen und überblicken am Ende ihren Lernzuwachs nicht.",
-  "durchfuehrung": [
-    "Dreispaltige Tabelle austeilen oder anlegen",
-    "Vor der Einheit Spalte K (Was ich weiß) und W (Was ich wissen will) füllen",
-    "Am Ende der Einheit Spalte L (Was ich gelernt habe) ergänzen und Fehlvorstellungen in K markieren"
-  ],
   "material": [
     "K-W-L-Raster auf Papier oder Tafel"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 300,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "K-W-L-H mit vierter Spalte „Wie finde ich es heraus?“"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-5",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2"
   ],
   "hinweis": "Macht Lernzuwachs und korrigierte Alltagsvorstellungen direkt sichtbar.",
   "qualitaetsrisiko": [
@@ -144,23 +137,20 @@
       "geltung": "Primar- und Sekundarstufe, international"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia (en): KWL table",
+      "url": "https://en.wikipedia.org/wiki/KWL_table",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Ogle (1986): K-W-L A Teaching Model",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.64,
     "y": 1.9
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

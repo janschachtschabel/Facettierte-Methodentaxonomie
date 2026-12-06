@@ -1,0 +1,45 @@
+{
+  "quelle": {
+    "commit": "3d3d7fc",
+    "bausteine": 345,
+    "fmt3_datensaetze": 349
+  },
+  "streichliste": [
+    {
+      "feld": "dqr",
+      "grund": "Konstruktfehler: DQR/EQR beschreibt Qualifikationen, nicht Methoden. Ø 6,6 von 8 Stufen je Methode, 86 Methoden mit allen 8 Stufen – keine Trennschärfe. DQR wirkt in FMT 4.0 nur noch als Kontext einer Anfrage (explizite Nennung) oder als Kompetenzbezug eines Lernziels.",
+      "betroffene_methoden": 340
+    }
+  ],
+  "aussagen": {
+    "aus_2_1": 16358,
+    "fmt3_aktiv": 1539,
+    "fmt3_vorschlag": 1026,
+    "fmt3_herkunftsnachweise": 9711,
+    "fmt3_abgeloest": 667
+  },
+  "fmt3_nicht_zuordenbar": [],
+  "weiterleitungen_zusammengefuehrt": [
+    {
+      "von": "partnerinterview",
+      "nach": "drei-schritt-interview",
+      "aussagen": 29
+    },
+    {
+      "von": "simulationsspiel-digital",
+      "nach": "planspiel-simulation-computer",
+      "aussagen": 42
+    },
+    {
+      "von": "quellenkritik-check",
+      "nach": "quellenkritik-faktencheck",
+      "aussagen": 43
+    },
+    {
+      "von": "kopfstandmethode",
+      "nach": "reverse-brainstorming",
+      "aussagen": 30
+    }
+  ],
+  "konflikte": []
+}

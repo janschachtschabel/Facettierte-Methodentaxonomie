@@ -1,7 +1,12 @@
 {
   "kennung": "model-united-nations",
   "name": "Model United Nations (MUN)",
+  "alternativname": [
+    "UN-Simulation",
+    "MUN-Konferenz"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Internationale Konferenzsimulation, in der Lernende als Delegierte verschiedener Staaten Positionspapiere verfassen, verhandeln und Resolutionen verabschieden.",
   "piktogramm": "diskurs",
   "ansatz": [
     "diskurs",
@@ -10,42 +15,11 @@
   "fachbereich": [
     "gesellschaft"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Internationale Konferenzsimulation, in der Lernende als Delegierte verschiedener Staaten Positionspapiere verfassen, verhandeln und Resolutionen verabschieden.",
-  "alternativname": [
-    "UN-Simulation",
-    "MUN-Konferenz"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 180,
-  "dauerMax": 600,
-  "problem": "Globale Konflikte und multilaterale Diplomatie verlangen fundierten Perspektivwechsel über eigene Standpunkte hinaus.",
-  "durchfuehrung": [
-    "Länderrollen zulosen und Positionspapiere recherchieren",
-    "Formelle Redelisten und informelle Verhandlungsphasen (Caucus)",
-    "Resolutionsentwürfe und Änderungsanträge aushandeln",
-    "Abstimmung und kritische Reflexion internationaler Politik"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 14,
-  "gruppeMax": 80,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 60,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "verstehen",
     "problemloesen",
@@ -71,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -95,6 +61,31 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert",
     "erstwissen-ungesichert"
@@ -102,6 +93,38 @@
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 180,
+  "dauerMax": 600,
+  "gruppeMin": 14,
+  "gruppeMax": 80,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 60,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Globale Konflikte und multilaterale Diplomatie verlangen fundierten Perspektivwechsel über eigene Standpunkte hinaus.",
+  "durchfuehrung": [
+    "Länderrollen zulosen und Positionspapiere recherchieren",
+    "Formelle Redelisten und informelle Verhandlungsphasen (Caucus)",
+    "Resolutionsentwürfe und Änderungsanträge aushandeln",
+    "Abstimmung und kritische Reflexion internationaler Politik"
   ],
   "kernkomponente": [
     {
@@ -113,10 +136,15 @@
       "name": "Gemeinsame Verhandlung einer Resolution"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Klischeehafte Länderdarstellung bei zu knapper Recherchezeit"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -137,41 +165,5 @@
   "plot": {
     "x": 0.45,
     "y": 2.94
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 3,
-  "teamMax": 5
+  }
 }

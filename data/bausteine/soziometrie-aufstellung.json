@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "soziometrie-aufstellung",
   "name": "Soziometrische Aufstellung (Lebendige Statistik)",
-  "kurzbeschreibung": "Bewegte Einstiegs- und Diagnosemethode, bei der sich Lernende zu Fragen nach Vorerfahrung, Einschätzung oder Merkmalen sichtbar im Raum auf einer Skala oder in Gruppen aufstellen und kurz austauschen.",
   "alternativname": [
     "Lebendige Statistik",
     "Aufstellung im Raum",
     "Soziometrische Linie"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Bewegte Einstiegs- und Diagnosemethode, bei der sich Lernende zu Fragen nach Vorerfahrung, Einschätzung oder Merkmalen sichtbar im Raum auf einer Skala oder in Gruppen aufstellen und kurz austauschen.",
   "piktogramm": "gruppen",
   "ansatz": [
     "diagnose-feedback",
@@ -16,13 +16,10 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Soziometrie",
-      "url": "https://de.wikipedia.org/wiki/Soziometrie",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-4"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -50,12 +47,6 @@
   "adaptivitaet": [
     "mikro"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "unmittelbar",
-    "diagnostisch"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "partner"
@@ -72,6 +63,12 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar",
+    "diagnostisch"
+  ],
   "aufgabe": [
     "einstellungen",
     "afb1"
@@ -79,10 +76,29 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Zu Beginn einer Einheit sind heterogene Vorkenntnisse und Haltungen in der Gruppe oft weder für die Lehrkraft noch für die Lernenden sichtbar.",
+  "durchfuehrung": [
+    "Imaginäre Linie oder Raumzonen definieren (z. B. Vorwissen, Alltagserfahrung, Haltung zur Leitfrage)",
+    "Lernende positionieren sich zügig im Raum",
+    "Kurzer 1-Minuten-Austausch mit direkten Nachbarn über den Grund der Positionierung",
+    "2–3 Stimmen aus unterschiedlichen Bereichen kurz einholen und optional direkt heterogene Teams aus der Linie bilden"
   ],
   "kernkomponente": [
     {
@@ -94,31 +110,13 @@
       "name": "Kurzer Austausch mit Nachbarpersonen am gewählten Standort"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 15,
-  "problem": "Zu Beginn einer Einheit sind heterogene Vorkenntnisse und Haltungen in der Gruppe oft weder für die Lehrkraft noch für die Lernenden sichtbar.",
-  "durchfuehrung": [
-    "Imaginäre Linie oder Raumzonen definieren (z. B. Vorwissen, Alltagserfahrung, Haltung zur Leitfrage)",
-    "Lernende positionieren sich zügig im Raum",
-    "Kurzer 1-Minuten-Austausch mit direkten Nachbarn über den Grund der Positionierung",
-    "2–3 Stimmen aus unterschiedlichen Bereichen kurz einholen und optional direkt heterogene Teams aus der Linie bilden"
-  ],
   "material": [
     "Freie Raumfläche",
     "Optional Bodenkarten zur Orientierung"
   ],
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Direkte Gruppenbildung durch Falten der Linie (heterogene Paare)",
     "Barrierefreie Variante mit Handzeichen oder Klebepunkten an einer Wandskala"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-4"
   ],
   "hinweis": "Keine bloßstellenden persönlichen Fragen stellen; auf freiwillige, sichere Teilnahme achten.",
   "qualitaetsrisiko": [
@@ -132,23 +130,16 @@
       "geltung": "Präsenzgruppen, Schule und Erwachsenenbildung"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Soziometrie",
+      "url": "https://de.wikipedia.org/wiki/Soziometrie",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.25,
     "y": 1.75
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

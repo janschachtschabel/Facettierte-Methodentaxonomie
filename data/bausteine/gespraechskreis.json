@@ -1,5 +1,4 @@
 {
-  "status": "entwurf",
   "kennung": "gespraechskreis",
   "name": "Gesprächskreis",
   "alternativname": [
@@ -7,6 +6,7 @@
     "Erzählkreis",
     "Sitzkreis"
   ],
+  "status": "entwurf",
   "kurzbeschreibung": "Die Klasse trifft sich als wiederkehrendes Ritual im Kreis (Morgen-, Erzähl- oder Abschlusskreis), erzählt, plant den Tag oder blickt nach festen Regeln zurück.",
   "piktogramm": "dialog",
   "ansatz": [
@@ -16,21 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Morgenkreis",
-      "url": "https://de.wikipedia.org/wiki/Morgenkreis",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Heinzel, F. (2016): Der Morgenkreis. Klassenöffentlicher Unterricht zwischen schulischen und peerkulturellen Herausforderungen. Barbara Budrich",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Petersen, P. (1927): Der Kleine Jena-Plan. Beltz (zahlreiche Neuauflagen)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -57,10 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet"
   ],
@@ -75,14 +59,51 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar"
+  ],
   "aufgabe": [
     "einstellungen",
     "metakognitiv",
     "afb1"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 5,
+  "gruppeMax": 30,
+  "vorbereitungMin": 2,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Freie Fläche oder Sitzecke, in der die ganze Klasse im Kreis sitzen kann",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Vor allem jüngere Lernende brauchen einen verlässlichen gemeinsamen Ort, um anzukommen, Erlebtes zu erzählen, den Tag zu überblicken und ihn abzuschließen.",
+  "durchfuehrung": [
+    "Auf ein vereinbartes Signal hin den Kreis bilden (Stühle, Bänke oder Teppich)",
+    "Mit einem gleichbleibenden Anfang eröffnen (Begrüßung, Lied, Datum) und den Anlass nennen: Erzählen, Tagesplan oder Rückblick",
+    "Erzählrunde oder Gespräch nach den Kreisregeln; wer nichts sagen möchte, gibt weiter",
+    "Tagesplan oder Vorhaben besprechen beziehungsweise im Abschlusskreis auf den Tag zurückblicken",
+    "Mit einem festen Abschluss beenden und in die Arbeit oder nach Hause überleiten"
   ],
   "kernkomponente": [
     {
@@ -98,33 +119,15 @@
       "name": "Feste Regeln: eine Person spricht, die anderen hören zu"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Vor allem jüngere Lernende brauchen einen verlässlichen gemeinsamen Ort, um anzukommen, Erlebtes zu erzählen, den Tag zu überblicken und ihn abzuschließen.",
-  "durchfuehrung": [
-    "Auf ein vereinbartes Signal hin den Kreis bilden (Stühle, Bänke oder Teppich)",
-    "Mit einem gleichbleibenden Anfang eröffnen (Begrüßung, Lied, Datum) und den Anlass nennen: Erzählen, Tagesplan oder Rückblick",
-    "Erzählrunde oder Gespräch nach den Kreisregeln; wer nichts sagen möchte, gibt weiter",
-    "Tagesplan oder Vorhaben besprechen beziehungsweise im Abschlusskreis auf den Tag zurückblicken",
-    "Mit einem festen Abschluss beenden und in die Arbeit oder nach Hause überleiten"
-  ],
   "material": [
     "Sitzgelegenheiten im Kreis oder Teppich",
     "Tagesplan-Karten",
     "Optional Erzählstein"
   ],
-  "raumhinweis": "Freie Fläche oder Sitzecke, in der die ganze Klasse im Kreis sitzen kann",
-  "gruppeMin": 5,
-  "gruppeMax": 30,
-  "vorbereitungMin": 2,
   "variante": [
     "Kreisleitung durch ein Kind (Kreischef) nach festem Ablaufplan",
     "Abschlusskreis mit Rückblick auf Gelungenes und Schwieriges",
     "Erzählkreis am Montag mit begrenzter Zahl an Erzählkindern"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-4",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
   "hinweis": "Rahmenritual, das einzelne Techniken aufnehmen kann. Abgrenzung: Die Redestabrunde regelt nur das Rederecht, das Blitzlicht ist eine kurze unkommentierte Reihum-Abfrage, der Klassenrat fasst verbindliche Beschlüsse, die Jenaplan-Rhythmisierung beschreibt die ganze Wochenstruktur. In großen Klassen Erzählzeit begrenzen, sonst wird der Kreis zur Wartezeit.",
   "qualitaetsrisiko": [
@@ -142,35 +145,24 @@
       "umstritten": "Der Anspruch, der Kreis fördere von sich aus Beteiligung und Gemeinschaft, ist empirisch nicht gesichert; die Wirkung hängt an der Gesprächsführung."
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Morgenkreis",
+      "url": "https://de.wikipedia.org/wiki/Morgenkreis",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Heinzel, F. (2016): Der Morgenkreis. Klassenöffentlicher Unterricht zwischen schulischen und peerkulturellen Herausforderungen. Barbara Budrich",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Petersen, P. (1927): Der Kleine Jena-Plan. Beltz (zahlreiche Neuauflagen)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.66,
     "y": 1.5
-  },
-  "technik": "t-keine",
-  "internet": false,
-  "sequenz": [],
-  "ungeeignetBeiStufe": [
-    "hochschule"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
-      "grundlage": "S"
-    }
-  },
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5"
-  ]
+  }
 }

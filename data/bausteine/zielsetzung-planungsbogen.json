@@ -1,35 +1,19 @@
 {
   "kennung": "zielsetzung-planungsbogen",
   "name": "Zielsetzung mit Planungsbogen",
-  "eintragsart": "hilfe",
-  "kurzbeschreibung": "Lernende halten vor einer Arbeitsphase auf einem kurzen Bogen Ziel, nächste Schritte, Zeit und eine mögliche Hürde fest und prüfen am Ende, wie weit sie gekommen sind.",
   "alternativname": [
     "Planungsbogen",
     "Zielbogen"
   ],
+  "eintragsart": "hilfe",
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende halten vor einer Arbeitsphase auf einem kurzen Bogen Ziel, nächste Schritte, Zeit und eine mögliche Hürde fest und prüfen am Ende, wie weit sie gekommen sind.",
   "piktogramm": "reflexion",
   "ansatz": [
     "reflexion"
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Dignath & Büttner (2008): Components of fostering self-regulated learning among students. Metacognition and Learning 3",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Locke & Latham (2002)",
-      "quelltyp": "fachliteratur"
-    }
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -55,12 +39,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "selbstregulationsebene",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -77,13 +55,39 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "selbstregulationsebene",
+    "formativ",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "metakognitiv",
     "afb2"
   ],
-  "sequenz": [],
   "vorbedingung": [],
   "nachbedingung": [],
+  "dauerMin": 5,
+  "dauerMax": 10,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende beginnen eine selbstständige Arbeitsphase ohne Ziel und Plan und merken erst am Ende, dass die Zeit nicht gereicht hat.",
+  "durchfuehrung": [
+    "Vor der Arbeitsphase den Planungsbogen ausgeben: Ziel, Schritte, Zeit, mögliche Hürde",
+    "Lernende füllen ihn in wenigen Minuten aus; die Lehrkraft sieht einzelne Bögen kurz an",
+    "Während der Arbeit hakt jede Person erledigte Schritte ab",
+    "Am Ende Ziel und Ergebnis vergleichen und einen Satz zur nächsten Planung notieren",
+    "Den Bogen mit wachsender Übung kürzen, bis die Planung ohne ihn gelingt"
+  ],
   "kernkomponente": [
     {
       "kennung": "ziel",
@@ -98,24 +102,9 @@
       "name": "Abgleich von Ziel und Ergebnis am Ende"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 10,
-  "problem": "Lernende beginnen eine selbstständige Arbeitsphase ohne Ziel und Plan und merken erst am Ende, dass die Zeit nicht gereicht hat.",
-  "durchfuehrung": [
-    "Vor der Arbeitsphase den Planungsbogen ausgeben: Ziel, Schritte, Zeit, mögliche Hürde",
-    "Lernende füllen ihn in wenigen Minuten aus; die Lehrkraft sieht einzelne Bögen kurz an",
-    "Während der Arbeit hakt jede Person erledigte Schritte ab",
-    "Am Ende Ziel und Ergebnis vergleichen und einen Satz zur nächsten Planung notieren",
-    "Den Bogen mit wachsender Übung kürzen, bis die Planung ohne ihn gelingt"
-  ],
   "material": [
     "Planungsbogen mit vier Feldern"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Wochenplanungsbogen über mehrere Stunden"
   ],
@@ -137,6 +126,16 @@
       "befund": "Konkrete, herausfordernde Ziele führen zu höherer Leistung als vage Ziele.",
       "quelle": "Locke & Latham 2002",
       "geltung": "Zielsetzungsforschung, überwiegend Erwachsene und Arbeitskontexte; für die Schule übertragen"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Dignath & Büttner (2008): Components of fostering self-regulated learning among students. Metacognition and Learning 3",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Locke & Latham (2002)",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

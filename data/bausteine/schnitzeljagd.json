@@ -1,16 +1,6 @@
 {
   "kennung": "schnitzeljagd",
   "name": "Lern-Schnitzeljagd (Rallye / EduBreakout)",
-  "status": "entwurf",
-  "piktogramm": "spiel",
-  "ansatz": [
-    "spiel-simulation",
-    "forschend"
-  ],
-  "fachbereich": [
-    "uebergreifend"
-  ],
-  "kurzbeschreibung": "Teams lösen an aufeinanderfolgenden Stationen fachliche Rätsel, deren Lösungen den Hinweis oder Code für die nächste Station liefern.",
   "alternativname": [
     "Lernrallye",
     "EduBreakout",
@@ -20,32 +10,22 @@
     "Schatzsuche",
     "QR-Code-Rallye"
   ],
-  "reichweite": "r2",
-  "dauerMin": 30,
-  "dauerMax": 60,
-  "problem": "Wiederholung oder Orientierung an einem Lernort soll bewegt, kooperativ und hoch motivierend gestaltet werden.",
-  "durchfuehrung": [
-    "5–8 fachliche Rätselstationen mit eindeutigen Hinweisen vorbereiten",
-    "Teams starten zeitversetzt und dokumentieren Lösungswege",
-    "Zielcode knacken und fachliche Kernpunkte kurz gemeinsam auswerten"
+  "status": "entwurf",
+  "kurzbeschreibung": "Teams lösen an aufeinanderfolgenden Stationen fachliche Rätsel, deren Lösungen den Hinweis oder Code für die nächste Station liefern.",
+  "piktogramm": "spiel",
+  "ansatz": [
+    "spiel-simulation",
+    "forschend"
   ],
-  "material": [
-    "Stationskarten oder QR-Codes",
-    "Lösungsbogen"
+  "fachbereich": [
+    "uebergreifend"
   ],
-  "raumhinweis": "Klassenraum, Schulgebäude oder Außengelände",
-  "gruppeMin": 4,
-  "gruppeMax": 35,
-  "teamMin": 2,
-  "teamMax": 5,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 30,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "konsolidierung",
     "anwendung"
@@ -70,14 +50,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -93,12 +65,57 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "fakten",
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "wissen-konsolidiert",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 60,
+  "gruppeMin": 4,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 5,
+  "vorbereitungMin": 30,
+  "raumbedarf": [
+    "aussenort"
+  ],
+  "raumhinweis": "Klassenraum, Schulgebäude oder Außengelände",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Wiederholung oder Orientierung an einem Lernort soll bewegt, kooperativ und hoch motivierend gestaltet werden.",
+  "durchfuehrung": [
+    "5–8 fachliche Rätselstationen mit eindeutigen Hinweisen vorbereiten",
+    "Teams starten zeitversetzt und dokumentieren Lösungswege",
+    "Zielcode knacken und fachliche Kernpunkte kurz gemeinsam auswerten"
   ],
   "kernkomponente": [
     {
@@ -110,10 +127,15 @@
       "name": "Kurze inhaltliche Nachbesprechung am Ende"
     }
   ],
+  "material": [
+    "Stationskarten oder QR-Codes",
+    "Lösungsbogen"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Hektisches Durchrennen auf Kosten des Verstehens"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -134,36 +156,5 @@
   "plot": {
     "x": 0.6,
     "y": 2.52
-  },
-  "aufgabe": [
-    "fakten",
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true,
-  "raumbedarf": [
-    "aussenort"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden",
-    "analysieren"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

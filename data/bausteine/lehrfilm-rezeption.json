@@ -1,7 +1,13 @@
 {
   "kennung": "lehrfilm-rezeption",
   "name": "Lehrfilm / Dokumentation mit Beobachtungsauftrag",
+  "alternativname": [
+    "Unterrichtsfilm",
+    "Filmrezeption",
+    "Sehverstehen"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Gezielter Einsatz eines kurzen Lehr- oder Dokumentarfilms mit vorab verteilten arbeitsteiligen Beobachtungsfragen und anschließender Auswertung.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -10,36 +16,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Gezielter Einsatz eines kurzen Lehr- oder Dokumentarfilms mit vorab verteilten arbeitsteiligen Beobachtungsfragen und anschließender Auswertung.",
-  "alternativname": [
-    "Unterrichtsfilm",
-    "Filmrezeption",
-    "Sehverstehen"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 15,
-  "dauerMax": 40,
-  "problem": "Historische Quellen, fremde Lebenswelten oder unsichtbare Prozesse lassen sich im Klassenraum nicht direkt beobachten.",
-  "durchfuehrung": [
-    "Knappe arbeitsteilige Beobachtungsfragen vor Filmstart ausgeben",
-    "Film ggf. an Schlüsselstellen kurz pausieren",
-    "Beobachtungen zusammentragen und fachlich einordnen"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-projektion",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "erwerb",
     "orientierung"
@@ -64,14 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "einzel"
@@ -88,6 +62,14 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -100,10 +82,30 @@
     "geblockt",
     "massiert"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "erstwissen-ungesichert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 40,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-projektion",
+  "internet": false,
+  "problem": "Historische Quellen, fremde Lebenswelten oder unsichtbare Prozesse lassen sich im Klassenraum nicht direkt beobachten.",
+  "durchfuehrung": [
+    "Knappe arbeitsteilige Beobachtungsfragen vor Filmstart ausgeben",
+    "Film ggf. an Schlüsselstellen kurz pausieren",
+    "Beobachtungen zusammentragen und fachlich einordnen"
   ],
   "kernkomponente": [
     {
@@ -111,10 +113,15 @@
       "name": "Konkreter Beobachtungsauftrag gegen bloßes Berieseln"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Reine Passivität (> 20 min löst Regel R-08 aus) ohne Stopps und Auswertung"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",
@@ -135,21 +142,5 @@
   "plot": {
     "x": 0.84,
     "y": 0.48
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

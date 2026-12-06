@@ -22,7 +22,7 @@ describe('Taxonomie-Vollausnutzung: Felder, Bloom/DQR, Ranking und Auszeichnungs
     }
   });
 
-  it('bevorzugt Methoden mit passendem weltbezug, repraesentation, feedback, lernzielniveau und dqr', () => {
+  it('bevorzugt Methoden mit passendem weltbezug, repraesentation, feedback und lernzielniveau; dqr verschiebt die Methodenwahl nicht', () => {
     const rEnaktiv = matcher.zuordnen({ modus: 'phase', lernfunktion: ['erwerb'], repraesentation: ['enaktiv'] });
     expect(rEnaktiv.modus).toBe('phase');
     if (rEnaktiv.modus === 'phase') {
@@ -51,11 +51,13 @@ describe('Taxonomie-Vollausnutzung: Felder, Bloom/DQR, Ranking und Auszeichnungs
       expect(top?.lernzielniveau).toContain('erschaffen');
     }
 
+    // FMT 4.0: DQR/EQR ist keine Methodeneigenschaft mehr (Konstruktfehler, siehe data/fmt4/migration/bericht.json).
+    // Ein explizit genanntes DQR-Niveau bleibt Kontext der Anfrage und verschiebt die Methodenwahl nicht.
+    const ohneDqr = matcher.zuordnen({ modus: 'phase', lernfunktion: ['verstehen'] });
     const rDqr = matcher.zuordnen({ modus: 'phase', lernfunktion: ['verstehen'], dqr: ['dqr-6'] });
     expect(rDqr.modus).toBe('phase');
-    if (rDqr.modus === 'phase') {
-      const top = data.bausteine.find((b) => b.kennung === rDqr.vorschlaege[0]?.baustein);
-      expect(top?.dqr).toContain('dqr-6');
+    if (rDqr.modus === 'phase' && ohneDqr.modus === 'phase') {
+      expect(rDqr.vorschlaege.map((v) => v.baustein)).toEqual(ohneDqr.vorschlaege.map((v) => v.baustein));
     }
   });
 
@@ -71,7 +73,7 @@ describe('Taxonomie-Vollausnutzung: Felder, Bloom/DQR, Ranking und Auszeichnungs
     }
   });
 
-  it('zeichnet alle 340 Methoden vollstaendig mit lernzielniveau (Bloom) und dqr (DQR/EQR) sowie erhoehten Quoten fuer schriftbedarf, raumbedarf, fachausstattungArt und sequenz aus', () => {
+  it('zeichnet alle 340 Methoden mit lernzielniveau (Bloom), keine mit dqr (FMT 4.0), sowie erhoehten Quoten fuer schriftbedarf, raumbedarf, fachausstattungArt und sequenz aus', () => {
     const methoden = data.bausteine.filter((b) => b.eintragsart !== 'hilfe');
     const mitBloom = methoden.filter((b) => (b.lernzielniveau || []).length > 0).length;
     const mitDqr = methoden.filter((b) => (b.dqr || []).length > 0).length;
@@ -83,7 +85,7 @@ describe('Taxonomie-Vollausnutzung: Felder, Bloom/DQR, Ranking und Auszeichnungs
     const mitTeam = methoden.filter((b) => b.teamMin != null && b.teamMax != null).length;
 
     expect(mitBloom).toBe(methoden.length);
-    expect(mitDqr).toBe(methoden.length);
+    expect(mitDqr).toBe(0);
     expect(mitSchrift).toBeGreaterThanOrEqual(150);
     expect(mitRaum).toBeGreaterThanOrEqual(170);
     expect(mitFachArt).toBeGreaterThanOrEqual(9);

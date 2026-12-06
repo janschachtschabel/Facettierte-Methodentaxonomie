@@ -26,8 +26,7 @@ export const E5_FELDER: Record<string, string> = {
   feedback: 'feedback',
   sequenz: 'sequenzlogik',
   rolle: 'agentenrolle',
-  lernzielniveau: 'lernzielniveau',
-  dqr: 'dqr'
+  lernzielniveau: 'lernzielniveau'
 };
 
 /** E5 fills a field only above this similarity and this lead over the second value; satzweise: best sentence. */

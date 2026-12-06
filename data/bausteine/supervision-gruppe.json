@@ -1,7 +1,13 @@
 {
   "kennung": "supervision-gruppe",
   "name": "Pädagogische Reflexionsgruppe (Supervision)",
+  "alternativname": [
+    "Fallreflexion",
+    "Lern-Supervision",
+    "Supervision"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Moderierte Gruppenreflexion beruflicher oder sozialer Lernsituationen zur Klärung von Rollen, Konflikten und professionellem Handeln.",
   "piktogramm": "reflexion",
   "ansatz": [
     "reflexion",
@@ -10,36 +16,10 @@
   "fachbereich": [
     "beruf-praxis"
   ],
-  "kurzbeschreibung": "Moderierte Gruppenreflexion beruflicher oder sozialer Lernsituationen zur Klärung von Rollen, Konflikten und professionellem Handeln.",
-  "alternativname": [
-    "Fallreflexion",
-    "Lern-Supervision",
-    "Supervision"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 45,
-  "dauerMax": 90,
-  "problem": "In Praxisphasen (z. B. Pflege, Sozialpädagogik, Lehramt) entstehen belastende oder ambivalente Situationen, die reflektiert werden müssen.",
-  "durchfuehrung": [
-    "Vertraulichkeit und Fokusfrage vereinbaren",
-    "Konkrete Situation schildern und Perspektiven erkunden",
-    "Handlungsalternativen und eigene Rolle klären",
-    "Konkrete Vorsätze für die nächste Praxisphase festhalten"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 4,
-  "gruppeMax": 12,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "metakognition",
     "problemloesen"
@@ -64,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -87,17 +59,35 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "einstellungen",
+    "metakognitiv",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "lernen-reflektiert"
-  ],
-  "kernkomponente": [
-    {
-      "kennung": "vertraulichkeit",
-      "name": "Geschützter, bewertungsfreier Reflexionsraum"
-    }
   ],
   "ungeeignetBeiStufe": [
     "primar"
@@ -108,10 +98,38 @@
       "grundlage": "S"
     }
   },
+  "dauerMin": 45,
+  "dauerMax": 90,
+  "gruppeMin": 4,
+  "gruppeMax": 12,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "In Praxisphasen (z. B. Pflege, Sozialpädagogik, Lehramt) entstehen belastende oder ambivalente Situationen, die reflektiert werden müssen.",
+  "durchfuehrung": [
+    "Vertraulichkeit und Fokusfrage vereinbaren",
+    "Konkrete Situation schildern und Perspektiven erkunden",
+    "Handlungsalternativen und eigene Rolle klären",
+    "Konkrete Vorsätze für die nächste Praxisphase festhalten"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "vertraulichkeit",
+      "name": "Geschützter, bewertungsfreier Reflexionsraum"
+    }
+  ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Vermischung von Leistungsbenotung und offener Reflexion"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -132,31 +150,5 @@
   "plot": {
     "x": 0.42,
     "y": 2.7
-  },
-  "aufgabe": [
-    "einstellungen",
-    "metakognitiv",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "lernzielniveau": [
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 3,
-  "teamMax": 4
+  }
 }

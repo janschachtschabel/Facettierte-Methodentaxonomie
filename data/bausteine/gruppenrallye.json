@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "gruppenrallye",
   "name": "Gruppenrallye (STAD)",
-  "kurzbeschreibung": "Heterogene Kleingruppen üben gemeinsam, legen anschließend individuelle Kurztests ab und erzielen Gruppenpunkte über persönliche Lernfortschritte.",
   "alternativname": [
     "STAD",
     "Student Teams-Achievement Divisions"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Heterogene Kleingruppen üben gemeinsam, legen anschließend individuelle Kurztests ab und erzielen Gruppenpunkte über persönliche Lernfortschritte.",
   "piktogramm": "gruppen",
   "ansatz": [
     "kooperativ",
@@ -15,17 +15,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia (en): Student teams-achievement divisions (STAD)",
-      "url": "https://en.wikipedia.org/wiki/Student_teams-achievement_divisions",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Slavin (1995): Cooperative Learning",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -53,14 +45,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "aufgabenebene",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "einzel"
@@ -77,6 +61,14 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene",
+    "formativ",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "fakten",
     "prozeduren",
@@ -88,12 +80,33 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "wissen-konsolidiert",
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 180,
+  "gruppeMin": 8,
+  "gruppeMax": 36,
+  "teamMin": 4,
+  "teamMax": 4,
+  "vorbereitungMin": 45,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Leistungsschwächere Lernende profitieren beim Üben kaum, wenn Gruppen nur eine gemeinsame Abgabe erstellen.",
+  "durchfuehrung": [
+    "Stoff im Plenum einführen",
+    "Heterogene Vierergruppen üben gemeinsam bis alle sicher sind",
+    "Individueller Kurztest ohne Gruppenhilfe",
+    "Individuelle Verbesserungspunkte zur Gruppenwertung addieren und würdigen"
   ],
   "kernkomponente": [
     {
@@ -109,33 +122,13 @@
       "name": "Gruppenwertung über individuellen Lernzuwachs"
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 180,
-  "problem": "Leistungsschwächere Lernende profitieren beim Üben kaum, wenn Gruppen nur eine gemeinsame Abgabe erstellen.",
-  "durchfuehrung": [
-    "Stoff im Plenum einführen",
-    "Heterogene Vierergruppen üben gemeinsam bis alle sicher sind",
-    "Individueller Kurztest ohne Gruppenhilfe",
-    "Individuelle Verbesserungspunkte zur Gruppenwertung addieren und würdigen"
-  ],
   "material": [
     "Übungsbögen mit Lösungen",
     "Kurztest",
     "Ausgangswertetabelle"
   ],
-  "gruppeMin": 8,
-  "gruppeMax": 36,
-  "teamMin": 4,
-  "teamMax": 4,
-  "vorbereitungMin": 45,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Vereinfachte Punktewertung ohne komplexe Basiswerte"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1"
   ],
   "hinweis": "Individuelle Bezugsnorm verhindert, dass leistungsschwächere Gruppenmitglieder abgewertet werden.",
   "qualitaetsrisiko": [
@@ -150,22 +143,20 @@
       "geltung": "Schule (Primar bis Sek II), überwiegend USA und Europa"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia (en): Student teams-achievement divisions (STAD)",
+      "url": "https://en.wikipedia.org/wiki/Student_teams-achievement_divisions",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Slavin (1995): Cooperative Learning",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.65,
     "y": 2.7
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

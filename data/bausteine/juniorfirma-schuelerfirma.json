@@ -1,13 +1,13 @@
 {
   "kennung": "juniorfirma-schuelerfirma",
   "name": "Schülerfirma / Übungsfirma (Langzeit-Projektmodul)",
-  "kurzbeschreibung": "Realitätsnahes Kursmodul, in dem Lernende über ein Halbjahr oder Schuljahr hinweg ein eigenes Produkt- oder Dienstleistungsprojekt planen, kalkulieren, umsetzen und bilanzieren.",
   "alternativname": [
     "Schülerfirma",
     "Übungsfirma",
     "Lernbüro-Unternehmen"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Realitätsnahes Kursmodul, in dem Lernende über ein Halbjahr oder Schuljahr hinweg ein eigenes Produkt- oder Dienstleistungsprojekt planen, kalkulieren, umsetzen und bilanzieren.",
   "piktogramm": "projekt",
   "ansatz": [
     "offen",
@@ -17,11 +17,10 @@
   "fachbereich": [
     "beruf-praxis"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
+  "kategorie": [
+    "kursmodell",
+    "projekt",
+    "handlungsorientiert"
   ],
   "reichweite": "r4",
   "lernfunktion": [
@@ -54,11 +53,6 @@
     "diff-prozess",
     "diff-tempo"
   ],
-  "feedback": [
-    "formativ",
-    "peer",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -76,6 +70,11 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "formativ",
+    "peer",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -86,6 +85,13 @@
     "problem-vor-instruktion",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -93,6 +99,37 @@
     "konzept-gesichert",
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 360,
+  "dauerMax": 1800,
+  "gruppeMin": 8,
+  "gruppeMax": 32,
+  "teamMin": 4,
+  "teamMax": 8,
+  "vorbereitungMin": 60,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Fachraum / Lernwerkstatt",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-projektion",
+  "internet": true,
+  "problem": "Wirtschaftliche, organisatorische und nachhaltige Zusammenhänge bleiben ohne reale Entscheidungsfolgen abstrakt.",
+  "durchfuehrung": [
+    "Geschäftsidee entwickeln, Rollen/Abteilungen besetzen und Geschäftsplan aufstellen.",
+    "Über mehrere Unterrichtseinheiten hinweg Produktion, Kommunikation, Buchhaltung und Qualitätssicherung eigenverantwortlich steuern.",
+    "Regelmäßige Meilenstein-Sitzungen zur fachlichen Reflexion und abschließender Geschäftsbericht."
   ],
   "kernkomponente": [
     {
@@ -104,30 +141,9 @@
       "name": "Regelmäßige Geschäftsberichte und fachliche Reflexionsschleifen"
     }
   ],
-  "dauerMin": 360,
-  "dauerMax": 1800,
-  "problem": "Wirtschaftliche, organisatorische und nachhaltige Zusammenhänge bleiben ohne reale Entscheidungsfolgen abstrakt.",
-  "durchfuehrung": [
-    "Geschäftsidee entwickeln, Rollen/Abteilungen besetzen und Geschäftsplan aufstellen.",
-    "Über mehrere Unterrichtseinheiten hinweg Produktion, Kommunikation, Buchhaltung und Qualitätssicherung eigenverantwortlich steuern.",
-    "Regelmäßige Meilenstein-Sitzungen zur fachlichen Reflexion und abschließender Geschäftsbericht."
-  ],
   "material": [
     "Projekt- & Kalkulationsvorlagen",
     "Protokollbuch"
-  ],
-  "raumhinweis": "Fachraum / Lernwerkstatt",
-  "gruppeMin": 8,
-  "gruppeMax": 32,
-  "teamMin": 4,
-  "teamMax": 8,
-  "vorbereitungMin": 60,
-  "technik": "t-projektion",
-  "internet": true,
-  "kategorie": [
-    "kursmodell",
-    "projekt",
-    "handlungsorientiert"
   ],
   "qualitaetsrisiko": [
     "Ohne gezielte fachliche Auswertungsphasen verdrängt operative Routine das konzeptuelle Lernen."
@@ -151,30 +167,5 @@
   "plot": {
     "x": 0.86,
     "y": 2.64
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

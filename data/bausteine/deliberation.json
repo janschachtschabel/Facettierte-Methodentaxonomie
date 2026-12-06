@@ -1,7 +1,13 @@
 {
   "kennung": "deliberation",
   "name": "Deliberative Beratung (Bürgerrat im Unterricht)",
+  "alternativname": [
+    "Schul-Bürgerrat",
+    "Deliberatives Forum",
+    "Deliberationsforum"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ausgeloste Kleingruppen prüfen sachliche Pro-/Contra-Dossiers zu einer gesellschaftlichen Streitfrage und erarbeiten eine begründete Empfehlung.",
   "piktogramm": "diskurs",
   "ansatz": [
     "diskurs"
@@ -10,37 +16,11 @@
     "gesellschaft",
     "sprachen"
   ],
-  "kurzbeschreibung": "Ausgeloste Kleingruppen prüfen sachliche Pro-/Contra-Dossiers zu einer gesellschaftlichen Streitfrage und erarbeiten eine begründete Empfehlung.",
-  "alternativname": [
-    "Schul-Bürgerrat",
-    "Deliberatives Forum",
-    "Deliberationsforum"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 45,
-  "dauerMax": 90,
-  "problem": "Polarisierende Debatten sollen von bloßem Schlagabtausch hin zu abwägender, begründeter Urteilsbildung geführt werden.",
-  "durchfuehrung": [
-    "Ausgewogene Fakten- und Perspektiven-Dossiers einführen",
-    "In gelosten Kleingruppen Argumente, Werte und Folgen abwägen",
-    "Gemeinsame Handlungsempfehlung mit Minderheitenvotum formulieren",
-    "Empfehlungen im Plenum vergleichen und begründen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 10,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 25,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "problemloesen"
@@ -65,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -88,12 +60,63 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "einstellungen",
+    "konzepte",
+    "afb3",
+    "schlecht-strukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 45,
+  "dauerMax": 90,
+  "gruppeMin": 10,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 25,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Polarisierende Debatten sollen von bloßem Schlagabtausch hin zu abwägender, begründeter Urteilsbildung geführt werden.",
+  "durchfuehrung": [
+    "Ausgewogene Fakten- und Perspektiven-Dossiers einführen",
+    "In gelosten Kleingruppen Argumente, Werte und Folgen abwägen",
+    "Gemeinsame Handlungsempfehlung mit Minderheitenvotum formulieren",
+    "Empfehlungen im Plenum vergleichen und begründen"
   ],
   "kernkomponente": [
     {
@@ -105,10 +128,15 @@
       "name": "Begründete Empfehlung statt bloßer Abstimmung"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Einseitige Materialien verzerren den Beratungsprozess"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -129,42 +157,5 @@
   "plot": {
     "x": 0.58,
     "y": 2.84
-  },
-  "aufgabe": [
-    "einstellungen",
-    "konzepte",
-    "afb3",
-    "schlecht-strukturiert",
-    "authentisch"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "teamMin": 3,
-  "teamMax": 5
+  }
 }

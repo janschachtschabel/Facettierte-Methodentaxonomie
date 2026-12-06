@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "vorlesen-lesung",
   "name": "Vorlesen / Lehrervorlesung (rezeptiv)",
-  "kurzbeschreibung": "Ausdrucksstarkes Vorlesen eines literarischen, historischen oder erzählenden Textes durch die Lehrkraft bei konzentriertem Zuhören.",
   "alternativname": [
     "Lehrervorlesung",
     "Vorlesestunde",
     "Story-Listening"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Ausdrucksstarkes Vorlesen eines literarischen, historischen oder erzählenden Textes durch die Lehrkraft bei konzentriertem Zuhören.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion"
@@ -16,13 +16,8 @@
     "sprachen",
     "gesellschaft"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Vorlesen",
-      "url": "https://de.wikipedia.org/wiki/Vorlesen",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -49,9 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet"
   ],
@@ -66,6 +58,9 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft"
+  ],
   "aufgabe": [
     "konzepte",
     "einstellungen",
@@ -76,10 +71,29 @@
     "instruktion-vor-problem",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "erstwissen-ungesichert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Komplexe oder atmosphärisch dichte Texte erschließen sich schwächeren Lesenden über das Zuhören leichter.",
+  "durchfuehrung": [
+    "Kurzen situativen Rahmen geben",
+    "Textabschnitt ausdrucksstark und ohne Unterbrechung vorlesen",
+    "Kurze Nachklangpause; danach idealerweise aktive Anschlussmethode (z. B. Murmelgruppe)"
   ],
   "kernkomponente": [
     {
@@ -87,27 +101,10 @@
       "name": "Betontes, temposensibles Vorlesen mit kurzen Spannungspausen"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 20,
-  "problem": "Komplexe oder atmosphärisch dichte Texte erschließen sich schwächeren Lesenden über das Zuhören leichter.",
-  "durchfuehrung": [
-    "Kurzen situativen Rahmen geben",
-    "Textabschnitt ausdrucksstark und ohne Unterbrechung vorlesen",
-    "Kurze Nachklangpause; danach idealerweise aktive Anschlussmethode (z. B. Murmelgruppe)"
-  ],
   "material": [
     "Vorlesetext / Buch"
   ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
-  ],
   "hinweis": "Gezielte Dimensions-Lückenschließung im 240er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Bei > 15–20 min ohne Anschlussaktivität sinkt Aufmerksamkeit stark (Regel R-08)"
@@ -122,22 +119,16 @@
       "umstritten": "Rezeptives Zuhören allein sichert kein tiefes Textverständnis ohne anschließende Verarbeitung"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Vorlesen",
+      "url": "https://de.wikipedia.org/wiki/Vorlesen",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.88,
     "y": 0.26
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

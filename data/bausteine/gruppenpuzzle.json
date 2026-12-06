@@ -1,7 +1,6 @@
 {
   "kennung": "gruppenpuzzle",
   "name": "Gruppenpuzzle (Jigsaw)",
-  "kurzbeschreibung": "Kooperative Arbeitsteilung in Stamm- und Expertengruppen mit gegenseitiger Vermittlung und gemeinsamer Sicherung.",
   "alternativname": [
     "Jigsaw",
     "Expertenpuzzle",
@@ -9,6 +8,7 @@
     "Expertengruppenmethode"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Kooperative Arbeitsteilung in Stamm- und Expertengruppen mit gegenseitiger Vermittlung und gemeinsamer Sicherung.",
   "piktogramm": "gruppen",
   "ansatz": [
     "kooperativ"
@@ -16,22 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "stellflaeche"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Gruppenpuzzle",
-      "url": "https://de.wikipedia.org/wiki/Gruppenpuzzle",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "ZUM-Unterrichten: Gruppenpuzzle",
-      "url": "https://unterrichten.zum.de/wiki/Gruppenpuzzle",
-      "quelltyp": "oer",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-6"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -59,10 +46,6 @@
     "makro",
     "diff-inhalt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -79,16 +62,43 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert"
+  ],
+  "dauerMin": 45,
+  "dauerMax": 90,
+  "gruppeMin": 9,
+  "gruppeMax": 36,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 90,
+  "raumbedarf": [
+    "stellflaeche"
+  ],
+  "raumhinweis": "Platz für Gruppentische",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ein umfangreicher, teilbarer Stoff soll erarbeitet werden, ohne dass Einzelne in der Gruppe untertauchen.",
+  "durchfuehrung": [
+    "Stammgruppen bilden und Teilthemen verteilen",
+    "Expertengruppen erarbeiten je ein Teilthema",
+    "Experten vermitteln in der Stammgruppe",
+    "Sicherung für alle, etwa als Einzeltest"
   ],
   "kernkomponente": [
     {
@@ -117,34 +127,13 @@
       "nachKernphase": true
     }
   ],
-  "dauerMin": 45,
-  "dauerMax": 90,
-  "problem": "Ein umfangreicher, teilbarer Stoff soll erarbeitet werden, ohne dass Einzelne in der Gruppe untertauchen.",
-  "durchfuehrung": [
-    "Stammgruppen bilden und Teilthemen verteilen",
-    "Expertengruppen erarbeiten je ein Teilthema",
-    "Experten vermitteln in der Stammgruppe",
-    "Sicherung für alle, etwa als Einzeltest"
-  ],
   "material": [
     "Gleichwertiges Material je Teilthema",
     "Gruppenplan"
   ],
-  "raumhinweis": "Platz für Gruppentische",
-  "gruppeMin": 9,
-  "gruppeMax": 36,
-  "vorbereitungMin": 90,
-  "technik": "t-keine",
-  "internet": false,
-  "teamMin": 3,
-  "teamMax": 5,
   "variante": [
     "Partnerpuzzle",
     "Jigsaw II mit Einzeltest und Gruppenwertung"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-6"
   ],
   "hinweis": "Zerlegbarer Stoff; ausreichende Lesekompetenz. Befunde speziell zum Jigsaw sind uneinheitlich.",
   "qualitaetsrisiko": [
@@ -167,21 +156,22 @@
       "geltung": "Schule und Hochschule, international"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Gruppenpuzzle",
+      "url": "https://de.wikipedia.org/wiki/Gruppenpuzzle",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "ZUM-Unterrichten: Gruppenpuzzle",
+      "url": "https://unterrichten.zum.de/wiki/Gruppenpuzzle",
+      "quelltyp": "oer",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.5,
     "y": 2.72
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

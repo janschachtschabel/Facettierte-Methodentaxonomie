@@ -1,7 +1,12 @@
 {
   "kennung": "collective-notebook",
   "name": "Collective-Notebook-Methode",
+  "alternativname": [
+    "Wandernotizbuch",
+    "Ideen-Tagebuch"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ein gemeinsames Notizbuch oder digitales Dokument wandert über mehrere Tage durch die Gruppe; alle ergänzen schrittweise Ideen und Kommentare.",
   "piktogramm": "kreativ",
   "ansatz": [
     "kreativ",
@@ -10,42 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Ein gemeinsames Notizbuch oder digitales Dokument wandert über mehrere Tage durch die Gruppe; alle ergänzen schrittweise Ideen und Kommentare.",
-  "alternativname": [
-    "Wandernotizbuch",
-    "Ideen-Tagebuch"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 60,
-  "dauerMax": 240,
-  "problem": "Stille Denker:innen brauchen Bedenkzeit über mehrere Tage statt schnellem Zuruf im Plenum.",
-  "durchfuehrung": [
-    "Leitfrage und Hintergrund vorne im Notizbuch festhalten",
-    "Notizbuch rotiert über vereinbarten Zeitraum durch alle Teilnehmenden",
-    "Beiträge werden kommentiert und weiterentwickelt",
-    "Gemeinsame Auswertung und Synthese im Abschlussplenum"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 4,
-  "gruppeMax": 20,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "problemloesen",
     "metakognition"
@@ -70,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "kleingruppe-kooperativ"
@@ -94,12 +60,58 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "loesungsversuche",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 60,
+  "dauerMax": 240,
+  "gruppeMin": 4,
+  "gruppeMax": 20,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Stille Denker:innen brauchen Bedenkzeit über mehrere Tage statt schnellem Zuruf im Plenum.",
+  "durchfuehrung": [
+    "Leitfrage und Hintergrund vorne im Notizbuch festhalten",
+    "Notizbuch rotiert über vereinbarten Zeitraum durch alle Teilnehmenden",
+    "Beiträge werden kommentiert und weiterentwickelt",
+    "Gemeinsame Auswertung und Synthese im Abschlussplenum"
   ],
   "kernkomponente": [
     {
@@ -111,10 +123,15 @@
       "name": "Gemeinsame Schlussauswertung"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Stocken der Weitergabe ohne klaren Zeitplan"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -135,31 +152,5 @@
   "plot": {
     "x": 0.55,
     "y": 2.32
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

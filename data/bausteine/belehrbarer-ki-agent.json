@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "belehrbarer-ki-agent",
   "name": "Belehrbarer KI-Agent (Teachable Agent)",
-  "kurzbeschreibung": "Rollentausch mit KI: Lernende erklären einem programmierten oder per Systemprompt instruierten KI-Agenten einen Fachinhalt, korrigieren dessen gezielte Nachfragen und festigen dabei ihr eigenes Verständnis.",
   "alternativname": [
     "Teachable Agent",
     "KI als Schüler",
     "Lernen durch Lehren mit KI"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Rollentausch mit KI: Lernende erklären einem programmierten oder per Systemprompt instruierten KI-Agenten einen Fachinhalt, korrigieren dessen gezielte Nachfragen und festigen dabei ihr eigenes Verständnis.",
   "piktogramm": "ki",
   "ansatz": [
     "digital-ki",
@@ -16,26 +16,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Intelligentes tutorielles System",
-      "url": "https://de.wikipedia.org/wiki/Intelligentes_tutorielles_System",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Chase et al. (2009): Learning and the Protégé Effect",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/25-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-3"
   ],
   "reichweite": "r2",
-  "ki": true,
   "lernfunktion": [
     "verstehen",
     "konsolidierung",
@@ -64,13 +49,6 @@
     "diff-prozess",
     "diff-tempo"
   ],
-  "feedback": [
-    "system",
-    "selbstkontrolle",
-    "unmittelbar",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -87,18 +65,60 @@
     "coach",
     "belehrbarer-agent"
   ],
+  "feedback": [
+    "system",
+    "selbstkontrolle",
+    "unmittelbar",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
     "afb3"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "fehlvorstellungen-sichtbar"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die üblichen KI-Werkzeuge sind erst ab 13 Jahren oder mit Einwilligung der Eltern freigegeben; im Grundschulalter fehlen zudem Lese- und Prüffähigkeit für KI-Ausgaben.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 20,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-einzeln",
+  "internet": true,
+  "ki": true,
+  "betreuungshinweis": "Datenschutz (keine personenbezogenen Daten eingeben) und kritische Reflexion von KI-Antworten aktiv begleiten.",
+  "problem": "Lernende nutzen KI häufig passiv zum Generieren von Antworten, statt selbst aktiv zu erklären und eigene Lücken zu bemerken.",
+  "durchfuehrung": [
+    "Systemprompt vorgeben: KI spielt interessierten Mitschüler, der Rückfragen stellt und nicht korrigiert, sondern nachhakt",
+    "Lernende erklären das Konzept Schritt für Schritt mit eigenen Beispielen",
+    "Verständnislücken aus dem Dialog notieren und abschließend ohne KI überprüfen"
   ],
   "kernkomponente": [
     {
@@ -114,29 +134,12 @@
       "name": "Abschließender Check des Verstehens ohne KI"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 35,
-  "problem": "Lernende nutzen KI häufig passiv zum Generieren von Antworten, statt selbst aktiv zu erklären und eigene Lücken zu bemerken.",
-  "durchfuehrung": [
-    "Systemprompt vorgeben: KI spielt interessierten Mitschüler, der Rückfragen stellt und nicht korrigiert, sondern nachhakt",
-    "Lernende erklären das Konzept Schritt für Schritt mit eigenen Beispielen",
-    "Verständnislücken aus dem Dialog notieren und abschließend ohne KI überprüfen"
-  ],
   "material": [
     "Endgerät mit KI-Zugang",
     "Geprüfter Rollen-Prompt"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 20,
-  "technik": "t-einzeln",
-  "internet": true,
   "variante": [
     "Feynman-Technik im Dialog mit einem Teachable Agent"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/25-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-3"
   ],
   "hinweis": "Dreht das Risiko des kognitiven Auslagerns um; fachliche Richtigkeit abschließend durch Lehrkraft oder Material sichern.",
   "qualitaetsrisiko": [
@@ -151,33 +154,20 @@
       "geltung": "Schule und Hochschule, überwiegend MINT; Übertragung auf LLMs laufend zu prüfen"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Intelligentes tutorielles System",
+      "url": "https://de.wikipedia.org/wiki/Intelligentes_tutorielles_System",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Chase et al. (2009): Learning and the Protégé Effect",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.46,
     "y": 2.75
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die üblichen KI-Werkzeuge sind erst ab 13 Jahren oder mit Einwilligung der Eltern freigegeben; im Grundschulalter fehlen zudem Lese- und Prüffähigkeit für KI-Ausgaben.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "betreuungshinweis": "Datenschutz (keine personenbezogenen Daten eingeben) und kritische Reflexion von KI-Antworten aktiv begleiten."
+  }
 }

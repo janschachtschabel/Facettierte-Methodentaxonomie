@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "bewegungspause",
   "name": "Bewegungspause",
-  "kurzbeschreibung": "Die Klasse unterbricht die Arbeit für zwei bis fünf Minuten mit einer angeleiteten Bewegungs- oder Aktivierungsübung und kehrt danach mit einem klaren Signal zur Aufgabe zurück.",
   "alternativname": [
     "Energizer",
     "Aktivpause"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Die Klasse unterbricht die Arbeit für zwei bis fünf Minuten mit einer angeleiteten Bewegungs- oder Aktivierungsübung und kehrt danach mit einem klaren Signal zur Aufgabe zurück.",
   "piktogramm": "spiel",
   "ansatz": [
     "spiel-simulation"
@@ -14,19 +14,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Mahar, M. T., Murphy, S. K., Rowe, D. A., Golden, J., Shields, A. T. & Raedeke, T. D. (2006): Effects of a classroom-based program on physical activity and on-task behavior. Medicine & Science in Sports & Exercise 38(12)",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Watson, A., Timperio, A., Brown, H., Best, K. & Hesketh, K. D. (2017): Effect of classroom-based physical activity interventions on academic and physical activity outcomes: A systematic review and meta-analysis. International Journal of Behavioral Nutrition and Physical Activity 14:114",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Daly-Smith, A. J. et al. (2018): Systematic review of acute physically active learning and classroom movement breaks on children's physical activity, cognition, academic performance and classroom behaviour. BMJ Open Sport & Exercise Medicine 4(1)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -51,7 +40,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [],
   "interaktion": [
     "plenum-lehrergeleitet"
   ],
@@ -73,8 +61,28 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [],
+  "dauerMin": 2,
+  "dauerMax": 5,
+  "gruppeMin": 2,
+  "gruppeMax": 200,
+  "vorbereitungMin": 2,
+  "raumhinweis": "Am Platz stehend möglich; Fenster öffnen, bei Übungen im Raum Wege freihalten",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Nach langem Sitzen und Zuhören lässt die Aufmerksamkeit nach, und Unruhe breitet sich aus.",
+  "durchfuehrung": [
+    "Arbeit an einer passenden Stelle unterbrechen und die Pause ankündigen",
+    "Übung vormachen und anleiten (z. B. Strecken, Überkreuzbewegungen, Klatschrhythmus, Platzwechsel)",
+    "Alle machen ein bis drei Minuten mit; wer nicht kann, erhält eine Alternative",
+    "Mit einer ruhigen Abschlussbewegung und dem vereinbarten Signal zur Aufgabe zurückkehren"
+  ],
   "kernkomponente": [
     {
       "kennung": "kurze-unterbrechung",
@@ -89,32 +97,14 @@
       "name": "Vereinbartes Signal und ruhiger Schluss für die Rückkehr zur Arbeit"
     }
   ],
-  "dauerMin": 2,
-  "dauerMax": 5,
-  "problem": "Nach langem Sitzen und Zuhören lässt die Aufmerksamkeit nach, und Unruhe breitet sich aus.",
-  "durchfuehrung": [
-    "Arbeit an einer passenden Stelle unterbrechen und die Pause ankündigen",
-    "Übung vormachen und anleiten (z. B. Strecken, Überkreuzbewegungen, Klatschrhythmus, Platzwechsel)",
-    "Alle machen ein bis drei Minuten mit; wer nicht kann, erhält eine Alternative",
-    "Mit einer ruhigen Abschlussbewegung und dem vereinbarten Signal zur Aufgabe zurückkehren"
-  ],
   "material": [
     "Ggf. Musik",
     "Ggf. Kartei mit Übungen"
   ],
-  "raumhinweis": "Am Platz stehend möglich; Fenster öffnen, bei Übungen im Raum Wege freihalten",
-  "gruppeMin": 2,
-  "gruppeMax": 200,
-  "vorbereitungMin": 2,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Lernende leiten die Übung reihum an",
     "Bewegung mit Stoffbezug, z. B. Aufstehen bei richtigen Aussagen oder Rechenreihen im Sprungrhythmus",
     "Am Platz im Sitzen für enge Räume und Hörsäle"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11"
   ],
   "hinweis": "Abgrenzung: Das Aufwärmen bereitet im Sportunterricht auf die körperliche Belastung der Stunde vor und gehört zum Fach; die Bewegungspause unterbricht in jedem Fach die Sitzarbeit und hat kein fachliches Lernziel. Als festes Ritual mit bekannten Übungen kostet sie am wenigsten Zeit. Körperliche Einschränkungen vorab bedenken und Alternativen anbieten.",
   "qualitaetsrisiko": [
@@ -132,22 +122,22 @@
       "umstritten": "Qualität der Studien ist gemischt; ein Nutzen für die Lernleistung ist nicht gesichert"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Mahar, M. T., Murphy, S. K., Rowe, D. A., Golden, J., Shields, A. T. & Raedeke, T. D. (2006): Effects of a classroom-based program on physical activity and on-task behavior. Medicine & Science in Sports & Exercise 38(12)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Watson, A., Timperio, A., Brown, H., Best, K. & Hesketh, K. D. (2017): Effect of classroom-based physical activity interventions on academic and physical activity outcomes: A systematic review and meta-analysis. International Journal of Behavioral Nutrition and Physical Activity 14:114",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Daly-Smith, A. J. et al. (2018): Systematic review of acute physically active learning and classroom movement breaks on children's physical activity, cognition, academic performance and classroom behaviour. BMJ Open Sport & Exercise Medicine 4(1)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.7,
     "y": 1
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

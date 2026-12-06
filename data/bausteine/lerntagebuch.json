@@ -1,7 +1,6 @@
 {
   "kennung": "lerntagebuch",
   "name": "Lerntagebuch mit Leitfragen (Prompts)",
-  "kurzbeschreibung": "Längerfristiges, analog im Heft oder digital geführtes Lernjournal, gestützt durch schriftliche kognitive und metakognitive Leitfragen (sog. Prompts – keine KI-Prompts).",
   "alternativname": [
     "Lerntagebuch mit Prompts",
     "Lernjournal",
@@ -10,6 +9,7 @@
     "Journal"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Längerfristiges, analog im Heft oder digital geführtes Lernjournal, gestützt durch schriftliche kognitive und metakognitive Leitfragen (sog. Prompts – keine KI-Prompts).",
   "piktogramm": "reflexion",
   "ansatz": [
     "reflexion"
@@ -17,24 +17,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "termineMin": 2,
-  "quellen": [
-    {
-      "titel": "Wikipedia: Lerntagebuch",
-      "url": "https://de.wikipedia.org/wiki/Lerntagebuch",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Nückles et al. (2020): Educational Psychology Review",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/39-3"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -60,13 +45,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "peer",
-    "fb-lehrkraft",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -83,6 +61,13 @@
     "coach",
     "feedbackgeber"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "peer",
+    "fb-lehrkraft",
+    "formativ",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "metakognitiv",
     "afb2",
@@ -91,9 +76,34 @@
   "sequenz": [
     "verteilt"
   ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernen-reflektiert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 60,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 30,
+  "termineMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Verstehen und Lernstrategien entwickeln sich über Wochen und bleiben ohne Aufzeichnung unsichtbar.",
+  "durchfuehrung": [
+    "Schriftliche Leitfragen (Prompts) und Schreib-Rhythmus vereinbaren",
+    "Regelmäßig Einträge im Papier-Heft oder digitalen Journal schreiben",
+    "Rückmeldung zu ausgewählten Einträgen geben",
+    "Einträge für die eigene Lernplanung nutzen"
   ],
   "kernkomponente": [
     {
@@ -109,30 +119,12 @@
       "name": "Rückmeldung"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 60,
-  "problem": "Verstehen und Lernstrategien entwickeln sich über Wochen und bleiben ohne Aufzeichnung unsichtbar.",
-  "durchfuehrung": [
-    "Schriftliche Leitfragen (Prompts) und Schreib-Rhythmus vereinbaren",
-    "Regelmäßig Einträge im Papier-Heft oder digitalen Journal schreiben",
-    "Rückmeldung zu ausgewählten Einträgen geben",
-    "Einträge für die eigene Lernplanung nutzen"
-  ],
   "material": [
     "Papier-Heft / Ordner oder digitales Journal",
     "Gedruckte Liste der schriftlichen Leitfragen (Prompts)"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Portfolio mit ausgewählten Arbeiten"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/39-3"
   ],
   "hinweis": "Ohne Prompts geringe Qualität.",
   "qualitaetsrisiko": [
@@ -147,22 +139,20 @@
       "geltung": "Ein Forschungsprogramm (16 Experimente), keine unabhängige Meta-Analyse"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Lerntagebuch",
+      "url": "https://de.wikipedia.org/wiki/Lerntagebuch",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Nückles et al. (2020): Educational Psychology Review",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.3,
     "y": 1.95
-  },
-  "lernzielniveau": [
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

@@ -1,11 +1,11 @@
 {
-  "status": "entwurf",
   "kennung": "werkstattunterricht",
   "name": "Werkstattunterricht",
-  "kurzbeschreibung": "Handlungsorientierte, thematisch gebündelte Lernumgebung mit vielfältigen Experimentier-, Gestaltungs- und Forschungsaufträgen rund um ein Oberthema.",
   "alternativname": [
     "Werkstattarbeit"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Handlungsorientierte, thematisch gebündelte Lernumgebung mit vielfältigen Experimentier-, Gestaltungs- und Forschungsaufträgen rund um ein Oberthema.",
   "piktogramm": "projekt",
   "ansatz": [
     "offen",
@@ -14,13 +14,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Werkstattunterricht",
-      "url": "https://de.wikipedia.org/wiki/Werkstattunterricht",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/42-10",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/113-2"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -53,12 +49,6 @@
     "diff-tempo",
     "udl"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "peer",
-    "fb-lehrkraft",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "partner",
@@ -78,6 +68,12 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "peer",
+    "fb-lehrkraft",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -89,11 +85,33 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "dauerMin": 180,
+  "dauerMax": 600,
+  "gruppeMin": 6,
+  "gruppeMax": 32,
+  "vorbereitungMin": 180,
+  "raumhinweis": "Klassenraum mit Arbeitsinseln",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ein vielschichtiges Thema soll sinnlich-handelnd, forschend und kreativ über mehrere Zugänge erschlossen werden.",
+  "durchfuehrung": [
+    "Werkstattangebot und Pflicht-/Wahlaufträge vorstellen",
+    "Lernende arbeiten eigenständig an Aufträgen und dokumentieren im Werkstattpass",
+    "Zwischenkonferenzen zur fachlichen Klärung",
+    "Produkte ausstellen und Lernerträge gemeinsam sichern"
   ],
   "kernkomponente": [
     {
@@ -122,34 +140,15 @@
       "nachKernphase": true
     }
   ],
-  "dauerMin": 180,
-  "dauerMax": 600,
-  "problem": "Ein vielschichtiges Thema soll sinnlich-handelnd, forschend und kreativ über mehrere Zugänge erschlossen werden.",
-  "durchfuehrung": [
-    "Werkstattangebot und Pflicht-/Wahlaufträge vorstellen",
-    "Lernende arbeiten eigenständig an Aufträgen und dokumentieren im Werkstattpass",
-    "Zwischenkonferenzen zur fachlichen Klärung",
-    "Produkte ausstellen und Lernerträge gemeinsam sichern"
-  ],
   "material": [
     "Werkstattkisten/Materialien",
     "Auftragskarten",
     "Werkstattpass"
   ],
-  "raumhinweis": "Klassenraum mit Arbeitsinseln",
-  "gruppeMin": 6,
-  "gruppeMax": 32,
-  "vorbereitungMin": 180,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Schreibwerkstatt",
     "Geschichtswerkstatt",
     "Naturwissenschaftliche Lernwerkstatt"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/42-10",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/113-2"
   ],
   "hinweis": "Regelmäßige Werkstattkonferenzen sichern das konzeptuelle Verständnis.",
   "qualitaetsrisiko": [
@@ -163,25 +162,16 @@
       "geltung": "Primarstufe und Sek I, DACH"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Werkstattunterricht",
+      "url": "https://de.wikipedia.org/wiki/Werkstattunterricht",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.3,
     "y": 1.75
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

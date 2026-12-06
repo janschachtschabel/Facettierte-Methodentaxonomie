@@ -1,45 +1,22 @@
 {
   "kennung": "black-box-experiment",
-  "status": "entwurf",
-  "piktogramm": "experiment",
-  "raumzeit": [
-    "praesenz",
-    "synchron"
-  ],
-  "technik": "t-keine",
-  "internet": false,
   "name": "Black-Box-Experiment",
   "alternativname": [
     "Black Box"
   ],
+  "status": "entwurf",
   "kurzbeschreibung": "Lernende erschließen den verborgenen Inhalt oder Aufbau eines geschlossenen Systems allein aus Eingaben und beobachtbaren Reaktionen und bilden dazu prüfbare Modelle.",
+  "piktogramm": "experiment",
   "ansatz": [
     "forschend"
   ],
   "fachbereich": [
     "nawi-technik"
   ],
-  "teamMin": 2,
-  "teamMax": 4,
-  "quellen": [
-    {
-      "titel": "Wikipedia: Black Box (Systemtheorie)",
-      "url": "https://de.wikipedia.org/wiki/Black_Box_(Systemtheorie)",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Lederman & Abd-El-Khalick (1998): Avoiding de-natured science: Activities that promote understandings of the nature of science. In: McComas (Ed.): The Nature of Science in Science Education. Kluwer",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Krell & Hergert (2019): The black box approach: Analyzing modeling strategies. In: Upmeier zu Belzen, Krüger & van Driel (Eds.): Towards a Competence-Based View on Models and Modeling in Science Education. Springer",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Abd-El-Khalick & Lederman (2000): Improving science teachers' conceptions of nature of science: a critical review of the literature. International Journal of Science Education 22(7)",
-      "quelltyp": "fachliteratur"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -68,12 +45,6 @@
   "adaptivitaet": [
     "diff-prozess"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "peer",
-    "unmittelbar",
-    "prozessebene"
-  ],
   "interaktion": [
     "kleingruppe-unstrukturiert",
     "plenum-lehrergeleitet"
@@ -82,9 +53,19 @@
     "enaktiv",
     "ikonisch"
   ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
   "rolle": [
     "moderator",
     "ki-keine"
+  ],
+  "feedback": [
+    "selbstkontrolle",
+    "peer",
+    "unmittelbar",
+    "prozessebene"
   ],
   "aufgabe": [
     "konzepte",
@@ -96,10 +77,48 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "loesungsversuche",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Systematische Modellbildung über unsichtbare Wirkmechanismen (Black Box) setzt fortgeschrittenes naturwissenschaftliches Denken voraus.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 25,
+  "dauerMax": 60,
+  "gruppeMin": 2,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 60,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Aufsicht bei Material- und Gerätehandhabung; Sicherheitsregeln vorab klären.",
+  "problem": "Lernende halten naturwissenschaftliches Wissen für direkt abgelesene Tatsachen und erleben nicht, wie aus indirekten Daten begründete, vorläufige Modelle entstehen.",
+  "durchfuehrung": [
+    "Verschlossene Box ausgeben und Regeln klären: nicht öffnen, erlaubte Eingaben benennen",
+    "Box systematisch untersuchen (z. B. kippen, schütteln, Wasser einfüllen, Anschlüsse durchmessen) und Reaktionen notieren",
+    "Modell des Inneren zeichnen und daraus eine Vorhersage für einen neuen Test ableiten",
+    "Vorhersage testen und Modell überarbeiten",
+    "Modelle der Gruppen vergleichen und besprechen, was sich sicher sagen lässt und was nicht"
   ],
   "kernkomponente": [
     {
@@ -119,38 +138,21 @@
       "name": "Reflexion: Mehrere Modelle können zu denselben Daten passen"
     }
   ],
-  "dauerMin": 25,
-  "dauerMax": 60,
-  "problem": "Lernende halten naturwissenschaftliches Wissen für direkt abgelesene Tatsachen und erleben nicht, wie aus indirekten Daten begründete, vorläufige Modelle entstehen.",
-  "durchfuehrung": [
-    "Verschlossene Box ausgeben und Regeln klären: nicht öffnen, erlaubte Eingaben benennen",
-    "Box systematisch untersuchen (z. B. kippen, schütteln, Wasser einfüllen, Anschlüsse durchmessen) und Reaktionen notieren",
-    "Modell des Inneren zeichnen und daraus eine Vorhersage für einen neuen Test ableiten",
-    "Vorhersage testen und Modell überarbeiten",
-    "Modelle der Gruppen vergleichen und besprechen, was sich sicher sagen lässt und was nicht"
-  ],
   "material": [
     "Vorbereitete verschlossene Boxen je Gruppe (z. B. Schachtel mit Kugel und Hindernissen, Wasser-Black-Box mit verborgenem Heber, Schaltungsbox mit Anschlüssen)",
     "Je nach Box: Messbecher, Durchgangsprüfer, Magnet",
     "Papier für Modellzeichnungen"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 32,
-  "vorbereitungMin": 60,
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
+  "variante": [
+    "Box bleibt am Ende verschlossen",
+    "Elektrische Black Box mit verborgener Schaltung",
+    "Digitale Black Box: Funktion oder Programm mit unbekannter Regel"
   ],
   "hinweis": "Ob die Box am Ende geöffnet wird, vorher entscheiden: Geschlossen lassen macht die Vorläufigkeit von Modellen erfahrbar, erzeugt aber Unmut, wenn es nicht begründet wird. In Physik eignen sich Schaltungsboxen, in Chemie und Biologie die Analogie zu Atombau oder Zellvorgängen, die nur indirekt erschlossen wurden.",
   "qualitaetsrisiko": [
     "Ratespiel statt systematischer Tests mit Vorhersage",
     "Die Reflexion über Erkenntniswege entfällt, es bleibt bei der Frage, was in der Box ist",
     "Das Öffnen der Box vermittelt, in der Wissenschaft könne man am Ende nachsehen"
-  ],
-  "variante": [
-    "Box bleibt am Ende verschlossen",
-    "Elektrische Black Box mit verborgener Schaltung",
-    "Digitale Black Box: Funktion oder Programm mit unbekannter Regel"
   ],
   "evidenz": [
     {
@@ -161,39 +163,28 @@
       "geltung": "Naturwissenschaftlicher Unterricht der Sekundarstufe und Lehrkräftebildung; international"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Black Box (Systemtheorie)",
+      "url": "https://de.wikipedia.org/wiki/Black_Box_(Systemtheorie)",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Lederman & Abd-El-Khalick (1998): Avoiding de-natured science: Activities that promote understandings of the nature of science. In: McComas (Ed.): The Nature of Science in Science Education. Kluwer",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Krell & Hergert (2019): The black box approach: Analyzing modeling strategies. In: Upmeier zu Belzen, Krüger & van Driel (Eds.): Towards a Competence-Based View on Models and Modeling in Science Education. Springer",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Abd-El-Khalick & Lederman (2000): Improving science teachers' conceptions of nature of science: a critical review of the literature. International Journal of Science Education 22(7)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.3,
     "y": 2.6
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Systematische Modellbildung über unsichtbare Wirkmechanismen (Black Box) setzt fortgeschrittenes naturwissenschaftliches Denken voraus.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "betreuungshinweis": "Aufsicht bei Material- und Gerätehandhabung; Sicherheitsregeln vorab klären."
+  }
 }

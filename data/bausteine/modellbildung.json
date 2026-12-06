@@ -1,18 +1,12 @@
 {
   "kennung": "modellbildung",
-  "status": "entwurf",
-  "piktogramm": "experiment",
-  "raumzeit": [
-    "praesenz",
-    "synchron"
-  ],
-  "technik": "t-keine",
-  "internet": false,
   "name": "Modellbildung und Modellkritik",
   "alternativname": [
     "Modellbildung"
   ],
+  "status": "entwurf",
   "kurzbeschreibung": "Lernende entwickeln zu einem Phänomen ein Modell (z. B. Teilchenmodell), leiten daraus Vorhersagen ab, prüfen sie im Versuch und benennen die Grenzen des Modells.",
+  "piktogramm": "experiment",
   "ansatz": [
     "forschend",
     "visualisierung"
@@ -20,24 +14,9 @@
   "fachbereich": [
     "nawi-technik"
   ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "teamMin": 2,
-  "teamMax": 4,
-  "quellen": [
-    {
-      "titel": "Upmeier zu Belzen & Krüger (2010): Modellkompetenz im Biologieunterricht. Zeitschrift für Didaktik der Naturwissenschaften 16",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Schwarz et al. (2009): Developing a learning progression for scientific modeling. Journal of Research in Science Teaching 46(6)",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Mikelskis-Seifert (2002): Die Entwicklung von Metakonzepten zur Teilchenvorstellung bei Schülern. Logos",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -64,11 +43,6 @@
   "adaptivitaet": [
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "prozessebene"
-  ],
   "interaktion": [
     "kleingruppe-unstrukturiert",
     "plenum-lehrergeleitet"
@@ -78,10 +52,19 @@
     "symbolisch",
     "enaktiv"
   ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
   "rolle": [
     "moderator",
     "coach",
     "ki-keine"
+  ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "prozessebene"
   ],
   "aufgabe": [
     "konzepte",
@@ -93,12 +76,49 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "fehlvorstellungen-sichtbar",
     "erstwissen-ungesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt Messreihen, Diagramme und Variablenkontrolle, die erst in der Sekundarstufe aufgebaut werden.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 45,
+  "dauerMax": 90,
+  "gruppeMin": 4,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 45,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende halten Modelle für Abbilder der Wirklichkeit und lernen sie als fertige Fakten, statt sie als prüfbare und begrenzte Denkwerkzeuge zu nutzen.",
+  "durchfuehrung": [
+    "Phänomen beobachten und die Frage klären, die das Modell beantworten soll",
+    "In Gruppen ein Modell als Zeichnung mit Annahmen entwerfen",
+    "Modelle vergleichen und aus jedem eine prüfbare Vorhersage ableiten",
+    "Vorhersage im Versuch oder an Daten prüfen",
+    "Modell überarbeiten oder verwerfen und festhalten, was es erklärt und was nicht"
   ],
   "kernkomponente": [
     {
@@ -118,38 +138,21 @@
       "name": "Grenzen und Unterschied zwischen Modell und Wirklichkeit werden benannt"
     }
   ],
-  "dauerMin": 45,
-  "dauerMax": 90,
-  "problem": "Lernende halten Modelle für Abbilder der Wirklichkeit und lernen sie als fertige Fakten, statt sie als prüfbare und begrenzte Denkwerkzeuge zu nutzen.",
-  "durchfuehrung": [
-    "Phänomen beobachten und die Frage klären, die das Modell beantworten soll",
-    "In Gruppen ein Modell als Zeichnung mit Annahmen entwerfen",
-    "Modelle vergleichen und aus jedem eine prüfbare Vorhersage ableiten",
-    "Vorhersage im Versuch oder an Daten prüfen",
-    "Modell überarbeiten oder verwerfen und festhalten, was es erklärt und was nicht"
-  ],
   "material": [
     "Phänomen als Versuch (z. B. Diffusion, Volumenkontraktion beim Mischen, Aggregatzustände)",
     "Papier oder Whiteboards für Modellzeichnungen",
     "Versuchsmaterial für die Prüfung"
   ],
-  "gruppeMin": 4,
-  "gruppeMax": 32,
-  "vorbereitungMin": 45,
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3"
+  "variante": [
+    "Zwei konkurrierende Modelle am selben Versuch gegeneinander prüfen",
+    "Gegenständliches Modell bauen statt zeichnen",
+    "Computergestützte Modellbildung mit einem Simulationswerkzeug"
   ],
   "hinweis": "Die Modellzeichnungen der Lernenden ernst nehmen und nicht vorschnell durch das Lehrbuchmodell ersetzen. Sprachlich sauber zwischen Modellebene und Beobachtungsebene trennen (Teilchen sind nicht heiß oder farbig).",
   "qualitaetsrisiko": [
     "Das Lehrbuchmodell wird vorgegeben und nur nachgezeichnet",
     "Die Prüfung der Vorhersage entfällt, das Modell bleibt Behauptung",
     "Eigenschaften des Stoffes werden auf die Teilchen übertragen, ohne dass es thematisiert wird"
-  ],
-  "variante": [
-    "Zwei konkurrierende Modelle am selben Versuch gegeneinander prüfen",
-    "Gegenständliches Modell bauen statt zeichnen",
-    "Computergestützte Modellbildung mit einem Simulationswerkzeug"
   ],
   "evidenz": [
     {
@@ -160,34 +163,22 @@
       "geltung": "Naturwissenschaftlicher Unterricht der Klassen 5 bis 10; Einzelstudien, USA und Deutschland"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Upmeier zu Belzen & Krüger (2010): Modellkompetenz im Biologieunterricht. Zeitschrift für Didaktik der Naturwissenschaften 16",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Schwarz et al. (2009): Developing a learning progression for scientific modeling. Journal of Research in Science Teaching 46(6)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Mikelskis-Seifert (2002): Die Entwicklung von Metakonzepten zur Teilchenvorstellung bei Schülern. Logos",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.4,
     "y": 2.6
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt Messreihen, Diagramme und Variablenkontrolle, die erst in der Sekundarstufe aufgebaut werden.",
-      "grundlage": "S"
-    }
-  },
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

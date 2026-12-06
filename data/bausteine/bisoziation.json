@@ -1,7 +1,12 @@
 {
   "kennung": "bisoziation",
   "name": "Bisoziation (Zufallswort-Verknüpfung)",
+  "alternativname": [
+    "Reizwortanalyse",
+    "Zufallstechnik"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ein zufällig gewähltes Bild oder Wort wird zwangsweise mit der Lern- oder Problemfrage verknüpft, um ungewohnte Assoziationen auszulösen.",
   "piktogramm": "kreativ",
   "ansatz": [
     "kreativ"
@@ -9,36 +14,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Ein zufällig gewähltes Bild oder Wort wird zwangsweise mit der Lern- oder Problemfrage verknüpft, um ungewohnte Assoziationen auszulösen.",
-  "alternativname": [
-    "Reizwortanalyse",
-    "Zufallstechnik"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 8,
-  "dauerMax": 15,
-  "problem": "Für Schreibanlässe oder Ideenfindungen braucht die Gruppe einen schnellen Perspektivbruch.",
-  "durchfuehrung": [
-    "Problemstellung sichtbar notieren",
-    "Zufallsbegriff oder -bild ziehen und Merkmale sammeln",
-    "Merkmale auf das Ausgangsproblem übertragen",
-    "Brauchbare Impulse sichern"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "problemloesen"
@@ -62,14 +43,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "einzel"
@@ -86,10 +59,55 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "loesungsversuche"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 15,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Für Schreibanlässe oder Ideenfindungen braucht die Gruppe einen schnellen Perspektivbruch.",
+  "durchfuehrung": [
+    "Problemstellung sichtbar notieren",
+    "Zufallsbegriff oder -bild ziehen und Merkmale sammeln",
+    "Merkmale auf das Ausgangsproblem übertragen",
+    "Brauchbare Impulse sichern"
   ],
   "kernkomponente": [
     {
@@ -97,10 +115,15 @@
       "name": "Echtes Zufallselement außerhalb des Themenfelds"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Beliebigkeit ohne anschließende fachliche Filterung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -121,37 +144,5 @@
   "plot": {
     "x": 0.51,
     "y": 2.1
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true,
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

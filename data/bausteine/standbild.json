@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "standbild",
   "name": "Standbild (Szenisches Spiel)",
-  "kurzbeschreibung": "Kleingruppen stellen Beziehungen, Konflikte oder literarische Szenen als eingefrorenes Körperbild dar, das von der Klasse interpretiert und weiterentwickelt wird.",
   "alternativname": [
     "Statuentheater",
     "Freeze-Bild",
     "Szenisches Standbild"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Kleingruppen stellen Beziehungen, Konflikte oder literarische Szenen als eingefrorenes Körperbild dar, das von der Klasse interpretiert und weiterentwickelt wird.",
   "piktogramm": "rolle",
   "ansatz": [
     "spiel-simulation"
@@ -17,16 +17,10 @@
     "gesellschaft",
     "aesthetik"
   ],
-  "raumbedarf": [
-    "stellflaeche"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Standbild",
-      "url": "https://de.wikipedia.org/wiki/Standbild",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -57,11 +51,6 @@
     "diff-produkt",
     "udl"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lehrergeleitet"
@@ -78,19 +67,50 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar"
+  ],
   "aufgabe": [
     "konzepte",
     "einstellungen",
     "afb2",
     "afb3"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 6,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "stellflaeche"
+  ],
+  "raumhinweis": "Freie Spielfläche",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Beziehungskonstellationen und Machtverhältnisse in Texten oder historischen Quellen werden rein verbal oft oberflächlich erfasst.",
+  "durchfuehrung": [
+    "Szene oder Begriff in Kleingruppen besprechen und als Standbild bauen",
+    "Standbild 15–30 s einfrieren; Publikum beschreibt zunächst sachlich Haltung und Distanz",
+    "Publikum deutet die Beziehungen; optional Figuren antippen für je einen inneren Gedanken",
+    "Rückbezug auf Textbelege oder Fachkonzept"
   ],
   "kernkomponente": [
     {
@@ -106,32 +126,11 @@
       "name": "Optionales Antippen für einen Gedanken-Satz der Figur"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Beziehungskonstellationen und Machtverhältnisse in Texten oder historischen Quellen werden rein verbal oft oberflächlich erfasst.",
-  "durchfuehrung": [
-    "Szene oder Begriff in Kleingruppen besprechen und als Standbild bauen",
-    "Standbild 15–30 s einfrieren; Publikum beschreibt zunächst sachlich Haltung und Distanz",
-    "Publikum deutet die Beziehungen; optional Figuren antippen für je einen inneren Gedanken",
-    "Rückbezug auf Textbelege oder Fachkonzept"
-  ],
   "material": [
     "Textvorlage oder Situation"
   ],
-  "raumhinweis": "Freie Spielfläche",
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "teamMin": 3,
-  "teamMax": 6,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Regisseur-Variante (eine Person formt die Figuren)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-3"
   ],
   "hinweis": "Niedrigschwelliger als freies Rollenspiel, weil niemand improvisiert sprechen muss.",
   "qualitaetsrisiko": [
@@ -145,26 +144,16 @@
       "geltung": "Primar- und Sekundarstufe, DACH"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Standbild",
+      "url": "https://de.wikipedia.org/wiki/Standbild",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.44,
     "y": 2.35
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

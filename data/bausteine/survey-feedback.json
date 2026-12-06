@@ -1,7 +1,12 @@
 {
   "kennung": "survey-feedback",
   "name": "Survey-Feedback (Unterrichts- & Lernstandsbefragung)",
+  "alternativname": [
+    "Befragungs-Feedback",
+    "Schülerfeedback"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Kurze anonyme Befragung der Lerngruppe zu Verständnis, Tempo oder Lernklima mit anschließender gemeinsamer Auswertung und Konsequenzen.",
   "piktogramm": "feedback",
   "ansatz": [
     "diagnose-feedback",
@@ -10,35 +15,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Kurze anonyme Befragung der Lerngruppe zu Verständnis, Tempo oder Lernklima mit anschließender gemeinsamer Auswertung und Konsequenzen.",
-  "alternativname": [
-    "Befragungs-Feedback",
-    "Schülerfeedback"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 15,
-  "dauerMax": 30,
-  "problem": "Wahrnehmungen von Lehrkraft und Lerngruppe zu Verständlichkeit und Lernklima weichen oft unbemerkt voneinander ab.",
-  "durchfuehrung": [
-    "3–6 präzise Fragen anonym erheben",
-    "Ergebnisse aggregiert und transparent zurückspiegeln",
-    "Im Dialog 1–2 konkrete Verbesserungsvereinbarungen treffen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-geteilt",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "diagnose",
     "metakognition"
@@ -64,15 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "selbstregulationsebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -88,10 +61,61 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "selbstregulationsebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "metakognitiv",
+    "einstellungen",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Schriftliche/digitale Fragebogen-Evaluationen sind für Grundschulklassen ungeeignet.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 30,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-geteilt",
+  "internet": false,
+  "problem": "Wahrnehmungen von Lehrkraft und Lerngruppe zu Verständlichkeit und Lernklima weichen oft unbemerkt voneinander ab.",
+  "durchfuehrung": [
+    "3–6 präzise Fragen anonym erheben",
+    "Ergebnisse aggregiert und transparent zurückspiegeln",
+    "Im Dialog 1–2 konkrete Verbesserungsvereinbarungen treffen"
   ],
   "kernkomponente": [
     {
@@ -99,10 +123,15 @@
       "name": "Offene Rückspiegelung und gemeinsame Ableitung von Maßnahmen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Feedback-Müdigkeit, wenn aus den Ergebnissen nichts folgt"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -123,42 +152,5 @@
   "plot": {
     "x": 0.45,
     "y": 1.8
-  },
-  "aufgabe": [
-    "konzepte",
-    "metakognitiv",
-    "einstellungen",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Schriftliche/digitale Fragebogen-Evaluationen sind für Grundschulklassen ungeeignet.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

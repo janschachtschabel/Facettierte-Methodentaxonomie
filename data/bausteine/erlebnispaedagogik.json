@@ -1,7 +1,14 @@
 {
   "kennung": "erlebnispaedagogik",
   "name": "Erlebnispädagogische Kooperationsaufgabe",
+  "alternativname": [
+    "Kooperationsspiel",
+    "Team-Challenge",
+    "Kooperative Abenteuerspiele",
+    "Kooperationsübung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Handlungsorientierte Team-Herausforderung (z. B. Säurefluss, Spinnennetz), die nur durch gemeinsame Kommunikation, Planung und Vertrauen lösbar ist.",
   "piktogramm": "spiel",
   "ansatz": [
     "spiel-simulation",
@@ -11,36 +18,11 @@
     "sport",
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Handlungsorientierte Team-Herausforderung (z. B. Säurefluss, Spinnennetz), die nur durch gemeinsame Kommunikation, Planung und Vertrauen lösbar ist.",
-  "alternativname": [
-    "Kooperationsspiel",
-    "Team-Challenge",
-    "Kooperative Abenteuerspiele",
-    "Kooperationsübung"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 45,
-  "dauerMax": 120,
-  "problem": "Teamkommunikation, Rollenklärung und gegenseitiges Vertrauen sollen unmittelbar erfahrbar und reflektierbar werden.",
-  "durchfuehrung": [
-    "Sicherheitsregeln und Gruppenaufgabe klar stellen",
-    "Planungs- und Durchführungsphase ohne Eingriff der Leitung",
-    "Strukturierte Auswertung (Was half, was blockierte?) und Alltagstransfer"
-  ],
-  "material": [
-    "Seile, Matten oder einfache Hilfsmittel"
-  ],
-  "raumhinweis": "Turnhalle oder Außengelände",
-  "gruppeMin": 8,
-  "gruppeMax": 30,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "problemloesen",
     "metakognition"
@@ -65,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -88,10 +62,53 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "einstellungen",
+    "metakognitiv",
+    "afb3",
+    "schlecht-strukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernen-reflektiert",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 45,
+  "dauerMax": 120,
+  "gruppeMin": 8,
+  "gruppeMax": 30,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Turnhalle oder Außengelände",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Teamkommunikation, Rollenklärung und gegenseitiges Vertrauen sollen unmittelbar erfahrbar und reflektierbar werden.",
+  "durchfuehrung": [
+    "Sicherheitsregeln und Gruppenaufgabe klar stellen",
+    "Planungs- und Durchführungsphase ohne Eingriff der Leitung",
+    "Strukturierte Auswertung (Was half, was blockierte?) und Alltagstransfer"
   ],
   "kernkomponente": [
     {
@@ -99,10 +116,14 @@
       "name": "Gezielte Reflexion und Übertragung in den Gruppenalltag"
     }
   ],
+  "material": [
+    "Seile, Matten oder einfache Hilfsmittel"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Bleibt ohne Reflexion ein isoliertes Spaßspiel"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -123,36 +144,5 @@
   "plot": {
     "x": 0.43,
     "y": 2.86
-  },
-  "aufgabe": [
-    "einstellungen",
-    "metakognitiv",
-    "afb3",
-    "schlecht-strukturiert",
-    "authentisch"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "lernzielniveau": [
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "teamMin": 3,
-  "teamMax": 5
+  }
 }

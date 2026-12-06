@@ -1,13 +1,13 @@
 {
   "kennung": "direkte-instruktion",
   "name": "Direkte Instruktion (explizite Instruktion)",
-  "kurzbeschreibung": "Kleinschrittiges Modellieren mit anschließendem geleitetem und selbstständigem Üben bei engem Feedback.",
   "alternativname": [
     "Explizite Instruktion",
     "Explicit Instruction",
     "Rosenshine-Prinzipien"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Kleinschrittiges Modellieren mit anschließendem geleitetem und selbstständigem Üben bei engem Feedback.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion"
@@ -15,20 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Direkte Instruktion",
-      "url": "https://de.wikipedia.org/wiki/Direkte_Instruktion",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Rosenshine (2012): Principles of Instruction (American Educator)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-5"
   ],
   "reichweite": "r3",
-  "komposit": true,
   "lernfunktion": [
     "erwerb",
     "konsolidierung"
@@ -55,14 +46,6 @@
     "mikro",
     "diff-prozess"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ",
-    "fb-elaboriert",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "einzel"
@@ -79,6 +62,14 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ",
+    "fb-elaboriert",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "konzepte",
@@ -90,9 +81,29 @@
     "instruktion-vor-problem",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "prozedur-gelaeufig"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 540,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 60,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Novizen sollen ein hierarchisch aufgebautes Verfahren sicher erlernen.",
+  "durchfuehrung": [
+    "Kurz wiederholen",
+    "In kleinen Schritten vormachen und dabei laut denken",
+    "Geleitet üben mit hoher Erfolgsquote",
+    "Selbstständig üben",
+    "Regelmäßig wiederholen"
   ],
   "kernkomponente": [
     {
@@ -152,30 +163,12 @@
       "pflicht": false
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 540,
-  "problem": "Novizen sollen ein hierarchisch aufgebautes Verfahren sicher erlernen.",
-  "durchfuehrung": [
-    "Kurz wiederholen",
-    "In kleinen Schritten vormachen und dabei laut denken",
-    "Geleitet üben mit hoher Erfolgsquote",
-    "Selbstständig üben",
-    "Regelmäßig wiederholen"
-  ],
+  "komposit": true,
   "material": [
     "Gestufte Übungsaufgaben"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 60,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Ich – Wir – Du"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-4",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-5"
   ],
   "hinweis": "Stark bei Novizen und hierarchisch aufgebautem Stoff. Nicht gleichzusetzen mit Engelmanns skriptbasierten „Direct Instruction“-Programmen.",
   "qualitaetsrisiko": [
@@ -197,22 +190,20 @@
       "geltung": "Stockard et al. betrifft ausschließlich Engelmanns Direct-Instruction-Curricula (v. a. USA), nicht dieses Muster"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Direkte Instruktion",
+      "url": "https://de.wikipedia.org/wiki/Direkte_Instruktion",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Rosenshine (2012): Principles of Instruction (American Educator)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.8,
     "y": 1.55
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

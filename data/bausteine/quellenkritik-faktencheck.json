@@ -1,8 +1,6 @@
 {
-  "status": "entwurf",
   "kennung": "quellenkritik-faktencheck",
   "name": "Quellenkritik & Faktencheck (Lateral Reading)",
-  "kurzbeschreibung": "Systematische Prüfung digitaler und gedruckter Informationsquellen durch Urheber-Check, Gegenrecherche in unabhängigen Quellen (Lateral Reading) und kriteriengeleitete Glaubwürdigkeitsbewertung.",
   "alternativname": [
     "Lateral Reading",
     "Website-Check",
@@ -12,6 +10,8 @@
     "Informationsbewertung",
     "Faktencheck-Methode"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Systematische Prüfung digitaler und gedruckter Informationsquellen durch Urheber-Check, Gegenrecherche in unabhängigen Quellen (Lateral Reading) und kriteriengeleitete Glaubwürdigkeitsbewertung.",
   "piktogramm": "forschen",
   "ansatz": [
     "forschend",
@@ -21,26 +21,8 @@
     "gesellschaft",
     "sprachen"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "quellen": [
-    {
-      "titel": "Herr Kalt: Qualität von Websites und Wikipedia-Artikeln beurteilen",
-      "url": "https://herr-kalt.de/arbeitsmethoden/qualitaet-websites",
-      "quelltyp": "oer",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Wikipedia: Quellenkritik",
-      "url": "https://de.wikipedia.org/wiki/Quellenkritik",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Wineburg & McGrew (2019): Lateral Reading and the Nature of Expertise",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -70,12 +52,6 @@
     "makro",
     "diff-inhalt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-kooperativ"
@@ -93,6 +69,12 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "authentisch",
@@ -102,9 +84,34 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "dauerMin": 25,
+  "dauerMax": 60,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 20,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-einzeln",
+  "internet": true,
+  "problem": "Lernende beurteilen Online-Quellen oft nach professionellem Aussehen statt nach Urheberschaft, Beleglage und unabhängigen Gegenquellen.",
+  "durchfuehrung": [
+    "Zwei bis drei kontrastierende Quellen (seriös, tendenziös, unklar) zum Unterrichtsthema vorgeben",
+    "Prinzip des Lateral Reading kurz modellieren: Seite verlassen, Urheber und Behauptung extern gegenchecken",
+    "In Tandems die Quellen mithilfe einer Faktencheck-Checkliste prüfen und begründet einstufen",
+    "Urteile im Plenum vergleichen und zentrale Prüfregeln für künftige Recherchen festhalten"
   ],
   "kernkomponente": [
     {
@@ -120,30 +127,13 @@
       "name": "Primärquelle, Datum und Datenbasis nachprüfen statt nur Gestaltung bewerten"
     }
   ],
-  "dauerMin": 25,
-  "dauerMax": 60,
-  "problem": "Lernende beurteilen Online-Quellen oft nach professionellem Aussehen statt nach Urheberschaft, Beleglage und unabhängigen Gegenquellen.",
-  "durchfuehrung": [
-    "Zwei bis drei kontrastierende Quellen (seriös, tendenziös, unklar) zum Unterrichtsthema vorgeben",
-    "Prinzip des Lateral Reading kurz modellieren: Seite verlassen, Urheber und Behauptung extern gegenchecken",
-    "In Tandems die Quellen mithilfe einer Faktencheck-Checkliste prüfen und begründet einstufen",
-    "Urteile im Plenum vergleichen und zentrale Prüfregeln für künftige Recherchen festhalten"
-  ],
   "material": [
     "Endgeräte mit Internetzugang (oder ausgedruckte Quellen-Dossiers)",
     "Faktencheck-Leitfaden"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "vorbereitungMin": 20,
-  "technik": "t-einzeln",
-  "internet": true,
   "variante": [
     "Analoges Quellen-Dossier mit vorgefertigten Hintergrund-Steckbriefen",
     "Prüfung KI-generierter Behauptungen und Quellenangaben"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-3"
   ],
   "hinweis": "Empirisch deutlich wirksamer als statische Merklisten, die nur auf der Webseite selbst bleiben. Das Verlassen der zu prüfenden Seite („Lateral Reading“) ausdrücklich vormachen – reine Checklisten auf der Seite selbst täuschen oft bei professionell aufgemachten Falschinformationen.",
   "qualitaetsrisiko": [
@@ -158,26 +148,26 @@
       "geltung": "Sekundarstufe und Hochschule, digitaler Medienkontext"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Herr Kalt: Qualität von Websites und Wikipedia-Artikeln beurteilen",
+      "url": "https://herr-kalt.de/arbeitsmethoden/qualitaet-websites",
+      "quelltyp": "oer",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Quellenkritik",
+      "url": "https://de.wikipedia.org/wiki/Quellenkritik",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wineburg & McGrew (2019): Lateral Reading and the Nature of Expertise",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.32,
     "y": 2.35
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "teamMin": 2,
-  "teamMax": 4
+  }
 }

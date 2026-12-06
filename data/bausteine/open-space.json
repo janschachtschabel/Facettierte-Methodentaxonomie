@@ -1,7 +1,12 @@
 {
   "kennung": "open-space",
   "name": "Open-Space-Konferenz",
+  "alternativname": [
+    "Open Space Technology",
+    "OST"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Großgruppenformat, in dem Teilnehmende unter einem Leitmotto eigene Themen auf den Marktplatz einbringen und selbstorganisiert in Sessions bearbeiten.",
   "piktogramm": "offen",
   "ansatz": [
     "offen",
@@ -10,43 +15,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "wandflaeche"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Großgruppenformat, in dem Teilnehmende unter einem Leitmotto eigene Themen auf den Marktplatz einbringen und selbstorganisiert in Sessions bearbeiten.",
-  "alternativname": [
-    "Open Space Technology",
-    "OST"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 120,
-  "dauerMax": 360,
-  "problem": "Bei offenen, komplexen Themen mit hoher Beteiligungsvielfalt soll echte Eigeninitiative ermöglicht werden.",
-  "durchfuehrung": [
-    "Leitfrage und Open-Space-Prinzipien im Kreis einführen",
-    "Themenmarktplatz: Teilnehmende schlagen eigene Sessions vor",
-    "Parallele Arbeitsrunden mit Kurzprotokollen durchführen",
-    "Abschlussplenum zur Ergebnissicherung und Maßnahmenplanung"
-  ],
-  "material": [
-    "Themenwand",
-    "Zeit-Raum-Raster",
-    "Protokollbögen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 15,
-  "gruppeMax": 150,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 30,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "problemloesen",
     "anwendung",
@@ -72,14 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-unstrukturiert",
     "plenum-lernendengeleitet"
@@ -95,12 +61,68 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 120,
+  "dauerMax": 360,
+  "gruppeMin": 15,
+  "gruppeMax": 150,
+  "vorbereitungMin": 30,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Bei offenen, komplexen Themen mit hoher Beteiligungsvielfalt soll echte Eigeninitiative ermöglicht werden.",
+  "durchfuehrung": [
+    "Leitfrage und Open-Space-Prinzipien im Kreis einführen",
+    "Themenmarktplatz: Teilnehmende schlagen eigene Sessions vor",
+    "Parallele Arbeitsrunden mit Kurzprotokollen durchführen",
+    "Abschlussplenum zur Ergebnissicherung und Maßnahmenplanung"
   ],
   "kernkomponente": [
     {
@@ -112,10 +134,16 @@
       "name": "Verbindliche Ergebnisprotokolle je Session"
     }
   ],
+  "material": [
+    "Themenwand",
+    "Zeit-Raum-Raster",
+    "Protokollbögen"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Unverbindlichkeit ohne klare Leitfrage und Ergebnissicherung (R-05)"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -136,39 +164,5 @@
   "plot": {
     "x": 0.11,
     "y": 2.72
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar",
-    "sek1"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

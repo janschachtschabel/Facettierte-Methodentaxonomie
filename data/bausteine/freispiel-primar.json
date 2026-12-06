@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "freispiel-primar",
   "name": "Freispiel / Freie Spiel- und Lernphase",
-  "kurzbeschreibung": "Selbstgewählte, intrinsisch motivierte Spiel- und Explorationsphase (v. a. Elementar- und Primarbereich) zur sozial-emotionalen und kognitiven Entwicklung.",
   "alternativname": [
     "Freies Spiel",
     "Spielzeit",
     "Lernspiel-Ecke"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Selbstgewählte, intrinsisch motivierte Spiel- und Explorationsphase (v. a. Elementar- und Primarbereich) zur sozial-emotionalen und kognitiven Entwicklung.",
   "piktogramm": "rolle",
   "ansatz": [
     "offen",
@@ -16,13 +16,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Freispiel",
-      "url": "https://de.wikipedia.org/wiki/Freispiel",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -51,12 +46,6 @@
     "diff-inhalt",
     "diff-tempo"
   ],
-  "feedback": [
-    "peer",
-    "selbstkontrolle",
-    "unmittelbar",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-unstrukturiert",
     "partner",
@@ -75,6 +64,12 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "selbstkontrolle",
+    "unmittelbar",
+    "formativ"
+  ],
   "aufgabe": [
     "einstellungen",
     "psychomotorik",
@@ -85,37 +80,14 @@
     "problem-vor-instruktion",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
-  ],
-  "kernkomponente": [
-    {
-      "kennung": "vorbereitete-umgebung",
-      "name": "Anregungsreiche, vorbereitete Spiel- und Materialumgebung"
-    }
-  ],
-  "dauerMin": 20,
-  "dauerMax": 60,
-  "problem": "Jüngere Lernende brauchen selbstgesteuerte Spielräume für Selbstregulation, Sprache und soziales Aushandeln.",
-  "durchfuehrung": [
-    "Spiel- und Lernmaterialien zugänglich bereitstellen",
-    "Kinder wählen Spielpartner, Ort und Thema frei",
-    "Lehrkraft beobachtet diagnostisch und greift nur bei Bedarf unterstützend ein",
-    "Gemeinsames Aufräumen und kurzer Abschlusskreis"
-  ],
-  "material": [
-    "Konstruktions-, Rollen- und Lernspielmaterial"
-  ],
-  "raumhinweis": "Klassenraum / Lernlandschaft",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
-  "variante": [],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "ungeeignetBeiStufe": [
     "sek1",
@@ -131,6 +103,31 @@
       "quelle": "Weisberg, Hirsh-Pasek & Golinkoff 2013"
     }
   },
+  "dauerMin": 20,
+  "dauerMax": 60,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum / Lernlandschaft",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Jüngere Lernende brauchen selbstgesteuerte Spielräume für Selbstregulation, Sprache und soziales Aushandeln.",
+  "durchfuehrung": [
+    "Spiel- und Lernmaterialien zugänglich bereitstellen",
+    "Kinder wählen Spielpartner, Ort und Thema frei",
+    "Lehrkraft beobachtet diagnostisch und greift nur bei Bedarf unterstützend ein",
+    "Gemeinsames Aufräumen und kurzer Abschlusskreis"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "vorbereitete-umgebung",
+      "name": "Anregungsreiche, vorbereitete Spiel- und Materialumgebung"
+    }
+  ],
+  "material": [
+    "Konstruktions-, Rollen- und Lernspielmaterial"
+  ],
+  "variante": [],
   "hinweis": "Gezielte Dimensions-Lückenschließung im 240er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Ohne vorbereitete Umgebung oder Abschlussreflexion bleiben fachliche Lernchancen ungenutzt"
@@ -145,16 +142,16 @@
       "umstritten": "Für gezielten fachlichen Kompetenzerwerb ist angeleitetes Spiel (Guided Play) wirksamer als rein freies Spiel"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Freispiel",
+      "url": "https://de.wikipedia.org/wiki/Freispiel",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.08,
     "y": 2.78
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1"
-  ]
+  }
 }

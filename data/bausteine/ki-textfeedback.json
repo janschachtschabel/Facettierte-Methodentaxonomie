@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "ki-textfeedback",
   "name": "KI-gestütztes kriteriengeleitetes Textfeedback",
-  "kurzbeschreibung": "Lernende reichen einen eigenen Textentwurf zusammen mit dem fachlichen Kriterienraster bei einem KI-System ein, prüfen die Rückmeldung kritisch und überarbeiten selbstständig.",
   "alternativname": [
     "KI-Feedback-Assistent",
     "Formatives KI-Schreibfeedback"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende reichen einen eigenen Textentwurf zusammen mit dem fachlichen Kriterienraster bei einem KI-System ein, prüfen die Rückmeldung kritisch und überarbeiten selbstständig.",
   "piktogramm": "ki",
   "ansatz": [
     "digital-ki",
@@ -16,27 +16,11 @@
     "sprachen",
     "gesellschaft"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Formatives Assessment",
-      "url": "https://de.wikipedia.org/wiki/Formatives_Assessment",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Wisniewski et al. (2020); Bastani et al. (2025)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/25-6"
   ],
   "reichweite": "r2",
-  "ki": true,
   "lernfunktion": [
     "diagnose",
     "anwendung",
@@ -64,16 +48,6 @@
     "diff-produkt",
     "diff-tempo"
   ],
-  "feedback": [
-    "system",
-    "selbstkontrolle",
-    "unmittelbar",
-    "aufgabenebene",
-    "prozessebene",
-    "formativ",
-    "fb-elaboriert",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -91,19 +65,59 @@
     "coach",
     "feedbackgeber"
   ],
+  "feedback": [
+    "system",
+    "selbstkontrolle",
+    "unmittelbar",
+    "aufgabenebene",
+    "prozessebene",
+    "formativ",
+    "fb-elaboriert",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "konzepte",
     "afb2",
     "afb3"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "lernstand-diagnostiziert",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 25,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-einzeln",
+  "internet": true,
+  "ki": true,
+  "betreuungshinweis": "Datenschutz (keine Klarnamen in Texten) beachten und automatisiertes Feedback pädagogisch begleiten.",
+  "problem": "Lehrkräfte können Zwischenentwürfe einer ganzen Klasse nicht sofort individuell und kriterienorientiert kommentieren.",
+  "durchfuehrung": [
+    "Eigenen Textentwurf ohne KI verfassen",
+    "Mit vorgegebenem Kriterien-Prompt ausschließlich Hinweise (keine umgeschriebene Lösung) anfordern",
+    "Feedback-Hinweise kritisch auf Plausibilität prüfen und selbstständig überarbeiten",
+    "Begründen, welche Hinweise übernommen oder verworfen wurden"
   ],
   "kernkomponente": [
     {
@@ -119,31 +133,13 @@
       "name": "Kritische Auswahl und eigene Überarbeitung dokumentieren"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 35,
-  "problem": "Lehrkräfte können Zwischenentwürfe einer ganzen Klasse nicht sofort individuell und kriterienorientiert kommentieren.",
-  "durchfuehrung": [
-    "Eigenen Textentwurf ohne KI verfassen",
-    "Mit vorgegebenem Kriterien-Prompt ausschließlich Hinweise (keine umgeschriebene Lösung) anfordern",
-    "Feedback-Hinweise kritisch auf Plausibilität prüfen und selbstständig überarbeiten",
-    "Begründen, welche Hinweise übernommen oder verworfen wurden"
-  ],
   "material": [
     "Eigener Textentwurf",
     "Kriterienraster + Feedback-Prompt",
     "Endgerät"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 25,
-  "technik": "t-einzeln",
-  "internet": true,
   "variante": [
     "Kombination aus KI-Erstcheck und anschließendem Peer-Feedback"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/25-6"
   ],
   "hinweis": "Datenschutz beachten (keine personenbezogenen Daten eingeben); KI darf den Text nicht umschreiben, sonst droht kognitives Auslagern.",
   "qualitaetsrisiko": [
@@ -158,27 +154,20 @@
       "geltung": "Sekundarstufe und Hochschule; Evidenz zu KI-Feedback jung und rasch im Wandel"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Formatives Assessment",
+      "url": "https://de.wikipedia.org/wiki/Formatives_Assessment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wisniewski et al. (2020); Bastani et al. (2025)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.58,
     "y": 2.25
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "betreuungshinweis": "Datenschutz (keine Klarnamen in Texten) beachten und automatisiertes Feedback pädagogisch begleiten."
+  }
 }

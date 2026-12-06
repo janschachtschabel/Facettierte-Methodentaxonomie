@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "rollenspiel",
   "name": "Rollenspiel",
-  "kurzbeschreibung": "Lernende schlüpfen in definierte Rollen einer realitätsnahen Konflikt- oder Handlungssituation, agieren spontan im Spiel und werten Verhalten und Perspektiven danach aus.",
   "alternativname": [
     "Szenisches Rollenspiel",
     "Simulationsgespräch"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende schlüpfen in definierte Rollen einer realitätsnahen Konflikt- oder Handlungssituation, agieren spontan im Spiel und werten Verhalten und Perspektiven danach aus.",
   "piktogramm": "rolle",
   "ansatz": [
     "spiel-simulation",
@@ -17,24 +17,10 @@
     "sprachen",
     "beruf-praxis"
   ],
-  "raumbedarf": [
-    "stellflaeche"
-  ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Rollenspiel (Pädagogik)",
-      "url": "https://de.wikipedia.org/wiki/Rollenspiel_(P%C3%A4dagogik)",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
-      "url": "https://www.bpb.de/lernen/",
-      "quelltyp": "institution"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -64,13 +50,6 @@
     "makro",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -88,6 +67,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "einstellungen",
     "konzepte",
@@ -96,13 +82,42 @@
     "afb3",
     "simulation"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 60,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 6,
+  "vorbereitungMin": 25,
+  "raumbedarf": [
+    "stellflaeche"
+  ],
+  "raumhinweis": "Kleine Spielfläche im Raum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Freiwilligkeit der Rollenübernahme wahren und klares Aussteigen aus der Rolle (Debriefing) anleiten.",
+  "problem": "Kommunikatives Handeln und Perspektivenübernahme lassen sich rein theoretisch nur schwer üben.",
+  "durchfuehrung": [
+    "Situation, Rollenkarten und Beobachtungsaufträge klären",
+    "Kurze Einarbeitung in die Rollen (5–10 min)",
+    "Spielphase durchführen (5–15 min)",
+    "Bewusst entrollen („Ich bin wieder …“) und Verhalten sowie Perspektiven sachlich auswerten"
   ],
   "kernkomponente": [
     {
@@ -118,34 +133,13 @@
       "name": "Bewusstes Aussteigen aus der Rolle und Auswertung"
     }
   ],
-  "dauerMin": 30,
-  "dauerMax": 60,
-  "problem": "Kommunikatives Handeln und Perspektivenübernahme lassen sich rein theoretisch nur schwer üben.",
-  "durchfuehrung": [
-    "Situation, Rollenkarten und Beobachtungsaufträge klären",
-    "Kurze Einarbeitung in die Rollen (5–10 min)",
-    "Spielphase durchführen (5–15 min)",
-    "Bewusst entrollen („Ich bin wieder …“) und Verhalten sowie Perspektiven sachlich auswerten"
-  ],
   "material": [
     "Rollenkarten",
     "Beobachtungsbögen"
   ],
-  "raumhinweis": "Kleine Spielfläche im Raum",
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "teamMin": 2,
-  "teamMax": 6,
-  "vorbereitungMin": 25,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Paralleles Rollenspiel in Kleingruppen (weniger Bühnenangst)",
     "Forumtheater mit Stopp-und-Tausch"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-3"
   ],
   "hinweis": "Das bewusste Entrollen schützt Spielende davor, persönlich mit ihrer Rolle identifiziert zu werden.",
   "qualitaetsrisiko": [
@@ -159,26 +153,21 @@
       "geltung": "Alle Bildungsstufen, DACH"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Rollenspiel (Pädagogik)",
+      "url": "https://de.wikipedia.org/wiki/Rollenspiel_(P%C3%A4dagogik)",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
+      "url": "https://www.bpb.de/lernen/",
+      "quelltyp": "institution"
+    }
+  ],
   "plot": {
     "x": 0.42,
     "y": 2.8
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "betreuungshinweis": "Freiwilligkeit der Rollenübernahme wahren und klares Aussteigen aus der Rolle (Debriefing) anleiten."
+  }
 }

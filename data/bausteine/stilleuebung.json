@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "stilleuebung",
   "name": "Stilleübung",
-  "kurzbeschreibung": "Die Klasse kommt mit einer kurzen angeleiteten Übung zu Atem, Wahrnehmung oder Lauschen zur Ruhe und sammelt sich für die nächste Arbeitsphase.",
   "alternativname": [
     "Achtsamkeitsübung",
     "Stilleritual"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Die Klasse kommt mit einer kurzen angeleiteten Übung zu Atem, Wahrnehmung oder Lauschen zur Ruhe und sammelt sich für die nächste Arbeitsphase.",
   "piktogramm": "reflexion",
   "ansatz": [
     "reflexion"
@@ -14,27 +14,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Montessori, M. (1969): Die Entdeckung des Kindes. Herder (darin: die Übungen der Stille)",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Faust-Siehl, G., Bauer, E.-M., Baur, W. & Wallaschek, U. (1990): Mit Kindern Stille entdecken. Diesterweg",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Zenner, C., Herrnleben-Kurz, S. & Walach, H. (2014): Mindfulness-based interventions in schools: A systematic review and meta-analysis. Frontiers in Psychology 5:603",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Dunning, D. L. et al. (2019): Research Review: The effects of mindfulness-based interventions on cognition and mental health in children and adolescents: A meta-analysis of randomized controlled trials. Journal of Child Psychology and Psychiatry 60(3)",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Kuyken, W. et al. (2022): Effectiveness and cost-effectiveness of universal school-based mindfulness training compared with normal school provision in reducing risk of mental health problems and promoting well-being in adolescence: the MYRIAD cluster randomised controlled trial. Evidence-Based Mental Health 25(3)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -59,7 +41,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -82,8 +63,29 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [],
+  "dauerMin": 3,
+  "dauerMax": 10,
+  "gruppeMin": 2,
+  "gruppeMax": 40,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Ruhiger Raum; Störungen von außen (Durchsagen, offene Tür) möglichst ausschließen",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Nach Pausen, Raumwechseln oder lebhaften Phasen ist die Klasse unruhig und nicht bereit für konzentrierte Arbeit.",
+  "durchfuehrung": [
+    "Ankündigen, was geschieht und wie lange; bequeme Sitzhaltung einnehmen, Augen schließen freiwillig",
+    "Anfangssignal geben (z. B. Klangschale) und die Aufmerksamkeit auf den Anker lenken",
+    "Ein bis drei Minuten still wahrnehmen: Atemzüge zählen, Geräusche im Raum und draußen sammeln oder dem Klang bis zum Verklingen folgen",
+    "Mit Schlusssignal zurückkehren, strecken, Augen öffnen",
+    "Wer mag, nennt in einem Satz, was wahrgenommen wurde; dann beginnt die nächste Phase"
+  ],
   "kernkomponente": [
     {
       "kennung": "aufmerksamkeitsanker",
@@ -98,33 +100,13 @@
       "name": "Freiwilligkeit: Augen schließen ist ein Angebot, stilles Dabeisitzen ist erlaubt"
     }
   ],
-  "dauerMin": 3,
-  "dauerMax": 10,
-  "problem": "Nach Pausen, Raumwechseln oder lebhaften Phasen ist die Klasse unruhig und nicht bereit für konzentrierte Arbeit.",
-  "durchfuehrung": [
-    "Ankündigen, was geschieht und wie lange; bequeme Sitzhaltung einnehmen, Augen schließen freiwillig",
-    "Anfangssignal geben (z. B. Klangschale) und die Aufmerksamkeit auf den Anker lenken",
-    "Ein bis drei Minuten still wahrnehmen: Atemzüge zählen, Geräusche im Raum und draußen sammeln oder dem Klang bis zum Verklingen folgen",
-    "Mit Schlusssignal zurückkehren, strecken, Augen öffnen",
-    "Wer mag, nennt in einem Satz, was wahrgenommen wurde; dann beginnt die nächste Phase"
-  ],
   "material": [
     "Ggf. Klangschale oder Triangel"
   ],
-  "raumhinweis": "Ruhiger Raum; Störungen von außen (Durchsagen, offene Tür) möglichst ausschließen",
-  "gruppeMin": 2,
-  "gruppeMax": 40,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Lauschübung: eine Minute Geräusche sammeln und anschließend aufzählen",
     "Atemübung: zehn Atemzüge still mitzählen",
     "Stilleübung nach Montessori: einen Gegenstand lautlos weitergeben oder leise gerufene Namen hören"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
   "hinweis": "Abgrenzung: Die Fantasiereise führt mit einer bildhaften Erzählung auf ein Thema hin; die Stilleübung hat keinen Themeninhalt und dient nur der Sammlung. Sie wirkt als wiederkehrendes Ritual besser als einmalig. Sie ist weltanschaulich neutral zu halten und ersetzt keine therapeutische Hilfe; für einzelne Lernende kann Stille mit geschlossenen Augen belastend sein, daher immer eine Alternative zulassen.",
   "qualitaetsrisiko": [
@@ -142,22 +124,30 @@
       "umstritten": "Die große MYRIAD-Studie fand für ein flächendeckendes Achtsamkeitstraining bei Jugendlichen keinen Vorteil für die psychische Gesundheit"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Montessori, M. (1969): Die Entdeckung des Kindes. Herder (darin: die Übungen der Stille)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Faust-Siehl, G., Bauer, E.-M., Baur, W. & Wallaschek, U. (1990): Mit Kindern Stille entdecken. Diesterweg",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Zenner, C., Herrnleben-Kurz, S. & Walach, H. (2014): Mindfulness-based interventions in schools: A systematic review and meta-analysis. Frontiers in Psychology 5:603",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Dunning, D. L. et al. (2019): Research Review: The effects of mindfulness-based interventions on cognition and mental health in children and adolescents: A meta-analysis of randomized controlled trials. Journal of Child Psychology and Psychiatry 60(3)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Kuyken, W. et al. (2022): Effectiveness and cost-effectiveness of universal school-based mindfulness training compared with normal school provision in reducing risk of mental health problems and promoting well-being in adolescence: the MYRIAD cluster randomised controlled trial. Evidence-Based Mental Health 25(3)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.82,
     "y": 0.5
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

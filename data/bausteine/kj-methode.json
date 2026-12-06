@@ -1,7 +1,12 @@
 {
   "kennung": "kj-methode",
   "name": "KJ-Methode (Affinitätsdiagramm)",
+  "alternativname": [
+    "Affinitätsdiagramm",
+    "Kawakita-Jiro-Methode"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Unstrukturierte Einzelbeobachtungen auf Karten werden still nach innerer Verwandtschaft geclustert, mit Oberbegriffen betitelt und in Beziehung gesetzt.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "kreativ",
@@ -10,42 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Unstrukturierte Einzelbeobachtungen auf Karten werden still nach innerer Verwandtschaft geclustert, mit Oberbegriffen betitelt und in Beziehung gesetzt.",
-  "alternativname": [
-    "Affinitätsdiagramm",
-    "Kawakita-Jiro-Methode"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 25,
-  "dauerMax": 45,
-  "problem": "Große Mengen qualitativer Daten, Ideen oder Textstellen müssen bottom-up sinnvoll geordnet werden.",
-  "durchfuehrung": [
-    "Einzelpunkte auf Karten notieren (eine Aussage je Karte)",
-    "Stilles Gruppieren verwandter Karten ohne Diskussion",
-    "Jede Gruppe mit prägnanter Überschrift versehen",
-    "Beziehungen zwischen Gruppen mit Pfeilen verdeutlichen"
-  ],
-  "material": [
-    "Moderationskarten",
-    "Pinnwand oder Tisch"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "problemloesen"
@@ -70,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -93,11 +59,58 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "konzept-gesichert"
+  ],
+  "dauerMin": 25,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Große Mengen qualitativer Daten, Ideen oder Textstellen müssen bottom-up sinnvoll geordnet werden.",
+  "durchfuehrung": [
+    "Einzelpunkte auf Karten notieren (eine Aussage je Karte)",
+    "Stilles Gruppieren verwandter Karten ohne Diskussion",
+    "Jede Gruppe mit prägnanter Überschrift versehen",
+    "Beziehungen zwischen Gruppen mit Pfeilen verdeutlichen"
   ],
   "kernkomponente": [
     {
@@ -109,10 +122,15 @@
       "name": "Präzise Verdichtung durch Gruppenüberschriften"
     }
   ],
+  "material": [
+    "Moderationskarten",
+    "Pinnwand oder Tisch"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Oberflächliches Sortieren nach bloßen Wortähnlichkeiten"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -133,32 +151,5 @@
   "plot": {
     "x": 0.4,
     "y": 2.5
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 2,
-  "teamMax": 4
+  }
 }

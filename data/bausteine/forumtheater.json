@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "forumtheater",
   "name": "Forumtheater (nach Boal)",
-  "kurzbeschreibung": "Eine Gruppe spielt eine Konfliktszene mit schlechtem Ausgang; Zuschauende stoppen die Wiederholung, ersetzen die bedrängte Figur und erproben spielend andere Handlungsweisen, deren Wirkung gemeinsam ausgewertet wird.",
   "alternativname": [
     "Forumtheater",
     "Theater der Unterdrückten"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Eine Gruppe spielt eine Konfliktszene mit schlechtem Ausgang; Zuschauende stoppen die Wiederholung, ersetzen die bedrängte Figur und erproben spielend andere Handlungsweisen, deren Wirkung gemeinsam ausgewertet wird.",
   "piktogramm": "rolle",
   "ansatz": [
     "spiel-simulation",
@@ -16,20 +16,9 @@
     "aesthetik",
     "gesellschaft"
   ],
-  "raumbedarf": [
-    "stellflaeche"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Forumtheater",
-      "url": "https://de.wikipedia.org/wiki/Forumtheater",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Boal, Augusto (1989): Theater der Unterdrückten. Übungen und Spiele für Schauspieler und Nicht-Schauspieler. Frankfurt am Main: Suhrkamp",
-      "quelltyp": "fachliteratur"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-2"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -59,12 +48,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -80,6 +63,12 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "einstellungen",
     "prozeduren",
@@ -87,7 +76,11 @@
     "schlecht-strukturiert",
     "simulation"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
@@ -95,6 +88,28 @@
     "loesungsversuche",
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 45,
+  "dauerMax": 90,
+  "gruppeMin": 8,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 6,
+  "vorbereitungMin": 20,
+  "raumbedarf": [
+    "stellflaeche"
+  ],
+  "raumhinweis": "Freie Spielfläche, Publikum im Halbkreis davor",
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Geschützten Rahmen sichern, klare Stopp-Regeln vereinbaren und sensible Themen behutsam moderieren.",
+  "problem": "Über Konflikte und Ungerechtigkeit wird meist nur geredet; ob eine Handlungsidee im Ernstfall trägt, zeigt sich erst, wenn man sie gegen Widerstand ausprobiert.",
+  "durchfuehrung": [
+    "Eine Spielgruppe entwickelt aus einer erlebten oder vorgegebenen Konfliktsituation eine kurze Szene, die für die bedrängte Figur schlecht ausgeht",
+    "Die Szene einmal vollständig vorspielen; die Spielleitung klärt mit dem Publikum, worin der Konflikt besteht",
+    "Die Szene wiederholen; Zuschauende rufen „Stopp“, übernehmen die bedrängte Figur und spielen ihre Idee aus, die übrigen Figuren bleiben bei ihrer Haltung",
+    "Nach jedem Eingriff kurz klären, was sich verändert hat und ob der Versuch realistisch war, dann den nächsten Vorschlag erproben",
+    "Rollen ablegen und im Plenum auswerten, welche Handlungsweisen tragen und wovon ihr Erfolg abhängt"
   ],
   "kernkomponente": [
     {
@@ -110,34 +125,13 @@
       "name": "Spielleitung (Joker), die das Forum moderiert, ohne Lösungen zu bewerten"
     }
   ],
-  "dauerMin": 45,
-  "dauerMax": 90,
-  "problem": "Über Konflikte und Ungerechtigkeit wird meist nur geredet; ob eine Handlungsidee im Ernstfall trägt, zeigt sich erst, wenn man sie gegen Widerstand ausprobiert.",
-  "durchfuehrung": [
-    "Eine Spielgruppe entwickelt aus einer erlebten oder vorgegebenen Konfliktsituation eine kurze Szene, die für die bedrängte Figur schlecht ausgeht",
-    "Die Szene einmal vollständig vorspielen; die Spielleitung klärt mit dem Publikum, worin der Konflikt besteht",
-    "Die Szene wiederholen; Zuschauende rufen „Stopp“, übernehmen die bedrängte Figur und spielen ihre Idee aus, die übrigen Figuren bleiben bei ihrer Haltung",
-    "Nach jedem Eingriff kurz klären, was sich verändert hat und ob der Versuch realistisch war, dann den nächsten Vorschlag erproben",
-    "Rollen ablegen und im Plenum auswerten, welche Handlungsweisen tragen und wovon ihr Erfolg abhängt"
-  ],
   "material": [
     "Kurze Situationsbeschreibung oder gesammelte Konfliktfälle der Gruppe",
     "Wenige Requisiten oder Stühle zur Markierung der Spielfläche"
   ],
-  "raumhinweis": "Freie Spielfläche, Publikum im Halbkreis davor",
-  "gruppeMin": 8,
-  "gruppeMax": 35,
-  "teamMin": 3,
-  "teamMax": 6,
-  "vorbereitungMin": 20,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Mehrere Kleingruppen entwickeln je eine Szene; das Forum wählt eine für die Bearbeitung aus",
     "Zuschauende schlagen Lösungen nur vor, die Spielenden setzen sie um (Vorstufe bei großer Spielscheu)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-2"
   ],
   "hinweis": "Ersetzt wird nur die bedrängte Figur, nicht die Gegenseite; sonst löst sich der Konflikt durch bloßes Wunschdenken auf. Anders als beim Rollenspiel steht die Szene fest, und das Publikum greift in das Spiel ein.",
   "qualitaetsrisiko": [
@@ -154,25 +148,20 @@
       "geltung": "Sekundarstufe, Jugend- und Erwachsenenbildung; international"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Forumtheater",
+      "url": "https://de.wikipedia.org/wiki/Forumtheater",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Boal, Augusto (1989): Theater der Unterdrückten. Übungen und Spiele für Schauspieler und Nicht-Schauspieler. Frankfurt am Main: Suhrkamp",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.38,
     "y": 2.85
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "anwenden",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "betreuungshinweis": "Geschützten Rahmen sichern, klare Stopp-Regeln vereinbaren und sensible Themen behutsam moderieren."
+  }
 }

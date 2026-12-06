@@ -1,7 +1,12 @@
 {
   "kennung": "vier-stufen-methode",
   "name": "Vier-Stufen-Methode (Unterweisung)",
+  "alternativname": [
+    "4-Stufen-Methode",
+    "Arbeitsunterweisung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Klassische berufspädagogische Fertigkeitsvermittlung in vier Stufen: Vorbereiten, Vormachen & Erklären, Nachmachen & Erklären lassen, selbstständiges Üben.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion",
@@ -13,39 +18,11 @@
     "aesthetik",
     "nawi-technik"
   ],
-  "raumbedarf": [
-    "fachausstattung"
-  ],
-  "kurzbeschreibung": "Klassische berufspädagogische Fertigkeitsvermittlung in vier Stufen: Vorbereiten, Vormachen & Erklären, Nachmachen & Erklären lassen, selbstständiges Üben.",
-  "alternativname": [
-    "4-Stufen-Methode",
-    "Arbeitsunterweisung"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 15,
-  "dauerMax": 45,
-  "problem": "Praktische, handwerkliche oder labortechnische Fertigkeiten müssen sicher, fehlerarm und begründet erlernt werden.",
-  "durchfuehrung": [
-    "Stufe 1: Arbeitsplatz, Ziel und Sicherheitsregeln klären",
-    "Stufe 2: Ausbilder:in macht langsam vor und erklärt Was/Wie/Warum",
-    "Stufe 3: Lernende machen nach und verbalisieren jeden Schritt",
-    "Stufe 4: Selbstständiges Üben mit Kontrolle und Feedback"
-  ],
-  "material": [
-    "Werkzeug / Laborgerät",
-    "Unterweisungsleitfaden"
-  ],
-  "raumhinweis": "Werkstatt, Labor oder Fachraum",
-  "gruppeMin": 1,
-  "gruppeMax": 20,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "erwerb",
     "anwendung",
@@ -71,14 +48,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -95,6 +64,14 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "psychomotorik",
     "prozeduren",
@@ -108,10 +85,35 @@
     "geblockt",
     "massiert"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "prozedur-gelaeufig",
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 20,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "fachausstattung"
+  ],
+  "fachausstattungArt": "labor",
+  "raumhinweis": "Werkstatt, Labor oder Fachraum",
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Enge 1:1- oder Kleingruppenbegleitung beim Vor- und Nachmachen sicherheitsrelevanter Arbeitsschritte.",
+  "problem": "Praktische, handwerkliche oder labortechnische Fertigkeiten müssen sicher, fehlerarm und begründet erlernt werden.",
+  "durchfuehrung": [
+    "Stufe 1: Arbeitsplatz, Ziel und Sicherheitsregeln klären",
+    "Stufe 2: Ausbilder:in macht langsam vor und erklärt Was/Wie/Warum",
+    "Stufe 3: Lernende machen nach und verbalisieren jeden Schritt",
+    "Stufe 4: Selbstständiges Üben mit Kontrolle und Feedback"
   ],
   "kernkomponente": [
     {
@@ -123,10 +125,15 @@
       "name": "Kontrollierte eigene Übungsphase"
     }
   ],
+  "material": [
+    "Werkzeug / Laborgerät",
+    "Unterweisungsleitfaden"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Reines Nachahmen ohne Verständnis bei Auslassen der Begründung"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",
@@ -147,21 +154,5 @@
   "plot": {
     "x": 0.88,
     "y": 1.52
-  },
-  "fachausstattungArt": "labor",
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "betreuungshinweis": "Enge 1:1- oder Kleingruppenbegleitung beim Vor- und Nachmachen sicherheitsrelevanter Arbeitsschritte."
+  }
 }

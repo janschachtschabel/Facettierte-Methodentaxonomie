@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "zickzack-dialog",
   "name": "Zickzack-Dialog",
-  "kurzbeschreibung": "Zwei gegenübersitzende Reihen trainieren in einer fortlaufenden Zickzack-Kette feste Diskursroutinen, Rückfragen oder Fachbegriffserklärungen mit hohem individuellem Sprechanteil.",
   "alternativname": [
     "Zickzack-Gespräch",
     "Ketten-Dialog",
     "Wechselreihe"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Zwei gegenübersitzende Reihen trainieren in einer fortlaufenden Zickzack-Kette feste Diskursroutinen, Rückfragen oder Fachbegriffserklärungen mit hohem individuellem Sprechanteil.",
   "piktogramm": "dialog",
   "ansatz": [
     "kooperativ",
@@ -17,14 +17,6 @@
     "sprachen",
     "gesellschaft",
     "uebergreifend"
-  ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch-Lernen: Zickzack-Dialog",
-      "url": "https://deutsch-lernen.zum.de/wiki/Zickzack-Dialog",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -53,12 +45,6 @@
     "udl",
     "diff-inhalt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "formativ"
-  ],
   "interaktion": [
     "partner",
     "plenum-lehrergeleitet"
@@ -74,6 +60,12 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "formativ"
+  ],
   "aufgabe": [
     "prozeduren",
     "fakten",
@@ -83,11 +75,33 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 15,
+  "gruppeMin": 6,
+  "gruppeMax": 24,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Zwei Stuhl- oder Stehreihen",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Zurückhaltende Lernende kommen in offenen Gesprächsrunden selten zu Wort und üben mündliche Fach- oder Sprachroutinen kaum aktiv.",
+  "durchfuehrung": [
+    "Lerngruppe in zwei gegenüberliegende Reihen A und B (je 4–8 Personen) aufteilen; Redemittel sichtbar anbringen",
+    "Person A1 richtet eine Frage, These oder Aufgabe an B1; B1 antwortet und gibt einen neuen Impuls an A2 weiter",
+    "Die Kette läuft im Zickzack bis zum Ende der Reihe und ggf. mit neuer Rolle zurück",
+    "Nach einem Durchgang kurz sprachliche/fachliche Rückmeldung geben und eine schnellere zweite Runde starten"
   ],
   "kernkomponente": [
     {
@@ -103,24 +117,9 @@
       "name": "Sichtbare Redemittel zur Verständnissicherung und Rückfrage"
     }
   ],
-  "dauerMin": 8,
-  "dauerMax": 15,
-  "problem": "Zurückhaltende Lernende kommen in offenen Gesprächsrunden selten zu Wort und üben mündliche Fach- oder Sprachroutinen kaum aktiv.",
-  "durchfuehrung": [
-    "Lerngruppe in zwei gegenüberliegende Reihen A und B (je 4–8 Personen) aufteilen; Redemittel sichtbar anbringen",
-    "Person A1 richtet eine Frage, These oder Aufgabe an B1; B1 antwortet und gibt einen neuen Impuls an A2 weiter",
-    "Die Kette läuft im Zickzack bis zum Ende der Reihe und ggf. mit neuer Rolle zurück",
-    "Nach einem Durchgang kurz sprachliche/fachliche Rückmeldung geben und eine schnellere zweite Runde starten"
-  ],
   "material": [
     "Impulskarten oder Satzstarter-Plakat"
   ],
-  "raumhinweis": "Zwei Stuhl- oder Stehreihen",
-  "gruppeMin": 6,
-  "gruppeMax": 24,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Mehrere parallele Kleinketten (je 6–8 Personen) bei großen Klassen, damit niemand lange warten muss"
   ],
@@ -137,24 +136,16 @@
       "geltung": "Fremdsprachen-, DaZ- und sprachsensibler Fachunterricht"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch-Lernen: Zickzack-Dialog",
+      "url": "https://deutsch-lernen.zum.de/wiki/Zickzack-Dialog",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.36,
     "y": 2.1
-  },
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

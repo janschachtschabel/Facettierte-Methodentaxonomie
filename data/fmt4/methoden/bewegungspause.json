@@ -1,0 +1,546 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "bewegungspause",
+  "name": "Bewegungspause",
+  "alternativnamen": [
+    "Energizer",
+    "Aktivpause"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Die Klasse unterbricht die Arbeit für zwei bis fünf Minuten mit einer angeleiteten Bewegungs- oder Aktivierungsübung und kehrt danach mit einem klaren Signal zur Aufgabe zurück.",
+    "problem": "Nach langem Sitzen und Zuhören lässt die Aufmerksamkeit nach, und Unruhe breitet sich aus.",
+    "durchfuehrung": [
+      "Arbeit an einer passenden Stelle unterbrechen und die Pause ankündigen",
+      "Übung vormachen und anleiten (z. B. Strecken, Überkreuzbewegungen, Klatschrhythmus, Platzwechsel)",
+      "Alle machen ein bis drei Minuten mit; wer nicht kann, erhält eine Alternative",
+      "Mit einer ruhigen Abschlussbewegung und dem vereinbarten Signal zur Aufgabe zurückkehren"
+    ],
+    "material": [
+      "Ggf. Musik",
+      "Ggf. Kartei mit Übungen"
+    ],
+    "varianten": [
+      "Lernende leiten die Übung reihum an",
+      "Bewegung mit Stoffbezug, z. B. Aufstehen bei richtigen Aussagen oder Rechenreihen im Sprungrhythmus",
+      "Am Platz im Sitzen für enge Räume und Hörsäle"
+    ],
+    "hinweis": "Abgrenzung: Das Aufwärmen bereitet im Sportunterricht auf die körperliche Belastung der Stunde vor und gehört zum Fach; die Bewegungspause unterbricht in jedem Fach die Sitzarbeit und hat kein fachliches Lernziel. Als festes Ritual mit bekannten Übungen kostet sie am wenigsten Zeit. Körperliche Einschränkungen vorab bedenken und Alternativen anbieten.",
+    "qualitaetsrisiken": [
+      "Die Pause unterbricht eine konzentrierte Arbeitsphase zur falschen Zeit",
+      "Ohne ruhigen Schluss dauert die Rückkehr zur Arbeit länger als die Pause",
+      "Übungen mit Körperkontakt oder Vorführcharakter stellen einzelne Lernende bloß"
+    ],
+    "raumhinweis": "Am Platz stehend möglich; Fenster öffnen, bei Übungen im Raum Wege freihalten"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 2,
+      "max": 5
+    },
+    "gruppe": {
+      "min": 2,
+      "max": 200
+    },
+    "vorbereitung_min": 2
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "spiel-simulation",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "orientierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "selbst",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "explizit",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lehrergeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "enaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "instrukteur",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "psychomotorik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.order",
+      "wert": "instruktion-vor-problem",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erinnern",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.perform_movement",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "kurze-unterbrechung",
+        "name": "Kurze, klar begrenzte Unterbrechung der Sitz- und Denkarbeit"
+      },
+      {
+        "kennung": "angeleitete-bewegung",
+        "name": "Angeleitete Bewegung, die alle am Platz oder im Raum mitmachen können"
+      },
+      {
+        "kennung": "rueckkehrsignal",
+        "name": "Vereinbartes Signal und ruhiger Schluss für die Rückkehr zur Arbeit"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "B",
+      "evidenzBezug": "methode",
+      "befund": "Kurze Bewegungseinheiten im Klassenraum erhöhen in kontrollierten Studien das aufgabenbezogene Verhalten unmittelbar danach; Effekte auf Kognition und Schulleistung sind klein und uneinheitlich.",
+      "quelle": "Mahar et al. 2006; Watson et al. 2017; Daly-Smith et al. 2018",
+      "geltung": "Überwiegend Primarstufe, Einheiten von etwa fünf bis zehn Minuten; für Jugendliche und Erwachsene kaum untersucht",
+      "umstritten": "Qualität der Studien ist gemischt; ein Nutzen für die Lernleistung ist nicht gesichert",
+      "fmt3": {
+        "richtung_vorschlag": "gemischt",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Mahar, M. T., Murphy, S. K., Rowe, D. A., Golden, J., Shields, A. T. & Raedeke, T. D. (2006): Effects of a classroom-based program on physical activity and on-task behavior. Medicine & Science in Sports & Exercise 38(12)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Watson, A., Timperio, A., Brown, H., Best, K. & Hesketh, K. D. (2017): Effect of classroom-based physical activity interventions on academic and physical activity outcomes: A systematic review and meta-analysis. International Journal of Behavioral Nutrition and Physical Activity 14:114",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Daly-Smith, A. J. et al. (2018): Systematic review of acute physically active learning and classroom movement breaks on children's physical activity, cognition, academic performance and classroom behaviour. BMJ Open Sport & Exercise Medicine 4(1)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "spiel",
+    "plot": {
+      "x": 0.7,
+      "y": 1
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 2,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Neu aufgenommen am 2026-12-04: Beschreibung von einer KI verfasst und von einer zweiten KI geprüft, fachlich noch nicht geprüft",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_2026-12-04",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.perform_movement"
+          ],
+          "braucht": [],
+          "sozialform": [
+            "plenum (lehrergeleitet)"
+          ],
+          "gruppe": {
+            "min": 2,
+            "max": 200
+          },
+          "dauer": {
+            "min": 2,
+            "typisch": 4
+          },
+          "granularitaet": "activity"
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Die Lehrkraft unterbricht die Arbeit, kündigt die Pause an und macht die Übung vor",
+            "akteur": "lehrkraft_leitet",
+            "handlungen": [
+              "act.listen_watch"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 2,
+            "text": "Alle führen die Übung ein bis drei Minuten lang mit aus",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.perform_movement"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 3,
+            "text": "Mit einer ruhigen Abschlussbewegung auf das vereinbarte Signal zur Aufgabe zurückkehren",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.perform_movement"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": null,
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "kurze-unterbrechung",
+            "name": "Kurze, klar begrenzte Unterbrechung der Sitz- und Denkarbeit",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "angeleitete-bewegung",
+            "name": "Angeleitete Bewegung, die alle am Platz oder im Raum mitmachen können",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "rueckkehrsignal",
+            "name": "Vereinbartes Signal und ruhiger Schluss für die Rückkehr zur Arbeit",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null,
+        "variantennamen_2_1": [
+          "Lernende leiten die Übung reihum an",
+          "Bewegung mit Stoffbezug, z. B. Aufstehen bei richtigen Aussagen oder Rechenreihen im Sprungrhythmus",
+          "Am Platz im Sitzen für enge Räume und Hörsäle"
+        ]
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/bewegungspause.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "bewegungspause",
+        "datei": "data/fmt3/ergaenzungen/methoden/bewegungspause.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "abgeleitet"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

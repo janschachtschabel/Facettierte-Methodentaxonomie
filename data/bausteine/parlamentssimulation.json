@@ -1,7 +1,12 @@
 {
   "kennung": "parlamentssimulation",
   "name": "Parlamentssimulation",
+  "alternativname": [
+    "Gesetzgebungssimulation",
+    "Planspiel Parlament"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende durchlaufen als Fraktionen, Ausschüsse und Präsidium ein reales Gesetzgebungsverfahren vom Antrag bis zur Schlussabstimmung.",
   "piktogramm": "diskurs",
   "ansatz": [
     "diskurs",
@@ -10,36 +15,12 @@
   "fachbereich": [
     "gesellschaft"
   ],
-  "kurzbeschreibung": "Lernende durchlaufen als Fraktionen, Ausschüsse und Präsidium ein reales Gesetzgebungsverfahren vom Antrag bis zur Schlussabstimmung.",
-  "alternativname": [
-    "Gesetzgebungssimulation",
-    "Planspiel Parlament"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 135,
-  "dauerMax": 360,
-  "problem": "Demokratische Entscheidungsprozesse und Kompromissbildung bleiben im Lehrbuch oft abstrakt.",
-  "durchfuehrung": [
-    "Fraktionen und Ausschüsse bilden, Gesetzentwurf einführen",
-    "Ausschussberatungen und Änderungsanträge aushandeln",
-    "Plenardebatte nach Geschäftsordnung und Schlussabstimmung",
-    "Ausstieg aus den Rollen und Analyse realer Politikprozesse"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 16,
-  "gruppeMax": 60,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 45,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "verstehen",
     "anwendung",
@@ -65,14 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -90,6 +63,32 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "einstellungen",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -97,6 +96,32 @@
     "konzept-gesichert",
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt formales Argumentieren nach Regeln (Rollen, Redezeiten, Gegenrede), das erst ab der Sekundarstufe aufgebaut wird.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 135,
+  "dauerMax": 360,
+  "gruppeMin": 16,
+  "gruppeMax": 60,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 45,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Demokratische Entscheidungsprozesse und Kompromissbildung bleiben im Lehrbuch oft abstrakt.",
+  "durchfuehrung": [
+    "Fraktionen und Ausschüsse bilden, Gesetzentwurf einführen",
+    "Ausschussberatungen und Änderungsanträge aushandeln",
+    "Plenardebatte nach Geschäftsordnung und Schlussabstimmung",
+    "Ausstieg aus den Rollen und Analyse realer Politikprozesse"
   ],
   "kernkomponente": [
     {
@@ -108,10 +133,15 @@
       "name": "Gründliches Debriefing und Vergleich mit der Realität"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Rollenkonflikte bleiben ohne sauber moderierten Ausstieg hängen"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -132,43 +162,5 @@
   "plot": {
     "x": 0.42,
     "y": 2.9
-  },
-  "aufgabe": [
-    "konzepte",
-    "einstellungen",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt formales Argumentieren nach Regeln (Rollen, Redezeiten, Gegenrede), das erst ab der Sekundarstufe aufgebaut wird.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 3,
-  "teamMax": 5
+  }
 }

@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "dilemmadiskussion",
   "name": "Dilemmadiskussion (Konstanzer Methode)",
-  "kurzbeschreibung": "Strukturierte Auseinandersetzung mit einer moralischen Konfliktgeschichte ohne einfache Lösung, in der Pro- und Contra-Argumente abgewogen und Werte reflektiert werden.",
   "alternativname": [
     "Konstanzer Methode der Dilemmadiskussion",
     "KMDD",
     "Moraldilemma",
     "Dilemmamethode"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Strukturierte Auseinandersetzung mit einer moralischen Konfliktgeschichte ohne einfache Lösung, in der Pro- und Contra-Argumente abgewogen und Werte reflektiert werden.",
   "piktogramm": "debatte",
   "ansatz": [
     "diskurs"
@@ -17,17 +17,9 @@
     "gesellschaft",
     "sprachen"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Lawrence Kohlberg (Moralische Dilemmata)",
-      "url": "https://de.wikipedia.org/wiki/Lawrence_Kohlberg",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Lind (2015): Moral ist lehrbar",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-4"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -57,10 +49,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "prozessebene"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -76,18 +64,43 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "prozessebene"
+  ],
   "aufgabe": [
     "einstellungen",
     "afb3",
     "schlecht-strukturiert",
     "fall"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "problem-erschlossen",
     "lernen-reflektiert",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 45,
+  "dauerMax": 90,
+  "gruppeMin": 10,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 30,
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Wertschätzende Gesprächsregeln sichern und Minderheitenpositionen vor sozialem Druck schützen.",
+  "problem": "Urteilskompetenz bei Wertekonflikten lässt sich nicht durch moralische Belehrung vermitteln.",
+  "durchfuehrung": [
+    "Dilemmageschichte vorstellen und kurze Klärungsfragen beantworten",
+    "Abstimmung und Kleingruppenbildung nach Pro/Contra zur Vorbereitung",
+    "Plenumsdiskussion nach Ping-Pong-Regel (Lernende rufen die Gegenseite auf)",
+    "Jede Seite benennt das stärkste Argument der Gegenseite; Schlussreflexion"
   ],
   "kernkomponente": [
     {
@@ -103,29 +116,11 @@
       "name": "Benennung des überzeugendsten Gegenarguments"
     }
   ],
-  "dauerMin": 45,
-  "dauerMax": 90,
-  "problem": "Urteilskompetenz bei Wertekonflikten lässt sich nicht durch moralische Belehrung vermitteln.",
-  "durchfuehrung": [
-    "Dilemmageschichte vorstellen und kurze Klärungsfragen beantworten",
-    "Abstimmung und Kleingruppenbildung nach Pro/Contra zur Vorbereitung",
-    "Plenumsdiskussion nach Ping-Pong-Regel (Lernende rufen die Gegenseite auf)",
-    "Jede Seite benennt das stärkste Argument der Gegenseite; Schlussreflexion"
-  ],
   "material": [
     "Ausgearbeitete Dilemmageschichte"
   ],
-  "gruppeMin": 10,
-  "gruppeMax": 35,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Philosophieren mit Kindern anhand kurzer Bilderbücher (Primarstufe)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-4"
   ],
   "hinweis": "Lehrkraft bleibt inhaltlich zurückhaltend und schützt ein respektvolles Gesprächsklima.",
   "qualitaetsrisiko": [
@@ -140,26 +135,20 @@
       "geltung": "Schule und Hochschule, DACH und USA; Effekt hängt an Moderationsqualität"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Lawrence Kohlberg (Moralische Dilemmata)",
+      "url": "https://de.wikipedia.org/wiki/Lawrence_Kohlberg",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Lind (2015): Moral ist lehrbar",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.45,
     "y": 2.9
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "betreuungshinweis": "Wertschätzende Gesprächsregeln sichern und Minderheitenpositionen vor sozialem Druck schützen.",
-  "teamMin": 3,
-  "teamMax": 5
+  }
 }

@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "schreibkonferenz",
   "name": "Schreibkonferenz",
-  "kurzbeschreibung": "In Kleingruppen lesen Lernende eigene Textentwürfe laut vor, erhalten kriteriengeleitetes Peer-Feedback und überarbeiten ihren Text gezielt.",
   "alternativname": [
     "Kooperatives Textüberarbeiten",
     "Autorenrunde",
     "Writing Conference"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "In Kleingruppen lesen Lernende eigene Textentwürfe laut vor, erhalten kriteriengeleitetes Peer-Feedback und überarbeiten ihren Text gezielt.",
   "piktogramm": "dialog",
   "ansatz": [
     "kooperativ",
@@ -15,21 +15,6 @@
   ],
   "fachbereich": [
     "sprachen"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch-Lernen: Kooperatives Schreiben & Schreibkonferenz",
-      "url": "https://deutsch-lernen.zum.de/wiki/Kooperatives_Schreiben",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -60,14 +45,6 @@
     "diff-produkt",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "aufgabenebene",
-    "prozessebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -82,18 +59,56 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "aufgabenebene",
+    "prozessebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "afb2",
     "afb3"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "loesungsversuche"
   ],
   "nachbedingung": [
     "wissen-konsolidiert",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 40,
+  "gruppeMin": 6,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Gruppentische mit ruhiger Gesprächsatmosphäre",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Textentwürfe werden im Unterricht häufig nur einmal geschrieben und korrigiert, ohne dass Lernende echte Leserückmeldungen für eine echte Überarbeitung erhalten.",
+  "durchfuehrung": [
+    "Kriterienkarte (z. B. Aufbau, Verständlichkeit, Fachbegriffe, Sprachrichtigkeit) und Gesprächsregeln einführen",
+    "Dreiergruppen bilden; eine Person liest ihren Erstentwurf langsam vor",
+    "Zuhörende nennen zunächst Stärken und stellen Verständnisfragen",
+    "Gemeinsame Überarbeitungstipps anhand der Kriterien notieren (Autorin/Autor entscheidet über die Übernahme)",
+    "Rollen wechseln; abschließend individuelle Überarbeitung der Entwürfe"
   ],
   "kernkomponente": [
     {
@@ -109,29 +124,11 @@
       "name": "Eigenverantwortliche Textrevision im Anschluss"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 40,
-  "problem": "Textentwürfe werden im Unterricht häufig nur einmal geschrieben und korrigiert, ohne dass Lernende echte Leserückmeldungen für eine echte Überarbeitung erhalten.",
-  "durchfuehrung": [
-    "Kriterienkarte (z. B. Aufbau, Verständlichkeit, Fachbegriffe, Sprachrichtigkeit) und Gesprächsregeln einführen",
-    "Dreiergruppen bilden; eine Person liest ihren Erstentwurf langsam vor",
-    "Zuhörende nennen zunächst Stärken und stellen Verständnisfragen",
-    "Gemeinsame Überarbeitungstipps anhand der Kriterien notieren (Autorin/Autor entscheidet über die Übernahme)",
-    "Rollen wechseln; abschließend individuelle Überarbeitung der Entwürfe"
-  ],
   "material": [
     "Eigene Textentwürfe mit breitem Korrekturrand",
     "Kriterienkarte / Feedbackleitfaden",
     "Buntstifte"
   ],
-  "raumhinweis": "Gruppentische mit ruhiger Gesprächsatmosphäre",
-  "gruppeMin": 6,
-  "gruppeMax": 32,
-  "teamMin": 2,
-  "teamMax": 4,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Fokussierte Schreibkonferenz mit arbeitsteiligen Prüfrollen (Inhalt, Struktur, Sprache)",
     "Asynchrone digitale Schreibkonferenz über Kommentarfunktion"
@@ -149,24 +146,16 @@
       "geltung": "Schreibunterricht Sekundarstufe und Primarstufe bei klaren Feedbackkriterien und vorherigem Modellieren"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch-Lernen: Kooperatives Schreiben & Schreibkonferenz",
+      "url": "https://deutsch-lernen.zum.de/wiki/Kooperatives_Schreiben",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.52,
     "y": 2.7
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

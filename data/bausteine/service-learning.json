@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "service-learning",
   "name": "Service Learning (Lernen durch Engagement)",
-  "kurzbeschreibung": "Lernende verbinden fachliches Lernen im Unterricht mit einem realen gemeinnützigen Engagementprojekt außerhalb der Schule und reflektieren ihre Erfahrungen systematisch.",
   "alternativname": [
     "Lernen durch Engagement",
     "LdE",
     "Service-Learning"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende verbinden fachliches Lernen im Unterricht mit einem realen gemeinnützigen Engagementprojekt außerhalb der Schule und reflektieren ihre Erfahrungen systematisch.",
   "piktogramm": "projekt",
   "ansatz": [
     "offen",
@@ -17,17 +17,9 @@
     "gesellschaft",
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Lernen durch Engagement (Service Learning)",
-      "url": "https://de.wikipedia.org/wiki/Lernen_durch_Engagement",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Celio, Durlak & Dymnicki (2011): Meta-analysis of service-learning",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/35-6",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-2"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -59,13 +51,6 @@
     "makro",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "selbstregulationsebene",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -81,6 +66,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "selbstregulationsebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "einstellungen",
@@ -88,13 +80,39 @@
     "schlecht-strukturiert",
     "authentisch"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 270,
+  "dauerMax": 1800,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 6,
+  "vorbereitungMin": 180,
+  "raumbedarf": [
+    "aussenort"
+  ],
+  "raumhinweis": "Schule und außerschulischer Einsatzort",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Unterricht wirkt lebensfern, und gesellschaftliches Engagement bleibt ohne fachliche Reflexion unverbunden.",
+  "durchfuehrung": [
+    "Bedarf im Umfeld erkunden und Praxispartner gewinnen",
+    "Projekt fachlich vorbereiten und planen",
+    "Engagement vor Ort umsetzen",
+    "Erfahrungen fachlich und persönlich reflektieren und öffentlich würdigen"
   ],
   "kernkomponente": [
     {
@@ -122,34 +140,13 @@
       "nachKernphase": true
     }
   ],
-  "dauerMin": 270,
-  "dauerMax": 1800,
-  "problem": "Unterricht wirkt lebensfern, und gesellschaftliches Engagement bleibt ohne fachliche Reflexion unverbunden.",
-  "durchfuehrung": [
-    "Bedarf im Umfeld erkunden und Praxispartner gewinnen",
-    "Projekt fachlich vorbereiten und planen",
-    "Engagement vor Ort umsetzen",
-    "Erfahrungen fachlich und persönlich reflektieren und öffentlich würdigen"
-  ],
   "material": [
     "Projektplan",
     "Kooperationsabsprache",
     "Reflexionsleitfaden"
   ],
-  "raumhinweis": "Schule und außerschulischer Einsatzort",
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "teamMin": 3,
-  "teamMax": 6,
-  "vorbereitungMin": 180,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Schulinterne Patenschaftsprojekte"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/35-6",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-2"
   ],
   "hinweis": "Ohne curriculare Verknüpfung bleibt es bloßes Ehrenamt ohne fachlichen Lernzuwachs.",
   "qualitaetsrisiko": [
@@ -164,28 +161,20 @@
       "geltung": "Primar bis Hochschule, überwiegend USA; Qualität der Reflexion moderiert stark"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Lernen durch Engagement (Service Learning)",
+      "url": "https://de.wikipedia.org/wiki/Lernen_durch_Engagement",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Celio, Durlak & Dymnicki (2011): Meta-analysis of service-learning",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.24,
     "y": 2.65
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "raumbedarf": [
-    "aussenort"
-  ]
+  }
 }

@@ -1,7 +1,12 @@
 {
   "kennung": "klassenrat",
   "name": "Klassenrat",
+  "alternativname": [
+    "Schülerparlament der Klasse",
+    "Demokratischer Kreis"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Regelmäßiges demokratisches Selbstverwaltungsgremium der Lerngruppe mit rotierender Moderation, Tagesordnung, Beschlüssen und Rückblick.",
   "piktogramm": "diskurs",
   "ansatz": [
     "offen",
@@ -10,36 +15,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Regelmäßiges demokratisches Selbstverwaltungsgremium der Lerngruppe mit rotierender Moderation, Tagesordnung, Beschlüssen und Rückblick.",
-  "alternativname": [
-    "Schülerparlament der Klasse",
-    "Demokratischer Kreis"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 25,
-  "dauerMax": 45,
-  "problem": "Konflikte, gemeinsame Regeln und Vorhaben der Klasse sollen demokratisch und verantwortungsvoll ausgehandelt werden.",
-  "durchfuehrung": [
-    "Gesammelte Anliegen aus dem Klassenrats-Briefkasten sichten",
-    "Rotierende Moderation, Zeit- und Protokollführung bestimmen",
-    "Anliegen strukturiert beraten und verbindliche Beschlüsse fassen",
-    "Umsetzung früherer Beschlüsse überprüfen"
-  ],
-  "material": [
-    "Anliegen-Wand",
-    "Klassenrats-Protokollbuch"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 8,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "metakognition",
     "problemloesen"
@@ -64,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lernendengeleitet"
   ],
@@ -87,9 +60,58 @@
     "ko-lernende",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "einstellungen",
+    "afb3",
+    "schlecht-strukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für die Schule beschrieben (Spielform, Klassenorganisation); mit Erwachsenen wirkt sie schulisch.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 25,
+  "dauerMax": 45,
+  "gruppeMin": 8,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Konflikte, gemeinsame Regeln und Vorhaben der Klasse sollen demokratisch und verantwortungsvoll ausgehandelt werden.",
+  "durchfuehrung": [
+    "Gesammelte Anliegen aus dem Klassenrats-Briefkasten sichten",
+    "Rotierende Moderation, Zeit- und Protokollführung bestimmen",
+    "Anliegen strukturiert beraten und verbindliche Beschlüsse fassen",
+    "Umsetzung früherer Beschlüsse überprüfen"
   ],
   "kernkomponente": [
     {
@@ -101,10 +123,15 @@
       "name": "Rotierende Schülerrollen und verbindliche Beschlusskontrolle"
     }
   ],
+  "material": [
+    "Anliegen-Wand",
+    "Klassenrats-Protokollbuch"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Abgleiten in ein „Meckerforum“ ohne Lösungsorientierung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -125,37 +152,5 @@
   "plot": {
     "x": 0.5,
     "y": 2.74
-  },
-  "aufgabe": [
-    "einstellungen",
-    "afb3",
-    "schlecht-strukturiert",
-    "authentisch"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für die Schule beschrieben (Spielform, Klassenorganisation); mit Erwachsenen wirkt sie schulisch.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-4"
-  ]
+  }
 }

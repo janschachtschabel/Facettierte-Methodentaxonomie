@@ -1,7 +1,12 @@
 {
   "kennung": "demonstration-nachmachen",
   "name": "Bewegungsdemonstration & Angeleitetes Nachmachen",
+  "alternativname": [
+    "Vormachen–Nachmachen",
+    "Bewegungslernen"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Präzise Vorführung eines Bewegungs- oder Handlungsablaufs in Real- und Zeitlupe mit fokussierten Beobachtungspunkten und sofortigem Nachvollzug.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion",
@@ -12,35 +17,11 @@
     "aesthetik",
     "beruf-praxis"
   ],
-  "kurzbeschreibung": "Präzise Vorführung eines Bewegungs- oder Handlungsablaufs in Real- und Zeitlupe mit fokussierten Beobachtungspunkten und sofortigem Nachvollzug.",
-  "alternativname": [
-    "Vormachen–Nachmachen",
-    "Bewegungslernen"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 15,
-  "problem": "Komplexe motorische Abläufe (Sport, Musik, Labor, Kunst) lassen sich sprachlich allein nicht präzise vermitteln.",
-  "durchfuehrung": [
-    "Maximal 2 Beobachtungspunkte benennen",
-    "Bewegung aus gut sichtbarer Perspektive vormachen",
-    "Lernende erproben sofort selbst und erhalten gezieltes Bewegungsfeedback"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "erwerb",
     "anwendung"
@@ -64,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "einzel"
@@ -88,6 +61,14 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "psychomotorik",
     "afb1",
@@ -99,10 +80,29 @@
     "geblockt",
     "massiert"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "prozedur-gelaeufig"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Komplexe motorische Abläufe (Sport, Musik, Labor, Kunst) lassen sich sprachlich allein nicht präzise vermitteln.",
+  "durchfuehrung": [
+    "Maximal 2 Beobachtungspunkte benennen",
+    "Bewegung aus gut sichtbarer Perspektive vormachen",
+    "Lernende erproben sofort selbst und erhalten gezieltes Bewegungsfeedback"
   ],
   "kernkomponente": [
     {
@@ -110,10 +110,15 @@
       "name": "Reduktion auf 1–2 präzise Bewegungsmerkmale"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Informationsüberlastung durch zu viele Korrekturhinweise gleichzeitig"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",
@@ -134,19 +139,5 @@
   "plot": {
     "x": 0.9,
     "y": 1.05
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "swot-analyse",
   "name": "SWOT-Analyse (Stärken · Schwächen · Chancen · Risiken)",
-  "kurzbeschreibung": "Vier-Felder-Analysemethode zur systematischen Bewertung eines Falls, Konzepts, Projekts oder politischen Vorschlags anhand interner Stärken/Schwächen und externer Chancen/Risiken.",
   "alternativname": [
     "SWOT-Matrix",
     "Stärken-Schwächen-Chancen-Risiken-Analyse"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Vier-Felder-Analysemethode zur systematischen Bewertung eines Falls, Konzepts, Projekts oder politischen Vorschlags anhand interner Stärken/Schwächen und externer Chancen/Risiken.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -15,20 +15,9 @@
   "fachbereich": [
     "gesellschaft"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: SWOT-Analyse",
-      "url": "https://de.wikipedia.org/wiki/SWOT-Analyse",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-1"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -58,11 +47,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "partner"
@@ -81,6 +65,11 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "fall",
@@ -90,11 +79,49 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die strategische Vier-Felder-Analyse (Stärken, Schwächen, Chancen, Risiken) erfordert abstraktes Systemdenken über dem Grundschulniveau.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Bei der Bewertung komplexer Fälle oder Projektideen argumentieren Lernende oft eindimensional (nur Pro oder nur Contra) ohne strukturelle Trennung von Innen- und Außenfaktoren.",
+  "durchfuehrung": [
+    "Untersuchungsgegenstand (z. B. Energieträger, Geschäftsmodell, Schulprojekt) und die vier SWOT-Felder kurz einführen",
+    "In Kleingruppen anhand von Materialien Faktoren in die 2×2-Matrix einordnen",
+    "Aus der Kombination (z. B. Stärken nutzen, um Chancen zu ergreifen; Risiken abfedern) 2–3 konkrete Empfehlungen ableiten",
+    "Matrizen im Plenum oder Museumsgang vergleichen und ein begründetes Gesamturteil sichern"
   ],
   "kernkomponente": [
     {
@@ -106,30 +133,13 @@
       "name": "Aus den vier Feldern konkrete Handlungsoptionen oder ein begründetes Urteil ableiten"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Bei der Bewertung komplexer Fälle oder Projektideen argumentieren Lernende oft eindimensional (nur Pro oder nur Contra) ohne strukturelle Trennung von Innen- und Außenfaktoren.",
-  "durchfuehrung": [
-    "Untersuchungsgegenstand (z. B. Energieträger, Geschäftsmodell, Schulprojekt) und die vier SWOT-Felder kurz einführen",
-    "In Kleingruppen anhand von Materialien Faktoren in die 2×2-Matrix einordnen",
-    "Aus der Kombination (z. B. Stärken nutzen, um Chancen zu ergreifen; Risiken abfedern) 2–3 konkrete Empfehlungen ableiten",
-    "Matrizen im Plenum oder Museumsgang vergleichen und ein begründetes Gesamturteil sichern"
-  ],
   "material": [
     "SWOT-Matrix-Vorlage (A3-Plakat oder Arbeitsblatt)",
     "Fallmaterial / Informationsquellen"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Persönliche Lern-SWOT zur Prüfungsvorbereitung",
     "Einsatz in Politik, Wirtschaft, Geographie und BNE"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-1"
   ],
   "hinweis": "Führt erst dann zu echtem Urteilsvermögen, wenn nach dem Ausfüllen der Felder eine begründete Entscheidung abgeleitet wird.",
   "qualitaetsrisiko": [
@@ -143,35 +153,16 @@
       "geltung": "Sekundarstufe, Berufsbildung und Hochschule"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: SWOT-Analyse",
+      "url": "https://de.wikipedia.org/wiki/SWOT-Analyse",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.28,
     "y": 2.25
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die strategische Vier-Felder-Analyse (Stärken, Schwächen, Chancen, Risiken) erfordert abstraktes Systemdenken über dem Grundschulniveau.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ],
-  "teamMin": 2,
-  "teamMax": 4
+  }
 }

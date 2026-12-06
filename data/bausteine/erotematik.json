@@ -1,7 +1,12 @@
 {
   "kennung": "erotematik",
   "name": "Erotematik (Fragend-entwickelnder Impuls)",
+  "alternativname": [
+    "Fragetechnik",
+    "Erotematische Methode"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Gezielte Folge von offenen Denk- und Anschlussfragen, die Lernende schrittweise zur eigenen Ableitung eines Zusammenhangs führt.",
   "piktogramm": "diskurs",
   "ansatz": [
     "instruktion",
@@ -10,36 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Gezielte Folge von offenen Denk- und Anschlussfragen, die Lernende schrittweise zur eigenen Ableitung eines Zusammenhangs führt.",
-  "alternativname": [
-    "Fragetechnik",
-    "Erotematische Methode"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 15,
-  "problem": "Statt fertige Antworten vorzugeben sollen Lernende gedanklich aktiv Schritt für Schritt mitdenken.",
-  "durchfuehrung": [
-    "Offene Problem- oder Warum-Frage stellen",
-    "Wartezeit (Wait Time ≥ 3 Sekunden) konsequent einhalten",
-    "Antworten an andere Lernende weitergeben (Ping-Pong vermeiden)",
-    "Gemeinsames Zwischenfazit festhalten"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "verstehen"
@@ -64,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet"
   ],
@@ -87,10 +59,49 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "erstwissen-ungesichert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Statt fertige Antworten vorzugeben sollen Lernende gedanklich aktiv Schritt für Schritt mitdenken.",
+  "durchfuehrung": [
+    "Offene Problem- oder Warum-Frage stellen",
+    "Wartezeit (Wait Time ≥ 3 Sekunden) konsequent einhalten",
+    "Antworten an andere Lernende weitergeben (Ping-Pong vermeiden)",
+    "Gemeinsames Zwischenfazit festhalten"
   ],
   "kernkomponente": [
     {
@@ -102,11 +113,16 @@
       "name": "Begründungs- statt reiner Ratefragen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Osterhasenpädagogik (Erraten der Wunsch-Antwort)",
     "Dominanz weniger Schnellmeldender"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -127,30 +143,5 @@
   "plot": {
     "x": 0.6,
     "y": 1.88
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

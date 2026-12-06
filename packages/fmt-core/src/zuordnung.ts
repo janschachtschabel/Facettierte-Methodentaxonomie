@@ -403,7 +403,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       feld: 'dqr',
       typ: 'codes',
       stufe: 2,
-      bedeutung: 'Gewünschte DQR-/EQR-Niveaustufe (dqr-1 bis dqr-8)',
+      bedeutung: 'Genanntes DQR-/EQR-Niveau (dqr-1 bis dqr-8) – Kontext der Anfrage, wirkt nicht auf die Methodenwahl',
       werte: opts(values(scheme('dqr')))
     },
     {
@@ -1745,17 +1745,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       if (/\b(?:auswendig|reproduzier\w*|abruf\w*|einprag\w*)\b/.test(raw) && bloom.includes('erinnern')) delta -= 0.35;
     }
 
-    // 9. dqr / eqr (Qualifikationsrahmen 1..8 — bewusst NICHT aus bildungsstufe/ISCED abgeleitet!
-    //    Nur wirksam bei expliziter Angabe a.dqr oder expliziter Nennung "DQR/EQR 1..8" im Text.)
-    const dqrVals = b.dqr || [];
-    if (dqrVals.length) {
-      const explicitDqr = list(a.dqr);
-      const textDqrMatch = raw ? /\b(?:dqr|eqr)\s*(?:stufe|niveau)?\s*([1-8])\b/.exec(raw) : null;
-      const targetDqr = explicitDqr.length ? explicitDqr : textDqrMatch ? [`dqr-${textDqrMatch[1]}`] : [];
-      if (targetDqr.length) {
-        delta += targetDqr.some((x) => dqrVals.includes(x)) ? -0.3 : 0.45;
-      }
-    }
+    // 9. dqr / eqr: seit FMT 4.0 keine Methodeneigenschaft mehr (Konstruktfehler). Ein genanntes DQR-Niveau
+    //    bleibt Kontext der Anfrage (a.dqr) und wirkt nicht auf die Methodenwahl.
 
     // 10. adaptivitaet (Binnendifferenzierung / UDL / Heterogenität / Inklusion)
     const adap = b.adaptivitaet || [];

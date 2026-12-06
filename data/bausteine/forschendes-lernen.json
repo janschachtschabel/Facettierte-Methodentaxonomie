@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "forschendes-lernen",
   "name": "Offenes Forschendes Lernen",
-  "kurzbeschreibung": "Lernende formulieren selbst eine Forschungsfrage, planen ein Untersuchungsdesign, erheben und analysieren Daten und präsentieren ihre Befunde.",
   "alternativname": [
     "Entdeckendes Lernen (offen)",
     "Open Inquiry",
     "Forschungszyklus"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende formulieren selbst eine Forschungsfrage, planen ein Untersuchungsdesign, erheben und analysieren Daten und präsentieren ihre Befunde.",
   "piktogramm": "experiment",
   "ansatz": [
     "forschend",
@@ -16,20 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Forschendes Lernen",
-      "url": "https://de.wikipedia.org/wiki/Forschendes_Lernen",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Alfieri et al. (2011); Lazonder & Harmsen (2016)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-3"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -60,12 +49,6 @@
     "diff-produkt",
     "diff-tempo"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "prozessebene"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "einzel"
@@ -86,6 +69,12 @@
     "ko-lernende",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "prozessebene"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -96,12 +85,50 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "konzept-gesichert"
   ],
   "nachbedingung": [
     "loesungsversuche",
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiVorwissen": [
+    "gering"
+  ],
+  "eignungsgrund": {
+    "vorwissen": {
+      "text": "Ungeleitetes Entdecken schneidet im Mittel schlechter ab als explizite Instruktion; das Risiko ist bei geringem Vorwissen besonders hoch.",
+      "grundlage": "E",
+      "quelle": "Alfieri et al. 2011; Lazonder & Harmsen 2016"
+    }
+  },
+  "dauerMin": 180,
+  "dauerMax": 900,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "teamMin": 1,
+  "teamMax": 4,
+  "vorbereitungMin": 60,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-geteilt",
+  "internet": true,
+  "problem": "Fortgeschrittene Lernende sollen den vollständigen wissenschaftlichen Erkenntnisprozess selbstverantwortlich durchlaufen.",
+  "durchfuehrung": [
+    "Phänomen erkunden und eigene Forschungsfrage eingrenzen",
+    "Untersuchungsplan entwerfen und prüfen",
+    "Daten erheben und systematisch auswerten",
+    "Befunde präsentieren und fachlich einordnen"
   ],
   "kernkomponente": [
     {
@@ -130,43 +157,13 @@
       "nachKernphase": true
     }
   ],
-  "dauerMin": 180,
-  "dauerMax": 900,
-  "ungeeignetBeiVorwissen": [
-    "gering"
-  ],
-  "eignungsgrund": {
-    "vorwissen": {
-      "text": "Ungeleitetes Entdecken schneidet im Mittel schlechter ab als explizite Instruktion; das Risiko ist bei geringem Vorwissen besonders hoch.",
-      "grundlage": "E",
-      "quelle": "Alfieri et al. 2011; Lazonder & Harmsen 2016"
-    }
-  },
-  "problem": "Fortgeschrittene Lernende sollen den vollständigen wissenschaftlichen Erkenntnisprozess selbstverantwortlich durchlaufen.",
-  "durchfuehrung": [
-    "Phänomen erkunden und eigene Forschungsfrage eingrenzen",
-    "Untersuchungsplan entwerfen und prüfen",
-    "Daten erheben und systematisch auswerten",
-    "Befunde präsentieren und fachlich einordnen"
-  ],
   "material": [
     "Forschungstagebuch",
     "Mess- oder Erhebungsinstrumente"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 30,
-  "teamMin": 1,
-  "teamMax": 4,
-  "vorbereitungMin": 60,
-  "technik": "t-geteilt",
-  "internet": true,
   "variante": [
     "Jugend-forscht-Projekt",
     "Forschendes Lernen im Hochschulseminar"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-3"
   ],
   "hinweis": "Ohne Vorwissen und abschließende Sicherung klar unterlegen (Regel R-05 / R-06).",
   "qualitaetsrisiko": [
@@ -182,27 +179,20 @@
       "geltung": "Schule und Hochschule, international; Risiko besonders hoch bei geringem Vorwissen"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Forschendes Lernen",
+      "url": "https://de.wikipedia.org/wiki/Forschendes_Lernen",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Alfieri et al. (2011); Lazonder & Harmsen (2016)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.08,
     "y": 2.35
-  },
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "design-thinking",
   "name": "Design Thinking im Unterricht",
-  "kurzbeschreibung": "Teams durchlaufen einen nutzerzentrierten Innovationsprozess aus Verstehen, Beobachten, Ideen entwickeln, schnellem Prototyping und Testen.",
   "alternativname": [
     "Design-Thinking-Sprint",
     "Double Diamond",
     "Prototyping-Zyklus"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Teams durchlaufen einen nutzerzentrierten Innovationsprozess aus Verstehen, Beobachten, Ideen entwickeln, schnellem Prototyping und Testen.",
   "piktogramm": "projekt",
   "ansatz": [
     "forschend",
@@ -16,23 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Design Thinking",
-      "url": "https://de.wikipedia.org/wiki/Design_Thinking",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Plattner, Meinel & Weinberg (2009)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/35-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-2"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -62,13 +48,6 @@
     "makro",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -86,6 +65,13 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -97,6 +83,12 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -104,6 +96,30 @@
     "problem-erschlossen",
     "loesungsversuche",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 135,
+  "dauerMax": 450,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 60,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Flexibler Gruppenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende sollen für ein offenes Alltags- oder Technikproblem nutzerorientierte Lösungen entwerfen und erproben.",
+  "durchfuehrung": [
+    "Challenge verstehen und Nutzerbedürfnisse erkunden",
+    "Problem zuspitzen (Point of View)",
+    "Vielfältige Ideen generieren und auswählen",
+    "Einfachen Prototyp bauen",
+    "Mit Zielgruppe oder anderer Gruppe testen und verbessern"
   ],
   "kernkomponente": [
     {
@@ -131,35 +147,13 @@
       "pflicht": false
     }
   ],
-  "dauerMin": 135,
-  "dauerMax": 450,
-  "problem": "Lernende sollen für ein offenes Alltags- oder Technikproblem nutzerorientierte Lösungen entwerfen und erproben.",
-  "durchfuehrung": [
-    "Challenge verstehen und Nutzerbedürfnisse erkunden",
-    "Problem zuspitzen (Point of View)",
-    "Vielfältige Ideen generieren und auswählen",
-    "Einfachen Prototyp bauen",
-    "Mit Zielgruppe oder anderer Gruppe testen und verbessern"
-  ],
   "material": [
     "Bastel-/Prototyping-Material",
     "Klebezettel",
     "Whiteboard/Flipchart"
   ],
-  "raumhinweis": "Flexibler Gruppenraum",
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "teamMin": 3,
-  "teamMax": 5,
-  "vorbereitungMin": 60,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "90-Minuten-Mini-Sprint"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/35-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-2"
   ],
   "hinweis": "Klare Zeitboxen verhindern, dass Teams in der Diskussionsphase stecken bleiben.",
   "qualitaetsrisiko": [
@@ -173,24 +167,20 @@
       "geltung": "Sekundarstufe und Hochschule, international"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Design Thinking",
+      "url": "https://de.wikipedia.org/wiki/Design_Thinking",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Plattner, Meinel & Weinberg (2009)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.36,
     "y": 2.8
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

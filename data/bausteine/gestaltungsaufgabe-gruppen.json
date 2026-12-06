@@ -1,11 +1,11 @@
 {
   "kennung": "gestaltungsaufgabe-gruppen",
   "name": "Gestaltungsaufgabe in Gruppen",
-  "kurzbeschreibung": "Kleingruppen setzen einen offenen Gestaltungsauftrag mit klaren Kriterien als gemeinsames Produkt um, etwa Bild, Collage, Modell, Szene oder Klangstück, und stellen es zur Rückmeldung aus.",
   "alternativname": [
     "Gestalterische Gruppenaufgabe"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Kleingruppen setzen einen offenen Gestaltungsauftrag mit klaren Kriterien als gemeinsames Produkt um, etwa Bild, Collage, Modell, Szene oder Klangstück, und stellen es zur Rückmeldung aus.",
   "piktogramm": "kreativ",
   "ansatz": [
     "kreativ",
@@ -13,18 +13,6 @@
   ],
   "fachbereich": [
     "aesthetik"
-  ],
-  "quellen": [
-    {
-      "titel": "Kyndt et al. (2013): A meta-analysis of the effects of face-to-face cooperative learning. Educational Research Review 10",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Wikipedia: Kooperatives Lernen",
-      "url": "https://de.wikipedia.org/wiki/Kooperatives_Lernen",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -51,14 +39,6 @@
   "adaptivitaet": [
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "aufgabenebene",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -74,6 +54,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "konzepte",
@@ -84,11 +72,35 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "dauerMin": 45,
+  "dauerMax": 90,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 30,
+  "raumhinweis": "Arbeitstische für Gruppen; je nach Material Kunst- oder Werkraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Gestalterische Aufgaben verlangen Ideen, Entscheidungen und Ausführung; allein fehlen oft Ideen, in losen Gruppen arbeitet nur ein Teil mit.",
+  "durchfuehrung": [
+    "Gestaltungsauftrag, Kriterien und Material vorstellen",
+    "Gruppen sammeln Ideen, entscheiden sich für eine und verteilen die Aufgaben",
+    "Gruppen setzen ihren Entwurf um; die Lehrkraft berät",
+    "Produkte ausstellen oder vorführen; Gruppen geben sich Rückmeldung an den Kriterien",
+    "Jede Gruppe benennt, was sie bei einer Überarbeitung ändern würde"
   ],
   "kernkomponente": [
     {
@@ -104,28 +116,10 @@
       "name": "Ausstellung oder Vorführung mit Rückmeldung an den Kriterien"
     }
   ],
-  "dauerMin": 45,
-  "dauerMax": 90,
-  "problem": "Gestalterische Aufgaben verlangen Ideen, Entscheidungen und Ausführung; allein fehlen oft Ideen, in losen Gruppen arbeitet nur ein Teil mit.",
-  "durchfuehrung": [
-    "Gestaltungsauftrag, Kriterien und Material vorstellen",
-    "Gruppen sammeln Ideen, entscheiden sich für eine und verteilen die Aufgaben",
-    "Gruppen setzen ihren Entwurf um; die Lehrkraft berät",
-    "Produkte ausstellen oder vorführen; Gruppen geben sich Rückmeldung an den Kriterien",
-    "Jede Gruppe benennt, was sie bei einer Überarbeitung ändern würde"
-  ],
   "material": [
     "Auftragskarte mit Kriterien",
     "Gestaltungsmaterial je nach Auftrag"
   ],
-  "raumhinweis": "Arbeitstische für Gruppen; je nach Material Kunst- oder Werkraum",
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "teamMin": 3,
-  "teamMax": 5,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Mit Zwischenpräsentation des Entwurfs vor der Ausführung"
   ],
@@ -149,24 +143,20 @@
       "geltung": "Kooperatives Lernen allgemein, überwiegend fachliche Leistung; für gestalterische Ziele nicht geprüft"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Kyndt et al. (2013): A meta-analysis of the effects of face-to-face cooperative learning. Educational Research Review 10",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Wikipedia: Kooperatives Lernen",
+      "url": "https://de.wikipedia.org/wiki/Kooperatives_Lernen",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.5,
     "y": 2.38
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

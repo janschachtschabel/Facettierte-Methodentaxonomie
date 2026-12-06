@@ -1,7 +1,13 @@
 {
   "kennung": "spielform-zielspiel",
   "name": "Spielform / Zielspiel (Anwenden im Spiel)",
+  "alternativname": [
+    "Zielspiel",
+    "Kleines Spiel mit Schwerpunkt",
+    "Abschlussspiel"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Kurze, vereinfachte Spielform, in der die geübte Technik oder Taktik unter Spielbedingungen angewendet wird (z. B. 3 gegen 3 auf kleinem Feld mit Zusatzregel).",
   "piktogramm": "spiel",
   "ansatz": [
     "spiel-simulation",
@@ -10,41 +16,11 @@
   "fachbereich": [
     "sport"
   ],
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "kurzbeschreibung": "Kurze, vereinfachte Spielform, in der die geübte Technik oder Taktik unter Spielbedingungen angewendet wird (z. B. 3 gegen 3 auf kleinem Feld mit Zusatzregel).",
-  "alternativname": [
-    "Zielspiel",
-    "Kleines Spiel mit Schwerpunkt",
-    "Abschlussspiel"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 5,
-  "dauerMax": 30,
-  "problem": "Geübte Bewegungen werden isoliert beherrscht, aber im Spiel unter Zeit- und Gegnerdruck nicht abgerufen.",
-  "durchfuehrung": [
-    "Spielform mit einer Regel wählen, die die geübte Technik belohnt (z. B. Punkt nur nach Pass)",
-    "Kleine Teams und kleines Feld, damit alle oft am Ball sind",
-    "Kurz spielen, unterbrechen, eine Beobachtung rückmelden, weiterspielen",
-    "Abschließend kurz klären, wann die Technik im Spiel gelungen ist"
-  ],
-  "material": [
-    "Bälle oder Spielgeräte",
-    "Markierungshütchen",
-    "Leibchen"
-  ],
-  "raumhinweis": "Sporthalle, Sportplatz oder Außengelände",
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "anwendung",
     "konsolidierung"
@@ -70,13 +46,6 @@
     "makro",
     "diff-inhalt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -91,6 +60,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ"
+  ],
   "aufgabe": [
     "psychomotorik",
     "afb2",
@@ -100,12 +76,36 @@
     "instruktion-vor-problem",
     "verschachtelt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "prozedur-gelaeufig"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 30,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Sporthalle, Sportplatz oder Außengelände",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Geübte Bewegungen werden isoliert beherrscht, aber im Spiel unter Zeit- und Gegnerdruck nicht abgerufen.",
+  "durchfuehrung": [
+    "Spielform mit einer Regel wählen, die die geübte Technik belohnt (z. B. Punkt nur nach Pass)",
+    "Kleine Teams und kleines Feld, damit alle oft am Ball sind",
+    "Kurz spielen, unterbrechen, eine Beobachtung rückmelden, weiterspielen",
+    "Abschließend kurz klären, wann die Technik im Spiel gelungen ist"
   ],
   "kernkomponente": [
     {
@@ -117,17 +117,23 @@
       "name": "Kleine Teams, viele Aktionen je Person"
     }
   ],
+  "material": [
+    "Bälle oder Spielgeräte",
+    "Markierungshütchen",
+    "Leibchen"
+  ],
+  "variante": [],
+  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "qualitaetsrisiko": [
     "Freies Spiel ohne Bezug zur geübten Technik",
     "Wenige starke Spielende dominieren"
   ],
-  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "evidenz": [
     {
       "grad": "B",
+      "evidenzBezug": "prinzip",
       "befund": "Spielgemäße Vermittlungsansätze (Teaching Games for Understanding) verbessern Spielverständnis und Entscheidungsverhalten bei vergleichbarem Technikerwerb.",
       "quelle": "Harvey & Jarrett 2014 (Review zu TGfU)",
-      "evidenzBezug": "prinzip",
       "geltung": "Sportunterricht Sek I und Sek II, Vereinssport",
       "umstritten": "Technikerwerb im Vergleich zu isoliertem Üben uneinheitlich"
     }
@@ -145,20 +151,5 @@
   "plot": {
     "x": 0.5,
     "y": 1.93
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 3,
-  "teamMax": 5
+  }
 }

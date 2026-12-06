@@ -355,7 +355,7 @@ export interface Baustein {
   spezialisiert?: boolean;
   /** Lernzielniveaustufen nach Bloom / Anderson & Krathwohl (erinnern, verstehen, anwenden, analysieren, bewerten, erschaffen). */
   lernzielniveau?: string[];
-  /** Geeignete DQR-/EQR-Niveaustufen (dqr-1 bis dqr-8). */
+  /** @deprecated FMT 4.0: DQR/EQR ist keine Methodeneigenschaft (Konstruktfehler); Feld wird nicht mehr erzeugt. */
   dqr?: string[];
   ki?: boolean;
   lernfunktion: string[];

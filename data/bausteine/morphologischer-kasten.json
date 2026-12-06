@@ -1,7 +1,12 @@
 {
   "kennung": "morphologischer-kasten",
   "name": "Morphologische Analyse (Zwicky-Box)",
+  "alternativname": [
+    "Morphologischer Kasten",
+    "Zwicky-Box"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ein Problem wird in Parameter (Zeilen) und deren Ausprägungen (Spalten) zerlegt; neue Kombinationen ergeben systematisch neuartige Lösungswege.",
   "piktogramm": "kreativ",
   "ansatz": [
     "kreativ",
@@ -12,42 +17,12 @@
     "nawi-technik",
     "gesellschaft"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Ein Problem wird in Parameter (Zeilen) und deren Ausprägungen (Spalten) zerlegt; neue Kombinationen ergeben systematisch neuartige Lösungswege.",
-  "alternativname": [
-    "Morphologischer Kasten",
-    "Zwicky-Box"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 25,
-  "dauerMax": 45,
-  "problem": "Der gesamte Lösungsraum eines mehrdimensionalen Gestaltungsproblems soll systematisch erschlossen werden.",
-  "durchfuehrung": [
-    "3–5 zentrale Parameter des Problems als Zeilen festlegen",
-    "Je Parameter 3–5 mögliche Ausprägungen eintragen",
-    "Mehrere Kombinationspfade durch die Tabelle ziehen",
-    "Machbarkeit und Qualität der Kombinationen bewerten"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "problemloesen",
     "verstehen"
@@ -72,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "partner"
@@ -96,12 +63,70 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "loesungsversuche",
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 25,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Der gesamte Lösungsraum eines mehrdimensionalen Gestaltungsproblems soll systematisch erschlossen werden.",
+  "durchfuehrung": [
+    "3–5 zentrale Parameter des Problems als Zeilen festlegen",
+    "Je Parameter 3–5 mögliche Ausprägungen eintragen",
+    "Mehrere Kombinationspfade durch die Tabelle ziehen",
+    "Machbarkeit und Qualität der Kombinationen bewerten"
   ],
   "kernkomponente": [
     {
@@ -113,10 +138,15 @@
       "name": "Bewusste Kombination auch ungewöhnlicher Ausprägungen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Zu große Matrix erzeugt Kombinationsflut ohne Auswahl"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -137,43 +167,5 @@
   "plot": {
     "x": 0.48,
     "y": 2.28
-  },
-  "aufgabe": [
-    "konzepte",
-    "prozeduren",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 2,
-  "teamMax": 4
+  }
 }

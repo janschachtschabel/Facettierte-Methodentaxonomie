@@ -1,7 +1,12 @@
 {
   "kennung": "ki-simulationsdialog",
   "name": "KI-Simulationsdialog (Historische / Fachliche Rolle)",
+  "alternativname": [
+    "KI-Rollenspiel",
+    "Historisches KI-Interview"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ein auf Leitplanken eingestellter Chatbot übernimmt eine historische, literarische oder berufliche Gesprächsrolle; Lernende führen ein quellenkritisches Interview.",
   "piktogramm": "ki",
   "ansatz": [
     "digital-ki",
@@ -10,42 +15,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Ein auf Leitplanken eingestellter Chatbot übernimmt eine historische, literarische oder berufliche Gesprächsrolle; Lernende führen ein quellenkritisches Interview.",
-  "alternativname": [
-    "KI-Rollenspiel",
-    "Historisches KI-Interview"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 40,
-  "problem": "Authentische Beratungs-, Patienten- oder Perspektivgespräche lassen sich im Klassenraum nur begrenzt mit allen gleichzeitig üben.",
-  "durchfuehrung": [
-    "Gesprächsleitfaden und Fachkriterien vorab ohne KI entwickeln",
-    "Simulationsdialog mit klar instruierter KI-Rolle durchführen",
-    "Transkript kritisch auf Anachronismen, Lücken und eigene Gesprächsführung auswerten"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-geteilt",
-  "internet": true,
-  "vorbereitungMin": 20,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "anwendung",
     "verstehen",
@@ -72,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "einzel"
@@ -95,7 +62,31 @@
     "coach",
     "simulationsrolle"
   ],
-  "ki": true,
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert",
     "erstwissen-ungesichert"
@@ -103,6 +94,29 @@
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 40,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 20,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-geteilt",
+  "internet": true,
+  "ki": true,
+  "betreuungshinweis": "Datenschutz beachten und Simulationsrolle im Anschluss pädagogisch einordnen (Debriefing).",
+  "problem": "Authentische Beratungs-, Patienten- oder Perspektivgespräche lassen sich im Klassenraum nur begrenzt mit allen gleichzeitig üben.",
+  "durchfuehrung": [
+    "Gesprächsleitfaden und Fachkriterien vorab ohne KI entwickeln",
+    "Simulationsdialog mit klar instruierter KI-Rolle durchführen",
+    "Transkript kritisch auf Anachronismen, Lücken und eigene Gesprächsführung auswerten"
   ],
   "kernkomponente": [
     {
@@ -114,10 +128,15 @@
       "name": "Quellenkritische Auswertung des Dialogs ohne KI"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Verwechslung einer KI-Simulation mit historischer oder fachlicher Wahrheit"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -138,33 +157,5 @@
   "plot": {
     "x": 0.57,
     "y": 2.74
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "betreuungshinweis": "Datenschutz beachten und Simulationsrolle im Anschluss pädagogisch einordnen (Debriefing)."
+  }
 }

@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "sechs-denkhuete",
   "name": "Sechs Denkhüte (nach de Bono)",
-  "kurzbeschreibung": "Eine Gruppe analysiert ein Thema oder eine Entscheidung nacheinander durch sechs farblich codierte Perspektiven (Fakten, Gefühle, Risiken, Chancen, Kreativität, Steuerung).",
   "alternativname": [
     "Denkhüte",
     "Six Thinking Hats",
     "Hüte-Methode"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Eine Gruppe analysiert ein Thema oder eine Entscheidung nacheinander durch sechs farblich codierte Perspektiven (Fakten, Gefühle, Risiken, Chancen, Kreativität, Steuerung).",
   "piktogramm": "rolle",
   "ansatz": [
     "kreativ",
@@ -16,13 +16,10 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Denkhüte von De Bono",
-      "url": "https://de.wikipedia.org/wiki/Denkh%C3%BCte_von_De_Bono",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-1"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -51,11 +48,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "prozessebene"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -73,6 +65,11 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "prozessebene"
+  ],
   "aufgabe": [
     "konzepte",
     "einstellungen",
@@ -80,13 +77,33 @@
     "afb3",
     "schlecht-strukturiert"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "problem-erschlossen",
     "loesungsversuche"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 60,
+  "gruppeMin": 6,
+  "gruppeMax": 36,
+  "teamMin": 3,
+  "teamMax": 6,
+  "vorbereitungMin": 15,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Diskussionen vermischen Fakten, Emotionen und Kritik gleichzeitig und drehen sich dadurch im Kreis.",
+  "durchfuehrung": [
+    "Die sechs Denkperspektiven kurz vorstellen",
+    "Fragestellung festlegen; Gruppe durchläuft die Hüte geordnet (oder arbeitet arbeitsteilig in 6 Kleingruppen)",
+    "Ergebnisse je Hut zusammentragen und unter dem blauen Hut eine begründete Entscheidung formulieren"
   ],
   "kernkomponente": [
     {
@@ -102,30 +119,11 @@
       "name": "Blauer Hut bündelt Ergebnisse"
     }
   ],
-  "dauerMin": 30,
-  "dauerMax": 60,
-  "problem": "Diskussionen vermischen Fakten, Emotionen und Kritik gleichzeitig und drehen sich dadurch im Kreis.",
-  "durchfuehrung": [
-    "Die sechs Denkperspektiven kurz vorstellen",
-    "Fragestellung festlegen; Gruppe durchläuft die Hüte geordnet (oder arbeitet arbeitsteilig in 6 Kleingruppen)",
-    "Ergebnisse je Hut zusammentragen und unter dem blauen Hut eine begründete Entscheidung formulieren"
-  ],
   "material": [
     "Sechs farbige Rollenkarten"
   ],
-  "gruppeMin": 6,
-  "gruppeMax": 36,
-  "teamMin": 3,
-  "teamMax": 6,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Kurzform mit 4 Hüten (Fakten, Chancen, Risiken, Ideen)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-4",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-1"
   ],
   "hinweis": "Entlastet Teilnehmende, weil kritische oder emotionale Einwände klar gerahmt sind.",
   "qualitaetsrisiko": [
@@ -139,25 +137,16 @@
       "geltung": "Sekundarstufe, Berufsbildung, Hochschule"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Denkhüte von De Bono",
+      "url": "https://de.wikipedia.org/wiki/Denkh%C3%BCte_von_De_Bono",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.54,
     "y": 2.5
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

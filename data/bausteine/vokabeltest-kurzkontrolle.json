@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "vokabeltest-kurzkontrolle",
   "name": "Vokabeltest / Schriftliche Kurzkontrolle",
-  "kurzbeschreibung": "Kurze, unangekündigte oder angekündigte schriftliche Abfrage von Fachbegriffen, Formeln oder Vokabeln mit Punkterückmeldung.",
   "alternativname": [
     "Stegreifaufgabe",
     "Extemporale",
     "Kurzkontrolle",
     "Lernzielkontrolle"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Kurze, unangekündigte oder angekündigte schriftliche Abfrage von Fachbegriffen, Formeln oder Vokabeln mit Punkterückmeldung.",
   "piktogramm": "quiz",
   "ansatz": [
     "diagnose-feedback",
@@ -17,19 +17,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Vokabeltrainer",
-      "url": "https://de.wikipedia.org/wiki/Vokabeltrainer",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -55,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "verzoegert",
-    "aufgabenebene",
-    "fb-kr",
-    "summativ",
-    "bn-sozial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -77,6 +59,14 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene",
+    "fb-kr",
+    "summativ",
+    "bn-sozial"
+  ],
   "aufgabe": [
     "fakten",
     "afb1",
@@ -86,6 +76,10 @@
     "instruktion-vor-problem",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -93,33 +87,36 @@
     "lernstand-diagnostiziert",
     "wissen-konsolidiert"
   ],
-  "kernkomponente": [
-    {
-      "kennung": "abruf",
-      "name": "Freier schriftlicher Abruf ohne Hilfsmittel"
-    }
-  ],
   "dauerMin": 5,
   "dauerMax": 15,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
   "problem": "Kontinuierliches Lernen von Grundwortschatz oder Basisfakten soll überprüft und eingefordert werden.",
   "durchfuehrung": [
     "10–15 Zielbegriffe oder kurze Verständnisfragen austeilen oder ansagen",
     "Einzelbearbeitung (5–10 min)",
     "Einsammeln und Rückmeldung über Punktzahl / Fehler"
   ],
+  "kernkomponente": [
+    {
+      "kennung": "abruf",
+      "name": "Freier schriftlicher Abruf ohne Hilfsmittel"
+    }
+  ],
   "material": [
     "Teststreifen"
   ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
-  ],
   "hinweis": "Gezielte Dimensions-Lückenschließung im 240er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Reines Auswendiglernen kurz vor dem Test ohne nachhaltige Vernetzung (Bulimielernen)"
@@ -134,22 +131,16 @@
       "umstritten": "Benotete Stegreifaufgaben erhöhen Prüfungsstress und extrinsische Motivation"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Vokabeltrainer",
+      "url": "https://de.wikipedia.org/wiki/Vokabeltrainer",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.9,
     "y": 1.02
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "erinnern",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

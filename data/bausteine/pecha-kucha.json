@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "pecha-kucha",
   "name": "Pecha Kucha (20×20-Kurzpräsentation)",
-  "kurzbeschreibung": "Streng getaktetes visuelles Präsentationsformat mit 20 bildstarken Folien (oder einer schulischen Kurzform wie 10×20), die automatisch alle 20 Sekunden weiterschalten und zu präziser Verdichtung zwingen.",
   "alternativname": [
     "Pecha Kucha",
     "20x20-Präsentation",
     "Bildtakt-Kurzvortrag",
     "Ignite Talk"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Streng getaktetes visuelles Präsentationsformat mit 20 bildstarken Folien (oder einer schulischen Kurzform wie 10×20), die automatisch alle 20 Sekunden weiterschalten und zu präziser Verdichtung zwingen.",
   "piktogramm": "vortrag",
   "ansatz": [
     "visualisierung",
@@ -17,13 +17,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Pecha Kucha",
-      "url": "https://de.wikipedia.org/wiki/Pecha_Kucha",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-5"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -51,12 +47,6 @@
     "makro",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lernendengeleitet",
     "partner"
@@ -75,6 +65,12 @@
     "feedbackgeber",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
@@ -83,11 +79,42 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 30,
+  "termineMin": 2,
+  "technik": "t-geteilt",
+  "internet": false,
+  "problem": "Schüler- und Studierendenreferate ufern häufig zeitlich aus und bestehen aus abgelesenen Textfolien.",
+  "durchfuehrung": [
+    "Format und Umfang festlegen (Vollform 20×20 Sek. = 6:40 min oder Schul-Kurzform 10×20 Sek. = 3:20 min)",
+    "Lernende strukturieren ihr Thema in knappe Kernaussagen und wählen passende Bilder/Skizzen",
+    "Vortrag mit automatischem 20-Sekunden-Folienwechsel frei präsentieren",
+    "Anschließend kurze Verständnisfragen und kriteriengeleitetes Peer-Feedback"
   ],
   "kernkomponente": [
     {
@@ -103,31 +130,14 @@
       "name": "Klares Herausarbeiten der Kernbotschaft pro Folie"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 45,
-  "problem": "Schüler- und Studierendenreferate ufern häufig zeitlich aus und bestehen aus abgelesenen Textfolien.",
-  "durchfuehrung": [
-    "Format und Umfang festlegen (Vollform 20×20 Sek. = 6:40 min oder Schul-Kurzform 10×20 Sek. = 3:20 min)",
-    "Lernende strukturieren ihr Thema in knappe Kernaussagen und wählen passende Bilder/Skizzen",
-    "Vortrag mit automatischem 20-Sekunden-Folienwechsel frei präsentieren",
-    "Anschließend kurze Verständnisfragen und kriteriengeleitetes Peer-Feedback"
-  ],
   "material": [
     "Präsentationssoftware mit automatischem Folienübergang",
     "Beamer / Display",
     "Lizenzfreie Bilder (OER / eigene Skizzen)"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "vorbereitungMin": 30,
-  "technik": "t-geteilt",
-  "internet": false,
   "variante": [
     "Pecha Kucha Light (10 Folien à 20 Sekunden)",
     "Analoges Bilder-Timing mit gedruckten Großkarten"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-5"
   ],
   "hinweis": "Zwingt zur inhaltlichen Priorisierung und macht Präsentationsphasen kurzweilig und gut planbar.",
   "qualitaetsrisiko": [
@@ -141,35 +151,16 @@
       "geltung": "Sekundarstufe II und Hochschule"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Pecha Kucha",
+      "url": "https://de.wikipedia.org/wiki/Pecha_Kucha",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.35,
     "y": 2.15
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "termineMin": 2,
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "partnerpuzzle",
   "name": "Partnerpuzzle",
-  "kurzbeschreibung": "Zweistufige kooperative Methode für Zweierteams: Beide Lernende erarbeiten zunächst eigenständig unterschiedliche Teiltexte oder Themenaspekte und vermitteln sich ihr Wissen anschließend gegenseitig.",
   "alternativname": [
     "Partner-Jigsaw",
     "Zweier-Puzzle"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Zweistufige kooperative Methode für Zweierteams: Beide Lernende erarbeiten zunächst eigenständig unterschiedliche Teiltexte oder Themenaspekte und vermitteln sich ihr Wissen anschließend gegenseitig.",
   "piktogramm": "kooperativ",
   "ansatz": [
     "kooperativ"
@@ -14,23 +14,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Lehrerfortbildung BW: Methodenblatt Partnerpuzzle",
-      "url": "https://lehrerfortbildung-bw.de/st_if/bs/if/unterrichtsgestaltung/methodenblaetter/partnerpuzzle.html",
-      "quelltyp": "oer",
-      "lizenz": "CC BY"
-    },
-    {
-      "titel": "Brüning & Saum (2009): Erfolgreich unterrichten durch Kooperatives Lernen",
-      "quelltyp": "fachliteratur"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-1"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -60,11 +46,6 @@
     "makro",
     "diff-inhalt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -82,6 +63,11 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "fakten",
@@ -90,9 +76,33 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "konzept-gesichert"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 20,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Beim klassischen Gruppenpuzzle mit vier oder mehr Rollen ist der Organisationsaufwand für eine Einzelstunde oft zu hoch.",
+  "durchfuehrung": [
+    "Lernende in Paare (A und B) einteilen und jeweils unterschiedliche Teilmaterialien austeilen",
+    "In Einzelarbeit das eigene Teilgebiet erschließen und zentrale Punkte notieren",
+    "Optional kurz in A-A- und B-B-Duos Verständnislücken klären und Vermittlung vorbereiten",
+    "Im Ausgangspaar A–B gegenseitig erklären, Rückfragen stellen und eine gemeinsame Gesamtübersicht sichern"
   ],
   "kernkomponente": [
     {
@@ -108,30 +118,13 @@
       "name": "Strukturiertes gegenseitiges Erklären und gemeinsames Sichern"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Beim klassischen Gruppenpuzzle mit vier oder mehr Rollen ist der Organisationsaufwand für eine Einzelstunde oft zu hoch.",
-  "durchfuehrung": [
-    "Lernende in Paare (A und B) einteilen und jeweils unterschiedliche Teilmaterialien austeilen",
-    "In Einzelarbeit das eigene Teilgebiet erschließen und zentrale Punkte notieren",
-    "Optional kurz in A-A- und B-B-Duos Verständnislücken klären und Vermittlung vorbereiten",
-    "Im Ausgangspaar A–B gegenseitig erklären, Rückfragen stellen und eine gemeinsame Gesamtübersicht sichern"
-  ],
   "material": [
     "Zwei komplementäre Informationstexte oder Aufgabenblätter (A und B)",
     "Gemeinsamer Sicherungsbogen"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "vorbereitungMin": 20,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Differenzierte Textlängen für A und B",
     "Mit abschließendem Kurzvortrag ausgeloster Paare"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-1"
   ],
   "hinweis": "Deutlich kompakter und störungsärmer als das große Gruppenpuzzle – ideal für 45-Minuten-Stunden.",
   "qualitaetsrisiko": [
@@ -146,22 +139,20 @@
       "geltung": "Kooperatives Peer-Erklären, Sekundarstufe und Hochschule"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Lehrerfortbildung BW: Methodenblatt Partnerpuzzle",
+      "url": "https://lehrerfortbildung-bw.de/st_if/bs/if/unterrichtsgestaltung/methodenblaetter/partnerpuzzle.html",
+      "quelltyp": "oer",
+      "lizenz": "CC BY"
+    },
+    {
+      "titel": "Brüning & Saum (2009): Erfolgreich unterrichten durch Kooperatives Lernen",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.25,
     "y": 2.65
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

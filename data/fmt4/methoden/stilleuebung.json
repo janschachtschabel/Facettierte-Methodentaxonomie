@@ -1,0 +1,597 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "stilleuebung",
+  "name": "Stilleübung",
+  "alternativnamen": [
+    "Achtsamkeitsübung",
+    "Stilleritual"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Die Klasse kommt mit einer kurzen angeleiteten Übung zu Atem, Wahrnehmung oder Lauschen zur Ruhe und sammelt sich für die nächste Arbeitsphase.",
+    "problem": "Nach Pausen, Raumwechseln oder lebhaften Phasen ist die Klasse unruhig und nicht bereit für konzentrierte Arbeit.",
+    "durchfuehrung": [
+      "Ankündigen, was geschieht und wie lange; bequeme Sitzhaltung einnehmen, Augen schließen freiwillig",
+      "Anfangssignal geben (z. B. Klangschale) und die Aufmerksamkeit auf den Anker lenken",
+      "Ein bis drei Minuten still wahrnehmen: Atemzüge zählen, Geräusche im Raum und draußen sammeln oder dem Klang bis zum Verklingen folgen",
+      "Mit Schlusssignal zurückkehren, strecken, Augen öffnen",
+      "Wer mag, nennt in einem Satz, was wahrgenommen wurde; dann beginnt die nächste Phase"
+    ],
+    "material": [
+      "Ggf. Klangschale oder Triangel"
+    ],
+    "varianten": [
+      "Lauschübung: eine Minute Geräusche sammeln und anschließend aufzählen",
+      "Atemübung: zehn Atemzüge still mitzählen",
+      "Stilleübung nach Montessori: einen Gegenstand lautlos weitergeben oder leise gerufene Namen hören"
+    ],
+    "hinweis": "Abgrenzung: Die Fantasiereise führt mit einer bildhaften Erzählung auf ein Thema hin; die Stilleübung hat keinen Themeninhalt und dient nur der Sammlung. Sie wirkt als wiederkehrendes Ritual besser als einmalig. Sie ist weltanschaulich neutral zu halten und ersetzt keine therapeutische Hilfe; für einzelne Lernende kann Stille mit geschlossenen Augen belastend sein, daher immer eine Alternative zulassen.",
+    "qualitaetsrisiken": [
+      "Stille wird als Disziplinierung eingesetzt und erzwungen",
+      "Zu lange Dauer für ungeübte Gruppen führt zu Kichern und Störungen",
+      "Persönliche Empfindungen werden im Plenum abgefragt und bewertet"
+    ],
+    "raumhinweis": "Ruhiger Raum; Störungen von außen (Durchsagen, offene Tür) möglichst ausschließen"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 3,
+      "max": 10
+    },
+    "gruppe": {
+      "min": 2,
+      "max": 40
+    },
+    "vorbereitung_min": 5
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "reflexion",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "orientierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "selbst",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "explizit",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "einzel",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lehrergeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "enaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "instrukteur",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "metakognitiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.order",
+      "wert": "instruktion-vor-problem",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erinnern",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "bewerten",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.observe",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.listen_watch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      }
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "aufmerksamkeitsanker",
+        "name": "Ein einziger Anker für die Aufmerksamkeit: Atem, Geräusche, ein Klang oder eine Körperempfindung"
+      },
+      {
+        "kennung": "ruhige-anleitung",
+        "name": "Kurze, ruhige Anleitung mit Anfangs- und Schlusssignal"
+      },
+      {
+        "kennung": "freiwilligkeit",
+        "name": "Freiwilligkeit: Augen schließen ist ein Angebot, stilles Dabeisitzen ist erlaubt"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Verbreitete Praxis; keine kontrollierte Studie zur einzelnen kurzen Stilleübung im Unterricht. Mehrwöchige Achtsamkeitsprogramme an Schulen zeigen in Metaanalysen kleine, uneinheitliche Effekte auf Aufmerksamkeit und Befinden.",
+      "quelle": "Zenner, Herrnleben-Kurz & Walach 2014; Dunning et al. 2019; Kuyken et al. 2022",
+      "geltung": "Befunde betreffen mehrwöchige Programme mit geschulten Anleitenden, nicht die einzelne Übung zur Sammlung",
+      "umstritten": "Die große MYRIAD-Studie fand für ein flächendeckendes Achtsamkeitstraining bei Jugendlichen keinen Vorteil für die psychische Gesundheit",
+      "fmt3": {
+        "richtung_vorschlag": "gemischt",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Montessori, M. (1969): Die Entdeckung des Kindes. Herder (darin: die Übungen der Stille)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Faust-Siehl, G., Bauer, E.-M., Baur, W. & Wallaschek, U. (1990): Mit Kindern Stille entdecken. Diesterweg",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Zenner, C., Herrnleben-Kurz, S. & Walach, H. (2014): Mindfulness-based interventions in schools: A systematic review and meta-analysis. Frontiers in Psychology 5:603",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Dunning, D. L. et al. (2019): Research Review: The effects of mindfulness-based interventions on cognition and mental health in children and adolescents: A meta-analysis of randomized controlled trials. Journal of Child Psychology and Psychiatry 60(3)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Kuyken, W. et al. (2022): Effectiveness and cost-effectiveness of universal school-based mindfulness training compared with normal school provision in reducing risk of mental health problems and promoting well-being in adolescence: the MYRIAD cluster randomised controlled trial. Evidence-Based Mental Health 25(3)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "reflexion",
+    "plot": {
+      "x": 0.82,
+      "y": 0.5
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 3,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Neu aufgenommen am 2026-12-04: Beschreibung von einer KI verfasst und von einer zweiten KI geprüft, fachlich noch nicht geprüft",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_2026-12-04",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.observe",
+            "act.listen_watch"
+          ],
+          "braucht": [
+            "cap.hear_spoken"
+          ],
+          "sozialform": [
+            "einzeln",
+            "plenum (lehrergeleitet)"
+          ],
+          "gruppe": {
+            "min": 2,
+            "max": 40
+          },
+          "dauer": {
+            "min": 3,
+            "typisch": 5
+          },
+          "granularitaet": "activity"
+        },
+        "schritte_3_2_5": [
+          {
+            "nr": 1,
+            "text": "Die Lehrkraft kündigt Übung und Dauer an, gibt das Anfangssignal und lenkt die Aufmerksamkeit auf den Anker",
+            "akteur": "lehrkraft_leitet",
+            "handlungen": [
+              "act.listen_watch"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 2,
+            "text": "Ein bis drei Minuten still den Atem, die Geräusche oder den Klang wahrnehmen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.observe"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 3,
+            "text": "Auf das Schlusssignal zurückkehren, strecken und die Augen öffnen",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.perform_movement"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          },
+          {
+            "nr": 4,
+            "text": "Freiwillig in einem Satz nennen, was wahrgenommen wurde",
+            "akteur": "lernende",
+            "handlungen": [
+              "act.describe"
+            ],
+            "afb": 1,
+            "review": "unreviewed",
+            "quelle": "ki_ergaenzung_2026-12-04"
+          }
+        ],
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": null,
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "aufmerksamkeitsanker",
+            "name": "Ein einziger Anker für die Aufmerksamkeit: Atem, Geräusche, ein Klang oder eine Körperempfindung",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "ruhige-anleitung",
+            "name": "Kurze, ruhige Anleitung mit Anfangs- und Schlusssignal",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "freiwilligkeit",
+            "name": "Freiwilligkeit: Augen schließen ist ein Angebot, stilles Dabeisitzen ist erlaubt",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null,
+        "variantennamen_2_1": [
+          "Lauschübung: eine Minute Geräusche sammeln und anschließend aufzählen",
+          "Atemübung: zehn Atemzüge still mitzählen",
+          "Stilleübung nach Montessori: einen Gegenstand lautlos weitergeben oder leise gerufene Namen hören"
+        ]
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/stilleuebung.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "stilleuebung",
+        "datei": "data/fmt3/ergaenzungen/methoden/stilleuebung.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "abgeleitet"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

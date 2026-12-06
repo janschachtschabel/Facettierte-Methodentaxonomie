@@ -1,7 +1,11 @@
 {
   "kennung": "jeux-dramatiques",
   "name": "Jeux Dramatiques (Ausdrucksspiel)",
+  "alternativname": [
+    "Ausdrucksspiel nach Chancerel"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Nonverbales, wertfreies Ausdrucksspiel mit Tüchern und Requisiten zu Geschichten oder Themen ohne Publikumskritik – Fokus auf eigenem Erleben.",
   "piktogramm": "spiel",
   "ansatz": [
     "spiel-simulation",
@@ -12,37 +16,12 @@
     "gesellschaft",
     "aesthetik"
   ],
-  "raumbedarf": [
-    "stellflaeche"
-  ],
-  "kurzbeschreibung": "Nonverbales, wertfreies Ausdrucksspiel mit Tüchern und Requisiten zu Geschichten oder Themen ohne Publikumskritik – Fokus auf eigenem Erleben.",
-  "alternativname": [
-    "Ausdrucksspiel nach Chancerel"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 30,
-  "dauerMax": 60,
-  "problem": "Texte, Gefühle oder historische Perspektiven sollen ganzheitlich und frei von Leistungsdruck erlebt werden.",
-  "durchfuehrung": [
-    "Thema oder Geschichte einführen; Spielräume und Requisiten einrichten",
-    "Freie Rollenwahl und stilles Spiel ohne Zuschauerbewertung",
-    "Rückkehr in den Kreis und freiwilliger Austausch über das Erlebte"
-  ],
-  "material": [
-    "Tücher",
-    "Stühle/Requisiten"
-  ],
-  "raumhinweis": "Freier Raum / Aula",
-  "gruppeMin": 6,
-  "gruppeMax": 24,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "metakognition"
@@ -69,14 +48,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-unstrukturiert",
     "plenum-lernendengeleitet"
@@ -92,10 +63,63 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "einstellungen",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für die Schule beschrieben (Spielform, Klassenorganisation); mit Erwachsenen wirkt sie schulisch.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 30,
+  "dauerMax": 60,
+  "gruppeMin": 6,
+  "gruppeMax": 24,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "stellflaeche"
+  ],
+  "raumhinweis": "Freier Raum / Aula",
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Geschützten Spielraum wahren; keine Bewertung der Darstellung, sondern begleitete Reflexion.",
+  "problem": "Texte, Gefühle oder historische Perspektiven sollen ganzheitlich und frei von Leistungsdruck erlebt werden.",
+  "durchfuehrung": [
+    "Thema oder Geschichte einführen; Spielräume und Requisiten einrichten",
+    "Freie Rollenwahl und stilles Spiel ohne Zuschauerbewertung",
+    "Rückkehr in den Kreis und freiwilliger Austausch über das Erlebte"
   ],
   "kernkomponente": [
     {
@@ -107,10 +131,15 @@
       "name": "Bewusstes Ablegen der Rolle vor der Reflexion"
     }
   ],
+  "material": [
+    "Tücher",
+    "Stühle/Requisiten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Fehlende fachliche Verknüpfung, wenn der Transfer ausbleibt"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -131,39 +160,5 @@
   "plot": {
     "x": 0.31,
     "y": 2.48
-  },
-  "aufgabe": [
-    "einstellungen",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für die Schule beschrieben (Spielform, Klassenorganisation); mit Erwachsenen wirkt sie schulisch.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-4"
-  ],
-  "betreuungshinweis": "Geschützten Spielraum wahren; keine Bewertung der Darstellung, sondern begleitete Reflexion."
+  }
 }

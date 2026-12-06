@@ -1,7 +1,12 @@
 {
   "kennung": "kriteriales-rubric",
   "name": "Bewertungsraster (Rubric-Selbsteinschätzung)",
+  "alternativname": [
+    "Kriterienraster",
+    "Bewertungsmatrix"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Stufenweise beschriebene Qualitätskriterien (Rubric) machen Erwartungen vorab transparent und steuern Selbst- und Fremdeinschätzung.",
   "piktogramm": "feedback",
   "ansatz": [
     "diagnose-feedback",
@@ -10,38 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "kurzbeschreibung": "Stufenweise beschriebene Qualitätskriterien (Rubric) machen Erwartungen vorab transparent und steuern Selbst- und Fremdeinschätzung.",
-  "alternativname": [
-    "Kriterienraster",
-    "Bewertungsmatrix"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 8,
-  "dauerMax": 15,
-  "problem": "Unklare Bewertungsmaßstäbe verunsichern Lernende und verhindern gezieltes Verbessern.",
-  "durchfuehrung": [
-    "Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen",
-    "Zwischenstand eigenständig im Raster verorten",
-    "Nächsten konkreten Entwicklungsschritt markieren"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-2"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "diagnose",
     "metakognition"
@@ -67,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "unmittelbar",
-    "prozessebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -90,10 +60,52 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "unmittelbar",
+    "prozessebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 15,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Unklare Bewertungsmaßstäbe verunsichern Lernende und verhindern gezieltes Verbessern.",
+  "durchfuehrung": [
+    "Rubric mit 3–4 Qualitätsstufen vor der Arbeitsphase besprechen",
+    "Zwischenstand eigenständig im Raster verorten",
+    "Nächsten konkreten Entwicklungsschritt markieren"
   ],
   "kernkomponente": [
     {
@@ -101,10 +113,15 @@
       "name": "Transparenz des Rasters bereits vor der Aufgabenbearbeitung"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Abhaken von Checklisten statt echtem Qualitätsverständnis"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -125,31 +142,5 @@
   "plot": {
     "x": 0.82,
     "y": 1.96
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "analysieren",
-    "bewerten"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

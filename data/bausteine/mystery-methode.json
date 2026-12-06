@@ -1,7 +1,12 @@
 {
   "kennung": "mystery-methode",
   "name": "Mystery-Methode",
+  "alternativname": [
+    "Mystery",
+    "Vernetztes Denken mit Kärtchen"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Kleingruppen lösen eine rätselhafte Leitfrage, indem sie ungeordnete Informationskärtchen sortieren, verknüpfen und ein Wirkungsnetz legen.",
   "piktogramm": "forschen",
   "ansatz": [
     "forschend",
@@ -11,43 +16,12 @@
     "gesellschaft",
     "nawi-technik"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "kurzbeschreibung": "Kleingruppen lösen eine rätselhafte Leitfrage, indem sie ungeordnete Informationskärtchen sortieren, verknüpfen und ein Wirkungsnetz legen.",
-  "alternativname": [
-    "Mystery",
-    "Vernetztes Denken mit Kärtchen"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 35,
-  "dauerMax": 60,
-  "problem": "Mehrdimensionale Ursache-Wirkungs-Zusammenhänge (z. B. Globalisierung, Ökologie) sollen selbst erschlossen werden.",
-  "durchfuehrung": [
-    "Spannende Einstiegsgeschichte und rätselhafte Leitfrage präsentieren",
-    "Kärtchensatz (20–30 Fakten/Zitate) in Kleingruppen lesen und ordnen",
-    "Zusammenhänge als Wirkungsnetz auf Plakat legen und begründen",
-    "Lösungen vergleichen und Reflexion des eigenen Vorgehens sichern"
-  ],
-  "material": [
-    "Mystery-Kärtchensätze",
-    "Plakatpapier",
-    "Stifte"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 4,
-  "gruppeMax": 35,
-  "teamMin": 3,
-  "teamMax": 4,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 25,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "problemloesen"
@@ -73,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -97,6 +63,29 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb3",
+    "schlecht-strukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "problem-vor-instruktion",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -104,6 +93,26 @@
     "problem-erschlossen",
     "loesungsversuche",
     "konzept-gesichert"
+  ],
+  "dauerMin": 35,
+  "dauerMax": 60,
+  "gruppeMin": 4,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 25,
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Mehrdimensionale Ursache-Wirkungs-Zusammenhänge (z. B. Globalisierung, Ökologie) sollen selbst erschlossen werden.",
+  "durchfuehrung": [
+    "Spannende Einstiegsgeschichte und rätselhafte Leitfrage präsentieren",
+    "Kärtchensatz (20–30 Fakten/Zitate) in Kleingruppen lesen und ordnen",
+    "Zusammenhänge als Wirkungsnetz auf Plakat legen und begründen",
+    "Lösungen vergleichen und Reflexion des eigenen Vorgehens sichern"
   ],
   "kernkomponente": [
     {
@@ -115,10 +124,16 @@
       "name": "Sichtbares Legen und Begründen von Kausalketten"
     }
   ],
+  "material": [
+    "Mystery-Kärtchensätze",
+    "Plakatpapier",
+    "Stifte"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Reines Sortieren ohne tieferes Begründen der Pfeile/Verbindungen"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -139,30 +154,5 @@
   "plot": {
     "x": 0.45,
     "y": 2.78
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb3",
-    "schlecht-strukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "problem-vor-instruktion",
-    "geblockt",
-    "massiert"
-  ],
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

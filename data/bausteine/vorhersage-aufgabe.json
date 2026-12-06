@@ -1,7 +1,13 @@
 {
   "kennung": "vorhersage-aufgabe",
   "name": "Vorhersage-Aufgabe (Vermuten vor dem Erklären)",
+  "alternativname": [
+    "Predict",
+    "Vorhersage-Aufgabe",
+    "Predict-Observe-Explain"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende sagen zu einer Situation oder einem Versuch schriftlich voraus, was passiert, und begründen kurz; die Vorhersagen machen Vorstellungen sichtbar, an die die Stunde anknüpft.",
   "piktogramm": "forschen",
   "ansatz": [
     "diagnose-feedback",
@@ -11,42 +17,10 @@
     "nawi-technik",
     "mathe-informatik"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Lernende sagen zu einer Situation oder einem Versuch schriftlich voraus, was passiert, und begründen kurz; die Vorhersagen machen Vorstellungen sichtbar, an die die Stunde anknüpft.",
-  "alternativname": [
-    "Predict",
-    "Vorhersage-Aufgabe",
-    "Predict-Observe-Explain"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 10,
-  "problem": "Fehlvorstellungen bleiben verborgen, wenn die Erklärung vor dem eigenen Nachdenken kommt.",
-  "durchfuehrung": [
-    "Situation, Bild oder Versuchsaufbau zeigen und eine klare Frage stellen (Was passiert, wenn …?)",
-    "Jede Person notiert Vorhersage und Begründung",
-    "Vorhersagen sammeln oder per Handzeichen auszählen, ohne aufzulösen",
-    "Später in der Stunde auflösen und an die Vorhersagen anknüpfen"
-  ],
-  "material": [
-    "Bild, Versuch oder Situationsbeschreibung",
-    "Zettel"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 200,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "diagnose"
@@ -70,12 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "verzoegert",
-    "aufgabenebene",
-    "diagnostisch"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -92,6 +60,12 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene",
+    "diagnostisch"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2"
@@ -99,10 +73,36 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "fehlvorstellungen-sichtbar",
     "vorwissen-aktiviert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 10,
+  "gruppeMin": 1,
+  "gruppeMax": 200,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Fehlvorstellungen bleiben verborgen, wenn die Erklärung vor dem eigenen Nachdenken kommt.",
+  "durchfuehrung": [
+    "Situation, Bild oder Versuchsaufbau zeigen und eine klare Frage stellen (Was passiert, wenn …?)",
+    "Jede Person notiert Vorhersage und Begründung",
+    "Vorhersagen sammeln oder per Handzeichen auszählen, ohne aufzulösen",
+    "Später in der Stunde auflösen und an die Vorhersagen anknüpfen"
   ],
   "kernkomponente": [
     {
@@ -114,18 +114,23 @@
       "name": "Später ausdrücklich an die Vorhersagen anknüpfen"
     }
   ],
+  "material": [
+    "Bild, Versuch oder Situationsbeschreibung",
+    "Zettel"
+  ],
+  "variante": [],
+  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "qualitaetsrisiko": [
     "Vorhersagen werden gesammelt, aber nie aufgegriffen"
   ],
-  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "evidenz": [
     {
       "grad": "B",
+      "evidenzBezug": "methode",
       "befund": "Vorhersagen vor Demonstrationen (Predict-Observe-Explain) verbessern das konzeptuelle Verständnis gegenüber bloßem Zuschauen.",
       "quelle": "Crouch et al. 2004; White & Gunstone 1992",
       "geltung": "Naturwissenschaften Sek I bis Hochschule, übertragbar auf andere Fächer",
-      "umstritten": "Effekt hängt davon ab, dass die Auflösung an die Vorhersagen anknüpft",
-      "evidenzBezug": "methode"
+      "umstritten": "Effekt hängt davon ab, dass die Auflösung an die Vorhersagen anknüpft"
     }
   ],
   "quellen": [
@@ -141,19 +146,5 @@
   "plot": {
     "x": 0.5,
     "y": 2
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "analysieren"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

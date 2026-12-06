@@ -1,7 +1,14 @@
 {
   "kennung": "dauer-intervallmethode",
   "name": "Dauer- und Intervallmethode (Ausdauertraining)",
+  "alternativname": [
+    "Dauerlauf",
+    "Intervalltraining",
+    "Fahrtspiel",
+    "Ausdauertraining"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ausdauerbelastung nach Dauer- oder Intervallmethode mit individueller Belastungssteuerung (Puls, Sprechtest, Lauftempo) und Varianten wie Fahrtspiel oder Pendellauf.",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung"
@@ -9,41 +16,11 @@
   "fachbereich": [
     "sport"
   ],
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "kurzbeschreibung": "Ausdauerbelastung nach Dauer- oder Intervallmethode mit individueller Belastungssteuerung (Puls, Sprechtest, Lauftempo) und Varianten wie Fahrtspiel oder Pendellauf.",
-  "alternativname": [
-    "Dauerlauf",
-    "Intervalltraining",
-    "Fahrtspiel",
-    "Ausdauertraining"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 12,
-  "dauerMax": 45,
-  "problem": "Ausdauer verbessert sich nur mit ausreichend langer, individuell passender Belastung; gemeinsames Tempo über- oder unterfordert viele.",
-  "durchfuehrung": [
-    "Methode wählen: gleichmäßiger Dauerlauf, Fahrtspiel oder Intervalle mit Pausen",
-    "Belastung individuell steuern (Pulsbereich, Sprechtest, Tempo-Gruppen)",
-    "Belastung durchführen, Lehrkraft beobachtet und gibt Tempo- und Haltungsrückmeldung",
-    "Belastungsempfinden kurz notieren oder einschätzen lassen"
-  ],
-  "material": [
-    "Stoppuhr",
-    "Markierungen",
-    "Ggf. Pulsuhren oder Pulsmessung per Hand"
-  ],
-  "raumhinweis": "Sporthalle, Sportplatz oder Außengelände",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "konsolidierung",
     "anwendung"
@@ -69,14 +46,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "selbstkontrolle",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -92,6 +61,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "selbstkontrolle",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "psychomotorik",
     "prozeduren",
@@ -101,11 +78,36 @@
   "sequenz": [
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "leistung-trainiert"
+  ],
+  "dauerMin": 12,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Sporthalle, Sportplatz oder Außengelände",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ausdauer verbessert sich nur mit ausreichend langer, individuell passender Belastung; gemeinsames Tempo über- oder unterfordert viele.",
+  "durchfuehrung": [
+    "Methode wählen: gleichmäßiger Dauerlauf, Fahrtspiel oder Intervalle mit Pausen",
+    "Belastung individuell steuern (Pulsbereich, Sprechtest, Tempo-Gruppen)",
+    "Belastung durchführen, Lehrkraft beobachtet und gibt Tempo- und Haltungsrückmeldung",
+    "Belastungsempfinden kurz notieren oder einschätzen lassen"
   ],
   "kernkomponente": [
     {
@@ -117,17 +119,23 @@
       "name": "Belastungsdauer, die einen Trainingsreiz setzt"
     }
   ],
+  "material": [
+    "Stoppuhr",
+    "Markierungen",
+    "Ggf. Pulsuhren oder Pulsmessung per Hand"
+  ],
+  "variante": [],
+  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "qualitaetsrisiko": [
     "Einheitliches Tempo für alle",
     "Ausdauerlauf als Strafe oder Wettkampf ohne Steuerung"
   ],
-  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "evidenz": [
     {
       "grad": "B",
+      "evidenzBezug": "prinzip",
       "befund": "Ausdauer- und Intervalltraining im Schulsport verbessert die kardiorespiratorische Fitness von Kindern und Jugendlichen.",
       "quelle": "Costigan et al. 2015 (Meta-Analyse HIIT bei Jugendlichen)",
-      "evidenzBezug": "prinzip",
       "geltung": "Schulsport Sek I und Sek II",
       "umstritten": "Effekte im regulären Schulsport kleiner als in Trainingsstudien"
     }
@@ -147,22 +155,5 @@
   "plot": {
     "x": 0.68,
     "y": 1.1
-  },
-  "spezialisiert": true,
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

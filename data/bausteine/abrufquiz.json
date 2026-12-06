@@ -1,7 +1,6 @@
 {
   "kennung": "abrufquiz",
   "name": "Abrufquiz (ohne Notendruck)",
-  "kurzbeschreibung": "Kurzes, unbenotetes Abrufen von Wissen aus dem Gedächtnis mit unmittelbarer Rückmeldung zur Festigung.",
   "alternativname": [
     "Retrieval Practice",
     "Abrufübung",
@@ -9,6 +8,7 @@
     "Low-Stakes-Quiz"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Kurzes, unbenotetes Abrufen von Wissen aus dem Gedächtnis mit unmittelbarer Rückmeldung zur Festigung.",
   "piktogramm": "quiz",
   "ansatz": [
     "uebung",
@@ -17,23 +17,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia (en): Testing effect",
-      "url": "https://en.wikipedia.org/wiki/Testing_effect",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Yang et al. (2021): Testing boosts classroom learning (Psychological Bulletin)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -49,17 +35,15 @@
   "anleitung": [
     "explizit"
   ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
   "adaptivitaet": [
     "uniform"
-  ],
-  "feedback": [
-    "system",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ",
-    "fb-kcr",
-    "bn-kriterial"
   ],
   "interaktion": [
     "einzel"
@@ -77,6 +61,15 @@
     "instrukteur",
     "feedbackgeber"
   ],
+  "feedback": [
+    "system",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ",
+    "fb-kcr",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -87,12 +80,37 @@
     "verteilt",
     "verschachtelt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "lernstand-diagnostiziert",
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 10,
+  "gruppeMin": 1,
+  "gruppeMax": 300,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Gelerntes wird schnell vergessen, und erneutes Lesen täuscht Sicherheit vor.",
+  "durchfuehrung": [
+    "Drei bis acht Fragen ohne Hilfsmittel beantworten",
+    "Lösungen vergleichen",
+    "Lücken notieren",
+    "Nach einigen Tagen mit gemischten Fragen wiederholen"
   ],
   "kernkomponente": [
     {
@@ -108,30 +126,12 @@
       "name": "Rückmeldung"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 10,
-  "problem": "Gelerntes wird schnell vergessen, und erneutes Lesen täuscht Sicherheit vor.",
-  "durchfuehrung": [
-    "Drei bis acht Fragen ohne Hilfsmittel beantworten",
-    "Lösungen vergleichen",
-    "Lücken notieren",
-    "Nach einigen Tagen mit gemischten Fragen wiederholen"
-  ],
   "material": [
     "Fragen auf Papier oder im Quizsystem"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 300,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Freier Abruf: alles aufschreiben, was noch präsent ist",
     "Karteikarten"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1"
   ],
   "hinweis": "Wirkt schon bei einmaligem Einsatz. Verteilte Wiederholung verbessert das Langzeitbehalten zusätzlich.",
   "qualitaetsrisiko": [
@@ -154,29 +154,20 @@
       "geltung": "Überwiegend Labor und Hochschule, USA"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia (en): Testing effect",
+      "url": "https://en.wikipedia.org/wiki/Testing_effect",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Yang et al. (2021): Testing boosts classroom learning (Psychological Bulletin)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.9,
     "y": 1.1
-  },
-  "steuerung": {
-    "organisation": "lehrkraft",
-    "lernweg": "lehrkraft",
-    "inhalt": "lehrkraft",
-    "sozial": "lehrkraft",
-    "bewertung": "geteilt"
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

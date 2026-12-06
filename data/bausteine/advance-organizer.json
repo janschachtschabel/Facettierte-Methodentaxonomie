@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "advance-organizer",
   "name": "Advance Organizer",
-  "kurzbeschreibung": "Eine vorausgeschickte, übersichtliche Strukturkarte verknüpft neues Wissen mit dem Vorwissen und gibt Orientierung über eine Einheit.",
   "alternativname": [
     "Vorausorganisator",
     "Strukturierende Lernhilfe",
     "Experten-Landkarte"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Eine vorausgeschickte, übersichtliche Strukturkarte verknüpft neues Wissen mit dem Vorwissen und gibt Orientierung über eine Einheit.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "instruktion",
@@ -16,17 +16,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Advance Organizer",
-      "url": "https://de.wikipedia.org/wiki/Advance_Organizer",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Ausubel (1960); Wahl (2013): Lernumgebungen erfolgreich gestalten",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-1"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -52,10 +43,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "einzel"
@@ -73,6 +60,10 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar"
+  ],
   "aufgabe": [
     "konzepte",
     "afb1",
@@ -82,10 +73,28 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "erstwissen-ungesichert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 1,
+  "gruppeMax": 300,
+  "vorbereitungMin": 45,
+  "technik": "t-projektion",
+  "internet": false,
+  "problem": "Zu Beginn einer neuen Einheit fehlt Lernenden das übergeordnete Gerüst, um Einzelheiten einzuordnen.",
+  "durchfuehrung": [
+    "Strukturkarte der Einheit visuell präsentieren",
+    "Bekannte Ankerbegriffe und offene Fragen markieren",
+    "Strukturkarte im Verlauf der Reihe immer wieder als Orientierung aufgreifen"
   ],
   "kernkomponente": [
     {
@@ -97,27 +106,11 @@
       "name": "Explizite Verbindung zum Vorwissen"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 25,
-  "problem": "Zu Beginn einer neuen Einheit fehlt Lernenden das übergeordnete Gerüst, um Einzelheiten einzuordnen.",
-  "durchfuehrung": [
-    "Strukturkarte der Einheit visuell präsentieren",
-    "Bekannte Ankerbegriffe und offene Fragen markieren",
-    "Strukturkarte im Verlauf der Reihe immer wieder als Orientierung aufgreifen"
-  ],
   "material": [
     "Plakat, Folie oder Handout mit Strukturübersicht"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 300,
-  "vorbereitungMin": 45,
-  "technik": "t-projektion",
-  "internet": false,
   "variante": [
     "Lücken-Organizer zum gemeinsamen Ergänzen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-1"
   ],
   "hinweis": "Wirkung hängt an Verständlichkeit und Rückbezug im Unterrichtsverlauf.",
   "qualitaetsrisiko": [
@@ -132,22 +125,20 @@
       "geltung": "Ältere Meta-Analyse, Schule und Hochschule, USA"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Advance Organizer",
+      "url": "https://de.wikipedia.org/wiki/Advance_Organizer",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Ausubel (1960); Wahl (2013): Lernumgebungen erfolgreich gestalten",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.85,
     "y": 1.05
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

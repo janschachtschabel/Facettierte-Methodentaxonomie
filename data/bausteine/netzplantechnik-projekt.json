@@ -1,7 +1,12 @@
 {
   "kennung": "netzplantechnik-projekt",
   "name": "Netzplantechnik (Projekt- & Ablaufplanung)",
+  "alternativname": [
+    "Projekt-Netzplan",
+    "Meilensteinplanung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Arbeitspakete eines Projekts werden mit Dauern, Abhängigkeiten und kritischem Pfad als grafischer Ablaufplan strukturiert.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "forschend",
@@ -11,36 +16,12 @@
     "beruf-praxis",
     "mathe-informatik"
   ],
-  "kurzbeschreibung": "Arbeitspakete eines Projekts werden mit Dauern, Abhängigkeiten und kritischem Pfad als grafischer Ablaufplan strukturiert.",
-  "alternativname": [
-    "Projekt-Netzplan",
-    "Meilensteinplanung"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 30,
-  "dauerMax": 50,
-  "problem": "In komplexen Projekten werden Abhängigkeiten und Zeitpuffer häufig unterschätzt.",
-  "durchfuehrung": [
-    "Arbeitspakete und geschätzte Dauern sammeln",
-    "Vorgänger-Nachfolger-Beziehungen festlegen",
-    "Ablaufgrafik zeichnen und kritischen Pfad markieren",
-    "Verantwortlichkeiten und Meilensteine zuordnen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "anwendung",
     "metakognition"
@@ -64,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "einzel"
@@ -88,12 +61,63 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 30,
+  "dauerMax": 50,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "In komplexen Projekten werden Abhängigkeiten und Zeitpuffer häufig unterschätzt.",
+  "durchfuehrung": [
+    "Arbeitspakete und geschätzte Dauern sammeln",
+    "Vorgänger-Nachfolger-Beziehungen festlegen",
+    "Ablaufgrafik zeichnen und kritischen Pfad markieren",
+    "Verantwortlichkeiten und Meilensteine zuordnen"
   ],
   "kernkomponente": [
     {
@@ -105,10 +129,15 @@
       "name": "Identifikation zeitkritischer Schritte"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Übertriebener Formalismus bei kleinen Schulprojekten"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -129,42 +158,5 @@
   "plot": {
     "x": 0.61,
     "y": 2.12
-  },
-  "aufgabe": [
-    "konzepte",
-    "prozeduren",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "freiday-genius-hour",
   "name": "FREI DAY / Genius Hour (freie Zukunftsprojektzeit)",
-  "kurzbeschreibung": "Wöchentlich verankerte, vollständig selbstbestimmte Projektzeit, in der Lernende eigene Fragen und reale Zukunftsprojekte (z. B. SDGs) verfolgen.",
   "alternativname": [
     "Genius Hour",
     "20%-Projektzeit",
     "FREI DAY"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Wöchentlich verankerte, vollständig selbstbestimmte Projektzeit, in der Lernende eigene Fragen und reale Zukunftsprojekte (z. B. SDGs) verfolgen.",
   "piktogramm": "projekt",
   "ansatz": [
     "offen",
@@ -17,14 +17,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "termineMin": 2,
-  "quellen": [
-    {
-      "titel": "Wikipedia: Bildung für nachhaltige Entwicklung",
-      "url": "https://de.wikipedia.org/wiki/Bildung_f%C3%BCr_nachhaltige_Entwicklung",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "reichweite": "r4",
   "lernfunktion": [
@@ -55,12 +49,6 @@
     "diff-tempo",
     "makro"
   ],
-  "feedback": [
-    "peer",
-    "selbstkontrolle",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "einzel"
@@ -79,6 +67,12 @@
     "ko-lernende",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "selbstkontrolle",
+    "formativ",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "konzepte",
     "einstellungen",
@@ -91,10 +85,33 @@
     "problem-vor-instruktion",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 180,
+  "dauerMax": 1200,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 30,
+  "termineMin": 2,
+  "raumhinweis": "Klassenraum, Lernwerkstatt & außerschulische Orte",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Schulische Fächer lassen oft wenig Raum für selbstwirksames, interdisziplinäres Handeln an echten gesellschaftlichen Fragen.",
+  "durchfuehrung": [
+    "Interessen und reale Zukunftsfragen sammeln und Projektteams bilden",
+    "Projektplan, Meilensteine und benötigte Kontakte eigenständig organisieren",
+    "Regelmäßige wöchentliche Arbeitsphasen mit Coaching nach Bedarf",
+    "Ergebnisse der Schulgemeinschaft oder externen Partnern präsentieren und reflektieren"
   ],
   "kernkomponente": [
     {
@@ -106,30 +123,12 @@
       "name": "Öffentliche Präsentation und Selbstreflexion der Ergebnisse"
     }
   ],
-  "dauerMin": 180,
-  "dauerMax": 1200,
-  "problem": "Schulische Fächer lassen oft wenig Raum für selbstwirksames, interdisziplinäres Handeln an echten gesellschaftlichen Fragen.",
-  "durchfuehrung": [
-    "Interessen und reale Zukunftsfragen sammeln und Projektteams bilden",
-    "Projektplan, Meilensteine und benötigte Kontakte eigenständig organisieren",
-    "Regelmäßige wöchentliche Arbeitsphasen mit Coaching nach Bedarf",
-    "Ergebnisse der Schulgemeinschaft oder externen Partnern präsentieren und reflektieren"
-  ],
   "material": [
     "Projektlogbuch",
     "Präsentationsmaterial",
     "Optional: digitale Werkzeuge"
   ],
-  "raumhinweis": "Klassenraum, Lernwerkstatt & außerschulische Orte",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
-  ],
   "hinweis": "Gezielte Dimensions-Lückenschließung im 240er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Ohne regelmäßige Coaching-Gespräche und Meilensteine verlieren unsichere Gruppen den Fokus"
@@ -143,25 +142,16 @@
       "umstritten": "Ersetzt keinen systematischen Basiskompetenz-Aufbau; braucht klare Rahmenrituale"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Bildung für nachhaltige Entwicklung",
+      "url": "https://de.wikipedia.org/wiki/Bildung_f%C3%BCr_nachhaltige_Entwicklung",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.07,
     "y": 2.68
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

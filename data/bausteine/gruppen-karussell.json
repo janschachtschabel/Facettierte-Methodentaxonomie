@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "gruppen-karussell",
   "name": "Gruppen-Karussell (Marktplatz-Rotation)",
-  "kurzbeschreibung": "Rotierendes Austauschformat, bei dem eine Person je Kleingruppe am Ergebnisplakat bleibt und präsentiert, während die übrigen Gruppenmitglieder reihum die Ergebnisse der anderen Stationen besuchen und Feedback geben.",
   "alternativname": [
     "Marktplatz-Methode",
     "Experten-Karussell",
     "Two Stray, One Stay"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Rotierendes Austauschformat, bei dem eine Person je Kleingruppe am Ergebnisplakat bleibt und präsentiert, während die übrigen Gruppenmitglieder reihum die Ergebnisse der anderen Stationen besuchen und Feedback geben.",
   "piktogramm": "gruppen",
   "ansatz": [
     "kooperativ"
@@ -15,16 +15,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch Lernen: Gruppen-Karussell",
-      "url": "https://deutsch-lernen.zum.de/wiki/Gruppen-Karussell",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-1"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -53,11 +45,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -73,6 +60,11 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2"
@@ -80,9 +72,36 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 8,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Plenumspräsentationen aller Kleingruppen hintereinander dauern lange und führen zu geringer Aktivität der Zuhörenden.",
+  "durchfuehrung": [
+    "Kleingruppen erstellen ein übersichtliches Plakat oder Produkt zu ihrem Teilaspekt",
+    "Pro Gruppe bleibt eine Person als Expertin/Gastgeber am Tisch; die anderen rotieren im Uhrzeigersinn weiter",
+    "Nach jedem Durchgang (3–5 Minuten) rotiert die Besuchergruppe weiter; optional wechselt die Gastgeberrolle zur Halbzeit",
+    "Zurück in der Stammgruppe tragen alle ihre gesammelten Erkenntnisse und Rückmeldungen zusammen"
   ],
   "kernkomponente": [
     {
@@ -98,31 +117,14 @@
       "name": "Besucher stellen Verständnisfragen und ergänzen Impulse auf dem Plakat"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Plenumspräsentationen aller Kleingruppen hintereinander dauern lange und führen zu geringer Aktivität der Zuhörenden.",
-  "durchfuehrung": [
-    "Kleingruppen erstellen ein übersichtliches Plakat oder Produkt zu ihrem Teilaspekt",
-    "Pro Gruppe bleibt eine Person als Expertin/Gastgeber am Tisch; die anderen rotieren im Uhrzeigersinn weiter",
-    "Nach jedem Durchgang (3–5 Minuten) rotiert die Besuchergruppe weiter; optional wechselt die Gastgeberrolle zur Halbzeit",
-    "Zurück in der Stammgruppe tragen alle ihre gesammelten Erkenntnisse und Rückmeldungen zusammen"
-  ],
   "material": [
     "Gruppenplakate oder Arbeitsergebnisse",
     "Timer / akustisches Wechselsignal",
     "Haftnotizen für Fragen und Ergänzungen"
   ],
-  "gruppeMin": 8,
-  "gruppeMax": 35,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Gastgeberwechsel nach der Hälfte der Runden",
     "Digitales Karussell in Breakout-Räumen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-1"
   ],
   "hinweis": "Ersetzt ermüdende Reihenpräsentationen im Plenum durch hohe Sprechzeit für alle Lernenden.",
   "qualitaetsrisiko": [
@@ -136,27 +138,16 @@
       "geltung": "Schule, Jugendbildung und Hochschule"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch Lernen: Gruppen-Karussell",
+      "url": "https://deutsch-lernen.zum.de/wiki/Gruppen-Karussell",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.35,
     "y": 2.75
-  },
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "lernzielniveau": [
-    "erinnern",
-    "verstehen",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "teamMin": 3,
-  "teamMax": 5
+  }
 }

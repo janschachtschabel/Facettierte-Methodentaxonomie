@@ -1,7 +1,12 @@
 {
   "kennung": "freewriting",
   "name": "Freewriting (Freies Schreiben)",
+  "alternativname": [
+    "Freies Assoziationsschreiben",
+    "Schnellschreiben"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende schreiben 5–10 Minuten ohne Absetzen und ohne Zensur alle Gedanken zu einem Impuls auf, um Schreibblockaden zu lösen und Vorwissen zu heben.",
   "piktogramm": "kreativ",
   "ansatz": [
     "kreativ",
@@ -11,41 +16,12 @@
     "sprachen",
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Lernende schreiben 5–10 Minuten ohne Absetzen und ohne Zensur alle Gedanken zu einem Impuls auf, um Schreibblockaden zu lösen und Vorwissen zu heben.",
-  "alternativname": [
-    "Freies Assoziationsschreiben",
-    "Schnellschreiben"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 12,
-  "problem": "Schreibhemmungen oder innere Zensur blockieren den Einstieg in komplexe Themen und Schreibprozesse.",
-  "durchfuehrung": [
-    "Offenen Schreibimpuls und kurze Zeit (5–8 Min.) vorgeben",
-    "Stift bleibt in Bewegung – Rechtschreibung zunächst ignorieren",
-    "Lernende markieren 2–3 eigene Schlüsselgedanken für die Weiterarbeit"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 40,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 2,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "metakognition"
@@ -71,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -93,9 +61,63 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Kontinuierliches freies Schreiben unter Zeitdruck setzt flüssige Schreibroutinen voraus, die in der Grundschule noch aufgebaut werden.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 5,
+  "dauerMax": 12,
+  "gruppeMin": 1,
+  "gruppeMax": 40,
+  "vorbereitungMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Schreibhemmungen oder innere Zensur blockieren den Einstieg in komplexe Themen und Schreibprozesse.",
+  "durchfuehrung": [
+    "Offenen Schreibimpuls und kurze Zeit (5–8 Min.) vorgeben",
+    "Stift bleibt in Bewegung – Rechtschreibung zunächst ignorieren",
+    "Lernende markieren 2–3 eigene Schlüsselgedanken für die Weiterarbeit"
   ],
   "kernkomponente": [
     {
@@ -107,10 +129,15 @@
       "name": "Anschließendes Markieren brauchbarer Kerngedanken"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Unstrukturierter Text ohne Weiterverarbeitung verpufft"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -131,40 +158,5 @@
   "plot": {
     "x": 0.24,
     "y": 1.98
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Kontinuierliches freies Schreiben unter Zeitdruck setzt flüssige Schreibroutinen voraus, die in der Grundschule noch aufgebaut werden.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "verstehen",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ]
+  }
 }

@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "problemorientiertes-lernen",
   "name": "Problemorientiertes Lernen (POL / PBL)",
-  "kurzbeschreibung": "Kleingruppen erschließen selbstständig ein authentisches, komplexes Problem entlang fester Schritte (z. B. Maastrichter Siebensprung), definieren Lernfragen und führen Wissen zusammen.",
   "alternativname": [
     "POL",
     "PBL",
     "Problem-Based Learning",
     "Problembasiertes Lernen"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Kleingruppen erschließen selbstständig ein authentisches, komplexes Problem entlang fester Schritte (z. B. Maastrichter Siebensprung), definieren Lernfragen und führen Wissen zusammen.",
   "piktogramm": "experiment",
   "ansatz": [
     "forschend"
@@ -16,20 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Problembasiertes Lernen",
-      "url": "https://de.wikipedia.org/wiki/Problembasiertes_Lernen",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Dochy et al. (2003): Effects of problem-based learning",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/33-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-1"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -61,13 +50,6 @@
     "diff-prozess",
     "diff-tempo"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "einzel"
@@ -86,6 +68,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
@@ -96,6 +85,12 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -103,6 +98,26 @@
     "problem-erschlossen",
     "konzept-gesichert",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 600,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "teamMin": 5,
+  "teamMax": 8,
+  "vorbereitungMin": 90,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-geteilt",
+  "internet": true,
+  "problem": "Träges Fachwissen lässt sich nicht auf komplexe reale Berufssituationen oder Probleme übertragen.",
+  "durchfuehrung": [
+    "Begriffe klären und Problem definieren",
+    "Vorwissen sammeln und Hypothesen ordnen",
+    "Lernfragen formulieren",
+    "Lernfragen im Selbststudium recherchieren",
+    "Ergebnisse in der Gruppe zusammenführen, auf den Fall anwenden und sichern"
   ],
   "kernkomponente": [
     {
@@ -135,34 +150,13 @@
       "nachKernphase": true
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 600,
-  "problem": "Träges Fachwissen lässt sich nicht auf komplexe reale Berufssituationen oder Probleme übertragen.",
-  "durchfuehrung": [
-    "Begriffe klären und Problem definieren",
-    "Vorwissen sammeln und Hypothesen ordnen",
-    "Lernfragen formulieren",
-    "Lernfragen im Selbststudium recherchieren",
-    "Ergebnisse in der Gruppe zusammenführen, auf den Fall anwenden und sichern"
-  ],
   "material": [
     "Authentischer Problemfall",
     "Zugang zu Fachquellen",
     "Moderationsmaterial"
   ],
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "teamMin": 5,
-  "teamMax": 8,
-  "vorbereitungMin": 90,
-  "technik": "t-geteilt",
-  "internet": true,
   "variante": [
     "Kompakte 2-Sitzungs-Variante für die Sekundarstufe II"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/33-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-1"
   ],
   "hinweis": "Stärker bei Anwendung und Transfer als bei isoliertem Faktenwissen; setzt Vorwissen und Tutor-Begleitung voraus.",
   "qualitaetsrisiko": [
@@ -177,24 +171,20 @@
       "geltung": "Überwiegend Hochschule (Medizin, Berufsbildung); Übertragung auf Sek I eingeschränkt"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Problembasiertes Lernen",
+      "url": "https://de.wikipedia.org/wiki/Problembasiertes_Lernen",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Dochy et al. (2003): Effects of problem-based learning",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.38,
     "y": 2.75
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7",
-    "dqr-8"
-  ]
+  }
 }

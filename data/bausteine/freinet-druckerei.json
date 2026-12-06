@@ -1,7 +1,13 @@
 {
   "kennung": "freinet-druckerei",
   "name": "Freier Text & Klassenzeitung (Freinet)",
+  "alternativname": [
+    "Schuldruckerei",
+    "Freinet-Textarbeit",
+    "Klassenzeitung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende verfassen authentische Texte zu eigenen Themen, überarbeiten sie in der Textkonferenz und veröffentlichen sie für echte Leser:innen.",
   "piktogramm": "kreativ",
   "ansatz": [
     "offen",
@@ -10,44 +16,11 @@
   "fachbereich": [
     "sprachen"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Lernende verfassen authentische Texte zu eigenen Themen, überarbeiten sie in der Textkonferenz und veröffentlichen sie für echte Leser:innen.",
-  "alternativname": [
-    "Schuldruckerei",
-    "Freinet-Textarbeit",
-    "Klassenzeitung"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 90,
-  "dauerMax": 240,
-  "problem": "Schreiben „für die Schublade“ motiviert wenig und führt selten zu sorgfältiger Textüberarbeitung.",
-  "durchfuehrung": [
-    "Freies Schreiben zu selbst gewählten Themen oder Anlässen",
-    "Textauswahl und wertschätzende sprachliche Überarbeitung in der Gruppe",
-    "Gestaltung und Druck/Veröffentlichung in der Klassenzeitung",
-    "Rückmeldungen der Leserschaft aufgreifen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 20,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "anwendung",
     "metakognition"
@@ -76,14 +49,6 @@
     "udl",
     "diff-inhalt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "kleingruppe-kooperativ"
@@ -100,10 +65,69 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für die Schule beschrieben (Spielform, Klassenorganisation); mit Erwachsenen wirkt sie schulisch.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 90,
+  "dauerMax": 240,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 20,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Schreiben „für die Schublade“ motiviert wenig und führt selten zu sorgfältiger Textüberarbeitung.",
+  "durchfuehrung": [
+    "Freies Schreiben zu selbst gewählten Themen oder Anlässen",
+    "Textauswahl und wertschätzende sprachliche Überarbeitung in der Gruppe",
+    "Gestaltung und Druck/Veröffentlichung in der Klassenzeitung",
+    "Rückmeldungen der Leserschaft aufgreifen"
   ],
   "kernkomponente": [
     {
@@ -115,10 +139,15 @@
       "name": "Gemeinsame sprachliche Beratung vor dem Druck"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Vernachlässigung gezielter Rechtschreib-/Textsortenarbeit ohne Beratung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -139,39 +168,5 @@
   "plot": {
     "x": 0.22,
     "y": 2.38
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für die Schule beschrieben (Spielform, Klassenorganisation); mit Erwachsenen wirkt sie schulisch.",
-      "grundlage": "S"
-    }
-  },
-  "lernzielniveau": [
-    "verstehen",
-    "anwenden",
-    "analysieren",
-    "bewerten",
-    "erschaffen"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-4"
-  ]
+  }
 }

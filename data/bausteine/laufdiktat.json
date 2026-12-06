@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "laufdiktat",
   "name": "Laufdiktat (Schleichdiktat)",
-  "kurzbeschreibung": "Lernende gehen zu im Raum ausgehängten Textabschnitten, merken sich kurze Sinnabschnitte, kehren zum Platz zurück, schreiben sie aus dem Gedächtnis auf und kontrollieren selbst.",
   "alternativname": [
     "Schleichdiktat",
     "Wanddiktat",
     "Partner-Laufdiktat"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende gehen zu im Raum ausgehängten Textabschnitten, merken sich kurze Sinnabschnitte, kehren zum Platz zurück, schreiben sie aus dem Gedächtnis auf und kontrollieren selbst.",
   "piktogramm": "stationen",
   "ansatz": [
     "uebung"
@@ -15,21 +15,9 @@
   "fachbereich": [
     "sprachen"
   ],
-  "raumbedarf": [
-    "stellflaeche",
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Laufdiktat",
-      "url": "https://de.wikipedia.org/wiki/Laufdiktat",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -56,13 +44,6 @@
     "diff-tempo",
     "diff-inhalt"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -79,6 +60,13 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr"
+  ],
   "aufgabe": [
     "fakten",
     "prozeduren",
@@ -88,11 +76,50 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Oberstufe wirkt sie kindlich.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 30,
+  "gruppeMin": 4,
+  "gruppeMax": 32,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "stellflaeche",
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum mit Laufwegen",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Rechtschreib- und Fremdsprachenübungen im Sitzen sind eintönig und berücksichtigen unterschiedliche Merkspannen kaum.",
+  "durchfuehrung": [
+    "Textvorlagen gut verteilt im Raum oder Flur aufhängen",
+    "Lernende erlesen einen Abschnitt, gehen zum Platz und schreiben ihn aus dem Gedächtnis auf",
+    "Vorgang wiederholen bis der Text vollständig ist",
+    "Mit dem Originaltext genau vergleichen und Fehler gezielt berichtigen"
   ],
   "kernkomponente": [
     {
@@ -108,30 +135,12 @@
       "name": "Abschließende genaue Selbstkontrolle am Original"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 30,
-  "problem": "Rechtschreib- und Fremdsprachenübungen im Sitzen sind eintönig und berücksichtigen unterschiedliche Merkspannen kaum.",
-  "durchfuehrung": [
-    "Textvorlagen gut verteilt im Raum oder Flur aufhängen",
-    "Lernende erlesen einen Abschnitt, gehen zum Platz und schreiben ihn aus dem Gedächtnis auf",
-    "Vorgang wiederholen bis der Text vollständig ist",
-    "Mit dem Originaltext genau vergleichen und Fehler gezielt berichtigen"
-  ],
   "material": [
     "Ausgehängte Textvorlagen (ggf. in 2–3 Niveaus)",
     "Heft"
   ],
-  "raumhinweis": "Klassenraum mit Laufwegen",
-  "gruppeMin": 4,
-  "gruppeMax": 32,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Partner-Laufdiktat (eine Person läuft und diktiert, die andere schreibt)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-3"
   ],
   "hinweis": "Sehr beliebt in Primarstufe, Sek I und DaZ/Fremdsprachen.",
   "qualitaetsrisiko": [
@@ -145,29 +154,16 @@
       "geltung": "Primarstufe, Sek I, Fremdsprachen/DaZ, DACH"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Laufdiktat",
+      "url": "https://de.wikipedia.org/wiki/Laufdiktat",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.78,
     "y": 1.3
-  },
-  "ungeeignetBeiStufe": [
-    "sek2",
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Oberstufe wirkt sie kindlich.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true,
-  "lernzielniveau": [
-    "erinnern",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2"
-  ]
+  }
 }

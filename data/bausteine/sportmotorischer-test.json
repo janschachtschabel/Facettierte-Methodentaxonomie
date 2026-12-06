@@ -1,7 +1,14 @@
 {
   "kennung": "sportmotorischer-test",
   "name": "Sportmotorischer Test / Leistungsmessung",
+  "alternativname": [
+    "Leistungsmessung",
+    "Sporttest",
+    "Cooper-Test",
+    "Motoriktest"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Standardisierte Messung oder kriteriengeleitete Bewertung einer sportlichen Leistung (z. B. 6-Minuten-Lauf, Cooper-Test, Weitsprung, Technikbewertung mit Bewertungsbogen).",
   "piktogramm": "quiz",
   "ansatz": [
     "diagnose-feedback"
@@ -9,41 +16,10 @@
   "fachbereich": [
     "sport"
   ],
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "kurzbeschreibung": "Standardisierte Messung oder kriteriengeleitete Bewertung einer sportlichen Leistung (z. B. 6-Minuten-Lauf, Cooper-Test, Weitsprung, Technikbewertung mit Bewertungsbogen).",
-  "alternativname": [
-    "Leistungsmessung",
-    "Sporttest",
-    "Cooper-Test",
-    "Motoriktest"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 10,
-  "dauerMax": 25,
-  "problem": "Leistung und Lernfortschritt im Sport werden ohne festgelegte Kriterien und Messung nach Eindruck bewertet.",
-  "durchfuehrung": [
-    "Test und Kriterien vorab bekanntgeben (Strecke, Zeit, Bewertungsbogen)",
-    "Ablauf organisieren: Messstationen, Zeitnahme, Beobachtungspaare",
-    "Test durchführen, Ergebnisse festhalten",
-    "Ergebnisse mit Kriterien oder dem eigenen Vorwert vergleichen und kurz rückmelden"
-  ],
-  "material": [
-    "Stoppuhr oder Maßband",
-    "Bewertungsbogen",
-    "Ergebnisliste"
-  ],
-  "raumhinweis": "Sporthalle, Sportplatz oder Außengelände",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "diagnose"
   ],
@@ -66,15 +42,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "verzoegert",
-    "aufgabenebene",
-    "summativ",
-    "diagnostisch",
-    "bn-kriterial",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -89,6 +56,15 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene",
+    "summativ",
+    "diagnostisch",
+    "bn-kriterial",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "psychomotorik",
     "afb1",
@@ -97,11 +73,34 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "prozedur-gelaeufig"
   ],
   "nachbedingung": [
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Sporthalle, Sportplatz oder Außengelände",
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Aufwärmen sicherstellen, Belastungsgrenzen und gesundheitliche Einschränkungen berücksichtigen.",
+  "problem": "Leistung und Lernfortschritt im Sport werden ohne festgelegte Kriterien und Messung nach Eindruck bewertet.",
+  "durchfuehrung": [
+    "Test und Kriterien vorab bekanntgeben (Strecke, Zeit, Bewertungsbogen)",
+    "Ablauf organisieren: Messstationen, Zeitnahme, Beobachtungspaare",
+    "Test durchführen, Ergebnisse festhalten",
+    "Ergebnisse mit Kriterien oder dem eigenen Vorwert vergleichen und kurz rückmelden"
   ],
   "kernkomponente": [
     {
@@ -113,17 +112,23 @@
       "name": "Objektive Messung oder Bewertungsbogen statt Eindruck"
     }
   ],
+  "material": [
+    "Stoppuhr oder Maßband",
+    "Bewertungsbogen",
+    "Ergebnisliste"
+  ],
+  "variante": [],
+  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "qualitaetsrisiko": [
     "Nur die absolute Leistung zählt, der individuelle Fortschritt nicht",
     "Test ohne vorheriges Üben"
   ],
-  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "evidenz": [
     {
       "grad": "B",
+      "evidenzBezug": "prinzip",
       "befund": "Standardisierte motorische Tests (z. B. Deutscher Motorik-Test) messen Ausdauer, Kraft und Koordination reliabel.",
       "quelle": "Bös et al. 2009 (Deutscher Motorik-Test 6–18)",
-      "evidenzBezug": "prinzip",
       "geltung": "Schulsport Primar bis Sek II",
       "umstritten": "Benotung allein nach Normwerten benachteiligt körperlich weniger leistungsfähige Lernende"
     }
@@ -143,19 +148,5 @@
   "plot": {
     "x": 0.85,
     "y": 1.1
-  },
-  "lernzielniveau": [
-    "erinnern",
-    "anwenden"
-  ],
-  "dqr": [
-    "dqr-1",
-    "dqr-2",
-    "dqr-3",
-    "dqr-4",
-    "dqr-5",
-    "dqr-6",
-    "dqr-7"
-  ],
-  "betreuungshinweis": "Aufwärmen sicherstellen, Belastungsgrenzen und gesundheitliche Einschränkungen berücksichtigen."
+  }
 }
