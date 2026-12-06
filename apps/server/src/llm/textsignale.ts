@@ -137,6 +137,8 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
     let inferred: string | undefined;
     if (/\b(?:diskutier\w*|debattier\w*|argumentier\w*|dilemma\w*|stellung\s+bezieh\w*|pro\s+und\s+contra|kontrovers\w*|bewerten|beurteilen|streit\s+schlichten|ethisch\w*\s+(?:frage|konflikt|urteil))\b/i.test(t)) {
       inferred = 'urteilen';
+    } else if (/\b(?:sägen|anreißen|feilen|löten|bohren|schweißen|hobeln|nähen|kochen|backen|knoten\s+und\s+stiche|turnen|klettern|balancieren|schwimmen|dribbeln|passen\s+und\s+fangen|werfen\s+und\s+fangen)\b/i.test(t) && isPhysContext) {
+      inferred = 'bewegung';
     } else if (/\b(?:experiment\w*|versuch\w*\s+(?:durchführen|planen|bauen)|hypothese\w*|forschend\w*|forschungsfrage|phänomen\w*\s+untersuch\w*)\b/i.test(t) && !/\blaplace|zufallsversuch\b/i.test(t)) {
       inferred = 'problemloesen';
     } else if (/\b(?:kundengespräch|beratungsgespräch|verkaufsgespräch|bewerbungsgespräch|konfliktgespräch|aufklärungsgespräch|lernfeld|arbeitsauftrag|fallbearbeitung|fallbesprechung|rollenspiel|dialoge?\s+(?:üben|führen|spielen)|patienten\s+aufklären)\b/i.test(t)) {
@@ -145,8 +147,10 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
       inferred = 'gestalten';
     } else if (/\b(?:vokabel\w*|wortschatz|fachbegriffe\s+(?:lernen|merken|wiederholen|abrufen)|auswendig|einprägen)\b/i.test(t)) {
       inferred = 'fakten';
-    } else if (/\b(?:üben|einüben|trainier\w*|festigen|automatisier\w*|wiederholen\s+vor|rechenverfahren|schriftliche\s+(?:addition|subtraktion|multiplikation|division)|rechtschreibung|einmaleins|leseflüssigkeit)\b/i.test(t) && fb !== 'gesellschaft') {
+    } else if (/\b(?:üben|einüben|trainier\w*|festigen|automatisier\w*|wiederholen\s+vor|rechenverfahren|prozentrechnung|bruchrechnung|dreisatz|gleichungen\s+lösen|formale\w*\s+(?:aussagen)?logik|mediation|sprachmittlung|schriftliche\s+(?:addition|subtraktion|multiplikation|division)|rechtschreibung|einmaleins|leseflüssigkeit|einkaufen\s+mit\s+bargeld)\b/i.test(t) && fb !== 'gesellschaft') {
       inferred = 'prozeduren';
+    } else if (/\b(?:unterscheiden|verwechslungsgefahr|funktionsweise|aufbau\s+von|zusammenhang\s+zwischen|erkunden\s+und\s+verstehen|entdecken\s+und\s+überprüfen|spiegelachsen|symmetrie|instrumentenkunde)\b/i.test(t)) {
+      inferred = 'konzepte';
     } else if (extZielart?.length) {
       const isHandlungContext = e.stufe === 'berufsbildung' || e.stufe === 'erwachsenenbildung' || fb === 'beruf-praxis' || fb === 'sprachen';
       const allowedByFb = (code: string): boolean => {
@@ -155,15 +159,18 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
         if (fb === 'gesellschaft' && (code === 'prozeduren' || code === 'fakten')) return false;
         if (fb === 'aesthetik' && (code === 'prozeduren' || code === 'fakten')) return false;
         if (fb === 'nawi-technik' && code === 'fakten') return false;
+        if (fb === 'mathe-informatik' && code === 'urteilen') return false;
         return true;
       };
       const filtered = extZielart.filter(([code]) => allowedByFb(code));
       const top = filtered[0];
       const second = filtered[1];
-      const needMargin = top?.[0] === 'fakten' ? 0.018 : 0.004;
-      if (top && (!second || top[1] - second[1] >= needMargin)) {
+      const isStrictZielart = top?.[0] === 'urteilen' || top?.[0] === 'gestalten' || top?.[0] === 'fakten';
+      const needMargin = isStrictZielart ? 0.016 : top?.[0] === 'problemloesen' ? 0.012 : 0.005;
+      const minScore = isStrictZielart ? 0.835 : 0.80;
+      if (top && top[1] >= minScore && (!second || top[1] - second[1] >= needMargin)) {
         inferred = top[0];
-      } else if (top?.[0] === 'fakten' && second && second[1] >= 0.815) {
+      } else if (isStrictZielart && second && second[1] >= 0.815 && second[0] !== 'urteilen' && second[0] !== 'gestalten') {
         inferred = second[0];
       }
     } else if (store.model2vec) {
