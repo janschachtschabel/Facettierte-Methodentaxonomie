@@ -943,7 +943,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // experiment and a lecture with demonstrations are no experiment of the learners.
     [
       'zieltyp',
-      /(?<!gedanken|-)\bexperiment(?!alvorlesung|ell\s+herleit)\w*|\bexperimentell\s+herleit\w*|\bexperimentier\w*|\b(?:schuler|modell|zufalls)versuch\w*|\bversuche?\s+(?:\w+\s+)?(?:durchfuhr|aufbau|plan)\w*|\b(?:spannung|stromstarke|temperatur|dichte|ph-?wert|konzentration)\w*\s+(?:\w+\s+){0,3}(?:messen|bestimmen)\b|\b(?:aufbauen|bauen)\s+und\s+(?:\w+\s+)?messen\b|\btitration\w*|\bals\s+indikator\b|\bmessreihe\w*|\bstromkreis\w*\s+(?:\w+\s+){0,2}bau(?:en|t)\b|\bstofftrenn\w*(?:\s+\S+){0,8}?\s+durchfuhr\w*/,
+      /(?<!gedanken|-)\bexperiment(?!alvorlesung|ell\s+herleit)\w*|\bexperimentell\s+herleit\w*|\bexperimentier\w*|\b(?:schuler|modell|zufalls)versuch\w*|\bversuche?\s+(?:\w+\s+)?(?:durchfuhr|aufbau|plan)\w*|\b(?:spannung|stromstarke|temperatur|dichte|ph-?wert|konzentration)\w*\s+(?:\w+\s+){0,3}(?:messen|bestimmen)\b|\b(?:aufbauen|bauen)\s+und\s+(?:\w+\s+)?messen\b|\btitration\w*|\b(?:temperatur|ph|druck|licht|konzentration|substrat)abhangigkeit\w*|\bals\s+indikator\b|\bmessreihe\w*|\bstromkreis\w*\s+(?:\w+\s+){0,2}bau(?:en|t)\b|\bstofftrenn\w*(?:\s+\S+){0,8}?\s+durchfuhr\w*/,
       () => 'experiment'
     ],
     [
@@ -1092,6 +1092,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const m = re.exec(NEGATION_AWARE.has(feld) ? t : tPos);
       if (m) take(feld, fn(m), m[0].trim());
     });
+    // FMT 4.0: In einer Fremdsprachenstunde sind Erzählen, Diskutieren, Präsentieren oder ein Rollenspiel Sprechanlässe
+    // („Spanisch 7: Wochenendaktivitäten erzählen“, „Französisch: Diskussionsrunde vorbereiten“) – Kette „Sprechen üben“.
+    if (!('zieltyp' in kriterien) && !('zielart' in kriterien)) {
+      const fremdsprache = /(?<!\bauf\s)\b(?:englisch|franzosisch|spanisch|italienisch|russisch|turkisch|chinesisch|polnisch)(?:unterricht|stunde)?\b|\b(?:english|french|spanish)\b/.exec(tPos);
+      const sprechanlass = /\berzahl\w*|\bdiskussionsrunde\w*|\bdiskutier\w*|\bunterhalt(?:en|ung)\b|\bprasentier\w*|\bmundlich\w*|\brollenspiel\w*/.exec(tPos);
+      if (fremdsprache && sprechanlass) take('zieltyp', 'sprechen', `${fremdsprache[0].trim()} + ${sprechanlass[0].trim()}`);
+    }
     // Learning actions (FMT 3.0, F03) the learners themselves carry out, at most two in text order (Lesetest 2026-12-04).
     const handlungen = liesLernhandlungen(tPos);
     if (handlungen[0]) take('handlung', handlungen[0].handlung, handlungen[0].beleg);

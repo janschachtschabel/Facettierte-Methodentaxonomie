@@ -1,0 +1,2500 @@
+{
+  "label": "e2-experiment-sprechen",
+  "stand": "2026-12-06T21:36:05.183Z",
+  "dauer_s": 10.096,
+  "kennzahlen": {
+    "stufe_exakt": "294/294 (100 %)",
+    "fach_erkannt": "292/299",
+    "fachbereich_korrekt": "279/293 (95.2 %)",
+    "zeit_exakt": "297/299",
+    "fehlbesetzt_bleiben": "174/469",
+    "fachfremde_methoden": "12/1588 (0.8 %)",
+    "stufe_ungeeignet_erwartet": 0,
+    "stufenverstoesse_erkannt": 0,
+    "experiment": "15/19",
+    "sprechen": "18/21",
+    "sicherheit": "23/24",
+    "ohne_schrift": "5/7",
+    "zeitdeckung_median": 1,
+    "plaene_unter_85_prozent_zeit": 0,
+    "leere_plaene": 0,
+    "methoden_verschieden": 154
+  },
+  "roh": {
+    "stufe": {
+      "ok": 294,
+      "n": 294
+    },
+    "fach": {
+      "ok": 292,
+      "n": 299
+    },
+    "zeit": {
+      "ok": 297,
+      "n": 299
+    },
+    "fehlbesetzt": {
+      "bleiben": 174,
+      "gesamt": 469
+    },
+    "fachbereich": {
+      "ok": 279,
+      "n": 293
+    },
+    "fachfremd": 12,
+    "methoden": 1588,
+    "stufe_ungeeignet_erwartet": 0,
+    "experiment": {
+      "ok": 15,
+      "n": 19
+    },
+    "sprechen": {
+      "ok": 18,
+      "n": 21
+    },
+    "sicherheit": {
+      "ok": 23,
+      "n": 24
+    },
+    "ohneSchrift": {
+      "ok": 5,
+      "n": 7
+    },
+    "stufenverstoesse": 0
+  },
+  "haeufigste_methoden": [
+    [
+      "blitz-anwendung",
+      120
+    ],
+    [
+      "abrufquiz",
+      111
+    ],
+    [
+      "brain-dump",
+      106
+    ],
+    [
+      "entdeckendes-lernen",
+      51
+    ],
+    [
+      "votum-ei",
+      40
+    ],
+    [
+      "reflexionsprompt",
+      40
+    ],
+    [
+      "vortrag-prompts",
+      40
+    ],
+    [
+      "ampelspiel",
+      36
+    ],
+    [
+      "kooperatives-skript",
+      36
+    ],
+    [
+      "lernen-am-modell",
+      35
+    ],
+    [
+      "live-abstimmung",
+      35
+    ],
+    [
+      "stummer-impuls",
+      34
+    ],
+    [
+      "verschachteltes-ueben",
+      31
+    ],
+    [
+      "partnerarbeit",
+      27
+    ],
+    [
+      "fuenf-finger-feedback",
+      26
+    ]
+  ],
+  "faelle": {
+    "fehlbesetzt": [
+      1,
+      10,
+      11,
+      13,
+      15,
+      16,
+      22,
+      24,
+      26,
+      28,
+      29,
+      30,
+      31,
+      33,
+      37,
+      38,
+      45,
+      47,
+      48,
+      57,
+      60,
+      63,
+      64,
+      67,
+      68,
+      69,
+      71,
+      73,
+      75,
+      76,
+      77,
+      78,
+      81,
+      85,
+      87,
+      88,
+      89,
+      90,
+      91,
+      93,
+      95,
+      97,
+      100,
+      102,
+      103,
+      106,
+      110,
+      112,
+      114,
+      116,
+      117,
+      118,
+      120,
+      126,
+      129,
+      142,
+      148,
+      150,
+      151,
+      152,
+      153,
+      157,
+      159,
+      160,
+      167,
+      169,
+      171,
+      172,
+      174,
+      175,
+      179,
+      181,
+      183,
+      185,
+      186,
+      189,
+      197,
+      198,
+      199,
+      205,
+      217,
+      218,
+      219,
+      220,
+      227,
+      228,
+      232,
+      233,
+      234,
+      237,
+      238,
+      239,
+      240,
+      242,
+      244,
+      247,
+      248,
+      249,
+      251,
+      252,
+      253,
+      257,
+      259,
+      260,
+      262,
+      267,
+      268,
+      269,
+      271,
+      272,
+      275,
+      277,
+      288,
+      290,
+      292,
+      293,
+      294,
+      299
+    ],
+    "ohneSchrift": [
+      27,
+      114
+    ],
+    "experiment": [
+      52,
+      140,
+      219,
+      237
+    ],
+    "sprechen": [
+      75,
+      168,
+      260
+    ],
+    "zeit": [
+      135,
+      264
+    ],
+    "fach": [
+      198,
+      274,
+      275,
+      286,
+      287,
+      288,
+      295
+    ],
+    "sicherheit": [
+      275
+    ],
+    "fachfremd": [
+      27,
+      80,
+      152,
+      185,
+      190,
+      219,
+      223,
+      255,
+      288,
+      295
+    ],
+    "fachbereich_falsch": [
+      49,
+      185,
+      190,
+      212,
+      213,
+      216,
+      219,
+      223
+    ],
+    "fachbereich_fehlt": [
+      198,
+      274,
+      275,
+      286,
+      288,
+      295
+    ]
+  },
+  "plaene": {
+    "1": [
+      "ampelspiel:6",
+      "lehrgespraech:15",
+      "abrufquiz:10",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "brain-dump:0"
+    ],
+    "2": [
+      "ampelspiel:5",
+      "lernen-am-modell:20",
+      "spiral-wiederholung:7",
+      "blitz-anwendung:8",
+      "votum-ei:5",
+      "einzelarbeit-uebung:0"
+    ],
+    "3": [
+      "freihandexperiment:5",
+      "entdeckendes-lernen:22",
+      "egg-race:36",
+      "peer-tutoring:22",
+      "spiral-wiederholung:5",
+      "multiple-choice-test:0"
+    ],
+    "4": [
+      "rosenshine-daily-review:5",
+      "deduktives-erlaeutern:15",
+      "loesungsbeispiele:45",
+      "brain-dump:5",
+      "partnerarbeit:20",
+      "einzelarbeit-uebung:0"
+    ],
+    "5": [
+      "ampelspiel:5",
+      "chorsprechen:7",
+      "lernspiel:19",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "einzelarbeit-uebung:0"
+    ],
+    "6": [
+      "aufwaermen:5",
+      "demonstration-nachmachen:8",
+      "teil-ganz-ueben:18",
+      "spielform-zielspiel:9",
+      "zielscheiben-feedback:5"
+    ],
+    "7": [
+      "gebundene-musik-rhythmus:5",
+      "teil-ganz-ueben:10",
+      "klassenmusizieren:20",
+      "vorfuehrung-rueckmeldung:5",
+      "zwei-sterne-ein-wunsch:5"
+    ],
+    "8": [
+      "stummer-impuls:5",
+      "aktives-zuhoeren:8",
+      "gestaltungsaufgabe-gruppen:65",
+      "zwei-sterne-ein-wunsch:12"
+    ],
+    "9": [
+      "stummer-impuls:5",
+      "storytelling:11",
+      "blitz-anwendung:9",
+      "kompetenzraster-diagnose:20"
+    ],
+    "10": [
+      "abc-liste:5",
+      "lautes-denken:10",
+      "blitz-anwendung:9",
+      "spiral-wiederholung:6",
+      "muendliche-leistungsabfrage:15",
+      "abrufquiz:0"
+    ],
+    "11": [
+      "freihandexperiment:5",
+      "lernen-am-modell:20",
+      "loesungsbeispiele:45",
+      "verschachteltes-ueben:20",
+      "partnerarbeit:0"
+    ],
+    "12": [
+      "erotematik:5",
+      "peer-tutoring:24",
+      "numbered-heads-together:11",
+      "multiple-choice-test:5",
+      "partnerarbeit:0"
+    ],
+    "13": [
+      "vorlesen-lesung:5",
+      "deduktives-erlaeutern:15",
+      "blitz-anwendung:9",
+      "lernspiel:16",
+      "spiral-wiederholung:0"
+    ],
+    "14": [
+      "stummer-impuls:9",
+      "drei-schritt-interview:12",
+      "blitz-anwendung:9",
+      "fuenf-finger-feedback:15"
+    ],
+    "15": [
+      "freihandexperiment:5",
+      "entdeckendes-lernen:22",
+      "egg-race:36",
+      "sketchnotes:22",
+      "brain-dump:5",
+      "eselsbruecken-mnemonik:0"
+    ],
+    "16": [
+      "ampelspiel:5",
+      "lehrfilm-rezeption:15",
+      "peer-tutoring:20",
+      "spiral-wiederholung:5",
+      "einzelarbeit-uebung:0"
+    ],
+    "17": [
+      "stummer-impuls:10",
+      "storytelling:15",
+      "kreatives-schreiben:45",
+      "kompetenzraster-diagnose:20"
+    ],
+    "18": [
+      "rosenshine-daily-review:5",
+      "chorsprechen:7",
+      "lernspiel:19",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "partnerarbeit:0"
+    ],
+    "19": [
+      "stummer-impuls:5",
+      "mind-mapping:24",
+      "gestaltungsaufgabe-gruppen:46",
+      "kwl-methode:15"
+    ],
+    "20": [
+      "aufwaermen:5",
+      "demonstration-nachmachen:8",
+      "teil-ganz-ueben:18",
+      "spielform-zielspiel:9",
+      "cool-down-auswertung:5"
+    ],
+    "21": [
+      "ampelspiel:5",
+      "lernen-am-modell:20",
+      "spiral-wiederholung:7",
+      "blitz-anwendung:8",
+      "votum-ei:5",
+      "zickzack-dialog:0"
+    ],
+    "22": [
+      "tps:5",
+      "entdeckendes-lernen:15",
+      "mathekonferenz:15",
+      "blitz-anwendung:5",
+      "exit-ticket:5"
+    ],
+    "23": [
+      "tps:5",
+      "lautes-denken:10",
+      "peer-tutoring:21",
+      "numbered-heads-together:9",
+      "partnerarbeit:0"
+    ],
+    "24": [
+      "ampelspiel:5",
+      "lernen-am-modell:20",
+      "multiple-choice-test:20",
+      "verschachteltes-ueben:37",
+      "aktives-zuhoeren:8",
+      "brain-dump:0"
+    ],
+    "25": [
+      "ampelspiel:8",
+      "lehrgespraech:15",
+      "spiral-wiederholung:8",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "einzelarbeit-uebung:0"
+    ],
+    "26": [
+      "tps:5",
+      "entdeckendes-lernen:15",
+      "mathekonferenz:15",
+      "blitz-anwendung:5",
+      "brain-dump:5"
+    ],
+    "27": [
+      "vorlesen-lesung:5",
+      "chorsprechen:5",
+      "gebundene-musik-rhythmus:10",
+      "vorfuehrung-rueckmeldung:5",
+      "votum-ei:5"
+    ],
+    "28": [
+      "stummer-impuls:5",
+      "mind-mapping:24",
+      "lernplakat:43",
+      "kompetenzraster-diagnose:18"
+    ],
+    "29": [
+      "aufwaermen:5",
+      "demonstration-nachmachen:15",
+      "stationstraining-bewegung:43",
+      "spielform-zielspiel:22",
+      "cool-down-auswertung:5"
+    ],
+    "30": [
+      "ampelspiel:8",
+      "lehrgespraech:15",
+      "spiral-wiederholung:8",
+      "blitz-anwendung:9",
+      "zielscheiben-feedback:5",
+      "numbered-heads-together:0"
+    ],
+    "31": [
+      "vorlesen-lesung:5",
+      "deduktives-erlaeutern:15",
+      "blitz-anwendung:9",
+      "verschachteltes-ueben:16",
+      "partnerarbeit:0"
+    ],
+    "32": [
+      "stummer-impuls:10",
+      "aktives-zuhoeren:8",
+      "numbered-heads-together:20",
+      "zwei-sterne-ein-wunsch:7",
+      "partnerarbeit:0"
+    ],
+    "33": [
+      "ampelspiel:5",
+      "lehrgespraech:15",
+      "numbered-heads-together:11",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "multiple-choice-test:0"
+    ],
+    "34": [
+      "ampelspiel:10",
+      "darstellungswechsel:30",
+      "multiple-choice-test:20",
+      "blitz-anwendung:11",
+      "reflexionsprompt:10",
+      "brain-dump:0"
+    ],
+    "35": [
+      "ampelspiel:5",
+      "darstellungswechsel:19",
+      "abrufquiz:7",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "lern-bingo:0"
+    ],
+    "36": [
+      "ampelspiel:5",
+      "schneeball-verfahren:20",
+      "brain-dump:7",
+      "blitz-anwendung:8",
+      "votum-ei:5",
+      "spiral-wiederholung:0"
+    ],
+    "37": [
+      "ampelspiel:6",
+      "lehrgespraech:15",
+      "abrufquiz:10",
+      "blitz-anwendung:9",
+      "strukturierte-gruppenreflexion:5",
+      "brain-dump:0"
+    ],
+    "38": [
+      "vier-ecken-methode:10",
+      "induktives-entdecken:45",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "fuenf-finger-feedback:10",
+      "abrufquiz:0"
+    ],
+    "39": [
+      "stummer-impuls:9",
+      "storytelling:15",
+      "blitz-anwendung:9",
+      "zwei-sterne-ein-wunsch:12"
+    ],
+    "40": [
+      "drei-schritt-interview:12",
+      "gruppenpuzzle:45",
+      "lern-bingo:20",
+      "spiral-wiederholung:8",
+      "abrufquiz:0"
+    ],
+    "41": [
+      "freihandexperiment:5",
+      "entdeckendes-lernen:20",
+      "egg-race:35",
+      "modellexperiment:25",
+      "abrufquiz:5",
+      "lern-bingo:0"
+    ],
+    "42": [
+      "ampelspiel:5",
+      "lehrgespraech:15",
+      "einzelarbeit-uebung:11",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "multiple-choice-test:0"
+    ],
+    "43": [
+      "rosenshine-daily-review:5",
+      "demonstration-nachmachen:8",
+      "teil-ganz-ueben:18",
+      "vorfuehrung-rueckmeldung:9",
+      "votum-ei:5"
+    ],
+    "44": [
+      "stummer-impuls:5",
+      "demonstration-nachmachen:15",
+      "gestaltungsaufgabe-gruppen:62",
+      "aktives-zuhoeren:8"
+    ],
+    "45": [
+      "freihandexperiment:5",
+      "tafelbild-entwicklung:10",
+      "blitz-anwendung:5",
+      "klassenrat:25"
+    ],
+    "46": [
+      "ampelspiel:5",
+      "entdeckendes-lernen:15",
+      "darstellungswechsel:15",
+      "blitz-anwendung:5",
+      "abrufquiz:5"
+    ],
+    "47": [
+      "freies-stoebern-leseecke:20",
+      "lernen-am-modell:20",
+      "peer-tutoring:30",
+      "brain-dump:10",
+      "abrufquiz:0"
+    ],
+    "48": [
+      "aufwaermen:5",
+      "demonstration-nachmachen:8",
+      "spielform-zielspiel:18",
+      "vorfuehrung-rueckmeldung:9",
+      "cool-down-auswertung:5"
+    ],
+    "49": [
+      "stummer-impuls:7",
+      "mind-mapping:30",
+      "lernplakat:90",
+      "aktives-zuhoeren:8"
+    ],
+    "50": [
+      "stummer-impuls:10",
+      "partnerarbeit:20",
+      "spiral-wiederholung:8",
+      "zwei-sterne-ein-wunsch:7",
+      "multiple-choice-test:0"
+    ],
+    "51": [
+      "tps:5",
+      "deduktives-erlaeutern:15",
+      "peer-tutoring:20",
+      "einzelarbeit-uebung:5",
+      "feynman-methode:0"
+    ],
+    "52": [
+      "vier-ecken-methode:17",
+      "lernen-am-modell:20",
+      "peer-tutoring:30",
+      "peer-instruction:14",
+      "brain-dump:0"
+    ],
+    "53": [
+      "ampelspiel:5",
+      "vortrag-prompts:19",
+      "abrufquiz:7",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "brain-dump:0"
+    ],
+    "54": [
+      "vier-ecken-methode:10",
+      "gruppenarbeit-klassisch:37",
+      "abrufquiz:10",
+      "standbild:28",
+      "fuenf-finger-feedback:5",
+      "brain-dump:0"
+    ],
+    "55": [
+      "freihandexperiment:5",
+      "kriteriengeleitete-beobachtung:20",
+      "laborfuehrerschein:50",
+      "exit-ticket:5",
+      "abrufquiz:10",
+      "brain-dump:0"
+    ],
+    "56": [
+      "freihandexperiment:5",
+      "versuchsplanung:20",
+      "experiment:38",
+      "versuchsprotokoll:22",
+      "brain-dump:5",
+      "abrufquiz:0"
+    ],
+    "57": [
+      "positionslinie:8",
+      "induktives-entdecken:21",
+      "lernplakat:53",
+      "aktives-zuhoeren:8"
+    ],
+    "58": [
+      "positionslinie:8",
+      "schneeball-verfahren:28",
+      "pro-contra-debatte:44",
+      "blitzlicht:10"
+    ],
+    "59": [
+      "stummer-impuls:10",
+      "darstellungswechsel:30",
+      "scamper:35",
+      "aktives-zuhoeren:8"
+    ],
+    "60": [
+      "impulsreferat:5",
+      "peer-tutoring:25",
+      "abrufquiz:10",
+      "multiple-choice-test:5",
+      "brain-dump:0"
+    ],
+    "61": [
+      "rosenshine-daily-review:8",
+      "chorsprechen:8",
+      "elevator-pitch:10",
+      "blitz-anwendung:9",
+      "reflexionsprompt:10",
+      "abrufquiz:0"
+    ],
+    "62": [
+      "ampelspiel:5",
+      "deduktives-erlaeutern:15",
+      "loesungsbeispiele:20",
+      "einzelarbeit-uebung:5",
+      "brain-dump:0"
+    ],
+    "63": [
+      "concept-cartoon:5",
+      "entdeckendes-lernen:19",
+      "brain-dump:7",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5",
+      "abrufquiz:0"
+    ],
+    "64": [
+      "ampelspiel:7",
+      "entdeckendes-lernen:60",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "abrufquiz:0"
+    ],
+    "65": [
+      "klassenspaziergang:8",
+      "demonstration-nachmachen:15",
+      "stationstraining-bewegung:40",
+      "spielform-zielspiel:22",
+      "cool-down-auswertung:5"
+    ],
+    "66": [
+      "positionslinie:8",
+      "mind-mapping:21",
+      "gestaltungsaufgabe-gruppen:45",
+      "redestabrunde:16"
+    ],
+    "67": [
+      "ampelspiel:5",
+      "entdeckendes-lernen:19",
+      "brain-dump:7",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5",
+      "abrufquiz:0"
+    ],
+    "68": [
+      "stummer-impuls:5",
+      "kooperatives-skript:31",
+      "pro-contra-debatte:46",
+      "aktives-zuhoeren:8"
+    ],
+    "69": [
+      "brainstorming:7",
+      "deduktives-erlaeutern:15",
+      "lerntempo-duett:18",
+      "einzelarbeit-uebung:5",
+      "partnerarbeit:0"
+    ],
+    "70": [
+      "tps:5",
+      "chorsprechen:7",
+      "elevator-pitch:10",
+      "verschachteltes-ueben:18",
+      "zwei-sterne-ein-wunsch:5",
+      "partnerarbeit:0"
+    ],
+    "71": [
+      "vier-ecken-methode:19",
+      "vortrag-prompts:20",
+      "multiple-choice-test:20",
+      "blitz-anwendung:12",
+      "reflexionsprompt:10",
+      "abrufquiz:0"
+    ],
+    "72": [
+      "freihandexperiment:5",
+      "versuchsplanung:20",
+      "experiment:38",
+      "versuchsprotokoll:22",
+      "brain-dump:5",
+      "abrufquiz:0"
+    ],
+    "73": [
+      "vorhersage-aufgabe:5",
+      "entdeckendes-lernen:16",
+      "feynman-methode:10",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5",
+      "abrufquiz:0"
+    ],
+    "74": [
+      "ampelspiel:5",
+      "entdeckendes-lernen:19",
+      "brain-dump:7",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "abrufquiz:0"
+    ],
+    "75": [
+      "concept-cartoon:5",
+      "vortrag-prompts:20",
+      "feynman-methode:20",
+      "lernplakat:40",
+      "reflexionsprompt:5",
+      "brain-dump:0"
+    ],
+    "76": [
+      "live-abstimmung:8",
+      "kooperatives-skript:45",
+      "brain-dump:9",
+      "blitz-anwendung:11",
+      "votum-ei:8",
+      "lern-bingo:0"
+    ],
+    "77": [
+      "concept-cartoon:5",
+      "entdeckendes-lernen:19",
+      "abrufquiz:7",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "feynman-methode:0"
+    ],
+    "78": [
+      "concept-cartoon:5",
+      "entdeckendes-lernen:40",
+      "lerntempo-duett:15",
+      "verschachteltes-ueben:25",
+      "zielscheiben-feedback:5",
+      "abrufquiz:0"
+    ],
+    "79": [
+      "positionslinie:15",
+      "demonstration-nachmachen:15",
+      "transferauftrag-variation:20",
+      "vorfuehrung-rueckmeldung:20",
+      "zielscheiben-feedback:11"
+    ],
+    "80": [
+      "demonstrationsexperiment:10",
+      "kriteriengeleitete-beobachtung:30",
+      "teil-ganz-ueben:25",
+      "transferauftrag-variation:20",
+      "fuenf-finger-feedback:5"
+    ],
+    "81": [
+      "ampelspiel:5",
+      "deduktives-erlaeutern:15",
+      "peer-tutoring:20",
+      "einzelarbeit-uebung:5",
+      "partnerarbeit:0"
+    ],
+    "82": [
+      "entry-ticket:5",
+      "text-exzerpieren:30",
+      "uebung-variation:35",
+      "lern-bingo:20",
+      "brain-dump:0"
+    ],
+    "83": [
+      "stummer-impuls:5",
+      "vortrag-prompts:20",
+      "pro-contra-debatte:55",
+      "strukturierte-gruppenreflexion:10"
+    ],
+    "84": [
+      "concept-cartoon:7",
+      "entdeckendes-lernen:60",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "fuenf-finger-feedback:5",
+      "abrufquiz:0"
+    ],
+    "85": [
+      "positionslinie:13",
+      "vortrag-prompts:20",
+      "standbild:45",
+      "aktives-zuhoeren:8"
+    ],
+    "86": [
+      "brainstorming:7",
+      "entdeckendes-lernen:15",
+      "peer-instruction:9",
+      "blitz-anwendung:9",
+      "abrufquiz:5"
+    ],
+    "87": [
+      "ampelspiel:10",
+      "kooperatives-skript:45",
+      "abrufquiz:10",
+      "blitz-anwendung:10",
+      "one-minute-paper:6",
+      "brain-dump:0"
+    ],
+    "88": [
+      "vier-ecken-methode:10",
+      "kooperatives-skript:37",
+      "abrufquiz:10",
+      "karikatur-bildanalyse:28",
+      "votum-ei:5",
+      "brain-dump:0"
+    ],
+    "89": [
+      "live-abstimmung:5",
+      "text-exzerpieren:15",
+      "peer-tutoring:20",
+      "spiral-wiederholung:5",
+      "brain-dump:0"
+    ],
+    "90": [
+      "freihandexperiment:5",
+      "partnerarbeit:5",
+      "experiment:30",
+      "zwei-sterne-ein-wunsch:5"
+    ],
+    "91": [
+      "live-abstimmung:5",
+      "gruppenarbeit-klassisch:42",
+      "feynman-methode:13",
+      "karikatur-bildanalyse:25",
+      "reflexionsprompt:5",
+      "lern-bingo:0"
+    ],
+    "92": [
+      "stummer-impuls:5",
+      "vortrag-prompts:20",
+      "dynamische-urteilsbildung:50",
+      "kompetenzraster-diagnose:15"
+    ],
+    "93": [
+      "aufwaermen:5",
+      "dauer-intervallmethode:24",
+      "spielform-zielspiel:11",
+      "cool-down-auswertung:5"
+    ],
+    "94": [
+      "rosenshine-daily-review:5",
+      "lautes-denken:11",
+      "uebung-variation:20",
+      "numbered-heads-together:9",
+      "lern-bingo:0"
+    ],
+    "95": [
+      "vorlesen-lesung:5",
+      "tafelbild-entwicklung:20",
+      "peer-tutoring:30",
+      "live-abstimmung:5",
+      "kooperatives-skript:30",
+      "lern-bingo:0"
+    ],
+    "96": [
+      "concept-cartoon:5",
+      "vortrag-prompts:19",
+      "abrufquiz:7",
+      "blitz-anwendung:9",
+      "fuenf-finger-feedback:5",
+      "lern-bingo:0"
+    ],
+    "97": [
+      "live-abstimmung:5",
+      "entdeckendes-lernen:51",
+      "feynman-methode:20",
+      "blitz-anwendung:9",
+      "vorfuehrung-rueckmeldung:5"
+    ],
+    "98": [
+      "brainstorming:7",
+      "entdeckendes-lernen:32",
+      "lernen-am-modell:20",
+      "verschachteltes-ueben:23",
+      "peer-instruction:8"
+    ],
+    "99": [
+      "stummer-impuls:5",
+      "deduktives-erlaeutern:15",
+      "blitz-anwendung:9",
+      "verschachteltes-ueben:16",
+      "partnerarbeit:0"
+    ],
+    "100": [
+      "ampelspiel:5",
+      "vortrag-prompts:19",
+      "abrufquiz:7",
+      "blitz-anwendung:9",
+      "strukturierte-gruppenreflexion:5",
+      "lern-bingo:0"
+    ],
+    "101": [
+      "live-abstimmung:8",
+      "exkursion:120",
+      "votum-ei:7"
+    ],
+    "102": [
+      "clustering-schreiben:5",
+      "kooperatives-skript:25",
+      "abrufquiz:10",
+      "multiple-choice-test:5",
+      "numbered-heads-together:0"
+    ],
+    "103": [
+      "ampelspiel:5",
+      "vortrag-prompts:20",
+      "numbered-heads-together:15",
+      "abrufquiz:5",
+      "brain-dump:0"
+    ],
+    "104": [
+      "positionslinie:8",
+      "lernen-am-modell:20",
+      "strukturierte-kontroverse:49",
+      "selbstevaluation-bogen:13"
+    ],
+    "105": [
+      "brainstorming:7",
+      "entdeckendes-lernen:15",
+      "peer-instruction:9",
+      "blitz-anwendung:9",
+      "exit-ticket:5"
+    ],
+    "106": [
+      "vier-ecken-methode:10",
+      "text-exzerpieren:40",
+      "feynman-methode:20",
+      "blitz-anwendung:9",
+      "reflexionsprompt:10",
+      "abrufquiz:0"
+    ],
+    "107": [
+      "vorhersage-aufgabe:5",
+      "entdeckendes-lernen:19",
+      "abrufquiz:7",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "feynman-methode:0"
+    ],
+    "108": [
+      "ampelspiel:5",
+      "lernen-am-modell:20",
+      "peer-tutoring:30",
+      "verschachteltes-ueben:35",
+      "abrufquiz:0"
+    ],
+    "109": [
+      "freihandexperiment:5",
+      "versuchsplanung:22",
+      "black-box-experiment:36",
+      "versuchsprotokoll:22",
+      "abrufquiz:5",
+      "feynman-methode:0"
+    ],
+    "110": [
+      "stummer-impuls:5",
+      "vortrag-prompts:19",
+      "blitz-anwendung:9",
+      "zielscheiben-feedback:12"
+    ],
+    "111": [
+      "concept-cartoon:5",
+      "entdeckendes-lernen:19",
+      "abrufquiz:7",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5",
+      "brain-dump:0"
+    ],
+    "112": [
+      "kugellager:13",
+      "demonstration-nachmachen:15",
+      "stationstraining-bewegung:45",
+      "vorfuehrung-rueckmeldung:9",
+      "strukturierte-gruppenreflexion:8"
+    ],
+    "113": [
+      "vorhersage-aufgabe:5",
+      "entdeckendes-lernen:47",
+      "concept-mapping:21",
+      "blitz-anwendung:9",
+      "peer-instruction:8"
+    ],
+    "114": [
+      "ampelspiel:10",
+      "kooperatives-skript:45",
+      "peer-tutoring:30",
+      "brain-dump:5",
+      "abrufquiz:0"
+    ],
+    "115": [
+      "vier-ecken-methode:10",
+      "entdeckendes-lernen:33",
+      "abrufquiz:10",
+      "experiment:32",
+      "reflexionsprompt:5",
+      "brain-dump:0"
+    ],
+    "116": [
+      "live-abstimmung:6",
+      "vortrag-prompts:20",
+      "kooperatives-skript:45",
+      "blitz-anwendung:9",
+      "zielscheiben-feedback:10",
+      "lern-bingo:0"
+    ],
+    "117": [
+      "vorlesen-lesung:10",
+      "blitz-anwendung:11",
+      "einzelarbeit-uebung:20",
+      "partnerarbeit:0"
+    ],
+    "118": [
+      "concept-cartoon:5",
+      "mystery-methode:40",
+      "lerntempo-duett:15",
+      "verschachteltes-ueben:25",
+      "votum-ei:5",
+      "abrufquiz:0"
+    ],
+    "119": [
+      "positionslinie:13",
+      "demonstration-nachmachen:15",
+      "teil-ganz-ueben:25",
+      "vorfuehrung-rueckmeldung:18",
+      "strukturierte-gruppenreflexion:10"
+    ],
+    "120": [
+      "positionslinie:8",
+      "entdeckendes-lernen:55",
+      "peer-tutoring:22",
+      "abrufquiz:5",
+      "numbered-heads-together:0"
+    ],
+    "121": [
+      "ampelspiel:5",
+      "mystery-methode:38",
+      "abrufquiz:10",
+      "pro-contra-debatte:32",
+      "votum-ei:5",
+      "brain-dump:0"
+    ],
+    "122": [
+      "freihandexperiment:5",
+      "versuchsplanung:20",
+      "demonstrationsexperiment:10",
+      "blitz-anwendung:5",
+      "brain-dump:5",
+      "abrufquiz:0"
+    ],
+    "123": [
+      "clustering-schreiben:5",
+      "lautes-denken:11",
+      "uebung-variation:20",
+      "numbered-heads-together:9",
+      "abrufquiz:0"
+    ],
+    "124": [
+      "live-abstimmung:8",
+      "vortrag-prompts:20",
+      "kooperatives-skript:45",
+      "blitz-anwendung:9",
+      "votum-ei:8",
+      "lern-bingo:0"
+    ],
+    "125": [
+      "stummer-impuls:6",
+      "vortrag-prompts:20",
+      "blitz-anwendung:9",
+      "strukturierte-gruppenreflexion:10"
+    ],
+    "126": [
+      "brainstorming:7",
+      "lautes-denken:14",
+      "elevator-pitch:10",
+      "blitz-anwendung:9",
+      "fuenf-finger-feedback:5",
+      "brain-dump:0"
+    ],
+    "127": [
+      "ampelspiel:5",
+      "vortrag-prompts:20",
+      "uebung-variation:31",
+      "verschachteltes-ueben:29",
+      "reflexionsprompt:5",
+      "brain-dump:0"
+    ],
+    "128": [
+      "spiral-wiederholung:8",
+      "multiple-choice-test:15",
+      "abrufquiz:10",
+      "brain-dump:10",
+      "exit-ticket:7"
+    ],
+    "129": [
+      "live-abstimmung:5",
+      "gruppenarbeit-klassisch:42",
+      "brain-dump:9",
+      "karikatur-bildanalyse:29",
+      "fuenf-finger-feedback:5",
+      "numbered-heads-together:0"
+    ],
+    "130": [
+      "vorhersage-aufgabe:10",
+      "kooperatives-skript:45",
+      "abrufquiz:10",
+      "blitz-anwendung:9",
+      "fuenf-finger-feedback:10",
+      "brain-dump:0"
+    ],
+    "131": [
+      "ampelspiel:5",
+      "vortrag-prompts:19",
+      "brain-dump:7",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "feynman-methode:0"
+    ],
+    "132": [
+      "aufwaermen:5",
+      "demonstration-nachmachen:8",
+      "teil-ganz-ueben:18",
+      "spielform-zielspiel:9",
+      "cool-down-auswertung:5"
+    ],
+    "133": [
+      "stummer-impuls:5",
+      "entdeckendes-lernen:26",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5"
+    ],
+    "134": [
+      "stummer-impuls:5",
+      "entdeckendes-lernen:32",
+      "dynamische-urteilsbildung:41",
+      "zielscheiben-feedback:12"
+    ],
+    "135": [
+      "ankerfall:15",
+      "selbstorganisiertes-lernen:157",
+      "handlungsorientiertes-projekt:173",
+      "lerntagebuch:15"
+    ],
+    "136": [
+      "concept-cartoon:5",
+      "vortrag-prompts:20",
+      "loesungsbeispiele:38",
+      "abrufquiz:5",
+      "kooperatives-skript:22",
+      "brain-dump:0"
+    ],
+    "137": [
+      "vier-ecken-methode:10",
+      "entdeckendes-lernen:57",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "abrufquiz:0"
+    ],
+    "138": [
+      "vier-ecken-methode:10",
+      "induktives-entdecken:45",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "fuenf-finger-feedback:10",
+      "abrufquiz:0"
+    ],
+    "139": [
+      "live-abstimmung:5",
+      "gruppenarbeit-klassisch:60",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "reflexionsprompt:7",
+      "abrufquiz:0"
+    ],
+    "140": [
+      "vorhersage-aufgabe:5",
+      "lehrervortrag:10",
+      "gruppenarbeit-klassisch:52",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5",
+      "abrufquiz:0"
+    ],
+    "141": [
+      "vier-ecken-methode:10",
+      "darstellungswechsel:30",
+      "abrufquiz:10",
+      "experiment:35",
+      "reflexionsprompt:5",
+      "spiral-wiederholung:0"
+    ],
+    "142": [
+      "aktuelle-stunde:10",
+      "vortrag-prompts:20",
+      "dilemmadiskussion:47",
+      "fuenf-finger-feedback:13"
+    ],
+    "143": [
+      "positionslinie:8",
+      "kooperatives-skript:29",
+      "dynamische-urteilsbildung:41",
+      "zielscheiben-feedback:12"
+    ],
+    "144": [
+      "stummer-impuls:5",
+      "gradual-release:25",
+      "verschachteltes-ueben:40",
+      "kompetenzraster-diagnose:20"
+    ],
+    "145": [
+      "live-abstimmung:5",
+      "induktives-entdecken:38",
+      "lerntempo-duett:15",
+      "verschachteltes-ueben:27",
+      "fuenf-finger-feedback:5",
+      "brain-dump:0"
+    ],
+    "146": [
+      "live-abstimmung:5",
+      "entdeckendes-lernen:58",
+      "feynman-methode:13",
+      "blitz-anwendung:9",
+      "selbstevaluation-bogen:5",
+      "abrufquiz:0"
+    ],
+    "147": [
+      "positionslinie:8",
+      "entdeckendes-lernen:51",
+      "kooperatives-skript:22",
+      "blitz-anwendung:9"
+    ],
+    "148": [
+      "vier-ecken-methode:10",
+      "lernen-am-modell:20",
+      "kooperatives-skript:26",
+      "karikatur-bildanalyse:29",
+      "fuenf-finger-feedback:5",
+      "brain-dump:0"
+    ],
+    "149": [
+      "drei-schritt-interview:12",
+      "gruppenpuzzle:45",
+      "feynman-methode:20",
+      "beobachtungsbogen:13",
+      "partnerarbeit:0"
+    ],
+    "150": [
+      "aufwaermen:10",
+      "stationstraining-bewegung:45",
+      "spielform-zielspiel:30",
+      "zielscheiben-feedback:5"
+    ],
+    "151": [
+      "aktuelle-stunde:10",
+      "vortrag-prompts:20",
+      "dilemmadiskussion:47",
+      "fuenf-finger-feedback:13"
+    ],
+    "152": [
+      "murmelgruppe:5",
+      "kriteriengeleitete-beobachtung:16",
+      "lernen-am-modell:20",
+      "blitz-anwendung:9",
+      "verschachteltes-ueben:40",
+      "partnerarbeit:0"
+    ],
+    "153": [
+      "positionslinie:8",
+      "entdeckendes-lernen:28",
+      "poster-session:45",
+      "kwl-methode:9"
+    ],
+    "154": [
+      "drei-schritt-interview:12",
+      "lernen-am-modell:20",
+      "elevator-pitch:10",
+      "rollenspiel:31",
+      "aktives-zuhoeren:8",
+      "brain-dump:0"
+    ],
+    "155": [
+      "live-abstimmung:5",
+      "text-exzerpieren:19",
+      "abrufquiz:7",
+      "blitz-anwendung:9",
+      "fuenf-finger-feedback:5",
+      "brain-dump:0"
+    ],
+    "156": [
+      "stummer-impuls:5",
+      "drei-schritt-interview:12",
+      "podiumsdiskussion:59",
+      "redestabrunde:14"
+    ],
+    "157": [
+      "live-abstimmung:5",
+      "vortrag-prompts:19",
+      "brain-dump:7",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "feynman-methode:0"
+    ],
+    "158": [
+      "freihandexperiment:5",
+      "versuchsplanung:20",
+      "experiment:38",
+      "versuchsprotokoll:22",
+      "brain-dump:5",
+      "abrufquiz:0"
+    ],
+    "159": [
+      "vier-ecken-methode:10",
+      "entdeckendes-lernen:57",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "feynman-methode:0"
+    ],
+    "160": [
+      "live-abstimmung:5",
+      "lernen-am-modell:20",
+      "abrufquiz:7",
+      "blitz-anwendung:8",
+      "zielscheiben-feedback:5",
+      "partnerarbeit:0"
+    ],
+    "161": [
+      "aktuelle-stunde:10",
+      "vortrag-prompts:20",
+      "dilemmadiskussion:54",
+      "one-minute-paper:6"
+    ],
+    "162": [
+      "stummer-impuls:10",
+      "aktives-zuhoeren:8",
+      "blitz-anwendung:9",
+      "fuenf-finger-feedback:15"
+    ],
+    "163": [
+      "stummer-impuls:5",
+      "lautes-denken:15",
+      "lernplakat:58",
+      "zwei-sterne-ein-wunsch:12"
+    ],
+    "164": [
+      "vorlesen-lesung:5",
+      "kooperatives-skript:45",
+      "peer-tutoring:30",
+      "kompetenzraster-diagnose:10",
+      "brain-dump:0"
+    ],
+    "165": [
+      "positionslinie:8",
+      "kooperatives-skript:27",
+      "tandem-lernen:43",
+      "zwei-sterne-ein-wunsch:12"
+    ],
+    "166": [
+      "aktuelle-stunde:10",
+      "versuchsplanung:45",
+      "induktives-entdecken:26",
+      "blitz-anwendung:9"
+    ],
+    "167": [
+      "vier-ecken-methode:10",
+      "kooperatives-skript:45",
+      "abrufquiz:10",
+      "blitz-anwendung:9",
+      "votum-ei:8",
+      "brain-dump:0"
+    ],
+    "168": [
+      "stummer-impuls:5",
+      "schneeball-verfahren:31",
+      "deliberation:45",
+      "strukturierte-gruppenreflexion:9"
+    ],
+    "169": [
+      "rosenshine-daily-review:5",
+      "kriteriengeleitete-beobachtung:15",
+      "lerntempo-duett:15",
+      "abrufquiz:5",
+      "partnerarbeit:5",
+      "brain-dump:0"
+    ],
+    "170": [
+      "vier-ecken-methode:10",
+      "strukturierte-kontroverse:57",
+      "abrufquiz:10",
+      "lernplakat:53",
+      "reflexionsprompt:5",
+      "brain-dump:0"
+    ],
+    "171": [
+      "stummer-impuls:5",
+      "partnerarbeit:19",
+      "blitz-anwendung:9",
+      "zielscheiben-feedback:12"
+    ],
+    "172": [
+      "vier-ecken-methode:10",
+      "gruppenarbeit-klassisch:56",
+      "abrufquiz:10",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5",
+      "brain-dump:0"
+    ],
+    "173": [
+      "freihandexperiment:5",
+      "entdeckendes-lernen:18",
+      "experiment:40",
+      "versuchsprotokoll:22",
+      "abrufquiz:5",
+      "brain-dump:0"
+    ],
+    "174": [
+      "murmelgruppe:5",
+      "vortrag-prompts:20",
+      "peer-tutoring:15",
+      "zwei-sterne-ein-wunsch:5",
+      "numbered-heads-together:0"
+    ],
+    "175": [
+      "live-abstimmung:5",
+      "entdeckendes-lernen:60",
+      "abrufquiz:10",
+      "blitz-anwendung:9",
+      "reflexionsprompt:6",
+      "brain-dump:0"
+    ],
+    "176": [
+      "klassenspaziergang:10",
+      "demonstration-nachmachen:15",
+      "spielform-zielspiel:30",
+      "vorfuehrung-rueckmeldung:18",
+      "cool-down-auswertung:8"
+    ],
+    "177": [
+      "drei-schritt-interview:12",
+      "lernen-am-modell:20",
+      "elevator-pitch:10",
+      "case-based-learning:43",
+      "votum-ei:5",
+      "numbered-heads-together:0"
+    ],
+    "178": [
+      "concept-cartoon:6",
+      "entdeckendes-lernen:60",
+      "abrufquiz:10",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "brain-dump:0"
+    ],
+    "179": [
+      "live-abstimmung:5",
+      "entdeckendes-lernen:19",
+      "brain-dump:7",
+      "blitz-anwendung:9",
+      "fuenf-finger-feedback:5",
+      "abrufquiz:0"
+    ],
+    "180": [
+      "freihandexperiment:5",
+      "versuchsplanung:22",
+      "black-box-experiment:36",
+      "versuchsprotokoll:22",
+      "brain-dump:5",
+      "abrufquiz:0"
+    ],
+    "181": [
+      "concept-cartoon:10",
+      "thinking-at-the-edge:45",
+      "feynman-methode:20",
+      "blitz-anwendung:9",
+      "one-minute-paper:6",
+      "abrufquiz:0"
+    ],
+    "182": [
+      "concept-cartoon:5",
+      "darstellungswechsel:30",
+      "computerunterstuetztes-lernen:21",
+      "verschachteltes-ueben:29",
+      "reflexionsprompt:5",
+      "feynman-methode:0"
+    ],
+    "183": [
+      "impulsreferat:5",
+      "lautes-denken:11",
+      "peer-tutoring:20",
+      "numbered-heads-together:9",
+      "abrufquiz:0"
+    ],
+    "184": [
+      "stummer-impuls:10",
+      "lernen-am-modell:20",
+      "verschachteltes-ueben:40",
+      "kompetenzraster-diagnose:20"
+    ],
+    "185": [
+      "aktuelle-stunde:15",
+      "gruppenpuzzle:62",
+      "dilemmadiskussion:90",
+      "zielscheiben-feedback:12"
+    ],
+    "186": [
+      "positionslinie:13",
+      "demonstration-nachmachen:15",
+      "praxisauftrag-arbeitsplatz:30",
+      "vorfuehrung-rueckmeldung:15",
+      "votum-ei:8"
+    ],
+    "187": [
+      "drei-schritt-interview:12",
+      "lernen-am-modell:20",
+      "elevator-pitch:10",
+      "rollenspiel:30",
+      "fuenf-finger-feedback:10",
+      "abrufquiz:0"
+    ],
+    "188": [
+      "positionslinie:8",
+      "experiment:34",
+      "vortrag-prompts:20",
+      "lernprodukt-galerie:23",
+      "multiple-choice-test:5"
+    ],
+    "189": [
+      "positionslinie:8",
+      "experiment:65",
+      "gradual-release:25",
+      "exit-ticket:7",
+      "lernvertrag:30"
+    ],
+    "190": [
+      "live-abstimmung:5",
+      "entdeckendes-lernen:38",
+      "brain-dump:9",
+      "experiment:33",
+      "fuenf-finger-feedback:5",
+      "abrufquiz:0"
+    ],
+    "191": [
+      "drei-schritt-interview:12",
+      "lernen-am-modell:20",
+      "elevator-pitch:10",
+      "rollenspiel:30",
+      "reflexionsprompt:10",
+      "numbered-heads-together:0"
+    ],
+    "192": [
+      "rosenshine-daily-review:5",
+      "gradual-release:25",
+      "blitz-anwendung:9",
+      "einzelarbeit-uebung:6",
+      "partnerarbeit:0"
+    ],
+    "193": [
+      "drei-schritt-interview:12",
+      "lernen-am-modell:20",
+      "elevator-pitch:10",
+      "rollenspiel:30",
+      "fuenf-finger-feedback:10",
+      "brain-dump:0"
+    ],
+    "194": [
+      "live-abstimmung:6",
+      "gruppenarbeit-klassisch:60",
+      "abrufquiz:10",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "brain-dump:0"
+    ],
+    "195": [
+      "live-abstimmung:8",
+      "vortrag-prompts:20",
+      "kooperatives-skript:45",
+      "blitz-anwendung:9",
+      "votum-ei:8",
+      "abrufquiz:0"
+    ],
+    "196": [
+      "stummer-impuls:5",
+      "entdeckendes-lernen:31",
+      "loesungsbeispiele:40",
+      "vorfuehrung-rueckmeldung:9",
+      "selbstevaluation-bogen:5"
+    ],
+    "197": [
+      "live-abstimmung:5",
+      "entdeckendes-lernen:19",
+      "brain-dump:7",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "lern-bingo:0"
+    ],
+    "198": [
+      "drei-schritt-interview:12",
+      "lernen-am-modell:20",
+      "elevator-pitch:10",
+      "rollenspiel:30",
+      "kompetenzraster-diagnose:15",
+      "abrufquiz:0"
+    ],
+    "199": [
+      "stummer-impuls:5",
+      "entdeckendes-lernen:15",
+      "demonstration-nachmachen:15",
+      "vorfuehrung-rueckmeldung:5",
+      "reflexionsprompt:5"
+    ],
+    "200": [
+      "positionslinie:8",
+      "entdeckendes-lernen:28",
+      "vier-stufen-methode:40",
+      "vorfuehrung-rueckmeldung:9",
+      "fuenf-finger-feedback:5"
+    ],
+    "201": [
+      "soziometrie-aufstellung:5",
+      "lernen-am-modell:20",
+      "lerntempo-duett:35",
+      "peer-tutoring:30",
+      "lern-bingo:0"
+    ],
+    "202": [
+      "vier-ecken-methode:10",
+      "kooperatives-skript:45",
+      "abrufquiz:10",
+      "blitz-anwendung:9",
+      "votum-ei:8",
+      "brain-dump:0"
+    ],
+    "203": [
+      "positionslinie:8",
+      "vier-stufen-methode:24",
+      "lerntheke:50",
+      "spiral-wiederholung:8",
+      "abrufquiz:0"
+    ],
+    "204": [
+      "impulsreferat:5",
+      "lernen-am-modell:20",
+      "loesungsbeispiele:45",
+      "peer-tutoring:20",
+      "brain-dump:0"
+    ],
+    "205": [
+      "positionslinie:8",
+      "vier-stufen-methode:39",
+      "experiment:80",
+      "aktives-zuhoeren:8"
+    ],
+    "206": [
+      "live-abstimmung:5",
+      "vortrag-prompts:19",
+      "abrufquiz:7",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5",
+      "feynman-methode:0"
+    ],
+    "207": [
+      "live-abstimmung:8",
+      "kooperatives-skript:45",
+      "brain-dump:9",
+      "blitz-anwendung:11",
+      "votum-ei:8",
+      "abrufquiz:0"
+    ],
+    "208": [
+      "live-abstimmung:5",
+      "kooperatives-skript:20",
+      "abrufquiz:7",
+      "blitz-anwendung:8",
+      "zielscheiben-feedback:5",
+      "brain-dump:0"
+    ],
+    "209": [
+      "live-abstimmung:7",
+      "entdeckendes-lernen:60",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "votum-ei:5",
+      "abrufquiz:0"
+    ],
+    "210": [
+      "blitzlicht:5",
+      "lernen-am-modell:20",
+      "blitz-anwendung:9",
+      "lernspiel:11",
+      "partnerarbeit:0"
+    ],
+    "211": [
+      "drei-schritt-interview:12",
+      "lernen-am-modell:20",
+      "elevator-pitch:10",
+      "rollenspiel:30",
+      "fuenf-finger-feedback:10",
+      "brain-dump:0"
+    ],
+    "212": [
+      "vier-ecken-methode:10",
+      "lernen-am-modell:20",
+      "multiple-choice-test:20",
+      "verschachteltes-ueben:35",
+      "votum-ei:5",
+      "zickzack-dialog:0"
+    ],
+    "213": [
+      "blitzlicht:5",
+      "gradual-release:25",
+      "loesungsbeispiele:42",
+      "numbered-heads-together:18",
+      "abrufquiz:0"
+    ],
+    "214": [
+      "clustering-schreiben:5",
+      "entdeckendes-lernen:51",
+      "vergleichende-instruktion:20",
+      "blitz-anwendung:9",
+      "multiple-choice-test:5"
+    ],
+    "215": [
+      "erotematik:5",
+      "vier-stufen-methode:29",
+      "vier-stufen-methode:36",
+      "stegreiftheater:15",
+      "selbstevaluation-bogen:5"
+    ],
+    "216": [
+      "soziometrie-aufstellung:5",
+      "entdeckendes-lernen:51",
+      "vergleichende-instruktion:20",
+      "blitz-anwendung:9",
+      "brain-dump:5"
+    ],
+    "217": [
+      "vier-ecken-methode:10",
+      "entdeckendes-lernen:33",
+      "abrufquiz:10",
+      "experiment:32",
+      "votum-ei:5",
+      "brain-dump:0"
+    ],
+    "218": [
+      "drei-schritt-interview:12",
+      "gruppenpuzzle:45",
+      "lern-bingo:20",
+      "beobachtungsbogen:13",
+      "numbered-heads-together:0"
+    ],
+    "219": [
+      "vier-ecken-methode:10",
+      "vier-stufen-methode:45",
+      "praxisauftrag-arbeitsplatz:30",
+      "vorfuehrung-rueckmeldung:17",
+      "lerntagebuch:20"
+    ],
+    "220": [
+      "abc-liste:5",
+      "gradual-release:25",
+      "loesungsbeispiele:42",
+      "verschachteltes-ueben:18",
+      "brain-dump:0"
+    ],
+    "221": [
+      "tps:5",
+      "lernen-am-modell:20",
+      "elevator-pitch:10",
+      "blitz-anwendung:5",
+      "fuenf-finger-feedback:5",
+      "abrufquiz:0"
+    ],
+    "222": [
+      "stummer-impuls:5",
+      "text-exzerpieren:24",
+      "lernplakat:43",
+      "kompetenzraster-diagnose:18"
+    ],
+    "223": [
+      "methode-66:10",
+      "vortrag-prompts:20",
+      "netzplantechnik-projekt:50",
+      "selbstevaluation-bogen:10"
+    ],
+    "224": [
+      "positionslinie:8",
+      "vier-stufen-methode:24",
+      "lerntheke:40",
+      "peer-tutoring:18",
+      "numbered-heads-together:0"
+    ],
+    "225": [
+      "live-abstimmung:8",
+      "vortrag-prompts:20",
+      "kooperatives-skript:45",
+      "blitz-anwendung:9",
+      "votum-ei:8",
+      "spiral-wiederholung:0"
+    ],
+    "226": [
+      "concept-cartoon:5",
+      "vorlesung-klassisch:20",
+      "vortrag-prompts:42",
+      "blitz-anwendung:5",
+      "live-abstimmung:3",
+      "verschachteltes-ueben:15",
+      "abrufquiz:0"
+    ],
+    "227": [
+      "aktuelle-stunde:10",
+      "schneeball-verfahren:26",
+      "podiumsdiskussion:45",
+      "blitzlicht:9"
+    ],
+    "228": [
+      "concept-cartoon:5",
+      "vorlesung-klassisch:21",
+      "lautes-denken:15",
+      "blitz-anwendung:9",
+      "verschachteltes-ueben:40",
+      "abrufquiz:0"
+    ],
+    "229": [
+      "tps:5",
+      "gradual-release:27",
+      "loesungsbeispiele:40",
+      "verschachteltes-ueben:18",
+      "partnerarbeit:0"
+    ],
+    "230": [
+      "tps:12",
+      "lautes-denken:15",
+      "blitz-anwendung:12",
+      "verschachteltes-ueben:40",
+      "brain-dump:0"
+    ],
+    "231": [
+      "stummer-impuls:5",
+      "entdeckendes-lernen:15",
+      "tps:5",
+      "poster-session:60",
+      "reflexionsprompt:5"
+    ],
+    "232": [
+      "live-abstimmung:5",
+      "vorlesung-klassisch:20",
+      "vortrag-prompts:41",
+      "abrufquiz:10",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5",
+      "brain-dump:0"
+    ],
+    "233": [
+      "concept-cartoon:5",
+      "darstellungswechsel:30",
+      "kooperatives-skript:41",
+      "blitz-anwendung:9",
+      "strukturierte-gruppenreflexion:5",
+      "brain-dump:0"
+    ],
+    "234": [
+      "vbe:25",
+      "vier-stufen-methode:45",
+      "praxisauftrag-arbeitsplatz:30",
+      "transferauftrag-variation:20",
+      "sokratisches-gespraech:45"
+    ],
+    "235": [
+      "vier-ecken-methode:10",
+      "gruppenarbeit-klassisch:37",
+      "abrufquiz:10",
+      "standbild:28",
+      "selbstevaluation-bogen:5",
+      "brain-dump:0"
+    ],
+    "236": [
+      "drei-schritt-interview:12",
+      "lernen-am-modell:33",
+      "elevator-pitch:10",
+      "rollenspiel:30",
+      "strukturierte-gruppenreflexion:5",
+      "brain-dump:0"
+    ],
+    "237": [
+      "methode-66:10",
+      "demonstrationsexperiment:10",
+      "vorlesung-klassisch:46",
+      "vortrag-prompts:15",
+      "blitz-anwendung:9"
+    ],
+    "238": [
+      "vier-ecken-methode:10",
+      "vortrag-prompts:33",
+      "spiral-wiederholung:8",
+      "pro-contra-debatte:34",
+      "strukturierte-gruppenreflexion:5",
+      "abrufquiz:0"
+    ],
+    "239": [
+      "blitzlicht:8",
+      "erklaervideo:25",
+      "blitz-anwendung:9",
+      "verschachteltes-ueben:40",
+      "brain-dump:0"
+    ],
+    "240": [
+      "brainstorming:7",
+      "vortrag-prompts:25",
+      "peer-tutoring:30",
+      "multiple-choice-test:5",
+      "verschachteltes-ueben:23",
+      "abrufquiz:0"
+    ],
+    "241": [
+      "brainstorming:7",
+      "gradual-release:60",
+      "kooperatives-skript:43",
+      "kompetenzraster-checkliste:10",
+      "spiral-wiederholung:0"
+    ],
+    "242": [
+      "entry-ticket:5",
+      "experteninterview:60",
+      "peer-tutoring:20",
+      "brain-dump:5",
+      "abrufquiz:0"
+    ],
+    "243": [
+      "blitzlicht:5",
+      "lernen-am-modell:21",
+      "loesungsbeispiele:34",
+      "verschachteltes-ueben:15",
+      "kompetenzraster-diagnose:15",
+      "partnerarbeit:0"
+    ],
+    "244": [
+      "rosenshine-daily-review:5",
+      "vorlesung-klassisch:22",
+      "vortrag-prompts:45",
+      "abrufquiz:10",
+      "peer-instruction:8",
+      "brain-dump:0"
+    ],
+    "245": [
+      "positionslinie:8",
+      "kooperatives-skript:28",
+      "lernplakat:42",
+      "zielscheiben-feedback:12"
+    ],
+    "246": [
+      "live-abstimmung:9",
+      "text-exzerpieren:40",
+      "brain-dump:10",
+      "blitz-anwendung:12",
+      "reflexionsprompt:10",
+      "abrufquiz:0"
+    ],
+    "247": [
+      "concept-cartoon:5",
+      "productive-failure:60",
+      "multiple-choice-test:20",
+      "lernplakat:45",
+      "zielscheiben-feedback:5",
+      "abrufquiz:0"
+    ],
+    "248": [
+      "vier-ecken-methode:10",
+      "entdeckendes-lernen:60",
+      "kooperatives-skript:42",
+      "poster-session:63",
+      "blitzlicht:5",
+      "zickzack-dialog:0"
+    ],
+    "249": [
+      "freihandexperiment:5",
+      "entdeckendes-lernen:50",
+      "concept-mapping:21",
+      "blitz-anwendung:9",
+      "brain-dump:5"
+    ],
+    "250": [
+      "positionslinie:8",
+      "drei-schritt-interview:12",
+      "strukturierte-kontroverse:57",
+      "kompetenzraster-diagnose:13"
+    ],
+    "251": [
+      "drei-schritt-interview:12",
+      "lernen-am-modell:28",
+      "elevator-pitch:10",
+      "rollenspiel:30",
+      "kompetenzraster-diagnose:10",
+      "partnerarbeit:0"
+    ],
+    "252": [
+      "vorhersage-aufgabe:5",
+      "vorlesung-klassisch:20",
+      "vortrag-prompts:42",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5",
+      "abrufquiz:0"
+    ],
+    "253": [
+      "live-abstimmung:8",
+      "vortrag-prompts:45",
+      "brain-dump:10",
+      "blitz-anwendung:12",
+      "one-minute-paper:6",
+      "abrufquiz:0"
+    ],
+    "254": [
+      "concept-cartoon:5",
+      "entdeckendes-lernen:38",
+      "abrufquiz:10",
+      "pro-contra-debatte:32",
+      "strukturierte-gruppenreflexion:5",
+      "brain-dump:0"
+    ],
+    "255": [
+      "aufwaermen:5",
+      "digitale-messwerterfassung:30",
+      "methodische-uebungsreihe:32",
+      "spielform-zielspiel:15",
+      "vorfuehrung-rueckmeldung:5",
+      "cool-down-auswertung:3"
+    ],
+    "256": [
+      "abrufquiz:10",
+      "verschachteltes-ueben:40",
+      "brain-dump:10",
+      "exit-ticket:7",
+      "reflexionsprompt:10"
+    ],
+    "257": [
+      "abc-liste:12",
+      "lautes-denken:15",
+      "blitz-anwendung:12",
+      "verschachteltes-ueben:40",
+      "abrufquiz:0"
+    ],
+    "258": [
+      "freihandexperiment:5",
+      "lautes-denken:15",
+      "loesungsbeispiele:45",
+      "verschachteltes-ueben:25",
+      "abrufquiz:0"
+    ],
+    "259": [
+      "clustering-schreiben:5",
+      "kooperatives-skript:24",
+      "feynman-methode:11",
+      "exit-ticket:5",
+      "partnerarbeit:0"
+    ],
+    "260": [
+      "live-abstimmung:9",
+      "text-exzerpieren:40",
+      "brain-dump:10",
+      "blitz-anwendung:12",
+      "reflexionsprompt:10",
+      "abrufquiz:0"
+    ],
+    "261": [
+      "advance-organizer:10",
+      "strukturlegetechnik:40",
+      "kooperatives-skript:35",
+      "live-abstimmung:5",
+      "einzelarbeit-uebung:0"
+    ],
+    "262": [
+      "concept-cartoon:5",
+      "entdeckendes-lernen:40",
+      "lerntempo-duett:15",
+      "verschachteltes-ueben:25",
+      "reflexionsprompt:5",
+      "abrufquiz:0"
+    ],
+    "263": [
+      "live-abstimmung:5",
+      "gruppenarbeit-klassisch:42",
+      "abrufquiz:10",
+      "karikatur-bildanalyse:28",
+      "reflexionsprompt:5",
+      "brain-dump:0"
+    ],
+    "264": [
+      "numbered-heads-together:8",
+      "lernen-durch-lehren:222",
+      "gruppenturnier:90",
+      "beobachtungsbogen:10",
+      "feynman-methode:30"
+    ],
+    "265": [
+      "aktuelle-stunde:10",
+      "vortrag-prompts:26",
+      "dilemmadiskussion:45",
+      "zielscheiben-feedback:9"
+    ],
+    "266": [
+      "drei-schritt-interview:12",
+      "lernen-am-modell:33",
+      "elevator-pitch:10",
+      "rollenspiel:30",
+      "zielscheiben-feedback:5",
+      "brain-dump:0"
+    ],
+    "267": [
+      "drei-schritt-interview:12",
+      "kooperatives-skript:45",
+      "elevator-pitch:10",
+      "rollenspiel:30",
+      "peer-assessment:23",
+      "feynman-methode:0"
+    ],
+    "268": [
+      "vorhersage-aufgabe:10",
+      "vortrag-prompts:45",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "zielscheiben-feedback:10",
+      "abrufquiz:0"
+    ],
+    "269": [
+      "positionslinie:13",
+      "demonstration-nachmachen:15",
+      "praxisauftrag-arbeitsplatz:30",
+      "vorfuehrung-rueckmeldung:13",
+      "reflexionsprompt:10"
+    ],
+    "270": [
+      "positionslinie:8",
+      "kooperatives-skript:21",
+      "lernplakat:46",
+      "kriteriales-rubric:15"
+    ],
+    "271": [
+      "vier-ecken-methode:10",
+      "gruppenarbeit-klassisch:46",
+      "abrufquiz:10",
+      "lernplakat:44",
+      "kompetenzraster-checkliste:10",
+      "multiple-choice-test:0"
+    ],
+    "272": [
+      "stummer-impuls:5",
+      "kooperatives-skript:31",
+      "lernplakat:49",
+      "one-minute-paper:5"
+    ],
+    "273": [
+      "ampelspiel:5",
+      "vortrag-prompts:32",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5",
+      "abrufquiz:0"
+    ],
+    "274": [
+      "ampelspiel:10",
+      "lernen-am-modell:45",
+      "einzelarbeit-uebung:20",
+      "blitz-anwendung:9",
+      "zielscheiben-feedback:6",
+      "spiral-wiederholung:0"
+    ],
+    "275": [
+      "ampelspiel:5",
+      "vortrag-prompts:19",
+      "abrufquiz:7",
+      "blitz-anwendung:9",
+      "zielscheiben-feedback:5",
+      "brain-dump:0"
+    ],
+    "276": [
+      "positionslinie:15",
+      "demonstration-nachmachen:15",
+      "transferauftrag-variation:20",
+      "vorfuehrung-rueckmeldung:20",
+      "supervision-gruppe:50"
+    ],
+    "277": [
+      "ampelspiel:10",
+      "kooperatives-skript:45",
+      "abrufquiz:10",
+      "blitz-anwendung:9",
+      "reflexionsprompt:10",
+      "brain-dump:0"
+    ],
+    "278": [
+      "live-abstimmung:8",
+      "kooperatives-skript:45",
+      "abrufquiz:10",
+      "blitz-anwendung:10",
+      "aktives-zuhoeren:8",
+      "brain-dump:0"
+    ],
+    "279": [
+      "vier-ecken-methode:10",
+      "entdeckendes-lernen:53",
+      "feynman-methode:13",
+      "blitz-anwendung:9",
+      "selbstevaluation-bogen:5",
+      "numbered-heads-together:0"
+    ],
+    "280": [
+      "ampelspiel:5",
+      "vortrag-prompts:32",
+      "brain-dump:9",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5",
+      "abrufquiz:0"
+    ],
+    "281": [
+      "drei-schritt-interview:12",
+      "lernen-am-modell:33",
+      "elevator-pitch:10",
+      "rollenspiel:30",
+      "blitzlicht:5",
+      "abrufquiz:0"
+    ],
+    "282": [
+      "soziometrie-aufstellung:5",
+      "vier-stufen-methode:17",
+      "praxisauftrag-arbeitsplatz:24",
+      "vorfuehrung-rueckmeldung:9",
+      "reflexionsprompt:5"
+    ],
+    "283": [
+      "soziometrie-aufstellung:5",
+      "lernen-am-modell:36",
+      "blitz-anwendung:9",
+      "verschachteltes-ueben:40",
+      "einzelarbeit-uebung:0"
+    ],
+    "284": [
+      "drei-schritt-interview:12",
+      "lernen-am-modell:45",
+      "elevator-pitch:10",
+      "rollenspiel:31",
+      "reflexionsprompt:10",
+      "brain-dump:0"
+    ],
+    "285": [
+      "aufwaermen:5",
+      "stationstraining-bewegung:41",
+      "vorfuehrung-rueckmeldung:9",
+      "cool-down-auswertung:5"
+    ],
+    "286": [
+      "blitzlicht:5",
+      "lernen-am-modell:20",
+      "blitz-anwendung:9",
+      "lernspiel:11",
+      "partnerarbeit:0"
+    ],
+    "287": [
+      "entry-ticket:5",
+      "lernen-am-modell:20",
+      "blitz-anwendung:9",
+      "numbered-heads-together:11",
+      "partnerarbeit:0"
+    ],
+    "288": [
+      "entry-ticket:5",
+      "induktives-entdecken:45",
+      "lerntempo-duett:35",
+      "multiple-choice-test:5",
+      "feynman-methode:0"
+    ],
+    "289": [
+      "ampelspiel:5",
+      "entdeckendes-lernen:19",
+      "brain-dump:7",
+      "blitz-anwendung:9",
+      "zielscheiben-feedback:5",
+      "lern-bingo:0"
+    ],
+    "290": [
+      "live-abstimmung:5",
+      "entdeckendes-lernen:19",
+      "brain-dump:7",
+      "blitz-anwendung:9",
+      "fuenf-finger-feedback:5",
+      "abrufquiz:0"
+    ],
+    "291": [
+      "positionslinie:8",
+      "kooperatives-skript:28",
+      "strukturierte-kontroverse:45",
+      "fuenf-finger-feedback:9"
+    ],
+    "292": [
+      "ampelspiel:10",
+      "kooperatives-skript:45",
+      "abrufquiz:10",
+      "blitz-anwendung:9",
+      "reflexionsprompt:10",
+      "brain-dump:0"
+    ],
+    "293": [
+      "stummer-impuls:5",
+      "darstellungswechsel:15",
+      "scamper:20",
+      "selbstevaluation-bogen:5"
+    ],
+    "294": [
+      "vorlesen-lesung:5",
+      "deduktives-erlaeutern:15",
+      "blitz-anwendung:9",
+      "verschachteltes-ueben:16",
+      "einzelarbeit-uebung:0"
+    ],
+    "295": [
+      "tps:10",
+      "drei-schritt-interview:10",
+      "numbered-heads-together:10",
+      "peer-instruction:10",
+      "beobachtungsbogen:10"
+    ],
+    "296": [
+      "stummer-impuls:5",
+      "storytelling:11",
+      "blitz-anwendung:9",
+      "kompetenzraster-diagnose:20"
+    ],
+    "297": [
+      "vorhersage-aufgabe:5",
+      "vortrag-prompts:19",
+      "abrufquiz:7",
+      "blitz-anwendung:9",
+      "reflexionsprompt:5",
+      "brain-dump:0"
+    ],
+    "298": [
+      "brainstorming:7",
+      "kooperatives-skript:24",
+      "brain-dump:9",
+      "exit-ticket:5",
+      "numbered-heads-together:0"
+    ],
+    "299": [
+      "positionslinie:8",
+      "text-exzerpieren:28",
+      "dynamische-urteilsbildung:41",
+      "fuenf-finger-feedback:13"
+    ],
+    "300": [
+      "concept-cartoon:5",
+      "planspiel-simulation-computer:23",
+      "einzelarbeit-uebung:9",
+      "verschachteltes-ueben:18",
+      "reflexionsprompt:5",
+      "brain-dump:0"
+    ]
+  }
+}
