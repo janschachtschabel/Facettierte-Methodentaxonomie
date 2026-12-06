@@ -1,0 +1,1981 @@
+{
+  "schema_version": "4.0.0",
+  "hinweis": "Ablaufmuster der FMT 4.0. Die 16 aktiven Muster entsprechen Schritt für Schritt data/ketten.json (Test: packages/fmt-core/test/fmt4/register.test.ts). soll_4_0 nennt geplante Änderungen beim Umbau des Planers; Muster mit status entwurf wirken noch nicht.",
+  "regeln": {
+    "pflichtereignisse": "Pflichtereignisse werden bei Zeitmangel zusammengelegt oder als partial_of_pattern markiert, nie gestrichen.",
+    "zeitklassen": [
+      "instructional_time",
+      "transition_buffer",
+      "unallocated_time"
+    ],
+    "zeitdeckung": "≥ 90 % des Budgets geplant; Rest ausdrücklich als Puffer oder Lücke ausgewiesen.",
+    "rahmenmuster": "Modalitäts-, Lernort-, Spiel- und Integrationsrahmen umschließen ein Kernmuster über die Kompositionsoperatoren sequenz, schachtelung, parallel, wiederkehr."
+  },
+  "muster": [
+    {
+      "id": "sequence.concept_building",
+      "label": "Konzept aufbauen und vernetzen",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette konzeptaufbau)",
+      "kette_2_1": "konzeptaufbau",
+      "zielart": [
+        "konzepte"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "k1",
+          "label": "Vorwissen und Fehlvorstellungen sichtbar machen",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "fehlvorstellungen-sichtbar",
+          "rolle": "rand",
+          "zeitanteil": 12,
+          "pflicht": true
+        },
+        {
+          "id": "k2",
+          "label": "Konzept generieren oder darbieten und sichern",
+          "funktionen": [
+            "verstehen"
+          ],
+          "erzeugt": "konzept-gesichert",
+          "rolle": "haupt",
+          "zeitanteil": 35,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte"
+          ]
+        },
+        {
+          "id": "k3",
+          "label": "Konsolidieren",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "sicherung",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte"
+          ]
+        },
+        {
+          "id": "k4",
+          "label": "Transfer",
+          "funktionen": [
+            "anwendung",
+            "problemloesen"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 28,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte"
+          ]
+        },
+        {
+          "id": "k5",
+          "label": "Reflexion",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        }
+      ],
+      "nachweis": {
+        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+      },
+      "soll_4_0": [
+        "Beispiele und Gegenbeispiele als Pflichtereignis"
+      ],
+      "varianten": [
+        "anschaulich (Phänomen → Begriff)",
+        "genetisch"
+      ]
+    },
+    {
+      "id": "sequence.procedure_skill",
+      "label": "Verfahren erwerben und festigen",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette prozedur)",
+      "kette_2_1": "prozedur",
+      "zielart": [
+        "prozeduren"
+      ],
+      "ansatz": [
+        "uebung"
+      ],
+      "ereignisse": [
+        {
+          "id": "p1",
+          "label": "Vorwissen aktivieren",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        },
+        {
+          "id": "p2",
+          "label": "Modellieren und erklären",
+          "funktionen": [
+            "erwerb"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren"
+          ]
+        },
+        {
+          "id": "p3",
+          "label": "Geleitete, dann selbstständige Übung",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "prozedur-gelaeufig",
+          "rolle": "haupt",
+          "zeitanteil": 45,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren"
+          ]
+        },
+        {
+          "id": "p4",
+          "label": "Verteilt und verschachtelt wiederholen",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "sicherung",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren"
+          ]
+        }
+      ],
+      "nachweis": {
+        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+      },
+      "soll_4_0": [
+        "doppelte Konsolidierung auflösen"
+      ],
+      "varianten": [
+        "arbeitsplatzbezogen (Vier-Stufen-Methode)"
+      ],
+      "relatedMatch": [
+        "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-4",
+        "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-5"
+      ]
+    },
+    {
+      "id": "sequence.general_problem_solving",
+      "label": "Wohldefinierte Probleme lösen",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette problemloesen)",
+      "kette_2_1": "problemloesen",
+      "zielart": [
+        "problemloesen"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "q1",
+          "label": "Problem erschließen",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "problem-erschlossen",
+          "rolle": "rand",
+          "zeitanteil": 12,
+          "pflicht": true
+        },
+        {
+          "id": "q2",
+          "label": "Lösungsversuche",
+          "funktionen": [
+            "problemloesen"
+          ],
+          "erzeugt": "loesungsversuche",
+          "rolle": "haupt",
+          "zeitanteil": 33,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "prozeduren"
+          ]
+        },
+        {
+          "id": "q3",
+          "label": "Vergleich und Instruktion",
+          "funktionen": [
+            "verstehen"
+          ],
+          "erzeugt": "konzept-gesichert",
+          "rolle": "sicherung",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "prozeduren"
+          ]
+        },
+        {
+          "id": "q4",
+          "label": "Anwendung auf neue Fälle",
+          "funktionen": [
+            "anwendung",
+            "problemloesen"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "prozeduren"
+          ]
+        }
+      ],
+      "nachweis": {
+        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+      },
+      "soll_4_0": [
+        "nur problem.structure well_defined/diagnostic; kein Kreativbonus"
+      ],
+      "varianten": [],
+      "relatedMatch": [
+        "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/33"
+      ]
+    },
+    {
+      "id": "sequence.retrieval_facts",
+      "label": "Fakten erwerben und abrufen",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette faktenwissen)",
+      "kette_2_1": "faktenwissen",
+      "zielart": [
+        "fakten"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "f1",
+          "label": "Vorwissen aktivieren",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 12,
+          "pflicht": true
+        },
+        {
+          "id": "f2",
+          "label": "Erwerb",
+          "funktionen": [
+            "erwerb"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 40,
+          "pflicht": true,
+          "wissensart": [
+            "fakten"
+          ]
+        },
+        {
+          "id": "f3",
+          "label": "Abrufen und verteilt wiederholen",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "sicherung",
+          "zeitanteil": 33,
+          "pflicht": true,
+          "wissensart": [
+            "fakten"
+          ]
+        },
+        {
+          "id": "f4",
+          "label": "Lernstand prüfen",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "nachweis": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "f4"
+      },
+      "soll_4_0": [
+        "verteiltes Abrufen"
+      ],
+      "varianten": [
+        "mobil"
+      ]
+    },
+    {
+      "id": "sequence.inquiry_5e",
+      "label": "Forschend-entdeckend (5E)",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette fuenf-e)",
+      "kette_2_1": "fuenf-e",
+      "zielart": [
+        "konzepte"
+      ],
+      "ansatz": [
+        "forschend"
+      ],
+      "ereignisse": [
+        {
+          "id": "e1",
+          "label": "Engage: Interesse wecken, Vorwissen aktivieren",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        },
+        {
+          "id": "e2",
+          "label": "Explore: eigenständig erkunden",
+          "funktionen": [
+            "problemloesen"
+          ],
+          "erzeugt": "loesungsversuche",
+          "rolle": "haupt",
+          "zeitanteil": 32,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte"
+          ]
+        },
+        {
+          "id": "e3",
+          "label": "Explain: Konzept klären und sichern",
+          "funktionen": [
+            "verstehen"
+          ],
+          "erzeugt": "konzept-gesichert",
+          "rolle": "sicherung",
+          "zeitanteil": 23,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte"
+          ]
+        },
+        {
+          "id": "e4",
+          "label": "Elaborate: auf neue Situationen anwenden",
+          "funktionen": [
+            "anwendung",
+            "problemloesen"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte"
+          ]
+        },
+        {
+          "id": "e5",
+          "label": "Evaluate: Lernstand feststellen",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true,
+          "nachweis": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "e5"
+      },
+      "soll_4_0": [],
+      "varianten": [
+        "entdeckend"
+      ],
+      "closeMatch": [
+        "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-1"
+      ]
+    },
+    {
+      "id": "sequence.problem_based_learning",
+      "label": "Problemorientiertes Lernen (PBL)",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette pbl-siebensprung)",
+      "kette_2_1": "pbl-siebensprung",
+      "zielart": [
+        "problemloesen"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "pbl1",
+          "label": "Authentischen Problemfall erschließen",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "problem-erschlossen",
+          "rolle": "rand",
+          "zeitanteil": 12,
+          "pflicht": true
+        },
+        {
+          "id": "pbl2",
+          "label": "Hypothesen & Lernfragen entwickeln",
+          "funktionen": [
+            "problemloesen"
+          ],
+          "erzeugt": "loesungsversuche",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "prozeduren"
+          ]
+        },
+        {
+          "id": "pbl3",
+          "label": "Synthese & Konzeptsicherung",
+          "funktionen": [
+            "verstehen"
+          ],
+          "erzeugt": "konzept-gesichert",
+          "rolle": "sicherung",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "prozeduren"
+          ]
+        },
+        {
+          "id": "pbl4",
+          "label": "Übertragung auf neuen Problemfall",
+          "funktionen": [
+            "anwendung",
+            "problemloesen"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 23,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "prozeduren"
+          ]
+        },
+        {
+          "id": "pbl5",
+          "label": "Prozess- & Lernreflexion",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        }
+      ],
+      "nachweis": {
+        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+      },
+      "soll_4_0": [
+        "7 Ereignisse: Problem verstehen, Vorwissen/Hypothesen, Lernbedarf, Selbststudium, Synthese, Transfer, Reflexion",
+        "mehrsitzig: Teilsitzung als partial_of_pattern"
+      ],
+      "varianten": [
+        "fallbasiert",
+        "problemorientierte Einzelsitzung"
+      ]
+    },
+    {
+      "id": "sequence.explicit_instruction",
+      "label": "Explizit anleiten und üben",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette direkte-instruktion)",
+      "kette_2_1": "direkte-instruktion",
+      "zielart": [
+        "prozeduren",
+        "konzepte"
+      ],
+      "ansatz": [
+        "instruktion"
+      ],
+      "ereignisse": [
+        {
+          "id": "di1",
+          "label": "Review & Vorwissen aktivieren",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        },
+        {
+          "id": "di2",
+          "label": "Explizit modellieren & erklären",
+          "funktionen": [
+            "erwerb"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "di3",
+          "label": "Geleitete Übung mit Feedback",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "prozedur-gelaeufig",
+          "rolle": "haupt",
+          "zeitanteil": 35,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "di4",
+          "label": "Verständnis & Lernstand prüfen",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "di5",
+          "label": "Selbstständig festigen & verteilt abrufen",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "sicherung",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        }
+      ],
+      "nachweis": {
+        "ereignis": "di4"
+      },
+      "soll_4_0": [],
+      "varianten": [
+        "deduktiv"
+      ]
+    },
+    {
+      "id": "sequence.cooperative_construction",
+      "label": "Kooperativ Wissen konstruieren",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette kooperatives-lernen)",
+      "kette_2_1": "kooperatives-lernen",
+      "zielart": [],
+      "ansatz": [
+        "kooperativ"
+      ],
+      "ereignisse": [
+        {
+          "id": "ko1",
+          "label": "Vorwissen & Perspektiven aktivieren",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 12,
+          "pflicht": true
+        },
+        {
+          "id": "ko2",
+          "label": "Kooperative Erarbeitung (Team/Experten)",
+          "funktionen": [
+            "erwerb",
+            "verstehen"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 50,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "fakten",
+            "prozeduren"
+          ]
+        },
+        {
+          "id": "ko3",
+          "label": "Gegenseitige Konsolidierung & Abruf",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "sicherung",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "fakten",
+            "prozeduren"
+          ]
+        },
+        {
+          "id": "ko4",
+          "label": "Gemeinsame Reflexion & Diagnose",
+          "funktionen": [
+            "diagnose",
+            "metakognition"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "rand",
+          "zeitanteil": 13,
+          "pflicht": true,
+          "nachweis": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "ko4"
+      },
+      "soll_4_0": [
+        "individuelle Sicherung als Pflicht"
+      ],
+      "varianten": [
+        "kollaborativ",
+        "Lernen durch Lehren"
+      ]
+    },
+    {
+      "id": "sequence.creative_production",
+      "label": "Gestalterisch produzieren",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette produktion)",
+      "kette_2_1": "produktion",
+      "zielart": [
+        "gestalten"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "pd1",
+          "label": "Auftrag, Anlass und Kriterien klären",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "problem-erschlossen",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        },
+        {
+          "id": "pd2",
+          "label": "Vorbilder, Muster und Techniken erschließen",
+          "funktionen": [
+            "erwerb",
+            "verstehen"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 22,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "konzepte",
+            "psychomotorik"
+          ]
+        },
+        {
+          "id": "pd3",
+          "label": "Entwerfen und ausarbeiten",
+          "funktionen": [
+            "anwendung",
+            "problemloesen"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 48,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "konzepte",
+            "psychomotorik"
+          ]
+        },
+        {
+          "id": "pd4",
+          "label": "Rückmeldung einholen, überarbeiten und reflektieren",
+          "funktionen": [
+            "metakognition",
+            "diagnose"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "sicherung",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "konzepte",
+            "psychomotorik"
+          ],
+          "nachweis": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "pd4"
+      },
+      "soll_4_0": [
+        "Überarbeitung als Pflicht"
+      ],
+      "varianten": [
+        "sinnlich-ästhetisch (Wahrnehmen als Pflicht)",
+        "peer-gestützt"
+      ]
+    },
+    {
+      "id": "sequence.project_based",
+      "label": "Projektorientiert arbeiten",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette projektlernen)",
+      "kette_2_1": "projektlernen",
+      "zielart": [
+        "gestalten"
+      ],
+      "ansatz": [
+        "offen"
+      ],
+      "ereignisse": [
+        {
+          "id": "pr1",
+          "label": "Projektanlass & Problemstellung klären",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "problem-erschlossen",
+          "rolle": "rand",
+          "zeitanteil": 12,
+          "pflicht": true
+        },
+        {
+          "id": "pr2",
+          "label": "Planung, Recherche & Konzeptsicherung",
+          "funktionen": [
+            "verstehen",
+            "erwerb"
+          ],
+          "erzeugt": "konzept-gesichert",
+          "rolle": "haupt",
+          "zeitanteil": 28,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "prozeduren"
+          ]
+        },
+        {
+          "id": "pr3",
+          "label": "Produktentwicklung, Erprobung & Präsentation",
+          "funktionen": [
+            "anwendung",
+            "problemloesen"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 48,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "prozeduren"
+          ]
+        },
+        {
+          "id": "pr4",
+          "label": "Projekt- & Prozessreflexion",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "rand",
+          "zeitanteil": 12,
+          "pflicht": true
+        }
+      ],
+      "nachweis": {
+        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+      },
+      "soll_4_0": [
+        "Zwischenfeedback und Präsentation als Ereignisse"
+      ],
+      "varianten": [
+        "situationsorientiert",
+        "situiert",
+        "selbstorganisiert (iterativ)"
+      ]
+    },
+    {
+      "id": "sequence.argumentation_judgment",
+      "label": "Argumentieren und urteilen",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette urteilsbildung)",
+      "kette_2_1": "urteilsbildung",
+      "zielart": [
+        "urteilen"
+      ],
+      "ansatz": [
+        "diskurs"
+      ],
+      "ereignisse": [
+        {
+          "id": "u1",
+          "label": "Streitfrage erschließen und erste Position beziehen",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "problem-erschlossen",
+          "rolle": "rand",
+          "zeitanteil": 12,
+          "pflicht": true
+        },
+        {
+          "id": "u2",
+          "label": "Sachwissen und Argumente erarbeiten",
+          "funktionen": [
+            "erwerb",
+            "verstehen"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 28,
+          "pflicht": true,
+          "wissensart": [
+            "einstellungen",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "u3",
+          "label": "Kontrovers diskutieren und abwägen",
+          "funktionen": [
+            "anwendung",
+            "problemloesen",
+            "verstehen"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 45,
+          "pflicht": true,
+          "wissensart": [
+            "einstellungen",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "u4",
+          "label": "Urteil begründen und reflektieren",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "sicherung",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "wissensart": [
+            "einstellungen",
+            "konzepte"
+          ]
+        }
+      ],
+      "nachweis": {
+        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+      },
+      "soll_4_0": [
+        "optionales Ereignis „Handeln planen“ (BNE, transformatives Lernen)"
+      ],
+      "varianten": [
+        "Globales Lernen",
+        "transformativ"
+      ]
+    },
+    {
+      "id": "sequence.psychomotor_skill",
+      "label": "Praktische Fertigkeit erwerben",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette fertigkeit-bewegung)",
+      "kette_2_1": "fertigkeit-bewegung",
+      "zielart": [
+        "bewegung"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "b1",
+          "label": "Einstimmen und Bewegungsvorstellung aktivieren",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 12,
+          "pflicht": true
+        },
+        {
+          "id": "b2",
+          "label": "Vormachen und erklären",
+          "funktionen": [
+            "erwerb"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 18,
+          "pflicht": true,
+          "wissensart": [
+            "psychomotorik"
+          ]
+        },
+        {
+          "id": "b3",
+          "label": "Üben mit Rückmeldung",
+          "funktionen": [
+            "konsolidierung",
+            "anwendung"
+          ],
+          "erzeugt": "prozedur-gelaeufig",
+          "rolle": "haupt",
+          "zeitanteil": 40,
+          "pflicht": true,
+          "wissensart": [
+            "psychomotorik"
+          ]
+        },
+        {
+          "id": "b4",
+          "label": "Anwenden in Spiel-, Gestaltungs- oder Ernstform",
+          "funktionen": [
+            "anwendung",
+            "problemloesen"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "wissensart": [
+            "psychomotorik"
+          ]
+        },
+        {
+          "id": "b5",
+          "label": "Auswerten",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        }
+      ],
+      "nachweis": {
+        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+      },
+      "soll_4_0": [
+        "Sicherheit und Demonstration als Pflicht"
+      ],
+      "varianten": []
+    },
+    {
+      "id": "sequence.conditioning_training",
+      "label": "Konditionelles Training",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette kondition-training)",
+      "kette_2_1": "kondition-training",
+      "zielart": [
+        "kondition"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "t1",
+          "label": "Aufwärmen",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true
+        },
+        {
+          "id": "t2",
+          "label": "Belastung nach Trainingsmethode",
+          "funktionen": [
+            "konsolidierung",
+            "anwendung"
+          ],
+          "erzeugt": "leistung-trainiert",
+          "rolle": "haupt",
+          "zeitanteil": 45,
+          "pflicht": true,
+          "wissensart": [
+            "psychomotorik"
+          ]
+        },
+        {
+          "id": "t3",
+          "label": "Anwenden in Spiel- oder Wettkampfform",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "wissensart": [
+            "psychomotorik"
+          ]
+        },
+        {
+          "id": "t4",
+          "label": "Abwärmen und Belastung auswerten",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true
+        }
+      ],
+      "nachweis": {
+        "luecke": "kein Nachweisereignis – beim Umbau des Planers ergänzen (Constructive Alignment)"
+      },
+      "soll_4_0": [],
+      "varianten": []
+    },
+    {
+      "id": "sequence.vocational_complete_action",
+      "label": "Vollständige berufliche Handlung",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette vollstaendige-handlung)",
+      "kette_2_1": "vollstaendige-handlung",
+      "zielart": [
+        "handlung"
+      ],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "h1",
+          "label": "Auftrag analysieren, informieren",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "problem-erschlossen",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        },
+        {
+          "id": "h2",
+          "label": "Planen und entscheiden",
+          "funktionen": [
+            "problemloesen",
+            "verstehen"
+          ],
+          "erzeugt": "loesungsversuche",
+          "rolle": "haupt",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ]
+        },
+        {
+          "id": "h3",
+          "label": "Ausführen",
+          "funktionen": [
+            "anwendung",
+            "konsolidierung"
+          ],
+          "erzeugt": "prozedur-gelaeufig",
+          "rolle": "haupt",
+          "zeitanteil": 45,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "psychomotorik"
+          ]
+        },
+        {
+          "id": "h4",
+          "label": "Kontrollieren",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "sicherung",
+          "zeitanteil": 13,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "psychomotorik"
+          ],
+          "nachweis": true
+        },
+        {
+          "id": "h5",
+          "label": "Bewerten und reflektieren",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "rand",
+          "zeitanteil": 12,
+          "pflicht": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "h4"
+      },
+      "soll_4_0": [
+        "Planen und Entscheiden getrennt (KMK-Phasen)"
+      ],
+      "varianten": [
+        "arbeitsprozessorientiert"
+      ],
+      "grundlage": "U",
+      "quelle": "KMK 2021: Lernsituationen im Lernfeld; Lernwirksamkeit der Phasenfolge kaum geprüft"
+    },
+    {
+      "id": "sequence.scientific_inquiry",
+      "label": "Naturwissenschaftlich untersuchen",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette experiment)",
+      "kette_2_1": "experiment",
+      "zielart": [],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "x1",
+          "label": "Frage stellen und Vermutung äußern",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "problem-erschlossen",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true,
+          "methoden": [
+            "freihandexperiment",
+            "stummer-impuls"
+          ]
+        },
+        {
+          "id": "x2",
+          "label": "Versuch planen",
+          "funktionen": [
+            "problemloesen",
+            "anwendung"
+          ],
+          "erzeugt": "loesungsversuche",
+          "rolle": "haupt",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "konzepte"
+          ],
+          "methoden": [
+            "versuchsplanung"
+          ]
+        },
+        {
+          "id": "x3",
+          "label": "Durchführen und beobachten",
+          "funktionen": [
+            "anwendung",
+            "problemloesen",
+            "verstehen"
+          ],
+          "erzeugt": "loesungsversuche",
+          "rolle": "haupt",
+          "zeitanteil": 40,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "prozeduren"
+          ],
+          "methoden": [
+            "experiment",
+            "heimexperiment",
+            "digitale-messwerterfassung",
+            "black-box-experiment",
+            "egg-race",
+            "entdeckendes-lernen"
+          ]
+        },
+        {
+          "id": "x4",
+          "label": "Auswerten und deuten",
+          "funktionen": [
+            "verstehen",
+            "anwendung"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "sicherung",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "wissensart": [
+            "konzepte",
+            "prozeduren"
+          ],
+          "methoden": [
+            "messreihe-auswertung",
+            "versuchsprotokoll"
+          ]
+        },
+        {
+          "id": "x5",
+          "label": "Ergebnis sichern und Lernstand prüfen",
+          "funktionen": [
+            "konsolidierung",
+            "diagnose"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true,
+          "nachweis": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "x5"
+      },
+      "soll_4_0": [
+        "evidenzbasierte Schlussfolgerung Pflicht, Hypothese optional"
+      ],
+      "varianten": []
+    },
+    {
+      "id": "sequence.language_communication",
+      "label": "Kommunikativ handeln",
+      "status": "aktiv",
+      "planer": "aktiv (als Kette sprechen)",
+      "kette_2_1": "sprechen",
+      "zielart": [],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "s1",
+          "label": "Situation klären und Redemittel sammeln",
+          "funktionen": [
+            "orientierung",
+            "verstehen"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 12,
+          "pflicht": true,
+          "methoden": [
+            "kugellager",
+            "drei-schritt-interview",
+            "cocktail-party"
+          ]
+        },
+        {
+          "id": "s2",
+          "label": "Vorbild hören und nachsprechen",
+          "funktionen": [
+            "erwerb"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "psychomotorik",
+            "fakten"
+          ],
+          "methoden": [
+            "chorsprechen",
+            "lernen-am-modell"
+          ]
+        },
+        {
+          "id": "s3",
+          "label": "Gelenkt üben",
+          "funktionen": [
+            "konsolidierung",
+            "anwendung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "fakten",
+            "konzepte"
+          ],
+          "methoden": [
+            "zickzack-dialog",
+            "elevator-pitch"
+          ]
+        },
+        {
+          "id": "s4",
+          "label": "Frei anwenden",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true,
+          "wissensart": [
+            "prozeduren",
+            "konzepte",
+            "einstellungen"
+          ],
+          "methoden": [
+            "rollenspiel",
+            "stegreiftheater",
+            "switch-rollentausch",
+            "tandem-lernen",
+            "simulation-globale"
+          ]
+        },
+        {
+          "id": "s5",
+          "label": "Rückmeldung geben und reflektieren",
+          "funktionen": [
+            "metakognition",
+            "diagnose"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "rand",
+          "zeitanteil": 13,
+          "pflicht": true,
+          "nachweis": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "s5"
+      },
+      "soll_4_0": [
+        "auf Sprachhandeln inkl. Mediation erweitern (GER Companion Volume)"
+      ],
+      "varianten": []
+    },
+    {
+      "id": "sequence.text_media_analysis",
+      "label": "Text- und Medienanalyse",
+      "status": "entwurf",
+      "planer": "noch nicht aktiv – Aufnahme in den Planer erst nach Kalibrierung",
+      "kette_2_1": null,
+      "zielart": [],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "tma1",
+          "label": "Kontext und Leitfrage klären",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        },
+        {
+          "id": "tma2",
+          "label": "Erstes Erschließen",
+          "funktionen": [
+            "erwerb"
+          ],
+          "erzeugt": "erstwissen-ungesichert",
+          "rolle": "haupt",
+          "zeitanteil": 20,
+          "pflicht": true
+        },
+        {
+          "id": "tma3",
+          "label": "Analysieren nach Kriterien",
+          "funktionen": [
+            "verstehen"
+          ],
+          "erzeugt": "konzept-gesichert",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true
+        },
+        {
+          "id": "tma4",
+          "label": "Deuten und Urteil begründen",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "haupt",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "tma5",
+          "label": "Ergebnisse sichern und reflektieren",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "tma4"
+      },
+      "soll_4_0": [
+        "Text-, Bild- und Medienanalyse; auch Prüfen von KI-Ausgaben (KMK Digital 2026)"
+      ],
+      "varianten": [
+        "KI-Ausgaben prüfen"
+      ],
+      "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.diagnostic_support",
+      "label": "Diagnostizieren und fördern",
+      "status": "entwurf",
+      "planer": "noch nicht aktiv – Aufnahme in den Planer erst nach Kalibrierung",
+      "kette_2_1": null,
+      "zielart": [],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "dif1",
+          "label": "Lernstand erheben",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "dif2",
+          "label": "Fehler und Bedarf auswerten",
+          "funktionen": [
+            "verstehen"
+          ],
+          "erzeugt": "fehlvorstellungen-sichtbar",
+          "rolle": "haupt",
+          "zeitanteil": 15,
+          "pflicht": true
+        },
+        {
+          "id": "dif3",
+          "label": "Gezielt unterstützen und üben",
+          "funktionen": [
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "haupt",
+          "zeitanteil": 45,
+          "pflicht": true
+        },
+        {
+          "id": "dif4",
+          "label": "Lernfortschritt erneut prüfen",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "sicherung",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "nachweis": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "dif1"
+      },
+      "soll_4_0": [
+        "Diagnose → gezielte Förderung → erneute Prüfung"
+      ],
+      "varianten": [],
+      "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.self_regulated_learning",
+      "label": "Selbstreguliert lernen",
+      "status": "entwurf",
+      "planer": "noch nicht aktiv – Aufnahme in den Planer erst nach Kalibrierung",
+      "kette_2_1": null,
+      "zielart": [],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "srl1",
+          "label": "Ziel setzen",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        },
+        {
+          "id": "srl2",
+          "label": "Vorgehen planen",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": null,
+          "rolle": "haupt",
+          "zeitanteil": 10,
+          "pflicht": true
+        },
+        {
+          "id": "srl3",
+          "label": "Bearbeiten",
+          "funktionen": [
+            "anwendung",
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "haupt",
+          "zeitanteil": 50,
+          "pflicht": true
+        },
+        {
+          "id": "srl4",
+          "label": "Fortschritt überwachen",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "sicherung",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "srl5",
+          "label": "Reflektieren und nächste Schritte festlegen",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "srl4"
+      },
+      "soll_4_0": [
+        "Ziel → Plan → Bearbeitung → Monitoring → Reflexion"
+      ],
+      "varianten": [
+        "reflexiv (Portfolio)",
+        "selbstgesteuert (Lernvertrag)",
+        "biografieorientiert"
+      ],
+      "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.experiential_cycle",
+      "label": "Erfahrung, Reflexion, Transfer",
+      "status": "entwurf",
+      "planer": "noch nicht aktiv – Aufnahme in den Planer erst nach Kalibrierung",
+      "kette_2_1": null,
+      "zielart": [],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "erf1",
+          "label": "Erfahrung machen (Simulation, Praxis, Einsatz)",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "leistung-trainiert",
+          "rolle": "haupt",
+          "zeitanteil": 40,
+          "pflicht": true
+        },
+        {
+          "id": "erf2",
+          "label": "Beobachten und reflektieren (Debriefing)",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "haupt",
+          "zeitanteil": 25,
+          "pflicht": true
+        },
+        {
+          "id": "erf3",
+          "label": "Mit Theorie abgleichen",
+          "funktionen": [
+            "verstehen"
+          ],
+          "erzeugt": "konzept-gesichert",
+          "rolle": "sicherung",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "erf4",
+          "label": "Neue Erprobung planen",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "erf3"
+      },
+      "soll_4_0": [
+        "Kolb-Zyklus als Prozess; Kolb-Lernstile bleiben ausgeschlossen"
+      ],
+      "varianten": [
+        "Simulation/Planspiel",
+        "Praxiseinsatz mit Supervision",
+        "Service Learning",
+        "dual (Lernortwechsel)"
+      ],
+      "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.play_based",
+      "label": "Spielbasiert lernen",
+      "status": "entwurf",
+      "planer": "noch nicht aktiv – Aufnahme in den Planer erst nach Kalibrierung",
+      "kette_2_1": null,
+      "zielart": [],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "spi1",
+          "label": "Spiel rahmen",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "vorwissen-aktiviert",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true
+        },
+        {
+          "id": "spi2",
+          "label": "Spielen",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "leistung-trainiert",
+          "rolle": "haupt",
+          "zeitanteil": 60,
+          "pflicht": true
+        },
+        {
+          "id": "spi3",
+          "label": "Erlebtes versprachlichen und reflektieren",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "sicherung",
+          "zeitanteil": 25,
+          "pflicht": true,
+          "nachweis": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "spi3"
+      },
+      "soll_4_0": [
+        "Elementar und Primar; setzt Bildungsstufe elementar voraus"
+      ],
+      "varianten": [],
+      "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.observe_interpret_respond",
+      "label": "Beobachten, deuten, Angebot anpassen",
+      "status": "entwurf",
+      "planer": "noch nicht aktiv – Aufnahme in den Planer erst nach Kalibrierung",
+      "kette_2_1": null,
+      "zielart": [],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "obs1",
+          "label": "Beobachten",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "obs2",
+          "label": "Interessen und Lernwege deuten",
+          "funktionen": [
+            "verstehen"
+          ],
+          "erzeugt": null,
+          "rolle": "haupt",
+          "zeitanteil": 20,
+          "pflicht": true
+        },
+        {
+          "id": "obs3",
+          "label": "Angebot anpassen",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": null,
+          "rolle": "haupt",
+          "zeitanteil": 30,
+          "pflicht": true
+        },
+        {
+          "id": "obs4",
+          "label": "Dokumentieren (Lerngeschichte)",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "sicherung",
+          "zeitanteil": 20,
+          "pflicht": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "obs1"
+      },
+      "soll_4_0": [
+        "Planungszyklus der Fachkraft (Selbstbildung, Bildungs- und Lerngeschichten), Granularität programme"
+      ],
+      "varianten": [],
+      "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.design_cycle",
+      "label": "Entwerfen, bauen, testen, verbessern",
+      "status": "entwurf",
+      "planer": "noch nicht aktiv – Aufnahme in den Planer erst nach Kalibrierung",
+      "kette_2_1": null,
+      "zielart": [],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "des1",
+          "label": "Anforderungen klären",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": "problem-erschlossen",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        },
+        {
+          "id": "des2",
+          "label": "Entwerfen",
+          "funktionen": [
+            "problemloesen"
+          ],
+          "erzeugt": "loesungsversuche",
+          "rolle": "haupt",
+          "zeitanteil": 20,
+          "pflicht": true
+        },
+        {
+          "id": "des3",
+          "label": "Bauen",
+          "funktionen": [
+            "anwendung"
+          ],
+          "erzeugt": "leistung-trainiert",
+          "rolle": "haupt",
+          "zeitanteil": 35,
+          "pflicht": true
+        },
+        {
+          "id": "des4",
+          "label": "Gegen Kriterien testen",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "sicherung",
+          "zeitanteil": 20,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "des5",
+          "label": "Verbessern und begründen",
+          "funktionen": [
+            "anwendung",
+            "metakognition"
+          ],
+          "erzeugt": "transfer-gezeigt",
+          "rolle": "rand",
+          "zeitanteil": 15,
+          "pflicht": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "des4"
+      },
+      "soll_4_0": [
+        "iterativ; problem.structure design (Werken, Technik, Informatik, Design Thinking)"
+      ],
+      "varianten": [
+        "Design Thinking",
+        "Werkstück"
+      ],
+      "zeitanteile": "Startwerte, nicht kalibriert"
+    },
+    {
+      "id": "sequence.mastery_loop",
+      "label": "Lernbüro-Schleife (Mastery)",
+      "status": "entwurf",
+      "planer": "noch nicht aktiv – Aufnahme in den Planer erst nach Kalibrierung",
+      "kette_2_1": null,
+      "zielart": [],
+      "ansatz": [],
+      "ereignisse": [
+        {
+          "id": "mas1",
+          "label": "Lernstand bestimmen",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "mas2",
+          "label": "Baustein wählen",
+          "funktionen": [
+            "orientierung"
+          ],
+          "erzeugt": null,
+          "rolle": "rand",
+          "zeitanteil": 5,
+          "pflicht": true
+        },
+        {
+          "id": "mas3",
+          "label": "Bearbeiten",
+          "funktionen": [
+            "erwerb",
+            "konsolidierung"
+          ],
+          "erzeugt": "wissen-konsolidiert",
+          "rolle": "haupt",
+          "zeitanteil": 60,
+          "pflicht": true
+        },
+        {
+          "id": "mas4",
+          "label": "Check",
+          "funktionen": [
+            "diagnose"
+          ],
+          "erzeugt": "lernstand-diagnostiziert",
+          "rolle": "sicherung",
+          "zeitanteil": 15,
+          "pflicht": true,
+          "nachweis": true
+        },
+        {
+          "id": "mas5",
+          "label": "Nächsten Baustein festlegen",
+          "funktionen": [
+            "metakognition"
+          ],
+          "erzeugt": "lernen-reflektiert",
+          "rolle": "rand",
+          "zeitanteil": 10,
+          "pflicht": true
+        }
+      ],
+      "nachweis": {
+        "ereignis": "mas1"
+      },
+      "soll_4_0": [
+        "wiederholbar; Wahl bei Lernenden oder System"
+      ],
+      "varianten": [
+        "Lernbüro",
+        "Wochenplan",
+        "adaptiv (systemgesteuert)"
+      ],
+      "zeitanteile": "Startwerte, nicht kalibriert"
+    }
+  ]
+}

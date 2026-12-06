@@ -1,0 +1,121 @@
+{
+  "schema_version": "4.0.0",
+  "hinweis": "Register der Kompetenz-, Qualifikations- und Curriculumrahmen. Grundsatz: keine erfundenen offiziellen Kompetenz-IDs. Ein Lernziel verweist auf einen Rahmen mit frameworkId, Version und – erst nach Import der offiziellen Fassung – auf eine offizielle Kennung. Relationen: addresses, develops, assesses, prerequisite_for; close_match nur nach fachlicher Prüfung. Kein Rahmen wird aus einer Bildungsstufe abgeleitet.",
+  "relationen": ["addresses", "develops", "assesses", "prerequisite_for", "close_match"],
+  "rahmen": [
+    {
+      "id": "framework.kmk_digital",
+      "name": "KMK-Kompetenzrahmen „Bildung in der digitalen Welt“",
+      "herausgeber": "Kultusministerkonferenz",
+      "versionen": [
+        { "version": "2016-12-08", "titel": "Strategie „Bildung in der digitalen Welt“, Kompetenzrahmen mit sechs Bereichen" },
+        { "version": "2026-10-16", "titel": "Aktualisierung im Kontext Künstlicher Intelligenz (2026)", "quelle": "https://www.kmk.org/fileadmin/Dateien/veroeffentlichungen_beschluesse/2026/2026_10_16-KI-Kompetenzrahmen.pdf", "quelle_geprueft": true, "anmerkung": "Die sechs Kompetenzbereiche bleiben erhalten und werden um KI-bezogene Kompetenzen ergänzt." }
+      ],
+      "geltung": "allgemeinbildende Schule, länderübergreifend",
+      "nutzung_im_fmt": "Kompetenzbezug von Lernzielen; Rahmen „KI-gestützt“ im Ansatzregister",
+      "ids_importiert": false
+    },
+    {
+      "id": "framework.kmk_bildungsstandards",
+      "name": "KMK-Bildungsstandards",
+      "herausgeber": "Kultusministerkonferenz / IQB",
+      "geltung": "fach- und abschlussbezogen: Primarbereich (Deutsch, Mathematik), Erster und Mittlerer Schulabschluss, Allgemeine Hochschulreife (u. a. Deutsch, Mathematik, fortgeführte Fremdsprachen, Naturwissenschaften)",
+      "nutzung_im_fmt": "Kompetenzbezug je Fach und Abschluss; nie als eine allgemeine KMK-ID",
+      "quelle": "https://www.kmk.org/themen/qualitaetssicherung-in-schulen/bildungsstandards.html",
+      "quelle_geprueft": false,
+      "ids_importiert": false
+    },
+    {
+      "id": "framework.landeslehrplaene",
+      "name": "Lehr-, Rahmenlehr- und Bildungspläne der 16 Länder",
+      "herausgeber": "Länder",
+      "geltung": "je Land, Fach, Bildungsgang und Version",
+      "nutzung_im_fmt": "Importschnittstelle; Befüllung über die Curriculum-Extraktion, keine vorbefüllten Knoten",
+      "ids_importiert": false
+    },
+    {
+      "id": "framework.kmk_rahmenlehrplaene",
+      "name": "KMK-Rahmenlehrpläne (Lernfelder) der Berufsschule",
+      "herausgeber": "Kultusministerkonferenz",
+      "geltung": "je Ausbildungsberuf",
+      "nutzung_im_fmt": "Lernfeldbezug; begründet Muster sequence.vocational_complete_action",
+      "quelle_geprueft": false,
+      "ids_importiert": false
+    },
+    {
+      "id": "framework.ausbildungsordnungen",
+      "name": "Ausbildungsordnungen und Ausbildungsrahmenpläne",
+      "herausgeber": "Bund / BIBB",
+      "geltung": "je Ausbildungsberuf, betrieblicher Teil",
+      "nutzung_im_fmt": "Bezug betrieblicher Lernsituationen",
+      "quelle_geprueft": false,
+      "ids_importiert": false
+    },
+    {
+      "id": "framework.dqr",
+      "name": "Deutscher Qualifikationsrahmen (DQR)",
+      "herausgeber": "Bund und Länder",
+      "geltung": "Qualifikationen, acht Niveaus",
+      "nutzung_im_fmt": "Nur Kontext einer Anfrage bei ausdrücklicher Nennung oder Bezug eines verifizierten Abschlusses. Keine Methodeneigenschaft, nie aus der Bildungsstufe abgeleitet.",
+      "quelle": "https://www.dqr.de",
+      "quelle_geprueft": false,
+      "ids_importiert": false
+    },
+    {
+      "id": "framework.eqr",
+      "name": "Europäischer Qualifikationsrahmen (EQR)",
+      "herausgeber": "Europäische Union",
+      "geltung": "Qualifikationen, acht Niveaus",
+      "nutzung_im_fmt": "wie DQR",
+      "quelle_geprueft": false,
+      "ids_importiert": false
+    },
+    {
+      "id": "framework.hqr",
+      "name": "Qualifikationsrahmen für deutsche Hochschulabschlüsse (HQR)",
+      "herausgeber": "KMK / HRK",
+      "versionen": [{ "version": "2017" }],
+      "geltung": "Bachelor, Master, Promotion",
+      "nutzung_im_fmt": "Abschlussbezug von Modulzielen; keine Hochstufung einzelner Seminare",
+      "quelle_geprueft": false,
+      "ids_importiert": false
+    },
+    {
+      "id": "framework.cefr",
+      "name": "Gemeinsamer europäischer Referenzrahmen für Sprachen (GER/CEFR) mit Companion Volume",
+      "herausgeber": "Europarat",
+      "geltung": "Sprachkompetenz Pre-A1 bis C2, inkl. Mediation und Online-Interaktion",
+      "nutzung_im_fmt": "Sprachniveau der Lerngruppe (sprachniveau) und Kompetenzbezug in Sprachfächern",
+      "quelle_geprueft": false,
+      "ids_importiert": false
+    },
+    {
+      "id": "framework.isced",
+      "name": "International Standard Classification of Education (ISCED 2011)",
+      "herausgeber": "UNESCO",
+      "geltung": "Bildungsprogramme, Ebenen 0–8",
+      "nutzung_im_fmt": "Programmebene der Anfrage; keine Kompetenzskala",
+      "quelle_geprueft": false,
+      "ids_importiert": false
+    },
+    {
+      "id": "framework.digcompedu",
+      "name": "DigCompEdu – Europäischer Rahmen für die digitale Kompetenz Lehrender",
+      "herausgeber": "Europäische Kommission (JRC)",
+      "versionen": [{ "version": "2017" }],
+      "geltung": "Kompetenzen Lehrender",
+      "nutzung_im_fmt": "Anforderungen an Lehrende einer Methode, nicht Lernziel der Lernenden",
+      "quelle_geprueft": false,
+      "ids_importiert": false
+    },
+    {
+      "id": "framework.orientierungsrahmen_globale_entwicklung",
+      "name": "Orientierungsrahmen für den Lernbereich Globale Entwicklung (BNE)",
+      "herausgeber": "KMK / BMZ",
+      "geltung": "fächerübergreifend; Kompetenzbereiche Erkennen – Bewerten – Handeln",
+      "nutzung_im_fmt": "Bildungsaufgabe „Global (BNE)“ im Ansatzregister",
+      "quelle_geprueft": false,
+      "ids_importiert": false
+    }
+  ]
+}
