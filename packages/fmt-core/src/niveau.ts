@@ -83,8 +83,18 @@ export const SYSTEM_BAENDER: Record<string, Record<string, readonly Anspruchsban
   }
 };
 
-/** Context systems intentionally NOT mapped to the 1..3 task-demand band. */
-export const KONTEXT_NIVEAUSYSTEME = new Set(['dqr', 'ger', 'affektiv_krathwohl', 'dreyfus']);
+/**
+ * Systeme, die bewusst NICHT auf das 1..3-Anspruchsband abgebildet werden,
+ * fachlich getrennt nach Konstrukt (affektive Taxonomie vs. Skill Proficiency vs. Qualifikations-/Sprachkontext).
+ */
+export const AFFEKTIVE_NIVEAUSYSTEME = new Set(['affektiv_krathwohl']);
+export const PROFICIENCY_NIVEAUSYSTEME = new Set(['dreyfus']);
+export const QUALIFIKATIONS_UND_SPRACHSYSTEME = new Set(['dqr', 'ger']);
+export const KONTEXT_NIVEAUSYSTEME = new Set([
+  ...QUALIFIKATIONS_UND_SPRACHSYSTEME,
+  ...AFFEKTIVE_NIVEAUSYSTEME,
+  ...PROFICIENCY_NIVEAUSYSTEME
+]);
 
 /** Typical band span per FMT 3.0 learning action (for plausibility checks only, never hard exclusion). */
 export const HANDLUNG_BAENDER: Record<string, readonly Anspruchsband[]> = {

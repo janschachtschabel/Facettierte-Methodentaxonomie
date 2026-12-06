@@ -1744,30 +1744,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       if (/\b(?:auswendig|reproduzier\w*|abruf\w*|einprag\w*)\b/.test(raw) && bloom.includes('erinnern')) delta -= 0.35;
     }
 
-    // 9. dqr / eqr (Kontext-System 1..8, bewusst NICHT aufs Anspruchsband abgebildet — Entwurf 2026-12-04)
+    // 9. dqr / eqr (Qualifikationsrahmen 1..8 — bewusst NICHT aus bildungsstufe/ISCED abgeleitet!
+    //    Nur wirksam bei expliziter Angabe a.dqr oder expliziter Nennung "DQR/EQR 1..8" im Text.)
     const dqrVals = b.dqr || [];
     if (dqrVals.length) {
       const explicitDqr = list(a.dqr);
       const textDqrMatch = raw ? /\b(?:dqr|eqr)\s*(?:stufe|niveau)?\s*([1-8])\b/.exec(raw) : null;
-      const targetDqr = explicitDqr.length
-        ? explicitDqr
-        : textDqrMatch
-          ? [`dqr-${textDqrMatch[1]}`]
-          : a.bildungsstufe === 'primar'
-            ? ['dqr-1']
-            : a.bildungsstufe === 'sek1'
-              ? ['dqr-2', 'dqr-3']
-              : a.bildungsstufe === 'sek2'
-                ? ['dqr-4']
-                : a.bildungsstufe === 'berufsbildung'
-                  ? ['dqr-3', 'dqr-4', 'dqr-5']
-                  : a.bildungsstufe === 'hochschule'
-                    ? ['dqr-6', 'dqr-7', 'dqr-8']
-                    : a.bildungsstufe === 'erwachsenenbildung'
-                      ? ['dqr-4', 'dqr-5', 'dqr-6']
-                      : [];
+      const targetDqr = explicitDqr.length ? explicitDqr : textDqrMatch ? [`dqr-${textDqrMatch[1]}`] : [];
       if (targetDqr.length) {
-        delta += targetDqr.some((x) => dqrVals.includes(x)) ? -0.25 : 0.45;
+        delta += targetDqr.some((x) => dqrVals.includes(x)) ? -0.3 : 0.45;
       }
     }
 
@@ -1802,18 +1787,32 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
     }
 
-    return Math.round(delta * 100) / 100;
+    // Deckelung gegen Doppelgewichtung korrelierter Soft-Signale (Ausnahme: Sehbehinderung +2.5 bleibt voll wirksam)
+    const clamped = hatSehbedarf ? Math.max(-2.0, Math.min(3.5, delta)) : Math.max(-1.8, Math.min(2.2, delta));
+    return Math.round(clamped * 100) / 100;
   }
 
   /** Creativity technique for problem solving (approach kreativ and learning function problemloesen). */
   const kreativTechnik = (b: Baustein) => (b.ansatz || []).includes('kreativ') && b.lernfunktion.includes('problemloesen');
+  /** Explicit ideation/creativity/design signal in the request or text (Ideation-Gate). */
+  const hatIdeenSignal = () => {
+    const raw = fold(currentRawText || '');
+    return Boolean(raw) && /\b(?:ideen\s+(?:sammeln|finden|entwickeln|generier\w*)|ideenfindung|brainstorming|kreativ\w*|design\s+thinking|innovativ\w*|losungsideen|entwerf\w*)\b/.test(raw);
+  };
   /**
-   * Runde 2, Vorschlag 2: creativity techniques (Bisoziation, Osborn, Provokation) filled steps of any chain; they belong
-   * to chains for problem solving, design or a complete action (planning a work task). A chain without a goal kind counts
-   * as none of them; a named method is a wish.
+   * Runde 2, Vorschlag 2 + Ideation-Gate: creativity techniques (Bisoziation, Osborn, Provokation, Synektik,
+   * Methode 66, Reverse Brainstorming) belong only to design/ideation tasks — NOT to investigative/empirical
+   * or diagnostic problem solving (e.g. physics density experiment or clinical POL) unless ideation is asked for.
    */
-  const kreativNichtHier = () =>
-    currentStepIndex >= 0 && !currentKetteZielarten.some((z) => z === 'problemloesen' || z === 'gestalten' || z === 'handlung');
+  const kreativNichtHier = () => {
+    if (currentStepIndex < 0) return false;
+    if (!currentKetteZielarten.some((z) => z === 'problemloesen' || z === 'gestalten' || z === 'handlung')) return true;
+    // Inside problemloesen (without gestalten), require an explicit ideation/creativity signal
+    if (currentKetteZielarten.includes('problemloesen') && !currentKetteZielarten.includes('gestalten') && !hatIdeenSignal()) {
+      return true;
+    }
+    return false;
+  };
   const kreativFremd = (b: Baustein, genannt: boolean) => !genannt && kreativTechnik(b) && kreativNichtHier();
 
   /** Place of the method in the outside order (1 = first, falling to 0 at the end; 0 when not listed). */

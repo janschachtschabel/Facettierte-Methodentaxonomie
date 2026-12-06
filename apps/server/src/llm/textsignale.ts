@@ -51,7 +51,7 @@ export const E5_SCHWELLEN_STANDARD: Record<string, E5Schwelle> = {
   komplexitaet: { score: 0.86, abstand: 0.01, satzweise: true },
   fachbereich: { score: 0.84, abstand: 0.01 },
   begleitziel: { score: 0.86, abstand: 0.01, satzweise: true },
-  raum: { score: 0.84, abstand: 0.01, satzweise: true },
+  raum: { score: 0.86, abstand: 0.02, satzweise: true },
   handlung: { score: 0.84, abstand: 0.01, satzweise: true },
   weltbezug: { score: 0.86, abstand: 0.01, satzweise: true },
   repraesentation: { score: 0.86, abstand: 0.01, satzweise: true },
@@ -111,6 +111,15 @@ async function felderAusE5(store: CatalogStore, e: TextsignalEingang, ganz: E5An
     const kandidaten = [ganz, ...(s.satzweise ? satz : [])].map((a) => a.werte[schema]).filter((h) => h?.length);
     const best = kandidaten.sort((a, b) => b[0][1] - a[0][1])[0];
     if (!best || best[0][1] < s.score || best[0][1] - (best[1]?.[1] ?? 0) < s.abstand) continue;
+    // Hoersaal-Gate: E5 darf 'hoersaal' nur bei explizitem Raum-/Vorlesungsbeleg setzen (nicht bei Online-Vorlesung oder blossem Hochschulkontext).
+    if (
+      feld === 'raum' &&
+      best[0][0] === 'hoersaal' &&
+      (!/\b(?:hörsaal|hoersaal|auditorium|vorlesungssaal|vorlesung|feste\s+bestuhlung)\b/i.test(e.text) ||
+        /\bonline-?vorlesung\b/i.test(e.text))
+    ) {
+      continue;
+    }
     felder[feld] = typ.get(feld) === 'codes' ? [best[0][0]] : best[0][0];
     treffer[feld] = best[0];
   }
@@ -133,7 +142,10 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
   let zielart: string | undefined;
   if (!e.vorgegeben && !e.gelesen.zielart && !e.gelesen.zieltyp) {
     const fb = e.fachbereich || (e.gelesen.fachbereich as string | undefined) || '';
-    const isPhysContext = fb === 'sport' || /\b(?:sporthalle|hallenbad|schwimm|werkstatt|werkraum|lehrküche|küche|sägen|löten|bohren|feilen|schweißen|nähen|kochen|backen|balancieren|klettern|turnen)\b/i.test(t);
+    const isPhysContext = fb === 'sport' || /\b(?:sporthalle|hallenbad|schwimm|werkstatt|werkraum|lehrküche|küche|sägen|löten|bohren|feilen|schweißen|nähen|kochen|backen|balancieren|klettern|turnen|feuerwehr|knoten\s+und\s+stiche|erste\s+hilfe)\b/i.test(t);
+    const hasProductionPair =
+      /\b(?:eigene[nrs]?\s+)?(?:fabel|brief|erzählung|bericht|essay|geschichte|gedicht|artikel|rede|plakat|poster|bild|zeichnung|zentralperspektive|skizze|collage|modell|prototyp|podcast|video|song|musikstück|standbild\w*|szene|programm|app|code)\b[^.?!]{0,45}\b(?:schreiben|verfassen|zeichnen|skizzieren|malen|gestalten|entwerfen|erstellen|komponier\w*|produzier\w*|drehen|bauen|entwickeln|programmier\w*|inszenier\w*|darstellen)\b/i.test(t) ||
+      /\b(?:schreiben|verfassen|zeichnen|skizzieren|malen|gestalten|entwerfen|erstellen|komponier\w*|produzier\w*|drehen|bauen|entwickeln|programmier\w*|inszenier\w*)\b[^.?!]{0,45}\b(?:eigene[nrs]?\s+)?(?:fabel|brief|erzählung|bericht|essay|geschichte|gedicht|plakat|poster|bild|zeichnung|zentralperspektive|skizze|collage|modell|prototyp|podcast|video|song|musikstück|standbild\w*|szene|programm|app|code)\b/i.test(t);
     let inferred: string | undefined;
     if (/\b(?:diskutier\w*|debattier\w*|argumentier\w*|dilemma\w*|stellung\s+bezieh\w*|pro\s+und\s+contra|kontrovers\w*|bewerten|beurteilen|streit\s+schlichten|ethisch\w*\s+(?:frage|konflikt|urteil))\b/i.test(t)) {
       inferred = 'urteilen';
@@ -143,7 +155,7 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
       inferred = 'problemloesen';
     } else if (/\b(?:kundengespräch|beratungsgespräch|verkaufsgespräch|bewerbungsgespräch|konfliktgespräch|aufklärungsgespräch|lernfeld|arbeitsauftrag|fallbearbeitung|fallbesprechung|rollenspiel|dialoge?\s+(?:üben|führen|spielen)|patienten\s+aufklären)\b/i.test(t)) {
       inferred = 'handlung';
-    } else if (/\b(?:gestalten|basteln|malen|töpfern|drucken|farbmischen|komponier\w*|aufsatz\s+schreiben|geschichte\s+schreiben|gedicht\s+schreiben|plakat\s+erstellen|podcast|video\s+(?:drehen|erstellen|produzieren)|programmier\w*|scratch|app\s+entwickeln|entwerfen)\b/i.test(t)) {
+    } else if (hasProductionPair || /\b(?:gestalten|basteln|malen|töpfern|drucken|farbmischen|komponier\w*|aufsatz\s+schreiben|programmier\w*|scratch|entwerfen)\b/i.test(t)) {
       inferred = 'gestalten';
     } else if (/\b(?:vokabel\w*|wortschatz|fachbegriffe\s+(?:lernen|merken|wiederholen|abrufen)|auswendig|einprägen)\b/i.test(t)) {
       inferred = 'fakten';
