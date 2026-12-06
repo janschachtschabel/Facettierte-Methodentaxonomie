@@ -7,6 +7,7 @@ import {
   QUALIFIKATIONS_UND_SPRACHSYSTEME,
   anspruchsbandAusNiveau
 } from '../src/index.js';
+import { datenschutzHinweis, ohnePersonenangaben } from '../src/datenschutz.js';
 import { loadFmtData } from '../src/load-data.js';
 import path from 'node:path';
 
@@ -147,6 +148,42 @@ describe('Kontrastive Qualitaets- und Konsistenztests (Drittpruefung + loop16)',
         const cap = Math.max(b?.dauerMin ?? 5, Math.round(45 * 0.25));
         expect(letzte.dauerMin).toBeLessThanOrEqual(cap);
       }
+    }
+  });
+
+  it('trennt DaZ als Lernbedingung (Sachunterricht bleibt nawi-technik) von DaZ-Sprachkurs (sprachen)', () => {
+    const sach = matcher.lesen('Sachunterricht 3. Klasse: Wasserkreislauf, 45 min, 22 Kinder, davon 6 DaZ-Kinder.');
+    const dazKurs = matcher.lesen('DaZ-Intensivklasse (Sek I): Wortschatz Einkaufen und Arztbesuch, 90 min.');
+    expect(sach.kriterien.fachbereich).toBe('nawi-technik');
+    expect(dazKurs.kriterien.fachbereich).toBe('sprachen');
+  });
+
+  it('schuetzt personenbezogene Gesundheitsdaten (Name + Diagnose) und liefert Art.-9-Hinweis', () => {
+    const text = 'Mathe 4. Klasse, Bruchrechnung, 45 min, Jonas Müller hat ADHS und LRS.';
+    const hinweis = datenschutzHinweis(text);
+    expect(hinweis).toContain('Art. 9 DSGVO');
+    const bereinigt = ohnePersonenangaben('Bruchrechnung, Jonas Müller hat ADHS');
+    expect(bereinigt).not.toContain('Jonas');
+    expect(bereinigt).not.toContain('Müller');
+  });
+
+  it('behandelt unbekannten Raum als neutral (schliesst keine Methode wegen fehlendem Raum aus)', () => {
+    const ohneRaum = matcher.zuordnen({ modus: 'phase', lernfunktion: ['erwerb'], zeitMin: 45 });
+    expect(ohneRaum.modus).toBe('phase');
+    if (ohneRaum.modus === 'phase') {
+      expect(ohneRaum.vorschlaege.length).toBeGreaterThan(10);
+    }
+  });
+
+  it('vermeidet schriftlastige Kompetenzraster-Diagnoseboegen in einer 1.-Klasse-Stunde ohne Lese-/Schreibkompetenz', () => {
+    const plan = matcher.zuordnen({
+      modus: 'ablauf',
+      text: '1. Klasse Grundschule, 45 min: Schöpfungsgeschichte erleben und gestalten, 18 Kinder.'
+    });
+    expect(plan.modus).toBe('ablauf');
+    if (plan.modus === 'ablauf') {
+      const ids = plan.schritte.map((s) => s.baustein);
+      expect(ids).not.toContain('kompetenzraster-diagnose');
     }
   });
 });
