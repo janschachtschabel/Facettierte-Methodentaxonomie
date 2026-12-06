@@ -122,6 +122,25 @@ const LEADING = /^(?:(?:in|im|für|mit|und|oder|davon|sowie|bei)\b\s*)+/i;
 const LEADING_ABOUT = /^(?:eine[rn]?\s+)?(?:zu[mr]?|über)\s+/i;
 const TRAILING = /(?:\s*\b(?:in|im|für|mit|und|oder|zu|zur|zum|bei|davon|sowie|an|am|der|die|das|den|dem))+\s*$/i;
 
+/**
+ * FMT 4.0: Fachbereich zu jedem Fach-Etikett dieses Lesers. Damit nutzen Kern (Fachbereich) und Server (Fach) dieselbe
+ * Wissensbasis; der Kern greift darauf zurück, wenn weder Fachregel noch OEH-Detektor noch Themenwort einen Fachbereich
+ * liefern. null = fachübergreifend oder ohne eindeutigen Bereich.
+ */
+export const FACHBEREICH_ZU_FACH: Record<string, string | null> = {
+  Mathematik: 'mathe-informatik', Informatik: 'mathe-informatik',
+  Physik: 'nawi-technik', Biologie: 'nawi-technik', Chemie: 'nawi-technik', Sachunterricht: 'nawi-technik', Technik: 'nawi-technik',
+  Deutsch: 'sprachen', Englisch: 'sprachen', Französisch: 'sprachen', Spanisch: 'sprachen', Latein: 'sprachen',
+  'Deutsch als Zweitsprache': 'sprachen', Sprachwissenschaft: 'sprachen',
+  Geschichte: 'gesellschaft', Politik: 'gesellschaft', Geografie: 'gesellschaft', Wirtschaft: 'gesellschaft', 'Ethik / Philosophie': 'gesellschaft',
+  Religion: 'gesellschaft', Recht: 'gesellschaft', Pädagogik: 'gesellschaft', Psychologie: 'gesellschaft', Rechnungswesen: 'gesellschaft',
+  Kunst: 'aesthetik', Musik: 'aesthetik', 'Darstellendes Spiel': 'aesthetik', Werken: 'aesthetik',
+  Sport: 'sport',
+  Pflege: 'beruf-praxis', 'Medizin & Gesundheit': 'beruf-praxis', Körperpflege: 'beruf-praxis', 'Agrar & Biologie': 'beruf-praxis',
+  'Ernährung & Verbraucherbildung': 'beruf-praxis',
+  'Nachhaltigkeit (BNE)': null, 'Kommunikation & Führung': null, 'Wissenschaftliches Arbeiten': null, 'Soziales Lernen': null
+};
+
 export interface SubjectAndTopic {
   fach: string | null;
   thema: string | null;

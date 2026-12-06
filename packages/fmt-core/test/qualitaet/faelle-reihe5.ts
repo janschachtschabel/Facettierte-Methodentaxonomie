@@ -183,8 +183,8 @@ export const REIHE5: Qualitaetsfall[] = [
     id: 's1-mathe-bruch-test',
     text: 'Mathe Klasse 6 Bruchrechnen, schriftlicher Test mit Note, 45 Minuten, 27 Schüler',
     // The graded test is the lesson: the check step gets the main share of the time (Q2) and must use a written check.
-    erwartet: { kriterien: { nachweis: 'schriftlich', bewertet: true }, leistungskontrolle: true, pruefschritt: { anteil: 0.5, nachweis: 'schriftlich' } },
-    bekannt: { pruefschritt: QD2_PRUEFUNG }
+    erwartet: { kriterien: { nachweis: 'schriftlich', bewertet: true }, leistungskontrolle: true, pruefschritt: { anteil: 0.5, nachweis: 'schriftlich' } }
+    // FMT 4.0: Der Prüfschritt besteht inzwischen; die frühere Markierung „bekannt“ (QD2_PRUEFUNG) entfällt.
   },
   {
     id: 's1-mathe-pythagoras-gruppen',

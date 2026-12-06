@@ -39,7 +39,7 @@ import {
 import { KennungIndex } from './kennung.js';
 import { raumBietet, raumFehlt, setztKiEin, ungedeckterBedarf, type BedarfLuecke } from './bedarf.js';
 import { baueSituation, raumKlasse, type Annahme, type Situation } from './situation.js';
-import { extractSubjectAndTopic } from './thema.js';
+import { extractSubjectAndTopic, FACHBEREICH_ZU_FACH } from './thema.js';
 import { RAUM_REGELN } from './raumwoerter.js';
 import { liesBegleitziele } from './begleitziel.js';
 import { waehlePlanungsprofil } from './planungsprofil.js';
@@ -848,9 +848,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['fachbereich', /\bberufsschul\w*|\b(?:lehr|schul)kuche\b|\bberufskolleg\b|\bausbildung\b|\bauszubildende\w*|\bazubis?\b|\blernfeld\w*|\bpflege(?:schule|ausbildung|fachkr\w*|kurs)\b|\bpraxisanleit\w*|\bunterweisung\b|\blehrjahr\b|\w+ausbildung\b|kaufleute|kaufmann|kauffrau|restaurantfach\w*|fachinformatiker|mechatroniker|elektroniker|friseur\w*|\berste[-\s]hilfe\w*|\bmedizin(?!ethik)\w*|\bfeuerwehr\w*|\bnotfallsanitater\w*|\bskills?\s*lab\b|uberbetrieblich\w*/, () => 'beruf-praxis'],
     ['fachbereich', /\bsport(?:unterricht|stunde|verein)?\b|\bschwimmunterricht\b|\byoga\b|\bpilates\b|\bfitnesskurs\b|\bruckenfit\w*|\bruckenschule\w*|\bfunktionsgymnastik\w*/, () => 'sport'],
     ['fachbereich', /\bkunst(?:unterricht)?\b|\bmusik(?:unterricht)?\b|\bdarstellendes\s+spiel\b|\btheater(?:unterricht|-ag)\b|\bwerkunterricht\b|\btextiles\s+gestalten\b|\bwerken\b|\bfotografie\b|\barchitektur\b|\bentwurfsstudio\b/, () => 'aesthetik'],
-    ['fachbereich', /(?<!\b(?:wenig|kaum|kein|keine|geringe[mn]?|sprechen|spricht|ohne)\s)\b(?:deutsch|englisch|franzosisch|spanisch|latein|italienisch|russisch)(?:unterricht|stunde)?\b(?!-)(?!kenntnis)|(?<!\b(?:mit|haben|hat|und|oder|viele|einige|mehrere|wenige|\d+)\s)(?<!,\s)\bda[zf]\b(?!-?\s?(?:kind|schuler|lernend|sus\b|anteil|hintergrund))(?!\s+(?:und|oder)\s)|\bfremdsprach\w*|\blinguisti\w*|\bsprachwissenschaft\w*|\bgermanistik\b|\banglistik\b|\bromanistik\b/, () => 'sprachen'],
-    ['fachbereich', /\bmathe(?:matik)?(?:unterricht|stunde)?\b|\b\w*informatik(?:unterricht)?\b|\bsoftware\s+engineering\b|\bsmartphone-?grundlagen\b|\bki-tools?\b|\bgeometrie\b|\balgebra\b|\beinmaleins\b|\banalysis\b|\blineare\s+algebra\b|\bstatistik\b|\bmaths?\b|\bexcel\b|\btabellenkalkulation\w*/, () => 'mathe-informatik'],
-    ['fachbereich', /\b(?:physik|chemie|biologie|bio)(?:unterricht|stunde)?\b|\bnaturwissenschaft\w*|\bnawi\b|\bsachunterricht\b|\bastronomie\b|\btechnik\s+(?:klasse|kl\.?\s*\d|\d{1,2}\.\s*klasse)|\btechnikunterricht\b|\bnwt\b|\boszilloskop\w*|\belektrotechnik\w*|\bmetalltechnik\b|\btechnische\s+mechanik\b|\bingenieur\w*|\b(?:biology|chemistry|physics|science)\b/, () => 'nawi-technik'],
+    ['fachbereich', /(?<!\b(?:wenig|kaum|kein|keine|geringe[mn]?|sprechen|spricht|ohne|auf)\s)\b(?:deutsch|englisch|franzosisch|spanisch|latein|italienisch|russisch)(?:unterricht|stunde)?\b(?!-)(?!kenntnis)|(?<!\b(?:mit|haben|hat|und|oder|viele|einige|mehrere|wenige|\d+)\s)(?<!,\s)\bda[zf]\b(?!-?\s?(?:kind|schuler|lernend|sus\b|anteil|hintergrund))(?!\s+(?:und|oder)\s)|\bfremdsprach\w*|\blinguisti\w*|\bsprachwissenschaft\w*|\bgermanistik\b|\banglistik\b|\bromanistik\b/, () => 'sprachen'],
+    ['fachbereich', /\bmathe(?:matik)?(?:unterricht|stunde)?\b|\b\w*informatik(?:unterricht)?\b|\bdata\s+science\b|\bcomputer\s+science\b|\bmachine\s+learning\b|\bsoftware\s+engineering\b|\bsmartphone-?grundlagen\b|\bki-tools?\b|\bgeometrie\b|\balgebra\b|\beinmaleins\b|\banalysis\b|\blineare\s+algebra\b|\bstatistik\b|\bmaths?\b|\bexcel\b|\btabellenkalkulation\w*/, () => 'mathe-informatik'],
+    ['fachbereich', /\b(?:physik|chemie|biologie|bio)(?:unterricht|stunde)?\b|\bnaturwissenschaft\w*|\bnawi\b|\bsachunterricht\b|\bastronomie\b|\btechnik\s+(?:klasse|kl\.?\s*\d|\d{1,2}\.\s*klasse)|\btechnikunterricht\b|\bnwt\b|\boszilloskop\w*|\belektrotechnik\w*|\bmetalltechnik\b|\btechnische\s+mechanik\b|\bingenieur\w*|\b(?:biology|chemistry|physics)\b|(?<!\b(?:data|computer)\s)\bscience\b/, () => 'nawi-technik'],
     ['fachbereich', /\bgeschichte\b(?!\s+(?:schreiben|erzahlen|lesen|vom|von|uber|zu[mr]?)\b)|\bgeschichtsunterricht\b|\bpolitik(?:unterricht)?\b|\bsozialkunde\b|\bgemeinschaftskunde\b|\bgesellschaftslehre\b|\berdkunde\b|\bgeogra(?:f|ph)ie\b|\bwirtschaft(?:slehre|skunde)?\b|\bethik(?:unterricht)?\b|\breligion(?:sunterricht|slehre)?\b|\bphilosophie(?:unterricht)?\b|\bsowi\b|\bjura\b|\brechtswissenschaft\w*|\bbwl\b|\bvwl\b|\bhistory\b|\bsoziologie\b|\bpsychologie\b|\b\w*padagogik\b|\berziehungswissenschaft\w*|\bbuchfuhrung\b|\brechnungswesen\b|\bbuchhaltung\b|\bsoziale\s+arbeit\b|\bsozialforschung\b|\btheologie\b|\bexegese\b|\bbioethik\b|\bdatenschutz\b|\bdsgvo\b|\bstammtischparole\w*/, () => 'gesellschaft'],
     ['maxVorbereitung', /ohne\s+vorbereitung|sofort\s+einsetzbar|spontan/, () => 5],
     ['maxVorbereitung', /wenig\s+vorbereitung|kurz\w*\s+vorbereitung/, () => 15],
@@ -1225,7 +1225,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
 
     // The OEH vocabularies name the subject itself (for the WLO search) and cover subjects the rules above do not know.
     const fach = subjects.erkenne(text || '', stufe || (kriterien.bildungsstufe as string | undefined)) || undefined;
-    if (fach && fach.fachbereich !== 'uebergreifend') {
+    // FMT 4.0: Ein Lernfeld oder eine Lernsituation rahmt den Unterricht beruflich („Berufskolleg Wirtschaft: Lernfeld 4“);
+    // dann bleibt der Fachbereich Beruf und Praxis, auch wenn ein Schulfach genannt ist.
+    const beruflichGerahmt = kriterien.fachbereich === 'beruf-praxis' && /\blernfeld\w*|\blernsituation\w*/.test(tPos);
+    if (fach && fach.fachbereich !== 'uebergreifend' && !beruflichGerahmt) {
       // The detector only reports a subject the text frames as such ("Biologie Klasse 8"), so it beats a rule
       // that fired on a subject word inside the topic ("Sport und Ernährung").
       delete kriterien.fachbereich;
@@ -1238,6 +1241,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     if (!('fachbereich' in kriterien)) {
       const hit = THEMEN_FACHBEREICH.map(([re, fb]) => [re.exec(tPos), fb] as const).find(([m]) => m);
       if (hit) take('fachbereich', hit[1], `Thema: ${hit[0]![0].trim()}`);
+    }
+
+    // FMT 4.0: letzter Rückfall – ein im Text genanntes Fach (nicht nur aus einem Themenwort geraten) nach der
+    // Fachtabelle des Themenlesers (thema.ts). Kern und Server lesen das Fach damit aus derselben Quelle.
+    if (!('fachbereich' in kriterien) && text) {
+      const gelesen = extractSubjectAndTopic(text);
+      // DaZ ist meist ein Merkmal der Lerngruppe („einige Kinder haben DaZ“); als Fach erkennen es die Regeln oben.
+      const fb = gelesen.fach && !gelesen.fachAusThema && gelesen.fach !== 'Deutsch als Zweitsprache' ? FACHBEREICH_ZU_FACH[gelesen.fach] : null;
+      if (fb) take('fachbereich', fb, `Fach: ${gelesen.fach}`);
     }
 
     // A learning function guessed from the wording only counts where the text frames a lesson (subject, stage or topic

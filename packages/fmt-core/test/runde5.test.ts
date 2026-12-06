@@ -54,7 +54,8 @@ describe('Runde 5, P6: Praxisstunden außerhalb vom Sport', () => {
   it('die Lernwerkstatt bleibt offener Unterricht', () => {
     expect(M.lesen('Lernwerkstatt zu Brüchen, Klasse 5').kriterien.ansatz).toEqual(['offen']);
   });
-  it('eine Zeichentechnik (Zentralperspektive) wird als Fertigkeit geübt', () => {
-    expect(kette('Kunst Klasse 7: Zentralperspektive zeichnen, 90 Minuten')).toBe('fertigkeit-bewegung');
+  // Entscheidung c83457f (loop16, Fall #66): Zeichnen ist gestalterische Produktion, keine Bewegungsfertigkeit.
+  it('eine Zeichentechnik (Zentralperspektive) wird als gestalterische Produktion geübt', () => {
+    expect(kette('Kunst Klasse 7: Zentralperspektive zeichnen, 90 Minuten')).toBe('produktion');
   });
 });

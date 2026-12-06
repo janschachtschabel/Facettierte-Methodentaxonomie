@@ -1,0 +1,66 @@
+{
+  "hinweis": "Vorgeschlagene Korrekturen an Methodendaten. Sie wirken erst, wenn 'freigegeben' auf ein Datum gesetzt und `node scripts/fmt4/freigabe-anwenden.mjs` ausgeführt wird. Jede Korrektur nennt den Test, der danach grün wird.",
+  "korrekturen": [
+    {
+      "id": "K4-001",
+      "kennung": "teil-ganz-ueben",
+      "facette": "subject.area",
+      "hinzufuegen": [
+        "nawi-technik",
+        "beruf-praxis"
+      ],
+      "entfernen": [],
+      "begruendung": "Teil-Ganz-Lernen ist eine allgemeine Methode des motorischen Lernens und trägt auch handwerkliche Fertigkeiten (Sägen, Bohren, Löten). Mit Fachbereich nur Ästhetik/Sport wird sie im Technikunterricht als fachfremd gewertet, obwohl sie dort die passende Übungsform ist. Die Bindung an einzelne Schulfächer (faecher: Musik, Darstellendes Spiel/Tanz) entfällt aus demselben Grund.",
+      "test": "packages/fmt-core/test/ausgang.test.ts (Fälle r2-s1-technik-loeten-90, r3-ort-technik-werkstatt-90)",
+      "freigegeben": null,
+      "folgewirkung": "Im Werkstattfall (r3-ort-technik-werkstatt-90) rückt danach „Freispiel“ in einen Sek-I-Plan, weil „ungeeignet bei Stufe“ nur warnt. Vor der Freigabe die Engine-Regel ergänzen: stufenungeeignete Methoden nur ohne geeignete Alternative (siehe docs/fmt4/AENDERUNGEN-2.1-bis-4.0.md, offene Punkte).",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K4-001b",
+      "kennung": "teil-ganz-ueben",
+      "facette": "subject.discipline",
+      "hinzufuegen": [],
+      "entfernen": [
+        "420",
+        "12002"
+      ],
+      "begruendung": "Teil von K4-001: Teil-Ganz-Lernen ist nicht an einzelne Schulfächer gebunden.",
+      "test": "packages/fmt-core/test/ausgang.test.ts (Fälle r2-s1-technik-loeten-90, r3-ort-technik-werkstatt-90)",
+      "freigegeben": null,
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K4-002",
+      "kennung": "fishbowl",
+      "facette": "requirements.space",
+      "hinzufuegen": [],
+      "entfernen": [
+        "bewegungsflaeche"
+      ],
+      "begruendung": "Zwei Stuhlkreise brauchen freie Stellfläche, aber keine Bewegungsfläche. Mit Bewegungsfläche meldet jeder Klassenraum eine Raumlücke, obwohl die Fishbowl dort üblich ist. Die FMT-3-Referenz führt ebenfalls nur Stellfläche; die Bewegungsfläche kam erst mit der Vollauszeichnung im Branch taxonomie-vollausnutzung hinzu.",
+      "test": "packages/fmt-core/test/mentions.test.ts (ohne Warnung und ohne Raumlücke gibt es keine Meldung zum Wunsch)",
+      "freigegeben": null,
+      "fmt3_abweichung": {
+        "aktion": "austragen",
+        "text": "Nach K4-002 stimmt der Baustein wieder mit der FMT-3-Referenz überein (bewegungsflaeche war eine nachträgliche Ergänzung)."
+      }
+    },
+    {
+      "id": "K4-003",
+      "kennung": "dauer-intervallmethode",
+      "facette": "requirements.literacy",
+      "hinzufuegen": [],
+      "entfernen": [
+        "schreibt"
+      ],
+      "begruendung": "Der letzte Schritt lautet „Belastungsempfinden kurz notieren oder einschätzen lassen“ – Schreiben ist eine Option, keine Voraussetzung. Die Methode läuft in Sporthalle oder Außengelände ohne Schreibplatz. Die FMT-3-Referenz führt keinen Schriftbedarf; „schreibt“ kam erst mit der Vollauszeichnung hinzu.",
+      "test": "packages/fmt-core/test/fmt2-daten.test.ts (wer schreibt, braucht in keinem Fall einen Raum ohne Schreibplatz …)",
+      "freigegeben": null,
+      "fmt3_abweichung": {
+        "aktion": "austragen",
+        "text": "Nach K4-003 stimmt der Baustein wieder mit der FMT-3-Referenz überein (schreibt war eine nachträgliche Ergänzung)."
+      }
+    }
+  ]
+}

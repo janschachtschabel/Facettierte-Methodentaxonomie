@@ -3,7 +3,7 @@
  * FMT 4.0 → FMT 2.1: deterministische Projektion der kanonischen Methodenprofile auf das Bausteinformat,
  * das Planer, Ablaufprüfung, REST-/MCP-Schnittstellen und die App (Stand 2.1) lesen.
  *
- * - Nur Aussagen mit stand "aktiv" und quelle "fmt2.1"-kompatiblen Facetten werden projiziert.
+ * - Projiziert werden aktive Aussagen aller Facetten mit 2.1-Entsprechung (aus 2.1 migriert oder freigegeben).
  * - Vorschläge (stand "vorschlag") wirken nicht.
  * - Felder der Streichliste (dqr) entstehen nicht mehr.
  *
@@ -46,8 +46,11 @@ export function projiziere21(p) {
 
   const eignungsgrund = {};
   for (const a of p.aussagen) {
-    if (a.stand !== 'aktiv' || a.quelle !== 'fmt2.1') continue;
-    if (a.facette === 'decision.authority') { (b.steuerung ||= {})[a.wert.bereich] = a.wert.traeger; continue; }
+    if (a.stand !== 'aktiv') continue;
+    if (a.facette === 'decision.authority') {
+      if (a.wert && 'traeger' in a.wert) (b.steuerung ||= {})[a.wert.bereich] = a.wert.traeger;
+      continue;
+    }
     const f = facette.get(a.facette);
     const l = f?.legacy?.fmt21;
     if (!l) continue;
