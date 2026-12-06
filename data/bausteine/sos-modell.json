@@ -81,7 +81,9 @@
     "prozeduren",
     "afb2"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -154,5 +156,18 @@
       "grundlage": "S"
     }
   },
-  "spezialisiert": true
+  "spezialisiert": true,
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
+  "dqr": [
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

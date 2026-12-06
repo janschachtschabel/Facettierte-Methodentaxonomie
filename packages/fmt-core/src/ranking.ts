@@ -44,6 +44,8 @@ export interface SoftScoreParts {
   bevorzugt?: number;
   /** Method is an occasion-bound specialist format without a matching trigger/mention/approach in the request. */
   spezialisiertOhneAnlass?: boolean;
+  /** Combined soft adjustment from extended taxonomy facets (weltbezug, repraesentation, feedback, steuerung, sequenz, rolle, aufgabe AFB/context). Negative = better fit. */
+  taxonomiePassung?: number;
 }
 
 export const SOFT_WEIGHTS = {
@@ -107,7 +109,8 @@ export function softScore(p: SoftScoreParts): number {
     (p.ohnePraxisImHauptschritt ? w.ohnePraxisImHauptschritt : 0) +
     (p.begleitziel ? w.begleitziel : 0) +
     (p.bevorzugt ?? 0) * w.bevorzugt +
-    (p.spezialisiertOhneAnlass ? w.spezialisiertOhneAnlass : 0)
+    (p.spezialisiertOhneAnlass ? w.spezialisiertOhneAnlass : 0) +
+    (p.taxonomiePassung ?? 0)
   );
 }
 

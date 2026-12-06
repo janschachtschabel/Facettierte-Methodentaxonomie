@@ -149,5 +149,22 @@
       "text": "Ein Vortrag mit schriftlichen Selbsterklärungsprompts setzt sicheres Lesen und Schreiben voraus; im Grundschulalter tragen kurze Erklärungen im Gespräch besser.",
       "grundlage": "S"
     }
-  }
+  },
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "lernzielniveau": [
+    "verstehen"
+  ],
+  "dqr": [
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

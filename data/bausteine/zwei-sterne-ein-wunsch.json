@@ -143,5 +143,17 @@
       "text": "Das kindgerechte Feedback-Format Zwei Sterne und ein Wunsch richtet sich an Schulklassen.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4"
+  ]
 }

@@ -70,7 +70,9 @@
     "psychomotorik",
     "afb1"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
   "vorbedingung": [],
   "nachbedingung": [],
   "kernkomponente": [
@@ -133,5 +135,19 @@
   "plot": {
     "x": 0.7,
     "y": 1
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

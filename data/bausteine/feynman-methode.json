@@ -141,5 +141,27 @@
   "qualitaetsrisiko": [
     "Unentdeckte Fehlkonzepte, wenn keine Rückkopplung mit Fachquelle oder Peer erfolgt",
     "Verkürzung auf bloßes Nacherzählen von Stichworten"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
   ]
 }

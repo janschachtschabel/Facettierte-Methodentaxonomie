@@ -147,5 +147,16 @@
       "text": "Das symbolische Redestab-Ritual richtet sich an Schulklassen und wirkt in Hochschul- und Erwachsenenbildungskontexten unpassend.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4"
+  ]
 }

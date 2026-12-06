@@ -151,5 +151,18 @@
       "grundlage": "S"
     }
   },
-  "spezialisiert": true
+  "spezialisiert": true,
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7",
+    "dqr-8"
+  ]
 }

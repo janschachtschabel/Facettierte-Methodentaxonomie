@@ -77,7 +77,9 @@
     "metakognitiv",
     "afb1"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernen-reflektiert"
@@ -145,5 +147,16 @@
       "text": "Das spielerische Stimmungsbild-Format ist für Schulklassen konzipiert und wirkt in Hochschule und Erwachsenenbildung unangemessen.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "bewerten",
+    "erschaffen"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4"
+  ]
 }

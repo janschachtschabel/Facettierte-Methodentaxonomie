@@ -151,5 +151,19 @@
       "text": "Die Methode verlangt formales Argumentieren nach Regeln (Rollen, Redezeiten, Gegenrede), das erst ab der Sekundarstufe aufgebaut wird.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7",
+    "dqr-8"
+  ]
 }

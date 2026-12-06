@@ -142,5 +142,25 @@
   },
   "technik": "t-keine",
   "internet": false,
-  "sequenz": []
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten",
+    "erschaffen"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

@@ -75,7 +75,9 @@
     "fakten",
     "afb1"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -143,5 +145,17 @@
       "grundlage": "S"
     }
   },
-  "spezialisiert": true
+  "spezialisiert": true,
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5"
+  ]
 }

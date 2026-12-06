@@ -113,5 +113,16 @@
       "text": "Die üblichen KI-Werkzeuge sind erst ab 13 Jahren oder mit Einwilligung der Eltern freigegeben; im Grundschulalter fehlen zudem Lese- und Prüffähigkeit für KI-Ausgaben.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "analysieren"
+  ],
+  "dqr": [
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

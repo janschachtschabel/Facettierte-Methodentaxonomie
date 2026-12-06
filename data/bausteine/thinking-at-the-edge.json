@@ -144,5 +144,17 @@
       "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
+  "dqr": [
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

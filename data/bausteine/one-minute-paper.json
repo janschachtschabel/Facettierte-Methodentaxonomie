@@ -87,7 +87,9 @@
     "metakognitiv",
     "afb2"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -143,5 +145,19 @@
   "plot": {
     "x": 0.78,
     "y": 1.85
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

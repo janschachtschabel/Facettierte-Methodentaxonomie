@@ -158,5 +158,20 @@
     "x": 0.38,
     "y": 2.85
   },
-  "spezialisiert": true
+  "spezialisiert": true,
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7",
+    "dqr-8"
+  ]
 }

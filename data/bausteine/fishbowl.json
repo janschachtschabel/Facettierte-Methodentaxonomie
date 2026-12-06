@@ -17,7 +17,8 @@
     "uebergreifend"
   ],
   "raumbedarf": [
-    "stellflaeche"
+    "stellflaeche",
+    "bewegungsflaeche"
   ],
   "quellen": [
     {
@@ -152,5 +153,21 @@
     "x": 0.46,
     "y": 2.55
   },
-  "spezialisiert": true
+  "spezialisiert": true,
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7",
+    "dqr-8"
+  ]
 }

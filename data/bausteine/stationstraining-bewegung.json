@@ -11,7 +11,8 @@
     "sport"
   ],
   "raumbedarf": [
-    "fachausstattung"
+    "fachausstattung",
+    "bewegungsflaeche"
   ],
   "fachausstattungArt": "sport",
   "kurzbeschreibung": "Zeitlich getakteter Durchlauf durch differenzierte Bewegungs- oder Fertigkeitsstationen mit unmittelbarer Selbst- und Partnerkorrektur.",
@@ -146,5 +147,18 @@
   "plot": {
     "x": 0.68,
     "y": 1.18
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

@@ -17,7 +17,8 @@
     "uebergreifend"
   ],
   "raumbedarf": [
-    "stellflaeche"
+    "stellflaeche",
+    "bewegungsflaeche"
   ],
   "schriftbedarf": [
     "schreibt"
@@ -138,5 +139,18 @@
   "plot": {
     "x": 0.46,
     "y": 2.3
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

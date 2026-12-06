@@ -139,5 +139,25 @@
   "plot": {
     "x": 0.84,
     "y": 1.25
-  }
+  },
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

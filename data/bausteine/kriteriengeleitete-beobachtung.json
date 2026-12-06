@@ -85,7 +85,9 @@
     "afb2",
     "authentisch"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "problem-vor-instruktion"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -157,5 +159,20 @@
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
   ]
 }

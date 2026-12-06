@@ -19,7 +19,8 @@
     "uebergreifend"
   ],
   "raumbedarf": [
-    "stellflaeche"
+    "stellflaeche",
+    "bewegungsflaeche"
   ],
   "quellen": [
     {
@@ -141,5 +142,18 @@
     "inhalt": "lehrkraft",
     "sozial": "geteilt",
     "bewertung": "geteilt"
-  }
+  },
+  "lernzielniveau": [
+    "verstehen",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

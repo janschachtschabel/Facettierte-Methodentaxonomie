@@ -155,5 +155,26 @@
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
   ]
 }

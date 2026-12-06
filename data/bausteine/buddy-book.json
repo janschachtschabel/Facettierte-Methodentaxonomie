@@ -88,7 +88,9 @@
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "geblockt"
+  ],
   "vorbedingung": [
     "konzept-gesichert"
   ],
@@ -158,5 +160,15 @@
       "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Sekundarstufe wirkt sie kindlich.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "bewerten",
+    "erschaffen"
+  ],
+  "dqr": [
+    "dqr-1"
+  ]
 }

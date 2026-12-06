@@ -459,6 +459,27 @@
       "quelle": "ki_ergaenzung_2026-12-04",
       "pruefung": "ki_pruefung_2026-12-04",
       "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F40",
+      "wert": "cap.work_surface",
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:experteninterview.json#raumbedarf",
+      "kraft": "hart"
+    },
+    {
+      "merkmal": "F47",
+      "wert": {
+        "vokabular": "sequencing_patterns",
+        "wert": "seq.problem_first",
+        "wert_2_1": "problem-vor-instruktion"
+      },
+      "rolle": "interpretation",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:experteninterview.json#sequenz"
     }
   ],
   "vorschlaege_2_2": null,

@@ -85,7 +85,9 @@
     "prozeduren",
     "afb1"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "geblockt"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -156,5 +158,14 @@
       "text": "Das spielerische Bingo-Format richtet sich an jüngere Lerngruppen und wirkt in Sekundarstufe II, Hochschule und Erwachsenenbildung unangemessen.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3"
+  ]
 }

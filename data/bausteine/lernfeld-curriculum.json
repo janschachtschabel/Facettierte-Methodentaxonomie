@@ -151,5 +151,19 @@
   "plot": {
     "x": 0.48,
     "y": 2.32
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
+  "dqr": [
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7",
+    "dqr-8"
+  ]
 }

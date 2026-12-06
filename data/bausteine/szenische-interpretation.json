@@ -15,7 +15,8 @@
     "sprachen"
   ],
   "raumbedarf": [
-    "stellflaeche"
+    "stellflaeche",
+    "schreibplatz"
   ],
   "schriftbedarf": [
     "liest",
@@ -176,5 +177,21 @@
       "grundlage": "S"
     }
   },
-  "spezialisiert": true
+  "spezialisiert": true,
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
+  "dqr": [
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7",
+    "dqr-8"
+  ]
 }

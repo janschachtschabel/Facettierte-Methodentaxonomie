@@ -10,7 +10,8 @@
     "sport"
   ],
   "raumbedarf": [
-    "bewegungsflaeche"
+    "bewegungsflaeche",
+    "aussenort"
   ],
   "kurzbeschreibung": "Standardisierte Messung oder kriteriengeleitete Bewertung einer sportlichen Leistung (z. B. 6-Minuten-Lauf, Cooper-Test, Weitsprung, Technikbewertung mit Bewertungsbogen).",
   "alternativname": [
@@ -143,5 +144,18 @@
   "plot": {
     "x": 0.85,
     "y": 1.1
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

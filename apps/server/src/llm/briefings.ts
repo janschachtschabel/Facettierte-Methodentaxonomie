@@ -1023,11 +1023,13 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
       const lbl = (h.groupLabel || '').toLowerCase();
       const rawLow = (args.text || '').toLowerCase();
       const isBlind = /seh|blind/.test(lbl) || /blind|sehbehind|sehbeeintr/.test(rawLow);
+      const isOhneSchrift = Array.isArray(matched.kriterien.ohneSchrift) && matched.kriterien.ohneSchrift.length > 0;
       const isNoTech = effectiveMaxTechnik === 't-keine' || effectiveOhneInternet || !/\b(?:tablet|ipad|pc|computer|laptop|digital|wlan)\b/.test(rawLow);
       const isSolo = groupSize === 1;
       const hilfen = (h.hilfen || []).filter((x) => {
         const nm = (x.name || '').toLowerCase();
         if (isBlind && /audiovisuell|video|animation|visuell/.test(nm)) return false;
+        if (isOhneSchrift && /wortspeicher|satzanf|schreibrahmen|lesehilfe|textbaustein|glossar/.test(nm)) return false;
         if (isNoTech && /screenreader|tablet|hilfsapp|assistive technologien/.test(nm) && !isBlind) return false;
         if (isSolo && /partner|plenum/.test(nm)) return false;
         return true;

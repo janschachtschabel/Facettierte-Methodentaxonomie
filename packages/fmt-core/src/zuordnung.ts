@@ -351,6 +351,55 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       werte: opts(values(scheme('reichweite')))
     },
     {
+      feld: 'weltbezug',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschter Weltbezug (Gegenstand, Selbst, Andere, Gesellschaft)',
+      werte: opts(values(scheme('weltbezug')))
+    },
+    {
+      feld: 'repraesentation',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschte Repräsentationsform / FMT 3.0 F24 (enaktiv, ikonisch, symbolisch)',
+      werte: opts(values(scheme('repraesentation')))
+    },
+    {
+      feld: 'feedback',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschte Feedbackform / FMT 3.0 F31/F33 (Peer, Selbstkontrolle, Lehrkraft, unmittelbar, formativ …)',
+      werte: opts(values(scheme('feedback')))
+    },
+    {
+      feld: 'sequenz',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschte Sequenzlogik (Instruktion vor Problem, Problem vor Instruktion, geblockt, verschachtelt, verteilt)',
+      werte: opts(values(scheme('sequenzlogik')))
+    },
+    {
+      feld: 'rolle',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschte Rolle der Lehrperson / FMT 3.0 F16 (Instrukteur, Moderator, Coach, Ko-Lernende …)',
+      werte: opts(values(scheme('agentenrolle')))
+    },
+    {
+      feld: 'lernzielniveau',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschte Lernzielniveaustufe nach Bloom / Anderson & Krathwohl (erinnern bis erschaffen)',
+      werte: opts(values(scheme('lernzielniveau')))
+    },
+    {
+      feld: 'dqr',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschte DQR-/EQR-Niveaustufe (dqr-1 bis dqr-8)',
+      werte: opts(values(scheme('dqr')))
+    },
+    {
       feld: 'liefert',
       typ: 'codes',
       stufe: 1,
@@ -1511,9 +1560,181 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // A named method gets its bonus at the step reserved for it, not at an earlier step it could also serve.
         mentioned: genanntHier,
         begleitziel,
-        bevorzugt: bevorzugtRang(a, b.kennung)
+        bevorzugt: bevorzugtRang(a, b.kennung),
+        taxonomiePassung: taxonomieSoftScore(b, a)
       })
     };
+  }
+
+  /**
+   * Evaluates the 7 previously unused taxonomy dimensions as calibrated soft-ranking signals (negative = better fit):
+   * 1) weltbezug (gegenstand/selbst/andere/gesellschaft)
+   * 2) repraesentation / FMT 3.0 F24 (enaktiv/ikonisch/symbolisch, incl. vision & ohneSchrift accessibility)
+   * 3) feedback / FMT 3.0 F31/F33 (peer, selbstkontrolle, unmittelbar, formativ)
+   * 4) steuerung / FMT 3.0 F17 (organisation/lernweg vs. structure/autonomy needs)
+   * 5) sequenz (instruktion-vor-problem / problem-vor-instruktion / verschachtelt / verteilt)
+   * 6) rolle / FMT 3.0 F16 (moderator / coach / instrukteur)
+   * 7) aufgabe / FMT 3.0 F10/F48 (AFB level vs. educational stage & fall/authentisch/simulation context)
+   */
+  function taxonomieSoftScore(b: Baustein, a: MatchRequest): number {
+    let delta = 0;
+    const raw = fold(currentRawText || '');
+    const wb = b.weltbezug || [];
+    const rep = b.repraesentation || [];
+    const fb = b.feedback || [];
+    const seq = b.sequenz || [];
+    const rol = b.rolle || [];
+    const auf = b.aufgabe || [];
+    const st = b.steuerung;
+
+    // 1. weltbezug (explicit request field or contextual cues)
+    const reqWb = list(a.weltbezug);
+    if (reqWb.length) {
+      delta += reqWb.some((x) => wb.includes(x)) ? -0.6 : 0.6;
+    } else if (raw) {
+      if (/\b(?:empathie|gefuhl\w*|identitat|selbsteinschatz\w*|prufungsangst|eigene[rn]?\s+lernweg)\b/.test(raw) && wb.includes('selbst')) {
+        delta -= 0.45;
+      }
+      if (/\b(?:streit\s+schlichten|konflikt\w*|teamarbeit|perspektivwechsel|gesprachsfuhrung|kommunikation)\b/.test(raw) && wb.includes('andere')) {
+        delta -= 0.45;
+      }
+      if (/\b(?:demokratie|gesellschaft\w*|politik|nachhaltig\w*|ethik|menschenrecht\w*)\b/.test(raw) && wb.includes('gesellschaft')) {
+        delta -= 0.35;
+      }
+    }
+
+    // 2. repraesentation / F24 (explicit field, sensory inclusion, ohneSchrift, hands-on/visual cues)
+    const reqRep = list(a.repraesentation);
+    if (reqRep.length) {
+      delta += reqRep.some((x) => rep.includes(x)) ? -0.6 : 0.6;
+    }
+    const hatSehbedarf = Boolean(raw) && /\b(?:blind\w*|sehbehindert\w*|sehbeeintracht\w*|braille|tastbar\w*)\b/.test(raw);
+    if (hatSehbedarf) {
+      const reinVisuell = (rep.length > 0 && rep.every((x) => x === 'ikonisch')) || b.kennung === 'stummer-impuls';
+      if (reinVisuell) delta += 2.5;
+      else if (rep.includes('enaktiv')) delta -= 0.5;
+    }
+    const ohneSchriftList = list(a.ohneSchrift);
+    if (ohneSchriftList.length && (rep.includes('enaktiv') || rep.includes('ikonisch'))) {
+      delta -= 0.5;
+    }
+    if (raw && !reqRep.length && !hatSehbedarf) {
+      if (/\b(?:haptisch\w*|tastbar\w*|bauen|basteln|kneten|topfern|modell\s+bauen|experiment\w*|material\w*\s+nutzen)\b/.test(raw) && rep.includes('enaktiv')) {
+        delta -= 0.45;
+      }
+      if (/\b(?:visuell\w*|skizz\w*|diagramm\w*|schaubild\w*|veranschaulich\w*|bildanalyse)\b/.test(raw) && rep.includes('ikonisch')) {
+        delta -= 0.45;
+      }
+    }
+
+    // 3. feedback / F31/F33
+    const reqFb = list(a.feedback);
+    if (reqFb.length) {
+      delta += reqFb.some((x) => fb.includes(x)) ? -0.6 : 0.4;
+    } else if (raw) {
+      if (/\b(?:peer-?feedback|peer-?review|gegenseitig\w*\s+(?:ruckmeldung|feedback|helfen|korrigier\w*))\b/.test(raw) && fb.includes('peer')) {
+        delta -= 0.55;
+      }
+      if (/\b(?:selbstkontrolle|selbst\s+uberpruf\w*|musterlosung|selbsttest)\b/.test(raw) && fb.includes('selbstkontrolle')) {
+        delta -= 0.55;
+      }
+      if (/\b(?:unmittelbar\w*|sofortig\w*)\s+(?:ruckmeldung|feedback)\b/.test(raw) && fb.includes('unmittelbar')) {
+        delta -= 0.4;
+      }
+    }
+
+    // 4. steuerung / F17 (organisation & lernweg vs. structure/autonomy cues)
+    if (st) {
+      const anl = list(a.anleitung);
+      const brauchtStruktur = anl.includes('explizit') || (Boolean(raw) && /\b(?:unruhig\w*\s+klasse|klare\s+struktur|adhs|starke\s+fuhrung|feste\s+regeln)\b/.test(raw));
+      const willOffen = anl.includes('offen') || (Boolean(raw) && /\b(?:selbststandig\w*|eigenverantwortlich\w*|wahlfreiheit|freiarbeit|offenes\s+lernen)\b/.test(raw));
+      if (brauchtStruktur && !willOffen) {
+        if (st.organisation === 'lehrkraft') delta -= 0.4;
+        else if (st.organisation === 'lernende') delta += 0.8;
+      } else if (willOffen && !brauchtStruktur) {
+        if (st.lernweg === 'lernende' || st.lernweg === 'geteilt') delta -= 0.45;
+      }
+    }
+
+    // 5. sequenz (explicit field or prior-knowledge / exam-prep alignment)
+    const reqSeq = list(a.sequenz);
+    if (reqSeq.length) {
+      delta += reqSeq.some((x) => seq.includes(x)) ? -0.6 : 0.4;
+    } else {
+      if (a.vorwissen === 'gering' && seq.includes('instruktion-vor-problem')) delta -= 0.4;
+      if ((a.vorwissen === 'hoch' || (Boolean(raw) && /\b(?:erst\s+selbst|problem\s+zuerst)\b/.test(raw))) && seq.includes('problem-vor-instruktion')) {
+        delta -= 0.5;
+      }
+      if (raw && /\b(?:wiederhol\w*\s+vor|klassenarbeit|prufungsvorbereit\w*|klausurvorbereit\w*|abiturvorbereit\w*)\b/.test(raw) && (seq.includes('verschachtelt') || seq.includes('verteilt'))) {
+        delta -= 0.45;
+      }
+    }
+
+    // 6. rolle / F16
+    const reqRol = list(a.rolle);
+    if (reqRol.length) {
+      delta += reqRol.some((x) => rol.includes(x)) ? -0.5 : 0.3;
+    } else if (raw) {
+      if (/\b(?:workshop|seminar|debatte|stuhlkreis|retrospektive|moderation)\b/.test(raw) && rol.includes('moderator')) {
+        delta -= 0.3;
+      }
+      if (/\b(?:projekt\w*|werkstatt|freiarbeit|coaching|lernbegleit\w*)\b/.test(raw) && rol.includes('coach')) {
+        delta -= 0.3;
+      }
+    }
+
+    // 7. aufgabe / F10 & F48 (AFB level vs. educational stage & fall/authentisch/simulation context)
+    if (a.bildungsstufe === 'primar' && auf.includes('afb3') && !auf.includes('afb1') && !auf.includes('afb2')) {
+      delta += 1.2;
+    } else if ((a.bildungsstufe === 'sek2' || a.bildungsstufe === 'hochschule') && currentStepRole === 'haupt' && (auf.includes('afb2') || auf.includes('afb3'))) {
+      delta -= 0.25;
+    }
+    if (raw && /\b(?:fallbeispiel|fallstudie|fallbesprechung|praxisfall|patient\w*|kund\w*gesprach|alltagssituation|simulation)\b/.test(raw)) {
+      if (auf.includes('fall') || auf.includes('authentisch') || auf.includes('simulation')) {
+        delta -= 0.55;
+      }
+    }
+
+    // 8. lernzielniveau (Bloom / Anderson & Krathwohl 1..6: explicit request field or cognitive operator cues)
+    const bloom = b.lernzielniveau || [];
+    const reqBloom = list(a.lernzielniveau);
+    if (reqBloom.length && bloom.length) {
+      delta += reqBloom.some((x) => bloom.includes(x)) ? -0.65 : 0.55;
+    } else if (raw && bloom.length) {
+      if (/\b(?:analysier\w*|untersuch\w*|strukturier\w*|vergleich\w*|zerleg\w*)\b/.test(raw) && bloom.includes('analysieren')) delta -= 0.35;
+      if (/\b(?:bewert\w*|beurteil\w*|kritisier\w*|abwag\w*|stellung\s+bezieh\w*)\b/.test(raw) && bloom.includes('bewerten')) delta -= 0.35;
+      if (/\b(?:erschaff\w*|entwerf\w*|entwickel\w*|gestalt\w*|komponier\w*|produzier\w*)\b/.test(raw) && bloom.includes('erschaffen')) delta -= 0.35;
+      if (/\b(?:auswendig|reproduzier\w*|abruf\w*|einprag\w*)\b/.test(raw) && bloom.includes('erinnern')) delta -= 0.35;
+    }
+
+    // 9. dqr / eqr (Niveaustufen 1..8: explicit field, text mention "DQR/EQR <1-8>", or stage mapping)
+    const dqrVals = b.dqr || [];
+    if (dqrVals.length) {
+      const explicitDqr = list(a.dqr);
+      const textDqrMatch = raw ? /\b(?:dqr|eqr)\s*(?:stufe|niveau)?\s*([1-8])\b/.exec(raw) : null;
+      const targetDqr = explicitDqr.length
+        ? explicitDqr
+        : textDqrMatch
+          ? [`dqr-${textDqrMatch[1]}`]
+          : a.bildungsstufe === 'primar'
+            ? ['dqr-1']
+            : a.bildungsstufe === 'sek1'
+              ? ['dqr-2', 'dqr-3']
+              : a.bildungsstufe === 'sek2'
+                ? ['dqr-4']
+                : a.bildungsstufe === 'berufsbildung'
+                  ? ['dqr-3', 'dqr-4', 'dqr-5']
+                  : a.bildungsstufe === 'hochschule'
+                    ? ['dqr-6', 'dqr-7', 'dqr-8']
+                    : a.bildungsstufe === 'erwachsenenbildung'
+                      ? ['dqr-4', 'dqr-5', 'dqr-6']
+                      : [];
+      if (targetDqr.length) {
+        delta += targetDqr.some((x) => dqrVals.includes(x)) ? -0.35 : 0.85;
+      }
+    }
+
+    return Math.round(delta * 100) / 100;
   }
 
   /** Creativity technique for problem solving (approach kreativ and learning function problemloesen). */

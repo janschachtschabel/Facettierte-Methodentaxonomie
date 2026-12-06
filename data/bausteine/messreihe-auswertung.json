@@ -21,7 +21,8 @@
     "nawi-technik"
   ],
   "raumbedarf": [
-    "fachausstattung"
+    "fachausstattung",
+    "schreibplatz"
   ],
   "schriftbedarf": [
     "schreibt"
@@ -182,5 +183,20 @@
       "text": "Die Methode verlangt Messreihen, Diagramme und Variablenkontrolle, die erst in der Sekundarstufe aufgebaut werden.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
+  "dqr": [
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7",
+    "dqr-8"
+  ]
 }

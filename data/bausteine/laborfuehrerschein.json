@@ -169,5 +169,17 @@
       "text": "Der schulische Laborführerschein richtet sich an Sekundarstufe I/II, nicht an Hochschul- oder Erwachsenenbildung.",
       "grundlage": "S"
     }
-  }
+  },
+  "fachausstattungArt": "labor",
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4"
+  ]
 }

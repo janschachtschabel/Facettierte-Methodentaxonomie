@@ -150,5 +150,18 @@
       "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
+  "dqr": [
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }

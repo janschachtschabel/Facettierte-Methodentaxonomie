@@ -149,7 +149,9 @@
   },
   "technik": "t-keine",
   "internet": false,
-  "sequenz": [],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
   "ungeeignetBeiStufe": [
     "hochschule",
     "erwachsenenbildung"
@@ -159,5 +161,21 @@
       "text": "Das spielerische Fünf-Finger-Feedback richtet sich an Schulklassen und wirkt in Hochschule und Erwachsenenbildung unangemessen.",
       "grundlage": "S"
     }
-  }
+  },
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4"
+  ]
 }

@@ -310,6 +310,15 @@
       "quelle": "ki_ergaenzung_2026-12-04",
       "pruefung": "ki_pruefung_2026-12-04",
       "ki_bestaetigt": "ki_pruefung_2026-12-04"
+    },
+    {
+      "merkmal": "F40",
+      "wert": "cap.movement_space",
+      "rolle": "bedingung",
+      "review": "unreviewed",
+      "status": "abgeleitet",
+      "quelle": "app-ergaenzung@2026-12-04:gespraechskreis.json#raumbedarf",
+      "kraft": "hart"
     }
   ],
   "vorschlaege_2_2": null,

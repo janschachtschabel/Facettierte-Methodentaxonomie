@@ -80,7 +80,9 @@
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "geblockt"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -141,5 +143,18 @@
   },
   "raumbedarf": [
     "bewegungsflaeche"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
   ]
 }

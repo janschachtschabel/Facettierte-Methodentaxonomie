@@ -20,7 +20,14 @@ export const E5_FELDER: Record<string, string> = {
   raum: 'raumtyp',
   fachausstattungArt: 'fachausstattungart',
   nachweis: 'nachweisform',
-  handlung: 'eingabe:handlung'
+  handlung: 'eingabe:handlung',
+  weltbezug: 'weltbezug',
+  repraesentation: 'repraesentation',
+  feedback: 'feedback',
+  sequenz: 'sequenzlogik',
+  rolle: 'agentenrolle',
+  lernzielniveau: 'lernzielniveau',
+  dqr: 'dqr'
 };
 
 /** E5 fills a field only above this similarity and this lead over the second value; satzweise: best sentence. */

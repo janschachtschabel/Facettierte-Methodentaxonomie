@@ -186,5 +186,14 @@
       "text": "Klassische spielerische Lernspielformate richten sich vorwiegend an Primar- und Sekundarstufe I.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3"
+  ]
 }

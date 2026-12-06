@@ -151,5 +151,15 @@
       "text": "Die Methode ist für die Schule beschrieben (Spielform, Klassenorganisation); mit Erwachsenen wirkt sie schulisch.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-4"
+  ]
 }

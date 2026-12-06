@@ -157,5 +157,13 @@
       "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Sekundarstufe wirkt sie kindlich.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "erschaffen"
+  ],
+  "dqr": [
+    "dqr-1"
+  ]
 }

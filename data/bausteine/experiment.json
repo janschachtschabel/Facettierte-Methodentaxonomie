@@ -17,7 +17,8 @@
     "beruf-praxis"
   ],
   "raumbedarf": [
-    "fachausstattung"
+    "fachausstattung",
+    "schreibplatz"
   ],
   "schriftbedarf": [
     "schreibt"
@@ -167,5 +168,20 @@
   "plot": {
     "x": 0.48,
     "y": 2.65
-  }
+  },
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7",
+    "dqr-8"
+  ]
 }

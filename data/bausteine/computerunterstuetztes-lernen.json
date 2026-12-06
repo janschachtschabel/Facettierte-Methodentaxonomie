@@ -145,5 +145,20 @@
   "qualitaetsrisiko": [
     "Isoliertes Klicken ohne konzeptuelle Reflexion",
     "Fehlende Einbindung der Diagnoseergebnisse in den weiteren Unterricht"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
   ]
 }

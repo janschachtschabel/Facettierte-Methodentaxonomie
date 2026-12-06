@@ -101,7 +101,9 @@
     "afb3",
     "authentisch"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "problem-vor-instruktion"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -170,5 +172,26 @@
   "plot": {
     "x": 0.46,
     "y": 2.3
-  }
+  },
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7",
+    "dqr-8"
+  ]
 }

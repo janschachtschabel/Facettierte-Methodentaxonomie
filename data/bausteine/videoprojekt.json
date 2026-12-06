@@ -172,5 +172,24 @@
   "plot": {
     "x": 0.36,
     "y": 2.55
-  }
+  },
+  "raumbedarf": [
+    "aussenort"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7",
+    "dqr-8"
+  ]
 }

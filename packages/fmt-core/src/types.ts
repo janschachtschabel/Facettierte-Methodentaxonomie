@@ -353,6 +353,10 @@ export interface Baustein {
   komposit?: boolean;
   /** Anlass- oder formatgebundene Spezialmethode: nur bei passendem Anlass, Nennung oder Ansatz-Wunsch ohne Malus. */
   spezialisiert?: boolean;
+  /** Lernzielniveaustufen nach Bloom / Anderson & Krathwohl (erinnern, verstehen, anwenden, analysieren, bewerten, erschaffen). */
+  lernzielniveau?: string[];
+  /** Geeignete DQR-/EQR-Niveaustufen (dqr-1 bis dqr-8). */
+  dqr?: string[];
   ki?: boolean;
   lernfunktion: string[];
   engagement: string[];
@@ -650,6 +654,20 @@ export interface MatchRequest {
   engagement?: string | string[];
   interaktion?: string | string[];
   reichweite?: string | string[];
+  /** Gewünschter Weltbezug (gegenstand, selbst, andere, gesellschaft). */
+  weltbezug?: string | string[];
+  /** Gewünschte Repräsentationsform / FMT 3.0 F24 (enaktiv, ikonisch, symbolisch). */
+  repraesentation?: string | string[];
+  /** Gewünschte Feedbackform / FMT 3.0 F31/F33 (peer, selbstkontrolle, fb-lehrkraft, unmittelbar, formativ …). */
+  feedback?: string | string[];
+  /** Gewünschte Sequenzlogik (instruktion-vor-problem, problem-vor-instruktion, geblockt, verschachtelt, verteilt). */
+  sequenz?: string | string[];
+  /** Gewünschte Rolle der Lehrperson / FMT 3.0 F16 (instrukteur, moderator, coach, ko-lernende …). */
+  rolle?: string | string[];
+  /** Gewünschte Lernzielniveaustufe nach Bloom / Anderson & Krathwohl (erinnern..erschaffen). */
+  lernzielniveau?: string | string[];
+  /** Gewünschte DQR-/EQR-Niveaustufe (dqr-1..dqr-8). */
+  dqr?: string | string[];
   liefert?: string | string[];
   zeitMin?: number;
   gruppe?: number;

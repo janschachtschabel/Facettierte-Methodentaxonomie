@@ -149,5 +149,16 @@
       "text": "Die Methode setzt berufliche Praxis oder ein Studium voraus.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "analysieren",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7",
+    "dqr-8"
+  ]
 }

@@ -148,5 +148,13 @@
   "plot": {
     "x": 0.08,
     "y": 2.78
-  }
+  },
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-1"
+  ]
 }

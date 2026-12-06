@@ -157,5 +157,16 @@
       "text": "Die klassische schulische Lerntheke mit vorbereiteten Stationen richtet sich an Schulklassen.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4"
+  ]
 }

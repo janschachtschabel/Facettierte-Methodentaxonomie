@@ -1776,6 +1776,90 @@
           "definition": "Lernende planen, überwachen und bewerten ihr Lernen; Signal an der Methode: D1 metakognitiv oder A1 metakognition"
         }
       ]
+    },
+    {
+      "id": "lernzielniveau",
+      "titel": "Lernzielniveaustufen (Bloom / Anderson & Krathwohl)",
+      "beschreibung": "Kognitive Prozessdimension nach Bloom (1956) / Anderson & Krathwohl (2001): von Erinnern bis Erschaffen.",
+      "werte": [
+        {
+          "id": "erinnern",
+          "label": "1 · Erinnern",
+          "beschreibung": "Wissen aus dem Langzeitgedächtnis abrufen, wiedererkennen, benennen"
+        },
+        {
+          "id": "verstehen",
+          "label": "2 · Verstehen",
+          "beschreibung": "Bedeutung konstruieren, erklären, zusammenfassen, vergleichen, einordnen"
+        },
+        {
+          "id": "anwenden",
+          "label": "3 · Anwenden",
+          "beschreibung": "Verfahren in vertrauten oder neuen Situationen ausführen und umsetzen"
+        },
+        {
+          "id": "analysieren",
+          "label": "4 · Analysieren",
+          "beschreibung": "Material in Bestandteile zerlegen, Zusammenhänge und Strukturen erkennen"
+        },
+        {
+          "id": "bewerten",
+          "label": "5 · Bewerten",
+          "beschreibung": "Kriteriengeleitet prüfen, begründet urteilen, abwägen, kritisieren"
+        },
+        {
+          "id": "erschaffen",
+          "label": "6 · Erschaffen",
+          "beschreibung": "Elemente zu einem neuen Produkt, Konzept, Entwurf oder einer Lösung verbinden"
+        }
+      ]
+    },
+    {
+      "id": "dqr",
+      "titel": "DQR / EQR Niveaustufen (1–8)",
+      "beschreibung": "Deutscher und Europäischer Qualifikationsrahmen für lebenslanges Lernen (Niveaustufen 1 bis 8).",
+      "werte": [
+        {
+          "id": "dqr-1",
+          "label": "DQR/EQR 1",
+          "beschreibung": "Elementare allgemeine Kenntnisse, einfach strukturierte Aufgaben unter Anleitung (z. B. Primarstufe, Berufsvorbereitung)"
+        },
+        {
+          "id": "dqr-2",
+          "label": "DQR/EQR 2",
+          "beschreibung": "Grundlegendes Allgemeinwissen, fachliche Grundkenntnisse unter Anleitung (z. B. Sek I, Erster Schulabschluss)"
+        },
+        {
+          "id": "dqr-3",
+          "label": "DQR/EQR 3",
+          "beschreibung": "Erweitertes Allgemeinwissen, fachliche Kenntnisse zur selbstständigen Bearbeitung (z. B. MSA, 2-jährige Berufsausbildung)"
+        },
+        {
+          "id": "dqr-4",
+          "label": "DQR/EQR 4",
+          "beschreibung": "Vertieftes Allgemeinwissen oder breite berufliche Fachkenntnisse (z. B. Sek II / Abitur, 3-jährige Berufsausbildung)"
+        },
+        {
+          "id": "dqr-5",
+          "label": "DQR/EQR 5",
+          "beschreibung": "Umfassendes Fachwissen für komplexe, sich verändernde Aufgaben (z. B. Fortbildung, Fachschule, Berufsspezialist)"
+        },
+        {
+          "id": "dqr-6",
+          "label": "DQR/EQR 6",
+          "beschreibung": "Breites und integriertes wissenschaftliches oder berufliches Fachwissen (z. B. Bachelor, Meister, Fachwirt)"
+        },
+        {
+          "id": "dqr-7",
+          "label": "DQR/EQR 7",
+          "beschreibung": "Umfassendes, spezialisiertes Wissen auf dem neuesten Erkenntnisstand (z. B. Master, Strategischer Professional)"
+        },
+        {
+          "id": "dqr-8",
+          "label": "DQR/EQR 8",
+          "beschreibung": "Umfassende Forschungskompetenz und Entwicklung neuer Erkenntnisse (z. B. Promotion)"
+        }
+      ]
     }
   ],
   "facetten": [
@@ -2310,6 +2394,23 @@
       ],
       "wirkung": "warnt",
       "grundlage": "A"
+    },
+    {
+      "feld": "lernzielniveau",
+      "wfeld": "lernziele",
+      "art": "beschreibung",
+      "wirkung": "ordnet",
+      "grundlage": "S"
+    },
+    {
+      "feld": "dqr",
+      "wfeld": "lernende",
+      "art": "eignung",
+      "situation": [
+        "bildungsstufe"
+      ],
+      "wirkung": "ordnet",
+      "grundlage": "S"
     }
   ],
   "wfelder": [

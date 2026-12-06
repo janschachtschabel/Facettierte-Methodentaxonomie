@@ -148,5 +148,16 @@
       "text": "Das spielerische Ampel-Kartenformat ist für Primar- und Sekundarstufe I konzipiert und wirkt in Sek II und Hochschule unangemessen. In der Erwachsenenbildung (etwa Grundbildung, Kurse ohne Schrift) sind Ampelkarten als schnelle Abfrage verbreitet.",
       "grundlage": "S"
     }
-  }
+  },
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-5"
+  ]
 }

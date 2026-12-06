@@ -15,7 +15,8 @@
     "12002"
   ],
   "raumbedarf": [
-    "fachausstattung"
+    "fachausstattung",
+    "bewegungsflaeche"
   ],
   "kurzbeschreibung": "Statt starrer Wiederholung derselben Idealbewegung variieren Lernende bewusst Parameter (Tempo, Rhythmus, Ausgangslage), um selbstorganisiert stabile Bewegungsmuster aufzubauen.",
   "alternativname": [
@@ -144,5 +145,19 @@
   "plot": {
     "x": 0.44,
     "y": 1.72
-  }
+  },
+  "fachausstattungArt": "werkstatt",
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren"
+  ],
+  "dqr": [
+    "dqr-1",
+    "dqr-2",
+    "dqr-3",
+    "dqr-4",
+    "dqr-5",
+    "dqr-6",
+    "dqr-7"
+  ]
 }
