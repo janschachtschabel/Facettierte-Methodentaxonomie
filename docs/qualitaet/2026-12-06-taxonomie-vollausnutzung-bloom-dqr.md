@@ -76,5 +76,25 @@ Alle relevanten Core- und Server-Testsuiten bestehen **100 % grün (70 / 70 Test
   - `test/e5-index.test.ts`: **12 / 12 bestanden**.
 - Lokaler 300-Szenarien-Lauf (`loop11 --e5`): `300/300` in `15,45 s`, `empty = 0`, `heimexperiment = 0`, `tgHilfen = 36`.
 
-### Hinweis für den nächsten Schritt
-- Die 7 neuen Felder in `E5_FELDER` (`weltbezug`, `repraesentation`, `feedback`, `sequenz`, `rolle`, `lernzielniveau`, `dqr`) können als Nächstes per `apps/server/scripts/e5-schwellen.ts` gegen den 300-Szenarien-Korpus vermessen und bei nachgewiesenem Gewinn in `E5_SCHWELLEN_STANDARD` freigeschaltet werden.
+---
+
+## 4. Fortlaufende Änderungs- & Effekt-Historie (Commits & 300-Szenarien-Evidenz)
+
+| Schritt / Commit | Änderung | Gemessener Effekt (Tests & 300 Szenarien) |
+|---|---|---|
+| `2714a22` | 340/340 Methoden mit `lernzielniveau` (Bloom) & `dqr` ausgezeichnet; `schriftbedarf`/`raumbedarf`/`fachausstattungArt`/`sequenz` vervollständigt; 7 neue Anfragefelder & `taxonomieSoftScore` | Grundlinie `fehlbesetzt`: `132 → 124` (-8), `0` Stufenverstöße |
+| `37e8075` | Entwickler-Entwurf 04.12.2026: 13 Niveausysteme (`data/niveausysteme.json`), 3-Stufen-Anspruchsband mit Überlappungen, asymmetrische Band-Passung, `abgeleitet`-Guard, Handlungs-Plausibilität | `taxonomie-nutzung.test.ts` 6/6 grün; `dqr`/`ger`/`affektiv_krathwohl`/`dreyfus` streng vom Band getrennt |
+| `94a9cc2` | `betreuungshinweis` (0→31), `teamMin`/`teamMax` (91→156 + harter Filter in `bedarf.ts`), `adaptivitaet` & `aufgabe` (F10/F48) im Matching | 42/42 Baustein-Merkmale & 26/26 statische FMT-3.2-Merkmale voll ausgezeichnet & angebunden |
+| `909ed8d` | `schriftbedarf` an 4 Diagnose-/Checklisten-Methoden (`kompetenzraster-diagnose` usw.); E5-Schwellen-Messung (`e5-schwellen.ts`, 919 Vektoren `fp32`/`q8`) | `fehlbesetzt`: `124 → 96` (-16 vs. `main`-Bestwert `112`), 4 klare Primar-/Förder-Verbesserungen (`#8`, `#39`, `#44`, `#286`) |
+| `loop14` (Judge) | Erste volle 300er-LLM-as-a-Judge-Auswertung auf Live-E5 `fp32` | `gesamt: 3,11` (`+0,32` vs. Run 2); deckte `aussenort`-Bug bei Sport (`aufwaermen = 0`) & E5-Übertriggerung (`enaktiv` 117/300) auf |
+| `561c372` | `aussenort`-Konflikt auf 6 Hallensport-Methoden behoben; `stummer-impuls` geschärft; E5-Schwellen satzweise auf `0.86` kalibriert | `aufwaermen`: `0 → 9`, `spielform-zielspiel`: `10`, `vorfuehrung-rueckmeldung`: `28 → 18` |
+| `a6541a8` | Hybride `zielart`-Klassifikation (Begriffsregeln + strengere E5-Mindestscores & -Abstände für `urteilen`/`gestalten`/`problemloesen`) | **`loop16` (300er-Judge):** `gesamt: 3,11 → 3,22 (+0,11)`; Note 1 halbiert (`13 → 6`), Note 5 `20 → 29`; Critical-20 Problemfälle `2,05 → 2,95 (+0,90)` |
+| `cef719d` | P0/P1 aus Drittprüfung & `loop16`: `ISCED/bildungsstufe → DQR`-Ableitung entfernt, evidenzbasiertes Hörsaal-Gate (`raum: 0.86`), Ideation-Gate für Kreativmethoden, kompositionelles `gestalten`, Score-Cap, Konstrukttrennung in `niveau.ts` | `hoersaal`-Halluzinationen `24 → 6` (-75 %); `synektik` `2 → 0`, `methode-66` `5 → 2`, `walt-disney-methode` `4 → 1` |
+| `c83457f` + `4c96b58` | `zentralperspektive zeichnen` & `fabel schreiben` als `gestalten` (statt `bewegung`); `medizin`/`feuerwehr`/`skills lab` einheitlich als `beruf-praxis`; `kreativFremd` im Tier 0 (+2) | `osborn-checkliste: 0`, `reverse-brainstorming: 0`; 5/6 ehemalige Note-1-Fälle (`#57`, `#66`, `#122`, `#148`, `#231`) geheilt |
+| `c3e382a` + `7aade1b` + `3717149` | Randphasen-Zeitdeckelung (max. 22 % je Randphase beim Strecken), Teilsitzungs-Hinweis (`partial_of_pattern`), Altersüberforderungs-Warnung (Primar), `explainSoftScore`-Trace, 16 dauerhafte Kontrasttests (`kontrast-kritik.test.ts`) | **86 / 86 Tests grün** (`@fmt/core` 58/58, `@fmt/server` 28/28, `0` Stufenverstöße) |
+| **`loop19` (Judge, final)** | Vollständige 300-Szenarien-LLM-as-a-Judge-Auswertung auf finalem Stand `3717149` | **Neuer Bestwert `gesamt: 3,25` (`+0,46` vs. Run 2, `+0,14` vs. `loop14`)** · Note 1: **`3 / 300 (1,0 %)`** (Ziel `≤ 3` erreicht) · Note `≤ 2`: `95 → 81 → 71` · `aesthetik` `+0,24` (`3,05`), `problemloesen` `+0,16` (`2,88`), `berufsbildung` `3,51`, `sport` `3,58` (`0` Low-Scorer) |
+
+---
+
+## 5. Ausblick: Architektur-Blaupause FMT 4.0
+Für die mittelfristige Ablösung der parallelen FMT-2-/FMT-3-Schichten (P2/P3 aus der Drittprüfung) liegt die ausgearbeitete Migrations- und Zielarchitektur separat in `docs/architektur/fmt-4.0-blaupause.md` vor.
