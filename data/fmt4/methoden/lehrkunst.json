@@ -529,6 +529,43 @@
         "merkmal": "F39",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Allgemein beschrieben ist Lehrkunst ein Einheitengerüst (Phänomen – eigene Deutungen – Rekonstruktion – Transfer), dessen Phasen mit anderen Methoden gefüllt werden; Ansatz entdeckend."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -540,6 +577,59 @@
       {
         "kennung": "genetisch",
         "name": "Genetischer Erkenntnisgang statt fertiger Formel"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Prägnantes Urphänomen oder Schlüsselproblem inszenieren",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.observe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Lernende entwickeln eigene Deutungen und Fragen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.ask"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Gemeinsame schrittweise Rekonstruktion der Erkenntnis",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.justify"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Transfer und Einordnung in größere Zusammenhänge sichern",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.compare"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -611,55 +701,7 @@
           },
           "granularitaet": "sequence"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Prägnantes Urphänomen oder Schlüsselproblem inszenieren",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.observe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Lernende entwickeln eigene Deutungen und Fragen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.ask"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Gemeinsame schrittweise Rekonstruktion der Erkenntnis",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.justify"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Transfer und Einordnung in größere Zusammenhänge sichern",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.compare"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

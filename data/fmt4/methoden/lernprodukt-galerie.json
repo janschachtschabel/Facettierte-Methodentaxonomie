@@ -615,6 +615,53 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "GALLERY_FAMILY: höchstens ein Galerierundgang je Stunde (+3.5)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -626,6 +673,46 @@
       {
         "kennung": "ueberarbeitung",
         "name": "Kurze Überarbeitungsphase zur Nutzung des erhaltenen Peer-Feedbacks"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Lernprodukte (Plakate, Modelle, Skizzen) gut sichtbar im Raum aufhängen.",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Lernende gehen in Kleingruppen von Station zu Station und hinterlassen kriteriengeleitete Feedback-Karten.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.observe",
+          "act.judge",
+          "act.give_feedback"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Teams werten das Feedback an ihrem eigenen Produkt aus und formulieren eine konkrete Verbesserung.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.analyse",
+          "act.monitor_adjust",
+          "act.plan"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -711,43 +798,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Lernprodukte (Plakate, Modelle, Skizzen) gut sichtbar im Raum aufhängen.",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Lernende gehen in Kleingruppen von Station zu Station und hinterlassen kriteriengeleitete Feedback-Karten.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.observe",
-              "act.judge",
-              "act.give_feedback"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Teams werten das Feedback an ihrem eigenen Produkt aus und formulieren eine konkrete Verbesserung.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.analyse",
-              "act.monitor_adjust",
-              "act.plan"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

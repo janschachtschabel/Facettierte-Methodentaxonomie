@@ -420,6 +420,43 @@
         "merkmal": "F17",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.einstieg",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -435,6 +472,45 @@
       {
         "kennung": "stichprobe",
         "name": "Kurzes Einholen von 2–3 Stimmen im Plenum"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Konkrete Frage stellen („Welche Stelle war eben unklar?“, „Nennen Sie ein Gegenbeispiel“)",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Sitznachbarn tauschen sich 2–3 min halblaut aus",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.ask"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "2–3 Ergebnisse kurz im Plenum aufgreifen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -510,42 +586,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Konkrete Frage stellen („Welche Stelle war eben unklar?“, „Nennen Sie ein Gegenbeispiel“)",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Sitznachbarn tauschen sich 2–3 min halblaut aus",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.ask"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "2–3 Ergebnisse kurz im Plenum aufgreifen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

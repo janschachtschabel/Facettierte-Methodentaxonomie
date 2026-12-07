@@ -572,6 +572,33 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -579,6 +606,66 @@
       {
         "kennung": "sechs-perspektiven",
         "name": "Vollständige Betrachtung aller 6 Stakeholder-Dimensionen"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Ausgangssituation kurz beschreiben",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Alle sechs CATWOE-Dimensionen systematisch ausfüllen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Zielkonflikte zwischen Akteuren und Weltanschauungen herausarbeiten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.analyse",
+          "act.compare"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Tragfähige Problemdefinition formulieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create",
+          "act.justify"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "problemdefinition",
+        "reichweite": "eigen",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -654,12 +741,7 @@
             }
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "problemdefinition",
-              "reichweite": "eigen"
-            }
-          ],
+          "produziert": "in FMT 4.1 nach komposition verschoben",
           "gruppierung": {
             "groesse": {
               "min": 3,
@@ -667,54 +749,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Ausgangssituation kurz beschreiben",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.describe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Alle sechs CATWOE-Dimensionen systematisch ausfüllen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.analyse"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Zielkonflikte zwischen Akteuren und Weltanschauungen herausarbeiten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.analyse",
-              "act.compare"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Tragfähige Problemdefinition formulieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.create",
-              "act.justify"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

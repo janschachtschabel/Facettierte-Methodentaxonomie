@@ -648,6 +648,43 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.block",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -659,6 +696,62 @@
       {
         "kennung": "debriefing",
         "name": "Gründliches Debriefing und Vergleich mit der Realität"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Fraktionen und Ausschüsse bilden, Gesetzentwurf einführen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch",
+          "act.read"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Ausschussberatungen und Änderungsanträge aushandeln",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.negotiate",
+          "act.create",
+          "act.justify"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Plenardebatte nach Geschäftsordnung und Schlussabstimmung",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.justify",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Ausstieg aus den Rollen und Analyse realer Politikprozesse",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.analyse",
+          "act.compare"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -740,58 +833,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Fraktionen und Ausschüsse bilden, Gesetzentwurf einführen",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch",
-              "act.read"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Ausschussberatungen und Änderungsanträge aushandeln",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.negotiate",
-              "act.create",
-              "act.justify"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Plenardebatte nach Geschäftsordnung und Schlussabstimmung",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.justify",
-              "act.judge"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Ausstieg aus den Rollen und Analyse realer Politikprozesse",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.analyse",
-              "act.compare"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

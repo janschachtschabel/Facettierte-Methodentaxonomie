@@ -432,6 +432,33 @@
         "merkmal": "F33",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutrale Technik, deren Schritte (Optionen zeigen, punkten, auszählen) vollständig festlegen, was die Beteiligten tun."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -447,6 +474,64 @@
       {
         "kennung": "rangfolge",
         "name": "Auszählen zu einer Rangfolge, die das weitere Vorgehen bestimmt"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Optionen gut lesbar anschreiben, Doppelungen zusammenfassen, Entscheidungsfrage und Punktregel nennen",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Alle kleben ihre Punkte, möglichst gleichzeitig und ohne Absprache",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.judge"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Punkte auszählen, Rangfolge notieren, Auffälligkeiten kurz besprechen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe",
+          "act.compare"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Festhalten, wie mit dem Ergebnis weitergearbeitet wird",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "rangfolge",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -525,59 +610,9 @@
             }
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "rangfolge",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Optionen gut lesbar anschreiben, Doppelungen zusammenfassen, Entscheidungsfrage und Punktregel nennen",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Alle kleben ihre Punkte, möglichst gleichzeitig und ohne Absprache",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.judge"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Punkte auszählen, Rangfolge notieren, Auffälligkeiten kurz besprechen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.describe",
-              "act.compare"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Festhalten, wie mit dem Ergebnis weitergearbeitet wird",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

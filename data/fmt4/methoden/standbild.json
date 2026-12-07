@@ -606,6 +606,43 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "Theatermethoden nur bei Theater- oder Szenenanlass (+3.5)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -621,6 +658,60 @@
       {
         "kennung": "dopplung",
         "name": "Optionales Antippen für einen Gedanken-Satz der Figur"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Szene oder Begriff in Kleingruppen besprechen und als Standbild bauen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.negotiate",
+          "act.perform_artistic"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Standbild 15–30 s einfrieren; Publikum beschreibt zunächst sachlich Haltung und Distanz",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.observe",
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Publikum deutet die Beziehungen; optional Figuren antippen für je einen inneren Gedanken",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.analyse",
+          "act.explain"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Rückbezug auf Textbelege oder Fachkonzept",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.justify",
+          "act.compare"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -706,56 +797,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Szene oder Begriff in Kleingruppen besprechen und als Standbild bauen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.negotiate",
-              "act.perform_artistic"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Standbild 15–30 s einfrieren; Publikum beschreibt zunächst sachlich Haltung und Distanz",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.observe",
-              "act.describe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Publikum deutet die Beziehungen; optional Figuren antippen für je einen inneren Gedanken",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.analyse",
-              "act.explain"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Rückbezug auf Textbelege oder Fachkonzept",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.justify",
-              "act.compare"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

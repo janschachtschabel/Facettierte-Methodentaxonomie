@@ -598,6 +598,43 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen von der Legende über die Erhebung bis zur Kartenauswertung fest, was die Lernenden tun."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.block",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -617,6 +654,82 @@
       {
         "kennung": "karte",
         "name": "Gemeinsame Karte mit Auswertung des Musters"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Fragestellung, Untersuchungsgebiet und Legende klären, Kategorien an Beispielen abstimmen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.ask",
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Teilgebiete und Aufgaben auf Teams verteilen, Grundkarte einnorden",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Vor Ort Merkmale nach der Legende erfassen und in die Grundkarte eintragen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.observe",
+          "act.investigate",
+          "act.execute_procedure"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Teilkarten zu einer Gesamtkarte zusammenführen und Zweifelsfälle klären",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create",
+          "act.compare"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Verteilungsmuster beschreiben, erklären und auf die Fragestellung beziehen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe",
+          "act.analyse",
+          "act.explain"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "karte",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -708,76 +821,9 @@
               "max": 4
             }
           },
-          "produziert": [
-            {
-              "id": "karte",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Fragestellung, Untersuchungsgebiet und Legende klären, Kategorien an Beispielen abstimmen",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.ask",
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Teilgebiete und Aufgaben auf Teams verteilen, Grundkarte einnorden",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Vor Ort Merkmale nach der Legende erfassen und in die Grundkarte eintragen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.observe",
-              "act.investigate",
-              "act.execute_procedure"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Teilkarten zu einer Gesamtkarte zusammenführen und Zweifelsfälle klären",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.create",
-              "act.compare"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 5,
-            "text": "Verteilungsmuster beschreiben, erklären und auf die Fragestellung beziehen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.describe",
-              "act.analyse",
-              "act.explain"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

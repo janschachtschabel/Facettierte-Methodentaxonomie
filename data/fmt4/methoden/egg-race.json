@@ -620,6 +620,43 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "Nicht in der Primarstufe (+3.2)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -631,6 +668,67 @@
       {
         "kennung": "fachauswertung",
         "name": "Explizite Sicherung der zugrunde liegenden Fachprinzipien"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Konstruktionsziel, Materialpaket und Bewertungskriterien vorstellen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Planen, Bauen und Testen im Team",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan",
+          "act.create",
+          "act.investigate"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Öffentlicher Praxistest aller Prototypen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate",
+          "act.observe"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Physikalische/technische Prinzipien der Erfolgs- und Fehlerfaktoren sichern",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "prototyp",
+        "reichweite": "eigen",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -716,62 +814,9 @@
               "je": "gruppe"
             }
           },
-          "produziert": [
-            {
-              "id": "prototyp",
-              "reichweite": "eigen"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Konstruktionsziel, Materialpaket und Bewertungskriterien vorstellen",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Planen, Bauen und Testen im Team",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan",
-              "act.create",
-              "act.investigate"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Öffentlicher Praxistest aller Prototypen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.investigate",
-              "act.observe"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Physikalische/technische Prinzipien der Erfolgs- und Fehlerfaktoren sichern",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

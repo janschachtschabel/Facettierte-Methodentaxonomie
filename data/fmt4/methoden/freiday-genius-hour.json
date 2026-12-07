@@ -598,6 +598,43 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Selbstbestimmte Projektzeit gibt nur den Rahmen vor, die Arbeitsphasen werden mit anderen Methoden gefüllt; analog zur Projektmethode ein Gerüst."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -609,6 +646,67 @@
       {
         "kennung": "praesentation",
         "name": "Öffentliche Präsentation und Selbstreflexion der Ergebnisse"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Interessen und reale Zukunftsfragen sammeln und Projektteams bilden",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.ask",
+          "act.negotiate"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Projektplan, Meilensteine und benötigte Kontakte eigenständig organisieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Regelmäßige wöchentliche Arbeitsphasen mit Coaching nach Bedarf",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create",
+          "act.investigate"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Ergebnisse der Schulgemeinschaft oder externen Partnern präsentieren und reflektieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.monitor_adjust"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "projektprodukt",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -678,62 +776,9 @@
             "typisch": 1200
           },
           "granularitaet": "programme",
-          "produziert": [
-            {
-              "id": "projektprodukt",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Interessen und reale Zukunftsfragen sammeln und Projektteams bilden",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.ask",
-              "act.negotiate"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Projektplan, Meilensteine und benötigte Kontakte eigenständig organisieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Regelmäßige wöchentliche Arbeitsphasen mit Coaching nach Bedarf",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.create",
-              "act.investigate"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Ergebnisse der Schulgemeinschaft oder externen Partnern präsentieren und reflektieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.monitor_adjust"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

@@ -592,6 +592,43 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -603,6 +640,57 @@
       {
         "kennung": "checkliste",
         "name": "Selbstprüfung an Qualitäts- und Sicherheitskriterien"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Neuen, realistischen Auftrag mit klarem Ergebnis stellen (z. B. Bauteil löten, Präparat herstellen, Gericht anrichten)",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Checkliste mit Qualitäts- und Sicherheitskriterien ausgeben",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.read"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Lernende arbeiten selbstständig, die Lehrkraft beobachtet und greift nur bei Sicherheitsrisiken ein",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Ergebnis mit der Checkliste selbst oder im Tandem prüfen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.monitor_adjust",
+          "act.judge"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -684,53 +772,7 @@
           },
           "granularitaet": "activity"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Neuen, realistischen Auftrag mit klarem Ergebnis stellen (z. B. Bauteil löten, Präparat herstellen, Gericht anrichten)",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Checkliste mit Qualitäts- und Sicherheitskriterien ausgeben",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.read"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Lernende arbeiten selbstständig, die Lehrkraft beobachtet und greift nur bei Sicherheitsrisiken ein",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.execute_procedure"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Ergebnis mit der Checkliste selbst oder im Tandem prüfen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.monitor_adjust",
-              "act.judge"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

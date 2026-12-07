@@ -552,6 +552,33 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -563,6 +590,59 @@
       {
         "kennung": "verbinden",
         "name": "Abschnitte werden schrittweise verbunden"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Ablauf in 3–5 Abschnitte gliedern, schwierige Stelle markieren",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.observe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Abschnitt vormachen, gemeinsam wiederholen, dann allein oder in Gruppen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_movement",
+          "act.perform_artistic"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Abschnitte schrittweise verbinden (1, 1+2, 1+2+3 …)",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_movement",
+          "act.perform_artistic"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Zum Schluss das Ganze ohne Hilfe",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_movement",
+          "act.perform_artistic"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -635,55 +715,7 @@
           },
           "granularitaet": "activity"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Ablauf in 3–5 Abschnitte gliedern, schwierige Stelle markieren",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.observe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Abschnitt vormachen, gemeinsam wiederholen, dann allein oder in Gruppen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_movement",
-              "act.perform_artistic"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Abschnitte schrittweise verbinden (1, 1+2, 1+2+3 …)",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_movement",
-              "act.perform_artistic"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Zum Schluss das Ganze ohne Hilfe",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_movement",
-              "act.perform_artistic"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

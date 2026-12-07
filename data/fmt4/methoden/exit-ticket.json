@@ -494,6 +494,43 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "isClosingOnly: Ausstiegs- und Rückmeldemethoden nur an letzter Stelle (+3.0)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -505,6 +542,59 @@
       {
         "kennung": "auswertung",
         "name": "Auswertung vor der nächsten Stunde"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Eine Kernfrage zum Stundenziel stellen",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Alle antworten einzeln und schriftlich",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Antworten vor der nächsten Stunde sichten",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Die nächste Stunde danach ausrichten",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "lernstandsdiagnose",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -583,54 +673,9 @@
             }
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "lernstandsdiagnose",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Eine Kernfrage zum Stundenziel stellen",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Alle antworten einzeln und schriftlich",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall",
-              "act.describe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Antworten vor der nächsten Stunde sichten",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Die nächste Stunde danach ausrichten",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

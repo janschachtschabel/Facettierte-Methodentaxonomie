@@ -552,6 +552,43 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Lernenden von der Frage über das Beobachten bis zur Deutung tun."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -571,6 +608,79 @@
       {
         "kennung": "trennung",
         "name": "Trennung von Beobachtung und Deutung"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Beobachtungsfrage klären und Kriterien festlegen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.ask",
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Objekt oder Vorgang ohne Eingriff nach den Kriterien beobachten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.observe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Beobachtungen als Zeichnung, Tabelle oder Text festhalten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Protokolle vergleichen und Beobachtung von Deutung trennen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Befunde auf die Frage beziehen und deuten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate",
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "beobachtungsprotokoll",
+        "reichweite": "eigen",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -651,73 +761,9 @@
             "typisch": 30
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "beobachtungsprotokoll",
-              "reichweite": "eigen"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Beobachtungsfrage klären und Kriterien festlegen",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.ask",
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Objekt oder Vorgang ohne Eingriff nach den Kriterien beobachten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.observe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Beobachtungen als Zeichnung, Tabelle oder Text festhalten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.describe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Protokolle vergleichen und Beobachtung von Deutung trennen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.analyse"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 5,
-            "text": "Befunde auf die Frage beziehen und deuten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.investigate",
-              "act.explain"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

@@ -498,6 +498,43 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "isWarmup: Aufwärmen und tägliche Wiederholung nur an erster Stelle (+3.0)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.einstieg",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -509,6 +546,45 @@
       {
         "kennung": "schnelle-klaerung",
         "name": "Sofortige Korrektur häufiger Lücken vor dem Neulernen"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "3–5 kurze Kernfragen aus der letzten Stunde und der Vorwoche sichtbar stellen.",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.read"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Lernende beantworten die Fragen 3–4 Minuten still schriftlich oder auf Mini-Whiteboards.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Antworten kurz abgleichen, Fehlerquellen direkt klären und Brücke zum neuen Stundenthema schlagen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.monitor_adjust",
+          "act.compare"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -592,42 +668,7 @@
           },
           "granularitaet": "activity"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "3–5 kurze Kernfragen aus der letzten Stunde und der Vorwoche sichtbar stellen.",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.read"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Lernende beantworten die Fragen 3–4 Minuten still schriftlich oder auf Mini-Whiteboards.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Antworten kurz abgleichen, Fehlerquellen direkt klären und Brücke zum neuen Stundenthema schlagen.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.monitor_adjust",
-              "act.compare"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

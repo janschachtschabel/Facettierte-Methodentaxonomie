@@ -530,6 +530,53 @@
         "merkmal": "F20",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.einstieg",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -545,6 +592,76 @@
       {
         "kennung": "konsens",
         "name": "Gemeinsame Synthese im Mittelfeld"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Plakat mit 4 Randfeldern und einem Mittelfeld auslegen",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Alle notieren still im eigenen Feld (3–5 min)",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Plakat drehen und Beiträge der anderen lesen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Im Mittelfeld die wichtigsten gemeinsamen Punkte aushandeln",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.negotiate",
+          "act.compare"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Mittelfelder im Plenum vergleichen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.present"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "konsens",
+        "reichweite": "eigen",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -635,70 +752,9 @@
               "max": 4
             }
           },
-          "produziert": [
-            {
-              "id": "konsens",
-              "reichweite": "eigen"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Plakat mit 4 Randfeldern und einem Mittelfeld auslegen",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Alle notieren still im eigenen Feld (3–5 min)",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.create"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Plakat drehen und Beiträge der anderen lesen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Im Mittelfeld die wichtigsten gemeinsamen Punkte aushandeln",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.negotiate",
-              "act.compare"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 5,
-            "text": "Mittelfelder im Plenum vergleichen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.present"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

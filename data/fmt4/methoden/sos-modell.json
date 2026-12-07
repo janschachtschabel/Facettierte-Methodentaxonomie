@@ -547,6 +547,33 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -562,6 +589,60 @@
       {
         "kennung": "systematisieren",
         "name": "Systematisieren (S): Regelformulierung, Fachbegriffszuordnung und Gegenprüfung an neuen Beispielen"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Sammeln: Lernende untersuchen einen kurzen Text oder Datensatz und markieren alle relevanten Formen/Fälle",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.observe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Ordnen: In Partner- oder Kleingruppenarbeit werden die gesammelten Fälle in einer Tabelle nach gemeinsamen Merkmalen gruppiert",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Systematisieren: Gruppen formulieren eine eigene Regel-Hypothese („Immer wenn …, dann …“)",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create",
+          "act.justify"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Plenumssicherung: Lehrkraft gleicht die Hypothesen mit der kanonischen Fachregel ab, klärt Ausnahmen und lässt die Regel an 2–3 neuen Fällen testen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.execute_procedure"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -641,56 +722,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Sammeln: Lernende untersuchen einen kurzen Text oder Datensatz und markieren alle relevanten Formen/Fälle",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.observe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Ordnen: In Partner- oder Kleingruppenarbeit werden die gesammelten Fälle in einer Tabelle nach gemeinsamen Merkmalen gruppiert",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.analyse"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Systematisieren: Gruppen formulieren eine eigene Regel-Hypothese („Immer wenn …, dann …“)",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.create",
-              "act.justify"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Plenumssicherung: Lehrkraft gleicht die Hypothesen mit der kanonischen Fachregel ab, klärt Ausnahmen und lässt die Regel an 2–3 neuen Fällen testen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.execute_procedure"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

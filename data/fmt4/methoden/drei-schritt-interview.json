@@ -641,6 +641,43 @@
         "status": "ki_geprueft",
         "aus": "partnerinterview"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.einstieg",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -652,6 +689,46 @@
       {
         "kennung": "rollenwechsel",
         "name": "Symmetrischer Rollenwechsel mit Zeitlimit"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Schritt 1 (3 min): In Zweierpaaren interviewt A Person B anhand von 2–3 Leitfragen und macht Stichpunkte.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.ask",
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Schritt 2 (3 min): Rollenwechsel – B interviewt A.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.ask",
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Schritt 3 (6 min): Zwei Paare bilden ein Viererteam; jede Person fasst die wichtigsten Aussagen ihres Gegenübers zusammen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -755,43 +832,7 @@
             "gruppierung"
           ]
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Schritt 1 (3 min): In Zweierpaaren interviewt A Person B anhand von 2–3 Leitfragen und macht Stichpunkte.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.ask",
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Schritt 2 (3 min): Rollenwechsel – B interviewt A.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.ask",
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Schritt 3 (6 min): Zwei Paare bilden ein Viererteam; jede Person fasst die wichtigsten Aussagen ihres Gegenübers zusammen.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.describe"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

@@ -593,6 +593,43 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Abgleich: Inhaltlich offenes, selbst geplantes Vorhaben mit Planung, Durchführung und Reflexion; gleich eingestuft wie FREI DAY und Projektmethode."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -604,6 +641,59 @@
       {
         "kennung": "reflexion",
         "name": "Auswertungs- und Transferphase nach Rückkehr"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Team bilden und realistische Herausforderung definieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.negotiate",
+          "act.plan"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Route, Budget, Sicherheit und Begleitung eigenständig planen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Mehrtägige Durchführung außerhalb der Schule",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure",
+          "act.monitor_adjust"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Ausführliche Rückschau und Präsentation vor Schulgemeinschaft",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.monitor_adjust"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -690,55 +780,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Team bilden und realistische Herausforderung definieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.negotiate",
-              "act.plan"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Route, Budget, Sicherheit und Begleitung eigenständig planen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Mehrtägige Durchführung außerhalb der Schule",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.execute_procedure",
-              "act.monitor_adjust"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Ausführliche Rückschau und Präsentation vor Schulgemeinschaft",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.monitor_adjust"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

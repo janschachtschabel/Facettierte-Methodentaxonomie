@@ -341,6 +341,33 @@
         "merkmal": "F10",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.einstieg",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -356,6 +383,56 @@
       {
         "kennung": "freiwilligkeit",
         "name": "Freiwilligkeit: Augen schließen ist ein Angebot, stilles Dabeisitzen ist erlaubt"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Die Lehrkraft kündigt Übung und Dauer an, gibt das Anfangssignal und lenkt die Aufmerksamkeit auf den Anker",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Ein bis drei Minuten still den Atem, die Geräusche oder den Klang wahrnehmen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.observe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Auf das Schlusssignal zurückkehren, strecken und die Augen öffnen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_movement"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Freiwillig in einem Satz nennen, was wahrgenommen wurde",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -441,52 +518,7 @@
           },
           "granularitaet": "activity"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Die Lehrkraft kündigt Übung und Dauer an, gibt das Anfangssignal und lenkt die Aufmerksamkeit auf den Anker",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Ein bis drei Minuten still den Atem, die Geräusche oder den Klang wahrnehmen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.observe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Auf das Schlusssignal zurückkehren, strecken und die Augen öffnen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_movement"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Freiwillig in einem Satz nennen, was wahrgenommen wurde",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.describe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

@@ -592,6 +592,43 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Themenneutrales Vorgehen, dessen Schritte von der Messung bis zum formulierten Zusammenhang festlegen, was die Lernenden tun."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -611,6 +648,80 @@
       {
         "kennung": "zusammenhang",
         "name": "Aus dem Diagramm wird ein Zusammenhang abgeleitet und sein Geltungsbereich benannt"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Messbereich, Schrittweite und Wiederholungen festlegen, Tabelle vorbereiten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Messwerte aufnehmen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate",
+          "act.execute_procedure"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Mittelwerte bilden und Unsicherheit abschätzen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure",
+          "act.judge"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Diagramm zeichnen und Ausgleichslinie einpassen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Zusammenhang formulieren und mit der Vermutung vergleichen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.analyse",
+          "act.explain",
+          "act.compare"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "messdiagramm",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -700,74 +811,9 @@
             }
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "messdiagramm",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Messbereich, Schrittweite und Wiederholungen festlegen, Tabelle vorbereiten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Messwerte aufnehmen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.investigate",
-              "act.execute_procedure"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Mittelwerte bilden und Unsicherheit abschätzen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.execute_procedure",
-              "act.judge"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Diagramm zeichnen und Ausgleichslinie einpassen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.create"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 5,
-            "text": "Zusammenhang formulieren und mit der Vermutung vergleichen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.analyse",
-              "act.explain",
-              "act.compare"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

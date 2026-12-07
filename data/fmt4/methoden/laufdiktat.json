@@ -638,6 +638,33 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -653,6 +680,57 @@
       {
         "kennung": "kontrolle",
         "name": "Abschließende genaue Selbstkontrolle am Original"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Textvorlagen gut verteilt im Raum oder Flur aufhängen",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Lernende erlesen einen Abschnitt, gehen zum Platz und schreiben ihn aus dem Gedächtnis auf",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.recall"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Vorgang wiederholen bis der Text vollständig ist",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.recall"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Mit dem Originaltext genau vergleichen und Fehler gezielt berichtigen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.monitor_adjust"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -738,53 +816,7 @@
           },
           "granularitaet": "activity"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Textvorlagen gut verteilt im Raum oder Flur aufhängen",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Lernende erlesen einen Abschnitt, gehen zum Platz und schreiben ihn aus dem Gedächtnis auf",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.recall"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Vorgang wiederholen bis der Text vollständig ist",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.recall"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Mit dem Originaltext genau vergleichen und Fehler gezielt berichtigen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.monitor_adjust"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": [

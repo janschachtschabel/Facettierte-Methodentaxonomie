@@ -567,6 +567,43 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.darbietung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.gestaltung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -582,6 +619,56 @@
       {
         "kennung": "zuspitzung",
         "name": "Klares Herausarbeiten der Kernbotschaft pro Folie"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Format und Umfang festlegen (Vollform 20×20 Sek. = 6:40 min oder Schul-Kurzform 10×20 Sek. = 3:20 min)",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Lernende strukturieren ihr Thema in knappe Kernaussagen und wählen passende Bilder/Skizzen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan",
+          "act.create"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Vortrag mit automatischem 20-Sekunden-Folienwechsel frei präsentieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Anschließend kurze Verständnisfragen und kriteriengeleitetes Peer-Feedback",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.ask",
+          "act.give_feedback"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -670,52 +757,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Format und Umfang festlegen (Vollform 20×20 Sek. = 6:40 min oder Schul-Kurzform 10×20 Sek. = 3:20 min)",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Lernende strukturieren ihr Thema in knappe Kernaussagen und wählen passende Bilder/Skizzen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan",
-              "act.create"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Vortrag mit automatischem 20-Sekunden-Folienwechsel frei präsentieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Anschließend kurze Verständnisfragen und kriteriengeleitetes Peer-Feedback",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.ask",
-              "act.give_feedback"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

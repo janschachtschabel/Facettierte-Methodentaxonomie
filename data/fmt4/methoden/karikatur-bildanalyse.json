@@ -630,6 +630,43 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "Karikaturanalyse nur bei Karikatur oder Bildanalyse (+3.0)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.einstieg",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -645,6 +682,59 @@
       {
         "kennung": "stellungnahme",
         "name": "Begründete kritische Bewertung der Aussageabsicht (AFB III)"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Bildquelle bzw. Karikatur zeigen und zunächst nur objektiv beschreiben lassen (Was ist genau zu sehen? Quelle/Datum?)",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.observe",
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "In Partnerarbeit Bildelemente, Übertreibungen, Symbole und Textanteile systematisch deuten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Zentrale Botschaft und Perspektive der Karikatur in 2–3 Sätzen formulieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Im Plenum Deutungen vergleichen und begründet Stellung zur Aussage beziehen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.judge",
+          "act.justify"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -725,55 +815,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Bildquelle bzw. Karikatur zeigen und zunächst nur objektiv beschreiben lassen (Was ist genau zu sehen? Quelle/Datum?)",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.observe",
-              "act.describe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "In Partnerarbeit Bildelemente, Übertreibungen, Symbole und Textanteile systematisch deuten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.analyse"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Zentrale Botschaft und Perspektive der Karikatur in 2–3 Sätzen formulieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Im Plenum Deutungen vergleichen und begründet Stellung zur Aussage beziehen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.judge",
-              "act.justify"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

@@ -634,6 +634,53 @@
         "merkmal": "F49",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Der Forschungszyklus gibt nur die Phasen vor; Erhebung und Auswertung werden je nach Frage mit anderen Methoden (Experiment, Befragung, Recherche) gefüllt."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -662,6 +709,67 @@
         "reichweite": "r2",
         "pflicht": true,
         "nachKernphase": true
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Phänomen erkunden und eigene Forschungsfrage eingrenzen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explore",
+          "act.ask"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Untersuchungsplan entwerfen und prüfen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Daten erheben und systematisch auswerten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate",
+          "act.analyse"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Befunde präsentieren und fachlich einordnen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.explain"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "befunde",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -756,62 +864,9 @@
               "max": 4
             }
           },
-          "produziert": [
-            {
-              "id": "befunde",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Phänomen erkunden und eigene Forschungsfrage eingrenzen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explore",
-              "act.ask"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Untersuchungsplan entwerfen und prüfen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Daten erheben und systematisch auswerten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.investigate",
-              "act.analyse"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Befunde präsentieren und fachlich einordnen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.explain"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

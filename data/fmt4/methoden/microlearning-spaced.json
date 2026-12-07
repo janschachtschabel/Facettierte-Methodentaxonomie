@@ -553,6 +553,43 @@
         "merkmal": "F39",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.darbietung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -564,6 +601,44 @@
       {
         "kennung": "abruf-anker",
         "name": "Jede Mikro-Einheit schließt mit einer aktiven Abruf- oder Transferfrage"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Lerninhalt in 3–4 prägnante Mikro-Einheiten (je 3–5 Min. Text/Video/Grafik) gliedern.",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Direkt nach jedem Abschnitt 2–3 aktive Verständnis- oder Abruffragen mit Sofortfeedback bearbeiten lassen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.listen_watch",
+          "act.recall"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Nach 2 und 7 Tagen kurze Wiederholungs-Nuggets im LMS oder per Karteikarten-App anstoßen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -644,41 +719,7 @@
           },
           "granularitaet": "activity"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Lerninhalt in 3–4 prägnante Mikro-Einheiten (je 3–5 Min. Text/Video/Grafik) gliedern.",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Direkt nach jedem Abschnitt 2–3 aktive Verständnis- oder Abruffragen mit Sofortfeedback bearbeiten lassen.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.listen_watch",
-              "act.recall"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Nach 2 und 7 Tagen kurze Wiederholungs-Nuggets im LMS oder per Karteikarten-App anstoßen.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

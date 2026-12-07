@@ -505,6 +505,33 @@
         "merkmal": "F17",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 2: themenneutral, mindestens eine Kernphase wird mit einer anderen Methode gefüllt (Plätze: generierung, konsolidierung)"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -540,7 +567,48 @@
         "pflicht": true
       }
     ],
-    "komposit": true
+    "komposit": true,
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Problem vor jeder Instruktion bearbeiten lassen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explore",
+          "act.create"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Lösungsversuche sammeln",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.present"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Instruktion, die die Versuche vergleicht und die kanonische Lösung herleitet",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.listen_watch"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ]
   },
   "evidenz": [
     {
@@ -621,44 +689,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Problem vor jeder Instruktion bearbeiten lassen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explore",
-              "act.create"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Lösungsversuche sammeln",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.present"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Instruktion, die die Versuche vergleicht und die kanonische Lösung herleitet",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.listen_watch"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

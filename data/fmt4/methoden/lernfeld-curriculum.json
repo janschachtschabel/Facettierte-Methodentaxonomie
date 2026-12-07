@@ -631,6 +631,43 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Modulrahmen aus Lernsituation, Planung, bedarfsorientierter Erarbeitung und Diagnose; die Kernphasen werden mit anderen Methoden gefüllt, die Lernsituation steuert die Arbeit (problemlösend).; Abgleich: Name und Beschreibung nennen ausdrücklich ein Modul; ein Lernfeld umfasst ein ganzes Modul, nicht eine Reihe. Gleich wie die anderen Kursformate (MOOC, Schülerfirma)."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.modul",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -638,6 +675,68 @@
       {
         "kennung": "lernsituation",
         "name": "Verankerung an realer beruflicher Handlungssituation"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Authentische berufliche Lernsituation als Rahmenauftrag einführen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Lernende analysieren Anforderungen und planen Arbeitspakete",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.analyse",
+          "act.plan"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Fachtheorie bedarfsorientiert erarbeiten und im Handlungsprodukt anwenden",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.execute_procedure",
+          "act.create"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Kompetenzstand kriteriengeleitet diagnostizieren und reflektieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.judge",
+          "act.monitor_adjust"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "projektprodukt",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -710,63 +809,9 @@
             "typisch": 1800
           },
           "granularitaet": "programme",
-          "produziert": [
-            {
-              "id": "projektprodukt",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Authentische berufliche Lernsituation als Rahmenauftrag einführen",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Lernende analysieren Anforderungen und planen Arbeitspakete",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.analyse",
-              "act.plan"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Fachtheorie bedarfsorientiert erarbeiten und im Handlungsprodukt anwenden",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.execute_procedure",
-              "act.create"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Kompetenzstand kriteriengeleitet diagnostizieren und reflektieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.judge",
-              "act.monitor_adjust"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

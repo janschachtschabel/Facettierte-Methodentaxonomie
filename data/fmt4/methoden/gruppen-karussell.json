@@ -486,6 +486,43 @@
         "merkmal": "F20",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -501,6 +538,60 @@
       {
         "kennung": "rueckmeldung",
         "name": "Besucher stellen Verständnisfragen und ergänzen Impulse auf dem Plakat"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Kleingruppen erstellen ein übersichtliches Plakat oder Produkt zu ihrem Teilaspekt",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Pro Gruppe bleibt eine Person als Expertin/Gastgeber am Tisch; die anderen rotieren im Uhrzeigersinn weiter",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.explain",
+          "act.listen_watch"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Nach jedem Durchgang (3–5 Minuten) rotiert die Besuchergruppe weiter; optional wechselt die Gastgeberrolle zur Halbzeit",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.give_feedback",
+          "act.ask"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Zurück in der Stammgruppe tragen alle ihre gesammelten Erkenntnisse und Rückmeldungen zusammen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe",
+          "act.compare"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -585,56 +676,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Kleingruppen erstellen ein übersichtliches Plakat oder Produkt zu ihrem Teilaspekt",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.create"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Pro Gruppe bleibt eine Person als Expertin/Gastgeber am Tisch; die anderen rotieren im Uhrzeigersinn weiter",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.explain",
-              "act.listen_watch"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Nach jedem Durchgang (3–5 Minuten) rotiert die Besuchergruppe weiter; optional wechselt die Gastgeberrolle zur Halbzeit",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.give_feedback",
-              "act.ask"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Zurück in der Stammgruppe tragen alle ihre gesammelten Erkenntnisse und Rückmeldungen zusammen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.describe",
-              "act.compare"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

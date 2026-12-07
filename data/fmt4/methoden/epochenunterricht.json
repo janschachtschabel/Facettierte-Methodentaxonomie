@@ -539,6 +539,43 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Zeitliche Organisationsform aus Einführung, täglichen Arbeitsphasen, Rückblicken und Abschluss; die Arbeitsphasen werden erst mit anderen Methoden gefüllt. Der Ansatz ist nur die nächstliegende Zuordnung, keiner der elf passt genau."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -550,6 +587,67 @@
       {
         "kennung": "wiederholung",
         "name": "Spätere Wiederaufnahme gegen Vergessenskurve (R-07)"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Epochenthema, Kernfragen und Epochenheft-Kriterien einführen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Tägliche vertiefte Arbeitsphasen mit klarer Rhythmisierung durchführen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure",
+          "act.create"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Regelmäßige Rückblicke und Zwischensicherungen einbauen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Epochenabschluss mit Dokumentation und Lernstandsprüfung",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create",
+          "act.recall"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "epochenheft",
+        "reichweite": "eigen",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -620,62 +718,9 @@
             "typisch": 1800
           },
           "granularitaet": "programme",
-          "produziert": [
-            {
-              "id": "epochenheft",
-              "reichweite": "eigen"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Epochenthema, Kernfragen und Epochenheft-Kriterien einführen",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Tägliche vertiefte Arbeitsphasen mit klarer Rhythmisierung durchführen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.execute_procedure",
-              "act.create"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Regelmäßige Rückblicke und Zwischensicherungen einbauen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall",
-              "act.monitor_adjust"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Epochenabschluss mit Dokumentation und Lernstandsprüfung",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.create",
-              "act.recall"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

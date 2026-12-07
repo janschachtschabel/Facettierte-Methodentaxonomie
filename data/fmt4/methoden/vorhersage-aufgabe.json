@@ -462,6 +462,43 @@
         "merkmal": "F30",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.einstieg",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -473,6 +510,66 @@
       {
         "kennung": "aufloesen",
         "name": "Später ausdrücklich an die Vorhersagen anknüpfen"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Situation, Bild oder Versuchsaufbau zeigen und eine klare Frage stellen (Was passiert, wenn …?)",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.observe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Jede Person notiert Vorhersage und Begründung",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.justify"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Vorhersagen sammeln oder per Handzeichen auszählen, ohne aufzulösen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Später in der Stunde auflösen und an die Vorhersagen anknüpfen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "lernstandsdiagnose",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -551,61 +648,9 @@
             }
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "lernstandsdiagnose",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Situation, Bild oder Versuchsaufbau zeigen und eine klare Frage stellen (Was passiert, wenn …?)",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.observe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Jede Person notiert Vorhersage und Begründung",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.justify"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Vorhersagen sammeln oder per Handzeichen auszählen, ohne aufzulösen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Später in der Stunde auflösen und an die Vorhersagen anknüpfen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.explain"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

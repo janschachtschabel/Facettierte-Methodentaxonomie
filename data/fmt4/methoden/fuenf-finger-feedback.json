@@ -507,6 +507,33 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "Schulgeprägte Methoden nicht in Hochschule und Erwachsenenbildung (+3.2)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutrale Feedbacktechnik, deren fünf Impulse und Auswertung vollständig festlegen, was die Beteiligten tun."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -522,6 +549,66 @@
       {
         "kennung": "auswertung",
         "name": "Die Lehrkraft wertet aus und benennt eine Konsequenz"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Bedeutung der fünf Finger zeigen und den Gegenstand der Rückmeldung nennen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Zu jedem Finger einen Satz notieren oder still überlegen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.judge",
+          "act.give_feedback"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Blätter abgeben oder einige Rückmeldungen je Finger unkommentiert hören",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.give_feedback",
+          "act.listen_watch"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Muster zusammenfassen und eine Konsequenz benennen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "rueckmeldung",
+        "reichweite": "eigen",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -604,61 +691,9 @@
             "typisch": 10
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "rueckmeldung",
-              "reichweite": "eigen"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Bedeutung der fünf Finger zeigen und den Gegenstand der Rückmeldung nennen",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Zu jedem Finger einen Satz notieren oder still überlegen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.judge",
-              "act.give_feedback"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Blätter abgeben oder einige Rückmeldungen je Finger unkommentiert hören",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.give_feedback",
-              "act.listen_watch"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Muster zusammenfassen und eine Konsequenz benennen",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

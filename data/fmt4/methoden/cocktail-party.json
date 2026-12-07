@@ -459,6 +459,33 @@
         "merkmal": "F17",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.einstieg",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -470,6 +497,54 @@
       {
         "kennung": "partnerwechsel",
         "name": "Mindestens 3–4 kurze Partnerwechsel im Stehen (je 1–2 Minuten)"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Leitfrage, Fachbegriff oder Rollenkarte austeilen und Ziel der Gesprächsrunden nennen",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Lernende bewegen sich frei im Raum und finden sich auf Signal paarweise zusammen",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "In 1–2 Minuten kurz austauschen, dann auf Signal die nächste Gesprächsperson suchen (3–4 Runden)",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.describe",
+          "act.ask"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Im Plenum 2–3 besonders interessante Beobachtungen oder Muster kurz zusammentragen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -554,50 +629,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Leitfrage, Fachbegriff oder Rollenkarte austeilen und Ziel der Gesprächsrunden nennen",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Lernende bewegen sich frei im Raum und finden sich auf Signal paarweise zusammen",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "In 1–2 Minuten kurz austauschen, dann auf Signal die nächste Gesprächsperson suchen (3–4 Runden)",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.describe",
-              "act.ask"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Im Plenum 2–3 besonders interessante Beobachtungen oder Muster kurz zusammentragen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.describe"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

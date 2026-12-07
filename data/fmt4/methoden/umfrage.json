@@ -665,6 +665,53 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, jede Phase legt fest, was die Lernenden tun (Fragebogen entwickeln, erheben, auswerten, darstellen); keine Kernphase wird erst mit einer anderen Methode gefüllt."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -684,6 +731,99 @@
       {
         "kennung": "auswertung",
         "name": "Auswertung und Darstellung mit Blick auf die Aussagekraft"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Fragestellung, Vermutung und Zielgruppe festlegen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.ask",
+          "act.justify"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Fragen und Antwortformate entwerfen und zu einem Fragebogen ordnen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan",
+          "act.create"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Fragebogen an einer anderen Gruppe erproben und überarbeiten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.give_feedback",
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Befragung bei der Zielgruppe durchführen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Antworten auszählen, Kennwerte berechnen und Diagramme erstellen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 6,
+        "text": "Ergebnisse vorstellen und Aussagekraft sowie Stichprobe kritisch prüfen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "fragebogen",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
+      },
+      {
+        "id": "befunde",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -771,90 +911,9 @@
               "max": 4
             }
           },
-          "produziert": [
-            {
-              "id": "fragebogen",
-              "reichweite": "gemeinsam"
-            },
-            {
-              "id": "befunde",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Fragestellung, Vermutung und Zielgruppe festlegen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.ask",
-              "act.justify"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Fragen und Antwortformate entwerfen und zu einem Fragebogen ordnen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan",
-              "act.create"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Fragebogen an einer anderen Gruppe erproben und überarbeiten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.give_feedback",
-              "act.monitor_adjust"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Befragung bei der Zielgruppe durchführen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.investigate"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 5,
-            "text": "Antworten auszählen, Kennwerte berechnen und Diagramme erstellen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.execute_procedure",
-              "act.analyse"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 6,
-            "text": "Ergebnisse vorstellen und Aussagekraft sowie Stichprobe kritisch prüfen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.judge"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

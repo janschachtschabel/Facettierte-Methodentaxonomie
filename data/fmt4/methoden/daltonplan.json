@@ -610,6 +610,43 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Organisationsrahmen aus Pensen, freien Lernzeiten und Rückmeldegesprächen; womit in den Dalton-Zeiten gearbeitet wird, füllen andere Methoden."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -617,6 +654,56 @@
       {
         "kennung": "freiheit-verantwortung",
         "name": "Balance aus freier Zeit-/Raumwahl und verbindlichen Pensen"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Mehrwöchige Pensenpläne (Assignments) mit klaren Standards ausgeben",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Lernende wählen in Dalton-Zeiten Fachraum, Lehrkraft und Sozialform",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan",
+          "act.execute_procedure"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Lernfortschritt im Dalton-Logbuch dokumentieren und diagnostizieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Abschlussreflexion und Leistungsnachweis durchführen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.monitor_adjust",
+          "act.present"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -691,52 +778,7 @@
           },
           "granularitaet": "programme"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Mehrwöchige Pensenpläne (Assignments) mit klaren Standards ausgeben",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Lernende wählen in Dalton-Zeiten Fachraum, Lehrkraft und Sozialform",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan",
-              "act.execute_procedure"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Lernfortschritt im Dalton-Logbuch dokumentieren und diagnostizieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.monitor_adjust"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Abschlussreflexion und Leistungsnachweis durchführen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.monitor_adjust",
-              "act.present"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

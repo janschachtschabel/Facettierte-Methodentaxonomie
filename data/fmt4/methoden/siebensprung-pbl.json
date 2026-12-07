@@ -646,6 +646,53 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Abgleich: Dasselbe Verfahren wie Problemorientiertes Lernen (Gerüst, problemlösend); die Selbststudienphase wird mit anderen Methoden gefüllt. Hauptzweck an POL angeglichen."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.block",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -657,6 +704,75 @@
       {
         "kennung": "synthese-pruefung",
         "name": "Gemeinsame fachliche Synthese und Rückbindung an den Fall (Schritt 7)"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Schritte 1–2: Unklare Begriffe im Falltext klären und das Kernproblem definieren.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Schritte 3–4: Brainstorming zum Vorwissen und systematische Ordnung von Hypothesen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.create",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Schritt 5: Konkrete Lernziele und Wissenslücken der Gruppe festlegen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.ask",
+          "act.plan"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Schritt 6: Gezieltes Selbststudium und Recherche außerhalb oder in Stillarbeitsphasen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.investigate"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Schritt 7: Ergebnisse zusammentragen, kritisch prüfen und auf den Ausgangsfall anwenden.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.judge",
+          "act.execute_procedure"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -750,70 +866,7 @@
             "handlungen"
           ]
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Schritte 1–2: Unklare Begriffe im Falltext klären und das Kernproblem definieren.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.analyse"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Schritte 3–4: Brainstorming zum Vorwissen und systematische Ordnung von Hypothesen.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall",
-              "act.create",
-              "act.analyse"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Schritt 5: Konkrete Lernziele und Wissenslücken der Gruppe festlegen.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.ask",
-              "act.plan"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Schritt 6: Gezieltes Selbststudium und Recherche außerhalb oder in Stillarbeitsphasen.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.investigate"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 5,
-            "text": "Schritt 7: Ergebnisse zusammentragen, kritisch prüfen und auf den Ausgangsfall anwenden.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.judge",
-              "act.execute_procedure"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

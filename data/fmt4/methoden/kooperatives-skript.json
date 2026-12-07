@@ -569,6 +569,53 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "Kooperatives Skript und Exzerpieren nicht bei sehr geringer Schriftsprache (+3.2)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -580,6 +627,60 @@
       {
         "kennung": "fehler-elaboration",
         "name": "Systematische Fehlerkorrektur und gemeinsame Elaboration durch den Zuhörer"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Fachtext in 2–4 überschaubare Abschnitte teilen; beide Partner lesen Abschnitt 1 still.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Text verdecken: Person A fasst die Kernaussagen frei aus dem Gedächtnis zusammen (Recaller).",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Person B hört zu, ergänzt Auslassungen und korrigiert Fehler (Listener); danach bilden beide gemeinsam ein Beispiel oder Merkbild.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.listen_watch",
+          "act.give_feedback",
+          "act.create"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Bei Abschnitt 2 Rollen tauschen und Zyklus wiederholen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.give_feedback"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -658,56 +759,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Fachtext in 2–4 überschaubare Abschnitte teilen; beide Partner lesen Abschnitt 1 still.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Text verdecken: Person A fasst die Kernaussagen frei aus dem Gedächtnis zusammen (Recaller).",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall",
-              "act.describe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Person B hört zu, ergänzt Auslassungen und korrigiert Fehler (Listener); danach bilden beide gemeinsam ein Beispiel oder Merkbild.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.listen_watch",
-              "act.give_feedback",
-              "act.create"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Bei Abschnitt 2 Rollen tauschen und Zyklus wiederholen.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall",
-              "act.give_feedback"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

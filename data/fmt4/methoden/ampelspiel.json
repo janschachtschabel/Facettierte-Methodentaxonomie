@@ -503,6 +503,43 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "Positionierungsmethoden nicht bei sensiblem Thema, Gefahrstoffen oder Maschinensicherheit (+3.5)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -514,6 +551,54 @@
       {
         "kennung": "begruendungsrunde",
         "name": "Gezieltes Aufrufen unterschiedlicher Farben zur Argumentation"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Bedeutung der drei Farben klären (Grün = Zustimmung/richtig, Gelb = unsicher/teils, Rot = Ablehnung/falsch)",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Eine zugespitzte These oder fachliche Aussage vorlesen und 10 Sekunden stille Bedenkzeit geben",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.judge"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Auf ein gemeinsames Zeichen halten alle gleichzeitig ihre Karte hoch",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.judge"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Je eine Person aus Rot, Gelb und Grün begründet ihre Entscheidung; danach optional erneute Abstimmung",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.justify"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -581,50 +666,7 @@
           },
           "granularitaet": "activity"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Bedeutung der drei Farben klären (Grün = Zustimmung/richtig, Gelb = unsicher/teils, Rot = Ablehnung/falsch)",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Eine zugespitzte These oder fachliche Aussage vorlesen und 10 Sekunden stille Bedenkzeit geben",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.judge"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Auf ein gemeinsames Zeichen halten alle gleichzeitig ihre Karte hoch",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.judge"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Je eine Person aus Rot, Gelb und Grün begründet ihre Entscheidung; danach optional erneute Abstimmung",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.justify"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

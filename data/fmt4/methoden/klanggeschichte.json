@@ -660,6 +660,43 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: an keine bestimmte Geschichte gebunden, und die Schritte (Klänge suchen, zuordnen, proben, aufführen) legen fest, was die Beteiligten tun."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.gestaltung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -675,6 +712,83 @@
       {
         "kennung": "auffuehrung",
         "name": "Gemeinsame Aufführung mit Erzählstimme und anschließendem Hörgespräch"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Geschichte hören und Figuren, Orte und Ereignisse sammeln, die klingen sollen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch",
+          "act.recall"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Instrumente, Stimme und Gegenstände ausprobieren und passende Klänge suchen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explore",
+          "act.compare"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Klänge vorstellen, Auswahl begründen und Einsätze festlegen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.justify",
+          "act.negotiate"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Geschichte mit Erzählstimme und Klängen proben und abstimmen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_artistic",
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Klanggeschichte aufführen und im Hörgespräch auswerten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_artistic",
+          "act.listen_watch",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "klanggeschichte",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -755,77 +869,9 @@
             "typisch": 45
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "klanggeschichte",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Geschichte hören und Figuren, Orte und Ereignisse sammeln, die klingen sollen",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch",
-              "act.recall"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Instrumente, Stimme und Gegenstände ausprobieren und passende Klänge suchen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explore",
-              "act.compare"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Klänge vorstellen, Auswahl begründen und Einsätze festlegen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.justify",
-              "act.negotiate"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Geschichte mit Erzählstimme und Klängen proben und abstimmen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_artistic",
-              "act.monitor_adjust"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 5,
-            "text": "Klanggeschichte aufführen und im Hörgespräch auswerten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_artistic",
-              "act.listen_watch",
-              "act.judge"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

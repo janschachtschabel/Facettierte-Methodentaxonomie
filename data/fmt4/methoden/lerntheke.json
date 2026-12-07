@@ -583,6 +583,43 @@
         "merkmal": "F31",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Abgleich: Baugleich mit dem offenen Stationenlernen (Gerüst): bereitgestelltes Aufgabenangebot nach Wahl oder Diagnose, die Bearbeitung wird durch die jeweiligen Aufgaben und Übungsmethoden gefüllt."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -598,6 +635,57 @@
       {
         "kennung": "sicherung",
         "name": "Gemeinsame Schlussauswertung"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Theke mit gekennzeichneten Aufgabenboxen und Lösungen bereitstellen",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Lernende wählen passend zu Diagnose oder Selbsteinschätzung Aufgaben",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan",
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Bearbeitung am eigenen Platz und Selbstkontrolle an der Lösungsstation",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure",
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Kurze Sicherung typischer Fehler im Plenum",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -680,53 +768,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Theke mit gekennzeichneten Aufgabenboxen und Lösungen bereitstellen",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Lernende wählen passend zu Diagnose oder Selbsteinschätzung Aufgaben",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan",
-              "act.monitor_adjust"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Bearbeitung am eigenen Platz und Selbstkontrolle an der Lösungsstation",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.execute_procedure",
-              "act.monitor_adjust"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Kurze Sicherung typischer Fehler im Plenum",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall",
-              "act.explain"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

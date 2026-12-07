@@ -628,6 +628,53 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Mehrwöchiges Rahmenformat zu einer eigenen Forschungsfrage; die Arbeitstermine werden erst mit frei gewählten künstlerischen und wissenschaftlichen Verfahren gefüllt, also Gerüst (forschend)."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.gestaltung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -647,6 +694,82 @@
       {
         "kennung": "praesentation",
         "name": "Präsentation von Weg und Ergebnis"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Ausgangspunkt wählen: ein Gegenstand, ein Ort oder eine Frage, an die Lernende anknüpfen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explore",
+          "act.ask"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Lernende legen ein Forschungsbuch an und sammeln über mehrere Wochen Fundstücke, Skizzen, Fotos und Notizen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate",
+          "act.create"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "In regelmäßigen Terminen erproben sie künstlerische Verfahren und ziehen Wissen aus Büchern oder Gesprächen hinzu",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create",
+          "act.read",
+          "act.ask"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Zwischenstände in kurzen Gesprächen mit der Lehrkraft oder in der Gruppe besprechen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe",
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Weg und Ergebnis ausstellen und gemeinsam auswerten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "forschungsbuch",
+        "reichweite": "eigen",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -714,76 +837,9 @@
             "typisch": 900
           },
           "granularitaet": "sequence",
-          "produziert": [
-            {
-              "id": "forschungsbuch",
-              "reichweite": "eigen"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Ausgangspunkt wählen: ein Gegenstand, ein Ort oder eine Frage, an die Lernende anknüpfen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explore",
-              "act.ask"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Lernende legen ein Forschungsbuch an und sammeln über mehrere Wochen Fundstücke, Skizzen, Fotos und Notizen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.investigate",
-              "act.create"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "In regelmäßigen Terminen erproben sie künstlerische Verfahren und ziehen Wissen aus Büchern oder Gesprächen hinzu",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.create",
-              "act.read",
-              "act.ask"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Zwischenstände in kurzen Gesprächen mit der Lehrkraft oder in der Gruppe besprechen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.describe",
-              "act.monitor_adjust"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 5,
-            "text": "Weg und Ergebnis ausstellen und gemeinsam auswerten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.judge"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

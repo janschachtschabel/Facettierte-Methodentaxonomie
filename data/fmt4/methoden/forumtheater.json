@@ -572,6 +572,53 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "Theatermethoden nur bei Theater- oder Szenenanlass (+3.5)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -587,6 +634,74 @@
       {
         "kennung": "spielleitung",
         "name": "Spielleitung (Joker), die das Forum moderiert, ohne Lösungen zu bewerten"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Eine Spielgruppe entwickelt aus einer Konfliktsituation eine kurze Szene mit schlechtem Ausgang",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan",
+          "act.create"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Szene vollständig vorspielen; das Publikum benennt den Konflikt",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_artistic",
+          "act.observe",
+          "act.describe"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Szene wiederholen; Zuschauende stoppen, ersetzen die bedrängte Figur und spielen ihre Handlungsidee aus",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_artistic",
+          "act.observe"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Nach jedem Eingriff klären, was sich verändert hat und ob der Versuch realistisch war",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.analyse",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Rollen ablegen und auswerten, welche Handlungsweisen tragen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -670,69 +785,7 @@
           },
           "granularitaet": "activity"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Eine Spielgruppe entwickelt aus einer Konfliktsituation eine kurze Szene mit schlechtem Ausgang",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan",
-              "act.create"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Szene vollständig vorspielen; das Publikum benennt den Konflikt",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_artistic",
-              "act.observe",
-              "act.describe"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Szene wiederholen; Zuschauende stoppen, ersetzen die bedrängte Figur und spielen ihre Handlungsidee aus",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_artistic",
-              "act.observe"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Nach jedem Eingriff klären, was sich verändert hat und ob der Versuch realistisch war",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.analyse",
-              "act.judge"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 5,
-            "text": "Rollen ablegen und auswerten, welche Handlungsweisen tragen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.judge"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

@@ -582,6 +582,53 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Verzahnungsmodell aus Online- und Präsenzphasen, die erst mit anderen Methoden gefüllt werden; analog zu Flipped Classroom ein Gerüst."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.darbietung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -593,6 +640,58 @@
       {
         "kennung": "verbindlichkeit",
         "name": "Verbindliche Online-Vorbereitungsaufgabe mit Rückkopplung"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Klare Aufteilung: Was läuft asynchron online, was synchron in Präsenz?",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Online-Phase mit verbindlicher Diagnose- oder Vorbereitungsaufgabe",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.listen_watch",
+          "act.execute_procedure",
+          "act.recall"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Präsenzphase knüpft direkt an Online-Ergebnisse an",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure",
+          "act.ask"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Gemeinsame Sicherung und Evaluation des Lernzyklus",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -670,54 +769,7 @@
             "vorbereitung"
           ]
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Klare Aufteilung: Was läuft asynchron online, was synchron in Präsenz?",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Online-Phase mit verbindlicher Diagnose- oder Vorbereitungsaufgabe",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.listen_watch",
-              "act.execute_procedure",
-              "act.recall"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Präsenzphase knüpft direkt an Online-Ergebnisse an",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.execute_procedure",
-              "act.ask"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Gemeinsame Sicherung und Evaluation des Lernzyklus",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall",
-              "act.monitor_adjust"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

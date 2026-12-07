@@ -558,6 +558,33 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "Pro-Contra-Debatte nur bei Debattenanlass (+3.2)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -573,6 +600,61 @@
       {
         "kennung": "kriterien",
         "name": "Kriteriengeleitetes Feedback (Sachkenntnis, Überzeugungskraft, Gesprächsfähigkeit)"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Entscheidungsfrage klären und Pro-/Contra-Positionen (ggf. per Los) zuweisen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Argumente recherchieren und strukturieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate",
+          "act.read",
+          "act.plan"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Debatte mit Zeitwächter durchführen (Eröffnung, freie Aussprache, Schlussrunden)",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.justify"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Beobachter geben kriteriengeleitetes Feedback",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.observe",
+          "act.give_feedback"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -657,57 +739,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Entscheidungsfrage klären und Pro-/Contra-Positionen (ggf. per Los) zuweisen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.describe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Argumente recherchieren und strukturieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.investigate",
-              "act.read",
-              "act.plan"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Debatte mit Zeitwächter durchführen (Eröffnung, freie Aussprache, Schlussrunden)",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.justify"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Beobachter geben kriteriengeleitetes Feedback",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.observe",
-              "act.give_feedback"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

@@ -606,6 +606,43 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Themenneutrales Vorgehen, dessen Schritte (Modell entwerfen, Vorhersage ableiten, prüfen, Grenzen benennen) festlegen, was die Lernenden tun; der Prüfversuch ist Teil der Methode und kurz."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -625,6 +662,81 @@
       {
         "kennung": "grenzen",
         "name": "Grenzen und Unterschied zwischen Modell und Wirklichkeit werden benannt"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Phänomen beobachten und Frage klären",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.observe",
+          "act.ask"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Modell als Zeichnung mit Annahmen entwerfen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create",
+          "act.explain"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Modelle vergleichen und Vorhersagen ableiten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.justify"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Vorhersage im Versuch prüfen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate",
+          "act.observe"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Modell überarbeiten und Grenzen benennen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.judge",
+          "act.explain"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "modellzeichnung",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -710,75 +822,9 @@
             }
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "modellzeichnung",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Phänomen beobachten und Frage klären",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.observe",
-              "act.ask"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Modell als Zeichnung mit Annahmen entwerfen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.create",
-              "act.explain"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Modelle vergleichen und Vorhersagen ableiten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.justify"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Vorhersage im Versuch prüfen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.investigate",
-              "act.observe"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 5,
-            "text": "Modell überarbeiten und Grenzen benennen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.judge",
-              "act.explain"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

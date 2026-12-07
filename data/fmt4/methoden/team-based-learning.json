@@ -689,6 +689,53 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.block",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -700,6 +747,61 @@
       {
         "kennung": "vier-s-anwendung",
         "name": "4S-Anwendungsaufgabe (Significant Problem, Same Problem, Specific Choice, Simultaneous Report)"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Vorbereitung: Fokussierte Basislektüre oder Erklärvideo vorab bearbeiten.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "iRAT (10 min): Kurzer Einzel-Multiple-Choice-Test zu den Kernkonzepten.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "tRAT (15 min): Gleicher Test in festen 5er-Teams mit sofortiger Rückmeldung (z. B. Rubbelkarten/LMS) und anschließender Mini-Klärung offener Fragen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.negotiate",
+          "act.justify"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "4S-Anwendung (45 min): Alle Teams lösen dasselbe komplexe Fallproblem, treffen eine eindeutige Entscheidung und zeigen sie zeitgleich zur Debatte.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure",
+          "act.judge",
+          "act.justify"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -788,57 +890,7 @@
             "vorbereitung"
           ]
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Vorbereitung: Fokussierte Basislektüre oder Erklärvideo vorab bearbeiten.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "iRAT (10 min): Kurzer Einzel-Multiple-Choice-Test zu den Kernkonzepten.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "tRAT (15 min): Gleicher Test in festen 5er-Teams mit sofortiger Rückmeldung (z. B. Rubbelkarten/LMS) und anschließender Mini-Klärung offener Fragen.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall",
-              "act.negotiate",
-              "act.justify"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "4S-Anwendung (45 min): Alle Teams lösen dasselbe komplexe Fallproblem, treffen eine eindeutige Entscheidung und zeigen sie zeitgleich zur Debatte.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.execute_procedure",
-              "act.judge",
-              "act.justify"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": true,
           "feine_lernhandlungen": []

@@ -667,6 +667,53 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Dauerhaftes Rahmenformat aus Standortbestimmung, Bausteinarbeit, Selbsttest und Nachweis; die Lernbausteine werden mit anderen Methoden gefüllt, also Gerüst (selbstreguliert)."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -682,6 +729,59 @@
       {
         "kennung": "coaching",
         "name": "Regelmäßige Lernberatung und Gelingensnachweise"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Standort im Kompetenzraster bestimmen und Wochenziel setzen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.monitor_adjust",
+          "act.plan"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Passende Lernbausteine eigenständig oder im Tandem bearbeiten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Selbsttests durchführen und Lernberatung nutzen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.monitor_adjust",
+          "act.ask"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Kompetenznachweis ablegen und nächsten Baustein wählen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure",
+          "act.plan"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -752,55 +852,7 @@
           },
           "granularitaet": "sequence"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Standort im Kompetenzraster bestimmen und Wochenziel setzen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.monitor_adjust",
-              "act.plan"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Passende Lernbausteine eigenständig oder im Tandem bearbeiten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.execute_procedure"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Selbsttests durchführen und Lernberatung nutzen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.monitor_adjust",
-              "act.ask"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Kompetenznachweis ablegen und nächsten Baustein wählen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.execute_procedure",
-              "act.plan"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

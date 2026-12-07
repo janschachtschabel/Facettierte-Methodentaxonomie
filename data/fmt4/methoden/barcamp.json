@@ -554,6 +554,43 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Abgleich: Rahmenformat mit leeren Session-Plätzen: die Kernphase (Sessions) wird erst durch andere Methoden (Impuls, Diskussion, Workshop) gefüllt. Gleich behandelt wie Open Space und Stationenlernen; Themen- und Sessionwahl liegt bei den Teilnehmenden."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.block",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -565,6 +602,69 @@
       {
         "kennung": "dokumentation",
         "name": "Offene Ergebnisdokumentation"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Kurze Vorstellungsrunde (z. B. 3 Hashtags)",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Session-Pitches sammeln und auf Raum-Zeit-Raster verteilen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan",
+          "act.present",
+          "act.negotiate"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Parallele 30–45-Minuten-Sessions mit gemeinsamem Pad/Protokoll",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.explain",
+          "act.ask"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Gemeinsame Abschlussrunde",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe",
+          "act.judge"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "sessionprotokoll",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -643,64 +743,9 @@
             }
           },
           "granularitaet": "sequence",
-          "produziert": [
-            {
-              "id": "sessionprotokoll",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Kurze Vorstellungsrunde (z. B. 3 Hashtags)",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.describe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Session-Pitches sammeln und auf Raum-Zeit-Raster verteilen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan",
-              "act.present",
-              "act.negotiate"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Parallele 30–45-Minuten-Sessions mit gemeinsamem Pad/Protokoll",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.explain",
-              "act.ask"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Gemeinsame Abschlussrunde",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.describe",
-              "act.judge"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

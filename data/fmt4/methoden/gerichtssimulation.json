@@ -674,6 +674,53 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: an keinen bestimmten Fall gebunden, und Rollen und Verhandlungsablauf legen fest, was die Beteiligten tun."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.block",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -689,6 +736,85 @@
       {
         "kennung": "urteil",
         "name": "Begründetes Urteil des gespielten Gerichts und Vergleich mit der realen Entscheidung"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Fall und Verfahrensablauf kennenlernen, Rollen übernehmen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch",
+          "act.read"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Fallakte in den Rollengruppen durcharbeiten und Anklage, Verteidigung, Aussagen und Fragen vorbereiten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.analyse",
+          "act.plan"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Verhandlung spielen: Anklage, Vernehmungen, Plädoyers",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_artistic",
+          "act.ask",
+          "act.justify",
+          "act.observe"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Gericht berät sich, verkündet und begründet das Urteil",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.negotiate",
+          "act.judge",
+          "act.justify"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Rollen ablegen, Verfahren und Urteil auswerten und mit der tatsächlichen Entscheidung vergleichen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "urteil",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -772,79 +898,9 @@
             "typisch": 135
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "urteil",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Fall und Verfahrensablauf kennenlernen, Rollen übernehmen",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch",
-              "act.read"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Fallakte in den Rollengruppen durcharbeiten und Anklage, Verteidigung, Aussagen und Fragen vorbereiten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.analyse",
-              "act.plan"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Verhandlung spielen: Anklage, Vernehmungen, Plädoyers",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_artistic",
-              "act.ask",
-              "act.justify",
-              "act.observe"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Gericht berät sich, verkündet und begründet das Urteil",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.negotiate",
-              "act.judge",
-              "act.justify"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 5,
-            "text": "Rollen ablegen, Verfahren und Urteil auswerten und mit der tatsächlichen Entscheidung vergleichen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.judge"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

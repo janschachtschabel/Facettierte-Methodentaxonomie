@@ -650,6 +650,53 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "Kein Sprachtandem in Latein oder Altgriechisch (+3.0)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -661,6 +708,60 @@
       {
         "kennung": "autonomie",
         "name": "Eigene Lernziele und vereinbarte Korrekturregeln"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Gemeinsames Gesprächsthema und Feedback-Wunsch klären",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.negotiate"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Erste Hälfte konsequent in Zielsprache/Rolle A arbeiten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.describe",
+          "act.listen_watch"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Zweite Hälfte konsequent in Zielsprache/Rolle B wechseln",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.give_feedback"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Neue Begriffe und Korrekturen kurz notieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.monitor_adjust"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -739,56 +840,7 @@
             "regel": "heterogen"
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Gemeinsames Gesprächsthema und Feedback-Wunsch klären",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.negotiate"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Erste Hälfte konsequent in Zielsprache/Rolle A arbeiten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.describe",
-              "act.listen_watch"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Zweite Hälfte konsequent in Zielsprache/Rolle B wechseln",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.give_feedback"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Neue Begriffe und Korrekturen kurz notieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall",
-              "act.monitor_adjust"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": [

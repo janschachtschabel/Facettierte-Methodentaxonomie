@@ -530,6 +530,53 @@
         "merkmal": "F39",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.lernstand",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -545,6 +592,60 @@
       {
         "kennung": "anschluss",
         "name": "Verknüpfung mit gezielten Übungs- oder Vertiefungsaufgaben"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Kompetenzraster zu Beginn der Stunde oder Reihe austeilen und Zielkriterien kurz klären",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch",
+          "act.read"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Nach zentralen Arbeitsphasen erreichte Ich-kann-Stufen farbig markieren und mit einem Beispiel belegen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.monitor_adjust",
+          "act.justify"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Offene Kriterien gezielt für Übungsauswahl, Partnerhilfe oder Rückfrage nutzen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan",
+          "act.ask"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Am Ende der Einheit Entwicklung zwischen Start- und Endstand vergleichen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -619,56 +720,7 @@
           },
           "granularitaet": "sequence"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Kompetenzraster zu Beginn der Stunde oder Reihe austeilen und Zielkriterien kurz klären",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch",
-              "act.read"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Nach zentralen Arbeitsphasen erreichte Ich-kann-Stufen farbig markieren und mit einem Beispiel belegen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.monitor_adjust",
-              "act.justify"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Offene Kriterien gezielt für Übungsauswahl, Partnerhilfe oder Rückfrage nutzen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan",
-              "act.ask"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Am Ende der Einheit Entwicklung zwischen Start- und Endstand vergleichen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.monitor_adjust"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

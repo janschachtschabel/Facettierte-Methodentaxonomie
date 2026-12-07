@@ -674,6 +674,53 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -685,6 +732,69 @@
       {
         "kennung": "resolution",
         "name": "Gemeinsame Verhandlung einer Resolution"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Länderrollen zulosen und Positionspapiere recherchieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.investigate"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Formelle Redelisten und informelle Verhandlungsphasen (Caucus)",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.justify",
+          "act.negotiate"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Resolutionsentwürfe und Änderungsanträge aushandeln",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.negotiate",
+          "act.create"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Abstimmung und kritische Reflexion internationaler Politik",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.judge",
+          "act.analyse"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "positionspapier",
+        "reichweite": "eigen",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -765,12 +875,7 @@
             }
           },
           "granularitaet": "sequence",
-          "produziert": [
-            {
-              "id": "positionspapier",
-              "reichweite": "eigen"
-            }
-          ],
+          "produziert": "in FMT 4.1 nach komposition verschoben",
           "gruppierung": {
             "groesse": {
               "min": 2,
@@ -778,57 +883,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Länderrollen zulosen und Positionspapiere recherchieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.investigate"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Formelle Redelisten und informelle Verhandlungsphasen (Caucus)",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.justify",
-              "act.negotiate"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Resolutionsentwürfe und Änderungsanträge aushandeln",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.negotiate",
-              "act.create"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Abstimmung und kritische Reflexion internationaler Politik",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.judge",
-              "act.analyse"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

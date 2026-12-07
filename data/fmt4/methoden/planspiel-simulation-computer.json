@@ -772,6 +772,53 @@
         "status": "ki_geprueft",
         "aus": "simulationsspiel-digital"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -787,6 +834,67 @@
       {
         "kennung": "vorhersage",
         "name": "Vorhersage vor dem Verstellen der Parameter formulieren"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Forschungsfrage und Hypothese vor dem ersten Klick festhalten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan",
+          "act.ask"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Systematisch jeweils eine Variable im Modell variieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Messreihen dokumentieren und Zusammenhang formulieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.observe",
+          "act.analyse",
+          "act.describe"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Modellgrenzen gegenüber der Realität kritisch reflektieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "befunde",
+        "reichweite": "eigen",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -890,12 +998,7 @@
             }
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "befunde",
-              "reichweite": "eigen"
-            }
-          ],
+          "produziert": "in FMT 4.1 nach komposition verschoben",
           "gruppierung": {
             "groesse": {
               "min": 1,
@@ -903,55 +1006,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Forschungsfrage und Hypothese vor dem ersten Klick festhalten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan",
-              "act.ask"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Systematisch jeweils eine Variable im Modell variieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.investigate"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Messreihen dokumentieren und Zusammenhang formulieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.observe",
-              "act.analyse",
-              "act.describe"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Modellgrenzen gegenüber der Realität kritisch reflektieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.judge"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

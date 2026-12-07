@@ -481,6 +481,53 @@
         "merkmal": "F20",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -496,6 +543,70 @@
       {
         "kennung": "plenumssicherung",
         "name": "Verdichtung der gewachsenen Positionen im Plenum"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Zentrale Diskussionsfrage oder Fallproblem vorstellen und Kleingruppen (3–4 Personen) bilden",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Runde 1 (5–8 min): Gruppen sammeln Argumente und halten 2–3 Kernpunkte schriftlich fest",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.negotiate",
+          "act.justify"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Verwirbeln: Gruppen werden gezielt neu gemischt (z. B. Durchzählen 1–4), sodass jede neue Gruppe alle Perspektiven vereint",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Runde 2 (6–10 min): Teilnehmende stellen die Kernpunkte ihrer Ursprungsgruppe vor, vergleichen und entwickeln eine gemeinsame Position",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.explain",
+          "act.compare",
+          "act.negotiate"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Ergebnisse kurz im Plenum bündeln und fachlich einordnen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -575,65 +686,7 @@
             "regel": "zufaellig"
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Zentrale Diskussionsfrage oder Fallproblem vorstellen und Kleingruppen (3–4 Personen) bilden",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Runde 1 (5–8 min): Gruppen sammeln Argumente und halten 2–3 Kernpunkte schriftlich fest",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.negotiate",
-              "act.justify"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Verwirbeln: Gruppen werden gezielt neu gemischt (z. B. Durchzählen 1–4), sodass jede neue Gruppe alle Perspektiven vereint",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Runde 2 (6–10 min): Teilnehmende stellen die Kernpunkte ihrer Ursprungsgruppe vor, vergleichen und entwickeln eine gemeinsame Position",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.explain",
-              "act.compare",
-              "act.negotiate"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 5,
-            "text": "Ergebnisse kurz im Plenum bündeln und fachlich einordnen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.describe"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

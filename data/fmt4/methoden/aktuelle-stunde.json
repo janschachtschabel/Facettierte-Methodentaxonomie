@@ -515,6 +515,43 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "Schulgeprägte Methoden nicht in Hochschule und Erwachsenenbildung (+3.2)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutrales Ritual, dessen Schritte (vorstellen, einordnen, Gespräch leiten) selbst festlegen, was die Beteiligten tun; keine Phase wird mit einer anderen Methode gefüllt."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.orientierung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -530,6 +567,73 @@
       {
         "kennung": "gespraechsleitung",
         "name": "Die vorstellende Person leitet das Anschlussgespräch"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.judge"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Nachricht zusammenfassen und Quelle nennen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.describe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Nachricht einordnen: Hintergrund, Betroffene, Bezug zum Unterricht",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Gesprächsfrage stellen und das Gespräch der Klasse leiten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.ask",
+          "act.judge",
+          "act.justify"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Sachverhalte ergänzen oder berichtigen, offene Fragen festhalten",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -620,68 +724,7 @@
           },
           "granularitaet": "activity"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Ein bis zwei Lernende wählen vorab eine aktuelle Nachricht aus und prüfen die Quelle",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.judge"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Nachricht zusammenfassen und Quelle nennen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.describe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Nachricht einordnen: Hintergrund, Betroffene, Bezug zum Unterricht",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.analyse"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Gesprächsfrage stellen und das Gespräch der Klasse leiten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.ask",
-              "act.judge",
-              "act.justify"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 5,
-            "text": "Sachverhalte ergänzen oder berichtigen, offene Fragen festhalten",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

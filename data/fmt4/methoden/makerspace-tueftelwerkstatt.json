@@ -673,6 +673,43 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Abgleich: Offene Werkstattumgebung als Rahmen ohne eigene Schrittfolge; gleich eingestuft wie Lernwerkstatt und Werkstattunterricht. Eigene Lösungen und Prototypen werden entworfen und hergestellt."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.gestaltung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.block",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -684,6 +721,68 @@
       {
         "kennung": "sicherheit",
         "name": "Werkzeugeinweisung vor freier Nutzung"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Offene Design- oder Funktionsherausforderung vorstellen (oder eigene Idee wählen)",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Materialien/Werkzeuge wählen und ersten Prototyp bauen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan",
+          "act.create"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Testen, Schwachstellen beobachten und iterativ weiterentwickeln",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate",
+          "act.observe",
+          "act.monitor_adjust"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Prototyp und Lernprozess im Galeriegang vorstellen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "prototyp",
+        "reichweite": "eigen",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -767,12 +866,7 @@
             }
           },
           "granularitaet": "sequence",
-          "produziert": [
-            {
-              "id": "prototyp",
-              "reichweite": "eigen"
-            }
-          ],
+          "produziert": "in FMT 4.1 nach komposition verschoben",
           "gruppierung": {
             "groesse": {
               "min": 1,
@@ -780,56 +874,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Offene Design- oder Funktionsherausforderung vorstellen (oder eigene Idee wählen)",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Materialien/Werkzeuge wählen und ersten Prototyp bauen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.plan",
-              "act.create"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Testen, Schwachstellen beobachten und iterativ weiterentwickeln",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.investigate",
-              "act.observe",
-              "act.monitor_adjust"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Prototyp und Lernprozess im Galeriegang vorstellen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.explain"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

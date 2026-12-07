@@ -521,6 +521,33 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -536,6 +563,69 @@
       {
         "kennung": "kriterium",
         "name": "Weiter zur nächsten Stufe erst, wenn die vorige gelingt"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Zielbewegung zeigen und die Teilfähigkeiten benennen, die sie verlangt",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.observe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Vorübungen vom Leichten zum Schweren aufbauen, als Abfolge oder an Stationen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_movement"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Jede Stufe vormachen, üben und an einem Kriterium prüfen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_movement",
+          "act.monitor_adjust"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Lernende gehen zur nächsten Stufe, wenn die vorige gelingt",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_movement"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Zum Schluss die Zielbewegung im Ganzen ausführen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_movement"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -614,64 +704,7 @@
             "handlungen"
           ]
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Zielbewegung zeigen und die Teilfähigkeiten benennen, die sie verlangt",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.observe"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Vorübungen vom Leichten zum Schweren aufbauen, als Abfolge oder an Stationen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_movement"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Jede Stufe vormachen, üben und an einem Kriterium prüfen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_movement",
-              "act.monitor_adjust"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Lernende gehen zur nächsten Stufe, wenn die vorige gelingt",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_movement"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 5,
-            "text": "Zum Schluss die Zielbewegung im Ganzen ausführen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_movement"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

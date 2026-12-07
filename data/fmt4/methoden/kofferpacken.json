@@ -463,6 +463,43 @@
         "merkmal": "F20",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -474,6 +511,69 @@
       {
         "kennung": "ergaenzung",
         "name": "Hinzufügen eines neuen passenden Begriffs inkl. kurzer Bedeutungsprobe"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Themenfeld benennen (z. B. „Ich packe meinen Ökosystem-Koffer mit …“) und Kleingruppen von 5–8 Personen bilden",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Person 1 nennt einen passenden Fachbegriff und erklärt ihn in einem Satz",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.explain"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Person 2 wiederholt Begriff 1 und ergänzt Begriff 2; die Kette wächst reihum weiter",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.explain"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Bei Stocken hilft die Gruppe durch gezielte Umschreibungen statt sofortiger Auflösung",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.describe"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Nach 1–2 Runden die wichtigsten vergessenen Begriffe kurz sichtbar sichern",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -552,64 +652,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Themenfeld benennen (z. B. „Ich packe meinen Ökosystem-Koffer mit …“) und Kleingruppen von 5–8 Personen bilden",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Person 1 nennt einen passenden Fachbegriff und erklärt ihn in einem Satz",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall",
-              "act.explain"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Person 2 wiederholt Begriff 1 und ergänzt Begriff 2; die Kette wächst reihum weiter",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall",
-              "act.explain"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Bei Stocken hilft die Gruppe durch gezielte Umschreibungen statt sofortiger Auflösung",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.describe"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 5,
-            "text": "Nach 1–2 Runden die wichtigsten vergessenen Begriffe kurz sichtbar sichern",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

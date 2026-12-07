@@ -1,0 +1,994 @@
+{
+  "hinweis": "Erzeugt von scripts/fmt4/migrationsregister.mjs. Genau ein Status je FMT-3-Bestandteil; der Test test/fmt4/zielarchitektur.test.ts prüft Vollständigkeit und Nachfolger.",
+  "status_werte": [
+    "uebernommen",
+    "aufgeteilt",
+    "zusammengefuehrt",
+    "traegerwechsel",
+    "zurueckgestellt",
+    "entfernt"
+  ],
+  "merkmale": [
+    {
+      "id": "F01",
+      "praedikat": "goal.description",
+      "label": "Anliegen oder Ziel in eigenen Worten",
+      "bereich_3_2": "goals",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "scenario.text"
+      ],
+      "begruendung": "Anliegen in eigenen Worten steht im Freitext der Anfrage; kein eigenes Feld."
+    },
+    {
+      "id": "F02",
+      "praedikat": "goal.determination",
+      "label": "Bestimmtheit des Ziels",
+      "bereich_3_2": "goals",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Zielbestimmtheit (fest, Auswahl, offen) wird nicht gelesen; sinnvoll für offene Projekt- und Ideenfindungsanfragen."
+    },
+    {
+      "id": "F03",
+      "praedikat": "performance.action",
+      "label": "Verlangte oder angebotene Handlung",
+      "bereich_3_2": "goals",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "performance.action",
+        "objective.action"
+      ],
+      "begruendung": "Lernhandlung an der Methode und als Anfragefeld handlung."
+    },
+    {
+      "id": "F04",
+      "praedikat": "performance.object",
+      "label": "Gegenstand der Handlung",
+      "bereich_3_2": "goals",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "scenario.topic"
+      ],
+      "begruendung": "Gegenstand der Handlung nur als Thema in Freitext; strukturierter Inhaltsbezug fehlt."
+    },
+    {
+      "id": "F05",
+      "praedikat": "performance.performer",
+      "label": "Ausführende Personen oder Akteure",
+      "bereich_3_2": "goals",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Ausführende der Zielhandlung (einzeln oder Gruppe); gehört zum Lernziel."
+    },
+    {
+      "id": "F06",
+      "praedikat": "participation.mandate",
+      "label": "Teilnahmeauftrag",
+      "bereich_3_2": "participants",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Teilnahmeauftrag (verpflichtend, freiwillig); gehört ins Szenario."
+    },
+    {
+      "id": "F07",
+      "praedikat": "assessment.mandate",
+      "label": "Auftrag zur Erhebung oder Beurteilung",
+      "bereich_3_2": "goals",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "assessment.graded",
+        "assessment.mandate"
+      ],
+      "begruendung": "Benotung als Feld bewertet und Signal test; „nur anbieten“ und „ausgeschlossen“ vorgesehen."
+    },
+    {
+      "id": "F08",
+      "praedikat": "contribution.binding",
+      "label": "Gebundener Zielbeitrag",
+      "bereich_3_2": "goals",
+      "status": "entfernt",
+      "stand": "keiner",
+      "nachfolger": [
+        "engine:begruendung"
+      ],
+      "begruendung": "Gebundener Zielbeitrag ist ein Ergebnis der Zuordnung (Begründung), keine gespeicherte Aussage."
+    },
+    {
+      "id": "F09",
+      "praedikat": "material.information_property",
+      "label": "Benötigte Informationseigenschaft",
+      "bereich_3_2": "contents",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [
+        "material:wlo"
+      ],
+      "begruendung": "Informationseigenschaft des Materials gehört ins Materialmodell (WLO-Metadaten)."
+    },
+    {
+      "id": "F10",
+      "praedikat": "task.solution_path",
+      "label": "Vorgabe des Bearbeitungswegs",
+      "bereich_3_2": "activities",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "task.solution_path"
+      ]
+    },
+    {
+      "id": "F11",
+      "praedikat": "participation.exposure_condition",
+      "label": "Situative Bedingung für öffentliche oder persönliche Beteiligung",
+      "bereich_3_2": "participants",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "participation.exposure",
+        "scenario.occasion",
+        "participation.exposure_limit"
+      ],
+      "begruendung": "Methode: Exposition (4.1); Szenario: Signal sensibel; Offenlegung, Aufnahme und Kontakt vorgesehen."
+    },
+    {
+      "id": "F12",
+      "praedikat": "actor.kind",
+      "label": "Akteursart",
+      "bereich_3_2": "activities",
+      "status": "zusammengefuehrt",
+      "stand": "aktiv",
+      "nachfolger": [
+        "ai.role",
+        "teacher.role"
+      ],
+      "begruendung": "Mensch oder Software steckt in den Rollen von Lehrkraft und KI."
+    },
+    {
+      "id": "F13",
+      "praedikat": "participants.membership",
+      "label": "Auswertbare Personenmenge",
+      "bereich_3_2": "participants",
+      "status": "zurueckgestellt",
+      "stand": "vorgesehen",
+      "nachfolger": [
+        "subgroup.needs"
+      ],
+      "begruendung": "Teilgruppen mit Bedarf; adapt_scenario kennt Gruppen, der Plan liest sie nicht."
+    },
+    {
+      "id": "F14",
+      "praedikat": "participants.count",
+      "label": "Anzahl der bezeichneten Menge",
+      "bereich_3_2": "participants",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "ausfuehrung:gruppe",
+        "scenario.group_size"
+      ]
+    },
+    {
+      "id": "F15",
+      "praedikat": "participant.capability",
+      "label": "Konkrete Personenfähigkeit unter Bedingungen",
+      "bereich_3_2": "participants",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "requirements.literacy",
+        "scenario.literacy_limits"
+      ]
+    },
+    {
+      "id": "F16",
+      "praedikat": "actor.role_assignment",
+      "label": "Funktion eines Akteurs in einer Tätigkeit",
+      "bereich_3_2": "activities",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "teacher.role"
+      ],
+      "begruendung": "Aus den 2.1-Werten; Rollen der Lernenden fehlen (Lücke learner.role)."
+    },
+    {
+      "id": "F17",
+      "praedikat": "decision.authority",
+      "label": "Entscheidungsrecht nach Bereich",
+      "bereich_3_2": "activities",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "decision.authority"
+      ]
+    },
+    {
+      "id": "F18",
+      "praedikat": "activity.grouping",
+      "label": "Konkrete Arbeitsgruppierung",
+      "bereich_3_2": "activities",
+      "status": "zusammengefuehrt",
+      "stand": "aktiv",
+      "nachfolger": [
+        "activity.grouping"
+      ],
+      "begruendung": "Zusammen mit F19; jeder Wert in Sozialform, Kooperation und Leitung zerlegt."
+    },
+    {
+      "id": "F19",
+      "praedikat": "interaction.relation",
+      "label": "Gerichteter oder gemeinsamer Austausch",
+      "bereich_3_2": "activities",
+      "status": "zusammengefuehrt",
+      "stand": "aktiv",
+      "nachfolger": [
+        "activity.grouping"
+      ],
+      "begruendung": "Zusammen mit F18."
+    },
+    {
+      "id": "F20",
+      "praedikat": "cooperation.condition",
+      "label": "Kernbedingung kooperativer Struktur",
+      "bereich_3_2": "activities",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "cooperation.condition"
+      ]
+    },
+    {
+      "id": "F21",
+      "praedikat": "support.function",
+      "label": "Funktion einer Hilfe",
+      "bereich_3_2": "activities",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "support.function"
+      ]
+    },
+    {
+      "id": "F22",
+      "praedikat": "support.allowed_use",
+      "label": "Zulässigkeit einer Hilfe je Handlung",
+      "bereich_3_2": "activities",
+      "status": "zurueckgestellt",
+      "stand": "vorgesehen",
+      "nachfolger": [
+        "support.allowed_use"
+      ],
+      "begruendung": "Erlaubte Hilfen je Leistung (z. B. KI beim Üben, nicht beim Nachweis)."
+    },
+    {
+      "id": "F23",
+      "praedikat": "adaptation.change",
+      "label": "Konkrete Anpassung mit Auslöser",
+      "bereich_3_2": "activities",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [
+        "plan:anpassung"
+      ],
+      "begruendung": "Anpassung mit Auslöser; gehört als Beziehung in den Plan (Differenzierungsmodell)."
+    },
+    {
+      "id": "F24",
+      "praedikat": "representation.form",
+      "label": "Darstellungsform",
+      "bereich_3_2": "activities",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "representation.form"
+      ]
+    },
+    {
+      "id": "F25",
+      "praedikat": "representation.channel",
+      "label": "Konkreter Zugriffs- oder Kommunikationskanal",
+      "bereich_3_2": "activities",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "representation.channel"
+      ],
+      "begruendung": "FMT 4.1: Kanal an vier Vortragsmethoden (aus E8); weitere Werte offen."
+    },
+    {
+      "id": "F26",
+      "praedikat": "participation.spatial_relation",
+      "label": "Räumliche Teilnahmebeziehung",
+      "bereich_3_2": "resources",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "delivery.place",
+        "scenario.room",
+        "scenario.delivery"
+      ]
+    },
+    {
+      "id": "F27",
+      "praedikat": "participation.temporal_relation",
+      "label": "Zeitliche Teilnahmebeziehung",
+      "bereich_3_2": "time",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "delivery.time",
+        "scenario.delivery"
+      ]
+    },
+    {
+      "id": "F28",
+      "praedikat": "evidence.target",
+      "label": "Zielbezug einer Erhebung",
+      "bereich_3_2": "feedback",
+      "status": "zurueckgestellt",
+      "stand": "vorgesehen",
+      "nachfolger": [
+        "evidence.purpose",
+        "ablaufmuster:nachweis"
+      ],
+      "begruendung": "Zielbezug eines Nachweises; 8 aktive Ablaufmuster ohne Nachweisereignis."
+    },
+    {
+      "id": "F29",
+      "praedikat": "evidence.attribution",
+      "label": "Zuordnung eines Nachweises",
+      "bereich_3_2": "feedback",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Zurechnung einzeln oder Gruppe; Kandidat für eine Methodenfacette."
+    },
+    {
+      "id": "F30",
+      "praedikat": "evidence.method",
+      "label": "Art der Erhebung",
+      "bereich_3_2": "feedback",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "evidence.method",
+        "assessment.form"
+      ]
+    },
+    {
+      "id": "F31",
+      "praedikat": "feedback.participants",
+      "label": "Quelle, Empfänger und Bezug der Rückmeldung",
+      "bereich_3_2": "feedback",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "feedback.participants"
+      ]
+    },
+    {
+      "id": "F32",
+      "praedikat": "feedback.information",
+      "label": "Konkreter Informationsgehalt",
+      "bereich_3_2": "feedback",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [
+        "plan:rueckmeldung"
+      ],
+      "begruendung": "Konkreter Inhalt einer Rückmeldung gehört in den Plan; die Methodenfacette feedback.information meint den Informationsgehalt."
+    },
+    {
+      "id": "F33",
+      "praedikat": "feedback.follow_up",
+      "label": "Geplante Nutzung der Rückmeldung",
+      "bereich_3_2": "feedback",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "feedback.follow_up"
+      ]
+    },
+    {
+      "id": "F34",
+      "praedikat": "assessment.decision",
+      "label": "Beurteilungsentscheidung und Folgen",
+      "bereich_3_2": "feedback",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Beurteilungsentscheidung und Folgen; gehört zu Szenario und Plan."
+    },
+    {
+      "id": "F35",
+      "praedikat": "workflow.composition",
+      "label": "Kompositionsoperator mit Kindern",
+      "bereich_3_2": "time",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [
+        "ablaufmuster:operator"
+      ],
+      "begruendung": "Ablaufoperatoren parallel, Wahl, Wiederholung; Ablaufmuster sind linear."
+    },
+    {
+      "id": "F36",
+      "praedikat": "workflow.dependency",
+      "label": "Vorgänger- oder Materialabhängigkeit",
+      "bereich_3_2": "time",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "learning_state.requires",
+        "learning_state.produces"
+      ],
+      "begruendung": "Abhängigkeiten über Lernzustände; Materialabhängigkeit fehlt."
+    },
+    {
+      "id": "F37",
+      "praedikat": "time.duration",
+      "label": "Dauer mit Bezugsgröße",
+      "bereich_3_2": "time",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "ausfuehrung:dauer",
+        "scenario.duration_minutes"
+      ]
+    },
+    {
+      "id": "F38",
+      "praedikat": "time.window",
+      "label": "Kalenderfenster oder Frist",
+      "bereich_3_2": "time",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "scenario.sessions"
+      ],
+      "begruendung": "Nur Zahl der Termine; Kalenderfenster und Fristen fehlen."
+    },
+    {
+      "id": "F39",
+      "praedikat": "workflow.repetition",
+      "label": "Grenze und Abstand von Wiederholung",
+      "bereich_3_2": "time",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "workflow.repetition",
+        "ausfuehrung:termine_min"
+      ]
+    },
+    {
+      "id": "F40",
+      "praedikat": "resource.capability",
+      "label": "Leistung einer Ressource",
+      "bereich_3_2": "resources",
+      "status": "aufgeteilt",
+      "stand": "aktiv",
+      "nachfolger": [
+        "requirements.space",
+        "requirements.technology",
+        "requirements.internet",
+        "scenario.room_features",
+        "scenario.technology"
+      ],
+      "begruendung": "Leistung einer Ressource aufgeteilt nach Raum, Gerät und Internet; an der Methode als Bedarf, in der Anfrage als Angebot."
+    },
+    {
+      "id": "F41",
+      "praedikat": "resource.capacity",
+      "label": "Nutzbare Kapazität",
+      "bereich_3_2": "resources",
+      "status": "zusammengefuehrt",
+      "stand": "aktiv",
+      "nachfolger": [
+        "requirements.technology"
+      ],
+      "begruendung": "Nutzbare Kapazität steckt in der Stufe des Gerätebedarfs (keine, Projektion, geteilt, einzeln)."
+    },
+    {
+      "id": "F42",
+      "praedikat": "performance.criteria",
+      "label": "Maßstab oder Qualitätsbedingung",
+      "bereich_3_2": "goals",
+      "status": "zurueckgestellt",
+      "stand": "vorgesehen",
+      "nachfolger": [
+        "objective.criteria"
+      ],
+      "begruendung": "Maßstab oder Rubrik eines Ziels."
+    },
+    {
+      "id": "F43",
+      "praedikat": "resource.reservation",
+      "label": "Konkrete Ressourcenbindung",
+      "bereich_3_2": "resources",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [
+        "plan:ressource"
+      ],
+      "begruendung": "Ressourcenbindung gehört in den Plan."
+    },
+    {
+      "id": "F44",
+      "praedikat": "condition.expression",
+      "label": "Prüfbare Bedingung",
+      "bereich_3_2": "crosscut_contract",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "requirements.ai"
+      ],
+      "begruendung": "Bedingungsausdruck nur für KI übernommen; allgemeine Bedingungen tragen rolle und kraft."
+    },
+    {
+      "id": "F45",
+      "praedikat": "condition.force",
+      "label": "Verbindlichkeit der Bedingung",
+      "bereich_3_2": "crosscut_contract",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "aussage:kraft"
+      ],
+      "begruendung": "Verbindlichkeit als Metadatum jeder Aussage."
+    },
+    {
+      "id": "F46",
+      "praedikat": "pattern.occurrence_binding",
+      "label": "Konkrete Musterverwendung",
+      "bereich_3_2": "activities",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "method.granularity"
+      ]
+    },
+    {
+      "id": "F47",
+      "praedikat": "classification.profile",
+      "label": "Benannte interpretierende oder beschreibende Klassifikation",
+      "bereich_3_2": "activities",
+      "status": "aufgeteilt",
+      "stand": "aktiv",
+      "nachfolger": [
+        "method.function",
+        "engagement.icap",
+        "world.reference",
+        "guidance.level",
+        "differentiation.mode",
+        "sequencing.order",
+        "learning_state.requires",
+        "learning_state.produces"
+      ],
+      "begruendung": "Sammelmerkmal auf acht Facetten verteilt."
+    },
+    {
+      "id": "F48",
+      "praedikat": "content.knowledge_reference",
+      "label": "Zusätzlicher Wissensbezug",
+      "bereich_3_2": "contents",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "task.knowledge_type"
+      ]
+    },
+    {
+      "id": "F49",
+      "praedikat": "task.context_relation",
+      "label": "Aufgabenrahmen und Bezugspraktik",
+      "bereich_3_2": "contents",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "task.reference_practice"
+      ]
+    },
+    {
+      "id": "F50",
+      "praedikat": "adaptation.goal_effect",
+      "label": "Geprüfter Bezug einer Änderung zum Zielvertrag",
+      "bereich_3_2": "activities",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [
+        "plan:anpassung"
+      ],
+      "begruendung": "Zielwirkung einer Anpassung; gehört zum Differenzierungsmodell im Plan."
+    },
+    {
+      "id": "F51",
+      "praedikat": "participant.education_context",
+      "label": "Bildungskontext",
+      "bereich_3_2": "participants",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "education.sector",
+        "scenario.sector"
+      ],
+      "begruendung": "FMT-3-Werte als Vorschläge (positiv formuliert)."
+    },
+    {
+      "id": "F52",
+      "praedikat": "content.domain_classification",
+      "label": "Fach- oder Themenbereich",
+      "bereich_3_2": "contents",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "subject.area",
+        "scenario.subject_area"
+      ],
+      "begruendung": "FMT-3-Werte als Vorschläge."
+    },
+    {
+      "id": "F53",
+      "praedikat": "participant.prior_knowledge_for_content",
+      "label": "Vorwissen zu einem Inhalt",
+      "bereich_3_2": "participants",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "scenario.prior_knowledge",
+        "scenario.learning_state"
+      ],
+      "begruendung": "Vorwissen ohne Reichweite (alle, einige)."
+    },
+    {
+      "id": "F54",
+      "praedikat": "delivery.language",
+      "label": "Sprache einer Aktivität oder eines Materials",
+      "bereich_3_2": "activities",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "scenario.language_level"
+      ],
+      "begruendung": "Sprachniveau der Gruppe; Unterrichts- und Materialsprache fehlen."
+    },
+    {
+      "id": "F55",
+      "praedikat": "material.license_or_accessibility_claim",
+      "label": "Lizenz- oder Zugänglichkeitsaussage zu Material",
+      "bereich_3_2": "resources",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [
+        "material:wlo"
+      ],
+      "begruendung": "Lizenz und Barrierefreiheit des Materials gehören ins Materialmodell (AMB, edu-sharing)."
+    }
+  ],
+  "kompositionsmerkmale": [
+    {
+      "id": "KM01",
+      "label": "Verwendung eines Bausteins",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "plan:einsatz"
+      ],
+      "begruendung": "Einsatzknoten des Arrangements."
+    },
+    {
+      "id": "KM02",
+      "label": "Ablaufoperator",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "plan:ablauf",
+        "ablaufmuster:operator"
+      ],
+      "begruendung": "Arrangement kennt Folge, parallel und Auswahl; Ablaufmuster sind linear."
+    },
+    {
+      "id": "KM03",
+      "label": "Modus der Parallelität",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Parallele Wege (wer welchen Weg geht) plant die Zuordnung nicht; Arrangements kennen nur Sequenz und Belegung."
+    },
+    {
+      "id": "KM04",
+      "label": "Grenzen einer Auswahl",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Auswahl mit Mindest- und Höchstzahl von Wegen gibt es im Arrangement nicht."
+    },
+    {
+      "id": "KM05",
+      "label": "Entscheidungsrecht im Ablauf",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Entscheidungsrecht im Ablauf fehlt; nur decision.authority an der Methode."
+    },
+    {
+      "id": "KM06",
+      "label": "Grenzen einer Wiederholung",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "workflow.repetition"
+      ],
+      "begruendung": "Nur Mindestzahl der Termine."
+    },
+    {
+      "id": "KM07",
+      "label": "Zusammenführung",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Zusammenführung paralleler Wege entfällt mit KM03."
+    },
+    {
+      "id": "KM08",
+      "label": "Platz",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "komposition:plaetze"
+      ]
+    },
+    {
+      "id": "KM09",
+      "label": "Belegung eines Platzes",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "plan:belegung"
+      ]
+    },
+    {
+      "id": "KM10",
+      "label": "Lokale Bindung",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Festgelegte Werte je Verwendung (lokale Bindung) speichert der Plan nicht; nur die Dauer je Einsatz."
+    },
+    {
+      "id": "KM11",
+      "label": "Konstitutives Feld",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "komposition:kernkomponenten"
+      ],
+      "begruendung": "Kernkomponenten; Handlungen und Anschlüsse als konstitutive Felder fehlen."
+    },
+    {
+      "id": "KM12",
+      "label": "Variante",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "komposition:varianten"
+      ],
+      "begruendung": "Varianten nur als Text."
+    },
+    {
+      "id": "KM13",
+      "label": "Regel der Gruppenbildung",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "ausfuehrung:team"
+      ],
+      "begruendung": "Teamgröße; Regel der Gruppenbildung fehlt."
+    },
+    {
+      "id": "KM14",
+      "label": "Erzeugtes Artefakt",
+      "status": "uebernommen",
+      "stand": "vorschlag",
+      "nachfolger": [
+        "komposition:erzeugt"
+      ],
+      "begruendung": "FMT 4.1: aus kuration.fmt3 (produziert, 108 Profile) als Vorschlag gehoben."
+    },
+    {
+      "id": "KM15",
+      "label": "Verbrauchtes Artefakt",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [
+        "komposition:benoetigt"
+      ],
+      "begruendung": "Keine Daten in FMT 3 (verbraucht: 0)."
+    },
+    {
+      "id": "KM16",
+      "label": "Beteiligung",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Ob Anwesende selbst handeln, steht nicht am Einsatz; engagement an der Methode kommt dem nahe."
+    },
+    {
+      "id": "KM17",
+      "label": "Geltung einer Anpassung",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [
+        "plan:anpassung"
+      ],
+      "begruendung": "Anpassungen gelten für den ganzen Plan; der Knoten, an dem sie gelten, wird nicht gespeichert."
+    },
+    {
+      "id": "KM18",
+      "label": "Lernfunktion der Verwendung",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "ablaufmuster:funktionen"
+      ]
+    },
+    {
+      "id": "KM19",
+      "label": "Phase eines Teils",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "plan:phase"
+      ]
+    },
+    {
+      "id": "KM20",
+      "label": "Granularität",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "method.granularity"
+      ]
+    },
+    {
+      "id": "KM21",
+      "label": "Herkunft einer Angabe",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "engine:pflichtangaben"
+      ],
+      "begruendung": "Herkunft einer Angabe: erkannt, angenommen, fehlt."
+    },
+    {
+      "id": "KM22",
+      "label": "Beleg einer Angabe",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "engine:erkannt"
+      ],
+      "begruendung": "Beleg einer Angabe im Text."
+    },
+    {
+      "id": "KM23",
+      "label": "Spanne",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Spannen der Lehrkraft (z. B. 20–30 min) liest die Anfrage nicht; nur Einzelwerte."
+    },
+    {
+      "id": "KM24",
+      "label": "Wechselzeit",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Wechselzeiten zwischen Verwendungen derselben Phase plant die Zuordnung nicht ein."
+    },
+    {
+      "id": "KM25",
+      "label": "Abstand zwischen Verwendungen",
+      "status": "traegerwechsel",
+      "stand": "aktiv",
+      "nachfolger": [
+        "sequencing.spacing"
+      ],
+      "begruendung": "Verteilung statt Abstand in Tagen."
+    },
+    {
+      "id": "KM26",
+      "label": "Ausschluss und Wunsch",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "plan.preferred",
+        "engine:ausschluss"
+      ],
+      "begruendung": "Wünsche (bevorzugt) und verneinte Methoden."
+    },
+    {
+      "id": "KM27",
+      "label": "Einsatz",
+      "status": "uebernommen",
+      "stand": "aktiv",
+      "nachfolger": [
+        "plan:einsatz"
+      ]
+    },
+    {
+      "id": "KM28",
+      "label": "Abschnitt",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Abschnitt einer Methode mit eigener Phase und Dauer."
+    }
+  ],
+  "typisierung": [
+    {
+      "id": "klasse",
+      "status": "uebernommen",
+      "stand": "vorschlag",
+      "nachfolger": [
+        "method.class"
+      ],
+      "begruendung": "FMT 4.1: als Vorschlag in die Profile; Grundlage des Elementtyps Format."
+    },
+    {
+      "id": "zwecke",
+      "status": "uebernommen",
+      "stand": "vorschlag",
+      "nachfolger": [
+        "method.purpose"
+      ],
+      "begruendung": "FMT 4.1: als Vorschlag in die Profile."
+    },
+    {
+      "id": "ebene",
+      "status": "uebernommen",
+      "stand": "vorschlag",
+      "nachfolger": [
+        "method.action_level"
+      ],
+      "begruendung": "FMT 4.1: als Vorschlag in die Profile; soll die Größe von method.granularity tragen."
+    },
+    {
+      "id": "ansatz",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Drittes Ansatzvokabular (11 Werte, an 43 Gerüsten); Abgleich mit dem Ansatzregister offen."
+    },
+    {
+      "id": "pattern",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Kennzeichen Pattern ist bei allen 349 Einträgen falsch."
+    },
+    {
+      "id": "probleme",
+      "status": "zurueckgestellt",
+      "stand": "keiner",
+      "nachfolger": [],
+      "begruendung": "Gestaltungsprobleme der Pattern-Sicht."
+    },
+    {
+      "id": "schritte_3_2_5",
+      "status": "uebernommen",
+      "stand": "vorschlag",
+      "nachfolger": [
+        "komposition:schritte"
+      ],
+      "begruendung": "FMT 4.1: 1.346 Schritte mit Akteur, Lernhandlung und AFB als Vorschlag gehoben."
+    }
+  ]
+}

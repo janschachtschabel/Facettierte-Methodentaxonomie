@@ -585,6 +585,43 @@
       "review": "aus_code_uebernommen",
       "quelle": "regel:e3-e8",
       "regel": "isKlasse12: nicht in Klasse 1 und 2 (+3.2)."
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.orientierung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -600,6 +637,67 @@
       {
         "kennung": "eigene-worte",
         "name": "Abschnittsüberschriften und Exzerpt konsequent in eigenen Worten formulieren"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Leitfrage zum Sachtext klären und Text zunächst überfliegend in Sinnabschnitte gliedern",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Pro Abschnitt nur zentrale Schlüsselbegriffe markieren und eine kurze Randüberschrift notieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Kernaussagen aus den Randnotizen als knappes Exzerpt in eigenen Worten festhalten (inkl. Quellenangabe)",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.create",
+          "act.describe"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Mit Partnerperson vergleichen: Welche zentralen Aussagen fehlen oder wurden doppelt genannt?",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "exzerpt",
+        "reichweite": "eigen",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -685,62 +783,9 @@
             }
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "exzerpt",
-              "reichweite": "eigen"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Leitfrage zum Sachtext klären und Text zunächst überfliegend in Sinnabschnitte gliedern",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Pro Abschnitt nur zentrale Schlüsselbegriffe markieren und eine kurze Randüberschrift notieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.analyse"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Kernaussagen aus den Randnotizen als knappes Exzerpt in eigenen Worten festhalten (inkl. Quellenangabe)",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.create",
-              "act.describe"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Mit Partnerperson vergleichen: Welche zentralen Aussagen fehlen oder wurden doppelt genannt?",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.monitor_adjust"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": [

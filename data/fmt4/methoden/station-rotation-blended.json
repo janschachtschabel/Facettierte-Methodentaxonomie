@@ -571,6 +571,43 @@
         "merkmal": "F21",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Die drei Stationen (Instruktion, digitales Lernen, kollaborative Anwendung) werden erst mit anderen Methoden gefüllt; als Blended-Rotationsmodell ein Gerüst mit verzahnten Online- und Präsenzanteilen."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: korrigiert"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -582,6 +619,57 @@
       {
         "kennung": "digital-station",
         "name": "Adaptives Online-/OER-Training mit direkter Rückmeldung"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Klasse in drei leistungshomogene oder gemischte Rotationsteams einteilen.",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Station 1 (Lehrkraft-Tisch): Direkte, bedarfsgerechte Instruktion und Klärung von Fehlkonzepten.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.listen_watch",
+          "act.ask"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Station 2 (Digital/OER): Interaktive Übungen, Erklärvideos oder adaptive Aufgaben.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure",
+          "act.listen_watch"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Station 3 (Kollaborativ): Anwendungs- oder Transferaufgabe im Team; Wechsel alle 15–20 Minuten.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.execute_procedure",
+          "act.negotiate"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -668,53 +756,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Klasse in drei leistungshomogene oder gemischte Rotationsteams einteilen.",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Station 1 (Lehrkraft-Tisch): Direkte, bedarfsgerechte Instruktion und Klärung von Fehlkonzepten.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.listen_watch",
-              "act.ask"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Station 2 (Digital/OER): Interaktive Übungen, Erklärvideos oder adaptive Aufgaben.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.execute_procedure",
-              "act.listen_watch"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Station 3 (Kollaborativ): Anwendungs- oder Transferaufgabe im Team; Wechsel alle 15–20 Minuten.",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.execute_procedure",
-              "act.negotiate"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

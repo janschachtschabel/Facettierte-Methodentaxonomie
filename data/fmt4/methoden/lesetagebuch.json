@@ -643,6 +643,43 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -658,6 +695,69 @@
       {
         "kennung": "zwischenfeedback",
         "name": "Mindestens ein kurzes Zwischenfeedback statt reiner Endabgabe"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Aufgabenkatalog (Pflicht- und Wahlbausteine) sowie Bewertungs- und Gestaltungskriterien zu Beginn austeilen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch",
+          "act.read"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Lernende führen das Lesetagebuch kontinuierlich begleitend zu den Leseabschnitten im Heft oder Ordner",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.create",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Zwischenstand in einer Partner-Lesekonferenz austauschen und gezielte Rückmeldung geben",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.give_feedback",
+          "act.compare"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Ausgewählte Einträge im Unterricht für Gesprächsrunden nutzen und Journal abschließend würdigen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "lesetagebuch",
+        "reichweite": "eigen",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -738,64 +838,9 @@
             }
           },
           "granularitaet": "sequence",
-          "produziert": [
-            {
-              "id": "lesetagebuch",
-              "reichweite": "eigen"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Aufgabenkatalog (Pflicht- und Wahlbausteine) sowie Bewertungs- und Gestaltungskriterien zu Beginn austeilen",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch",
-              "act.read"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Lernende führen das Lesetagebuch kontinuierlich begleitend zu den Leseabschnitten im Heft oder Ordner",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.create",
-              "act.analyse"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Zwischenstand in einer Partner-Lesekonferenz austauschen und gezielte Rückmeldung geben",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.give_feedback",
-              "act.compare"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Ausgewählte Einträge im Unterricht für Gesprächsrunden nutzen und Journal abschließend würdigen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.judge"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": [

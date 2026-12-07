@@ -313,6 +313,33 @@
         "merkmal": "F10",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.einstieg",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -328,6 +355,44 @@
       {
         "kennung": "rueckkehrsignal",
         "name": "Vereinbartes Signal und ruhiger Schluss für die Rückkehr zur Arbeit"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Die Lehrkraft unterbricht die Arbeit, kündigt die Pause an und macht die Übung vor",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Alle führen die Übung ein bis drei Minuten lang mit aus",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_movement"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Mit einer ruhigen Abschlussbewegung auf das vereinbarte Signal zur Aufgabe zurückkehren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.perform_movement"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -401,41 +466,7 @@
           },
           "granularitaet": "activity"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Die Lehrkraft unterbricht die Arbeit, kündigt die Pause an und macht die Übung vor",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Alle führen die Übung ein bis drei Minuten lang mit aus",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_movement"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Mit einer ruhigen Abschlussbewegung auf das vereinbarte Signal zur Aufgabe zurückkehren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.perform_movement"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

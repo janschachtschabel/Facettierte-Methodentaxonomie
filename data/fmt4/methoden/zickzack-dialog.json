@@ -489,6 +489,33 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte legen fest, was die Beteiligten tun"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.uebung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -504,6 +531,56 @@
       {
         "kennung": "redehilfen",
         "name": "Sichtbare Redemittel zur Verständnissicherung und Rückfrage"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Lerngruppe in zwei gegenüberliegende Reihen A und B (je 4–8 Personen) aufteilen; Redemittel sichtbar anbringen",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": null,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Person A1 richtet eine Frage, These oder Aufgabe an B1; B1 antwortet und gibt einen neuen Impuls an A2 weiter",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.ask",
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Die Kette läuft im Zickzack bis zum Ende der Reihe und ggf. mit neuer Rolle zurück",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.ask",
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Nach einem Durchgang kurz sprachliche/fachliche Rückmeldung geben und eine schnellere zweite Runde starten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.monitor_adjust"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -575,52 +652,7 @@
           },
           "granularitaet": "activity"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Lerngruppe in zwei gegenüberliegende Reihen A und B (je 4–8 Personen) aufteilen; Redemittel sichtbar anbringen",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": null,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Person A1 richtet eine Frage, These oder Aufgabe an B1; B1 antwortet und gibt einen neuen Impuls an A2 weiter",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.ask",
-              "act.explain"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Die Kette läuft im Zickzack bis zum Ende der Reihe und ggf. mit neuer Rolle zurück",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.ask",
-              "act.explain"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Nach einem Durchgang kurz sprachliche/fachliche Rückmeldung geben und eine schnellere zweite Runde starten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.monitor_adjust"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

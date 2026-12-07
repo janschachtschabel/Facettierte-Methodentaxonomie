@@ -477,6 +477,33 @@
         "merkmal": "F31",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutral, die Schritte (Analogie bilden, zuordnen, Grenzen prüfen, rückübersetzen) legen fest, was die Lernenden tun."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -492,6 +519,71 @@
       {
         "kennung": "rueckuebersetzung",
         "name": "Rückübersetzung in die Fachsprache ohne das Bild"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Die Lehrkraft stellt den neuen Sachverhalt knapp dar und nennt einen vertrauten Vergleichsbereich oder lässt einen suchen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Analogie ausformulieren und Entsprechungen zwischen Bekanntem und Neuem zuordnen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Grenzen der Analogie benennen und mögliche Fehlschlüsse festhalten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.analyse",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Analogien im Plenum vergleichen und die tragfähigste begründet auswählen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.justify"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Den Sachverhalt ohne das Bild in Fachsprache formulieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -578,66 +670,7 @@
           },
           "granularitaet": "activity"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Die Lehrkraft stellt den neuen Sachverhalt knapp dar und nennt einen vertrauten Vergleichsbereich oder lässt einen suchen",
-            "akteur": "lehrkraft_leitet",
-            "handlungen": [
-              "act.listen_watch"
-            ],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Analogie ausformulieren und Entsprechungen zwischen Bekanntem und Neuem zuordnen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.explain"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Grenzen der Analogie benennen und mögliche Fehlschlüsse festhalten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.analyse",
-              "act.judge"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Analogien im Plenum vergleichen und die tragfähigste begründet auswählen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.justify"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 5,
-            "text": "Den Sachverhalt ohne das Bild in Fachsprache formulieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

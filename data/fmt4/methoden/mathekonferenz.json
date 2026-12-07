@@ -574,6 +574,43 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 1 verneint: an das Fach Mathematik gebunden, aber nicht an ein Thema oder Material; Frage 3: die Schritte (vorstellen, nachvollziehen, vergleichen, festhalten) legen selbst fest, was die Beteiligten tun."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -589,6 +626,80 @@
       {
         "kennung": "protokoll",
         "name": "Gemeinsames Protokoll oder Plakat mit Entdeckungen und offenen Fragen"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Mit fertigem eigenem Lösungsweg zur Konferenz anmelden und Gruppen von etwa drei bilden",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Reihum den eigenen Weg vorstellen; die anderen fragen nach, bis sie ihn erklären können",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.ask",
+          "act.listen_watch"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Wege vergleichen: Gemeinsamkeiten, Unterschiede, geschickte Wege, Fehler",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare",
+          "act.justify",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Ergebnisse prüfen, Entdeckungen und offene Fragen im Protokoll festhalten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.judge",
+          "act.describe"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Ausgewählte Gruppen stellen ihre Entdeckungen im Plenum vor",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.present",
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ],
+    "erzeugt": [
+      {
+        "id": "konferenzprotokoll",
+        "reichweite": "gemeinsam",
+        "stand": "vorschlag",
+        "quelle": "fmt3:ki_kuration_3.2.2"
       }
     ]
   },
@@ -689,74 +800,9 @@
             }
           },
           "granularitaet": "activity",
-          "produziert": [
-            {
-              "id": "konferenzprotokoll",
-              "reichweite": "gemeinsam"
-            }
-          ]
+          "produziert": "in FMT 4.1 nach komposition verschoben"
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Mit fertigem eigenem Lösungsweg zur Konferenz anmelden und Gruppen von etwa drei bilden",
-            "akteur": "organisation",
-            "handlungen": [],
-            "afb": 1,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 2,
-            "text": "Reihum den eigenen Weg vorstellen; die anderen fragen nach, bis sie ihn erklären können",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.ask",
-              "act.listen_watch"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 3,
-            "text": "Wege vergleichen: Gemeinsamkeiten, Unterschiede, geschickte Wege, Fehler",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.compare",
-              "act.justify",
-              "act.judge"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 4,
-            "text": "Ergebnisse prüfen, Entdeckungen und offene Fragen im Protokoll festhalten",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.judge",
-              "act.describe"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          },
-          {
-            "nr": 5,
-            "text": "Ausgewählte Gruppen stellen ihre Entdeckungen im Plenum vor",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.present",
-              "act.explain"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_ergaenzung_2026-12-04"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []

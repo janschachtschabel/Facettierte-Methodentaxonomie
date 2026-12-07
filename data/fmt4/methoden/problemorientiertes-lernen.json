@@ -649,6 +649,43 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: POL ist das Rahmenformat, dessen Schritte erst durch ein Verfahren wie den Siebensprung und frei gewählte Recherche- und Sicherungsmethoden gefüllt werden; daher Gerüst mit problemlösendem Ansatz."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: abgeleitet"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.einheit",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
     }
   ],
   "komposition": {
@@ -681,6 +718,73 @@
         "reichweite": "r2",
         "pflicht": false,
         "nachKernphase": true
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Begriffe klären und Problem definieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.analyse",
+          "act.describe"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Vorwissen sammeln und Hypothesen ordnen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Lernfragen formulieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.ask"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Lernfragen im Selbststudium recherchieren",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.investigate"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Ergebnisse in der Gruppe zusammenführen, auf den Fall anwenden und sichern",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.execute_procedure",
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
       }
     ]
   },
@@ -776,68 +880,7 @@
             }
           }
         },
-        "schritte_3_2_5": [
-          {
-            "nr": 1,
-            "text": "Begriffe klären und Problem definieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.analyse",
-              "act.describe"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 2,
-            "text": "Vorwissen sammeln und Hypothesen ordnen",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.recall",
-              "act.analyse"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 3,
-            "text": "Lernfragen formulieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.ask"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 4,
-            "text": "Lernfragen im Selbststudium recherchieren",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.read",
-              "act.investigate"
-            ],
-            "afb": 2,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          },
-          {
-            "nr": 5,
-            "text": "Ergebnisse in der Gruppe zusammenführen, auf den Fall anwenden und sichern",
-            "akteur": "lernende",
-            "handlungen": [
-              "act.explain",
-              "act.execute_procedure",
-              "act.judge"
-            ],
-            "afb": 3,
-            "review": "unreviewed",
-            "quelle": "ki_kuration_schritte_3.2.5"
-          }
-        ],
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
         "suche_3_2_6": {
           "zweck_bewertung": false,
           "feine_lernhandlungen": []
