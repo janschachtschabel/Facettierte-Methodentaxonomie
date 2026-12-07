@@ -2381,15 +2381,51 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         );
       const isKlasse1 =
         a.bildungsstufe === 'primar' && /(?:1\.\s*klasse|klasse\s*1\b|erstklässler)/i.test(currentRawText);
+      const isKlasse12 =
+        isKlasse1 || (a.bildungsstufe === 'primar' && /(?:2\.\s*klasse|klasse\s*2\b|zweitklässler)/i.test(currentRawText));
+      const isOpinionOrControversy =
+        Boolean(currentRawText) &&
+        /(?:meinung|position|kontrovers|dilemma|ethik|ethisch|debatte|diskutier|streitfrage|urteilsbildung|werte|haltung|pro[- ]?und[- ]?contra|politik|moral|gerechtigkeit|verantwortung|bewert|kritisch\s+(?:reflektier|beurteil|diskutier))/i.test(
+          currentRawText
+        );
+      const isTheoreticalBusinessOrEthics =
+        Boolean(currentRawText) &&
+        /(?:buchungssätz|rechnungswesen|bilanz|arbeitsrecht|wiso|ethik|ethisch|dilemma|freiheitsentziehend|bwl|vwl|recht|gesetz|vertrag|kalkulation|kostenrechnung)/i.test(
+          currentRawText
+        );
       const phaseAndContextPenalty = (b: Baustein) => {
         if (currentMentions.has(b.kennung)) return 0;
         let p = 0;
         // 1. Warm-ups / daily reviews only at opening (idx === 0); closing-only feedback/exit tools only at closing (idx === last)
         if (idx > 0 && isWarmup(b)) p += 3.0;
         if (idx < steps.length - 1 && isClosingOnly(b)) p += 3.0;
-        // 2. Public positioning methods avoided on sensitive / shame-free or safety-critical topics
+        // 2. Public positioning / opinion-barometer methods: only for opinion/controversy topics, never Kl. 1-2 or sensitive/safety topics
         if ((isSensibleText || isHazardChem || isMachineSafety) && (b.kennung === 'ampelspiel' || b.kennung === 'positionslinie' || b.kennung === 'vier-ecken-methode')) {
           p += 3.5;
+        }
+        if (
+          (b.kennung === 'positionslinie' || b.kennung === 'vier-ecken-methode') &&
+          (isKlasse12 || !isOpinionOrControversy)
+        ) {
+          p += 3.2;
+        }
+        // 2b. Avoid repeating an already-used method inside the same lesson when alternatives exist
+        if (used.has(b.kennung)) {
+          p += 3.0;
+        }
+        // 2c. Primar / Kl. 1-2 age-appropriateness for abstract/secondary methods
+        if (isKlasse12 && (b.kennung === 'aktives-zuhoeren' || b.kennung === 'text-exzerpieren')) {
+          p += 3.2;
+        }
+        if (a.bildungsstufe === 'primar' && (b.kennung === 'egg-race' || b.kennung === 'case-based-learning')) {
+          p += 3.2;
+        }
+        if (
+          a.bildungsstufe === 'sek1' &&
+          /(?:5\.\s*klasse|klasse\s*5\b|6\.\s*klasse|klasse\s*6\b)/i.test(currentRawText) &&
+          b.kennung === 'case-based-learning'
+        ) {
+          p += 3.2;
         }
         // 3. Age-appropriateness driven by taxonomy metadata (ungeeignetBeiStufe) for Sek II / Beruf / HS / EB
         if (
@@ -2503,6 +2539,20 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         if (
           isNoPcContext &&
           (b.fachausstattungArt === 'rechner' || b.kennung === 'pair-programming')
+        ) {
+          p += 3.5;
+        }
+        // Never select digital polling or AI/internet tools when no tech/devices were requested or offline is assumed
+        if (
+          (!currentTechAsked || isNoPcContext || Boolean(a.ohneInternet)) &&
+          (b.kennung === 'live-abstimmung' || Boolean(b.internet) || (b.ansatz || []).includes('digital-ki'))
+        ) {
+          p += 3.5;
+        }
+        // Motor/performance demonstration methods should not fire in purely theoretical business/law/ethics lessons
+        if (
+          isTheoreticalBusinessOrEthics &&
+          (b.kennung === 'vorfuehrung-rueckmeldung' || b.kennung === 'demonstration-nachmachen')
         ) {
           p += 3.5;
         }
@@ -3000,7 +3050,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // lessons <= 90 min so one phase doesn't swallow the entire double period before other phases get time).
       const hauptSchritt = (n: EinsatzNode) => steps.find((st) => st.id === n.kettenschritt)?.rolle === 'haupt';
       const bm = (n: EinsatzNode) => blocks.get(n.baustein)!;
-      const monolithSoftCap = plain.length >= 3 && budget <= 90 ? Math.round(budget * 0.44) : Infinity;
+      const monolithSoftCap = plain.length >= 3 && budget <= 90 ? Math.round(budget * 0.38) : Infinity;
       const stufen: Array<{ max: (n: EinsatzNode, cur: number) => number; ziel: number }> = [
         { max: (n, cur) => (hauptSchritt(n) ? Math.max(cur, Math.min(obergrenze(bm(n)), monolithSoftCap)) : cur), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, Math.min(obergrenze(bm(n)), monolithSoftCap))), ziel: budget },
