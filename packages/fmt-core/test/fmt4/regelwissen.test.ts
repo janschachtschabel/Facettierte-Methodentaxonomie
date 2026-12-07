@@ -108,4 +108,35 @@ describe('FMT 4.1 Regelwissen', () => {
     expect(lese(kontext('Klasse 1', { bildungsstufe: 'sek1' })).klasse).toBeUndefined();
     expect(lese(kontext('Englisch', { bildungsstufe: 'sek1' })).klasse).toBeUndefined();
   });
+
+  // FMT 4.1, B1: until 4.1 the E8 patterns with umlauts and the code 'keine' never matched.
+  it('Muster mit Umlauten greifen im gefalteten Text', () => {
+    expect(lese(kontext('Arbeitssicherheit an der Formatkreissäge')).gilt('maschinensicherheit')).toBe(true);
+    expect(lese(kontext('Zwei Lernende tragen ein Hörgerät')).gilt('hoerbeeintraechtigung')).toBe(true);
+    expect(lese(kontext('Verhütung in Klasse 9')).gilt('sensibel')).toBe(true);
+    expect(lese(kontext('Mathe ohne Geräte')).gilt('kein-pc')).toBe(true);
+    expect(lese(kontext('Kochen in der Lehrküche')).gilt('praxis-handwerk')).toBe(true);
+    expect(lese(kontext('Bruchrechnung')).gilt('maschinensicherheit')).toBe(false);
+  });
+
+  it('kein-pc folgt dem Feld maxTechnik mit seinem Code', () => {
+    expect(lese(kontext('Bruchrechnung', { maxTechnik: 't-keine' })).gilt('kein-pc')).toBe(true);
+    expect(lese(kontext('Bruchrechnung', { maxTechnik: 't-einzeln' })).gilt('kein-pc')).toBe(false);
+  });
+
+  it('Feldwerte der Situationssignale sind Codes ihres Schemas', () => {
+    const felder = (b: Record<string, unknown> | undefined): Array<[string, unknown]> =>
+      b ? [...Object.entries((b.feld as Record<string, unknown>) || {}), ...((b.oder as Record<string, unknown>[]) || []).flatMap(felder)] : [];
+    const schemaFuer: Record<string, string> = { maxTechnik: 'technikbedarf', ansatz: 'ansatz' };
+    let geprueft = 0;
+    for (const w of D.schemes.find((s) => s.id === 'situationssignal')!.werte as unknown as Record<string, unknown>[]) {
+      for (const [feld, wert] of felder(w)) {
+        if (typeof wert === 'boolean') continue;
+        expect(schemaFuer[feld], `${w.id}: Feld ${feld} ohne Schema im Test`).toBeDefined();
+        for (const code of [wert].flat()) expect(codes(schemaFuer[feld]).has(String(code)), `${w.id}: ${feld}=${code}`).toBe(true);
+        geprueft++;
+      }
+    }
+    expect(geprueft).toBeGreaterThan(0);
+  });
 });

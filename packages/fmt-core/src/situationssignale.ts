@@ -44,10 +44,17 @@ interface KompilierteBedingung {
   b: SignalBedingung;
 }
 
+/**
+ * Folds a pattern the way the request text is folded (umlauts without dots, ß as ss), so a pattern written with umlauts
+ * matches. Until FMT 4.1 such patterns never matched (`verhütung`, `kreissäge`, `hörgerät`). Case is left alone: the
+ * patterns are compiled case-insensitively, and lower-casing would turn escapes such as \S into \s.
+ */
+export const faltMuster = (muster: string) => muster.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ß/g, 'ss');
+
 const kompiliere = (b: SignalBedingung): KompilierteBedingung => ({
   b,
-  ...(b.muster ? { muster: new RegExp(b.muster, 'i') } : {}),
-  ...(b.nichtMuster ? { nichtMuster: new RegExp(b.nichtMuster, 'i') } : {})
+  ...(b.muster ? { muster: new RegExp(faltMuster(b.muster), 'i') } : {}),
+  ...(b.nichtMuster ? { nichtMuster: new RegExp(faltMuster(b.nichtMuster), 'i') } : {})
 });
 
 const feldGilt = (wert: unknown, soll: string | boolean | number) => (Array.isArray(wert) ? wert.includes(soll) : wert === soll);

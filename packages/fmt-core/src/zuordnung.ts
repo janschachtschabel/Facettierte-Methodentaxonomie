@@ -842,7 +842,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       () => 't-keine'
     ],
     ['maxTechnik', /tablets?\b|laptops?\b|ipads?\b|computerraum|endgerat|eigene\w*\s+gerate\b|\balle\s+haben\s+(?:\w+\s+){0,3}?gerate\b|\b(?:am|an)\s+(?:eigenen\s+|einem\s+)?(?:rechner|computer|pc)\b/, () => 't-einzeln'],
-    ['maxTechnik', /beamer|projektor|smartboard|digitale\s+tafel/, () => 't-projektion'],
+    // "kein Beamer", "ohne Beamer und Smartboard" name no projection (FMT 4.1).
+    ['maxTechnik', /(?<!\b(?:ohne|kein\w*)\s+(?:[\w-]+\s+){0,3})(?:beamer|projektor|smartboard|digitale\s+tafel)/, () => 't-projektion'],
     // Missing internet at home for some is no lesson without internet ("kein Internet zu Hause bei einigen").
     ['ohneInternet', /(?<!\bzu\s+hause\s+)(?:ohne\s+(?:internet|wlan|netz)|kein\s+(?:internet|wlan|netz)|offline)(?!\s+zu\s+hause)/, () => true],
     ['ohneKI', /ohne\s+ki\b|keine\s+ki\b|\bki\s+(?:ist\s+)?(?:nicht\s+(?:erlaubt|zulassig|gestattet)|verboten|untersagt)\b|\bki-?(?:nutzung|einsatz)\s+(?:ist\s+)?(?:nicht\s+(?:erlaubt|zulassig)|verboten)\b/, () => true],
@@ -2758,7 +2759,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const altersUeberforderungHinweis =
       a.bildungsstufe === 'primar' &&
         Boolean(currentRawText) &&
-        /\b(?:wissenschaftlich\w*\s+quellen|erörterung|eroerterung|literaturreview|facharbeit|hausarbeit|seminararbeit|quellenkritik)\b/i.test(
+        /\b(?:wissenschaftlich\w*\s+quellen|erorterung|eroerterung|literaturreview|facharbeit|hausarbeit|seminararbeit|quellenkritik)\b/i.test(
           currentRawText
         )
         ? 'Hinweis zur Altersangemessenheit: Die genannte Aufgabenform (z. B. wissenschaftliche Quellenanalyse oder Erörterung) liegt deutlich über dem typischen Anspruch der Primarstufe — Aufgabe stark vereinfachen oder mündlich/bildgestützt anleiten.'
