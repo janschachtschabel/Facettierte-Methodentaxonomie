@@ -38,6 +38,25 @@ export function createValidator(data: FmtData): FmtValidator {
   const lernzustandScheme = data.schemes.find((s) => s.id === 'lernzustand')!;
   const implies = new Map<string, string[]>((lernzustandScheme.werte || []).map((w) => [w.id, w.impliziert || []]));
 
+  /**
+   * Decision 2 (Jan, 2026-12-07): states that an opening delivers do not fulfil practice or application steps, neither
+   * as their target nor as a precondition of their method. Practice or application steps are the main or securing steps
+   * of any chain whose first function is konsolidierung or anwendung; their targets are the practice states. The opening
+   * steps of a chain are its steps before the first main or securing step.
+   */
+  const PRAXIS_FUNKTIONEN = ['konsolidierung', 'anwendung'];
+  const uebungsZustaende = new Set(
+    data.ketten.flatMap((k) =>
+      k.schritte.filter((st) => st.rolle !== 'rand' && PRAXIS_FUNKTIONEN.includes(st.funktion[0])).map((st) => st.ziel)
+    )
+  );
+  const einstiegsSchritte = new Map(
+    data.ketten.map((k) => {
+      const erster = k.schritte.findIndex((st) => st.rolle !== 'rand');
+      return [k.id, new Set(k.schritte.slice(0, erster < 0 ? 0 : erster).map((st) => st.id))] as const;
+    })
+  );
+
   const addClosure = (set: Set<string>, states: string[]) => {
     const stack = [...states];
     while (stack.length) {
@@ -174,6 +193,11 @@ export function createValidator(data: FmtData): FmtValidator {
     }
 
     const kette = arr.zieltyp ? ketten.get(arr.zieltyp) || null : null;
+    /** Depth of opening steps around the node being walked (decision 2). */
+    let imEinstieg = 0;
+    /** States a method delivers here: in an opening step no practice state (decision 2). */
+    const geliefert = (b: Baustein) =>
+      imEinstieg ? (b.nachbedingung || []).filter((z) => !uebungsZustaende.has(z)) : b.nachbedingung || [];
 
     function checkStep(node: ArrangementNode, pfad: string) {
       if (!kette || !node.kettenschritt) return;
@@ -262,7 +286,7 @@ export function createValidator(data: FmtData): FmtValidator {
 
       slots.filter((sl) => !sl.nachKernphase).forEach(walkSlot);
       if (!b.komposit || !belegung.length) leafEffects(b, dauer, pfad);
-      if (!b.komposit) addClosure(st.zustand, b.nachbedingung || []);
+      if (!b.komposit) addClosure(st.zustand, geliefert(b));
       if (!b.komposit && !(b.nachbedingung || []).length) {
         add('R-04', 'Warnung', pfad, `„${b.name}“ erzeugt keinen verlässlichen Lernzustand.`);
       }
@@ -289,6 +313,16 @@ export function createValidator(data: FmtData): FmtValidator {
         return 0;
       }
       checkStep(node, pfad);
+      const einstieg = Boolean(kette && node.kettenschritt && einstiegsSchritte.get(kette.id)?.has(node.kettenschritt));
+      if (einstieg) imEinstieg++;
+      try {
+        return walkKnoten(node, pfad, depth);
+      } finally {
+        if (einstieg) imEinstieg--;
+      }
+    }
+
+    function walkKnoten(node: ArrangementNode, pfad: string, depth: number): number {
       switch (node.typ) {
         case 'Einsatz':
           return walkEinsatz(node, pfad, depth);
@@ -325,7 +359,7 @@ export function createValidator(data: FmtData): FmtValidator {
           const einzel = typeof node.dauerMin === 'number' ? node.dauerMin : midDuration(b);
           st.wiederkehr.push({ anzahl, baustein: b.kennung });
           leafEffects(b, einzel, pfad);
-          addClosure(st.zustand, b.nachbedingung || []);
+          addClosure(st.zustand, geliefert(b));
           if (node.ausserhalbBudget != null && typeof node.ausserhalbBudget !== 'boolean') {
             add('R-00', 'Fehler', pfad, 'Wiederkehr erwartet im Feld „ausserhalbBudget“ wahr oder falsch.');
           }
