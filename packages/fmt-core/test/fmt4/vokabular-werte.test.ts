@@ -2,7 +2,8 @@
  * FMT 4.1 – Codewerte der Methodenprofile stehen im Vokabular ihrer Facette.
  *
  * Grundlage ist das Facettenregister `data/fmt4/facetten.json`: Jede Facette mit Werttyp `code` nennt ihr Vokabular
- * (Schema in `data/vocab.json` ggf. mit Gruppe, Crosswalk-Datei oder FMT-3-Vokabular-Datei). Freitextfacetten
+ * (Schema in `data/vocab.json` ggf. mit Gruppe, Crosswalk-Datei oder FMT-3-Vokabular-Datei). Records mit Vokabular
+ * (`decision.authority`: Bereich im Schema, Träger im Schema `traeger`) werden je Feld geprüft. Freitextfacetten
  * (`text`, `zahl`, `bool`) und Records ohne Vokabular werden nicht geprüft.
  */
 import fs from 'node:fs';
@@ -84,6 +85,28 @@ describe('FMT 4.1 Vokabularwerte der Aussagen', () => {
         }
       }
     }
+    expect(fremd).toEqual([]);
+  });
+
+  it('jeder Record einer aktiven Aussage nennt Bereich und Träger aus den Vokabularen seiner Facette', () => {
+    const recordFacetten = facetten.filter((f) => f.werttyp === 'record' && f.vokabular);
+    expect(recordFacetten.map((f) => f.id)).toEqual(['decision.authority']);
+    let geprueft = 0;
+    const fremd: string[] = [];
+    for (const f of recordFacetten) {
+      const bereiche = werteDerFacette(f);
+      const traeger = f.vokabular.traeger ? vocabWerte(f.vokabular.traeger) : null;
+      for (const p of profile) {
+        // Proposals keep the FMT-3 structure ({bereich: 'decision.*', halter, modus}) until they are reviewed as a whole.
+        for (const a of (p.aussagen ?? []).filter((x: any) => x.facette === f.id && x.stand === 'aktiv')) {
+          geprueft++;
+          const w = a.wert ?? {};
+          if (!bereiche.has(String(w.bereich))) fremd.push(`${p.kennung} ${f.id}.bereich=${w.bereich}`);
+          if (traeger && !traeger.has(String(w.traeger))) fremd.push(`${p.kennung} ${f.id}.traeger=${w.traeger}`);
+        }
+      }
+    }
+    expect(geprueft).toBeGreaterThan(1000);
     expect(fremd).toEqual([]);
   });
 });
