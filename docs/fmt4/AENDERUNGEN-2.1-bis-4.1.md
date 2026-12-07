@@ -96,7 +96,7 @@ FMT 4.0 hat FMT 2.1 (App-Bausteine) und FMT 3 (Methodendatenbank 3.0–3.2.9) in
 | `dqr` | – | – | – | **gestrichen** (Konstruktfehler) |
 
 
-Die neun Felder aus 4.1 projiziert `scripts/fmt4/projektion.mjs` als optionale Bausteinfelder; ihre Werte stehen bis zur Freigabe als Vorschlag in der Liste `data/fmt4/freigabe/regelwissen-e3-e8.json` (Abschnitt 10). Seit 4.1 nennt das Register je Facette auch Träger (`methode`, `szenario`), W-Felder und Aussageart (`bedarf`, `eignung`, `bauweise`, `einordnung`).
+Die neun Felder aus 4.1 projiziert `scripts/fmt4/projektion.mjs` als optionale Bausteinfelder; ihre Werte sind als Aussagen **aktiv, aber noch nicht freigegeben**: Sie wirken in Projektion und Planung (E3–E8 wandte dasselbe Wissen schon im Code an), und die Liste `data/fmt4/freigabe/regelwissen-e3-e8.json` legt sie Jan zur Bestätigung vor (Abschnitt 10). Seit 4.1 nennt das Register je Facette auch Träger (`methode`, `szenario`), W-Felder und Aussageart (`bedarf`, `eignung`, `bauweise`, `einordnung`).
 
 Jede Aussage trägt `stand` (aktiv | vorschlag), `review` (kuratiert, entwurf, unreviewed, freigegeben), `quelle` (fmt2.1, fmt3:…, freigabe:…), bei Bedingungen `kraft: hart` und bei Ungeeignetheit `eignung: not_recommended` mit `grund`.
 
@@ -228,45 +228,78 @@ Ein KI-Client, der den MCP-Server nutzt, kennt „Sekundarstufe I“, „Turnhal
 
 ## 10. Freigaben (Datenänderungen an Methoden)
 
-Alle Listen haben `freigegeben: null`; nichts davon wirkt auf Methodendaten, bevor Jan freigibt.
+Alle Listen haben `freigegeben: null`; nichts davon wirkt auf Methodendaten, bevor Jan freigibt. Ausnahme: die eindeutigen Datenfehler K4-002 bis K4-004b sind seit PR 1 (2026-12-07) angewendet (`docs/fmt4/datenkorrekturen-41.md`).
 
 | Liste | Einträge | Inhalt |
 |---|---:|---|
 | `fmt3-vorschlaege.json` (4.0) | 1.026 | Entscheidungsrecht aus KI-Kuration, Fachbereich-Freitext, Wiederholung/Termine, Bildungsstufen, Lernhandlungen |
 | `regelwissen-e3-e8.json` (4.1) | 86 | Regelwissen aus E3–E8 als Facetten: Anlass 30, unpassender Anlass 13, Methodenfamilie 10, Einsatzposition 8, Mindestklasse 7, schulgeprägt 6, Gerätearbeit 5, Kanal 4, Exposition 3. Die Werte wirken in der Planung bereits, weil E3–E8 sie im Code schon anwandten; die Freigabe bestätigt sie als Methodendaten. |
 | `typisierung-vorschlaege.json` (4.1) | 1.395 | Klasse, Einsatzzwecke mit Rang und Handlungsebene aus der Typisierung 3.2.9 (Abschnitt 4); wirken nirgends, bis sie freigegeben sind |
-| `datenkorrekturen.json` | 6 | siehe unten |
+| `einstiege-fehlvorstellungen.json` (PR 1) | 6 | Entscheidung 1: entry-ticket, kwl-methode, rosenshine-daily-review, tps, erotematik und freihandexperiment erzeugen „Fehlvorstellungen sichtbar“; simulierte Wirkung in `docs/fmt4/vorschlag-einstiege-fehlvorstellungen.md` |
+| `datenkorrekturen.json` | 6 | siehe unten; K4-002 bis K4-004b angewendet |
 
 | ID | Methode | Änderung | Wirkung nach Freigabe |
 |---|---|---|---|
 | K4-001 / 001b | teil-ganz-ueben | Fachbereich + Naturwissenschaft/Technik, Beruf und Praxis; Bindung an Musik/DS entfällt | `ausgang.test.ts`; Folgewirkung beachten (Freispiel im Werkstattfall) |
-| K4-002 | fishbowl | Raumbedarf ohne Bewegungsfläche | `mentions.test.ts` grün |
-| K4-003 | dauer-intervallmethode | kein Schriftbedarf | `fmt2-daten.test.ts` grün |
-| **K4-004 / 004b** (4.1) | live-abstimmung | Technik `t-keine` → `t-einzeln`, Internet `false` → `true` | Live-Abstimmung nicht mehr in Räumen ohne Internet; Wirkung auf die Einstiege nicht gemessen |
+| K4-002 | fishbowl | Raumbedarf ohne Bewegungsfläche | **angewendet 2026-12-07**; `mentions.test.ts` grün |
+| K4-003 | dauer-intervallmethode | kein Schriftbedarf | **angewendet 2026-12-07**; `fmt2-daten.test.ts` grün |
+| **K4-004 / 004b** (4.1) | live-abstimmung | Technik `t-keine` → `t-einzeln`, Internet `false` → `true` | **angewendet 2026-12-07**; Live-Abstimmung nicht mehr in Räumen ohne Internet |
 
 Anwenden: `freigegeben` auf ein Datum setzen, dann `node scripts/fmt4/freigabe-anwenden.mjs && npm run build:data`.
 
 ## 11. Tests
 
-| Suite | FMT 4.0 (`890eba5`) | 4.0 E8 (`b8979bb`, Phase A) | **FMT 4.1** |
-|---|---|---|---|
-| `@fmt/core` | 3 rot / 1.629 grün | 30 rot | **6 rot** / 1.653 grün |
-| `@fmt/server` | 2 rot | `api-v3`, `plan-befunde B3` rot (nur diese geprüft) | 2 rot / 397 grün (4 übersprungen) |
-| `@fmt/web` | 1 rot | nicht geprüft | 1 rot / 506 grün |
+| Suite | FMT 4.0 (`890eba5`) | 4.0 E8 (`b8979bb`, Phase A) | FMT 4.1 | **4.1 nach PR 1** |
+|---|---|---|---|---|
+| `@fmt/core` | 3 rot / 1.629 grün | 30 rot | 6 rot / 1.653 grün | **2 rot** / 1.663 grün |
+| `@fmt/server` | 2 rot | `api-v3`, `plan-befunde B3` rot (nur diese geprüft) | 2 rot / 397 grün (4 übersprungen) | **0 rot** / 406 grün (4 todo) |
+| `@fmt/web` | 1 rot | nicht geprüft | 1 rot / 506 grün | **0 rot** / 507 grün |
 
-Die 6 roten Core-Tests: drei warten auf die Datenkorrekturen K4-001 bis K4-003 (`ausgang`, `mentions`, `fmt2-daten`, wie in 4.0), drei sind die offenen Entscheidungen 1–3 aus Abschnitt 12 (`golden: Einstiege wechseln`, `core: gebundener Schritt`, `qualitaet: s2-bio-genetik-digital`). Server: die `/api/v3`-Aussagenzählung war schon in 4.0 rot; `plan-befunde B3` (Phasenhinweis ohne Zeitangabe) ist seit E3–E8 rot. Web: Baukasten-Schritt 2, schon in 4.0 rot. Zwei `bekannt`-Marker in `faelle-reihe5.ts` sind entfernt, weil ihre Prüfung jetzt besteht. Neue Tests in 4.1: `test/fmt4/regelwissen`, `erkennung-41`, `zielarchitektur`, `begriffe`, `register` (Kern) und `test/begriffe` (Server); jeder Erkennungstest wurde ohne den Fix rot geprüft.
+Die 6 roten Core-Tests: drei warten auf die Datenkorrekturen K4-001 bis K4-003 (`ausgang`, `mentions`, `fmt2-daten`, wie in 4.0), drei sind die offenen Entscheidungen 1–3 aus Abschnitt 12 (`golden: Einstiege wechseln`, `core: gebundener Schritt`, `qualitaet: s2-bio-genetik-digital`). Server: die `/api/v3`-Aussagenzählung war schon in 4.0 rot; `plan-befunde B3` (Phasenhinweis ohne Zeitangabe) ist seit E3–E8 rot. Web: Baukasten-Schritt 2, schon in 4.0 rot. Zwei `bekannt`-Marker in `faelle-reihe5.ts` sind entfernt, weil ihre Prüfung jetzt besteht. **Nach PR 1** (alle ohne E5, `FMT_E5_MODEL_DIR=none`): Rot bleiben `golden: Einstiege wechseln` (bis zur Freigabe von `einstiege-fehlvorstellungen.json`; simuliert grün) und `ausgang` (K4-001 für die beiden Technikfälle, dazu `r3-s1-kunst-perspektive-90`, Abschnitt 12). Grün durch Engine-Regeln: `core: gebundener Schritt` (Entscheidung 2), `qualitaet: s2-bio-genetik-digital` (Entscheidung 3); durch K4-002/003: `mentions`, `fmt2-daten`. Veraltete Erwartungen mit Begründung im Test angepasst: `fmt3-daten` und Web-Fußzeile (Version 4.1.0 seit `9f74729`), `/api/v3`-Aussagenzählung (+30 abgeleitete Aussagen der Ergänzungen nach der Bausteinpflege `2714a22`/`561c372`), `plan-befunde B3` (der Fall bekommt seit E3–E8 einen Ablauf der angenommenen 45 Minuten statt einer Einzelphase; geprüft wird jetzt die ausgewiesene Zeitannahme), Baukasten-Schritt 2 (Klassenspaziergang braucht seit `2714a22` Bewegungsfläche und steht nicht mehr unter den gezeigten Vorschlägen). Neu in PR 1: `test/fmt4/mindestdauer`, `einstiegszustand`, `vokabular-werte` (Kern), `e5-vollstaendig` (Server).
 
-## 12. Offene Punkte und Entscheidungen für Jan
+Neue Tests in 4.1: `test/fmt4/regelwissen`, `erkennung-41`, `zielarchitektur`, `begriffe`, `register` (Kern) und `test/begriffe` (Server); jeder Erkennungstest wurde ohne den Fix rot geprüft.
 
-1. **Zielkonflikt „Einstiege wechseln“** (`golden.test.ts`): Das Ampelspiel eröffnet 18 von 30 Themenszenarien (Test erlaubt höchstens die Hälfte). Ursache: Die aus dem Gutachten abgeleiteten Regeln gegen Positionslinie, Vier-Ecken-Methode und Live-Abstimmung lassen wenige Einstiege übrig, die „Fehlvorstellungen sichtbar“ erreichen. Entscheidung: Regeln lockern, Testschwelle anpassen oder weitere Einstiegsmethoden für diesen Zielzustand aufnehmen.
-2. **Gebundener Schritt** (`core.test.ts`, Sport ohne Bewegungsraum): Schritt t2 bleibt korrekt offen; t3 füllt jetzt „Vorführung mit Rückmeldung“, weil der Einstieg „Rhythmus (gebunden)“ den Zustand `prozedur-gelaeufig` mitliefert, den eigentlich t2 erzeugen soll. Frage: Darf ein Einstieg den Zielzustand eines Übungsschritts liefern (Datenfrage an `gebundene-musik-rhythmus`) – oder soll die Engine das verbieten?
-3. **s2-bio-genetik-digital** (`qualitaet.test.ts`): Das Ampelspiel ist laut Daten in Sek II ungeeignet; einziger anderer Einstieg zum Zielzustand ist VBE (20–40 min), den die Budgetklemme auf 17 min kürzt (unter die Mindestdauer). Optionen: Budgetklemme nicht unter die Mindestdauer kürzen lassen oder einen kurzen digitalen Einstieg (Live-Abstimmung nach K4-004) zulassen.
-4. **Messung mit E5 wiederholen:** `FMT_E5_MODEL_DIR=<pfad> npx tsx scripts/fmt4/messung-300.mts f41-e5` – erst dann ist 4.1 mit dem E8-Wert 90/469 vergleichbar.
-5. **Freigaben** der vier Listen (Abschnitt 10); K4-001 erst nach der Regel „stufenungeeignet nur ohne Alternative“.
-6. **Zielarchitektur-Lücken** (`zielarchitektur.json`, Status `luecke`/`teilweise`): u. a. Format als eigener Elementtyp (Grundlage: `method.class` = Gerüst, 43 Profile), Nachweisereignisse in 8 Ketten, Elementarbereich.
-7. **Kleinigkeiten:** Die Seite „API & MCP“ (`apps/web`) nennt noch „15 von 20 Tools“; `resolve_terms` fehlt dort.
+## 12. Entscheidungen 1–3 (Jan, 2026-12-07) und offene Punkte
 
-## 13. Werkzeuge
+**Entscheidungen** (Fragen aus dem Stand vor PR 1):
+
+1. **Zielkonflikt „Einstiege wechseln“** (`golden.test.ts`; Ampelspiel eröffnet 18 von 30 Themenszenarien, erlaubt ist die Hälfte). *Jan:* „Weitere Einstiegsmethoden zuordnen – vorhandene Methoden vorschlagen, die ‚Fehlvorstellungen sichtbar‘ erzeugen; wirkt nach Freigabe der Daten.“ *Umsetzung:* Freigabeliste `data/fmt4/freigabe/einstiege-fehlvorstellungen.json` mit sechs Profilen (`freigegeben: null`). Simuliert ohne E5: höchster Anteil eines Einstiegs 0,60 → 0,20, 300er-Messung 128 → 126/469; mit dem Vorschlag wird `qualitaet: bs-it-netzwerk-ohneinternet` rot (Begründung und Zahlen in `docs/fmt4/vorschlag-einstiege-fehlvorstellungen.md`). Der Test bleibt bis zur Freigabe rot.
+2. **Gebundener Schritt** (`core.test.ts`, Sport ohne Bewegungsraum). *Jan:* Die Engine verbietet, dass Zustände aus einem Einstieg Übungs- oder Anwendungsschritte erfüllen. *Umsetzung* (`validate.ts`, `466507d`): Eine Methode in einem Einstiegsschritt (vor dem ersten Haupt- oder Sicherungsschritt) liefert keine Übungszustände; Vorwissenszustände bleiben wirksam. Test grün.
+3. **Budgetklemme** (`qualitaet.test.ts`, s2-bio-genetik-digital: VBE auf 17 statt 20 min gekürzt). *Jan:* Eine Methode wird nie unter ihre Mindestdauer gekürzt; passt sie nicht, wird eine andere gewählt. *Umsetzung* (`zuordnung.ts`, `79f4837`): Die Schrittwahl nimmt keine Methode, deren Mindestdauer mit den übrigen Mindestdauern das Budget übersteigt, und versucht den nächsten Kandidaten; bleibt keiner, bleibt der Schritt offen („Zeit reicht nicht“). Die Klemme kürzt höchstens auf die Mindestdauer. Test grün.
+
+**Grenzen der Umsetzung:**
+
+- Die Mindestdauer-Sperre in der Schrittwahl gilt erst ab 25 min Budget. Darunter hat die Klemme nie gekürzt; eine Budgetüberschreitung bei sehr kleinen Budgets bleibt möglich.
+- Gewünschte (in der Anfrage genannte) Methoden zählen nicht als Reserve für spätere Schritte.
+- Übungszustände werden kettenübergreifend bestimmt, nicht je Kette: gesperrt sind für Einstiege `prozedur-gelaeufig`, `wissen-konsolidiert`, `transfer-gezeigt`, `leistung-trainiert` und `loesungsversuche` (Ziele von Haupt- und Sicherungsschritten, deren erste Lernfunktion Konsolidierung oder Anwendung ist).
+- Fall s2-bio-genetik-digital nimmt jetzt das Ampelspiel als zurückgestellten Kandidaten (laut Daten in Sek II ungeeignet, daher nach allen anderen versucht), weil VBE mit voller Dauer nicht mehr passt.
+
+**Messwerte 4.1 ohne E5 nach PR 1** (300 Szenarien, `evaluation/fmt4/pr1-t1.json`, `pr1-t2.json`): 128/469 Fehlbesetzungen (eine mehr als 127: Fall 90 nimmt mit voller Experimentdauer die Produktionskette), 0 leere Pläne, 0 Stufenverstöße, 1 Plan unter 85 % der Zeit; Methoden unter ihrer Mindestdauer 4 → 0.
+
+**Offene Punkte:**
+
+1. **Freigabe** von `einstiege-fehlvorstellungen.json` (Entscheidung 1) und Klärung der Folgewirkung auf `bs-it-netzwerk-ohneinternet`.
+2. **`ausgang`: Kunst Zentralperspektive** (`r3-s1-kunst-perspektive-90`, Prüfung „praxis“): seit E3–E8 plant der Fall `kooperatives-skript` und `lernplakat` statt `demonstration-nachmachen` und `gestaltungsaufgabe-gruppen`, weil das Regelwissen beide für diesen Anlass zurückstellt (`anlassUnpassend`: `zeichnen-ohne-bewegung` bzw. `perspektivkonstruktion`, Liste `regelwissen-e3-e8.json`). Zielkonflikt zwischen Gutachtenregel und Ausgangserwartung; mit der Freigabe des Regelwissens entscheiden.
+3. **Messung mit E5 wiederholen:** `FMT_E5_MODEL_DIR=<pfad> npx tsx scripts/fmt4/messung-300.mts f41-e5` – erst dann ist 4.1 mit dem E8-Wert 90/469 vergleichbar.
+4. **Freigaben** der übrigen Listen (Abschnitt 10); K4-001 erst nach der Regel „stufenungeeignet nur ohne Alternative“.
+5. **Zielarchitektur-Lücken** (`zielarchitektur.json`, Status `luecke`/`teilweise`): u. a. Format als eigener Elementtyp (Grundlage: `method.class` = Gerüst, 43 Profile), Nachweisereignisse in 8 Ketten, Elementarbereich.
+6. **Kleinigkeiten:** Die Seite „API & MCP“ (`apps/web`) nennt noch „15 von 20 Tools“; `resolve_terms` fehlt dort.
+
+## 13. Vollständigkeit (Prüfung PR 1)
+
+Geprüft wurden Vokabulare, Auszeichnungen der Profile und E5-Vektoren entlang `data/fmt4/facetten.json`.
+
+- **Codewerte:** Jeder Codewert einer aktiven oder vorgeschlagenen Aussage steht im Vokabular seiner Facette (neuer Test `test/fmt4/vokabular-werte`). Die 42 Kurzcodes bei `classification.oeh_planning_tool` sind korrigiert (5 abgebildet, 37 gestrichen; `docs/fmt4/datenkorrekturen-41.md`).
+- **E5:** Jeder Wert jeder Facette mit Code-Vokabular hat einen E5-Text, auch Typisierungsvokabulare und der Crosswalk `oeh-didacticPlanningTools` (Schalter `FMT_E5_CROSSWALKS`, OEH-Fächer nur auf Wunsch); `dqr` bekommt keinen Vektor mehr; ein Vektor wird nur mit passendem Texthash wiederverwendet (Test `e5-vollstaendig`, `0b26fd3`). Vorberechnete Vektoren ohne Texthash werden beim nächsten Lauf mit Modell neu kodiert.
+
+**Offene Datenvorschläge** (nicht geändert: neue Definitionen, altLabels oder Werte ändern E5-Vektoren und Schwellen):
+
+- **Fehlende Definitionen:** 74 von 211 Werten der `vocab.json`-Schemata, die Methodenfacetten tragen, haben keine Definition – Aufgabenstruktur 12, Lernzustand 11, Feedback 11, Agentenrolle 9, Interaktion 6, Lernzielniveau 6, Sequenzlogik 6, Bildungsstufe 6, Weltbezug 4, Vorwissen 3.
+- **Einzellücken an Profilen** (keine aktive Aussage): `ki-chat` ohne `teacher.role`, `task.knowledge_type` und `task.demand_level`; `delivery.time` fehlt an 6 Profilen (u. a. case-based-learning, gradual-release, rosenshine-daily-review), `performance.action` an 7 (u. a. amerikanische-debatte, multiple-choice-test, vokabeltest-kurzkontrolle), `task.demand_level` an 10, `feedback.source` an 11 (u. a. lehrervortrag, impulsreferat, brainstorming).
+- **Kanal:** `representation.channel` tragen nur 4 Profile, alle mit `auditiv` (Vortragsformen); `visuell` und `taktil` sind unbenutzt.
+- **Verweise:** Die 4.1-Schemata `kanal` und `exposition` haben keinen `closeMatch` auf die FMT-3-Vokabulare `channels` und `exposure_features`, obwohl sie dieselben Begriffe meinen.
+
+## 14. Werkzeuge
 
 ```bash
 node scripts/fmt4/projektion.mjs              # data/bausteine aus data/fmt4/methoden erzeugen
