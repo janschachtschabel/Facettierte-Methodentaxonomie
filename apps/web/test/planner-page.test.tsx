@@ -495,10 +495,11 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     expect(station(2).getAttribute('aria-current')).toBe('step');
     expect(document.body.textContent).not.toMatch(/praktisch gearbeitet/);
     // M7 (Musterszenarien 2026-12-03): before, Soziometrische Aufstellung got the safety note; lining up needs no safety check.
-    // Since Test 300 the Aufstellung is a specialised format and no longer proposed here; walking around the room is the same case.
-    zuSchritt(1);
-    fireEvent.click(vorschlag(/Klassenspaziergang/));
-    expect(document.body.textContent).not.toMatch(/praktisch gearbeitet/);
+    // Since Test 300 the Aufstellung is a specialised format and no longer proposed here. The Klassenspaziergang this
+    // test clicked next needs a movement area since 2714a22 (raumbedarf stellflaeche + bewegungsflaeche): without a
+    // stated room it ranks behind the twelve proposals shown, and movement is a source of danger under M7 (gefahrQuelle
+    // in regeln.ts). No proposal shown here is lining up without movement any more; that the Chemie opening as a whole
+    // gets no safety note is checked in packages/fmt-core/test/fixwelle-b.test.ts (Punkt 3).
   });
 
   it('Der Sicherheitshinweis nennt die praktische Methode mit ihrer Gefahrenquelle (Runde 2, Punkt 1; M7)', () => {
