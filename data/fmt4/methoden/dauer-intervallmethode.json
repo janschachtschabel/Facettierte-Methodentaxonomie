@@ -395,15 +395,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "requirements.literacy",
-      "wert": "schreibt",
-      "rolle": "bedingung",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1",
-      "kraft": "hart"
-    },
-    {
       "facette": "objective.supported_process",
       "wert": "erinnern",
       "rolle": "angebot",
@@ -897,6 +888,18 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K4-003",
+        "facette": "requirements.literacy",
+        "vorher": [
+          "schreibt"
+        ],
+        "nachher": [],
+        "freigegeben": "2026-12-07",
+        "begruendung": "Der letzte Schritt lautet „Belastungsempfinden kurz notieren oder einschätzen lassen“ – Schreiben ist eine Option, keine Voraussetzung. Die Methode läuft in Sporthalle oder Außengelände ohne Schreibplatz. Die FMT-3-Referenz führt keinen Schriftbedarf; „schreibt“ kam erst mit der Vollauszeichnung hinzu."
       }
     ]
   }

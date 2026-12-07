@@ -93,8 +93,8 @@
   "gruppeMax": 1000,
   "vorbereitungMin": 10,
   "raumhinweis": "Hörsaal oder Klassenraum",
-  "technik": "t-keine",
-  "internet": false,
+  "technik": "t-einzeln",
+  "internet": true,
   "problem": "In großen Gruppen bleibt unsichtbar, was die Mehrheit denkt und wo Fehlvorstellungen liegen.",
   "durchfuehrung": [
     "Frage mit 3–4 Antworten zeigen, Ablenker aus typischen Fehlvorstellungen",

@@ -17,9 +17,7 @@
     "uebergreifend"
   ],
   "kategorie": [
-    "blended",
-    "differenzierung",
-    "stationen"
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-5"
   ],
   "reichweite": "r3",
   "lernfunktion": [

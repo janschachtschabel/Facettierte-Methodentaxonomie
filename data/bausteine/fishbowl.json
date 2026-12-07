@@ -96,8 +96,7 @@
   "gruppeMax": 45,
   "vorbereitungMin": 15,
   "raumbedarf": [
-    "stellflaeche",
-    "bewegungsflaeche"
+    "stellflaeche"
   ],
   "raumhinweis": "Freie Fläche für zwei Stuhlkreise",
   "technik": "t-keine",

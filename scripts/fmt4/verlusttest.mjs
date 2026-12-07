@@ -5,6 +5,9 @@
  * Prüft zwei Dinge:
  *  1. Rundlauf 2.1: projiziere21(profil) ist inhaltsgleich mit dem Ausgangsbaustein (Commit 3d3d7fc) –
  *     ausgenommen die Felder der Streichliste. Leere Werte ("", [], {}) gelten als nicht vorhanden; null zählt.
+ *     Dokumentierte Korrekturen (provenienz.korrekturen_4_0) sind kein stiller Verlust: Das betroffene 2.1-Feld wird
+ *     aus dem Vergleich genommen und stattdessen geprüft, dass der Ausgangswert dem ersten `vorher` und die aktiven
+ *     Werte des Profils dem letzten `nachher` entsprechen.
  *  2. Abdeckung FMT 3: Jede FMT-3-Aussage des Ausgangsstands ist im Profil als aktive Aussage, Vorschlag,
  *     Herkunftsnachweis oder Historie verbucht (Summenabgleich je Methode).
  *
@@ -16,7 +19,7 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { projiziere21, ladeProfile } from './projektion.mjs';
-import { STREICHLISTE } from './facetten.mjs';
+import { STREICHLISTE, FACETTEN } from './facetten.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const COMMIT = '3d3d7fc';
@@ -39,6 +42,26 @@ const normal = (v) => {
   return v;
 };
 
+const legacyFeld = new Map(FACETTEN.filter((f) => f.legacy?.fmt21?.feld).map((f) => [f.id, f.legacy.fmt21.feld]));
+const alsMenge = (v) => JSON.stringify((v === undefined ? [] : Array.isArray(v) ? v : [v]).map((x) => JSON.stringify(x)).sort());
+
+/** Nimmt dokumentiert korrigierte Felder aus dem Rundlauf und prüft die Korrekturkette; liefert Fehlermeldungen. */
+function korrigierteFelder(p, alt, neu) {
+  const fehl = [];
+  const jeFacette = new Map();
+  for (const k of p.provenienz?.korrekturen_4_0 || []) (jeFacette.get(k.facette) || jeFacette.set(k.facette, []).get(k.facette)).push(k);
+  for (const [fac, ks] of jeFacette) {
+    const feld = legacyFeld.get(fac);
+    if (!feld) continue;
+    if (alsMenge(alt[feld]) !== alsMenge(ks[0].vorher)) fehl.push(`${p.kennung}: Korrektur ${ks[0].id} – Ausgangswert ${feld} passt nicht zu „vorher“`);
+    const aktiv = p.aussagen.filter((a) => a.facette === fac && a.stand === 'aktiv' && a.eignung !== 'not_recommended').map((a) => a.wert);
+    if (alsMenge(aktiv) !== alsMenge(ks.at(-1).nachher)) fehl.push(`${p.kennung}: Korrektur ${ks.at(-1).id} – aktive Werte ${fac} passen nicht zu „nachher“`);
+    delete alt[feld];
+    delete neu[feld];
+  }
+  return fehl;
+}
+
 const profile = ladeProfile();
 const fehler = [];
 let fmt3Soll = 0, fmt3Ist = 0;
@@ -47,10 +70,12 @@ for (const p of profile) {
   if (!roh) { fehler.push(`${p.kennung}: kein Ausgangsbaustein`); continue; }
   const alt = JSON.parse(roh);
   for (const f of Object.keys(STREICHLISTE)) delete alt[f];
+  const proj = projiziere21(p, { nurHerkunft21: true });
+  fehler.push(...korrigierteFelder(p, alt, proj));
   const a = JSON.stringify(normal(alt));
-  const n = JSON.stringify(normal(projiziere21(p, { nurHerkunft21: true })));
+  const n = JSON.stringify(normal(proj));
   if (a !== n) {
-    const A = normal(alt), N = normal(projiziere21(p, { nurHerkunft21: true }));
+    const A = normal(alt), N = normal(proj);
     const felder = [...new Set([...Object.keys(A), ...Object.keys(N)])].filter((k) => JSON.stringify(A[k]) !== JSON.stringify(N[k]));
     fehler.push(`${p.kennung}: Rundlauf weicht ab in ${felder.join(', ')}`);
   }

@@ -77,24 +77,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "requirements.technology",
-      "wert": "t-keine",
-      "rolle": "bedingung",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1",
-      "kraft": "hart"
-    },
-    {
-      "facette": "requirements.internet",
-      "wert": false,
-      "rolle": "bedingung",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1",
-      "kraft": "hart"
-    },
-    {
       "facette": "classification.oeh_planning_tool",
       "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
       "rolle": "hinweis",
@@ -487,6 +469,24 @@
       "stand": "vorschlag",
       "review": "unreviewed",
       "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-einzeln",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K4-004",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": true,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K4-004b",
+      "kraft": "hart"
     }
   ],
   "komposition": {
@@ -775,6 +775,32 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K4-004",
+        "facette": "requirements.technology",
+        "vorher": [
+          "t-keine"
+        ],
+        "nachher": [
+          "t-einzeln"
+        ],
+        "freigegeben": "2026-12-07",
+        "begruendung": "Live-Abstimmung (Audience Response, z. B. Mentimeter, Kahoot) braucht ein Gerät je Person und eine Verbindung zum Abstimmungsdienst. Die Daten führen technik t-keine und internet false; dadurch kann sie in Pläne für Räume ohne Internet geraten (bs-it-netzwerk-ohneinternet, FMT 4.1) und steht im Gutachten der 300er-Messung als fehlbesetzt (u. a. Fall 175). E7 fängt das im Code über das Signal online-werkzeug (geraetearbeit) ab; mit der Korrektur trägt die Datenlage es selbst."
+      },
+      {
+        "id": "K4-004b",
+        "facette": "requirements.internet",
+        "vorher": [
+          false
+        ],
+        "nachher": [
+          true
+        ],
+        "freigegeben": "2026-12-07",
+        "begruendung": "Siehe K4-004: der Abstimmungsdienst läuft im Netz."
       }
     ]
   }

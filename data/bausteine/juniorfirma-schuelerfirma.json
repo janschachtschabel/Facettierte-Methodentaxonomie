@@ -18,9 +18,7 @@
     "beruf-praxis"
   ],
   "kategorie": [
-    "kursmodell",
-    "projekt",
-    "handlungsorientiert"
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/36"
   ],
   "reichweite": "r4",
   "lernfunktion": [

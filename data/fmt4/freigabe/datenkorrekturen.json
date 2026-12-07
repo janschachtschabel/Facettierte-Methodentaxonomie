@@ -40,7 +40,7 @@
       ],
       "begruendung": "Zwei Stuhlkreise brauchen freie Stellfläche, aber keine Bewegungsfläche. Mit Bewegungsfläche meldet jeder Klassenraum eine Raumlücke, obwohl die Fishbowl dort üblich ist. Die FMT-3-Referenz führt ebenfalls nur Stellfläche; die Bewegungsfläche kam erst mit der Vollauszeichnung im Branch taxonomie-vollausnutzung hinzu.",
       "test": "packages/fmt-core/test/mentions.test.ts (ohne Warnung und ohne Raumlücke gibt es keine Meldung zum Wunsch)",
-      "freigegeben": null,
+      "freigegeben": "2026-12-07",
       "fmt3_abweichung": {
         "aktion": "austragen",
         "text": "Nach K4-002 stimmt der Baustein wieder mit der FMT-3-Referenz überein (bewegungsflaeche war eine nachträgliche Ergänzung)."
@@ -56,7 +56,7 @@
       ],
       "begruendung": "Der letzte Schritt lautet „Belastungsempfinden kurz notieren oder einschätzen lassen“ – Schreiben ist eine Option, keine Voraussetzung. Die Methode läuft in Sporthalle oder Außengelände ohne Schreibplatz. Die FMT-3-Referenz führt keinen Schriftbedarf; „schreibt“ kam erst mit der Vollauszeichnung hinzu.",
       "test": "packages/fmt-core/test/fmt2-daten.test.ts (wer schreibt, braucht in keinem Fall einen Raum ohne Schreibplatz …)",
-      "freigegeben": null,
+      "freigegeben": "2026-12-07",
       "fmt3_abweichung": {
         "aktion": "austragen",
         "text": "Nach K4-003 stimmt der Baustein wieder mit der FMT-3-Referenz überein (schreibt war eine nachträgliche Ergänzung)."
@@ -74,8 +74,11 @@
       ],
       "begruendung": "Live-Abstimmung (Audience Response, z. B. Mentimeter, Kahoot) braucht ein Gerät je Person und eine Verbindung zum Abstimmungsdienst. Die Daten führen technik t-keine und internet false; dadurch kann sie in Pläne für Räume ohne Internet geraten (bs-it-netzwerk-ohneinternet, FMT 4.1) und steht im Gutachten der 300er-Messung als fehlbesetzt (u. a. Fall 175). E7 fängt das im Code über das Signal online-werkzeug (geraetearbeit) ab; mit der Korrektur trägt die Datenlage es selbst.",
       "test": "packages/fmt-core/test/qualitaet.test.ts (bs-it-netzwerk-ohneinternet: keine Methode mit Internet); 300er-Messung (scripts/fmt4/messung-300.mts)",
-      "freigegeben": null,
-      "fmt3_abweichung": null,
+      "freigegeben": "2026-12-07",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "Live-Abstimmung braucht ein Gerät je Person und Internet (technik t-einzeln, internet true; K4-004/K4-004b)"
+      },
       "folgewirkung": "Ohne Gerätebedarf in der Anfrage rückt die Live-Abstimmung hinter analoge Einstiege (Rangstufe für nicht erfragte Technik). Andere Einstiege können dadurch häufiger werden (Zielkonflikt „Einstiege wechseln“). Wirkung nicht gemessen; mit K4-004b zusammen freigeben."
     },
     {
@@ -90,7 +93,7 @@
       ],
       "begruendung": "Siehe K4-004: der Abstimmungsdienst läuft im Netz.",
       "test": "wie K4-004",
-      "freigegeben": null,
+      "freigegeben": "2026-12-07",
       "fmt3_abweichung": null
     }
   ]

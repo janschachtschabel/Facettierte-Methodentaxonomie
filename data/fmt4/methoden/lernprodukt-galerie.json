@@ -405,30 +405,6 @@
       "kraft": "hart"
     },
     {
-      "facette": "classification.oeh_planning_tool",
-      "wert": "praesentation",
-      "rolle": "hinweis",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
-      "facette": "classification.oeh_planning_tool",
-      "wert": "peer-feedback",
-      "rolle": "hinweis",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
-      "facette": "classification.oeh_planning_tool",
-      "wert": "sicherung",
-      "rolle": "hinweis",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
       "facette": "objective.supported_process",
       "wert": "erinnern",
       "rolle": "angebot",
@@ -1050,6 +1026,20 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-001",
+        "facette": "classification.oeh_planning_tool",
+        "vorher": [
+          "praesentation",
+          "peer-feedback",
+          "sicherung"
+        ],
+        "nachher": [],
+        "angewendet": "2026-12-07",
+        "begruendung": "Eindeutiger Datenfehler: Kurzcode aus FMT 2.1 statt Konzept aus OEH didacticPlanningTools. Abgebildet, wo Bezeichnung oder altLabel gleich lautet und genau ein Konzept trifft; sonst gestrichen (docs/fmt4/datenkorrekturen-41.md)."
       }
     ]
   }

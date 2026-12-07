@@ -18,9 +18,7 @@
     "uebergreifend"
   ],
   "kategorie": [
-    "kooperativ",
-    "textarbeit",
-    "abruf"
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34"
   ],
   "reichweite": "r2",
   "lernfunktion": [

@@ -85,15 +85,6 @@
       "kraft": "hart"
     },
     {
-      "facette": "requirements.space",
-      "wert": "bewegungsflaeche",
-      "rolle": "bedingung",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1",
-      "kraft": "hart"
-    },
-    {
       "facette": "method.granularity",
       "wert": "r2",
       "rolle": "angebot",
@@ -929,6 +920,21 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K4-002",
+        "facette": "requirements.space",
+        "vorher": [
+          "stellflaeche",
+          "bewegungsflaeche"
+        ],
+        "nachher": [
+          "stellflaeche"
+        ],
+        "freigegeben": "2026-12-07",
+        "begruendung": "Zwei Stuhlkreise brauchen freie Stellfläche, aber keine Bewegungsfläche. Mit Bewegungsfläche meldet jeder Klassenraum eine Raumlücke, obwohl die Fishbowl dort üblich ist. Die FMT-3-Referenz führt ebenfalls nur Stellfläche; die Bewegungsfläche kam erst mit der Vollauszeichnung im Branch taxonomie-vollausnutzung hinzu."
       }
     ]
   }

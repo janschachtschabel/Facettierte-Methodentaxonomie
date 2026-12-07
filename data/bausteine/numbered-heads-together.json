@@ -18,9 +18,8 @@
     "uebergreifend"
   ],
   "kategorie": [
-    "kooperativ",
-    "aktivierung",
-    "diagnose"
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/21-2"
   ],
   "reichweite": "r1",
   "lernfunktion": [
