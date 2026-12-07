@@ -1,0 +1,101 @@
+{
+  "hinweis": "FMT 4.1, Entscheidung 1 (Jan, 2026-12-07): weitere vorhandene Einstiegsmethoden sollen den Lernzustand „Fehlvorstellungen sichtbar“ erzeugen. Vorschlag zur Freigabe: je Eintrag freigegeben auf ein Datum setzen (bestätigt) oder false (abgelehnt). Nichts davon wirkt, bevor Jan freigibt. Kandidaten: aktive Profile, die den Zustand heute nicht liefern, ohne Vorbedingung, dauerMin ≤ 15, ohne Stufenhürde, Lernfunktion Orientierung oder Diagnose. Wirkung (simuliert, danach zurückgesetzt): docs/fmt4/vorschlag-einstiege-fehlvorstellungen.md. Zum Anwenden kann je Eintrag eine Korrektur in datenkorrekturen.json (hinzufuegen: [wert], fmt3_abweichung wie angegeben) angelegt werden; scripts/fmt4/freigabe-anwenden.mjs liest diese Liste selbst nicht.",
+  "zustand": "fehlvorstellungen-sichtbar",
+  "anzahl": 6,
+  "eintraege": [
+    {
+      "kennung": "entry-ticket",
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "begruendung": "1–3 Diagnosefragen zu Stundenbeginn, die alle einzeln schriftlich beantworten; die Schnellsichtung zeigt jede individuelle Vorstellung, auch die falschen, bevor neuer Stoff kommt (Durchführung: „präzise Diagnosefragen“, „Schnellsichtung nutzen“).",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
+      },
+      "freigegeben": null
+    },
+    {
+      "kennung": "kwl-methode",
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "begruendung": "Spalte K hält vor der Einheit fest, was die Lernenden zu wissen glauben; die Durchführung sieht ausdrücklich vor, Fehlvorstellungen in K zu markieren.",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
+      },
+      "freigegeben": null
+    },
+    {
+      "kennung": "rosenshine-daily-review",
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "begruendung": "3–5 Kernfragen werden still schriftlich oder auf Mini-Whiteboards beantwortet und abgeglichen; „Fehlerquellen direkt klären“ ist Teil der Methode, die Antworten der ganzen Klasse sind sichtbar. Einsatzposition ist bereits Einstieg.",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
+      },
+      "freigegeben": null
+    },
+    {
+      "kennung": "tps",
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "begruendung": "Individuelle Denkzeit mit Notiz vor dem Austausch: Jede Person legt sich auf eine eigene Erklärung fest, die im Tandem und in der Vorstellung zufällig gewählter Paare offen wird – mit einer Konzeptfrage gestellt eine Diagnose der Schülervorstellungen.",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
+      },
+      "freigegeben": null
+    },
+    {
+      "kennung": "erotematik",
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "begruendung": "Offene Warum-Fragen mit Wartezeit, Antworten werden an andere Lernende weitergegeben statt bewertet; so äußern viele ihre eigene Erklärung, Alltagsvorstellungen werden hörbar, bevor das Zwischenfazit sie ordnet.",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
+      },
+      "freigegeben": null
+    },
+    {
+      "kennung": "freihandexperiment",
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "begruendung": "Die Klasse beschreibt ein Alltagsphänomen und versucht es zu erklären; die Erklärungsversuche werden gesammelt und als Vermutungen festgehalten – das ist der klassische Ort, an dem naturwissenschaftliche Alltagsvorstellungen offen liegen (nur Fachbereich Naturwissenschaft/Technik).",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
+      },
+      "freigegeben": null
+    }
+  ],
+  "geprueft_nicht_vorgeschlagen": [
+    {
+      "kennung": "numbered-heads-together",
+      "grund": "Fachlich passend (Teams begründen eine Antwort, eine zufällig gezogene Person zeigt sie), aber als Einstieg im 90-Minuten-Fall Chemie Klasse 8 „Periodensystem“ bleibt der Plan bei 80 von 90 Minuten (golden: zeitbudget 90–100 %)."
+    },
+    {
+      "kennung": "blitzlicht",
+      "grund": "Unkommentierte Reihum-Abfrage von Eindruck oder Lernstand; Vorstellungen werden nicht begründet, Fehlvorstellungen bleiben unscharf."
+    },
+    {
+      "kennung": "abc-liste",
+      "grund": "Sammelt Begriffe und Assoziationen (Vorwissen aktivieren), legt aber keine Erklärungen offen."
+    },
+    {
+      "kennung": "soziometrie-aufstellung",
+      "grund": "Aufstellung im Raum ist Positionierung vor der Gruppe wie Positionslinie und Vier-Ecken-Methode, die das Gutachten als Einstieg beanstandet; als neuer Standardeinstieg daher nicht vorgeschlagen."
+    },
+    {
+      "kennung": "wortwolke",
+      "grund": "Braucht Gerät je Person und Internet; zeigt Häufigkeiten von Begriffen, nicht Vorstellungen."
+    }
+  ]
+}
