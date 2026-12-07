@@ -1,6 +1,16 @@
+import fs from 'node:fs';
 import path from 'node:path';
 import type { FmtData } from '@fmt/core';
-import { buildE5Index, leseVektordatei, schreibeVektordatei, type E5Index, type Fmt3Quellen } from './e5-index.js';
+import {
+  buildE5Index,
+  crosswalkAusFaechern,
+  crosswalkAusSkos,
+  leseVektordatei,
+  schreibeVektordatei,
+  type E5Crosswalk,
+  type E5Index,
+  type Fmt3Quellen
+} from './e5-index.js';
 import { e5Vollstaendig, ladeE5Herunter } from './e5-download.js';
 import { loadE5Encoder, type E5Variante } from './e5.js';
 
@@ -24,6 +34,29 @@ export function e5Einstellung(distDataDir: string, env: NodeJS.ProcessEnv = proc
 
 /** Vector file of a variant in dist-data (written by npm run build:e5). */
 export const e5Vektordatei = (distDataDir: string, variante: E5Variante) => path.join(distDataDir, `e5-vektoren.${variante}.json`);
+
+/** Crosswalks encoded by default. The 414 OEH subjects (oeh-faecher) stay off: the subject reader finds them by word lists. */
+export const E5_CROSSWALKS_STANDARD = ['oeh-didacticPlanningTools'];
+
+/**
+ * Crosswalks to encode, chosen by FMT_E5_CROSSWALKS (comma list of crosswalk ids, "none" for none; default
+ * E5_CROSSWALKS_STANDARD). oeh-faecher comes from the catalog data, every other id from dist-data/crosswalk/<id>.json
+ * (copied there by build:data); a missing file is skipped.
+ */
+export function e5Crosswalks(distDataDir: string, data: Pick<FmtData, 'faecher'>, env: NodeJS.ProcessEnv = process.env): E5Crosswalk[] {
+  const wahl = env.FMT_E5_CROSSWALKS?.trim();
+  const ids = wahl === 'none' ? [] : wahl ? wahl.split(',').map((x) => x.trim()).filter(Boolean) : E5_CROSSWALKS_STANDARD;
+  const out: E5Crosswalk[] = [];
+  for (const id of ids) {
+    if (id === 'oeh-faecher') {
+      if (data.faecher) out.push(crosswalkAusFaechern(id, data.faecher));
+      continue;
+    }
+    const datei = path.join(distDataDir, 'crosswalk', `${id}.json`);
+    if (fs.existsSync(datei)) out.push(crosswalkAusSkos(id, JSON.parse(fs.readFileSync(datei, 'utf8'))));
+  }
+  return out;
+}
 
 /** Cache next to the model (a writable volume in Docker), for vectors the server had to compute itself. */
 const cacheDatei = (dir: string, variante: E5Variante) => path.join(dir, `fmt-vektoren.${variante}.json`);
@@ -51,7 +84,7 @@ export async function ladeE5(
     if (!encoder) return null;
     const vorberechnet = leseVektordatei(e5Vektordatei(distDataDir, variante));
     const passt = vorberechnet?.pruefsumme === encoder.pruefsumme ? vorberechnet : leseVektordatei(cacheDatei(dir, variante));
-    const index = await buildE5Index(encoder, data, passt, f3);
+    const index = await buildE5Index(encoder, data, passt, f3, e5Crosswalks(distDataDir, data, env));
     if (index.neuBerechnet) {
       try {
         schreibeVektordatei(cacheDatei(dir, variante), index.vektoren());
@@ -66,4 +99,5 @@ export async function ladeE5(
     return null;
   }
 }
+
 

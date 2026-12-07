@@ -791,6 +791,8 @@ export function buildAllArtefacts(rootDir: string) {
   write('catalog.bundle.json', json(bundle));
   // FMT 3.0 (data/fmt3) für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.
   write('fmt3.data.json', JSON.stringify(loadFmt3Data(dataDir)));
+  // Crosswalk vocabularies with labels, altLabels and definitions for the server's E5 index (FMT_E5_CROSSWALKS).
+  write('crosswalk/oeh-didacticPlanningTools.json', fs.readFileSync(path.join(dataDir, 'crosswalk', 'oeh-didacticPlanningTools.json'), 'utf8'));
   return { version: D.VERSION, versionHash, blocks: D.bausteine.length, schemes: D.schemes.length + 1 };
 }
 
