@@ -1,6 +1,6 @@
 # Architektur-Blaupause: FMT 4.0 (Konsolidierte Methodentaxonomie)
 
-> **Umsetzungsstand (Branch `feat/fmt-4.0-sauber`):** Datenkern, Projektion, Verlust- und Paritätsnachweis, Register und erste Erkennungsverbesserungen sind umgesetzt – siehe `docs/fmt4/AENDERUNGEN-2.1-bis-4.0.md` und `data/fmt4/README.md`. Abweichend von dieser Blaupause übernimmt FMT 4.0 das FMT-3-Aussagemodell und die FMT-3-Vokabulare als Kern, trennt Anleitung und Steuerung weiterhin und baut die Engine modulweise um statt neu.
+> **Umsetzungsstand (Branch `feat/fmt-4.1`):** Datenkern, Projektion, Verlust- und Paritätsnachweis, Register und erste Erkennungsverbesserungen sind umgesetzt (4.0); in 4.1 Regelwissen als Daten, Zielarchitektur (`data/fmt4/zielarchitektur.json`), Migrationsregister FMT 3 und Begriffsauflösung – siehe `docs/fmt4/AENDERUNGEN-2.1-bis-4.1.md` und `data/fmt4/README.md`. Abweichend von dieser Blaupause übernimmt FMT 4.0 das FMT-3-Aussagemodell und die FMT-3-Vokabulare als Kern, trennt Anleitung und Steuerung weiterhin und baut die Engine modulweise um statt neu.
 
 Stand: 2026-12-06 · Status: Zielarchitektur für einen eigenen Major-Branch (`feat/fmt-4.0-konsolidiert`, **nach** Merge von `feat/taxonomie-vollausnutzung`)
 

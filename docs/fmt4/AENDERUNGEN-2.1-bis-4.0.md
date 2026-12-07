@@ -1,5 +1,7 @@
 # FMT – Änderungen von 2.1 bis 4.0
 
+> Abgelöst durch [AENDERUNGEN-2.1-bis-4.1.md](AENDERUNGEN-2.1-bis-4.1.md); dieser Stand bleibt als Historie.
+
 Stand: 2026-12-06 · Branch `feat/fmt-4.0-sauber` auf Basis `feat/taxonomie-vollausnutzung` (`3d3d7fc`) · Datenstand `data/fmt4` Schema 4.0.0
 
 FMT 4.0 führt FMT 2.1 (App-Bausteine) und FMT 3 (Methodendatenbank 3.0–3.2.9) in **einem** kanonischen Datenkern zusammen. Die App (Stand 2.1) liest weiter das gewohnte Bausteinformat: `data/bausteine` wird jetzt aus `data/fmt4/methoden` erzeugt. Die Migration ist verlustfrei nachgewiesen, und die Engine plant auf den neuen Daten alle 300 Testszenarien identisch zum Ausgangsstand; danach wurden Fehler korrigiert und die Erkennung gemessen verbessert.
