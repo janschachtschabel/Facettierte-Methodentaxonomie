@@ -24,7 +24,7 @@ import { BYOK_PROVIDERS } from '../llm/client.js';
 import { buildAdaptScenarioZeroLlm, buildScenarioPlanZeroLlm, type ScenarioPlanArgs } from '../llm/briefings.js';
 import { anpassungsAnfrage, pruefSituationFehler, situationAus, situationFehler, teilgruppenAlternativen } from '../kandidaten.js';
 import { ersatzAntwort, klassifikationsAntwort, methodenDetail, methodenTreffer, pruefungsAntwort, vokabularUebersicht, zuordnungsAntwort } from '../antworten.js';
-import { anpassungLeerFehler, bausteinFehler, codeFehler, kettenschrittFehler, SCORE_LIMIT, zahlenFehler, type EingabeFehler } from '../eingaben.js';
+import { anpassungLeerFehler, bausteinFehler, begriffeAus, codeFehler, kettenschrittFehler, SCORE_LIMIT, zahlenFehler, type EingabeFehler } from '../eingaben.js';
 import { openapiV1 } from './openapi-v1.js';
 import { MAX_TEXT_CHARS, groupFieldError, isGroupList, isPhaseList, tooLongMessage } from './validation.js';
 
@@ -334,6 +334,13 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     } catch (e) {
       return reply.code(400).send({ fehler: e instanceof Error ? e.message : 'Ungültiger Pfad.' });
     }
+  });
+
+  // FMT 4.1: a client's words → codes of the request fields (same resolution as the MCP tool resolve_terms).
+  app.post('/api/v1/begriffe', async (req, reply) => {
+    const begriffe = begriffeAus(req.body);
+    if (typeof begriffe === 'string') return reply.code(400).send({ fehler: begriffe });
+    return { aufloesungen: store.begriffe.aufloesen(begriffe) };
   });
 
   app.post('/api/v1/classify', async (req, reply) => {

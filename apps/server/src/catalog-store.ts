@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  createBegriffsaufloesung,
   createMatcher,
   createSearch,
   createSemanticClassifier,
@@ -11,6 +12,7 @@ import {
   DIFF_MATRIX_VARIABLES,
   getPersonaValues,
   type Baustein,
+  type Begriffsaufloesung,
   type CatalogBundle,
   type FmtData,
   type FmtMatcher,
@@ -55,6 +57,8 @@ export interface CatalogStore {
   validator: FmtValidator;
   search: FmtSearch;
   matcher: FmtMatcher;
+  /** Turns a client's words ("Sekundarstufe I", "Beamer") into the codes of the request fields (FMT 4.1). */
+  begriffe: Begriffsaufloesung;
   semantic: FmtSemanticClassifier;
   model2vec: Model2VecClassifier | null;
   /** Contextual embedding (multilingual-e5-small over ONNX), loaded after start when the model is there; else null. */
@@ -297,6 +301,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
   const validator = createValidator(data);
   const search = createSearch(data, validator);
   const matcher = createMatcher(data, validator);
+  const begriffe = createBegriffsaufloesung(data, matcher);
   const semantic = createSemanticClassifier(data);
 
   // Auto-load optional local Model2Vec static embeddings (e.g. JanSchachtschabel/m2v-qwen3-4b-256-edu)
@@ -411,6 +416,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     validator,
     search,
     matcher,
+    begriffe,
     semantic,
     subjects,
     model2vec,

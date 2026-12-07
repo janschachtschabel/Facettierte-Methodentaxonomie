@@ -22,7 +22,7 @@ Eine offene, maschinenlesbare **Datenbank für 307 Unterrichtsmethoden und 4 Hil
   1. **Zero-LLM-Standard:** Server läuft ohne API-Key; API & MCP liefern bei komplexen Aufgaben fertige `llmBriefing`-Pakete für das eigene Enduser-LLM.
   2. **Eigene KI in den App-Einstellungen (`⚙ KI-Einstellungen`):** Endnutzer können direkt im Browser jede OpenAI-kompatible Anbindung eintragen (OpenAI, Google Gemini, Mistral AI, OpenRouter, GWDG Academic Cloud, Groq, **lokales Ollama / LM Studio** oder eigene LiteLLM/vLLM-Endpunkte – inkl. Browser-Direktmodus ohne Weitergabe des Keys an den FMT-Server).
   3. **Optionales Server-LLM per ENV:** Strikt opt-in über `LLM_API_KEY`.
-- **MCP-Server (20 Tools: 15 für die Ablaufplanung, 5 `fmt3_*` für FMT 3.0) & Linked Data:** Remote-MCP (`/mcp` via Streamable HTTP) + lokaler `stdio`-Start (inkl. eigenständiger Differenzierungs-Tools `list_differentiation_options`, `adapt_scenario` auch für Einzelmethoden & freie Chat-Entwürfe und `score_differentiation_matrix`), REST-API (`/api/v3/*` für FMT 3.0; `/api/v1/*`, `/api/v1/adapt`, `/api/v1/differentiation/meta` + v0.7.0-Aliase für die Ablaufplanung), 36 SKOS-Vokabulare (`.ttl`: 35 Schemata aus `data/vocab.json` und die Funktionsketten), JSON-LD, JSON Schema und `w3id.org/fmt/`-Content-Negotiation.
+- **MCP-Server (23 Tools: 15 für die Ablaufplanung, 7 `fmt3_*` für FMT 3.0, `resolve_terms` für die Begriffsauflösung) & Linked Data:** Remote-MCP (`/mcp` via Streamable HTTP) + lokaler `stdio`-Start (inkl. eigenständiger Differenzierungs-Tools `list_differentiation_options`, `adapt_scenario` auch für Einzelmethoden & freie Chat-Entwürfe und `score_differentiation_matrix`), REST-API (`/api/v3/*` für FMT 3.0; `/api/v1/*`, `/api/v1/adapt`, `/api/v1/differentiation/meta` + v0.7.0-Aliase für die Ablaufplanung), 36 SKOS-Vokabulare (`.ttl`: 35 Schemata aus `data/vocab.json` und die Funktionsketten), JSON-LD, JSON Schema und `w3id.org/fmt/`-Content-Negotiation.
 
 ---
 
@@ -140,6 +140,7 @@ npm run dev:web    # Terminal 2: Vite Dev-Server (Proxy zu 8080)
 | `http://localhost:8080/api/v1/oer/wlo-search` | Live-Suche auf WirLernenOnline (`POST`); Treffer im Kachel-Format (siehe unten) |
 | `http://localhost:8080/api/v1/openapi` | OpenAPI-Teilbeschreibung von `/api/v1`: WLO-Suche, Kachel-Schema `WloKachel`, Parameter `wlo` von `/plan` |
 | `http://localhost:8080/api/v1/classify` | Hybride Freitext-Klassifikation auf 6 Skalen & Matrix-Merkmale (`POST`) |
+| `http://localhost:8080/api/v1/begriffe` | Begriffsauflösung (`POST { begriffe: ["Sekundarstufe I", { begriff, feld }] }`): Wörter → Codes der Anfragefelder über Code, Bezeichnung, alternative Bezeichnung, Konzept-URI und die Textregeln (FMT 4.1) |
 | `http://localhost:8080/bausteine/katalog.jsonld` | Linked-Data-Gesamtkatalog (JSON-LD, CC BY 4.0) |
 | `http://localhost:8080/healthz` | Healthcheck (`200 OK`) |
 
@@ -305,7 +306,7 @@ Erlaubte Werte stehen als Enum im Tool-Schema. `match_scenario` liefert im Modus
 
 **Fehler:** Eigene Fehler der Tools kommen mit `isError: true` und demselben deutschen Text wie REST (HTTP 400 `{ fehler, erlaubt? }`). Fehler aus der Schemaprüfung des MCP-SDK (z. B. ein Wert außerhalb eines Enums: `match_scenario { raum: "mondbasis" }`) kommen dagegen als englischer SDK-Text („MCP error -32602: Input validation error … Invalid option: expected one of …“), ebenfalls mit `isError: true`; die erlaubten Werte stehen in diesem Text und als Enum im Tool-Schema.
 
-**Die 20 Tools** (`/mcp` und `stdio`; 1–15 Ablaufplanung, 16–20 FMT 3.0):
+**Die Tools** (`/mcp` und `stdio`; 1–15 Ablaufplanung, 16–20 FMT 3.0, dazu `fmt3_check_plan`, `fmt3_check_order` und seit FMT 4.1 `resolve_terms`):
 
 1. `search_methods` – Facettierte Suche im Katalog (341 Methoden und 4 Hilfen): Freitext, 13 Facetten, Fach bzw. Fachbereich, Zeit, Gruppengröße, Technik, Evidenzgrad, Bedarf, Eintragsart sowie Kette (`zieltyp`) und Kettenschritt (`kettenschritt`); Treffer mit Bedarf, Eignung, Evidenzbezug und `einordnung`
 2. `get_method` – Vollständiger Eintrag einer Methode oder Hilfe: 13-Facetten-Profil, Durchführung, Schnittstellen, Kernkomponenten, Risiken, Bedarf, Eignung, Evidenz mit Geltung und Evidenzbezug, Quellen und `einordnung` (Kettenschritte)
@@ -314,6 +315,7 @@ Erlaubte Werte stehen als Enum im Tool-Schema. `match_scenario` liefert im Modus
 5. `validate_arrangement` – Prüft ein Arrangement gegen `R-00` bis `R-12` mit Grundlage (`formal`, `[E]`, `[S]`, `[A]`); mit `situation` zusätzlich die Passungsregeln dieses (auch von Hand geänderten) Ablaufs als `regelmeldungen`
 6. `suggest_replacements` – Ersatzkandidaten an einem Knotenpfad, live gegen `R-00` bis `R-12` geprüft; mit der Situation nur Kandidaten, deren Bedarf gedeckt ist, dazu `ausgeschlossen`: bis zu 20 übrige Methoden mit baustein, merkmal und grund, `ausgeschlossenGesamt` ihre Zahl
 7. `list_vocabularies` – Alle Vokabulare, W-Felder, Arten und Merkmale, Funktionsketten mit Schritten, Passungsregeln, Planungsprofile, Teilgruppen-Tabelle, Raumtypen, Zielarten, Personas, Anfragefelder und die Zahl der Methoden und Hilfen (wie REST `/meta`)
+7a. `resolve_terms` (FMT 4.1) – Löst Begriffe des Nutzers in Codes der Anfragefelder auf („Sekundarstufe I“ → `bildungsstufe: sek1`, „Turnhalle“ → `raum: bewegungsraum`, „Beamer“ → `maxTechnik: t-projektion`) mit `status` eindeutig, mehrdeutig oder unbekannt; wie `POST /api/v1/begriffe`. Die Codefelder aller Tools nehmen Bezeichnungen, alternative Bezeichnungen und Konzept-URIs auch direkt; das Tool-Schema behält das Enum.
 8. `search_wlo_oer` – Live-OER-Suche auf WirLernenOnline (`redaktion.openeduhub.net`) mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs; jeder Treffer im Kachel-Format (`titel`, `beschreibung`, `vorschaubild`, `schlagworte`, `inhaltstyp`, `fach`, `bildungsstufe`, `lizenz`, `wwwurl`, `quelle`, `id`; siehe „WLO-Inhalte“)
 9. `score_differentiation_matrix` – Binnendifferenzierungsmatrix (115 Ausprägungen × 172 Maßnahmen, −100..+100 %) nach Schnellprofil, Persona oder eigenen Werten; mit Baustein geprüfte alternative Methoden für die Teilgruppe (`alternativenPruefung`)
 10. `build_scenario_plan` – Vollständiges, `R-00`..`R-12`-geprüftes Szenario ohne Server-LLM (Ablauf, `methodenDetails`, Matrix, `thematischeTabelle`, `teilgruppenMethoden`, `zusatzphasen`); `umfang: "voll"` ergänzt `llmBriefing` und `maschinenlesbar`; mit `wlo: true` oder `wlo: { proPhase: n }` je Phase bis zu n WLO-Inhalte im Kachel-Format (`methodenDetails[].wloTreffer`)

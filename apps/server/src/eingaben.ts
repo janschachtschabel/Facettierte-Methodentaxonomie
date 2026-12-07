@@ -81,6 +81,28 @@ export function erlaubteCodes(store: CatalogStore, feld: string): string[] | und
   return werteVon(store, feld)?.map((w) => w.code);
 }
 
+/** Most terms one request to POST /api/v1/begriffe or the MCP tool resolve_terms may carry. */
+export const BEGRIFFE_MAX = 50;
+
+/**
+ * Terms of a request to POST /api/v1/begriffe, or a German error text. Each term is a string or { begriff, feld? };
+ * an unknown field is no error here: the resolution answers it per term (status unbekannt).
+ */
+export function begriffeAus(body: unknown): Array<{ begriff: string; feld?: string }> | string {
+  const roh = (body as { begriffe?: unknown } | null)?.begriffe;
+  if (!Array.isArray(roh) || !roh.length) return 'Bitte ein Feld "begriffe" mit mindestens einem Begriff übergeben.';
+  if (roh.length > BEGRIFFE_MAX) return `Höchstens ${BEGRIFFE_MAX} Begriffe je Anfrage.`;
+  const out: Array<{ begriff: string; feld?: string }> = [];
+  for (const x of roh) {
+    const e = typeof x === 'string' ? { begriff: x } : (x as { begriff?: unknown; feld?: unknown } | null);
+    const begriff = typeof e?.begriff === 'string' ? e.begriff.trim() : '';
+    if (!begriff || begriff.length > 200) return 'Jeder Begriff ist ein Text mit 1 bis 200 Zeichen (oder { begriff, feld }).';
+    if (e?.feld != null && typeof e.feld !== 'string') return 'feld ist der Name eines Anfragefelds (GET /api/v1/fields).';
+    out.push({ begriff, ...(typeof e?.feld === 'string' && e.feld ? { feld: e.feld } : {}) });
+  }
+  return out;
+}
+
 /**
  * The code of a value given as code or label (case and outer spaces of the label ignored), as codeFehler with mitLabel
  * accepts it; any other value comes back unchanged, so the caller's own check answers it. MCP normalises with it
@@ -91,7 +113,8 @@ export function labelZuCode(store: CatalogStore, feld: string, wert: unknown): u
   const werte = werteVon(store, feld) || [];
   if (werte.some((w) => w.code === wert)) return wert;
   const gesucht = wert.trim().toLowerCase();
-  return werte.find((w) => w.label != null && w.label.toLowerCase() === gesucht)?.code ?? wert;
+  // FMT 4.1: alternative labels and URIs of matching concepts count as well (term resolution of the core).
+  return werte.find((w) => w.label != null && w.label.toLowerCase() === gesucht)?.code ?? store.begriffe.zuCode(feld, wert);
 }
 
 const liste = (x: unknown): string[] => (x == null || x === '' ? [] : Array.isArray(x) ? x.map(String) : [String(x)]);

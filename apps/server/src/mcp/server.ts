@@ -39,6 +39,7 @@ import {
 import {
   anpassungLeerFehler,
   ARRANGEMENT_FEHLER,
+  BEGRIFFE_MAX,
   bausteinFehler,
   erlaubteCodes,
   kettenschrittFehler,
@@ -110,12 +111,14 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
   // Allowed codes come from the matcher's own field list, so tool schemas and checks cannot drift apart.
   const fieldCodes = (feld: string) =>
     (store.matcher.felder().find((f) => f.feld === feld)?.werte || []).map((w) => w.code) as [string, ...string[]];
-  const code = (feld: string) => z.enum(fieldCodes(feld));
-  const codes = (feld: string) => z.union([code(feld), z.array(code(feld))]);
-  /** Code fields REST also takes as label (draft and material): the label becomes the code before the enum (labelZuCode). */
+  /** The label becomes the code before the enum (labelZuCode: label, alternative label, concept URI). */
   const zuCode = (feld: string) => (v: unknown) => (Array.isArray(v) ? v.map((x) => labelZuCode(store, feld, x)) : labelZuCode(store, feld, v));
-  const codeOderLabel = (feld: string) => z.preprocess(zuCode(feld), code(feld));
-  const codesOderLabel = (feld: string) => z.preprocess(zuCode(feld), codes(feld));
+  /**
+   * Code fields of the request take a label, an alternative label or a concept URI as well (FMT 4.1, term resolution):
+   * the JSON schema keeps the enum, and an unknown value still fails the SDK check with the allowed values (R18).
+   */
+  const code = (feld: string) => z.preprocess(zuCode(feld), z.enum(fieldCodes(feld)));
+  const codes = (feld: string) => z.preprocess(zuCode(feld), z.union([z.enum(fieldCodes(feld)), z.array(z.enum(fieldCodes(feld)))]));
   /** Enum of a field that is no request field, from the same lists REST checks against (erlaubteCodes). */
   const erlaubt = <T extends string = string>(feld: string) => z.enum(erlaubteCodes(store, feld) as [T, ...T[]]);
   const bedeutung = (feld: string) => store.matcher.felder().find((f) => f.feld === feld)?.bedeutung || feld;
@@ -495,6 +498,30 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
     }
   );
 
+  // 7a. resolve_terms (FMT 4.1): the client's words → codes of the request fields
+  const feldNamen = store.matcher.felder().map((f) => f.feld) as [string, ...string[]];
+  server.tool(
+    'resolve_terms',
+    'Löst Begriffe in die Codes der Anfragefelder auf, bevor du match_scenario oder build_scenario_plan aufrufst: ' +
+      '„Sekundarstufe I“ → bildungsstufe sek1, „Beamer“ → maxTechnik t-projektion, „Klasse 7“ → bildungsstufe sek1. ' +
+      'Verglichen werden Code, Bezeichnung, alternative Bezeichnungen und URIs passender Konzepte (closeMatch u. a.), ' +
+      'dazu dieselben Textregeln wie bei einer Freitextanfrage. status: eindeutig (ein Wert je Feld), mehrdeutig ' +
+      '(nachfragen), unbekannt (Begriff im Freitext text lassen). Die Codefelder der Tools nehmen Bezeichnungen auch direkt.',
+    {
+      begriffe: z
+        .array(
+          z.object({
+            begriff: z.string().min(1).max(200).describe('Wort oder Wendung, z. B. "Sekundarstufe I", "Beamer", "Gruppenarbeit"'),
+            feld: z.enum(feldNamen).optional().describe('Anfragefeld, für das der Begriff gemeint ist; ohne Angabe alle Codefelder')
+          })
+        )
+        .min(1)
+        .max(BEGRIFFE_MAX)
+        .describe(`Bis zu ${BEGRIFFE_MAX} Begriffe`)
+    },
+    async ({ begriffe }) => textResult({ aufloesungen: store.begriffe.aufloesen(begriffe) })
+  );
+
   // 8. search_wlo_oer (WLO Prod instance, always returning wwwurl!)
   server.tool(
     'search_wlo_oer',
@@ -725,9 +752,9 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
       lernziele: z.string().max(MAX_TEXT_CHARS).optional(),
       problemstellung: z.string().max(MAX_TEXT_CHARS).optional(),
       hinweise: z.string().max(MAX_TEXT_CHARS).optional(),
-      bildungsstufe: codeOderLabel('bildungsstufe').optional().describe('Bildungsstufe (Code oder Bezeichnung); sonst aus dem Arrangement. Ohne Angabe steht „Bildungsstufe nicht angegeben“.'),
+      bildungsstufe: code('bildungsstufe').optional().describe('Bildungsstufe (Code oder Bezeichnung); sonst aus dem Arrangement. Ohne Angabe steht „Bildungsstufe nicht angegeben“.'),
       planungsprofil: code('planungsprofil').optional().describe('Planungsprofil des Entwurfs (Begriffe, Module); sonst aus der Bildungsstufe'),
-      begleitziel: codesOderLabel('begleitziel').optional().describe('Begleitziele des Plans (Codes oder Bezeichnungen); erscheinen im Kernfeld Ziele'),
+      begleitziel: codes('begleitziel').optional().describe('Begleitziele des Plans (Codes oder Bezeichnungen); erscheinen im Kernfeld Ziele'),
       raum: z.string().max(MAX_TEXT_CHARS).optional().describe('Raum der Stunde als Raumtyp-Code (z. B. "fachraum-nawi") oder Bezeichnung; erscheint in den Rahmendaten'),
       anzahl: z.number().int().min(1).optional().describe('Gruppengröße; erscheint in den Rahmendaten'),
       einheit: z.string().max(MAX_TEXT_CHARS).optional().describe(bedeutung('einheit')),
@@ -911,7 +938,7 @@ export function createFmtMcpServer(store: CatalogStore, config?: ServerConfig, o
       baustein: z.string().max(MAX_TEXT_CHARS).describe('FMT-Methodenkennung, z. B. "loesungsbeispiele" oder "abrufquiz"'),
       fach: z.string().max(MAX_TEXT_CHARS).optional(),
       thema: z.string().max(MAX_TEXT_CHARS).optional(),
-      bildungsstufe: codeOderLabel('bildungsstufe').optional().describe('Bildungsstufe als Code oder Bezeichnung (z. B. "sek1" oder "Sekundarstufe I")'),
+      bildungsstufe: code('bildungsstufe').optional().describe('Bildungsstufe als Code oder Bezeichnung (z. B. "sek1" oder "Sekundarstufe I")'),
       phaseLabel: z.string().max(MAX_TEXT_CHARS).optional(),
       dauerMin: z.number().int().min(1).optional(),
       materialTyp: z

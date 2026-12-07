@@ -32,6 +32,7 @@ export const MCP_HINWEISE = [
   '',
   'Ablauf:',
   '1. Den Text des Nutzers an classify_scenario_text, match_scenario oder build_scenario_plan geben; klar genannte Angaben zusätzlich als Felder.',
+  '   Codefelder nehmen Code oder Bezeichnung („Sekundarstufe I“); bei Begriffen, deren Code du nicht kennst, zuerst resolve_terms (mehrdeutig → nachfragen, unbekannt → im Text lassen).',
   '2. pflichtangaben.fehlt lesen. Fehlt etwas, stelle eine kurze Frage nach genau diesen Angaben und rufe danach mit den Antworten als Feldern erneut auf (ziel → zielart, fach-und-thema → fach und thema, bildungsstufe, anzahl → gruppe, raum, zeit → zeitMin). Optionales nur nachfragen, wenn es der Nutzer andeutet; kein Formular.',
   '   Kann oder will der Nutzer nicht antworten, plane trotzdem weiter und nenne die Annahmen aus pflichtangaben.angenommen.',
   '3. pflichtangaben.angenommen dem Nutzer als Annahme nennen (Feld, Wert, Grund), damit er sie korrigieren kann.',

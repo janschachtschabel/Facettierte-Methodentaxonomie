@@ -73,6 +73,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
       'list_differentiation_options',
       'list_vocabularies',
       'match_scenario',
+      'resolve_terms',
       'score_differentiation_matrix',
       'search_methods',
       'search_wlo_oer',

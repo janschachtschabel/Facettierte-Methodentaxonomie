@@ -14,6 +14,8 @@ export * from './semantic.js';
 export { createMentionDetector } from './mentions.js';
 export type { FmtMentionDetector, MethodMention } from './mentions.js';
 export { extractSubjectAndTopic } from './thema.js';
+export { createBegriffsaufloesung } from './begriffe.js';
+export type { Aufloesung, Begriff, Begriffsaufloesung, Kandidat } from './begriffe.js';
 export { liesBegleitziele } from './begleitziel.js';
 export { liesTypisierung, TYP_LESEN_HINWEIS } from './typLesen.js';
 export type { GeleseneTypisierung } from './typLesen.js';
