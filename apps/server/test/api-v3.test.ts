@@ -134,7 +134,11 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     for (const x of liste) z[x.suchfaehig]++;
     // Die 35 Ergänzungen führen das Feld aus 3.0 als „nein“; ihr Suchstand ist „vorläufig“ (KI-geprüfte Lernhandlung).
     expect(z).toEqual({ pilot: 22, vorschlag: 48, nein: 240 + 35 });
-    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(10968 - 29 - 43 - 30 - 42 + 1280 - 2); // ohne simulationsspiel-digital (42), mit den Aussagen der 35 Ergänzungen (1280); Heimexperiment nur zu Hause (−2, Test 300)
+    // ohne simulationsspiel-digital (42), mit den Aussagen der 35 Ergänzungen (1280); Heimexperiment nur zu Hause (−2, Test 300).
+    // +30: Die Ergänzungen sind aus den Bausteinen abgeleitet; die Bausteinpflege nach dem Abgleich (2714a22: +8 F15
+    // Schriftbedarf, +16 F40 Raum/Technik, +7 F47 Sequenz; 561c372: −1 bei videoprojekt) gab ihnen 30 Aussagen mehr,
+    // dokumentiert in data/fmt3/ergaenzungen/abweichungen.json. Kein Fehler, die Zählung war veraltet.
+    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(10968 - 29 - 43 - 30 - 42 + 1280 - 2 + 30);
   });
 
   it('GET /api/v3/methoden/:kennung: ganze 3.0-Datei, frühere Kennung aufgelöst, sonst 404', async () => {
