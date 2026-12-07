@@ -2296,8 +2296,113 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const laterGoals = new Set(steps.slice(idx + 1).filter((st) => st.rolle === 'haupt').map((st) => st.ziel));
       const keepForLater = (b: Baustein) =>
         step.rolle === 'haupt' && (b.nachbedingung || []).some((z) => z !== step.ziel && laterGoals.has(z)) ? 0.25 : 0;
-      const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b);
-      const primaryCands = candidates(step.funktion, 3, a, used, step.ziel, stepCap, penaltyHere, hardCap, step);
+      const isWarmup = (b: Baustein) =>
+        b.kennung === 'spiral-wiederholung' ||
+        b.kennung === 'aufwaermen' ||
+        b.kennung === 'rosenshine-daily-review' ||
+        /warm[- ]?up|daily\s+review/i.test(b.name);
+      const isClosingOnly = (b: Baustein) =>
+        b.kennung === 'exit-ticket' ||
+        b.kennung === 'cool-down-auswertung' ||
+        b.kennung === 'fuenf-finger-feedback' ||
+        b.kennung === 'votum-ei' ||
+        b.kennung === 'one-minute-paper';
+      const isSensibleText =
+        Boolean(currentRawText) &&
+        /(?:cybermobbing|mobbing|sexu(?:al|ell)|verhütung|schamfrei|geschützt[a-zäöüß]*\s+(?:raum|atmosphäre)|anonymisier|gewalt|missbrauch|diskriminier|sucht|suizid)/i.test(
+          currentRawText
+        );
+      const isHazardChem =
+        Boolean(currentRawText) &&
+        /(?:knallgas|schwefelsäure|salzsäure|h2so4|bunsenbrenner|gefahrstoff|verätz|offene\s+flamme|giftig)/i.test(
+          currentRawText
+        );
+      const isDazOrLowLit =
+        Boolean(currentRawText) &&
+        /(?:\bdaz\b|alphabetisier|geringe[a-zäöüß]*\s+schreib|kaum\s+alphabet|\ba1\b|\ba2\b|\bb1\b|integrationskurs)/i.test(
+          currentRawText
+        );
+      const phaseAndContextPenalty = (b: Baustein) => {
+        if (currentMentions.has(b.kennung)) return 0;
+        let p = 0;
+        // 1. Warm-ups / daily reviews only at opening (idx === 0); closing-only feedback/exit tools only at closing (idx === last)
+        if (idx > 0 && isWarmup(b)) p += 3.0;
+        if (idx < steps.length - 1 && isClosingOnly(b)) p += 3.0;
+        // 2. Public positioning methods avoided on sensitive / shame-free topics
+        if (isSensibleText && (b.kennung === 'ampelspiel' || b.kennung === 'positionslinie' || b.kennung === 'vier-ecken-methode')) {
+          p += 3.5;
+        }
+        // 3. Child-oriented feedback avoided in vocational / higher / adult education
+        if (
+          (a.bildungsstufe === 'berufsbildung' || a.bildungsstufe === 'hochschule' || a.bildungsstufe === 'erwachsenenbildung') &&
+          (b.kennung === 'votum-ei' || b.kennung === 'ampelspiel')
+        ) {
+          p += 2.5;
+        }
+        // 3b. School-oriented methods avoided in higher education seminars unless explicitly requested
+        if (
+          a.bildungsstufe === 'hochschule' &&
+          (b.kennung === 'mystery-methode' ||
+            b.kennung === 'concept-cartoon' ||
+            b.kennung === 'lernplakat' ||
+            b.kennung === 'zwei-sterne-ein-wunsch' ||
+            b.kennung === 'fuenf-finger-feedback')
+        ) {
+          p += 3.2;
+        }
+        // 4. Safety & specialist-context guards
+        if (isHazardChem && b.kennung === 'freihandexperiment') p += 4.0;
+        if (
+          b.kennung === 'freihandexperiment' &&
+          currentArea !== 'nawi-technik' &&
+          !/(?:experiment|versuch|physik|chemie|biologie|sachunterricht|naturwissenschaft)/i.test(currentRawText)
+        ) {
+          p += 3.5;
+        }
+        if (
+          (b.kennung === 'forumtheater' || b.kennung === 'stegreiftheater' || b.kennung === 'standbild') &&
+          !/(?:theater|darstellend|bühne|szene|szenisch|rollenspiel|ballade|drama|schauspiel)/i.test(currentRawText)
+        ) {
+          p += 3.5;
+        }
+        if (
+          (b.kennung === 'karikatur-bildanalyse' || b.kennung === 'karikaturenanalyse') &&
+          !/(?:karikatur|satire|cartoon|bildanalyse|plakat)/i.test(currentRawText)
+        ) {
+          p += 3.0;
+        }
+        if (
+          (b.kennung === 'tandem-lernen' || b.kennung === 'tandem-sprachlernen') &&
+          (/(?:latein|altgriechisch)/i.test(currentRawText) ||
+            !/(?:tandem|zweisprachig|muttersprachl|austausch|sprachpartner)/i.test(currentRawText))
+        ) {
+          p += 3.0;
+        }
+        if (
+          (b.kennung === 'supervision-gruppe' || b.kennung === 'kollegiale-fallberatung') &&
+          !/(?:supervision|fallberatung|sozialarbeit|pflege|pädagogik|lehramt|therapie|coaching|beratung)/i.test(
+            currentRawText
+          )
+        ) {
+          p += 3.0;
+        }
+        if (
+          b.kennung === 'pro-contra-debatte' &&
+          !/(?:debatte|pro[- ]?und[- ]?contra|kontrovers|dilemma|streitfrage|position\s+beziehen|urteilsbildung|diskutier|erörter)/i.test(
+            currentRawText
+          )
+        ) {
+          p += 3.2;
+        }
+        if (b.kennung === 'kooperatives-skript' && isDazOrLowLit) {
+          p += 3.2;
+        }
+        return p;
+      };
+      const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b) + phaseAndContextPenalty(b);
+      const rawPrimaryCands = candidates(step.funktion, 3, a, used, step.ziel, stepCap, penaltyHere, hardCap, step);
+      const filteredPrimary = rawPrimaryCands.filter((c) => phaseAndContextPenalty(blocks.get(c.kennung)!) < 3.0);
+      const primaryCands = filteredPrimary.length ? filteredPrimary : rawPrimaryCands;
       // Fallback: if strict setting constraints (e.g. gruppe=180, distanz, asynchron) leave no primary-function method
       // reaching step.ziel, include any valid method that delivers step.ziel directly.
       const fallbackCands = order(
@@ -2646,7 +2751,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         { max: (n, cur) => (hauptSchritt(n) ? Math.max(cur, obergrenze(bm(n))) : cur), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n)))), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? Math.max(cur, Math.min(obergrenze(bm(n)), bm(n).dauerMin + RAND_SPIEL)) : cur), ziel: budget },
-        { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n), false))), ziel: Math.ceil(budget * 0.9) },
+        { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n), false))), ziel: budget },
         {
           max: (n, cur) =>
             randSchritt(n)

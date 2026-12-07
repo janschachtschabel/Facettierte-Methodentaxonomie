@@ -14,6 +14,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { buildApp } from '../../apps/server/src/app.js';
+import { loadCatalogStore } from '../../apps/server/src/catalog-store.js';
+import { ladeE5 } from '../../apps/server/src/embeddings/e5-laden.js';
 import { ladeFaelle300, pruefe300 } from '../../apps/server/test/qualitaet300/pruefe.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -42,8 +44,18 @@ const STUFE: Record<string, string | null> = {
 
 type Baustein = { kennung: string; fachbereich?: string[]; ungeeignetBeiStufe?: string[]; spezialisiert?: boolean };
 
+const distDataDir = path.join(ROOT, 'dist-data');
+const e5 =
+  process.env.FMT_E5_MODEL_DIR === 'none'
+    ? null
+    : await (() => {
+        const pre = loadCatalogStore(distDataDir);
+        return ladeE5(distDataDir, pre.data, process.env, (z) => console.error(`[FMT] ${z}`), pre.fmt3.data);
+      })();
+
 const app = await buildApp({
-  distDataDir: path.join(ROOT, 'dist-data'),
+  distDataDir,
+  e5,
   config: {
     port: 0, host: '127.0.0.1', corsOrigin: '*', llmBaseUrl: '', llmModel: '', llmApiKey: '', llmAllowByok: false,
     llmRateLimitPerMin: 100000, llmTimeoutMs: 5000, llmCacheMax: 100, llmCacheTtlMs: 60000
