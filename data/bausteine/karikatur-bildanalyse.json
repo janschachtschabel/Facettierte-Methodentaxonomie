@@ -102,6 +102,9 @@
     "problem-erschlossen",
     "transfer-gezeigt"
   ],
+  "anlass": [
+    "karikatur"
+  ],
   "dauerMin": 15,
   "dauerMax": 35,
   "gruppeMin": 2,

@@ -89,6 +89,9 @@
     "loesungsversuche",
     "transfer-gezeigt"
   ],
+  "anlassUnpassend": [
+    "gefahrstoff-ungeschuetzt"
+  ],
   "dauerMin": 30,
   "dauerMax": 90,
   "gruppeMin": 6,

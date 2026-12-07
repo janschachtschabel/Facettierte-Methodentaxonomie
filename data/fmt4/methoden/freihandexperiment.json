@@ -469,6 +469,15 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "gefahrstoff",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Kein Freihandexperiment mit Gefahrstoffen (+4.0)."
     }
   ],
   "komposition": {

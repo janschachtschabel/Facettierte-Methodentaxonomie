@@ -489,6 +489,15 @@
         "merkmal": "F39",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "sequencing.position",
+      "wert": "einstieg",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "isWarmup: Aufwärmen und tägliche Wiederholung nur an erster Stelle (+3.0)."
     }
   ],
   "komposition": {

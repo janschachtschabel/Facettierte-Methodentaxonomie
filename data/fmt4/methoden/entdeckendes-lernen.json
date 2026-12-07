@@ -543,6 +543,24 @@
         "merkmal": "F21",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.family",
+      "wert": "entdecken-induktiv",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Induktives Entdecken und entdeckendes Lernen nicht in derselben Stunde (+3.5)."
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "gefahrstoff-ungeschuetzt",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Kein Schülerexperiment mit Gefahrstoffen ohne Schutzausstattung (+4.0)."
     }
   ],
   "komposition": {

@@ -84,6 +84,9 @@
   "nachbedingung": [
     "lernstand-diagnostiziert"
   ],
+  "einsatzposition": [
+    "abschluss"
+  ],
   "dauerMin": 3,
   "dauerMax": 7,
   "gruppeMin": 1,

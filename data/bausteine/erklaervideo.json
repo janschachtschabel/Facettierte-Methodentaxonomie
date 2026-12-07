@@ -89,6 +89,12 @@
   "nachbedingung": [
     "erstwissen-ungesichert"
   ],
+  "anlass": [
+    "medienproduktion"
+  ],
+  "geraetearbeit": [
+    "medienproduktion"
+  ],
   "dauerMin": 10,
   "dauerMax": 25,
   "gruppeMin": 1,

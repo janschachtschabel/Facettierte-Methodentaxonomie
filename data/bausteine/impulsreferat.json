@@ -90,6 +90,9 @@
       "grundlage": "S"
     }
   },
+  "kanal": [
+    "auditiv"
+  ],
   "dauerMin": 5,
   "dauerMax": 12,
   "gruppeMin": 4,

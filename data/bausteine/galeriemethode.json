@@ -92,6 +92,9 @@
     "loesungsversuche",
     "transfer-gezeigt"
   ],
+  "familie": [
+    "galerie"
+  ],
   "dauerMin": 25,
   "dauerMax": 45,
   "gruppeMin": 2,

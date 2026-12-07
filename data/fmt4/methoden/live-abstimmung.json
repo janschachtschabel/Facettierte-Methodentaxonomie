@@ -441,6 +441,15 @@
         "merkmal": "F33",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "requirements.learner_devices",
+      "wert": "online-werkzeug",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Live-Abstimmung nur, wenn Geräte genannt sind und Internet da ist (+3.5)."
     }
   ],
   "komposition": {

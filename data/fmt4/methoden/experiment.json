@@ -601,6 +601,15 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "gefahrstoff-ungeschuetzt",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Kein Schülerexperiment mit Gefahrstoffen ohne Schutzausstattung (+4.0)."
     }
   ],
   "komposition": {

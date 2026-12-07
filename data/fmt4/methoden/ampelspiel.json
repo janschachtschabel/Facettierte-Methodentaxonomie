@@ -494,6 +494,15 @@
         "merkmal": "F30",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "participation.exposure",
+      "wert": "positionierung",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Positionierungsmethoden nicht bei sensiblem Thema, Gefahrstoffen oder Maschinensicherheit (+3.5)."
     }
   ],
   "komposition": {

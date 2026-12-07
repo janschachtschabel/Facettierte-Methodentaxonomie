@@ -86,6 +86,10 @@
   "nachbedingung": [
     "transfer-gezeigt"
   ],
+  "anlassUnpassend": [
+    "programmieren-im-rechnerraum"
+  ],
+  "schulgepraegt": true,
   "dauerMin": 35,
   "dauerMax": 90,
   "gruppeMin": 4,

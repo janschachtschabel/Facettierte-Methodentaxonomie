@@ -96,6 +96,12 @@
   "nachbedingung": [
     "transfer-gezeigt"
   ],
+  "anlass": [
+    "medienproduktion"
+  ],
+  "geraetearbeit": [
+    "medienproduktion"
+  ],
   "dauerMin": 45,
   "dauerMax": 135,
   "gruppeMin": 2,

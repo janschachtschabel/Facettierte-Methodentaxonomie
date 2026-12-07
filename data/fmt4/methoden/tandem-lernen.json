@@ -632,6 +632,24 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "tandem",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Tandemlernen nur bei Tandem- oder Austauschanlass (+3.0)."
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "latein",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Kein Sprachtandem in Latein oder Altgriechisch (+3.0)."
     }
   ],
   "komposition": {

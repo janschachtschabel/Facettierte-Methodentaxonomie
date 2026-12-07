@@ -89,6 +89,7 @@
     "erstwissen-ungesichert",
     "lernen-reflektiert"
   ],
+  "mindestKlasse": 3,
   "dauerMin": 8,
   "dauerMax": 20,
   "gruppeMin": 2,

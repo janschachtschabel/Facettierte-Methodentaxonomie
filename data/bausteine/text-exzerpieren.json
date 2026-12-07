@@ -93,6 +93,10 @@
   "nachbedingung": [
     "konzept-gesichert"
   ],
+  "anlassUnpassend": [
+    "schrift-gering"
+  ],
+  "mindestKlasse": 3,
   "dauerMin": 15,
   "dauerMax": 40,
   "gruppeMin": 1,

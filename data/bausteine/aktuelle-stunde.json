@@ -79,6 +79,7 @@
   "nachbedingung": [
     "problem-erschlossen"
   ],
+  "schulgepraegt": true,
   "dauerMin": 10,
   "dauerMax": 20,
   "gruppeMin": 8,

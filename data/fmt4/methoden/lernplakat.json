@@ -517,6 +517,24 @@
         "merkmal": "F30",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "programmieren-im-rechnerraum",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Kein Plakat oder Poster beim Programmieren im Rechnerraum (+3.2)."
+    },
+    {
+      "facette": "education.school_oriented",
+      "wert": true,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Schulgeprägte Methoden nicht in Hochschule und Erwachsenenbildung (+3.2)."
     }
   ],
   "komposition": {

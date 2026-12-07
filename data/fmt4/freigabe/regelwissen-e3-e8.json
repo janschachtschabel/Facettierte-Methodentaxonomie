@@ -1,0 +1,711 @@
+{
+  "hinweis": "FMT 4.1: Regelwissen aus zuordnung.ts (E3–E8), als aktive Aussagen in die Profile übernommen, damit die Zuordnung gleich bleibt. Bitte je Eintrag bestätigen (freigegeben: true) oder ablehnen (false); abgelehnte Einträge werden mit scripts/fmt4/freigabe-anwenden.mjs entfernt.",
+  "tote_kennungen": [
+    "forschungszirkel",
+    "karikaturenanalyse",
+    "tandem-sprachlernen"
+  ],
+  "anzahl": 70,
+  "eintraege": [
+    {
+      "kennung": "aufwaermen",
+      "facette": "sequencing.position",
+      "wert": "einstieg",
+      "rolle": "bedingung",
+      "regel": "isWarmup: Aufwärmen und tägliche Wiederholung nur an erster Stelle (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "spiral-wiederholung",
+      "facette": "sequencing.position",
+      "wert": "einstieg",
+      "rolle": "bedingung",
+      "regel": "isWarmup: Aufwärmen und tägliche Wiederholung nur an erster Stelle (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "rosenshine-daily-review",
+      "facette": "sequencing.position",
+      "wert": "einstieg",
+      "rolle": "bedingung",
+      "regel": "isWarmup: Aufwärmen und tägliche Wiederholung nur an erster Stelle (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "exit-ticket",
+      "facette": "sequencing.position",
+      "wert": "abschluss",
+      "rolle": "bedingung",
+      "regel": "isClosingOnly: Ausstiegs- und Rückmeldemethoden nur an letzter Stelle (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "cool-down-auswertung",
+      "facette": "sequencing.position",
+      "wert": "abschluss",
+      "rolle": "bedingung",
+      "regel": "isClosingOnly: Ausstiegs- und Rückmeldemethoden nur an letzter Stelle (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "fuenf-finger-feedback",
+      "facette": "sequencing.position",
+      "wert": "abschluss",
+      "rolle": "bedingung",
+      "regel": "isClosingOnly: Ausstiegs- und Rückmeldemethoden nur an letzter Stelle (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "votum-ei",
+      "facette": "sequencing.position",
+      "wert": "abschluss",
+      "rolle": "bedingung",
+      "regel": "isClosingOnly: Ausstiegs- und Rückmeldemethoden nur an letzter Stelle (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "one-minute-paper",
+      "facette": "sequencing.position",
+      "wert": "abschluss",
+      "rolle": "bedingung",
+      "regel": "isClosingOnly: Ausstiegs- und Rückmeldemethoden nur an letzter Stelle (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "ampelspiel",
+      "facette": "participation.exposure",
+      "wert": "positionierung",
+      "rolle": "bedingung",
+      "regel": "Positionierungsmethoden nicht bei sensiblem Thema, Gefahrstoffen oder Maschinensicherheit (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "positionslinie",
+      "facette": "participation.exposure",
+      "wert": "positionierung",
+      "rolle": "bedingung",
+      "regel": "Positionierungsmethoden nicht bei sensiblem Thema, Gefahrstoffen oder Maschinensicherheit (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "vier-ecken-methode",
+      "facette": "participation.exposure",
+      "wert": "positionierung",
+      "rolle": "bedingung",
+      "regel": "Positionierungsmethoden nicht bei sensiblem Thema, Gefahrstoffen oder Maschinensicherheit (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "loesungsbeispiele",
+      "facette": "method.family",
+      "wert": "modellieren-ausblenden",
+      "rolle": "hinweis",
+      "regel": "Lösungsbeispiele und Gradual Release nicht in derselben Stunde (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "gradual-release",
+      "facette": "method.family",
+      "wert": "modellieren-ausblenden",
+      "rolle": "hinweis",
+      "regel": "Lösungsbeispiele und Gradual Release nicht in derselben Stunde (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "induktives-entdecken",
+      "facette": "method.family",
+      "wert": "entdecken-induktiv",
+      "rolle": "hinweis",
+      "regel": "Induktives Entdecken und entdeckendes Lernen nicht in derselben Stunde (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "entdeckendes-lernen",
+      "facette": "method.family",
+      "wert": "entdecken-induktiv",
+      "rolle": "hinweis",
+      "regel": "Induktives Entdecken und entdeckendes Lernen nicht in derselben Stunde (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "kompetenzraster-diagnose",
+      "facette": "method.family",
+      "wert": "kriterienraster",
+      "rolle": "hinweis",
+      "regel": "RUBRIC_FAMILY: höchstens ein Raster je Stunde (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "kriteriales-rubric",
+      "facette": "method.family",
+      "wert": "kriterienraster",
+      "rolle": "hinweis",
+      "regel": "RUBRIC_FAMILY: höchstens ein Raster je Stunde (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "selbstevaluation-bogen",
+      "facette": "method.family",
+      "wert": "kriterienraster",
+      "rolle": "hinweis",
+      "regel": "RUBRIC_FAMILY: höchstens ein Raster je Stunde (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "galeriemethode",
+      "facette": "method.family",
+      "wert": "galerie",
+      "rolle": "hinweis",
+      "regel": "GALLERY_FAMILY: höchstens ein Galerierundgang je Stunde (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "lernprodukt-galerie",
+      "facette": "method.family",
+      "wert": "galerie",
+      "rolle": "hinweis",
+      "regel": "GALLERY_FAMILY: höchstens ein Galerierundgang je Stunde (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "museumsgang",
+      "facette": "method.family",
+      "wert": "galerie",
+      "rolle": "hinweis",
+      "regel": "GALLERY_FAMILY: höchstens ein Galerierundgang je Stunde (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "positionslinie",
+      "facette": "selection.occasion",
+      "wert": "kontroverse",
+      "rolle": "bedingung",
+      "regel": "Positionslinie und Vier Ecken nur bei Meinungs- oder Streitfrage (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "vier-ecken-methode",
+      "facette": "selection.occasion",
+      "wert": "kontroverse",
+      "rolle": "bedingung",
+      "regel": "Positionslinie und Vier Ecken nur bei Meinungs- oder Streitfrage (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "stop-motion-erklaerfilm",
+      "facette": "selection.occasion",
+      "wert": "medienproduktion",
+      "rolle": "bedingung",
+      "regel": "Medienproduktion nur, wenn ein Medienprodukt gewünscht ist (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "podcast-produktion",
+      "facette": "selection.occasion",
+      "wert": "medienproduktion",
+      "rolle": "bedingung",
+      "regel": "Medienproduktion nur, wenn ein Medienprodukt gewünscht ist (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "erklaervideo",
+      "facette": "selection.occasion",
+      "wert": "medienproduktion",
+      "rolle": "bedingung",
+      "regel": "Medienproduktion nur, wenn ein Medienprodukt gewünscht ist (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "pair-programming",
+      "facette": "selection.occasion",
+      "wert": "programmieren",
+      "rolle": "bedingung",
+      "regel": "Pair Programming nur bei einem Programmierthema (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "forumtheater",
+      "facette": "selection.occasion",
+      "wert": "theater",
+      "rolle": "bedingung",
+      "regel": "Theatermethoden nur bei Theater- oder Szenenanlass (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "stegreiftheater",
+      "facette": "selection.occasion",
+      "wert": "theater",
+      "rolle": "bedingung",
+      "regel": "Theatermethoden nur bei Theater- oder Szenenanlass (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "standbild",
+      "facette": "selection.occasion",
+      "wert": "theater",
+      "rolle": "bedingung",
+      "regel": "Theatermethoden nur bei Theater- oder Szenenanlass (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "karikatur-bildanalyse",
+      "facette": "selection.occasion",
+      "wert": "karikatur",
+      "rolle": "bedingung",
+      "regel": "Karikaturanalyse nur bei Karikatur oder Bildanalyse (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "tandem-lernen",
+      "facette": "selection.occasion",
+      "wert": "tandem",
+      "rolle": "bedingung",
+      "regel": "Tandemlernen nur bei Tandem- oder Austauschanlass (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "supervision-gruppe",
+      "facette": "selection.occasion",
+      "wert": "beratungskontext",
+      "rolle": "bedingung",
+      "regel": "Supervision und kollegiale Fallberatung nur in Beratungsberufen (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "kollegiale-fallberatung",
+      "facette": "selection.occasion",
+      "wert": "beratungskontext",
+      "rolle": "bedingung",
+      "regel": "Supervision und kollegiale Fallberatung nur in Beratungsberufen (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "pro-contra-debatte",
+      "facette": "selection.occasion",
+      "wert": "debatte",
+      "rolle": "bedingung",
+      "regel": "Pro-Contra-Debatte nur bei Debattenanlass (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "freihandexperiment",
+      "facette": "selection.excluded_occasion",
+      "wert": "gefahrstoff",
+      "rolle": "hinweis",
+      "regel": "Kein Freihandexperiment mit Gefahrstoffen (+4.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "entdeckendes-lernen",
+      "facette": "selection.excluded_occasion",
+      "wert": "gefahrstoff-ungeschuetzt",
+      "rolle": "hinweis",
+      "regel": "Kein Schülerexperiment mit Gefahrstoffen ohne Schutzausstattung (+4.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "experiment",
+      "facette": "selection.excluded_occasion",
+      "wert": "gefahrstoff-ungeschuetzt",
+      "rolle": "hinweis",
+      "regel": "Kein Schülerexperiment mit Gefahrstoffen ohne Schutzausstattung (+4.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "peer-tutoring",
+      "facette": "selection.excluded_occasion",
+      "wert": "maschinensicherheit",
+      "rolle": "hinweis",
+      "regel": "Keine Peer-Anleitung bei Maschinensicherheit (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "vorfuehrung-rueckmeldung",
+      "facette": "selection.excluded_occasion",
+      "wert": "theorie-wirtschaft-ethik",
+      "rolle": "hinweis",
+      "regel": "Keine Vorführmethode in rein theoretischer Wirtschafts-, Rechts- oder Ethikstunde (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "demonstration-nachmachen",
+      "facette": "selection.excluded_occasion",
+      "wert": "theorie-wirtschaft-ethik",
+      "rolle": "hinweis",
+      "regel": "Keine Vorführmethode in rein theoretischer Wirtschafts-, Rechts- oder Ethikstunde (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "demonstration-nachmachen",
+      "facette": "selection.excluded_occasion",
+      "wert": "zeichnen-ohne-bewegung",
+      "rolle": "hinweis",
+      "regel": "Vormachen und Nachmachen nicht im bildnerischen Kunstunterricht ohne Bewegung (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "gestaltungsaufgabe-gruppen",
+      "facette": "selection.excluded_occasion",
+      "wert": "perspektivkonstruktion",
+      "rolle": "hinweis",
+      "regel": "Keine offene Gestaltungsaufgabe bei konstruktivem Zeichnen (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "tandem-lernen",
+      "facette": "selection.excluded_occasion",
+      "wert": "latein",
+      "rolle": "hinweis",
+      "regel": "Kein Sprachtandem in Latein oder Altgriechisch (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "lernplakat",
+      "facette": "selection.excluded_occasion",
+      "wert": "programmieren-im-rechnerraum",
+      "rolle": "hinweis",
+      "regel": "Kein Plakat oder Poster beim Programmieren im Rechnerraum (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "poster-session",
+      "facette": "selection.excluded_occasion",
+      "wert": "programmieren-im-rechnerraum",
+      "rolle": "hinweis",
+      "regel": "Kein Plakat oder Poster beim Programmieren im Rechnerraum (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "kooperatives-skript",
+      "facette": "selection.excluded_occasion",
+      "wert": "schrift-gering",
+      "rolle": "hinweis",
+      "regel": "Kooperatives Skript und Exzerpieren nicht bei sehr geringer Schriftsprache (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "text-exzerpieren",
+      "facette": "selection.excluded_occasion",
+      "wert": "schrift-gering",
+      "rolle": "hinweis",
+      "regel": "Kooperatives Skript und Exzerpieren nicht bei sehr geringer Schriftsprache (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "vortrag-prompts",
+      "facette": "representation.channel",
+      "wert": "auditiv",
+      "rolle": "angebot",
+      "regel": "Vortragsmethoden nicht bei Hörbeeinträchtigung oder schlechter Akustik (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "lehrervortrag",
+      "facette": "representation.channel",
+      "wert": "auditiv",
+      "rolle": "angebot",
+      "regel": "Vortragsmethoden nicht bei Hörbeeinträchtigung oder schlechter Akustik (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "vorlesung-klassisch",
+      "facette": "representation.channel",
+      "wert": "auditiv",
+      "rolle": "angebot",
+      "regel": "Vortragsmethoden nicht bei Hörbeeinträchtigung oder schlechter Akustik (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "impulsreferat",
+      "facette": "representation.channel",
+      "wert": "auditiv",
+      "rolle": "angebot",
+      "regel": "Vortragsmethoden nicht bei Hörbeeinträchtigung oder schlechter Akustik (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "aktives-zuhoeren",
+      "facette": "education.grade_min",
+      "wert": 3,
+      "rolle": "hinweis",
+      "regel": "isKlasse12: nicht in Klasse 1 und 2 (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "text-exzerpieren",
+      "facette": "education.grade_min",
+      "wert": 3,
+      "rolle": "hinweis",
+      "regel": "isKlasse12: nicht in Klasse 1 und 2 (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "positionslinie",
+      "facette": "education.grade_min",
+      "wert": 3,
+      "rolle": "hinweis",
+      "regel": "isKlasse12: nicht in Klasse 1 und 2 (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "vier-ecken-methode",
+      "facette": "education.grade_min",
+      "wert": 3,
+      "rolle": "hinweis",
+      "regel": "isKlasse12: nicht in Klasse 1 und 2 (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "egg-race",
+      "facette": "education.grade_min",
+      "wert": 5,
+      "rolle": "hinweis",
+      "regel": "Nicht in der Primarstufe (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "case-based-learning",
+      "facette": "education.grade_min",
+      "wert": 7,
+      "rolle": "hinweis",
+      "regel": "Nicht in der Primarstufe und nicht in Klasse 5 und 6 (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "poster-session",
+      "facette": "education.grade_min",
+      "wert": 11,
+      "rolle": "hinweis",
+      "regel": "Poster-Session erst ab Sekundarstufe II (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "mystery-methode",
+      "facette": "education.school_oriented",
+      "wert": true,
+      "rolle": "hinweis",
+      "regel": "Schulgeprägte Methoden nicht in Hochschule und Erwachsenenbildung (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "concept-cartoon",
+      "facette": "education.school_oriented",
+      "wert": true,
+      "rolle": "hinweis",
+      "regel": "Schulgeprägte Methoden nicht in Hochschule und Erwachsenenbildung (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "lernplakat",
+      "facette": "education.school_oriented",
+      "wert": true,
+      "rolle": "hinweis",
+      "regel": "Schulgeprägte Methoden nicht in Hochschule und Erwachsenenbildung (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "aktuelle-stunde",
+      "facette": "education.school_oriented",
+      "wert": true,
+      "rolle": "hinweis",
+      "regel": "Schulgeprägte Methoden nicht in Hochschule und Erwachsenenbildung (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "zwei-sterne-ein-wunsch",
+      "facette": "education.school_oriented",
+      "wert": true,
+      "rolle": "hinweis",
+      "regel": "Schulgeprägte Methoden nicht in Hochschule und Erwachsenenbildung (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "fuenf-finger-feedback",
+      "facette": "education.school_oriented",
+      "wert": true,
+      "rolle": "hinweis",
+      "regel": "Schulgeprägte Methoden nicht in Hochschule und Erwachsenenbildung (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "pair-programming",
+      "facette": "requirements.learner_devices",
+      "wert": "rechnerarbeit",
+      "rolle": "bedingung",
+      "regel": "Pair Programming nicht ohne Rechner (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "stop-motion-erklaerfilm",
+      "facette": "requirements.learner_devices",
+      "wert": "medienproduktion",
+      "rolle": "bedingung",
+      "regel": "Medienproduktion nicht ohne Rechner (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "podcast-produktion",
+      "facette": "requirements.learner_devices",
+      "wert": "medienproduktion",
+      "rolle": "bedingung",
+      "regel": "Medienproduktion nicht ohne Rechner (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "erklaervideo",
+      "facette": "requirements.learner_devices",
+      "wert": "medienproduktion",
+      "rolle": "bedingung",
+      "regel": "Medienproduktion nicht ohne Rechner (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "live-abstimmung",
+      "facette": "requirements.learner_devices",
+      "wert": "online-werkzeug",
+      "rolle": "bedingung",
+      "regel": "Live-Abstimmung nur, wenn Geräte genannt sind und Internet da ist (+3.5).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    }
+  ]
+}

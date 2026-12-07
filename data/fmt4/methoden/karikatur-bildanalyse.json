@@ -621,6 +621,15 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "karikatur",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Karikaturanalyse nur bei Karikatur oder Bildanalyse (+3.0)."
     }
   ],
   "komposition": {

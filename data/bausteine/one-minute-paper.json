@@ -88,6 +88,9 @@
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
   ],
+  "einsatzposition": [
+    "abschluss"
+  ],
   "dauerMin": 3,
   "dauerMax": 6,
   "gruppeMin": 1,

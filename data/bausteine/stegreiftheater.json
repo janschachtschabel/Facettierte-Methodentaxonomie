@@ -98,6 +98,9 @@
   "nachbedingung": [
     "transfer-gezeigt"
   ],
+  "anlass": [
+    "theater"
+  ],
   "dauerMin": 15,
   "dauerMax": 35,
   "gruppeMin": 4,

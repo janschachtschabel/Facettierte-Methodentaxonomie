@@ -58,6 +58,8 @@ import {
 import { bewegungsKette, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, ZIELART_NACH_HANDLUNG, type Kettenwahl } from './zielart.js';
 import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
 import { liesLernhandlungen } from './lernhandlung.js';
+import { compileSituationssignale } from './situationssignale.js';
+import { kontextMalus, regelWerte, type MalusKontext } from './kontextmalus.js';
 import { datenschutzHinweis } from './datenschutz.js';
 import { liesTypisierung, TYP_LESEN_HINWEIS, type GeleseneTypisierung } from './typLesen.js';
 import { wiederkehrZeile } from './wiederkehr.js';
@@ -245,6 +247,9 @@ export class FmtRequestError extends Error {
 }
 
 export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatcher {
+  // Rule knowledge as data (FMT 4.1): situation signals and the values that carry weights, compiled once.
+  const leseSignale = compileSituationssignale(data.schemes);
+  const regelwerte = regelWerte(data.schemes);
   const scheme = (id: string): Scheme => data.schemes.find((s) => s.id === id)!;
   const values = (s: Scheme): VocabValue[] => s.werte || (s.gruppen || []).flatMap((g) => g.werte);
   const group = (id: string, groupId: string): VocabValue[] =>
@@ -2308,381 +2313,30 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const laterGoals = new Set(steps.slice(idx + 1).filter((st) => st.rolle === 'haupt').map((st) => st.ziel));
       const keepForLater = (b: Baustein) =>
         step.rolle === 'haupt' && (b.nachbedingung || []).some((z) => z !== step.ziel && laterGoals.has(z)) ? 0.25 : 0;
-      const isWarmup = (b: Baustein) =>
-        b.kennung === 'spiral-wiederholung' ||
-        b.kennung === 'aufwaermen' ||
-        b.kennung === 'rosenshine-daily-review' ||
-        /warm[- ]?up|daily\s+review/i.test(b.name);
-      const isClosingOnly = (b: Baustein) =>
-        b.kennung === 'exit-ticket' ||
-        b.kennung === 'cool-down-auswertung' ||
-        b.kennung === 'fuenf-finger-feedback' ||
-        b.kennung === 'votum-ei' ||
-        b.kennung === 'one-minute-paper';
-      const isSensibleText =
-        Boolean(currentRawText) &&
-        /(?:cybermobbing|mobbing|sexu(?:al|ell)|verhütung|schamfrei|geschützt[a-zäöüß]*\s+(?:raum|atmosphäre)|anonymisier|gewalt|missbrauch|diskriminier|sucht|suizid)/i.test(
-          currentRawText
-        );
-      const isHazardChem =
-        Boolean(currentRawText) &&
-        /(?:knallgas|schwefelsäure|salzsäure|h2so4|bunsenbrenner|gefahrstoff|verätz|offene\s+flamme|giftig)/i.test(
-          currentRawText
-        );
-      const isUnsafeHazardRoom =
-        isHazardChem &&
-        /(?:ohne\s+abzug|ohne\s+schutzbrill|teppich|normalen?\s+klassenraum)/i.test(currentRawText);
-      const isMachineSafety =
-        Boolean(currentRawText) &&
-        /(?:arbeitssicherheit|formatkreissäge|kreissäge|sicherheitsunterweisung|unfallverhütung|gefahrenunterweisung)/i.test(
-          currentRawText
-        );
-      const isHearingOrAcoustics =
-        Boolean(currentRawText) &&
-        /(?:hörbeeinträchtig|schwerhörig|gehörlos|hörgerät|ci-träger|schlechte[a-zäöüß]*\s+(?:raum)?akustik|akustik\s+(?:im\s+raum\s+)?(?:schlecht|schwierig|hallig))/i.test(
-          currentRawText
-        );
-      const isNoPcContext =
-        a.maxTechnik === 'keine' ||
-        (Boolean(currentRawText) &&
-          /\b(?:kein(?:en|er|e)?\s+(?:pc|computer|rechner|laptop|tablet|ipad)|ohne\s+(?:pc|computer|rechner|laptop|tablet|ipad|geräte))\b/i.test(
-            currentRawText
-          ));
-      const isCodingTopic =
-        Boolean(currentRawText) &&
-        /\b(?:programmier\w*|scratch|python|java(?:script)?|typescript|html|css|code|coding|algorithm\w*|sql|schleifen\s+und\s+bedingungen)\b/i.test(
-          currentRawText
-        );
-      const isMediaProdRequested =
-        Boolean(currentRawText) &&
-        /\b(?:podcast\w*|audio\w*|film\w*|video\w*|erklärvideo\w*|stop[- ]?motion|medienproduktion|verton\w*|drehbuch)\b/i.test(
-          currentRawText
-        );
-      const isDazOrLowLit =
-        Boolean(currentRawText) &&
-        /(?:\bdaz\b|alphabetisier|geringe[a-zäöüß]*\s+schreib|kaum\s+alphabet|\ba1\b|\ba2\b|\bb1\b|integrationskurs)/i.test(
-          currentRawText
-        );
-      const isLowLitStrict =
-        Boolean(currentRawText) &&
-        /(?:kaum\s+alphabet|nicht\s+alphabet|analphabet|\ba1\b|förderschule\s+(?:lernen|geistige)|einfache[a-zäöüß]*\s+sprache|leseproblem|leseschwierig|stark[a-zäöüß]*\s+lrs)/i.test(
-          currentRawText
-        );
-      const isKreativRequested =
-        list(a.ansatz).includes('kreativ') ||
-        /(?:kreativ|ideen|brainstorm|erfind|innovativ|design[- ]?thinking|assoziation|lösungsideen)/i.test(currentRawText);
-      const isTestRequested =
-        Boolean(checkStepId) ||
-        /(?:\btest\b|klausur|prüfung|benot|leistungsnachweis|klassenarbeit|\bquiz\b|abfrage|lernkontrolle)/i.test(currentRawText);
-      const isPracticalMotorContext =
-        currentArea === 'sport' ||
-        currentArea === 'aesthetik' ||
-        (step.wissensart || []).includes('psychomotorik') ||
-        /(?:werkstatt|werkraum|lehrküche|kochkurs|kochen|backen|pflege|kinästhetik|blutdruck|löten|sägen|drehen|fräsen|bewegung|sport|fahrrad|schwimmen|tanzen|turnen|handwerk|labor|mikroskop|instrument|singen|zeichnen|malen|nähen)/i.test(
-          currentRawText
-        );
-      const isKlasse1 =
-        a.bildungsstufe === 'primar' && /(?:1\.\s*klasse|klasse\s*1\b|erstklässler)/i.test(currentRawText);
-      const isKlasse12 =
-        isKlasse1 || (a.bildungsstufe === 'primar' && /(?:2\.\s*klasse|klasse\s*2\b|zweitklässler)/i.test(currentRawText));
-      const isOpinionOrControversy =
-        Boolean(currentRawText) &&
-        /(?:meinung|position|kontrovers|dilemma|ethik|ethisch|debatte|diskutier|streitfrage|urteilsbildung|werte|haltung|pro[- ]?und[- ]?contra|politik|moral|gerechtigkeit|verantwortung|bewert|kritisch\s+(?:reflektier|beurteil|diskutier))/i.test(
-          currentRawText
-        );
-      const isTheoreticalBusinessOrEthics =
-        Boolean(currentRawText) &&
-        /(?:buchungssätz|rechnungswesen|bilanz|arbeitsrecht|wiso|ethik|ethisch|dilemma|freiheitsentziehend|bwl|vwl|recht|gesetz|vertrag|kalkulation|kostenrechnung)/i.test(
-          currentRawText
-        );
-      const phaseAndContextPenalty = (b: Baustein) => {
-        if (used.has(b.kennung)) return 3.2;
-        if (currentMentions.has(b.kennung)) return 0;
-        let p = 0;
-        // 0. Prevent Primar-only methods (ungeeignetBeiStufe: ['sek1']) from leaking into Sek I
-        if (a.bildungsstufe === 'sek1' && (b.ungeeignetBeiStufe || []).includes('sek1')) {
-          p += 4.0;
-        }
-        // 1. Warm-ups / daily reviews only at opening (idx === 0); closing-only feedback/exit tools only at closing (idx === last)
-        if (idx > 0 && isWarmup(b)) p += 3.0;
-        if (idx < steps.length - 1 && isClosingOnly(b)) p += 3.0;
-        // 2. Public positioning / opinion-barometer methods: only for opinion/controversy topics, never Kl. 1-2 or sensitive/safety topics
-        if ((isSensibleText || isHazardChem || isMachineSafety) && (b.kennung === 'ampelspiel' || b.kennung === 'positionslinie' || b.kennung === 'vier-ecken-methode')) {
-          p += 3.5;
-        }
-        if (
-          (b.kennung === 'positionslinie' || b.kennung === 'vier-ecken-methode') &&
-          (isKlasse12 || !isOpinionOrControversy)
-        ) {
-          p += 3.2;
-        }
-        // 2b. Kl. 1-2 age-appropriateness
-        if (isKlasse12 && (b.kennung === 'aktives-zuhoeren' || b.kennung === 'text-exzerpieren')) {
-          p += 3.2;
-        }
-        // Avoid stacking redundant modeling-fading, discovery, or self-assessment-rubric blocks in one lesson
-        if (
-          (b.kennung === 'loesungsbeispiele' && used.has('gradual-release')) ||
-          (b.kennung === 'gradual-release' && used.has('loesungsbeispiele')) ||
-          (b.kennung === 'induktives-entdecken' && used.has('entdeckendes-lernen')) ||
-          (b.kennung === 'entdeckendes-lernen' && used.has('induktives-entdecken'))
-        ) {
-          p += 3.5;
-        }
-        const RUBRIC_FAMILY = new Set(['kompetenzraster-diagnose', 'kriteriales-rubric', 'selbstevaluation-bogen']);
-        if (RUBRIC_FAMILY.has(b.kennung) && [...used].some((k) => RUBRIC_FAMILY.has(k))) {
-          p += 3.5;
-        }
-        if (a.bildungsstufe === 'primar' && (b.kennung === 'egg-race' || b.kennung === 'case-based-learning')) {
-          p += 3.2;
-        }
-        if (
-          a.bildungsstufe === 'sek1' &&
-          /(?:5\.\s*klasse|klasse\s*5\b|6\.\s*klasse|klasse\s*6\b)/i.test(currentRawText) &&
-          b.kennung === 'case-based-learning'
-        ) {
-          p += 3.2;
-        }
-        // 3. Age-appropriateness driven by taxonomy metadata (ungeeignetBeiStufe) for Sek II / Beruf / HS / EB
-        if (
-          (a.bildungsstufe === 'sek2' ||
-            a.bildungsstufe === 'berufsbildung' ||
-            a.bildungsstufe === 'hochschule' ||
-            a.bildungsstufe === 'erwachsenenbildung') &&
-          ((b.ungeeignetBeiStufe || []).includes('hochschule') || (b.ungeeignetBeiStufe || []).includes('erwachsenenbildung'))
-        ) {
-          p += 3.0;
-        }
-        // 3b. School-oriented methods avoided in higher education & adult education unless explicitly requested
-        if (
-          (a.bildungsstufe === 'hochschule' || a.bildungsstufe === 'erwachsenenbildung') &&
-          (b.kennung === 'mystery-methode' ||
-            b.kennung === 'concept-cartoon' ||
-            b.kennung === 'lernplakat' ||
-            b.kennung === 'aktuelle-stunde' ||
-            b.kennung === 'zwei-sterne-ein-wunsch' ||
-            b.kennung === 'fuenf-finger-feedback')
-        ) {
-          p += 3.2;
-        }
-        // 3c. Scientific poster-session is Sek II / Hochschule, not Primar / Sek I
-        if (
-          (a.bildungsstufe === 'primar' || a.bildungsstufe === 'sek1') &&
-          b.kennung === 'poster-session'
-        ) {
-          p += 3.2;
-        }
-        // 4. Taxonomy-driven creativity / async-multiday / summative-test / motor-vs-cognitive / literacy gates
-        if (
-          !isKreativRequested &&
-          (b.ansatz || []).includes('kreativ') &&
-          !(b.fachbereich || []).includes('aesthetik')
-        ) {
-          p += 3.2;
-        }
-        if (
-          totalBudget != null &&
-          totalBudget <= 120 &&
-          ((b.termineMin ?? 1) >= 2 ||
-            ((b.raumzeit || []).includes('asynchron') && !(b.raumzeit || []).includes('synchron')))
-        ) {
-          p += 3.5;
-        }
-        if (
-          !isPracticalMotorContext &&
-          (b.aufgabe || []).includes('psychomotorik') &&
-          !(b.fachbereich || []).includes('uebergreifend')
-        ) {
-          p += 3.5;
-        }
-        if (
-          isPracticalMotorContext &&
-          /(?:kochkurs|lehrküche|kochen|backen|sport|schwimmen|werkstatt|handwerk|fahrrad)/i.test(currentRawText) &&
-          (b.ansatz || []).includes('diskurs') &&
-          !(b.aufgabe || []).includes('psychomotorik') &&
-          !b.lernfunktion.includes('anwendung')
-        ) {
-          p += 3.2;
-        }
-        if (!isTestRequested && (b.feedback || []).includes('summativ')) {
-          p += 3.2;
-        }
-        if (isKlasse1 && ((b.lernfunktion[0] === 'diagnose' && b.dauerMin >= 15) || ((b.schriftbedarf || []).includes('liest') && (b.schriftbedarf || []).includes('schreibt')))) {
-          p += 3.2;
-        }
-        if (
-          isDazOrLowLit &&
-          (b.schriftbedarf || []).includes('liest') &&
-          (b.schriftbedarf || []).includes('schreibt') &&
-          b.dauerMin >= 15
-        ) {
-          p += 3.2;
-        }
-        if (
-          isLowLitStrict &&
-          (((b.schriftbedarf || []).includes('schreibt') && b.dauerMin >= 15) ||
-            b.kennung === 'kooperatives-skript' ||
-            b.kennung === 'text-exzerpieren')
-        ) {
-          p += 3.2;
-        }
-        // 4b. Inclusion (hearing/acoustics), room/PC constraints, media-production & multi-step macro-method budget guard
-        if (
-          (b.kennung === 'stop-motion-erklaerfilm' ||
-            b.kennung === 'podcast-produktion' ||
-            b.kennung === 'erklaervideo') &&
-          (!isMediaProdRequested || isNoPcContext)
-        ) {
-          p += 3.5;
-        }
-        if (
-          isHearingOrAcoustics &&
-          (darbietung(b) ||
-            b.kennung === 'vortrag-prompts' ||
-            b.kennung === 'lehrervortrag' ||
-            b.kennung === 'vorlesung-klassisch' ||
-            b.kennung === 'impulsreferat')
-        ) {
-          p += 3.5;
-        }
-        if (
-          totalBudget != null &&
-          steps.length >= 2 &&
-          b.dauerMin > Math.round(totalBudget * 0.75)
-        ) {
-          p += 3.5;
-        }
-        if (
-          isNoPcContext &&
-          (b.fachausstattungArt === 'rechner' || b.kennung === 'pair-programming')
-        ) {
-          p += 3.5;
-        }
-        // Never select digital polling or AI/internet tools when no tech/devices were requested or offline is assumed
-        if (
-          (!currentTechAsked || isNoPcContext || Boolean(a.ohneInternet)) &&
-          (b.kennung === 'live-abstimmung' || Boolean(b.internet) || (b.ansatz || []).includes('digital-ki'))
-        ) {
-          p += 3.5;
-        }
-        // Motor/performance demonstration methods should not fire in purely theoretical business/law/ethics lessons
-        if (
-          isTheoreticalBusinessOrEthics &&
-          (b.kennung === 'vorfuehrung-rueckmeldung' || b.kennung === 'demonstration-nachmachen')
-        ) {
-          p += 3.5;
-        }
-        if (b.kennung === 'pair-programming' && !isCodingTopic) {
-          p += 3.2;
-        }
-        if (
-          a.raum === 'computerraum' &&
-          !isNoPcContext &&
-          isCodingTopic &&
-          (b.kennung === 'lernplakat' || b.kennung === 'poster-session')
-        ) {
-          p += 3.2;
-        }
-        // Avoid stacking two gallery-walk family methods in one session
-        const GALLERY_FAMILY = new Set(['galeriemethode', 'lernprodukt-galerie', 'museumsgang']);
-        if (GALLERY_FAMILY.has(b.kennung) && [...used].some((k) => GALLERY_FAMILY.has(k))) {
-          p += 3.5;
-        }
-        // 5. Safety & specialist-context guards
-        if (isHazardChem && b.kennung === 'freihandexperiment') p += 4.0;
-        if (
-          isUnsafeHazardRoom &&
-          (b.kennung === 'entdeckendes-lernen' ||
-            b.kennung === 'experiment' ||
-            b.kennung === 'forschungszirkel')
-        ) {
-          p += 4.0;
-        }
-        if (isMachineSafety && b.kennung === 'peer-tutoring') {
-          p += 3.2;
-        }
-        if (
-          (b.fachbereich || []).length === 1 &&
-          b.fachbereich![0] === 'nawi-technik' &&
-          currentArea !== 'nawi-technik' &&
-          !/(?:experiment|versuch|physik|chemie|biologie|sachunterricht|naturwissenschaft|labor|mikroskop)/i.test(currentRawText)
-        ) {
-          p += 3.5;
-        }
-        if (
-          (b.fachbereich || []).length === 1 &&
-          b.fachbereich![0] === 'aesthetik' &&
-          currentArea !== 'aesthetik' &&
-          !/(?:kunst|musik|theater|darstellend|malen|zeichnen|rhythmus|singen|instrument|gestalt|tanz|choreografie|plakat|bildanalyse)/i.test(
-            currentRawText
-          )
-        ) {
-          p += 3.5;
-        }
-        if (
-          b.kennung === 'demonstration-nachmachen' &&
-          currentArea === 'aesthetik' &&
-          /(?:zeichnen|bildanalyse|skizze|perspektive|malerei|expressionismus|kunst)/i.test(currentRawText) &&
-          !/(?:tanz|bewegung|theater|darstellend|sport)/i.test(currentRawText)
-        ) {
-          p += 3.2;
-        }
-        if (
-          b.kennung === 'gestaltungsaufgabe-gruppen' &&
-          /(?:zentralperspektive|konstruktion|geodreieck|lineal|perspektive\s+zeichnen)/i.test(currentRawText)
-        ) {
-          p += 3.0;
-        }
-        if (
-          (b.kennung === 'forumtheater' || b.kennung === 'stegreiftheater' || b.kennung === 'standbild') &&
-          !/(?:theater|darstellend|bühne|szene|szenisch|rollenspiel|ballade|drama|schauspiel)/i.test(currentRawText)
-        ) {
-          p += 3.5;
-        }
-        if (
-          (b.kennung === 'karikatur-bildanalyse' || b.kennung === 'karikaturenanalyse') &&
-          !/(?:karikatur|satire|cartoon|bildanalyse|plakat)/i.test(currentRawText)
-        ) {
-          p += 3.0;
-        }
-        if (
-          (b.kennung === 'tandem-lernen' || b.kennung === 'tandem-sprachlernen') &&
-          (/(?:latein|altgriechisch)/i.test(currentRawText) ||
-            !/(?:tandem|zweisprachig|muttersprachl|austausch|sprachpartner)/i.test(currentRawText))
-        ) {
-          p += 3.0;
-        }
-        if (
-          (b.kennung === 'supervision-gruppe' || b.kennung === 'kollegiale-fallberatung') &&
-          !/(?:supervision|fallberatung|sozialarbeit|pflege|pädagogik|lehramt|therapie|coaching|beratung)/i.test(
-            currentRawText
-          )
-        ) {
-          p += 3.0;
-        }
-        if (
-          b.kennung === 'pro-contra-debatte' &&
-          !/(?:debatte|pro[- ]?und[- ]?contra|kontrovers|dilemma|streitfrage|position\s+beziehen|urteilsbildung|diskutier|erörter)/i.test(
-            currentRawText
-          )
-        ) {
-          p += 3.2;
-        }
-        // 6. Never stack two plenary instructor-led acquisition blocks in one session (pure taxonomy check)
-        const isPlenaryInstruktion = (ub: Baustein) =>
-          darbietung(ub) ||
-          ((ub.ansatz || []).includes('instruktion') &&
-            ub.lernfunktion.includes('erwerb') &&
-            (ub.interaktion || []).includes('plenum-lehrergeleitet'));
-        const hasPlenaryInstruktionAlready = [...used].some((k) => {
-          const ub = blocks.get(k);
-          return Boolean(ub && isPlenaryInstruktion(ub));
-        });
-        if (hasPlenaryInstruktionAlready && isPlenaryInstruktion(b)) {
-          p += 3.5;
-        }
-        return p;
+      // Context malus (FMT 4.1): rule knowledge as data (kontextmalus.ts, situation signals in data/vocab.json).
+      const signale = leseSignale({
+        text: currentRawText,
+        felder: a as Record<string, unknown>,
+        bereich: currentArea,
+        kettePruefung: Boolean(checkStepId),
+        technikNichtGefragt: !currentTechAsked,
+        schrittWissensart: step.wissensart || []
+      });
+      const malusKontext: MalusKontext = {
+        bildungsstufe: String(a.bildungsstufe || ''),
+        ohneInternet: Boolean(a.ohneInternet),
+        idx,
+        schritte: steps.length,
+        verwendet: used,
+        genannt: currentMentions,
+        bausteine: blocks,
+        signale,
+        budget: totalBudget,
+        bereich: currentArea,
+        darbietung,
+        werte: regelwerte
       };
+      const phaseAndContextPenalty = (b: Baustein) => kontextMalus(b, malusKontext);
       const fremdVorab = (b: Baustein) =>
         Boolean(currentArea) &&
         !currentMentions.has(b.kennung) &&
@@ -3607,9 +3261,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         })
       );
       // Equipment counts as "asked for" when the request states it, wants digital methods, runs online, or uses a PC room.
-      const explicitNoPc = /\b(?:kein(?:en|er|e)?\s+(?:pc|computer|rechner|laptop|tablet|ipad)|ohne\s+(?:pc|computer|rechner|laptop|tablet|ipad|geräte))\b/i.test(
-        currentRawText
-      );
+      const explicitNoPc = leseSignale({
+        text: currentRawText,
+        felder: {},
+        bereich: '',
+        kettePruefung: false,
+        technikNichtGefragt: false,
+        schrittWissensart: []
+      }).gilt('kein-pc-text');
       currentTechAsked =
         given(a.maxTechnik) ||
         Boolean(a.ohneInternet) ||

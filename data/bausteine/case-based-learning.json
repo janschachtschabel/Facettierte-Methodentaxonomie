@@ -104,6 +104,7 @@
       "grundlage": "S"
     }
   },
+  "mindestKlasse": 7,
   "dauerMin": 35,
   "dauerMax": 90,
   "gruppeMin": 6,

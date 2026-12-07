@@ -560,6 +560,15 @@
         "merkmal": "F31",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "schrift-gering",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Kooperatives Skript und Exzerpieren nicht bei sehr geringer Schriftsprache (+3.2)."
     }
   ],
   "komposition": {

@@ -101,6 +101,10 @@
       "grundlage": "S"
     }
   },
+  "anlassUnpassend": [
+    "programmieren-im-rechnerraum"
+  ],
+  "mindestKlasse": 11,
   "dauerMin": 45,
   "dauerMax": 90,
   "gruppeMin": 2,

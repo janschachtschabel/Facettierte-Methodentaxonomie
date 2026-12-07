@@ -1121,19 +1121,22 @@
           "id": "primar",
           "label": "Primarstufe",
           "rang": 1,
-          "closeMatch": "http://w3id.org/openeduhub/vocabs/educationalContext/grundschule"
+          "closeMatch": "http://w3id.org/openeduhub/vocabs/educationalContext/grundschule",
+          "klasseBis": 4
         },
         {
           "id": "sek1",
           "label": "Sekundarstufe I",
           "rang": 2,
-          "closeMatch": "http://w3id.org/openeduhub/vocabs/educationalContext/sekundarstufe_1"
+          "closeMatch": "http://w3id.org/openeduhub/vocabs/educationalContext/sekundarstufe_1",
+          "klasseBis": 10
         },
         {
           "id": "sek2",
           "label": "Sekundarstufe II",
           "rang": 3,
-          "closeMatch": "http://w3id.org/openeduhub/vocabs/educationalContext/sekundarstufe_2"
+          "closeMatch": "http://w3id.org/openeduhub/vocabs/educationalContext/sekundarstufe_2",
+          "klasseBis": 13
         },
         {
           "id": "berufsbildung",
@@ -1860,6 +1863,434 @@
           "beschreibung": "Umfassende Forschungskompetenz und Entwicklung neuer Erkenntnisse (z. B. Promotion)"
         }
       ]
+    },
+    {
+      "id": "einsatzposition",
+      "titel": "Einsatzposition",
+      "beschreibung": "Bedarf (FMT 4.1): Stelle im Ablauf, an der die Methode allein passt. Eine Methode für den Einstieg verliert an späterer Stelle, eine Methode für den Abschluss davor.",
+      "werte": [
+        {
+          "id": "einstieg",
+          "label": "Nur zur Eröffnung",
+          "definition": "Aufwärmen oder tägliche Wiederholung: eröffnet eine Einheit.",
+          "gewicht": 3.0
+        },
+        {
+          "id": "abschluss",
+          "label": "Nur zum Abschluss",
+          "definition": "Rückmeldung oder Ausstieg am Ende einer Einheit.",
+          "gewicht": 3.0
+        }
+      ]
+    },
+    {
+      "id": "exposition",
+      "titel": "Öffentliche Exposition",
+      "beschreibung": "Bauweise (FMT 4.1, FMT 3.0 F11): Lernende legen in der Methode etwas vor der Gruppe offen. Gesperrt bei den genannten Situationssignalen.",
+      "werte": [
+        {
+          "id": "positionierung",
+          "label": "Sichtbare Positionierung",
+          "definition": "Lernende beziehen sichtbar Position im Raum oder per Karte.",
+          "gesperrtBei": [
+            "sensibel",
+            "gefahrstoff",
+            "maschinensicherheit"
+          ],
+          "gewicht": 3.5
+        }
+      ]
+    },
+    {
+      "id": "methodenfamilie",
+      "titel": "Methodenfamilie",
+      "beschreibung": "Einordnung (FMT 4.1): Methoden derselben Familie leisten dasselbe; eine Einheit enthält höchstens eine davon.",
+      "werte": [
+        {
+          "id": "modellieren-ausblenden",
+          "label": "Modellieren und Ausblenden",
+          "definition": "Lösungsbeispiele und schrittweise Übergabe der Verantwortung.",
+          "gewicht": 3.5
+        },
+        {
+          "id": "entdecken-induktiv",
+          "label": "Entdeckendes Erschließen",
+          "definition": "Regel oder Konzept aus Beispielen selbst erschließen.",
+          "gewicht": 3.5
+        },
+        {
+          "id": "kriterienraster",
+          "label": "Kriterienraster und Selbsteinschätzung",
+          "definition": "Kompetenzraster, Rubrik oder Selbstevaluationsbogen.",
+          "gewicht": 3.5
+        },
+        {
+          "id": "galerie",
+          "label": "Galerie",
+          "definition": "Ergebnisse werden im Rundgang betrachtet und kommentiert.",
+          "gewicht": 3.5
+        }
+      ]
+    },
+    {
+      "id": "kanal",
+      "titel": "Kanal",
+      "beschreibung": "Bauweise (FMT 4.1, FMT 3.0 F25): Kanal, über den die Methode Information überwiegend zugänglich macht. Gesperrt bei den genannten Situationssignalen; keine Lernstilannahme.",
+      "werte": [
+        {
+          "id": "visuell",
+          "label": "Visuell",
+          "definition": "Information überwiegend über das Sehen."
+        },
+        {
+          "id": "auditiv",
+          "label": "Auditiv",
+          "definition": "Information überwiegend über das Hören (Vortrag, Erzählung).",
+          "gesperrtBei": [
+            "hoerbeeintraechtigung"
+          ],
+          "gewicht": 3.5
+        },
+        {
+          "id": "taktil",
+          "label": "Taktil",
+          "definition": "Information überwiegend über Tasten und Hantieren."
+        }
+      ]
+    },
+    {
+      "id": "geraetearbeit",
+      "titel": "Gerätearbeit der Lernenden",
+      "beschreibung": "Bedarf (FMT 4.1): Die Lernenden arbeiten selbst an Geräten. Gesperrt bei den genannten Situationssignalen.",
+      "werte": [
+        {
+          "id": "rechnerarbeit",
+          "label": "Arbeit am Rechner",
+          "definition": "Lernende arbeiten am Rechner (z. B. Programmieren).",
+          "gesperrtBei": [
+            "kein-pc"
+          ],
+          "gewicht": 3.5
+        },
+        {
+          "id": "medienproduktion",
+          "label": "Medienproduktion",
+          "definition": "Lernende produzieren Audio oder Video mit Geräten.",
+          "gesperrtBei": [
+            "kein-pc"
+          ],
+          "gewicht": 3.5
+        },
+        {
+          "id": "online-werkzeug",
+          "label": "Online-Werkzeug",
+          "definition": "Lernende nutzen ein Online-Werkzeug auf eigenen Geräten (z. B. Live-Abstimmung).",
+          "gesperrtBei": [
+            "technik-nicht-gefragt",
+            "kein-pc",
+            "ohne-internet"
+          ],
+          "gewicht": 3.5
+        }
+      ]
+    },
+    {
+      "id": "situationssignal",
+      "titel": "Situationssignal",
+      "beschreibung": "Szenario (FMT 4.1): Merkmal der Anfrage, das der Kern aus Text und Feldern liest. Muster gelten für den gefalteten Text (Kleinbuchstaben, ohne Umlaute). Methoden verweisen darauf über anlass (braucht das Signal) und anlassUnpassend (meidet es); gewicht ist der Malus.",
+      "werte": [
+        {
+          "id": "sensibel",
+          "label": "Sensibles Thema",
+          "definition": "Thema mit Schutzbedarf (Mobbing, Sexualität, Gewalt, Sucht, Diskriminierung): keine öffentliche Positionierung.",
+          "muster": "(?:cybermobbing|mobbing|sexu(?:al|ell)|verhütung|schamfrei|geschützt[a-zäöüß]*\\s+(?:raum|atmosphäre)|anonymisier|gewalt|missbrauch|diskriminier|sucht|suizid)"
+        },
+        {
+          "id": "gefahrstoff",
+          "label": "Gefahrstoffe oder offene Flamme",
+          "definition": "Die Stunde arbeitet mit Gefahrstoffen, Säuren oder offener Flamme.",
+          "muster": "(?:knallgas|schwefelsäure|salzsäure|h2so4|bunsenbrenner|gefahrstoff|verätz|offene\\s+flamme|giftig)",
+          "gewicht": 4.0
+        },
+        {
+          "id": "gefahrstoff-ungeschuetzt",
+          "label": "Gefahrstoffe ohne Schutzausstattung",
+          "definition": "Gefahrstoffe in einem Raum ohne Abzug oder Schutzbrillen.",
+          "alle": [
+            "gefahrstoff"
+          ],
+          "muster": "(?:ohne\\s+abzug|ohne\\s+schutzbrill|teppich|normalen?\\s+klassenraum)",
+          "gewicht": 4.0
+        },
+        {
+          "id": "maschinensicherheit",
+          "label": "Maschinen- und Arbeitssicherheit",
+          "definition": "Sicherheitsunterweisung an Maschinen; die Anleitung bleibt bei der Fachkraft.",
+          "muster": "(?:arbeitssicherheit|formatkreissäge|kreissäge|sicherheitsunterweisung|unfallverhütung|gefahrenunterweisung)",
+          "gewicht": 3.2
+        },
+        {
+          "id": "hoerbeeintraechtigung",
+          "label": "Hörbeeinträchtigung oder schlechte Akustik",
+          "definition": "Lernende mit Hörbeeinträchtigung oder ein halliger Raum: rein auditive Darbietung meiden.",
+          "muster": "(?:hörbeeinträchtig|schwerhörig|gehörlos|hörgerät|ci-träger|schlechte[a-zäöüß]*\\s+(?:raum)?akustik|akustik\\s+(?:im\\s+raum\\s+)?(?:schlecht|schwierig|hallig))"
+        },
+        {
+          "id": "kein-pc-text",
+          "label": "Keine Rechner (im Text)",
+          "definition": "Der Text schließt Rechner, Laptops oder Tablets aus.",
+          "muster": "\\b(?:kein(?:en|er|e)?\\s+(?:pc|computer|rechner|laptop|tablet|ipad)|ohne\\s+(?:pc|computer|rechner|laptop|tablet|ipad|geräte))\\b"
+        },
+        {
+          "id": "kein-pc",
+          "label": "Keine Rechner",
+          "definition": "Für die Lernenden stehen keine Rechner zur Verfügung.",
+          "oder": [
+            {
+              "feld": {
+                "maxTechnik": "keine"
+              }
+            },
+            {
+              "alle": [
+                "kein-pc-text"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ohne-internet",
+          "label": "Ohne Internet",
+          "definition": "Die Anfrage schließt Internet aus.",
+          "oder": [
+            {
+              "feld": {
+                "ohneInternet": true
+              }
+            }
+          ]
+        },
+        {
+          "id": "technik-nicht-gefragt",
+          "label": "Technik nicht erwähnt",
+          "definition": "Die Anfrage nennt weder Geräte noch digitale Arbeit.",
+          "zustand": "technikNichtGefragt"
+        },
+        {
+          "id": "programmieren",
+          "label": "Programmieren",
+          "definition": "Das Thema ist Programmieren oder Code.",
+          "muster": "\\b(?:programmier\\w*|scratch|python|java(?:script)?|typescript|html|css|code|coding|algorithm\\w*|sql|schleifen\\s+und\\s+bedingungen)\\b",
+          "gewicht": 3.2
+        },
+        {
+          "id": "programmieren-im-rechnerraum",
+          "label": "Programmieren im Rechnerraum",
+          "definition": "Programmieren im Computerraum mit Rechnern: Plakat- und Posterarbeit passt nicht.",
+          "raum": [
+            "computerraum"
+          ],
+          "alle": [
+            "programmieren"
+          ],
+          "keins": [
+            "kein-pc"
+          ],
+          "gewicht": 3.2
+        },
+        {
+          "id": "medienproduktion",
+          "label": "Medienproduktion gewünscht",
+          "definition": "Die Anfrage nennt ein Medienprodukt (Podcast, Film, Erklärvideo).",
+          "muster": "\\b(?:podcast\\w*|audio\\w*|film\\w*|video\\w*|erklärvideo\\w*|stop[- ]?motion|medienproduktion|verton\\w*|drehbuch)\\b",
+          "gewicht": 3.5
+        },
+        {
+          "id": "daz-schrift",
+          "label": "DaZ oder geringe Schriftsprache",
+          "definition": "Lernende mit Deutsch als Zweitsprache oder geringer Schreibkompetenz.",
+          "muster": "(?:\\bdaz\\b|alphabetisier|geringe[a-zäöüß]*\\s+schreib|kaum\\s+alphabet|\\ba1\\b|\\ba2\\b|\\bb1\\b|integrationskurs)"
+        },
+        {
+          "id": "schrift-gering",
+          "label": "Sehr geringe Schriftsprache",
+          "definition": "Kaum alphabetisiert, einfache Sprache oder starke Leseschwierigkeiten.",
+          "muster": "(?:kaum\\s+alphabet|nicht\\s+alphabet|analphabet|\\ba1\\b|förderschule\\s+(?:lernen|geistige)|einfache[a-zäöüß]*\\s+sprache|leseproblem|leseschwierig|stark[a-zäöüß]*\\s+lrs)",
+          "gewicht": 3.2
+        },
+        {
+          "id": "kreativ",
+          "label": "Ideenfindung gewünscht",
+          "definition": "Die Anfrage verlangt Ideen, Kreativität oder Erfindung.",
+          "oder": [
+            {
+              "feld": {
+                "ansatz": "kreativ"
+              }
+            },
+            {
+              "muster": "(?:kreativ|ideen|brainstorm|erfind|innovativ|design[- ]?thinking|assoziation|lösungsideen)"
+            }
+          ]
+        },
+        {
+          "id": "test",
+          "label": "Leistungsüberprüfung",
+          "definition": "Die Stunde enthält eine Prüfung, einen Test oder eine Benotung.",
+          "oder": [
+            {
+              "zustand": "kettePruefung"
+            },
+            {
+              "muster": "(?:\\btest\\b|klausur|prüfung|benot|leistungsnachweis|klassenarbeit|\\bquiz\\b|abfrage|lernkontrolle)"
+            }
+          ]
+        },
+        {
+          "id": "praktisch-motorisch",
+          "label": "Praktischer oder motorischer Kontext",
+          "definition": "Sport, Ästhetik, ein psychomotorischer Schritt oder praktisches Arbeiten.",
+          "oder": [
+            {
+              "bereich": [
+                "sport",
+                "aesthetik"
+              ]
+            },
+            {
+              "schrittWissensart": "psychomotorik"
+            },
+            {
+              "muster": "(?:werkstatt|werkraum|lehrküche|kochkurs|kochen|backen|pflege|kinästhetik|blutdruck|löten|sägen|drehen|fräsen|bewegung|sport|fahrrad|schwimmen|tanzen|turnen|handwerk|labor|mikroskop|instrument|singen|zeichnen|malen|nähen)"
+            }
+          ]
+        },
+        {
+          "id": "praxis-handwerk",
+          "label": "Handwerk, Küche oder Sport",
+          "definition": "Praktische Stunde in Küche, Werkstatt oder Sport: reine Diskursmethoden passen nicht.",
+          "alle": [
+            "praktisch-motorisch"
+          ],
+          "muster": "(?:kochkurs|lehrküche|kochen|backen|sport|schwimmen|werkstatt|handwerk|fahrrad)"
+        },
+        {
+          "id": "klasse-1",
+          "label": "Klasse 1",
+          "definition": "Erste Klasse der Primarstufe.",
+          "stufe": [
+            "primar"
+          ],
+          "muster": "(?:1\\.\\s*klasse|klasse\\s*1\\b|erstklässler)",
+          "klasse": 1
+        },
+        {
+          "id": "klasse-2",
+          "label": "Klasse 2",
+          "definition": "Zweite Klasse der Primarstufe.",
+          "stufe": [
+            "primar"
+          ],
+          "muster": "(?:2\\.\\s*klasse|klasse\\s*2\\b|zweitklässler)",
+          "klasse": 2
+        },
+        {
+          "id": "klasse-5-6",
+          "label": "Klasse 5 oder 6",
+          "definition": "Erste Jahrgänge der Sekundarstufe I.",
+          "stufe": [
+            "sek1"
+          ],
+          "muster": "(?:5\\.\\s*klasse|klasse\\s*5\\b|6\\.\\s*klasse|klasse\\s*6\\b)",
+          "klasse": 5
+        },
+        {
+          "id": "kontroverse",
+          "label": "Kontroverse oder Meinungsfrage",
+          "definition": "Das Thema verlangt Positionen, Werturteile oder eine Debatte.",
+          "muster": "(?:meinung|position|kontrovers|dilemma|ethik|ethisch|debatte|diskutier|streitfrage|urteilsbildung|werte|haltung|pro[- ]?und[- ]?contra|politik|moral|gerechtigkeit|verantwortung|bewert|kritisch\\s+(?:reflektier|beurteil|diskutier))",
+          "gewicht": 3.2
+        },
+        {
+          "id": "theorie-wirtschaft-ethik",
+          "label": "Theorie in Wirtschaft, Recht oder Ethik",
+          "definition": "Rein theoretische Stunde (Rechnungswesen, Recht, Ethik): Vorführmethoden passen nicht.",
+          "muster": "(?:buchungssätz|rechnungswesen|bilanz|arbeitsrecht|wiso|ethik|ethisch|dilemma|freiheitsentziehend|bwl|vwl|recht|gesetz|vertrag|kalkulation|kostenrechnung)",
+          "gewicht": 3.5
+        },
+        {
+          "id": "fachanker-nawi-technik",
+          "label": "Naturwissenschaftlicher Anlass",
+          "definition": "Der Text nennt Experiment, Versuch oder ein naturwissenschaftliches Fach.",
+          "muster": "(?:experiment|versuch|physik|chemie|biologie|sachunterricht|naturwissenschaft|labor|mikroskop)"
+        },
+        {
+          "id": "fachanker-aesthetik",
+          "label": "Ästhetischer Anlass",
+          "definition": "Der Text nennt Kunst, Musik, Theater oder Gestaltung.",
+          "muster": "(?:kunst|musik|theater|darstellend|malen|zeichnen|rhythmus|singen|instrument|gestalt|tanz|choreografie|plakat|bildanalyse)"
+        },
+        {
+          "id": "zeichnen-ohne-bewegung",
+          "label": "Zeichnen ohne Bewegung",
+          "definition": "Bildnerische Stunde (Zeichnen, Bildanalyse) ohne Tanz, Theater oder Sport.",
+          "bereich": [
+            "aesthetik"
+          ],
+          "muster": "(?:zeichnen|bildanalyse|skizze|perspektive|malerei|expressionismus|kunst)",
+          "nichtMuster": "(?:tanz|bewegung|theater|darstellend|sport)",
+          "gewicht": 3.2
+        },
+        {
+          "id": "perspektivkonstruktion",
+          "label": "Konstruktives Zeichnen",
+          "definition": "Zentralperspektive oder Konstruktion mit Lineal und Geodreieck.",
+          "muster": "(?:zentralperspektive|konstruktion|geodreieck|lineal|perspektive\\s+zeichnen)",
+          "gewicht": 3.0
+        },
+        {
+          "id": "theater",
+          "label": "Theater oder Szene",
+          "definition": "Der Text nennt Theater, Szene oder Rollenspiel.",
+          "muster": "(?:theater|darstellend|bühne|szene|szenisch|rollenspiel|ballade|drama|schauspiel)",
+          "gewicht": 3.5
+        },
+        {
+          "id": "karikatur",
+          "label": "Karikatur oder Bildanalyse",
+          "definition": "Der Text nennt Karikatur, Satire oder Bildanalyse.",
+          "muster": "(?:karikatur|satire|cartoon|bildanalyse|plakat)",
+          "gewicht": 3.0
+        },
+        {
+          "id": "tandem",
+          "label": "Sprachtandem",
+          "definition": "Der Text nennt Tandem, Zweisprachigkeit oder Sprachpartner.",
+          "muster": "(?:tandem|zweisprachig|muttersprachl|austausch|sprachpartner)",
+          "gewicht": 3.0
+        },
+        {
+          "id": "latein",
+          "label": "Alte Sprache",
+          "definition": "Latein oder Altgriechisch: keine Sprechpartner im Tandem.",
+          "muster": "(?:latein|altgriechisch)",
+          "gewicht": 3.0
+        },
+        {
+          "id": "beratungskontext",
+          "label": "Beratungsberuf",
+          "definition": "Supervision, Fallberatung oder ein pädagogischer, pflegerischer, therapeutischer Beruf.",
+          "muster": "(?:supervision|fallberatung|sozialarbeit|pflege|pädagogik|lehramt|therapie|coaching|beratung)",
+          "gewicht": 3.0
+        },
+        {
+          "id": "debatte",
+          "label": "Debatte",
+          "definition": "Der Text nennt eine Debatte, Pro und Contra oder eine Streitfrage.",
+          "muster": "(?:debatte|pro[- ]?und[- ]?contra|kontrovers|dilemma|streitfrage|position\\s+beziehen|urteilsbildung|diskutier|erörter)",
+          "gewicht": 3.2
+        }
+      ]
     }
   ],
   "facetten": [
@@ -2404,6 +2835,96 @@
       "situation": [
         "lernzielniveau"
       ]
+    },
+    {
+      "feld": "einsatzposition",
+      "wfeld": "zeit",
+      "art": "bedarf",
+      "situation": [],
+      "wirkung": "ordnet",
+      "grundlage": "S"
+    },
+    {
+      "feld": "exposition",
+      "wfeld": "lernende",
+      "art": "bauweise",
+      "situation": [
+        "text"
+      ],
+      "wirkung": "ordnet",
+      "grundlage": "S"
+    },
+    {
+      "feld": "familie",
+      "wfeld": "methode",
+      "art": "einordnung",
+      "situation": [],
+      "wirkung": "ordnet",
+      "grundlage": "S"
+    },
+    {
+      "feld": "anlass",
+      "wfeld": "lerninhalte",
+      "art": "bedarf",
+      "situation": [
+        "text"
+      ],
+      "wirkung": "ordnet",
+      "grundlage": "S"
+    },
+    {
+      "feld": "anlassUnpassend",
+      "wfeld": "lerninhalte",
+      "art": "eignung",
+      "situation": [
+        "text",
+        "raum"
+      ],
+      "wirkung": "ordnet",
+      "grundlage": "S"
+    },
+    {
+      "feld": "kanal",
+      "wfeld": "medien",
+      "art": "bauweise",
+      "situation": [
+        "text"
+      ],
+      "wirkung": "ordnet",
+      "grundlage": "S"
+    },
+    {
+      "feld": "mindestKlasse",
+      "wfeld": "lernende",
+      "art": "eignung",
+      "situation": [
+        "bildungsstufe",
+        "text"
+      ],
+      "wirkung": "ordnet",
+      "grundlage": "S"
+    },
+    {
+      "feld": "schulgepraegt",
+      "wfeld": "lernende",
+      "art": "eignung",
+      "situation": [
+        "bildungsstufe"
+      ],
+      "wirkung": "ordnet",
+      "grundlage": "S"
+    },
+    {
+      "feld": "geraetearbeit",
+      "wfeld": "medien",
+      "art": "bedarf",
+      "situation": [
+        "maxTechnik",
+        "ohneInternet",
+        "text"
+      ],
+      "wirkung": "ordnet",
+      "grundlage": "S"
     }
   ],
   "wfelder": [

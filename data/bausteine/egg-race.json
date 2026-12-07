@@ -95,6 +95,7 @@
     "loesungsversuche",
     "transfer-gezeigt"
   ],
+  "mindestKlasse": 5,
   "dauerMin": 35,
   "dauerMax": 75,
   "gruppeMin": 6,

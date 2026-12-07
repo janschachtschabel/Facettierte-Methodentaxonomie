@@ -96,6 +96,9 @@
       "grundlage": "S"
     }
   },
+  "anlass": [
+    "debatte"
+  ],
   "dauerMin": 30,
   "dauerMax": 60,
   "gruppeMin": 6,

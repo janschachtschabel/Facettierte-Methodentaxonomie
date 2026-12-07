@@ -84,6 +84,7 @@
     "fehlvorstellungen-sichtbar",
     "vorwissen-aktiviert"
   ],
+  "schulgepraegt": true,
   "dauerMin": 5,
   "dauerMax": 12,
   "gruppeMin": 1,

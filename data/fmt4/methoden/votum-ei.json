@@ -471,6 +471,15 @@
         "merkmal": "F31",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "sequencing.position",
+      "wert": "abschluss",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "isClosingOnly: Ausstiegs- und Rückmeldemethoden nur an letzter Stelle (+3.0)."
     }
   ],
   "komposition": {

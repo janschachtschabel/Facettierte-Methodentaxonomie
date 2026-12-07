@@ -587,6 +587,15 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "beratungskontext",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Supervision und kollegiale Fallberatung nur in Beratungsberufen (+3.0)."
     }
   ],
   "komposition": {

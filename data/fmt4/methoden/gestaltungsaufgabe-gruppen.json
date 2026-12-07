@@ -579,6 +579,15 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "perspektivkonstruktion",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Keine offene Gestaltungsaufgabe bei konstruktivem Zeichnen (+3.0)."
     }
   ],
   "komposition": {

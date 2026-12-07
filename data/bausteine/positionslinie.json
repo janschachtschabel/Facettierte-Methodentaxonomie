@@ -86,6 +86,13 @@
     "vorwissen-aktiviert",
     "problem-erschlossen"
   ],
+  "exposition": [
+    "positionierung"
+  ],
+  "anlass": [
+    "kontroverse"
+  ],
+  "mindestKlasse": 3,
   "dauerMin": 8,
   "dauerMax": 15,
   "gruppeMin": 6,

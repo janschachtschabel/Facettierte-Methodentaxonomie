@@ -79,6 +79,44 @@ export interface VocabValue {
   lesart?: Record<string, string> | string;
   /** Begleitziel only: the name as it stands inside a sentence ("soziales Lernen"). */
   imSatz?: string;
+  /** Bildungsstufe only: highest school class of the level, used when the request names no class (FMT 4.1). */
+  klasseBis?: number;
+  /** Rule knowledge (FMT 4.1): malus of the context rule that uses this value. */
+  gewicht?: number;
+  /** Rule knowledge (FMT 4.1): situation signals that block a method carrying this value. */
+  gesperrtBei?: string[];
+}
+
+/**
+ * One condition of a situation signal (scheme situationssignal, FMT 4.1). All stated parts must hold.
+ * Patterns apply to the folded request text (lower case, no umlauts).
+ */
+export interface SignalBedingung {
+  muster?: string;
+  nichtMuster?: string;
+  /** Subject area of the lesson is one of these. */
+  bereich?: string[];
+  /** Room of the lesson is one of these. */
+  raum?: string[];
+  /** Education level of the request is one of these. */
+  stufe?: string[];
+  /** Request field equals the value (for list fields: contains it). */
+  feld?: Record<string, string | boolean | number>;
+  /** State of the matcher: a check step in the chain, or no equipment asked for. */
+  zustand?: 'kettePruefung' | 'technikNichtGefragt';
+  /** The chain step being filled carries this knowledge type. */
+  schrittWissensart?: string;
+  /** All of these signals hold. */
+  alle?: string[];
+  /** None of these signals holds. */
+  keins?: string[];
+}
+
+/** Value of the scheme situationssignal: a condition, optionally with alternatives (oder) and the class it implies. */
+export interface Situationssignal extends VocabValue, SignalBedingung {
+  oder?: SignalBedingung[];
+  /** School class the signal stands for (klasse-1, klasse-2, klasse-5-6). */
+  klasse?: number;
 }
 
 export interface VocabGroup {
@@ -402,6 +440,28 @@ export interface Baustein {
   /** Prior knowledge levels the method does not fit (replaces geeignetBeiVorwissen, removed with Tor D2). */
   ungeeignetBeiVorwissen?: string[];
   ungeeignetBeiStufe?: string[];
+  /*
+   * Rule knowledge (FMT 4.1): properties that E3-E8 kept as method ids in zuordnung.ts. Codes come from the schemes
+   * einsatzposition, exposition, methodenfamilie, situationssignal, kanal and geraetearbeit.
+   */
+  /** Only place in a sequence where the method fits (opening or closing). */
+  einsatzposition?: string[];
+  /** What learners expose in front of the group (e.g. a visible position). */
+  exposition?: string[];
+  /** Family of methods that do the same job; one per lesson. */
+  familie?: string[];
+  /** Situation signals the method needs (an occasion in the request), else it loses rank. */
+  anlass?: string[];
+  /** Situation signals under which the method does not fit. */
+  anlassUnpassend?: string[];
+  /** Channel through which the method mainly conveys information (FMT 3.0 F25). */
+  kanal?: string[];
+  /** Lowest school class the method suits. */
+  mindestKlasse?: number;
+  /** Shaped for school; loses rank in higher and adult education. */
+  schulgepraegt?: boolean;
+  /** Learners work on devices themselves. */
+  geraetearbeit?: string[];
   problem: string;
   durchfuehrung: string[];
   material: string[];

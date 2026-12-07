@@ -459,6 +459,15 @@
         "merkmal": "F51",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "representation.channel",
+      "wert": "auditiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Vortragsmethoden nicht bei Hörbeeinträchtigung oder schlechter Akustik (+3.5)."
     }
   ],
   "komposition": {

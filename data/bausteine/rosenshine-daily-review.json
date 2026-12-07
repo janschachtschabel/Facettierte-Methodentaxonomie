@@ -86,6 +86,9 @@
     "vorwissen-aktiviert",
     "lernstand-diagnostiziert"
   ],
+  "einsatzposition": [
+    "einstieg"
+  ],
   "dauerMin": 5,
   "dauerMax": 10,
   "gruppeMin": 2,

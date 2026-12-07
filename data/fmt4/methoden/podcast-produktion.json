@@ -597,6 +597,24 @@
         "merkmal": "F31",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "medienproduktion",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Medienproduktion nur, wenn ein Medienprodukt gewünscht ist (+3.5)."
+    },
+    {
+      "facette": "requirements.learner_devices",
+      "wert": "medienproduktion",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Medienproduktion nicht ohne Rechner (+3.5)."
     }
   ],
   "komposition": {

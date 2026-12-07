@@ -89,6 +89,9 @@
     "erstwissen-ungesichert",
     "prozedur-gelaeufig"
   ],
+  "familie": [
+    "modellieren-ausblenden"
+  ],
   "dauerMin": 25,
   "dauerMax": 60,
   "gruppeMin": 2,

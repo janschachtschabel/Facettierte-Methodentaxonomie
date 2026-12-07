@@ -567,6 +567,24 @@
         "merkmal": "F30",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "schrift-gering",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Kooperatives Skript und Exzerpieren nicht bei sehr geringer Schriftsprache (+3.2)."
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 3,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "isKlasse12: nicht in Klasse 1 und 2 (+3.2)."
     }
   ],
   "komposition": {

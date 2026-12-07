@@ -84,6 +84,9 @@
     "fehlvorstellungen-sichtbar",
     "lernstand-diagnostiziert"
   ],
+  "geraetearbeit": [
+    "online-werkzeug"
+  ],
   "dauerMin": 3,
   "dauerMax": 10,
   "gruppeMin": 15,

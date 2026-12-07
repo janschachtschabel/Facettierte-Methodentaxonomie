@@ -607,6 +607,24 @@
         "merkmal": "F52",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "programmieren",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Pair Programming nur bei einem Programmierthema (+3.2)."
+    },
+    {
+      "facette": "requirements.learner_devices",
+      "wert": "rechnerarbeit",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Pair Programming nicht ohne Rechner (+3.5)."
     }
   ],
   "komposition": {

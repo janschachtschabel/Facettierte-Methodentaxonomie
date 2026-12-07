@@ -91,6 +91,9 @@
     "wissen-konsolidiert",
     "prozedur-gelaeufig"
   ],
+  "anlassUnpassend": [
+    "maschinensicherheit"
+  ],
   "dauerMin": 15,
   "dauerMax": 30,
   "gruppeMin": 2,

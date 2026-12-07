@@ -90,6 +90,9 @@
     "lernen-reflektiert",
     "lernstand-diagnostiziert"
   ],
+  "familie": [
+    "kriterienraster"
+  ],
   "dauerMin": 5,
   "dauerMax": 15,
   "gruppeMin": 1,

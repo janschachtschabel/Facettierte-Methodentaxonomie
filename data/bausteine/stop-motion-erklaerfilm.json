@@ -95,6 +95,12 @@
     "konzept-gesichert",
     "transfer-gezeigt"
   ],
+  "anlass": [
+    "medienproduktion"
+  ],
+  "geraetearbeit": [
+    "medienproduktion"
+  ],
   "dauerMin": 60,
   "dauerMax": 180,
   "gruppeMin": 2,

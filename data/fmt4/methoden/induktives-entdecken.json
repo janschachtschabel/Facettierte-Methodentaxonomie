@@ -531,6 +531,15 @@
         "merkmal": "F17",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.family",
+      "wert": "entdecken-induktiv",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Induktives Entdecken und entdeckendes Lernen nicht in derselben Stunde (+3.5)."
     }
   ],
   "komposition": {

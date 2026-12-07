@@ -90,6 +90,9 @@
     "loesungsversuche",
     "konzept-gesichert"
   ],
+  "familie": [
+    "entdecken-induktiv"
+  ],
   "dauerMin": 20,
   "dauerMax": 45,
   "gruppeMin": 2,

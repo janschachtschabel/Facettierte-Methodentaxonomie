@@ -79,6 +79,9 @@
   "nachbedingung": [
     "vorwissen-aktiviert"
   ],
+  "einsatzposition": [
+    "einstieg"
+  ],
   "dauerMin": 5,
   "dauerMax": 12,
   "gruppeMin": 4,

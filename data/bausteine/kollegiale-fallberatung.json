@@ -98,6 +98,9 @@
       "grundlage": "S"
     }
   },
+  "anlass": [
+    "beratungskontext"
+  ],
   "dauerMin": 35,
   "dauerMax": 60,
   "gruppeMin": 4,

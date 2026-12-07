@@ -549,6 +549,15 @@
         "merkmal": "F49",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "debatte",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Pro-Contra-Debatte nur bei Debattenanlass (+3.2)."
     }
   ],
   "komposition": {

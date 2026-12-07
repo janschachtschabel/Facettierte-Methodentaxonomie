@@ -82,6 +82,9 @@
   "nachbedingung": [
     "lernen-reflektiert"
   ],
+  "einsatzposition": [
+    "abschluss"
+  ],
   "dauerMin": 3,
   "dauerMax": 10,
   "gruppeMin": 1,

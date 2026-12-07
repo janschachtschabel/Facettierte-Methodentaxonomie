@@ -85,6 +85,9 @@
   "nachbedingung": [
     "erstwissen-ungesichert"
   ],
+  "kanal": [
+    "auditiv"
+  ],
   "dauerMin": 20,
   "dauerMax": 90,
   "gruppeMin": 10,

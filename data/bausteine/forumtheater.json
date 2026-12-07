@@ -89,6 +89,9 @@
     "transfer-gezeigt",
     "lernen-reflektiert"
   ],
+  "anlass": [
+    "theater"
+  ],
   "dauerMin": 45,
   "dauerMax": 90,
   "gruppeMin": 8,

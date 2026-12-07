@@ -91,6 +91,10 @@
       "grundlage": "S"
     }
   },
+  "einsatzposition": [
+    "abschluss"
+  ],
+  "schulgepraegt": true,
   "dauerMin": 5,
   "dauerMax": 15,
   "gruppeMin": 3,

@@ -91,6 +91,9 @@
       "grundlage": "S"
     }
   },
+  "einsatzposition": [
+    "abschluss"
+  ],
   "dauerMin": 3,
   "dauerMax": 8,
   "gruppeMin": 4,

@@ -610,6 +610,24 @@
         "merkmal": "F49",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.excluded_occasion",
+      "wert": "programmieren-im-rechnerraum",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Kein Plakat oder Poster beim Programmieren im Rechnerraum (+3.2)."
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 11,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Poster-Session erst ab Sekundarstufe II (+3.2)."
     }
   ],
   "komposition": {

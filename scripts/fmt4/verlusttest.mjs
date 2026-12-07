@@ -48,9 +48,9 @@ for (const p of profile) {
   const alt = JSON.parse(roh);
   for (const f of Object.keys(STREICHLISTE)) delete alt[f];
   const a = JSON.stringify(normal(alt));
-  const n = JSON.stringify(normal(projiziere21(p)));
+  const n = JSON.stringify(normal(projiziere21(p, { nurHerkunft21: true })));
   if (a !== n) {
-    const A = normal(alt), N = normal(projiziere21(p));
+    const A = normal(alt), N = normal(projiziere21(p, { nurHerkunft21: true }));
     const felder = [...new Set([...Object.keys(A), ...Object.keys(N)])].filter((k) => JSON.stringify(A[k]) !== JSON.stringify(N[k]));
     fehler.push(`${p.kennung}: Rundlauf weicht ab in ${felder.join(', ')}`);
   }

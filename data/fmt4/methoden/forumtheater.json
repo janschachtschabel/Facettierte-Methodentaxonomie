@@ -563,6 +563,15 @@
         "merkmal": "F49",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "theater",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Theatermethoden nur bei Theater- oder Szenenanlass (+3.5)."
     }
   ],
   "komposition": {

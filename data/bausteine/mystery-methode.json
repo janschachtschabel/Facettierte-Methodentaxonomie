@@ -94,6 +94,7 @@
     "loesungsversuche",
     "konzept-gesichert"
   ],
+  "schulgepraegt": true,
   "dauerMin": 35,
   "dauerMax": 60,
   "gruppeMin": 4,

@@ -97,6 +97,12 @@
       "grundlage": "S"
     }
   },
+  "anlass": [
+    "programmieren"
+  ],
+  "geraetearbeit": [
+    "rechnerarbeit"
+  ],
   "dauerMin": 20,
   "dauerMax": 45,
   "gruppeMin": 2,

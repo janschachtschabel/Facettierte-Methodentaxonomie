@@ -102,6 +102,12 @@
     "prozedur-gelaeufig",
     "transfer-gezeigt"
   ],
+  "anlass": [
+    "tandem"
+  ],
+  "anlassUnpassend": [
+    "latein"
+  ],
   "dauerMin": 30,
   "dauerMax": 60,
   "gruppeMin": 2,

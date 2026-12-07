@@ -91,6 +91,12 @@
     "loesungsversuche",
     "konzept-gesichert"
   ],
+  "familie": [
+    "entdecken-induktiv"
+  ],
+  "anlassUnpassend": [
+    "gefahrstoff-ungeschuetzt"
+  ],
   "dauerMin": 15,
   "dauerMax": 60,
   "gruppeMin": 2,

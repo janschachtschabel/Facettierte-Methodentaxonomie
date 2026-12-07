@@ -519,6 +519,15 @@
         "merkmal": "F21",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.family",
+      "wert": "modellieren-ausblenden",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Lösungsbeispiele und Gradual Release nicht in derselben Stunde (+3.5)."
     }
   ],
   "komposition": {

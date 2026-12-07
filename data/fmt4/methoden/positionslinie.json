@@ -498,6 +498,33 @@
         "merkmal": "F30",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "participation.exposure",
+      "wert": "positionierung",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Positionierungsmethoden nicht bei sensiblem Thema, Gefahrstoffen oder Maschinensicherheit (+3.5)."
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "kontroverse",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "Positionslinie und Vier Ecken nur bei Meinungs- oder Streitfrage (+3.2)."
+    },
+    {
+      "facette": "education.grade_min",
+      "wert": 3,
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "isKlasse12: nicht in Klasse 1 und 2 (+3.2)."
     }
   ],
   "komposition": {

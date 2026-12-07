@@ -612,6 +612,15 @@
         "merkmal": "F33",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "method.family",
+      "wert": "kriterienraster",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "RUBRIC_FAMILY: höchstens ein Raster je Stunde (+3.5)."
     }
   ],
   "komposition": {

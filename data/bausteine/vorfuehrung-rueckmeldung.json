@@ -90,6 +90,9 @@
     "transfer-gezeigt",
     "lernstand-diagnostiziert"
   ],
+  "anlassUnpassend": [
+    "theorie-wirtschaft-ethik"
+  ],
   "dauerMin": 5,
   "dauerMax": 20,
   "gruppeMin": 4,

@@ -94,6 +94,9 @@
     "wissen-konsolidiert",
     "lernstand-diagnostiziert"
   ],
+  "einsatzposition": [
+    "einstieg"
+  ],
   "dauerMin": 5,
   "dauerMax": 8,
   "gruppeMin": 1,

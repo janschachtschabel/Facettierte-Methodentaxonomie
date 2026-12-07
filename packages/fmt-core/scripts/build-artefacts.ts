@@ -41,7 +41,15 @@ export const VOCAB_PROPS: Array<[string, string, boolean]> = [
   ['raumbedarf', 'raumbedarf', true],
   ['fachausstattungArt', 'fachausstattungart', false],
   ['schriftbedarf', 'schriftbedarf', true],
-  ['eintragsart', 'eintragsart', false]
+  ['eintragsart', 'eintragsart', false],
+  // Rule knowledge (FMT 4.1).
+  ['einsatzposition', 'einsatzposition', true],
+  ['exposition', 'exposition', true],
+  ['familie', 'methodenfamilie', true],
+  ['anlass', 'situationssignal', true],
+  ['anlassUnpassend', 'situationssignal', true],
+  ['kanal', 'kanal', true],
+  ['geraetearbeit', 'geraetearbeit', true]
 ];
 
 const STEUERUNG_DIMS = ['organisation', 'lernweg', 'inhalt', 'sozial', 'bewertung'];
@@ -227,6 +235,8 @@ export function ontologyTtl(D: FmtData): string {
     ['termineMin', 'xsd:integer'],
     ['internet', 'xsd:boolean'],
     ['ki', 'xsd:boolean'],
+    ['mindestKlasse', 'xsd:integer'],
+    ['schulgepraegt', 'xsd:boolean'],
     ['raumhinweis', 'xsd:string'],
     ['betreuungshinweis', 'xsd:string']
   ];
@@ -306,6 +316,8 @@ export function buildContext(D: FmtData) {
     teamMax: { '@id': 'fmt:teamMax', '@type': 'xsd:integer' },
     komposit: { '@id': 'fmt:komposit', '@type': 'xsd:boolean' },
     spezialisiert: { '@id': 'fmt:spezialisiert', '@type': 'xsd:boolean' },
+    mindestKlasse: { '@id': 'fmt:mindestKlasse', '@type': 'xsd:integer' },
+    schulgepraegt: { '@id': 'fmt:schulgepraegt', '@type': 'xsd:boolean' },
     lernzielniveau: { '@id': 'fmt:lernzielniveau', '@type': '@vocab', '@container': '@set' },
     dqr: { '@id': 'fmt:dqr', '@type': '@vocab', '@container': '@set' },
     kennung: 'fmt:kennung',
@@ -493,6 +505,15 @@ export function buildSchema(D: FmtData) {
       ungeeignetBeiStufe: vocabProp.ungeeignetBeiStufe,
       ungeeignetBeiVorwissen: vocabProp.ungeeignetBeiVorwissen,
       eintragsart: vocabProp.eintragsart,
+      einsatzposition: vocabProp.einsatzposition,
+      exposition: vocabProp.exposition,
+      familie: vocabProp.familie,
+      anlass: vocabProp.anlass,
+      anlassUnpassend: vocabProp.anlassUnpassend,
+      kanal: vocabProp.kanal,
+      geraetearbeit: vocabProp.geraetearbeit,
+      mindestKlasse: { type: 'integer', minimum: 1, maximum: 13 },
+      schulgepraegt: { type: 'boolean' },
       eignungsgrund: {
         type: 'object',
         additionalProperties: false,

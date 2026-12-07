@@ -26,16 +26,20 @@ const FELDORDNUNG = [
   'kennung', 'name', 'alternativname', 'eintragsart', 'status', 'kurzbeschreibung', 'piktogramm', 'ansatz', 'fachbereich', 'fachbereichUngeeignet',
   'faecher', 'spezialisiert', 'kategorie', 'reichweite', 'lernfunktion', 'engagement', 'weltbezug', 'anleitung', 'steuerung', 'adaptivitaet',
   'interaktion', 'repraesentation', 'raumzeit', 'rolle', 'feedback', 'aufgabe', 'sequenz', 'lernzielniveau', 'vorbedingung', 'nachbedingung',
-  'ungeeignetBeiStufe', 'ungeeignetBeiVorwissen', 'eignungsgrund', 'dauerMin', 'dauerMax', 'gruppeMin', 'gruppeMax', 'teamMin', 'teamMax',
+  'ungeeignetBeiStufe', 'ungeeignetBeiVorwissen', 'eignungsgrund', 'einsatzposition', 'exposition', 'familie', 'anlass', 'anlassUnpassend',
+  'kanal', 'mindestKlasse', 'schulgepraegt', 'geraetearbeit', 'dauerMin', 'dauerMax', 'gruppeMin', 'gruppeMax', 'teamMin', 'teamMax',
   'vorbereitungMin', 'termineMin', 'raumbedarf', 'fachausstattungArt', 'raumhinweis', 'schriftbedarf', 'technik', 'internet', 'ki',
   'betreuungshinweis', 'problem', 'durchfuehrung', 'kernkomponente', 'slot', 'komposit', 'material', 'variante', 'hinweis', 'qualitaetsrisiko',
   'evidenz', 'quellen', 'plot'
 ];
-const SKALAR = new Set(['reichweite', 'technik', 'internet', 'ki', 'spezialisiert', 'fachausstattungArt']);
+const SKALAR = new Set(['reichweite', 'technik', 'internet', 'ki', 'spezialisiert', 'fachausstattungArt', 'mindestKlasse', 'schulgepraegt']);
 const EVIDENZ_21 = ['grad', 'evidenzBezug', 'befund', 'quelle', 'geltung', 'umstritten'];
 
-/** @param {any} p kanonisches Methodenprofil */
-export function projiziere21(p) {
+/**
+ * @param {any} p kanonisches Methodenprofil
+ * @param {{ nurHerkunft21?: boolean }} [opt] nurHerkunft21: nur Aussagen aus FMT 2.1 (für den Rundlauf im Verlusttest)
+ */
+export function projiziere21(p, opt = {}) {
   const b = { kennung: p.kennung, name: p.name };
   if (p.alternativnamen) b.alternativname = p.alternativnamen;
   if (!p.provenienz?.fmt21?.eintragsart_implizit) b.eintragsart = p.eintragsart;
@@ -47,6 +51,7 @@ export function projiziere21(p) {
   const eignungsgrund = {};
   for (const a of p.aussagen) {
     if (a.stand !== 'aktiv') continue;
+    if (opt.nurHerkunft21 && a.quelle !== 'fmt2.1') continue;
     if (a.facette === 'decision.authority') {
       if (a.wert && 'traeger' in a.wert) (b.steuerung ||= {})[a.wert.bereich] = a.wert.traeger;
       continue;
