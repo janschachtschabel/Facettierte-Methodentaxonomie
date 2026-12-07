@@ -17,10 +17,12 @@ const GELIEFERT = F3.methoden.filter((m) => !m.ergaenzung);
 const alleAussagen = GELIEFERT.flatMap((m) => m.merkmale.map((a) => ({ kennung: m.kennung, ...a })));
 
 describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
-  it('lädt Version 3.2.9 und die Prüfsumme des Referenzpakets; Paket- und Datenversion der App sind 3.2.9', () => {
+  // Since 9f74729 (FMT 4.1) the app's catalog and package version is 4.1.0; the FMT 3 reference package keeps 3.2.9 and
+  // its checksum (data/fmt3 is unchanged).
+  it('lädt Version 3.2.9 und die Prüfsumme des Referenzpakets; Paket- und Datenversion der App sind 4.1.0', () => {
     expect(F3.version).toBe('3.2.9');
-    expect(D.VERSION).toBe('3.2.9');
-    expect((JSON.parse(fs.readFileSync(path.join(DATA, '..', 'package.json'), 'utf8')) as { version: string }).version).toBe('3.2.9');
+    expect(D.VERSION).toBe('4.1.0');
+    expect((JSON.parse(fs.readFileSync(path.join(DATA, '..', 'package.json'), 'utf8')) as { version: string }).version).toBe('4.1.0');
     expect(F3.referenzSha256).toBe('3859b89d402443c836d33b1ab6af53b8af61f59a99295e754791a94a987b7c8b');
     expect(fs.readFileSync(path.join(DATA, 'fmt3', 'REFERENZ.sha256'), 'utf8')).toContain(
       '3859b89d402443c836d33b1ab6af53b8af61f59a99295e754791a94a987b7c8b'
