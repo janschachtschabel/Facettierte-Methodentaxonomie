@@ -61,6 +61,37 @@
         "aktion": "austragen",
         "text": "Nach K4-003 stimmt der Baustein wieder mit der FMT-3-Referenz überein (schreibt war eine nachträgliche Ergänzung)."
       }
+    },
+    {
+      "id": "K4-004",
+      "kennung": "live-abstimmung",
+      "facette": "requirements.technology",
+      "hinzufuegen": [
+        "t-einzeln"
+      ],
+      "entfernen": [
+        "t-keine"
+      ],
+      "begruendung": "Live-Abstimmung (Audience Response, z. B. Mentimeter, Kahoot) braucht ein Gerät je Person und eine Verbindung zum Abstimmungsdienst. Die Daten führen technik t-keine und internet false; dadurch kann sie in Pläne für Räume ohne Internet geraten (bs-it-netzwerk-ohneinternet, FMT 4.1) und steht im Gutachten der 300er-Messung als fehlbesetzt (u. a. Fall 175). E7 fängt das im Code über das Signal online-werkzeug (geraetearbeit) ab; mit der Korrektur trägt die Datenlage es selbst.",
+      "test": "packages/fmt-core/test/qualitaet.test.ts (bs-it-netzwerk-ohneinternet: keine Methode mit Internet); 300er-Messung (scripts/fmt4/messung-300.mts)",
+      "freigegeben": null,
+      "fmt3_abweichung": null,
+      "folgewirkung": "Ohne Gerätebedarf in der Anfrage rückt die Live-Abstimmung hinter analoge Einstiege (Rangstufe für nicht erfragte Technik). Andere Einstiege können dadurch häufiger werden (Zielkonflikt „Einstiege wechseln“). Wirkung nicht gemessen; mit K4-004b zusammen freigeben."
+    },
+    {
+      "id": "K4-004b",
+      "kennung": "live-abstimmung",
+      "facette": "requirements.internet",
+      "hinzufuegen": [
+        true
+      ],
+      "entfernen": [
+        false
+      ],
+      "begruendung": "Siehe K4-004: der Abstimmungsdienst läuft im Netz.",
+      "test": "wie K4-004",
+      "freigegeben": null,
+      "fmt3_abweichung": null
     }
   ]
 }
