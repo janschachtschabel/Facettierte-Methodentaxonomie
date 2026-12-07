@@ -2365,7 +2365,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         );
       const isLowLitStrict =
         Boolean(currentRawText) &&
-        /(?:kaum\s+alphabet|nicht\s+alphabet|analphabet|\ba1\b)/i.test(currentRawText);
+        /(?:kaum\s+alphabet|nicht\s+alphabet|analphabet|\ba1\b|förderschule\s+(?:lernen|geistige)|einfache[a-zäöüß]*\s+sprache|leseproblem|leseschwierig|stark[a-zäöüß]*\s+lrs)/i.test(
+          currentRawText
+        );
       const isKreativRequested =
         list(a.ansatz).includes('kreativ') ||
         /(?:kreativ|ideen|brainstorm|erfind|innovativ|design[- ]?thinking|assoziation|lösungsideen)/i.test(currentRawText);
@@ -2418,12 +2420,18 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         if (isKlasse12 && (b.kennung === 'aktives-zuhoeren' || b.kennung === 'text-exzerpieren')) {
           p += 3.2;
         }
-        // Avoid stacking redundant modeling-fading blocks (gradual-release + loesungsbeispiele)
+        // Avoid stacking redundant modeling-fading, discovery, or self-assessment-rubric blocks in one lesson
         if (
           (b.kennung === 'loesungsbeispiele' && used.has('gradual-release')) ||
-          (b.kennung === 'gradual-release' && used.has('loesungsbeispiele'))
+          (b.kennung === 'gradual-release' && used.has('loesungsbeispiele')) ||
+          (b.kennung === 'induktives-entdecken' && used.has('entdeckendes-lernen')) ||
+          (b.kennung === 'entdeckendes-lernen' && used.has('induktives-entdecken'))
         ) {
-          p += 3.2;
+          p += 3.5;
+        }
+        const RUBRIC_FAMILY = new Set(['kompetenzraster-diagnose', 'kriteriales-rubric', 'selbstevaluation-bogen']);
+        if (RUBRIC_FAMILY.has(b.kennung) && [...used].some((k) => RUBRIC_FAMILY.has(k))) {
+          p += 3.5;
         }
         if (a.bildungsstufe === 'primar' && (b.kennung === 'egg-race' || b.kennung === 'case-based-learning')) {
           p += 3.2;
@@ -2445,9 +2453,9 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         ) {
           p += 3.0;
         }
-        // 3b. School-oriented methods avoided in higher education seminars unless explicitly requested
+        // 3b. School-oriented methods avoided in higher education & adult education unless explicitly requested
         if (
-          a.bildungsstufe === 'hochschule' &&
+          (a.bildungsstufe === 'hochschule' || a.bildungsstufe === 'erwachsenenbildung') &&
           (b.kennung === 'mystery-methode' ||
             b.kennung === 'concept-cartoon' ||
             b.kennung === 'lernplakat' ||
@@ -2602,6 +2610,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           p += 3.5;
         }
         if (
+          (b.fachbereich || []).length === 1 &&
+          b.fachbereich![0] === 'aesthetik' &&
+          currentArea !== 'aesthetik' &&
+          !/(?:kunst|musik|theater|darstellend|malen|zeichnen|rhythmus|singen|instrument|gestalt|tanz|choreografie|plakat|bildanalyse)/i.test(
+            currentRawText
+          )
+        ) {
+          p += 3.5;
+        }
+        if (
           b.kennung === 'demonstration-nachmachen' &&
           currentArea === 'aesthetik' &&
           /(?:zeichnen|bildanalyse|skizze|perspektive|malerei|expressionismus|kunst)/i.test(currentRawText) &&
@@ -2697,11 +2715,19 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         return phaseAndContextPenalty(cb) < 3.0 && !fremdVorab(cb);
       });
       // Only fall back to penalized/foreign candidates when neither primary nor subject-clean fallback has an alternative!
+      // When falling back to rawPrimaryCands, still prefer methods not already used in this lesson.
+      const unusedRawPrimary = rawPrimaryCands.filter(
+        (c) =>
+          !used.has(c.kennung) &&
+          !(a.bildungsstufe && (blocks.get(c.kennung)?.ungeeignetBeiStufe || []).includes(String(a.bildungsstufe)))
+      );
       const primaryCands = filteredPrimary.length
         ? filteredPrimary
         : filteredFallback.length
           ? filteredFallback
-          : rawPrimaryCands;
+          : unusedRawPrimary.length
+            ? unusedRawPrimary
+            : rawPrimaryCands;
       const fallbackCands = filteredFallback.length ? filteredFallback : rawFallbackCands;
       const isCheck = (b: Baustein) => b.lernfunktion[0] === 'diagnose';
       const passtZeit = (b: Baustein) => hardCap == null || b.dauerMin <= hardCap;
@@ -3588,7 +3614,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         given(a.maxTechnik) ||
         Boolean(a.ohneInternet) ||
         Boolean(a.ohneKI) ||
-        (!explicitNoPc && (a.raum === 'computerraum' || a.fachausstattungArt === 'rechner')) ||
+        (!explicitNoPc && (a.raum === 'computerraum' || a.raum === 'digital' || a.fachausstattungArt === 'rechner')) ||
         list(a.ansatz).includes('digital-ki') ||
         list(a.raumzeit).some((r) => r === 'distanz' || r === 'asynchron') ||
         /\b(?:digital\w*|online|internet|app|apps)\b/.test(currentRawText) ||
