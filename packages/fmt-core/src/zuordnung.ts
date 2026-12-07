@@ -1522,8 +1522,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         kreativFremd(b, genanntHier)
           ? 2
           : kreativNichtHier() &&
-              wantedFunctions.includes('problemloesen') &&
-              ((hardCapMin != null && b.dauerMin > hardCapMin) || (maxStepMin != null && b.dauerMin > maxStepMin + 5))
+            wantedFunctions.includes('problemloesen') &&
+            ((hardCapMin != null && b.dauerMin > hardCapMin) || (maxStepMin != null && b.dauerMin > maxStepMin + 5))
             ? 1
             : 0,
         // Runde 2, Vorschlag 5: in grade 1 or 2 without a writing goal, a method that asks learners to write comes after
@@ -2199,13 +2199,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     const steps =
       totalBudget != null && totalBudget <= 20 && rawSteps.length > 2
         ? (() => {
-            const haupt = rawSteps.find((s) => s.rolle === 'haupt') ?? rawSteps[0];
-            if (totalBudget <= 12) return [haupt];
-            const second =
-              rawSteps.find((s) => s !== haupt && (s.pruefung || s.rolle === 'sicherung')) ??
-              rawSteps.find((s) => s !== haupt && s.rolle === 'rand');
-            return second ? [haupt, second] : [haupt];
-          })()
+          const haupt = rawSteps.find((s) => s.rolle === 'haupt') ?? rawSteps[0];
+          if (totalBudget <= 12) return [haupt];
+          const second =
+            rawSteps.find((s) => s !== haupt && (s.pruefung || s.rolle === 'sicherung')) ??
+            rawSteps.find((s) => s !== haupt && s.rolle === 'rand');
+          return second ? [haupt, second] : [haupt];
+        })()
         : rawSteps;
     // A short budget (e.g. 20 minutes for five phases) lets phases shrink below five minutes, so the plan fits.
     const minStep = totalBudget != null && steps.length * 5 > totalBudget ? 3 : 5;
@@ -2470,11 +2470,34 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         ) {
           p += 3.2;
         }
+        // 6. Never stack two plenary instructor-led acquisition blocks in one session (pure taxonomy check)
+        const isPlenaryInstruktion = (ub: Baustein) =>
+          darbietung(ub) ||
+          ((ub.ansatz || []).includes('instruktion') &&
+            ub.lernfunktion.includes('erwerb') &&
+            (ub.interaktion || []).includes('plenum-lehrergeleitet'));
+        const hasPlenaryInstruktionAlready = [...used].some((k) => {
+          const ub = blocks.get(k);
+          return Boolean(ub && isPlenaryInstruktion(ub));
+        });
+        if (hasPlenaryInstruktionAlready && isPlenaryInstruktion(b)) {
+          p += 3.5;
+        }
         return p;
       };
+      const fremdVorab = (b: Baustein) =>
+        Boolean(currentArea) &&
+        !currentMentions.has(b.kennung) &&
+        !currentStepMethoden.has(b.kennung) &&
+        (b.fachbereich || []).length > 0 &&
+        !areaFits(b) &&
+        !(b.fachbereich || []).includes('uebergreifend');
       const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b) + phaseAndContextPenalty(b);
       const rawPrimaryCands = candidates(step.funktion, 3, a, used, step.ziel, stepCap, penaltyHere, hardCap, step);
-      const filteredPrimary = rawPrimaryCands.filter((c) => phaseAndContextPenalty(blocks.get(c.kennung)!) < 3.0);
+      const filteredPrimary = rawPrimaryCands.filter((c) => {
+        const cb = blocks.get(c.kennung)!;
+        return phaseAndContextPenalty(cb) < 3.0 && !fremdVorab(cb);
+      });
       // Fallback: if strict setting constraints (e.g. gruppe=180, distanz, asynchron) leave no primary-function method
       // reaching step.ziel, include any valid method that delivers step.ziel directly.
       const rawFallbackCands = order(
@@ -2489,8 +2512,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           )
           .map((b) => rankOf(b, a, step.funktion, 1 + (used.has(b.kennung) ? 1 : 0), stepCap, penaltyHere(b), hardCap))
       );
-      const filteredFallback = rawFallbackCands.filter((c) => phaseAndContextPenalty(blocks.get(c.kennung)!) < 3.0);
-      // Only fall back to penalized candidates when neither primary nor fallback has any clean alternative!
+      const filteredFallback = rawFallbackCands.filter((c) => {
+        const cb = blocks.get(c.kennung)!;
+        return phaseAndContextPenalty(cb) < 3.0 && !fremdVorab(cb);
+      });
+      // Only fall back to penalized/foreign candidates when neither primary nor subject-clean fallback has an alternative!
       const primaryCands = filteredPrimary.length
         ? filteredPrimary
         : filteredFallback.length
@@ -2860,10 +2886,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         : '';
     const altersUeberforderungHinweis =
       a.bildungsstufe === 'primar' &&
-      Boolean(currentRawText) &&
-      /\b(?:wissenschaftlich\w*\s+quellen|erörterung|eroerterung|literaturreview|facharbeit|hausarbeit|seminararbeit|quellenkritik)\b/i.test(
-        currentRawText
-      )
+        Boolean(currentRawText) &&
+        /\b(?:wissenschaftlich\w*\s+quellen|erörterung|eroerterung|literaturreview|facharbeit|hausarbeit|seminararbeit|quellenkritik)\b/i.test(
+          currentRawText
+        )
         ? 'Hinweis zur Altersangemessenheit: Die genannte Aufgabenform (z. B. wissenschaftliche Quellenanalyse oder Erörterung) liegt deutlich über dem typischen Anspruch der Primarstufe — Aufgabe stark vereinfachen oder mündlich/bildgestützt anleiten.'
         : '';
     const annahmen = [
