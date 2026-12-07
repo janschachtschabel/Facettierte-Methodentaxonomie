@@ -170,25 +170,33 @@ function dot(a: Float32Array, b: Float32Array): number {
 const rund = (x: number) => Math.round(x * 10000) / 10000;
 
 /**
- * Builds the index. Vectors from `vorberechnet` are taken when they come from the same model (checksum and
- * dimension) and from the same text (text hash); every missing or stale text is encoded now, so a stale or partial
- * file never mixes two models or an old text into the index.
+ * Builds the index. Vectors from `vorberechnet` (one source or several, e.g. dist-data and the cache next to the
+ * model) are taken when they come from the same model (checksum and dimension) and from the same text (text hash);
+ * per key the first source with a matching entry wins. Every missing or stale text is encoded now, so a stale or
+ * partial file never mixes two models or an old text into the index.
  */
 export async function buildE5Index(
   encoder: TextEncoder,
   data: Pick<FmtData, 'bausteine' | 'schemes'>,
-  vorberechnet?: E5Vektoren | null,
+  vorberechnet?: E5Vektoren | null | Array<E5Vektoren | null>,
   f3?: Fmt3Quellen | null,
   crosswalks?: E5Crosswalk[] | null
 ): Promise<E5Index> {
   const texte = e5Texte(data, f3, crosswalks);
   const hash = new Map(texte.map((t) => [schluessel(t), textHash(t.text)]));
-  const passt = vorberechnet && vorberechnet.pruefsumme === encoder.pruefsumme && vorberechnet.dim === encoder.dim;
+  const quellen = (Array.isArray(vorberechnet) ? vorberechnet : [vorberechnet]).filter(
+    (q): q is E5Vektoren => !!q && q.pruefsumme === encoder.pruefsumme && q.dim === encoder.dim
+  );
   const vek = new Map<string, Float32Array>();
-  if (passt) for (const t of texte) {
+  for (const t of texte) {
     const k = schluessel(t);
-    const v = vorberechnet.eintraege[k];
-    if (v && v.length === encoder.dim && vorberechnet.textHash?.[k] === hash.get(k)) vek.set(k, v);
+    for (const q of quellen) {
+      const v = q.eintraege[k];
+      if (v && v.length === encoder.dim && q.textHash?.[k] === hash.get(k)) {
+        vek.set(k, v);
+        break;
+      }
+    }
   }
   const fehlend = texte.filter((t) => !vek.has(schluessel(t)));
   if (fehlend.length) {

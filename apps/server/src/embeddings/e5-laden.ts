@@ -62,9 +62,9 @@ export function e5Crosswalks(distDataDir: string, data: Pick<FmtData, 'faecher'>
 const cacheDatei = (dir: string, variante: E5Variante) => path.join(dir, `fmt-vektoren.${variante}.json`);
 
 /**
- * Loads E5 when the model is there (downloading it first when allowed). Precomputed vectors from dist-data, else
- * from the cache next to the model, are used when they belong to the same model file; vectors computed now are
- * cached for the next start. Any failure leaves the server without E5 (null), as before.
+ * Loads E5 when the model is there (downloading it first when allowed). Precomputed vectors from dist-data and the
+ * cache next to the model are merged per key (the entry of the same model file and text wins); when vectors had to
+ * be computed now, all vectors are cached for the next start. Any failure leaves the server without E5 (null), as before.
  */
 export async function ladeE5(
   distDataDir: string,
@@ -82,9 +82,9 @@ export async function ladeE5(
     }
     const encoder = await loadE5Encoder(dir, variante);
     if (!encoder) return null;
-    const vorberechnet = leseVektordatei(e5Vektordatei(distDataDir, variante));
-    const passt = vorberechnet?.pruefsumme === encoder.pruefsumme ? vorberechnet : leseVektordatei(cacheDatei(dir, variante));
-    const index = await buildE5Index(encoder, data, passt, f3, e5Crosswalks(distDataDir, data, env));
+    // Both sources per key: an entry of the right model and text wins, wherever it comes from.
+    const quellen = [leseVektordatei(e5Vektordatei(distDataDir, variante)), leseVektordatei(cacheDatei(dir, variante))];
+    const index = await buildE5Index(encoder, data, quellen, f3, e5Crosswalks(distDataDir, data, env));
     if (index.neuBerechnet) {
       try {
         schreibeVektordatei(cacheDatei(dir, variante), index.vektoren());
