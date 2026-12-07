@@ -4,6 +4,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
 import { loadFmt3Data } from '../src/fmt3/laden.js';
+import { loadFmt4Data } from '../src/fmt4/laden.js';
 import { createValidator } from '../src/validate.js';
 import { createMatcher } from '../src/zuordnung.js';
 import { FMT_RULES } from '../src/rules.js';
@@ -791,6 +792,8 @@ export function buildAllArtefacts(rootDir: string) {
   write('catalog.bundle.json', json(bundle));
   // FMT 3.0 (data/fmt3) für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.
   write('fmt3.data.json', JSON.stringify(loadFmt3Data(dataDir)));
+  // FMT 4.1 (data/fmt4: Facettenregister, Anfragevertrag, Profile, Vokabulare) für den Server, ebenso nur aus dist-data.
+  write('fmt4.data.json', JSON.stringify(loadFmt4Data(dataDir)));
   // Crosswalk vocabularies with labels, altLabels and definitions for the server's E5 index (FMT_E5_CROSSWALKS).
   write('crosswalk/oeh-didacticPlanningTools.json', fs.readFileSync(path.join(dataDir, 'crosswalk', 'oeh-didacticPlanningTools.json'), 'utf8'));
   return { version: D.VERSION, versionHash, blocks: D.bausteine.length, schemes: D.schemes.length + 1 };
