@@ -2194,7 +2194,19 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     };
 
     const totalBudget = given(a.zeitMin) ? Number(a.zeitMin) : null;
-    const steps = planSteps(kette, a);
+    const rawSteps = planSteps(kette, a);
+    // Short budgets (<=20 min) cannot hold a 5-step chain: trim generically to 1–2 core/securing steps.
+    const steps =
+      totalBudget != null && totalBudget <= 20 && rawSteps.length > 2
+        ? (() => {
+            const haupt = rawSteps.find((s) => s.rolle === 'haupt') ?? rawSteps[0];
+            if (totalBudget <= 12) return [haupt];
+            const second =
+              rawSteps.find((s) => s !== haupt && (s.pruefung || s.rolle === 'sicherung')) ??
+              rawSteps.find((s) => s !== haupt && s.rolle === 'rand');
+            return second ? [haupt, second] : [haupt];
+          })()
+        : rawSteps;
     // A short budget (e.g. 20 minutes for five phases) lets phases shrink below five minutes, so the plan fits.
     const minStep = totalBudget != null && steps.length * 5 > totalBudget ? 3 : 5;
     const checkStepId = steps.find((st) => st.pruefung)?.id;
@@ -2322,6 +2334,21 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         /(?:\bdaz\b|alphabetisier|geringe[a-zäöüß]*\s+schreib|kaum\s+alphabet|\ba1\b|\ba2\b|\bb1\b|integrationskurs)/i.test(
           currentRawText
         );
+      const isKreativRequested =
+        list(a.ansatz).includes('kreativ') ||
+        /(?:kreativ|ideen|brainstorm|erfind|innovativ|design[- ]?thinking|assoziation|lösungsideen)/i.test(currentRawText);
+      const isTestRequested =
+        Boolean(checkStepId) ||
+        /(?:\btest\b|klausur|prüfung|benot|leistungsnachweis|klassenarbeit|\bquiz\b|abfrage|lernkontrolle)/i.test(currentRawText);
+      const isPracticalMotorContext =
+        currentArea === 'sport' ||
+        currentArea === 'aesthetik' ||
+        (step.wissensart || []).includes('psychomotorik') ||
+        /(?:werkstatt|werkraum|lehrküche|kochkurs|kochen|backen|pflege|kinästhetik|blutdruck|löten|sägen|drehen|fräsen|bewegung|sport|fahrrad|schwimmen|tanzen|turnen|handwerk|labor|mikroskop|instrument|singen|zeichnen|malen|nähen)/i.test(
+          currentRawText
+        );
+      const isKlasse1 =
+        a.bildungsstufe === 'primar' && /(?:1\.\s*klasse|klasse\s*1\b|erstklässler)/i.test(currentRawText);
       const phaseAndContextPenalty = (b: Baustein) => {
         if (currentMentions.has(b.kennung)) return 0;
         let p = 0;
@@ -2332,12 +2359,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         if (isSensibleText && (b.kennung === 'ampelspiel' || b.kennung === 'positionslinie' || b.kennung === 'vier-ecken-methode')) {
           p += 3.5;
         }
-        // 3. Child-oriented feedback avoided in vocational / higher / adult education
+        // 3. Age-appropriateness driven by taxonomy metadata (ungeeignetBeiStufe) for Sek II / Beruf / HS / EB
         if (
-          (a.bildungsstufe === 'berufsbildung' || a.bildungsstufe === 'hochschule' || a.bildungsstufe === 'erwachsenenbildung') &&
-          (b.kennung === 'votum-ei' || b.kennung === 'ampelspiel')
+          (a.bildungsstufe === 'sek2' ||
+            a.bildungsstufe === 'berufsbildung' ||
+            a.bildungsstufe === 'hochschule' ||
+            a.bildungsstufe === 'erwachsenenbildung') &&
+          ((b.ungeeignetBeiStufe || []).includes('hochschule') || (b.ungeeignetBeiStufe || []).includes('erwachsenenbildung'))
         ) {
-          p += 2.5;
+          p += 3.0;
         }
         // 3b. School-oriented methods avoided in higher education seminars unless explicitly requested
         if (
@@ -2350,7 +2380,53 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         ) {
           p += 3.2;
         }
-        // 4. Safety & specialist-context guards
+        // 4. Taxonomy-driven creativity / async-multiday / summative-test / motor-vs-cognitive / literacy gates
+        if (
+          !isKreativRequested &&
+          (b.ansatz || []).includes('kreativ') &&
+          !(b.fachbereich || []).includes('aesthetik')
+        ) {
+          p += 3.2;
+        }
+        if (
+          totalBudget != null &&
+          totalBudget <= 120 &&
+          ((b.termineMin ?? 1) >= 2 ||
+            ((b.raumzeit || []).includes('asynchron') && !(b.raumzeit || []).includes('synchron')))
+        ) {
+          p += 3.5;
+        }
+        if (
+          !isPracticalMotorContext &&
+          (b.aufgabe || []).includes('psychomotorik') &&
+          !(b.fachbereich || []).includes('uebergreifend')
+        ) {
+          p += 3.5;
+        }
+        if (
+          isPracticalMotorContext &&
+          /(?:kochkurs|lehrküche|kochen|backen|sport|schwimmen|werkstatt|handwerk|fahrrad)/i.test(currentRawText) &&
+          (b.ansatz || []).includes('diskurs') &&
+          !(b.aufgabe || []).includes('psychomotorik') &&
+          !b.lernfunktion.includes('anwendung')
+        ) {
+          p += 3.2;
+        }
+        if (!isTestRequested && (b.feedback || []).includes('summativ')) {
+          p += 3.2;
+        }
+        if (isKlasse1 && b.lernfunktion[0] === 'diagnose' && b.dauerMin >= 15) {
+          p += 3.2;
+        }
+        if (
+          isDazOrLowLit &&
+          (b.schriftbedarf || []).includes('liest') &&
+          (b.schriftbedarf || []).includes('schreibt') &&
+          b.dauerMin >= 15
+        ) {
+          p += 3.2;
+        }
+        // 5. Safety & specialist-context guards
         if (isHazardChem && b.kennung === 'freihandexperiment') p += 4.0;
         if (
           b.kennung === 'freihandexperiment' &&
@@ -2394,18 +2470,14 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         ) {
           p += 3.2;
         }
-        if (b.kennung === 'kooperatives-skript' && isDazOrLowLit) {
-          p += 3.2;
-        }
         return p;
       };
       const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b) + phaseAndContextPenalty(b);
       const rawPrimaryCands = candidates(step.funktion, 3, a, used, step.ziel, stepCap, penaltyHere, hardCap, step);
       const filteredPrimary = rawPrimaryCands.filter((c) => phaseAndContextPenalty(blocks.get(c.kennung)!) < 3.0);
-      const primaryCands = filteredPrimary.length ? filteredPrimary : rawPrimaryCands;
       // Fallback: if strict setting constraints (e.g. gruppe=180, distanz, asynchron) leave no primary-function method
       // reaching step.ziel, include any valid method that delivers step.ziel directly.
-      const fallbackCands = order(
+      const rawFallbackCands = order(
         methoden
           .filter(
             (b) =>
@@ -2413,10 +2485,18 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
               traegt(b, step) &&
               !rahmen(b, a) &&
               closure(b.nachbedingung || []).has(step.ziel) &&
-              !primaryCands.some((p) => p.kennung === b.kennung)
+              !rawPrimaryCands.some((p) => p.kennung === b.kennung)
           )
-          .map((b) => rankOf(b, a, step.funktion, 1 + (used.has(b.kennung) ? 1 : 0), stepCap, varietyPenaltyOf(b), hardCap))
+          .map((b) => rankOf(b, a, step.funktion, 1 + (used.has(b.kennung) ? 1 : 0), stepCap, penaltyHere(b), hardCap))
       );
+      const filteredFallback = rawFallbackCands.filter((c) => phaseAndContextPenalty(blocks.get(c.kennung)!) < 3.0);
+      // Only fall back to penalized candidates when neither primary nor fallback has any clean alternative!
+      const primaryCands = filteredPrimary.length
+        ? filteredPrimary
+        : filteredFallback.length
+          ? filteredFallback
+          : rawPrimaryCands;
+      const fallbackCands = filteredFallback.length ? filteredFallback : rawFallbackCands;
       const isCheck = (b: Baustein) => b.lernfunktion[0] === 'diagnose';
       const passtZeit = (b: Baustein) => hardCap == null || b.dauerMin <= hardCap;
       // Few methods carry psychomotorik, and after Tor D2 only vier-stufen-methode of them names nawi-technik (it does not
