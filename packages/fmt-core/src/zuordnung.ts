@@ -2329,11 +2329,43 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         /(?:knallgas|schwefelsäure|salzsäure|h2so4|bunsenbrenner|gefahrstoff|verätz|offene\s+flamme|giftig)/i.test(
           currentRawText
         );
+      const isUnsafeHazardRoom =
+        isHazardChem &&
+        /(?:ohne\s+abzug|ohne\s+schutzbrill|teppich|normalen?\s+klassenraum)/i.test(currentRawText);
+      const isMachineSafety =
+        Boolean(currentRawText) &&
+        /(?:arbeitssicherheit|formatkreissäge|kreissäge|sicherheitsunterweisung|unfallverhütung|gefahrenunterweisung)/i.test(
+          currentRawText
+        );
+      const isHearingOrAcoustics =
+        Boolean(currentRawText) &&
+        /(?:hörbeeinträchtig|schwerhörig|gehörlos|hörgerät|ci-träger|schlechte[a-zäöüß]*\s+(?:raum)?akustik|akustik\s+(?:im\s+raum\s+)?(?:schlecht|schwierig|hallig))/i.test(
+          currentRawText
+        );
+      const isNoPcContext =
+        a.maxTechnik === 'keine' ||
+        (Boolean(currentRawText) &&
+          /\b(?:kein(?:en|er|e)?\s+(?:pc|computer|rechner|laptop|tablet|ipad)|ohne\s+(?:pc|computer|rechner|laptop|tablet|ipad|geräte))\b/i.test(
+            currentRawText
+          ));
+      const isCodingTopic =
+        Boolean(currentRawText) &&
+        /\b(?:programmier\w*|scratch|python|java(?:script)?|typescript|html|css|code|coding|algorithm\w*|sql|schleifen\s+und\s+bedingungen)\b/i.test(
+          currentRawText
+        );
+      const isMediaProdRequested =
+        Boolean(currentRawText) &&
+        /\b(?:podcast\w*|audio\w*|film\w*|video\w*|erklärvideo\w*|stop[- ]?motion|medienproduktion|verton\w*|drehbuch)\b/i.test(
+          currentRawText
+        );
       const isDazOrLowLit =
         Boolean(currentRawText) &&
         /(?:\bdaz\b|alphabetisier|geringe[a-zäöüß]*\s+schreib|kaum\s+alphabet|\ba1\b|\ba2\b|\bb1\b|integrationskurs)/i.test(
           currentRawText
         );
+      const isLowLitStrict =
+        Boolean(currentRawText) &&
+        /(?:kaum\s+alphabet|nicht\s+alphabet|analphabet|\ba1\b)/i.test(currentRawText);
       const isKreativRequested =
         list(a.ansatz).includes('kreativ') ||
         /(?:kreativ|ideen|brainstorm|erfind|innovativ|design[- ]?thinking|assoziation|lösungsideen)/i.test(currentRawText);
@@ -2355,8 +2387,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // 1. Warm-ups / daily reviews only at opening (idx === 0); closing-only feedback/exit tools only at closing (idx === last)
         if (idx > 0 && isWarmup(b)) p += 3.0;
         if (idx < steps.length - 1 && isClosingOnly(b)) p += 3.0;
-        // 2. Public positioning methods avoided on sensitive / shame-free topics
-        if (isSensibleText && (b.kennung === 'ampelspiel' || b.kennung === 'positionslinie' || b.kennung === 'vier-ecken-methode')) {
+        // 2. Public positioning methods avoided on sensitive / shame-free or safety-critical topics
+        if ((isSensibleText || isHazardChem || isMachineSafety) && (b.kennung === 'ampelspiel' || b.kennung === 'positionslinie' || b.kennung === 'vier-ecken-methode')) {
           p += 3.5;
         }
         // 3. Age-appropriateness driven by taxonomy metadata (ungeeignetBeiStufe) for Sek II / Beruf / HS / EB
@@ -2375,8 +2407,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           (b.kennung === 'mystery-methode' ||
             b.kennung === 'concept-cartoon' ||
             b.kennung === 'lernplakat' ||
+            b.kennung === 'aktuelle-stunde' ||
             b.kennung === 'zwei-sterne-ein-wunsch' ||
             b.kennung === 'fuenf-finger-feedback')
+        ) {
+          p += 3.2;
+        }
+        // 3c. Scientific poster-session is Sek II / Hochschule, not Primar / Sek I
+        if (
+          (a.bildungsstufe === 'primar' || a.bildungsstufe === 'sek1') &&
+          b.kennung === 'poster-session'
         ) {
           p += 3.2;
         }
@@ -2415,7 +2455,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         if (!isTestRequested && (b.feedback || []).includes('summativ')) {
           p += 3.2;
         }
-        if (isKlasse1 && b.lernfunktion[0] === 'diagnose' && b.dauerMin >= 15) {
+        if (isKlasse1 && ((b.lernfunktion[0] === 'diagnose' && b.dauerMin >= 15) || ((b.schriftbedarf || []).includes('liest') && (b.schriftbedarf || []).includes('schreibt')))) {
           p += 3.2;
         }
         if (
@@ -2426,14 +2466,96 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         ) {
           p += 3.2;
         }
+        if (
+          isLowLitStrict &&
+          (((b.schriftbedarf || []).includes('schreibt') && b.dauerMin >= 15) ||
+            b.kennung === 'kooperatives-skript' ||
+            b.kennung === 'text-exzerpieren')
+        ) {
+          p += 3.2;
+        }
+        // 4b. Inclusion (hearing/acoustics), room/PC constraints, media-production & multi-step macro-method budget guard
+        if (
+          (b.kennung === 'stop-motion-erklaerfilm' ||
+            b.kennung === 'podcast-produktion' ||
+            b.kennung === 'erklaervideo') &&
+          (!isMediaProdRequested || isNoPcContext)
+        ) {
+          p += 3.5;
+        }
+        if (
+          isHearingOrAcoustics &&
+          (darbietung(b) ||
+            b.kennung === 'vortrag-prompts' ||
+            b.kennung === 'lehrervortrag' ||
+            b.kennung === 'vorlesung-klassisch' ||
+            b.kennung === 'impulsreferat')
+        ) {
+          p += 3.5;
+        }
+        if (
+          totalBudget != null &&
+          steps.length >= 2 &&
+          b.dauerMin > Math.round(totalBudget * 0.75)
+        ) {
+          p += 3.5;
+        }
+        if (
+          isNoPcContext &&
+          (b.fachausstattungArt === 'rechner' || b.kennung === 'pair-programming')
+        ) {
+          p += 3.5;
+        }
+        if (b.kennung === 'pair-programming' && !isCodingTopic) {
+          p += 3.2;
+        }
+        if (
+          a.raum === 'computerraum' &&
+          !isNoPcContext &&
+          isCodingTopic &&
+          (b.kennung === 'lernplakat' || b.kennung === 'poster-session')
+        ) {
+          p += 3.2;
+        }
+        // Avoid stacking two gallery-walk family methods in one session
+        const GALLERY_FAMILY = new Set(['galeriemethode', 'lernprodukt-galerie', 'museumsgang']);
+        if (GALLERY_FAMILY.has(b.kennung) && [...used].some((k) => GALLERY_FAMILY.has(k))) {
+          p += 3.5;
+        }
         // 5. Safety & specialist-context guards
         if (isHazardChem && b.kennung === 'freihandexperiment') p += 4.0;
         if (
-          b.kennung === 'freihandexperiment' &&
+          isUnsafeHazardRoom &&
+          (b.kennung === 'entdeckendes-lernen' ||
+            b.kennung === 'experiment' ||
+            b.kennung === 'forschungszirkel')
+        ) {
+          p += 4.0;
+        }
+        if (isMachineSafety && b.kennung === 'peer-tutoring') {
+          p += 3.2;
+        }
+        if (
+          (b.fachbereich || []).length === 1 &&
+          b.fachbereich![0] === 'nawi-technik' &&
           currentArea !== 'nawi-technik' &&
-          !/(?:experiment|versuch|physik|chemie|biologie|sachunterricht|naturwissenschaft)/i.test(currentRawText)
+          !/(?:experiment|versuch|physik|chemie|biologie|sachunterricht|naturwissenschaft|labor|mikroskop)/i.test(currentRawText)
         ) {
           p += 3.5;
+        }
+        if (
+          b.kennung === 'demonstration-nachmachen' &&
+          currentArea === 'aesthetik' &&
+          /(?:zeichnen|bildanalyse|skizze|perspektive|malerei|expressionismus|kunst)/i.test(currentRawText) &&
+          !/(?:tanz|bewegung|theater|darstellend|sport)/i.test(currentRawText)
+        ) {
+          p += 3.2;
+        }
+        if (
+          b.kennung === 'gestaltungsaufgabe-gruppen' &&
+          /(?:zentralperspektive|konstruktion|geodreieck|lineal|perspektive\s+zeichnen)/i.test(currentRawText)
+        ) {
+          p += 3.0;
         }
         if (
           (b.kennung === 'forumtheater' || b.kennung === 'stegreiftheater' || b.kennung === 'standbild') &&
@@ -2845,16 +2967,43 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
       // Use the lesson time: spread what is left over the chosen methods, up to what each method carries.
       const plain = teile.filter((n): n is EinsatzNode => n.typ === 'Einsatz' && !(n.belegung || []).length);
+      // Hard budget clamp: if shrink still left a multi-step lesson (>= 25 min) over budget, scale plain steps down
+      // proportionally to fit `budget` (min 5 min per step) so we never accidentally fall back to unsequenced phase mode.
+      const overNow = validator.validate(arrangement).dauerMin - budget;
+      if (overNow > 0 && budget >= 25 && plain.length > 0 && plain.length * 5 <= budget) {
+        const plainSum = plain.reduce((s, n) => s + (n.dauerMin || 5), 0);
+        const nonPlainSum = validator.validate(arrangement).dauerMin - plainSum;
+        const targetPlain = budget - nonPlainSum;
+        if (targetPlain >= plain.length * 5) {
+          const scaled = plain.map((n) => Math.max(5, Math.floor(((n.dauerMin || 5) * targetPlain) / plainSum)));
+          let rem = targetPlain - scaled.reduce((a, b) => a + b, 0);
+          while (rem > 0) {
+            let pick = 0;
+            for (let i = 1; i < scaled.length; i++) if (scaled[i] > scaled[pick]) pick = i;
+            scaled[pick] += 1;
+            rem -= 1;
+          }
+          while (rem < 0) {
+            let pick = -1;
+            for (let i = 0; i < scaled.length; i++) if (scaled[i] > 5 && (pick < 0 || scaled[i] > scaled[pick])) pick = i;
+            if (pick < 0) break;
+            scaled[pick] -= 1;
+            rem += 1;
+          }
+          plain.forEach((n, i) => (n.dauerMin = scaled[i]));
+        }
+      }
       // Opening and closing steps are not stretched (Jan, 2026-12-04).
       const randSchritt = (n: EinsatzNode) =>
         !currentMentions.has(n.baustein) && steps.find((st) => st.id === n.kettenschritt)?.rolle === 'rand';
-      // Main work phases grow first up to what the method carries, then the other steps; an opening or closing step at
-      // most RAND_SPIEL minutes. Only a lesson still below 90 % of its time lets work phases, and then the other steps,
-      // grow up to the method's data; the Ablaufprüfung then names the stretched phases.
+      // Main work phases grow first up to what the method carries (soft monolith cap of ~44% of budget in multi-step
+      // lessons <= 90 min so one phase doesn't swallow the entire double period before other phases get time).
       const hauptSchritt = (n: EinsatzNode) => steps.find((st) => st.id === n.kettenschritt)?.rolle === 'haupt';
       const bm = (n: EinsatzNode) => blocks.get(n.baustein)!;
+      const monolithSoftCap = plain.length >= 3 && budget <= 90 ? Math.round(budget * 0.44) : Infinity;
       const stufen: Array<{ max: (n: EinsatzNode, cur: number) => number; ziel: number }> = [
-        { max: (n, cur) => (hauptSchritt(n) ? Math.max(cur, obergrenze(bm(n))) : cur), ziel: budget },
+        { max: (n, cur) => (hauptSchritt(n) ? Math.max(cur, Math.min(obergrenze(bm(n)), monolithSoftCap)) : cur), ziel: budget },
+        { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, Math.min(obergrenze(bm(n)), monolithSoftCap))), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n)))), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? Math.max(cur, Math.min(obergrenze(bm(n)), bm(n).dauerMin + RAND_SPIEL)) : cur), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n), false))), ziel: budget },
@@ -3373,11 +3522,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           return true;
         })
       );
-      // Equipment counts as "asked for" when the request states it, wants digital methods or runs online.
+      // Equipment counts as "asked for" when the request states it, wants digital methods, runs online, or uses a PC room.
+      const explicitNoPc = /\b(?:kein(?:en|er|e)?\s+(?:pc|computer|rechner|laptop|tablet|ipad)|ohne\s+(?:pc|computer|rechner|laptop|tablet|ipad|geräte))\b/i.test(
+        currentRawText
+      );
       currentTechAsked =
         given(a.maxTechnik) ||
         Boolean(a.ohneInternet) ||
         Boolean(a.ohneKI) ||
+        (!explicitNoPc && (a.raum === 'computerraum' || a.fachausstattungArt === 'rechner')) ||
         list(a.ansatz).includes('digital-ki') ||
         list(a.raumzeit).some((r) => r === 'distanz' || r === 'asynchron') ||
         /\b(?:digital\w*|online|internet|app|apps)\b/.test(currentRawText) ||
