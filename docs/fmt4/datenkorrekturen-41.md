@@ -12,15 +12,19 @@ Aussage steht im Vokabular seiner Facette (laut `data/fmt4/facetten.json`).
 
 42 Aussagen an 14 Profilen trugen Kurzcodes aus FMT 2.1 (Feld `kategorie`) statt Konzepten aus
 `data/crosswalk/oeh-didacticPlanningTools.json`. Regel: abgebildet, wenn der Kurzcode (Kleinschreibung, Umlaute
-gefaltet) genau einer Bezeichnung oder einem altLabel gleicht und dabei genau ein Konzept trifft; sonst gestrichen.
-Präfix der URIs: `http://w3id.org/openeduhub/vocabs/didacticPlanningTools/`.
+gefaltet) genau einer Bezeichnung oder einem altLabel gleicht, dabei genau ein Konzept trifft und fachlich sicher passt;
+sonst gestrichen. Präfix der URIs: `http://w3id.org/openeduhub/vocabs/didacticPlanningTools/`.
+
+Nachtrag Review PR 1: `kooperativ` → `34` und `aktivierung` → `21-2` waren formal eindeutig, aber keine eindeutigen
+Datenfehler. Sie sind zurückgenommen (gestrichen wie die übrigen Kurzcodes) und stehen als Vorschlag in
+`data/fmt4/freigabe/planungsinstrument-vorschlaege.json` (`freigegeben: null`).
 
 | Kurzcode alt | neu | Profile |
 |---|---|---|
-| `aktivierung` | `21-2` Motivation & Engagement (altLabel „Aktivierung“) | numbered-heads-together |
+| `aktivierung` | gestrichen; Vorschlag `21-2` Motivation & Engagement (altLabel „Aktivierung“) zur Freigabe | numbered-heads-together |
 | `differenzierung` | `24-5` Differenzierung | mastery-learning-bloom, station-rotation-blended |
 | `handlungsorientiert` | `36` Erfahrungsorientiert & praktisch (altLabel „handlungsorientiert“) | juniorfirma-schuelerfirma |
-| `kooperativ` | `34` Diskursiv & gemeinsam weiterdenken (altLabel „kooperativ“) | kooperatives-skript, numbered-heads-together, team-based-learning |
+| `kooperativ` | gestrichen; Vorschlag `34` Diskursiv & gemeinsam weiterdenken (altLabel „kooperativ“) zur Freigabe | kooperatives-skript, numbered-heads-together, team-based-learning |
 | `diagnose` | gestrichen (altLabel von `15-4` und `41-11`, nicht eindeutig) | mastery-learning-bloom, numbered-heads-together |
 | `abruf` | gestrichen | kooperatives-skript, microlearning-spaced, rosenshine-daily-review |
 | `agil` | gestrichen | eduscrum |
@@ -47,16 +51,20 @@ Präfix der URIs: `http://w3id.org/openeduhub/vocabs/didacticPlanningTools/`.
 | `textarbeit` | gestrichen | kooperatives-skript |
 | `uebung` | gestrichen | gradual-release |
 
-Ergebnis: 5 Aussagen abgebildet, 37 gestrichen. Acht Profile haben danach keine OEH-Zuordnung mehr. Die Facette wirkt
+Ergebnis: 3 Aussagen abgebildet (`24-5` zweimal, `36` einmal), 39 gestrichen. Elf Profile haben danach keine
+OEH-Zuordnung mehr. Die Facette wirkt
 nur als Hinweis (`matching: info`); die 300er-Messung ändert sich dadurch nicht.
 
-**Zur Kuration (nicht angewendet, keine Bezeichnungsgleichheit mit dem Kurzcode):** Mehrere Profile entsprechen einem
+**Zur Kuration (nicht angewendet, keine Bezeichnungsgleichheit mit dem Kurzcode; als Vorschlag in
+`data/fmt4/freigabe/planungsinstrument-vorschlaege.json`):** Mehrere Profile entsprechen einem
 OEH-Konzept dem Namen nach: kooperatives-skript → `18-3` Cooperative Script, station-rotation-blended → `311-4`
 Station Rotation, siebensprung-pbl → `33-1` PBL 7-Step (Maastricht), mastery-learning-bloom → `37-1` Mastery Learning
 Cycle, eduscrum → `35-4` Agile Sprint, gradual-release → `31-4` Direkte Instruktion / GRR, rosenshine-daily-review →
 `31-5` Rosenshine-Abfolge, microlearning-spaced → `37-5` Spaced-Practice-Plan, case-based-learning → `33-4` Case-Cycle.
 Die Zuordnung `kooperativ` → `34` (ein Ablaufgerüst für Diskurs) ist formal eindeutig, fachlich für
-kooperatives-skript und numbered-heads-together aber schwächer als `18` Kooperation & Kollaboration.
+kooperatives-skript und numbered-heads-together aber schwächer als `18` Kooperation & Kollaboration; `aktivierung` →
+`21-2` meint vermutlich eher `11` Einstieg & Aktivierung. Beide stehen deshalb nur als Vorschlag in derselben Liste
+(13 Einträge, keiner freigegeben).
 
 ## K4-002 bis K4-004b (aus `data/fmt4/freigabe/datenkorrekturen.json`)
 

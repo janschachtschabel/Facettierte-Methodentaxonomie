@@ -1,0 +1,124 @@
+{
+  "hinweis": "FMT 4.1, K41-001 (Review PR 1, 2026-12-07): Zuordnungen von Methodenprofilen zu Konzepten aus OEH didacticPlanningTools (data/crosswalk/oeh-didacticPlanningTools.json), die keine eindeutigen Datenfehler sind. Vorschlag zur Freigabe: je Eintrag freigegeben auf ein Datum setzen (bestätigt) oder false (abgelehnt). Nichts davon wirkt, bevor Jan freigibt. Zum Anwenden kann je Eintrag eine Korrektur in datenkorrekturen.json angelegt werden; scripts/fmt4/freigabe-anwenden.mjs liest diese Liste selbst nicht. Die Facette wirkt nur als Hinweis (matching: info). Hintergrund: docs/fmt4/datenkorrekturen-41.md.",
+  "facette": "classification.oeh_planning_tool",
+  "anzahl": 13,
+  "eintraege": [
+    {
+      "kennung": "kooperatives-skript",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34",
+      "rolle": "hinweis",
+      "herkunft": "zurückgenommen aus K41-001",
+      "begruendung": "Kurzcode „kooperativ“ aus FMT 2.1 ist altLabel von 34 „Diskursiv & gemeinsam weiterdenken“. Formal eindeutig, fachlich aber ein Ablaufgerüst für Diskurs; für Cooperative Script passt 18 „Kooperation & Kollaboration“ bzw. 18-3 besser.",
+      "freigegeben": null
+    },
+    {
+      "kennung": "numbered-heads-together",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34",
+      "rolle": "hinweis",
+      "herkunft": "zurückgenommen aus K41-001",
+      "begruendung": "Kurzcode „kooperativ“ aus FMT 2.1 ist altLabel von 34 „Diskursiv & gemeinsam weiterdenken“. Formal eindeutig, fachlich für Numbered Heads Together schwächer als 18 „Kooperation & Kollaboration“.",
+      "freigegeben": null
+    },
+    {
+      "kennung": "team-based-learning",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34",
+      "rolle": "hinweis",
+      "herkunft": "zurückgenommen aus K41-001",
+      "begruendung": "Kurzcode „kooperativ“ aus FMT 2.1 ist altLabel von 34 „Diskursiv & gemeinsam weiterdenken“. Formal eindeutig, fachlich nicht sicher; Team-Based Learning ist eher kooperatives Ablaufgerüst (18).",
+      "freigegeben": null
+    },
+    {
+      "kennung": "numbered-heads-together",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/21-2",
+      "rolle": "hinweis",
+      "herkunft": "zurückgenommen aus K41-001",
+      "begruendung": "Kurzcode „aktivierung“ aus FMT 2.1 ist altLabel von 21-2 „Motivation & Engagement“. Gemeint war vermutlich die aktivierende Abfrage (vgl. 11 „Einstieg & Aktivierung“); keine eindeutige Abbildung.",
+      "freigegeben": null
+    },
+    {
+      "kennung": "kooperatives-skript",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18-3",
+      "rolle": "hinweis",
+      "herkunft": "namensgleich (Zur Kuration, K41-001)",
+      "begruendung": "Das Profil entspricht dem OEH-Konzept 18-3 „Cooperative Script“ dem Namen nach; keine Bezeichnungsgleichheit mit einem Kurzcode aus FMT 2.1, daher nicht als Datenfehler angewendet.",
+      "freigegeben": null
+    },
+    {
+      "kennung": "station-rotation-blended",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/311-4",
+      "rolle": "hinweis",
+      "herkunft": "namensgleich (Zur Kuration, K41-001)",
+      "begruendung": "Das Profil entspricht dem OEH-Konzept 311-4 „Station Rotation“ dem Namen nach; keine Bezeichnungsgleichheit mit einem Kurzcode aus FMT 2.1, daher nicht als Datenfehler angewendet.",
+      "freigegeben": null
+    },
+    {
+      "kennung": "siebensprung-pbl",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/33-1",
+      "rolle": "hinweis",
+      "herkunft": "namensgleich (Zur Kuration, K41-001)",
+      "begruendung": "Das Profil entspricht dem OEH-Konzept 33-1 „PBL 7-Step (Maastricht)“ dem Namen nach; keine Bezeichnungsgleichheit mit einem Kurzcode aus FMT 2.1, daher nicht als Datenfehler angewendet.",
+      "freigegeben": null
+    },
+    {
+      "kennung": "mastery-learning-bloom",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/37-1",
+      "rolle": "hinweis",
+      "herkunft": "namensgleich (Zur Kuration, K41-001)",
+      "begruendung": "Das Profil entspricht dem OEH-Konzept 37-1 „Mastery Learning Cycle“ dem Namen nach; keine Bezeichnungsgleichheit mit einem Kurzcode aus FMT 2.1, daher nicht als Datenfehler angewendet.",
+      "freigegeben": null
+    },
+    {
+      "kennung": "eduscrum",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/35-4",
+      "rolle": "hinweis",
+      "herkunft": "namensgleich (Zur Kuration, K41-001)",
+      "begruendung": "Das Profil entspricht dem OEH-Konzept 35-4 „Agile Sprint (Plan–Build–Review–Retro)“ dem Namen nach; keine Bezeichnungsgleichheit mit einem Kurzcode aus FMT 2.1, daher nicht als Datenfehler angewendet.",
+      "freigegeben": null
+    },
+    {
+      "kennung": "gradual-release",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-4",
+      "rolle": "hinweis",
+      "herkunft": "namensgleich (Zur Kuration, K41-001)",
+      "begruendung": "Das Profil entspricht dem OEH-Konzept 31-4 „Direkte Instruktion / GRR (I–We–You)“ dem Namen nach; keine Bezeichnungsgleichheit mit einem Kurzcode aus FMT 2.1, daher nicht als Datenfehler angewendet.",
+      "freigegeben": null
+    },
+    {
+      "kennung": "rosenshine-daily-review",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31-5",
+      "rolle": "hinweis",
+      "herkunft": "namensgleich (Zur Kuration, K41-001)",
+      "begruendung": "Das Profil entspricht dem OEH-Konzept 31-5 „Rosenshine-Abfolge“ dem Namen nach; keine Bezeichnungsgleichheit mit einem Kurzcode aus FMT 2.1, daher nicht als Datenfehler angewendet.",
+      "freigegeben": null
+    },
+    {
+      "kennung": "microlearning-spaced",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/37-5",
+      "rolle": "hinweis",
+      "herkunft": "namensgleich (Zur Kuration, K41-001)",
+      "begruendung": "Das Profil entspricht dem OEH-Konzept 37-5 „Spaced-Practice-Plan“ dem Namen nach; keine Bezeichnungsgleichheit mit einem Kurzcode aus FMT 2.1, daher nicht als Datenfehler angewendet.",
+      "freigegeben": null
+    },
+    {
+      "kennung": "case-based-learning",
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/33-4",
+      "rolle": "hinweis",
+      "herkunft": "namensgleich (Zur Kuration, K41-001)",
+      "begruendung": "Das Profil entspricht dem OEH-Konzept 33-4 „Case-Cycle (Analyse→Optionen→Begründung→Transfer)“ dem Namen nach; keine Bezeichnungsgleichheit mit einem Kurzcode aus FMT 2.1, daher nicht als Datenfehler angewendet.",
+      "freigegeben": null
+    }
+  ]
+}
