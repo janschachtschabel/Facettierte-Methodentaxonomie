@@ -487,19 +487,23 @@ describe('Szenario-Baukasten: geführte Schritte', () => {
     spy.mockRestore();
   });
 
-  it('Schritt 2 zeigt nur Meldungen zu Methoden im Ablauf; Aufstellen im Klassenraum ist keine Gefahrenquelle (Fix-Welle B, Punkt 3; M7)', () => {
+  it('Schritt 2 zeigt nur Meldungen zu Methoden im Ablauf; Positionieren ohne Bewegung (Ampelspiel) ist keine Gefahrenquelle (Fix-Welle B, Punkt 3; M7)', () => {
     renderPlanner();
     propose('Einstieg Chemie Klasse 8 Säuren');
     const vorschlag = (name: RegExp) => screen.getAllByRole('button').find((b) => /^\+ /.test(b.textContent || '') && name.test(b.textContent || ''))!;
     fireEvent.click(vorschlag(/Daily Review|Rosenshine/));
     expect(station(2).getAttribute('aria-current')).toBe('step');
     expect(document.body.textContent).not.toMatch(/praktisch gearbeitet/);
+    // M7: positioning without movement needs no safety check. Ampelspiel (Positionierung mit Rot–Gelb–Grün) is offered
+    // as a replacement for the opening; once it is in the plan, step 2 still shows no safety note.
+    fireEvent.click(screen.getByRole('button', { name: 'Methode tauschen' }));
+    fireEvent.click(screen.getByRole('button', { name: /^Ampelspiel .* einsetzen$/ }));
+    expect(document.body.textContent).toMatch(/Ampelspiel \(Positionierung mit Rot–Gelb–Grün\) statt Daily Review/);
+    expect(document.body.textContent).not.toMatch(/praktisch gearbeitet/);
     // M7 (Musterszenarien 2026-12-03): before, Soziometrische Aufstellung got the safety note; lining up needs no safety check.
-    // Since Test 300 the Aufstellung is a specialised format and no longer proposed here. The Klassenspaziergang this
-    // test clicked next needs a movement area since 2714a22 (raumbedarf stellflaeche + bewegungsflaeche): without a
-    // stated room it ranks behind the twelve proposals shown, and movement is a source of danger under M7 (gefahrQuelle
-    // in regeln.ts). No proposal shown here is lining up without movement any more; that the Chemie opening as a whole
-    // gets no safety note is checked in packages/fmt-core/test/fixwelle-b.test.ts (Punkt 3).
+    // Since Test 300 the Aufstellung is a specialised format and no longer proposed here, and the Klassenspaziergang needs
+    // a movement area since 2714a22 (a source of danger under M7, gefahrQuelle in regeln.ts). The Ampelspiel above is the
+    // positioning without movement that is still offered here.
   });
 
   it('Der Sicherheitshinweis nennt die praktische Methode mit ihrer Gefahrenquelle (Runde 2, Punkt 1; M7)', () => {
