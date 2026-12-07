@@ -415,8 +415,8 @@ describe('API-Seite und Fußzeile (App-Nachzug N5)', () => {
     const fuss = document.querySelector('footer')!.textContent || '';
     expect(fuss).toContain(`Version ${BUNDLE.version}`);
     expect(fuss).not.toContain('1.0.0');
-    // FMT 3.0 (D12): Paket- und Datenversion 3.0.0.
-    expect(fuss).toContain('Version 3.2.9');
+    // Paket- und Datenversion: seit 9f74729 (FMT 4.1) 4.1.0 statt 3.2.9.
+    expect(fuss).toContain('Version 4.1.0');
   });
 });
 
