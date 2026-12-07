@@ -107,6 +107,9 @@
       "grundlage": "S"
     }
   },
+  "anlass": [
+    "kreativ"
+  ],
   "dauerMin": 90,
   "dauerMax": 240,
   "gruppeMin": 2,

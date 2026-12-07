@@ -88,6 +88,9 @@
     "vorwissen-aktiviert",
     "loesungsversuche"
   ],
+  "anlass": [
+    "kreativ"
+  ],
   "dauerMin": 8,
   "dauerMax": 15,
   "gruppeMin": 2,

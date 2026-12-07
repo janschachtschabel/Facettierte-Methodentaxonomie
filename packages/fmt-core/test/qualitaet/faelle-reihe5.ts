@@ -141,8 +141,7 @@ export const REIHE5: Qualitaetsfall[] = [
       nicht: ['differenzielles-lernen']
     },
     // Gelöst mit der Fachbindung (Test 300, 2026-12-05): Differenzielles Lernen ist im Bereich Ästhetik ans
-    // Darstellende Spiel gebunden.
-    bekannt: { hinweis: Q4 }
+    // Darstellende Spiel gebunden. FMT 4.1: kein Hinweis auf Positionslinie oder Klassenspaziergang mehr (vorher: wartet auf Q4).
   },
   {
     id: 's1-musik-songwriting-tablets',
@@ -272,8 +271,8 @@ export const REIHE5: Qualitaetsfall[] = [
   {
     id: 'bs-it-netzwerk-ohneinternet',
     text: 'Fachinformatiker Berufsschule: Netzwerk-Fehlersuche und Subnetting, Computerraum ohne Internet, 90 Minuten, 20 Azubis',
-    erwartet: { kriterien: { ohneInternet: true }, regelnNicht: ['sicherheitshinweis'] },
-    bekannt: { regelNicht: Q4 }
+    erwartet: { kriterien: { ohneInternet: true }, regelnNicht: ['sicherheitshinweis'] }
+    // FMT 4.1: der Computerraum ohne Experiment bekommt keinen Sicherheitshinweis mehr (vorher: wartet auf Q4).
   },
   {
     id: 'betrieb-kasse-unterweisung',

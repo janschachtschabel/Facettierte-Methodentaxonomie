@@ -18,13 +18,11 @@ export const KONTEXT_GEWICHT = {
   stufeHoch: 3.0,
   mindestKlasse: 3.2,
   schulgepraegt: 3.2,
-  kreativOhneWunsch: 3.2,
   mehrtaegigImKurzbudget: 3.5,
   motorikOhneKontext: 3.5,
   diskursInDerPraxis: 3.2,
   summativOhneTest: 3.2,
   klasse1: 3.2,
-  schriftBeiDaz: 3.2,
   schriftGering: 3.2,
   hoerenDarbietung: 3.5,
   monolith: 3.5,
@@ -123,7 +121,6 @@ function malusAusRegeln(b: Baustein, k: MalusKontext): number {
   if (HOHE_STUFEN.has(k.bildungsstufe) && ((b.ungeeignetBeiStufe || []).includes('hochschule') || (b.ungeeignetBeiStufe || []).includes('erwachsenenbildung'))) {
     p += KONTEXT_GEWICHT.stufeHoch;
   }
-  if (!s.gilt('kreativ') && (b.ansatz || []).includes('kreativ') && !(b.fachbereich || []).includes('aesthetik')) p += KONTEXT_GEWICHT.kreativOhneWunsch;
   if (
     k.budget != null &&
     k.budget <= 120 &&
@@ -143,7 +140,6 @@ function malusAusRegeln(b: Baustein, k: MalusKontext): number {
   }
   if (!s.gilt('test') && (b.feedback || []).includes('summativ')) p += KONTEXT_GEWICHT.summativOhneTest;
   if (s.klasse === 1 && ((b.lernfunktion[0] === 'diagnose' && b.dauerMin >= 15) || liestUndSchreibt)) p += KONTEXT_GEWICHT.klasse1;
-  if (s.gilt('daz-schrift') && liestUndSchreibt && b.dauerMin >= 15) p += KONTEXT_GEWICHT.schriftBeiDaz;
   if (s.gilt('schrift-gering') && schrift.includes('schreibt') && b.dauerMin >= 15) p += KONTEXT_GEWICHT.schriftGering;
   // Methods with an auditory channel already lose through their `kanal` value; this covers the other presentations.
   if (s.gilt('hoerbeeintraechtigung') && k.darbietung(b) && !(b.kanal || []).includes('auditiv')) p += KONTEXT_GEWICHT.hoerenDarbietung;
@@ -156,8 +152,10 @@ function malusAusRegeln(b: Baustein, k: MalusKontext): number {
   // A method bound to one area (e.g. only nawi-technik) needs that area or a word that anchors it in the request.
   const fb = b.fachbereich || [];
   if (fb.length === 1 && fb[0] !== k.bereich && hatFachanker(k, fb[0]) && !s.gilt(`fachanker-${fb[0]}`)) p += KONTEXT_GEWICHT.fachfremdOhneAnker;
-  // Never two teacher-led presentation blocks in one lesson.
-  if (plenumsInstruktion(b, k.darbietung)) {
+  // Never two teacher-led presentation blocks in one lesson. Demonstrations in practical or motor lessons are exempt:
+  // showing and correcting a movement twice is the method there, not a second lecture (FMT 4.1).
+  const motorikVormachen = (b.aufgabe || []).includes('psychomotorik');
+  if (plenumsInstruktion(b, k.darbietung) && !motorikVormachen) {
     const schonDa = [...k.verwendet].some((kennung) => {
       const ub = k.bausteine.get(kennung);
       return Boolean(ub && plenumsInstruktion(ub, k.darbietung));

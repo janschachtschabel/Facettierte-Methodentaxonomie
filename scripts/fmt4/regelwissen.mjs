@@ -36,6 +36,7 @@ const REGELN = [
   ['selection.occasion', 'karikatur', 'bedingung', 'Karikaturanalyse nur bei Karikatur oder Bildanalyse (+3.0).', ['karikatur-bildanalyse']],
   ['selection.occasion', 'tandem', 'bedingung', 'Tandemlernen nur bei Tandem- oder Austauschanlass (+3.0).', ['tandem-lernen']],
   ['selection.occasion', 'beratungskontext', 'bedingung', 'Supervision und kollegiale Fallberatung nur in Beratungsberufen (+3.0).', ['supervision-gruppe', 'kollegiale-fallberatung']],
+  ['selection.occasion', 'kreativ', 'bedingung', 'FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).', ['bisoziation', 'brainstorming', 'brainwriting-635', 'collective-notebook', 'design-thinking', 'freinet-druckerei', 'kreatives-schreiben', 'morphologischer-kasten', 'nominal-group-technique', 'osborn-checkliste', 'provokationstechnik', 'reverse-brainstorming', 'scamper', 'synektik', 'walt-disney-methode', 'zukunftswerkstatt']],
   ['selection.occasion', 'debatte', 'bedingung', 'Pro-Contra-Debatte nur bei Debattenanlass (+3.2).', ['pro-contra-debatte']],
   ['selection.excluded_occasion', 'gefahrstoff', 'hinweis', 'Kein Freihandexperiment mit Gefahrstoffen (+4.0).', ['freihandexperiment']],
   ['selection.excluded_occasion', 'gefahrstoff-ungeschuetzt', 'hinweis', 'Kein Schülerexperiment mit Gefahrstoffen ohne Schutzausstattung (+4.0).', ['entdeckendes-lernen', 'experiment']],

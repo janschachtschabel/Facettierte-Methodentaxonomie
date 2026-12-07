@@ -97,6 +97,9 @@
     "loesungsversuche",
     "transfer-gezeigt"
   ],
+  "anlass": [
+    "kreativ"
+  ],
   "dauerMin": 135,
   "dauerMax": 450,
   "gruppeMin": 6,

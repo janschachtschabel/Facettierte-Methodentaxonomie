@@ -92,6 +92,9 @@
     "loesungsversuche",
     "lernen-reflektiert"
   ],
+  "anlass": [
+    "kreativ"
+  ],
   "dauerMin": 60,
   "dauerMax": 240,
   "gruppeMin": 4,

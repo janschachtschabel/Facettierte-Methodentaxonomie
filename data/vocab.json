@@ -2106,12 +2106,6 @@
           "gewicht": 3.5
         },
         {
-          "id": "daz-schrift",
-          "label": "DaZ oder geringe Schriftsprache",
-          "definition": "Lernende mit Deutsch als Zweitsprache oder geringer Schreibkompetenz.",
-          "muster": "(?:\\bdaz\\b|alphabetisier|geringe[a-zäöüß]*\\s+schreib|kaum\\s+alphabet|\\ba1\\b|\\ba2\\b|\\bb1\\b|integrationskurs)"
-        },
-        {
           "id": "schrift-gering",
           "label": "Sehr geringe Schriftsprache",
           "definition": "Kaum alphabetisiert, einfache Sprache oder starke Leseschwierigkeiten.",
@@ -2131,7 +2125,8 @@
             {
               "muster": "(?:kreativ|ideen|brainstorm|erfind|innovativ|design[- ]?thinking|assoziation|lösungsideen)"
             }
-          ]
+          ],
+          "gewicht": 3.2
         },
         {
           "id": "test",
@@ -2265,9 +2260,18 @@
         {
           "id": "tandem",
           "label": "Sprachtandem",
-          "definition": "Der Text nennt Tandem, Zweisprachigkeit oder Sprachpartner.",
-          "muster": "(?:tandem|zweisprachig|muttersprachl|austausch|sprachpartner)",
-          "gewicht": 3.0
+          "definition": "Der Text nennt Tandem, Zweisprachigkeit oder Sprachpartner, oder die Stunde ist eine Sprachstunde.",
+          "gewicht": 3.0,
+          "oder": [
+            {
+              "muster": "(?:tandem|zweisprachig|muttersprachl|austausch|sprachpartner)"
+            },
+            {
+              "bereich": [
+                "sprachen"
+              ]
+            }
+          ]
         },
         {
           "id": "latein",
@@ -2286,9 +2290,18 @@
         {
           "id": "debatte",
           "label": "Debatte",
-          "definition": "Der Text nennt eine Debatte, Pro und Contra oder eine Streitfrage.",
-          "muster": "(?:debatte|pro[- ]?und[- ]?contra|kontrovers|dilemma|streitfrage|position\\s+beziehen|urteilsbildung|diskutier|erörter)",
-          "gewicht": 3.2
+          "definition": "Der Text nennt eine Debatte, Pro und Contra oder eine Streitfrage, oder das Thema ist kontrovers.",
+          "gewicht": 3.2,
+          "oder": [
+            {
+              "muster": "(?:debatte|pro[- ]?und[- ]?contra|kontrovers|dilemma|streitfrage|position\\s+beziehen|urteilsbildung|diskutier|erörter)"
+            },
+            {
+              "alle": [
+                "kontroverse"
+              ]
+            }
+          ]
         }
       ]
     }

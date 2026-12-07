@@ -5,7 +5,7 @@
     "karikaturenanalyse",
     "tandem-sprachlernen"
   ],
-  "anzahl": 70,
+  "anzahl": 86,
   "eintraege": [
     {
       "kennung": "aufwaermen",
@@ -343,6 +343,166 @@
       "wert": "beratungskontext",
       "rolle": "bedingung",
       "regel": "Supervision und kollegiale Fallberatung nur in Beratungsberufen (+3.0).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "bisoziation",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "brainstorming",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "brainwriting-635",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "collective-notebook",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "design-thinking",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "freinet-druckerei",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "kreatives-schreiben",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "morphologischer-kasten",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "nominal-group-technique",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "osborn-checkliste",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "provokationstechnik",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "reverse-brainstorming",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "scamper",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "synektik",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "walt-disney-methode",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
+      "quelle": "regel:e3-e8",
+      "commits": "bb37ec3..beb8809",
+      "freigegeben": null
+    },
+    {
+      "kennung": "zukunftswerkstatt",
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2).",
       "quelle": "regel:e3-e8",
       "commits": "bb37ec3..beb8809",
       "freigegeben": null

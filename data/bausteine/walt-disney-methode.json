@@ -85,6 +85,9 @@
   "nachbedingung": [
     "loesungsversuche"
   ],
+  "anlass": [
+    "kreativ"
+  ],
   "dauerMin": 30,
   "dauerMax": 60,
   "gruppeMin": 3,

@@ -2199,19 +2199,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     };
 
     const totalBudget = given(a.zeitMin) ? Number(a.zeitMin) : null;
-    const rawSteps = planSteps(kette, a);
-    // Short budgets (<=20 min) cannot hold a 5-step chain: trim generically to 1–2 core/securing steps.
-    const steps =
-      totalBudget != null && totalBudget <= 20 && rawSteps.length > 2
-        ? (() => {
-          const haupt = rawSteps.find((s) => s.rolle === 'haupt') ?? rawSteps[0];
-          if (totalBudget <= 12) return [haupt];
-          const second =
-            rawSteps.find((s) => s !== haupt && (s.pruefung || s.rolle === 'sicherung')) ??
-            rawSteps.find((s) => s !== haupt && s.rolle === 'rand');
-          return second ? [haupt, second] : [haupt];
-        })()
-        : rawSteps;
+    const steps = planSteps(kette, a);
     // A short budget (e.g. 20 minutes for five phases) lets phases shrink below five minutes, so the plan fits.
     const minStep = totalBudget != null && steps.length * 5 > totalBudget ? 3 : 5;
     const checkStepId = steps.find((st) => st.pruefung)?.id;
@@ -2364,25 +2352,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           )
           .map((b) => rankOf(b, a, step.funktion, 1 + (used.has(b.kennung) ? 1 : 0), stepCap, penaltyHere(b), hardCap))
       );
-      const filteredFallback = rawFallbackCands.filter((c) => {
-        const cb = blocks.get(c.kennung)!;
-        return phaseAndContextPenalty(cb) < 3.0 && !fremdVorab(cb);
-      });
-      // Only fall back to penalized/foreign candidates when neither primary nor subject-clean fallback has an alternative!
-      // When falling back to rawPrimaryCands, still prefer methods not already used in this lesson.
-      const unusedRawPrimary = rawPrimaryCands.filter(
-        (c) =>
-          !used.has(c.kennung) &&
-          !(a.bildungsstufe && (blocks.get(c.kennung)?.ungeeignetBeiStufe || []).includes(String(a.bildungsstufe)))
-      );
-      const primaryCands = filteredPrimary.length
-        ? filteredPrimary
-        : filteredFallback.length
-          ? filteredFallback
-          : unusedRawPrimary.length
-            ? unusedRawPrimary
-            : rawPrimaryCands;
-      const fallbackCands = filteredFallback.length ? filteredFallback : rawFallbackCands;
+      // FMT 4.1: the context filter only orders. Filtered-out primary candidates are tried after all others that fit
+      // the time (see `versuche`), so a step that only they can fill (ampelspiel in an adult literacy course) is filled
+      // rather than left open. Fallback candidates are no longer promoted to primary: that made steps without a carrying method get
+      // a substitute and hid the foreign-subject handling further down.
+      const primaryCands = filteredPrimary.length ? filteredPrimary : rawPrimaryCands;
+      const zurueckgestellt = filteredPrimary.length ? rawPrimaryCands.filter((c) => !filteredPrimary.includes(c)) : [];
+      const fallbackCands = rawFallbackCands;
       const isCheck = (b: Baustein) => b.lernfunktion[0] === 'diagnose';
       const passtZeit = (b: Baustein) => hardCap == null || b.dauerMin <= hardCap;
       // Few methods carry psychomotorik, and after Tor D2 only vier-stufen-methode of them names nawi-technik (it does not
@@ -2470,8 +2446,16 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Runde 2, Vorschlag 2: a method already in the plan comes back only when no other method can take the step.
       const nochNicht = (b: Baustein) => !used.has(b.kennung) || currentMentions.has(b.kennung);
       const reihenfolge = [...zeitGeordnet.filter(nochNicht), ...zeitGeordnet.filter((b) => !nochNicht(b))];
+      // Added after the ordering above so that they never change its regime (a foreign candidate among them would
+      // switch on the subject ordering for all). The lesson's time still comes first: a filtered-out method that fits
+      // the time left is tried before one that would overrun the lesson.
+      const versuche = [true, false].flatMap((neu) =>
+        [true, false].flatMap((imZeitrahmen) =>
+          [...reihenfolge, ...zurueckgestellt].filter((b) => nochNicht(b) === neu && passtZeit(b) === imZeitrahmen)
+        )
+      );
       let chosen: EinsatzNode | null = null;
-      for (const b of reihenfolge) {
+      for (const b of versuche) {
         for (const onlyMandatory of [true, false]) {
           if (!onlyMandatory && !(b.slot || []).some((s) => !s.pflicht)) continue;
           // An opening or closing step keeps its method's minimum: the time goes to the work phases (Jan, 2026-12-04).

@@ -427,6 +427,15 @@
         "merkmal": "F17",
         "status": "ki_geprueft"
       }
+    },
+    {
+      "facette": "selection.occasion",
+      "wert": "kreativ",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "aus_code_uebernommen",
+      "quelle": "regel:e3-e8",
+      "regel": "FMT 4.1: Kreativ-Sperre aus E4 auf Ideenfindungsmethoden eingegrenzt (Hauptzweck Gestaltung laut Typisierung 3.2.9); E4 traf alle 35 Methoden mit Ansatz kreativ (+3.2)."
     }
   ],
   "komposition": {

@@ -78,6 +78,9 @@
   "nachbedingung": [
     "vorwissen-aktiviert"
   ],
+  "anlass": [
+    "kreativ"
+  ],
   "dauerMin": 5,
   "dauerMax": 15,
   "gruppeMin": 3,
