@@ -1934,10 +1934,26 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const OPENING_TOLERANCE = 1.5;
   /** Up to this budget an opening or closing step keeps its own time share (Ablaufprüfung, 2026-12-04). */
   const RAND_EIGEN_BIS_MIN = 120;
+  /** From this budget on the hard budget clamp fits a plan into the lesson time (never below a method's minimum). */
+  const KLEMME_AB_MIN = 25;
   const midDuration = (b: Baustein) =>
     Math.max(b.dauerMin, Math.min(b.dauerMax, Math.round((b.dauerMin + b.dauerMax) / 2 / 5) * 5));
   const clone = <T>(o: T): T => JSON.parse(JSON.stringify(o)) as T;
   const slotSum = (n: EinsatzNode) => (n.belegung || []).reduce((s, x) => s + ((x.inhalt as EinsatzNode).dauerMin || 0), 0);
+  /**
+   * Least time a node can take without cutting any method below its minimum duration (decision 3, Jan, 2026-12-07):
+   * a method with slots takes at least what its fillings take at their minimum.
+   */
+  const mindestDauer = (n: ArrangementNode): number => {
+    if (n.typ === 'Einsatz') {
+      const inner = (n.belegung || []).reduce((s, x) => s + mindestDauer(x.inhalt), 0);
+      return Math.max(blocks.get(n.baustein)?.dauerMin ?? 0, inner);
+    }
+    if (n.typ === 'Wiederkehr') return n.ausserhalbBudget ? 0 : (n.dauerMin || 0) * (n.anzahl || 1);
+    if (n.typ === 'Sequenz') return n.teile.reduce((s, t) => s + mindestDauer(t), 0);
+    if (n.typ === 'Parallel') return mindestDauer(n.haupt);
+    return 0;
+  };
 
   function candidates(
     functions: string[],
@@ -2094,7 +2110,46 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     return `${satz} Ausgeschlossen: ${haeufigste.map(([g, n]) => `${g} (${n} ${n === 1 ? 'Methode' : 'Methoden'})`).join('; ')}.`;
   }
 
-  function ablauf(a: MatchRequest, kette: Funktionskette): Omit<AblaufMatchResult, 'kriterien' | 'erkannt' | 'offen'> & { offen: string[] } {
+  /** Open step because every method that reaches its target would need more than the time left (decision 3). */
+  function zeitGrund(step: PlanStep, restMin: number): string {
+    const zustand = label('lernzustand', step.ziel);
+    return `Zeit reicht nicht: Jede Methode, die ‚${zustand}‘ liefert, braucht mehr als die ${Math.max(0, restMin)} min, die nach den Mindestdauern der übrigen Schritte bleiben; keine Methode wird unter ihre Mindestdauer gekürzt.`;
+  }
+
+  type AblaufErgebnis = Omit<AblaufMatchResult, 'kriterien' | 'erkannt' | 'offen'> & { offen: string[] };
+  /**
+   * Decision 3 (Jan, 2026-12-07): no method is cut below its minimum duration. When a step stays open because every
+   * method that reaches its target needs more time than is left, the plan is made again with that time reserved for the
+   * step, so an earlier step takes a shorter method. The pass with fewer open steps wins (fewer open main steps on a tie,
+   * else the earlier pass).
+   */
+  function ablauf(a: MatchRequest, kette: Funktionskette): AblaufErgebnis {
+    const reserve = new Map<string, number>();
+    const offeneHaupt = (r: AblaufErgebnis) =>
+      (r.offenGruende || []).filter((o) => kette.schritte.find((st) => st.id === o.schritt)?.rolle === 'haupt').length;
+    let best: AblaufErgebnis | null = null;
+    for (let pass = 0; pass < 3; pass++) {
+      const bedarf = new Map<string, number>();
+      const r = ablaufEinmal(a, kette, reserve, bedarf);
+      if (
+        !best ||
+        r.offen.length < best.offen.length ||
+        (r.offen.length === best.offen.length && offeneHaupt(r) < offeneHaupt(best))
+      )
+        best = r;
+      const neu = [...bedarf].filter(([id, min]) => Number.isFinite(min) && (reserve.get(id) ?? 0) < min);
+      if (!neu.length) break;
+      neu.forEach(([id, min]) => reserve.set(id, min));
+    }
+    return best!;
+  }
+
+  function ablaufEinmal(
+    a: MatchRequest,
+    kette: Funktionskette,
+    zeitReserve: ReadonlyMap<string, number>,
+    zeitBedarf: Map<string, number>
+  ): AblaufErgebnis {
     const kontext: Arrangement['kontext'] = {};
     currentKetteZielarten = kette.zielart || [];
     // The validator checks R-06 with the same rule machine and the same situation as the ranking.
@@ -2455,6 +2510,21 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           [...reihenfolge, ...zurueckgestellt].filter((b) => nochNicht(b) === neu && passtZeit(b) === imZeitrahmen)
         )
       );
+      // Decision 3 (Jan, 2026-12-07): the budget clamp shortens a method at most to its minimum duration. A method that
+      // fits only when it or a later step is cut below its minimum is not chosen; the next candidate is tried.
+      // Later steps keep the least step time; a step that an earlier pass left open for lack of time keeps the minimum of
+      // the shortest method that reached its target there (`zeitReserve`), so an early long method gives way to it. The
+      // reserve of a named method (`floors`) is a wish, not a need: it orders, it does not exclude.
+      const mindestVorher = teile.reduce((s, n) => s + mindestDauer(n), 0);
+      const mindestNachher = steps
+        .slice(idx + 1)
+        .reduce((x, st) => x + Math.max(minStep, zeitReserve.get(st.id) ?? 0), 0);
+      // Only where the budget clamp below works (from KLEMME_AB_MIN minutes): a shorter lesson was never clamped and keeps
+      // its plan, even beyond the time.
+      const passtMindest = (n: EinsatzNode) =>
+        totalBudget == null || totalBudget < KLEMME_AB_MIN || mindestVorher + mindestDauer(n) + mindestNachher <= totalBudget;
+      let zuLang = false;
+      let bedarf = Infinity;
       let chosen: EinsatzNode | null = null;
       for (const b of versuche) {
         for (const onlyMandatory of [true, false]) {
@@ -2478,6 +2548,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           const j = judge(teile.concat(n));
           if (j.fehler) continue;
           if (j.zustand.has(step.ziel)) {
+            if (!passtMindest(n)) {
+              zuLang = true;
+              bedarf = Math.min(bedarf, mindestDauer(n));
+              continue;
+            }
             chosen = n;
             break;
           }
@@ -2486,7 +2561,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
       if (!chosen) {
         offen.push(step.label);
-        offenGruende.push({ schritt: step.id, grund: offenGrund(step, a) });
+        offenGruende.push({ schritt: step.id, grund: zuLang ? zeitGrund(step, totalBudget! - mindestVorher - mindestNachher) : offenGrund(step, a) });
+        if (zuLang) zeitBedarf.set(step.id, bedarf);
         return;
       }
       teile.push(chosen);
@@ -2691,14 +2767,17 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Use the lesson time: spread what is left over the chosen methods, up to what each method carries.
       const plain = teile.filter((n): n is EinsatzNode => n.typ === 'Einsatz' && !(n.belegung || []).length);
       // Hard budget clamp: if shrink still left a multi-step lesson (>= 25 min) over budget, scale plain steps down
-      // proportionally to fit `budget` (min 5 min per step) so we never accidentally fall back to unsequenced phase mode.
+      // proportionally to fit `budget` so we never accidentally fall back to unsequenced phase mode. Decision 3 (Jan,
+      // 2026-12-07): no method goes below its minimum duration; the step selection already keeps the minimums within
+      // the budget, so a plan that would need such a cut stays over budget and the check reports it.
       const overNow = validator.validate(arrangement).dauerMin - budget;
-      if (overNow > 0 && budget >= 25 && plain.length > 0 && plain.length * 5 <= budget) {
+      if (overNow > 0 && budget >= KLEMME_AB_MIN && plain.length > 0) {
         const plainSum = plain.reduce((s, n) => s + (n.dauerMin || 5), 0);
         const nonPlainSum = validator.validate(arrangement).dauerMin - plainSum;
         const targetPlain = budget - nonPlainSum;
-        if (targetPlain >= plain.length * 5) {
-          const scaled = plain.map((n) => Math.max(5, Math.floor(((n.dauerMin || 5) * targetPlain) / plainSum)));
+        const floorsMin = plain.map((n) => Math.max(5, blocks.get(n.baustein)!.dauerMin));
+        if (targetPlain >= floorsMin.reduce((x, y) => x + y, 0)) {
+          const scaled = plain.map((n, i) => Math.max(floorsMin[i], Math.floor(((n.dauerMin || 5) * targetPlain) / plainSum)));
           let rem = targetPlain - scaled.reduce((a, b) => a + b, 0);
           while (rem > 0) {
             let pick = 0;
@@ -2708,7 +2787,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           }
           while (rem < 0) {
             let pick = -1;
-            for (let i = 0; i < scaled.length; i++) if (scaled[i] > 5 && (pick < 0 || scaled[i] > scaled[pick])) pick = i;
+            for (let i = 0; i < scaled.length; i++) if (scaled[i] > floorsMin[i] && (pick < 0 || scaled[i] > scaled[pick])) pick = i;
             if (pick < 0) break;
             scaled[pick] -= 1;
             rem += 1;
