@@ -87,8 +87,63 @@ export const FACETTEN = [
   { id: 'requirements.equipment', label: 'Fachausstattung', definition: 'Art der benötigten Fachausstattung.', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'fachausstattungart' }, rolle: 'bedingung', kraft: 'hart', matching: 'constraint', legacy: { fmt21: { feld: 'fachausstattungArt' } } },
   { id: 'requirements.technology', label: 'Technikbedarf', definition: 'Benötigte Technik (keine, Projektion, geteilte, je Person).', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'technikbedarf' }, rolle: 'bedingung', kraft: 'hart', matching: 'constraint', legacy: { fmt21: { feld: 'technik' }, fmt3: ['F40', 'F41'] } },
   { id: 'requirements.internet', label: 'Internet nötig', definition: 'Ob die Methode Internet voraussetzt.', werttyp: 'bool', vokabular: null, rolle: 'bedingung', kraft: 'hart', matching: 'constraint', legacy: { fmt21: { feld: 'internet' }, fmt3: ['F40'] } },
-  { id: 'requirements.ai', label: 'KI nötig', definition: 'Ob die Methode KI-Nutzung voraussetzt.', werttyp: 'bool', vokabular: null, rolle: 'bedingung', kraft: 'hart', matching: 'constraint', legacy: { fmt21: { feld: 'ki' }, fmt3: ['F44'] } }
+  { id: 'requirements.ai', label: 'KI nötig', definition: 'Ob die Methode KI-Nutzung voraussetzt.', werttyp: 'bool', vokabular: null, rolle: 'bedingung', kraft: 'hart', matching: 'constraint', legacy: { fmt21: { feld: 'ki' }, fmt3: ['F44'] } },
+
+  // ── Regelwissen (FMT 4.1): bis 4.0 E8 als Methodenkennungen in zuordnung.ts ───────────────
+  { id: 'sequencing.position', label: 'Einsatzposition', definition: 'Einzige Stelle im Ablauf, an der die Methode passt (nur Eröffnung, nur Abschluss).', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'einsatzposition' }, rolle: 'bedingung', kraft: 'weich', matching: 'score', legacy: { fmt21: { feld: 'einsatzposition' } } },
+  { id: 'participation.exposure', label: 'Öffentliche Exposition', definition: 'Was Lernende in der Methode vor der Gruppe offenlegen (z. B. eine sichtbare Position).', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'exposition' }, rolle: 'bedingung', kraft: 'weich', matching: 'score', legacy: { fmt21: { feld: 'exposition' }, fmt3: ['F11'] }, anmerkung: 'Gegenstück im Szenario: Situationssignale `sensibel`, `gefahrstoff`, `maschinensicherheit` (FMT 3.0 F11 Offenlegungsgrenze).' },
+  { id: 'method.family', label: 'Methodenfamilie', definition: 'Familie von Methoden mit derselben Leistung; höchstens eine je Einheit.', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'methodenfamilie' }, rolle: 'hinweis', kraft: 'weich', matching: 'score', legacy: { fmt21: { feld: 'familie' } } },
+  { id: 'selection.occasion', label: 'Anlass', definition: 'Situationssignal, das die Anfrage zeigen muss, damit die Methode ohne Malus in Frage kommt (z. B. Theater, Debatte, Programmieren).', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'situationssignal' }, rolle: 'bedingung', kraft: 'weich', matching: 'score', legacy: { fmt21: { feld: 'anlass' } }, anmerkung: 'Verfeinert `method.specialized`: benennt, welcher Anlass die Methode trägt.' },
+  { id: 'selection.excluded_occasion', label: 'Unpassender Anlass', definition: 'Situationssignal, bei dem die Methode nicht passt (z. B. Gefahrstoffe ohne Schutz, Programmieren im Rechnerraum).', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'situationssignal' }, rolle: 'hinweis', kraft: 'weich', matching: 'score', legacy: { fmt21: { feld: 'anlassUnpassend' } } },
+  { id: 'representation.channel', label: 'Kanal', definition: 'Kanal, über den die Methode Information überwiegend zugänglich macht; keine Lernstilannahme.', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'kanal' }, rolle: 'angebot', kraft: 'weich', matching: 'score', legacy: { fmt21: { feld: 'kanal' }, fmt3: ['F25'] } },
+  { id: 'education.grade_min', label: 'Mindestklasse', definition: 'Niedrigste Klassenstufe, für die die Methode passt; ohne genannte Klasse gilt die höchste Klasse der Bildungsstufe.', werttyp: 'zahl', vokabular: null, rolle: 'hinweis', kraft: 'weich', matching: 'score', legacy: { fmt21: { feld: 'mindestKlasse' } } },
+  { id: 'education.school_oriented', label: 'Schulgeprägt', definition: 'Methode ist auf die Schule zugeschnitten und verliert in Hochschule und Erwachsenenbildung.', werttyp: 'bool', vokabular: null, rolle: 'hinweis', kraft: 'weich', matching: 'score', legacy: { fmt21: { feld: 'schulgepraegt' } } },
+  { id: 'requirements.learner_devices', label: 'Gerätearbeit der Lernenden', definition: 'Lernende arbeiten selbst an Geräten (Rechner, Medienproduktion, Online-Werkzeug).', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'geraetearbeit' }, rolle: 'bedingung', kraft: 'weich', matching: 'score', legacy: { fmt21: { feld: 'geraetearbeit' } } },
+
+  // ── Typisierung (FMT 3.2.9, in 4.1 übernommen als Vorschlag; wirkt noch nicht) ────────────
+  { id: 'method.class', label: 'Klasse des Planungsinstruments', definition: 'Methode und Technik, Ablaufgerüst (Format mit Plätzen) oder ausgearbeiteter Plan.', werttyp: 'code', vokabular: { quelle: 'fmt3', datei: 'typisierung/planungsinstrumente_3.2.9.json', vokabular: 'instrument_classes' }, rolle: 'hinweis', kraft: 'weich', matching: 'info', legacy: {}, anmerkung: 'Grundlage für den Elementtyp „Format“ (Soll-Modell 4.x); 43 Einträge als Ablaufgerüst typisiert.' },
+  { id: 'method.purpose', label: 'Einsatzzweck', definition: 'Wofür die Methode im Unterricht eingesetzt wird (1–3 Zwecke, der erste ist der Hauptzweck).', werttyp: 'code', vokabular: { quelle: 'fmt3', datei: 'typisierung/planungsinstrumente_3.2.9.json', vokabular: 'instrument_purposes' }, rolle: 'hinweis', kraft: 'weich', matching: 'info', legacy: {} },
+  { id: 'method.action_level', label: 'Handlungsebene', definition: 'Zeitliche Ebene, auf der die Methode handelt (Aufgabe, Phase, Stunde, Block, Einheit, Modul).', werttyp: 'code', vokabular: { quelle: 'fmt3', datei: 'typisierung/planungsinstrumente_3.2.9.json', vokabular: 'action_levels' }, rolle: 'hinweis', kraft: 'weich', matching: 'info', legacy: {}, anmerkung: 'Soll die Größe tragen, die `method.granularity` heute mit dem Typ vermischt.' }
 ];
+
+/**
+ * Ordnung jeder Methodenfacette (FMT 4.1): W-Felder (data/vocab.json wfelder) und Aussageart (bauweise, beitrag, bedarf,
+ * eignung, einordnung). Die W-Felder sind Sichten; eine Facette darf mehrere berühren.
+ */
+export const ORDNUNG = {
+  'method.approach': [['methode'], 'einordnung'], 'method.function': [['lernziele', 'methode'], 'bauweise'],
+  'engagement.icap': [['methode'], 'bauweise'], 'world.reference': [['methode', 'lerninhalte'], 'bauweise'],
+  'guidance.level': [['methode', 'lernbegleitung'], 'bauweise'], 'decision.authority': [['methode', 'lernbegleitung'], 'bauweise'],
+  'method.granularity': [['zeit', 'methode'], 'einordnung'], 'method.specialized': [['methode'], 'einordnung'],
+  'classification.oeh_planning_tool': [['methode'], 'einordnung'], 'activity.grouping': [['methode', 'lernbegleitung'], 'bauweise'],
+  'cooperation.condition': [['methode', 'lernbegleitung'], 'bauweise'], 'teacher.role': [['lernbegleitung', 'methode'], 'bauweise'],
+  'ai.role': [['lernbegleitung', 'medien'], 'bauweise'], 'representation.form': [['methode', 'medien'], 'bauweise'],
+  'delivery.place': [['lernumgebung'], 'bauweise'], 'delivery.time': [['zeit'], 'bauweise'],
+  'support.function': [['lernbegleitung'], 'bauweise'], 'differentiation.mode': [['methode', 'lernende'], 'bauweise'],
+  'access.design': [['methode', 'lernende'], 'bauweise'], 'differentiation.object': [['methode', 'lernende'], 'bauweise'],
+  'performance.action': [['methode', 'lernziele'], 'bauweise'], 'task.knowledge_type': [['lernziele', 'lerninhalte'], 'bauweise'],
+  'task.demand_level': [['lernziele'], 'bauweise'], 'task.structure': [['lerninhalte'], 'bauweise'],
+  'task.context': [['lerninhalte'], 'bauweise'], 'task.solution_path': [['methode'], 'bauweise'],
+  'task.reference_practice': [['lerninhalte'], 'bauweise'], 'objective.supported_process': [['lernziele'], 'beitrag'],
+  'sequencing.order': [['methode', 'zeit'], 'bauweise'], 'sequencing.blocking': [['methode', 'zeit'], 'bauweise'],
+  'sequencing.spacing': [['methode', 'zeit'], 'bauweise'], 'learning_state.requires': [['lernende'], 'bedarf'],
+  'learning_state.produces': [['lernziele'], 'beitrag'], 'feedback.source': [['ueberpruefung'], 'bauweise'],
+  'feedback.timing': [['ueberpruefung'], 'bauweise'], 'feedback.level': [['ueberpruefung'], 'bauweise'],
+  'feedback.information': [['ueberpruefung'], 'bauweise'], 'assessment.function': [['ueberpruefung'], 'bauweise'],
+  'assessment.norm': [['ueberpruefung'], 'bauweise'], 'feedback.participants': [['ueberpruefung'], 'bauweise'],
+  'feedback.follow_up': [['ueberpruefung'], 'bauweise'], 'workflow.repetition': [['zeit'], 'bedarf'],
+  'evidence.method': [['ueberpruefung'], 'bauweise'], 'subject.area': [['lerninhalte'], 'einordnung'],
+  'subject.discipline': [['lerninhalte'], 'einordnung'], 'education.sector': [['lernende'], 'eignung'],
+  'learner.prior_knowledge': [['lernende'], 'eignung'], 'requirements.literacy': [['lernende'], 'bedarf'],
+  'requirements.space': [['lernumgebung'], 'bedarf'], 'requirements.equipment': [['lernumgebung'], 'bedarf'],
+  'requirements.technology': [['medien'], 'bedarf'], 'requirements.internet': [['medien'], 'bedarf'],
+  'requirements.ai': [['medien'], 'bedarf'], 'sequencing.position': [['zeit', 'methode'], 'bedarf'],
+  'participation.exposure': [['lernende', 'methode'], 'bauweise'], 'method.family': [['methode'], 'einordnung'],
+  'selection.occasion': [['lerninhalte'], 'bedarf'], 'selection.excluded_occasion': [['lerninhalte', 'lernumgebung'], 'eignung'],
+  'representation.channel': [['medien', 'lernende'], 'bauweise'], 'education.grade_min': [['lernende'], 'eignung'],
+  'education.school_oriented': [['lernende'], 'eignung'], 'requirements.learner_devices': [['medien'], 'bedarf'],
+  'method.class': [['methode'], 'einordnung'], 'method.purpose': [['methode'], 'einordnung'], 'method.action_level': [['zeit'], 'einordnung']
+};
 
 /** Felder der Ausführung (Zahlen) – kein Aussage-, sondern ein Strukturblock. */
 export const AUSFUEHRUNG = {
@@ -136,5 +191,79 @@ export const SZENARIO_FACETTEN = [
   { id: 'objective.kind', label: 'Zielart', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'zielart' }, anmerkung: 'Steuert die Ablaufwahl; Mehrfachziele über `begleitziel`.' },
   { id: 'objective.process', label: 'Kognitiver Prozess des Lernziels (Bloom)', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'lernzielniveau' } },
   { id: 'problem.structure', label: 'Problemstruktur der Aufgabe', werttyp: 'code', vokabular: { quelle: 'fmt4', werte: ['well_defined', 'investigative', 'diagnostic', 'ill_defined', 'design', 'ideation', 'decision', 'argumentative'] }, anmerkung: 'Trennt untersuchendes Problemlösen von Ideenfindung (Ideation-Gate).' },
-  { id: 'context.qualification_level', label: 'Qualifikationsniveau (DQR/EQR)', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'dqr' }, anmerkung: 'Nur aus expliziter Nennung oder verifiziertem Abschluss, nie aus der Bildungsstufe.' }
+  { id: 'context.qualification_level', label: 'Qualifikationsniveau (DQR/EQR)', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'dqr' }, anmerkung: 'Nur aus expliziter Nennung oder verifiziertem Abschluss, nie aus der Bildungsstufe.' },
+  { id: 'scenario.occasion', label: 'Situationssignal', werttyp: 'code', vokabular: { quelle: 'vocab', schema: 'situationssignal' }, anmerkung: 'FMT 4.1: aus Text und Feldern gelesen (sensibles Thema, Gefahrstoffe, Hörbeeinträchtigung, kein Rechner, Debatte …); Gegenstück zu `selection.occasion`, `participation.exposure`, `representation.channel`, `requirements.learner_devices`.' },
+  { id: 'scenario.grade', label: 'Klassenstufe', werttyp: 'zahl', anmerkung: 'FMT 4.1: aus den Signalen klasse-1, klasse-2, klasse-5-6; sonst die höchste Klasse der Bildungsstufe. Gegenstück zu `education.grade_min`.' }
+];
+
+/**
+ * Anfragevertrag (FMT 4.1): jedes Feld, das der Kern liest (`matcher.felder()`), mit Facette, Träger und W-Feldern.
+ * Träger: szenario (gegeben), lernziel (Ziel der Stunde), wunsch (Vorgabe an eine Methodenfacette), steuerung (Bedienung).
+ * Ein Test prüft, dass jedes Feld des Kerns hier steht und umgekehrt.
+ */
+export const ANFRAGEVERTRAG = [
+  { feld: 'text', facette: 'scenario.text', traeger: 'szenario', w_felder: [], anmerkung: 'Freitext; trägt alle W-Felder, ausdrücklich gesetzte Felder haben Vorrang.' },
+  { feld: 'modus', facette: 'plan.mode', traeger: 'steuerung', w_felder: ['zeit'] },
+  { feld: 'zieltyp', facette: 'objective.chain', traeger: 'lernziel', w_felder: ['lernziele'] },
+  { feld: 'zielart', facette: 'objective.kind', traeger: 'lernziel', w_felder: ['lernziele'] },
+  { feld: 'lernzielniveau', facette: 'objective.process', traeger: 'lernziel', w_felder: ['lernziele'] },
+  { feld: 'liefert', facette: 'objective.state', traeger: 'lernziel', w_felder: ['lernziele'] },
+  { feld: 'begleitziel', facette: 'objective.companion', traeger: 'lernziel', w_felder: ['lernziele'] },
+  { feld: 'handlung', facette: 'objective.action', traeger: 'lernziel', w_felder: ['lernziele', 'methode'], fmt3: ['F03'] },
+  { feld: 'handlung2', facette: 'objective.action', traeger: 'lernziel', w_felder: ['lernziele', 'methode'], fmt3: ['F03'] },
+  { feld: 'ansatz', facette: 'method.approach', traeger: 'wunsch', w_felder: ['methode'] },
+  { feld: 'lernfunktion', facette: 'method.function', traeger: 'wunsch', w_felder: ['methode'] },
+  { feld: 'anleitung', facette: 'guidance.level', traeger: 'wunsch', w_felder: ['methode'] },
+  { feld: 'engagement', facette: 'engagement.icap', traeger: 'wunsch', w_felder: ['methode'] },
+  { feld: 'interaktion', facette: 'activity.grouping', traeger: 'wunsch', w_felder: ['methode'] },
+  { feld: 'reichweite', facette: 'method.granularity', traeger: 'wunsch', w_felder: ['methode'] },
+  { feld: 'weltbezug', facette: 'world.reference', traeger: 'wunsch', w_felder: ['methode'] },
+  { feld: 'repraesentation', facette: 'representation.form', traeger: 'wunsch', w_felder: ['methode'] },
+  { feld: 'feedback', facette: 'feedback.source', traeger: 'wunsch', w_felder: ['ueberpruefung'] },
+  { feld: 'sequenz', facette: 'sequencing.order', traeger: 'wunsch', w_felder: ['methode'] },
+  { feld: 'rolle', facette: 'teacher.role', traeger: 'wunsch', w_felder: ['lernbegleitung'] },
+  { feld: 'dqr', facette: 'context.qualification_level', traeger: 'szenario', w_felder: ['lernende'] },
+  { feld: 'zeitMin', facette: 'scenario.duration_minutes', traeger: 'szenario', w_felder: ['zeit'] },
+  { feld: 'termine', facette: 'scenario.sessions', traeger: 'szenario', w_felder: ['zeit'], fmt3: ['F38'] },
+  { feld: 'raumzeit', facette: 'scenario.delivery', traeger: 'szenario', w_felder: ['lernumgebung', 'zeit'], fmt3: ['F26', 'F27'] },
+  { feld: 'gruppe', facette: 'scenario.group_size', traeger: 'szenario', w_felder: ['lernende'], fmt3: ['F14'] },
+  { feld: 'lehrende', facette: 'scenario.staff', traeger: 'szenario', w_felder: ['lernbegleitung'] },
+  { feld: 'vorwissen', facette: 'scenario.prior_knowledge', traeger: 'szenario', w_felder: ['lernende'], fmt3: ['F53'] },
+  { feld: 'vorhanden', facette: 'scenario.learning_state', traeger: 'szenario', w_felder: ['lernende'], fmt3: ['F53'] },
+  { feld: 'komplexitaet', facette: 'scenario.complexity', traeger: 'szenario', w_felder: ['lerninhalte'] },
+  { feld: 'sprachniveau', facette: 'scenario.language_level', traeger: 'szenario', w_felder: ['lernende'], fmt3: ['F54'] },
+  { feld: 'ohneSchrift', facette: 'scenario.literacy_limits', traeger: 'szenario', w_felder: ['lernende'], fmt3: ['F15'] },
+  { feld: 'bildungsstufe', facette: 'scenario.sector', traeger: 'szenario', w_felder: ['lernende'], fmt3: ['F51'] },
+  { feld: 'fachbereich', facette: 'scenario.subject_area', traeger: 'szenario', w_felder: ['lerninhalte'], fmt3: ['F52'] },
+  { feld: 'thema', facette: 'scenario.topic', traeger: 'szenario', w_felder: ['lerninhalte'], fmt3: ['F04'] },
+  { feld: 'einheit', facette: 'scenario.unit', traeger: 'szenario', w_felder: ['lerninhalte', 'zeit'] },
+  { feld: 'maxTechnik', facette: 'scenario.technology', traeger: 'szenario', w_felder: ['medien'], fmt3: ['F40'] },
+  { feld: 'ohneInternet', facette: 'scenario.internet', traeger: 'szenario', w_felder: ['medien'] },
+  { feld: 'ohneKI', facette: 'scenario.ai', traeger: 'szenario', w_felder: ['medien'] },
+  { feld: 'maxVorbereitung', facette: 'scenario.preparation', traeger: 'szenario', w_felder: ['lernbegleitung'] },
+  { feld: 'raum', facette: 'scenario.room', traeger: 'szenario', w_felder: ['lernumgebung'], fmt3: ['F26'] },
+  { feld: 'raumBietet', facette: 'scenario.room_features', traeger: 'szenario', w_felder: ['lernumgebung'], fmt3: ['F40'] },
+  { feld: 'fachausstattungArt', facette: 'scenario.equipment', traeger: 'szenario', w_felder: ['lernumgebung'] },
+  { feld: 'nachweis', facette: 'assessment.form', traeger: 'szenario', w_felder: ['ueberpruefung'], fmt3: ['F30'] },
+  { feld: 'bewertet', facette: 'assessment.graded', traeger: 'szenario', w_felder: ['ueberpruefung'], fmt3: ['F07'] },
+  { feld: 'variante', facette: 'plan.variant', traeger: 'steuerung', w_felder: [] },
+  { feld: 'bevorzugt', facette: 'plan.preferred', traeger: 'steuerung', w_felder: ['methode'] },
+  { feld: 'planungsprofil', facette: 'plan.profile', traeger: 'steuerung', w_felder: [] }
+];
+
+/**
+ * Vorgesehene Szenariofacetten (FMT 4.1): fachlich nötig, vom Kern noch nicht als Feld gelesen. Quelle: FMT-3-Merkmale
+ * ohne Methodenwerte und die Prüfung „Lesen und Zuordnung“ vom 4. 12. 2026 (Angaben ohne Feld in der Ablaufplanung).
+ */
+export const SZENARIO_VORGESEHEN = [
+  { id: 'assessment.mandate', label: 'Auftrag zu Test oder Benotung', w_felder: ['ueberpruefung'], fmt3: ['F07'], stand: 'teilweise', anmerkung: 'Heute: Feld `bewertet` und Signal `test`; es fehlen „nur anbieten“ und „ausgeschlossen“.' },
+  { id: 'participation.exposure_limit', label: 'Grenze für Öffentlichkeit und Offenlegung', w_felder: ['lernende'], fmt3: ['F11'], stand: 'teilweise', anmerkung: 'Heute: Signal `sensibel` aus dem Text; Offenlegung, Aufnahme und Kontakt fehlen (Prüfung 4. 12.: offenlegung).' },
+  { id: 'subgroup.needs', label: 'Teilgruppen mit Bedarf', w_felder: ['lernende'], fmt3: ['F13'], stand: 'vorgesehen', anmerkung: 'adapt_scenario kennt Gruppen; der Plan liest Hören, Sehen und Bewegung nicht (Prüfung 4. 12.: teilgruppe_hoeren, teilgruppe_bewegung).' },
+  { id: 'learner.choice', label: 'Wahlmöglichkeiten der Lernenden', w_felder: ['methode', 'lernende'], stand: 'vorgesehen', anmerkung: 'Prüfung 4. 12.: wahl.' },
+  { id: 'teacher.action', label: 'Genannte Handlung der Lehrkraft', w_felder: ['lernbegleitung'], stand: 'vorgesehen', anmerkung: 'Prüfung 4. 12.: lehrkraft_handlung.' },
+  { id: 'evidence.purpose', label: 'Zweck und Zielbezug des Nachweises', w_felder: ['ueberpruefung'], fmt3: ['F28'], stand: 'vorgesehen', anmerkung: 'Prüfung 4. 12.: nachweis_bezug, nachweis_zweck.' },
+  { id: 'objective.criteria', label: 'Maßstab oder Rubrik', w_felder: ['lernziele', 'ueberpruefung'], fmt3: ['F42'], stand: 'vorgesehen' },
+  { id: 'support.allowed_use', label: 'Erlaubte Hilfen je Leistung', w_felder: ['ueberpruefung', 'medien'], fmt3: ['F22'], stand: 'vorgesehen', anmerkung: 'Z. B. KI beim Üben erlaubt, beim Nachweis nicht.' },
+  { id: 'risk.exclusion', label: 'Risiko und Ausschluss', w_felder: ['lernumgebung'], stand: 'teilweise', anmerkung: 'Heute: Signale `gefahrstoff`, `gefahrstoff-ungeschuetzt`, `maschinensicherheit`; allgemeine Ausschlüsse fehlen (Prüfung 4. 12.: risiko, ausschluss).' },
+  { id: 'plan.intent', label: 'Absicht und Struktur der Planung', w_felder: ['zeit'], stand: 'vorgesehen', anmerkung: 'Prüfung 4. 12.: struktur.' }
 ];

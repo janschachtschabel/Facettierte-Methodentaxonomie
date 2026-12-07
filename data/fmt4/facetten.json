@@ -1,5 +1,6 @@
 {
-  "schema_version": "4.0.0",
+  "schema_version": "4.1.0",
+  "hinweis": "Erzeugt von scripts/fmt4/register.mjs aus scripts/fmt4/facetten.mjs; nicht von Hand ändern.",
   "methoden_facetten": [
     {
       "id": "method.approach",
@@ -18,7 +19,12 @@
           "feld": "ansatz"
         }
       },
-      "anmerkung": "Wert „kreativ“ meint Ansatzfamilie; die Eignung für Ideenfindung trägt problem-bezogen `task.structure`/Ideation-Gate."
+      "anmerkung": "Wert „kreativ“ meint Ansatzfamilie; die Eignung für Ideenfindung trägt problem-bezogen `task.structure`/Ideation-Gate.",
+      "traeger": "methode",
+      "w_felder": [
+        "methode"
+      ],
+      "aussageart": "einordnung"
     },
     {
       "id": "method.function",
@@ -39,7 +45,13 @@
         "fmt3": [
           "F47"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernziele",
+        "methode"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "engagement.icap",
@@ -60,7 +72,12 @@
         "fmt3": [
           "F47"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "world.reference",
@@ -81,7 +98,13 @@
         "fmt3": [
           "F47"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "lerninhalte"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "guidance.level",
@@ -103,7 +126,13 @@
           "F47"
         ]
       },
-      "anmerkung": "Bewusst getrennt von `decision.authority`: Unterstützungsgrad ≠ Entscheidungsrecht."
+      "anmerkung": "Bewusst getrennt von `decision.authority`: Unterstützungsgrad ≠ Entscheidungsrecht.",
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "lernbegleitung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "decision.authority",
@@ -125,7 +154,13 @@
         "fmt3": [
           "F17"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "lernbegleitung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "method.granularity",
@@ -147,7 +182,13 @@
           "F46"
         ]
       },
-      "anmerkung": "Abbildung auf FMT-3-Granularität: r1/r2 → activity, r3 → sequence, r4/r5 → programme."
+      "anmerkung": "Abbildung auf FMT-3-Granularität: r1/r2 → activity, r3 → sequence, r4/r5 → programme.",
+      "traeger": "methode",
+      "w_felder": [
+        "zeit",
+        "methode"
+      ],
+      "aussageart": "einordnung"
     },
     {
       "id": "method.specialized",
@@ -162,7 +203,12 @@
         "fmt21": {
           "feld": "spezialisiert"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode"
+      ],
+      "aussageart": "einordnung"
     },
     {
       "id": "classification.oeh_planning_tool",
@@ -180,7 +226,12 @@
         "fmt21": {
           "feld": "kategorie"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode"
+      ],
+      "aussageart": "einordnung"
     },
     {
       "id": "activity.grouping",
@@ -227,7 +278,13 @@
           "leitung": "lernende"
         }
       },
-      "anmerkung": "Jeder Wert ist in Sozialform, Kooperationsstruktur und Leitung zerlegt (`zerlegung`); die Engine kann jede Achse einzeln lesen."
+      "anmerkung": "Jeder Wert ist in Sozialform, Kooperationsstruktur und Leitung zerlegt (`zerlegung`); die Engine kann jede Achse einzeln lesen.",
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "lernbegleitung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "cooperation.condition",
@@ -242,7 +299,13 @@
         "fmt3": [
           "F20"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "lernbegleitung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "teacher.role",
@@ -265,7 +328,13 @@
         "fmt3": [
           "F16"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernbegleitung",
+        "methode"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "ai.role",
@@ -285,7 +354,13 @@
           "feld": "rolle",
           "gruppe": "ki-rolle"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernbegleitung",
+        "medien"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "representation.form",
@@ -306,7 +381,13 @@
         "fmt3": [
           "F24"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "medien"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "delivery.place",
@@ -329,7 +410,12 @@
         "fmt3": [
           "F26"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernumgebung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "delivery.time",
@@ -352,7 +438,12 @@
         "fmt3": [
           "F27"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "zeit"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "support.function",
@@ -370,7 +461,12 @@
         "fmt3": [
           "F21"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernbegleitung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "differentiation.mode",
@@ -393,7 +489,13 @@
         "fmt3": [
           "F47"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "lernende"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "access.design",
@@ -413,7 +515,13 @@
           "feld": "adaptivitaet",
           "gruppe": "zugang"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "lernende"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "differentiation.object",
@@ -433,7 +541,13 @@
           "feld": "adaptivitaet",
           "gruppe": "diffgegenstand"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "lernende"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "performance.action",
@@ -451,7 +565,13 @@
         "fmt3": [
           "F03"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "lernziele"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "task.knowledge_type",
@@ -474,7 +594,13 @@
         "fmt3": [
           "F48"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernziele",
+        "lerninhalte"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "task.demand_level",
@@ -494,7 +620,12 @@
           "feld": "aufgabe",
           "gruppe": "anforderungsbereich"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernziele"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "task.structure",
@@ -515,7 +646,12 @@
           "gruppe": "problemstruktur"
         }
       },
-      "anmerkung": "Feinere Problemstruktur (investigativ, diagnostisch, Design, Ideation, Entscheidung) ist Szenario-Facette `problem.structure`, siehe szenario_facetten."
+      "anmerkung": "Feinere Problemstruktur (investigativ, diagnostisch, Design, Ideation, Entscheidung) ist Szenario-Facette `problem.structure`, siehe szenario_facetten.",
+      "traeger": "methode",
+      "w_felder": [
+        "lerninhalte"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "task.context",
@@ -535,7 +671,12 @@
           "feld": "aufgabe",
           "gruppe": "aufgabenkontext"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lerninhalte"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "task.solution_path",
@@ -553,7 +694,12 @@
         "fmt3": [
           "F10"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "task.reference_practice",
@@ -568,7 +714,12 @@
         "fmt3": [
           "F49"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lerninhalte"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "objective.supported_process",
@@ -587,7 +738,12 @@
           "feld": "lernzielniveau"
         }
       },
-      "anmerkung": "Lernzielniveaus gehören an Lernziele; an der Methode bedeutet der Wert „kann diesen Prozess tragen“. Abgeleitet: maximales Anspruchsband in `kennzahlen.anspruchsband_max`."
+      "anmerkung": "Lernzielniveaus gehören an Lernziele; an der Methode bedeutet der Wert „kann diesen Prozess tragen“. Abgeleitet: maximales Anspruchsband in `kennzahlen.anspruchsband_max`.",
+      "traeger": "methode",
+      "w_felder": [
+        "lernziele"
+      ],
+      "aussageart": "beitrag"
     },
     {
       "id": "sequencing.order",
@@ -610,7 +766,13 @@
         "fmt3": [
           "F47"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "zeit"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "sequencing.blocking",
@@ -630,7 +792,13 @@
           "feld": "sequenz",
           "gruppe": "blockung"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "zeit"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "sequencing.spacing",
@@ -650,7 +818,13 @@
           "feld": "sequenz",
           "gruppe": "verteilung"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode",
+        "zeit"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "learning_state.requires",
@@ -672,7 +846,12 @@
           "F47"
         ]
       },
-      "anmerkung": "Grundlage der Ablaufkomposition; darf bei keiner Migration verloren gehen."
+      "anmerkung": "Grundlage der Ablaufkomposition; darf bei keiner Migration verloren gehen.",
+      "traeger": "methode",
+      "w_felder": [
+        "lernende"
+      ],
+      "aussageart": "bedarf"
     },
     {
       "id": "learning_state.produces",
@@ -693,7 +872,12 @@
         "fmt3": [
           "F47"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernziele"
+      ],
+      "aussageart": "beitrag"
     },
     {
       "id": "feedback.source",
@@ -713,7 +897,12 @@
           "feld": "feedback",
           "gruppe": "quelle"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "feedback.timing",
@@ -733,7 +922,12 @@
           "feld": "feedback",
           "gruppe": "zeitpunkt"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "feedback.level",
@@ -753,7 +947,12 @@
           "feld": "feedback",
           "gruppe": "ebene"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "feedback.information",
@@ -773,7 +972,12 @@
           "feld": "feedback",
           "gruppe": "informationsgehalt"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "assessment.function",
@@ -793,7 +997,12 @@
           "feld": "feedback",
           "gruppe": "funktion"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "assessment.norm",
@@ -813,7 +1022,12 @@
           "feld": "feedback",
           "gruppe": "bezugsnorm"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "feedback.participants",
@@ -828,7 +1042,12 @@
         "fmt3": [
           "F31"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "feedback.follow_up",
@@ -843,7 +1062,12 @@
         "fmt3": [
           "F33"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "workflow.repetition",
@@ -858,7 +1082,12 @@
         "fmt3": [
           "F39"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "zeit"
+      ],
+      "aussageart": "bedarf"
     },
     {
       "id": "evidence.method",
@@ -876,7 +1105,12 @@
         "fmt3": [
           "F30"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "aussageart": "bauweise"
     },
     {
       "id": "subject.area",
@@ -898,7 +1132,12 @@
         "fmt3": [
           "F52"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lerninhalte"
+      ],
+      "aussageart": "einordnung"
     },
     {
       "id": "subject.discipline",
@@ -916,7 +1155,12 @@
         "fmt21": {
           "feld": "faecher"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lerninhalte"
+      ],
+      "aussageart": "einordnung"
     },
     {
       "id": "education.sector",
@@ -939,7 +1183,12 @@
         "fmt3": [
           "F51"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernende"
+      ],
+      "aussageart": "eignung"
     },
     {
       "id": "learner.prior_knowledge",
@@ -959,7 +1208,12 @@
           "eignung": "not_recommended",
           "grund": "vorwissen"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernende"
+      ],
+      "aussageart": "eignung"
     },
     {
       "id": "requirements.literacy",
@@ -980,7 +1234,12 @@
         "fmt3": [
           "F15"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernende"
+      ],
+      "aussageart": "bedarf"
     },
     {
       "id": "requirements.space",
@@ -1001,7 +1260,12 @@
         "fmt3": [
           "F40"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernumgebung"
+      ],
+      "aussageart": "bedarf"
     },
     {
       "id": "requirements.equipment",
@@ -1019,7 +1283,12 @@
         "fmt21": {
           "feld": "fachausstattungArt"
         }
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernumgebung"
+      ],
+      "aussageart": "bedarf"
     },
     {
       "id": "requirements.technology",
@@ -1041,7 +1310,12 @@
           "F40",
           "F41"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "medien"
+      ],
+      "aussageart": "bedarf"
     },
     {
       "id": "requirements.internet",
@@ -1059,7 +1333,12 @@
         "fmt3": [
           "F40"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "medien"
+      ],
+      "aussageart": "bedarf"
     },
     {
       "id": "requirements.ai",
@@ -1077,7 +1356,287 @@
         "fmt3": [
           "F44"
         ]
-      }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "medien"
+      ],
+      "aussageart": "bedarf"
+    },
+    {
+      "id": "sequencing.position",
+      "label": "Einsatzposition",
+      "definition": "Einzige Stelle im Ablauf, an der die Methode passt (nur Eröffnung, nur Abschluss).",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "einsatzposition"
+      },
+      "rolle": "bedingung",
+      "kraft": "weich",
+      "matching": "score",
+      "legacy": {
+        "fmt21": {
+          "feld": "einsatzposition"
+        }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "zeit",
+        "methode"
+      ],
+      "aussageart": "bedarf"
+    },
+    {
+      "id": "participation.exposure",
+      "label": "Öffentliche Exposition",
+      "definition": "Was Lernende in der Methode vor der Gruppe offenlegen (z. B. eine sichtbare Position).",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "exposition"
+      },
+      "rolle": "bedingung",
+      "kraft": "weich",
+      "matching": "score",
+      "legacy": {
+        "fmt21": {
+          "feld": "exposition"
+        },
+        "fmt3": [
+          "F11"
+        ]
+      },
+      "anmerkung": "Gegenstück im Szenario: Situationssignale `sensibel`, `gefahrstoff`, `maschinensicherheit` (FMT 3.0 F11 Offenlegungsgrenze).",
+      "traeger": "methode",
+      "w_felder": [
+        "lernende",
+        "methode"
+      ],
+      "aussageart": "bauweise"
+    },
+    {
+      "id": "method.family",
+      "label": "Methodenfamilie",
+      "definition": "Familie von Methoden mit derselben Leistung; höchstens eine je Einheit.",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "methodenfamilie"
+      },
+      "rolle": "hinweis",
+      "kraft": "weich",
+      "matching": "score",
+      "legacy": {
+        "fmt21": {
+          "feld": "familie"
+        }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "methode"
+      ],
+      "aussageart": "einordnung"
+    },
+    {
+      "id": "selection.occasion",
+      "label": "Anlass",
+      "definition": "Situationssignal, das die Anfrage zeigen muss, damit die Methode ohne Malus in Frage kommt (z. B. Theater, Debatte, Programmieren).",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "situationssignal"
+      },
+      "rolle": "bedingung",
+      "kraft": "weich",
+      "matching": "score",
+      "legacy": {
+        "fmt21": {
+          "feld": "anlass"
+        }
+      },
+      "anmerkung": "Verfeinert `method.specialized`: benennt, welcher Anlass die Methode trägt.",
+      "traeger": "methode",
+      "w_felder": [
+        "lerninhalte"
+      ],
+      "aussageart": "bedarf"
+    },
+    {
+      "id": "selection.excluded_occasion",
+      "label": "Unpassender Anlass",
+      "definition": "Situationssignal, bei dem die Methode nicht passt (z. B. Gefahrstoffe ohne Schutz, Programmieren im Rechnerraum).",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "situationssignal"
+      },
+      "rolle": "hinweis",
+      "kraft": "weich",
+      "matching": "score",
+      "legacy": {
+        "fmt21": {
+          "feld": "anlassUnpassend"
+        }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lerninhalte",
+        "lernumgebung"
+      ],
+      "aussageart": "eignung"
+    },
+    {
+      "id": "representation.channel",
+      "label": "Kanal",
+      "definition": "Kanal, über den die Methode Information überwiegend zugänglich macht; keine Lernstilannahme.",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "kanal"
+      },
+      "rolle": "angebot",
+      "kraft": "weich",
+      "matching": "score",
+      "legacy": {
+        "fmt21": {
+          "feld": "kanal"
+        },
+        "fmt3": [
+          "F25"
+        ]
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "medien",
+        "lernende"
+      ],
+      "aussageart": "bauweise"
+    },
+    {
+      "id": "education.grade_min",
+      "label": "Mindestklasse",
+      "definition": "Niedrigste Klassenstufe, für die die Methode passt; ohne genannte Klasse gilt die höchste Klasse der Bildungsstufe.",
+      "werttyp": "zahl",
+      "vokabular": null,
+      "rolle": "hinweis",
+      "kraft": "weich",
+      "matching": "score",
+      "legacy": {
+        "fmt21": {
+          "feld": "mindestKlasse"
+        }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernende"
+      ],
+      "aussageart": "eignung"
+    },
+    {
+      "id": "education.school_oriented",
+      "label": "Schulgeprägt",
+      "definition": "Methode ist auf die Schule zugeschnitten und verliert in Hochschule und Erwachsenenbildung.",
+      "werttyp": "bool",
+      "vokabular": null,
+      "rolle": "hinweis",
+      "kraft": "weich",
+      "matching": "score",
+      "legacy": {
+        "fmt21": {
+          "feld": "schulgepraegt"
+        }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "lernende"
+      ],
+      "aussageart": "eignung"
+    },
+    {
+      "id": "requirements.learner_devices",
+      "label": "Gerätearbeit der Lernenden",
+      "definition": "Lernende arbeiten selbst an Geräten (Rechner, Medienproduktion, Online-Werkzeug).",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "geraetearbeit"
+      },
+      "rolle": "bedingung",
+      "kraft": "weich",
+      "matching": "score",
+      "legacy": {
+        "fmt21": {
+          "feld": "geraetearbeit"
+        }
+      },
+      "traeger": "methode",
+      "w_felder": [
+        "medien"
+      ],
+      "aussageart": "bedarf"
+    },
+    {
+      "id": "method.class",
+      "label": "Klasse des Planungsinstruments",
+      "definition": "Methode und Technik, Ablaufgerüst (Format mit Plätzen) oder ausgearbeiteter Plan.",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "fmt3",
+        "datei": "typisierung/planungsinstrumente_3.2.9.json",
+        "vokabular": "instrument_classes"
+      },
+      "rolle": "hinweis",
+      "kraft": "weich",
+      "matching": "info",
+      "legacy": {},
+      "anmerkung": "Grundlage für den Elementtyp „Format“ (Soll-Modell 4.x); 43 Einträge als Ablaufgerüst typisiert.",
+      "traeger": "methode",
+      "w_felder": [
+        "methode"
+      ],
+      "aussageart": "einordnung"
+    },
+    {
+      "id": "method.purpose",
+      "label": "Einsatzzweck",
+      "definition": "Wofür die Methode im Unterricht eingesetzt wird (1–3 Zwecke, der erste ist der Hauptzweck).",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "fmt3",
+        "datei": "typisierung/planungsinstrumente_3.2.9.json",
+        "vokabular": "instrument_purposes"
+      },
+      "rolle": "hinweis",
+      "kraft": "weich",
+      "matching": "info",
+      "legacy": {},
+      "traeger": "methode",
+      "w_felder": [
+        "methode"
+      ],
+      "aussageart": "einordnung"
+    },
+    {
+      "id": "method.action_level",
+      "label": "Handlungsebene",
+      "definition": "Zeitliche Ebene, auf der die Methode handelt (Aufgabe, Phase, Stunde, Block, Einheit, Modul).",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "fmt3",
+        "datei": "typisierung/planungsinstrumente_3.2.9.json",
+        "vokabular": "action_levels"
+      },
+      "rolle": "hinweis",
+      "kraft": "weich",
+      "matching": "info",
+      "legacy": {},
+      "anmerkung": "Soll die Größe tragen, die `method.granularity` heute mit dem Typ vermischt.",
+      "traeger": "methode",
+      "w_felder": [
+        "zeit"
+      ],
+      "aussageart": "einordnung"
     }
   ],
   "szenario_facetten": [
@@ -1089,7 +1648,8 @@
         "quelle": "vocab",
         "schema": "bildungsstufe"
       },
-      "anmerkung": "Erweiterung um `elementar` vorgesehen (Elementarbereich); erst mit Methoden- und Engine-Unterstützung aktiv."
+      "anmerkung": "Erweiterung um `elementar` vorgesehen (Elementarbereich); erst mit Methoden- und Engine-Unterstützung aktiv.",
+      "traeger": "szenario"
     },
     {
       "id": "scenario.subject_area",
@@ -1098,13 +1658,15 @@
       "vokabular": {
         "quelle": "vocab",
         "schema": "fachbereich"
-      }
+      },
+      "traeger": "szenario"
     },
     {
       "id": "scenario.duration_minutes",
       "label": "Zeitbudget",
       "werttyp": "zahl",
-      "anmerkung": "Mehrfachangaben wie „2 × 45 Minuten“ werden multipliziert."
+      "anmerkung": "Mehrfachangaben wie „2 × 45 Minuten“ werden multipliziert.",
+      "traeger": "szenario"
     },
     {
       "id": "objective.kind",
@@ -1114,7 +1676,8 @@
         "quelle": "vocab",
         "schema": "zielart"
       },
-      "anmerkung": "Steuert die Ablaufwahl; Mehrfachziele über `begleitziel`."
+      "anmerkung": "Steuert die Ablaufwahl; Mehrfachziele über `begleitziel`.",
+      "traeger": "lernziel"
     },
     {
       "id": "objective.process",
@@ -1123,7 +1686,8 @@
       "vokabular": {
         "quelle": "vocab",
         "schema": "lernzielniveau"
-      }
+      },
+      "traeger": "lernziel"
     },
     {
       "id": "problem.structure",
@@ -1142,7 +1706,8 @@
           "argumentative"
         ]
       },
-      "anmerkung": "Trennt untersuchendes Problemlösen von Ideenfindung (Ideation-Gate)."
+      "anmerkung": "Trennt untersuchendes Problemlösen von Ideenfindung (Ideation-Gate).",
+      "traeger": "szenario"
     },
     {
       "id": "context.qualification_level",
@@ -1152,7 +1717,567 @@
         "quelle": "vocab",
         "schema": "dqr"
       },
-      "anmerkung": "Nur aus expliziter Nennung oder verifiziertem Abschluss, nie aus der Bildungsstufe."
+      "anmerkung": "Nur aus expliziter Nennung oder verifiziertem Abschluss, nie aus der Bildungsstufe.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "scenario.occasion",
+      "label": "Situationssignal",
+      "werttyp": "code",
+      "vokabular": {
+        "quelle": "vocab",
+        "schema": "situationssignal"
+      },
+      "anmerkung": "FMT 4.1: aus Text und Feldern gelesen (sensibles Thema, Gefahrstoffe, Hörbeeinträchtigung, kein Rechner, Debatte …); Gegenstück zu `selection.occasion`, `participation.exposure`, `representation.channel`, `requirements.learner_devices`.",
+      "traeger": "szenario"
+    },
+    {
+      "id": "scenario.grade",
+      "label": "Klassenstufe",
+      "werttyp": "zahl",
+      "anmerkung": "FMT 4.1: aus den Signalen klasse-1, klasse-2, klasse-5-6; sonst die höchste Klasse der Bildungsstufe. Gegenstück zu `education.grade_min`.",
+      "traeger": "szenario"
+    }
+  ],
+  "anfragevertrag": [
+    {
+      "feld": "text",
+      "facette": "scenario.text",
+      "traeger": "szenario",
+      "w_felder": [],
+      "anmerkung": "Freitext; trägt alle W-Felder, ausdrücklich gesetzte Felder haben Vorrang."
+    },
+    {
+      "feld": "modus",
+      "facette": "plan.mode",
+      "traeger": "steuerung",
+      "w_felder": [
+        "zeit"
+      ]
+    },
+    {
+      "feld": "zieltyp",
+      "facette": "objective.chain",
+      "traeger": "lernziel",
+      "w_felder": [
+        "lernziele"
+      ]
+    },
+    {
+      "feld": "zielart",
+      "facette": "objective.kind",
+      "traeger": "lernziel",
+      "w_felder": [
+        "lernziele"
+      ]
+    },
+    {
+      "feld": "lernzielniveau",
+      "facette": "objective.process",
+      "traeger": "lernziel",
+      "w_felder": [
+        "lernziele"
+      ]
+    },
+    {
+      "feld": "liefert",
+      "facette": "objective.state",
+      "traeger": "lernziel",
+      "w_felder": [
+        "lernziele"
+      ]
+    },
+    {
+      "feld": "begleitziel",
+      "facette": "objective.companion",
+      "traeger": "lernziel",
+      "w_felder": [
+        "lernziele"
+      ]
+    },
+    {
+      "feld": "handlung",
+      "facette": "objective.action",
+      "traeger": "lernziel",
+      "w_felder": [
+        "lernziele",
+        "methode"
+      ],
+      "fmt3": [
+        "F03"
+      ]
+    },
+    {
+      "feld": "handlung2",
+      "facette": "objective.action",
+      "traeger": "lernziel",
+      "w_felder": [
+        "lernziele",
+        "methode"
+      ],
+      "fmt3": [
+        "F03"
+      ]
+    },
+    {
+      "feld": "ansatz",
+      "facette": "method.approach",
+      "traeger": "wunsch",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "lernfunktion",
+      "facette": "method.function",
+      "traeger": "wunsch",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "anleitung",
+      "facette": "guidance.level",
+      "traeger": "wunsch",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "engagement",
+      "facette": "engagement.icap",
+      "traeger": "wunsch",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "interaktion",
+      "facette": "activity.grouping",
+      "traeger": "wunsch",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "reichweite",
+      "facette": "method.granularity",
+      "traeger": "wunsch",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "weltbezug",
+      "facette": "world.reference",
+      "traeger": "wunsch",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "repraesentation",
+      "facette": "representation.form",
+      "traeger": "wunsch",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "feedback",
+      "facette": "feedback.source",
+      "traeger": "wunsch",
+      "w_felder": [
+        "ueberpruefung"
+      ]
+    },
+    {
+      "feld": "sequenz",
+      "facette": "sequencing.order",
+      "traeger": "wunsch",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "rolle",
+      "facette": "teacher.role",
+      "traeger": "wunsch",
+      "w_felder": [
+        "lernbegleitung"
+      ]
+    },
+    {
+      "feld": "dqr",
+      "facette": "context.qualification_level",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernende"
+      ]
+    },
+    {
+      "feld": "zeitMin",
+      "facette": "scenario.duration_minutes",
+      "traeger": "szenario",
+      "w_felder": [
+        "zeit"
+      ]
+    },
+    {
+      "feld": "termine",
+      "facette": "scenario.sessions",
+      "traeger": "szenario",
+      "w_felder": [
+        "zeit"
+      ],
+      "fmt3": [
+        "F38"
+      ]
+    },
+    {
+      "feld": "raumzeit",
+      "facette": "scenario.delivery",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernumgebung",
+        "zeit"
+      ],
+      "fmt3": [
+        "F26",
+        "F27"
+      ]
+    },
+    {
+      "feld": "gruppe",
+      "facette": "scenario.group_size",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernende"
+      ],
+      "fmt3": [
+        "F14"
+      ]
+    },
+    {
+      "feld": "lehrende",
+      "facette": "scenario.staff",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernbegleitung"
+      ]
+    },
+    {
+      "feld": "vorwissen",
+      "facette": "scenario.prior_knowledge",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernende"
+      ],
+      "fmt3": [
+        "F53"
+      ]
+    },
+    {
+      "feld": "vorhanden",
+      "facette": "scenario.learning_state",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernende"
+      ],
+      "fmt3": [
+        "F53"
+      ]
+    },
+    {
+      "feld": "komplexitaet",
+      "facette": "scenario.complexity",
+      "traeger": "szenario",
+      "w_felder": [
+        "lerninhalte"
+      ]
+    },
+    {
+      "feld": "sprachniveau",
+      "facette": "scenario.language_level",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernende"
+      ],
+      "fmt3": [
+        "F54"
+      ]
+    },
+    {
+      "feld": "ohneSchrift",
+      "facette": "scenario.literacy_limits",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernende"
+      ],
+      "fmt3": [
+        "F15"
+      ]
+    },
+    {
+      "feld": "bildungsstufe",
+      "facette": "scenario.sector",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernende"
+      ],
+      "fmt3": [
+        "F51"
+      ]
+    },
+    {
+      "feld": "fachbereich",
+      "facette": "scenario.subject_area",
+      "traeger": "szenario",
+      "w_felder": [
+        "lerninhalte"
+      ],
+      "fmt3": [
+        "F52"
+      ]
+    },
+    {
+      "feld": "thema",
+      "facette": "scenario.topic",
+      "traeger": "szenario",
+      "w_felder": [
+        "lerninhalte"
+      ],
+      "fmt3": [
+        "F04"
+      ]
+    },
+    {
+      "feld": "einheit",
+      "facette": "scenario.unit",
+      "traeger": "szenario",
+      "w_felder": [
+        "lerninhalte",
+        "zeit"
+      ]
+    },
+    {
+      "feld": "maxTechnik",
+      "facette": "scenario.technology",
+      "traeger": "szenario",
+      "w_felder": [
+        "medien"
+      ],
+      "fmt3": [
+        "F40"
+      ]
+    },
+    {
+      "feld": "ohneInternet",
+      "facette": "scenario.internet",
+      "traeger": "szenario",
+      "w_felder": [
+        "medien"
+      ]
+    },
+    {
+      "feld": "ohneKI",
+      "facette": "scenario.ai",
+      "traeger": "szenario",
+      "w_felder": [
+        "medien"
+      ]
+    },
+    {
+      "feld": "maxVorbereitung",
+      "facette": "scenario.preparation",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernbegleitung"
+      ]
+    },
+    {
+      "feld": "raum",
+      "facette": "scenario.room",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernumgebung"
+      ],
+      "fmt3": [
+        "F26"
+      ]
+    },
+    {
+      "feld": "raumBietet",
+      "facette": "scenario.room_features",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernumgebung"
+      ],
+      "fmt3": [
+        "F40"
+      ]
+    },
+    {
+      "feld": "fachausstattungArt",
+      "facette": "scenario.equipment",
+      "traeger": "szenario",
+      "w_felder": [
+        "lernumgebung"
+      ]
+    },
+    {
+      "feld": "nachweis",
+      "facette": "assessment.form",
+      "traeger": "szenario",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "fmt3": [
+        "F30"
+      ]
+    },
+    {
+      "feld": "bewertet",
+      "facette": "assessment.graded",
+      "traeger": "szenario",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "fmt3": [
+        "F07"
+      ]
+    },
+    {
+      "feld": "variante",
+      "facette": "plan.variant",
+      "traeger": "steuerung",
+      "w_felder": []
+    },
+    {
+      "feld": "bevorzugt",
+      "facette": "plan.preferred",
+      "traeger": "steuerung",
+      "w_felder": [
+        "methode"
+      ]
+    },
+    {
+      "feld": "planungsprofil",
+      "facette": "plan.profile",
+      "traeger": "steuerung",
+      "w_felder": []
+    }
+  ],
+  "szenario_vorgesehen": [
+    {
+      "id": "assessment.mandate",
+      "label": "Auftrag zu Test oder Benotung",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "fmt3": [
+        "F07"
+      ],
+      "stand": "teilweise",
+      "anmerkung": "Heute: Feld `bewertet` und Signal `test`; es fehlen „nur anbieten“ und „ausgeschlossen“."
+    },
+    {
+      "id": "participation.exposure_limit",
+      "label": "Grenze für Öffentlichkeit und Offenlegung",
+      "w_felder": [
+        "lernende"
+      ],
+      "fmt3": [
+        "F11"
+      ],
+      "stand": "teilweise",
+      "anmerkung": "Heute: Signal `sensibel` aus dem Text; Offenlegung, Aufnahme und Kontakt fehlen (Prüfung 4. 12.: offenlegung)."
+    },
+    {
+      "id": "subgroup.needs",
+      "label": "Teilgruppen mit Bedarf",
+      "w_felder": [
+        "lernende"
+      ],
+      "fmt3": [
+        "F13"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "adapt_scenario kennt Gruppen; der Plan liest Hören, Sehen und Bewegung nicht (Prüfung 4. 12.: teilgruppe_hoeren, teilgruppe_bewegung)."
+    },
+    {
+      "id": "learner.choice",
+      "label": "Wahlmöglichkeiten der Lernenden",
+      "w_felder": [
+        "methode",
+        "lernende"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Prüfung 4. 12.: wahl."
+    },
+    {
+      "id": "teacher.action",
+      "label": "Genannte Handlung der Lehrkraft",
+      "w_felder": [
+        "lernbegleitung"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Prüfung 4. 12.: lehrkraft_handlung."
+    },
+    {
+      "id": "evidence.purpose",
+      "label": "Zweck und Zielbezug des Nachweises",
+      "w_felder": [
+        "ueberpruefung"
+      ],
+      "fmt3": [
+        "F28"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Prüfung 4. 12.: nachweis_bezug, nachweis_zweck."
+    },
+    {
+      "id": "objective.criteria",
+      "label": "Maßstab oder Rubrik",
+      "w_felder": [
+        "lernziele",
+        "ueberpruefung"
+      ],
+      "fmt3": [
+        "F42"
+      ],
+      "stand": "vorgesehen"
+    },
+    {
+      "id": "support.allowed_use",
+      "label": "Erlaubte Hilfen je Leistung",
+      "w_felder": [
+        "ueberpruefung",
+        "medien"
+      ],
+      "fmt3": [
+        "F22"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Z. B. KI beim Üben erlaubt, beim Nachweis nicht."
+    },
+    {
+      "id": "risk.exclusion",
+      "label": "Risiko und Ausschluss",
+      "w_felder": [
+        "lernumgebung"
+      ],
+      "stand": "teilweise",
+      "anmerkung": "Heute: Signale `gefahrstoff`, `gefahrstoff-ungeschuetzt`, `maschinensicherheit`; allgemeine Ausschlüsse fehlen (Prüfung 4. 12.: risiko, ausschluss)."
+    },
+    {
+      "id": "plan.intent",
+      "label": "Absicht und Struktur der Planung",
+      "w_felder": [
+        "zeit"
+      ],
+      "stand": "vorgesehen",
+      "anmerkung": "Prüfung 4. 12.: struktur."
     }
   ]
 }
