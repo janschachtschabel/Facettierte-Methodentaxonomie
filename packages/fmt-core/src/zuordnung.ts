@@ -2110,10 +2110,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     return `${satz} Ausgeschlossen: ${haeufigste.map(([g, n]) => `${g} (${n} ${n === 1 ? 'Methode' : 'Methoden'})`).join('; ')}.`;
   }
 
-  /** Open step because every method that reaches its target would need more than the time left (decision 3). */
-  function zeitGrund(step: PlanStep, restMin: number): string {
+  /**
+   * Open step because the methods that would reach its target need more than the time left (decision 3). Other
+   * candidates may have dropped out for other reasons, so the sentence speaks only of the suitable ones.
+   */
+  function zeitGrund(step: PlanStep): string {
     const zustand = label('lernzustand', step.ziel);
-    return `Zeit reicht nicht: Jede Methode, die ‚${zustand}‘ liefert, braucht mehr als die ${Math.max(0, restMin)} min, die nach den Mindestdauern der übrigen Schritte bleiben; keine Methode wird unter ihre Mindestdauer gekürzt.`;
+    return `Zeit reicht nicht: Die passenden Methoden, die ‚${zustand}‘ liefern, brauchen mehr Zeit, als nach den Mindestdauern der übrigen Schritte bleibt; keine Methode wird unter ihre Mindestdauer gekürzt.`;
   }
 
   type AblaufErgebnis = Omit<AblaufMatchResult, 'kriterien' | 'erkannt' | 'offen'> & { offen: string[] };
@@ -2125,8 +2128,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
    */
   function ablauf(a: MatchRequest, kette: Funktionskette): AblaufErgebnis {
     const reserve = new Map<string, number>();
+    // The steps actually planned: with an added check step (zusatz), which kette.schritte does not hold.
+    const steps = planSteps(kette, a);
     const offeneHaupt = (r: AblaufErgebnis) =>
-      (r.offenGruende || []).filter((o) => kette.schritte.find((st) => st.id === o.schritt)?.rolle === 'haupt').length;
+      (r.offenGruende || []).filter((o) => steps.find((st) => st.id === o.schritt)?.rolle === 'haupt').length;
     let best: AblaufErgebnis | null = null;
     for (let pass = 0; pass < 3; pass++) {
       const bedarf = new Map<string, number>();
@@ -2561,7 +2566,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
       if (!chosen) {
         offen.push(step.label);
-        offenGruende.push({ schritt: step.id, grund: zuLang ? zeitGrund(step, totalBudget! - mindestVorher - mindestNachher) : offenGrund(step, a) });
+        offenGruende.push({ schritt: step.id, grund: zuLang ? zeitGrund(step) : offenGrund(step, a) });
         if (zuLang) zeitBedarf.set(step.id, bedarf);
         return;
       }

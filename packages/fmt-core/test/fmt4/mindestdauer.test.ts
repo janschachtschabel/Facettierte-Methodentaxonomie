@@ -77,4 +77,14 @@ describe('Entscheidung 3: keine Methode unter ihrer Mindestdauer', () => {
     expect(r.modus).toBe('ablauf');
     expect(unterMindestdauer(r)).toEqual([]);
   });
+
+  it('der Zeitgrund eines offenen Schritts nennt keine Restminuten und behauptet nicht „jede Methode“', () => {
+    // Konzeptaufbau in 30 min: the opening k1 stays open because the time is taken by the minimum durations of the rest.
+    const r = M.zuordnen({ zieltyp: 'konzeptaufbau', zeitMin: 30 });
+    const grund = (r.offenGruende || []).find((o) => o.schritt === 'k1')?.grund ?? '';
+    expect(grund).toMatch(/^Zeit reicht nicht/);
+    expect(grund).toMatch(/Mindestdauer/);
+    expect(grund).not.toMatch(/\d+ min/);
+    expect(grund).not.toMatch(/jede Methode/i);
+  });
 });
