@@ -168,7 +168,13 @@ export function createValidator(data: FmtData): FmtValidator {
 
     function checkPre(b: Baustein, pfad: string) {
       const missing = (b.vorbedingung || []).filter((z) => !st.zustand.has(z));
-      if (missing.length) add('R-03', 'Fehler', pfad, `„${b.name}“: Vorbedingung nicht erfüllt (${missing.join(', ')}).`);
+      if (missing.length) {
+        const nurEinstieg = missing.filter((z) => nurVomEinstieg.has(z));
+        const grund = nurEinstieg.length
+          ? ` ${nurEinstieg.join(', ')} liefert nur ein Einstieg; Einstiege zählen nicht für Übungszustände.`
+          : '';
+        add('R-03', 'Fehler', pfad, `„${b.name}“: Vorbedingung nicht erfüllt (${missing.join(', ')}).${grund}`);
+      }
       // R-06 Eignung und Passung: every warning of the fit rules and suitability entries for this situation.
       for (const m of regeln.warnungen(b, lage)) add('R-06', 'Warnung', pfad, m.quelle ? `${m.text} (${m.quelle})` : m.text, m.grundlage);
     }
@@ -195,9 +201,14 @@ export function createValidator(data: FmtData): FmtValidator {
     const kette = arr.zieltyp ? ketten.get(arr.zieltyp) || null : null;
     /** Depth of opening steps around the node being walked (decision 2). */
     let imEinstieg = 0;
+    /** Practice states (with what they imply) that only an opening delivered: named when they are missing. */
+    const nurVomEinstieg = new Set<string>();
     /** States a method delivers here: in an opening step no practice state (decision 2). */
-    const geliefert = (b: Baustein) =>
-      imEinstieg ? (b.nachbedingung || []).filter((z) => !uebungsZustaende.has(z)) : b.nachbedingung || [];
+    const geliefert = (b: Baustein) => {
+      if (!imEinstieg) return b.nachbedingung || [];
+      addClosure(nurVomEinstieg, (b.nachbedingung || []).filter((z) => uebungsZustaende.has(z)));
+      return (b.nachbedingung || []).filter((z) => !uebungsZustaende.has(z));
+    };
 
     function checkStep(node: ArrangementNode, pfad: string) {
       if (!kette || !node.kettenschritt) return;

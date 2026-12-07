@@ -93,3 +93,35 @@ describe('Entscheidung 2: Einstiegszustände erfüllen keine Übungs- oder Anwen
     expect(befunde).toEqual([]);
   });
 });
+
+describe('Entscheidung 2 im öffentlichen Validator', () => {
+  const V = createValidator(D);
+  const arrangement = (teile: EinsatzNode[]) => ({
+    typ: 'Arrangement' as const,
+    name: 'fremd',
+    reichweite: 'r3',
+    zieltyp: 'problemloesen',
+    ablauf: { typ: 'Sequenz' as const, teile }
+  });
+
+  it('nennt den Einstieg als Grund, wenn eine Vorbedingung nur deshalb fehlt', () => {
+    // Bisoziation in the opening q1 delivers loesungsversuche, which the Mathekonferenz on q2 needs.
+    const r = V.validate(
+      arrangement([
+        { typ: 'Einsatz', baustein: 'bisoziation', kettenschritt: 'q1' },
+        { typ: 'Einsatz', baustein: 'mathekonferenz', kettenschritt: 'q2' }
+      ])
+    );
+    const r03 = r.meldungen.filter((m) => m.regel === 'R-03');
+    expect(r03).toHaveLength(1);
+    expect(r03[0].meldung).toMatch(/loesungsversuche/);
+    expect(r03[0].meldung).toMatch(/liefert nur ein Einstieg; Einstiege zählen nicht für Übungszustände/);
+  });
+
+  it('nennt keinen Einstieg, wenn kein Einstieg den Zustand geliefert hätte', () => {
+    const r = V.validate(arrangement([{ typ: 'Einsatz', baustein: 'mathekonferenz', kettenschritt: 'q2' }]));
+    const r03 = r.meldungen.filter((m) => m.regel === 'R-03');
+    expect(r03).toHaveLength(1);
+    expect(r03[0].meldung).not.toMatch(/Einstieg/);
+  });
+});
