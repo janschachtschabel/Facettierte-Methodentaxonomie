@@ -2394,8 +2394,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           currentRawText
         );
       const phaseAndContextPenalty = (b: Baustein) => {
+        if (used.has(b.kennung)) return 3.2;
         if (currentMentions.has(b.kennung)) return 0;
         let p = 0;
+        // 0. Prevent Primar-only methods (ungeeignetBeiStufe: ['sek1']) from leaking into Sek I
+        if (a.bildungsstufe === 'sek1' && (b.ungeeignetBeiStufe || []).includes('sek1')) {
+          p += 4.0;
+        }
         // 1. Warm-ups / daily reviews only at opening (idx === 0); closing-only feedback/exit tools only at closing (idx === last)
         if (idx > 0 && isWarmup(b)) p += 3.0;
         if (idx < steps.length - 1 && isClosingOnly(b)) p += 3.0;
@@ -2409,12 +2414,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         ) {
           p += 3.2;
         }
-        // 2b. Avoid repeating an already-used method inside the same lesson when alternatives exist
-        if (used.has(b.kennung)) {
-          p += 3.0;
-        }
-        // 2c. Primar / Kl. 1-2 age-appropriateness for abstract/secondary methods
+        // 2b. Kl. 1-2 age-appropriateness
         if (isKlasse12 && (b.kennung === 'aktives-zuhoeren' || b.kennung === 'text-exzerpieren')) {
+          p += 3.2;
+        }
+        // Avoid stacking redundant modeling-fading blocks (gradual-release + loesungsbeispiele)
+        if (
+          (b.kennung === 'loesungsbeispiele' && used.has('gradual-release')) ||
+          (b.kennung === 'gradual-release' && used.has('loesungsbeispiele'))
+        ) {
           p += 3.2;
         }
         if (a.bildungsstufe === 'primar' && (b.kennung === 'egg-race' || b.kennung === 'case-based-learning')) {
@@ -3050,7 +3058,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // lessons <= 90 min so one phase doesn't swallow the entire double period before other phases get time).
       const hauptSchritt = (n: EinsatzNode) => steps.find((st) => st.id === n.kettenschritt)?.rolle === 'haupt';
       const bm = (n: EinsatzNode) => blocks.get(n.baustein)!;
-      const monolithSoftCap = plain.length >= 3 && budget <= 90 ? Math.round(budget * 0.38) : Infinity;
+      const monolithSoftCap = plain.length >= 3 && budget <= 90 ? Math.round(budget * 0.42) : Infinity;
       const stufen: Array<{ max: (n: EinsatzNode, cur: number) => number; ziel: number }> = [
         { max: (n, cur) => (hauptSchritt(n) ? Math.max(cur, Math.min(obergrenze(bm(n)), monolithSoftCap)) : cur), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, Math.min(obergrenze(bm(n)), monolithSoftCap))), ziel: budget },
