@@ -84,7 +84,7 @@
   "nachbedingung": [
     "konzept-gesichert"
   ],
-  "dauerMin": 90,
+  "dauerMin": 45,
   "dauerMax": 270,
   "gruppeMin": 5,
   "gruppeMax": 300,

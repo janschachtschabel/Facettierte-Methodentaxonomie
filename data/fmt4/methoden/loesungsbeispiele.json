@@ -39,7 +39,7 @@
     },
     "gruppe": {
       "min": 1,
-      "max": 35
+      "max": 300
     },
     "team": {
       "min": 1,

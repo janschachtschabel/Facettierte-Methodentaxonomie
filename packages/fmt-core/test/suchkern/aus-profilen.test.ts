@@ -214,8 +214,9 @@ describe('Nachtrag aus dem Archiv (PR 3, Aufgabe 6: kuration.fmt3.pilot_operativ
   });
 
   it('eine Bedingung des heutigen Bausteins gewinnt gegen die gleiche Bedingung der Pilotvariante; Phasen-Geltung bleibt', () => {
-    const lb = v('loesungsbeispiele').requirements.filter((r) => r.key === 'participants' && r.operator === 'le');
-    expect(lb.map((r) => r.expected)).toEqual([35]);
+    const vs = v('vier-stufen-methode').requirements.filter((r) => r.key === 'participants' && r.operator === 'le');
+    expect(vs.map((r) => r.expected)).toEqual([20]);
+    expect(v('loesungsbeispiele').requirements.filter((r) => r.key === 'participants' && r.operator === 'le').map((r) => r.expected)).toEqual([300]);
     const fl = v('flipped');
     expect(fl.requirements.find((r) => r.key === 'network')!.scope).toEqual({ time_window_ref: 'phase:zuhause' });
     expect(fl.requirements.filter((r) => r.key === 'available_time_seconds').map((r) => [r.expected, r.scope])).toEqual(

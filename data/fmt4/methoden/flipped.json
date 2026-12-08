@@ -31,7 +31,7 @@
   },
   "ausfuehrung": {
     "dauer": {
-      "min": 90,
+      "min": 45,
       "max": 270
     },
     "gruppe": {

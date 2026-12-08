@@ -36,7 +36,9 @@ const BEISPIELE = GOLD.faelle.filter((f) => f.satz === 'beispiel');
  */
 const ABWEICHUNGEN: Record<string, string[]> = {
   // Grund a: Der Baustein verlangt heute Schreiben und einen Schreibplatz (F15, F40); die Suche kann das jetzt prüfen.
-  B03: ['lernentwicklungsgespraech: Idee/unknown → Idee/conditional']
+  B03: ['lernentwicklungsgespraech: Idee/unknown → Idee/conditional'],
+  // Mindestdauer des Flipped Classroom ist seit 2026-12-08 die Präsenzzeit (45 min); die genannten 45 Minuten erfüllen sie.
+  B07: ['flipped: Idee/unknown → Idee/conditional']
 };
 
 /** Paarform der Goldfälle → Objektform nach eingabe_3.0.schema.json (die Beispiele nennen keine Kategorie doppelt). */

@@ -109,6 +109,17 @@ heutige Wert. Das betrifft drei Fälle, die Jan ansehen sollte:
 - `loesungsbeispiele`: höchstens 35 Personen (Baustein) statt ohne Obergrenze im Pilot.
 - `vier-stufen-methode`: höchstens 20 Personen (Baustein) statt 12 im Pilot.
 
+Entschieden am 2026-12-08 (Jan hat die Wahl Claude überlassen, Maßstab: typische Zeitumfänge und Einsatzfälle):
+
+- `flipped`: Mindestdauer 45 Minuten. Typisch ist eine Präsenzstunde mit vorbereitender Phase zu Hause; die 90 Minuten
+  schlossen die häufigste Anfrage (eine Schulstunde) aus. Die Phasenbedingungen (20 min zu Hause, 45 min Präsenz) bleiben.
+- `loesungsbeispiele`: höchstens 300 Personen. Lösungsbeispiele werden einzeln oder zu zweit bearbeitet und tragen auch in
+  Vorlesungen; 300 entspricht den anderen hörsaaltauglichen Methoden. Ganz ohne Obergrenze bliebe keine erfüllte
+  Katalogbedingung zur Gruppengröße, und die Suche stufte die Methode bei genannter Anzahl schlechter ein.
+- `vier-stufen-methode`: höchstens 20 Personen (unverändert). Vormachen und Nachmachen laufen in Werkstatt- und
+  Ausbildergruppen dieser Größe; mit 12 fiel die Methode im 300er-Fall 215 (AdA-Kurs, 14 Teilnehmende) heraus, obwohl sie
+  ausdrücklich verlangt war.
+
 ### 300er-Messung (`nach-pr3`, ohne E5)
 
 | Kennzahl | Ausgang PR 3 | nach den Freigaben vom 2026-12-08 | nach PR 3 |
