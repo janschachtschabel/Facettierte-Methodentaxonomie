@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { MCP_HINWEISE, createSearch, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
+import { MCP_HINWEISE, fmt4, createSearch, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
 import { MethodDetailPage, HILFE_ERKLAERUNG } from '../src/pages/MethodDetailPage.js';
 import { ComparePage } from '../src/pages/ComparePage.js';
 import { CatalogPage } from '../src/pages/CatalogPage.js';
@@ -16,7 +16,8 @@ import { Layout } from '../src/components/Layout.js';
 import { filterAusUrl, filterInUrl } from '../src/data/katalogFilter.js';
 import { Fmt3Provider } from '../src/data/Fmt3Context.js';
 import { FMT3 } from './katalogMock.js';
-import { MitFmt3 } from './fmt3-hilfe.js';
+import { MitFmt3, PROFILE } from './fmt3-hilfe.js';
+import { ProfileProvider } from '../src/data/ProfileContext.js';
 
 /** Öffnet auf der Seite „Binnendifferenzierungsmatrix“ den Aufklapper der bisherigen Funktion (Szenario prüfen). */
 const oeffneSzenarioPruefung = () => fireEvent.click(screen.getByText('Szenario prüfen (bisherige Funktion)'));
@@ -149,30 +150,23 @@ describe('Vergleich (App-Nachzug N5)', () => {
   it('hat Zeilen für Eintragsart, Raumbedarf, Schriftbedarf, Termine, Fachbereich, Eignung und Evidenzbezug; Hilfen sind gekennzeichnet', () => {
     render(
       <Fmt3Provider initial={FMT3}>
-        <MemoryRouter>
-          <ComparePage />
-        </MemoryRouter>
+        <ProfileProvider initial={PROFILE}>
+          <MemoryRouter>
+            <ComparePage />
+          </MemoryRouter>
+        </ProfileProvider>
       </Fmt3Provider>
     );
-    // Since FMT 3.0: room, writing and dates are the features F40, F15 and F39 of the comparison by views.
-    const merkmale = screen.getByRole('table', { name: 'Merkmale im Vergleich' });
-    for (const [id, feld] of [
-      ['F40', 'raumbedarf'],
-      ['F15', 'schriftbedarf'],
-      ['F39', 'termineMin']
-    ] as const) {
-      const traegt = ['fehleranalyse', 'scaffolding-hilfen'].some((k) => FMT3.methoden.find((m) => m.kennung === k)!.merkmale.some((a) => a.merkmal === id));
-      const bestand = ['fehleranalyse', 'scaffolding-hilfen'].some((k) => {
-        const v = methode(k)[feld];
-        return Array.isArray(v) ? v.length > 0 : v != null && v > 1;
-      });
-      expect(traegt, id).toBe(bestand);
-      if (traegt) expect(within(merkmale).getByTestId(`vergleich-${id}`)).toBeTruthy();
-    }
-    expect(within(merkmale).getByTestId('vergleich-F14')).toBeTruthy();
-    expect(within(merkmale).getByTestId('vergleich-F37')).toBeTruthy();
-    // What 3.0 does not carry stays in the legacy table.
-    const tabelle = within(sectionOf('Weitere Angaben (Altbestand)')).getByRole('table');
+    // The comparison is ordered by W-fields; every facet of both profiles has a row, group size first.
+    const eigenschaften = screen.getByRole('table', { name: 'Eigenschaften im Vergleich' });
+    expect(within(eigenschaften).getByTestId('vergleich-gruppengroesse')).toBeTruthy();
+    const facetten = new Set(
+      ['fehleranalyse', 'scaffolding-hilfen'].flatMap((k) => (fmt4.profilAusBuendel(PROFILE, k)?.felder || []).flatMap((f) => f.eintraege.map((e) => e.facette)))
+    );
+    expect(facetten.size).toBeGreaterThan(0);
+    for (const id of facetten) expect(within(eigenschaften).getAllByTestId(`vergleich-${id}`).length, id).toBeGreaterThan(0);
+    // What the profile does not carry stays in the table of the building block.
+    const tabelle = within(sectionOf('Weitere Angaben des Bausteins')).getByRole('table');
     const zeile = (label: string) => within(tabelle).getByText(label).closest('tr') as HTMLElement;
     expect(zeile('Eintragsart').textContent).toContain('Methode');
     expect(zeile('Eintragsart').textContent).toContain('Hilfe');

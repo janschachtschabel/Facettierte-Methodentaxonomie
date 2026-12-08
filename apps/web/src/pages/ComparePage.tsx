@@ -3,17 +3,14 @@ import { useFmt3 } from '../data/Fmt3Context.js';
 import { ProfileRadarSvg } from '../components/ProfileRadarSvg.js';
 import { ControlBars } from '../components/ControlBars.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
-import { Fmt3Zustand } from '../components/fmt3/MethodeFmt3.js';
-import { lernhandlungText, vergleichGruppen, wFragen } from '../components/fmt3/fmt3Ansicht.js';
+import { lernhandlungText } from '../components/fmt3/fmt3Ansicht.js';
 import { fmt3, istHilfe, type Baustein, type FacetMeta } from '@fmt/core';
 import { eignungNachWFeld } from '../planner/methodeRaster.js';
 import { EVIDENZBEZUG_KURZ } from '../planner/evidenz.js';
 import '../styles/fmt3-anzeige.css';
 import { InfoKnopf } from '../components/InfoKnopf.js';
-import { ProfilVergleichGrafik } from '../components/fmt3/grafik/ProfilVergleichGrafik.js';
-
-/** Empty view in the comparison: named honestly, not hidden. */
-export const SICHT_OHNE_AUSSAGE_BEIDE = 'Für diese Sicht gibt es an beiden Methoden noch keine Aussage.';
+import { ProfilVergleichGrafik, profilVergleich, type ProfilGruppe, type Spannen } from '../components/profil/ProfilVergleich.js';
+import { useProfile } from '../data/ProfileContext.js';
 
 function Werte({ werte }: { werte: string[] }) {
   if (!werte.length) return <span className="muted">keine Aussage</span>;
@@ -27,8 +24,8 @@ function Werte({ werte }: { werte: string[] }) {
   );
 }
 
-/** Erklärung des Altbestands (früher als Absatz unter der Überschrift). */
-export const ALTBESTAND_INFO = 'Angaben aus FMT 2.1, die FMT 3.0 nicht als Merkmal trägt. Der Ablaufplaner liest sie weiter.';
+/** Erklärung der weiteren Angaben (früher als Absatz unter der Überschrift). */
+export const ALTBESTAND_INFO = 'Angaben aus dem Baustein der Methode, die die Eigenschaften oben nicht zeigen. Der Ablaufplaner liest sie weiter.';
 /** Lesehilfe zum Radar (früher als Kleingedrucktes unter der Grafik). */
 export const RADAR_INFO =
   'Ordinale Achsen (A2 Engagement, B1 Anleitung, B2 Steuerung) zeigen die Ausprägungsstärke; kategoriale Achsen zeigen die Funktions-/Format-Bandbreite. Exakte Werte stehen in der Tabelle oben.';
@@ -36,6 +33,7 @@ export const RADAR_INFO =
 export function ComparePage() {
   const { bundle, blocksById, search, labelOf, comparePair, setComparePair } = useCatalog();
   const f3 = useFmt3();
+  const profile = useProfile();
   if (!bundle || !search) return <div className="page-section">Lade…</div>;
 
   const sorted = [...bundle.bausteine].sort((a, b) => a.name.localeCompare(b.name, 'de'));
@@ -80,8 +78,7 @@ export function ComparePage() {
   };
   const zeile = (label: string, f: (x: Baustein) => string) => ({ label, va: f(a), vb: f(b) });
 
-  // FMT 2.1 only: what the 3.0 statements do not carry (group size, duration, room, writing, dates and technology
-  // are features F14, F37, F40, F15, F39, F41 above).
+  // Fields of the building block that the properties above do not show.
   const altRows: Array<{ label: string; va: string; vb: string; group?: boolean }> = [
     { label: 'Einordnung', va: '', vb: '', group: true },
     zeile('Eintragsart', eintragsart),
@@ -97,13 +94,20 @@ export function ComparePage() {
     { label: 'Evidenz (ungeprüft)', va: '', vb: '', group: true },
     zeile('Evidenzgrad (höchster Grad)', evidenzGrad),
     zeile('Evidenzbezug', evidenzBezug),
-    { label: 'Bauweise (13 Facetten)', va: '', vb: '', group: true },
+    { label: 'Kurzprofil', va: '', vb: '', group: true },
     ...bundle.facetten.map((f) => zeile(`${f.id} ${f.kurz}`, (x) => facetVal(x, f))),
     zeile('Q1 Kernkomponenten', (x) => x.kernkomponente.map((k) => k.name).join('; ') || '–'),
     zeile('Q3 Qualitätsrisiken', (x) => (x.qualitaetsrisiko || []).join('; ') || '–')
   ];
 
-  const gruppen = a3 && b3 && f3.fmt3 ? vergleichGruppen(a3, b3, f3.fmt3) : null;
+  const spannen = (x: Baustein): Spannen => ({
+    personen: istHilfe(x) ? null : { min: x.gruppeMin, max: x.gruppeMax, einheit: 'Personen' },
+    dauer: istHilfe(x) ? null : { min: x.dauerMin, max: x.dauerMax, einheit: 'Minuten' },
+    termine: x.termineMin ?? null
+  });
+  const gruppen = profile.buendel
+    ? profilVergleich(profile.anzeige(a.kennung), profile.anzeige(b.kennung), profile.buendel.wFelder, { a: spannen(a), b: spannen(b) })
+    : null;
   const stand = (m: fmt3.Methode3Anzeige) => ({
     such: fmt3.suchstandKlartext(fmt3.suchstand(m)),
     lh: (f3.fmt3 && lernhandlungText(m, f3.fmt3)) || 'keine angegeben',
@@ -115,7 +119,7 @@ export function ComparePage() {
     <div className="page-section">
       <h1>Methoden vergleichen</h1>
       <p className="muted" style={{ maxWidth: 'var(--prosa)' }}>
-        Zwei Methoden nebeneinander, geordnet nach den sechs Sichten von FMT 3.0: je Merkmal die Werte beider Methoden im
+        Zwei Methoden nebeneinander, geordnet nach den Fragen des W-Rasters: je Facette die Werte beider Methoden im
         Klartext. Hervorgehobene Zeilen markieren Unterschiede. Alle Angaben sind ungeprüft. Hilfen sind in der Auswahl als
         „(Hilfe)“ gekennzeichnet: Sie tragen keine Phase.
       </p>
@@ -143,33 +147,35 @@ export function ComparePage() {
         </label>
       </div>
 
-      {a3 && b3 && f3.fmt3 && (
+      {gruppen && (
         <section style={{ marginBottom: 32 }}>
-          <ProfilVergleichGrafik a={a3} b={b3} nameA={a.name} nameB={b.name} data={f3.fmt3} />
+          <ProfilVergleichGrafik gruppen={gruppen} nameA={a.name} nameB={b.name} />
         </section>
       )}
 
       <section data-fmt3-bereich>
-        <h2>Merkmale nach FMT 3.0</h2>
-        {!gruppen || !a3 || !b3 ? (
-          <Fmt3Zustand state={f3} methode={a3 && b3 ? a3 : undefined} />
+        <h2>Eigenschaften im Vergleich</h2>
+        {!gruppen ? (
+          <p className="muted">{profile.loading ? 'Die Eigenschaften werden geladen …' : (profile.error ?? 'Die Eigenschaften sind gerade nicht verfügbar.')}</p>
         ) : (
           <div className="scroll">
-            <table aria-label="Merkmale im Vergleich" className="fmt3-vergleich">
+            <table aria-label="Eigenschaften im Vergleich" className="fmt3-vergleich">
               <thead>
                 <tr>
-                  <th style={{ width: '28%' }}>Merkmal</th>
+                  <th style={{ width: '28%' }}>Facette</th>
                   <th data-katalogtext>{a.name}</th>
                   <th data-katalogtext>{b.name}</th>
                 </tr>
               </thead>
               <tbody>
-                <tr>
-                  <th colSpan={3} scope="colgroup" style={{ background: 'var(--surface)' }}>
-                    Stand im Modell FMT 3.0 <span className="muted">{f3.fmt3!.uiTexte.datengrundlage['ungeprüft']}</span>
-                  </th>
-                </tr>
-                {(
+                {a3 && b3 && f3.fmt3 && (
+                  <tr>
+                    <th colSpan={3} scope="colgroup" style={{ background: 'var(--surface)' }}>
+                      Stand der Angaben <span className="muted">{f3.fmt3.uiTexte.datengrundlage['ungeprüft']}</span>
+                    </th>
+                  </tr>
+                )}
+                {a3 && b3 && (
                   [
                     ['Suchfähigkeit', 'such'],
                     ['Lernhandlung', 'lh'],
@@ -188,7 +194,7 @@ export function ComparePage() {
                   );
                 })}
                 {gruppen.map((g) => (
-                  <GruppeZeilen key={g.sicht} g={g} />
+                  <GruppeZeilen key={g.id} g={g} />
                 ))}
               </tbody>
             </table>
@@ -198,8 +204,8 @@ export function ComparePage() {
 
       <section style={{ marginTop: 32 }}>
         <div className="titel-mit-info">
-          <h2>Weitere Angaben (Altbestand)</h2>
-          <InfoKnopf thema="Weitere Angaben (Altbestand)">{ALTBESTAND_INFO}</InfoKnopf>
+          <h2>Weitere Angaben des Bausteins</h2>
+          <InfoKnopf thema="Weitere Angaben des Bausteins">{ALTBESTAND_INFO}</InfoKnopf>
         </div>
         <div className="scroll">
           <table>
@@ -232,12 +238,12 @@ export function ComparePage() {
 
         <details style={{ marginTop: 12 }}>
           <summary style={{ fontFamily: 'var(--display)', fontWeight: 600, cursor: 'pointer' }}>
-            Profil-Overlay der 13 Facetten und Steuerungsprofile (FMT 2.1)
+            Kurzprofil im Netz und Steuerungsprofile
           </summary>
           <div className="split-2" style={{ marginTop: 12 }}>
             <div className="card" style={{ padding: 18 }}>
               <div className="titel-mit-info" style={{ justifyContent: 'center' }}>
-                <h3>Dual-Profil-Overlay (13 Facetten)</h3>
+                <h3>Kurzprofil im Netz</h3>
                 <InfoKnopf thema="Lesehilfe Radar" rechts>
                   {RADAR_INFO}
                 </InfoKnopf>
@@ -269,26 +275,17 @@ export function ComparePage() {
   );
 }
 
-function GruppeZeilen({ g }: { g: ReturnType<typeof vergleichGruppen>[number] }) {
+function GruppeZeilen({ g }: { g: ProfilGruppe }) {
   return (
     <>
       <tr>
-        <th colSpan={3} scope="colgroup" style={{ background: 'var(--surface)' }} className={g.sicht === 'altwerte' ? 'fmt3-nachrangig' : ''}>
-          {g.label} {g.w.length > 0 && <span className="muted">{wFragen(g.w)}</span>}
+        <th colSpan={3} scope="colgroup" style={{ background: 'var(--surface)' }}>
+          {g.label} {g.frage && <span className="muted">{g.frage}</span>}
         </th>
       </tr>
-      {g.zeilen.length === 0 && (
-        <tr>
-          <td colSpan={3} className="muted">
-            {g.sicht === 'altwerte' ? 'Keine Altwerte erfasst.' : SICHT_OHNE_AUSSAGE_BEIDE}
-          </td>
-        </tr>
-      )}
       {g.zeilen.map((z) => (
-        <tr key={z.id} data-testid={`vergleich-${z.id}`} className={`${z.verschieden ? 'diff' : ''} ${g.sicht === 'altwerte' ? 'fmt3-nachrangig' : ''}`}>
-          <td style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>
-            {g.sicht !== 'altwerte' && <span className="fmt3-kennung">{z.id}</span>} {z.label}
-          </td>
+        <tr key={z.id} data-testid={`vergleich-${z.id}`} className={z.status !== 'gleich' ? 'diff' : ''}>
+          <td style={{ fontFamily: 'var(--display)', fontWeight: 600 }}>{z.label}</td>
           <td>
             <Werte werte={z.a} />
           </td>

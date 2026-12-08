@@ -124,12 +124,14 @@ describe('Oberflächenregeln FMT 3.0 auf Methodendetail, Katalog und Vergleich',
     CATALOG.comparePair = [x, y];
     render(
       <Fmt3Provider initial={FMT3}>
-        <MemoryRouter>
-          <ComparePage />
-        </MemoryRouter>
+        <ProfileProvider initial={PROFILE}>
+          <MemoryRouter>
+            <ComparePage />
+          </MemoryRouter>
+        </ProfileProvider>
       </Fmt3Provider>
     );
-    expect(screen.getByRole('table', { name: 'Merkmale im Vergleich' })).toBeTruthy();
+    expect(screen.getByRole('table', { name: 'Eigenschaften im Vergleich' })).toBeTruthy();
     expect(pruefe(`Vergleich ${x}/${y}`)).toEqual([]);
   });
 

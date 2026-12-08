@@ -11,7 +11,7 @@ const ROLLE: Record<string, string> = {
 function Eintrag({ e }: { e: fmt4.ProfilEintrag }) {
   return (
     <li className={e.vorschlag ? 'profil-vorschlag' : undefined}>
-      {e.ungeeignet ? <span>ungeeignet für {e.wertLabel}</span> : <span>{e.wertLabel}</span>}
+      {e.ungeeignet ? <span>nicht für {e.wertLabel}</span> : <span>{e.wertLabel}</span>}
       {e.rolle && e.rolle !== 'angebot' && <span className="status-badge profil-rolle">{ROLLE[e.rolle] ?? e.rolle}</span>}
       {e.vorschlag && <span className="status-badge profil-vorschlag-marke">Vorschlag (ungeprüft)</span>}
       {e.grund && <span className="muted"> – {e.grund}</span>}

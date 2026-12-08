@@ -270,43 +270,40 @@ describe('Katalog nach FMT 3.0', () => {
 const zeigeVergleich = (provider: { initial?: fmt3.Fmt3Bundle } = { initial: FMT3 }) =>
   render(
     <Fmt3Provider {...provider}>
-      <MemoryRouter>
-        <ComparePage />
-      </MemoryRouter>
+      <ProfileProvider initial={PROFILE}>
+        <MemoryRouter>
+          <ComparePage />
+        </MemoryRouter>
+      </ProfileProvider>
     </Fmt3Provider>
   );
 
-describe('Vergleich nach FMT 3.0', () => {
-  it('Merkmale nebeneinander nach den sechs Sichten, Unterschiede hervorgehoben, F47 am Ende', () => {
+describe('Vergleich nach W-Feldern', () => {
+  it('Facetten nebeneinander nach W-Feldern, Unterschiede hervorgehoben, Gruppengröße und Dauer aus dem Baustein', () => {
     CATALOG.comparePair = ['gruppenpuzzle', 'ki-tutor'];
     zeigeVergleich();
-    const tab = screen.getByRole('table', { name: 'Merkmale im Vergleich' });
-    const gruppen = within(tab).getAllByRole('columnheader').filter((th) => th.getAttribute('scope') === 'colgroup').map((th) => th.textContent);
-    const labels = fmt3.SICHT_REIHENFOLGE.map((s) => FMT3.sichten.views[s].label);
-    expect(labels.every((l) => gruppen.some((g) => g!.startsWith(l)))).toBe(true);
-    expect(gruppen.at(-1)).toMatch(/Altwert/);
-    const f14 = within(tab).getByTestId('vergleich-F14');
-    expect(f14.textContent).toContain('9 bis 36 Personen');
-    expect(f14.textContent).toContain('ab 1 Person, ohne Obergrenze');
-    expect(f14.className).toContain('diff');
-    for (const id of ['F37', 'F40', 'F41']) expect(within(tab).getByTestId(`vergleich-${id}`)).toBeTruthy();
-    expect(within(tab).getByTestId('vergleich-F37').textContent).toContain('Minuten');
-    // Seit Datenbank 3.2.7 tragen beide eine Aussage zur Rückmeldung; zwei Methoden ohne solche Aussage zeigen den Satz.
-    expect(tab.textContent).not.toContain('Für diese Sicht gibt es an beiden Methoden noch keine Aussage.');
-    cleanup();
-    CATALOG.comparePair = ['abc-liste', 'advance-organizer'];
-    zeigeVergleich();
-    expect(screen.getByRole('table', { name: 'Merkmale im Vergleich' }).textContent).toContain('Für diese Sicht gibt es an beiden Methoden noch keine Aussage.');
+    const tab = screen.getByRole('table', { name: 'Eigenschaften im Vergleich' });
+    const gruppen = within(tab).getAllByRole('columnheader').filter((th) => th.getAttribute('scope') === 'colgroup').map((th) => th.textContent ?? '');
+    expect(gruppen[0]).toMatch(/^Stand der Angaben/);
+    const felder = gruppen.slice(1).map((g) => PROFILE.wFelder.find((w) => g.startsWith(w.name))?.id);
+    expect(felder.every(Boolean)).toBe(true);
+    expect(felder).toEqual(PROFILE.wFelder.map((w) => w.id).filter((id) => felder.includes(id)));
+    const gr = within(tab).getByTestId('vergleich-gruppengroesse');
+    expect(gr.textContent).toContain('9 bis 36 Personen');
+    expect(gr.textContent).toContain('ab 1 Person, ohne Obergrenze');
+    expect(gr.className).toContain('diff');
+    expect(within(tab).getByTestId('vergleich-dauer').textContent).toContain('Minuten');
+    expect(tab.textContent).not.toMatch(/FMT|\bF[0-5][0-9]\b|Sicht/);
   });
 
-  it('Termine (F39) und Schriftbedarf (F15) gehen in den Merkmalen auf; Fachbereich, Eignung, Evidenzbezug im Altbestand', () => {
+  it('Termine und Schriftbedarf stehen als Facetten; Fachbereich, Eignung, Evidenzbezug unter „Weitere Angaben des Bausteins“', () => {
     const t = BUNDLE.bausteine.find((b) => b.termineMin && (b.schriftbedarf || []).length)!;
     CATALOG.comparePair = [t.kennung, 'scaffolding-hilfen'];
     zeigeVergleich();
-    const tab = screen.getByRole('table', { name: 'Merkmale im Vergleich' });
-    expect(within(tab).getByTestId('vergleich-F39').textContent).toContain(`mindestens ${t.termineMin} Termine`);
-    expect(within(tab).getByTestId('vergleich-F15')).toBeTruthy();
-    const alt = within(sectionOf('Weitere Angaben (Altbestand)')).getByRole('table');
+    const tab = screen.getByRole('table', { name: 'Eigenschaften im Vergleich' });
+    expect(within(tab).getByTestId('vergleich-termine').textContent).toContain(`mindestens ${t.termineMin} Termine`);
+    expect(within(tab).getByTestId('vergleich-requirements.literacy')).toBeTruthy();
+    const alt = within(sectionOf('Weitere Angaben des Bausteins')).getByRole('table');
     const zeile = (label: string) => within(alt).getByText(label).closest('tr') as HTMLElement;
     expect(zeile('Eintragsart').textContent).toContain('Hilfe');
     for (const l of ['Fachbereich', 'Fachbereich ungeeignet', 'Evidenzbezug', 'Vorbereitung']) expect(zeile(l)).toBeTruthy();
@@ -314,7 +311,7 @@ describe('Vergleich nach FMT 3.0', () => {
     cleanup();
     CATALOG.comparePair = ['fehleranalyse', 'scaffolding-hilfen'];
     zeigeVergleich();
-    const alt2 = within(sectionOf('Weitere Angaben (Altbestand)')).getByRole('table');
+    const alt2 = within(sectionOf('Weitere Angaben des Bausteins')).getByRole('table');
     const eig = within(alt2).getByText('Bildungsstufe und Vorwissen').closest('tr') as HTMLElement;
     expect(eig.textContent).toContain('Grundlage: belegt');
     expect(eig.textContent).toContain('keine Einschränkung erfasst');
@@ -342,7 +339,7 @@ describe('Info-Knöpfe in Methodendetail und Vergleich (Runde 3, Aufgabe 2)', ()
     CATALOG.comparePair = ['gruppenpuzzle', 'ki-tutor'];
     zeigeVergleich();
     expect(screen.queryByText(ALTBESTAND_INFO)).toBeNull();
-    expect(infoText('Weitere Angaben (Altbestand)')).toBe(ALTBESTAND_INFO);
+    expect(infoText('Weitere Angaben des Bausteins')).toBe(ALTBESTAND_INFO);
     expect(infoText('Lesehilfe Radar')).toBe(RADAR_INFO);
   }, 60_000);
 });
