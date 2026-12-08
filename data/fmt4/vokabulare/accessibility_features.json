@@ -5,7 +5,7 @@
  "closure": "extensible",
  "max_terms_in_this_release": 6,
  "default_decision_use": "descriptive",
- "notes_de": "F55-feature_ref referenziert diese Terme. Merkmalsbericht und geprüfte Konformität sind getrennt.",
+ "notes_de": "Zugänglichkeitsangaben zu Material (feature_ref) verweisen auf diese Terme. Merkmalsbericht und geprüfte Konformität sind getrennt.",
  "terms": [
   {
    "id": "access.captions",

@@ -5,7 +5,7 @@
  "closure": "extensible",
  "max_terms_in_this_release": 12,
  "default_decision_use": "descriptive",
- "notes_de": "Klassifikation F47 mit lage vorher oder nachher, aus vorbedingung und nachbedingung der App 2.1.",
+ "notes_de": "Beschreibende Klassifikation mit lage vorher oder nachher, aus den früheren Feldern vorbedingung und nachbedingung.",
  "terms": [
   {
    "id": "state.prior_knowledge_activated",

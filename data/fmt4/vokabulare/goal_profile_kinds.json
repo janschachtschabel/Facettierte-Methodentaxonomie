@@ -5,7 +5,7 @@
  "closure": "extensible",
  "max_terms_in_this_release": 4,
  "default_decision_use": "descriptive",
- "notes_de": "Nur im optionalen Zielprofil-Tag-Vertrag; keine F08-Wirkungsgarantie, keine Klassifikationsautomatik.",
+ "notes_de": "Nur im optionalen Zielprofil-Tag-Vertrag; keine Garantie eines Zielbeitrags, keine Klassifikationsautomatik.",
  "terms": [
   {
    "id": "goal.knowledge",

@@ -5,7 +5,7 @@
  "closure": "extensible",
  "max_terms_in_this_release": 6,
  "default_decision_use": "descriptive",
- "notes_de": "Klassifikation F47, aus dem Feld sequenz der App 2.1.",
+ "notes_de": "Beschreibende Klassifikation, aus dem früheren Feld sequenz.",
  "terms": [
   {
    "id": "seq.blocked",
@@ -37,7 +37,7 @@
    "definition_de": "Die Lerngelegenheiten liegen zeitlich dicht beieinander.",
    "counterexample_de": "Zwischen den Gelegenheiten liegen Tage.",
    "aliases": [],
-   "distinctions_de": "Abstände stehen in F39.",
+   "distinctions_de": "Abstände stehen bei Wiederholung und Terminen.",
    "review_status": "proposal_unreviewed",
    "source_refs": [
     "fmt-3.1"
@@ -49,7 +49,7 @@
    "definition_de": "Die Lerngelegenheiten liegen zeitlich auseinander.",
    "counterexample_de": "Alle Gelegenheiten liegen in einem Termin.",
    "aliases": [],
-   "distinctions_de": "Abstände stehen in F39.",
+   "distinctions_de": "Abstände stehen bei Wiederholung und Terminen.",
    "review_status": "proposal_unreviewed",
    "source_refs": [
     "fmt-3.1"

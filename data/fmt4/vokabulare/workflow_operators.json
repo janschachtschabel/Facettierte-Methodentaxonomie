@@ -5,7 +5,7 @@
  "closure": "extensible",
  "max_terms_in_this_release": 6,
  "default_decision_use": "descriptive",
- "notes_de": "3.1: flow.select und flow.any_order ergänzt; die vier Operatoren aus 3.0 sind unverändert.",
+ "notes_de": "flow.select und flow.any_order ergänzen die vier Grundoperatoren.",
  "terms": [
   {
    "id": "flow.sequence",
@@ -85,7 +85,7 @@
    "definition_de": "Unter den angegebenen Bedingungen werden mindestens min und höchstens max der bezeichneten Wege ausgeführt; min 0 heißt optional.",
    "counterexample_de": "Eine Wahl zwischen genau zwei Wegen wird als Auswahl mehrerer Wege geführt.",
    "aliases": [],
-   "distinctions_de": "Genau ein Weg ist flow.choice. Wer entscheidet, ist anzugeben (F17).",
+   "distinctions_de": "Genau ein Weg ist flow.choice. Wer entscheidet, ist anzugeben (Entscheidungsrecht).",
    "review_status": "proposal_unreviewed",
    "source_refs": [
     "fmt-3.1"

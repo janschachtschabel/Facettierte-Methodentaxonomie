@@ -829,7 +829,7 @@
           ],
           "zweck.kooperation": [
             "Lernhandlung act.negotiate",
-            "kooperative Kernbedingung (F20)"
+            "kooperative Kernbedingung"
           ]
         },
         "dauer_typisch_min": 90,
@@ -868,7 +868,7 @@
       {
         "merkmal": "F19",
         "facette": "activity.grouping",
-        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen",
+        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung bei der Kuration bestimmen",
         "status": "migriert"
       },
       {

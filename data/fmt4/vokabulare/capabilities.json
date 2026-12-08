@@ -5,7 +5,7 @@
  "closure": "extensible",
  "max_terms_in_this_release": 14,
  "default_decision_use": "descriptive",
- "notes_de": "Gemeinsames Begriffsregister mit strikt getrennten zulässigen Trägern: F15 nutzt Personenfähigkeiten, F40 Ressourcenleistungen. Ein Mensch kann zugleich eine Ressource bereitstellen; deren Angebot ist trotzdem keine Eigenschaft eines Gegenstands, der menschlich versteht.",
+ "notes_de": "Gemeinsames Begriffsregister mit strikt getrennten zulässigen Trägern für Personenfähigkeiten und Ressourcenleistungen. Ein Mensch kann zugleich eine Ressource bereitstellen; deren Angebot ist trotzdem keine Eigenschaft eines Gegenstands, der menschlich versteht.",
  "terms": [
   {
    "id": "cap.read_content",
@@ -206,7 +206,7 @@
   {
    "id": "cap.standing_surface",
    "pref_label_de": "Stellfläche bereitstellen",
-   "definition_de": "Eine Ressource bietet eine für den benannten Gebrauch geeignete Stellfläche; Menge und Zeit bleiben F41/F38/F43.",
+   "definition_de": "Eine Ressource bietet eine für den benannten Gebrauch geeignete Stellfläche; Menge und Zeit gehören zu Kapazität, Termin und Ressourcenbindung.",
    "counterexample_de": "Der Raumname garantiert weder freie Fläche noch Zugang.",
    "aliases": [],
    "review_status": "proposal_unreviewed",

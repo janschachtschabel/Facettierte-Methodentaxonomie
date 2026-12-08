@@ -5,7 +5,7 @@
  "closure": "extensible",
  "max_terms_in_this_release": 3,
  "default_decision_use": "structural",
- "notes_de": "Planwert im Feld entscheidet; Kurzform zu F17.",
+ "notes_de": "Planwert im Feld entscheidet; Kurzform des Entscheidungsrechts.",
  "terms": [
   {
    "id": "holder.lehrkraft",

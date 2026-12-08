@@ -182,7 +182,7 @@
           "F46"
         ]
       },
-      "anmerkung": "Abbildung auf FMT-3-Granularität: r1/r2 → activity, r3 → sequence, r4/r5 → programme.",
+      "anmerkung": "Abbildung auf die Bausteinebene: r1/r2 → activity, r3 → sequence, r4/r5 → programme.",
       "traeger": "methode",
       "w_felder": [
         "zeit",
@@ -1072,7 +1072,7 @@
     {
       "id": "workflow.repetition",
       "label": "Wiederholung und Termine",
-      "definition": "Mindestzahl der Termine und Abstand von Wiederholungen; der aktive 2.1-Wert steht in ausfuehrung.termine_min.",
+      "definition": "Mindestzahl der Termine und Abstand von Wiederholungen; der aktive Wert steht in ausfuehrung.termine_min.",
       "werttyp": "record",
       "vokabular": null,
       "rolle": "hinweis",
@@ -1407,7 +1407,7 @@
           "F11"
         ]
       },
-      "anmerkung": "Gegenstück im Szenario: Situationssignale `sensibel`, `gefahrstoff`, `maschinensicherheit` (FMT 3.0 F11 Offenlegungsgrenze).",
+      "anmerkung": "Gegenstück im Szenario: Situationssignale `sensibel`, `gefahrstoff`, `maschinensicherheit` (Grenze der Offenlegung).",
       "traeger": "methode",
       "w_felder": [
         "lernende",

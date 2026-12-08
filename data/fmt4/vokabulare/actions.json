@@ -354,7 +354,7 @@
   {
    "id": "act.give_feedback",
    "pref_label_de": "Rückmeldung geben",
-   "definition_de": "Einer benannten Person Rückmeldung zu einem benannten Gegenstand geben; Informationsgehalt und geplante Nutzung über F31–F33 beschreiben.",
+   "definition_de": "Einer benannten Person Rückmeldung zu einem benannten Gegenstand geben; Beteiligte, Informationsgehalt und geplante Nutzung der Rückmeldung beschreiben.",
    "counterexample_de": "Ein Lob ohne Bezug bestätigt keine begründete konstruktive Rückmeldung.",
    "aliases": [],
    "review_status": "proposal_unreviewed",

@@ -5,7 +5,7 @@
  "closure": "extensible",
  "max_terms_in_this_release": 3,
  "default_decision_use": "descriptive",
- "notes_de": "Die drei fachlichen Kernbedeutungen bleiben erhalten. Ihre Beziehung zur Übernahmeentscheidung wird in F50 gesondert durch decision_state ausgedrückt.",
+ "notes_de": "Die drei fachlichen Kernbedeutungen bleiben erhalten. Ihre Beziehung zur Übernahmeentscheidung wird bei der Zielwirkung der Anpassung gesondert durch decision_state ausgedrückt.",
  "terms": [
   {
    "id": "goal_effect.preserved",

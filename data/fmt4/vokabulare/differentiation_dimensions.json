@@ -5,7 +5,7 @@
  "closure": "extensible",
  "max_terms_in_this_release": 8,
  "default_decision_use": "descriptive",
- "notes_de": "Klassifikation F47, aus dem Feld adaptivitaet der App 2.1.",
+ "notes_de": "Beschreibende Klassifikation, aus dem früheren Feld adaptivitaet.",
  "terms": [
   {
    "id": "diff.uniform",
@@ -61,7 +61,7 @@
    "definition_de": "Lernende bearbeiten unterschiedliche Inhalte.",
    "counterexample_de": "Alle lesen denselben Text.",
    "aliases": [],
-   "distinctions_de": "Ob das Ziel gleich bleibt, prüft F50.",
+   "distinctions_de": "Ob das Ziel gleich bleibt, prüft die Zielwirkung der Anpassung.",
    "review_status": "proposal_unreviewed",
    "source_refs": [
     "fmt-3.1"
@@ -85,7 +85,7 @@
    "definition_de": "Lernende erstellen unterschiedliche Produkte.",
    "counterexample_de": "Alle geben dasselbe Produkt ab.",
    "aliases": [],
-   "distinctions_de": "Ob das Ziel gleich bleibt, prüft F50.",
+   "distinctions_de": "Ob das Ziel gleich bleibt, prüft die Zielwirkung der Anpassung.",
    "review_status": "proposal_unreviewed",
    "source_refs": [
     "fmt-3.1"

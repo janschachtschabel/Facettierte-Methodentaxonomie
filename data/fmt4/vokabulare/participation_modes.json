@@ -5,7 +5,7 @@
  "closure": "extensible",
  "max_terms_in_this_release": 2,
  "default_decision_use": "structural",
- "notes_de": "Planwert im Feld beteiligung (F05, F06).",
+ "notes_de": "Planwert im Feld beteiligung (Akteure und Teilnahmeauftrag).",
  "terms": [
   {
    "id": "participation.ausfuehren",

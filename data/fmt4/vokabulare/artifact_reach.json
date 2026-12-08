@@ -5,7 +5,7 @@
  "closure": "extensible",
  "max_terms_in_this_release": 2,
  "default_decision_use": "structural",
- "notes_de": "Planwert im Feld produziert.reichweite (F36).",
+ "notes_de": "Planwert im Feld produziert.reichweite (Vorgänger- und Materialabhängigkeit).",
  "terms": [
   {
    "id": "reach.eigen",

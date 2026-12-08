@@ -105,7 +105,7 @@ export function merkmaleAusBaustein(b: Obj, quelle: (feld: string) => string, st
   for (const i of inter) a('F18', GRUPPIERUNG[i] ?? i, 'angebot', 'interaktion');
   if (inter.some((i) => AUSTAUSCH.has(i)))
     a('F19', 'austausch', 'angebot', 'interaktion', {
-      hinweis: 'aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen'
+      hinweis: 'aus der Interaktionsform abgeleitet; kooperative Kernbedingung bei der Kuration bestimmen'
     });
   for (const r of liste(b.repraesentation)) if (REPR[r]) a('F24', REPR[r], 'angebot', 'repraesentation');
   for (const r of liste(b.raumzeit)) {

@@ -884,7 +884,7 @@
       "typisierung": {
         "zweck_gruende": {
           "zweck.kooperation": [
-            "kooperative Kernbedingung (F20)"
+            "kooperative Kernbedingung"
           ],
           "zweck.einstieg": [
             "Lernfunktion orientierung",
@@ -966,7 +966,7 @@
           "review": "unreviewed",
           "status": "migriert",
           "quelle": "app-2.1@633e460:partnerinterview.json#interaktion",
-          "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen"
+          "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung bei der Kuration bestimmen"
         },
         {
           "merkmal": "F24",
@@ -1352,7 +1352,7 @@
       {
         "merkmal": "F19",
         "facette": "activity.grouping",
-        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen",
+        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung bei der Kuration bestimmen",
         "status": "migriert"
       },
       {

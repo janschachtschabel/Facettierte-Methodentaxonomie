@@ -742,7 +742,7 @@
             "Lernhandlung act.perform_artistic"
           ],
           "zweck.kooperation": [
-            "kooperative Kernbedingung (F20)"
+            "kooperative Kernbedingung"
           ],
           "zweck.uebung": [
             "Lernfunktion konsolidierung",
@@ -791,7 +791,7 @@
       {
         "merkmal": "F19",
         "facette": "activity.grouping",
-        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung (F20) bei der Kuration bestimmen",
+        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung bei der Kuration bestimmen",
         "status": "migriert"
       },
       {
