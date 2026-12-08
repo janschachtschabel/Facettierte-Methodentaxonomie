@@ -12,6 +12,7 @@ import type {
   Fmt3Beispiel,
   Fmt3Bundle,
   Fmt3Data,
+  Fmt3Statisch,
   MerkmaleDatei,
   Methode3,
   MethodendatenbankKopf,
@@ -28,14 +29,7 @@ import type {
 /** Schemata aus data/vocab.json, deren Werte FMT 3.0 als Altwerte (F47) oder Reichweite (F46) aufbewahrt. */
 export const ALTWERT_SCHEMATA = ['lernfunktion', 'engagement', 'weltbezug', 'anleitung', 'interaktion', 'reichweite', 'raumbedarf'] as const;
 
-/** Was nicht Methodendaten ist: Vokabulare, Suchvertrag, Regeln, Texte, Beispiele und die Übergangsdaten der Anzeige. */
-export type Fmt3Statisch = Omit<
-  Fmt3Data,
-  'methoden' | 'typisierung' | 'kuratiert' | 'kopf' | 'referenzSha256' | 'merkmaleRegisterSha256' | 'vokabulareRegisterSha256'
-> & {
-  /** Vokabulare und Entscheidungsregel der Typisierung (data/fmt4/vokabulare/planungsinstrumente.json). */
-  typVokabulare: Pick<TypisierungDaten, 'label_de' | 'alt_labels_de' | 'entscheidungsregel' | 'felder' | 'vokabulare'>;
-};
+export type { Fmt3Statisch } from './typen.js';
 
 /** Schemas der Suche (data/fmt4/suche/schemas) und der Anzeige (data/fmt4/uebergang/schemas) unter ihren bisherigen Schlüsseln. */
 const SCHEMAS: Record<string, string> = {

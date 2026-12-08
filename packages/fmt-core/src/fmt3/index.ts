@@ -9,6 +9,7 @@ export * from './differenzierung.js';
 export * from './anpassungen.js';
 export * from './kiHinweise.js';
 export * from './typisierung.js';
+export * from './aus-profilen.js';
 export {
   erstelleKomposition31,
   Fmt3KompositionFehler,

@@ -547,6 +547,15 @@ export interface Fmt3Data {
   typisierung?: TypisierungDaten;
 }
 
+/** Was nicht Methodendaten ist: Vokabulare, Suchvertrag, Regeln, Texte, Beispiele und die Übergangsdaten der Anzeige. */
+export type Fmt3Statisch = Omit<
+  Fmt3Data,
+  'methoden' | 'typisierung' | 'kuratiert' | 'kopf' | 'referenzSha256' | 'merkmaleRegisterSha256' | 'vokabulareRegisterSha256'
+> & {
+  /** Vokabulare und Entscheidungsregel der Typisierung (data/fmt4/vokabulare/planungsinstrumente.json). */
+  typVokabulare: Pick<TypisierungDaten, 'label_de' | 'alt_labels_de' | 'entscheidungsregel' | 'felder' | 'vokabulare'>;
+};
+
 /** Eine Beispielanfrage (`<name>.eingabe.json`) mit der Referenzantwort des Pakets (`<name>.antwort.json`). */
 export interface Fmt3Beispiel {
   /** Kennung der Anfrage (Feld id der Eingabe). */
