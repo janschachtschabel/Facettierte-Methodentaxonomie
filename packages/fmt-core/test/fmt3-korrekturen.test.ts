@@ -3,7 +3,6 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
-import { korrekturZustand, wendeKorrekturAn, type Datenkorrektur } from '../scripts/fmt3-korrekturen.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HERE, '..', '..', '..', 'data');
@@ -12,6 +11,36 @@ const KORREKTUREN = (
   JSON.parse(fs.readFileSync(path.join(DATA, 'fmt4', 'uebergang', 'datenkorrekturen.json'), 'utf8')) as { korrekturen: Datenkorrektur[] }
 ).korrekturen;
 const roh = (b: unknown) => b as Record<string, unknown>;
+/** Auszug aus dem früheren data/fmt3 (Namen der Methodendateien, Ergänzungen der App). */
+const AUSZUG = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'fmt3', 'archiv-auszug.json'), 'utf8')) as {
+  namen: Record<string, { name: string; alternativnamen: string[] }>;
+  alternativnamen_ergaenzt: Record<string, string[]>;
+};
+
+interface Datenkorrektur {
+  nr: number;
+  methode: string;
+  feld: string;
+  bisher?: unknown;
+  neu?: unknown;
+  entfernen?: string[];
+  hinzufuegen?: string[];
+  anhaengen?: string;
+}
+const gleich = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+const liste = (w: unknown): unknown[] => (Array.isArray(w) ? w : []);
+/** Zustand eines Bausteins gegenüber einer Korrektur (wie `_zustand` in migration_pruefen.py der Referenz). */
+function korrekturZustand(b: Record<string, unknown>, k: Datenkorrektur): 'anwendbar' | 'umgesetzt' | 'nicht anwendbar' {
+  const w = b[k.feld];
+  if (k.entfernen) {
+    if (k.entfernen.every((x) => liste(w).includes(x))) return 'anwendbar';
+    return k.entfernen.some((x) => liste(w).includes(x)) ? 'nicht anwendbar' : 'umgesetzt';
+  }
+  if (k.hinzufuegen) return k.hinzufuegen.every((x) => liste(w).includes(x)) ? 'umgesetzt' : 'anwendbar';
+  if (k.anhaengen !== undefined) return String(w ?? '').includes(k.anhaengen.trim()) ? 'umgesetzt' : 'anwendbar';
+  if (gleich(w, k.neu)) return 'umgesetzt';
+  return gleich(w, k.bisher) ? 'anwendbar' : 'nicht anwendbar';
+}
 
 describe('FMT 3.0: Datenkorrekturen 1–25 (D2)', () => {
   it('sind 25 Korrekturen', () => {
@@ -35,14 +64,8 @@ describe('FMT 3.0: Datenkorrekturen 1–25 (D2)', () => {
   // Dazu die Zusammenführung der Katalog-Dublette simulationsspiel-digital → planspiel-simulation-computer (2026-12-04).
   const BEHALTEN = new Set(['drei-schritt-interview', 'quellenkritik-faktencheck', 'reverse-brainstorming', 'planspiel-simulation-computer']);
   // Alternativnamen, die die App am 2026-12-04 ergänzt hat (Abgleich mit der Methodenliste), und neue Methoden der App.
-  const ERGAENZT = (
-    JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'ergaenzungen', 'alternativnamen.json'), 'utf8')) as { methoden: Record<string, string[]> }
-  ).methoden;
-  const methodendatei = (k: string) => {
-    const geliefert = path.join(DATA, 'fmt3', 'methoden', `${k}.json`);
-    const p = fs.existsSync(geliefert) ? geliefert : path.join(DATA, 'fmt3', 'ergaenzungen', 'methoden', `${k}.json`);
-    return JSON.parse(fs.readFileSync(p, 'utf8')) as { name: string; alternativnamen: string[] };
-  };
+  const ERGAENZT = AUSZUG.alternativnamen_ergaenzt;
+  const methodendatei = (k: string) => AUSZUG.namen[k];
 
   it('Name und Alternativnamen jedes Bausteins stimmen mit der 3.0-Methodendatei überein, ergänzt um die Alternativnamen der App (behaltene Methoden: Obermenge)', () => {
     const abweichend: string[] = [];
@@ -60,7 +83,7 @@ describe('FMT 3.0: Datenkorrekturen 1–25 (D2)', () => {
   });
 
   it('Z1–Z3 und Simulations-Dublette: die behaltene Methode trägt Name und Aliase der aufgegangenen; kein Name führt zu zwei Methoden', () => {
-    const lies = (k: string) => JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'methoden', `${k}.json`), 'utf8')) as { name: string; alternativnamen: string[] };
+    const lies = (k: string) => AUSZUG.namen[k];
     const erwartet: Record<string, string[]> = {
       'drei-schritt-interview': ['Partnerinterview', ...lies('partnerinterview').alternativnamen],
       'quellenkritik-faktencheck': [lies('quellenkritik-check').name, ...lies('quellenkritik-check').alternativnamen],
@@ -89,30 +112,5 @@ describe('FMT 3.0: Datenkorrekturen 1–25 (D2)', () => {
 
   it('ki-tutor hat keine Obergrenze (gruppeMax null)', () => {
     expect(D.bausteine.find((b) => b.kennung === 'ki-tutor')!.gruppeMax).toBeNull();
-  });
-});
-
-describe('fmt3-korrekturen: Anwendung wie migration_pruefen.py', () => {
-  it('ersetzt, entfernt, ergänzt und hängt an; zweimal angewendet ändert nichts', () => {
-    const b = { name: 'A (B)', alternativname: ['B', 'C'], hinweis: 'Text.', gruppeMax: 35 };
-    const ks: Datenkorrektur[] = [
-      { nr: 1, methode: 'x', feld: 'name', bisher: 'A (B)', neu: 'A' },
-      { nr: 2, methode: 'x', feld: 'alternativname', entfernen: ['B'] },
-      { nr: 3, methode: 'x', feld: 'alternativname', hinzufuegen: ['D'] },
-      { nr: 4, methode: 'x', feld: 'hinweis', anhaengen: ' Mehr.' },
-      { nr: 5, methode: 'x', feld: 'gruppeMax', bisher: 35, neu: null }
-    ];
-    let x: Record<string, unknown> = b;
-    for (const k of ks) {
-      expect(korrekturZustand(x, k)).toBe('anwendbar');
-      x = wendeKorrekturAn(x, k);
-      expect(korrekturZustand(x, k)).toBe('umgesetzt');
-    }
-    expect(x).toEqual({ name: 'A', alternativname: ['C', 'D'], hinweis: 'Text. Mehr.', gruppeMax: null });
-    for (const k of ks) expect(wendeKorrekturAn(x, k)).toEqual(x);
-  });
-
-  it('meldet einen Stand, der weder vor noch nach der Korrektur passt', () => {
-    expect(korrekturZustand({ name: 'Z' }, { nr: 1, methode: 'x', feld: 'name', bisher: 'A (B)', neu: 'A' })).toBe('nicht anwendbar');
   });
 });

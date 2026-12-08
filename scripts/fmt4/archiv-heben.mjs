@@ -3,7 +3,7 @@
  * FMT 4.1 – hebt Daten aus dem Archivblock `kuration.fmt3` und der Typisierung 3.2.9 in kanonische Stellen der Profile.
  * Alles als Vorschlag: nichts davon wirkt auf die Projektion 2.1 oder die Zuordnung, bis es freigegeben ist.
  *
- * - Typisierung 3.2.9 (data/fmt3/typisierung/typisierung_3.2.9.json) → Aussagen method.class, method.purpose (mit Rang),
+ * - Typisierung 3.2.9 (Archiv: fmt3/typisierung/typisierung_3.2.9.json, scripts/fmt4/archiv.mjs) → Aussagen method.class, method.purpose (mit Rang),
  *   method.action_level
  * - kuration.fmt3.ki.schritte_3_2_5 → komposition.schritte (Akteur, Lernhandlungen, Anforderungsbereich)
  * - kuration.fmt3.ki.baustein_3_2_2.produziert → komposition.erzeugt (Lernprodukte)
@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { archiv } from './archiv.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const METHODEN = path.join(ROOT, 'data', 'fmt4', 'methoden');
@@ -21,7 +22,7 @@ const lies = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const QUELLE_TYP = 'fmt3:typisierung_3.2.9';
 const VERWEIS = 'in FMT 4.1 nach komposition verschoben';
 
-const typisierung = lies('data/fmt3/typisierung/typisierung_3.2.9.json').methoden;
+const typisierung = archiv().liesJson('fmt3/typisierung/typisierung_3.2.9.json').methoden;
 const weiterleitungen = fs.existsSync(path.join(ROOT, 'data', 'weiterleitungen.json')) ? lies('data/weiterleitungen.json') : {};
 
 /** Typing per profile id: own entry first; a redirected FMT 3 entry only when the target has none. */

@@ -7,8 +7,8 @@
  *  - data/fmt4/freigabe/fmt3-freigaben.json     optional: Liste freigegebener FMT-3-Vorschläge
  *                                               [{ "kennung", "facette", "wert", "freigegeben": "YYYY-MM-DD" }]
  *
- * Nur Einträge mit gesetztem "freigegeben" (Datum) wirken. `fmt3_abweichung` pflegt die Abweichungsliste der
- * FMT-3-Referenz (data/fmt3/ergaenzungen/abweichungen.json): ergaenzen | austragen. Jede Übernahme wird im Profil unter
+ * Nur Einträge mit gesetztem "freigegeben" (Datum) wirken. Das Feld `fmt3_abweichung` ist nur noch Dokumentation: Die
+ * FMT-3-Referenz, von der abgewichen wurde, ist nicht mehr im Betrieb. Jede Übernahme wird im Profil unter
  * provenienz.korrekturen_4_0 protokolliert; danach wird data/bausteine neu projiziert.
  *
  * Aufruf: node scripts/fmt4/freigabe-anwenden.mjs [--trocken]
@@ -29,16 +29,6 @@ const gleich = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 
 let geaendert = 0;
 
-/** Gelieferte FMT-3-Methoden: eine Datenänderung am Baustein ist eine dokumentierte Abweichung von der Referenz. */
-const ABW = path.join(ROOT, 'data', 'fmt3', 'ergaenzungen', 'abweichungen.json');
-function vermerkeAbweichung(kennung, { aktion, text }) {
-  if (!fs.existsSync(path.join(ROOT, 'data', 'fmt3', 'methoden', `${kennung}.json`)) || !fs.existsSync(ABW)) return;
-  const abw = readJson(ABW);
-  const alt = abw.methoden[kennung];
-  if (aktion === 'austragen') delete abw.methoden[kennung];
-  else if (!(alt && alt.includes(text))) abw.methoden[kennung] = alt ? `${alt}; ${text}` : text;
-  fs.writeFileSync(ABW, JSON.stringify(abw, null, 2) + '\n');
-}
 const protokoll = [];
 
 const korrekturen = readJson(path.join(DIR, 'freigabe', 'datenkorrekturen.json')).korrekturen.filter((k) => k.freigegeben);
@@ -59,10 +49,7 @@ for (const k of korrekturen) {
   const nachher = p.aussagen.filter((a) => a.facette === k.facette && a.stand === 'aktiv' && a.eignung !== 'not_recommended').map((a) => a.wert);
   (p.provenienz.korrekturen_4_0 ||= []).push({ id: k.id, facette: k.facette, vorher, nachher, freigegeben: k.freigegeben, begruendung: k.begruendung });
   protokoll.push(`${k.id} ${k.kennung} ${k.facette}: ${JSON.stringify(vorher)} → ${JSON.stringify(nachher)}`);
-  if (!trocken) {
-    fs.writeFileSync(profilPfad(k.kennung), JSON.stringify(p, null, 2) + '\n');
-    if (k.fmt3_abweichung) vermerkeAbweichung(k.kennung, k.fmt3_abweichung);
-  }
+  if (!trocken) fs.writeFileSync(profilPfad(k.kennung), JSON.stringify(p, null, 2) + '\n');
   geaendert++;
 }
 

@@ -17,24 +17,13 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { projiziere21, ladeProfile } from './projektion.mjs';
 import { STREICHLISTE, FACETTEN } from './facetten.mjs';
+import { archiv } from './archiv.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
-const COMMIT = '3d3d7fc';
-const argQ = process.argv.indexOf('--quelle');
-const QUELLE = argQ > 0 ? path.resolve(process.argv[argQ + 1]) : null;
-
-const lies = (rel) => {
-  if (QUELLE) { const p = path.join(QUELLE, rel); return fs.existsSync(p) ? fs.readFileSync(p, 'utf8') : null; }
-  try { return execFileSync('git', ['show', `${COMMIT}:data/${rel}`], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }); } catch { return null; }
-};
-const liste = (rel) => {
-  if (QUELLE) { const p = path.join(QUELLE, rel); return fs.existsSync(p) ? fs.readdirSync(p) : []; }
-  try { return execFileSync('git', ['ls-tree', '--name-only', `${COMMIT}:data/${rel}`], { cwd: ROOT, encoding: 'utf8' }).split('\n').filter(Boolean); } catch { return []; }
-};
+const { lies, liste } = archiv();
 
 const istLeer = (v) => v === undefined || v === '' || (Array.isArray(v) && v.length === 0) || (v && typeof v === 'object' && !Array.isArray(v) && Object.keys(v).length === 0);
 const normal = (v) => {

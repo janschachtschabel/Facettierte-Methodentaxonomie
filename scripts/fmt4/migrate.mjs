@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
- * FMT 4.0 – Einmalige, verlustfreie Migration von FMT 2.1 (data/bausteine) und FMT 3 (data/fmt3/methoden,
- * data/fmt3/ergaenzungen/methoden) in kanonische Methodenprofile (data/fmt4/methoden/<kennung>.json).
+ * FMT 4.0 – Einmalige, verlustfreie Migration von FMT 2.1 (data/bausteine) und FMT 3 (fmt3/methoden,
+ * fmt3/ergaenzungen/methoden aus dem Archiv) in kanonische Methodenprofile (data/fmt4/methoden/<kennung>.json).
  *
  * Regeln
  *  1. Jede 2.1-Angabe wird eine Aussage (oder ein Wert in ausfuehrung/beschreibung/komposition/darstellung).
@@ -24,6 +24,7 @@ import { fileURLToPath } from 'node:url';
 import {
   FACETTEN, AUSFUEHRUNG, BESCHREIBUNG, STREICHLISTE, FMT3_NEU, FMT3_IMMER_VORSCHLAG, FMT3_ABGELEITET, SZENARIO_FACETTEN
 } from './facetten.mjs';
+import { archiv } from './archiv.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const argQuelle = process.argv.indexOf('--quelle');
@@ -61,11 +62,11 @@ const facetteFuerWert = (feld, wert) => {
 const bausteinDateien = fs.readdirSync(path.join(QUELLE, 'bausteine')).filter((f) => f.endsWith('.json')).sort();
 const weiterleitungen = fs.existsSync(path.join(QUELLE, 'weiterleitungen.json')) ? readJson(path.join(QUELLE, 'weiterleitungen.json')) : {};
 const fmt3 = new Map();
+// FMT 3 aus dem Archiv (scripts/fmt4/archiv.mjs): mit --quelle aus dem Ordner, sonst aus Git am Commit 3d3d7fc.
+const fmt3Archiv = archiv();
 for (const dir of ['fmt3/methoden', 'fmt3/ergaenzungen/methoden']) {
-  const d = path.join(QUELLE, dir);
-  if (!fs.existsSync(d)) continue;
-  for (const f of fs.readdirSync(d).filter((x) => x.endsWith('.json'))) {
-    const m = readJson(path.join(d, f));
+  for (const f of fmt3Archiv.liste(dir).filter((x) => x.endsWith('.json'))) {
+    const m = fmt3Archiv.liesJson(`${dir}/${f}`);
     fmt3.set(m.kennung, { ...m, _datei: `data/${dir}/${f}` });
   }
 }

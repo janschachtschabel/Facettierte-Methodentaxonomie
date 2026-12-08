@@ -1,8 +1,7 @@
 /**
  * Abbildung eines Bausteins (FMT 2.1) auf Merkmale und Suchprojektion der FMT-3-Schicht, nach den Regeln der Referenz
  * (`fmt30/daten/methodendatenbank30.py`, Funktionen `baue` und `operativ_allgemein`, und
- * `migration/methodendatenbank_30_zu_31.py`). Rein, ohne Dateizugriff; der Adapter `fmt3DatenAusProfilen` (aus-profilen.ts)
- * und das Skript `scripts/fmt3-ergaenzung.ts` nutzen dieselben Funktionen.
+ * `migration/methodendatenbank_30_zu_31.py`). Rein, ohne Dateizugriff; der Adapter `fmt3DatenAusProfilen` (aus-profilen.ts) nutzt sie.
  */
 
 type Obj = Record<string, unknown>;

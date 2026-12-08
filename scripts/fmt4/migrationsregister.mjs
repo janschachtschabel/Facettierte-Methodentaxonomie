@@ -13,6 +13,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { archiv } from './archiv.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const lies = (rel) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
@@ -119,8 +120,10 @@ const TYPISIERUNG = {
 
 const eintrag = (id, [status, stand, nachfolger, begruendung], extra = {}) => ({ id, ...extra, status, stand, nachfolger, ...(begruendung ? { begruendung } : {}) });
 
-const merkmale = lies('data/fmt3/taxonomie/merkmale_3.2.json').attributes;
-const komposition = lies('data/fmt3/taxonomie/kompositionsmerkmale_3.2.json').merkmale;
+// FMT-3-Merkmale aus dem Archiv (Ausgangsstand der Migration, scripts/fmt4/archiv.mjs)
+const fmt3 = archiv();
+const merkmale = fmt3.liesJson('fmt3/taxonomie/merkmale_3.2.json').attributes;
+const komposition = fmt3.liesJson('fmt3/taxonomie/kompositionsmerkmale_3.2.json').merkmale;
 
 const fehlend = [...merkmale.map((m) => m.id).filter((id) => !MERKMALE[id]), ...komposition.map((m) => m.id).filter((id) => !KOMPOSITION[id])];
 if (fehlend.length) throw new Error(`Ohne Status: ${fehlend.join(', ')}`);

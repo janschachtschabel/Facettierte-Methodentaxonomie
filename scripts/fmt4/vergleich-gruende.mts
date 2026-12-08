@@ -17,7 +17,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
-import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { loadFmt3Data } from '../../packages/fmt-core/src/fmt3/laden.js';
 import { suchdatenAusFmt3 } from '../../packages/fmt-core/src/fmt3/suche-daten.js';
@@ -26,6 +25,7 @@ import { erstelleSuche32 } from '../../packages/fmt-core/src/fmt3/suche32.js';
 import { merkmaleAusBaustein, projektion } from '../../packages/fmt-core/src/fmt3/aus-baustein.js';
 import { kanonisch, methodeBild, sortiert, vergleiche, type Aufnahme } from '../../packages/fmt-core/src/fmt3/vergleich.js';
 import { aufnehmen } from './vergleich-engines.mjs';
+import { archiv } from './archiv.mjs';
 
 type Obj = Record<string, any>;
 type Grund = { id: string; gruppe?: string; grund: 'a' | 'b' | 'c' | 'd'; beleg: string };
@@ -37,21 +37,13 @@ const opt = (n: string) => {
 };
 const ALT_COMMIT = 'ce767c2';
 const archivOrdner = opt('--archiv');
-const ausGit = (rel: string): Obj | null => {
-  if (archivOrdner) {
-    const p = path.join(archivOrdner, rel);
-    return fs.existsSync(p) ? JSON.parse(fs.readFileSync(p, 'utf8')) : null;
-  }
-  try {
-    return JSON.parse(execFileSync('git', ['show', `${ALT_COMMIT}:${rel}`], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }));
-  } catch {
-    return null;
-  }
-};
+// Stand vor FMT 4 (main ce767c2): aus Git oder, mit --archiv, aus einem Ordner mit data/fmt3 und data/bausteine.
+const vorFmt4 = archiv(archivOrdner ? ['--quelle', path.join(archivOrdner, 'data')] : [], { commit: ALT_COMMIT });
+const ausGit = (rel: string): Obj | null => vorFmt4.liesJson(rel);
 const cache = new Map<string, Obj | null>();
 const alt = (rel: string) => (cache.has(rel) ? cache.get(rel)! : (cache.set(rel, ausGit(rel)), cache.get(rel)!));
-const altBaustein = (k: string) => alt(`data/bausteine/${k}.json`);
-const archivMethode = (k: string) => alt(`data/fmt3/methoden/${k}.json`) ?? alt(`data/fmt3/ergaenzungen/methoden/${k}.json`);
+const altBaustein = (k: string) => alt(`bausteine/${k}.json`);
+const archivMethode = (k: string) => alt(`fmt3/methoden/${k}.json`) ?? alt(`fmt3/ergaenzungen/methoden/${k}.json`);
 const neuBaustein = (k: string) => {
   const p = path.join(ROOT, 'data', 'bausteine', `${k}.json`);
   return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as Obj) : null;

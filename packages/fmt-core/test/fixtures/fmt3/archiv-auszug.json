@@ -1,0 +1,2782 @@
+{
+ "hinweis": "Auszug aus dem früheren data/fmt3 (letzter Stand a3c6086) für Tests: Reihenfolge der 35 Ergänzungen der App, Name und Alternativnamen jeder FMT-3-Methodendatei, Alternativnamen, die die App am 2026-12-04 ergänzt hat.",
+ "ergaenzungen": [
+  "aktuelle-stunde",
+  "analogiebildung",
+  "argumentationsmap",
+  "bewegungspause",
+  "black-box-experiment",
+  "digitale-messwerterfassung",
+  "experteninterview",
+  "forumtheater",
+  "freihandexperiment",
+  "fuenf-finger-feedback",
+  "gedankenexperiment",
+  "gerichtssimulation",
+  "gespraechskreis",
+  "heimexperiment",
+  "kartierung",
+  "klanggeschichte",
+  "klassendiskussion",
+  "kriteriengeleitete-beobachtung",
+  "laborfuehrerschein",
+  "lernspiel",
+  "literaturkreis",
+  "mathekonferenz",
+  "meldekette",
+  "messreihe-auswertung",
+  "modellbildung",
+  "modellexperiment",
+  "peer-tutoring",
+  "punktabfrage",
+  "serious-game",
+  "stilleuebung",
+  "szenische-interpretation",
+  "umfrage",
+  "versuchsplanung",
+  "versuchsprotokoll",
+  "videoprojekt"
+ ],
+ "namen": {
+  "abc-liste": {
+   "name": "ABC-Liste (nach Birkenbihl)",
+   "alternativnamen": [
+    "ABC-Methode",
+    "Alphabet-Liste",
+    "Wissens-ABC"
+   ]
+  },
+  "abrufquiz": {
+   "name": "Abrufquiz (ohne Notendruck)",
+   "alternativnamen": [
+    "Retrieval Practice",
+    "Abrufübung",
+    "Kurztest ohne Note",
+    "Low-Stakes-Quiz"
+   ]
+  },
+  "advance-organizer": {
+   "name": "Advance Organizer",
+   "alternativnamen": [
+    "Vorausorganisator",
+    "Strukturierende Lernhilfe",
+    "Experten-Landkarte"
+   ]
+  },
+  "aesthetische-forschung": {
+   "name": "Ästhetische Forschung (nach Kämpf-Jansen)",
+   "alternativnamen": [
+    "Ästhetisches Forschen"
+   ]
+  },
+  "aktives-zuhoeren": {
+   "name": "Aktives Zuhören & Paraphrasieren",
+   "alternativnamen": [
+    "Paraphrasieren",
+    "Kontrollierter Dialog"
+   ]
+  },
+  "amerikanische-debatte": {
+   "name": "Amerikanische Debatte",
+   "alternativnamen": [
+    "Ping-Pong-Debatte",
+    "Wechseldebatte"
+   ]
+  },
+  "ampelabfrage": {
+   "name": "Ampel- und Fingerabfrage",
+   "alternativnamen": [
+    "Ampelmethode",
+    "Daumenabfrage",
+    "Fist-to-Five"
+   ]
+  },
+  "ampelspiel": {
+   "name": "Ampelspiel (Positionierung mit Rot–Gelb–Grün)",
+   "alternativnamen": [
+    "Ampel-Positionierung",
+    "Ampelkarten-Diskussion"
+   ]
+  },
+  "ankerfall": {
+   "name": "Ankerfall (Problemaufriss)",
+   "alternativnamen": [
+    "Anchored Instruction",
+    "Einstiegsfall",
+    "Problemaufriss"
+   ]
+  },
+  "aufwaermen": {
+   "name": "Aufwärmen / Aufwärmspiel",
+   "alternativnamen": [
+    "Warm-up",
+    "Aufwärmspiel"
+   ]
+  },
+  "autogrammjagd": {
+   "name": "Autogrammjagd (Find Someone Who)",
+   "alternativnamen": [
+    "Find Someone Who",
+    "Finde jemanden, der …",
+    "Suchraster-Interview"
+   ]
+  },
+  "barcamp": {
+   "name": "Barcamp (Unkonferenz)",
+   "alternativnamen": [
+    "Unkonferenz",
+    "EduCamp"
+   ]
+  },
+  "belehrbarer-ki-agent": {
+   "name": "Belehrbarer KI-Agent (Teachable Agent)",
+   "alternativnamen": [
+    "Teachable Agent",
+    "KI als Schüler",
+    "Lernen durch Lehren mit KI"
+   ]
+  },
+  "beobachtungsbogen": {
+   "name": "Prozessbegleitender Beobachtungs- & Feedbackbogen",
+   "alternativnamen": [
+    "Beobachtungsraster",
+    "Formatives Beobachtungsprotokoll",
+    "Lernbegleitbogen"
+   ]
+  },
+  "bestimmungsuebung": {
+   "name": "Bestimmungsübung mit Bestimmungsschlüssel",
+   "alternativnamen": [
+    "Arten bestimmen",
+    "Bestimmungsschlüssel",
+    "Freilandbestimmung"
+   ]
+  },
+  "bisoziation": {
+   "name": "Bisoziation (Zufallswort-Verknüpfung)",
+   "alternativnamen": [
+    "Reizwortanalyse",
+    "Zufallstechnik"
+   ]
+  },
+  "blended-learning": {
+   "name": "Blended Learning (Integriertes Lernen)",
+   "alternativnamen": [
+    "Integriertes Lernen",
+    "Hybrid-Sequenz"
+   ]
+  },
+  "blitz-anwendung": {
+   "name": "Kurztransfer-Aufgabe (Near-Transfer-Sprint)",
+   "alternativnamen": [
+    "Blitztransfer",
+    "Sofortanwendung"
+   ]
+  },
+  "blitzlicht": {
+   "name": "Blitzlicht-Runde",
+   "alternativnamen": [
+    "Blitzlicht",
+    "Spotlicht",
+    "Check-in / Check-out"
+   ]
+  },
+  "brain-dump": {
+   "name": "Freier Abruf (Brain Dump)",
+   "alternativnamen": [
+    "Brain Dump",
+    "Free Recall",
+    "Wissens-Sprint",
+    "Leeres-Blatt-Methode"
+   ]
+  },
+  "brainstorming": {
+   "name": "Brainstorming",
+   "alternativnamen": [
+    "Ideensammlung",
+    "Ideensturm"
+   ]
+  },
+  "brainwriting-635": {
+   "name": "Methode 6-3-5 (Brainwriting)",
+   "alternativnamen": [
+    "Brainwriting",
+    "6-3-5-Methode"
+   ]
+  },
+  "british-parliamentary-debate": {
+   "name": "British Parliamentary Style Debatte",
+   "alternativnamen": [
+    "BPS-Debatte",
+    "Parlamentarisches Debattieren"
+   ]
+  },
+  "buddy-book": {
+   "name": "Buddy Book (Faltbüchlein)",
+   "alternativnamen": [
+    "Faltbuch",
+    "Faltfibel",
+    "Mini-Book",
+    "8-Seiten-Heft"
+   ]
+  },
+  "case-based-learning": {
+   "name": "Case-Based Learning (Fallbasiertes Lernen)",
+   "alternativnamen": [
+    "Fallbasiertes Lernen",
+    "Harvard-Fallmethode",
+    "Case Method"
+   ]
+  },
+  "catwoe-analyse": {
+   "name": "CATWOE-Perspektivenanalyse",
+   "alternativnamen": [
+    "CATWOE-Methode",
+    "Soft-Systems-Analyse"
+   ]
+  },
+  "chorsprechen": {
+   "name": "Chorsprechen & Strukturierte Nachsprechübung",
+   "alternativnamen": [
+    "Chorisches Sprechen",
+    "Choral Response"
+   ]
+  },
+  "clustering-schreiben": {
+   "name": "Clustering (Assoziationsnetz)",
+   "alternativnamen": [
+    "Wort-Cluster",
+    "Assoziations-Cluster"
+   ]
+  },
+  "cocktail-party": {
+   "name": "Cocktail-Party (Aktivierender Kurzaustausch)",
+   "alternativnamen": [
+    "Stehempfang",
+    "Mingle-Methode"
+   ]
+  },
+  "cognitive-apprenticeship": {
+   "name": "Cognitive Apprenticeship (Kognitive Meisterlehre)",
+   "alternativnamen": [
+    "Kognitive Meisterlehre",
+    "Modeling-Coaching-Fading"
+   ]
+  },
+  "collective-notebook": {
+   "name": "Collective-Notebook-Methode",
+   "alternativnamen": [
+    "Wandernotizbuch",
+    "Ideen-Tagebuch"
+   ]
+  },
+  "computerunterstuetztes-lernen": {
+   "name": "Adaptives computerunterstütztes Üben (ITS)",
+   "alternativnamen": [
+    "Computerunterstützter Unterricht",
+    "Intelligentes Tutorsystem"
+   ]
+  },
+  "concept-cartoon": {
+   "name": "Concept Cartoon (Meinungsbild zu einer Streitfrage)",
+   "alternativnamen": [
+    "Concept Cartoons",
+    "Denkblasen-Bild",
+    "Meinungsbild mit Figuren"
+   ]
+  },
+  "concept-mapping": {
+   "name": "Concept Mapping",
+   "alternativnamen": [
+    "Begriffsnetz",
+    "Concept Map",
+    "Wissensnetz"
+   ]
+  },
+  "cool-down-auswertung": {
+   "name": "Cool-down mit Belastungsrückmeldung",
+   "alternativnamen": [
+    "Abwärmen",
+    "Cool-down",
+    "Auslaufen"
+   ]
+  },
+  "cooperatives-offenes-lernen": {
+   "name": "Cooperatives Offenes Lernen (COOL)",
+   "alternativnamen": [
+    "COOL-Unterricht",
+    "Daltonplan-orientiertes Lernen"
+   ]
+  },
+  "cornell-methode": {
+   "name": "Cornell-Methode (Strukturierte Mitschrift)",
+   "alternativnamen": [
+    "Cornell-Notizen",
+    "Cornell Notes"
+   ]
+  },
+  "daltonplan": {
+   "name": "Daltonplan-Lernorganisation",
+   "alternativnamen": [
+    "Dalton-System",
+    "Daltonstunden"
+   ]
+  },
+  "darstellungswechsel": {
+   "name": "Darstellungswechsel (Darstellungen vernetzen)",
+   "alternativnamen": [
+    "Darstellungsvernetzung",
+    "Wechsel der Darstellungsform"
+   ]
+  },
+  "dauer-intervallmethode": {
+   "name": "Dauer- und Intervallmethode (Ausdauertraining)",
+   "alternativnamen": [
+    "Dauerlauf",
+    "Intervalltraining",
+    "Fahrtspiel",
+    "Ausdauertraining"
+   ]
+  },
+  "deduktives-erlaeutern": {
+   "name": "Deduktive Regelvermittlung",
+   "alternativnamen": [
+    "Deduktives Verfahren",
+    "Regel-Beispiel-Methode"
+   ]
+  },
+  "deliberation": {
+   "name": "Deliberative Beratung (Bürgerrat im Unterricht)",
+   "alternativnamen": [
+    "Schul-Bürgerrat",
+    "Deliberatives Forum"
+   ]
+  },
+  "demonstration-nachmachen": {
+   "name": "Bewegungsdemonstration & Angeleitetes Nachmachen",
+   "alternativnamen": [
+    "Vormachen–Nachmachen",
+    "Bewegungslernen"
+   ]
+  },
+  "demonstrationsexperiment": {
+   "name": "Demonstrationsexperiment",
+   "alternativnamen": [
+    "Lehrerdemonstration",
+    "Schauversuch",
+    "Demonstrationsversuch"
+   ]
+  },
+  "design-thinking": {
+   "name": "Design Thinking im Unterricht",
+   "alternativnamen": [
+    "Design-Thinking-Sprint",
+    "Double Diamond",
+    "Prototyping-Zyklus"
+   ]
+  },
+  "dialogisches-lernen": {
+   "name": "Dialogisches Lernen (nach Ruf & Gallin)",
+   "alternativnamen": [
+    "Dialogische Didaktik",
+    "Lernjournal nach Ruf & Gallin"
+   ]
+  },
+  "differenzielles-lernen": {
+   "name": "Differenzielles Lernen (Bewegungsvariation nach Schöllhorn)",
+   "alternativnamen": [
+    "Differenzielles Bewegungslernen"
+   ]
+  },
+  "diktat-klassisch": {
+   "name": "Klassisches Diktat (Rechtschreibkontrolle)",
+   "alternativnamen": [
+    "Kontrolldiktat",
+    "Nachschrift"
+   ]
+  },
+  "dilemmadiskussion": {
+   "name": "Dilemmadiskussion (Konstanzer Methode)",
+   "alternativnamen": [
+    "Konstanzer Methode der Dilemmadiskussion",
+    "KMDD",
+    "Moraldilemma"
+   ]
+  },
+  "direkte-instruktion": {
+   "name": "Direkte Instruktion (explizite Instruktion)",
+   "alternativnamen": [
+    "Explizite Instruktion",
+    "Explicit Instruction",
+    "Rosenshine-Prinzipien"
+   ]
+  },
+  "drei-schritt-interview": {
+   "name": "Drei-Schritt-Interview",
+   "alternativnamen": [
+    "Three-Step-Interview",
+    "Dreischritt-Interview",
+    "Partner-Team-Interview"
+   ]
+  },
+  "drei-stufen-lektion": {
+   "name": "Drei-Stufen-Lektion (Montessori)",
+   "alternativnamen": [
+    "3-Stufen-Lektion",
+    "Montessori-Begriffslektion"
+   ]
+  },
+  "dual-praxismodul": {
+   "name": "Begleitetes Praxis- & Reflexionsmodul (Praktikum)",
+   "alternativnamen": [
+    "Schulpraktikum",
+    "Praxismodul"
+   ]
+  },
+  "dynamische-urteilsbildung": {
+   "name": "Dynamische Urteilsbildung",
+   "alternativnamen": [
+    "Urteilsbildung im Dialog"
+   ]
+  },
+  "e-portfolio-kurs": {
+   "name": "Digitales E-Portfolio mit Peer-Kommentaren",
+   "alternativnamen": [
+    "E-Portfolio",
+    "Digitales Lernportfolio"
+   ]
+  },
+  "ecriture-automatique": {
+   "name": "Automatisches Schreiben (Ideenfluss)",
+   "alternativnamen": [
+    "Écriture automatique"
+   ]
+  },
+  "eduscrum": {
+   "name": "eduScrum (Agiles Projektlernen in Sprints)",
+   "alternativnamen": [
+    "Agiles Lernen",
+    "Scrum im Unterricht",
+    "Sprint-Projektarbeit"
+   ]
+  },
+  "egg-race": {
+   "name": "Egg-Race (Konstruktionswettbewerb)",
+   "alternativnamen": [
+    "Konstruktionsaufgabe",
+    "Tüftel-Wettbewerb"
+   ]
+  },
+  "einzelarbeit-uebung": {
+   "name": "Strukturierte Einzelarbeit (Stillarbeit)",
+   "alternativnamen": [
+    "Stillarbeit",
+    "Einzelübung"
+   ]
+  },
+  "elevator-pitch": {
+   "name": "Elevator Pitch (60-Sekunden-Kernbotschaft)",
+   "alternativnamen": [
+    "Fahrstuhl-Präsentation",
+    "60-Sekunden-Pitch"
+   ]
+  },
+  "entdeckendes-lernen": {
+   "name": "Geleitet-entdeckendes Lernen",
+   "alternativnamen": [
+    "Guided Discovery",
+    "Angeleitetes Entdecken"
+   ]
+  },
+  "entry-ticket": {
+   "name": "Entry-Ticket (Eingangsdiagnose)",
+   "alternativnamen": [
+    "Eingangskarte",
+    "Warm-up-Check"
+   ]
+  },
+  "epochenunterricht": {
+   "name": "Epochenunterricht",
+   "alternativnamen": [
+    "Blockunterricht",
+    "Epochenmodul"
+   ]
+  },
+  "erfindungsaufgabe": {
+   "name": "Erfindungsaufgabe mit kontrastierenden Fällen",
+   "alternativnamen": [
+    "Inventing with Contrasting Cases",
+    "Erfinden mit Kontrastfällen"
+   ]
+  },
+  "erklaervideo": {
+   "name": "Erklärvideo mit Leitfragen",
+   "alternativnamen": [
+    "Lernvideo",
+    "Videogestützter Input",
+    "Instructional Video"
+   ]
+  },
+  "erlebnispaedagogik": {
+   "name": "Erlebnispädagogische Kooperationsaufgabe",
+   "alternativnamen": [
+    "Kooperationsspiel",
+    "Team-Challenge"
+   ]
+  },
+  "erotematik": {
+   "name": "Erotematik (Fragend-entwickelnder Impuls)",
+   "alternativnamen": [
+    "Fragetechnik",
+    "Erotematische Methode"
+   ]
+  },
+  "eselsbruecken-mnemonik": {
+   "name": "Mnemotechnik & Eselsbrücken entwickeln",
+   "alternativnamen": [
+    "Eselsbrücken",
+    "Schlüsselwortmethode"
+   ]
+  },
+  "exit-ticket": {
+   "name": "Exit-Ticket",
+   "alternativnamen": [
+    "Exit Slip",
+    "Ausgangsticket",
+    "Lernstandsticket"
+   ]
+  },
+  "exkursion": {
+   "name": "Exkursion (Außerschulischer Lernort)",
+   "alternativnamen": [
+    "Unterrichtsgang",
+    "Erkundung",
+    "Feldstudie",
+    "Außerschulischer Lernort"
+   ]
+  },
+  "exkursionsfuehrung-rezeptiv": {
+   "name": "Exkursions- & Museumsführung (rezeptiv)",
+   "alternativnamen": [
+    "Museumsführung",
+    "Betriebsführung",
+    "Lehrwanderung"
+   ]
+  },
+  "experiment": {
+   "name": "Geleitetes Experiment in Kleingruppen",
+   "alternativnamen": [
+    "Geleitetes Forschen",
+    "Guided Inquiry",
+    "Schülerexperiment"
+   ]
+  },
+  "fall-simulation-osce": {
+   "name": "Simulationsstation / OSCE-Praxischeck",
+   "alternativnamen": [
+    "OSCE-Station",
+    "Standardisierte Praxissimulation"
+   ]
+  },
+  "fallstudie": {
+   "name": "Fallstudie (Case Study)",
+   "alternativnamen": [
+    "Fallmethode",
+    "Case Study",
+    "Fallarbeit"
+   ]
+  },
+  "fantasiereise": {
+   "name": "Fantasiereise (Imaginative Hinführung)",
+   "alternativnamen": [
+    "Imaginationsübung",
+    "Gedankenreise"
+   ]
+  },
+  "fehleranalyse": {
+   "name": "Produktive Fehleranalyse (Fehlersuche)",
+   "alternativnamen": [
+    "Fehlersuche",
+    "Fehlerhafte Lösungsbeispiele",
+    "Erroneous Examples",
+    "Lieblingsfehler"
+   ]
+  },
+  "feynman-methode": {
+   "name": "Feynman-Methode (Einfach erklären & Lücken finden)",
+   "alternativnamen": [
+    "Feynman-Technik",
+    "Erklären in eigenen Worten"
+   ]
+  },
+  "fishbowl": {
+   "name": "Fishbowl-Diskussion",
+   "alternativnamen": [
+    "Aquarium-Diskussion",
+    "Innen-Außenkreis-Diskussion"
+   ]
+  },
+  "flashcard-spaced-repetition": {
+   "name": "Digitales Spaced-Repetition-Training (Anki / Leitner)",
+   "alternativnamen": [
+    "Spaced Repetition",
+    "Anki-Training"
+   ]
+  },
+  "flipped": {
+   "name": "Flipped Classroom",
+   "alternativnamen": [
+    "Inverted Classroom",
+    "Umgedrehter Unterricht"
+   ]
+  },
+  "forschendes-lernen": {
+   "name": "Offenes Forschendes Lernen",
+   "alternativnamen": [
+    "Entdeckendes Lernen (offen)",
+    "Open Inquiry",
+    "Forschungszyklus"
+   ]
+  },
+  "fragenzirkel": {
+   "name": "Fragenzirkel (Kollaborative Leitfragen-Entwicklung)",
+   "alternativnamen": [
+    "Fragenkarussell",
+    "Fragengenerierung im Kreis",
+    "Question Formulation Circle"
+   ]
+  },
+  "freewriting": {
+   "name": "Freewriting (Freies Schreiben)",
+   "alternativnamen": [
+    "Freies Assoziationsschreiben",
+    "Schnellschreiben"
+   ]
+  },
+  "freiarbeit": {
+   "name": "Freiarbeit (offene Arbeitsphase)",
+   "alternativnamen": [
+    "Freie Arbeit",
+    "Montessori-Freiarbeit"
+   ]
+  },
+  "freiday-genius-hour": {
+   "name": "FREI DAY / Genius Hour (freie Zukunftsprojektzeit)",
+   "alternativnamen": [
+    "Genius Hour",
+    "20%-Projektzeit",
+    "FREI DAY"
+   ]
+  },
+  "freie-internetrecherche": {
+   "name": "Freie Internetrecherche (ohne Leitfragen)",
+   "alternativnamen": [
+    "Ungeführte Webrecherche",
+    "Freies Googeln"
+   ]
+  },
+  "freies-stoebern-leseecke": {
+   "name": "Freie Lesezeit (Sustained Silent Reading)",
+   "alternativnamen": [
+    "Stille Lesezeit",
+    "Sustained Silent Reading",
+    "Freies Lesen"
+   ]
+  },
+  "freinet-druckerei": {
+   "name": "Freier Text & Klassenzeitung (Freinet)",
+   "alternativnamen": [
+    "Schuldruckerei",
+    "Freinet-Textarbeit",
+    "Klassenzeitung"
+   ]
+  },
+  "freispiel-primar": {
+   "name": "Freispiel / Freie Spiel- und Lernphase",
+   "alternativnamen": [
+    "Freies Spiel",
+    "Spielzeit",
+    "Lernspiel-Ecke"
+   ]
+  },
+  "fuenf-e-zyklus": {
+   "name": "5E-Lernzyklus (Engage–Explore–Explain–Elaborate–Evaluate)",
+   "alternativnamen": [
+    "BSCS 5E",
+    "5E Instructional Model",
+    "5E-Modell"
+   ]
+  },
+  "galeriemethode": {
+   "name": "Galeriemethode (Skizzen-Galerie)",
+   "alternativnamen": [
+    "Galerie-Kreativmethode",
+    "Skizzen-Iteration"
+   ]
+  },
+  "gamification": {
+   "name": "Gamification im Unterricht",
+   "alternativnamen": [
+    "Spielifizierung",
+    "Lern-Quest"
+   ]
+  },
+  "gebundene-musik-rhythmus": {
+   "name": "Bodypercussion & Rhythmische Erarbeitung",
+   "alternativnamen": [
+    "Bodypercussion",
+    "Rhythmus-Warm-up"
+   ]
+  },
+  "gemeinschaftliche-wissenskonstruktion": {
+   "name": "Gemeinsame Wissenskonstruktion (Knowledge Building)",
+   "alternativnamen": [
+    "Knowledge Building",
+    "CSCL-Wissenskonstruktion"
+   ]
+  },
+  "gestaltungsaufgabe-gruppen": {
+   "name": "Gestaltungsaufgabe in Gruppen",
+   "alternativnamen": [
+    "Gestalterische Gruppenaufgabe"
+   ]
+  },
+  "godly-play": {
+   "name": "Godly Play (Bodenbild-Erzählung & Ergründungsgespräch)",
+   "alternativnamen": [
+    "Bodenbild-Methode",
+    "Kett- / Godly-Play-Erzählung"
+   ]
+  },
+  "gradual-release": {
+   "name": "Gradual Release of Responsibility (Ich – Wir – Ihr – Du)",
+   "alternativnamen": [
+    "Ich-Wir-Du",
+    "I Do – We Do – You Do",
+    "Scaffolding-Übergabe"
+   ]
+  },
+  "gruppen-karussell": {
+   "name": "Gruppen-Karussell (Marktplatz-Rotation)",
+   "alternativnamen": [
+    "Marktplatz-Methode",
+    "Experten-Karussell",
+    "Two Stray, One Stay"
+   ]
+  },
+  "gruppenarbeit-klassisch": {
+   "name": "Arbeitsteilige Gruppenarbeit",
+   "alternativnamen": [
+    "Gruppenarbeit",
+    "Arbeitsteilige Kleingruppen"
+   ]
+  },
+  "gruppenbildung-zufall": {
+   "name": "Methodische Gruppenbildung (Zufalls- & Kriterien-Matching)",
+   "alternativnamen": [
+    "Gruppeneinteilung",
+    "Zufallsgruppen"
+   ]
+  },
+  "gruppenpuzzle": {
+   "name": "Gruppenpuzzle (Jigsaw)",
+   "alternativnamen": [
+    "Jigsaw",
+    "Expertenpuzzle",
+    "Expertengruppen"
+   ]
+  },
+  "gruppenrallye": {
+   "name": "Gruppenrallye (STAD)",
+   "alternativnamen": [
+    "STAD",
+    "Student Teams-Achievement Divisions"
+   ]
+  },
+  "gruppenturnier": {
+   "name": "Gruppenturnier (TGT)",
+   "alternativnamen": [
+    "TGT",
+    "Teams-Games-Tournaments"
+   ]
+  },
+  "handlungsorientiertes-projekt": {
+   "name": "Handlungsorientierter Unterricht (Vollständige Handlung)",
+   "alternativnamen": [
+    "Handlungsorientierung",
+    "Vollständige Lernhandlung"
+   ]
+  },
+  "herausforderung-projekt": {
+   "name": "Herausforderung (Außerschulisches Großprojekt)",
+   "alternativnamen": [
+    "Projekt Herausforderung",
+    "Expeditionslernen"
+   ]
+  },
+  "impulsreferat": {
+   "name": "Impulsreferat (Kurzinput)",
+   "alternativnamen": [
+    "Kurzinput",
+    "Mini-Lecture",
+    "Theseninput"
+   ]
+  },
+  "induktives-entdecken": {
+   "name": "Induktive Beispielreihe",
+   "alternativnamen": [
+    "Induktives Verfahren",
+    "Beispiel-Regel-Methode"
+   ]
+  },
+  "interaktives-whiteboard": {
+   "name": "Kollaboratives Digitales Whiteboard",
+   "alternativnamen": [
+    "Digitales Board",
+    "Online-Pinnwand"
+   ]
+  },
+  "jenaplan-kreis": {
+   "name": "Jenaplan-Rhythmisierung (Gespräch, Spiel, Arbeit, Feier)",
+   "alternativnamen": [
+    "Jenaplan-Unterricht",
+    "Wochenkreis"
+   ]
+  },
+  "jeux-dramatiques": {
+   "name": "Jeux Dramatiques (Ausdrucksspiel)",
+   "alternativnamen": [
+    "Ausdrucksspiel nach Chancerel"
+   ]
+  },
+  "juniorfirma-schuelerfirma": {
+   "name": "Schülerfirma / Übungsfirma (Langzeit-Projektmodul)",
+   "alternativnamen": [
+    "Schülerfirma",
+    "Übungsfirma",
+    "Lernbüro-Unternehmen"
+   ]
+  },
+  "just-in-time-teaching": {
+   "name": "Just-in-Time-Teaching (JiTT)",
+   "alternativnamen": [
+    "JiTT",
+    "Warm-Up-Diagnose vor der Stunde"
+   ]
+  },
+  "kanban-lernboard": {
+   "name": "Kanban-Lernboard (To-do · In Arbeit · Fertig)",
+   "alternativnamen": [
+    "Kanban-Board",
+    "Aufgaben-Pinnwand",
+    "Lern-Kanban"
+   ]
+  },
+  "karikatur-bildanalyse": {
+   "name": "Kriteriengeleitete Bild- & Karikaturenanalyse",
+   "alternativnamen": [
+    "Karikaturenanalyse",
+    "Bildanalyse im Dreischritt",
+    "Visual Literacy Check"
+   ]
+  },
+  "karteikarten-leitner": {
+   "name": "Lernkartei (Leitner-System)",
+   "alternativnamen": [
+    "Leitner-System",
+    "Lernkartei",
+    "Spaced-Repetition-Karten",
+    "Anki"
+   ]
+  },
+  "ki-chat": {
+   "name": "Ungeführter KI-Chat zur Aufgabenbearbeitung",
+   "alternativnamen": [
+    "Freie Chatbot-Nutzung",
+    "KI als Antwortmaschine"
+   ]
+  },
+  "ki-lernbegleiter-adaptiv": {
+   "name": "Adaptiver KI-Übungsbegleiter (mit Mastery-Check ohne KI)",
+   "alternativnamen": [
+    "KI-Mastery-Tutor",
+    "Sokratischer KI-Coach"
+   ]
+  },
+  "ki-prompt-werkstatt": {
+   "name": "KI-Prompt-Werkstatt & Output-Kritik",
+   "alternativnamen": [
+    "Prompt-Labor",
+    "Kritische KI-Prüfung"
+   ]
+  },
+  "ki-simulationsdialog": {
+   "name": "KI-Simulationsdialog (Historische / Fachliche Rolle)",
+   "alternativnamen": [
+    "KI-Rollenspiel",
+    "Historisches KI-Interview"
+   ]
+  },
+  "ki-textfeedback": {
+   "name": "KI-gestütztes kriteriengeleitetes Textfeedback",
+   "alternativnamen": [
+    "KI-Feedback-Assistent",
+    "Formatives KI-Schreibfeedback"
+   ]
+  },
+  "ki-tutor": {
+   "name": "KI-Tutor mit sokratischen Leitplanken",
+   "alternativnamen": [
+    "Sokratischer KI-Tutor",
+    "KI-Lernbegleiter"
+   ]
+  },
+  "kj-methode": {
+   "name": "KJ-Methode (Affinitätsdiagramm)",
+   "alternativnamen": [
+    "Affinitätsdiagramm",
+    "Kawakita-Jiro-Methode"
+   ]
+  },
+  "klassen-glossar": {
+   "name": "Wachsendes Fachbegriffs-Glossar / Wortwand",
+   "alternativnamen": [
+    "Wortwand",
+    "Wortspeicher",
+    "Fachbegriffs-Poster"
+   ]
+  },
+  "klassenarbeit-summativ": {
+   "name": "Klassenarbeit / Schriftliche Klausur (summativ)",
+   "alternativnamen": [
+    "Klausur",
+    "Schulaufgabe",
+    "Leistungsnachweis"
+   ]
+  },
+  "klassenmusizieren": {
+   "name": "Klassenmusizieren",
+   "alternativnamen": [
+    "Musizieren im Klassenverband",
+    "Klassenensemble"
+   ]
+  },
+  "klassenrat": {
+   "name": "Klassenrat",
+   "alternativnamen": [
+    "Schülerparlament der Klasse",
+    "Demokratischer Kreis"
+   ]
+  },
+  "klassenspaziergang": {
+   "name": "Klassenspaziergang",
+   "alternativnamen": [
+    "Walk and Talk",
+    "Mingle",
+    "Bewegter Austausch",
+    "Marktplatz-Gespräch"
+   ]
+  },
+  "kofferpacken": {
+   "name": "Fachliches Kofferpacken",
+   "alternativnamen": [
+    "Ich packe meinen Koffer (fachlich)",
+    "Begriffskette",
+    "Kumulative Wiederholung"
+   ]
+  },
+  "kollegiale-fallberatung": {
+   "name": "Kollegiale Fallberatung",
+   "alternativnamen": [
+    "Intervision",
+    "Kollegiale Beratung"
+   ]
+  },
+  "kompetenzraster-checkliste": {
+   "name": "Kompetenzraster & Ich-kann-Checkliste",
+   "alternativnamen": [
+    "Ich-kann-Liste",
+    "Lernlandkarte",
+    "Kompetenzcheckliste"
+   ]
+  },
+  "kompetenzraster-diagnose": {
+   "name": "Diagnosebogen & Kompetenzraster-Check",
+   "alternativnamen": [
+    "Checkliste mit Diagnoseaufgaben",
+    "Selbsteinschätzungsbogen",
+    "Lernstandscheck"
+   ]
+  },
+  "kooperatives-skript": {
+   "name": "Kooperatives Skript (Scripted Cooperation)",
+   "alternativnamen": [
+    "Scripted Cooperation",
+    "MURDER-Skript",
+    "Kooperationsskript"
+   ]
+  },
+  "kopfstandmethode": {
+   "name": "Kopfstandmethode (Umkehrtechnik)",
+   "alternativnamen": [
+    "Umkehrmethode",
+    "Flip-Flop-Technik"
+   ]
+  },
+  "kraftfeldanalyse": {
+   "name": "Kraftfeldanalyse (nach Lewin)",
+   "alternativnamen": [
+    "Force Field Analysis",
+    "Kräftefeldanalyse"
+   ]
+  },
+  "kreatives-schreiben": {
+   "name": "Kreatives Schreiben nach Schreibimpuls",
+   "alternativnamen": [
+    "Produktionsorientiertes Schreiben",
+    "Perspektivschreiben"
+   ]
+  },
+  "kriteriales-rubric": {
+   "name": "Bewertungsraster (Rubric-Selbsteinschätzung)",
+   "alternativnamen": [
+    "Kriterienraster",
+    "Bewertungsmatrix"
+   ]
+  },
+  "kugellager": {
+   "name": "Kugellager",
+   "alternativnamen": [
+    "Karussellgespräch",
+    "Zwiebelschale",
+    "Doppelkreis",
+    "Inside-Outside Circle"
+   ]
+  },
+  "kwl-methode": {
+   "name": "K-W-L-Methode (Wissen – Wollen – Gelernt)",
+   "alternativnamen": [
+    "KWL-Tabelle",
+    "Know-Want-Learned",
+    "W-W-G-Tabelle"
+   ]
+  },
+  "laufdiktat": {
+   "name": "Laufdiktat (Schleichdiktat)",
+   "alternativnamen": [
+    "Schleichdiktat",
+    "Wanddiktat",
+    "Partner-Laufdiktat"
+   ]
+  },
+  "lautes-denken": {
+   "name": "Lautes Denken (Cognitive Modeling)",
+   "alternativnamen": [
+    "Cognitive Modeling",
+    "Modellieren durch lautes Denken",
+    "Think-Aloud"
+   ]
+  },
+  "lautleseverfahren": {
+   "name": "Lautleseverfahren (Tandem- & Chorlesen)",
+   "alternativnamen": [
+    "Tandemlesen",
+    "Repeated Reading"
+   ]
+  },
+  "lehrervortrag": {
+   "name": "Lehrervortrag (klassisch)",
+   "alternativnamen": [
+    "Frontalvortrag",
+    "Lehrerdarbietung"
+   ]
+  },
+  "lehrfilm-rezeption": {
+   "name": "Lehrfilm / Dokumentation mit Beobachtungsauftrag",
+   "alternativnamen": [
+    "Unterrichtsfilm",
+    "Filmrezeption"
+   ]
+  },
+  "lehrgang": {
+   "name": "Lehrgang",
+   "alternativnamen": [
+    "Kursunterricht",
+    "Systematischer Lehrgang"
+   ]
+  },
+  "lehrgespraech": {
+   "name": "Fragend-entwickelndes Unterrichtsgespräch",
+   "alternativnamen": [
+    "Lehrgespräch",
+    "Unterrichtsgespräch",
+    "Gelenktes Unterrichtsgespräch"
+   ]
+  },
+  "lehrkunst": {
+   "name": "Lehrkunst (Exemplarisches Lehrstück)",
+   "alternativnamen": [
+    "Lehrstückunterricht",
+    "Genetisch-exemplarisches Lehren"
+   ]
+  },
+  "leittextmethode": {
+   "name": "Leittextmethode",
+   "alternativnamen": [
+    "Leittextverfahren",
+    "Vollständige Handlung mit Leittext"
+   ]
+  },
+  "lern-bingo": {
+   "name": "Begriffs- & Lern-Bingo",
+   "alternativnamen": [
+    "Fachbegriffs-Bingo",
+    "Vokabel-Bingo",
+    "Rechen-Bingo"
+   ]
+  },
+  "lernbuero": {
+   "name": "Lernbüro mit Kompetenzrastern",
+   "alternativnamen": [
+    "Lernbüro",
+    "Kompetenzraster-Arbeit",
+    "Dalton-Stunde"
+   ]
+  },
+  "lernen-am-modell": {
+   "name": "Lernen am Modell",
+   "alternativnamen": [
+    "Modelllernen"
+   ]
+  },
+  "lernen-durch-lehren": {
+   "name": "Lernen durch Lehren (LdL)",
+   "alternativnamen": [
+    "LdL",
+    "Learning by Teaching"
+   ]
+  },
+  "lernentwicklungsgespraech": {
+   "name": "Lernentwicklungsgespräch & Zielvereinbarung",
+   "alternativnamen": [
+    "Bilanz- und Zielgespräch"
+   ]
+  },
+  "lernfeld-curriculum": {
+   "name": "Lernfeldorientiertes Unterrichtsmodul",
+   "alternativnamen": [
+    "Lernfeld-Konzept",
+    "Lernsituations-Modul"
+   ]
+  },
+  "lernplakat": {
+   "name": "Lernplakat & Posterpräsentation",
+   "alternativnamen": [
+    "Plakatgestaltung",
+    "Poster-Session"
+   ]
+  },
+  "lernpodcast-hoeren": {
+   "name": "Lern-Podcast / Hörtext-Rezeption",
+   "alternativnamen": [
+    "Hörverstehen",
+    "Audio-Input"
+   ]
+  },
+  "lernportfolio": {
+   "name": "Lernportfolio",
+   "alternativnamen": [
+    "Portfolio",
+    "Entwicklungsportfolio"
+   ]
+  },
+  "lernprodukt-galerie": {
+   "name": "Museumsgang mit Kriterien-Feedback (Structured Gallery Walk)",
+   "alternativnamen": [
+    "Galerierundgang"
+   ]
+  },
+  "lerntagebuch": {
+   "name": "Lerntagebuch mit Leitfragen (Prompts)",
+   "alternativnamen": [
+    "Lerntagebuch mit Prompts",
+    "Lernjournal",
+    "Learning Journal",
+    "Lernprotokoll"
+   ]
+  },
+  "lerntempo-duett": {
+   "name": "Lerntempo-Duett",
+   "alternativnamen": [
+    "Lerntempoduett",
+    "Speed-Partnerabgleich"
+   ]
+  },
+  "lerntheke": {
+   "name": "Lerntheke (Lernbuffet)",
+   "alternativnamen": [
+    "Lernbuffet",
+    "Aufgabentheke",
+    "Materialtheke"
+   ]
+  },
+  "lernvertrag": {
+   "name": "Lernvertrag (Zielvereinbarung)",
+   "alternativnamen": [
+    "Lernvereinbarung",
+    "Zielvereinbarung",
+    "Learning Contract"
+   ]
+  },
+  "lernwerkstatt": {
+   "name": "Lernwerkstatt",
+   "alternativnamen": [
+    "Schulische Lernwerkstatt",
+    "Forschungswerkstatt"
+   ]
+  },
+  "lesetagebuch": {
+   "name": "Lesetagebuch (Lektürebegleitendes Journal)",
+   "alternativnamen": [
+    "Lesejournal",
+    "Lektüretagebuch",
+    "Reading Log"
+   ]
+  },
+  "live-abstimmung": {
+   "name": "Live-Abstimmung (Audience Response)",
+   "alternativnamen": [
+    "Audience Response",
+    "Clicker-Frage",
+    "ARS-Frage"
+   ]
+  },
+  "loci-methode": {
+   "name": "Loci-Methode (Gedächtnispalast)",
+   "alternativnamen": [
+    "Gedächtnispalast",
+    "Routenmethode"
+   ]
+  },
+  "loesungsbeispiele": {
+   "name": "Lösungsbeispiele mit Fading",
+   "alternativnamen": [
+    "Worked Examples",
+    "Ausgearbeitete Lösungsbeispiele",
+    "Beispielbasiertes Lernen"
+   ]
+  },
+  "makerspace-tueftelwerkstatt": {
+   "name": "Makerspace / Tüftelwerkstatt (FabLab)",
+   "alternativnamen": [
+    "Maker Education",
+    "FabLab-Lernen",
+    "Tüftelwerkstatt"
+   ]
+  },
+  "markt-der-moeglichkeiten": {
+   "name": "Markt der Möglichkeiten",
+   "alternativnamen": [
+    "Info-Markt",
+    "Messe-Methode"
+   ]
+  },
+  "marshmallow-challenge": {
+   "name": "Marshmallow Challenge",
+   "alternativnamen": [
+    "Spaghetti-Turm-Challenge"
+   ]
+  },
+  "mastery-learning-bloom": {
+   "name": "Mastery Learning (Zielerreichendes Lernen nach Bloom)",
+   "alternativnamen": [
+    "Zielerreichendes Lernen",
+    "Bloom Mastery Learning",
+    "Kompetenzorientiertes Lernen"
+   ]
+  },
+  "methode-66": {
+   "name": "Methode 66 (Phillips 66)",
+   "alternativnamen": [
+    "Phillips 66",
+    "66-Methode",
+    "Sechsergespräch"
+   ]
+  },
+  "methodische-uebungsreihe": {
+   "name": "Methodische Übungsreihe",
+   "alternativnamen": [
+    "Übungsreihe",
+    "Methodische Reihe"
+   ]
+  },
+  "microlearning-impuls": {
+   "name": "Microlearning-Impuls (Lernnugget)",
+   "alternativnamen": [
+    "Mikrolernen",
+    "Learning Nugget",
+    "Microlearning"
+   ]
+  },
+  "microlearning-spaced": {
+   "name": "Microlearning mit verteiltem Abruf (Spaced Micro-Units)",
+   "alternativnamen": [
+    "Lernhäppchen mit Spaced Retrieval"
+   ]
+  },
+  "microteaching": {
+   "name": "Microteaching",
+   "alternativnamen": [
+    "Mikro-Lehrprobe",
+    "Kurzlehrprobe mit Feedback"
+   ]
+  },
+  "mind-mapping": {
+   "name": "Mind Mapping",
+   "alternativnamen": [
+    "Gedankenlandkarte",
+    "Mindmap"
+   ]
+  },
+  "model-united-nations": {
+   "name": "Model United Nations (MUN)",
+   "alternativnamen": [
+    "UN-Simulation",
+    "MUN-Konferenz"
+   ]
+  },
+  "mooc-kursformat": {
+   "name": "Offener Online-Kurs (MOOC / Selbstlernkurs)",
+   "alternativnamen": [
+    "MOOC",
+    "Online-Selbstlernmodul"
+   ]
+  },
+  "morphologischer-kasten": {
+   "name": "Morphologische Analyse (Zwicky-Box)",
+   "alternativnamen": [
+    "Morphologischer Kasten",
+    "Zwicky-Box"
+   ]
+  },
+  "muendliche-leistungsabfrage": {
+   "name": "Mündliche Leistungsabfrage / Prüfungsgespräch",
+   "alternativnamen": [
+    "Mündliche Prüfung",
+    "Ausfragen",
+    "Kolloquium"
+   ]
+  },
+  "multiple-choice-test": {
+   "name": "Multiple-Choice-Kurztest (Richtig/Falsch-Diagnose)",
+   "alternativnamen": [
+    "Antwort-Wahl-Verfahren",
+    "MC-Test"
+   ]
+  },
+  "murmelgruppe": {
+   "name": "Murmelgruppe (Buzz Group)",
+   "alternativnamen": [
+    "Buzz Group",
+    "Bienenkorb",
+    "Flüstergruppe"
+   ]
+  },
+  "museumsgang": {
+   "name": "Museumsgang (Gallery Walk)",
+   "alternativnamen": [
+    "Gallery Walk",
+    "Galeriegang",
+    "Vernissage",
+    "Marktplatz"
+   ]
+  },
+  "mystery-methode": {
+   "name": "Mystery-Methode",
+   "alternativnamen": [
+    "Mystery",
+    "Vernetztes Denken mit Kärtchen"
+   ]
+  },
+  "netzplantechnik-projekt": {
+   "name": "Netzplantechnik (Projekt- & Ablaufplanung)",
+   "alternativnamen": [
+    "Projekt-Netzplan",
+    "Meilensteinplanung"
+   ]
+  },
+  "nominal-group-technique": {
+   "name": "Nominal-Group-Technique (NGT)",
+   "alternativnamen": [
+    "Nominale Gruppentechnik",
+    "NGT-Priorisierung"
+   ]
+  },
+  "numbered-heads-together": {
+   "name": "Numbered Heads Together (Nummerierte Köpfe)",
+   "alternativnamen": [
+    "Nummerierte Köpfe",
+    "Kagan Numbered Heads",
+    "Zufalls-Teamantwort"
+   ]
+  },
+  "one-minute-paper": {
+   "name": "One-Minute-Paper",
+   "alternativnamen": [
+    "Ein-Minuten-Papier",
+    "Muddiest Point",
+    "Kurzbilanz"
+   ]
+  },
+  "open-space": {
+   "name": "Open-Space-Konferenz",
+   "alternativnamen": [
+    "Open Space Technology",
+    "OST"
+   ]
+  },
+  "osborn-checkliste": {
+   "name": "Osborn-Checkliste",
+   "alternativnamen": [
+    "Osborn-Fragenkatalog"
+   ]
+  },
+  "pair-programming": {
+   "name": "Pair Programming mit Live Coding",
+   "alternativnamen": [
+    "Paarprogrammierung",
+    "Driver-Navigator"
+   ]
+  },
+  "papiercomputer": {
+   "name": "Papiercomputer (Einflussmatrix nach Vester)",
+   "alternativnamen": [
+    "Einflussmatrix",
+    "Sensitivitätsmodell nach Vester"
+   ]
+  },
+  "parlamentssimulation": {
+   "name": "Parlamentssimulation",
+   "alternativnamen": [
+    "Gesetzgebungssimulation",
+    "Planspiel Parlament"
+   ]
+  },
+  "partnerarbeit": {
+   "name": "Strukturierte Partnerarbeit",
+   "alternativnamen": [
+    "Tandemarbeit",
+    "Zweierarbeit"
+   ]
+  },
+  "partnerinterview": {
+   "name": "Partnerinterview",
+   "alternativnamen": [
+    "Wechselseitiges Interview"
+   ]
+  },
+  "partnerpuzzle": {
+   "name": "Partnerpuzzle",
+   "alternativnamen": [
+    "Partner-Jigsaw",
+    "Zweier-Puzzle"
+   ]
+  },
+  "pecha-kucha": {
+   "name": "Pecha Kucha (20×20-Kurzpräsentation)",
+   "alternativnamen": [
+    "Pecha Kucha",
+    "20x20-Präsentation",
+    "Bildtakt-Kurzvortrag"
+   ]
+  },
+  "peer-assessment": {
+   "name": "Kriteriengeleitetes Peer Assessment",
+   "alternativnamen": [
+    "Peer-Bewertung",
+    "Schüler-Begutachtung"
+   ]
+  },
+  "peer-feedback-rubric": {
+   "name": "Kriteriengeleitetes Peer-Feedback",
+   "alternativnamen": [
+    "Peer-Assessment",
+    "Peer-Review"
+   ]
+  },
+  "peer-instruction": {
+   "name": "Peer Instruction (nach Mazur)",
+   "alternativnamen": [
+    "Peer Instruction",
+    "ConceptTest-Methode"
+   ]
+  },
+  "pinnwandmoderation": {
+   "name": "Pinnwandmoderation (Kartenabfrage)",
+   "alternativnamen": [
+    "Metaplan-Technik",
+    "Kartenabfrage"
+   ]
+  },
+  "placemat": {
+   "name": "Placemat-Methode",
+   "alternativnamen": [
+    "Platzdeckchen-Methode",
+    "Placemat Activity"
+   ]
+  },
+  "planspiel-simulation-computer": {
+   "name": "Computersimulation & Virtuelles Labor",
+   "alternativnamen": [
+    "Virtuelles Experiment",
+    "Interaktive Simulation"
+   ]
+  },
+  "planspiel": {
+   "name": "Planspiel",
+   "alternativnamen": [
+    "Simulationsspiel",
+    "Politisches Planspiel",
+    "Unternehmensplanspiel"
+   ]
+  },
+  "podcast-produktion": {
+   "name": "Lern-Podcast selbst produzieren",
+   "alternativnamen": [
+    "Schüler-Podcast",
+    "Audio-Reportage",
+    "Hörbeitrag erstellen"
+   ]
+  },
+  "podiumsdiskussion": {
+   "name": "Podiumsdiskussion",
+   "alternativnamen": [
+    "Panel-Diskussion",
+    "Expertenrunde"
+   ]
+  },
+  "pomodoro-lernzyklus": {
+   "name": "Pomodoro-Lernzyklus (Fokus-Intervalle)",
+   "alternativnamen": [
+    "Pomodoro-Technik",
+    "Fokus-Sprint"
+   ]
+  },
+  "positionslinie": {
+   "name": "Positionslinie (Meinungsbarometer)",
+   "alternativnamen": [
+    "Meinungslinie",
+    "Meinungsbarometer",
+    "Standortbestimmung im Raum"
+   ]
+  },
+  "poster-session": {
+   "name": "Wissenschaftliche Poster-Session",
+   "alternativnamen": [
+    "Poster-Präsentation",
+    "Forschungsposter"
+   ]
+  },
+  "praxisauftrag-arbeitsplatz": {
+   "name": "Praxisauftrag am Arbeitsplatz",
+   "alternativnamen": [
+    "Praktische Anwendungsaufgabe",
+    "Übungsauftrag an der Station",
+    "Praxisauftrag"
+   ]
+  },
+  "pro-contra-debatte": {
+   "name": "Pro-Contra-Debatte (Jugend debattiert)",
+   "alternativnamen": [
+    "Debatte",
+    "Jugend debattiert",
+    "Streitgespräch"
+   ]
+  },
+  "problemorientiertes-lernen": {
+   "name": "Problemorientiertes Lernen (POL / PBL)",
+   "alternativnamen": [
+    "POL",
+    "PBL",
+    "Problem-Based Learning"
+   ]
+  },
+  "productive-failure": {
+   "name": "Productive Failure",
+   "alternativnamen": [
+    "Produktives Scheitern",
+    "PS-I",
+    "Problemlösen vor Instruktion"
+   ]
+  },
+  "produktives-lernen": {
+   "name": "Produktives Lernen in der Praxis",
+   "alternativnamen": [
+    "Praxislernen",
+    "Lernen am Praxisplatz"
+   ]
+  },
+  "programmierte-unterweisung": {
+   "name": "Programmierter Unterricht",
+   "alternativnamen": [
+    "Programmiertes Lernen",
+    "Lernprogramm"
+   ]
+  },
+  "projektmethode": {
+   "name": "Projektmethode (Frey)",
+   "alternativnamen": [
+    "Projektunterricht",
+    "Projektarbeit",
+    "Project-based Learning"
+   ]
+  },
+  "provokationstechnik": {
+   "name": "Provokationstechnik (PO)",
+   "alternativnamen": [
+    "PO-Methode nach De Bono",
+    "Kognitive Provokation"
+   ]
+  },
+  "quellenkritik-check": {
+   "name": "Kriteriengeleitete Quellen- & Informationsprüfung",
+   "alternativnamen": [
+    "Website- & Quellencheck",
+    "Informationsbewertung",
+    "Faktencheck-Methode"
+   ]
+  },
+  "quellenkritik-faktencheck": {
+   "name": "Quellenkritik & Faktencheck (Lateral Reading)",
+   "alternativnamen": [
+    "Lateral Reading",
+    "Website-Check",
+    "Fake-News-Prüfung"
+   ]
+  },
+  "redestabrunde": {
+   "name": "Redestabrunde (Talking Stick)",
+   "alternativnamen": [
+    "Talking Stick",
+    "Redestein-Kreis"
+   ]
+  },
+  "referat": {
+   "name": "Schülerreferat mit Leitfragen",
+   "alternativnamen": [
+    "Kurzreferat",
+    "Vortrag"
+   ]
+  },
+  "reflexionsprompt": {
+   "name": "Reflexionsprompt",
+   "alternativnamen": [
+    "Reflexionsimpuls",
+    "Metakognitiver Prompt"
+   ]
+  },
+  "relevanzbaum": {
+   "name": "Relevanzbaumanalyse",
+   "alternativnamen": [
+    "Zielbaum",
+    "Problembaum"
+   ]
+  },
+  "reverse-brainstorming": {
+   "name": "Reverse Brainstorming (Problemumkehr)",
+   "alternativnamen": [
+    "Umgekehrtes Brainstorming",
+    "Negativ-Brainstorming"
+   ]
+  },
+  "reziprokes-lesen": {
+   "name": "Reziprokes Lehren und Lesen",
+   "alternativnamen": [
+    "Reziprokes Lehren",
+    "Reciprocal Teaching",
+    "Lesekonferenz"
+   ]
+  },
+  "rollenspiel": {
+   "name": "Rollenspiel",
+   "alternativnamen": [
+    "Szenisches Rollenspiel",
+    "Simulationsgespräch"
+   ]
+  },
+  "rosenshine-daily-review": {
+   "name": "Daily Review (Täglicher Abruf-Einstieg nach Rosenshine)",
+   "alternativnamen": [
+    "Täglicher Review",
+    "Rosenshine-Einstieg",
+    "Warm-up Retrieval"
+   ]
+  },
+  "satzmuster-redemittel": {
+   "name": "Satzmuster und Redemittel",
+   "alternativnamen": [
+    "Satzanfänge",
+    "Satzbausteine",
+    "Redemittelkarte"
+   ]
+  },
+  "scaffolding-hilfen": {
+   "name": "Gestufte Hilfen (Scaffolding-Karten)",
+   "alternativnamen": [
+    "Gestufte Lernhilfen",
+    "Tippkarten",
+    "Hilfekarten",
+    "Scaffolding"
+   ]
+  },
+  "scamper": {
+   "name": "SCAMPER-Checkliste",
+   "alternativnamen": [
+    "SCAMPER-Methode"
+   ]
+  },
+  "schneeball-verfahren": {
+   "name": "Schneeball-Verfahren (Pyramidenmethode)",
+   "alternativnamen": [
+    "Pyramidenmethode",
+    "1-2-4-Alle",
+    "Schneeballmethode"
+   ]
+  },
+  "schnitzeljagd": {
+   "name": "Lern-Schnitzeljagd (Rallye / EduBreakout)",
+   "alternativnamen": [
+    "Lernrallye",
+    "EduBreakout",
+    "Scavenger Hunt"
+   ]
+  },
+  "schreiben-mit-schreibrahmen": {
+   "name": "Schreiben mit Schreibrahmen",
+   "alternativnamen": [
+    "Schreibgerüst",
+    "Textgerüst",
+    "Writing Frame"
+   ]
+  },
+  "schreibgespraech": {
+   "name": "Schreibgespräch (Stille Diskussion)",
+   "alternativnamen": [
+    "Stille Diskussion",
+    "Silent Discussion",
+    "Wortloses Gespräch"
+   ]
+  },
+  "schreibkonferenz": {
+   "name": "Schreibkonferenz",
+   "alternativnamen": [
+    "Kooperatives Textüberarbeiten",
+    "Autorenrunde",
+    "Writing Conference"
+   ]
+  },
+  "schuelercoaching": {
+   "name": "Schüler- & Lerncoaching",
+   "alternativnamen": [
+    "Lerncoaching",
+    "Lernberatung",
+    "Individuelles Coaching-Gespräch"
+   ]
+  },
+  "schuelerlabor-frei": {
+   "name": "Freies Forschen im Schülerlabor",
+   "alternativnamen": [
+    "Offenes Schülerlabor",
+    "Eigenständiges Forschen"
+   ]
+  },
+  "sechs-denkhuete": {
+   "name": "Sechs Denkhüte (nach de Bono)",
+   "alternativnamen": [
+    "Denkhüte",
+    "Six Thinking Hats",
+    "Hüte-Methode"
+   ]
+  },
+  "selbstevaluation-bogen": {
+   "name": "Selbstevaluation & Lernprozess-Bilanz",
+   "alternativnamen": [
+    "Lernbilanz",
+    "Checkliste Selbstbewertung"
+   ]
+  },
+  "selbstorganisiertes-lernen": {
+   "name": "Selbstorganisiertes Lernen (SOL)",
+   "alternativnamen": [
+    "SOL-Konzept",
+    "Selbstgesteuertes Lernen"
+   ]
+  },
+  "service-learning": {
+   "name": "Service Learning (Lernen durch Engagement)",
+   "alternativnamen": [
+    "Lernen durch Engagement",
+    "LdE",
+    "Service-Learning"
+   ]
+  },
+  "siebensprung-pbl": {
+   "name": "Siebensprung (Maastrichter PBL-Verfahren)",
+   "alternativnamen": [
+    "7-Jump",
+    "Maastrichter Siebensprung",
+    "PBL-Siebensprung"
+   ]
+  },
+  "simulation-globale": {
+   "name": "Simulation globale (Ganzheitliche Lebensweltsimulation)",
+   "alternativnamen": [
+    "Globale Simulation",
+    "Fiktive Lebenswelt",
+    "Weltenbau-Projekt"
+   ]
+  },
+  "simulationsspiel-digital": {
+   "name": "Interaktive Computersimulation / Virtuelles Labor",
+   "alternativnamen": [
+    "Virtuelles Labor",
+    "PhET-Simulation",
+    "Modell-Exploration"
+   ]
+  },
+  "sketchnotes": {
+   "name": "Sketchnotes (Visuelle Notizen)",
+   "alternativnamen": [
+    "Visuelle Notizen",
+    "Graphic Recording (Schüler)"
+   ]
+  },
+  "sokratisches-gespraech": {
+   "name": "Sokratisches Gespräch",
+   "alternativnamen": [
+    "Sokratisches Seminar",
+    "Socratic Seminar",
+    "Neosokratisches Gespräch"
+   ]
+  },
+  "sos-modell": {
+   "name": "SOS-Modell (Sammeln – Ordnen – Systematisieren)",
+   "alternativnamen": [
+    "S-O-S-Modell",
+    "Sammeln – Ordnen – Systematisieren",
+    "Induktive Regelentdeckung"
+   ]
+  },
+  "soziometrie-aufstellung": {
+   "name": "Soziometrische Aufstellung (Lebendige Statistik)",
+   "alternativnamen": [
+    "Lebendige Statistik",
+    "Aufstellung im Raum",
+    "Soziometrische Linie"
+   ]
+  },
+  "spielform-zielspiel": {
+   "name": "Spielform / Zielspiel (Anwenden im Spiel)",
+   "alternativnamen": [
+    "Zielspiel",
+    "Kleines Spiel mit Schwerpunkt",
+    "Abschlussspiel"
+   ]
+  },
+  "spiral-wiederholung": {
+   "name": "Spiraliges Wiederholungs-Warm-up (Cumulative Review)",
+   "alternativnamen": [
+    "Cumulative Review",
+    "Spiral-Warm-up"
+   ]
+  },
+  "sportmotorischer-test": {
+   "name": "Sportmotorischer Test / Leistungsmessung",
+   "alternativnamen": [
+    "Leistungsmessung",
+    "Sporttest",
+    "Cooper-Test",
+    "Motoriktest"
+   ]
+  },
+  "sprachvergleich": {
+   "name": "Sprachvergleich",
+   "alternativnamen": [
+    "Sprachen vergleichen",
+    "Mehrsprachigkeit nutzen"
+   ]
+  },
+  "sq3r-lesemethode": {
+   "name": "Fünf-Schritt-Lesemethode (SQ3R)",
+   "alternativnamen": [
+    "SQ3R",
+    "5-Schritt-Lesemethode",
+    "PQ4R"
+   ]
+  },
+  "standbild": {
+   "name": "Standbild (Szenisches Spiel)",
+   "alternativnamen": [
+    "Statuentheater",
+    "Freeze-Bild",
+    "Szenisches Standbild"
+   ]
+  },
+  "station-rotation-blended": {
+   "name": "Station-Rotation-Modell",
+   "alternativnamen": [
+    "Blended Station Rotation",
+    "Rotationsmodell Blended Learning"
+   ]
+  },
+  "stationenlernen": {
+   "name": "Offenes Stationenlernen",
+   "alternativnamen": [
+    "Lernzirkel",
+    "Stationenarbeit",
+    "Lernen an Stationen"
+   ]
+  },
+  "stationstraining-bewegung": {
+   "name": "Zirkel- & Bewegungstraining (Motorische Stationen)",
+   "alternativnamen": [
+    "Zirkeltraining",
+    "Bewegungsstationen"
+   ]
+  },
+  "stegreiftheater": {
+   "name": "Stegreiftheater (Improvisationsszene)",
+   "alternativnamen": [
+    "Improvisationstheater",
+    "Spontanspiel"
+   ]
+  },
+  "stop-motion-erklaerfilm": {
+   "name": "Stop-Motion- & Legetrick-Erklärfilm (Schülerproduktion)",
+   "alternativnamen": [
+    "Legetrickfilm",
+    "Erklärvideo selbst erstellen",
+    "Stop-Motion-Video"
+   ]
+  },
+  "storyline-methode": {
+   "name": "Storyline-Methode",
+   "alternativnamen": [
+    "Schottische Storyline-Methode",
+    "Geschichten-Unterricht"
+   ]
+  },
+  "storytelling": {
+   "name": "Storytelling im Unterricht",
+   "alternativnamen": [
+    "Narrativer Unterricht",
+    "Erzählmethode"
+   ]
+  },
+  "strukturierte-gruppenreflexion": {
+   "name": "Strukturierte Gruppenreflexion",
+   "alternativnamen": [
+    "Reflexion der Zusammenarbeit",
+    "Group Processing"
+   ]
+  },
+  "strukturierte-kontroverse": {
+   "name": "Strukturierte Kontroverse (SAC)",
+   "alternativnamen": [
+    "Structured Academic Controversy",
+    "Konstruktive Kontroverse"
+   ]
+  },
+  "strukturlegetechnik": {
+   "name": "Strukturlegetechnik",
+   "alternativnamen": [
+    "Strukturlegen",
+    "Begriffe legen",
+    "SLT"
+   ]
+  },
+  "stummer-impuls": {
+   "name": "Stummer Impuls (Provokation)",
+   "alternativnamen": [
+    "Stiller Impuls",
+    "Bildimpuls",
+    "Problemorientierter Einstieg"
+   ]
+  },
+  "supervision-gruppe": {
+   "name": "Pädagogische Reflexionsgruppe (Supervision)",
+   "alternativnamen": [
+    "Fallreflexion",
+    "Lern-Supervision"
+   ]
+  },
+  "survey-feedback": {
+   "name": "Survey-Feedback (Unterrichts- & Lernstandsbefragung)",
+   "alternativnamen": [
+    "Befragungs-Feedback",
+    "Schülerfeedback"
+   ]
+  },
+  "switch-rollentausch": {
+   "name": "Switch / Freeze-Tag (Schneller Rollenwechsel)",
+   "alternativnamen": [
+    "Switch",
+    "Freeze Tag",
+    "Perspektiv-Switch"
+   ]
+  },
+  "swot-analyse": {
+   "name": "SWOT-Analyse (Stärken · Schwächen · Chancen · Risiken)",
+   "alternativnamen": [
+    "SWOT-Matrix",
+    "Stärken-Schwächen-Chancen-Risiken-Analyse"
+   ]
+  },
+  "synektik": {
+   "name": "Synektik (Analogie-Verfremdung)",
+   "alternativnamen": [
+    "Synektische Methode",
+    "Bionik-Analogie"
+   ]
+  },
+  "szenario-technik": {
+   "name": "Szenario-Technik",
+   "alternativnamen": [
+    "Szenariomethode",
+    "Zukunftsszenarien",
+    "Szenariotrichter"
+   ]
+  },
+  "tafelabschrift-abschreiben": {
+   "name": "Tafelabschrift / Strukturiertes Abschreiben",
+   "alternativnamen": [
+    "Hefteintrag abschreiben",
+    "Merksatzübernahme"
+   ]
+  },
+  "tafelbild-entwicklung": {
+   "name": "Gemeinsames Struktur-Tafelbild",
+   "alternativnamen": [
+    "Entwickelndes Tafelbild",
+    "Strukturskizze"
+   ]
+  },
+  "tandem-lernen": {
+   "name": "Tandem-Sprachlernen",
+   "alternativnamen": [
+    "Sprachtandem",
+    "Lern-Tandem"
+   ]
+  },
+  "team-based-learning": {
+   "name": "Team-Based Learning (TBL: iRAT → tRAT → Transfer)",
+   "alternativnamen": [
+    "TBL",
+    "Team-basiertes Lernen",
+    "iRAT-tRAT-Methode"
+   ]
+  },
+  "teil-ganz-ueben": {
+   "name": "Abschnittsweises Üben (Teil-Ganz-Methode)",
+   "alternativnamen": [
+    "Teil-Ganz-Methode",
+    "Abschnittsweises Einüben",
+    "Vor- und Nachsingen in Abschnitten"
+   ]
+  },
+  "text-exzerpieren": {
+   "name": "Strukturiertes Textmarkieren & Exzerpieren",
+   "alternativnamen": [
+    "Exzerpieren",
+    "Textknacker",
+    "Gezieltes Markieren & Zusammenfassen"
+   ]
+  },
+  "textlupe": {
+   "name": "Textlupe (Peer-Textüberarbeitung)",
+   "alternativnamen": [
+    "Text-Feedback-Runde"
+   ]
+  },
+  "thinking-at-the-edge": {
+   "name": "Thinking at the Edge (Implizites Wissen artikulieren)",
+   "alternativnamen": [
+    "TAE-Methode"
+   ]
+  },
+  "tps": {
+   "name": "Think-Pair-Share",
+   "alternativnamen": [
+    "Ich–Du–Wir",
+    "Denken–Austauschen–Vorstellen"
+   ]
+  },
+  "training-sozialer-fertigkeiten": {
+   "name": "Training sozialer Fertigkeiten",
+   "alternativnamen": [
+    "Sozialtraining",
+    "Social-Skills-Training"
+   ]
+  },
+  "transferauftrag-variation": {
+   "name": "Transferauftrag in veränderter Situation",
+   "alternativnamen": [
+    "Variationsaufgabe praktisch"
+   ]
+  },
+  "uebung-variation": {
+   "name": "Operatives & variierendes Üben",
+   "alternativnamen": [
+    "Produktives Üben",
+    "Variationsübung"
+   ]
+  },
+  "unangeleitete-gruppenarbeit": {
+   "name": "Freie Gruppenarbeit (ohne Rollen- oder Strukturvorgabe)",
+   "alternativnamen": [
+    "Offene Gruppenphase",
+    "Unstrukturierte Gruppenarbeit"
+   ]
+  },
+  "ursache-wirkungs-diagramm": {
+   "name": "Ursache-Wirkungs-Diagramm (Ishikawa / Fischgräte)",
+   "alternativnamen": [
+    "Ishikawa-Diagramm",
+    "Fischgrätendiagramm"
+   ]
+  },
+  "vbe": {
+   "name": "Vorhersage–Beobachtung–Erklärung",
+   "alternativnamen": [
+    "Predict–Observe–Explain",
+    "POE"
+   ]
+  },
+  "vergleichende-instruktion": {
+   "name": "Vergleichende Instruktion an Schülerlösungen",
+   "alternativnamen": [
+    "Konsolidierungsphase",
+    "Instruktion an Schülerlösungen"
+   ]
+  },
+  "verschachteltes-ueben": {
+   "name": "Verschachteltes Üben (Interleaving)",
+   "alternativnamen": [
+    "Interleaving",
+    "Gemischtes Üben",
+    "Interleaved Practice"
+   ]
+  },
+  "vier-ecken-methode": {
+   "name": "Vier-Ecken-Methode",
+   "alternativnamen": [
+    "Vier-Ecken-Spiel",
+    "Ecken-Diskussion",
+    "Four Corners"
+   ]
+  },
+  "vier-stufen-methode": {
+   "name": "Vier-Stufen-Methode (Unterweisung)",
+   "alternativnamen": [
+    "4-Stufen-Methode",
+    "Arbeitsunterweisung"
+   ]
+  },
+  "vokabeltest-kurzkontrolle": {
+   "name": "Vokabeltest / Schriftliche Kurzkontrolle",
+   "alternativnamen": [
+    "Stegreifaufgabe",
+    "Extemporale",
+    "Kurzkontrolle"
+   ]
+  },
+  "vorfuehrung-rueckmeldung": {
+   "name": "Vorführung mit Rückmeldung",
+   "alternativnamen": [
+    "Präsentationsrunde",
+    "Vorspielen",
+    "Vorführrunde",
+    "Werkschau praktisch"
+   ]
+  },
+  "vorhersage-aufgabe": {
+   "name": "Vorhersage-Aufgabe (Vermuten vor dem Erklären)",
+   "alternativnamen": [
+    "Predict",
+    "Vorhersage-Aufgabe",
+    "Predict-Observe-Explain"
+   ]
+  },
+  "vorlesen-lesung": {
+   "name": "Vorlesen / Lehrervorlesung (rezeptiv)",
+   "alternativnamen": [
+    "Lehrervorlesung",
+    "Vorlesestunde",
+    "Story-Listening"
+   ]
+  },
+  "vorlesung-klassisch": {
+   "name": "Vorlesung (Akademischer Überblicksvortrag)",
+   "alternativnamen": [
+    "Fachvorlesung",
+    "Überblicksvortrag"
+   ]
+  },
+  "vortrag-prompts": {
+   "name": "Vortrag mit Selbsterklärungsprompts",
+   "alternativnamen": [
+    "Vortrag mit Verstehensfragen",
+    "Interaktive Vorlesung"
+   ]
+  },
+  "votum-ei": {
+   "name": "Votum-Ei (Zeichnerisches Vier-Quadranten-Feedback)",
+   "alternativnamen": [
+    "Feedback-Ei",
+    "Vier-Felder-Votum",
+    "Zeichnerisches Unterrichtsfeedback"
+   ]
+  },
+  "waldpaedagogik": {
+   "name": "Waldpädagogische Naturerkundung",
+   "alternativnamen": [
+    "Waldunterricht",
+    "Naturerkundung"
+   ]
+  },
+  "walt-disney-methode": {
+   "name": "Walt-Disney-Methode",
+   "alternativnamen": [
+    "Disney-Strategie",
+    "Drei-Stühle-Methode"
+   ]
+  },
+  "wandzeitung": {
+   "name": "Wandzeitung",
+   "alternativnamen": [
+    "Themenwand",
+    "Klassen-Wandzeitung"
+   ]
+  },
+  "webquest": {
+   "name": "WebQuest",
+   "alternativnamen": [
+    "Internet-Lernpfad",
+    "Abenteuer-Recherche im Netz"
+   ]
+  },
+  "werkstattunterricht": {
+   "name": "Werkstattunterricht",
+   "alternativnamen": [
+    "Werkstattarbeit"
+   ]
+  },
+  "wiki-kollaboration": {
+   "name": "Kollaboratives Unterrichtswiki",
+   "alternativnamen": [
+    "Klassen-Wiki",
+    "Lernwiki",
+    "Kurs-Wiki"
+   ]
+  },
+  "wirbelgruppe": {
+   "name": "Wirbelgruppe",
+   "alternativnamen": [
+    "Rotierende Diskussionsgruppen",
+    "Durchmischungs-Gruppenarbeit"
+   ]
+  },
+  "wochenplanarbeit": {
+   "name": "Wochenplanarbeit",
+   "alternativnamen": [
+    "Wochenplanunterricht",
+    "Wochenplan"
+   ]
+  },
+  "woerterwiese": {
+   "name": "Wörterwiese",
+   "alternativnamen": [
+    "Wortschatzwiese",
+    "Begriffsteppich",
+    "Vorentlastungs-Wortfeld"
+   ]
+  },
+  "world-cafe": {
+   "name": "World Café",
+   "alternativnamen": [
+    "Weltcafé",
+    "Café-Dialog"
+   ]
+  },
+  "wortwolke": {
+   "name": "Assoziations-Wortwolke",
+   "alternativnamen": [
+    "Live-Wortwolke",
+    "Word Cloud",
+    "Begriffswolke"
+   ]
+  },
+  "zickzack-dialog": {
+   "name": "Zickzack-Dialog",
+   "alternativnamen": [
+    "Zickzack-Gespräch",
+    "Ketten-Dialog",
+    "Wechselreihe"
+   ]
+  },
+  "zielscheiben-feedback": {
+   "name": "Zielscheiben-Feedback",
+   "alternativnamen": [
+    "Feedback-Zielscheibe",
+    "Dartscheibe-Evaluation"
+   ]
+  },
+  "zielsetzung-planungsbogen": {
+   "name": "Zielsetzung mit Planungsbogen",
+   "alternativnamen": [
+    "Planungsbogen",
+    "Zielbogen"
+   ]
+  },
+  "zukunftskonferenz": {
+   "name": "Zukunftskonferenz (Future Search)",
+   "alternativnamen": [
+    "Future Search",
+    "Zukunftskonferenz nach Weisbord"
+   ]
+  },
+  "zukunftswerkstatt": {
+   "name": "Zukunftswerkstatt (nach Jungk)",
+   "alternativnamen": [
+    "Zukunftswerkstatt",
+    "Future Workshop"
+   ]
+  },
+  "zwei-sterne-ein-wunsch": {
+   "name": "Two Stars and a Wish (Kriterienfeedback)",
+   "alternativnamen": [
+    "Zwei Sterne und ein Wunsch",
+    "2+1-Feedback"
+   ]
+  },
+  "aktuelle-stunde": {
+   "name": "Aktuelle Stunde",
+   "alternativnamen": [
+    "Nachrichtenrunde",
+    "Zeitungsrunde"
+   ]
+  },
+  "analogiebildung": {
+   "name": "Analogiebildung",
+   "alternativnamen": [
+    "Analogien nutzen"
+   ]
+  },
+  "argumentationsmap": {
+   "name": "Argumentationsmap",
+   "alternativnamen": [
+    "Argument Map",
+    "Argumentationslandkarte"
+   ]
+  },
+  "bewegungspause": {
+   "name": "Bewegungspause",
+   "alternativnamen": [
+    "Energizer",
+    "Aktivpause"
+   ]
+  },
+  "black-box-experiment": {
+   "name": "Black-Box-Experiment",
+   "alternativnamen": [
+    "Black Box"
+   ]
+  },
+  "digitale-messwerterfassung": {
+   "name": "Digitale Messwerterfassung",
+   "alternativnamen": [
+    "Smartphone-Experiment",
+    "Sensorexperiment",
+    "Videoanalyse"
+   ]
+  },
+  "experteninterview": {
+   "name": "Interview (Experten- oder Zeitzeugenbefragung)",
+   "alternativnamen": [
+    "Interview",
+    "Expertenbefragung",
+    "Zeitzeugengespräch"
+   ]
+  },
+  "forumtheater": {
+   "name": "Forumtheater (nach Boal)",
+   "alternativnamen": [
+    "Forumtheater",
+    "Theater der Unterdrückten"
+   ]
+  },
+  "freihandexperiment": {
+   "name": "Freihandexperiment",
+   "alternativnamen": [
+    "Freihandversuch"
+   ]
+  },
+  "fuenf-finger-feedback": {
+   "name": "Fünf-Finger-Feedback",
+   "alternativnamen": [
+    "Handfeedback"
+   ]
+  },
+  "gedankenexperiment": {
+   "name": "Gedankenexperiment",
+   "alternativnamen": []
+  },
+  "gerichtssimulation": {
+   "name": "Gerichtssimulation",
+   "alternativnamen": [
+    "Gerichtsverhandlung spielen",
+    "Moot Court"
+   ]
+  },
+  "gespraechskreis": {
+   "name": "Gesprächskreis",
+   "alternativnamen": [
+    "Morgenkreis",
+    "Erzählkreis",
+    "Sitzkreis"
+   ]
+  },
+  "heimexperiment": {
+   "name": "Heimexperiment",
+   "alternativnamen": [
+    "Küchenexperiment",
+    "Hausexperiment"
+   ]
+  },
+  "kartierung": {
+   "name": "Kartierung",
+   "alternativnamen": [
+    "Raumkartierung",
+    "Nutzungskartierung"
+   ]
+  },
+  "klanggeschichte": {
+   "name": "Klanggeschichte",
+   "alternativnamen": [
+    "Verklanglichung",
+    "Geschichte vertonen"
+   ]
+  },
+  "klassendiskussion": {
+   "name": "Moderierte Klassendiskussion",
+   "alternativnamen": [
+    "Diskussion"
+   ]
+  },
+  "kriteriengeleitete-beobachtung": {
+   "name": "Kriteriengeleitete Beobachtung",
+   "alternativnamen": [
+    "Beobachtung",
+    "Langzeitbeobachtung"
+   ]
+  },
+  "laborfuehrerschein": {
+   "name": "Laborführerschein",
+   "alternativnamen": [
+    "Geräteführerschein",
+    "Brennerführerschein"
+   ]
+  },
+  "lernspiel": {
+   "name": "Lernspiel",
+   "alternativnamen": [
+    "Lerndomino",
+    "Lernmemory"
+   ]
+  },
+  "literaturkreis": {
+   "name": "Literaturkreis",
+   "alternativnamen": [
+    "Literature Circles",
+    "Lesekreis"
+   ]
+  },
+  "mathekonferenz": {
+   "name": "Mathekonferenz",
+   "alternativnamen": [
+    "Rechenkonferenz"
+   ]
+  },
+  "meldekette": {
+   "name": "Meldekette",
+   "alternativnamen": [
+    "Redekette",
+    "Drannehmkette"
+   ]
+  },
+  "messreihe-auswertung": {
+   "name": "Messreihe mit Datenauswertung",
+   "alternativnamen": [
+    "Messung",
+    "Messreihe"
+   ]
+  },
+  "modellbildung": {
+   "name": "Modellbildung und Modellkritik",
+   "alternativnamen": [
+    "Modellbildung"
+   ]
+  },
+  "modellexperiment": {
+   "name": "Modellexperiment",
+   "alternativnamen": [
+    "Modellversuch"
+   ]
+  },
+  "peer-tutoring": {
+   "name": "Peer-Tutoring",
+   "alternativnamen": [
+    "Peer-Teaching",
+    "Tutorensystem",
+    "Lernpatenschaft"
+   ]
+  },
+  "punktabfrage": {
+   "name": "Punktabfrage",
+   "alternativnamen": [
+    "Klebepunkte",
+    "Dot Voting",
+    "Mehrpunktabfrage"
+   ]
+  },
+  "serious-game": {
+   "name": "Serious Game",
+   "alternativnamen": [
+    "Digitales Lernspiel"
+   ]
+  },
+  "stilleuebung": {
+   "name": "Stilleübung",
+   "alternativnamen": [
+    "Achtsamkeitsübung",
+    "Stilleritual"
+   ]
+  },
+  "szenische-interpretation": {
+   "name": "Szenische Interpretation (nach Scheller)",
+   "alternativnamen": [
+    "Szenische Interpretation"
+   ]
+  },
+  "umfrage": {
+   "name": "Umfrage mit Fragebogen",
+   "alternativnamen": [
+    "Befragung",
+    "Fragebogenerhebung"
+   ]
+  },
+  "versuchsplanung": {
+   "name": "Experiment planen (Variablenkontrolle)",
+   "alternativnamen": [
+    "Versuchsplanung",
+    "Experimentplanung"
+   ]
+  },
+  "versuchsprotokoll": {
+   "name": "Versuchsprotokoll",
+   "alternativnamen": [
+    "Protokoll",
+    "Experimentprotokoll"
+   ]
+  },
+  "videoprojekt": {
+   "name": "Videoprojekt",
+   "alternativnamen": [
+    "Filmprojekt",
+    "Videodreh"
+   ]
+  }
+ },
+ "alternativnamen_ergaenzt": {
+  "aufwaermen": [
+   "Aufwärmübung"
+  ],
+  "blitzlicht": [
+   "Blitzlichtfeedback"
+  ],
+  "brainstorming": [
+   "Zurufabfrage"
+  ],
+  "clustering-schreiben": [
+   "Cluster-Methode",
+   "Cluster-Schreiben"
+  ],
+  "cocktail-party": [
+   "Stehcafé"
+  ],
+  "deliberation": [
+   "Deliberationsforum"
+  ],
+  "diktat-klassisch": [
+   "Diktat"
+  ],
+  "dilemmadiskussion": [
+   "Dilemmamethode"
+  ],
+  "einzelarbeit-uebung": [
+   "Einzelarbeit"
+  ],
+  "erlebnispaedagogik": [
+   "Kooperative Abenteuerspiele",
+   "Kooperationsübung"
+  ],
+  "exkursion": [
+   "Feldforschung",
+   "Betriebserkundung"
+  ],
+  "fallstudie": [
+   "Fallanalyse"
+  ],
+  "fantasiereise": [
+   "Traumreise"
+  ],
+  "gruppenarbeit-klassisch": [
+   "Lerngruppenarbeit"
+  ],
+  "gruppenpuzzle": [
+   "Expertengruppenmethode"
+  ],
+  "interaktives-whiteboard": [
+   "Digitale Pinnwand"
+  ],
+  "karikatur-bildanalyse": [
+   "Bildanalyse",
+   "Bildinterpretation"
+  ],
+  "kugellager": [
+   "Speed Dating"
+  ],
+  "lautleseverfahren": [
+   "Partnerlesen"
+  ],
+  "lehrfilm-rezeption": [
+   "Sehverstehen"
+  ],
+  "lehrgespraech": [
+   "Fragend-entwickelnder Unterricht"
+  ],
+  "lern-bingo": [
+   "Bingo"
+  ],
+  "lernbuero": [
+   "Lernatelier",
+   "Lernstudio"
+  ],
+  "lernplakat": [
+   "Lernposter"
+  ],
+  "lernprodukt-galerie": [
+   "Ausstellungsmethode"
+  ],
+  "lerntagebuch": [
+   "Journal"
+  ],
+  "lernwerkstatt": [
+   "Forscherwerkstatt"
+  ],
+  "live-abstimmung": [
+   "Clicker-Methode"
+  ],
+  "loesungsbeispiele": [
+   "Lernen aus Lösungsbeispielen"
+  ],
+  "markt-der-moeglichkeiten": [
+   "Messestand-Methode"
+  ],
+  "pecha-kucha": [
+   "Ignite Talk"
+  ],
+  "pinnwandmoderation": [
+   "Kartenmethode",
+   "Metaplanmethode"
+  ],
+  "podcast-produktion": [
+   "Podcast",
+   "Podcast-Projekt"
+  ],
+  "podiumsdiskussion": [
+   "Talkshow"
+  ],
+  "positionslinie": [
+   "Abstimmung mit den Füßen",
+   "Streitlinie"
+  ],
+  "problemorientiertes-lernen": [
+   "Problembasiertes Lernen"
+  ],
+  "projektmethode": [
+   "Projektbasiertes Lernen"
+  ],
+  "referat": [
+   "Schülervortrag",
+   "Präsentation"
+  ],
+  "reverse-brainstorming": [
+   "Kopfstandtechnik"
+  ],
+  "reziprokes-lesen": [
+   "Wechselseitiges Lesen"
+  ],
+  "scaffolding-hilfen": [
+   "Gestufte Hilfen beim Experimentieren"
+  ],
+  "schnitzeljagd": [
+   "Escape Room",
+   "Breakout",
+   "Schatzsuche",
+   "QR-Code-Rallye"
+  ],
+  "stationenlernen": [
+   "Stationenlauf",
+   "Experimentierstationen",
+   "Experimentierzirkel"
+  ],
+  "stegreiftheater": [
+   "Stegreifspiel"
+  ],
+  "storytelling": [
+   "Erzählen"
+  ],
+  "supervision-gruppe": [
+   "Supervision"
+  ],
+  "szenario-technik": [
+   "Szenario-Plan-Methode"
+  ],
+  "text-exzerpieren": [
+   "Textmarkierung"
+  ],
+  "vokabeltest-kurzkontrolle": [
+   "Lernzielkontrolle"
+  ],
+  "waldpaedagogik": [
+   "Waldtag"
+  ],
+  "webquest": [
+   "PrimarWebQuest"
+  ],
+  "wiki-kollaboration": [
+   "Wiki"
+  ],
+  "wirbelgruppe": [
+   "Gruppenmixverfahren"
+  ],
+  "wochenplanarbeit": [
+   "Tagesplanarbeit",
+   "Tagesplan"
+  ],
+  "zielscheiben-feedback": [
+   "Zielscheibe"
+  ]
+ }
+}

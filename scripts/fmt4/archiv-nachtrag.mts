@@ -1,5 +1,5 @@
 /**
- * PR 3, Aufgabe 6 – Nachtrag aus dem Archiv data/fmt3: zwei Angaben, die die Migration (scripts/fmt4/migrate.mjs,
+ * PR 3, Aufgabe 6 – Nachtrag aus dem Archiv (früher data/fmt3): zwei Angaben, die die Migration (scripts/fmt4/migrate.mjs,
  * archiv-heben.mjs) verworfen hat, obwohl die Engines sie lesen. Der Vergleichslauf alt/neu hat sie gezeigt.
  *
  * 1. Typisierung 3.2.9: Ablaufansatz (`ansatz`), `pattern`, `probleme`, `zweck_gruende`, `korrektur_grund`, `nachpruefung`
@@ -13,7 +13,7 @@
  * 3. Suchnamen der Ziele einer Zusammenführung: Name und Alternativnamen der aufgegangenen Methoden (wie der frühere Lader sie
  *    an das Suchdokument der behaltenen hängte) → `kuration.fmt3.suchnamen`.
  *
- * Aufruf: npx tsx scripts/fmt4/archiv-nachtrag.mts [--quelle <ordner mit fmt3>] [--alt-commit ce767c2]   (idempotent)
+ * Aufruf: npx tsx scripts/fmt4/archiv-nachtrag.mts [--quelle <ordner mit fmt3/>] [--archiv-commit <commit>] [--alt-commit ce767c2]   (idempotent)
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -21,6 +21,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { projektion } from '../../packages/fmt-core/src/fmt3/aus-baustein.js';
 import { loadFmt3Data } from '../../packages/fmt-core/src/fmt3/laden.js';
+import { archiv, LETZTER_STAND } from './archiv.mjs';
 
 type Obj = Record<string, any>;
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -28,17 +29,17 @@ const arg = (n: string, d: string) => {
   const i = process.argv.indexOf(n);
   return i >= 0 ? process.argv[i + 1] : d;
 };
-const FMT3 = path.resolve(arg('--quelle', path.join(ROOT, 'data')), 'fmt3');
+// Letzter Stand von data/fmt3 (scripts/fmt4/archiv.mjs); --quelle <ordner wie data/> liest stattdessen aus einem Ordner.
+const FMT3 = archiv(process.argv, { commit: LETZTER_STAND });
 const ALT_COMMIT = arg('--alt-commit', 'ce767c2');
 const METHODEN = path.join(ROOT, 'data', 'fmt4', 'methoden');
 const lies = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
-const typArchiv: Record<string, Obj> = lies(path.join(FMT3, 'typisierung', 'typisierung_3.2.9.json')).methoden;
+const typArchiv: Record<string, Obj> = FMT3.liesJson('fmt3/typisierung/typisierung_3.2.9.json').methoden;
 const AUS_AUSSAGEN = new Set(['kennung', 'name', 'klasse', 'klasse_grund', 'zwecke', 'zweck_quelle', 'ebene', 'review', 'status', 'quelle', 'punkte']);
 
 const archivMethode = (k: string): Obj | null => {
-  for (const p of [path.join(FMT3, 'methoden', `${k}.json`), path.join(FMT3, 'ergaenzungen', 'methoden', `${k}.json`)]) if (fs.existsSync(p)) return lies(p);
-  return null;
+  return FMT3.liesJson(`fmt3/methoden/${k}.json`) ?? FMT3.liesJson(`fmt3/ergaenzungen/methoden/${k}.json`);
 };
 const altBaustein = (k: string): Obj | null => {
   try {
