@@ -102,19 +102,28 @@ export interface BuendelFacette {
   definition?: string;
   aussageart?: string;
   rolle?: string;
+  werttyp?: string;
   w_felder: string[];
   werte?: Record<string, string>;
+}
+
+/** Szenariofacette im Bündel: beschreibt die Anfrage, nicht die Methode (Systematik). */
+export interface BuendelSzenarioFacette {
+  id: string;
+  label: string;
+  definition?: string;
 }
 
 /** Kompaktes Bündel aller Profile für die Web-App (GET /api/profiles). */
 export interface ProfilBuendel {
   wFelder: WFeld[];
   facetten: BuendelFacette[];
+  szenarioFacetten: BuendelSzenarioFacette[];
   methoden: { kennung: string; name: string; a: BuendelAussage[] }[];
 }
 
 /** Baut das Bündel: Werte als Code, Klartext einmal je Facette; nur aktive Aussagen und Vorschläge. */
-export function profilBuendel(data: Pick<Fmt4Data, 'facetten' | 'vokabulare' | 'vokabularVon' | 'methoden'>, wFelder: readonly WFeld[]): ProfilBuendel {
+export function profilBuendel(data: Pick<Fmt4Data, 'facetten' | 'szenarioFacetten' | 'vokabulare' | 'vokabularVon' | 'methoden'>, wFelder: readonly WFeld[]): ProfilBuendel {
   const index = new Map(data.facetten.map((f, i) => [f.id, i]));
   const facetten: BuendelFacette[] = data.facetten.map((f) => ({
     id: f.id,
@@ -122,8 +131,10 @@ export function profilBuendel(data: Pick<Fmt4Data, 'facetten' | 'vokabulare' | '
     ...(f.definition ? { definition: f.definition } : {}),
     ...(f.aussageart ? { aussageart: f.aussageart } : {}),
     ...(f.rolle ? { rolle: f.rolle } : {}),
+    ...(f.werttyp ? { werttyp: f.werttyp } : {}),
     w_felder: f.w_felder ?? []
   }));
+  const szenarioFacetten: BuendelSzenarioFacette[] = data.szenarioFacetten.map((f) => ({ id: f.id, label: f.label, ...(f.definition ? { definition: f.definition } : {}) }));
   const codes = (w: unknown): string[] => (typeof w === 'string' ? [w] : Array.isArray(w) ? w.flatMap(codes) : w && typeof w === 'object' ? Object.values(w).flatMap(codes) : []);
   const methoden = data.methoden.map((p) => {
     const a: BuendelAussage[] = [];
@@ -151,7 +162,7 @@ export function profilBuendel(data: Pick<Fmt4Data, 'facetten' | 'vokabulare' | '
     }
     return { kennung: p.kennung, name: p.name, a };
   });
-  return { wFelder: [...wFelder], facetten, methoden };
+  return { wFelder: [...wFelder], facetten, szenarioFacetten, methoden };
 }
 
 /** Anzeige eines Profils aus dem Bündel; gleiches Ergebnis wie `profilAnzeige` am Profil. */

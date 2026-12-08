@@ -190,9 +190,9 @@ export function Ablaufplanung() {
           Der Baukasten setzt Methoden wie Bausteine zusammen. Jede Methode hat eine Schnittstelle:{' '}
           <strong>Vorbedingungen</strong> nennen, welcher Lernzustand vorliegen muss, <strong>Nachbedingungen</strong>,
           welcher danach erreicht sein soll. Diese Operatoren verbinden die Bausteine.{' '}
-          <InfoKnopf thema="Operatoren und Merkmal F35">
-            Größere Bausteine haben Plätze (Slots) für kleinere. In der Merkmalsliste entspricht den Operatoren das Merkmal F35
-            (Kompositionsoperator); seine Prüfung (K1–K9) ist beschrieben, aber noch nicht umgesetzt.
+          <InfoKnopf thema="Operatoren">
+            Größere Bausteine haben Plätze (Slots) für kleinere. Die Prüfung der Operatoren (K1–K9) ist beschrieben, aber noch
+            nicht umgesetzt.
           </InfoKnopf>
         </p>
 
@@ -409,7 +409,7 @@ export function Ablaufplanung() {
               <tr>
                 <th>Stufe</th>
                 <th>Leitfrage</th>
-                <th>Geprüfte Merkmale</th>
+                <th>Geprüfte Angaben</th>
                 <th>Wirkung</th>
                 <th>Grundlage</th>
               </tr>
@@ -589,7 +589,7 @@ export function Ablaufplanung() {
         <p style={{ maxWidth: 'var(--prosa)' }}>
           Ein Merkmal einer Teilgruppe tauscht die Methode nur, wo ein Befund eine Grenze der Methode zeigt. Sonst bleibt die
           Methode, und die Teilgruppe bekommt eine Hilfe in derselben Methode. Jede Hilfe und jeder Tausch gilt als Anpassung
-          nach E50 und wird mit den drei Befunden geprüft (Abschnitt Binnendifferenzierung); solange kein Beleg fachlich
+          in der festen Reihenfolge und wird mit den drei Befunden geprüft (Abschnitt Binnendifferenzierung); solange kein Beleg fachlich
           geprüft ist, bleibt die Anpassung „zu klären“.{' '}
           <InfoKnopf thema="Tausch oder Hilfe">
             Jede Zeile nennt ihre Grundlage. Eine Hilfe wird wieder zurückgenommen, sobald sie nicht mehr nötig ist.

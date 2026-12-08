@@ -10,13 +10,13 @@ const ABSCHLUSS: Record<string, string> = {
 
 /**
  * Liste der Vokabulare mit Zahl der Begriffe; je Vokabular aufklappbar die Begriffe mit Definition und Gegenbeispiel.
- * Welche Merkmale ein Vokabular nutzen, folgt aus value_type.vocabulary_id der Merkmale.
+ * Wofür ein Vokabular genutzt wird, folgt aus value_type.vocabulary_id; genannt wird die Bezeichnung, nie ein Code.
  */
 export function Vokabulare({ fmt3: b }: { fmt3: fmt3.Fmt3Bundle }) {
   const nutzer = new Map<string, string[]>();
   for (const m of b.merkmale) {
     const v = m.value_type.vocabulary_id;
-    if (v) nutzer.set(v, [...(nutzer.get(v) ?? []), m.id]);
+    if (v) nutzer.set(v, [...(nutzer.get(v) ?? []), m.label_de]);
   }
   const vok = [...b.vokabulare].sort((x, y) => (OFFEN.has(y.id) ? 1 : 0) - (OFFEN.has(x.id) ? 1 : 0) || x.label_de.localeCompare(y.label_de, 'de'));
   return (
@@ -28,7 +28,7 @@ export function Vokabulare({ fmt3: b }: { fmt3: fmt3.Fmt3Bundle }) {
             <span className="muted">
               · {v.terms.length} {v.terms.length === 1 ? 'Begriff' : 'Begriffe'}
               {v.closure ? ` · ${ABSCHLUSS[v.closure] ?? v.closure}` : ''}
-              {nutzer.get(v.id) ? ` · genutzt von ${nutzer.get(v.id)!.join(', ')}` : ''}
+              {nutzer.get(v.id) ? ` · genutzt für ${nutzer.get(v.id)!.join(', ')}` : ''}
             </span>
           </summary>
           {v.notes_de ? (

@@ -159,7 +159,7 @@ export function DifferenzierungGrafik({ daten }: { daten: DifferenzierungDaten }
   const zL = daten.zielwirkung.map((z) => ({ z, textZ: umbrechen(z.text, zeichenJeZeile(zw - 2 * pad, 12.5)) }));
   el.push(
     <text key="f50" x={0} y={H + 4} fontSize={15} fontWeight={700}>
-      Zielwirkung einer Anpassung (F50)
+      Zielwirkung einer Anpassung
     </text>
   );
   const zTop = H + 16;
@@ -185,11 +185,11 @@ export function DifferenzierungGrafik({ daten }: { daten: DifferenzierungDaten }
   return (
     <GrafikRahmen
       breiteRef={ref}
-      label="Grafik: Binnendifferenzierung nach E50 und F50"
+      label="Grafik: Binnendifferenzierung"
       beschriftung={
         <>
-          Die Grafik zeigt die Reihenfolge der Anpassungen für eine Teilgruppe (E50), die drei Befunde, die jede
-          Anpassung braucht, und die Zielwirkung (F50).
+          Die Grafik zeigt die Reihenfolge der Anpassungen für eine Teilgruppe, die drei Befunde, die jede
+          Anpassung braucht, und die Zielwirkung.
         </>
       }
       alternative={

@@ -42,17 +42,17 @@ afterEach(() => cleanup());
 const sectionOf = (heading: string) => screen.getByRole('heading', { name: heading }).closest('section') as HTMLElement;
 
 describe('W-Raster in der Oberfläche', () => {
-  it('Systematik (FMT 3.0) ersetzt das W-Raster durch die sechs Sichten; Zielarten stehen bei der Ablaufplanung', () => {
+  it('Systematik ordnet nach den neun W-Feldern; Zielarten stehen bei der Ablaufplanung', () => {
     render(
       <MitFmt3>
         <SystematikPage />
       </MitFmt3>
     );
-    // Das W-Raster der FMT 2.0 und die Raumtypen sind durch Sichten und Merkmale abgelöst.
+    // Die Systematik ordnet die Facetten nach den neun W-Feldern; die alte Tabelle W-Raster und die Raumtypen gibt es nicht mehr.
     expect(screen.queryByRole('table', { name: 'W-Raster' })).toBeNull();
     expect(screen.queryByRole('table', { name: 'Raumtypen' })).toBeNull();
-    const sichten = screen.getByRole('heading', { name: 'Sechs Sichten und die W-Fragen' }).closest('section') as HTMLElement;
-    expect(within(sichten).getAllByRole('button', { name: /Merkmale$/ }).length).toBe(6);
+    const wFelder = screen.getByRole('heading', { name: 'Neun W-Felder' }).closest('section') as HTMLElement;
+    expect(within(wFelder).getAllByRole('button', { name: /Facetten?$/ }).length).toBe(9);
 
     const sec = sectionOf('Ablaufplanung: wie der Baukasten Methoden zu einem Ablauf zusammensetzt');
     const ziele = within(sec).getByRole('table', { name: 'Zielarten' });
@@ -340,12 +340,11 @@ describe('Systematik nach FMT 2.0 (Paket D, D7)', () => {
     expect(screen.getByText(/wählt nie die Kette/)).toBeTruthy();
   });
 
-  it('Grenzen: die offenen Punkte von FMT 3.0 stehen auf der Seite, die Grenzen der FMT 2.0 sind abgelöst', () => {
+  it('Grenzen: die offenen Punkte stehen auf der Seite, ohne Versionsnummer', () => {
     zeige();
-    expect(screen.queryByRole('heading', { name: 'Grenzen der FMT 2.0' })).toBeNull();
-    const sec = sectionOf('Grenzen und offene Punkte von FMT 3.2.9');
+    const sec = sectionOf('Grenzen und offene Punkte');
     const liste = within(sec).getByRole('list', { name: 'Grenzen' });
-    for (const t of [/Aussagen der Methodendatenbank sind ungeprüft/, /Kuration steht aus/, /unabhängige Validierung/, /Komposition \(Stufe 2, Regeln K1–K9\)/, /Lernwirksamkeit/])
+    for (const t of [/Aussagen der Methodenprofile sind ungeprüft/, /Kuration steht aus/, /unabhängige Validierung/, /Komposition \(Stufe 2, Regeln K1–K9\)/, /Lernwirksamkeit/])
       expect(within(liste).getAllByText(t).length, String(t)).toBeGreaterThan(0);
   });
 });

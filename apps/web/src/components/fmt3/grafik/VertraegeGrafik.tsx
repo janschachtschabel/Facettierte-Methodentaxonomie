@@ -114,7 +114,7 @@ export function VertraegeGrafik({ daten }: { daten: VertraegeDaten }) {
       label="Grafik: drei Verträge"
       beschriftung={
         <>
-          Die Grafik zeigt, wer in FMT 3.0 was sagt: die Anfrage der Lehrkraft, die Aussagen der Methodendatenbank und
+          Die Grafik zeigt, wer was sagt: die Anfrage der Lehrkraft, die Aussagen der Methodendatenbank und
           die Aussagen eines Plans, dazwischen die Prüfung und die (noch nicht umgesetzte) Komposition, darunter die vier
           Verbindlichkeiten einer Angabe.
         </>

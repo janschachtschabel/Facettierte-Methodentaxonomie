@@ -84,5 +84,11 @@ describe('profilBuendel', () => {
   it('unbekannte Kennung → undefined', () => {
     expect(fmt4.profilAusBuendel(B, 'gibt-es-nicht')).toBeUndefined();
   });
+  it('trägt für die Systematik Werttyp je Facette und die Szenariofacetten', () => {
+    expect(B.facetten.length).toBe(F4.facetten.length);
+    for (const f of B.facetten) expect(f.werttyp, f.id).toBe(F4.facetten.find((x) => x.id === f.id)!.werttyp);
+    expect(B.szenarioFacetten.map((f) => f.id)).toEqual(F4.szenarioFacetten.map((f) => f.id));
+    expect(B.szenarioFacetten.every((f) => f.label.length > 0)).toBe(true);
+  });
 });
 
