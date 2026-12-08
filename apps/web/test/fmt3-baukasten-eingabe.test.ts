@@ -14,7 +14,7 @@ import { FMT3 } from './katalogMock.js';
 import { abbildungFmt3, SPRUNGZIEL, STUFEN_3, stufeLabel, type Fmt3Rahmen } from '../src/planner/fmt3Eingabe.js';
 
 const SCHEMA_32 = JSON.parse(
-  fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'fmt3', 'schemas', 'suche_eingabe_3.2.8.schema.json'), 'utf8')
+  fs.readFileSync(path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', 'data', 'fmt4', 'suche', 'schemas', 'suche-eingabe.schema.json'), 'utf8')
 );
 const schema32 = new Ajv2020({ strict: false, allErrors: true }).compile(SCHEMA_32);
 /** Vertrag 3.0 mit den Raumwerten der Ergänzung 3.2 (wie die Suche 3.2.8 ihn dem Kern gibt). */

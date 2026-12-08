@@ -9,7 +9,7 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HERE, '..', '..', '..', 'data');
 const D = loadFmtData(DATA);
 const KORREKTUREN = (
-  JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'katalog', 'datenkorrekturen_3.0.json'), 'utf8')) as { korrekturen: Datenkorrektur[] }
+  JSON.parse(fs.readFileSync(path.join(DATA, 'fmt4', 'uebergang', 'datenkorrekturen.json'), 'utf8')) as { korrekturen: Datenkorrektur[] }
 ).korrekturen;
 const roh = (b: unknown) => b as Record<string, unknown>;
 

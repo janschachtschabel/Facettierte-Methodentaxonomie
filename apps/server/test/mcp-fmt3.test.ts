@@ -15,9 +15,9 @@ import { loadConfig } from '../src/config.js';
 // MCP-Werkzeuge von FMT 3.0 (D6): fmt3_search, fmt3_contract, fmt3_features, fmt3_method, fmt3_check_differentiation.
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
-const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt3', rel), 'utf8'));
-const UI = roh('regeln/ui_texte_3.1.json');
-const B01 = roh('beispiele/01_suche_zielpassung.eingabe.json');
+const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', rel), 'utf8'));
+const UI = roh('fmt4/regeln/texte.json');
+const B01 = roh('fmt4/suche/beispiele/01_suche_zielpassung.eingabe.json');
 
 type Ergebnis = { isError?: boolean; content: Array<{ type: string; text: string }> };
 
@@ -193,7 +193,7 @@ describe('MCP FMT 3.0', () => {
     });
 
     it('Suche 3.2.8: Lernort, Verbindlichkeit, Platz und Gleichstand in der kompakten Antwort', async () => {
-      const eingabe = roh('suche/beispiele/05_hoeren_gleichstand.eingabe.json');
+      const eingabe = roh('fmt3/suche/beispiele/05_hoeren_gleichstand.eingabe.json');
       const { fehler, json } = await rufe('search_methods', { modus: 'lernhandlung', ...eingabe });
       expect(fehler).toBe(false);
       const rest = (await app.inject({ method: 'POST', url: '/api/v3/suche', payload: eingabe })).json();
@@ -241,11 +241,11 @@ describe('MCP FMT 3.0', () => {
     const { json } = await rufe('describe_vocabulary', { feld: 'suchvertrag' });
     expect(json).not.toHaveProperty('version');
     expect(json.ergaenzung.lernort.werte.length).toBeGreaterThan(0);
-    const vertrag = roh('regeln/eingabevertrag_3.0.json');
+    const vertrag = roh('fmt4/suche/vertrag.json');
     expect(Object.keys(json.kategorien)).toEqual(Object.keys(vertrag.kategorien));
     expect(json.kategorien.raum).toMatchObject({ typ: 'menge', werte: ['schreibplatz', 'stellflaeche', 'fachausstattung'] });
     expect(json.kategorien.handlung.werte).toBe('vokabular:actions');
-    const actions = roh('vokabulare/actions_3.0.json');
+    const actions = roh('fmt4/vokabulare/actions.json');
     expect(json.lernhandlungen).toHaveLength(actions.terms.length);
     expect(json.lernhandlungen[0]).toEqual({ id: actions.terms[0].id, label: actions.terms[0].pref_label_de, definition: actions.terms[0].definition_de });
     expect(json.absicht.werte).toEqual(['suche', 'zielpassung']);
@@ -265,12 +265,12 @@ describe('MCP FMT 3.0', () => {
     it('describe_vocabulary mit Facetten-ID liefert ihr Vokabular', async () => {
       const v = (await rufe('describe_vocabulary', { feld: 'performance.action' })).json;
       expect(v.id).toBe('actions');
-      expect(v.werte.length).toBe(roh('vokabulare/actions_3.0.json').terms.length);
+      expect(v.werte.length).toBe(roh('fmt4/vokabulare/actions.json').terms.length);
     });
     it('vokabular: ein Vokabular mit Begriffen; unbekannt ist ein Fehler', async () => {
       const v = (await rufe('describe_vocabulary', { feld: 'capabilities' })).json;
       expect(v.id).toBe('capabilities');
-      expect(v.begriffe.length).toBe(roh('vokabulare/capabilities_3.0.json').terms.length);
+      expect(v.begriffe.length).toBe(roh('fmt4/vokabulare/capabilities.json').terms.length);
       const x = await rufe('describe_vocabulary', { feld: 'gibtsnicht' });
       expect(x.fehler).toBe(true);
     });
@@ -303,7 +303,7 @@ describe('MCP FMT 3.0', () => {
   });
 
   describe('differentiate_plan', () => {
-    const FAELLE = roh('regeln/differenzierung_faelle_3.0.json').faelle as Array<Record<string, unknown> & { id: string }>;
+    const FAELLE = roh('fmt4/regeln/differenzierung-faelle.json').faelle as Array<Record<string, unknown> & { id: string }>;
     const koerper = (f: Record<string, unknown>) => ({
       anfrage: f.anfrage,
       variante: f.variante,
@@ -328,12 +328,12 @@ describe('MCP FMT 3.0', () => {
 
   describe('fmt3_check_plan und fmt3_check_order (Komposition 3.1, Auftrag 3.2)', () => {
     it('wie die REST-Endpunkte, Eingabefehler als isError', async () => {
-      const fall = (roh('regeln/abnahmefaelle_komposition_3.1.json').faelle as Array<{ plan: unknown; bausteine: unknown[] }>)[0];
+      const fall = (roh('fmt3/regeln/abnahmefaelle_komposition_3.1.json').faelle as Array<{ plan: unknown; bausteine: unknown[] }>)[0];
       const m = await rufe('check_plan', { pruefen: ['ablauf'], plan: fall.plan, bausteine: fall.bausteine });
       const r = (await app.inject({ method: 'POST', url: '/api/v3/baukasten/pruefen', payload: { plan: fall.plan, bausteine: fall.bausteine } })).json();
       expect(m.fehler).toBe(false);
       expect(m.json).toEqual(r);
-      const d = roh('regeln/szenarien_3.2.json') as { bausteine: unknown[]; szenarien: Array<{ auftrag: unknown }> };
+      const d = roh('fmt3/regeln/szenarien_3.2.json') as { bausteine: unknown[]; szenarien: Array<{ auftrag: unknown }> };
       const a = await rufe('check_plan', { pruefen: ['auftrag'], auftrag: d.szenarien[0].auftrag, bausteine: d.bausteine });
       const ra = (await app.inject({ method: 'POST', url: '/api/v3/auftrag/pruefen', payload: { auftrag: d.szenarien[0].auftrag, bausteine: d.bausteine } })).json();
       expect(a.json).toEqual(ra);

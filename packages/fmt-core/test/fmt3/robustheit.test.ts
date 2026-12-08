@@ -14,7 +14,7 @@ import { MAX_MELDUNG, zuTief } from '../../src/fmt3/pythonform.js';
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HIER, '..', '..', '..', '..', 'data');
 const begriffe = (vid: string): string[] =>
-  JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'vokabulare', `${vid}_3.0.json`), 'utf-8')).terms.map((t: { id: string }) => t.id);
+  JSON.parse(fs.readFileSync(path.join(DATA, 'fmt4', 'vokabulare', `${vid}.json`), 'utf-8')).terms.map((t: { id: string }) => t.id);
 
 const tief = (n: number): unknown => {
   let v: unknown = 1;

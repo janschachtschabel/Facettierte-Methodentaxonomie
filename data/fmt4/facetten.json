@@ -451,8 +451,8 @@
       "definition": "Welche Unterstützungsfunktion die Methode bereitstellt (z. B. Scaffold).",
       "werttyp": "code",
       "vokabular": {
-        "quelle": "fmt3",
-        "datei": "support_types_3.0.json"
+        "quelle": "datei",
+        "datei": "support_types.json"
       },
       "rolle": "angebot",
       "kraft": "weich",
@@ -555,8 +555,8 @@
       "definition": "Beobachtbare Handlung, die die Methode den Lernenden abverlangt oder anbietet.",
       "werttyp": "code",
       "vokabular": {
-        "quelle": "fmt3",
-        "datei": "actions_3.0.json"
+        "quelle": "datei",
+        "datei": "actions.json"
       },
       "rolle": "angebot",
       "kraft": "weich",
@@ -684,8 +684,8 @@
       "definition": "Ob der Lösungsweg vorgegeben, wählbar oder offen ist.",
       "werttyp": "code",
       "vokabular": {
-        "quelle": "fmt3",
-        "datei": "solution_path_3.0.json"
+        "quelle": "datei",
+        "datei": "solution_path.json"
       },
       "rolle": "angebot",
       "kraft": "weich",
@@ -1095,8 +1095,8 @@
       "definition": "Wie Lernstand oder Leistung sichtbar wird (z. B. Antwort, Produkt, Beobachtung).",
       "werttyp": "code",
       "vokabular": {
-        "quelle": "fmt3",
-        "datei": "evidence_methods_3.0.json"
+        "quelle": "datei",
+        "datei": "evidence_methods.json"
       },
       "rolle": "angebot",
       "kraft": "weich",
@@ -1582,8 +1582,8 @@
       "definition": "Methode und Technik, Ablaufgerüst (Format mit Plätzen) oder ausgearbeiteter Plan.",
       "werttyp": "code",
       "vokabular": {
-        "quelle": "fmt3",
-        "datei": "typisierung/planungsinstrumente_3.2.9.json",
+        "quelle": "datei",
+        "datei": "planungsinstrumente.json",
         "vokabular": "instrument_classes"
       },
       "rolle": "hinweis",
@@ -1603,8 +1603,8 @@
       "definition": "Wofür die Methode im Unterricht eingesetzt wird (1–3 Zwecke, der erste ist der Hauptzweck).",
       "werttyp": "code",
       "vokabular": {
-        "quelle": "fmt3",
-        "datei": "typisierung/planungsinstrumente_3.2.9.json",
+        "quelle": "datei",
+        "datei": "planungsinstrumente.json",
         "vokabular": "instrument_purposes"
       },
       "rolle": "hinweis",
@@ -1623,8 +1623,8 @@
       "definition": "Zeitliche Ebene, auf der die Methode handelt (Aufgabe, Phase, Stunde, Block, Einheit, Modul).",
       "werttyp": "code",
       "vokabular": {
-        "quelle": "fmt3",
-        "datei": "typisierung/planungsinstrumente_3.2.9.json",
+        "quelle": "datei",
+        "datei": "planungsinstrumente.json",
         "vokabular": "action_levels"
       },
       "rolle": "hinweis",

@@ -14,6 +14,8 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const DIST_DATA = path.join(ROOT, 'dist-data');
 const FMT3 = path.join(ROOT, 'data', 'fmt3');
 const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(FMT3, rel), 'utf8'));
+const FMT4 = path.join(ROOT, 'data', 'fmt4');
+const roh4 = (rel: string) => JSON.parse(fs.readFileSync(path.join(FMT4, rel), 'utf8'));
 /** Neue Methoden der App (2026-12-04): nicht in den Goldantworten der Lieferung. */
 const ERGAENZUNGEN = new Set<string>(roh('ergaenzungen/ergaenzungen.json').reihenfolge);
 
@@ -34,8 +36,8 @@ const BEISPIELE = GOLD.faelle.filter((f) => f.satz === 'beispiel');
 const objektform = (e: GoldFall['eingabe']) => ({ ...e, angaben: Object.fromEntries(e.angaben) });
 
 const ajv = new Ajv2020({ strict: false, allErrors: true });
-const pruefeAntwort = ajv.compile(roh('schemas/antwort_3.0.schema.json'));
-const pruefeFehler = ajv.compile(roh('schemas/fehler_3.0.schema.json'));
+const pruefeAntwort = ajv.compile(roh4('suche/schemas/antwort.schema.json'));
+const pruefeFehler = ajv.compile(roh4('suche/schemas/fehler.schema.json'));
 const gueltig = (f: typeof pruefeAntwort, x: unknown) => {
   const ok = f(x);
   return ok ? true : ajv.errorsText(f.errors);
@@ -127,7 +129,7 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
     const r = await app.inject({ method: 'GET', url: '/api/v3/vertrag/ergaenzung' });
     expect(r.statusCode).toBe(200);
     const e = r.json();
-    expect(e.kategorien.lernort.werte).toEqual(roh('suche/vertrag_3.2_ergaenzung_3.2.6.json').kategorien.lernort.werte);
+    expect(e.kategorien.lernort.werte).toEqual(roh4('suche/vertrag-ergaenzung.json').kategorien.lernort.werte);
     expect(Object.keys(e.verbindlichkeit.werte)).toEqual(['bedingung', 'wunsch', 'kontext', 'rueckfrage']);
     expect(e.verbindlichkeit.standard).toMatchObject({ geraete_nutzung: 'kontext', funktion: 'wunsch' });
     // Früherer Pfad ohne Entsprechung: antwortet weiter, steht aber nicht mehr in der Beschreibung.
@@ -219,7 +221,7 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
   });
 
   describe('POST /api/v3/differenzierung/pruefen', () => {
-    const FAELLE = roh('regeln/differenzierung_faelle_3.0.json').faelle as Array<Record<string, unknown> & { id: string }>;
+    const FAELLE = roh4('regeln/differenzierung-faelle.json').faelle as Array<Record<string, unknown> & { id: string }>;
     const fall = (id: string) => FAELLE.find((f) => f.id === id)!;
     const koerper = (f: Record<string, unknown>) => ({
       anfrage: f.anfrage,
@@ -308,16 +310,16 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
     expect(r.statusCode).toBe(422);
   });
 
-  it('GET /api/v3/beispiele: die sieben Beispielanfragen mit Referenzantwort aus data/fmt3/beispiele', async () => {
+  it('GET /api/v3/beispiele: die sieben Beispielanfragen mit Referenzantwort aus data/fmt4/suche/beispiele', async () => {
     const r = await app.inject({ method: 'GET', url: '/api/v3/beispiele' });
     expect(r.statusCode).toBe(200);
     const b = r.json() as Array<{ id: string; name: string; eingabe: unknown; antwort: unknown }>;
-    const dateien = fs.readdirSync(path.join(FMT3, 'beispiele')).filter((f) => f.endsWith('.eingabe.json')).sort();
+    const dateien = fs.readdirSync(path.join(FMT4, 'suche', 'beispiele')).filter((f) => f.endsWith('.eingabe.json')).sort();
     expect(b.map((x) => x.name)).toEqual(dateien.map((f) => f.replace('.eingabe.json', '')));
     for (const x of b) {
-      expect(x.eingabe).toEqual(roh(`beispiele/${x.name}.eingabe.json`));
+      expect(x.eingabe).toEqual(roh4(`suche/beispiele/${x.name}.eingabe.json`));
       // Über JSON wird -0 zu 0; verglichen wird daher die JSON-Form der Datei.
-      expect(x.antwort).toEqual(JSON.parse(JSON.stringify(roh(`beispiele/${x.name}.antwort.json`))));
+      expect(x.antwort).toEqual(JSON.parse(JSON.stringify(roh4(`suche/beispiele/${x.name}.antwort.json`))));
       expect(x.id).toBe((x.eingabe as { id: string }).id);
     }
   });

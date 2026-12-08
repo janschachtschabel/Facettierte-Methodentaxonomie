@@ -16,7 +16,7 @@ for (const s of BUNDLE.schemes) for (const w of s.werte || (s.gruppen || []).fla
 export const labelOf = (scheme: string, code: string) => labels.get(`${scheme}:${code}`) || code;
 
 export const FMT3 = baueFmt3Bundle(loadFmt3Data(path.join(ROOT, 'data')));
-export const UI_TEXTE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt3', 'regeln', 'ui_texte_3.1.json'), 'utf8')) as {
+export const UI_TEXTE = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt4', 'regeln', 'texte.json'), 'utf8')) as {
   verbotene_wendungen: string[];
   erlaubte_ausnahmen: string[];
   nicht_gestuetzt_verboten: string[];

@@ -19,7 +19,7 @@ const HIER = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HIER, '..', '..', '..', '..', 'data');
 const lies = (p: string) => JSON.parse(fs.readFileSync(p, 'utf-8'));
 const gz = (f: string) => JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(HIER, 'komposition', f))).toString('utf8'));
-const begriffe = (vid: string): string[] => lies(path.join(DATA, 'fmt3', 'vokabulare', `${vid}_3.0.json`)).terms.map((t: { id: string }) => t.id);
+const begriffe = (vid: string): string[] => lies(path.join(DATA, 'fmt4', 'vokabulare', `${vid}.json`)).terms.map((t: { id: string }) => t.id);
 
 const A = erstelleAuftrag32({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities'), lernfunktionen: begriffe('legacy_learning_functions') });
 const ajv = new Ajv2020({ strict: false, allErrors: true });

@@ -45,13 +45,13 @@ function erwartet(f: any): Array<{ schema: string; codes: string[] }> {
     if (v.traeger) out.push({ schema: v.traeger, codes: vocabCodes(v.traeger) });
     return out;
   }
-  if (v.quelle === 'fmt3' && v.vokabular) {
-    const j = readJson(path.join('data', 'fmt3', v.datei));
+  if (v.quelle === 'datei' && v.vokabular) {
+    const j = readJson(path.join('data', 'fmt4', 'vokabulare', v.datei));
     const vok = j.vocabularies.find((x: any) => x.id === v.vokabular);
     return [{ schema: `typisierung:${v.vokabular}`, codes: vok.terms.map((t: any) => t.id) }];
   }
-  if (v.quelle === 'fmt3') {
-    const j = readJson(path.join('data', 'fmt3', 'vokabulare', v.datei));
+  if (v.quelle === 'datei') {
+    const j = readJson(path.join('data', 'fmt4', 'vokabulare', v.datei));
     return [{ schema: `fmt3:${j.id}`, codes: j.terms.map((t: any) => t.id) }];
   }
   if (v.quelle === 'crosswalk') {

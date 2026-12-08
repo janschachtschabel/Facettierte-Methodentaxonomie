@@ -7,7 +7,8 @@
 export type VokabularVerweis =
   | { quelle: 'vocab'; schema: string; gruppe?: string; traeger?: string }
   | { quelle: 'crosswalk'; datei: string }
-  | { quelle: 'fmt3'; datei: string; vokabular?: string }
+  /** Vokabulardatei unter data/fmt4/vokabulare (`datei` relativ dazu); `vokabular` wählt eines einer Sammeldatei. */
+  | { quelle: 'datei'; datei: string; vokabular?: string }
   | { quelle: 'fmt4'; werte: string[] };
 
 /** Facette des Registers (`methoden_facetten` oder `szenario_facetten` in data/fmt4/facetten.json). */
@@ -93,7 +94,7 @@ export type VokabularQuelle = 'vocab' | 'crosswalk' | 'vokabulardatei' | 'regist
 
 /**
  * Ein Vokabular. IDs: Schema-ID aus vocab.json (`ansatz`), mit Gruppe `schema/gruppe` (`agentenrolle/lehrkraftrolle`);
- * Crosswalk `crosswalk:<datei ohne .json>`; FMT-3-Vokabulardatei ihre ID (`actions`); Typisierung
+ * Crosswalk `crosswalk:<datei ohne .json>`; Vokabulardatei ihre ID (`actions`); Typisierung
  * `typisierung:<vokabular>`; Werte im Register die Facetten-ID (`problem.structure`); Ablaufmuster `ablaufmuster`;
  * Steuerlisten des Anfragevertrags `anfrage:<feld>`.
  */

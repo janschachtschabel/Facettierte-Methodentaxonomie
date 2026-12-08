@@ -19,7 +19,7 @@ vi.mock('../src/data/CatalogContext.js', () => ({ useCatalog: () => ({ bundle: n
 
 afterEach(cleanup);
 
-const beispiel = (datei: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt3', 'beispiele', datei), 'utf8'));
+const beispiel = (datei: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt4', 'suche', 'beispiele', datei), 'utf8'));
 
 const zeige = () =>
   render(

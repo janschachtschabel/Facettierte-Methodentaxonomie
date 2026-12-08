@@ -10,7 +10,7 @@ import { Fmt3EingabeFehler, fehlerAntwort, pruefeEingabe } from '../../src/fmt3/
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HERE, '..', '..', '..', '..', 'data');
-const FMT3 = path.join(DATA, 'fmt3');
+const FMT4 = path.join(DATA, 'fmt4');
 const lies = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
 let suche: Fmt3Suche;
@@ -30,17 +30,17 @@ function fehlerVon(f: () => unknown): Fmt3EingabeFehler {
 
 describe('Beispiele des Entwicklerpakets gegen die Antwort- und Fehlerschemas', () => {
   const ajv = new Ajv2020({ strict: false, validateFormats: false, allErrors: true });
-  const antwortSchema = ajv.compile(lies(path.join(FMT3, 'schemas', 'antwort_3.0.schema.json')));
-  const fehlerSchema = ajv.compile(lies(path.join(FMT3, 'schemas', 'fehler_3.0.schema.json')));
-  const eingabeSchema = ajv.compile(lies(path.join(FMT3, 'schemas', 'eingabe_3.0.schema.json')));
-  const dateien = fs.readdirSync(path.join(FMT3, 'beispiele')).filter((f) => f.endsWith('.eingabe.json')).sort();
+  const antwortSchema = ajv.compile(lies(path.join(FMT4, 'suche', 'schemas', 'antwort.schema.json')));
+  const fehlerSchema = ajv.compile(lies(path.join(FMT4, 'suche', 'schemas', 'fehler.schema.json')));
+  const eingabeSchema = ajv.compile(lies(path.join(FMT4, 'suche', 'schemas', 'eingabe.schema.json')));
+  const dateien = fs.readdirSync(path.join(FMT4, 'suche', 'beispiele')).filter((f) => f.endsWith('.eingabe.json')).sort();
 
   it('sieben Beispiele', () => expect(dateien).toHaveLength(7));
 
   for (const datei of dateien) {
     it(datei, () => {
-      const eingabe = lies(path.join(FMT3, 'beispiele', datei));
-      const erwartet = lies(path.join(FMT3, 'beispiele', datei.replace('.eingabe.', '.antwort.')));
+      const eingabe = lies(path.join(FMT4, 'suche', 'beispiele', datei));
+      const erwartet = lies(path.join(FMT4, 'suche', 'beispiele', datei.replace('.eingabe.', '.antwort.')));
       let antwort: unknown;
       try {
         antwort = suche.beantworten(eingabe);

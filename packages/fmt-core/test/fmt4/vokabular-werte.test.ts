@@ -50,8 +50,8 @@ function crosswalkWerte(datei: string): Set<string> {
   return out;
 }
 
-function fmt3Werte(datei: string, vokabular?: string): Set<string> {
-  const rel = datei.includes('/') ? path.join('data', 'fmt3', datei) : path.join('data', 'fmt3', 'vokabulare', datei);
+function dateiWerte(datei: string, vokabular?: string): Set<string> {
+  const rel = path.join('data', 'fmt4', 'vokabulare', datei);
   const j = readJson(rel);
   const v = vokabular ? (j.vocabularies as any[]).find((x) => x.id === vokabular) : j;
   if (!v) throw new Error(`Vokabular ${vokabular} fehlt in ${rel}`);
@@ -62,7 +62,7 @@ function werteDerFacette(f: any): Set<string> {
   const v = f.vokabular;
   if (v.quelle === 'vocab') return vocabWerte(v.schema, v.gruppe);
   if (v.quelle === 'crosswalk') return crosswalkWerte(v.datei);
-  if (v.quelle === 'fmt3') return fmt3Werte(v.datei, v.vokabular);
+  if (v.quelle === 'datei') return dateiWerte(v.datei, v.vokabular);
   throw new Error(`${f.id}: unbekannte Vokabularquelle ${v.quelle}`);
 }
 

@@ -27,7 +27,7 @@ const BEDARF = {
 
 type Bedarf = keyof typeof BEDARF;
 
-/** Every help id this module can return (each has an entry in data/fmt3/regeln/teilgruppen_bedarf.json). */
+/** Every help id this module can return (each has an entry in data/fmt4/regeln/teilgruppen-bedarf.json). */
 export const METHODEN_HILFE_IDS = [
   'vorlesen', 'schreibhilfe', 'redemittel', 'wortspeicher', 'vergroessert', 'mitsprechen', 'sicht', 'wege',
   'takten', 'rolle', 'vorab-partner', 'teilschritte', 'tandem', 'vertiefung', 'experten'

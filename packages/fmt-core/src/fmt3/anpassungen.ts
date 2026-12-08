@@ -4,7 +4,7 @@
  * dieser Adapter übersetzt ihre Antworten in die Eingabe von erstelleDifferenzierungspruefung().pruefe und die Befunde in
  * Anzeigetexte aus ui_texte_3.1.json (Abschnitt differenzierung).
  *
- * Übersetzung (Zuordnungstabelle data/fmt3/regeln/teilgruppen_bedarf.json, Setzung der App-Umsetzung, ungeprüft):
+ * Übersetzung (Zuordnungstabelle data/fmt4/regeln/teilgruppen-bedarf.json, Setzung der App-Umsetzung, ungeprüft):
  *   Teilgruppe        Angaben und genannte Werte → Bedarf cap.* (oder ausdrücklich außerhalb der 3.0-Prüfung)
  *   geplante Methode  Variante: handlungen = F03, braucht = F15/F40 nach Tabelle; dazu jeder Bedarf, wegen dessen die
  *                     App in dieser Phase für eine Teilgruppe Hilfe oder Tausch antwortet

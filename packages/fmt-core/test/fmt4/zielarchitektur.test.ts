@@ -94,7 +94,7 @@ describe('FMT 4.1 Migrationsregister FMT 3', () => {
 describe('FMT 4.1 Typisierung 3.2.9 in den Profilen', () => {
   const QUELLE = 'fmt3:typisierung_3.2.9';
   const vokabular = new Map<string, Set<string>>(
-    lies('data/fmt3/typisierung/planungsinstrumente_3.2.9.json').vocabularies.map((v: { id: string; terms: { id: string }[] }) => [
+    lies('data/fmt4/vokabulare/planungsinstrumente.json').vocabularies.map((v: { id: string; terms: { id: string }[] }) => [
       v.id,
       new Set(v.terms.map((t) => t.id))
     ])

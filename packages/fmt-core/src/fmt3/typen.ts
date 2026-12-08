@@ -46,7 +46,7 @@ export interface Merkmal3 {
   [k: string]: unknown;
 }
 
-/** Datei merkmale_3.2.json. */
+/** Datei data/fmt4/uebergang/merkmale.json (Übergang bis Schritt 4). */
 export interface MerkmaleDatei {
   version: string;
   registry_sha256: string;
@@ -71,7 +71,7 @@ export interface SichtZuordnung {
   display_rule?: string;
 }
 
-/** Datei sichten_3.2.json. */
+/** Datei data/fmt4/uebergang/sichten.json (Übergang bis Schritt 4). */
 export interface Sichten {
   version: string;
   views: Record<SichtId, Sicht>;
@@ -112,7 +112,7 @@ export interface TypVokabular {
   [k: string]: unknown;
 }
 
-/** Ein Vokabular (vokabulare/<id>_<version>.json); 54 Stück, wie im Register vokabulare_3.2.json. */
+/** Ein Vokabular (data/fmt4/vokabulare/<id>.json); 54 Stück, wie im Register register.json. */
 export interface Vokabular {
   id: string;
   version: string;
@@ -125,7 +125,7 @@ export interface Vokabular {
   [k: string]: unknown;
 }
 
-/** Wertebereiche des Eingabevertrags (eingabevokabulare_3.0.json). */
+/** Wertebereiche des Eingabevertrags (data/fmt4/vokabulare/eingabevokabulare.json). */
 export interface Eingabevokabulare {
   id: string;
   version: string;
@@ -356,7 +356,7 @@ export interface EingabeKategorie {
   [k: string]: unknown;
 }
 
-/** Eingabevertrag (regeln/eingabevertrag_3.0.json). */
+/** Eingabevertrag (data/fmt4/suche/vertrag.json). */
 export interface Eingabevertrag {
   id: string;
   version: string;
@@ -369,7 +369,7 @@ export interface Eingabevertrag {
   [k: string]: unknown;
 }
 
-/** Verbindliche Oberflächentexte (regeln/ui_texte_3.1.json). */
+/** Verbindliche Oberflächentexte (data/fmt4/regeln/texte.json). */
 export interface UiTexte {
   id: string;
   version: string;
@@ -419,7 +419,7 @@ export interface BrauchtRegel {
 }
 
 /**
- * data/fmt3/regeln/teilgruppen_bedarf.json: Zuordnung zwischen der vorhandenen Binnendifferenzierung der App und der
+ * data/fmt4/regeln/teilgruppen-bedarf.json: Zuordnung zwischen der vorhandenen Binnendifferenzierung der App und der
  * Prüfung der Binnendifferenzierung in FMT 3.0 (D7). App-eigene Datei, Setzung der App-Umsetzung, ungeprüft.
  */
 export interface TeilgruppenBedarfTabelle {
@@ -502,16 +502,18 @@ export interface TypisierungDaten {
 }
 
 export interface Fmt3Data {
-  /** Paketversion (data/fmt3/VERSION). */
+  /** Stand der FMT-3-Anzeige (data/fmt4/uebergang/stand.json, bis Schritt 4 „3.2.9“). */
   version: string;
-  /** Prüfsumme des Referenzpakets (data/fmt3/REFERENZ.sha256, Übergabe Schritt 8). */
-  referenzSha256: string;
+  /** Prüfsumme des Referenzpakets (Archiv data/fmt3/REFERENZ.sha256); entfällt mit der Umstellung auf die Profile. */
+  referenzSha256?: string;
   merkmale: Merkmal3[];
-  merkmaleRegisterSha256: string;
+  /** entfällt mit der Umstellung auf die Profile */
+  merkmaleRegisterSha256?: string;
   sichten: Sichten;
-  /** Die 36 Vokabulare, sortiert nach Kennung. */
+  /** Die 54 Vokabulare (data/fmt4/vokabulare), sortiert nach Kennung. */
   vokabulare: Vokabular[];
-  vokabulareRegisterSha256: string;
+  /** entfällt mit der Umstellung auf die Profile */
+  vokabulareRegisterSha256?: string;
   eingabevokabulare: Eingabevokabulare;
   eingabevertrag: Eingabevertrag;
   uiTexte: UiTexte;
@@ -530,13 +532,14 @@ export interface Fmt3Data {
   taxonomie: { kennungenHistorie: Regeldatei; kompatibilitaet: Regeldatei };
   /** Suche 3.2.8: Ergänzung des Eingabevertrags (Lernort, Zweck, feine Handlungen, Rangfolge) und Merkmalsbestand. */
   suche32?: { vertragErgaenzung: Regeldatei; merkmaleInDerSuche: Regeldatei };
-  /** JSON-Schemas des Pakets, nach Dateiname. */
+  /** JSON-Schemas der Suche und der Anzeige unter ihrem bisherigen Dateinamen (data/fmt4/suche/schemas, uebergang/schemas). */
   schemas: Record<string, Record<string, unknown>>;
-  kopf: MethodendatenbankKopf;
+  /** Kopf der gelieferten Methodendatenbank (Archiv); entfällt mit der Umstellung auf die Profile. */
+  kopf?: MethodendatenbankKopf;
   /** Die 314 gelieferten Methoden in der Reihenfolge des Kopfs; aufgegangene tragen `aufgegangenIn`. */
   methoden: Methode3[];
   altwerte: Altwerte;
-  /** Die sieben Beispielanfragen des Pakets mit Referenzantwort (data/fmt3/beispiele), sortiert nach Dateiname. */
+  /** Die sieben Beispielanfragen mit Referenzantwort (data/fmt4/suche/beispiele), sortiert nach Dateiname. */
   beispiele: Fmt3Beispiel[];
   /** Kuration für den Modus kuratiert (data/fmt3/kuratiert.json), nur wenn die Datei existiert. */
   kuratiert?: { katalogrevision: number | null; assertions: Fmt3Kurationsaussage[] };

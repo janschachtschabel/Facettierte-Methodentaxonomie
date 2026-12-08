@@ -42,7 +42,7 @@ const PFADE = {
   sucheBeispiele: path.join(DATA, 'fmt3', 'suche', 'beispiele'),
   szenarien: [path.join(DATA, 'fmt3', 'regeln', 'szenarien_3.2.json'), path.join(DATA, 'fmt3', 'regeln', 'szenarien100_3.2.json')],
   abnahmefaelle: path.join(DATA, 'fmt3', 'regeln', 'abnahmefaelle_komposition_3.1.json'),
-  differenzierungFaelle: path.join(DATA, 'fmt3', 'regeln', 'differenzierung_faelle_3.0.json')
+  differenzierungFaelle: path.join(DATA, 'fmt4', 'regeln', 'differenzierung-faelle.json')
 };
 
 const lies = <T,>(p: string): T => JSON.parse(fs.readFileSync(p, 'utf8')) as T;

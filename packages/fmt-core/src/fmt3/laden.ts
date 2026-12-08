@@ -1,5 +1,5 @@
 /**
- * Lädt die FMT-3.0-Daten aus data/fmt3 (node:fs, analog load-data.ts) und baut das Bündel für die Web-App.
+ * Lädt die Engine-Daten der FMT-3-Schicht (node:fs, analog load-data.ts) und baut das Bündel für die Web-App.
  * Nicht im Browser-Einstieg von @fmt/core (Namensraum fmt3), sondern über `@fmt/core/fmt3-laden`, wie `@fmt/core/load-data`.
  */
 import fs from 'node:fs';
@@ -28,21 +28,120 @@ import type {
 /** Schemata aus data/vocab.json, deren Werte FMT 3.0 als Altwerte (F47) oder Reichweite (F46) aufbewahrt. */
 export const ALTWERT_SCHEMATA = ['lernfunktion', 'engagement', 'weltbezug', 'anleitung', 'interaktion', 'reichweite', 'raumbedarf'] as const;
 
+/** Was nicht Methodendaten ist: Vokabulare, Suchvertrag, Regeln, Texte, Beispiele und die Übergangsdaten der Anzeige. */
+export type Fmt3Statisch = Omit<
+  Fmt3Data,
+  'methoden' | 'typisierung' | 'kuratiert' | 'kopf' | 'referenzSha256' | 'merkmaleRegisterSha256' | 'vokabulareRegisterSha256'
+> & {
+  /** Vokabulare und Entscheidungsregel der Typisierung (data/fmt4/vokabulare/planungsinstrumente.json). */
+  typVokabulare: Pick<TypisierungDaten, 'label_de' | 'alt_labels_de' | 'entscheidungsregel' | 'felder' | 'vokabulare'>;
+};
+
+/** Schemas der Suche (data/fmt4/suche/schemas) und der Anzeige (data/fmt4/uebergang/schemas) unter ihren bisherigen Schlüsseln. */
+const SCHEMAS: Record<string, string> = {
+  'antwort_3.0.schema.json': 'suche/schemas/antwort.schema.json',
+  'eingabe_3.0.schema.json': 'suche/schemas/eingabe.schema.json',
+  'fehler_3.0.schema.json': 'suche/schemas/fehler.schema.json',
+  'suche_antwort_3.2.8.schema.json': 'suche/schemas/suche-antwort.schema.json',
+  'suche_eingabe_3.2.8.schema.json': 'suche/schemas/suche-eingabe.schema.json',
+  'document_3.0.schema.json': 'uebergang/schemas/dokument.schema.json'
+};
+
 /**
- * Liest alles aus `<dataDir>/fmt3` (Taxonomie, Vokabulare, Regeln, Katalog, Schemas, Methodendatenbank) und die Labels der
- * 2.1-Altwerte aus `<dataDir>/vocab.json`. `dataDir` ist das Datenverzeichnis des Repos (data/).
+ * Liest alles außer den Methodendaten aus `<dataDir>/fmt4` (vokabulare/, suche/, regeln/, uebergang/) und die Labels der
+ * 2.1-Altwerte aus `<dataDir>/vocab.json`. Kein Zugriff auf `<dataDir>/fmt3`.
+ */
+export function ladeFmt3Statisch(dataDir: string): Fmt3Statisch {
+  const basis = path.join(dataDir, 'fmt4');
+  const lies = <T>(rel: string): T => JSON.parse(fs.readFileSync(path.join(basis, rel), 'utf8')) as T;
+
+  const merkmale = lies<MerkmaleDatei>('uebergang/merkmale.json');
+  const register = lies<{ vocabularies: { id: string; datei: string }[] }>('vokabulare/register.json');
+  const vokabulare = register.vocabularies.map((v) => lies<Vokabular>(`vokabulare/${v.datei}`)).sort((a, b) => a.id.localeCompare(b.id));
+  const schemas = Object.fromEntries(Object.entries(SCHEMAS).sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0)).map(([k, rel]) => [k, lies<Record<string, unknown>>(rel)]));
+
+  const vocab = JSON.parse(fs.readFileSync(path.join(dataDir, 'vocab.json'), 'utf8')) as {
+    schemes: { id: string; titel: string; werte?: { id: string; label: string }[]; gruppen?: { werte: { id: string; label: string }[] }[] }[];
+  };
+  const altwerte: Altwerte = {};
+  for (const id of ALTWERT_SCHEMATA) {
+    const s = vocab.schemes.find((x) => x.id === id);
+    if (!s) throw new Error(`vocab.json: Schema ${id} fehlt`);
+    altwerte[id] = { titel: s.titel, werte: Object.fromEntries((s.werte || (s.gruppen || []).flatMap((g) => g.werte)).map((w) => [w.id, w.label])) };
+  }
+
+  const beispielOrdner = path.join(basis, 'suche', 'beispiele');
+  const beispiele: Fmt3Beispiel[] = fs
+    .readdirSync(beispielOrdner)
+    .filter((f) => f.endsWith('.eingabe.json'))
+    .sort()
+    .map((f) => {
+      const name = f.slice(0, -'.eingabe.json'.length);
+      const eingabe = lies<Record<string, unknown>>(`suche/beispiele/${f}`);
+      return { id: String(eingabe.id), name, eingabe, antwort: lies<Record<string, unknown>>(`suche/beispiele/${name}.antwort.json`) };
+    });
+
+  const typ = lies<{
+    label_de: string;
+    alt_labels_de?: string[];
+    entscheidungsregel?: string[];
+    felder?: Record<string, string>;
+    vocabularies: TypVokabular[];
+  }>('vokabulare/planungsinstrumente.json');
+
+  return {
+    version: lies<{ version: string }>('uebergang/stand.json').version,
+    merkmale: merkmale.attributes,
+    sichten: lies<Sichten>('uebergang/sichten.json'),
+    vokabulare,
+    eingabevokabulare: lies<Eingabevokabulare>('vokabulare/eingabevokabulare.json'),
+    eingabevertrag: lies<Eingabevertrag>('suche/vertrag.json'),
+    uiTexte: lies<UiTexte>('regeln/texte.json'),
+    regeln: {
+      suche: lies<Regeldatei>('regeln/suche.json'),
+      projektion: lies<Regeldatei>('regeln/projektion.json'),
+      baukasten: lies<Regeldatei>('regeln/ablaufpruefung.json'),
+      differenzierungFaelle: lies<Regeldatei>('regeln/differenzierung-faelle.json'),
+      konformitaet: lies<Regeldatei>('regeln/konformitaet.json'),
+      gegenproben: lies<Regeldatei>('regeln/gegenproben.json'),
+      kuration: lies<Regeldatei>('regeln/kuration.json'),
+      teilgruppenBedarf: lies<TeilgruppenBedarfTabelle>('regeln/teilgruppen-bedarf.json')
+    },
+    katalog: {
+      datenkorrekturen: lies<Regeldatei>('uebergang/datenkorrekturen.json'),
+      katalogstand: lies<Regeldatei>('uebergang/katalogstand.json')
+    },
+    taxonomie: {
+      kennungenHistorie: lies<Regeldatei>('uebergang/kennungen-historie.json'),
+      kompatibilitaet: lies<Regeldatei>('uebergang/kompatibilitaet.json')
+    },
+    suche32: {
+      vertragErgaenzung: lies<Regeldatei>('suche/vertrag-ergaenzung.json'),
+      merkmaleInDerSuche: lies<Regeldatei>('suche/merkmale-in-der-suche.json')
+    },
+    schemas,
+    altwerte,
+    beispiele,
+    typVokabulare: {
+      label_de: typ.label_de,
+      alt_labels_de: typ.alt_labels_de ?? [],
+      entscheidungsregel: typ.entscheidungsregel ?? [],
+      felder: typ.felder ?? {},
+      vokabulare: typ.vocabularies
+    }
+  };
+}
+
+/**
+ * Engine-Daten der FMT-3-Schicht: Statisches über `ladeFmt3Statisch` (data/fmt4), Methoden, Kopf und Zuordnung der
+ * Typisierung noch aus `<dataDir>/fmt3` (bis zur Umstellung auf die 4.1-Profile). `dataDir` ist das Datenverzeichnis (data/).
  */
 export function loadFmt3Data(dataDir: string): Fmt3Data {
   const basis = path.join(dataDir, 'fmt3');
   const lies = <T>(rel: string): T => JSON.parse(fs.readFileSync(path.join(basis, rel), 'utf8')) as T;
   const text = (rel: string) => fs.readFileSync(path.join(basis, rel), 'utf8');
+  const { typVokabulare, ...statisch } = ladeFmt3Statisch(dataDir);
 
-  const merkmale = lies<MerkmaleDatei>('taxonomie/merkmale_3.2.json');
-  // Register 3.2: 54 Vokabulare; die Datei eines Vokabulars trägt seine Version (3.0, 3.1 oder 3.2) im Namen.
-  const register = lies<{ registry_sha256: string; vocabularies: { id: string; version: string }[] }>('vokabulare/vokabulare_3.2.json');
-  const vokabulare = register.vocabularies
-    .map((v) => lies<Vokabular>(`vokabulare/${v.id}_${v.version.split('.').slice(0, 2).join('.')}.json`))
-    .sort((a, b) => a.id.localeCompare(b.id));
   const kopf = lies<MethodendatenbankKopf>('methodendatenbank.kopf.json');
   // Methoden, deren Kennung in data/weiterleitungen.json steht, sind in einer anderen aufgegangen (Zusammenführungen):
   // Die gelieferten Dateien bleiben unverändert (Prüfsumme der Lieferung), der Lader markiert sie.
@@ -68,109 +167,29 @@ export function loadFmt3Data(dataDir: string): Fmt3Data {
       methoden.push(Object.hasOwn(weiterleitungen, k) ? { ...m, aufgegangenIn: resolveKennung(k, weiterleitungen) } : m);
     }
   }
-  const schemas = Object.fromEntries(
-    fs
-      .readdirSync(path.join(basis, 'schemas'))
-      .filter((f) => f.endsWith('.json'))
-      .sort()
-      .map((f) => [f, lies<Record<string, unknown>>(`schemas/${f}`)])
-  );
-
-  const vocab = JSON.parse(fs.readFileSync(path.join(dataDir, 'vocab.json'), 'utf8')) as {
-    schemes: { id: string; titel: string; werte?: { id: string; label: string }[]; gruppen?: { werte: { id: string; label: string }[] }[] }[];
-  };
-  const altwerte: Altwerte = {};
-  for (const id of ALTWERT_SCHEMATA) {
-    const s = vocab.schemes.find((x) => x.id === id);
-    if (!s) throw new Error(`vocab.json: Schema ${id} fehlt`);
-    altwerte[id] = { titel: s.titel, werte: Object.fromEntries((s.werte || (s.gruppen || []).flatMap((g) => g.werte)).map((w) => [w.id, w.label])) };
-  }
-
-  const beispiele: Fmt3Beispiel[] = fs
-    .readdirSync(path.join(basis, 'beispiele'))
-    .filter((f) => f.endsWith('.eingabe.json'))
-    .sort()
-    .map((f) => {
-      const name = f.slice(0, -'.eingabe.json'.length);
-      const eingabe = lies<Record<string, unknown>>(`beispiele/${f}`);
-      return { id: String(eingabe.id), name, eingabe, antwort: lies<Record<string, unknown>>(`beispiele/${name}.antwort.json`) };
-    });
-  const typisierung = ladeTypisierung(basis);
+  const typisierung = ladeTypisierung(basis, typVokabulare);
   const kurationsPfad = path.join(basis, 'kuratiert.json');
   const kuratiertRoh = fs.existsSync(kurationsPfad) ? lies<Partial<NonNullable<Fmt3Data['kuratiert']>>>('kuratiert.json') : undefined;
 
   return {
-    version: text('VERSION').trim(),
+    ...statisch,
     referenzSha256: text('REFERENZ.sha256').trim().split(/\s+/)[0],
-    merkmale: merkmale.attributes,
-    merkmaleRegisterSha256: merkmale.registry_sha256,
-    sichten: lies<Sichten>('taxonomie/sichten_3.2.json'),
-    vokabulare,
-    vokabulareRegisterSha256: register.registry_sha256,
-    eingabevokabulare: lies<Eingabevokabulare>('vokabulare/eingabevokabulare_3.0.json'),
-    eingabevertrag: lies<Eingabevertrag>('regeln/eingabevertrag_3.0.json'),
-    uiTexte: lies<UiTexte>('regeln/ui_texte_3.1.json'),
-    regeln: {
-      suche: lies<Regeldatei>('regeln/suche_regeln_3.0.json'),
-      projektion: lies<Regeldatei>('regeln/projektion_3.0.json'),
-      baukasten: lies<Regeldatei>('regeln/baukasten_regeln_3.1.json'),
-      differenzierungFaelle: lies<Regeldatei>('regeln/differenzierung_faelle_3.0.json'),
-      konformitaet: lies<Regeldatei>('regeln/konformitaet_3.2.json'),
-      gegenproben: lies<Regeldatei>('regeln/gegenproben_3.0.json'),
-      kuration: lies<Regeldatei>('regeln/kurationsregeln_3.0.json'),
-      teilgruppenBedarf: lies<TeilgruppenBedarfTabelle>('regeln/teilgruppen_bedarf.json')
-    },
-    katalog: {
-      datenkorrekturen: lies<Regeldatei>('katalog/datenkorrekturen_3.0.json'),
-      katalogstand: lies<Regeldatei>('katalog/katalogstand_3.0.json')
-    },
-    taxonomie: {
-      kennungenHistorie: lies<Regeldatei>('taxonomie/kennungen_historie_3.0.json'),
-      kompatibilitaet: lies<Regeldatei>('taxonomie/kompatibilitaet_3.2.json')
-    },
-    suche32: {
-      vertragErgaenzung: lies<Regeldatei>('suche/vertrag_3.2_ergaenzung_3.2.6.json'),
-      merkmaleInDerSuche: lies<Regeldatei>('suche/merkmale_in_der_suche_3.2.8.json')
-    },
-    schemas,
     kopf,
     methoden,
-    altwerte,
-    beispiele,
     ...(typisierung ? { typisierung } : {}),
     ...(kuratiertRoh ? { kuratiert: { katalogrevision: kuratiertRoh.katalogrevision ?? null, assertions: kuratiertRoh.assertions ?? [] } } : {})
   };
 }
 
 /**
- * Typisierung der Planungsinstrumente 3.2.9 aus `<fmt3>/typisierung`: Vokabulare und Entscheidungsregel
- * (planungsinstrumente_3.2.9.json) und die Zuordnung der Methoden (typisierung_3.2.9.json). Ohne die Dateien: undefined.
+ * Typisierung der Planungsinstrumente 3.2.9: Vokabulare aus data/fmt4 (`typVokabulare`), Zuordnung der Methoden aus
+ * `<fmt3>/typisierung/typisierung_3.2.9.json`. Ohne die Datei: undefined.
  */
-function ladeTypisierung(basis: string): TypisierungDaten | undefined {
-  const ordner = path.join(basis, 'typisierung');
-  const vokPfad = path.join(ordner, 'planungsinstrumente_3.2.9.json');
-  const datPfad = path.join(ordner, 'typisierung_3.2.9.json');
-  if (!fs.existsSync(vokPfad) || !fs.existsSync(datPfad)) return undefined;
-  const vok = JSON.parse(fs.readFileSync(vokPfad, 'utf8')) as {
-    version: string;
-    label_de: string;
-    alt_labels_de?: string[];
-    entscheidungsregel?: string[];
-    felder?: Record<string, string>;
-    vocabularies: TypVokabular[];
-  };
+function ladeTypisierung(basis: string, vok: Fmt3Statisch['typVokabulare']): TypisierungDaten | undefined {
+  const datPfad = path.join(basis, 'typisierung', 'typisierung_3.2.9.json');
+  if (!fs.existsSync(datPfad)) return undefined;
   const dat = JSON.parse(fs.readFileSync(datPfad, 'utf8')) as { version: string; stand: string; review: string; methoden: Record<string, Typisierung3> };
-  return {
-    version: dat.version,
-    stand: dat.stand,
-    review: dat.review,
-    label_de: vok.label_de,
-    alt_labels_de: vok.alt_labels_de ?? [],
-    entscheidungsregel: vok.entscheidungsregel ?? [],
-    felder: vok.felder ?? {},
-    vokabulare: vok.vocabularies,
-    methoden: dat.methoden
-  };
+  return { version: dat.version, stand: dat.stand, review: dat.review, ...vok, methoden: dat.methoden };
 }
 
 /**

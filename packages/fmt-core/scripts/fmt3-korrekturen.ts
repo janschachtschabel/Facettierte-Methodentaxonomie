@@ -66,7 +66,7 @@ export function wendeKorrekturAn(b: Eintrag, k: Datenkorrektur): Eintrag {
 
 /** Wendet alle Korrekturen auf data/bausteine an und gibt je Korrektur den Zustand vor dem Lauf zurück. */
 export function uebernehmeKorrekturen(dataDir: string = DATA): Record<number, KorrekturZustand> {
-  const { korrekturen } = JSON.parse(fs.readFileSync(path.join(dataDir, 'fmt3', 'katalog', 'datenkorrekturen_3.0.json'), 'utf8')) as {
+  const { korrekturen } = JSON.parse(fs.readFileSync(path.join(dataDir, 'fmt4', 'uebergang', 'datenkorrekturen.json'), 'utf8')) as {
     korrekturen: Datenkorrektur[];
   };
   const zustand: Record<number, KorrekturZustand> = {};

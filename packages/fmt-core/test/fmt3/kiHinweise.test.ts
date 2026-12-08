@@ -7,7 +7,7 @@ import { fmt3 } from '../../src/index.js';
 // Hinweise an KI-Clients für FMT 3.0 (D6, D9): Inhalt und Sprachregeln aus ui_texte_3.1.json.
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
-const UI = JSON.parse(fs.readFileSync(path.resolve(HIER, '..', '..', '..', '..', 'data', 'fmt3', 'regeln', 'ui_texte_3.1.json'), 'utf8')) as {
+const UI = JSON.parse(fs.readFileSync(path.resolve(HIER, '..', '..', '..', '..', 'data', 'fmt4', 'regeln', 'texte.json'), 'utf8')) as {
   verbotene_wendungen: string[];
   erlaubte_ausnahmen: string[];
   nicht_gestuetzt_verboten: string[];

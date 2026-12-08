@@ -90,8 +90,8 @@ describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
     expect(F3.sichten.assignments.length).toBe(55);
   });
 
-  it('54 Vokabulare wie im Register 3.2', () => {
-    const register = JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'vokabulare', 'vokabulare_3.2.json'), 'utf8')) as {
+  it('54 Vokabulare wie im Register', () => {
+    const register = JSON.parse(fs.readFileSync(path.join(DATA, 'fmt4', 'vokabulare', 'register.json'), 'utf8')) as {
       vocabularies: { id: string }[];
     };
     expect(F3.vokabulare.length).toBe(54);

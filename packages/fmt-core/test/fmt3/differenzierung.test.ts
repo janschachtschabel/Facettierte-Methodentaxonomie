@@ -18,7 +18,7 @@ const HIER = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HIER, '..', '..', '..', '..');
 const lies = (p: string) => JSON.parse(fs.readFileSync(p, 'utf-8'));
 const begriffe = (vid: string): string[] =>
-  lies(path.join(ROOT, 'data', 'fmt3', 'vokabulare', `${vid}_3.0.json`)).terms.map((t: { id: string }) => t.id);
+  lies(path.join(ROOT, 'data', 'fmt4', 'vokabulare', `${vid}.json`)).terms.map((t: { id: string }) => t.id);
 
 const AKTIONEN = begriffe('actions');
 const FAEHIGKEITEN = begriffe('capabilities');
@@ -34,7 +34,7 @@ interface Fall {
   erwartung?: unknown;
   erwartung_fehler?: string;
 }
-const FAELLE: Fall[] = lies(path.join(ROOT, 'data', 'fmt3', 'regeln', 'differenzierung_faelle_3.0.json')).faelle;
+const FAELLE: Fall[] = lies(path.join(ROOT, 'data', 'fmt4', 'regeln', 'differenzierung-faelle.json')).faelle;
 const GOLD: {
   faelle: { id: string; ergebnis?: DiffErgebnis; fehler?: string }[];
   zusatz: { id: string; fall: string; eingabe: Fall; ergebnis?: DiffErgebnis; fehler?: string }[];

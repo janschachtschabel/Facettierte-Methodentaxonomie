@@ -7,7 +7,7 @@ import { buildApp } from '../src/app.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DIST_DATA = path.join(ROOT, 'dist-data');
-const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'fmt3', rel), 'utf8'));
+const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', rel), 'utf8'));
 
 describe('REST /api/v3: statische 3.0-Endpunkte', () => {
   let app: FastifyInstance;
@@ -73,15 +73,15 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
   it('GET /api/v3/vertrag liefert den Eingabevertrag', async () => {
     const r = await get('/api/v3/vertrag');
     expect(r.statusCode).toBe(200);
-    expect(r.json()).toEqual(roh('regeln/eingabevertrag_3.0.json'));
+    expect(r.json()).toEqual(roh('fmt4/suche/vertrag.json'));
   });
 
   it('GET /api/v3/merkmale und /api/v3/sichten', async () => {
     const m = (await get('/api/v3/merkmale')).json();
-    expect(m.map((x: { id: string }) => x.id)).toEqual(roh('taxonomie/merkmale_3.2.json').attributes.map((x: { id: string }) => x.id));
+    expect(m.map((x: { id: string }) => x.id)).toEqual(roh('fmt4/uebergang/merkmale.json').attributes.map((x: { id: string }) => x.id));
     expect(m[13]).toMatchObject({ id: 'F14', label_de: 'Anzahl der bezeichneten Menge' });
     const s = (await get('/api/v3/sichten')).json();
-    expect(s).toEqual(roh('taxonomie/sichten_3.2.json'));
+    expect(s).toEqual(roh('fmt4/uebergang/sichten.json'));
   });
 
   it('GET /api/v3/vokabulare: Kennungen mit Label; /api/v3/vokabulare/:id ganz; 404 bei unbekannter Kennung', async () => {
@@ -94,14 +94,14 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     });
     const actions = await get('/api/v3/vokabulare/actions');
     expect(actions.statusCode).toBe(200);
-    expect(actions.json()).toEqual(roh('vokabulare/actions_3.0.json'));
+    expect(actions.json()).toEqual(roh('fmt4/vokabulare/actions.json'));
     const fehlt = await get('/api/v3/vokabulare/gibtsnicht');
     expect(fehlt.statusCode).toBe(404);
     expect(fehlt.json().fehler).toMatch(/gibtsnicht/);
   });
 
   it('GET /api/v3/texte liefert die Oberflächentexte', async () => {
-    expect((await get('/api/v3/texte')).json()).toEqual(roh('regeln/ui_texte_3.1.json'));
+    expect((await get('/api/v3/texte')).json()).toEqual(roh('fmt4/regeln/texte.json'));
   });
 
   it('GET /api/v3/methoden: Liste mit Kennung, Name, Suchfähigkeit, Lernhandlungen und Zahlen', async () => {
@@ -113,7 +113,7 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     expect(liste.length).toBe(345);
     for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode', 'simulationsspiel-digital']) expect(liste.some((x: { kennung: string }) => x.kennung === k), k).toBe(false);
     const pf = liste.find((x: { kennung: string }) => x.kennung === 'productive-failure');
-    const datei = roh('methoden/productive-failure.json');
+    const datei = roh('fmt3/methoden/productive-failure.json');
     expect(pf).toEqual({
       kennung: 'productive-failure',
       name: 'Productive Failure',
@@ -144,7 +144,7 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
   it('GET /api/v3/methoden/:kennung: ganze 3.0-Datei, frühere Kennung aufgelöst, sonst 404', async () => {
     const r = await get('/api/v3/methoden/ki-tutor');
     expect(r.statusCode).toBe(200);
-    expect(r.json()).toEqual(roh('methoden/ki-tutor.json'));
+    expect(r.json()).toEqual(roh('fmt3/methoden/ki-tutor.json'));
     // Frühere Kennung (data/weiterleitungen.json) führt zur aktuellen Methode.
     const alt = await get('/api/v3/methoden/dreischritt-interview');
     expect(alt.statusCode).toBe(200);

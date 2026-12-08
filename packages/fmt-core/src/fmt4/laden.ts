@@ -65,14 +65,11 @@ function crosswalkVokabular(dataDir: string, datei: string): Vokabular {
 }
 
 /**
- * FMT-3-Vokabulare, die das Register noch nennt (Handlungen, Hilfen, Lösungsweg, Evidenzmethode, Typisierung 3.2.9).
- * Die einzige Stelle, die in PR 2 noch aus data/fmt3 liest; mit dem Umzug (PR 3) ändert sich nur der Pfad hier.
- * `datei` mit Ordner (typisierung/…) liegt unter data/fmt3, sonst unter data/fmt3/vokabulare; `vokabular` wählt ein
- * Vokabular einer Sammeldatei (`vocabularies`).
+ * Vokabulardateien, die das Register nennt (Handlungen, Hilfen, Lösungsweg, Evidenzmethode, Typisierung): `datei` liegt
+ * unter data/fmt4/vokabulare; `vokabular` wählt ein Vokabular einer Sammeldatei (`vocabularies`).
  */
-function fmt3Vokabular(dataDir: string, datei: string, vokabular?: string): Vokabular {
-  const basis = path.join(dataDir, 'fmt3');
-  const j = lies(datei.includes('/') ? path.join(basis, datei) : path.join(basis, 'vokabulare', datei));
+function dateiVokabular(dataDir: string, datei: string, vokabular?: string): Vokabular {
+  const j = lies(path.join(dataDir, 'fmt4', 'vokabulare', datei));
   const v = vokabular ? (j.vocabularies as Json[]).find((x) => x.id === vokabular) : j;
   if (!v) throw new Error(`FMT 4.1: Vokabular ${vokabular} fehlt in ${datei}`);
   const alias = (a: unknown): string | undefined => (typeof a === 'string' ? a : (a as Json | null)?.label_de);
@@ -130,7 +127,7 @@ function ablaufmusterVokabular(basis: string): Vokabular {
 
 /**
  * Liest `<dataDir>/fmt4` (Facettenregister mit Anfragevertrag, Methodenprofile, Ablaufmuster) und alle Vokabulare:
- * jedes Schema von data/vocab.json mit seinen Gruppen, dazu die Crosswalk- und FMT-3-Dateien, die das Register nennt.
+ * jedes Schema von data/vocab.json mit seinen Gruppen, dazu die Crosswalk- und Vokabulardateien, die das Register nennt.
  */
 export function loadFmt4Data(dataDir: string): Fmt4Data {
   const basis = path.join(dataDir, 'fmt4');
@@ -154,8 +151,8 @@ export function loadFmt4Data(dataDir: string): Fmt4Data {
       if (!vok) throw new Error(`FMT 4.1: ${f.id} verweist auf unbekanntes Schema ${v.schema}${v.gruppe ? '/' + v.gruppe : ''}`);
     } else if (v.quelle === 'crosswalk') {
       vok = crosswalkVokabular(dataDir, v.datei);
-    } else if (v.quelle === 'fmt3') {
-      vok = fmt3Vokabular(dataDir, v.datei, v.vokabular);
+    } else if (v.quelle === 'datei') {
+      vok = dateiVokabular(dataDir, v.datei, v.vokabular);
     } else if (v.quelle === 'fmt4') {
       const werte = v.werte.map((code) => ({ code, label: code, altLabels: [], verweise: [] }));
       vok = { id: f.id, label: f.label, ...(f.definition ? { definition: f.definition } : {}), quelle: 'register', werte };

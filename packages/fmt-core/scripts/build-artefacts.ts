@@ -142,8 +142,8 @@ const VERWEIS_SKOS: Record<VerweisArt, string> = {
 
 /**
  * SKOS für ein Vokabular des FMT-4.1-Datenkerns, das nicht schon als Schema aus vocab.json ausgeliefert wird:
- * Gruppen eines Schemas (`agentenrolle/lehrkraftrolle`; Konzepte sind die des Schemas), Crosswalks, Vokabulare aus
- * data/fmt3, Typisierung, Registerwerte, Ablaufmuster und Steuerlisten der Anfrage. Schema-IRI
+ * Gruppen eines Schemas (`agentenrolle/lehrkraftrolle`; Konzepte sind die des Schemas), Crosswalks, Vokabulardateien unter
+ * data/fmt4/vokabulare, Typisierung, Registerwerte, Ablaufmuster und Steuerlisten der Anfrage. Schema-IRI
  * `<NS>vocab/<vokabularDatei(id)>/`.
  */
 export function fmt4VokabularTtl(D: FmtData, v: Vokabular): string {
@@ -853,7 +853,7 @@ export function buildAllArtefacts(rootDir: string) {
     weiterleitungen: D.weiterleitungen
   };
   write('catalog.bundle.json', json(bundle));
-  // FMT 3.0 (data/fmt3) für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.
+  // Engine-Daten der FMT-3-Schicht für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.
   write('fmt3.data.json', JSON.stringify(loadFmt3Data(dataDir)));
   // FMT 4.1 (data/fmt4: Facettenregister, Anfragevertrag, Profile, Vokabulare) für den Server, ebenso nur aus dist-data.
   write('fmt4.data.json', JSON.stringify(F4));
