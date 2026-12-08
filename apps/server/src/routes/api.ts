@@ -17,8 +17,10 @@ import {
   type SearchCriteria,
   type ZahlGrenze,
   ZAHL_GRENZEN,
-  fmt3
+  fmt3,
+  fmt4
 } from '@fmt/core';
+import { createHash } from 'node:crypto';
 import { differenzierungsMerkmale, merkmalsEntscheidungenFuerAnfrage, schemeValues, type CatalogStore } from '../catalog-store.js';
 import type { ServerConfig } from '../config.js';
 import { BYOK_PROVIDERS } from '../llm/client.js';
@@ -306,6 +308,23 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
       return v;
     }
   );
+  // Profilbündel der Web-App: aktive Aussagen und Vorschläge je Methode, Facetten mit W-Feldern und Klartext der Werte;
+  // die Web-App ordnet mit fmt4.profilAusBuendel nach W-Feldern. Einmal beim Start gebaut.
+  const profilBuendel = (() => {
+    const wFelder = store.bundle.wfelder.map((w) => ({ id: w.id, name: w.name, frage: w.frage }));
+    const inhalt = fmt4.profilBuendel(store.fmt4, wFelder);
+    const versionHash = createHash('sha256').update(JSON.stringify(inhalt)).digest('hex');
+    return { versionHash, json: JSON.stringify({ versionHash, ...inhalt }) };
+  })();
+  app.get('/api/profiles', async (req: FastifyRequest<{ Querystring: { v?: string } }>, reply) => {
+    const fest = typeof req.query?.v === 'string' && req.query.v === profilBuendel.versionHash;
+    reply.header('Cache-Control', fest ? 'public, max-age=31536000, immutable' : 'public, no-cache');
+    return reply.type('application/json; charset=utf-8').send(profilBuendel.json);
+  });
+  app.get('/api/profiles/version', async (_req, reply) => {
+    reply.header('Cache-Control', 'no-cache');
+    return { versionHash: profilBuendel.versionHash };
+  });
   const profile = new KennungIndex(store.fmt4.methoden.map((m) => [m.kennung, m] as const), store.bundle.weiterleitungen);
   app.get('/api/profiles/:kennung', async (req: FastifyRequest<{ Params: { kennung: string }; Querystring: { herkunft?: string } }>, reply) => {
     const m = profile.get(req.params.kennung);

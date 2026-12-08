@@ -162,6 +162,7 @@ export const SUCHE_ENDPUNKTE: Array<[string, ReactNode]> = [
     </>
   ],
   ['GET /api/facets', 'Das Facettenregister (Methoden- und Szenariofacetten) und der Anfragevertrag: welches Anfragefeld welche Facette trägt; mit ?herkunft=1 samt Herkunftsfeldern.'],
+  ['GET /api/profiles', 'Alle Methodenprofile kompakt: W-Felder, Facetten mit Klartext der Werte, aktive Aussagen und Vorschläge je Methode; mit ?v=<Hash> aus GET /api/profiles/version unveränderlich zwischenspeicherbar.'],
   ['GET /api/profiles/:kennung', 'Das Methodenprofil: Aussagen je Facette mit Prüfstand, Beschreibung, Ausführung und Quellen; mit ?herkunft=1 samt Herkunftsfeldern.'],
   [
     'POST /api/search',

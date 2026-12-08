@@ -171,8 +171,14 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
       '/api/catalog': { get: kurz('Katalogbündel (ETag; mit ?v=<Hash> unveränderlich)', { parameters: [abfrage('v', 'versionHash aus /api/meta')] }) },
       '/api/methods': { get: kurz('Methoden suchen und filtern (Parameter wie die Anfragefelder, dazu limit und offset)') },
       '/api/methods/{kennung}': { get: kurz('Eine Methode mit Einordnung', { parameters: [pfadParameter('kennung')] }) },
+      '/api/profiles': {
+        get: kurz('Alle Methodenprofile kompakt: W-Felder, Facetten mit Klartext der Werte, aktive Aussagen und Vorschläge je Methode (mit ?v=<Hash> unveränderlich)', {
+          parameters: [abfrage('v', 'versionHash aus /api/profiles/version')]
+        })
+      },
+      '/api/profiles/version': { get: kurz('versionHash des Profilbündels') },
       '/api/profiles/{kennung}': {
-        get: kurz('Methodenprofil FMT 4.1 (Aussagen je Facette, Beschreibung, Ausführung, Quellen)', {
+        get: kurz('Methodenprofil (Aussagen je Facette, Beschreibung, Ausführung, Quellen)', {
           parameters: [pfadParameter('kennung'), abfrage('herkunft', '1: mit Herkunftsfeldern (provenienz, kuration, $schema)')],
           responses: { ...ok('Profil'), '404': { description: 'unbekannte Methode', content: json(fehlerText) } }
         })
