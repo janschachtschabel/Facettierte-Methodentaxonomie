@@ -5,3 +5,4 @@
 export * from './typen.js';
 export * from './vokabular.js';
 export * from './anzeige.js';
+export * from './muster.js';
