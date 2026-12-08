@@ -46,3 +46,61 @@ export const ALTE_SPRUNGMARKEN: Record<string, string> = { sichten: 'w-felder', 
 export function neueSprungmarke(hash: string): string | undefined {
   return ALTE_SPRUNGMARKEN[hash.replace(/^#/, '')];
 }
+
+/** Eine echte Aussage aus den Profilen für die Anatomie-Grafik der Systematik. */
+export interface AussageBeispiel {
+  methode: string;
+  facetteId: string;
+  facetteLabel: string;
+  wFelder: string[];
+  wert: string;
+  /** Gespeicherter Wert, wie er im Profil steht. */
+  roh: unknown;
+  rolle?: string;
+  kraft?: string;
+  aussageart?: string;
+  werttyp?: string;
+  vorschlag: boolean;
+}
+
+/**
+ * Wählt eine harte Bedingung mit Begriff als Wert, bevorzugt am Gruppenpuzzle (in jedem Kollegium bekannt); sonst die erste
+ * harte Bedingung, sonst die erste Aussage überhaupt. Der Klartext des Werts kommt aus dem Bündel.
+ */
+export function aussageBeispiel(b: fmt4.ProfilBuendel, bevorzugt = 'gruppenpuzzle'): AussageBeispiel | undefined {
+  const kandidaten = [...b.methoden].sort((x, y) => Number(y.kennung === bevorzugt) - Number(x.kennung === bevorzugt));
+  const art = (m: (typeof b.methoden)[number], a: fmt4.BuendelAussage) => {
+    const f = b.facetten[a[0]];
+    return { f, rolle: a[2]?.r ?? f.rolle, kraft: a[2]?.k };
+  };
+  let treffer: { m: (typeof b.methoden)[number]; a: fmt4.BuendelAussage } | undefined;
+  for (const m of kandidaten) {
+    const a = m.a.find((x) => {
+      const { f, rolle, kraft } = art(m, x);
+      return rolle === 'bedingung' && kraft === 'hart' && typeof x[1] === 'string' && f.werttyp === 'code';
+    });
+    if (a) {
+      treffer = { m, a };
+      break;
+    }
+  }
+  treffer ??= kandidaten.flatMap((m) => m.a.map((a) => ({ m, a }))).find(Boolean);
+  if (!treffer) return undefined;
+  const { m, a } = treffer;
+  const { f, rolle, kraft } = art(m, a);
+  const roh = a[1];
+  const wert = typeof roh === 'string' ? (f.werte?.[roh] ?? roh) : typeof roh === 'boolean' ? (roh ? 'ja' : 'nein') : JSON.stringify(roh);
+  return {
+    methode: m.name,
+    facetteId: f.id,
+    facetteLabel: f.label,
+    wFelder: f.w_felder,
+    wert,
+    roh,
+    ...(rolle ? { rolle } : {}),
+    ...(kraft ? { kraft } : {}),
+    ...(f.aussageart ? { aussageart: f.aussageart } : {}),
+    ...(f.werttyp ? { werttyp: f.werttyp } : {}),
+    vorschlag: Boolean(a[2]?.v)
+  };
+}

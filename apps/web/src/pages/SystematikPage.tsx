@@ -7,9 +7,13 @@ import { VertraegeGrafik, type VertraegeDaten } from '../components/suchkern/gra
 import { ZusageklasseGrafik, type ZusageklasseDaten } from '../components/suchkern/grafik/ZusageklasseGrafik.js';
 import { DifferenzierungGrafik, type DifferenzierungDaten } from '../components/suchkern/grafik/DifferenzierungGrafik.js';
 import { SuchfaehigkeitBalken } from '../components/suchkern/grafik/BestandGrafik.js';
+import { GesamtbildGrafik } from '../components/suchkern/grafik/GesamtbildGrafik.js';
+import { AussageGrafik, type AussageGrafikDaten, type AussageTeil } from '../components/suchkern/grafik/AussageGrafik.js';
+import { TaxonomieUebersicht, type WFeldPlanung } from '../components/profil/TaxonomieUebersicht.js';
+import { AUSSAGEART_KLARTEXT, ROLLE_KLARTEXT, WERTTYP_KLARTEXT } from '../components/profil/klartext.js';
 import { WFelderUebersicht } from '../components/profil/WFelderUebersicht.js';
 import { FacettenTabelle } from '../components/profil/FacettenTabelle.js';
-import { profilBestand, neueSprungmarke, type ProfilBestand } from '../components/profil/systematikDaten.js';
+import { aussageBeispiel, profilBestand, neueSprungmarke, type ProfilBestand } from '../components/profil/systematikDaten.js';
 import { Vokabulare } from '../components/suchkern/systematik/Vokabulare.js';
 import { Ablaufplanung } from '../components/suchkern/systematik/Ablaufplanung.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
@@ -18,6 +22,7 @@ import { PLAN_STATUS_KLARTEXT, bestand, planStatus, verbindlichkeiten } from '..
 export { zuordnungsStufen, GRUNDLAGE_TEXT } from '../components/suchkern/systematik/Ablaufplanung.js';
 
 type Bundle = suchkern.SuchkernBundle;
+type suchkernProfil = NonNullable<ReturnType<typeof useProfile>['buendel']>;
 
 const zahl = (n: number) => n.toLocaleString('de-DE');
 
@@ -75,6 +80,54 @@ const ACHSWERT: Record<string, string> = {
 };
 
 /* ---------- Daten der Grafiken ---------- */
+
+/** Anatomie einer Aussage: eine echte Aussage aus den Profilen mit ihren Bestandteilen im Klartext. */
+function aussageDaten(pb: suchkernProfil, arten: Array<{ id: string; aussage: string }>, geprueft: number): AussageGrafikDaten | null {
+  const x = aussageBeispiel(pb);
+  if (!x) return null;
+  const wName = new Map(pb.wFelder.map((w) => [w.id, w.name]));
+  const rolleText: Record<string, string> = {
+    bedingung: 'Muss gegeben sein, damit die Methode durchführbar ist.',
+    angebot: 'Was die Methode bietet; schließt nichts aus.',
+    hinweis: 'Ordnet oder warnt; schließt nie aus.'
+  };
+  const art = arten.find((a) => a.id === x.aussageart);
+  const teile: AussageTeil[] = [
+    {
+      feld: 'Wert',
+      wert: JSON.stringify(x.roh),
+      mono: true,
+      erklaerung: `Gespeichert als ${WERTTYP_KLARTEXT[x.werttyp ?? ''] ?? 'Wert'}; die Oberfläche zeigt den Klartext.`
+    },
+    { feld: 'Rolle', wert: ROLLE_KLARTEXT[x.rolle ?? ''] ?? 'keine', erklaerung: rolleText[x.rolle ?? ''] ?? '' },
+    {
+      feld: 'Kraft',
+      wert: x.kraft === 'hart' ? 'hart' : x.kraft === 'weich' ? 'weich' : 'keine (nur Bedingungen haben eine Kraft)',
+      erklaerung: 'Hart bindet: geprüft und verletzt heißt „Konflikt“. Weich ergibt höchstens einen Vorbehalt.'
+    },
+    {
+      feld: 'Aussageart',
+      wert: AUSSAGEART_KLARTEXT[x.aussageart ?? ''] ?? 'ohne Angabe',
+      erklaerung: art ? `Sagt, ${art.aussage}.` : 'Was für eine Angabe die Aussage ist.'
+    },
+    {
+      feld: 'W-Feld',
+      wert: x.wFelder.map((w) => wName.get(w) ?? w).join(', ') || 'ohne W-Feld',
+      erklaerung: 'Wo die Aussage gezeigt wird. Die Aussage selbst gibt es nur einmal.'
+    },
+    {
+      feld: 'Stand',
+      wert: x.vorschlag ? 'Vorschlag' : 'aktiv',
+      erklaerung: 'Aktive Aussagen wirken in Suche und Baukasten; ein Vorschlag wirkt erst nach Freigabe.'
+    },
+    {
+      feld: 'Prüfstand',
+      wert: geprueft === 0 ? 'ungeprüft' : 'ungeprüft (wie fast alle Aussagen)',
+      erklaerung: 'Nur eine fachlich geprüfte Aussage kann eine Zusage tragen.'
+    }
+  ];
+  return { methode: x.methode, facetteId: x.facetteId, facetteLabel: x.facetteLabel, wFeld: teile[4].wert, wert: x.wert, teile };
+}
 
 function vertraegeDaten(b: Bundle, best: ProfilBestand): VertraegeDaten {
   const v = verbindlichkeiten(b);
@@ -204,7 +257,7 @@ export function SystematikPage() {
   const { suchkern: b, loading, error } = useSuchdaten();
   const profile = useProfile();
   const pb = profile.buendel;
-  const { bundle: katalog } = useCatalog();
+  const { bundle: katalog, valuesOf } = useCatalog();
   const [wFeld, setWFeld] = useState('lernende');
 
   const abgeleitet = useMemo(() => {
@@ -226,11 +279,13 @@ export function SystematikPage() {
   if (!b || !pb || !abgeleitet) return <div className="page-section">{loading || profile.loading ? 'Lade Systematik …' : 'Die Daten der Systematik fehlen.'}</div>;
 
   const { best, such } = abgeleitet;
+  const planung: Record<string, WFeldPlanung | undefined> = Object.fromEntries((katalog?.wfelder ?? []).map((w) => [w.id, w.planung]));
   const uiT = b.uiTexte;
   const bk = b.regeln.baukasten as { binnendifferenzierung?: { regeln?: Array<{ id: string; regel: string }> }; zusagegrenzen?: { darf_nicht?: string[] } };
   const begriffe = b.vokabulare.reduce((n, v) => n + v.terms.length, 0);
   const klassenZahl = abgeleitet.zusage.klassen.length;
   const arten = katalog?.arten ?? [];
+  const aussage = aussageDaten(pb, arten, such.geprueft);
   const nF = pb.facetten.length;
   const nW = pb.wFelder.length;
 
@@ -272,6 +327,13 @@ export function SystematikPage() {
             </ol>
           </nav>
         </div>
+        <TaxonomieUebersicht
+          buendel={pb}
+          planung={planung}
+          vokabulare={b.vokabulare.length}
+          begriffe={begriffe}
+          onWaehle={setWFeld}
+        />
       </header>
 
       {/* 1 Einstieg */}
@@ -337,8 +399,10 @@ export function SystematikPage() {
       <Abschnitt id="aussage" titel="Aussagen: Rolle und Aussageart">
         <p className="suchkern-text">
           Eine Aussage ist mehr als ein Wert. Ihre Aussageart sagt, was für eine Angabe sie ist, ihre Rolle, wie sie in der Suche
-          wirkt. Eine Bedingung hat zudem eine Kraft: hart bindet, weich ergibt höchstens einen Vorbehalt.
+          wirkt. Eine Bedingung hat zudem eine Kraft: hart bindet, weich ergibt höchstens einen Vorbehalt. Das Beispiel stammt
+          unverändert aus den Methodenprofilen.
         </p>
+        {aussage && <AussageGrafik daten={aussage} />}
         <div className="suchkern-nebeneinander">
           <div>
             <h3>Die {arten.length === 5 ? 'fünf' : arten.length} Aussagearten</h3>
@@ -392,11 +456,30 @@ export function SystematikPage() {
 
       {/* 4 Verträge */}
       <Abschnitt id="vertraege" titel="Drei Verträge: Anfrage, Katalog, Plan">
-        <p className="suchkern-text">
-          Die Systematik trennt, wer etwas sagt. Die Lehrkraft sagt in der Anfrage, was verlangt und was gegeben ist. Die
-          Methodenprofile sagen, was eine Methode bietet und braucht. Ein Plan würde sagen, was ein ganzer Ablauf zusagt. Alle
-          drei verwenden dieselben W-Felder; deshalb lassen sie sich gegeneinander prüfen.
-        </p>
+        <div className="suchkern-einstieg">
+          <p className="suchkern-text">
+            Die Systematik trennt, wer etwas sagt. Die Lehrkraft sagt in der Anfrage, was verlangt und was gegeben ist. Die
+            Methodenprofile sagen, was eine Methode bietet und braucht. Ein Plan würde sagen, was ein ganzer Ablauf zusagt. Alle
+            drei verwenden dieselben W-Felder; deshalb lassen sie sich gegeneinander prüfen. Das Bild daneben zeigt alle Teile
+            der Systematik auf einen Blick; jeder Kasten führt zu seinem Abschnitt.
+          </p>
+          <div className="suchkern-vorgehen-bild">
+            <GesamtbildGrafik
+              daten={{
+                facetten: nF,
+                wFelder: pb.wFelder.map((w) => ({ id: w.id, name: w.name, planung: planung[w.id] })),
+                vokabulare: b.vokabulare.length,
+                eintraege: best.methoden,
+                aussagen: best.aussagen,
+                geprueft: such.geprueft,
+                klassen: klassenZahl,
+                stufen: abgeleitet.diff.stufen.map((x) => x.titel),
+                ketten: katalog?.ketten.length,
+                lernzustaende: katalog ? valuesOf('lernzustand').length : undefined
+              }}
+            />
+          </div>
+        </div>
         <VertraegeGrafik daten={abgeleitet.vertraege} />
       </Abschnitt>
 

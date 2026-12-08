@@ -93,6 +93,51 @@ describe('Systematik nach Facetten und W-Feldern', () => {
     expect(document.getElementById('merkmale')).toBeNull();
   });
 
+  it('Seitenkopf: Übersicht der Taxonomie mit neun W-Feldern, Facetten je W-Feld, Sprung und Auswahl', () => {
+    zeige();
+    const kopf = document.querySelector('header.suchkern-kopf') as HTMLElement;
+    const fig = within(kopf).getByRole('figure', { name: 'Übersicht der Taxonomie' });
+    expect(fig.textContent).toContain('65 Methodenfacetten in 9 W-Feldern');
+    const links = within(fig).getAllByRole('link').filter((a) => a.getAttribute('href') === '#w-felder');
+    expect(links.length).toBe(9);
+    for (const w of PROFILE.wFelder) {
+      const a = links.find((l) => (l.textContent ?? '').includes(w.name))!;
+      expect(a, w.id).toBeTruthy();
+      expect(a.textContent).toContain(String(PROFILE.facetten.filter((f) => f.w_felder.includes(w.id)).length));
+    }
+    // Gruppen nach dem Planungsstatus der W-Felder (Anfrage gibt vor, Planung schlägt vor).
+    const gegeben = BUNDLE.wfelder.filter((w) => w.planung === 'gegeben').length;
+    expect(within(fig).getByRole('list', { name: 'W-Felder, die die Anfrage vorgibt' }).children.length).toBe(gegeben);
+    expect(within(fig).getByRole('list', { name: 'W-Felder, für die die Planung Vorschläge macht' }).children.length).toBe(9 - gegeben);
+    expect(fig.textContent).toContain(`${SUCHKERN.vokabulare.length} Vokabulare`);
+    expect(fig.textContent).toContain('9 Szenariofacetten');
+    // Ein Klick wählt das W-Feld im Abschnitt darunter.
+    fireEvent.click(links.find((l) => (l.textContent ?? '').includes('Zeit'))!);
+    expect(within(document.getElementById('w-felder')!).getByRole('button', { name: /^Zeit/ }).getAttribute('aria-pressed')).toBe('true');
+  });
+
+  it('Gesamtbild bei den Verträgen: jeder Kasten führt zu einem Abschnitt der Seite', () => {
+    zeige();
+    const sec = document.getElementById('vertraege')!;
+    const fig = within(sec).getByRole('figure', { name: 'Grafik: Die Systematik auf einen Blick' });
+    const svg = fig.querySelector('svg')!;
+    expect(svg.textContent).toContain('65 Facetten in 9 W-Feldern');
+    expect(svg.textContent).toContain(`${BUNDLE.ketten.length} Ablaufmuster`);
+    const ziele = [...svg.querySelectorAll('a')].map((a) => a.getAttribute('href')!);
+    expect(ziele.length).toBeGreaterThanOrEqual(7);
+    for (const z of ziele) expect(document.getElementById(z.slice(1)), z).not.toBeNull();
+  });
+
+  it('Anatomie einer Aussage: eine echte Aussage aus den Profilen mit ihren Bestandteilen', () => {
+    zeige();
+    const sec = document.getElementById('aussage')!;
+    const fig = within(sec).getByRole('figure', { name: 'Grafik: Anatomie einer Aussage' });
+    const titel = fig.querySelector('svg title')!.textContent ?? '';
+    const m = PROFILE.methoden.find((x) => titel.includes(x.name));
+    expect(m, titel).toBeTruthy();
+    for (const teil of ['Rolle', 'Kraft', 'Aussageart', 'W-Feld', 'Prüfstand']) expect(fig.textContent, teil).toContain(teil);
+  });
+
   it('frühere Sprungmarken #sichten und #merkmale führen zu #w-felder und #facetten', () => {
     expect(neueSprungmarke('#sichten')).toBe('w-felder');
     expect(neueSprungmarke('#merkmale')).toBe('facetten');
@@ -246,7 +291,7 @@ describe('Systematik nach Facetten und W-Feldern', () => {
   it('jede Grafik hat einen Titel und eine Textalternative', () => {
     zeige();
     const figuren = document.querySelectorAll('figure.suchkern-grafik');
-    expect(figuren.length).toBeGreaterThanOrEqual(4);
+    expect(figuren.length).toBeGreaterThanOrEqual(6);
     figuren.forEach((f) => {
       const svg = f.querySelector('svg')!;
       expect(svg.querySelector('title')?.textContent, f.getAttribute('aria-label') ?? '').toBeTruthy();
