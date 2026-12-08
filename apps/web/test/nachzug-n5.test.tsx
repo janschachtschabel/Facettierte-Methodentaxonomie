@@ -370,11 +370,11 @@ describe('API-Seite und Fußzeile (App-Nachzug N5)', () => {
         <ApiMcpPage />
       </MemoryRouter>
     );
-    const weitere = screen.getByRole('table', { name: 'Weitere Anfragefelder der FMT 2.0' });
+    const weitere = screen.getByRole('table', { name: 'Weitere Anfragefelder' });
     for (const f of ['zielart', 'komplexitaet', 'sprachniveau', 'lehrende', 'einheit', 'bewertet', 'raumBietet', 'fachausstattungArt'])
       expect(within(weitere).getByText(f, { selector: 'td > code' }), f).toBeTruthy();
     expect(weitere.textContent).toContain('handlung');
-    const methodenfelder = screen.getByRole('table', { name: 'Neue Felder einer Methode' });
+    const methodenfelder = screen.getByRole('table', { name: 'Felder einer Methode' });
     for (const f of ['eintragsart', 'raumbedarf', 'schriftbedarf', 'termineMin', 'eignungsgrund', 'evidenz[].evidenzBezug'])
       expect(within(methodenfelder).getByText(f, { selector: 'td > code' }), f).toBeTruthy();
     expect(methodenfelder.textContent).toContain('programm');
@@ -384,23 +384,24 @@ describe('API-Seite und Fußzeile (App-Nachzug N5)', () => {
     expect(MCP_HINWEISE).toContain('Kann oder will der Nutzer nicht antworten');
 
     const body = document.body.textContent || '';
-    // One SKOS file per scheme plus the chain vocabulary (build-artefacts).
-    expect(body).toContain(`${BUNDLE.schemes.length + 1} SKOS-Vokabulare`);
+    // Je Vokabular eine SKOS-Datei (build-artefacts schreibt auch die FMT-4.1-Vokabulare); die Zahl der Schemata allein wäre zu klein.
+    expect(body).toContain('je Vokabular eine SKOS-Datei');
+    expect(body).not.toContain(`${BUNDLE.schemes.length + 1} SKOS-Vokabulare`);
     for (const alt of ['5-Stufen', '6 Skalen', '13-Regeln-Validator']) expect(body, alt).not.toContain(alt);
-    for (const t of ['match_scenario', 'adapt_scenario', 'build_scenario_plan', 'list_vocabularies', 'search_methods', 'elaborate_scenario']) {
+    for (const t of ['plan_scenario', 'differentiate_plan', 'describe_vocabulary', 'search_methods', 'elaborate_plan']) {
       const li = screen.getAllByText(t, { selector: 'li > code' })[0].closest('li') as HTMLElement;
       expect(li.textContent, t).toBeTruthy();
     }
     const li = (t: string) => screen.getAllByText(t, { selector: 'li > code' })[0].closest('li')!.textContent || '';
-    expect(li('match_scenario')).toContain('pflichtangaben');
-    expect(li('match_scenario')).toContain('regelmeldungen');
-    expect(li('adapt_scenario')).toMatch(/passt, Hilfe oder Tausch/);
-    expect(li('list_vocabularies')).toMatch(/Passungsregeln.*Raumtypen.*Zielarten/);
-    expect(li('elaborate_scenario')).toMatch(/sieben Kernfeldern/);
+    expect(li('plan_scenario')).toContain('pflichtangaben');
+    expect(li('plan_scenario')).toContain('regelmeldungen');
+    expect(li('differentiate_plan')).toMatch(/passt, Hilfe oder Tausch/);
+    expect(li('describe_vocabulary')).toMatch(/Passungsregeln.*Raumtypen.*Zielarten/);
+    expect(li('elaborate_plan')).toMatch(/sieben Kernfeldern/);
     expect(li('search_methods')).toMatch(/eintragsart.*raum.*schriftbedarf/);
-    const meta = screen.getByText('GET /api/v1/meta').closest('tr')!.textContent || '';
+    const meta = screen.getAllByText('GET /api/meta')[0].closest('tr')!.textContent || '';
     for (const k of ['wfelder', 'arten', 'merkmale', 'regeln', 'raumtypen', 'zielarten', 'planungsprofile', 'ketten']) expect(meta, k).toContain(k);
-    const methods = screen.getByText(/GET \/api\/v1\/methods\?/).closest('tr')!.textContent || '';
+    const methods = screen.getAllByText(/GET \/api\/methods\?/)[0].closest('tr')!.textContent || '';
     for (const k of ['eintragsart', 'raum', 'raumbedarf', 'schriftbedarf', 'ohneSchrift', 'termine']) expect(methods, k).toContain(k);
   });
 
@@ -428,28 +429,28 @@ describe('API-Seite: gleiche Eingaben und Antworten (Task A3)', () => {
       </MemoryRouter>
     );
     const li = (t: string) => screen.getAllByText(t, { selector: 'li > code' })[0].closest('li')!.textContent || '';
-    expect(li('match_scenario')).toMatch(/erkanntesFach/);
-    expect(li('match_scenario')).toMatch(/erkanntesThema/);
-    const match = screen.getByText('POST /api/v1/match', { exact: false, selector: 'td > code' }).closest('tr')!.textContent || '';
+    expect(li('plan_scenario')).toMatch(/erkanntesFach/);
+    expect(li('plan_scenario')).toMatch(/erkanntesThema/);
+    const match = screen.getAllByText('POST /api/match', { selector: 'td > code' })[0].closest('tr')!.textContent || '';
     expect(match).toMatch(/erkanntesFach/);
-    expect(li('build_scenario_plan')).toMatch(/kompakt/);
-    const plan = screen.getByText('POST /api/v1/plan', { selector: 'td > code' }).closest('tr')!.textContent || '';
+    expect(li('plan_scenario')).toMatch(/kompakt/);
+    const plan = screen.getAllByText('POST /api/plan', { selector: 'td > code' })[0].closest('tr')!.textContent || '';
     expect(plan).toMatch(/ohne Angabe.*voll/);
-    const meta = screen.getByText('GET /api/v1/meta').closest('tr')!.textContent || '';
+    const meta = screen.getAllByText('GET /api/meta')[0].closest('tr')!.textContent || '';
     expect(meta).toMatch(/anfrageFelder/);
     expect(meta).toMatch(/differenzierungsPersonas/);
-    expect(li('elaborate_scenario')).toMatch(/regelmeldungen/);
+    expect(li('elaborate_plan')).toMatch(/regelmeldungen/);
   });
 });
 
 describe('API-Seite: Blättern in /methods und Fehler der MCP-Schemaprüfung (Task A6, R18)', () => {
-  it('nennt limit und offset bei GET /api/v1/methods und dass Schemafehler als SDK-Text mit isError kommen', () => {
+  it('nennt limit und offset bei GET /api/methods und dass Schemafehler als SDK-Text mit isError kommen', () => {
     render(
       <MemoryRouter>
         <ApiMcpPage />
       </MemoryRouter>
     );
-    const methods = screen.getByText(/GET \/api\/v1\/methods\?/).closest('tr')!.textContent || '';
+    const methods = screen.getAllByText(/GET \/api\/methods\?/)[0].closest('tr')!.textContent || '';
     for (const k of ['limit', 'offset', 'angezeigt', 'zieltyp', 'kettenschritt']) expect(methods, k).toContain(k);
     const fehler = screen.getByLabelText('Fehler der MCP-Tools').textContent || '';
     expect(fehler).toMatch(/isError/);

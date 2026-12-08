@@ -299,7 +299,42 @@ Geprüft wurden Vokabulare, Auszeichnungen der Profile und E5-Vektoren entlang `
 - **Kanal:** `representation.channel` tragen nur 4 Profile, alle mit `auditiv` (Vortragsformen); `visuell` und `taktil` sind unbenutzt.
 - **Verweise:** Die 4.1-Schemata `kanal` und `exposition` haben keinen `closeMatch` auf die FMT-3-Vokabulare `channels` und `exposure_features`, obwohl sie dieselben Begriffe meinen.
 
-## 14. Werkzeuge
+## 14. Schnittstellen 4.1
+
+REST steht ohne Versionsnummer unter `/api` (`/api/methods`, `/api/plan`, `/api/search`, `/api/checks/*`,
+`/api/bundle` …); neu sind `/api/vocabularies`, `/api/vocabularies/:id`, `/api/terms`, `/api/facets` und
+`/api/profiles/:kennung`. Die früheren Pfade unter `/api/v1` und `/api/v3` antworten weiter, mit `Deprecation: true` und
+`Link` auf den neuen Pfad; die vollständige Tabelle steht in [docs/api/weiterleitungen.md](../api/weiterleitungen.md).
+Die Web-App ruft nur noch `/api/*` auf. SKOS gibt es für jedes Vokabular des Datenkerns (`/vocabs/<id>.ttl`, `/` und `:`
+in der ID werden zu `__`).
+
+Der MCP-Server hat neun Werkzeuge statt 23:
+
+| Früher | Jetzt |
+|---|---|
+| `list_vocabularies` | `describe_vocabulary` (`feld: "katalog"` oder ein Schema) |
+| `fmt3_contract` | `describe_vocabulary` (`feld: "suchvertrag"`) |
+| `fmt3_features` | Ressource `fmt://facets` |
+| `list_differentiation_options` | `describe_vocabulary` (`feld: "differenzierung"`) |
+| `classify_scenario_text` | `resolve_terms` (`text`) |
+| `fmt3_search` | `search_methods` (`modus: "lernhandlung"`) |
+| `get_method`, `compare_methods`, `fmt3_method` | `get_methods` |
+| `build_scenario_plan` | `plan_scenario` |
+| `match_scenario` | `plan_scenario` (`umfang: "kandidaten"`) |
+| `validate_arrangement` | `check_plan` (`pruefen: ["regeln"]`) |
+| `suggest_replacements` | `check_plan` (`pruefen: ["ersatz"]`) |
+| `fmt3_check_plan` | `check_plan` (`pruefen: ["ablauf"]`) |
+| `fmt3_check_order` | `check_plan` (`pruefen: ["auftrag"]`) |
+| `adapt_scenario` | `differentiate_plan` (`art: "anpassen"`) |
+| `score_differentiation_matrix` | `differentiate_plan` (`art: "matrix"`) |
+| `fmt3_check_differentiation` | `differentiate_plan` (`art: "pruefen"`) |
+| `elaborate_scenario` | `elaborate_plan` (`teil: "ausarbeitung"`) |
+| `generate_phase_material` | `elaborate_plan` (`teil: "material"`) |
+| `search_wlo_oer` | `search_oer` |
+
+Ressourcen: `fmt://catalog/summary`, `fmt://method/{kennung}`, `fmt://vocab/{id}`, `fmt://facets`, `fmt://differentiation/options`.
+
+## 15. Werkzeuge
 
 ```bash
 node scripts/fmt4/projektion.mjs              # data/bausteine aus data/fmt4/methoden erzeugen

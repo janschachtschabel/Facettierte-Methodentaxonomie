@@ -28,13 +28,13 @@ describe('API-Seite: neue Wege nach außen (Task A4, Lücken R08, R19)', () => {
   };
 
   it('die Zeile zu /methods nennt zieltyp und kettenschritt', () => {
-    const z = zeile('GET /api/v1/methods?');
+    const z = zeile('GET /api/methods?');
     expect(z).toContain('zieltyp');
     expect(z).toContain('kettenschritt');
   });
 
   it('die Zeile zu /validate nennt situation und regelmeldungen', () => {
-    const z = zeile('POST /api/v1/validate');
+    const z = zeile('POST /api/validate');
     expect(z).toContain('situation');
     expect(z).toContain('regelmeldungen');
     // R02: the messages of the situation come along (safety note, accompanying goal without dates).
@@ -42,7 +42,7 @@ describe('API-Seite: neue Wege nach außen (Task A4, Lücken R08, R19)', () => {
     expect(z).toContain('Begleitziel');
   });
 
-  it('die MCP-Liste nennt zieltyp bei search_methods und situation bei validate_arrangement', () => {
+  it('die MCP-Liste nennt zieltyp bei search_methods und situation bei check_plan', () => {
     render(
       <MemoryRouter>
         <ApiMcpPage />
@@ -50,7 +50,7 @@ describe('API-Seite: neue Wege nach außen (Task A4, Lücken R08, R19)', () => {
     );
     const li = (name: string) => [...document.querySelectorAll('li')].find((l) => l.querySelector('code')?.textContent === name)!.textContent || '';
     expect(li('search_methods')).toContain('zieltyp');
-    expect(li('validate_arrangement')).toContain('situation');
+    expect(li('check_plan')).toContain('situation');
   });
 });
 

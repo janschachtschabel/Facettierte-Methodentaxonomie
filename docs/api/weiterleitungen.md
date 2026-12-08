@@ -80,5 +80,34 @@ Diese Pfade liefern Daten der FMT-3-Taxonomie. Sie antworten bis PR 3 unverände
 | `GET /api/facets` | Facettenregister (Methoden- und Szenariofacetten) und Anfragevertrag |
 | `GET /api/profiles/:kennung` | Methodenprofil FMT 4.1 |
 
+## Frühere MCP-Werkzeuge
+
+Der MCP-Server hat neun Werkzeuge. Die früheren Werkzeuge sind darin aufgegangen; die Argumente heißen wie bisher,
+dazu kommt das Steuerfeld in Klammern. Die Seite „API & MCP“ der Web-App zeigt dieselbe Tabelle.
+
+| Früher | Jetzt |
+|---|---|
+| `list_vocabularies` | `describe_vocabulary` (`feld: "katalog"` oder ein Schema) |
+| `fmt3_contract` | `describe_vocabulary` (`feld: "suchvertrag"`) |
+| `fmt3_features` | Ressource `fmt://facets` |
+| `list_differentiation_options` | `describe_vocabulary` (`feld: "differenzierung"`) |
+| `classify_scenario_text` | `resolve_terms` (`text`) |
+| `fmt3_search` | `search_methods` (`modus: "lernhandlung"`) |
+| `get_method`, `compare_methods`, `fmt3_method` | `get_methods` |
+| `build_scenario_plan` | `plan_scenario` |
+| `match_scenario` | `plan_scenario` (`umfang: "kandidaten"`) |
+| `validate_arrangement` | `check_plan` (`pruefen: ["regeln"]`) |
+| `suggest_replacements` | `check_plan` (`pruefen: ["ersatz"]`) |
+| `fmt3_check_plan` | `check_plan` (`pruefen: ["ablauf"]`) |
+| `fmt3_check_order` | `check_plan` (`pruefen: ["auftrag"]`) |
+| `adapt_scenario` | `differentiate_plan` (`art: "anpassen"`) |
+| `score_differentiation_matrix` | `differentiate_plan` (`art: "matrix"`) |
+| `fmt3_check_differentiation` | `differentiate_plan` (`art: "pruefen"`) |
+| `elaborate_scenario` | `elaborate_plan` (`teil: "ausarbeitung"`) |
+| `generate_phase_material` | `elaborate_plan` (`teil: "material"`) |
+| `search_wlo_oer` | `search_oer` |
+
+Ressourcen: `fmt://catalog/summary`, `fmt://method/{kennung}`, `fmt://vocab/{id}`, `fmt://facets`, `fmt://differentiation/options`.
+
 Nicht unter `/api` und unverändert: `/vocab/*`, `/vocabs/*`, `/ns`, `/ontologie.ttl`, `/context.jsonld`, `/schema/*`,
 `/bausteine/*`, `/baustein/*`, `/beispiele/*`, `/felder`, `/schema`, `/zuordnung`, `/healthz`, `/mcp`.

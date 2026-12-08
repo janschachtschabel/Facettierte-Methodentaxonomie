@@ -59,7 +59,7 @@ docker logs <projektname>-fmt-1 --tail 80
 docker logs $(docker ps -q --filter name=traefik) --tail 40 2>&1
 
 # Healthcheck im Container prüfen:
-docker exec <projektname>-fmt-1 node -e "fetch('http://127.0.0.1:8080/api/v1/meta').then(r=>r.text()).then(console.log)"
+docker exec <projektname>-fmt-1 node -e "fetch('http://127.0.0.1:8080/api/meta').then(r=>r.text()).then(console.log)"
 ```
 
 > **Typischer Fehler bei `DOMAIN`:** Steht versehentlich `DOMAIN=https://methoden.example.de` in `.env`, bricht die Anwendung beim Start gezielt mit einer klaren Fehlermeldung ab (`Exit 1`), statt still einen Traefik-`404`-Fehler mit Default-Zertifikat zu erzeugen. Einfach `https://` entfernen und neu bereitstellen.
@@ -153,14 +153,14 @@ sudo systemctl status fmt-methodendatenbank
 
 ### Modus A: Zero-LLM-Modus (Standard, 0 €)
 - Aktiv, solange `LLM_API_KEY` leer ist.
-- Alle Kernfunktionen laufen deterministisch in **< 5 ms**: Suche, 5-Stufen-Zuordnung, 13-Regeln-Validator, Binnendifferenzierungsmatrix, Freitext-Klassifikation (`POST /api/v1/classify`), Szenario-Vorfilterung (`POST /api/v1/plan`), 7 druckfertige Material-Vorlagen, die Methodensuche und Binnendifferenzierung von FMT 3.0 (`/api/v3`) und alle 22 MCP-Tools (15 für die Ablaufplanung, 7 `fmt3_*`).
-- Komplexe Endpunkte (`POST /api/v1/plan`, `POST /api/v1/assistant/briefing`, MCP `build_scenario_plan` / `elaborate_scenario` / `generate_phase_material`) liefern ein fertiges **`llmBriefing`** (`systemPrompt`, `userPrompt`, Katalogfakten, Leitplanken) mit, das der Endnutzer direkt in seinem eigenen LLM weiterverarbeitet.
+- Alle Kernfunktionen laufen deterministisch in **< 5 ms**: Suche, 5-Stufen-Zuordnung, 13-Regeln-Validator, Binnendifferenzierungsmatrix, Freitext-Klassifikation (`POST /api/classify`), Szenario-Vorfilterung (`POST /api/plan`), 7 druckfertige Material-Vorlagen, die Suche nach Lernhandlung, die Prüfungen und alle neun MCP-Werkzeuge.
+- Komplexe Endpunkte (`POST /api/plan`, `POST /api/assistant/briefing`, MCP `plan_scenario` / `elaborate_plan`) liefern ein fertiges **`llmBriefing`** (`systemPrompt`, `userPrompt`, Katalogfakten, Leitplanken) mit, das der Endnutzer direkt in seinem eigenen LLM weiterverarbeitet.
 
 ### Modus B: Eigene OpenAI-kompatible KI in den App-Einstellungen (`⚙ KI-Einstellungen`)
 Auch wenn auf dem Server **kein** `LLM_API_KEY` gesetzt ist, kann jede:r Nutzer:in oben rechts über **`⚙ KI-Einstellungen`** eine eigene OpenAI-kompatible Anbindung eintragen:
 - **Vorkonfigurierte Anbieter:** OpenAI, Google Gemini, Mistral AI (EU), OpenRouter, GWDG Academic Cloud / SAIA, Groq, **Ollama (lokal)**, **LM Studio (lokal)** sowie **beliebige eigene `/v1`-Endpunkte** (z. B. Hochschul-LiteLLM, vLLM, OpenWebUI).
 - **Zwei sichere Verbindungswege:**
-  1. **Direkt aus dem Browser (Standard für eigene & lokale Endpunkte):** Der FMT-Server liefert in `< 2 ms` das vorab gefilterte Prompt-Paket über `/api/v1/assistant/briefing`; der Browser sendet den OpenAI-Call direkt an die eingetragene Base-URL. Der API-Key erreicht den FMT-Server nie (kein SSRF-Risiko), und **lokales Ollama/LM Studio funktioniert sogar gegen eine remote gehostete FMT-Instanz**.
+  1. **Direkt aus dem Browser (Standard für eigene & lokale Endpunkte):** Der FMT-Server liefert in `< 2 ms` das vorab gefilterte Prompt-Paket über `/api/assistant/briefing`; der Browser sendet den OpenAI-Call direkt an die eingetragene Base-URL. Der API-Key erreicht den FMT-Server nie (kein SSRF-Risiko), und **lokales Ollama/LM Studio funktioniert sogar gegen eine remote gehostete FMT-Instanz**.
      - *Tipp für lokales Ollama:* `OLLAMA_ORIGINS=*` setzen, damit der Browser per CORS auf `http://localhost:11434/v1` zugreifen darf.
      - *Tipp für LM Studio:* Im Local-Server-Tab **Enable CORS** aktivieren.
   2. **Über Server-Proxy (Allowlist):** Für die freigegebenen öffentlichen Provider (`openai`, `gemini`, `mistral`, `openrouter`, `groq`, `academiccloud`, `deepseek`, `together`) – verhindert CORS-Probleme bei Anbietern ohne Browser-CORS-Header.
@@ -223,8 +223,8 @@ Für eine noch stärkere rein semantische Freitext-zu-Filter-Klassifikation ohne
 | `OPENAI_API_KEY` | String | *(leer)* | Server | Nur aktiv bei `LLM_USE_OPENAI_ENV=true` |
 | `LLM_REASONING_EFFORT` | `low` / `medium` / `high` | `low` | Server | Parameter für OpenAI GPT-5/GPT-6/o-Serie |
 | `LLM_ALLOW_BYOK` | `true` / `false` | `true` | Server | Aktiviert/deaktiviert Server-Proxy-BYOK (Allowlist) |
-| `LLM_RATE_LIMIT_PER_MIN` | Integer | `20` | Server | Rate-Limit pro IP und Minute auf `/api/v1/assistant/*` |
-| `API_RATE_LIMIT_PER_MIN` | Integer | `300` | Server | Rate-Limit pro IP und Minute auf die Rechen-Endpunkte ohne LLM (`/api/v1/match`, `/plan`, `/adapt` …, alle `POST /api/v3/*`) |
+| `LLM_RATE_LIMIT_PER_MIN` | Integer | `20` | Server | Rate-Limit pro IP und Minute auf `/api/assistant/*` |
+| `API_RATE_LIMIT_PER_MIN` | Integer | `300` | Server | Rate-Limit pro IP und Minute auf die Rechen-Endpunkte ohne LLM (`/api/match`, `/plan`, `/adapt`, `/api/search`, `/api/checks/*` …) |
 | `LLM_TIMEOUT_MS` | Integer (ms) | `90000` | Server | Timeout für LLM-Upstream-Anfragen |
 | `LLM_CACHE_MAX` | Integer | `500` | Server | Maximale LRU-Cache-Größe für Server-LLM-Antworten |
 | `LLM_CACHE_TTL_MS` | Integer (ms) | `3600000` | Server | Cache-Lebensdauer in ms (1 Stunde) |
@@ -236,44 +236,55 @@ Für eine noch stärkere rein semantische Freitext-zu-Filter-Klassifikation ohne
 
 ## 7. Praxisbeispiele: REST-API & MCP
 
-### Methodensuche FMT 3.0 (`POST /api/v3/suche`)
+### REST-Endpunkte und Suche nach Lernhandlung (`POST /api/search`)
+
+Alle Endpunkte stehen ohne Versionsnummer unter `/api`; `GET /api/openapi` beschreibt sie. Frühere Pfade unter `/api/v1` und `/api/v3` antworten weiter, mit `Deprecation: true` und `Link` auf den neuen Pfad (Tabelle: [docs/api/weiterleitungen.md](api/weiterleitungen.md)).
+
+| Endpunkt | Zweck |
+|---|---|
+| `GET /api/vocabularies` | Übersicht: Anfragefelder und Facetten mit Vokabular-ID und Anzahl der Werte |
+| `GET /api/vocabularies/:id` | Werte eines Vokabulars (`id`: Anfragefeld, Facetten-ID oder Vokabular-ID) mit Bezeichnung, Definition, `altLabels`, Verweisen; `suche`, `seite`, `proSeite` |
+| `POST /api/terms` | Begriffe → Codes der Anfragefelder (`{ begriffe: ["Sekundarstufe I", { begriff, feld }] }`) |
+| `GET /api/facets` | Facettenregister (Methoden- und Szenariofacetten) und Anfragevertrag |
+| `GET /api/profiles/:kennung` | Methodenprofil mit Aussagen je Facette, Herkunft und Prüfstand |
+| `POST /api/search` | Suche nach Lernhandlung mit Zusageklassen (`liste` oder `rueckfrage`). Query: `modus=streng\|kuratiert` (Standard `streng`, solange keine Aussage geprüft ist; ein anderer Wert ist ein Eingabefehler mit `kategorie: "modus"`), `limit=1…400` (kürzt nur `liste`, dann mit `liste_gesamt`) |
+| `GET /api/search/examples` | Die sieben Beispielanfragen mit Referenzantwort |
+| `POST /api/checks/differentiation` | Anpassungen für Teilgruppen prüfen: Körper `anfrage`, `variante`, `anpassungen`, optional `verfuegbar`; andere Felder sind Eingabefehler |
+| `POST /api/checks/plan` | Kompositionsplan prüfen (K1–K16): `{plan, bausteine?}`; ohne `bausteine` gilt die Methodendatenbank. Keine Planzusage |
+| `POST /api/checks/order` | Planungsauftrag prüfen (K17–K19): `{auftrag, bausteine?}` |
+| `GET /api/typisierung` | Typisierung der Planungsinstrumente (Art, Einsatzzwecke, Handlungsebene, Ansatz); Filter `klasse`, `zweck`, `ebene`; Vorschlag einer KI, ändert die Rangfolge der Suche nicht |
+| `GET /api/bundle` | Bündel der Web-App mit `ETag`; mit `?v=<sha256>` unveränderlich zwischenspeicherbar (`immutable`) |
+| `GET /api/bundle/version` | `version`, `versionHash` und `katalog` (Pfad mit `?v=`); die Web-App lädt das Bündel darüber |
+| `GET /api/meta` | Status, Version, Hash, Zählungen, Klassifikations-Engine und LLM-Status |
+| `GET /api/catalog` | Katalogbündel der Ablaufplanung (`ETag`, `304`) |
+| `GET /api/methods`, `GET /api/methods/:kennung` | Facettierte Suche (`limit`, `offset`) und einzelne Methode |
+| `GET /api/fields`, `GET /api/schema` | Anfragefelder mit Werten, JSON-Schema der Anfrage |
+| `POST /api/plan` | Zero-LLM-Plan inkl. `llmBriefing`; `umfang: "kompakt"` lässt die langen Blöcke weg |
+| `GET\|POST /api/match` | Zuordnung in fünf Stufen (Alias `POST /zuordnung`) |
+| `POST /api/validate`, `POST /api/replacements` | Prüfung gegen R-00..R-12, Ersatzkandidaten |
+| `POST /api/classify`, `POST /api/text-signals` | Freitext-Klassifikation, Textsignale für den Baukasten |
+| `POST /api/adapt`, `GET /api/differentiation/meta`, `POST /api/differentiation/score` | Binnendifferenzierung |
+| `POST /api/assistant/{translate,briefing,elaborate,differentiate,material}` | Prompt-Pakete und optionale Server-LLM-Aufrufe |
+| `POST /api/oer/wlo-search`, `GET /api/oer/vorschau` | WLO-Suche im Kachel-Format, Vorschaubilder |
+| `GET /api/contact/address` | Kontaktadresse für Impressum und Datenschutz |
+| `GET /api/openapi` | OpenAPI-3.1-Beschreibung aller Pfade unter `/api` |
+
+Die POST-Endpunkte nehmen höchstens 100 kB an (größer: HTTP `413`). Eingabefehler der Suche und der Prüfungen ergeben HTTP `422` mit `{ fehler: "EingabeFehler", meldung, kategorie? }`; nichts wird still korrigiert. Fehler auf dem Server (z. B. fehlerhafte Kurationsdaten) ergeben HTTP `500` mit einer neutralen `meldung`; Einzelheiten stehen nur im Log.
 
 ```bash
-curl -s -X POST http://localhost:8080/api/v3/suche \
+curl -s -X POST http://localhost:8080/api/search \
   -H "Content-Type: application/json" \
   -d '{"id":"B01","absicht":"zielpassung","angaben":{"handlung":"act.explain","austausch":"exchange","stufe":"sek1-7","anzahl":26,"zeit":15,"raum":["schreibplatz"]}}'
 ```
 
-Liefert `ergebnis` (`liste` oder `rueckfrage`), je Methode `klasse`, `achsen`, `datengrundlage`, `offen` und Nachweise, dazu `naechste_frage`, `zusagegrenzen` und `katalogstand`. Alle Katalogaussagen sind ungeprüft; die Antwort sagt nichts über einzelne Lernende.
+Die Antwort der Suche nennt `ergebnis` (`liste` oder `rueckfrage`), je Methode `klasse`, `achsen`, `datengrundlage`, `offen` und Nachweise, dazu `naechste_frage`, `zusagegrenzen` und `katalogstand`. Alle Katalogaussagen sind ungeprüft; die Antwort sagt nichts über einzelne Lernende.
 
-| Endpunkt | Zweck |
-|---|---|
-| `POST /api/v3/suche` | Methodensuche nach dem Eingabevertrag mit Zusageklassen (`liste` oder `rueckfrage`). Query: `modus=streng\|kuratiert` (Standard `streng`, solange keine Aussage geprüft ist; ein anderer Wert ist ein Eingabefehler mit `kategorie: "modus"`), `limit=1…400` (kürzt nur `liste`, dann mit `liste_gesamt`) |
-| `POST /api/v3/differenzierung/pruefen` | Binnendifferenzierung E50/F50: Körper `anfrage`, `variante`, `anpassungen`, optional `verfuegbar`; andere Felder sind Eingabefehler |
-| `POST /api/v3/baukasten/pruefen` | Kompositionsplan prüfen (Komposition 3.1, K1–K16): `{plan, bausteine?}`; ohne `bausteine` gilt die Methodendatenbank. Keine Planzusage |
-| `POST /api/v3/auftrag/pruefen` | Planungsauftrag prüfen (Auftrag 3.2, K17–K19): `{auftrag, bausteine?}` |
-| `GET /api/v3/vertrag` | Eingabevertrag 3.0 |
-| `GET /api/v3/merkmale` | Merkmale F01–F55 |
-| `GET /api/v3/sichten` | Sechs Sichten mit W-Fragen und Zuordnung der Merkmale |
-| `GET /api/v3/vokabulare` | Übersicht der 36 Vokabulare |
-| `GET /api/v3/vokabulare/:id` | Ein Vokabular (unbekannte Kennung: 404) |
-| `GET /api/v3/texte` | Verbindliche Oberflächentexte (`ui_texte_3.0.json`) |
-| `GET /api/v3/methoden` | Methodendatenbank 3.0 in Kurzform |
-| `GET /api/v3/methoden/:kennung` | Eine Methode mit ihren 3.0-Aussagen; frühere Kennungen führen zur aktuellen |
-| `GET /api/v3/katalog` | Bündel der Web-App mit `ETag`; mit `?v=<sha256>` unveränderlich zwischenspeicherbar (`immutable`) |
-| `GET /api/v3/version` | `version`, `versionHash` und `katalog` (Pfad mit `?v=`); die Web-App lädt das Bündel darüber |
-| `GET /api/v3/beispiele` | Die sieben Beispielanfragen mit Referenzantwort |
-| `GET /api/v3/typisierung` | Typisierung der Planungsinstrumente 3.2.9: Vokabulare, Entscheidungsregel und Zuordnung (Art, Einsatzzwecke, Handlungsebene, Ansatz); Filter `klasse`, `zweck`, `ebene`; Vorschlag einer KI, ändert die Rangfolge der Suche nicht |
-| `GET /api/v3/openapi` | OpenAPI-3.1-Beschreibung von `/api/v3` |
+Beim Betrieb hinter einem Proxy: Das Bündel `/api/bundle?v=<sha256>` (gut 2 MB) trägt `Cache-Control: public, max-age=31536000, immutable`; `/api/bundle/version` und `/api/bundle` ohne `v` tragen `no-cache`. Ein vorgeschalteter Cache darf diese Header nicht überschreiben.
 
-Die POST-Endpunkte nehmen höchstens 100 kB an (größer: HTTP `413`). Eingabefehler ergeben HTTP `422` mit `{ fehler: "EingabeFehler", meldung, kategorie? }` (`fehler_3.0.schema.json`); nichts wird still korrigiert. Fehler auf dem Server (z. B. fehlerhafte Kurationsdaten) ergeben HTTP `500` mit einer neutralen `meldung`; Einzelheiten stehen nur im Log. Die Werkzeuge `fmt3_*` antworten in diesen Fällen mit `isError: true` und derselben Meldung.
-
-Beim Betrieb hinter einem Proxy: Das Bündel `/api/v3/katalog?v=<sha256>` (gut 2 MB) trägt `Cache-Control: public, max-age=31536000, immutable`; `/api/v3/version` und `/api/v3/katalog` ohne `v` tragen `no-cache`. Ein vorgeschalteter Cache darf diese Header nicht überschreiben.
-
-### Schnelle Zero-LLM-Vorfilterung inkl. `llmBriefing` (`POST /api/v1/plan`)
+### Schnelle Zero-LLM-Vorfilterung inkl. `llmBriefing` (`POST /api/plan`)
 
 ```bash
-curl -s -X POST http://localhost:8080/api/v1/plan \
+curl -s -X POST http://localhost:8080/api/plan \
   -H "Content-Type: application/json" \
   -d '{
     "text": "Kooperatives Lernen 2 x 45 Minuten in der 7. Klasse, mehrere DaZ-Kinder, Thema Nachhaltigkeit bei Lebensmitteln",
@@ -290,28 +301,28 @@ Liefert in `< 5 ms` (mit Model2Vec ~30–45 ms):
 
 ### WLO-Inhalte je Phase (`wlo`)
 
-Mit `"wlo": true` oder `"wlo": { "proPhase": n }` (Voreinstellung 3, höchstens 6; ohne Angabe aus) sucht `/plan` (ebenso `build_scenario_plan`) auf WirLernenOnline und hängt an jede Zeile von `methodenDetails` das Feld `wloTreffer` mit bis zu n Treffern im Kachel-Format (`id`, `titel`, `beschreibung`, `vorschaubild`, `schlagworte`, `inhaltstyp`, `fach`, `bildungsstufe`, `lizenz`, `wwwurl`, `quelle`). Der Block `wlo` nennt `quelle`, `einordnung` und `suchangaben`. Der Server braucht dafür ausgehenden HTTPS-Zugang zu `redaktion.openeduhub.net`; ohne ihn (oder bei Zeitüberschreitung: 9 s je Suche, 15 s gesamt, höchstens drei Suchen gleichzeitig) kommt der Plan trotzdem, mit `wlo.fehler` statt Treffern. Die Antwort dauert mit `wlo` einige Sekunden statt Millisekunden. Das Schema steht in `GET /api/v1/openapi` (`WloKachel`, `WloPlanBlock`).
+Mit `"wlo": true` oder `"wlo": { "proPhase": n }` (Voreinstellung 3, höchstens 6; ohne Angabe aus) sucht `/plan` (ebenso `plan_scenario`) auf WirLernenOnline und hängt an jede Zeile von `methodenDetails` das Feld `wloTreffer` mit bis zu n Treffern im Kachel-Format (`id`, `titel`, `beschreibung`, `vorschaubild`, `schlagworte`, `inhaltstyp`, `fach`, `bildungsstufe`, `lizenz`, `wwwurl`, `quelle`). Der Block `wlo` nennt `quelle`, `einordnung` und `suchangaben`. Der Server braucht dafür ausgehenden HTTPS-Zugang zu `redaktion.openeduhub.net`; ohne ihn (oder bei Zeitüberschreitung: 9 s je Suche, 15 s gesamt, höchstens drei Suchen gleichzeitig) kommt der Plan trotzdem, mit `wlo.fehler` statt Treffern. Die Antwort dauert mit `wlo` einige Sekunden statt Millisekunden. Das Schema steht in `GET /api/openapi` (`WloKachel`, `WloPlanBlock`).
 
 ```bash
-curl -s -X POST http://localhost:8080/api/v1/plan \
+curl -s -X POST http://localhost:8080/api/plan \
   -H "Content-Type: application/json" \
   -d '{"text":"Mathematik Klasse 6, Bruchrechnung, 45 Minuten","wlo":{"proPhase":2}}'
 ```
 
-### Hybride Freitext-Klassifikation (`POST /api/v1/classify`)
+### Hybride Freitext-Klassifikation (`POST /api/classify`)
 
 ```bash
-curl -s -X POST http://localhost:8080/api/v1/classify \
+curl -s -X POST http://localhost:8080/api/classify \
   -H "Content-Type: application/json" \
   -d '{"text":"Doppelstunde 2 x 45 min, forschendes Lernen, wenig Vorwissen, ohne Internet, ADHS in der Klasse"}'
 ```
 
-### Vorab gefiltertes Prompt-Paket für das eigene LLM (`POST /api/v1/assistant/briefing`)
+### Vorab gefiltertes Prompt-Paket für das eigene LLM (`POST /api/assistant/briefing`)
 
 Unterstützte Werte für `task`: `translate`, `elaborate`, `differentiate`, `material`.
 
 ```bash
-curl -s -X POST http://localhost:8080/api/v1/assistant/briefing \
+curl -s -X POST http://localhost:8080/api/assistant/briefing \
   -H "Content-Type: application/json" \
   -d '{
     "task": "material",
@@ -324,31 +335,24 @@ curl -s -X POST http://localhost:8080/api/v1/assistant/briefing \
   }'
 ```
 
-### Übersicht aller 22 MCP-Tools (`/mcp` & `stdio`)
+### Die MCP-Werkzeuge (`/mcp` & `stdio`)
 
-1–15 bedienen die Ablaufplanung; was sie als Ablauf liefern, ist eine ungeprüfte Ablaufvorlage (Regel K9, Feld `ablaufvorlage`, ebenso in den REST-Antworten von `/api/v1/match` im Modus `ablauf`, `/plan`, `/assistant/elaborate` und `/adapt`). 16–20 sind die Werkzeuge von FMT 3.0.
+Neun Werkzeuge (`/mcp` und `stdio`); sie antworten ohne Server-LLM und liefern bei komplexen Aufgaben ein fertiges `llmBriefing` für das Sprachmodell des Clients. Codefelder nehmen Code, Bezeichnung, `altLabel` oder Konzept-URI; was übersetzt wurde, steht in `uebersetzt`.
 
-1. `search_methods` – Facettierte Suche im Katalog (341 Methoden und 4 Hilfen): Freitext, 13 Facetten, Fach bzw. Fachbereich, Zeit, Gruppengröße, Technik, Evidenzgrad, Bedarf, Eintragsart sowie Kette (`zieltyp`) und Kettenschritt (`kettenschritt`); Treffer mit Bedarf, Eignung, Evidenzbezug und `einordnung`
-2. `get_method` – Vollständiger Eintrag einer Methode oder Hilfe: 13-Facetten-Profil, Durchführung, Schnittstellen, Kernkomponenten, Risiken, Bedarf, Eignung, Evidenz mit Geltung und Evidenzbezug, Quellen und `einordnung` (Kettenschritte)
-3. `compare_methods` – Vergleicht zwei Einträge Facette für Facette, dazu Eintragsart, Bedarf, Eignung und Evidenzbezug (`unterschiede`, `verglichen`)
-4. `match_scenario` – Deterministische 5-Stufen-Zuordnung für eine Phase oder einen geprüften Ablauf mit `pflichtangaben`, `regelmeldungen`, `begleitstrang` und `planungsprofil`
-5. `validate_arrangement` – Prüft ein Arrangement gegen `R-00` bis `R-12` mit Grundlage (`formal`, `[E]`, `[S]`, `[A]`); mit `situation` zusätzlich die Passungsregeln dieses (auch von Hand geänderten) Ablaufs als `regelmeldungen`
-6. `suggest_replacements` – Ersatzkandidaten an einem Knotenpfad, live gegen `R-00` bis `R-12` geprüft; mit der Situation nur Kandidaten, deren Bedarf gedeckt ist, dazu `ausgeschlossen`: bis zu 20 übrige Methoden mit baustein, merkmal und grund, `ausgeschlossenGesamt` ihre Zahl
-7. `list_vocabularies` – Alle Vokabulare, W-Felder, Arten und Merkmale, Funktionsketten mit Schritten, Passungsregeln, Planungsprofile, Teilgruppen-Tabelle, Raumtypen, Zielarten, Personas, Anfragefelder und die Zahl der Methoden und Hilfen (wie REST `/meta`)
-8. `search_wlo_oer` – Live-OER-Suche auf WirLernenOnline (`redaktion.openeduhub.net`) mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs; jeder Treffer im Kachel-Format (`titel`, `beschreibung`, `vorschaubild`, `schlagworte`, `inhaltstyp`, `fach`, `bildungsstufe`, `lizenz`, `wwwurl`, `quelle`, `id`)
-9. `score_differentiation_matrix` – Binnendifferenzierungsmatrix (115 Ausprägungen × 172 Maßnahmen, −100..+100 %) nach Schnellprofil, Persona oder eigenen Werten; mit Baustein geprüfte alternative Methoden für die Teilgruppe (`alternativenPruefung`)
-10. `build_scenario_plan` – Vollständiges, `R-00`..`R-12`-geprüftes Szenario ohne Server-LLM (Ablauf, `methodenDetails`, Matrix, `thematischeTabelle`, `teilgruppenMethoden`, `zusatzphasen`); `umfang: "voll"` ergänzt `llmBriefing` und `maschinenlesbar`; mit `wlo: true` oder `wlo: { proPhase: n }` je Phase bis zu n WLO-Inhalte im Kachel-Format (`methodenDetails[].wloTreffer`)
-11. `elaborate_scenario` – Verlaufstabelle und Entwurf mit sieben Kernfeldern in den Begriffen des Planungsprofils, dazu ein gefiltertes `llmBriefing`; `regelmeldungen` aus dem Plan stehen unter Reflexion
-12. `generate_phase_material` – Druckfertige Material-Strukturvorlage (7 Typen) zu einer Methode, Hilfe oder Methode des Begleitstrangs, mit gestuften Hilfen je Lerngruppe und `llmBriefing`
-13. `classify_scenario_text` – Freitext-Klassifikation ohne LLM (Regeln, BM25/Trigram, optional Model2Vec) auf Filterskalen, Fach/Thema, Methoden und Matrix-Merkmale; `pflichtangaben` nennt, was fehlt und was angenommen würde
-14. `adapt_scenario` – Anpassung eines freien Szenarios, einer Methode (`baustein`) oder eines Arrangements an Lernvoraussetzungen: UDL-Basis, Zielkonflikte, Maßnahmen, `teilgruppenImpulse`, `teilgruppenMethoden`, `zusatzphasen`, `gesperrt` und `regelmeldungen` (auch als `POST /api/v1/adapt`)
-15. `list_differentiation_options` – Alle Lernvoraussetzungs-Merkmale (36 Variablen mit 115 Ausprägungen), 8 Schnellprofile, Personas und Handlungsebenen; je Ausprägung, ob die Tabelle Tausch oder Hilfe vorsieht; gesperrte Kategorien unter `gesperrteKategorien`
-16. `fmt3_search` – Methodensuche FMT 3.0 wie `POST /api/v3/suche`, kompakt mit Zusageklasse, offenen Punkten (Rückfrage nur für fehlende Angaben), Vorbehalten, `naechste_frage` und `zusagegrenzen`; `umfang: "voll"` liefert die Rohantwort mit Entscheidungsnachweis
-17. `fmt3_contract` – Eingabevertrag 3.0 mit Kategorien, Werten und Lernhandlungen
-18. `fmt3_features` – Merkmale F01–F55 nach Sicht oder Kennung, oder ein Vokabular
-19. `fmt3_method` – 3.0-Aussagen einer Methode nach Sichten (alle ungeprüft)
-20. `fmt3_check_differentiation` – Binnendifferenzierung E50/F50 wie `POST /api/v3/differenzierung/pruefen`
-21. `fmt3_check_plan` – Kompositionsplan nach Komposition 3.1 (K1–K16) wie `POST /api/v3/baukasten/pruefen`
-22. `fmt3_check_order` – Planungsauftrag nach Auftrag 3.2 (K17–K19) wie `POST /api/v3/auftrag/pruefen`
+1. `describe_vocabulary` – Ohne `feld` die Übersicht der Anfragefelder und Facetten; mit `feld` (Anfragefeld, Facetten-ID oder Vokabular-ID) die Werte mit Bezeichnung, Definition, `altLabels` und Verweisen, seitenweise (`seite`, `proSeite` ≤ 100). Dazu `feld: "katalog"` (Codes, W-Felder, Funktionsketten, Passungsregeln, Raumtypen, Zielarten, Planungsprofile; wie REST `/api/meta`), `"differenzierung"` (Lernvoraussetzungs-Merkmale, Schnellprofile, Personas, Handlungsebenen) und `"suchvertrag"` (Kategorien der Suche nach Lernhandlung)
+2. `resolve_terms` – Übersetzt Begriffe in Codes der Anfragefelder („Sekundarstufe I“ → `bildungsstufe: sek1`, „Beamer“ → `maxTechnik: t-projektion`) mit `status` eindeutig, mehrdeutig oder unbekannt; mit `text` liest es einen Freitext ohne LLM: erkannte Felder, Fach, Thema, passende Methoden und `pflichtangaben`
+3. `search_methods` – Facettierte Suche im Katalog: Freitext, Kernfelder und Facetten, Fach bzw. Fachbereich, Bedarf, Eintragsart sowie Kette (`zieltyp`) und Kettenschritt; mit `modus: "lernhandlung"` die Suche nach dem, was die Lernenden tun, mit Zusageklasse (gestützt … Konflikt), offenen Punkten, `naechste_frage` und `zusagegrenzen`
+4. `get_methods` – Ein bis fünf Einträge (`kurz` oder `voll`): Durchführung, Schnittstellen, Kernkomponenten, Risiken, Bedarf, Eignung, Evidenz, Quellen, Facettenprofil, Prüfstand und Lernhandlungen; mit mehreren Kennungen die Unterschiede zur ersten
+5. `plan_scenario` – Vollständiges, `R-00`..`R-12`-geprüftes Szenario ohne Server-LLM (Ablauf, `methodenDetails`, Matrix, `teilgruppenMethoden`, `zusatzphasen`, `pflichtangaben`, `regelmeldungen`); standardmäßig kompakt, `umfang: "voll"` ergänzt `entwurf`, `llmBriefing` und `maschinenlesbar`, `umfang: "kandidaten"` liefert die Zuordnung in fünf Stufen für eine Phase oder einen Ablauf; mit `wlo: true` oder `wlo: { proPhase: n }` je Phase bis zu n WLO-Inhalte im Kachel-Format
+6. `check_plan` – Prüft einen Plan: `pruefen: ["regeln"]` (Standard) gegen `R-00` bis `R-12` mit Grundlage, mit der Situation auch die `regelmeldungen` der Passungsregeln; `"ersatz"` Ersatzmethoden an einem Knotenpfad; `"ablauf"` einen Kompositionsplan (K1–K16); `"auftrag"` einen Planungsauftrag (K17–K19)
+7. `differentiate_plan` – Differenziert für Teilgruppen: `art: "anpassen"` (Standard) je Phase und Teilgruppe passt, Hilfe oder Tausch mit Beleg, UDL-Basis, Zielkonflikte, parallele Methoden und Zusatzphasen; `"matrix"` die Binnendifferenzierungsmatrix (115 Ausprägungen × 172 Maßnahmen, −100..+100 %); `"pruefen"` Anpassungen einer Variante mit drei Befunden
+8. `elaborate_plan` – `teil: "ausarbeitung"` (Standard): Verlaufstabelle und Entwurf mit sieben Kernfeldern in den Begriffen des Planungsprofils und `llmBriefing`, `regelmeldungen` unter Reflexion; `"material"`: druckfertige Vorlage (7 Typen) zur Methode einer Phase
+9. `search_oer` – Live-OER-Suche auf WirLernenOnline (`redaktion.openeduhub.net`); jeder Treffer im Kachel-Format (`id`, `titel`, `beschreibung`, `vorschaubild`, `schlagworte`, `inhaltstyp`, `fach`, `bildungsstufe`, `lizenz`, `wwwurl`, `quelle`)
 
-**Fehler:** Eigene Fehler der Tools kommen mit `isError: true` und demselben deutschen Text wie REST (HTTP 400 `{ fehler, erlaubt? }`). Fehler aus der Schemaprüfung des MCP-SDK (z. B. ein Wert außerhalb eines Enums: `match_scenario { raum: "mondbasis" }`) kommen dagegen als englischer SDK-Text („MCP error -32602: Input validation error … Invalid option: expected one of …“), ebenfalls mit `isError: true`; die erlaubten Werte stehen in diesem Text und als Enum im Tool-Schema.
+Ressourcen: `fmt://catalog/summary`, `fmt://method/{kennung}`, `fmt://vocab/{id}`, `fmt://facets`, `fmt://differentiation/options`. Prompts: `design_learning_scenario`, `adapt_lesson_differentiation`, `audit_lesson_plan`.
+
+Was die Planungswerkzeuge als Ablauf liefern (`plan_scenario`, `elaborate_plan`, `differentiate_plan`), ist eine ungeprüfte Ablaufvorlage (Regel K9, Feld `ablaufvorlage`, ebenso in den REST-Antworten von `/api/match` im Modus `ablauf`, `/api/plan`, `/api/assistant/elaborate` und `/api/adapt`).
+
+**Fehler:** Ein unbekannter Wert in einem Codefeld ergibt `isError: true` mit `{ fehler, feld, eingabe, vorschlaege }` (höchstens drei Vorschläge). Eigene Fehler der Werkzeuge tragen denselben deutschen Text wie REST (HTTP 400 `{ fehler, erlaubt? }`). Fehler aus der Schemaprüfung des MCP-SDK (z. B. `plan_scenario { umfang: "lang" }`) kommen als englischer SDK-Text („MCP error -32602: Input validation error …“), ebenfalls mit `isError: true`.
+
+Frühere Werkzeugnamen und ihre neuen Aufrufe: [docs/api/weiterleitungen.md](api/weiterleitungen.md).

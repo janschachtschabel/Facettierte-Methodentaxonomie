@@ -172,7 +172,7 @@ describe('Schlussreview-Fixwelle (API-Seite und Dev-Proxy)', () => {
         <ApiMcpPage />
       </MemoryRouter>
     );
-    const tabelle = screen.getByRole('table', { name: 'Neue Felder der FMT 2.0' });
+    const tabelle = screen.getByRole('table', { name: 'Felder der Ablaufplanung' });
     expect(within(tabelle).getByText('ohneMethode', { selector: 'td > code' })).toBeTruthy();
     expect(document.body.textContent).not.toContain('Hilfe in derselben Methode');
   });

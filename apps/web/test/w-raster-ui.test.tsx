@@ -357,11 +357,11 @@ describe('API-Seite nach FMT 2.0 (Paket D, D7)', () => {
         <ApiMcpPage />
       </MemoryRouter>
     );
-    const sec = sectionOf('Neue Felder der FMT 2.0');
-    const felder = within(sec).getByRole('table', { name: 'Neue Felder der FMT 2.0' });
+    const sec = sectionOf('Felder der Ablaufplanung');
+    const felder = within(sec).getByRole('table', { name: 'Felder der Ablaufplanung' });
     for (const f of ['planungsprofil', 'begleitziel', 'termine', 'nachweis', 'raum', 'ohneSchrift', 'pflichtangaben', 'regelmeldungen', 'begleitstrang', 'entwurf', 'teilgruppenImpulse', 'genannteHilfen'])
       expect(within(felder).getAllByText(f).length, f).toBeGreaterThan(0);
-    const beispiel = within(sec).getByLabelText('Beispielanfrage FMT 2.0').textContent || '';
+    const beispiel = within(sec).getByLabelText('Beispielanfrage der Ablaufplanung').textContent || '';
     expect(beispiel).toContain('"planungsprofil": "schule"');
     expect(beispiel).toContain('"begleitziel"');
     const antwort = within(sec).getByLabelText('Auszug der Antwort').textContent || '';
