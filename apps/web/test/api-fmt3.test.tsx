@@ -98,10 +98,12 @@ describe('API-Seite: FMT 3.0 oben, Ablaufplanung darunter', () => {
     expect(vertrag).toContain(FMT3_RUECKFRAGE_HANDLUNG);
   });
 
-  it('die Endpunkt-Tabelle deckt sich mit der OpenAPI-Beschreibung des Servers; Parameter, 413 und 422 sind genannt', async () => {
-    const { openapiV3 } = await import('../../server/src/routes/openapi-v3.js');
-    const beschrieben = Object.entries(openapiV3({}, []).paths as Record<string, Record<string, unknown>>)
-      .flatMap(([p, ops]) => Object.keys(ops).map((m) => `${m.toUpperCase()} ${p.replace(/\{(\w+)\}/g, ':$1')}`))
+  it('die Endpunkt-Tabelle deckt sich mit den Pfaden des Servers unter /api/v3; Parameter, 413 und 422 sind genannt', async () => {
+    // Die Pfade unter /api/v3 sind frühere Pfade (Alias oder veraltet, aliasse.ts); die OpenAPI-Beschreibung nennt nur die neuen.
+    const { WEITERLEITUNGEN, VERALTET } = await import('../../server/src/routes/aliasse.js');
+    const beschrieben = [...WEITERLEITUNGEN, ...VERALTET]
+      .filter((w) => w.alt.startsWith('/api/v3/'))
+      .map((w) => `${w.methode} ${w.alt}`)
       .sort();
     zeige();
     const tabelle = within(teilFmt3()).getByRole('table', { name: 'Endpunkte FMT 3.0' });

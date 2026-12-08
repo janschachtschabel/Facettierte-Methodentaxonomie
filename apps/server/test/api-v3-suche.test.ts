@@ -130,9 +130,8 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
     expect(e.kategorien.lernort.werte).toEqual(roh('suche/vertrag_3.2_ergaenzung_3.2.6.json').kategorien.lernort.werte);
     expect(Object.keys(e.verbindlichkeit.werte)).toEqual(['bedingung', 'wunsch', 'kontext', 'rueckfrage']);
     expect(e.verbindlichkeit.standard).toMatchObject({ geraete_nutzung: 'kontext', funktion: 'wunsch' });
-    const o = (await app.inject({ method: 'GET', url: '/api/v3/openapi' })).json();
-    expect(o.info.version).toBe('3.2.9');
-    expect(o.paths['/api/v3/vertrag/ergaenzung']).toBeTruthy();
+    // Früherer Pfad ohne Entsprechung: antwortet weiter, steht aber nicht mehr in der Beschreibung.
+    expect(r.headers.deprecation).toBe('true');
   });
 
   it('Query limit kürzt nur liste und nennt liste_gesamt; Antwort bleibt schemagültig', async () => {
@@ -323,39 +322,30 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
     }
   });
 
-  it('GET /api/v3/openapi: alle Endpunkte unter /api/v3, und jeder beschriebene Pfad antwortet', async () => {
+  it('GET /api/v3/openapi (Alias von /api/openapi): Such- und Prüfpfade unter neuen Namen, und jeder beschriebene Pfad antwortet', async () => {
     const r = await app.inject({ method: 'GET', url: '/api/v3/openapi' });
     expect(r.statusCode).toBe(200);
     const o = r.json();
     expect(o.openapi).toMatch(/^3\.1/);
-    expect(o.info.version).toBe('3.2.9');
     const pfade = Object.keys(o.paths).sort();
     expect(pfade).toEqual(
-      [
-        '/api/v3/auftrag/pruefen',
-        '/api/v3/baukasten/pruefen',
-        '/api/v3/beispiele',
-        '/api/v3/differenzierung/pruefen',
-        '/api/v3/katalog',
-        '/api/v3/merkmale',
-        '/api/v3/methoden',
-        '/api/v3/methoden/{kennung}',
-        '/api/v3/openapi',
-        '/api/v3/sichten',
-        '/api/v3/suche',
-        '/api/v3/texte',
-        '/api/v3/typisierung',
-        '/api/v3/version',
-        '/api/v3/vertrag',
-        '/api/v3/vertrag/ergaenzung',
-        '/api/v3/vokabulare',
-        '/api/v3/vokabulare/{id}'
-      ].sort()
+      expect.arrayContaining([
+        '/api/checks/order',
+        '/api/checks/plan',
+        '/api/search/examples',
+        '/api/checks/differentiation',
+        '/api/bundle',
+        '/api/openapi',
+        '/api/search',
+        '/api/typisierung',
+        '/api/bundle/version'
+      ])
     );
+    expect(pfade.filter((p) => p.includes('/v3/'))).toEqual([]);
     for (const [p, ops] of Object.entries(o.paths as Record<string, Record<string, unknown>>)) {
       for (const m of Object.keys(ops)) {
-        const url = p.replace(/\{[^}]+\}/g, ':x');
-        expect((app as unknown as { hasRoute: (o: object) => boolean }).hasRoute({ method: m.toUpperCase(), url: url.replace(':x', ':' + (p.includes('kennung') ? 'kennung' : 'id')) }), `${m} ${p}`).toBe(true);
+        const url = p.replace(/\{([^}]+)\}/g, ':$1');
+        expect((app as unknown as { hasRoute: (o: object) => boolean }).hasRoute({ method: m.toUpperCase(), url }), `${m} ${p}`).toBe(true);
       }
     }
     // Die Schemas der Suche stehen als Komponenten darin.

@@ -2,7 +2,8 @@ import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from
 import { fmt3 } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import { fmt3InterneMeldung, fmt3KennungHinweis, fmt3Typisierung, fmt3VertragErgaenzung } from '../fmt3-antworten.js';
-import { beispieleHinweis, openapiV3, SUCHE_LIMIT_MAX, V3_KOERPER_MAX } from './openapi-v3.js';
+import { beispieleHinweis, openapiBeschreibung, SUCHE_LIMIT_MAX, V3_KOERPER_MAX } from './openapi.js';
+import { veraltetHeader } from './aliasse.js';
 
 /** Fehlerobjekt nach fehler_3.0.schema.json. */
 type V3Fehler = { fehler: 'EingabeFehler'; meldung: string; kategorie?: string };
@@ -47,8 +48,11 @@ export function etagPasst(kopf: string | string[] | undefined, etag: string): bo
   return werte.some((w) => w.trim() === '*' || ohneW(w) === ohneW(etag));
 }
 
-/** Gemeinsame Optionen der POST-Endpunkte: 100 kB Körper und Fehler im 3.0-Format. */
-const POST_OPTIONEN = { bodyLimit: V3_KOERPER_MAX, errorHandler: v3Fehlerbehandlung };
+/** Gemeinsame Optionen der POST-Endpunkte: 100 kB Körper und Fehler im 3.0-Format (auch für zu lange Texte, app.ts). */
+const POST_OPTIONEN = { bodyLimit: V3_KOERPER_MAX, errorHandler: v3Fehlerbehandlung, config: { eingabefehler422: true } };
+
+/** Frühere Pfade ohne gleich antwortende Entsprechung (aliasse.ts, VERALTET): Header Deprecation und Link. */
+const veraltet = (nachfolger: string) => ({ onRequest: veraltetHeader(nachfolger) });
 
 const DIFF_FELDER = ['anfrage', 'variante', 'anpassungen', 'verfuegbar'];
 
@@ -76,8 +80,8 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
       : {})
   }));
 
-  // Wie /api/v1/catalog: mit passendem v unveränderlich zwischenspeicherbar, sonst immer nachfragen (ETag).
-  app.get('/api/v3/katalog', async (req: FastifyRequest<{ Querystring: { v?: string } }>, reply) => {
+  // Wie /api/catalog: mit passendem v unveränderlich zwischenspeicherbar, sonst immer nachfragen (ETag).
+  app.get('/api/bundle', async (req: FastifyRequest<{ Querystring: { v?: string } }>, reply) => {
     reply.header('ETag', f3.etag);
     const passt = typeof req.query?.v === 'string' && req.query.v === f3.versionHash;
     reply.header('Cache-Control', passt ? 'public, max-age=31536000, immutable' : 'public, no-cache');
@@ -86,30 +90,30 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   });
 
   // Klein und immer frisch: die Web-App holt hier die Prüfsumme und lädt das Bündel dann mit ?v=<Hash> (immutable).
-  const version = { version: f3.bundle.version, versionHash: f3.versionHash, katalog: `/api/v3/katalog?v=${f3.versionHash}` };
-  app.get('/api/v3/version', async (_req, reply) => {
+  const version = { version: f3.bundle.version, versionHash: f3.versionHash, katalog: `/api/bundle?v=${f3.versionHash}` };
+  app.get('/api/bundle/version', async (_req, reply) => {
     reply.header('Cache-Control', 'no-cache');
     return version;
   });
 
-  app.get('/api/v3/vertrag', async () => f3.data.eingabevertrag);
+  app.get('/api/v3/vertrag', veraltet('/api/facets'), async () => f3.data.eingabevertrag);
   // Suche 3.2.8: was die Suchschicht über den Vertrag 3.0 hinaus annimmt (Lernort, Zweck, feine Handlungen, Verbindlichkeit).
-  app.get('/api/v3/vertrag/ergaenzung', async () => fmt3VertragErgaenzung(f3));
-  app.get('/api/v3/merkmale', async () => f3.data.merkmale);
-  app.get('/api/v3/sichten', async () => f3.data.sichten);
-  app.get('/api/v3/texte', async () => f3.data.uiTexte);
+  app.get('/api/v3/vertrag/ergaenzung', veraltet('/api/facets'), async () => fmt3VertragErgaenzung(f3));
+  app.get('/api/v3/merkmale', veraltet('/api/facets'), async () => f3.data.merkmale);
+  app.get('/api/v3/sichten', veraltet('/api/facets'), async () => f3.data.sichten);
+  app.get('/api/v3/texte', veraltet('/api/facets'), async () => f3.data.uiTexte);
 
-  app.get('/api/v3/vokabulare', async () =>
+  app.get('/api/v3/vokabulare', veraltet('/api/vocabularies'), async () =>
     f3.data.vokabulare.map((v) => ({ id: v.id, label_de: v.label_de, begriffe: v.terms.length }))
   );
-  app.get('/api/v3/vokabulare/:id', async (req: FastifyRequest<{ Params: { id: string } }>, reply) => {
+  app.get('/api/v3/vokabulare/:id', veraltet('/api/vocabularies'), async (req: FastifyRequest<{ Params: { id: string } }>, reply) => {
     const v = vokabulare.get(req.params.id);
     if (!v) return reply.code(404).send({ fehler: `Unbekanntes Vokabular „${req.params.id}“.`, erlaubt: [...vokabulare.keys()] });
     return v;
   });
 
-  app.get('/api/v3/methoden', async () => methodenListe);
-  app.get('/api/v3/methoden/:kennung', async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
+  app.get('/api/v3/methoden', veraltet('/api/methods'), async () => methodenListe);
+  app.get('/api/v3/methoden/:kennung', veraltet('/api/profiles/:kennung'), async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
     const m = f3.methodenById.get(req.params.kennung);
     if (!m) return reply.code(404).send({ fehler: `Unbekannte Methode „${req.params.kennung}“.` });
     // Frühere Kennung (aufgegangen oder umbenannt): Zielmethode mit angefragt und hinweis_kennung wie fmt3_method.
@@ -122,10 +126,10 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   ] as number[];
   const beispielHinweis = beispieleHinweis(pilotVarianten);
   const beispiele = f3.data.beispiele.map((b) => ({ ...b, hinweis: beispielHinweis }));
-  app.get('/api/v3/beispiele', async () => beispiele);
+  app.get('/api/search/examples', async () => beispiele);
 
   // Typisierung der Planungsinstrumente 3.2.9: Vokabulare, Regel und Zuordnung, gefiltert nach klasse, zweck und ebene.
-  app.get('/api/v3/typisierung', async (req: FastifyRequest<{ Querystring: { klasse?: string; zweck?: string; ebene?: string } }>, reply) => {
+  app.get('/api/typisierung', async (req: FastifyRequest<{ Querystring: { klasse?: string; zweck?: string; ebene?: string } }>, reply) => {
     const q = req.query ?? {};
     const r = fmt3Typisierung(f3, { klasse: q.klasse || undefined, zweck: q.zweck || undefined, ebene: q.ebene || undefined });
     if (r.art === 'fehlt') return reply.code(503).send({ fehler: 'NichtVerfuegbar', meldung: 'Keine Typisierung geladen (Daten 3.2.9 fehlen).' });
@@ -136,11 +140,11 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     return r;
   });
 
-  const openapi = openapiV3(f3.data.schemas, [...vokabulare.keys()], beispielHinweis, f3.alleUngeprueft);
-  app.get('/api/v3/openapi', async () => openapi);
+  const openapi = openapiBeschreibung({ schemas: f3.data.schemas, beispielHinweis, alleUngeprueft: f3.alleUngeprueft, version: store.fmt4.version });
+  app.get('/api/openapi', async () => openapi);
 
   app.post(
-    '/api/v3/suche',
+    '/api/search',
     POST_OPTIONEN,
     async (req: FastifyRequest<{ Querystring: { modus?: unknown; limit?: unknown; vorlaeufig?: unknown; kern?: unknown } }>, reply) => {
       const q = req.query ?? {};
@@ -176,7 +180,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     }
   );
 
-  app.post('/api/v3/differenzierung/pruefen', POST_OPTIONEN, async (req, reply) => {
+  app.post('/api/checks/differentiation', POST_OPTIONEN, async (req, reply) => {
     const b = req.body;
     if (!istObjekt(b)) return reply.code(422).send(eingabeFehler('Eingabe: Körper muss ein Objekt mit anfrage, variante und anpassungen sein'));
     const fremd = Object.keys(b).filter((k) => !DIFF_FELDER.includes(k));
@@ -214,7 +218,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   };
 
   // Komposition 3.1 (K1–K16): prüft einen Kompositionsplan (kompositionsplan_3.1.schema.json) gegen die Bausteine.
-  app.post('/api/v3/baukasten/pruefen', POST_OPTIONEN, async (req, reply) => {
+  app.post('/api/checks/plan', POST_OPTIONEN, async (req, reply) => {
     const b = req.body as Record<string, unknown>;
     const fehler = pruefeKoerper(b, 'plan');
     if (fehler) return reply.code(422).send(eingabeFehler(fehler));
@@ -229,7 +233,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   });
 
   // Planungsauftrag 3.2 (K17–K19): prüft einen Auftrag (planungsauftrag_3.2.schema.json).
-  app.post('/api/v3/auftrag/pruefen', POST_OPTIONEN, async (req, reply) => {
+  app.post('/api/checks/order', POST_OPTIONEN, async (req, reply) => {
     const b = req.body as Record<string, unknown>;
     const fehler = pruefeKoerper(b, 'auftrag');
     if (fehler) return reply.code(422).send(eingabeFehler(fehler));

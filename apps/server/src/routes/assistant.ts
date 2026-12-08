@@ -932,7 +932,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     return { felder };
   };
 
-  app.post('/api/v1/assistant/translate', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/translate', { config: rateLimitConfig }, async (req, reply) => {
     const body = req.body as ({ text?: string } & Record<string, unknown>) | null;
     const text = typeof body?.text === 'string' ? body.text.trim() : '';
     if (!text) return reply.code(400).send({ fehler: 'Bitte ein Szenario im Feld „text“ angeben.' });
@@ -1035,7 +1035,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
   // Ultra-fast Zero-LLM Briefing endpoint (<2 ms): prepares verified FMT prompts & deterministic
   // fallbacks so external API callers OR the Web App's Browser-Direct OpenAI-compatible client can
   // execute the LLM call directly against the user's own LLM without routing keys through the server.
-  app.post('/api/v1/assistant/briefing', async (req, reply) => {
+  app.post('/api/assistant/briefing', async (req, reply) => {
     const t0 = process.hrtime.bigint();
     const body = req.body as {
       task?: 'translate' | 'elaborate' | 'differentiate' | 'material';
@@ -1094,7 +1094,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
   });
 
-  app.post('/api/v1/assistant/elaborate', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/elaborate', { config: rateLimitConfig }, async (req, reply) => {
     const body = req.body as (Partial<ElaboratePayload> & { mode?: 'ki' | 'briefing' }) | null;
     if (!body?.arrangement || body.arrangement.typ !== 'Arrangement') {
       return reply.code(400).send({ fehler: ARRANGEMENT_FEHLER });
@@ -1145,7 +1145,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
   });
 
-  app.post('/api/v1/assistant/differentiate', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/differentiate', { config: rateLimitConfig }, async (req, reply) => {
     const body = req.body as {
       phases?: Array<{ key: string; phaseLabel: string; methodId: string; durationMin: number }>;
       gruppen?: Array<{ id: string; label: string; profile: string; count?: number; matrixMeasures?: string[] }>;
@@ -1265,7 +1265,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
   });
 
-  app.post('/api/v1/assistant/material', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/material', { config: rateLimitConfig }, async (req, reply) => {
     const body = req.body as Partial<MaterialPayload> | null;
     const methodId = typeof body?.baustein === 'string' ? body.baustein.trim() : '';
     if (!store.blocksById.has(methodId)) {

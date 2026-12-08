@@ -64,7 +64,7 @@ import {
 import { LLM_BUDGET_EXCEEDED, serverLlmBudget } from '../llm/budget.js';
 import { MAX_TEXT_CHARS } from '../routes/validation.js';
 import { fmt3InterneMeldung, fmt3Merkmale, fmt3Methode, fmt3SucheKompakt, fmt3Vertrag, fmt3Vokabular } from '../fmt3-antworten.js';
-import { SUCHE_LIMIT_MAX } from '../routes/openapi-v3.js';
+import { SUCHE_LIMIT_MAX } from '../routes/openapi.js';
 import { applySubjectFilter } from '../routes/api.js';
 
 /** Required and optional details (shared with the web page "API & MCP" via the core). */

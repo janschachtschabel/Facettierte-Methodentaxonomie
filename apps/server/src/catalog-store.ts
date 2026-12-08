@@ -27,7 +27,7 @@ import {
   type FmtSubjectDetector,
   createSubjectDetector
 } from '@fmt/core';
-import { KennungIndex, fmt3 } from '@fmt/core';
+import { KennungIndex, fmt3, fmt4 } from '@fmt/core';
 import { baueFmt3Bundle } from '@fmt/core/fmt3-laden';
 import { loadModel2VecClassifier, type Model2VecClassifier } from './embeddings/model2vec.js';
 import type { E5Index } from './embeddings/e5-index.js';
@@ -79,14 +79,18 @@ export interface CatalogStore {
   beispieleJsonld: Map<string, string>;
   /** FMT 3.0 (data/fmt3), einmal beim Start aus dist-data/fmt3.data.json geladen. */
   fmt3: Fmt3Store;
+  /** FMT 4.1 (data/fmt4: Facettenregister, Anfragevertrag, Profile, Vokabulare) aus dist-data/fmt4.data.json. */
+  fmt4: fmt4.Fmt4Data;
+  /** Werte je Anfragefeld, Facette oder Vokabular und nächste Treffer für unbekannte Eingaben (FMT 4.1). */
+  vokabular: fmt4.Vokabulardienst;
 }
 
 export interface Fmt3Store {
   data: fmt3.Fmt3Data;
-  /** Bündel für die Web-App (ohne operativ) und seine JSON-Form für GET /api/v3/katalog. */
+  /** Bündel für die Web-App (ohne operativ) und seine JSON-Form für GET /api/bundle. */
   bundle: fmt3.Fmt3Bundle;
   bundleJson: string;
-  /** sha256 des Bündels; ETag und Versionsparameter v von /api/v3/katalog. */
+  /** sha256 des Bündels; ETag und Versionsparameter v von /api/bundle. */
   versionHash: string;
   etag: string;
   /** Methoden nach Kennung; frühere Kennungen (weiterleitungen.json) führen zur aktuellen Methode. */
@@ -167,7 +171,7 @@ export function loadFmt3Store(
   };
 }
 
-/** Codes and labels of one vocabulary (flat or grouped), as /api/v1/meta and the MCP tool list_vocabularies give them. */
+/** Codes and labels of one vocabulary (flat or grouped), as /api/meta and the MCP tool list_vocabularies give them. */
 export function schemeValues(bundle: CatalogBundle, id: string): { id: string; label: string }[] {
   const s = bundle.schemes.find((x) => x.id === id);
   const werte = s?.werte || (s?.gruppen || []).flatMap((g) => g.werte);
@@ -407,6 +411,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
   }
 
   const anfrageSchemaJson = read('anfrage.schema.json');
+  const daten4 = JSON.parse(read('fmt4.data.json')) as fmt4.Fmt4Data;
 
   return {
     bundle,
@@ -433,6 +438,8 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     anfrageSchemaObj: JSON.parse(anfrageSchemaJson) as Record<string, unknown>,
     katalogJsonld: read(path.join('bausteine', 'katalog.jsonld')),
     fmt3: loadFmt3Store(distDataDir, bundle.weiterleitungen, bundle.bausteine),
+    fmt4: daten4,
+    vokabular: fmt4.createVokabulardienst(daten4, begriffe),
     bausteineJsonld,
     beispieleJsonld
   };

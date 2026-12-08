@@ -391,7 +391,7 @@ export function typisierungKlartext(t: fmt3.TypisierungDaten, e: fmt3.Typisierun
 }
 
 /**
- * Typisierung 3.2.9 für REST GET /api/v3/typisierung: Bezeichnung, Entscheidungsregel, Vokabulare und die Zuordnung der
+ * Typisierung 3.2.9 für REST GET /api/typisierung: Bezeichnung, Entscheidungsregel, Vokabulare und die Zuordnung der
  * angezeigten Methoden, auf Wunsch gefiltert (ein Zweck trifft in jeder Position). Unbekannte Filterwerte sind ein Fehler.
  */
 export type TypisierungFehler =

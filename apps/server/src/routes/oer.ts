@@ -589,7 +589,7 @@ async function readCapped(res: Response, max: number): Promise<Buffer | null> {
 export function registerOerRoutes(app: FastifyInstance, config: ServerConfig) {
   // Preview images of WLO hits travel through this server: the visitor's browser never contacts WLO itself.
   app.get(
-    '/api/v1/oer/vorschau',
+    '/api/oer/vorschau',
     { config: { rateLimit: { max: 120, timeWindow: '1 minute' } } },
     async (req, reply) => {
       const raw = String((req.query as { u?: unknown })?.u ?? '');
@@ -627,7 +627,7 @@ export function registerOerRoutes(app: FastifyInstance, config: ServerConfig) {
   );
 
   app.post(
-    '/api/v1/oer/wlo-search',
+    '/api/oer/wlo-search',
     {
       config: {
         rateLimit: {

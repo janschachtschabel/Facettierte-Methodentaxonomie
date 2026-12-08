@@ -9,7 +9,7 @@ import type { CatalogStore } from '../src/catalog-store.js';
 import { loadConfig } from '../src/config.js';
 import { createFmtMcpServer } from '../src/mcp/server.js';
 import { fmt3 } from '@fmt/core';
-import { openapiV3 } from '../src/routes/openapi-v3.js';
+import { openapiBeschreibung } from '../src/routes/openapi.js';
 
 // Befunde aus dem Review von /api/v3 und den fmt3_*-Werkzeugen (W5, K1–K8): je Befund ein Block.
 
@@ -57,7 +57,7 @@ describe('W5: Ratenlimit auf POST /api/v3/* antwortet 429 (nicht 422)', () => {
 
   it('OpenAPI beschreibt 429 und 415 für die POST-Endpunkte mit Körper', async () => {
     const o = (await app.inject({ method: 'GET', url: '/api/v3/openapi' })).json();
-    for (const p of ['/api/v3/suche', '/api/v3/differenzierung/pruefen']) {
+    for (const p of ['/api/search', '/api/checks/differentiation']) {
       expect(Object.keys(o.paths[p].post.responses)).toEqual(expect.arrayContaining(['413', '415', '422', '429']));
     }
   });
@@ -169,7 +169,7 @@ describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
 
   it('K4: /beispiele ist in OpenAPI als Referenzantwort des Pakets (Pilotkatalog, 23 Varianten) beschrieben', async () => {
     const o = (await get('/api/v3/openapi')).json();
-    const b = o.paths['/api/v3/beispiele'].get;
+    const b = o.paths['/api/search/examples'].get;
     const text = `${b.summary} ${b.description ?? ''}`;
     expect(text).toMatch(/Referenzantwort des Pakets/);
     expect(text).toMatch(/Pilotkatalog mit 23 Varianten/);
@@ -198,7 +198,8 @@ describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
     const { angefragt: _a, hinweis_kennung: _h, ...rest } = m;
     expect(rest).toEqual(direkt);
     const o = (await get('/api/v3/openapi')).json();
-    expect(JSON.stringify(o.paths['/api/v3/methoden/{kennung}'])).toMatch(/hinweis_kennung/);
+    // /api/v3/methoden ist ein früherer Pfad ohne Entsprechung und steht nicht mehr in der Beschreibung.
+    expect(o.paths['/api/v3/methoden/{kennung}']).toBeUndefined();
   });
 
   it('K5: schwaches ETag in If-None-Match (W/"…", auch in einer Liste oder *) ergibt 304 auf /katalog', async () => {
@@ -288,7 +289,7 @@ describe('K6: „alles ungeprüft“ nur, solange es stimmt (aus den Daten abgel
     const m = text(await c.callTool({ name: 'fmt3_method', arguments: { kennung: 'abc-liste' } }));
     expect(m.hinweis).not.toMatch(/Alle Aussagen sind ungeprüft/);
     expect(m.hinweis).toMatch(/Prüfstand/);
-    const o = openapiV3(store.fmt3.data.schemas, [], undefined, false);
+    const o = openapiBeschreibung({ schemas: store.fmt3.data.schemas, alleUngeprueft: false, version: store.fmt4.version });
     expect(o.info.description).not.toMatch(/ungeprüft/);
     await c.close();
   });

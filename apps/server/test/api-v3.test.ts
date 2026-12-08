@@ -63,7 +63,7 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     expect(r.headers['cache-control']).toBe('no-cache');
     const v = r.json();
     const etag = (await get('/api/v3/katalog')).headers.etag as string;
-    expect(v).toEqual({ version: '3.2.9', versionHash: etag.slice(1, -1), katalog: `/api/v3/katalog?v=${etag.slice(1, -1)}` });
+    expect(v).toEqual({ version: '3.2.9', versionHash: etag.slice(1, -1), katalog: `/api/bundle?v=${etag.slice(1, -1)}` });
     expect(r.body.length).toBeLessThan(300);
     const fest = await get(v.katalog);
     expect(fest.statusCode).toBe(200);

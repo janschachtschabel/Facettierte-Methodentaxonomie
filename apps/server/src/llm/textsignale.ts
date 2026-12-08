@@ -128,7 +128,7 @@ async function felderAusE5(store: CatalogStore, e: TextsignalEingang, ganz: E5An
 /**
  * Signals from a free text beyond what the core reads: the learning-goal kind from verb rules, then from a
  * contextual embedding (E5, else Model2Vec), and method scores from E5. One place for the plan (REST, MCP) and the
- * Baukasten (POST /api/v1/textsignale), so both read a text the same way.
+ * Baukasten (POST /api/text-signals), so both read a text the same way.
  */
 export async function textsignale(store: CatalogStore, e: TextsignalEingang): Promise<Textsignale> {
   const t = e.text;

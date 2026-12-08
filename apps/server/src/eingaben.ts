@@ -81,11 +81,11 @@ export function erlaubteCodes(store: CatalogStore, feld: string): string[] | und
   return werteVon(store, feld)?.map((w) => w.code);
 }
 
-/** Most terms one request to POST /api/v1/begriffe or the MCP tool resolve_terms may carry. */
+/** Most terms one request to POST /api/terms or the MCP tool resolve_terms may carry. */
 export const BEGRIFFE_MAX = 50;
 
 /**
- * Terms of a request to POST /api/v1/begriffe, or a German error text. Each term is a string or { begriff, feld? };
+ * Terms of a request to POST /api/terms, or a German error text. Each term is a string or { begriff, feld? };
  * an unknown field is no error here: the resolution answers it per term (status unbekannt).
  */
 export function begriffeAus(body: unknown): Array<{ begriff: string; feld?: string }> | string {
@@ -97,7 +97,7 @@ export function begriffeAus(body: unknown): Array<{ begriff: string; feld?: stri
     const e = typeof x === 'string' ? { begriff: x } : (x as { begriff?: unknown; feld?: unknown } | null);
     const begriff = typeof e?.begriff === 'string' ? e.begriff.trim() : '';
     if (!begriff || begriff.length > 200) return 'Jeder Begriff ist ein Text mit 1 bis 200 Zeichen (oder { begriff, feld }).';
-    if (e?.feld != null && typeof e.feld !== 'string') return 'feld ist der Name eines Anfragefelds (GET /api/v1/fields).';
+    if (e?.feld != null && typeof e.feld !== 'string') return 'feld ist der Name eines Anfragefelds (GET /api/fields).';
     out.push({ begriff, ...(typeof e?.feld === 'string' && e.feld ? { feld: e.feld } : {}) });
   }
   return out;

@@ -4,6 +4,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
   DIFF_MATRIX_PERSONAS,
   FmtRequestError,
+  KennungIndex,
   QUICK_LEARNER_GROUP_PROFILES,
   istHilfe,
   getDifferentiationMetaSummary,
@@ -25,7 +26,6 @@ import { buildAdaptScenarioZeroLlm, buildScenarioPlanZeroLlm, type ScenarioPlanA
 import { anpassungsAnfrage, pruefSituationFehler, situationAus, situationFehler, teilgruppenAlternativen } from '../kandidaten.js';
 import { ersatzAntwort, klassifikationsAntwort, methodenDetail, methodenTreffer, pruefungsAntwort, vokabularUebersicht, zuordnungsAntwort } from '../antworten.js';
 import { anpassungLeerFehler, bausteinFehler, begriffeAus, codeFehler, kettenschrittFehler, SCORE_LIMIT, zahlenFehler, type EingabeFehler } from '../eingaben.js';
-import { openapiV1 } from './openapi-v1.js';
 import { MAX_TEXT_CHARS, groupFieldError, isGroupList, isPhaseList, tooLongMessage } from './validation.js';
 
 /**
@@ -42,7 +42,7 @@ export function applySubjectFilter(store: CatalogStore, criteria: SearchCriteria
   return erkannt;
 }
 
-/** Query parameters of GET /api/v1/methods that take a comma-separated list. */
+/** Query parameters of GET /api/methods that take a comma-separated list. */
 const SUCHE_LISTEN = new Set([
   'reichweite',
   'lernfunktion',
@@ -81,7 +81,7 @@ const SUCHE_ZAHLEN: Record<string, ZahlGrenze> = {
   limit: { min: 1 },
   offset: { min: 0 }
 };
-/** All parameters GET /api/v1/methods reads; any other one is answered with 400. */
+/** All parameters GET /api/methods reads; any other one is answered with 400. */
 const SUCHE_PARAMETER = new Set(['text', 'fach', 'kategorie', 'kettenschritt', ...SUCHE_CODES, ...SUCHE_SCHALTER, ...Object.keys(SUCHE_ZAHLEN)]);
 
 /** Bounds of the proposal limit of /match (as match_scenario's schema). */
@@ -157,7 +157,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     bausteine: store.bundle.bausteine.length
   }));
 
-  app.get('/api/v1/meta', async (_req, reply) => {
+  app.get('/api/meta', async (_req, reply) => {
     reply.header('Cache-Control', 'no-cache');
     return {
       name: 'FMT-Methodendatenbank',
@@ -184,7 +184,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     };
   });
 
-  app.get('/api/v1/catalog', async (req: FastifyRequest<{ Querystring: { v?: string } }>, reply) => {
+  app.get('/api/catalog', async (req: FastifyRequest<{ Querystring: { v?: string } }>, reply) => {
     reply.header('ETag', store.etag);
     const matchesVersion = typeof req.query?.v === 'string' && req.query.v === store.bundle.versionHash;
     reply.header(
@@ -197,7 +197,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     return reply.type('application/json; charset=utf-8').send(store.bundleJson);
   });
 
-  app.get('/api/v1/methods', async (req: FastifyRequest<{ Querystring: Record<string, string | string[]> }>, reply) => {
+  app.get('/api/methods', async (req: FastifyRequest<{ Querystring: Record<string, string | string[]> }>, reply) => {
     const q = req.query || {};
     const unbekannt = Object.keys(q).filter((k) => !SUCHE_PARAMETER.has(k));
     if (unbekannt.length) {
@@ -267,23 +267,44 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     };
   });
 
-  app.get('/api/v1/methods/:kennung', async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
+  app.get('/api/methods/:kennung', async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
     const b = store.blocksById.get(req.params.kennung);
     if (!b) return reply.code(404).send({ fehler: 'Unbekannter Baustein.' });
     reply.header('ETag', store.etag);
     return methodenDetail(store, b);
   });
 
-  app.get('/api/v1/fields', async () => store.matcher.felder());
-  app.get('/api/v1/schema', async () => store.matcher.schema());
-  // Teilbeschreibung von /api/v1: WLO-Suche, Kachel-Format und Parameter wlo von /plan.
-  const openapi = openapiV1();
-  app.get('/api/v1/openapi', async () => openapi);
+  app.get('/api/fields', async () => store.matcher.felder());
+  app.get('/api/schema', async () => store.matcher.schema());
 
-  app.get('/api/v1/match', async (req: FastifyRequest<{ Querystring: Record<string, unknown> }>, reply) =>
+  // FMT 4.1: Facettenregister mit Anfragevertrag, Vokabulare (Vokabulardienst) und Methodenprofile.
+  const facetten = { version: store.fmt4.version, facetten: store.fmt4.facetten, szenarioFacetten: store.fmt4.szenarioFacetten, anfragevertrag: store.fmt4.anfragevertrag };
+  app.get('/api/facets', async () => facetten);
+  const uebersicht = store.vokabular.uebersicht();
+  app.get('/api/vocabularies', async () => uebersicht);
+  app.get(
+    '/api/vocabularies/:id',
+    async (req: FastifyRequest<{ Params: { id: string }; Querystring: { seite?: string; proSeite?: string; suche?: string } }>, reply) => {
+      const q = req.query ?? {};
+      const zahl = (feld: 'seite' | 'proSeite') => (q[feld] != null && q[feld] !== '' ? Number(q[feld]) : undefined);
+      const bad = zahlenFehler({ seite: q.seite, proSeite: q.proSeite }, { seite: { min: 1 }, proSeite: { min: 1 } });
+      if (bad) return reply.code(400).send(bad);
+      const v = store.vokabular.vokabular(req.params.id, { seite: zahl('seite'), proSeite: zahl('proSeite'), ...(q.suche ? { suche: String(q.suche) } : {}) });
+      if (!v) return reply.code(404).send({ fehler: `Unbekanntes Vokabular „${req.params.id}“ (Anfragefeld, Facetten-ID oder Vokabular-ID; Übersicht: GET /api/vocabularies).` });
+      return v;
+    }
+  );
+  const profile = new KennungIndex(store.fmt4.methoden.map((m) => [m.kennung, m] as const), store.bundle.weiterleitungen);
+  app.get('/api/profiles/:kennung', async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
+    const m = profile.get(req.params.kennung);
+    if (!m) return reply.code(404).send({ fehler: `Unbekannte Methode „${req.params.kennung}“.` });
+    return m;
+  });
+
+  app.get('/api/match', async (req: FastifyRequest<{ Querystring: Record<string, unknown> }>, reply) =>
     handleMatch(parseQueryToMatchRequest(req.query || {}), reply)
   );
-  app.post('/api/v1/match', async (req, reply) => {
+  app.post('/api/match', async (req, reply) => {
     const body = req.body;
     if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return reply.code(400).send({ fehler: 'Erwartet wird ein JSON-Objekt.' });
@@ -292,7 +313,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
   });
 
   // Body: the arrangement itself (as before) or { arrangement, situation }; with situation the fit rules are checked too.
-  app.post('/api/v1/validate', async (req, reply) => {
+  app.post('/api/validate', async (req, reply) => {
     const body = req.body as Record<string, unknown> | null;
     const istArrangement = (x: unknown): x is Arrangement =>
       Boolean(x) && typeof x === 'object' && !Array.isArray(x) && (x as { typ?: unknown }).typ === 'Arrangement';
@@ -320,7 +341,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     }
   });
 
-  app.post('/api/v1/replacements', async (req, reply) => {
+  app.post('/api/replacements', async (req, reply) => {
     const body = req.body as ({ arrangement?: Arrangement; pfad?: string } & Record<string, unknown>) | null;
     if (!body?.arrangement || typeof body.pfad !== 'string') {
       return reply.code(400).send({ fehler: 'Erwartet wird { arrangement, pfad }.' });
@@ -337,13 +358,13 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
   });
 
   // FMT 4.1: a client's words → codes of the request fields (same resolution as the MCP tool resolve_terms).
-  app.post('/api/v1/begriffe', async (req, reply) => {
+  app.post('/api/terms', async (req, reply) => {
     const begriffe = begriffeAus(req.body);
     if (typeof begriffe === 'string') return reply.code(400).send({ fehler: begriffe });
     return { aufloesungen: store.begriffe.aufloesen(begriffe) };
   });
 
-  app.post('/api/v1/classify', async (req, reply) => {
+  app.post('/api/classify', async (req, reply) => {
     const body = req.body as { text?: string } | null;
     const text = typeof body?.text === 'string' ? body.text.trim() : '';
     if (!text) {
@@ -355,7 +376,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
 
   // Signals from a free text beyond the core's reading (learning-goal kind, method scores; E5 when loaded), for the
   // Baukasten, which runs the core in the browser and asks here before a proposal.
-  app.post('/api/v1/textsignale', async (req, reply) => {
+  app.post('/api/text-signals', async (req, reply) => {
     const body = req.body as { text?: unknown; fach?: unknown; fachbereich?: unknown; bildungsstufe?: unknown } | null;
     const text = typeof body?.text === 'string' ? body.text.trim() : '';
     if (!text) return reply.code(400).send({ fehler: 'Bitte ein Feld "text" übergeben.' });
@@ -367,7 +388,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     return textsignale(store, { text, fachbereich, stufe, gelesen });
   });
 
-  app.post('/api/v1/plan', async (req, reply) => {
+  app.post('/api/plan', async (req, reply) => {
     const body = req.body as Partial<ScenarioPlanArgs> | null;
     const text = typeof body?.text === 'string' ? body.text.trim() : '';
     if (!text) {
@@ -400,13 +421,13 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     }
   });
 
-  app.get('/api/v1/differentiation/meta', async () => ({
+  app.get('/api/differentiation/meta', async () => ({
     ...getDifferentiationMetaSummary(),
     ...differenzierungsMerkmale(store.bundle),
     personas: DIFF_MATRIX_PERSONAS.map((p) => ({ id: p.id, name: p.name, description: p.description }))
   }));
 
-  app.post('/api/v1/adapt', async (req, reply) => {
+  app.post('/api/adapt', async (req, reply) => {
     const body = (req.body || {}) as Partial<AdaptScenarioInput & { text?: string }>;
     const notText = ['scenarioText', 'text', 'lerngruppenText', 'baustein', 'fach', 'fachbereich', 'thema', 'bildungsstufe', 'maxTechnik'].find(
       (k) => (body as Record<string, unknown>)[k] != null && typeof (body as Record<string, unknown>)[k] !== 'string'
@@ -437,7 +458,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     return { ...buildAdaptScenarioZeroLlm(store, { ...body, ...(anfrage ? { anfrage } : {}) }), ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS };
   });
 
-  app.post('/api/v1/differentiation/score', async (req, reply) => {
+  app.post('/api/differentiation/score', async (req, reply) => {
     const body = (req.body || {}) as {
       personaId?: string;
       quickProfileId?: string;

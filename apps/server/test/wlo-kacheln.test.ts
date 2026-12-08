@@ -323,7 +323,7 @@ describe('WLO-Inhalte über REST und MCP', () => {
     for (const name of ['score_differentiation_matrix', 'adapt_scenario', 'list_differentiation_options']) expect(tools.map((t) => t.name)).toContain(name);
   });
 
-  it('OpenAPI v1 beschreibt das Kachel-Schema, die Suche und den Parameter wlo von /plan', async () => {
+  it('OpenAPI beschreibt das Kachel-Schema, die Suche und den Parameter wlo von /plan', async () => {
     const res = await app.inject({ method: 'GET', url: '/api/v1/openapi' });
     expect(res.statusCode).toBe(200);
     const o = res.json();
@@ -331,8 +331,8 @@ describe('WLO-Inhalte über REST und MCP', () => {
     const kachel = o.components.schemas.WloKachel;
     expect(Object.keys(kachel.properties).sort()).toEqual([...KACHEL_FELDER].sort());
     expect(kachel.required.sort()).toEqual([...KACHEL_FELDER].sort());
-    expect(o.paths['/api/v1/oer/wlo-search'].post).toBeDefined();
-    const planSchema = o.paths['/api/v1/plan'].post.requestBody.content['application/json'].schema;
+    expect(o.paths['/api/oer/wlo-search'].post).toBeDefined();
+    const planSchema = o.paths['/api/plan'].post.requestBody.content['application/json'].schema;
     expect(planSchema.properties.wlo).toBeDefined();
     expect(JSON.stringify(o)).not.toMatch(/passend|geeignet/i);
   });
