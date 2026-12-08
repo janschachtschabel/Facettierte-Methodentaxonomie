@@ -173,13 +173,17 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
       '/api/methods/{kennung}': { get: kurz('Eine Methode mit Einordnung', { parameters: [pfadParameter('kennung')] }) },
       '/api/profiles/{kennung}': {
         get: kurz('Methodenprofil FMT 4.1 (Aussagen je Facette, Beschreibung, Ausführung, Quellen)', {
-          parameters: [pfadParameter('kennung')],
+          parameters: [pfadParameter('kennung'), abfrage('herkunft', '1: mit Herkunftsfeldern (provenienz, kuration, $schema)')],
           responses: { ...ok('Profil'), '404': { description: 'unbekannte Methode', content: json(fehlerText) } }
         })
       },
       '/api/fields': { get: kurz('Anfragefelder mit Typ und Werten') },
       '/api/schema': { get: kurz('JSON-Schema der Anfrage') },
-      '/api/facets': { get: kurz('Facettenregister (Methoden- und Szenariofacetten) und Anfragevertrag') },
+      '/api/facets': {
+        get: kurz('Facettenregister (Methoden- und Szenariofacetten) und Anfragevertrag; vokabular nennt die Vokabular-ID', {
+          parameters: [abfrage('herkunft', '1: Register wie gespeichert, mit Herkunftsfeldern (legacy)')]
+        })
+      },
       '/api/vocabularies': { get: kurz('Übersicht: Anfragefelder und Facetten mit Vokabular-ID und Anzahl der Werte') },
       '/api/vocabularies/{id}': {
         get: kurz('Werte eines Vokabulars mit Bezeichnung, Definition, altLabels und Verweisen (id: Anfragefeld, Facetten-ID oder Vokabular-ID)', {

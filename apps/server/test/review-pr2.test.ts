@@ -179,3 +179,46 @@ describe('Befund 3: unbekannte Werte mit Vorschlag', () => {
     expect(fremd.json().vorschlaege.length).toBeGreaterThan(0);
   });
 });
+
+describe('Befund 4: keine Versionsreste in neuen Antworten', () => {
+  const VERSION = /fmt3|fmt21|"\$schema"|"legacy"|"provenienz"|"F\d\d"/;
+
+  it('Vokabulare nennen eine neutrale Quelle', async () => {
+    const quellen = new Set(Object.values(store.fmt4.vokabulare).map((v) => v.quelle));
+    for (const q of quellen) expect(q).not.toMatch(/fmt\d/);
+    expect(store.fmt4.vokabulare.actions.quelle).toBe('vokabulardatei');
+    expect(store.fmt4.vokabulare.ablaufmuster.quelle).toBe('register');
+    const r = await rufe('describe_vocabulary', { feld: 'actions' });
+    expect(r.json.quelle).toBe('vokabulardatei');
+    expect((await app.inject({ url: '/api/vocabularies/actions' })).json().quelle).toBe('vokabulardatei');
+  });
+
+  it('GET /api/profiles/:kennung ohne Herkunftsfelder, mit ?herkunft=1 vollständig', async () => {
+    const r = await app.inject({ url: '/api/profiles/gruppenpuzzle' });
+    expect(r.statusCode).toBe(200);
+    expect(r.body).not.toMatch(VERSION);
+    const j = r.json();
+    expect(j.kennung).toBe('gruppenpuzzle');
+    expect(j.aussagen.length).toBeGreaterThan(0);
+    const voll = (await app.inject({ url: '/api/profiles/gruppenpuzzle?herkunft=1' })).json();
+    expect(voll.provenienz).toBeDefined();
+    expect(voll.$schema).toBeDefined();
+    expect(voll.kuration.fmt3).toBeDefined();
+  });
+
+  it('GET /api/facets ohne Herkunftsfelder; vokabular nennt die Vokabular-ID', async () => {
+    const r = await app.inject({ url: '/api/facets' });
+    expect(r.body).not.toMatch(/"legacy"|"fmt3"|fmt21|"quelle":"fmt/);
+    const f = r.json().facetten.find((x: { id: string }) => x.id === 'method.approach');
+    expect(f.vokabular).toBe('ansatz');
+    const voll = (await app.inject({ url: '/api/facets?herkunft=1' })).json();
+    expect(voll.facetten.find((x: { id: string }) => x.id === 'method.approach').legacy).toBeDefined();
+  });
+
+  it('Ressource fmt://facets ohne Herkunftsfelder', async () => {
+    const r = await client.readResource({ uri: 'fmt://facets' });
+    const text = (r.contents[0] as { text: string }).text;
+    const j = JSON.parse(text);
+    expect(JSON.stringify({ f: j.facetten, s: j.szenarioFacetten, a: j.anfragevertrag })).not.toMatch(/"legacy"|"fmt3"|fmt21|"quelle":"fmt/);
+  });
+});

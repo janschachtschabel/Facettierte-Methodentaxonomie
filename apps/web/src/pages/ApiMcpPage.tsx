@@ -161,8 +161,8 @@ export const SUCHE_ENDPUNKTE: Array<[string, ReactNode]> = [
       mehrdeutig oder unbekannt (wie <code>resolve_terms</code>).
     </>
   ],
-  ['GET /api/facets', 'Das Facettenregister (Methoden- und Szenariofacetten) und der Anfragevertrag: welches Anfragefeld welche Facette trägt.'],
-  ['GET /api/profiles/:kennung', 'Das Methodenprofil: Aussagen je Facette mit Herkunft und Prüfstand, Beschreibung, Ausführung und Quellen.'],
+  ['GET /api/facets', 'Das Facettenregister (Methoden- und Szenariofacetten) und der Anfragevertrag: welches Anfragefeld welche Facette trägt; mit ?herkunft=1 samt Herkunftsfeldern.'],
+  ['GET /api/profiles/:kennung', 'Das Methodenprofil: Aussagen je Facette mit Prüfstand, Beschreibung, Ausführung und Quellen; mit ?herkunft=1 samt Herkunftsfeldern.'],
   [
     'POST /api/search',
     <>

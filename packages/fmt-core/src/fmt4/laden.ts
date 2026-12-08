@@ -80,7 +80,7 @@ function fmt3Vokabular(dataDir: string, datei: string, vokabular?: string): Voka
     id: vokabular ? `typisierung:${vokabular}` : String(v.id),
     label: v.label_de ?? v.id,
     ...(v.notes_de ? { definition: v.notes_de } : {}),
-    quelle: 'fmt3',
+    quelle: 'vokabulardatei',
     werte: (v.terms as Json[]).map((t) =>
       ohneLeere({
         code: t.id,
@@ -121,7 +121,7 @@ function ablaufmusterVokabular(basis: string): Vokabular {
   return {
     id: 'ablaufmuster',
     label: 'Ablaufmuster (Zieltyp)',
-    quelle: 'fmt4',
+    quelle: 'register',
     werte: (j.muster as Json[])
       .filter((m) => m.status === 'aktiv' && m.kette_2_1)
       .map((m) => ({ code: m.kette_2_1, label: m.label, altLabels: [], verweise: [] }))
@@ -158,7 +158,7 @@ export function loadFmt4Data(dataDir: string): Fmt4Data {
       vok = fmt3Vokabular(dataDir, v.datei, v.vokabular);
     } else if (v.quelle === 'fmt4') {
       const werte = v.werte.map((code) => ({ code, label: code, altLabels: [], verweise: [] }));
-      vok = { id: f.id, label: f.label, ...(f.definition ? { definition: f.definition } : {}), quelle: 'fmt4', werte };
+      vok = { id: f.id, label: f.label, ...(f.definition ? { definition: f.definition } : {}), quelle: 'register', werte };
     } else {
       throw new Error(`FMT 4.1: ${f.id} hat unbekannte Vokabularquelle ${(v as { quelle: string }).quelle}`);
     }

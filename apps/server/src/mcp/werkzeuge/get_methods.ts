@@ -4,6 +4,7 @@ import { evidenzBezugVon, methodenDetail, methodenTreffer } from '../../antworte
 import { fmt3Methode } from '../../fmt3-antworten.js';
 import type { CatalogStore } from '../../catalog-store.js';
 import { aehnlichste, fehlerResult, textResult, type WerkzeugKontext } from '../schema.js';
+import { ohneHerkunft } from '../../herkunft.js';
 
 /** Felder außer den Facetten, die ein Vergleich nebeneinanderstellt: Eintragsart, Bedarf, Eignung, Evidenzbezug. */
 const VERGLICHEN: Array<[string, string, (x: Baustein) => unknown]> = [
@@ -77,8 +78,8 @@ export function registriere(ctx: WerkzeugKontext) {
           ...methodenDetail(store, b),
           ...(frueher ? { angefragt: frueher, hinweis_kennung } : {}),
           ...(m ? { pruefstand: pruefung } : {}),
-          // Die Herkunftsangabe der früheren Fassung (Merkmalskennung) bleibt im Datenkern; nach außen zählt die Facette.
-          ...(profil ? { profil: profil.aussagen.map(({ fmt3: _alt, ...a }) => a) } : {})
+          // Herkunftsangaben früherer Fassungen (Merkmalskennung, Migrationsquelle) bleiben im Datenkern; nach außen zählt die Facette.
+          ...(profil ? { profil: ohneHerkunft(profil.aussagen) } : {})
         };
       };
       const methoden = bausteine.map((b, i) => eintrag(b, kennungen[i]));

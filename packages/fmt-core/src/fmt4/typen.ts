@@ -85,11 +85,11 @@ export interface Wert {
 }
 
 /**
- * Herkunft eines Vokabulars: `vocab` (data/vocab.json), `crosswalk` (data/crosswalk), `fmt3` (Vokabulardateien, die
- * das Register noch aus FMT 3 bezieht), `fmt4` (Werte im Datenkern selbst: Register, Ablaufmuster) und `anfrage`
- * (Steuerlisten des Anfragevertrags).
+ * Herkunft eines Vokabulars, ohne Fassungsnummer: `vocab` (data/vocab.json), `crosswalk` (data/crosswalk),
+ * `vokabulardatei` (eigene Vokabulardateien, auf die das Register verweist, z. B. Lernhandlungen), `register` (Werte
+ * im Datenkern selbst: Facettenregister, Ablaufmuster) und `anfrage` (Steuerlisten des Anfragevertrags).
  */
-export type VokabularQuelle = 'vocab' | 'crosswalk' | 'fmt3' | 'fmt4' | 'anfrage';
+export type VokabularQuelle = 'vocab' | 'crosswalk' | 'vokabulardatei' | 'register' | 'anfrage';
 
 /**
  * Ein Vokabular. IDs: Schema-ID aus vocab.json (`ansatz`), mit Gruppe `schema/gruppe` (`agentenrolle/lehrkraftrolle`);

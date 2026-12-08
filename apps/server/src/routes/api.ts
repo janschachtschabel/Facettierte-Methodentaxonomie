@@ -26,6 +26,7 @@ import { buildAdaptScenarioZeroLlm, buildScenarioPlanZeroLlm, type ScenarioPlanA
 import { anpassungsAnfrage, pruefSituationFehler, situationAus, situationFehler, teilgruppenAlternativen } from '../kandidaten.js';
 import { ersatzAntwort, klassifikationsAntwort, methodenDetail, methodenTreffer, pruefungsAntwort, vokabularUebersicht, zuordnungsAntwort } from '../antworten.js';
 import { anpassungLeerFehler, bausteinFehler, begriffeAus, codeFehler, kettenschrittFehler, SCORE_LIMIT, zahlenFehler, type EingabeFehler } from '../eingaben.js';
+import { facettenNeutral, mitHerkunft, ohneHerkunft } from '../herkunft.js';
 import { MAX_TEXT_CHARS, groupFieldError, isGroupList, isPhaseList, tooLongMessage } from './validation.js';
 
 /**
@@ -278,8 +279,15 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
   app.get('/api/schema', async () => store.matcher.schema());
 
   // FMT 4.1: Facettenregister mit Anfragevertrag, Vokabulare (Vokabulardienst) und Methodenprofile.
+  // Ohne Angabe ohne Herkunftsfelder (frühere Fassungen, Migration); ?herkunft=1 liefert das Register wie gespeichert.
   const facetten = { version: store.fmt4.version, facetten: store.fmt4.facetten, szenarioFacetten: store.fmt4.szenarioFacetten, anfragevertrag: store.fmt4.anfragevertrag };
-  app.get('/api/facets', async () => facetten);
+  const facettenNeutralAntwort = {
+    version: store.fmt4.version,
+    facetten: facettenNeutral(store.fmt4.facetten, store.fmt4.vokabularVon),
+    szenarioFacetten: facettenNeutral(store.fmt4.szenarioFacetten, store.fmt4.vokabularVon),
+    anfragevertrag: ohneHerkunft(store.fmt4.anfragevertrag)
+  };
+  app.get('/api/facets', async (req) => (mitHerkunft(req.query) ? facetten : facettenNeutralAntwort));
   const uebersicht = store.vokabular.uebersicht();
   app.get('/api/vocabularies', async () => uebersicht);
   app.get(
@@ -299,10 +307,10 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     }
   );
   const profile = new KennungIndex(store.fmt4.methoden.map((m) => [m.kennung, m] as const), store.bundle.weiterleitungen);
-  app.get('/api/profiles/:kennung', async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
+  app.get('/api/profiles/:kennung', async (req: FastifyRequest<{ Params: { kennung: string }; Querystring: { herkunft?: string } }>, reply) => {
     const m = profile.get(req.params.kennung);
     if (!m) return reply.code(404).send({ fehler: `Unbekannte Methode „${req.params.kennung}“.` });
-    return m;
+    return mitHerkunft(req.query) ? m : ohneHerkunft(m);
   });
 
   app.get('/api/match', async (req: FastifyRequest<{ Querystring: Record<string, unknown> }>, reply) =>

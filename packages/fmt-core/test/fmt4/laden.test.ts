@@ -26,7 +26,7 @@ describe('FMT 4.1 Lader', () => {
     expect(D.vokabulare.agentenrolle.werte.length).toBeGreaterThan(4);
     expect(D.vokabulare['crosswalk:oeh-faecher']).toMatchObject({ quelle: 'crosswalk' });
     expect(D.vokabulare['crosswalk:oeh-didacticPlanningTools'].werte).toHaveLength(240);
-    expect(D.vokabulare.actions).toMatchObject({ quelle: 'fmt3' });
+    expect(D.vokabulare.actions).toMatchObject({ quelle: 'vokabulardatei' });
     expect(D.vokabulare['typisierung:instrument_classes'].werte.map((w) => w.code)).toContain('klasse.methode');
   });
 
