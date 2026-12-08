@@ -7,7 +7,7 @@ import { DEFAULT_CONTACT_TO } from '../config.js';
  * source or the script bundle.
  */
 export function registerContactRoutes(app: FastifyInstance) {
-  app.get('/api/v1/kontakt/adresse', { config: { rateLimit: { max: 120, timeWindow: '1 hour' } } }, async (_req, reply) => {
+  app.get('/api/contact/address', { config: { rateLimit: { max: 120, timeWindow: '1 hour' } } }, async (_req, reply) => {
     reply.header('Cache-Control', 'no-store').header('X-Robots-Tag', 'noindex, nofollow');
     const [local, domain] = DEFAULT_CONTACT_TO.split('@');
     return { teile: [local, domain] };

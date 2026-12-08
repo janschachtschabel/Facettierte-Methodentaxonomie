@@ -1,0 +1,777 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "gespraechskreis",
+  "name": "Gesprächskreis",
+  "alternativnamen": [
+    "Morgenkreis",
+    "Erzählkreis",
+    "Sitzkreis"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Die Klasse trifft sich als wiederkehrendes Ritual im Kreis (Morgen-, Erzähl- oder Abschlusskreis), erzählt, plant den Tag oder blickt nach festen Regeln zurück.",
+    "problem": "Vor allem jüngere Lernende brauchen einen verlässlichen gemeinsamen Ort, um anzukommen, Erlebtes zu erzählen, den Tag zu überblicken und ihn abzuschließen.",
+    "durchfuehrung": [
+      "Auf ein vereinbartes Signal hin den Kreis bilden (Stühle, Bänke oder Teppich)",
+      "Mit einem gleichbleibenden Anfang eröffnen (Begrüßung, Lied, Datum) und den Anlass nennen: Erzählen, Tagesplan oder Rückblick",
+      "Erzählrunde oder Gespräch nach den Kreisregeln; wer nichts sagen möchte, gibt weiter",
+      "Tagesplan oder Vorhaben besprechen beziehungsweise im Abschlusskreis auf den Tag zurückblicken",
+      "Mit einem festen Abschluss beenden und in die Arbeit oder nach Hause überleiten"
+    ],
+    "material": [
+      "Sitzgelegenheiten im Kreis oder Teppich",
+      "Tagesplan-Karten",
+      "Optional Erzählstein"
+    ],
+    "varianten": [
+      "Kreisleitung durch ein Kind (Kreischef) nach festem Ablaufplan",
+      "Abschlusskreis mit Rückblick auf Gelungenes und Schwieriges",
+      "Erzählkreis am Montag mit begrenzter Zahl an Erzählkindern"
+    ],
+    "hinweis": "Rahmenritual, das einzelne Techniken aufnehmen kann. Abgrenzung: Die Redestabrunde regelt nur das Rederecht, das Blitzlicht ist eine kurze unkommentierte Reihum-Abfrage, der Klassenrat fasst verbindliche Beschlüsse, die Jenaplan-Rhythmisierung beschreibt die ganze Wochenstruktur. In großen Klassen Erzählzeit begrenzen, sonst wird der Kreis zur Wartezeit.",
+    "qualitaetsrisiken": [
+      "Lange Erzählreihen mit hohem Warteanteil, die Aufmerksamkeit bricht ab",
+      "Kreis wird zum lehrkraftzentrierten Abfragen, Kinder sprechen nur zur Lehrkraft",
+      "Erzählzwang stellt zurückhaltende Kinder oder private Erlebnisse bloß"
+    ],
+    "raumhinweis": "Freie Fläche oder Sitzecke, in der die ganze Klasse im Kreis sitzen kann"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 10,
+      "max": 20
+    },
+    "gruppe": {
+      "min": 5,
+      "max": 30
+    },
+    "vorbereitung_min": 2
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "diskurs",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "reflexion",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "orientierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "metakognition",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "selbst",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "andere",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lehrergeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "moderator",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "einstellungen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "metakognitiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "lernen-reflektiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-4",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "hochschule",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "requirements.space",
+      "wert": "bewegungsflaeche",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erinnern",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "bewerten",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.describe",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.listen_watch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.plan",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": {
+        "sectors": [
+          "sector.early",
+          "sector.school"
+        ]
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F51",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutrales Ritual mit eigenem Ablauf (Kreis bilden, erzählen, planen oder zurückblicken); keine Kernphase muss mit einer anderen Methode gefüllt werden."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.einstieg",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.organisation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.reflexion",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.phase",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "kreisform",
+        "name": "Alle sitzen im Kreis und sehen einander"
+      },
+      {
+        "kennung": "ritual",
+        "name": "Fester Platz im Tages- oder Wochenablauf mit gleichbleibendem Ablauf"
+      },
+      {
+        "kennung": "kreisregeln",
+        "name": "Feste Regeln: eine Person spricht, die anderen hören zu"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Auf ein vereinbartes Signal hin den Kreis bilden",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Mit gleichbleibendem Anfang eröffnen und den Anlass nennen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Erzählrunde oder Gespräch nach den Kreisregeln",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe",
+          "act.listen_watch",
+          "act.ask"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Tagesplan besprechen oder im Abschlusskreis auf den Tag zurückblicken",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.plan",
+          "act.judge"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Mit festem Abschluss beenden und überleiten",
+        "akteur": "organisation",
+        "handlungen": [],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Seit der Reformpädagogik verbreitetes Ritual der Grundschule; keine kontrollierte Wirkungsstudie. Ethnographische Studien zeigen, dass Kreisgespräche meist stark von der Lehrkraft gelenkt sind und Kinder zwischen schulischen Erwartungen und Peer-Interessen vermitteln müssen.",
+      "quelle": "Heinzel 2016; Petersen 1927",
+      "geltung": "Elementar- und Primarstufe, DACH",
+      "umstritten": "Der Anspruch, der Kreis fördere von sich aus Beteiligung und Gemeinschaft, ist empirisch nicht gesichert; die Wirkung hängt an der Gesprächsführung.",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Morgenkreis",
+      "url": "https://de.wikipedia.org/wiki/Morgenkreis",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Heinzel, F. (2016): Der Morgenkreis. Klassenöffentlicher Unterricht zwischen schulischen und peerkulturellen Herausforderungen. Barbara Budrich",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Petersen, P. (1927): Der Kleine Jena-Plan. Beltz (zahlreiche Neuauflagen)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "dialog",
+    "plot": {
+      "x": 0.66,
+      "y": 1.5
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 3,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Neu aufgenommen am 2026-12-04: Beschreibung von einer KI verfasst und von einer zweiten KI geprüft, fachlich noch nicht geprüft",
+        "F14 Obergrenze prüfen (Verdacht Standardwert)",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_2026-12-04",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.describe",
+            "act.listen_watch",
+            "act.plan"
+          ],
+          "braucht": [
+            "cap.hear_spoken",
+            "cap.relocate"
+          ],
+          "sozialform": [
+            "plenum (lehrergeleitet)"
+          ],
+          "gruppe": {
+            "min": 5,
+            "max": 30
+          },
+          "dauer": {
+            "min": 10,
+            "typisch": 15
+          },
+          "granularitaet": "activity"
+        },
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": null,
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "kreisform",
+            "name": "Alle sitzen im Kreis und sehen einander",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "ritual",
+            "name": "Fester Platz im Tages- oder Wochenablauf mit gleichbleibendem Ablauf",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "kreisregeln",
+            "name": "Feste Regeln: eine Person spricht, die anderen hören zu",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null,
+        "variantennamen_2_1": [
+          "Kreisleitung durch ein Kind (Kreischef) nach festem Ablaufplan",
+          "Abschlusskreis mit Rückblick auf Gelungenes und Schwieriges",
+          "Erzählkreis am Montag mit begrenzter Zahl an Erzählkindern"
+        ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.einstieg": [
+            "Hauptzweck ist Ankommen und Lernklima zu Tagesbeginn (Einstieg); als Routine mit Tagesplanung dient der Kreis der Lernorganisation, als Abschlusskreis dem Rückblick (Reflexion)."
+          ],
+          "zweck.organisation": [
+            "Hauptzweck ist Ankommen und Lernklima zu Tagesbeginn (Einstieg); als Routine mit Tagesplanung dient der Kreis der Lernorganisation, als Abschlusskreis dem Rückblick (Reflexion)."
+          ],
+          "zweck.reflexion": [
+            "Hauptzweck ist Ankommen und Lernklima zu Tagesbeginn (Einstieg); als Routine mit Tagesplanung dient der Kreis der Lernorganisation, als Abschlusskreis dem Rückblick (Reflexion)."
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/gespraechskreis.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "gespraechskreis",
+        "datei": "data/fmt3/ergaenzungen/methoden/gespraechskreis.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F14",
+        "facette": "ausfuehrung.gruppe",
+        "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "abgeleitet"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

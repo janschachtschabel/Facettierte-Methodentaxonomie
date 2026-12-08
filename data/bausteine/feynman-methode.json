@@ -1,7 +1,12 @@
 {
   "kennung": "feynman-methode",
   "name": "Feynman-Methode (Einfach erklären & Lücken finden)",
+  "alternativname": [
+    "Feynman-Technik",
+    "Erklären in eigenen Worten"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende erklären ein komplexes Konzept ohne Fachjargon so einfach, dass es ein Kind verstehen würde – Verständnisbrüche werden gezielt nachgearbeitet.",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung",
@@ -10,36 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Lernende erklären ein komplexes Konzept ohne Fachjargon so einfach, dass es ein Kind verstehen würde – Verständnisbrüche werden gezielt nachgearbeitet.",
-  "alternativname": [
-    "Feynman-Technik",
-    "Erklären in eigenen Worten"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Die „Kompetenzillusion“ beim bloßen Wiederlesen verdeckt unbemerkte Verständnislücken.",
-  "durchfuehrung": [
-    "Konzept aus dem Gedächtnis in einfacher Sprache schriftlich oder mündlich erklären",
-    "Stellen markieren, an denen es stockt oder nur Fachwörter wiederholt werden",
-    "Genau diese Lücken in den Unterlagen klären",
-    "Erklärung noch einmal straff und mit Beispiel formulieren"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 2,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "verstehen",
     "konsolidierung",
@@ -64,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -87,12 +59,59 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Die „Kompetenzillusion“ beim bloßen Wiederlesen verdeckt unbemerkte Verständnislücken.",
+  "durchfuehrung": [
+    "Konzept aus dem Gedächtnis in einfacher Sprache schriftlich oder mündlich erklären",
+    "Stellen markieren, an denen es stockt oder nur Fachwörter wiederholt werden",
+    "Genau diese Lücken in den Unterlagen klären",
+    "Erklärung noch einmal straff und mit Beispiel formulieren"
   ],
   "kernkomponente": [
     {
@@ -104,7 +123,16 @@
       "name": "Gezieltes Nacharbeiten aufgedeckter Lücken"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
   "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
+  "qualitaetsrisiko": [
+    "Unentdeckte Fehlkonzepte, wenn keine Rückkopplung mit Fachquelle oder Peer erfolgt",
+    "Verkürzung auf bloßes Nacherzählen von Stichworten"
+  ],
   "evidenz": [
     {
       "grad": "B",
@@ -126,20 +154,5 @@
   "plot": {
     "x": 0.43,
     "y": 2.34
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "qualitaetsrisiko": [
-    "Unentdeckte Fehlkonzepte, wenn keine Rückkopplung mit Fachquelle oder Peer erfolgt",
-    "Verkürzung auf bloßes Nacherzählen von Stichworten"
-  ]
+  }
 }

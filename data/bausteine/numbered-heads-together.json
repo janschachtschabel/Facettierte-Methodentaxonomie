@@ -1,13 +1,13 @@
 {
   "kennung": "numbered-heads-together",
   "name": "Numbered Heads Together (Nummerierte Köpfe)",
-  "kurzbeschreibung": "Kooperative Kurzmethode nach Kagan: Teams erarbeiten gemeinsam eine Antwort, alle Gruppenmitglieder erhalten Nummern und eine zufällig gezogene Nummer präsentiert für das Team.",
   "alternativname": [
     "Nummerierte Köpfe",
     "Kagan Numbered Heads",
     "Zufalls-Teamantwort"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Kooperative Kurzmethode nach Kagan: Teams erarbeiten gemeinsam eine Antwort, alle Gruppenmitglieder erhalten Nummern und eine zufällig gezogene Nummer präsentiert für das Team.",
   "piktogramm": "gruppen",
   "ansatz": [
     "kooperativ",
@@ -43,10 +43,6 @@
   "adaptivitaet": [
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lehrergeleitet"
@@ -61,6 +57,10 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar"
+  ],
   "aufgabe": [
     "konzepte",
     "fakten",
@@ -70,11 +70,32 @@
     "geblockt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "wissen-konsolidiert",
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 20,
+  "gruppeMin": 8,
+  "gruppeMax": 40,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "In klassischer Gruppenarbeit übernehmen wenige Leistungsstarke das Reden, während andere passiv bleiben.",
+  "durchfuehrung": [
+    "Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.",
+    "Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann.",
+    "Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung."
   ],
   "kernkomponente": [
     {
@@ -86,30 +107,9 @@
       "name": "Kurze „Köpfe zusammen“-Beratung vor dem Aufruf"
     }
   ],
-  "dauerMin": 8,
-  "dauerMax": 20,
-  "problem": "In klassischer Gruppenarbeit übernehmen wenige Leistungsstarke das Reden, während andere passiv bleiben.",
-  "durchfuehrung": [
-    "Viererteams durchnummerieren (1–4) und eine klare Frage oder Aufgabe stellen.",
-    "Kurze stille Denkzeit, danach „Köpfe zusammen“: Team klärt die Antwort so, dass jedes Mitglied sie begründen kann.",
-    "Lehrkraft zieht zufällig eine Nummer (z. B. Würfel/Los); alle mit dieser Nummer präsentieren oder zeigen ihre Lösung."
-  ],
   "material": [
     "Aufgabenkarte/Tafel",
     "Würfel oder Zufallszahl"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 8,
-  "gruppeMax": 40,
-  "teamMin": 3,
-  "teamMax": 4,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
-  "kategorie": [
-    "kooperativ",
-    "aktivierung",
-    "diagnose"
   ],
   "qualitaetsrisiko": [
     "Wird die Nummer vor der Beratung genannt, arbeiten die übrigen Teammitglieder nicht mit."

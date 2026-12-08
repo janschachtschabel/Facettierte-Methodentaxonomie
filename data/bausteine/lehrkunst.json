@@ -1,7 +1,12 @@
 {
   "kennung": "lehrkunst",
   "name": "Lehrkunst (Exemplarisches Lehrstück)",
+  "alternativname": [
+    "Lehrstückunterricht",
+    "Genetisch-exemplarisches Lehren"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Genetisch-exemplarische Unterrichtseinheit entlang eines historischen oder sachlichen Schlüsselproblems („Lehrstück“ nach Wagenschein/Berg).",
   "piktogramm": "forschen",
   "ansatz": [
     "instruktion",
@@ -10,36 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Genetisch-exemplarische Unterrichtseinheit entlang eines historischen oder sachlichen Schlüsselproblems („Lehrstück“ nach Wagenschein/Berg).",
-  "alternativname": [
-    "Lehrstückunterricht",
-    "Genetisch-exemplarisches Lehren"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 180,
-  "dauerMax": 540,
-  "problem": "Stofffülle verhindert tiefes, nachhaltiges Verstehen grundlegender kultureller und wissenschaftlicher Einsichten.",
-  "durchfuehrung": [
-    "Prägnantes Urphänomen oder Schlüsselproblem inszenieren",
-    "Lernende entwickeln eigene Deutungen und Fragen",
-    "Gemeinsame schrittweise Rekonstruktion der Erkenntnis",
-    "Transfer und Einordnung in größere Zusammenhänge sichern"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 60,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "verstehen",
     "problemloesen"
@@ -64,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "kleingruppe-kooperativ"
@@ -90,12 +62,52 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb3",
+    "schlecht-strukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 180,
+  "dauerMax": 540,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 60,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Stofffülle verhindert tiefes, nachhaltiges Verstehen grundlegender kultureller und wissenschaftlicher Einsichten.",
+  "durchfuehrung": [
+    "Prägnantes Urphänomen oder Schlüsselproblem inszenieren",
+    "Lernende entwickeln eigene Deutungen und Fragen",
+    "Gemeinsame schrittweise Rekonstruktion der Erkenntnis",
+    "Transfer und Einordnung in größere Zusammenhänge sichern"
   ],
   "kernkomponente": [
     {
@@ -107,11 +119,16 @@
       "name": "Genetischer Erkenntnisgang statt fertiger Formel"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Hoher Vorbereitungsaufwand und Zeitbedarf",
     "Verlust des roten Fadens ohne klare Dramaturgie"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -132,16 +149,5 @@
   "plot": {
     "x": 0.52,
     "y": 2.48
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb3",
-    "schlecht-strukturiert",
-    "authentisch"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

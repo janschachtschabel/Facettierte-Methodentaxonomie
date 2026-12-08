@@ -1,7 +1,13 @@
 {
   "kennung": "cool-down-auswertung",
   "name": "Cool-down mit Belastungsrückmeldung",
+  "alternativname": [
+    "Abwärmen",
+    "Cool-down",
+    "Auslaufen"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ruhiges Auslaufen und Dehnen mit kurzer Rückmeldung zu Belastung, Gelungenem und nächstem Übungsziel.",
   "piktogramm": "reflexion",
   "ansatz": [
     "reflexion"
@@ -9,37 +15,10 @@
   "fachbereich": [
     "sport"
   ],
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "kurzbeschreibung": "Ruhiges Auslaufen und Dehnen mit kurzer Rückmeldung zu Belastung, Gelungenem und nächstem Übungsziel.",
-  "alternativname": [
-    "Abwärmen",
-    "Cool-down",
-    "Auslaufen"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 3,
-  "dauerMax": 10,
-  "problem": "Die Stunde endet abrupt; Lernende verbinden das Erlebte nicht mit dem Stundenziel und dem eigenen Fortschritt.",
-  "durchfuehrung": [
-    "Belastung langsam senken: Auslaufen, Gehen, lockere Mobilisation",
-    "Kurze Selbsteinschätzung: Wie anstrengend war es? Was ist gelungen?",
-    "Ein Satz zum nächsten Übungsziel"
-  ],
-  "material": [
-    "Ggf. Belastungsskala (z. B. 1–10)"
-  ],
-  "raumhinweis": "Sporthalle, Sportplatz oder Außengelände",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 0,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "metakognition"
   ],
@@ -63,13 +42,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "unmittelbar",
-    "selbstregulationsebene",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "einzel"
@@ -86,6 +58,13 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "unmittelbar",
+    "selbstregulationsebene",
+    "formativ",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "metakognitiv",
     "psychomotorik",
@@ -94,9 +73,34 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernen-reflektiert"
+  ],
+  "einsatzposition": [
+    "abschluss"
+  ],
+  "dauerMin": 3,
+  "dauerMax": 10,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 0,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Sporthalle, Sportplatz oder Außengelände",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Die Stunde endet abrupt; Lernende verbinden das Erlebte nicht mit dem Stundenziel und dem eigenen Fortschritt.",
+  "durchfuehrung": [
+    "Belastung langsam senken: Auslaufen, Gehen, lockere Mobilisation",
+    "Kurze Selbsteinschätzung: Wie anstrengend war es? Was ist gelungen?",
+    "Ein Satz zum nächsten Übungsziel"
   ],
   "kernkomponente": [
     {
@@ -108,18 +112,22 @@
       "name": "Kurze Selbsteinschätzung zu Belastung und Lernziel"
     }
   ],
+  "material": [
+    "Ggf. Belastungsskala (z. B. 1–10)"
+  ],
+  "variante": [],
+  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "qualitaetsrisiko": [
     "Nur Dehnen ohne Bezug zum Stundenziel"
   ],
-  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "evidenz": [
     {
       "grad": "C",
+      "evidenzBezug": "methode",
       "befund": "Etablierter Stundenabschluss im Sportunterricht; physiologische Effekte des Cool-downs auf Regeneration sind gering, der Nutzen liegt in Reflexion und Belastungswahrnehmung.",
       "quelle": "Van Hooren & Peake 2018 (Review)",
       "geltung": "Sportunterricht und Bewegungsangebote",
-      "umstritten": "Regenerationseffekte des Cool-downs",
-      "evidenzBezug": "methode"
+      "umstritten": "Regenerationseffekte des Cool-downs"
     }
   ],
   "quellen": [

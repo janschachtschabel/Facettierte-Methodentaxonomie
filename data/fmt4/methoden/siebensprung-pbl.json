@@ -1,0 +1,1147 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "siebensprung-pbl",
+  "name": "Siebensprung (Maastrichter PBL-Verfahren)",
+  "alternativnamen": [
+    "7-Jump",
+    "Maastrichter Siebensprung",
+    "PBL-Siebensprung"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Klassischer 7-stufiger Ablauf des Problemorientierten Lernens (PBL) von der Fallanalyse über selbst formulierte Lernziele und Selbststudium bis zur gemeinsamen Synthese.",
+    "problem": "Abstrakte Theorien bleiben träges Wissen, wenn sie ohne authentischen Problemkontext vermittelt werden.",
+    "durchfuehrung": [
+      "Schritte 1–2: Unklare Begriffe im Falltext klären und das Kernproblem definieren.",
+      "Schritte 3–4: Brainstorming zum Vorwissen und systematische Ordnung von Hypothesen.",
+      "Schritt 5: Konkrete Lernziele und Wissenslücken der Gruppe festlegen.",
+      "Schritt 6: Gezieltes Selbststudium und Recherche außerhalb oder in Stillarbeitsphasen.",
+      "Schritt 7: Ergebnisse zusammentragen, kritisch prüfen und auf den Ausgangsfall anwenden."
+    ],
+    "material": [
+      "Authentischer Falltext",
+      "Whiteboard/Flipchart",
+      "Fachquellen"
+    ],
+    "qualitaetsrisiken": [
+      "Ohne fachliche Qualitätssicherung in Schritt 7 können Fehlkonzepte unkorrigiert bleiben."
+    ],
+    "raumhinweis": "Gruppenraum"
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 120,
+      "max": 270
+    },
+    "gruppe": {
+      "min": 5,
+      "max": 32
+    },
+    "team": {
+      "min": 5,
+      "max": 10
+    },
+    "vorbereitung_min": 40
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "forschend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "kooperativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.literacy",
+      "wert": "liest",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "orientierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "problemloesen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "anwendung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "interaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gesellschaft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "andere",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "offen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.object",
+      "wert": "diff-inhalt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.object",
+      "wert": "diff-tempo",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "peer",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "assessment.function",
+      "wert": "formativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "kleingruppe-kooperativ",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "einzel",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "ikonisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "moderator",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.structure",
+      "wert": "schlecht-strukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.order",
+      "wert": "problem-vor-instruktion",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.blocking",
+      "wert": "geblockt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.requires",
+      "wert": "vorwissen-aktiviert",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "problem-erschlossen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "loesungsversuche",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "konzept-gesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "transfer-gezeigt",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-projektion",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": true,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "education.sector",
+      "wert": "primar",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "eignung": "not_recommended",
+      "grund": {
+        "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+        "grundlage": "S"
+      }
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "anwenden",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "analysieren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erschaffen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.analyse",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.ask",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.explain",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.read",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_3.2.2",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.develop",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.organization",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "decision.social",
+        "modus": "authority.sole",
+        "halter": [
+          "lehrkraft"
+        ]
+      },
+      "rolle": "angebot",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F17",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "workflow.repetition",
+      "wert": {
+        "termine_min": 2
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F39",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.reference_practice",
+      "wert": {
+        "kind": "context.simulated",
+        "reference_practice": "berufliches Problem",
+        "relevant_deviations": "Falltext statt realer Situation"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F49",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "education.sector",
+      "wert": {
+        "sectors": [
+          "sector.higher",
+          "sector.vocational"
+        ]
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_kuration_merkmale_3.2.3",
+      "fmt3": {
+        "merkmal": "F51",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.geruest",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Nachprüfung 2026-12-04: Abgleich: Dasselbe Verfahren wie Problemorientiertes Lernen (Gerüst, problemlösend); die Selbststudienphase wird mit anderen Methoden gefüllt. Hauptzweck an POL angeglichen."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.anwendung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.kooperation",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 3,
+      "beleg": "zweck_quelle: nachgeprueft"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.block",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "lernfragen-ableiten",
+        "name": "Eigene Lernfragen aus dem Problemfall formulieren (Schritt 5)"
+      },
+      {
+        "kennung": "synthese-pruefung",
+        "name": "Gemeinsame fachliche Synthese und Rückbindung an den Fall (Schritt 7)"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Schritte 1–2: Unklare Begriffe im Falltext klären und das Kernproblem definieren.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Schritte 3–4: Brainstorming zum Vorwissen und systematische Ordnung von Hypothesen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.recall",
+          "act.create",
+          "act.analyse"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Schritt 5: Konkrete Lernziele und Wissenslücken der Gruppe festlegen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.ask",
+          "act.plan"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Schritt 6: Gezieltes Selbststudium und Recherche außerhalb oder in Stillarbeitsphasen.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.read",
+          "act.investigate"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Schritt 7: Ergebnisse zusammentragen, kritisch prüfen und auf den Ausgangsfall anwenden.",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain",
+          "act.judge",
+          "act.execute_procedure"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_kuration_schritte_3.2.5",
+        "stand": "vorschlag"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "A",
+      "evidenzBezug": "methode",
+      "befund": "PBL stärkt langfristige Anwendungskompetenz und Problemlösefähigkeit, erfordert aber bei Anfängern gezielte Strukturhilfen.",
+      "quelle": "Dochy et al. (2003); Strobel & van Barneveld (2009)",
+      "geltung": "Sekundarstufe II, Berufsbildung und Hochschule; bei geringem Vorwissen Scaffolding nötig.",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Problembasiertes Lernen",
+      "url": "https://de.wikipedia.org/wiki/Problembasiertes_Lernen",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "projekt",
+    "plot": {
+      "x": 0.72,
+      "y": 2.68
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 3,
+    "granularitaet_fmt3": "sequence"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "F03 setzen: keine Lernhandlung vorhanden",
+        "F14 Obergrenze prüfen (Verdacht Standardwert)",
+        "Vorschlag 2.2 weicht ab bei schriftbedarf, termineMin: fachlich entscheiden",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_3.2.7",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.analyse",
+            "act.ask",
+            "act.read",
+            "act.explain"
+          ],
+          "braucht": [
+            "cap.read_content"
+          ],
+          "sozialform": [
+            "kleingruppe (kooperativ)",
+            "einzeln"
+          ],
+          "gruppe": {
+            "min": 5,
+            "max": 32
+          },
+          "dauer": {
+            "min": 120,
+            "typisch": 270
+          },
+          "ressourcen": {
+            "cap.visual_output": {
+              "menge": 1,
+              "je": "plan"
+            },
+            "cap.network_access": {
+              "menge": 1,
+              "je": "plan"
+            }
+          },
+          "granularitaet": "sequence",
+          "gruppierung": {
+            "groesse": {
+              "min": 5,
+              "max": 10
+            }
+          },
+          "konstitutiv": [
+            "handlungen"
+          ]
+        },
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": {
+        "werte": {
+          "termineMin_vorschlag": "2",
+          "wissensart_d1": "konzepte",
+          "vorwissen_alt": "mittel|hoch"
+        },
+        "pruefstatus": {
+          "raum_pruefstatus": "unknown",
+          "schrift_pruefstatus": "unknown",
+          "termine_pruefstatus": "unreviewed",
+          "fachausstattung_pruefstatus": "unknown",
+          "d1_pruefstatus": "unreviewed"
+        },
+        "harte_filter_freigegeben": false,
+        "pruefreihenfolge": "strukturelle_pruefanlaesse",
+        "pruefgruende": "Alle neuen Vorschlagsfelder benötigen feldweise Prüfung; der alte Eintragsstatus bestätigt sie nicht. | termineMin stammt aus Reichweite/Dauer-Heuristik; ein notwendiger Abstand zwischen Terminen ist dadurch nicht belegt. | Raum- und Schriftvorschläge sind beide leer; Leerwerte bleiben unbekannt.",
+        "abweichung_zum_bestand": [
+          "schriftbedarf",
+          "termineMin"
+        ],
+        "quelle": "FMT 2.2 Prüfliste 303"
+      },
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "lernfragen-ableiten",
+            "name": "Eigene Lernfragen aus dem Problemfall formulieren (Schritt 5)",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "synthese-pruefung",
+            "name": "Gemeinsame fachliche Synthese und Rückbindung an den Fall (Schritt 7)",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.explain",
+            "Lernstand state.problem_explored"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.kooperation": []
+        },
+        "dauer_typisch_min": 270,
+        "ansatz": "ansatz.problem",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Problemfall in der Gruppe",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Dasselbe Verfahren wie Problemorientiertes Lernen (Gerüst, problemlösend); die Selbststudienphase wird mit anderen Methoden gefüllt. Hauptzweck an POL angeglichen.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.erarbeitung",
+              "zweck.kooperation"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/siebensprung-pbl.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "siebensprung-pbl",
+        "datei": "data/fmt3/methoden/siebensprung-pbl.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F14",
+        "facette": "ausfuehrung.gruppe",
+        "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F19",
+        "facette": "activity.grouping",
+        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung bei der Kuration bestimmen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F18",
+        "facette": "activity.grouping",
+        "hinweis": "Größe der Arbeitsgruppe; bindet nur, wenn die Lehrkraft sie festlegt oder sie geprüft ist",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.requires",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "migriert"
+      }
+    ],
+    "fmt3_abgeloest": [
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.organization",
+          "modus": "authority.joint",
+          "halter": [
+            "lehrkraft",
+            "lernende"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:siebensprung-pbl.json#steuerung.organisation",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+      },
+      {
+        "merkmal": "F17",
+        "wert": {
+          "bereich": "decision.social",
+          "modus": "authority.sole",
+          "halter": [
+            "lernende"
+          ]
+        },
+        "rolle": "angebot",
+        "review": "unreviewed",
+        "status": "migriert",
+        "quelle": "app-2.1@633e460:siebensprung-pbl.json#steuerung.sozial",
+        "seit": "3.1.0",
+        "abgeloest_durch": "ki_pruefung_3.2.7",
+        "grund": "durch die geprüfte KI-Kuration 3.2.3 ersetzt"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7",
+          "dqr-8"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-001",
+        "facette": "classification.oeh_planning_tool",
+        "vorher": [
+          "pbl",
+          "forschend",
+          "fallarbeit"
+        ],
+        "nachher": [],
+        "angewendet": "2026-12-07",
+        "begruendung": "Eindeutiger Datenfehler: Kurzcode aus FMT 2.1 statt Konzept aus OEH didacticPlanningTools. Abgebildet, wo Bezeichnung oder altLabel gleich lautet und genau ein Konzept trifft; sonst gestrichen (docs/fmt4/datenkorrekturen-41.md)."
+      }
+    ]
+  }
+}

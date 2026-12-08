@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "klassen-glossar",
   "name": "Wachsendes Fachbegriffs-Glossar / Wortwand",
-  "kurzbeschreibung": "Prozessbegleitende, analog auf Plakatwand oder im Heft geführte Sammlung zentraler Fachbegriffe, Alltagsbeispiele und Satzstarter über die gesamte Unterrichtseinheit.",
   "alternativname": [
     "Wortwand",
     "Wortspeicher",
     "Fachbegriffs-Poster"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Prozessbegleitende, analog auf Plakatwand oder im Heft geführte Sammlung zentraler Fachbegriffe, Alltagsbeispiele und Satzstarter über die gesamte Unterrichtseinheit.",
   "piktogramm": "sprache",
   "ansatz": [
     "instruktion",
@@ -16,24 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "termineMin": 2,
-  "quellen": [
-    {
-      "titel": "Wikipedia: Glossar",
-      "url": "https://de.wikipedia.org/wiki/Glossar",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Leisen (2013): Handbuch Sprachförderung im Fach",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-1"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -60,11 +45,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "formativ"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "partner"
@@ -82,6 +62,11 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "formativ"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -91,9 +76,43 @@
   "sequenz": [
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "wissen-konsolidiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "termineMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Neue Fachbegriffe werden im Unterrichtsverlauf schnell überhört oder unpräzise verwendet – besonders bei sprachsensiblen Lerngruppen.",
+  "durchfuehrung": [
+    "Leeres Plakat (Wortwand) oder Glossar-Seite im Heft zu Beginn anlegen",
+    "Sobald ein neuer Schlüsselbegriff auftaucht, Begriffskarte mit Erklärung in eigenen Worten und Beispiel ergänzen",
+    "Begriffe als verbindliche Formulierungshilfe in Gruppen- und Sicherungsphasen heranziehen",
+    "Am Ende der Einheit zentrale Begriffe mit Pfeilen vernetzen oder kurz abrufen"
   ],
   "kernkomponente": [
     {
@@ -109,31 +128,13 @@
       "name": "Aktives Aufgreifen der Begriffe in Erklär- und Schreibphasen"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 45,
-  "problem": "Neue Fachbegriffe werden im Unterrichtsverlauf schnell überhört oder unpräzise verwendet – besonders bei sprachsensiblen Lerngruppen.",
-  "durchfuehrung": [
-    "Leeres Plakat (Wortwand) oder Glossar-Seite im Heft zu Beginn anlegen",
-    "Sobald ein neuer Schlüsselbegriff auftaucht, Begriffskarte mit Erklärung in eigenen Worten und Beispiel ergänzen",
-    "Begriffe als verbindliche Formulierungshilfe in Gruppen- und Sicherungsphasen heranziehen",
-    "Am Ende der Einheit zentrale Begriffe mit Pfeilen vernetzen oder kurz abrufen"
-  ],
   "material": [
     "Plakatpapier / Moderationskarten oder Glossar-Blatt im Heft",
     "Dicke Stifte"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Zweisprachiger Wortspeicher (DaZ)",
     "Digitales Kurs-Glossar"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-1"
   ],
   "hinweis": "Sehr wirksame, rein analoge Begleitmethode für sprachsensiblen Fachunterricht (Scaffolding ohne digitale Geräte).",
   "qualitaetsrisiko": [
@@ -147,17 +148,20 @@
       "geltung": "Sprachsensibler Fachunterricht, Primar- und Sekundarstufe"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Glossar",
+      "url": "https://de.wikipedia.org/wiki/Glossar",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Leisen (2013): Handbuch Sprachförderung im Fach",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.22,
     "y": 1.65
-  },
-  "ungeeignetBeiStufe": [
-    "hochschule"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
-      "grundlage": "S"
-    }
   }
 }

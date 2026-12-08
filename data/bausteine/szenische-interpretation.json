@@ -1,11 +1,11 @@
 {
-  "status": "entwurf",
   "kennung": "szenische-interpretation",
   "name": "Szenische Interpretation (nach Scheller)",
-  "kurzbeschreibung": "Lernende erschließen einen literarischen Text, indem sie sich über Rollenbiografie, Rollengespräch, Standbild und gespielte Szene in Figuren einfühlen und ihre Spielerfahrungen anschließend am Text überprüfen.",
   "alternativname": [
     "Szenische Interpretation"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende erschließen einen literarischen Text, indem sie sich über Rollenbiografie, Rollengespräch, Standbild und gespielte Szene in Figuren einfühlen und ihre Spielerfahrungen anschließend am Text überprüfen.",
   "piktogramm": "rolle",
   "ansatz": [
     "spiel-simulation",
@@ -14,22 +14,10 @@
   "fachbereich": [
     "sprachen"
   ],
-  "raumbedarf": [
-    "stellflaeche"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Scheller, Ingo (2004): Szenische Interpretation. Theorie und Praxis eines handlungs- und erfahrungsbezogenen Literaturunterrichts in Sekundarstufe I und II. Seelze: Kallmeyer",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Scheller, Ingo (1998): Szenisches Spiel. Handbuch für die pädagogische Praxis. Berlin: Cornelsen Scriptor",
-      "quelltyp": "fachliteratur"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -60,13 +48,6 @@
     "makro",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "kleingruppe-kooperativ",
@@ -85,6 +66,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "einstellungen",
@@ -92,13 +80,56 @@
     "afb3",
     "simulation"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 90,
+  "dauerMax": 360,
+  "gruppeMin": 6,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 6,
+  "vorbereitungMin": 60,
+  "termineMin": 2,
+  "raumbedarf": [
+    "stellflaeche",
+    "schreibplatz"
+  ],
+  "raumhinweis": "Freie Spielfläche; Tische an den Rand stellen",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Literarische Figuren bleiben in der rein analytischen Textarbeit fremd; Motive, Beziehungen und Leerstellen des Textes werden besprochen, aber nicht nachvollzogen.",
+  "durchfuehrung": [
+    "Text oder Textauszug lesen; Rollen verteilen und zu jeder Figur eine Rollenkarte mit Textbelegen ausgeben",
+    "Einfühlen: Rollenbiografie in der Ich-Form schreiben und sich im Rollengespräch von der Spielleitung befragen lassen",
+    "Beziehungen und Schlüsselmomente als Standbild bauen; Beobachtende deuten Haltungen und sprechen Gedanken der Figuren ein",
+    "Ausgewählte Szenen spielen, an entscheidenden Stellen anhalten und die Figuren zu ihren Absichten befragen",
+    "Rollen bewusst ablegen (Ausfühlung) und Spielerfahrungen schildern",
+    "Deutungen aus dem Spiel am Wortlaut des Textes überprüfen und festhalten"
   ],
   "kernkomponente": [
     {
@@ -114,38 +145,14 @@
       "name": "Ausfühlung und Auswertung der Spielerfahrungen am Text"
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 360,
-  "termineMin": 2,
-  "problem": "Literarische Figuren bleiben in der rein analytischen Textarbeit fremd; Motive, Beziehungen und Leerstellen des Textes werden besprochen, aber nicht nachvollzogen.",
-  "durchfuehrung": [
-    "Text oder Textauszug lesen; Rollen verteilen und zu jeder Figur eine Rollenkarte mit Textbelegen ausgeben",
-    "Einfühlen: Rollenbiografie in der Ich-Form schreiben und sich im Rollengespräch von der Spielleitung befragen lassen",
-    "Beziehungen und Schlüsselmomente als Standbild bauen; Beobachtende deuten Haltungen und sprechen Gedanken der Figuren ein",
-    "Ausgewählte Szenen spielen, an entscheidenden Stellen anhalten und die Figuren zu ihren Absichten befragen",
-    "Rollen bewusst ablegen (Ausfühlung) und Spielerfahrungen schildern",
-    "Deutungen aus dem Spiel am Wortlaut des Textes überprüfen und festhalten"
-  ],
   "material": [
     "Literarischer Text oder Textauszug",
     "Rollenkarten mit Textbelegen und Fragen zur Rollenbiografie",
     "Wenige Requisiten oder Kleidungsstücke zur Kennzeichnung der Rollen"
   ],
-  "raumhinweis": "Freie Spielfläche; Tische an den Rand stellen",
-  "gruppeMin": 6,
-  "gruppeMax": 32,
-  "teamMin": 2,
-  "teamMax": 6,
-  "vorbereitungMin": 60,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Szenische Interpretation von Musiktheater mit Singhaltungen und Musik zur Einfühlung",
     "Kurzform in einer Doppelstunde mit Rollenkarte, einem Standbild und Auswertung am Text"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
   "hinweis": "Die szenische Interpretation ist ein zusammenhängendes Verfahren der Texterschließung über mehrere Stunden. Standbild und Rollenspiel sind darin einzelne Bausteine; ohne Einfühlung vorab und ohne Rückbezug auf den Text bleibt es bei diesen Einzelmethoden.",
   "qualitaetsrisiko": [
@@ -163,18 +170,18 @@
       "umstritten": "In der Literaturdidaktik wird kritisiert, dass die Einfühlung die analytische Distanz zum Text verdrängen kann"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Scheller, Ingo (2004): Szenische Interpretation. Theorie und Praxis eines handlungs- und erfahrungsbezogenen Literaturunterrichts in Sekundarstufe I und II. Seelze: Kallmeyer",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Scheller, Ingo (1998): Szenisches Spiel. Handbuch für die pädagogische Praxis. Berlin: Cornelsen Scriptor",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.44,
     "y": 2.6
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true
+  }
 }

@@ -1,7 +1,11 @@
 {
   "kennung": "thinking-at-the-edge",
   "name": "Thinking at the Edge (Implizites Wissen artikulieren)",
+  "alternativname": [
+    "TAE-Methode"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Strukturierte Reflexionsschritte helfen Lernenden, noch unscharfe Intuitionen und implizites Verständnis in präzise Fachbegriffe und Thesen zu fassen.",
   "piktogramm": "reflexion",
   "ansatz": [
     "reflexion",
@@ -10,35 +14,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Strukturierte Reflexionsschritte helfen Lernenden, noch unscharfe Intuitionen und implizites Verständnis in präzise Fachbegriffe und Thesen zu fassen.",
-  "alternativname": [
-    "TAE-Methode"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 25,
-  "dauerMax": 45,
-  "problem": "Lernende spüren oft schon Zusammenhänge, können sie aber noch nicht begrifflich klar ausdrücken.",
-  "durchfuehrung": [
-    "Ein noch unscharfes Verständnis („Felt Sense“) in einem Satz umkreisen",
-    "Bisherige Fachwörter prüfen: Was trifft es, was fehlt?",
-    "Präzise eigene Formulierung und konkretes Beispiel entwickeln",
-    "Im Tandem auf Klarheit prüfen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "metakognition",
     "verstehen"
@@ -63,14 +43,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -86,6 +58,31 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -93,16 +90,46 @@
     "lernen-reflektiert",
     "konzept-gesichert"
   ],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 25,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende spüren oft schon Zusammenhänge, können sie aber noch nicht begrifflich klar ausdrücken.",
+  "durchfuehrung": [
+    "Ein noch unscharfes Verständnis („Felt Sense“) in einem Satz umkreisen",
+    "Bisherige Fachwörter prüfen: Was trifft es, was fehlt?",
+    "Präzise eigene Formulierung und konkretes Beispiel entwickeln",
+    "Im Tandem auf Klarheit prüfen"
+  ],
   "kernkomponente": [
     {
       "kennung": "begriffsschaerfung",
       "name": "Schrittweise Präzisierung von Intuition zu Fachsprache"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Abstrakt für jüngere Lerngruppen"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -123,26 +150,5 @@
   "plot": {
     "x": 0.44,
     "y": 2.16
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar",
-    "sek1"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
-      "grundlage": "S"
-    }
   }
 }

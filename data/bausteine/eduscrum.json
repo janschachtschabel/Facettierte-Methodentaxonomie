@@ -1,13 +1,13 @@
 {
   "kennung": "eduscrum",
   "name": "eduScrum (Agiles Projektlernen in Sprints)",
-  "kurzbeschreibung": "Übertragung agiler Scrum-Praktiken auf Unterrichtsprojekte mit sichtbarem Flap/Kanban-Board, kurzen Sprints, Stand-ups, Produkt-Reviews und Retrospektiven.",
   "alternativname": [
     "Agiles Lernen",
     "Scrum im Unterricht",
     "Sprint-Projektarbeit"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Übertragung agiler Scrum-Praktiken auf Unterrichtsprojekte mit sichtbarem Flap/Kanban-Board, kurzen Sprints, Stand-ups, Produkt-Reviews und Retrospektiven.",
   "piktogramm": "projekt",
   "ansatz": [
     "offen",
@@ -16,12 +16,6 @@
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "raumbedarf": [
-    "wandflaeche"
-  ],
-  "schriftbedarf": [
-    "liest"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -54,11 +48,6 @@
     "diff-inhalt",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "formativ",
-    "selbstkontrolle"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -75,6 +64,11 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "formativ",
+    "selbstkontrolle"
+  ],
   "aufgabe": [
     "prozeduren",
     "metakognitiv",
@@ -85,12 +79,49 @@
     "problem-vor-instruktion",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 180,
+  "dauerMax": 540,
+  "gruppeMin": 8,
+  "gruppeMax": 36,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 30,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Klassen- oder Projektraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Längere Projektarbeiten verzetteln sich häufig ohne transparente Zwischenziele und Team-Koordination.",
+  "durchfuehrung": [
+    "Lehrkraft (Product Owner) klärt Projektziel, Qualitätskriterien (Definition of Done) und Zeitrahmen.",
+    "Teams (4 Pers.) zerlegen Aufgaben auf Karten am Sprint-Board und starten jede Stunde mit einem 5-Minuten-Stand-up.",
+    "Am Sprint-Ende folgen Sprint-Review (Produktvorstellung) und Sprint-Retrospektive (Verbesserung der Zusammenarbeit)."
   ],
   "kernkomponente": [
     {
@@ -102,31 +133,10 @@
       "name": "Kurze 5-Minuten-Stand-ups und strukturierte Sprint-Retrospektive"
     }
   ],
-  "dauerMin": 180,
-  "dauerMax": 540,
-  "problem": "Längere Projektarbeiten verzetteln sich häufig ohne transparente Zwischenziele und Team-Koordination.",
-  "durchfuehrung": [
-    "Lehrkraft (Product Owner) klärt Projektziel, Qualitätskriterien (Definition of Done) und Zeitrahmen.",
-    "Teams (4 Pers.) zerlegen Aufgaben auf Karten am Sprint-Board und starten jede Stunde mit einem 5-Minuten-Stand-up.",
-    "Am Sprint-Ende folgen Sprint-Review (Produktvorstellung) und Sprint-Retrospektive (Verbesserung der Zusammenarbeit)."
-  ],
   "material": [
     "Projekt-Board / Pinnwand",
     "Klebepunkte & Aufgabenkarten",
     "Kriterienraster"
-  ],
-  "raumhinweis": "Klassen- oder Projektraum",
-  "gruppeMin": 8,
-  "gruppeMax": 36,
-  "teamMin": 3,
-  "teamMax": 5,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
-  "kategorie": [
-    "projekt",
-    "agil",
-    "selbststeuerung"
   ],
   "qualitaetsrisiko": [
     "Ohne klare fachliche Abnahmekriterien (Definition of Done) wird die Methode zur reinen Prozess-Routine."
@@ -150,14 +160,5 @@
   "plot": {
     "x": 0.78,
     "y": 2.75
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
   }
 }

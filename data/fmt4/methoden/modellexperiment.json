@@ -1,0 +1,903 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "modellexperiment",
+  "name": "Modellexperiment",
+  "alternativnamen": [
+    "Modellversuch"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Lernende untersuchen einen nicht direkt zugänglichen Vorgang an einem vereinfachten Modell- oder Analogieaufbau und übertragen das Ergebnis kritisch auf das Original.",
+    "problem": "Viele Vorgänge (z. B. Treibhauseffekt, Plattentektonik, Vorgänge im Körper oder auf Teilchenebene) lassen sich im Unterricht nicht direkt untersuchen.",
+    "durchfuehrung": [
+      "Vorgang im Original und die Frage dazu klären",
+      "Modellaufbau vorstellen und in einer Tabelle zuordnen, was wofür steht",
+      "Versuch am Modellaufbau durchführen und beobachten",
+      "Ergebnis auf das Original übertragen",
+      "Grenzen prüfen: Was stimmt nicht überein, was zeigt der Aufbau nicht?"
+    ],
+    "material": [
+      "Modell- oder Analogieaufbau je Gruppe (z. B. Gläser mit Folie und Lampe für den Treibhauseffekt, geschlossener Wasserstromkreis mit Pumpe für den elektrischen Stromkreis)",
+      "Zuordnungstabelle Modell und Original"
+    ],
+    "varianten": [
+      "Als Demonstration durch die Lehrkraft",
+      "Lernende entwickeln den Modellaufbau selbst",
+      "Vergleich zweier Modellaufbauten zum selben Vorgang"
+    ],
+    "hinweis": "Die Zuordnungstabelle vor dem Versuch anlegen und nach dem Versuch um eine Spalte „stimmt nicht überein“ ergänzen. Ein Modellexperiment zeigt, dass eine Erklärung möglich ist; es beweist sie nicht für das Original.",
+    "qualitaetsrisiken": [
+      "Der Modellaufbau wird für das Original gehalten, die Übertragung bleibt unausgesprochen",
+      "Der Effekt im Modell hat eine andere Ursache als im Original (z. B. unterbundene Konvektion statt Strahlungsabsorption beim Treibhausglas)",
+      "Analogien erzeugen neue Fehlvorstellungen, wenn ihre Grenzen nicht besprochen werden"
+    ],
+    "raumhinweis": "Arbeitsplätze mit Versuchsmaterial; je nach Aufbau Fachraum",
+    "betreuungshinweis": "Bei mechanischen oder chemischen Modellaufbauten Sicherheitsregeln vorab klären."
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 25,
+      "max": 60
+    },
+    "gruppe": {
+      "min": 2,
+      "max": 32
+    },
+    "team": {
+      "min": 2,
+      "max": 4
+    },
+    "vorbereitung_min": 45
+  },
+  "aussagen": [
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "forschend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.approach",
+      "wert": "spiel-simulation",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "nawi-technik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "erwerb",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "konstruktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "geteilt"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "kleingruppe-unstrukturiert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lehrergeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "enaktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "ikonisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "coach",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "moderator",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.context",
+      "wert": "simulation",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.order",
+      "wert": "instruktion-vor-problem",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "sequencing.order",
+      "wert": "problem-vor-instruktion",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.requires",
+      "wert": "vorwissen-aktiviert",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "erstwissen-ungesichert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "analysieren",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.investigate",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.observe",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.compare",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.judge",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.solution_path",
+      "wert": "path.prescribed",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F10",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "task.reference_practice",
+      "wert": {
+        "kind": "context.simulated",
+        "reference_practice": "Vorgang in Natur oder Technik, der nicht direkt untersucht werden kann",
+        "relevant_deviations": "Maßstab, Material, Zeitverlauf und teils auch der Wirkmechanismus weichen vom Original ab"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F49",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": {
+        "local_label": "Physik"
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F52",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": {
+        "local_label": "Chemie"
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F52",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": {
+        "local_label": "Biologie"
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F52",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "subject.area",
+      "wert": {
+        "local_label": "Geographie"
+      },
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F52",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Themenneutrales Vorgehen, dessen Schritte (zuordnen, am Modell experimentieren, übertragen, Grenzen prüfen) festlegen, was die Lernenden tun."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erfahrung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.erarbeitung",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 2,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.stunde",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "unzugaenglich",
+        "name": "Das Original ist zu groß, zu klein, zu langsam, zu schnell oder zu gefährlich für den direkten Versuch"
+      },
+      {
+        "kennung": "zuordnung",
+        "name": "Ausdrückliche Zuordnung: welcher Teil des Aufbaus steht für welchen Teil des Originals"
+      },
+      {
+        "kennung": "uebertragung",
+        "name": "Ergebnis wird auf das Original übertragen"
+      },
+      {
+        "kennung": "modellkritik",
+        "name": "Benannt wird, was der Aufbau nicht oder falsch wiedergibt"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Vorgang im Original und Frage klären",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch",
+          "act.ask"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Modellaufbau und Original einander zuordnen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.compare"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Versuch am Modellaufbau durchführen und beobachten",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.investigate",
+          "act.observe"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 4,
+        "text": "Ergebnis auf das Original übertragen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.explain"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 5,
+        "text": "Grenzen des Modellaufbaus beurteilen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.judge"
+        ],
+        "afb": 3,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Verbreitete Praxis; keine kontrollierte Studie zur Methode selbst. Analogien können Verstehen stützen, führen aber zu Fehlvorstellungen, wenn Entsprechungen und Grenzen nicht ausdrücklich geklärt werden.",
+      "quelle": "Duit 1991",
+      "geltung": "Naturwissenschaftlicher Unterricht; Übersichtsarbeit zu Analogien, international",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Kircher, Girwidz & Häußler (Hrsg.) (2015): Physikdidaktik. Theorie und Praxis. Springer",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Sommer, Wambach-Laicher & Pfeifer (Hrsg.) (2018): Konkrete Fachdidaktik Chemie. Aulis",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Duit (1991): On the role of analogies and metaphors in learning science. Science Education 75(6)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "experiment",
+    "plot": {
+      "x": 0.6,
+      "y": 2.3
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 2,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Neu aufgenommen am 2026-12-04: Beschreibung von einer KI verfasst und von einer zweiten KI geprüft, fachlich noch nicht geprüft",
+        "F14 Obergrenze prüfen (Verdacht Standardwert)",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_2026-12-04",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.investigate",
+            "act.observe",
+            "act.compare",
+            "act.judge"
+          ],
+          "braucht": [
+            "cap.see_visual"
+          ],
+          "sozialform": [
+            "kleingruppe (ohne Struktur)",
+            "plenum (lehrergeleitet)"
+          ],
+          "gruppe": {
+            "min": 2,
+            "max": 32
+          },
+          "dauer": {
+            "min": 25,
+            "typisch": 45
+          },
+          "ressourcen": {
+            "cap.work_surface": {
+              "menge": 1,
+              "je": "gruppe"
+            }
+          },
+          "granularitaet": "activity"
+        },
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": null,
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "unzugaenglich",
+            "name": "Das Original ist zu groß, zu klein, zu langsam, zu schnell oder zu gefährlich für den direkten Versuch",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "zuordnung",
+            "name": "Ausdrückliche Zuordnung: welcher Teil des Aufbaus steht für welchen Teil des Originals",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "uebertragung",
+            "name": "Ergebnis wird auf das Original übertragen",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "modellkritik",
+            "name": "Benannt wird, was der Aufbau nicht oder falsch wiedergibt",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null,
+        "variantennamen_2_1": [
+          "Als Demonstration durch die Lehrkraft",
+          "Lernende entwickeln den Modellaufbau selbst",
+          "Vergleich zweier Modellaufbauten zum selben Vorgang"
+        ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernende experimentieren selbst an einem Stellvertreter und erschließen durch Übertragung und Modellkritik den Vorgang im Original; Kleingruppe ist nur Sozialform."
+          ],
+          "zweck.erarbeitung": [
+            "Lernende experimentieren selbst an einem Stellvertreter und erschließen durch Übertragung und Modellkritik den Vorgang im Original; Kleingruppe ist nur Sozialform."
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/modellexperiment.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "modellexperiment",
+        "datei": "data/fmt3/ergaenzungen/methoden/modellexperiment.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F14",
+        "facette": "ausfuehrung.gruppe",
+        "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F18",
+        "facette": "activity.grouping",
+        "hinweis": "Größe der Arbeitsgruppe; bindet nur, wenn die Lehrkraft sie festlegt oder sie geprüft ist",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.requires",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "abgeleitet"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7",
+          "dqr-8"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

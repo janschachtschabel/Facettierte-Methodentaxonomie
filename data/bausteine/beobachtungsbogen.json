@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "beobachtungsbogen",
   "name": "Prozessbegleitender Beobachtungs- & Feedbackbogen",
-  "kurzbeschreibung": "Strukturierter analoger Beobachtungsbogen, mit dem Lehrkraft oder Beobachtungs-Peers während Arbeitsphasen gezielt Fachverständnis, Strategien und Unterstützungsbedarf erfassen.",
   "alternativname": [
     "Beobachtungsraster",
     "Formatives Beobachtungsprotokoll",
     "Lernbegleitbogen"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Strukturierter analoger Beobachtungsbogen, mit dem Lehrkraft oder Beobachtungs-Peers während Arbeitsphasen gezielt Fachverständnis, Strategien und Unterstützungsbedarf erfassen.",
   "piktogramm": "feedback",
   "ansatz": [
     "reflexion",
@@ -16,17 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Formative Evaluation",
-      "url": "https://de.wikipedia.org/wiki/Formative_Evaluation",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Wiliam (2011): Embedded Formative Assessment",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-5"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -55,13 +47,6 @@
     "mikro",
     "makro"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "unmittelbar",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lehrergeleitet"
@@ -78,6 +63,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "metakognitiv",
     "afb2"
@@ -85,9 +77,35 @@
   "sequenz": [
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "In offenen, experimentellen oder kooperativen Phasen bleiben Fehlvorstellungen und Gruppenprozesse ohne strukturierte Beobachtung oft unbemerkt.",
+  "durchfuehrung": [
+    "Vorab 3–5 klare Beobachtungskriterien (fachlich & methodisch) auf einem Klemmbrett-Bogen festlegen",
+    "Während der Arbeitsphasen systematisch durch die Gruppen gehen und Beobachtungen kurz notieren",
+    "Gezielt vor Ort kleinschrittige Lernhilfen geben, wenn sich Hürden abzeichnen",
+    "Zentrale Beobachtungen (Stärken & typische Stolpersteine) in der Sicherung konstruktiv zurückmelden"
   ],
   "kernkomponente": [
     {
@@ -103,31 +121,13 @@
       "name": "Zeitnahe, förderorientierte Rückmeldung an Lernende oder Gruppen"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 45,
-  "problem": "In offenen, experimentellen oder kooperativen Phasen bleiben Fehlvorstellungen und Gruppenprozesse ohne strukturierte Beobachtung oft unbemerkt.",
-  "durchfuehrung": [
-    "Vorab 3–5 klare Beobachtungskriterien (fachlich & methodisch) auf einem Klemmbrett-Bogen festlegen",
-    "Während der Arbeitsphasen systematisch durch die Gruppen gehen und Beobachtungen kurz notieren",
-    "Gezielt vor Ort kleinschrittige Lernhilfen geben, wenn sich Hürden abzeichnen",
-    "Zentrale Beobachtungen (Stärken & typische Stolpersteine) in der Sicherung konstruktiv zurückmelden"
-  ],
   "material": [
     "Gedruckter Beobachtungsbogen auf Klemmbrett",
     "Stift"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Peer-Beobachterrolle in Gruppenphasen",
     "Fokusbeobachtung ausgewählter Schülergruppen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-5"
   ],
   "hinweis": "Praktische analoge Alternative zum Lerntagebuch, wenn kein kontinuierliches Schreiben gewünscht ist (z. B. Labor, Praxis, Gruppenarbeit).",
   "qualitaetsrisiko": [
@@ -140,6 +140,18 @@
       "befund": "Systematische formative Diagnose während des Lernprozesses erhöht die Passung nachfolgender Lernhilfen deutlich",
       "quelle": "Wiliam 2011; Kingston & Nash 2011",
       "geltung": "Schulische Präsenzphasen, fächerübergreifend"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Formative Evaluation",
+      "url": "https://de.wikipedia.org/wiki/Formative_Evaluation",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wiliam (2011): Embedded Formative Assessment",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

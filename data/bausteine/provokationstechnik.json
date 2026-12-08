@@ -1,7 +1,12 @@
 {
   "kennung": "provokationstechnik",
   "name": "Provokationstechnik (PO)",
+  "alternativname": [
+    "PO-Methode nach De Bono",
+    "Kognitive Provokation"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Eine bewusst zugespitzte oder absurde Gegenthese („PO: Autos haben eckige Räder“) bricht Denkroutinen auf und wird gezielt auf neue Ideen hin untersucht.",
   "piktogramm": "kreativ",
   "ansatz": [
     "kreativ",
@@ -10,35 +15,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Eine bewusst zugespitzte oder absurde Gegenthese („PO: Autos haben eckige Räder“) bricht Denkroutinen auf und wird gezielt auf neue Ideen hin untersucht.",
-  "alternativname": [
-    "PO-Methode nach De Bono",
-    "Kognitive Provokation"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Selbstverständliche Annahmen werden nicht hinterfragt und verengen den Lösungsraum.",
-  "durchfuehrung": [
-    "Eine selbstverständliche Grundannahme benennen und radikal umkehren",
-    "Statt abzulehnen: Konsequenzen und interessante Aspekte erkunden",
-    "Aus dem Gedankenspiel realisierbare Lösungsansätze ableiten"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "problemloesen"
@@ -63,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lehrergeleitet"
@@ -86,6 +60,31 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -93,16 +92,49 @@
     "loesungsversuche",
     "fehlvorstellungen-sichtbar"
   ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "anlass": [
+    "kreativ"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Selbstverständliche Annahmen werden nicht hinterfragt und verengen den Lösungsraum.",
+  "durchfuehrung": [
+    "Eine selbstverständliche Grundannahme benennen und radikal umkehren",
+    "Statt abzulehnen: Konsequenzen und interessante Aspekte erkunden",
+    "Aus dem Gedankenspiel realisierbare Lösungsansätze ableiten"
+  ],
   "kernkomponente": [
     {
       "kennung": "bewegung",
       "name": "Weiterdenken der Provokation statt sofortiger Ablehnung"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Albernheit ohne produktiven Übergang zu realen Lösungen"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -123,26 +155,5 @@
   "plot": {
     "x": 0.49,
     "y": 2.22
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true
+  }
 }

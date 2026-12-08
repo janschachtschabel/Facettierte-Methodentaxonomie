@@ -5,11 +5,13 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '@fmt/core/load-data';
 import { buildE5Index, e5Texte, leseVektordatei, schreibeVektordatei, type TextEncoder } from '../src/embeddings/e5-index.js';
-import type { fmt3 } from '@fmt/core';
+import type { suchkern } from '@fmt/core';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const data = loadFmtData(path.join(ROOT, 'data'));
-const f3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'fmt3.data.json'), 'utf8')) as fmt3.Fmt3Data;
+const f3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'suchkern.data.json'), 'utf8')) as suchkern.SuchkernData;
+/** Same keys as `data`, but the text of one method changed. */
+const geaendert = { ...data, bausteine: data.bausteine.map((b) => (b.kennung === 'design-thinking' ? { ...b, name: `${b.name} (geändert)` } : b)) };
 
 // Fake encoder: one dimension per keyword, so similarity is predictable without a model.
 const WOERTER = ['diskutier', 'experiment', 'vokabel', 'üben', 'sport'];
@@ -55,10 +57,24 @@ describe('E5-Index', () => {
     expect(texte.some((t) => t.schema === 'eingabe:zeit')).toBe(false);
   });
 
-  it('nennt mit FMT 3.0 alle Begriffe aller Vokabulare', () => {
-    const texte = e5Texte(data, f3).filter((t) => t.schema?.startsWith('fmt3:'));
+  it('nennt alle Begriffe aller Vokabulardateien (Schema vokabular:<id>)', () => {
+    const texte = e5Texte(data, f3).filter((t) => t.schema?.startsWith('vokabular:'));
     expect(texte.length).toBe(f3.vokabulare.reduce((n, v) => n + v.terms.length, 0));
-    expect(texte.find((t) => t.schema === 'fmt3:accessibility_features' && t.code === 'access.captions')?.text).toMatch(/Untertitel/);
+    expect(texte.find((t) => t.schema === 'vokabular:accessibility_features' && t.code === 'access.captions')?.text).toMatch(/Untertitel/);
+  });
+
+  it('ein Cache mit den früheren Schlüsseln fmt3:<id> wird nicht verwendet und fällt beim Speichern weg', async () => {
+    const voll = (await buildE5Index(fake('a'), data, null, f3)).vektoren();
+    const neu = 'wert:vokabular:actions:act.explain';
+    const alt = 'wert:fmt3:actions:act.explain';
+    expect(voll.eintraege[neu]).toBeDefined();
+    // Nur unter dem alten Schlüssel: gleicher Text (Hash), aber der neue Schlüssel fehlt im Cache.
+    const cache = { ...voll, eintraege: { ...voll.eintraege, [alt]: voll.eintraege[neu] }, textHash: { ...voll.textHash!, [alt]: voll.textHash![neu] } };
+    delete cache.eintraege[neu];
+    delete cache.textHash[neu];
+    const index = await buildE5Index(fake('a'), data, cache, f3);
+    expect(index.neuBerechnet).toBe(1);
+    expect(Object.keys(index.vektoren().eintraege).some((k) => k.includes(':fmt3:'))).toBe(false);
   });
 
   it('ordnet die Zielart nach Ähnlichkeit zum Text', async () => {
@@ -92,6 +108,29 @@ describe('E5-Index', () => {
     const anders = fake('b');
     await buildE5Index(anders, data, leseVektordatei(datei));
     expect(anders.aufrufe).toBe(e5Texte(data).length);
+  });
+
+  it('kodiert einen Vektor neu, wenn sich sein Text bei gleichem Schlüssel geändert hat', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'e5-'));
+    const datei = path.join(dir, 'e5-vektoren.json');
+    schreibeVektordatei(datei, (await buildE5Index(fake('a'), data)).vektoren());
+    const enc = fake('a');
+    const index = await buildE5Index(enc, geaendert, leseVektordatei(datei));
+    expect(enc.aufrufe).toBe(1);
+    expect(index.neuBerechnet).toBe(1);
+    expect(index.vektoren().textHash?.['methode::design-thinking']).toMatch(/^[0-9a-f]{16}$/);
+  });
+
+  it('kodiert eine Vektordatei ohne Texthash (älterer Stand) ganz neu', async () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'e5-'));
+    const datei = path.join(dir, 'e5-vektoren.json');
+    schreibeVektordatei(datei, (await buildE5Index(fake('a'), data)).vektoren());
+    const roh = JSON.parse(fs.readFileSync(datei, 'utf8'));
+    delete roh.textHash;
+    fs.writeFileSync(datei, JSON.stringify(roh));
+    const enc = fake('a');
+    await buildE5Index(enc, data, leseVektordatei(datei));
+    expect(enc.aufrufe).toBe(e5Texte(data).length);
   });
 
   it('ignoriert eine fehlende oder kaputte Vektordatei', () => {
@@ -155,5 +194,18 @@ describe('E5 laden', () => {
     expect(fs.existsSync(path.join(modell, 'fmt-vektoren.q8.json'))).toBe(true);
     const zweiter = await ladeE5(dist, data, env, () => {});
     expect(zweiter!.neuBerechnet).toBe(0);
+  });
+
+  it('kodiert beim Laden aus dem Cache neben dem Modell einen geänderten Text neu und legt ihn ab', async () => {
+    const { ladeE5 } = await import('../src/embeddings/e5-laden.js');
+    const modell = fs.mkdtempSync(path.join(os.tmpdir(), 'e5-modell-'));
+    fs.cpSync(MINI, modell, { recursive: true });
+    const dist = fs.mkdtempSync(path.join(os.tmpdir(), 'e5-dist-'));
+    const env = { FMT_E5_MODEL_DIR: modell, FMT_E5_DTYPE: 'q8' };
+    await ladeE5(dist, data, env, () => {});
+    const zweiter = await ladeE5(dist, geaendert, env, () => {});
+    expect(zweiter!.neuBerechnet).toBe(1);
+    const dritter = await ladeE5(dist, geaendert, env, () => {});
+    expect(dritter!.neuBerechnet).toBe(0);
   });
 });

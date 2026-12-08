@@ -1,12 +1,12 @@
 {
   "kennung": "ki-tutor",
   "name": "KI-Tutor mit sokratischen Leitplanken",
-  "kurzbeschreibung": "Dialogische Einzelübung mit einem KI-System, das über Leitplanken gestufte Hinweise und Rückfragen statt fertiger Lösungen gibt.",
   "alternativname": [
     "Sokratischer KI-Tutor",
     "KI-Lernbegleiter"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Dialogische Einzelübung mit einem KI-System, das über Leitplanken gestufte Hinweise und Rückfragen statt fertiger Lösungen gibt.",
   "piktogramm": "ki",
   "ansatz": [
     "digital-ki"
@@ -14,20 +14,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Intelligentes tutorielles System",
-      "url": "https://de.wikipedia.org/wiki/Intelligentes_tutorielles_System",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Bastani et al. (2025): PNAS & Kestin et al. (2025): Scientific Reports",
-      "quelltyp": "fachliteratur"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/28-4"
   ],
   "reichweite": "r2",
-  "ki": true,
   "lernfunktion": [
     "verstehen",
     "konsolidierung"
@@ -53,14 +45,6 @@
     "diff-prozess",
     "diff-tempo"
   ],
-  "feedback": [
-    "system",
-    "unmittelbar",
-    "prozessebene",
-    "formativ",
-    "fb-elaboriert",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -78,19 +62,56 @@
     "tutor",
     "dialogpartner"
   ],
+  "feedback": [
+    "system",
+    "unmittelbar",
+    "prozessebene",
+    "formativ",
+    "fb-elaboriert",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "prozedur-gelaeufig"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Eigenständige Dialoge mit KI-Tutoren setzen Lese-, Schreib- und Quellenkritikkompetenz ab der Sekundarstufe voraus.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": null,
+  "vorbereitungMin": 60,
+  "technik": "t-einzeln",
+  "internet": true,
+  "ki": true,
+  "betreuungshinweis": "Datenschutzkonformen Einsatz sicherstellen und Fehlkonzepte durch Lehrkraft-Rückmeldung abfangen.",
+  "problem": "Beim Üben brauchen Einzelne sofortige Hinweise, die eine Lehrkraft nicht allen zugleich geben kann.",
+  "durchfuehrung": [
+    "Aufgabe und Kursmaterial im System hinterlegen",
+    "Lernende bearbeiten die Aufgabe im Dialog",
+    "Das System gibt gestufte Hinweise, keine Lösung",
+    "Ergebnis ohne KI überprüfen"
   ],
   "kernkomponente": [
     {
@@ -110,27 +131,9 @@
       "name": "Verankerung im Kursmaterial"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 45,
-  "problem": "Beim Üben brauchen Einzelne sofortige Hinweise, die eine Lehrkraft nicht allen zugleich geben kann.",
-  "durchfuehrung": [
-    "Aufgabe und Kursmaterial im System hinterlegen",
-    "Lernende bearbeiten die Aufgabe im Dialog",
-    "Das System gibt gestufte Hinweise, keine Lösung",
-    "Ergebnis ohne KI überprüfen"
-  ],
   "material": [
     "Endgerät je Person",
     "KI-System mit Leitplanken und hinterlegtem Kursmaterial"
-  ],
-  "gruppeMin": 1,
-  "gruppeMax": null,
-  "vorbereitungMin": 60,
-  "technik": "t-einzeln",
-  "internet": true,
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/28-4"
   ],
   "hinweis": "Leitplanken und Einbettung durch die Lehrkraft nötig. Lernerfolg ohne KI-Zugang prüfen.",
   "qualitaetsrisiko": [
@@ -152,18 +155,20 @@
       "umstritten": "Befundlage gemischt: Leistung mit Hilfe ist nicht Lernen"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Intelligentes tutorielles System",
+      "url": "https://de.wikipedia.org/wiki/Intelligentes_tutorielles_System",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Bastani et al. (2025): PNAS & Kestin et al. (2025): Scientific Reports",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.42,
     "y": 2.92
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Eigenständige Dialoge mit KI-Tutoren setzen Lese-, Schreib- und Quellenkritikkompetenz ab der Sekundarstufe voraus.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true
+  }
 }

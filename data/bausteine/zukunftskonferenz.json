@@ -1,7 +1,12 @@
 {
   "kennung": "zukunftskonferenz",
   "name": "Zukunftskonferenz (Future Search)",
+  "alternativname": [
+    "Future Search",
+    "Zukunftskonferenz nach Weisbord"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Mehrphasige Großgruppenkonferenz, die Vergangenheit, Gegenwartstrends, Wunschzukunft und gemeinsame Handlungsschritte aller Beteiligten verbindet.",
   "piktogramm": "diskurs",
   "ansatz": [
     "diskurs",
@@ -11,43 +16,11 @@
     "gesellschaft",
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz",
-    "wandflaeche"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Mehrphasige Großgruppenkonferenz, die Vergangenheit, Gegenwartstrends, Wunschzukunft und gemeinsame Handlungsschritte aller Beteiligten verbindet.",
-  "alternativname": [
-    "Future Search",
-    "Zukunftskonferenz nach Weisbord"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 180,
-  "dauerMax": 480,
-  "problem": "Unterschiedliche Interessengruppen sollen eine gemeinsame Basis und konkrete Zukunftsprojekte erarbeiten.",
-  "durchfuehrung": [
-    "Zeitleiste der Vergangenheit gemeinsam rekonstruieren",
-    "Gegenwartstrends als Mindmap analysieren",
-    "Zukunftsszenarien kreativ darstellen",
-    "Gemeinsame Schnittmenge („Common Ground“) festlegen und Aktionspläne starten"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 16,
-  "gruppeMax": 80,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 45,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "problemloesen",
     "anwendung"
@@ -73,14 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -96,12 +61,71 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 180,
+  "dauerMax": 480,
+  "gruppeMin": 16,
+  "gruppeMax": 80,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 45,
+  "raumbedarf": [
+    "schreibplatz",
+    "wandflaeche"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Unterschiedliche Interessengruppen sollen eine gemeinsame Basis und konkrete Zukunftsprojekte erarbeiten.",
+  "durchfuehrung": [
+    "Zeitleiste der Vergangenheit gemeinsam rekonstruieren",
+    "Gegenwartstrends als Mindmap analysieren",
+    "Zukunftsszenarien kreativ darstellen",
+    "Gemeinsame Schnittmenge („Common Ground“) festlegen und Aktionspläne starten"
   ],
   "kernkomponente": [
     {
@@ -113,10 +137,15 @@
       "name": "Verbindung von Vergangenheit, Gegenwart und Zukunft"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Ausblenden realer Macht- und Interessenkonflikte"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -137,26 +166,5 @@
   "plot": {
     "x": 0.24,
     "y": 2.76
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar",
-    "sek1"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
-      "grundlage": "S"
-    }
   }
 }

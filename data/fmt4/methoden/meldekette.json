@@ -1,0 +1,678 @@
+{
+  "$schema": "../schemas/methode.schema.json",
+  "schema_version": "4.0.0",
+  "kennung": "meldekette",
+  "name": "Meldekette",
+  "alternativnamen": [
+    "Redekette",
+    "Drannehmkette"
+  ],
+  "eintragsart": "methode",
+  "status": "entwurf",
+  "beschreibung": {
+    "kurz": "Wer gesprochen hat, ruft selbst die nächste Person auf, sodass das Gespräch ohne Lehrkraft als Verteiler von Lernendem zu Lernendem läuft.",
+    "problem": "Im Plenum geht jeder Beitrag über die Lehrkraft zurück an die Klasse, sodass Lernende zur Lehrkraft statt miteinander sprechen.",
+    "durchfuehrung": [
+      "Impuls oder Frage stellen und die Kettenregel nennen",
+      "Die erste Person äußert sich und ruft unter den Meldenden die nächste auf",
+      "Die Kette läuft weiter; die Lehrkraft hört zu, notiert und greift nur bei Stocken oder Sachfehlern ein",
+      "Kette beenden, Beiträge bündeln und offene oder falsche Punkte klären"
+    ],
+    "material": [
+      "Kein Material nötig (optional Ball oder Redegegenstand)"
+    ],
+    "varianten": [
+      "Weitergabe mit Ball oder Redegegenstand",
+      "Bezugsregel: jeder Beitrag knüpft ausdrücklich an den vorigen an",
+      "Auch Nichtmeldende dürfen freundlich aufgerufen werden und dürfen weitergeben"
+    ],
+    "hinweis": "Kurze Gesprächstechnik für Sammel-, Vergleichs- und Auswertungsphasen, die sich in andere Gesprächsformen einbauen lässt. Abgrenzung: Bei der Redestabrunde wandert das Wort reihum im Kreis, hier wählen die Sprechenden frei unter den Meldenden. Die Aufrufregel mehrfach einüben.",
+    "qualitaetsrisiken": [
+      "Befreundete rufen sich gegenseitig auf, andere kommen nicht zu Wort",
+      "Beiträge stehen unverbunden nebeneinander, weil niemand nachfragt oder gewichtet",
+      "Fachliche Fehler bleiben stehen, wenn die Lehrkraft am Ende nicht klärt"
+    ]
+  },
+  "ausfuehrung": {
+    "dauer": {
+      "min": 3,
+      "max": 15
+    },
+    "gruppe": {
+      "min": 6,
+      "max": 35
+    },
+    "vorbereitung_min": 1
+  },
+  "aussagen": [
+    {
+      "facette": "method.approach",
+      "wert": "diskurs",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "uebergreifend",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.granularity",
+      "wert": "r1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "method.function",
+      "wert": "konsolidierung",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "engagement.icap",
+      "wert": "aktiv",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "gegenstand",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "world.reference",
+      "wert": "andere",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "guidance.level",
+      "wert": "geleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "organisation",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "lernweg",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "inhalt",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "sozial",
+        "traeger": "lernende"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "decision.authority",
+      "wert": {
+        "bereich": "bewertung",
+        "traeger": "lehrkraft"
+      },
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "peer",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "activity.grouping",
+      "wert": "plenum-lernendengeleitet",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "representation.form",
+      "wert": "symbolisch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "praesenz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.place",
+      "wert": "distanz",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "teacher.role",
+      "wert": "moderator",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "ai.role",
+      "wert": "ki-keine",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.knowledge_type",
+      "wert": "konzepte",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "learning_state.produces",
+      "wert": "vorwissen-aktiviert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "classification.oeh_planning_tool",
+      "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "requirements.technology",
+      "wert": "t-keine",
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "requirements.internet",
+      "wert": false,
+      "rolle": "bedingung",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1",
+      "kraft": "hart"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "erinnern",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "verstehen",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "objective.supported_process",
+      "wert": "bewerten",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "entwurf",
+      "quelle": "fmt2.1"
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.explain",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "performance.action",
+      "wert": "act.listen_watch",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "unreviewed",
+      "quelle": "fmt3:ki_ergaenzung_2026-12-04",
+      "fmt3": {
+        "merkmal": "F03",
+        "status": "ki_geprueft"
+      }
+    },
+    {
+      "facette": "method.class",
+      "wert": "klasse.methode",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "beleg": "Frage 3: themenneutrale Gesprächstechnik; die Regel legt vollständig fest, wie das Wort weitergegeben wird, und braucht keine weitere Methode."
+    },
+    {
+      "facette": "method.purpose",
+      "wert": "zweck.diskurs",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9",
+      "rang": 1,
+      "beleg": "zweck_quelle: ergaenzung"
+    },
+    {
+      "facette": "method.action_level",
+      "wert": "ebene.aufgabe",
+      "rolle": "hinweis",
+      "stand": "vorschlag",
+      "review": "unreviewed",
+      "quelle": "fmt3:typisierung_3.2.9"
+    }
+  ],
+  "komposition": {
+    "kernkomponenten": [
+      {
+        "kennung": "weitergabe",
+        "name": "Die sprechende Person erteilt selbst das nächste Wort"
+      },
+      {
+        "kennung": "zurueckhaltung",
+        "name": "Die Lehrkraft kommentiert nicht zwischen den Beiträgen"
+      },
+      {
+        "kennung": "aufrufregel",
+        "name": "Aufrufregel: wer noch nicht dran war, hat Vorrang"
+      }
+    ],
+    "schritte": [
+      {
+        "nr": 1,
+        "text": "Impuls oder Frage stellen und die Kettenregel nennen",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch"
+        ],
+        "afb": 1,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 2,
+        "text": "Sich äußern und unter den Meldenden die nächste Person aufrufen",
+        "akteur": "lernende",
+        "handlungen": [
+          "act.describe",
+          "act.explain",
+          "act.listen_watch"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      },
+      {
+        "nr": 3,
+        "text": "Kette beenden, Beiträge bündeln, offene oder falsche Punkte klären",
+        "akteur": "lehrkraft_leitet",
+        "handlungen": [
+          "act.listen_watch",
+          "act.compare"
+        ],
+        "afb": 2,
+        "review": "unreviewed",
+        "quelle": "ki_ergaenzung_2026-12-04",
+        "stand": "vorschlag"
+      }
+    ]
+  },
+  "evidenz": [
+    {
+      "grad": "C",
+      "evidenzBezug": "methode",
+      "befund": "Verbreitete Praxis der Gesprächsführung; keine kontrollierte Studie zur Methode selbst.",
+      "quelle": "Praxisliteratur; keine Wirkungsstudie bekannt",
+      "geltung": "Schule, DACH",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    },
+    {
+      "grad": "C",
+      "evidenzBezug": "prinzip",
+      "befund": "Unterrichtsgespräche folgen überwiegend dem Muster Lehrerfrage, Schülerantwort, Lehrerbewertung; Beiträge von Lernenden an Lernende sind selten. Die Technik setzt an dieser Rederechtsverteilung an, ihre Lernwirkung ist damit nicht belegt.",
+      "quelle": "Mehan 1979; Cazden 2001",
+      "geltung": "Beobachtungsstudien zum Unterrichtsgespräch, international",
+      "fmt3": {
+        "richtung_vorschlag": "unklar",
+        "review": "unreviewed"
+      }
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Mehan, H. (1979): Learning Lessons. Social Organization in the Classroom. Harvard University Press",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Cazden, C. B. (2001): Classroom Discourse. The Language of Teaching and Learning. 2. Auflage. Heinemann",
+      "quelltyp": "fachliteratur"
+    }
+  ],
+  "darstellung": {
+    "piktogramm": "dialog",
+    "plot": {
+      "x": 0.62,
+      "y": 1.8
+    }
+  },
+  "kennzahlen": {
+    "anspruchsband_max": 3,
+    "granularitaet_fmt3": "activity"
+  },
+  "kuration": {
+    "fmt3": {
+      "suchfaehig_3x": "nein",
+      "offen": [
+        "Neu aufgenommen am 2026-12-04: Beschreibung von einer KI verfasst und von einer zweiten KI geprüft, fachlich noch nicht geprüft",
+        "F14 Obergrenze prüfen (Verdacht Standardwert)",
+        "Evidenz: Richtung, Vergleich und Geltung prüfen (Q-K06)",
+        "Komposition: konstitutive Felder sowie verbrauchte und erzeugte Artefakte (F36) festlegen"
+      ],
+      "ki": {
+        "status": "ki_geprueft",
+        "review": "unreviewed",
+        "pruefung": "ki_pruefung_2026-12-04",
+        "pruefer": "KI (keine Fachperson, K-3)",
+        "baustein_3_2_2": {
+          "handlungen": [
+            "act.explain",
+            "act.listen_watch"
+          ],
+          "braucht": [
+            "cap.hear_spoken"
+          ],
+          "sozialform": [
+            "plenum (lernendengeleitet)"
+          ],
+          "gruppe": {
+            "min": 6,
+            "max": 35
+          },
+          "dauer": {
+            "min": 3,
+            "typisch": 8
+          },
+          "granularitaet": "activity"
+        },
+        "schritte_3_2_5": "in FMT 4.1 nach komposition verschoben",
+        "suche_3_2_6": {
+          "zweck_bewertung": false,
+          "feine_lernhandlungen": []
+        }
+      },
+      "vorschlaege_2_2": null,
+      "komposition": {
+        "kernkomponenten_vorschlag": [
+          {
+            "kennung": "weitergabe",
+            "name": "Die sprechende Person erteilt selbst das nächste Wort",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "zurueckhaltung",
+            "name": "Die Lehrkraft kommentiert nicht zwischen den Beiträgen",
+            "review": "unreviewed"
+          },
+          {
+            "kennung": "aufrufregel",
+            "name": "Aufrufregel: wer noch nicht dran war, hat Vorrang",
+            "review": "unreviewed"
+          }
+        ],
+        "rahmen": null,
+        "variantennamen_2_1": [
+          "Weitergabe mit Ball oder Redegegenstand",
+          "Bezugsregel: jeder Beitrag knüpft ausdrücklich an den vorigen an",
+          "Auch Nichtmeldende dürfen freundlich aufgerufen werden und dürfen weitergeben"
+        ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Die Technik verändert allein die Rederechtsverteilung im Gespräch, damit Lernende aufeinander eingehen; weitere Zwecke bringt erst der jeweilige Gesprächsanlass mit."
+          ]
+        },
+        "dauer_typisch_min": 8,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
+      }
+    }
+  },
+  "provenienz": {
+    "fmt21": {
+      "datei": "data/bausteine/meldekette.json",
+      "commit": "3d3d7fc",
+      "eintragsart_implizit": true
+    },
+    "fmt3": [
+      {
+        "kennung": "meldekette",
+        "datei": "data/fmt3/ergaenzungen/methoden/meldekette.json"
+      }
+    ],
+    "fmt3_kurationshinweise": [
+      {
+        "merkmal": "F14",
+        "facette": "ausfuehrung.gruppe",
+        "hinweis": "Obergrenze entspricht einer üblichen Klassengröße (wahrscheinlich Standardwert)",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F37",
+        "facette": "ausfuehrung.dauer",
+        "hinweis": "Mindestdauer bindet; Höchstdauer ist typischer Wert",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F19",
+        "facette": "activity.grouping",
+        "hinweis": "aus der Interaktionsform abgeleitet; kooperative Kernbedingung bei der Kuration bestimmen",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "method.function",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "engagement.icap",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "world.reference",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "guidance.level",
+        "hinweis": "Altwert aus FMT 2.1; Kontrollwert, keine Suchbedingung",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "differentiation.mode",
+        "hinweis": "Beschreibt, worin die Methode Unterschiede vorsieht; keine geprüfte Anpassung und keine Zusage für Teilgruppen",
+        "status": "abgeleitet"
+      },
+      {
+        "merkmal": "F47",
+        "facette": "learning_state.produces",
+        "hinweis": "Erwartung über den Lernstand; kein Artefakt, kein Anschluss nach K4, keine Aussage über Lernwirkung",
+        "status": "abgeleitet"
+      }
+    ],
+    "nicht_uebernommen": [
+      {
+        "feld": "dqr",
+        "wert": [
+          "dqr-1",
+          "dqr-2",
+          "dqr-3",
+          "dqr-4",
+          "dqr-5",
+          "dqr-6",
+          "dqr-7"
+        ],
+        "grund": "Streichliste"
+      },
+      {
+        "feld": "fmt3.operativ",
+        "grund": "vollständig aus 2.1-Feldern abgeleitet und reproduzierbar"
+      },
+      {
+        "feld": "fmt3.komposition.schritte_2_1",
+        "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ]
+  }
+}

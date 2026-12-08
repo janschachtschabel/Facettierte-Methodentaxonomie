@@ -1,9 +1,9 @@
 /** Führt Lesetest, Fachnamen-Reihe und Taxonomietest zusammen aus (für Bericht und Testlauf). */
 import fs from 'node:fs';
 import path from 'node:path';
-import { loadFmt3Data } from '../../../src/fmt3/laden.js';
-import { erstelleSuche32 } from '../../../src/fmt3/suche32.js';
-import { bevorzugtAusSuche } from '../../../src/fmt3/anzeige.js';
+import { loadSuchkernData } from '../../../src/suchkern/laden.js';
+import { erstelleSuche32 } from '../../../src/suchkern/suche32.js';
+import { bevorzugtAusSuche } from '../../../src/suchkern/anzeige.js';
 import { loadFmtData } from '../../../src/load-data.js';
 import type { Angabe } from './lesetest.js';
 import type { FmtMatcher } from '../../../src/zuordnung.js';
@@ -20,7 +20,7 @@ export interface Getrennt {
 
 export function ladeGetrennt(root: string): Getrennt {
   const gold = JSON.parse(fs.readFileSync(path.join(root, 'packages', 'fmt-core', 'test', 'qualitaet', 'lesen', 'goldsatz_3.2.json'), 'utf8')) as Goldsatz;
-  const F3 = loadFmt3Data(path.join(root, 'data'));
+  const F3 = loadSuchkernData(path.join(root, 'data'));
   const h = new Map<string, string[]>();
   for (const m of F3.methoden)
     h.set(

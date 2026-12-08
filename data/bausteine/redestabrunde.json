@@ -1,7 +1,12 @@
 {
   "kennung": "redestabrunde",
   "name": "Redestabrunde (Talking Stick)",
+  "alternativname": [
+    "Talking Stick",
+    "Redestein-Kreis"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Im Sitzkreis spricht ausschließlich die Person, die den Redestab hält; alle anderen hören ohne Unterbrechung und Bewertung zu.",
   "piktogramm": "diskurs",
   "ansatz": [
     "diskurs",
@@ -10,35 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Im Sitzkreis spricht ausschließlich die Person, die den Redestab hält; alle anderen hören ohne Unterbrechung und Bewertung zu.",
-  "alternativname": [
-    "Talking Stick",
-    "Redestein-Kreis"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Sensible Themen oder unruhige Gruppen brauchen geschützte Redezeit ohne Unterbrechungen.",
-  "durchfuehrung": [
-    "Gesprächsfrage und Regeln (Zuhören, Passen erlaubt) vereinbaren",
-    "Redestab im Kreis weitergeben",
-    "Jede Person teilt ungestört ihre Perspektive",
-    "Kurze gemeinsame Bündelung zentraler Beobachtungen"
-  ],
-  "material": [
-    "Redestab oder Gegenstand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 5,
-  "gruppeMax": 28,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 2,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "metakognition"
@@ -64,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lernendengeleitet"
   ],
@@ -86,10 +59,60 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "einstellungen",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das symbolische Redestab-Ritual richtet sich an Schulklassen und wirkt in Hochschul- und Erwachsenenbildungskontexten unpassend.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 5,
+  "gruppeMax": 28,
+  "vorbereitungMin": 2,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Sensible Themen oder unruhige Gruppen brauchen geschützte Redezeit ohne Unterbrechungen.",
+  "durchfuehrung": [
+    "Gesprächsfrage und Regeln (Zuhören, Passen erlaubt) vereinbaren",
+    "Redestab im Kreis weitergeben",
+    "Jede Person teilt ungestört ihre Perspektive",
+    "Kurze gemeinsame Bündelung zentraler Beobachtungen"
   ],
   "kernkomponente": [
     {
@@ -101,10 +124,14 @@
       "name": "Möglichkeit zum Weitergeben (Passen)"
     }
   ],
+  "material": [
+    "Redestab oder Gegenstand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Längen bei großen Gruppen ohne grobe Zeitrichtlinie"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -125,27 +152,5 @@
   "plot": {
     "x": 0.61,
     "y": 1.72
-  },
-  "aufgabe": [
-    "konzepte",
-    "einstellungen",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Das symbolische Redestab-Ritual richtet sich an Schulklassen und wirkt in Hochschul- und Erwachsenenbildungskontexten unpassend.",
-      "grundlage": "S"
-    }
   }
 }

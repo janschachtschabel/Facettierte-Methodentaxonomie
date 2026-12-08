@@ -1,7 +1,12 @@
 {
   "kennung": "galeriemethode",
   "name": "Galeriemethode (Skizzen-Galerie)",
+  "alternativname": [
+    "Galerie-Kreativmethode",
+    "Skizzen-Iteration"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Einzeln gezeichnete Lösungsskizzen werden aufgehängt, gemeinsam betrachtet und danach in einer zweiten Zeichenrunde unter Nutzung der Peer-Ideen verfeinert.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -10,39 +15,12 @@
   "fachbereich": [
     "aesthetik"
   ],
-  "raumbedarf": [
-    "wandflaeche"
-  ],
-  "kurzbeschreibung": "Einzeln gezeichnete Lösungsskizzen werden aufgehängt, gemeinsam betrachtet und danach in einer zweiten Zeichenrunde unter Nutzung der Peer-Ideen verfeinert.",
-  "alternativname": [
-    "Galerie-Kreativmethode",
-    "Skizzen-Iteration"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 25,
-  "dauerMax": 45,
-  "problem": "Visuelle und gestalterische Entwürfe profitieren enorm vom strukturierten Abgleich mit anderen Lösungswegen.",
-  "durchfuehrung": [
-    "Phase 1: Jede Person erstellt erste Lösungsskizze",
-    "Galerie-Phase: Alle Skizzen aufhängen und kommentierend sichten",
-    "Phase 2: Eigene Skizze mit fremden Inspirationen gezielt verbessern",
-    "Beste Konzepte im Plenum vorstellen"
-  ],
-  "material": [
-    "Zeichenblätter",
-    "Klebeband/Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "problemloesen",
     "anwendung"
@@ -67,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lernendengeleitet"
@@ -90,6 +60,31 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
@@ -97,16 +92,42 @@
     "loesungsversuche",
     "transfer-gezeigt"
   ],
+  "familie": [
+    "galerie"
+  ],
+  "dauerMin": 25,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Visuelle und gestalterische Entwürfe profitieren enorm vom strukturierten Abgleich mit anderen Lösungswegen.",
+  "durchfuehrung": [
+    "Phase 1: Jede Person erstellt erste Lösungsskizze",
+    "Galerie-Phase: Alle Skizzen aufhängen und kommentierend sichten",
+    "Phase 2: Eigene Skizze mit fremden Inspirationen gezielt verbessern",
+    "Beste Konzepte im Plenum vorstellen"
+  ],
   "kernkomponente": [
     {
       "kennung": "iteration",
       "name": "Zweite Überarbeitungsrunde nach dem Galerie-Rundgang"
     }
   ],
+  "material": [
+    "Zeichenblätter",
+    "Klebeband/Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Hemmschwelle beim Zeichnen ohne Hinweis „Skizze statt Kunstwerk“"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -127,17 +148,5 @@
   "plot": {
     "x": 0.42,
     "y": 2.54
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true
+  }
 }

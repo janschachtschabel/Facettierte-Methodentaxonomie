@@ -117,8 +117,8 @@ describe('Audit 2026-11: MCP cannot bypass the server LLM rate limit', () => {
       const client = new Client({ name: 't', version: '1' });
       await client.connect(b);
       const res = await client.callTool({
-        name: 'generate_phase_material',
-        arguments: { baustein: 'abrufquiz', thema: 'Brüche', useServerLlm: true }
+        name: 'elaborate_plan',
+        arguments: { teil: 'material', baustein: 'abrufquiz', thema: 'Brüche', useServerLlm: true }
       });
       await client.close();
       return res as { isError?: boolean; content: Array<{ text: string }> };

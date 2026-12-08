@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "lehrgespraech",
   "name": "Fragend-entwickelndes Unterrichtsgespräch",
-  "kurzbeschreibung": "Gelenktes Gespräch im Plenum, in dem die Lehrkraft durch gestufte Impulse und Rückfragen gemeinsam mit der Klasse Zusammenhänge erschließt.",
   "alternativname": [
     "Lehrgespräch",
     "Unterrichtsgespräch",
     "Gelenktes Unterrichtsgespräch",
     "Fragend-entwickelnder Unterricht"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Gelenktes Gespräch im Plenum, in dem die Lehrkraft durch gestufte Impulse und Rückfragen gemeinsam mit der Klasse Zusammenhänge erschließt.",
   "piktogramm": "dialog",
   "ansatz": [
     "instruktion",
@@ -17,20 +17,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "wandflaeche"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Unterrichtsgespräch",
-      "url": "https://de.wikipedia.org/wiki/Unterrichtsgespr%C3%A4ch",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Meyer (1987): Unterrichtsmethoden",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -59,12 +47,6 @@
     "mikro",
     "diff-prozess"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet"
   ],
@@ -81,6 +63,12 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb1",
@@ -90,12 +78,34 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "konzept-gesichert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 5,
+  "gruppeMax": 35,
+  "vorbereitungMin": 20,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Neue Zusammenhänge sollen im Klassenverband entwickelt werden, indem an Schülerbeiträge unmittelbar angeknüpft wird.",
+  "durchfuehrung": [
+    "Offenen Denkanstoß oder Phänomen einbringen",
+    "Wartezeit lassen und verschiedene Beiträge sammeln",
+    "Beiträge durch Rückfragen vertiefen und kontrastieren",
+    "Gemeinsam erarbeitetes Ergebnis festhalten"
   ],
   "kernkomponente": [
     {
@@ -111,28 +121,11 @@
       "name": "Sichtbare Ergebnissicherung"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 35,
-  "problem": "Neue Zusammenhänge sollen im Klassenverband entwickelt werden, indem an Schülerbeiträge unmittelbar angeknüpft wird.",
-  "durchfuehrung": [
-    "Offenen Denkanstoß oder Phänomen einbringen",
-    "Wartezeit lassen und verschiedene Beiträge sammeln",
-    "Beiträge durch Rückfragen vertiefen und kontrastieren",
-    "Gemeinsam erarbeitetes Ergebnis festhalten"
-  ],
   "material": [
     "Tafel oder Flipchart zur Mitschrift"
   ],
-  "gruppeMin": 5,
-  "gruppeMax": 35,
-  "vorbereitungMin": 20,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Kombination mit kurzer Murmelphase vor dem Aufrufen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-3"
   ],
   "hinweis": "Gefahr des „Osterhasen-Pädagogik“-Stichwortratens vermeiden.",
   "qualitaetsrisiko": [
@@ -145,6 +138,18 @@
       "befund": "Klassische Grundform im deutschsprachigen Unterricht; Wirksamkeit hängt stark an Gesprächsqualität und kognitiver Aktivierung",
       "quelle": "Aebli 1983; Praetorius et al. 2018",
       "geltung": "Allgemeindidaktik und Unterrichtsqualitätsforschung, DACH"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Unterrichtsgespräch",
+      "url": "https://de.wikipedia.org/wiki/Unterrichtsgespr%C3%A4ch",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Meyer (1987): Unterrichtsmethoden",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

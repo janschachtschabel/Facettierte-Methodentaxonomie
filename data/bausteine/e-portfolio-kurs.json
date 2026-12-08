@@ -1,7 +1,12 @@
 {
   "kennung": "e-portfolio-kurs",
   "name": "Digitales E-Portfolio mit Peer-Kommentaren",
+  "alternativname": [
+    "E-Portfolio",
+    "Digitales Lernportfolio"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Multimediale digitale Lernmappe über eine gesamte Reihe oder ein Halbjahr mit Arbeitsartefakten, Lernreflexionen und gegenseitigen Peer-Kommentaren.",
   "piktogramm": "digital",
   "ansatz": [
     "digital-ki",
@@ -11,44 +16,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "termineMin": 2,
-  "kurzbeschreibung": "Multimediale digitale Lernmappe über eine gesamte Reihe oder ein Halbjahr mit Arbeitsartefakten, Lernreflexionen und gegenseitigen Peer-Kommentaren.",
-  "alternativname": [
-    "E-Portfolio",
-    "Digitales Lernportfolio"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 90,
-  "dauerMax": 360,
-  "problem": "Lernprozesse über mehrere Wochen und multimediale Produkte (Audio, Video, Code, Texte) gehen in Papierheften verloren.",
-  "durchfuehrung": [
-    "Struktur, Pflichtartefakte und Datenschutzregeln des E-Portfolios klären",
-    "Lernende dokumentieren fortlaufend Zwischenstände und Reflexionen",
-    "Peers kommentieren ausgewählte Einträge kriteriengeleitet",
-    "Abschlussauswahl (Präsentations-Portfolio) bewerten und reflektieren"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-einzeln",
-  "internet": true,
-  "vorbereitungMin": 30,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "metakognition",
     "diagnose",
@@ -77,16 +50,6 @@
     "udl",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "selbstregulationsebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -105,6 +68,16 @@
     "ko-lernende",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "selbstregulationsebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "metakognitiv",
     "konzepte",
@@ -117,6 +90,13 @@
     "geblockt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -124,6 +104,37 @@
     "lernen-reflektiert",
     "lernstand-diagnostiziert",
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 90,
+  "dauerMax": 360,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 30,
+  "termineMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-einzeln",
+  "internet": true,
+  "problem": "Lernprozesse über mehrere Wochen und multimediale Produkte (Audio, Video, Code, Texte) gehen in Papierheften verloren.",
+  "durchfuehrung": [
+    "Struktur, Pflichtartefakte und Datenschutzregeln des E-Portfolios klären",
+    "Lernende dokumentieren fortlaufend Zwischenstände und Reflexionen",
+    "Peers kommentieren ausgewählte Einträge kriteriengeleitet",
+    "Abschlussauswahl (Präsentations-Portfolio) bewerten und reflektieren"
   ],
   "kernkomponente": [
     {
@@ -135,10 +146,15 @@
       "name": "Verbindliche Zwischenrückmeldungen"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Technischer Mehraufwand überlagert inhaltliche Reflexion"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",
@@ -159,14 +175,5 @@
   "plot": {
     "x": 0.42,
     "y": 2.44
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
   }
 }

@@ -1,39 +1,21 @@
 {
   "kennung": "freihandexperiment",
-  "status": "entwurf",
-  "piktogramm": "experiment",
-  "raumzeit": [
-    "praesenz",
-    "synchron"
-  ],
-  "technik": "t-keine",
-  "internet": false,
   "name": "Freihandexperiment",
   "alternativname": [
     "Freihandversuch"
   ],
+  "status": "entwurf",
   "kurzbeschreibung": "Lernende oder Lehrkraft zeigen mit Alltagsgegenständen und ohne Geräteaufbau in wenigen Minuten ein Phänomen, das die Klasse genau beschreibt und zu erklären versucht.",
+  "piktogramm": "experiment",
   "ansatz": [
     "forschend"
   ],
   "fachbereich": [
     "nawi-technik"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Freihandexperiment",
-      "url": "https://de.wikipedia.org/wiki/Freihandexperiment",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Hilscher (Hrsg.) (2004): Physikalische Freihandexperimente. Aulis",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Kircher, Girwidz & Häußler (Hrsg.) (2015): Physikdidaktik. Theorie und Praxis. Springer",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -60,10 +42,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "partner"
@@ -72,9 +50,17 @@
     "enaktiv",
     "ikonisch"
   ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
   "rolle": [
     "moderator",
     "ki-keine"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar"
   ],
   "aufgabe": [
     "konzepte",
@@ -85,10 +71,34 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "problem-erschlossen",
-    "vorwissen-aktiviert"
+    "vorwissen-aktiviert",
+    "fehlvorstellungen-sichtbar"
+  ],
+  "anlassUnpassend": [
+    "gefahrstoff"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 60,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Einfache Sicherheitsregeln vorab klären; bei Primarstufe Materialausgabe begleiten.",
+  "problem": "Ein Phänomen soll ohne Rüstzeit und Gerätebarriere unmittelbar erlebt werden, damit eine Frage entsteht, die den Unterricht trägt.",
+  "durchfuehrung": [
+    "Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben",
+    "Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen",
+    "Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen",
+    "Erklärungsversuche sammeln und als Frage oder Vermutung für die weitere Arbeit festhalten"
   ],
   "kernkomponente": [
     {
@@ -104,35 +114,19 @@
       "name": "Erst beschreiben, dann Erklärungsversuche sammeln"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 20,
-  "problem": "Ein Phänomen soll ohne Rüstzeit und Gerätebarriere unmittelbar erlebt werden, damit eine Frage entsteht, die den Unterricht trägt.",
-  "durchfuehrung": [
-    "Alltagsmaterial zeigen und benennen, Beobachtungsauftrag geben",
-    "Versuch in ein bis zwei Minuten vorführen oder am Platz selbst ausführen lassen",
-    "Beobachtungen ohne Deutung sammeln, bei Bedarf wiederholen",
-    "Erklärungsversuche sammeln und als Frage oder Vermutung für die weitere Arbeit festhalten"
-  ],
   "material": [
     "Alltagsgegenstände (z. B. Glas, Wasser, Papier, Kerze, Luftballon, Münze)"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 60,
-  "vorbereitungMin": 10,
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2"
+  "variante": [
+    "Lernende führen den Versuch am Platz zu zweit selbst aus",
+    "Als Hausexperiment mit Material aus dem Haushalt",
+    "Mit schriftlicher Vorhersage vorab (dann VBE)"
   ],
   "hinweis": "Vorher selbst ausprobieren: Freihandversuche wirken einfach, gelingen aber oft erst nach etwas Übung. Die Erklärung muss nicht sofort abgeschlossen werden; eine offene Frage ist ein gutes Ergebnis.",
   "qualitaetsrisiko": [
     "Verblüffung ohne fachliche Klärung: der Effekt bleibt als Zaubertrick in Erinnerung",
     "Das Phänomen ist physikalisch komplexer, als es aussieht, und wird mit einer verkürzten oder falschen Erklärung abgeschlossen",
     "Der Versuch ist von hinten nicht zu sehen"
-  ],
-  "variante": [
-    "Lernende führen den Versuch am Platz zu zweit selbst aus",
-    "Als Hausexperiment mit Material aus dem Haushalt",
-    "Mit schriftlicher Vorhersage vorab (dann VBE)"
   ],
   "evidenz": [
     {
@@ -141,6 +135,22 @@
       "befund": "Verbreitete fachdidaktische Praxis; keine kontrollierte Studie zur Methode selbst. Demonstrationen fördern Verständnis vor allem dann, wenn Lernende vorher vorhersagen und danach deuten.",
       "quelle": "Hilscher 2004; Crouch et al. 2004",
       "geltung": "Physik- und Chemieunterricht, deutschsprachige Fachdidaktik; Befund zu Demonstrationen aus der Hochschulphysik"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Freihandexperiment",
+      "url": "https://de.wikipedia.org/wiki/Freihandexperiment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Hilscher (Hrsg.) (2004): Physikalische Freihandexperimente. Aulis",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Kircher, Girwidz & Häußler (Hrsg.) (2015): Physikdidaktik. Theorie und Praxis. Springer",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

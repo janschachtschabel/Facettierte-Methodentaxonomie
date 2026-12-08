@@ -1,7 +1,11 @@
 {
   "kennung": "scamper",
   "name": "SCAMPER-Checkliste",
+  "alternativname": [
+    "SCAMPER-Methode"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Sieben gezielte Leitfragen (Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse) verändern bestehende Produkte oder Ideen systematisch.",
   "piktogramm": "kreativ",
   "ansatz": [
     "kreativ"
@@ -9,34 +13,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Sieben gezielte Leitfragen (Substitute, Combine, Adapt, Modify, Put to other uses, Eliminate, Reverse) verändern bestehende Produkte oder Ideen systematisch.",
-  "alternativname": [
-    "SCAMPER-Methode"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 15,
-  "dauerMax": 35,
-  "problem": "Beim Weiterentwickeln bestehender Lösungen bleiben Gruppen oft in gewohnten Denkmustern stecken.",
-  "durchfuehrung": [
-    "Ausgangsprodukt oder -konzept klar benennen",
-    "Alle sieben SCAMPER-Impulse reihum anwenden",
-    "Vielversprechende Varianten auswählen und konkretisieren"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "problemloesen",
     "anwendung"
@@ -61,14 +43,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "partner"
@@ -84,12 +58,65 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "loesungsversuche",
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "anlass": [
+    "kreativ"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Beim Weiterentwickeln bestehender Lösungen bleiben Gruppen oft in gewohnten Denkmustern stecken.",
+  "durchfuehrung": [
+    "Ausgangsprodukt oder -konzept klar benennen",
+    "Alle sieben SCAMPER-Impulse reihum anwenden",
+    "Vielversprechende Varianten auswählen und konkretisieren"
   ],
   "kernkomponente": [
     {
@@ -101,10 +128,15 @@
       "name": "Kriteriengeleitete Auswahl der besten Idee"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Spielen mit skurrilen Ideen ohne Rückbindung an das Zielproblem"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -125,26 +157,5 @@
   "plot": {
     "x": 0.44,
     "y": 2.36
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true
+  }
 }

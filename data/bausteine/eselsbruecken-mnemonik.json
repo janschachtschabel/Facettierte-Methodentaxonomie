@@ -1,7 +1,12 @@
 {
   "kennung": "eselsbruecken-mnemonik",
   "name": "Mnemotechnik & Eselsbrücken entwickeln",
+  "alternativname": [
+    "Eselsbrücken",
+    "Schlüsselwortmethode"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende konstruieren eigene Akronyme, Merkverse oder Bildassoziationen, um schwer merkbare Fakten und Ausnahmeregeln dauerhaft abrufbar zu machen.",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung",
@@ -10,34 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Lernende konstruieren eigene Akronyme, Merkverse oder Bildassoziationen, um schwer merkbare Fakten und Ausnahmeregeln dauerhaft abrufbar zu machen.",
-  "alternativname": [
-    "Eselsbrücken",
-    "Schlüsselwortmethode"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 8,
-  "dauerMax": 15,
-  "problem": "Willkürliche Fakten, Vokabeln oder Ausnahmeregeln gehen ohne semantische Anker schnell verloren.",
-  "durchfuehrung": [
-    "Schwer merkbaren Merkstoff präzise eingrenzen",
-    "Eigene Eselsbrücke, Akronym oder Schlüsselwortbild erfinden",
-    "Merkhilfe am realen Abruf testen und im Partnercheck vergleichen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 2,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "konsolidierung"
   ],
@@ -60,14 +42,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -84,11 +58,49 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "fakten",
+    "afb1",
+    "wohlstrukturiert",
+    "abstrakt"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 8,
+  "dauerMax": 15,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 2,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Willkürliche Fakten, Vokabeln oder Ausnahmeregeln gehen ohne semantische Anker schnell verloren.",
+  "durchfuehrung": [
+    "Schwer merkbaren Merkstoff präzise eingrenzen",
+    "Eigene Eselsbrücke, Akronym oder Schlüsselwortbild erfinden",
+    "Merkhilfe am realen Abruf testen und im Partnercheck vergleichen"
   ],
   "kernkomponente": [
     {
@@ -96,10 +108,15 @@
       "name": "Selbst entwickelte oder verstandene Verknüpfung"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Merkhilfe wird gemerkt, die eigentliche Fachbedeutung aber vergessen"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -120,17 +137,5 @@
   "plot": {
     "x": 0.43,
     "y": 1.92
-  },
-  "aufgabe": [
-    "fakten",
-    "afb1",
-    "wohlstrukturiert",
-    "abstrakt"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true
+  }
 }

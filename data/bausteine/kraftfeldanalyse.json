@@ -1,7 +1,12 @@
 {
   "kennung": "kraftfeldanalyse",
   "name": "Kraftfeldanalyse (nach Lewin)",
+  "alternativname": [
+    "Force Field Analysis",
+    "Kräftefeldanalyse"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Fördernde und hemmende Kräfte einer Veränderung oder Entscheidung werden grafisch gegenübergestellt und in ihrer Stärke gewichtet.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "forschend",
@@ -11,42 +16,12 @@
     "beruf-praxis",
     "gesellschaft"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Fördernde und hemmende Kräfte einer Veränderung oder Entscheidung werden grafisch gegenübergestellt und in ihrer Stärke gewichtet.",
-  "alternativname": [
-    "Force Field Analysis",
-    "Kräftefeldanalyse"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 40,
-  "problem": "Veränderungsprozesse oder gesellschaftliche Konflikte sollen differenziert auf Triebkräfte und Widerstände hin analysiert werden.",
-  "durchfuehrung": [
-    "Ausgangs- und Zielzustand in der Mitte notieren",
-    "Treibende Kräfte (links) und hemmende Kräfte (rechts) sammeln",
-    "Stärke jeder Kraft (1–5) bewerten und als Pfeillänge darstellen",
-    "Ansatzpunkte ableiten: Welche Hemmnisse lassen sich abbauen?"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "problemloesen"
@@ -72,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lehrergeleitet"
@@ -96,12 +63,68 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 20,
+  "dauerMax": 40,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Veränderungsprozesse oder gesellschaftliche Konflikte sollen differenziert auf Triebkräfte und Widerstände hin analysiert werden.",
+  "durchfuehrung": [
+    "Ausgangs- und Zielzustand in der Mitte notieren",
+    "Treibende Kräfte (links) und hemmende Kräfte (rechts) sammeln",
+    "Stärke jeder Kraft (1–5) bewerten und als Pfeillänge darstellen",
+    "Ansatzpunkte ableiten: Welche Hemmnisse lassen sich abbauen?"
   ],
   "kernkomponente": [
     {
@@ -113,10 +136,15 @@
       "name": "Ableitung realistischer Handlungshebel"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Subjektive Bewertung ohne sachliche Belege"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -137,26 +165,5 @@
   "plot": {
     "x": 0.4,
     "y": 2.18
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true
+  }
 }

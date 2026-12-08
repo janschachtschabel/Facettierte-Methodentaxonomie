@@ -1,7 +1,12 @@
 {
   "kennung": "pomodoro-lernzyklus",
   "name": "Pomodoro-Lernzyklus (Fokus-Intervalle)",
+  "alternativname": [
+    "Pomodoro-Technik",
+    "Fokus-Sprint"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Selbstregulationsstruktur aus kurzen, ablenkungsfreien Fokusblöcken (z. B. 20–25 Min.) mit definiertem Teilziel und bewusster 5-Minuten-Pause.",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung",
@@ -10,41 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Selbstregulationsstruktur aus kurzen, ablenkungsfreien Fokusblöcken (z. B. 20–25 Min.) mit definiertem Teilziel und bewusster 5-Minuten-Pause.",
-  "alternativname": [
-    "Pomodoro-Technik",
-    "Fokus-Sprint"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 25,
-  "dauerMax": 60,
-  "problem": "In längeren Einzel- oder Projektphasen brechen Konzentration und Zeitgefühl häufig ein.",
-  "durchfuehrung": [
-    "Konkretes Teilziel für den Intervallblock schriftlich festlegen",
-    "20–25 Minuten störungsfrei arbeiten (sichtbarer Timer)",
-    "5 Minuten echte Bewegungspause und kurzes Abhaken des Teilziels"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 2,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "konsolidierung",
     "metakognition"
@@ -69,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -92,12 +59,57 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "metakognitiv",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 25,
+  "dauerMax": 60,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "In längeren Einzel- oder Projektphasen brechen Konzentration und Zeitgefühl häufig ein.",
+  "durchfuehrung": [
+    "Konkretes Teilziel für den Intervallblock schriftlich festlegen",
+    "20–25 Minuten störungsfrei arbeiten (sichtbarer Timer)",
+    "5 Minuten echte Bewegungspause und kurzes Abhaken des Teilziels"
   ],
   "kernkomponente": [
     {
@@ -109,10 +121,15 @@
       "name": "Verbindliche kurze Erholungspause"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Unterbricht tiefe Flow-Phasen, wenn zu starr gehandhabt"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -133,16 +150,5 @@
   "plot": {
     "x": 0.5,
     "y": 1.34
-  },
-  "aufgabe": [
-    "metakognitiv",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

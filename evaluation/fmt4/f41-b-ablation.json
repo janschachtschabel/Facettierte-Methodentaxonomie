@@ -1,0 +1,112 @@
+{
+  "zweck": "Ablationen aus Phase B (FMT 4.1): welche E3-E8-Bausteine den 300er-Kennwert tragen. Messung ohne E5-Modell (FMT_E5_MODEL_DIR=none); Bezug ist f41-basis-ohne-e5 (119/469). Kennwert fehlbesetzt stammt aus einem LLM-Gutachten zu älteren Plänen (Goodhart-Risiko): er zählt, ob eine dort als fehlbesetzt markierte Methode noch im Plan steht.",
+  "stand_E8_ohne_E5": "119/469",
+  "ablation_auf_E8": {
+    "kontextmalus_aus": {
+      "fehlbesetzt_bleiben": "173/469",
+      "fachfremde_methoden": "8/1581 (0.5 %)",
+      "methoden_verschieden": 161,
+      "plaene_unter_85_prozent_zeit": 0
+    },
+    "kontextfilter_aus": {
+      "fehlbesetzt_bleiben": "132/469",
+      "fachfremde_methoden": "11/1583 (0.7 %)",
+      "methoden_verschieden": 147,
+      "plaene_unter_85_prozent_zeit": 1
+    },
+    "kuerzung_der_kette_aus": {
+      "fehlbesetzt_bleiben": "119/469",
+      "fachfremde_methoden": "11/1573 (0.7 %)",
+      "methoden_verschieden": 147,
+      "plaene_unter_85_prozent_zeit": 2
+    }
+  },
+  "anlass_signale_einzeln_aus (Stand nach Reparatur, Bezug 127/469)": {
+    "kontroverse": {
+      "fehlbesetzt_bleiben": "138/469",
+      "fachfremde_methoden": "10/1585 (0.6 %)",
+      "methoden_verschieden": 149,
+      "plaene_unter_85_prozent_zeit": 2
+    },
+    "online-werkzeug": {
+      "fehlbesetzt_bleiben": "136/469",
+      "fachfremde_methoden": "10/1585 (0.6 %)",
+      "methoden_verschieden": 150,
+      "plaene_unter_85_prozent_zeit": 2
+    },
+    "kreativ": {
+      "fehlbesetzt_bleiben": "129/469",
+      "fachfremde_methoden": "10/1584 (0.6 %)",
+      "methoden_verschieden": 154,
+      "plaene_unter_85_prozent_zeit": 2
+    },
+    "karikatur": {
+      "fehlbesetzt_bleiben": "128/469",
+      "fachfremde_methoden": "10/1583 (0.6 %)",
+      "methoden_verschieden": 151,
+      "plaene_unter_85_prozent_zeit": 2
+    },
+    "tandem": {
+      "fehlbesetzt_bleiben": "127/469",
+      "fachfremde_methoden": "10/1583 (0.6 %)",
+      "methoden_verschieden": 152,
+      "plaene_unter_85_prozent_zeit": 2
+    },
+    "debatte": {
+      "fehlbesetzt_bleiben": "127/469",
+      "fachfremde_methoden": "10/1583 (0.6 %)",
+      "methoden_verschieden": 151,
+      "plaene_unter_85_prozent_zeit": 1
+    },
+    "theater": {
+      "fehlbesetzt_bleiben": "127/469",
+      "fachfremde_methoden": "10/1584 (0.6 %)",
+      "methoden_verschieden": 152,
+      "plaene_unter_85_prozent_zeit": 2
+    },
+    "medienproduktion": {
+      "fehlbesetzt_bleiben": "127/469",
+      "fachfremde_methoden": "10/1583 (0.6 %)",
+      "methoden_verschieden": 153,
+      "plaene_unter_85_prozent_zeit": 2
+    },
+    "programmieren": {
+      "fehlbesetzt_bleiben": "127/469",
+      "fachfremde_methoden": "10/1583 (0.6 %)",
+      "methoden_verschieden": 151,
+      "plaene_unter_85_prozent_zeit": 2
+    },
+    "beratungskontext": {
+      "fehlbesetzt_bleiben": "127/469",
+      "fachfremde_methoden": "10/1583 (0.6 %)",
+      "methoden_verschieden": 151,
+      "plaene_unter_85_prozent_zeit": 2
+    }
+  },
+  "zurueckgestellte_kandidaten": {
+    "nach_fallback_in_cands": {
+      "fehlbesetzt_bleiben": "131/469",
+      "fachfremde_methoden": "12/1589 (0.8 %)",
+      "methoden_verschieden": 148,
+      "plaene_unter_85_prozent_zeit": 1
+    },
+    "nach_gesamter_ordnung": {
+      "fehlbesetzt_bleiben": "127/469",
+      "fachfremde_methoden": "11/1589 (0.7 %)",
+      "methoden_verschieden": 151,
+      "plaene_unter_85_prozent_zeit": 1
+    },
+    "nach_ordnung_zeit_vor_filter (übernommen)": {
+      "fehlbesetzt_bleiben": "127/469",
+      "fachfremde_methoden": "12/1589 (0.8 %)",
+      "methoden_verschieden": 150,
+      "plaene_unter_85_prozent_zeit": 1
+    }
+  },
+  "ergebnis": {
+    "fehlbesetzt_bleiben": "127/469",
+    "fachfremde_methoden": "12/1589 (0.8 %)",
+    "methoden_verschieden": 150,
+    "plaene_unter_85_prozent_zeit": 1
+  }
+}

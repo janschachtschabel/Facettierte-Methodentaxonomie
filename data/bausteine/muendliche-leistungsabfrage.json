@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "muendliche-leistungsabfrage",
   "name": "Mündliche Leistungsabfrage / Prüfungsgespräch",
-  "kurzbeschreibung": "Strukturiertes mündliches Abfragen einzelner Lernender zu Beginn der Stunde oder in einer Prüfungssituation.",
   "alternativname": [
     "Mündliche Prüfung",
     "Ausfragen",
     "Kolloquium"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Strukturiertes mündliches Abfragen einzelner Lernender zu Beginn der Stunde oder in einer Prüfungssituation.",
   "piktogramm": "dialog",
   "ansatz": [
     "diagnose-feedback"
@@ -15,13 +15,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Prüfung",
-      "url": "https://de.wikipedia.org/wiki/Pr%C3%BCfung",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -47,15 +42,6 @@
   "adaptivitaet": [
     "mikro"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kr",
-    "summativ",
-    "bn-kriterial",
-    "bn-sozial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "einzel"
@@ -71,6 +57,15 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kr",
+    "summativ",
+    "bn-kriterial",
+    "bn-sozial"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -82,11 +77,29 @@
     "instruktion-vor-problem",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Mündliche Ausdrucks-, Argumentations- und Transferfähigkeit soll individuell geprüft werden.",
+  "durchfuehrung": [
+    "Klare Einstiegsfrage aus dem behandelten Stoff stellen",
+    "Bei Bedarf gestufte Verständnis- und Transferfragen nachlegen",
+    "Kriteriengeleitete Bewertung und kurze Rückmeldung geben"
   ],
   "kernkomponente": [
     {
@@ -94,28 +107,11 @@
       "name": "Vorab bekannte Bewertungskriterien und faire Nachfragen"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 20,
-  "problem": "Mündliche Ausdrucks-, Argumentations- und Transferfähigkeit soll individuell geprüft werden.",
-  "durchfuehrung": [
-    "Klare Einstiegsfrage aus dem behandelten Stoff stellen",
-    "Bei Bedarf gestufte Verständnis- und Transferfragen nachlegen",
-    "Kriteriengeleitete Bewertung und kurze Rückmeldung geben"
-  ],
   "material": [
     "Fragenleitfaden",
     "Beobachtungsbogen"
   ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
-  ],
   "hinweis": "Gezielte Dimensions-Lückenschließung im 240er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Vorführen im Plenum erzeugt Angst; während eine Person geprüft wird, bleibt die restliche Klasse passiv"
@@ -127,6 +123,14 @@
       "quelle": "Ingenkamp & Lissmann 2008",
       "geltung": "Allgemeinbildende & berufliche Schulen, Hochschulen",
       "umstritten": "Geringere Objektivität als schriftliche Verfahren; im Plenum geringe echte Lernzeit für Zuhörende"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Prüfung",
+      "url": "https://de.wikipedia.org/wiki/Pr%C3%BCfung",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

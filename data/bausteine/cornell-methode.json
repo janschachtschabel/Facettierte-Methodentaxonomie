@@ -1,7 +1,12 @@
 {
   "kennung": "cornell-methode",
   "name": "Cornell-Methode (Strukturierte Mitschrift)",
+  "alternativname": [
+    "Cornell-Notizen",
+    "Cornell Notes"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Dreigeteiltes Notizblatt (Notizen rechts, Schlüsselwörter/Abruffragen links, kurze Zusammenfassung unten) verbindet Mitschreiben mit aktivem Abruf.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "uebung",
@@ -10,43 +15,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Dreigeteiltes Notizblatt (Notizen rechts, Schlüsselwörter/Abruffragen links, kurze Zusammenfassung unten) verbindet Mitschreiben mit aktivem Abruf.",
-  "alternativname": [
-    "Cornell-Notizen",
-    "Cornell Notes"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 10,
-  "dauerMax": 25,
-  "problem": "Unstrukturierte Mitschriften werden selten wiederholt und fördern meist nur passives Abschreiben.",
-  "durchfuehrung": [
-    "Blatt in Notizspalte (rechts), Stichwort-/Fragenspalte (links) und Fazitzeile (unten) teilen",
-    "Während Input/Lektüre Kernpunkte rechts notieren",
-    "Danach links eigene Abruffragen und unten eine 2-Satz-Zusammenfassung schreiben",
-    "Später rechte Spalte abdecken und anhand der Fragen links abrufen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 60,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 2,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "verstehen",
     "konsolidierung"
@@ -70,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -92,12 +58,69 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "wissen-konsolidiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 1,
+  "gruppeMax": 60,
+  "vorbereitungMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Unstrukturierte Mitschriften werden selten wiederholt und fördern meist nur passives Abschreiben.",
+  "durchfuehrung": [
+    "Blatt in Notizspalte (rechts), Stichwort-/Fragenspalte (links) und Fazitzeile (unten) teilen",
+    "Während Input/Lektüre Kernpunkte rechts notieren",
+    "Danach links eigene Abruffragen und unten eine 2-Satz-Zusammenfassung schreiben",
+    "Später rechte Spalte abdecken und anhand der Fragen links abrufen"
   ],
   "kernkomponente": [
     {
@@ -109,10 +132,15 @@
       "name": "Aktiver Selbsttest durch Abdecken der Notizen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Bleibt ohne spätere Abrufphase nur eine hübsche Mitschrift"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -133,26 +161,5 @@
   "plot": {
     "x": 0.61,
     "y": 2.18
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true
+  }
 }

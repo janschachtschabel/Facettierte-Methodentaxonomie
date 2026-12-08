@@ -1,7 +1,13 @@
 {
   "kennung": "einzelarbeit-uebung",
   "name": "Strukturierte Einzelarbeit (Stillarbeit)",
+  "alternativname": [
+    "Stillarbeit",
+    "Einzelübung",
+    "Einzelarbeit"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ruhige, zeitlich begrenzte Einzelphase zur konzentrierten Verarbeitung, Textlektüre oder individuellen Übung mit Lösungskontrolle.",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung"
@@ -9,39 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "kurzbeschreibung": "Ruhige, zeitlich begrenzte Einzelphase zur konzentrierten Verarbeitung, Textlektüre oder individuellen Übung mit Lösungskontrolle.",
-  "alternativname": [
-    "Stillarbeit",
-    "Einzelübung",
-    "Einzelarbeit"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 20,
-  "problem": "Ohne ruhige individuelle Verarbeitungszeit fehlt die Grundlage für fruchtbare Gespräche und sicheres Üben.",
-  "durchfuehrung": [
-    "Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen",
-    "Störungsfreie Einzelarbeitsphase einhalten",
-    "Selbstkontrolle oder Übergang in Partnerabgleich sichern"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 40,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "konsolidierung",
     "verstehen"
@@ -68,14 +46,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -90,12 +60,54 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig",
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 40,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ohne ruhige individuelle Verarbeitungszeit fehlt die Grundlage für fruchtbare Gespräche und sicheres Üben.",
+  "durchfuehrung": [
+    "Klare Aufgabe, Zeitrahmen und Hilfs-/Kontrollmöglichkeit benennen",
+    "Störungsfreie Einzelarbeitsphase einhalten",
+    "Selbstkontrolle oder Übergang in Partnerabgleich sichern"
   ],
   "kernkomponente": [
     {
@@ -107,10 +119,15 @@
       "name": "Klare Rückmelde- oder Kontrollmöglichkeit"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Unbemerkte Fehlkonzepte verfestigen sich ohne Kontrollschritt"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -131,17 +148,5 @@
   "plot": {
     "x": 0.72,
     "y": 1.48
-  },
-  "aufgabe": [
-    "konzepte",
-    "prozeduren",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

@@ -1,7 +1,12 @@
 {
   "kennung": "ursache-wirkungs-diagramm",
   "name": "Ursache-Wirkungs-Diagramm (Ishikawa / Fischgräte)",
+  "alternativname": [
+    "Ishikawa-Diagramm",
+    "Fischgrätendiagramm"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ein Problem wird am „Fischkopf“ notiert; Haupt- und Nebenursachen werden systematisch an Kategorien-Gräten gesammelt und gewichtet.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "forschend",
@@ -12,42 +17,11 @@
     "nawi-technik",
     "gesellschaft"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Ein Problem wird am „Fischkopf“ notiert; Haupt- und Nebenursachen werden systematisch an Kategorien-Gräten gesammelt und gewichtet.",
-  "alternativname": [
-    "Ishikawa-Diagramm",
-    "Fischgrätendiagramm"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 40,
-  "problem": "Bei komplexen Problemen werden häufig nur offensichtliche Symptome statt tieferer Hauptursachen benannt.",
-  "durchfuehrung": [
-    "Zielproblem rechts präzise benennen",
-    "4–6 Hauptkategorien als Gräten festlegen",
-    "In Gruppen Haupt- und Teilursachen per „Warum?“-Frage zuordnen",
-    "Wichtigste Schlüsselursachen markieren und prüfen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "problemloesen"
@@ -72,14 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "partner"
@@ -96,11 +62,58 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "konzept-gesichert"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 40,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Bei komplexen Problemen werden häufig nur offensichtliche Symptome statt tieferer Hauptursachen benannt.",
+  "durchfuehrung": [
+    "Zielproblem rechts präzise benennen",
+    "4–6 Hauptkategorien als Gräten festlegen",
+    "In Gruppen Haupt- und Teilursachen per „Warum?“-Frage zuordnen",
+    "Wichtigste Schlüsselursachen markieren und prüfen"
   ],
   "kernkomponente": [
     {
@@ -112,10 +125,15 @@
       "name": "Nachfragen nach tieferen Teilursachen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Oberflächliche Stichwortsammlung ohne Ursache-Wirkungs-Prüfung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -136,16 +154,5 @@
   "plot": {
     "x": 0.4,
     "y": 2.24
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

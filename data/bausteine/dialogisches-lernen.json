@@ -1,7 +1,12 @@
 {
   "kennung": "dialogisches-lernen",
   "name": "Dialogisches Lernen (nach Ruf & Gallin)",
+  "alternativname": [
+    "Dialogische Didaktik",
+    "Lernjournal nach Ruf & Gallin"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Zyklus aus Kernidee, offenem Auftrag, persönlichem Lernjournal („Ich mache das so“) und wertschätzender Rückmeldung hin zur fachlichen Konvention („Wie machen es die anderen?“).",
   "piktogramm": "reflexion",
   "ansatz": [
     "reflexion",
@@ -11,43 +16,11 @@
     "sprachen",
     "mathe-informatik"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "termineMin": 2,
-  "kurzbeschreibung": "Zyklus aus Kernidee, offenem Auftrag, persönlichem Lernjournal („Ich mache das so“) und wertschätzender Rückmeldung hin zur fachlichen Konvention („Wie machen es die anderen?“).",
-  "alternativname": [
-    "Dialogische Didaktik",
-    "Lernjournal nach Ruf & Gallin"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 90,
-  "dauerMax": 300,
-  "problem": "Standardaufgaben übergehen individuelle Denkwege und Sprachzugänge der Lernenden.",
-  "durchfuehrung": [
-    "Kernidee des Fachgebiets als offenen Auftrag öffnen",
-    "Lernende dokumentieren eigene Zugänge im Lernjournal",
-    "Lehrkraft wählt gelungene Schülerbeispiele als Autographen für den Klassendialog aus",
-    "Gemeinsame Brücke von der Ich-Perspektive zur fachlichen Norm schlagen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 25,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "verstehen",
     "metakognition"
@@ -74,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "verzoegert",
-    "prozessebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -98,11 +63,57 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "prozessebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-individuell"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "problem-vor-instruktion",
+    "geblockt",
+    "verteilt"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "loesungsversuche",
     "konzept-gesichert",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 300,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 25,
+  "termineMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Standardaufgaben übergehen individuelle Denkwege und Sprachzugänge der Lernenden.",
+  "durchfuehrung": [
+    "Kernidee des Fachgebiets als offenen Auftrag öffnen",
+    "Lernende dokumentieren eigene Zugänge im Lernjournal",
+    "Lehrkraft wählt gelungene Schülerbeispiele als Autographen für den Klassendialog aus",
+    "Gemeinsame Brücke von der Ich-Perspektive zur fachlichen Norm schlagen"
   ],
   "kernkomponente": [
     {
@@ -114,10 +125,15 @@
       "name": "Wertschätzende Arbeit an authentischen Schülerlösungen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Hoher Lese- und Rückmeldeaufwand bei großen Klassen ohne klaren Turnus"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -138,16 +154,5 @@
   "plot": {
     "x": 0.52,
     "y": 2.6
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "problem-vor-instruktion",
-    "geblockt",
-    "verteilt"
-  ]
+  }
 }

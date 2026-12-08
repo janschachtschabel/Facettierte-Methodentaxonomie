@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "schuelerlabor-frei",
   "name": "Freies Forschen im Schülerlabor",
-  "kurzbeschreibung": "Eigenständige naturwissenschaftliche Untersuchung einer selbst gewählten Forschungsfrage mit authentischer Laborausstattung.",
   "alternativname": [
     "Offenes Schülerlabor",
     "Eigenständiges Forschen"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Eigenständige naturwissenschaftliche Untersuchung einer selbst gewählten Forschungsfrage mit authentischer Laborausstattung.",
   "piktogramm": "projekt",
   "ansatz": [
     "offen",
@@ -15,21 +15,8 @@
   "fachbereich": [
     "nawi-technik"
   ],
-  "raumbedarf": [
-    "schreibplatz",
-    "fachausstattung"
-  ],
-  "fachausstattungArt": "labor",
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Schülerlabor",
-      "url": "https://de.wikipedia.org/wiki/Sch%C3%BClerlabor",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -57,12 +44,6 @@
     "diff-inhalt",
     "diff-tempo"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "partner"
@@ -80,6 +61,12 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -92,12 +79,43 @@
     "problem-vor-instruktion",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "loesungsversuche",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 240,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 45,
+  "raumbedarf": [
+    "schreibplatz",
+    "fachausstattung"
+  ],
+  "fachausstattungArt": "labor",
+  "raumhinweis": "Schülerlabor / Fachraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Durchgehende Laboraufsicht und vorab geprüfte Versuchsplanung erforderlich.",
+  "problem": "Kochrezept-Experimente vermitteln selten echte naturwissenschaftliche Erkenntnisgewinnung.",
+  "durchfuehrung": [
+    "Phänomenbereich und Sicherheitsregeln im Labor einführen",
+    "Teams formulieren eigene Forschungsfrage und entwerfen Versuchsaufbau",
+    "Experimente durchführen, Daten protokollieren und wiederholen",
+    "Ergebnisse präsentieren und mit Fachkonzepten abgleichen"
   ],
   "kernkomponente": [
     {
@@ -109,29 +127,11 @@
       "name": "Kritisches Auswerten der Messdaten und fachliche Rückbindung"
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 240,
-  "problem": "Kochrezept-Experimente vermitteln selten echte naturwissenschaftliche Erkenntnisgewinnung.",
-  "durchfuehrung": [
-    "Phänomenbereich und Sicherheitsregeln im Labor einführen",
-    "Teams formulieren eigene Forschungsfrage und entwerfen Versuchsaufbau",
-    "Experimente durchführen, Daten protokollieren und wiederholen",
-    "Ergebnisse präsentieren und mit Fachkonzepten abgleichen"
-  ],
   "material": [
     "Laborausstattung",
     "Forschungsprotokoll"
   ],
-  "raumhinweis": "Schülerlabor / Fachraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 45,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
-  ],
   "hinweis": "Gezielte Dimensions-Lückenschließung im 240er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Ohne methodisches Vorwissen überfordern offene Laboraufgaben schnell (Expertise-Reversal)"
@@ -144,6 +144,14 @@
       "quelle": "Pawek 2009; Glowinski & Bayrhuber 2011",
       "geltung": "Allgemeinbildende & berufliche Schulen, Hochschulen",
       "umstritten": "Für Novizen ohne Experimentierroutine besser als geleitetes Experiment (R2) starten"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Schülerlabor",
+      "url": "https://de.wikipedia.org/wiki/Sch%C3%BClerlabor",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

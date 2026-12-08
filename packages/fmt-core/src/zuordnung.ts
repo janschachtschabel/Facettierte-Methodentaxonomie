@@ -29,10 +29,17 @@ import { teilgruppeOhneSchrift } from './adaptScenario.js';
 import { createMentionDetector } from './mentions.js';
 import { createSubjectDetector, type DetectedSubject } from './fach.js';
 import { pickOrder, rankingGrade, softScore } from './ranking.js';
+import {
+  anspruchsbandAusNiveau,
+  bandPassungScore,
+  methodenMaxBand,
+  pruefeHandlungBandPlausibilitaet,
+  type Anspruchsband
+} from './niveau.js';
 import { KennungIndex } from './kennung.js';
 import { raumBietet, raumFehlt, setztKiEin, ungedeckterBedarf, type BedarfLuecke } from './bedarf.js';
 import { baueSituation, raumKlasse, type Annahme, type Situation } from './situation.js';
-import { extractSubjectAndTopic } from './thema.js';
+import { extractSubjectAndTopic, FACHBEREICH_ZU_FACH } from './thema.js';
 import { RAUM_REGELN } from './raumwoerter.js';
 import { liesBegleitziele } from './begleitziel.js';
 import { waehlePlanungsprofil } from './planungsprofil.js';
@@ -51,6 +58,8 @@ import {
 import { bewegungsKette, nachweisformen, normZielart, traegtBegleitziel, traegtWissensart, waehleKette, wissensartenVon, ZIELART_NACH_HANDLUNG, type Kettenwahl } from './zielart.js';
 import { LEISTUNGSKONTROLLE_SCHRITT } from './entwurf.js';
 import { liesLernhandlungen } from './lernhandlung.js';
+import { compileSituationssignale } from './situationssignale.js';
+import { kontextMalus, regelWerte, type MalusKontext } from './kontextmalus.js';
 import { datenschutzHinweis } from './datenschutz.js';
 import { liesTypisierung, TYP_LESEN_HINWEIS, type GeleseneTypisierung } from './typLesen.js';
 import { wiederkehrZeile } from './wiederkehr.js';
@@ -238,6 +247,9 @@ export class FmtRequestError extends Error {
 }
 
 export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatcher {
+  // Rule knowledge as data (FMT 4.1): situation signals and the values that carry weights, compiled once.
+  const leseSignale = compileSituationssignale(data.schemes);
+  const regelwerte = regelWerte(data.schemes);
   const scheme = (id: string): Scheme => data.schemes.find((s) => s.id === id)!;
   const values = (s: Scheme): VocabValue[] => s.werte || (s.gruppen || []).flatMap((g) => g.werte);
   const group = (id: string, groupId: string): VocabValue[] =>
@@ -349,6 +361,55 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       stufe: 2,
       bedeutung: 'Gewünschte Granularität / Reichweite (R1 Interaktion bis R4 Kurs)',
       werte: opts(values(scheme('reichweite')))
+    },
+    {
+      feld: 'weltbezug',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschter Weltbezug (Gegenstand, Selbst, Andere, Gesellschaft)',
+      werte: opts(values(scheme('weltbezug')))
+    },
+    {
+      feld: 'repraesentation',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschte Repräsentationsform / FMT 3.0 F24 (enaktiv, ikonisch, symbolisch)',
+      werte: opts(values(scheme('repraesentation')))
+    },
+    {
+      feld: 'feedback',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschte Feedbackform / FMT 3.0 F31/F33 (Peer, Selbstkontrolle, Lehrkraft, unmittelbar, formativ …)',
+      werte: opts(values(scheme('feedback')))
+    },
+    {
+      feld: 'sequenz',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschte Sequenzlogik (Instruktion vor Problem, Problem vor Instruktion, geblockt, verschachtelt, verteilt)',
+      werte: opts(values(scheme('sequenzlogik')))
+    },
+    {
+      feld: 'rolle',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschte Rolle der Lehrperson / FMT 3.0 F16 (Instrukteur, Moderator, Coach, Ko-Lernende …)',
+      werte: opts(values(scheme('agentenrolle')))
+    },
+    {
+      feld: 'lernzielniveau',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Gewünschte Lernzielniveaustufe nach Bloom / Anderson & Krathwohl (erinnern bis erschaffen)',
+      werte: opts(values(scheme('lernzielniveau')))
+    },
+    {
+      feld: 'dqr',
+      typ: 'codes',
+      stufe: 2,
+      bedeutung: 'Genanntes DQR-/EQR-Niveau (dqr-1 bis dqr-8) – Kontext der Anfrage, wirkt nicht auf die Methodenwahl',
+      werte: opts(values(scheme('dqr')))
     },
     {
       feld: 'liefert',
@@ -554,7 +615,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   function check(input: MatchRequest): MatchRequest {
     const a = ohneGrossschreibung(input);
     Object.keys(a).forEach((key) => {
-      if (key === 'semanticScores') return;
+      if (key === 'semanticScores' || key === 'niveau') return;
       const f = FIELDS.find((x) => x.feld === (key === 'lernort' ? 'raum' : key));
       if (!f) throw new FmtRequestError(`Unbekanntes Feld „${key}“. Erlaubt: ${FIELDS.map((x) => x.feld).join(', ')}.`);
       const fehler = pruefeFeld(key, a[key]);
@@ -781,7 +842,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       () => 't-keine'
     ],
     ['maxTechnik', /tablets?\b|laptops?\b|ipads?\b|computerraum|endgerat|eigene\w*\s+gerate\b|\balle\s+haben\s+(?:\w+\s+){0,3}?gerate\b|\b(?:am|an)\s+(?:eigenen\s+|einem\s+)?(?:rechner|computer|pc)\b/, () => 't-einzeln'],
-    ['maxTechnik', /beamer|projektor|smartboard|digitale\s+tafel/, () => 't-projektion'],
+    // "kein Beamer", "ohne Beamer und Smartboard" name no projection (FMT 4.1).
+    ['maxTechnik', /(?<!\b(?:ohne|kein\w*)\s+(?:[\w-]+\s+){0,3})(?:beamer|projektor|smartboard|digitale\s+tafel)/, () => 't-projektion'],
     // Missing internet at home for some is no lesson without internet ("kein Internet zu Hause bei einigen").
     ['ohneInternet', /(?<!\bzu\s+hause\s+)(?:ohne\s+(?:internet|wlan|netz)|kein\s+(?:internet|wlan|netz)|offline)(?!\s+zu\s+hause)/, () => true],
     ['ohneKI', /ohne\s+ki\b|keine\s+ki\b|\bki\s+(?:ist\s+)?(?:nicht\s+(?:erlaubt|zulassig|gestattet)|verboten|untersagt)\b|\bki-?(?:nutzung|einsatz)\s+(?:ist\s+)?(?:nicht\s+(?:erlaubt|zulassig)|verboten)\b/, () => true],
@@ -789,12 +851,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     ['liefert', LEISTUNGSKONTROLLE, () => ['lernstand-diagnostiziert']],
     // Subject area from the subject named in the text. Order matters: the first rule that matches wins.
     // Subject nouns only: adjectives ("französische Revolution") and everyday words ("Pflege von …") are no subject.
-    ['fachbereich', /\bberufsschul\w*|\b(?:lehr|schul)kuche\b|\bberufskolleg\b|\bausbildung\b|\bauszubildende\w*|\bazubis?\b|\blernfeld\w*|\bpflege(?:schule|ausbildung|fachkr\w*|kurs)\b|\bpraxisanleit\w*|\bunterweisung\b|\blehrjahr\b|\w+ausbildung\b|kaufleute|kaufmann|kauffrau|restaurantfach\w*|fachinformatiker|mechatroniker|elektroniker|friseur\w*|\berste[-\s]hilfe\w*|uberbetrieblich\w*/, () => 'beruf-praxis'],
+    ['fachbereich', /\bberufsschul\w*|\b(?:lehr|schul)kuche\b|\bberufskolleg\b|\bausbildung\b|\bauszubildende\w*|\bazubis?\b|\blernfeld\w*|\bpflege(?:schule|ausbildung|fachkr\w*|kurs)\b|\bpraxisanleit\w*|\bunterweisung\b|\blehrjahr\b|\w+ausbildung\b|kaufleute|kaufmann|kauffrau|restaurantfach\w*|fachinformatiker|mechatroniker|elektroniker|friseur\w*|\berste[-\s]hilfe\w*|\bmedizin(?!ethik)\w*|\bfeuerwehr\w*|\bnotfallsanitater\w*|\bskills?\s*lab\b|uberbetrieblich\w*/, () => 'beruf-praxis'],
     ['fachbereich', /\bsport(?:unterricht|stunde|verein)?\b|\bschwimmunterricht\b|\byoga\b|\bpilates\b|\bfitnesskurs\b|\bruckenfit\w*|\bruckenschule\w*|\bfunktionsgymnastik\w*/, () => 'sport'],
     ['fachbereich', /\bkunst(?:unterricht)?\b|\bmusik(?:unterricht)?\b|\bdarstellendes\s+spiel\b|\btheater(?:unterricht|-ag)\b|\bwerkunterricht\b|\btextiles\s+gestalten\b|\bwerken\b|\bfotografie\b|\barchitektur\b|\bentwurfsstudio\b/, () => 'aesthetik'],
-    ['fachbereich', /(?<!\b(?:wenig|kaum|kein|keine|geringe[mn]?|sprechen|spricht|ohne)\s)\b(?:deutsch|englisch|franzosisch|spanisch|latein|italienisch|russisch)(?:unterricht|stunde)?\b(?!-)(?!kenntnis)|(?<!\b(?:mit|haben|hat|und|oder|viele|einige|mehrere|wenige|\d+)\s)(?<!,\s)\bda[zf]\b(?!-?\s?(?:kind|schuler|lernend|sus\b|anteil|hintergrund))(?!\s+(?:und|oder)\s)|\bfremdsprach\w*|\blinguisti\w*|\bsprachwissenschaft\w*|\bgermanistik\b|\banglistik\b|\bromanistik\b/, () => 'sprachen'],
-    ['fachbereich', /\bmathe(?:matik)?(?:unterricht|stunde)?\b|\b\w*informatik(?:unterricht)?\b|\bsoftware\s+engineering\b|\bsmartphone-?grundlagen\b|\bki-tools?\b|\bgeometrie\b|\balgebra\b|\beinmaleins\b|\banalysis\b|\blineare\s+algebra\b|\bstatistik\b|\bmaths?\b|\bexcel\b|\btabellenkalkulation\w*/, () => 'mathe-informatik'],
-    ['fachbereich', /\b(?:physik|chemie|biologie|bio)(?:unterricht|stunde)?\b|\bnaturwissenschaft\w*|\bnawi\b|\bsachunterricht\b|\bastronomie\b|\btechnik\s+(?:klasse|kl\.?\s*\d|\d{1,2}\.\s*klasse)|\btechnikunterricht\b|\bnwt\b|\boszilloskop\w*|\belektrotechnik\w*|\bmetalltechnik\b|\bmedizin(?!ethik)\w*|\btechnische\s+mechanik\b|\bingenieur\w*|\b(?:biology|chemistry|physics|science)\b/, () => 'nawi-technik'],
+    ['fachbereich', /(?<!\b(?:wenig|kaum|kein|keine|geringe[mn]?|sprechen|spricht|ohne|auf)\s)\b(?:deutsch|englisch|franzosisch|spanisch|latein|italienisch|russisch)(?:unterricht|stunde)?\b(?!-)(?!kenntnis)|(?<!\b(?:mit|haben|hat|und|oder|viele|einige|mehrere|wenige|\d+)\s)(?<!,\s)\bda[zf]\b(?!-?\s?(?:kind|schuler|lernend|sus\b|anteil|hintergrund))(?!\s+(?:und|oder)\s)|\bfremdsprach\w*|\blinguisti\w*|\bsprachwissenschaft\w*|\bgermanistik\b|\banglistik\b|\bromanistik\b/, () => 'sprachen'],
+    ['fachbereich', /\bmathe(?:matik)?(?:unterricht|stunde)?\b|\b\w*informatik(?:unterricht)?\b|\bdata\s+science\b|\bcomputer\s+science\b|\bmachine\s+learning\b|\bsoftware\s+engineering\b|\bsmartphone-?grundlagen\b|\bki-tools?\b|\bgeometrie\b|\balgebra\b|\beinmaleins\b|\banalysis\b|\blineare\s+algebra\b|\bstatistik\b|\bmaths?\b|\bexcel\b|\btabellenkalkulation\w*/, () => 'mathe-informatik'],
+    ['fachbereich', /\b(?:physik|chemie|biologie|bio)(?:unterricht|stunde)?\b|\bnaturwissenschaft\w*|\bnawi\b|\bsachunterricht\b|\bastronomie\b|\btechnik\s+(?:klasse|kl\.?\s*\d|\d{1,2}\.\s*klasse)|\btechnikunterricht\b|\bnwt\b|\boszilloskop\w*|\belektrotechnik\w*|\bmetalltechnik\b|\btechnische\s+mechanik\b|\bingenieur\w*|\b(?:biology|chemistry|physics)\b|(?<!\b(?:data|computer)\s)\bscience\b/, () => 'nawi-technik'],
     ['fachbereich', /\bgeschichte\b(?!\s+(?:schreiben|erzahlen|lesen|vom|von|uber|zu[mr]?)\b)|\bgeschichtsunterricht\b|\bpolitik(?:unterricht)?\b|\bsozialkunde\b|\bgemeinschaftskunde\b|\bgesellschaftslehre\b|\berdkunde\b|\bgeogra(?:f|ph)ie\b|\bwirtschaft(?:slehre|skunde)?\b|\bethik(?:unterricht)?\b|\breligion(?:sunterricht|slehre)?\b|\bphilosophie(?:unterricht)?\b|\bsowi\b|\bjura\b|\brechtswissenschaft\w*|\bbwl\b|\bvwl\b|\bhistory\b|\bsoziologie\b|\bpsychologie\b|\b\w*padagogik\b|\berziehungswissenschaft\w*|\bbuchfuhrung\b|\brechnungswesen\b|\bbuchhaltung\b|\bsoziale\s+arbeit\b|\bsozialforschung\b|\btheologie\b|\bexegese\b|\bbioethik\b|\bdatenschutz\b|\bdsgvo\b|\bstammtischparole\w*/, () => 'gesellschaft'],
     ['maxVorbereitung', /ohne\s+vorbereitung|sofort\s+einsetzbar|spontan/, () => 5],
     ['maxVorbereitung', /wenig\s+vorbereitung|kurz\w*\s+vorbereitung/, () => 15],
@@ -887,7 +949,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // experiment and a lecture with demonstrations are no experiment of the learners.
     [
       'zieltyp',
-      /(?<!gedanken|-)\bexperiment(?!alvorlesung|ell\s+herleit)\w*|\bexperimentell\s+herleit\w*|\bexperimentier\w*|\b(?:schuler|modell|zufalls)versuch\w*|\bversuche?\s+(?:\w+\s+)?(?:durchfuhr|aufbau|plan)\w*|\b(?:spannung|stromstarke|temperatur|dichte|ph-?wert|konzentration)\w*\s+(?:\w+\s+){0,3}(?:messen|bestimmen)\b|\b(?:aufbauen|bauen)\s+und\s+(?:\w+\s+)?messen\b|\btitration\w*|\bals\s+indikator\b|\bmessreihe\w*|\bstromkreis\w*\s+(?:\w+\s+){0,2}bau(?:en|t)\b|\bstofftrenn\w*(?:\s+\S+){0,8}?\s+durchfuhr\w*/,
+      /(?<!gedanken|-)\bexperiment(?!alvorlesung|ell\s+herleit)\w*|\bexperimentell\s+herleit\w*|\bexperimentier\w*|\b(?:schuler|modell|zufalls)versuch\w*|\bversuche?\s+(?:\w+\s+)?(?:durchfuhr|aufbau|plan)\w*|\b(?:spannung|stromstarke|temperatur|dichte|ph-?wert|konzentration)\w*\s+(?:\w+\s+){0,3}(?:messen|bestimmen)\b|\b(?:aufbauen|bauen)\s+und\s+(?:\w+\s+)?messen\b|\btitration\w*|\b(?:temperatur|ph|druck|licht|konzentration|substrat)abhangigkeit\w*|\bals\s+indikator\b|\bmessreihe\w*|\bstromkreis\w*\s+(?:\w+\s+){0,2}bau(?:en|t)\b|\bstofftrenn\w*(?:\s+\S+){0,8}?\s+durchfuhr\w*/,
       () => 'experiment'
     ],
     [
@@ -911,12 +973,12 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     // A product must be named: "schreiben", "zeichnen" or "gestalten" alone are everyday verbs.
     [
       'zielart',
-      /\b(?:erorterung|aufsatz|aufsatze|essay|kurzgeschichte|gedicht|bericht|brief|text|sachtext|geschichte|zusammenfassung|inhaltsangabe|rezension|kommentar|reportage|leserbrief|bewerbung)\w*\s+(?:schreiben|verfassen)\b|programmier\w*|\blinol(?:schnitt|druck)\w*|\b(?:sieb|hoch|tief)druck(?:verfahren|technik|en)?\b|\bradierung\w*|\b(?:perspektive|portrat|stillleben|bild|comic|skizze|landschaft)\w*\s+(?:zeichnen|malen)\b|\bkomponier\w*|\bsongwriting\b|\bsongs?\s+schreiben\b|\b(?:plakat|poster|podcast|film|video|collage|website|erklarvideo|flyer|logo|buhnenbild)\w*\s+(?:erstellen|produzieren|drehen|bauen|gestalten|entwerfen)\b|\b(?:collage|erzahlung|fantasiegeschichte|bildergeschichte|portrat|skulptur|plastik|modell|werkstuck|vogelhaus|comment|essay|kommentar)\w*(?:\s+[\w-]+){0,4}?\s+(?:schreiben|verfassen|gestalten|bauen|basteln|formen|malen|zeichnen|entwerfen)\b/,
+      /\b(?:erorterung|aufsatz|aufsatze|essay|kurzgeschichte|fabel|gedicht|bericht|brief|text|sachtext|geschichte|zusammenfassung|inhaltsangabe|rezension|kommentar|reportage|leserbrief|bewerbung)\w*\s+(?:schreiben|verfassen)\b|programmier\w*|\blinol(?:schnitt|druck)\w*|\b(?:sieb|hoch|tief)druck(?:verfahren|technik|en)?\b|\bradierung\w*|\b(?:\w*perspektive|portrat|stillleben|bild|comic|skizze|landschaft)\w*\s+(?:zeichnen|malen|skizzieren)\b|\bkomponier\w*|\bsongwriting\b|\bsongs?\s+schreiben\b|\b(?:plakat|poster|podcast|film|video|collage|website|erklarvideo|flyer|logo|buhnenbild)\w*\s+(?:erstellen|produzieren|drehen|bauen|gestalten|entwerfen)\b|\b(?:collage|erzahlung|fantasiegeschichte|bildergeschichte|fabel|portrat|skulptur|plastik|modell|werkstuck|vogelhaus|comment|essay|kommentar)\w*(?:\s+[\w-]+){0,4}?\s+(?:schreiben|verfassen|gestalten|bauen|basteln|formen|malen|zeichnen|entwerfen)\b/,
       () => 'gestalten'
     ],
     [
       'zielart',
-      /\bbewegungs(?:fertigkeit|lernen|aufgabe|schulung)\w*|\b(?:volleyball|basketball|handball|fussball|badminton|tischtennis|turnen|schwimmen(?!\s+und\s+sinken)|leichtathletik|weitsprung|hochsprung|kugelstossen|(?<!\b(?:einem|dem|den|im|letzten|nachsten|schwierigen|ersten)\s+(?:\w+\s+)?)sprint(?!\s*(?:-?retro|-?review|-?planning|-?planung|-?ziel))|zuspiel|aufschlag|wurftechnik|bewegungsablauf|bewegungsfolge|tanz(?:en|choreografie)?)\b|\b(?:ausdauer|kondition|kraft|fitness|zirkel|lauf|intervall|koordinations|zirkel)training\b|\bausdauer(?:lauf|leistung|fahigkeit)?\b|\bdauerlauf\w*|\bkoordination\w*|\baufwarm\w*|\bkleine\s+spiele\b|\bstaffel(?:lauf|spiele?)?\b|\bzirkeltraining\b|\b(?:klatsch|trommel|musizier)\w*|\bbodypercussion\b|\bsingen\b|\b(?:instrument|gitarre|klavier|flote|blockflote|keyboard)\w*\s+spielen\b|\bhandgriff\w*|\b(?:in\s+der\s+werkstatt|praktisch)\s+uben\b|\bmontier\w*|\bvier-?stufen-?methode\b|\bpflegehandlung\w*|\bblutdruck\s+messen\b|\berste[-\s]hilfe\w*|\breanimation\b|\bhaare\s+schneiden\b|\b(?:zubereiten|backen|loten|feilen|bohren|mikroskopier\w*|servieren|eindecken|einstudieren)\b|\b(?:holz|metall|brett|leiste)\w*\s+(?:\w+\s+)?sagen\b|\bnahmaschine\w*|\b(?:gericht|suppe|rezept|menu)\w*\s+(?:\w+\s+)?kochen\b|\bkoch(?:praxis|kurs|unterricht)\b|\b(?:seitenlage|herzdruckmassage|handedesinfektion|ballgewohnung|yoga|pilates)\b|\b(?:an\s+ubungskopfen|am\s+modell\s+uben|an\s+der\s+puppe)\b|\blied\w*\s+singen\b|\bimprovisation(?:s(?:theater|ubung\w*|spiel\w*))?\b|\bimprotheater\b|\bszenenarbeit\b|\bszenisch\w*\s+(?:spiel|darstell|arbeit|gestalt)\w*|\bschauspiel(?:en|erisch\w*|unterricht|ubung\w*|training)\b|\btheater\s+spielen\b|\b(?:bunsen)?brenner\w*\s+(?:\w+\s+)?(?:anzunden|bedienen|handhaben)\b|\bpipettier\w*|\b\w+perspektive\s+zeichnen\b|\bzeichentechnik\w*|\bschraffier\w*|\btitrier\w*|\btitration\b|\breifen\w*wechsel\w*|\breifen\s+(?:\w+\s+)?wechseln\b|\b(?:smartphone|handy|tablet)s?\b(?:\s+[\w-]+){0,2}?\s+(?:bedienen|bedienung|einrichten)\b|\b(?:smartphone|handy|tablet)s?-?\s*grundlagen\s*(?:,|\.|$|fur|kurs)/,
+      /\bbewegungs(?:fertigkeit|lernen|aufgabe|schulung)\w*|\b(?:volleyball|basketball|handball|fussball|badminton|tischtennis|turnen|schwimmen(?!\s+und\s+sinken)|leichtathletik|weitsprung|hochsprung|kugelstossen|(?<!\b(?:einem|dem|den|im|letzten|nachsten|schwierigen|ersten)\s+(?:\w+\s+)?)sprint(?!\s*(?:-?retro|-?review|-?planning|-?planung|-?ziel))|zuspiel|aufschlag|wurftechnik|bewegungsablauf|bewegungsfolge|tanz(?:en|choreografie)?)\b|\b(?:ausdauer|kondition|kraft|fitness|zirkel|lauf|intervall|koordinations|zirkel)training\b|\bausdauer(?:lauf|leistung|fahigkeit)?\b|\bdauerlauf\w*|\bkoordination\w*|\baufwarm\w*|\bkleine\s+spiele\b|\bstaffel(?:lauf|spiele?)?\b|\bzirkeltraining\b|\b(?:klatsch|trommel|musizier)\w*|\bbodypercussion\b|\bsingen\b|\b(?:instrument|gitarre|klavier|flote|blockflote|keyboard)\w*\s+spielen\b|\bhandgriff\w*|\b(?:in\s+der\s+werkstatt|praktisch)\s+uben\b|\bmontier\w*|\bvier-?stufen-?methode\b|\bpflegehandlung\w*|\bblutdruck\s+messen\b|\berste[-\s]hilfe\w*|\breanimation\b|\bhaare\s+schneiden\b|\b(?:zubereiten|backen|loten|feilen|bohren|mikroskopier\w*|servieren|eindecken|einstudieren)\b|\b(?:holz|metall|brett|leiste)\w*\s+(?:\w+\s+)?sagen\b|\bnahmaschine\w*|\b(?:gericht|suppe|rezept|menu)\w*\s+(?:\w+\s+)?kochen\b|\bkoch(?:praxis|kurs|unterricht)\b|\b(?:seitenlage|herzdruckmassage|handedesinfektion|ballgewohnung|yoga|pilates)\b|\b(?:an\s+ubungskopfen|am\s+modell\s+uben|an\s+der\s+puppe)\b|\blied\w*\s+singen\b|\bimprovisation(?:s(?:theater|ubung\w*|spiel\w*))?\b|\bimprotheater\b|\bszenenarbeit\b|\bszenisch\w*\s+(?:spiel|darstell|arbeit|gestalt)\w*|\bschauspiel(?:en|erisch\w*|unterricht|ubung\w*|training)\b|\btheater\s+spielen\b|\b(?:bunsen)?brenner\w*\s+(?:\w+\s+)?(?:anzunden|bedienen|handhaben)\b|\bpipettier\w*|\btitrier\w*|\btitration\b|\breifen\w*wechsel\w*|\breifen\s+(?:\w+\s+)?wechseln\b|\b(?:smartphone|handy|tablet)s?\b(?:\s+[\w-]+){0,2}?\s+(?:bedienen|bedienung|einrichten)\b|\b(?:smartphone|handy|tablet)s?-?\s*grundlagen\s*(?:,|\.|$|fur|kurs)/,
       () => 'bewegung'
     ],
     ['zielart', /verfahren|rechnen|fertigkeit|prozedur|algorithmus|schrittfolge|kommasetzung|rechtschreib|\b(?:addier|subtrahier|multiplizier|dividier|vereinfach|umform)en\b|\b(?:bruch\w*|terme?)\s+(?:\w+\s+)?kurzen\b|schaltplan\w*\s+lesen|\b(?:arten|baum|baume|pflanzen|tiere|vogel|gesteine|blumen|insekten|pilze)\w*(?:\s+[\w-]+){0,6}?\s+bestimmen\b|\bbestimmungsschlussel\w*|\bexcel\b|\btabellenkalkulation\w*/, () => 'prozeduren'],
@@ -1036,6 +1098,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const m = re.exec(NEGATION_AWARE.has(feld) ? t : tPos);
       if (m) take(feld, fn(m), m[0].trim());
     });
+    // FMT 4.0: In einer Fremdsprachenstunde sind Erzählen, Diskutieren, Präsentieren oder ein Rollenspiel Sprechanlässe
+    // („Spanisch 7: Wochenendaktivitäten erzählen“, „Französisch: Diskussionsrunde vorbereiten“) – Kette „Sprechen üben“.
+    if (!('zieltyp' in kriterien) && !('zielart' in kriterien)) {
+      const fremdsprache = /(?<!\bauf\s)\b(?:englisch|franzosisch|spanisch|italienisch|russisch|turkisch|chinesisch|polnisch)(?:unterricht|stunde)?\b|\b(?:english|french|spanish)\b/.exec(tPos);
+      const sprechanlass = /\berzahl\w*|\bdiskussionsrunde\w*|\bdiskutier\w*|\bunterhalt(?:en|ung)\b|\bprasentier\w*|\bmundlich\w*|\brollenspiel\w*/.exec(tPos);
+      if (fremdsprache && sprechanlass) take('zieltyp', 'sprechen', `${fremdsprache[0].trim()} + ${sprechanlass[0].trim()}`);
+    }
     // Learning actions (FMT 3.0, F03) the learners themselves carry out, at most two in text order (Lesetest 2026-12-04).
     const handlungen = liesLernhandlungen(tPos);
     if (handlungen[0]) take('handlung', handlungen[0].handlung, handlungen[0].beleg);
@@ -1169,7 +1238,10 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
 
     // The OEH vocabularies name the subject itself (for the WLO search) and cover subjects the rules above do not know.
     const fach = subjects.erkenne(text || '', stufe || (kriterien.bildungsstufe as string | undefined)) || undefined;
-    if (fach && fach.fachbereich !== 'uebergreifend') {
+    // FMT 4.0: Ein Lernfeld oder eine Lernsituation rahmt den Unterricht beruflich („Berufskolleg Wirtschaft: Lernfeld 4“);
+    // dann bleibt der Fachbereich Beruf und Praxis, auch wenn ein Schulfach genannt ist.
+    const beruflichGerahmt = kriterien.fachbereich === 'beruf-praxis' && /\blernfeld\w*|\blernsituation\w*/.test(tPos);
+    if (fach && fach.fachbereich !== 'uebergreifend' && !beruflichGerahmt) {
       // The detector only reports a subject the text frames as such ("Biologie Klasse 8"), so it beats a rule
       // that fired on a subject word inside the topic ("Sport und Ernährung").
       delete kriterien.fachbereich;
@@ -1182,6 +1254,15 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     if (!('fachbereich' in kriterien)) {
       const hit = THEMEN_FACHBEREICH.map(([re, fb]) => [re.exec(tPos), fb] as const).find(([m]) => m);
       if (hit) take('fachbereich', hit[1], `Thema: ${hit[0]![0].trim()}`);
+    }
+
+    // FMT 4.0: letzter Rückfall – ein im Text genanntes Fach (nicht nur aus einem Themenwort geraten) nach der
+    // Fachtabelle des Themenlesers (thema.ts). Kern und Server lesen das Fach damit aus derselben Quelle.
+    if (!('fachbereich' in kriterien) && text) {
+      const gelesen = extractSubjectAndTopic(text);
+      // DaZ ist meist ein Merkmal der Lerngruppe („einige Kinder haben DaZ“); als Fach erkennen es die Regeln oben.
+      const fb = gelesen.fach && !gelesen.fachAusThema && gelesen.fach !== 'Deutsch als Zweitsprache' ? FACHBEREICH_ZU_FACH[gelesen.fach] : null;
+      if (fb) take('fachbereich', fb, `Fach: ${gelesen.fach}`);
     }
 
     // A learning function guessed from the wording only counts where the text frames a lesson (subject, stage or topic
@@ -1432,7 +1513,7 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Hard tiers: reaching the step target / reuse, fit warnings, negative evidence, domain mismatch.
       // Last tier: the method's minimum duration does not fit into what is left of the lesson.
       hard: [
-        extra,
+        extra + (kreativFremd(b, genanntHier) ? 2 : 0),
         // The request rules out the only interaction form the method has ("keine Gruppenarbeit").
         ((b.interaktion || []).length && (b.interaktion || []).every((x) => currentNegatedInteractions.has(x))) ||
           currentNegatedMethods.has(b.kennung)
@@ -1444,12 +1525,13 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // technique (the later tiers and the soft score decide between them).
         // Purely taxonomy-driven hard tier (raumzeit, raumbedarf vs room, fachbereich)
         !genanntHier ? taxonomieKonflikt(b, a) : 0,
-        kreativFremd(b, genanntHier) ||
-          (kreativNichtHier() &&
+        kreativFremd(b, genanntHier)
+          ? 2
+          : kreativNichtHier() &&
             wantedFunctions.includes('problemloesen') &&
-            ((hardCapMin != null && b.dauerMin > hardCapMin) || (maxStepMin != null && b.dauerMin > maxStepMin + 5)))
-          ? 1
-          : 0,
+            ((hardCapMin != null && b.dauerMin > hardCapMin) || (maxStepMin != null && b.dauerMin > maxStepMin + 5))
+            ? 1
+            : 0,
         // Runde 2, Vorschlag 5: in grade 1 or 2 without a writing goal, a method that asks learners to write comes after
         // methods with a fit warning.
         currentSchreibanfang && !genanntHier && (b.schriftbedarf || []).includes('schreibt') ? 1 : 0,
@@ -1511,20 +1593,243 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
         // A named method gets its bonus at the step reserved for it, not at an earlier step it could also serve.
         mentioned: genanntHier,
         begleitziel,
-        bevorzugt: bevorzugtRang(a, b.kennung)
+        bevorzugt: bevorzugtRang(a, b.kennung),
+        taxonomiePassung: taxonomieSoftScore(b, a)
       })
     };
   }
 
+  /**
+   * Evaluates the 7 previously unused taxonomy dimensions as calibrated soft-ranking signals (negative = better fit):
+   * 1) weltbezug (gegenstand/selbst/andere/gesellschaft)
+   * 2) repraesentation / FMT 3.0 F24 (enaktiv/ikonisch/symbolisch, incl. vision & ohneSchrift accessibility)
+   * 3) feedback / FMT 3.0 F31/F33 (peer, selbstkontrolle, unmittelbar, formativ)
+   * 4) steuerung / FMT 3.0 F17 (organisation/lernweg vs. structure/autonomy needs)
+   * 5) sequenz (instruktion-vor-problem / problem-vor-instruktion / verschachtelt / verteilt)
+   * 6) rolle / FMT 3.0 F16 (moderator / coach / instrukteur)
+   * 7) aufgabe / FMT 3.0 F10/F48 (AFB level vs. educational stage & fall/authentisch/simulation context)
+   */
+  function taxonomieSoftScore(b: Baustein, a: MatchRequest): number {
+    let delta = 0;
+    const raw = fold(currentRawText || '');
+    const wb = b.weltbezug || [];
+    const rep = b.repraesentation || [];
+    const fb = b.feedback || [];
+    const seq = b.sequenz || [];
+    const rol = b.rolle || [];
+    const auf = b.aufgabe || [];
+    const st = b.steuerung;
+
+    // 1. weltbezug (explicit request field or contextual cues)
+    const reqWb = list(a.weltbezug);
+    if (reqWb.length) {
+      delta += reqWb.some((x) => wb.includes(x)) ? -0.4 : 0.35;
+    } else if (raw) {
+      if (/\b(?:empathie|gefuhl\w*|identitat|selbsteinschatz\w*|prufungsangst|eigene[rn]?\s+lernweg)\b/.test(raw) && wb.includes('selbst')) {
+        delta -= 0.45;
+      }
+      if (/\b(?:streit\s+schlichten|konflikt\w*|teamarbeit|perspektivwechsel|gesprachsfuhrung|kommunikation)\b/.test(raw) && wb.includes('andere')) {
+        delta -= 0.45;
+      }
+      if (/\b(?:demokratie|gesellschaft\w*|politik|nachhaltig\w*|ethik|menschenrecht\w*)\b/.test(raw) && wb.includes('gesellschaft')) {
+        delta -= 0.35;
+      }
+    }
+
+    // 2. repraesentation / F24 (explicit field, sensory inclusion, ohneSchrift, hands-on/visual cues)
+    const reqRep = list(a.repraesentation);
+    if (reqRep.length) {
+      delta += reqRep.some((x) => rep.includes(x)) ? -0.55 : 0.5;
+    }
+    const hatSehbedarf = Boolean(raw) && /\b(?:blind\w*|sehbehindert\w*|sehbeeintracht\w*|braille|tastbar\w*)\b/.test(raw);
+    if (hatSehbedarf) {
+      const reinVisuell = (rep.length > 0 && rep.every((x) => x === 'ikonisch')) || b.kennung === 'stummer-impuls';
+      if (reinVisuell) delta += 2.5;
+      else if (rep.includes('enaktiv')) delta -= 0.5;
+    }
+    const ohneSchriftList = list(a.ohneSchrift);
+    if (ohneSchriftList.length && (rep.includes('enaktiv') || rep.includes('ikonisch'))) {
+      delta -= 0.5;
+    }
+    if (raw && !reqRep.length && !hatSehbedarf) {
+      if (/\b(?:haptisch\w*|tastbar\w*|bauen|basteln|kneten|topfern|modell\s+bauen|experiment\w*|material\w*\s+nutzen)\b/.test(raw) && rep.includes('enaktiv')) {
+        delta -= 0.45;
+      }
+      if (/\b(?:visuell\w*|skizz\w*|diagramm\w*|schaubild\w*|veranschaulich\w*|bildanalyse)\b/.test(raw) && rep.includes('ikonisch')) {
+        delta -= 0.45;
+      }
+    }
+
+    // 3. feedback / F31/F33
+    const reqFb = list(a.feedback);
+    if (reqFb.length) {
+      delta += reqFb.some((x) => fb.includes(x)) ? -0.4 : 0.25;
+    } else if (raw) {
+      if (/\b(?:peer-?feedback|peer-?review|gegenseitig\w*\s+(?:ruckmeldung|feedback|helfen|korrigier\w*))\b/.test(raw) && fb.includes('peer')) {
+        delta -= 0.55;
+      }
+      if (/\b(?:selbstkontrolle|selbst\s+uberpruf\w*|musterlosung|selbsttest)\b/.test(raw) && fb.includes('selbstkontrolle')) {
+        delta -= 0.55;
+      }
+      if (/\b(?:unmittelbar\w*|sofortig\w*)\s+(?:ruckmeldung|feedback)\b/.test(raw) && fb.includes('unmittelbar')) {
+        delta -= 0.4;
+      }
+    }
+
+    // 4. steuerung / F17 (organisation & lernweg vs. structure/autonomy cues)
+    if (st) {
+      const anl = list(a.anleitung);
+      const brauchtStruktur = anl.includes('explizit') || (Boolean(raw) && /\b(?:unruhig\w*\s+klasse|klare\s+struktur|adhs|starke\s+fuhrung|feste\s+regeln)\b/.test(raw));
+      const willOffen = anl.includes('offen') || (Boolean(raw) && /\b(?:selbststandig\w*|eigenverantwortlich\w*|wahlfreiheit|freiarbeit|offenes\s+lernen)\b/.test(raw));
+      if (brauchtStruktur && !willOffen) {
+        if (st.organisation === 'lehrkraft') delta -= 0.4;
+        else if (st.organisation === 'lernende') delta += 0.8;
+      } else if (willOffen && !brauchtStruktur) {
+        if (st.lernweg === 'lernende' || st.lernweg === 'geteilt') delta -= 0.45;
+      }
+    }
+
+    // 5. sequenz (explicit field or prior-knowledge / exam-prep alignment)
+    const reqSeq = list(a.sequenz);
+    if (reqSeq.length) {
+      delta += reqSeq.some((x) => seq.includes(x)) ? -0.6 : 0.4;
+    } else {
+      if (a.vorwissen === 'gering' && seq.includes('instruktion-vor-problem')) delta -= 0.4;
+      if ((a.vorwissen === 'hoch' || (Boolean(raw) && /\b(?:erst\s+selbst|problem\s+zuerst)\b/.test(raw))) && seq.includes('problem-vor-instruktion')) {
+        delta -= 0.5;
+      }
+      if (raw && /\b(?:wiederhol\w*\s+vor|klassenarbeit|prufungsvorbereit\w*|klausurvorbereit\w*|abiturvorbereit\w*)\b/.test(raw) && (seq.includes('verschachtelt') || seq.includes('verteilt'))) {
+        delta -= 0.45;
+      }
+    }
+
+    // 6. rolle / F16
+    const reqRol = list(a.rolle);
+    if (reqRol.length) {
+      delta += reqRol.some((x) => rol.includes(x)) ? -0.5 : 0.3;
+    } else if (raw) {
+      if (/\b(?:workshop|seminar|debatte|stuhlkreis|retrospektive|moderation)\b/.test(raw) && rol.includes('moderator')) {
+        delta -= 0.3;
+      }
+      if (/\b(?:projekt\w*|werkstatt|freiarbeit|coaching|lernbegleit\w*)\b/.test(raw) && rol.includes('coach')) {
+        delta -= 0.3;
+      }
+    }
+
+    // 7. aufgabe / F10 & F48 (AFB level vs. educational stage, complexity/structure, domain-specific level systems & fall/authentisch/simulation context)
+    if (a.bildungsstufe === 'primar' && auf.includes('afb3') && !auf.includes('afb1') && !auf.includes('afb2')) {
+      delta += 1.2;
+    } else if ((a.bildungsstufe === 'sek2' || a.bildungsstufe === 'hochschule') && currentStepRole === 'haupt' && (auf.includes('afb2') || auf.includes('afb3'))) {
+      delta -= 0.25;
+    }
+    if (a.komplexitaet === 'hoch' && (auf.includes('schlecht-strukturiert') || auf.includes('metakognitiv'))) {
+      delta -= 0.3;
+    } else if (a.komplexitaet === 'niedrig' && auf.includes('wohlstrukturiert')) {
+      delta -= 0.3;
+    }
+    if (a.niveau?.system === 'affektiv_krathwohl' && auf.includes('einstellungen')) {
+      delta -= 0.45;
+    }
+    if (
+      a.niveau?.system &&
+      /^(?:psychomotorisch_|motorik_)/.test(a.niveau.system) &&
+      (auf.includes('psychomotorik') || rep.includes('enaktiv'))
+    ) {
+      delta -= 0.45;
+    }
+    if (raw && /\b(?:fallbeispiel|fallstudie|fallbesprechung|praxisfall|patient\w*|kund\w*gesprach|alltagssituation|simulation)\b/.test(raw)) {
+      if (auf.includes('fall') || auf.includes('authentisch') || auf.includes('simulation')) {
+        delta -= 0.55;
+      }
+    }
+
+    // 8. lernzielniveau & niveau tuple (Entwurf 2026-12-04: 3-stage anspruchsband, asymmetric "höher geht nach unten",
+    //    never excludes; abgeleitete Stufen wirken erst nach Bestätigung).
+    const bloom = b.lernzielniveau || [];
+    const reqBloom = list(a.lernzielniveau);
+    let zielBaender: Anspruchsband[] = [];
+    if (a.niveau && a.niveau.herkunft !== 'abgeleitet') {
+      zielBaender = [...anspruchsbandAusNiveau(a.niveau)];
+    } else if (reqBloom.length) {
+      const bandSet = new Set<Anspruchsband>();
+      for (const st of reqBloom) {
+        for (const band of anspruchsbandAusNiveau({ system: 'bloom_revidiert', stufe: st })) bandSet.add(band);
+      }
+      zielBaender = [...bandSet];
+    }
+    if (zielBaender.length) {
+      const mMax = methodenMaxBand(b.aufgabe, bloom);
+      delta += bandPassungScore(zielBaender, mMax).delta;
+    }
+    if (reqBloom.length && bloom.length) {
+      delta += reqBloom.some((x) => bloom.includes(x)) ? -0.35 : 0.25;
+    } else if (raw && bloom.length && !zielBaender.length) {
+      if (/\b(?:analysier\w*|untersuch\w*|strukturier\w*|vergleich\w*|zerleg\w*)\b/.test(raw) && bloom.includes('analysieren')) delta -= 0.35;
+      if (/\b(?:bewert\w*|beurteil\w*|kritisier\w*|abwag\w*|stellung\s+bezieh\w*)\b/.test(raw) && bloom.includes('bewerten')) delta -= 0.35;
+      if (/\b(?:erschaff\w*|entwerf\w*|entwickel\w*|gestalt\w*|komponier\w*|produzier\w*)\b/.test(raw) && bloom.includes('erschaffen')) delta -= 0.35;
+      if (/\b(?:auswendig|reproduzier\w*|abruf\w*|einprag\w*)\b/.test(raw) && bloom.includes('erinnern')) delta -= 0.35;
+    }
+
+    // 9. dqr / eqr: seit FMT 4.0 keine Methodeneigenschaft mehr (Konstruktfehler). Ein genanntes DQR-Niveau
+    //    bleibt Kontext der Anfrage (a.dqr) und wirkt nicht auf die Methodenwahl.
+
+    // 10. adaptivitaet (Binnendifferenzierung / UDL / Heterogenität / Inklusion)
+    const adap = b.adaptivitaet || [];
+    if (adap.length) {
+      const brauchtDiff =
+        a.sprachniveau === 'gering' ||
+        ohneSchriftList.length > 0 ||
+        (Array.isArray(a.teilgruppen) && a.teilgruppen.length > 0) ||
+        (Boolean(raw) &&
+          /\b(?:heterogen\w*|inklusi\w*|differenzier\w*|leistungsstark\w*|leistungsschwach\w*|forderbedarf\w*|mehrsprachig\w*|daz|lerntempo|bilingual\w*|unterschiedlich\w*\s+(?:niveau|tempo|leistungsstand))\b/.test(
+            raw
+          ));
+      if (brauchtDiff) {
+        if (adap.includes('udl')) delta -= 0.5;
+        else if (adap.some((x) => x.startsWith('diff-') || x === 'mikro')) delta -= 0.4;
+        else if (adap.length === 1 && adap[0] === 'uniform') delta += 0.3;
+      }
+    }
+
+    // 11. teamMin / teamMax Passung (kooperative Teamgröße vs. Gruppengröße)
+    if (given(a.gruppe) && b.teamMin != null && b.teamMax != null) {
+      const g = Number(a.gruppe);
+      if (g >= b.teamMin && g <= b.teamMax) {
+        delta -= 0.15;
+      } else if (g >= b.teamMin * 2) {
+        // Check whether the group can be partitioned into teams of size [teamMin..teamMax]
+        const minTeams = Math.ceil(g / b.teamMax);
+        const maxTeams = Math.floor(g / b.teamMin);
+        if (minTeams > maxTeams) delta += 0.2;
+      }
+    }
+
+    // Deckelung gegen Doppelgewichtung korrelierter Soft-Signale (Ausnahme: Sehbehinderung +2.5 bleibt voll wirksam)
+    const clamped = hatSehbedarf ? Math.max(-2.0, Math.min(3.5, delta)) : Math.max(-1.8, Math.min(2.2, delta));
+    return Math.round(clamped * 100) / 100;
+  }
+
   /** Creativity technique for problem solving (approach kreativ and learning function problemloesen). */
   const kreativTechnik = (b: Baustein) => (b.ansatz || []).includes('kreativ') && b.lernfunktion.includes('problemloesen');
+  /** Explicit ideation/creativity/design signal in the request or text (Ideation-Gate). */
+  const hatIdeenSignal = () => {
+    const raw = fold(currentRawText || '');
+    return Boolean(raw) && /\b(?:ideen\s+(?:sammeln|finden|entwickeln|generier\w*)|ideenfindung|brainstorming|kreativ\w*|design\s+thinking|innovativ\w*|losungsideen|entwerf\w*)\b/.test(raw);
+  };
   /**
-   * Runde 2, Vorschlag 2: creativity techniques (Bisoziation, Osborn, Provokation) filled steps of any chain; they belong
-   * to chains for problem solving, design or a complete action (planning a work task). A chain without a goal kind counts
-   * as none of them; a named method is a wish.
+   * Runde 2, Vorschlag 2 + Ideation-Gate: creativity techniques (Bisoziation, Osborn, Provokation, Synektik,
+   * Methode 66, Reverse Brainstorming) belong only to design/ideation tasks — NOT to investigative/empirical
+   * or diagnostic problem solving (e.g. physics density experiment or clinical POL) unless ideation is asked for.
    */
-  const kreativNichtHier = () =>
-    currentStepIndex >= 0 && !currentKetteZielarten.some((z) => z === 'problemloesen' || z === 'gestalten' || z === 'handlung');
+  const kreativNichtHier = () => {
+    if (currentStepIndex < 0) return false;
+    if (!currentKetteZielarten.some((z) => z === 'problemloesen' || z === 'gestalten' || z === 'handlung')) return true;
+    // Inside problemloesen (without gestalten), require an explicit ideation/creativity signal
+    if (currentKetteZielarten.includes('problemloesen') && !currentKetteZielarten.includes('gestalten') && !hatIdeenSignal()) {
+      return true;
+    }
+    return false;
+  };
   const kreativFremd = (b: Baustein, genannt: boolean) => !genannt && kreativTechnik(b) && kreativNichtHier();
 
   /** Place of the method in the outside order (1 = first, falling to 0 at the end; 0 when not listed). */
@@ -1629,10 +1934,26 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
   const OPENING_TOLERANCE = 1.5;
   /** Up to this budget an opening or closing step keeps its own time share (Ablaufprüfung, 2026-12-04). */
   const RAND_EIGEN_BIS_MIN = 120;
+  /** From this budget on the hard budget clamp fits a plan into the lesson time (never below a method's minimum). */
+  const KLEMME_AB_MIN = 25;
   const midDuration = (b: Baustein) =>
     Math.max(b.dauerMin, Math.min(b.dauerMax, Math.round((b.dauerMin + b.dauerMax) / 2 / 5) * 5));
   const clone = <T>(o: T): T => JSON.parse(JSON.stringify(o)) as T;
   const slotSum = (n: EinsatzNode) => (n.belegung || []).reduce((s, x) => s + ((x.inhalt as EinsatzNode).dauerMin || 0), 0);
+  /**
+   * Least time a node can take without cutting any method below its minimum duration (decision 3, Jan, 2026-12-07):
+   * a method with slots takes at least what its fillings take at their minimum.
+   */
+  const mindestDauer = (n: ArrangementNode): number => {
+    if (n.typ === 'Einsatz') {
+      const inner = (n.belegung || []).reduce((s, x) => s + mindestDauer(x.inhalt), 0);
+      return Math.max(blocks.get(n.baustein)?.dauerMin ?? 0, inner);
+    }
+    if (n.typ === 'Wiederkehr') return n.ausserhalbBudget ? 0 : (n.dauerMin || 0) * (n.anzahl || 1);
+    if (n.typ === 'Sequenz') return n.teile.reduce((s, t) => s + mindestDauer(t), 0);
+    if (n.typ === 'Parallel') return mindestDauer(n.haupt);
+    return 0;
+  };
 
   function candidates(
     functions: string[],
@@ -1789,7 +2110,51 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
     return `${satz} Ausgeschlossen: ${haeufigste.map(([g, n]) => `${g} (${n} ${n === 1 ? 'Methode' : 'Methoden'})`).join('; ')}.`;
   }
 
-  function ablauf(a: MatchRequest, kette: Funktionskette): Omit<AblaufMatchResult, 'kriterien' | 'erkannt' | 'offen'> & { offen: string[] } {
+  /**
+   * Open step because the methods that would reach its target need more than the time left (decision 3). Other
+   * candidates may have dropped out for other reasons, so the sentence speaks only of the suitable ones.
+   */
+  function zeitGrund(step: PlanStep): string {
+    const zustand = label('lernzustand', step.ziel);
+    return `Zeit reicht nicht: Die passenden Methoden, die ‚${zustand}‘ liefern, brauchen mehr Zeit, als nach den Mindestdauern der übrigen Schritte bleibt; keine Methode wird unter ihre Mindestdauer gekürzt.`;
+  }
+
+  type AblaufErgebnis = Omit<AblaufMatchResult, 'kriterien' | 'erkannt' | 'offen'> & { offen: string[] };
+  /**
+   * Decision 3 (Jan, 2026-12-07): no method is cut below its minimum duration. When a step stays open because every
+   * method that reaches its target needs more time than is left, the plan is made again with that time reserved for the
+   * step, so an earlier step takes a shorter method. The pass with fewer open steps wins (fewer open main steps on a tie,
+   * else the earlier pass).
+   */
+  function ablauf(a: MatchRequest, kette: Funktionskette): AblaufErgebnis {
+    const reserve = new Map<string, number>();
+    // The steps actually planned: with an added check step (zusatz), which kette.schritte does not hold.
+    const steps = planSteps(kette, a);
+    const offeneHaupt = (r: AblaufErgebnis) =>
+      (r.offenGruende || []).filter((o) => steps.find((st) => st.id === o.schritt)?.rolle === 'haupt').length;
+    let best: AblaufErgebnis | null = null;
+    for (let pass = 0; pass < 3; pass++) {
+      const bedarf = new Map<string, number>();
+      const r = ablaufEinmal(a, kette, reserve, bedarf);
+      if (
+        !best ||
+        r.offen.length < best.offen.length ||
+        (r.offen.length === best.offen.length && offeneHaupt(r) < offeneHaupt(best))
+      )
+        best = r;
+      const neu = [...bedarf].filter(([id, min]) => Number.isFinite(min) && (reserve.get(id) ?? 0) < min);
+      if (!neu.length) break;
+      neu.forEach(([id, min]) => reserve.set(id, min));
+    }
+    return best!;
+  }
+
+  function ablaufEinmal(
+    a: MatchRequest,
+    kette: Funktionskette,
+    zeitReserve: ReadonlyMap<string, number>,
+    zeitBedarf: Map<string, number>
+  ): AblaufErgebnis {
     const kontext: Arrangement['kontext'] = {};
     currentKetteZielarten = kette.zielart || [];
     // The validator checks R-06 with the same rule machine and the same situation as the ranking.
@@ -1997,11 +2362,46 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const laterGoals = new Set(steps.slice(idx + 1).filter((st) => st.rolle === 'haupt').map((st) => st.ziel));
       const keepForLater = (b: Baustein) =>
         step.rolle === 'haupt' && (b.nachbedingung || []).some((z) => z !== step.ziel && laterGoals.has(z)) ? 0.25 : 0;
-      const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b);
-      const primaryCands = candidates(step.funktion, 3, a, used, step.ziel, stepCap, penaltyHere, hardCap, step);
+      // Context malus (FMT 4.1): rule knowledge as data (kontextmalus.ts, situation signals in data/vocab.json).
+      const signale = leseSignale({
+        text: currentRawText,
+        felder: a as Record<string, unknown>,
+        bereich: currentArea,
+        kettePruefung: Boolean(checkStepId),
+        technikNichtGefragt: !currentTechAsked,
+        schrittWissensart: step.wissensart || []
+      });
+      const malusKontext: MalusKontext = {
+        bildungsstufe: String(a.bildungsstufe || ''),
+        ohneInternet: Boolean(a.ohneInternet),
+        idx,
+        schritte: steps.length,
+        verwendet: used,
+        genannt: currentMentions,
+        bausteine: blocks,
+        signale,
+        budget: totalBudget,
+        bereich: currentArea,
+        darbietung,
+        werte: regelwerte
+      };
+      const phaseAndContextPenalty = (b: Baustein) => kontextMalus(b, malusKontext);
+      const fremdVorab = (b: Baustein) =>
+        Boolean(currentArea) &&
+        !currentMentions.has(b.kennung) &&
+        !currentStepMethoden.has(b.kennung) &&
+        (b.fachbereich || []).length > 0 &&
+        !areaFits(b) &&
+        !(b.fachbereich || []).includes('uebergreifend');
+      const penaltyHere = (b: Baustein) => varietyPenaltyOf(b) + keepForLater(b) + phaseAndContextPenalty(b);
+      const rawPrimaryCands = candidates(step.funktion, 3, a, used, step.ziel, stepCap, penaltyHere, hardCap, step);
+      const filteredPrimary = rawPrimaryCands.filter((c) => {
+        const cb = blocks.get(c.kennung)!;
+        return phaseAndContextPenalty(cb) < 3.0 && !fremdVorab(cb);
+      });
       // Fallback: if strict setting constraints (e.g. gruppe=180, distanz, asynchron) leave no primary-function method
       // reaching step.ziel, include any valid method that delivers step.ziel directly.
-      const fallbackCands = order(
+      const rawFallbackCands = order(
         methoden
           .filter(
             (b) =>
@@ -2009,10 +2409,17 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
               traegt(b, step) &&
               !rahmen(b, a) &&
               closure(b.nachbedingung || []).has(step.ziel) &&
-              !primaryCands.some((p) => p.kennung === b.kennung)
+              !rawPrimaryCands.some((p) => p.kennung === b.kennung)
           )
-          .map((b) => rankOf(b, a, step.funktion, 1 + (used.has(b.kennung) ? 1 : 0), stepCap, varietyPenaltyOf(b), hardCap))
+          .map((b) => rankOf(b, a, step.funktion, 1 + (used.has(b.kennung) ? 1 : 0), stepCap, penaltyHere(b), hardCap))
       );
+      // FMT 4.1: the context filter only orders. Filtered-out primary candidates are tried after all others that fit
+      // the time (see `versuche`), so a step that only they can fill (ampelspiel in an adult literacy course) is filled
+      // rather than left open. Fallback candidates are no longer promoted to primary: that made steps without a carrying method get
+      // a substitute and hid the foreign-subject handling further down.
+      const primaryCands = filteredPrimary.length ? filteredPrimary : rawPrimaryCands;
+      const zurueckgestellt = filteredPrimary.length ? rawPrimaryCands.filter((c) => !filteredPrimary.includes(c)) : [];
+      const fallbackCands = rawFallbackCands;
       const isCheck = (b: Baustein) => b.lernfunktion[0] === 'diagnose';
       const passtZeit = (b: Baustein) => hardCap == null || b.dauerMin <= hardCap;
       // Few methods carry psychomotorik, and after Tor D2 only vier-stufen-methode of them names nawi-technik (it does not
@@ -2100,8 +2507,31 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       // Runde 2, Vorschlag 2: a method already in the plan comes back only when no other method can take the step.
       const nochNicht = (b: Baustein) => !used.has(b.kennung) || currentMentions.has(b.kennung);
       const reihenfolge = [...zeitGeordnet.filter(nochNicht), ...zeitGeordnet.filter((b) => !nochNicht(b))];
+      // Added after the ordering above so that they never change its regime (a foreign candidate among them would
+      // switch on the subject ordering for all). The lesson's time still comes first: a filtered-out method that fits
+      // the time left is tried before one that would overrun the lesson.
+      const versuche = [true, false].flatMap((neu) =>
+        [true, false].flatMap((imZeitrahmen) =>
+          [...reihenfolge, ...zurueckgestellt].filter((b) => nochNicht(b) === neu && passtZeit(b) === imZeitrahmen)
+        )
+      );
+      // Decision 3 (Jan, 2026-12-07): the budget clamp shortens a method at most to its minimum duration. A method that
+      // fits only when it or a later step is cut below its minimum is not chosen; the next candidate is tried.
+      // Later steps keep the least step time; a step that an earlier pass left open for lack of time keeps the minimum of
+      // the shortest method that reached its target there (`zeitReserve`), so an early long method gives way to it. The
+      // reserve of a named method (`floors`) is a wish, not a need: it orders, it does not exclude.
+      const mindestVorher = teile.reduce((s, n) => s + mindestDauer(n), 0);
+      const mindestNachher = steps
+        .slice(idx + 1)
+        .reduce((x, st) => x + Math.max(minStep, zeitReserve.get(st.id) ?? 0), 0);
+      // Only where the budget clamp below works (from KLEMME_AB_MIN minutes): a shorter lesson was never clamped and keeps
+      // its plan, even beyond the time.
+      const passtMindest = (n: EinsatzNode) =>
+        totalBudget == null || totalBudget < KLEMME_AB_MIN || mindestVorher + mindestDauer(n) + mindestNachher <= totalBudget;
+      let zuLang = false;
+      let bedarf = Infinity;
       let chosen: EinsatzNode | null = null;
-      for (const b of reihenfolge) {
+      for (const b of versuche) {
         for (const onlyMandatory of [true, false]) {
           if (!onlyMandatory && !(b.slot || []).some((s) => !s.pflicht)) continue;
           // An opening or closing step keeps its method's minimum: the time goes to the work phases (Jan, 2026-12-04).
@@ -2123,6 +2553,11 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           const j = judge(teile.concat(n));
           if (j.fehler) continue;
           if (j.zustand.has(step.ziel)) {
+            if (!passtMindest(n)) {
+              zuLang = true;
+              bedarf = Math.min(bedarf, mindestDauer(n));
+              continue;
+            }
             chosen = n;
             break;
           }
@@ -2131,7 +2566,8 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
       if (!chosen) {
         offen.push(step.label);
-        offenGruende.push({ schritt: step.id, grund: offenGrund(step, a) });
+        offenGruende.push({ schritt: step.id, grund: zuLang ? zeitGrund(step) : offenGrund(step, a) });
+        if (zuLang) zeitBedarf.set(step.id, bedarf);
         return;
       }
       teile.push(chosen);
@@ -2335,20 +2771,56 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       }
       // Use the lesson time: spread what is left over the chosen methods, up to what each method carries.
       const plain = teile.filter((n): n is EinsatzNode => n.typ === 'Einsatz' && !(n.belegung || []).length);
+      // Hard budget clamp: if shrink still left a multi-step lesson (>= 25 min) over budget, scale plain steps down
+      // proportionally to fit `budget` so we never accidentally fall back to unsequenced phase mode. Decision 3 (Jan,
+      // 2026-12-07): no method goes below its minimum duration; the step selection already keeps the minimums within
+      // the budget, so a plan that would need such a cut stays over budget and the check reports it.
+      const overNow = validator.validate(arrangement).dauerMin - budget;
+      if (overNow > 0 && budget >= KLEMME_AB_MIN && plain.length > 0) {
+        const plainSum = plain.reduce((s, n) => s + (n.dauerMin || 5), 0);
+        const nonPlainSum = validator.validate(arrangement).dauerMin - plainSum;
+        const targetPlain = budget - nonPlainSum;
+        const floorsMin = plain.map((n) => Math.max(5, blocks.get(n.baustein)!.dauerMin));
+        if (targetPlain >= floorsMin.reduce((x, y) => x + y, 0)) {
+          const scaled = plain.map((n, i) => Math.max(floorsMin[i], Math.floor(((n.dauerMin || 5) * targetPlain) / plainSum)));
+          let rem = targetPlain - scaled.reduce((a, b) => a + b, 0);
+          while (rem > 0) {
+            let pick = 0;
+            for (let i = 1; i < scaled.length; i++) if (scaled[i] > scaled[pick]) pick = i;
+            scaled[pick] += 1;
+            rem -= 1;
+          }
+          while (rem < 0) {
+            let pick = -1;
+            for (let i = 0; i < scaled.length; i++) if (scaled[i] > floorsMin[i] && (pick < 0 || scaled[i] > scaled[pick])) pick = i;
+            if (pick < 0) break;
+            scaled[pick] -= 1;
+            rem += 1;
+          }
+          plain.forEach((n, i) => (n.dauerMin = scaled[i]));
+        }
+      }
       // Opening and closing steps are not stretched (Jan, 2026-12-04).
       const randSchritt = (n: EinsatzNode) =>
         !currentMentions.has(n.baustein) && steps.find((st) => st.id === n.kettenschritt)?.rolle === 'rand';
-      // Main work phases grow first up to what the method carries, then the other steps; an opening or closing step at
-      // most RAND_SPIEL minutes. Only a lesson still below 90 % of its time lets work phases, and then the other steps,
-      // grow up to the method's data; the Ablaufprüfung then names the stretched phases.
+      // Main work phases grow first up to what the method carries (soft monolith cap of ~44% of budget in multi-step
+      // lessons <= 90 min so one phase doesn't swallow the entire double period before other phases get time).
       const hauptSchritt = (n: EinsatzNode) => steps.find((st) => st.id === n.kettenschritt)?.rolle === 'haupt';
       const bm = (n: EinsatzNode) => blocks.get(n.baustein)!;
+      const monolithSoftCap = plain.length >= 3 && budget <= 90 ? Math.round(budget * 0.42) : Infinity;
       const stufen: Array<{ max: (n: EinsatzNode, cur: number) => number; ziel: number }> = [
-        { max: (n, cur) => (hauptSchritt(n) ? Math.max(cur, obergrenze(bm(n))) : cur), ziel: budget },
+        { max: (n, cur) => (hauptSchritt(n) ? Math.max(cur, Math.min(obergrenze(bm(n)), monolithSoftCap)) : cur), ziel: budget },
+        { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, Math.min(obergrenze(bm(n)), monolithSoftCap))), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n)))), ziel: budget },
         { max: (n, cur) => (randSchritt(n) ? Math.max(cur, Math.min(obergrenze(bm(n)), bm(n).dauerMin + RAND_SPIEL)) : cur), ziel: budget },
-        { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n), false))), ziel: Math.ceil(budget * 0.9) },
-        { max: (n, cur) => Math.max(cur, obergrenze(bm(n), false)), ziel: Math.ceil(budget * 0.9) }
+        { max: (n, cur) => (randSchritt(n) ? cur : Math.max(cur, obergrenze(bm(n), false))), ziel: budget },
+        {
+          max: (n, cur) =>
+            randSchritt(n)
+              ? Math.max(cur, Math.min(obergrenze(bm(n), false), Math.max(bm(n).dauerMin, Math.round(budget * 0.22))))
+              : Math.max(cur, obergrenze(bm(n), false)),
+          ziel: Math.ceil(budget * 0.9)
+        }
       ];
       for (const st of stufen) {
         const jetzt = validator.validate(arrangement).dauerMin;
@@ -2363,10 +2835,25 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
       const frei = budget - validator.validate(arrangement).dauerMin;
       if (frei >= 5) freiMin = frei;
     }
+    const istMehrsitzig = kette.id === 'pbl-siebensprung' || kette.id === 'projektlernen';
+    const teilsitzungHinweis =
+      istMehrsitzig && given(a.zeitMin) && Number(a.zeitMin) <= 90 && (a.termine == null || Number(a.termine) <= 1)
+        ? `Teilsitzung (partial_of_pattern): „${kette.label}“ ist ein mehrsitziges Arrangement; dieser Plan bildet eine kohärente ${Number(a.zeitMin)}-Min.-Teilsitzung innerhalb des Gesamtzyklus ab.`
+        : '';
+    const altersUeberforderungHinweis =
+      a.bildungsstufe === 'primar' &&
+        Boolean(currentRawText) &&
+        /\b(?:wissenschaftlich\w*\s+quellen|erorterung|eroerterung|literaturreview|facharbeit|hausarbeit|seminararbeit|quellenkritik)\b/i.test(
+          currentRawText
+        )
+        ? 'Hinweis zur Altersangemessenheit: Die genannte Aufgabenform (z. B. wissenschaftliche Quellenanalyse oder Erörterung) liegt deutlich über dem typischen Anspruch der Primarstufe — Aufgabe stark vereinfachen oder mündlich/bildgestützt anleiten.'
+        : '';
     const annahmen = [
       ...(currentTechAsked ? [] : ['Keine Angabe zur Ausstattung: Methoden ohne Internet, KI und Einzelgeräte werden bevorzugt.']),
       ...bindungsAnnahmen,
       ...(hauptphaseAnnahme ? [hauptphaseAnnahme] : []),
+      ...(teilsitzungHinweis ? [teilsitzungHinweis] : []),
+      ...(altersUeberforderungHinweis ? [altersUeberforderungHinweis] : []),
       ...(freiMin
         ? [
           `${freiMin} min der Stunde sind nicht verplant: Die Methoden werden nicht über ihre Dauer hinaus gestreckt. Nutze die Zeit für Übergänge, Aufräumen oder eine weitere Phase.`
@@ -2842,11 +3329,20 @@ export function createMatcher(data: FmtData, validator: FmtValidator): FmtMatche
           return true;
         })
       );
-      // Equipment counts as "asked for" when the request states it, wants digital methods or runs online.
+      // Equipment counts as "asked for" when the request states it, wants digital methods, runs online, or uses a PC room.
+      const explicitNoPc = leseSignale({
+        text: currentRawText,
+        felder: {},
+        bereich: '',
+        kettePruefung: false,
+        technikNichtGefragt: false,
+        schrittWissensart: []
+      }).gilt('kein-pc-text');
       currentTechAsked =
         given(a.maxTechnik) ||
         Boolean(a.ohneInternet) ||
         Boolean(a.ohneKI) ||
+        (!explicitNoPc && (a.raum === 'computerraum' || a.raum === 'digital' || a.fachausstattungArt === 'rechner')) ||
         list(a.ansatz).includes('digital-ki') ||
         list(a.raumzeit).some((r) => r === 'distanz' || r === 'asynchron') ||
         /\b(?:digital\w*|online|internet|app|apps)\b/.test(currentRawText) ||

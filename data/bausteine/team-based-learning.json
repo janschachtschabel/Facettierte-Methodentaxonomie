@@ -1,13 +1,13 @@
 {
   "kennung": "team-based-learning",
   "name": "Team-Based Learning (TBL: iRAT → tRAT → Transfer)",
-  "kurzbeschreibung": "Hochstrukturiertes Großgruppen- und Kursverfahren nach Michaelsen: Vorbereitungslektüre, Einzeltest (iRAT), identischer Teamtest mit Sofortfeedback (tRAT) und authentische 4S-Anwendungsentscheidungen.",
   "alternativname": [
     "TBL",
     "Team-basiertes Lernen",
     "iRAT-tRAT-Methode"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Hochstrukturiertes Großgruppen- und Kursverfahren nach Michaelsen: Vorbereitungslektüre, Einzeltest (iRAT), identischer Teamtest mit Sofortfeedback (tRAT) und authentische 4S-Anwendungsentscheidungen.",
   "piktogramm": "gruppen",
   "ansatz": [
     "kooperativ",
@@ -16,9 +16,6 @@
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "schriftbedarf": [
-    "liest"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -50,11 +47,6 @@
   "adaptivitaet": [
     "diff-prozess"
   ],
-  "feedback": [
-    "unmittelbar",
-    "peer",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "kleingruppe-kooperativ",
@@ -72,6 +64,11 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "unmittelbar",
+    "peer",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "schlecht-strukturiert",
@@ -79,6 +76,13 @@
   ],
   "sequenz": [
     "geblockt"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
   ],
   "vorbedingung": [
     "vorwissen-aktiviert"
@@ -88,6 +92,35 @@
     "wissen-konsolidiert",
     "transfer-gezeigt",
     "lernstand-diagnostiziert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 90,
+  "dauerMax": 180,
+  "gruppeMin": 12,
+  "gruppeMax": 200,
+  "teamMin": 4,
+  "teamMax": 7,
+  "vorbereitungMin": 45,
+  "raumhinweis": "Klassen- oder Hörsaal",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-projektion",
+  "internet": false,
+  "problem": "In großen Klassen oder Seminaren bleiben Gruppenarbeiten ohne individuelle Vorbereitungspflicht oft ineffizient.",
+  "durchfuehrung": [
+    "Vorbereitung: Fokussierte Basislektüre oder Erklärvideo vorab bearbeiten.",
+    "iRAT (10 min): Kurzer Einzel-Multiple-Choice-Test zu den Kernkonzepten.",
+    "tRAT (15 min): Gleicher Test in festen 5er-Teams mit sofortiger Rückmeldung (z. B. Rubbelkarten/LMS) und anschließender Mini-Klärung offener Fragen.",
+    "4S-Anwendung (45 min): Alle Teams lösen dasselbe komplexe Fallproblem, treffen eine eindeutige Entscheidung und zeigen sie zeitgleich zur Debatte."
   ],
   "kernkomponente": [
     {
@@ -99,32 +132,10 @@
       "name": "4S-Anwendungsaufgabe (Significant Problem, Same Problem, Specific Choice, Simultaneous Report)"
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 180,
-  "problem": "In großen Klassen oder Seminaren bleiben Gruppenarbeiten ohne individuelle Vorbereitungspflicht oft ineffizient.",
-  "durchfuehrung": [
-    "Vorbereitung: Fokussierte Basislektüre oder Erklärvideo vorab bearbeiten.",
-    "iRAT (10 min): Kurzer Einzel-Multiple-Choice-Test zu den Kernkonzepten.",
-    "tRAT (15 min): Gleicher Test in festen 5er-Teams mit sofortiger Rückmeldung (z. B. Rubbelkarten/LMS) und anschließender Mini-Klärung offener Fragen.",
-    "4S-Anwendung (45 min): Alle Teams lösen dasselbe komplexe Fallproblem, treffen eine eindeutige Entscheidung und zeigen sie zeitgleich zur Debatte."
-  ],
   "material": [
     "Vorbereitungstext",
     "iRAT/tRAT-Test",
     "4S-Entscheidungskarten"
-  ],
-  "raumhinweis": "Klassen- oder Hörsaal",
-  "gruppeMin": 12,
-  "gruppeMax": 200,
-  "teamMin": 4,
-  "teamMax": 7,
-  "vorbereitungMin": 45,
-  "technik": "t-projektion",
-  "internet": false,
-  "kategorie": [
-    "kooperativ",
-    "hochschule",
-    "anwendung"
   ],
   "qualitaetsrisiko": [
     "Sind die 4S-Aufgaben zu einfach, entsteht keine fachliche Kontroverse zwischen den Teams."
@@ -149,14 +160,5 @@
   "plot": {
     "x": 0.45,
     "y": 2.82
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
   }
 }

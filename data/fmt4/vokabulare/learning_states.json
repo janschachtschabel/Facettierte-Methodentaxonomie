@@ -1,0 +1,155 @@
+{
+ "id": "learning_states",
+ "version": "3.1.0",
+ "label_de": "Erwarteter Lernstand",
+ "closure": "extensible",
+ "max_terms_in_this_release": 12,
+ "default_decision_use": "descriptive",
+ "notes_de": "Beschreibende Klassifikation mit lage vorher oder nachher, aus den früheren Feldern vorbedingung und nachbedingung.",
+ "terms": [
+  {
+   "id": "state.prior_knowledge_activated",
+   "pref_label_de": "Vorwissen aktiviert",
+   "definition_de": "Vorhandenes Wissen zum Gegenstand wurde aufgerufen.",
+   "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+   "aliases": [],
+   "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "state.initial_unsecured",
+   "pref_label_de": "Erstes Wissen, ungesichert",
+   "definition_de": "Der Gegenstand wurde erstmals bearbeitet, eine Sicherung steht aus.",
+   "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+   "aliases": [],
+   "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "state.problem_explored",
+   "pref_label_de": "Problem erschlossen",
+   "definition_de": "Die Problemstellung wurde untersucht und beschrieben.",
+   "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+   "aliases": [],
+   "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "state.solution_attempts",
+   "pref_label_de": "Lösungsversuche liegen vor",
+   "definition_de": "Eigene Lösungsversuche zum Problem wurden unternommen.",
+   "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+   "aliases": [],
+   "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "state.concept_secured",
+   "pref_label_de": "Konzept gesichert",
+   "definition_de": "Ein Konzept wurde geklärt und festgehalten.",
+   "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+   "aliases": [],
+   "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "state.procedure_fluent",
+   "pref_label_de": "Verfahren geläufig",
+   "definition_de": "Ein Verfahren wurde bis zur geläufigen Ausführung geübt.",
+   "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+   "aliases": [],
+   "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "state.knowledge_consolidated",
+   "pref_label_de": "Wissen gefestigt",
+   "definition_de": "Bekanntes Wissen wurde wiederholt und gefestigt.",
+   "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+   "aliases": [],
+   "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "state.transfer_shown",
+   "pref_label_de": "Übertragung gezeigt",
+   "definition_de": "Wissen wurde auf eine neue Situation angewendet.",
+   "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+   "aliases": [],
+   "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "state.learning_reflected",
+   "pref_label_de": "Lernen reflektiert",
+   "definition_de": "Der eigene Lernprozess wurde betrachtet.",
+   "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+   "aliases": [],
+   "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "state.learning_diagnosed",
+   "pref_label_de": "Lernstand erhoben",
+   "definition_de": "Der Lernstand wurde erhoben und liegt vor.",
+   "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+   "aliases": [],
+   "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "state.misconceptions_visible",
+   "pref_label_de": "Fehlvorstellungen sichtbar",
+   "definition_de": "Abweichende Vorstellungen wurden geäußert und liegen vor.",
+   "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+   "aliases": [],
+   "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "state.performance_trained",
+   "pref_label_de": "Leistung trainiert",
+   "definition_de": "Eine Leistung wurde unter Prüfungsbedingungen geübt.",
+   "counterexample_de": "Der Lernstand gilt als erreicht, weil der Baustein durchgeführt wurde.",
+   "aliases": [],
+   "distinctions_de": "Erwartung der Methodenbeschreibung; kein Artefakt und kein Nachweis.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  }
+ ]
+}

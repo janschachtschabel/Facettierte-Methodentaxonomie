@@ -1,7 +1,12 @@
 {
   "kennung": "drei-stufen-lektion",
   "name": "Drei-Stufen-Lektion (Montessori)",
+  "alternativname": [
+    "3-Stufen-Lektion",
+    "Montessori-Begriffslektion"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Präzise Begriffseinführung in drei Schritten: Benennen (Das ist…), Wiedererkennen (Zeige mir…) und Abrufen (Was ist das?).",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion",
@@ -10,34 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Präzise Begriffseinführung in drei Schritten: Benennen (Das ist…), Wiedererkennen (Zeige mir…) und Abrufen (Was ist das?).",
-  "alternativname": [
-    "3-Stufen-Lektion",
-    "Montessori-Begriffslektion"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 10,
-  "dauerMax": 25,
-  "problem": "Neue Fachbegriffe und konkrete Merkmale sollen sicher mit Anschauungsmaterial verknüpft werden.",
-  "durchfuehrung": [
-    "Stufe 1: Begriff klar benennen und am Gegenstand zeigen",
-    "Stufe 2: Lernende identifizieren den Gegenstand auf Aufforderung",
-    "Stufe 3: Lernende benennen den Gegenstand selbstständig aus dem Gedächtnis"
-  ],
-  "material": [
-    "Anschauungsmaterial oder Begriffskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 12,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "erwerb",
     "konsolidierung"
@@ -62,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -87,10 +61,60 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "fakten",
+    "konzepte",
+    "afb1",
+    "wohlstrukturiert",
+    "abstrakt"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "wissen-konsolidiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Oberstufe wirkt sie kindlich.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 1,
+  "gruppeMax": 12,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Neue Fachbegriffe und konkrete Merkmale sollen sicher mit Anschauungsmaterial verknüpft werden.",
+  "durchfuehrung": [
+    "Stufe 1: Begriff klar benennen und am Gegenstand zeigen",
+    "Stufe 2: Lernende identifizieren den Gegenstand auf Aufforderung",
+    "Stufe 3: Lernende benennen den Gegenstand selbstständig aus dem Gedächtnis"
   ],
   "kernkomponente": [
     {
@@ -102,11 +126,15 @@
       "name": "Unmittelbare Kopplung an Material"
     }
   ],
+  "material": [
+    "Anschauungsmaterial oder Begriffskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Abbrechen vor Stufe 3 verhindert aktiven Abruf",
     "Zu viele neue Begriffe gleichzeitig überlasten das Arbeitsgedächtnis"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -127,29 +155,5 @@
   "plot": {
     "x": 0.76,
     "y": 1.62
-  },
-  "aufgabe": [
-    "fakten",
-    "konzepte",
-    "afb1",
-    "wohlstrukturiert",
-    "abstrakt"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "sek2",
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Oberstufe wirkt sie kindlich.",
-      "grundlage": "S"
-    }
   }
 }

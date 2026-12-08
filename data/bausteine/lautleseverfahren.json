@@ -1,7 +1,13 @@
 {
   "kennung": "lautleseverfahren",
   "name": "Lautleseverfahren (Tandem- & Chorlesen)",
+  "alternativname": [
+    "Tandemlesen",
+    "Repeated Reading",
+    "Partnerlesen"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Hochstrukturiertes gemeinsames Lautlesen (Tutor + Tutand oder im Chor) zur systematischen Steigerung von Leseflüssigkeit und Leseverständnis.",
   "piktogramm": "kooperativ",
   "ansatz": [
     "instruktion",
@@ -10,41 +16,11 @@
   "fachbereich": [
     "sprachen"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "termineMin": 2,
-  "kurzbeschreibung": "Hochstrukturiertes gemeinsames Lautlesen (Tutor + Tutand oder im Chor) zur systematischen Steigerung von Leseflüssigkeit und Leseverständnis.",
-  "alternativname": [
-    "Tandemlesen",
-    "Repeated Reading",
-    "Partnerlesen"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Stockendes Dekodieren bindet das Arbeitsgedächtnis und blockiert das sinnentnehmende Lesen.",
-  "durchfuehrung": [
-    "Passenden Text auf geeignetem Schwierigkeitsniveau wählen",
-    "Stärkere und schwächere Lesende bilden feste Tandems",
-    "Synchrones halblautes Mitlesen mit vereinbartem Fehler-Korrektursignal",
-    "Bei Sicherheit übernimmt Tutand allein; anschließend kurze Verständnisfrage"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "konsolidierung",
     "anwendung"
@@ -69,14 +45,6 @@
     "makro",
     "diff-inhalt"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "partner"
   ],
@@ -92,6 +60,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr",
+    "formativ",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "prozeduren",
     "afb1",
@@ -103,12 +79,50 @@
     "geblockt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig",
     "wissen-konsolidiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Oberstufe wirkt sie kindlich.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 5,
+  "termineMin": 2,
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Stockendes Dekodieren bindet das Arbeitsgedächtnis und blockiert das sinnentnehmende Lesen.",
+  "durchfuehrung": [
+    "Passenden Text auf geeignetem Schwierigkeitsniveau wählen",
+    "Stärkere und schwächere Lesende bilden feste Tandems",
+    "Synchrones halblautes Mitlesen mit vereinbartem Fehler-Korrektursignal",
+    "Bei Sicherheit übernimmt Tutand allein; anschließend kurze Verständnisfrage"
   ],
   "kernkomponente": [
     {
@@ -120,6 +134,11 @@
       "name": "Wertschätzendes, unmittelbares Korrekturverfahren"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
   "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
@@ -142,17 +161,5 @@
   "plot": {
     "x": 0.86,
     "y": 2.74
-  },
-  "ungeeignetBeiStufe": [
-    "sek2",
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Oberstufe wirkt sie kindlich.",
-      "grundlage": "S"
-    }
   }
 }

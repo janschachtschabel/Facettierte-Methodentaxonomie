@@ -1,7 +1,12 @@
 {
   "kennung": "aktives-zuhoeren",
   "name": "Aktives Zuhören & Paraphrasieren",
+  "alternativname": [
+    "Paraphrasieren",
+    "Kontrollierter Dialog"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Gesprächsübung, bei der die zuhörende Person Kernaussagen in eigenen Worten wiedergibt und rückfragt, bevor sie selbst Stellung bezieht.",
   "piktogramm": "diskurs",
   "ansatz": [
     "diskurs",
@@ -10,38 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Gesprächsübung, bei der die zuhörende Person Kernaussagen in eigenen Worten wiedergibt und rückfragt, bevor sie selbst Stellung bezieht.",
-  "alternativname": [
-    "Paraphrasieren",
-    "Kontrollierter Dialog"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 8,
-  "dauerMax": 20,
-  "problem": "In Diskussionen reden Lernende oft aneinander vorbei, weil sie während des Zuhörens schon die eigene Erwiderung planen.",
-  "durchfuehrung": [
-    "Person A spricht 2 Minuten zu einer Frage",
-    "Person B fasst Kernpunkte wertfrei zusammen („Habe ich dich richtig verstanden…?“)",
-    "Erst nach Zustimmung von A wechselt das Rederecht",
-    "Kurze Reflexion über Verständlichkeit und Zuhören"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "teamMin": 2,
-  "teamMax": 3,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "verstehen",
     "metakognition"
@@ -66,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner"
   ],
@@ -88,10 +58,54 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "lernen-reflektiert"
+  ],
+  "mindestKlasse": 3,
+  "dauerMin": 8,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 3,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "In Diskussionen reden Lernende oft aneinander vorbei, weil sie während des Zuhörens schon die eigene Erwiderung planen.",
+  "durchfuehrung": [
+    "Person A spricht 2 Minuten zu einer Frage",
+    "Person B fasst Kernpunkte wertfrei zusammen („Habe ich dich richtig verstanden…?“)",
+    "Erst nach Zustimmung von A wechselt das Rederecht",
+    "Kurze Reflexion über Verständlichkeit und Zuhören"
   ],
   "kernkomponente": [
     {
@@ -103,10 +117,15 @@
       "name": "Bestätigung durch die sprechende Person"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Künstlich wirkendes Nachplappern statt sinngetreuem Zusammenfassen"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -127,17 +146,5 @@
   "plot": {
     "x": 0.71,
     "y": 2.62
-  },
-  "aufgabe": [
-    "konzepte",
-    "prozeduren",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

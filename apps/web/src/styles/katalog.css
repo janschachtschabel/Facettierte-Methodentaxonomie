@@ -1,5 +1,5 @@
 /*
- * Katalogseite: Such- und Filterleiste, Übersicht „Stand der Datenbank 3.0“ und Kopf der Trefferliste.
+ * Katalogseite: Such- und Filterleiste, Übersicht „Stand des Katalogs“ und Kopf der Trefferliste.
  * Baut auf dem System des Baukastens auf (bk-btn, bk-feld, bk-lbl; Abstände 4/8/12/16/24/32, Radius 8,
  * Rand der Bedienelemente --bk-rand mit 3:1). Hervorhebung über Kontrast, nicht über Farbflächen.
  * Bewegung: nur der Pfeil von „Weitere Filter“ dreht sich (150 ms ease-out) und Knöpfe geben beim Drücken nach;
@@ -46,9 +46,9 @@
   flex-wrap: wrap;
 }
 
-/* ------------------------------------------------------------------ Stand der Datenbank 3.0: eine schlanke Zeile im Kopf */
+/* ------------------------------------------------------------------ Stand des Katalogs: eine schlanke Zeile im Kopf */
 
-.kat .fmt3-bestand {
+.kat .suchkern-bestand {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -58,27 +58,27 @@
   font: 500 13px/1.4 var(--display);
   color: var(--ink-2);
 }
-.kat .fmt3-bestand h2 {
+.kat .suchkern-bestand h2 {
   margin: 0;
   font: 600 13px/1.4 var(--display);
   color: var(--ink-2);
 }
-.kat .fmt3-zahl {
+.kat .suchkern-zahl {
   display: inline;
   font-size: 13px;
   white-space: nowrap;
 }
-.kat .fmt3-zahl strong {
+.kat .suchkern-zahl strong {
   font-size: 13px;
   font-weight: 700;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.kat .fmt3-bestand-marke {
+.kat .suchkern-bestand-marke {
   display: inline-flex;
   align-items: center;
 }
-.kat .fmt3-bestand .fmt3-ungeprueft {
+.kat .suchkern-bestand .suchkern-ungeprueft {
   margin: 0;
   padding: 2px 10px;
   font-size: 12px;

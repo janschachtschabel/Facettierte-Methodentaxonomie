@@ -23,10 +23,10 @@ function makeMemoryStorage(initial: Record<string, string> = {}) {
 }
 
 describe('Client Catalog Cache & Fast Faceted Search', () => {
-  it('returns cached catalog immediately and skips refetch when versionHash matches /api/v1/meta', async () => {
+  it('returns cached catalog immediately and skips refetch when versionHash matches /api/meta', async () => {
     const storage = makeMemoryStorage({ [CACHE_KEY]: JSON.stringify(BUNDLE) });
     const fetcher = vi.fn(async (url: string) => {
-      if (url === '/api/v1/meta') {
+      if (url === '/api/meta') {
         return new Response(JSON.stringify({ versionHash: BUNDLE.versionHash, llmConfigured: false, llmAllowByok: true }), {
           status: 200
         });
@@ -47,12 +47,12 @@ describe('Client Catalog Cache & Fast Faceted Search', () => {
     const stale = { ...BUNDLE, versionHash: '0'.repeat(64) };
     const storage = makeMemoryStorage({ [CACHE_KEY]: JSON.stringify(stale) });
     const fetcher = vi.fn(async (url: string) => {
-      if (url === '/api/v1/meta') {
+      if (url === '/api/meta') {
         return new Response(JSON.stringify({ versionHash: BUNDLE.versionHash, llmConfigured: true, llmAllowByok: true }), {
           status: 200
         });
       }
-      if (url.startsWith('/api/v1/catalog')) {
+      if (url.startsWith('/api/catalog')) {
         return new Response(JSON.stringify(BUNDLE), { status: 200 });
       }
       throw new Error('Unexpected fetch: ' + url);
@@ -63,7 +63,7 @@ describe('Client Catalog Cache & Fast Faceted Search', () => {
     expect(res.fromCache).toBe(true);
     await res.revalidated;
     expect(fetcher).toHaveBeenCalledWith(
-      `/api/v1/catalog?v=${encodeURIComponent(BUNDLE.versionHash)}`,
+      `/api/catalog?v=${encodeURIComponent(BUNDLE.versionHash)}`,
       expect.objectContaining({ cache: 'no-cache' })
     );
     expect(onUpdate).toHaveBeenCalledTimes(1);
@@ -73,12 +73,12 @@ describe('Client Catalog Cache & Fast Faceted Search', () => {
   it('silently recovers from corrupted localStorage JSON without crashing (Review Focus #1)', async () => {
     const storage = makeMemoryStorage({ [CACHE_KEY]: '{broken-json' });
     const fetcher = vi.fn(async (url: string) => {
-      if (url === '/api/v1/meta') {
+      if (url === '/api/meta') {
         return new Response(JSON.stringify({ versionHash: BUNDLE.versionHash, llmConfigured: false, llmAllowByok: true }), {
           status: 200
         });
       }
-      if (url === '/api/v1/catalog') {
+      if (url === '/api/catalog') {
         return new Response(JSON.stringify(BUNDLE), { status: 200 });
       }
       throw new Error('Unexpected fetch: ' + url);

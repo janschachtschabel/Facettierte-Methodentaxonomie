@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "schuelercoaching",
   "name": "Schüler- & Lerncoaching",
-  "kurzbeschreibung": "Kurze, ressourcen- und lösungsorientierte Einzel- oder Kleingruppengespräche zur Begleitung von Lernzielen, Lernstrategien, Zeitplanung und Motivation über einen Lernabschnitt hinweg.",
   "alternativname": [
     "Lerncoaching",
     "Lernberatung",
     "Individuelles Coaching-Gespräch"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Kurze, ressourcen- und lösungsorientierte Einzel- oder Kleingruppengespräche zur Begleitung von Lernzielen, Lernstrategien, Zeitplanung und Motivation über einen Lernabschnitt hinweg.",
   "piktogramm": "reflexion",
   "ansatz": [
     "reflexion",
@@ -16,20 +16,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "termineMin": 2,
-  "quellen": [
-    {
-      "titel": "Lehrerfortbildung BW: Schülercoaching",
-      "url": "https://lehrerfortbildung-bw.de/st_if/bs/if/unterrichtsgestaltung/unterricht/schuelercoaching/",
-      "quelltyp": "oer",
-      "lizenz": "CC BY"
-    },
-    {
-      "titel": "Wikipedia: Lerncoaching",
-      "url": "https://de.wikipedia.org/wiki/Lerncoaching",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-1"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -60,13 +48,6 @@
     "diff-prozess",
     "diff-tempo"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "selbstkontrolle",
-    "selbstregulationsebene",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -84,6 +65,13 @@
     "feedbackgeber",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "selbstkontrolle",
+    "selbstregulationsebene",
+    "formativ",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "metakognitiv",
     "afb2"
@@ -91,10 +79,35 @@
   "sequenz": [
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernen-reflektiert",
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 30,
+  "gruppeMin": 1,
+  "gruppeMax": 4,
+  "vorbereitungMin": 10,
+  "termineMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Allgemeines Unterrichtsfeedback erreicht individuelle Lernblockaden, Organisationsprobleme oder Motivationshürden oft nicht ausreichend.",
+  "durchfuehrung": [
+    "Gesprächsrahmen und Vertraulichkeit klären (5–10 Minuten pro Person während einer offenen Arbeitsphase)",
+    "Aktuellen Lernstand und Gelingendes gemeinsam reflektieren",
+    "Eine konkrete Hürde eingrenzen und gemeinsam 1–2 realistische nächste Schritte entwickeln",
+    "Vereinbarung kurz schriftlich festhalten und im Folgetermin bilanzieren"
   ],
   "kernkomponente": [
     {
@@ -110,29 +123,12 @@
       "name": "Klare Trennung von Beratungs- und Bewertungsrolle"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 30,
-  "problem": "Allgemeines Unterrichtsfeedback erreicht individuelle Lernblockaden, Organisationsprobleme oder Motivationshürden oft nicht ausreichend.",
-  "durchfuehrung": [
-    "Gesprächsrahmen und Vertraulichkeit klären (5–10 Minuten pro Person während einer offenen Arbeitsphase)",
-    "Aktuellen Lernstand und Gelingendes gemeinsam reflektieren",
-    "Eine konkrete Hürde eingrenzen und gemeinsam 1–2 realistische nächste Schritte entwickeln",
-    "Vereinbarung kurz schriftlich festhalten und im Folgetermin bilanzieren"
-  ],
   "material": [
     "Kompakter Coaching-Gesprächsleitfaden / Zielkarte"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 4,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Peer-Lerncoaching mit Leitfragenkarten",
     "5-Minuten-Kurzcheck während Wochenplan- oder Lernbürophasen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-1"
   ],
   "hinweis": "Lässt sich ideal als begleitender Strang parallel zu offenen Übungs- oder Projektphasen organisieren.",
   "qualitaetsrisiko": [
@@ -145,6 +141,20 @@
       "befund": "Individuelle Lernberatung und zielorientiertes Coaching unterstützen Selbstwirksamkeit und Selbstregulation",
       "quelle": "Hardeland 2015; Dignath & Büttner 2008",
       "geltung": "Sekundarstufe, Berufsbildung und Hochschule"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Lehrerfortbildung BW: Schülercoaching",
+      "url": "https://lehrerfortbildung-bw.de/st_if/bs/if/unterrichtsgestaltung/unterricht/schuelercoaching/",
+      "quelltyp": "oer",
+      "lizenz": "CC BY"
+    },
+    {
+      "titel": "Wikipedia: Lerncoaching",
+      "url": "https://de.wikipedia.org/wiki/Lerncoaching",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

@@ -64,14 +64,14 @@ describe('Audit follow-up: every free-text field is length-capped', () => {
     await server.connect(a);
     const client = new Client({ name: 't', version: '1' });
     await client.connect(b);
-    const plan = (await client.callTool({ name: 'build_scenario_plan', arguments: { text: 'Mathe 7 Brüche', fach: LONG } })) as { isError?: boolean };
+    const plan = (await client.callTool({ name: 'plan_scenario', arguments: { text: 'Mathe 7 Brüche', fach: LONG } })) as { isError?: boolean };
     expect(plan.isError).toBe(true);
     const adapt = (await client.callTool({
-      name: 'adapt_scenario',
+      name: 'differentiate_plan',
       arguments: { scenarioText: 'DaZ', gruppen: [{ id: 'g', label: 'G', text: LONG }] }
     })) as { isError?: boolean };
     expect(adapt.isError).toBe(true);
-    const ok = (await client.callTool({ name: 'build_scenario_plan', arguments: { text: 'Mathe 7 Brüche', fach: 'Mathematik' } })) as { isError?: boolean };
+    const ok = (await client.callTool({ name: 'plan_scenario', arguments: { text: 'Mathe 7 Brüche', fach: 'Mathematik' } })) as { isError?: boolean };
     expect(ok.isError).toBeFalsy();
     await client.close();
   });

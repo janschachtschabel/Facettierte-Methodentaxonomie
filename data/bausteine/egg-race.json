@@ -1,7 +1,12 @@
 {
   "kennung": "egg-race",
   "name": "Egg-Race (Konstruktionswettbewerb)",
+  "alternativname": [
+    "Konstruktionsaufgabe",
+    "Tüftel-Wettbewerb"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Teams lösen ein naturwissenschaftlich-technisches Konstruktionsproblem mit begrenztem Material unter Zeitdruck und testen ihre Prototypen live.",
   "piktogramm": "forschen",
   "ansatz": [
     "forschend",
@@ -10,38 +15,12 @@
   "fachbereich": [
     "nawi-technik"
   ],
-  "kurzbeschreibung": "Teams lösen ein naturwissenschaftlich-technisches Konstruktionsproblem mit begrenztem Material unter Zeitdruck und testen ihre Prototypen live.",
-  "alternativname": [
-    "Konstruktionsaufgabe",
-    "Tüftel-Wettbewerb"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 35,
-  "dauerMax": 75,
-  "problem": "Naturwissenschaftliche Prinzipien sollen durch eigenes Konstruieren, Scheitern und Nachbessern erfahrbar werden.",
-  "durchfuehrung": [
-    "Konstruktionsziel, Materialpaket und Bewertungskriterien vorstellen",
-    "Planen, Bauen und Testen im Team",
-    "Öffentlicher Praxistest aller Prototypen",
-    "Physikalische/technische Prinzipien der Erfolgs- und Fehlerfaktoren sichern"
-  ],
-  "material": [
-    "Einheitliche Materialpakete",
-    "Messgeräte/Stoppuhr"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "teamMin": 3,
-  "teamMax": 4,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 20,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "problemloesen",
     "anwendung"
@@ -67,14 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -91,12 +62,56 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "konzepte",
+    "afb3",
+    "schlecht-strukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "problem-vor-instruktion",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "loesungsversuche",
     "transfer-gezeigt"
+  ],
+  "mindestKlasse": 5,
+  "dauerMin": 35,
+  "dauerMax": 75,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 20,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Naturwissenschaftliche Prinzipien sollen durch eigenes Konstruieren, Scheitern und Nachbessern erfahrbar werden.",
+  "durchfuehrung": [
+    "Konstruktionsziel, Materialpaket und Bewertungskriterien vorstellen",
+    "Planen, Bauen und Testen im Team",
+    "Öffentlicher Praxistest aller Prototypen",
+    "Physikalische/technische Prinzipien der Erfolgs- und Fehlerfaktoren sichern"
   ],
   "kernkomponente": [
     {
@@ -108,10 +123,15 @@
       "name": "Explizite Sicherung der zugrunde liegenden Fachprinzipien"
     }
   ],
+  "material": [
+    "Einheitliche Materialpakete",
+    "Messgeräte/Stoppuhr"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Reines Basteln ohne fachliche Auswertung (R-05 beachten!)"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -132,18 +152,5 @@
   "plot": {
     "x": 0.2,
     "y": 2.64
-  },
-  "aufgabe": [
-    "prozeduren",
-    "konzepte",
-    "afb3",
-    "schlecht-strukturiert",
-    "authentisch"
-  ],
-  "sequenz": [
-    "problem-vor-instruktion",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true
+  }
 }

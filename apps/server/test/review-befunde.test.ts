@@ -8,8 +8,8 @@ import { buildApp } from '../src/app.js';
 import type { CatalogStore } from '../src/catalog-store.js';
 import { loadConfig } from '../src/config.js';
 import { createFmtMcpServer } from '../src/mcp/server.js';
-import { fmt3 } from '@fmt/core';
-import { openapiV3 } from '../src/routes/openapi-v3.js';
+import { suchkern } from '@fmt/core';
+import { openapiBeschreibung } from '../src/routes/openapi.js';
 
 // Befunde aus dem Review von /api/v3 und den fmt3_*-Werkzeugen (W5, K1–K8): je Befund ein Block.
 
@@ -22,7 +22,7 @@ const baue = (apiRateLimitPerMin: number) =>
     config: { ...loadConfig({}), host: '127.0.0.1', llmBaseUrl: '', llmApiKey: '', llmRateLimitPerMin: 1000, apiRateLimitPerMin }
   });
 
-describe('W5: Ratenlimit auf POST /api/v3/* antwortet 429 (nicht 422)', () => {
+describe('W5: Ratenlimit auf den Such- und Prüfpfaden antwortet 429 (nicht 422)', () => {
   let app: FastifyInstance;
   beforeAll(async () => {
     app = await baue(3);
@@ -33,9 +33,9 @@ describe('W5: Ratenlimit auf POST /api/v3/* antwortet 429 (nicht 422)', () => {
   });
 
   const faelle: Array<[string, unknown]> = [
-    ['/api/v3/suche', { id: 'R1', angaben: { handlung: 'act.explain' } }],
+    ['/api/search', { id: 'R1', angaben: { handlung: 'act.explain' } }],
     [
-      '/api/v3/differenzierung/pruefen',
+      '/api/checks/differentiation',
       { anfrage: { anzahl: 20, handlungen: ['act.explain'] }, variante: { variant_id: 'x', handlungen: ['act.explain'] }, anpassungen: [] }
     ]
   ];
@@ -56,8 +56,8 @@ describe('W5: Ratenlimit auf POST /api/v3/* antwortet 429 (nicht 422)', () => {
   }
 
   it('OpenAPI beschreibt 429 und 415 für die POST-Endpunkte mit Körper', async () => {
-    const o = (await app.inject({ method: 'GET', url: '/api/v3/openapi' })).json();
-    for (const p of ['/api/v3/suche', '/api/v3/differenzierung/pruefen']) {
+    const o = (await app.inject({ method: 'GET', url: '/api/openapi' })).json();
+    for (const p of ['/api/search', '/api/checks/differentiation']) {
       expect(Object.keys(o.paths[p].post.responses)).toEqual(expect.arrayContaining(['413', '415', '422', '429']));
     }
   });
@@ -78,7 +78,7 @@ describe('MCP fmt3_* wie REST /api/v3 (K1, K2)', () => {
     }
     return { fehler: r.isError === true, json: json as Record<string, unknown>, text: r.content[0].text };
   };
-  const rest = (payload: unknown, query = '') => app.inject({ method: 'POST', url: `/api/v3/suche${query}`, payload: payload as object });
+  const rest = (payload: unknown, query = '') => app.inject({ method: 'POST', url: `/api/search${query}`, payload: payload as object });
 
   beforeAll(async () => {
     app = (await baue(100000)) as FastifyInstance & { fmtStore: CatalogStore };
@@ -96,7 +96,7 @@ describe('MCP fmt3_* wie REST /api/v3 (K1, K2)', () => {
   const EIN = { id: 'K1', absicht: 'suche', angaben: { handlung: 'act.explain' } };
 
   it('K1: umfang voll mit limit kürzt liste wie REST ?limit= und nennt liste_gesamt', async () => {
-    const { fehler, json } = await rufe('fmt3_search', { ...EIN, umfang: 'voll', limit: 5 });
+    const { fehler, json } = await rufe('search_methods', { modus: 'lernhandlung', ...EIN, umfang: 'voll', limit: 5 });
     expect(fehler).toBe(false);
     const r = (await rest(EIN, '?limit=5')).json();
     expect(json).toEqual(r);
@@ -105,7 +105,7 @@ describe('MCP fmt3_* wie REST /api/v3 (K1, K2)', () => {
   });
 
   it('K1: umfang voll ohne limit bleibt die ungekürzte Rohantwort wie REST ohne limit', async () => {
-    const { json } = await rufe('fmt3_search', { ...EIN, umfang: 'voll' });
+    const { json } = await rufe('search_methods', { modus: 'lernhandlung', ...EIN, umfang: 'voll' });
     expect(json).toEqual((await rest(EIN)).json());
     expect(json).not.toHaveProperty('liste_gesamt');
   });
@@ -114,17 +114,17 @@ describe('MCP fmt3_* wie REST /api/v3 (K1, K2)', () => {
     const ein = { ...EIN, absicht: 'planung' };
     const r = await rest(ein);
     expect(r.statusCode).toBe(422);
-    const { fehler, json } = await rufe('fmt3_search', ein);
+    const { fehler, json } = await rufe('search_methods', { modus: 'lernhandlung', ...ein });
     expect(fehler).toBe(true);
     expect(json).toEqual(r.json());
     expect(json.fehler).toBe('EingabeFehler');
   });
 
   it('K2: unbekanntes Argument ergibt dasselbe Fehlerobjekt wie REST, statt still verworfen zu werden', async () => {
-    const ein = { ...EIN, gruppe: 'x' };
+    const ein = { ...EIN, farbe: 'x' };
     const r = await rest(ein);
     expect(r.statusCode).toBe(422);
-    const { fehler, json } = await rufe('fmt3_search', ein);
+    const { fehler, json } = await rufe('search_methods', { modus: 'lernhandlung', ...ein });
     expect(fehler).toBe(true);
     expect(json).toEqual(r.json());
   });
@@ -132,7 +132,7 @@ describe('MCP fmt3_* wie REST /api/v3 (K1, K2)', () => {
   it('K2: absicht ohne Zeichenkette (Zahl) ebenso', async () => {
     const ein = { ...EIN, absicht: 5 };
     const r = await rest(ein);
-    const { fehler, json } = await rufe('fmt3_search', ein);
+    const { fehler, json } = await rufe('search_methods', { modus: 'lernhandlung', ...ein });
     expect(fehler).toBe(true);
     expect(json).toEqual(r.json());
   });
@@ -142,21 +142,20 @@ describe('MCP fmt3_* wie REST /api/v3 (K1, K2)', () => {
     const r = await rest(ein);
     expect(r.statusCode).toBe(422);
     expect(r.json()).toEqual({ fehler: 'EingabeFehler', meldung: 'K3: angaben muss ein Objekt sein' });
-    const { fehler, json } = await rufe('fmt3_search', ein);
+    const { fehler, json } = await rufe('search_methods', { modus: 'lernhandlung', ...ein });
     expect(fehler).toBe(true);
     expect(json).toEqual(r.json());
   });
 
-  it('K2: die Werkzeugbeschreibung nennt die zulässigen Absichten weiterhin', async () => {
-    const { tools } = await client.listTools();
-    const t = tools.find((x) => x.name === 'fmt3_search')!;
-    const props = t.inputSchema.properties as Record<string, { description?: string; enum?: string[] }>;
+  it('K2: describe_vocabulary nennt die zulässigen Absichten weiterhin', async () => {
+    const r = await client.callTool({ name: 'describe_vocabulary', arguments: { feld: 'search_methods' } });
+    const props = JSON.parse((r.content as Array<{ text: string }>)[0].text).argumente.properties;
     expect(JSON.stringify(props.absicht)).toMatch(/zielpassung/);
     expect(JSON.stringify(props.absicht)).toMatch(/suche/);
   });
 });
 
-describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
+describe('REST: Beispiele, limit, ETag (K4, K5; K8 entfällt mit /api/v3)', () => {
   let app: FastifyInstance;
   beforeAll(async () => {
     app = await baue(100000);
@@ -168,8 +167,8 @@ describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
   const get = (url: string, headers: Record<string, string> = {}) => app.inject({ method: 'GET', url, headers });
 
   it('K4: /beispiele ist in OpenAPI als Referenzantwort des Pakets (Pilotkatalog, 23 Varianten) beschrieben', async () => {
-    const o = (await get('/api/v3/openapi')).json();
-    const b = o.paths['/api/v3/beispiele'].get;
+    const o = (await get('/api/openapi')).json();
+    const b = o.paths['/api/search/examples'].get;
     const text = `${b.summary} ${b.description ?? ''}`;
     expect(text).toMatch(/Referenzantwort des Pakets/);
     expect(text).toMatch(/Pilotkatalog mit 23 Varianten/);
@@ -177,7 +176,7 @@ describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
   });
 
   it('K4: jedes Beispiel trägt ein kurzes Hinweisfeld; die Liste bleibt eine Liste mit id, name, eingabe, antwort', async () => {
-    const b = (await get('/api/v3/beispiele')).json() as Array<Record<string, unknown>>;
+    const b = (await get('/api/search/examples')).json() as Array<Record<string, unknown>>;
     expect(Array.isArray(b)).toBe(true);
     for (const x of b) {
       expect(Object.keys(x)).toEqual(expect.arrayContaining(['id', 'name', 'eingabe', 'antwort', 'hinweis']));
@@ -185,40 +184,24 @@ describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
     }
   });
 
-  it('K8: GET /methoden/<aufgegangene Kennung> liefert die Zielmethode mit angefragt und hinweis_kennung wie fmt3_method', async () => {
-    const r = await get('/api/v3/methoden/kopfstandmethode');
-    expect(r.statusCode).toBe(200);
-    const m = r.json();
-    expect(m.kennung).not.toBe('kopfstandmethode');
-    expect(m.angefragt).toBe('kopfstandmethode');
-    expect(m.hinweis_kennung).toBe(`„kopfstandmethode“ ist in „${m.kennung}“ aufgegangen oder umbenannt.`);
-    const direkt = (await get(`/api/v3/methoden/${m.kennung}`)).json();
-    expect(direkt).not.toHaveProperty('hinweis_kennung');
-    expect(direkt).not.toHaveProperty('angefragt');
-    const { angefragt: _a, hinweis_kennung: _h, ...rest } = m;
-    expect(rest).toEqual(direkt);
-    const o = (await get('/api/v3/openapi')).json();
-    expect(JSON.stringify(o.paths['/api/v3/methoden/{kennung}'])).toMatch(/hinweis_kennung/);
-  });
-
   it('K5: schwaches ETag in If-None-Match (W/"…", auch in einer Liste oder *) ergibt 304 auf /katalog', async () => {
-    const etag = (await get('/api/v3/katalog')).headers.etag as string;
-    expect((await get('/api/v3/katalog', { 'if-none-match': `W/${etag}` })).statusCode).toBe(304);
-    expect((await get('/api/v3/katalog', { 'if-none-match': `"anders", W/${etag}` })).statusCode).toBe(304);
-    expect((await get('/api/v3/katalog', { 'if-none-match': '*' })).statusCode).toBe(304);
-    expect((await get('/api/v3/katalog', { 'if-none-match': 'W/"anders"' })).statusCode).toBe(200);
-    expect((await get('/api/v3/katalog', { 'if-none-match': etag.slice(1, -1) })).statusCode).toBe(200);
+    const etag = (await get('/api/bundle')).headers.etag as string;
+    expect((await get('/api/bundle', { 'if-none-match': `W/${etag}` })).statusCode).toBe(304);
+    expect((await get('/api/bundle', { 'if-none-match': `"anders", W/${etag}` })).statusCode).toBe(304);
+    expect((await get('/api/bundle', { 'if-none-match': '*' })).statusCode).toBe(304);
+    expect((await get('/api/bundle', { 'if-none-match': 'W/"anders"' })).statusCode).toBe(200);
+    expect((await get('/api/bundle', { 'if-none-match': etag.slice(1, -1) })).statusCode).toBe(200);
   });
 
   it('K4: limit nur als kanonische ganze Zahl (01, +1, 1.0 sind 422; 1 und 400 gehen)', async () => {
     const ein = { id: 'L1', absicht: 'suche', angaben: { handlung: 'act.explain' } };
     for (const l of ['01', '+1', '1.0', '0400', '00']) {
-      const r = await app.inject({ method: 'POST', url: `/api/v3/suche?limit=${encodeURIComponent(l)}`, payload: ein });
+      const r = await app.inject({ method: 'POST', url: `/api/search?limit=${encodeURIComponent(l)}`, payload: ein });
       expect(r.statusCode, l).toBe(422);
       expect(r.json().kategorie).toBe('limit');
     }
     for (const l of ['1', '400']) {
-      const r = await app.inject({ method: 'POST', url: `/api/v3/suche?limit=${l}`, payload: ein });
+      const r = await app.inject({ method: 'POST', url: `/api/search?limit=${l}`, payload: ein });
       expect(r.statusCode, l).toBe(200);
     }
   });
@@ -246,49 +229,44 @@ describe('K6: „alles ungeprüft“ nur, solange es stimmt (aus den Daten abgel
   /** Store, in dem eine Aussage von abc-liste geprüft ist. */
   const teilsGeprueft = (): CatalogStore => {
     const store = app.fmtStore;
-    const m0 = store.fmt3.methodenById.get('abc-liste')!;
+    const m0 = store.suchkern.methodenById.get('abc-liste')!;
     const geprueft = { ...m0, merkmale: m0.merkmale.map((a, i) => (i === 0 ? { ...a, review: 'reviewed' as const } : a)) };
-    const methoden = store.fmt3.data.methoden.map((m) => (m.kennung === 'abc-liste' ? geprueft : m));
+    const methoden = store.suchkern.data.methoden.map((m) => (m.kennung === 'abc-liste' ? geprueft : m));
     return {
       ...store,
-      fmt3: {
-        ...store.fmt3,
-        data: { ...store.fmt3.data, methoden },
-        alleUngeprueft: fmt3.katalogAlleUngeprueft({ methoden }),
+      suchkern: {
+        ...store.suchkern,
+        data: { ...store.suchkern.data, methoden },
+        alleUngeprueft: suchkern.katalogAlleUngeprueft({ methoden }),
         methodenById: new Map([['abc-liste', geprueft]])
       }
     } as CatalogStore;
   };
 
-  it('heute (keine geprüfte Aussage): der Satz steht in fmt3_search (Beschreibung, hinweise), fmt3_method und OpenAPI', async () => {
-    expect(app.fmtStore.fmt3.alleUngeprueft).toBe(true);
+  it('heute (keine geprüfte Aussage): der Satz steht in den hinweise der Suche nach Lernhandlung, in get_methods und OpenAPI', async () => {
+    expect(app.fmtStore.suchkern.alleUngeprueft).toBe(true);
     const c = await verbinde(app.fmtStore);
-    const { tools } = await c.listTools();
-    expect(tools.find((t) => t.name === 'fmt3_search')!.description).toContain(fmt3.FMT3_KI_UNGEPRUEFT);
-    expect(tools.find((t) => t.name === 'fmt3_method')!.description).toMatch(/Alle Aussagen sind derzeit ungeprüft/);
-    const s = text(await c.callTool({ name: 'fmt3_search', arguments: { id: 'U1', angaben: { handlung: 'act.explain' } } }));
-    expect(s.hinweise).toEqual(fmt3.fmt3KiHinweise(true));
-    expect(text(await c.callTool({ name: 'fmt3_method', arguments: { kennung: 'abc-liste' } })).hinweis).toMatch(/Alle Aussagen sind ungeprüft/);
-    const o = (await app.inject({ method: 'GET', url: '/api/v3/openapi' })).json();
+    const s = text(await c.callTool({ name: 'search_methods', arguments: { modus: 'lernhandlung', id: 'U1', angaben: { handlung: 'act.explain' } } }));
+    expect(s.hinweise).toEqual(suchkern.suchkernKiHinweise(true));
+    expect(text(await c.callTool({ name: 'get_methods', arguments: { kennungen: ['abc-liste'] } })).methoden[0].pruefstand.hinweis).toMatch(/Alle Aussagen sind ungeprüft/);
+    const o = (await app.inject({ method: 'GET', url: '/api/openapi' })).json();
     expect(o.info.description).toMatch(/alle Katalogangaben sind derzeit ungeprüft/);
     await c.close();
   });
 
   it('mit einer geprüften Aussage: kein „alles ungeprüft“ mehr, statt dessen der Hinweis auf den Prüfstand je Angabe', async () => {
     const store = teilsGeprueft();
-    expect(store.fmt3.alleUngeprueft).toBe(false);
+    expect(store.suchkern.alleUngeprueft).toBe(false);
     const c = await verbinde(store);
+    // Die Beschreibungen sagen nie „alles ungeprüft“; das steht nur in den Antworten, abgeleitet aus den Daten.
     const { tools } = await c.listTools();
-    const sucheText = tools.find((t) => t.name === 'fmt3_search')!.description!;
-    expect(sucheText).not.toContain(fmt3.FMT3_KI_UNGEPRUEFT);
-    expect(sucheText).toContain(fmt3.FMT3_KI_TEILWEISE_GEPRUEFT);
-    expect(tools.find((t) => t.name === 'fmt3_method')!.description).not.toMatch(/ungeprüft/);
-    const s = text(await c.callTool({ name: 'fmt3_search', arguments: { id: 'U2', angaben: { handlung: 'act.explain' } } }));
-    expect(s.hinweise).toEqual(fmt3.fmt3KiHinweise(false));
-    const m = text(await c.callTool({ name: 'fmt3_method', arguments: { kennung: 'abc-liste' } }));
+    expect(JSON.stringify(tools)).not.toContain(suchkern.SUCHKERN_KI_UNGEPRUEFT);
+    const s = text(await c.callTool({ name: 'search_methods', arguments: { modus: 'lernhandlung', id: 'U2', angaben: { handlung: 'act.explain' } } }));
+    expect(s.hinweise).toEqual(suchkern.suchkernKiHinweise(false));
+    const m = text(await c.callTool({ name: 'get_methods', arguments: { kennungen: ['abc-liste'] } })).methoden[0].pruefstand;
     expect(m.hinweis).not.toMatch(/Alle Aussagen sind ungeprüft/);
     expect(m.hinweis).toMatch(/Prüfstand/);
-    const o = openapiV3(store.fmt3.data.schemas, [], undefined, false);
+    const o = openapiBeschreibung({ schemas: store.suchkern.data.schemas, alleUngeprueft: false, version: store.fmt4.version });
     expect(o.info.description).not.toMatch(/ungeprüft/);
     await c.close();
   });

@@ -1,13 +1,13 @@
 {
   "kennung": "gradual-release",
   "name": "Gradual Release of Responsibility (Ich – Wir – Ihr – Du)",
-  "kurzbeschreibung": "Systematische schrittweise Verantwortungsübergabe von der modellierenden Lehrkraft über gemeinsame und kooperative Übung zur eigenständigen Anwendung.",
   "alternativname": [
     "Ich-Wir-Du",
     "I Do – We Do – You Do",
     "Scaffolding-Übergabe"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Systematische schrittweise Verantwortungsübergabe von der modellierenden Lehrkraft über gemeinsame und kooperative Übung zur eigenständigen Anwendung.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion",
@@ -45,10 +45,6 @@
     "diff-prozess",
     "diff-tempo"
   ],
-  "feedback": [
-    "formativ",
-    "unmittelbar"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "partner",
@@ -66,6 +62,10 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "formativ",
+    "unmittelbar"
+  ],
   "aufgabe": [
     "prozeduren",
     "konzepte"
@@ -73,12 +73,34 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "prozedur-gelaeufig"
+  ],
+  "familie": [
+    "modellieren-ausblenden"
+  ],
+  "dauerMin": 25,
+  "dauerMax": 60,
+  "gruppeMin": 2,
+  "gruppeMax": 40,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende scheitern an selbstständigen Aufgaben, wenn der Sprung von der Erklärung zur Einzelarbeit zu groß ist.",
+  "durchfuehrung": [
+    "Ich-Phase (Focused Instruction): Lehrkraft modelliert das Verfahren laut denkend an einem Beispiel.",
+    "Wir-Phase (Guided Instruction): Gemeinsames Bearbeiten eines zweiten Beispiels mit gezielten Rückfragen.",
+    "Ihr-Phase (Collaborative): Partner- oder Kleingruppenbearbeitung mit gegenseitiger Kontrolle.",
+    "Du-Phase (Independent): Eigenständige Bearbeitung gestufter Aufgaben zur Sicherung."
   ],
   "kernkomponente": [
     {
@@ -90,29 +112,9 @@
       "name": "Diagnosegesteuerter Übergang in die eigenständige Du-Phase"
     }
   ],
-  "dauerMin": 25,
-  "dauerMax": 60,
-  "problem": "Lernende scheitern an selbstständigen Aufgaben, wenn der Sprung von der Erklärung zur Einzelarbeit zu groß ist.",
-  "durchfuehrung": [
-    "Ich-Phase (Focused Instruction): Lehrkraft modelliert das Verfahren laut denkend an einem Beispiel.",
-    "Wir-Phase (Guided Instruction): Gemeinsames Bearbeiten eines zweiten Beispiels mit gezielten Rückfragen.",
-    "Ihr-Phase (Collaborative): Partner- oder Kleingruppenbearbeitung mit gegenseitiger Kontrolle.",
-    "Du-Phase (Independent): Eigenständige Bearbeitung gestufter Aufgaben zur Sicherung."
-  ],
   "material": [
     "Musterbeispiel",
     "Gestuftes Übungsblatt"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 40,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
-  "kategorie": [
-    "instruktion",
-    "scaffolding",
-    "uebung"
   ],
   "qualitaetsrisiko": [
     "Zu frühes Loslassen vor sicherem Verständnis in der Wir-Phase führt zu Fehlroutinen."

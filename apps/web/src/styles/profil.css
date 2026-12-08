@@ -1,0 +1,124 @@
+/* Eigenschaften einer Methode nach W-Feldern (components/profil/EigenschaftenNachWFeldern.tsx). */
+.profil-felder {
+  display: grid;
+  gap: 14px;
+}
+.profil-feld {
+  padding: 14px 18px 8px;
+}
+.profil-feld h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--grid);
+}
+.profil-frage {
+  font-size: 13px;
+  font-weight: 400;
+}
+.profil-feld dl {
+  display: grid;
+  grid-template-columns: minmax(140px, 28%) minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 8px 0;
+}
+.profil-facette {
+  display: contents;
+}
+.profil-facette dt {
+  font-weight: 600;
+}
+.profil-facette dd {
+  margin: 0;
+}
+.profil-facette ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.profil-facette li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+}
+.profil-vorschlag {
+  opacity: 0.8;
+}
+.profil-rolle,
+.profil-vorschlag-marke {
+  font-size: 11.5px;
+}
+@media (max-width: 640px) {
+  .profil-feld {
+    padding: 12px 12px 6px;
+  }
+  .profil-feld dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px 0;
+  }
+  .profil-facette dd {
+    margin-bottom: 8px;
+  }
+}
+
+/* ------------------------------------------------------------------ Systematik: W-Felder als Kacheln, Facettentabelle */
+.profil-wfelder {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 8px;
+}
+.profil-wfeld-kachel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+  padding: 10px 12px;
+  text-align: left;
+  font: inherit;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 8px;
+  cursor: pointer;
+}
+.profil-wfeld-kachel[aria-pressed='true'] {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+  background: var(--surface-2);
+}
+.profil-wfeld-kachel:focus-visible {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+.profil-wfeld-name {
+  font-family: var(--display);
+  font-weight: 600;
+}
+.profil-wfeld-frage,
+.profil-wfeld-zahl {
+  font-size: 13.5px;
+  color: var(--ink-2);
+}
+.profil-wfeld-facetten {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding-left: 18px;
+}
+.profil-facetten-tabelle {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 14.5px;
+}
+.profil-facetten-tabelle th,
+.profil-facetten-tabelle td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--rule);
+  text-align: left;
+  vertical-align: top;
+}

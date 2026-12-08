@@ -3,10 +3,10 @@ import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { Fmt3Provider } from '../src/data/Fmt3Context.js';
+import { SuchdatenProvider } from '../src/data/SuchdatenContext.js';
 import { CatalogPage, ERGEBNIS_INFO, ERGEBNIS_LABEL } from '../src/pages/CatalogPage.js';
 import { AnsatzLeiste } from '../src/components/AnsatzLeiste.js';
-import { CATALOG, FMT3 } from './katalogMock.js';
+import { CATALOG, SUCHKERN } from './katalogMock.js';
 
 /** Öffnet den Info-Knopf „Info: <thema>“ und gibt den Text seiner Karte zurück. */
 function infoText(thema: string, wurzel: HTMLElement = document.body): string {
@@ -32,7 +32,7 @@ function Ort() {
 }
 const zeigeKatalog = (url = '/') =>
   render(
-    <Fmt3Provider initial={FMT3}>
+    <SuchdatenProvider initial={SUCHKERN}>
       <MemoryRouter initialEntries={[url]}>
         <Routes>
           <Route
@@ -46,7 +46,7 @@ const zeigeKatalog = (url = '/') =>
           />
         </Routes>
       </MemoryRouter>
-    </Fmt3Provider>
+    </SuchdatenProvider>
   );
 
 describe('Katalog, Runde 3', () => {
@@ -142,8 +142,8 @@ describe('Info-Knöpfe im Katalog (Runde 3, Aufgabe 2)', () => {
     expect(infoText('Raum', panel)).toMatch(/Raumbedarf/);
     expect(infoText('Hilfen', panel)).toMatch(/Baukasten/);
     // Herkunftsmarke: Klartext für Hilfsmittel am Feld (aria-describedby), ohne title.
-    const fb = screen.getByLabelText('Fachbereich');
-    expect(document.getElementById(fb.getAttribute('aria-describedby')!)!.textContent).toContain('Altwert FMT 2.1');
+    const lh = screen.getByLabelText('Lernhandlung');
+    expect(document.getElementById(lh.getAttribute('aria-describedby')!)!.textContent).toContain('Angabe ungeprüft');
     // Höchstens ein Info-Knopf je Feld.
     for (const kopf of panel.querySelectorAll('.kat-feld-kopf')) expect(kopf.querySelectorAll('.info-knopf').length).toBeLessThanOrEqual(1);
   }, 60_000);

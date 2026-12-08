@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "diktat-klassisch",
   "name": "Klassisches Diktat (Rechtschreibkontrolle)",
-  "kurzbeschreibung": "Lehrkraft diktiert einen geübten oder ungeübten Text satzweise zur summativen Überprüfung der Rechtschreibsicherheit.",
   "alternativname": [
     "Kontrolldiktat",
     "Nachschrift",
     "Diktat"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lehrkraft diktiert einen geübten oder ungeübten Text satzweise zur summativen Überprüfung der Rechtschreibsicherheit.",
   "piktogramm": "vortrag",
   "ansatz": [
     "diagnose-feedback",
@@ -22,29 +22,9 @@
     "gesellschaft",
     "aesthetik"
   ],
-  "eignungsgrund": {
-    "fachbereich": {
-      "text": "Gegenstand der Methode ist die Rechtschreibung.",
-      "grundlage": "S"
-    },
-    "stufe": {
-      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
-      "grundlage": "S"
-    }
-  },
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Diktat",
-      "url": "https://de.wikipedia.org/wiki/Diktat",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -69,14 +49,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "verzoegert",
-    "aufgabenebene",
-    "fb-kr",
-    "summativ",
-    "bn-sozial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "einzel"
@@ -92,6 +64,14 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene",
+    "fb-kr",
+    "summativ",
+    "bn-sozial"
+  ],
   "aufgabe": [
     "prozeduren",
     "fakten",
@@ -102,11 +82,48 @@
     "instruktion-vor-problem",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "lernstand-diagnostiziert"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "fachbereich": {
+      "text": "Gegenstand der Methode ist die Rechtschreibung.",
+      "grundlage": "S"
+    },
+    "stufe": {
+      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 30,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Überprüfung der normgerechten Orthografie unter Zeitdruck.",
+  "durchfuehrung": [
+    "Gesamten Text einmal sinnentnehmend vorlesen",
+    "Text in Sinnabschnitten langsam diktieren",
+    "Abschließendes Vorlesen zur Selbstkontrolle, anschließend Korrektur"
   ],
   "kernkomponente": [
     {
@@ -118,28 +135,11 @@
       "name": "Qualitative Fehlerkategorisierung statt bloßer Fehlerzählung"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 30,
-  "problem": "Überprüfung der normgerechten Orthografie unter Zeitdruck.",
-  "durchfuehrung": [
-    "Gesamten Text einmal sinnentnehmend vorlesen",
-    "Text in Sinnabschnitten langsam diktieren",
-    "Abschließendes Vorlesen zur Selbstkontrolle, anschließend Korrektur"
-  ],
   "material": [
     "Diktattext",
     "Liniiertes Papier"
   ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
-  ],
   "hinweis": "Gezielte Dimensions-Lückenschließung im 240er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Bloßes Fehlerzählen (fb-kr + soziale Bezugsnorm) fördert Rechtschreibstrategien kaum"
@@ -154,12 +154,16 @@
       "umstritten": "Als Lernform umstritten; als Diagnoseinstrument nur bei qualitativer Fehlerauswertung aussagekräftig"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Diktat",
+      "url": "https://de.wikipedia.org/wiki/Diktat",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.92,
     "y": 0.92
-  },
-  "ungeeignetBeiStufe": [
-    "hochschule"
-  ],
-  "spezialisiert": true
+  }
 }

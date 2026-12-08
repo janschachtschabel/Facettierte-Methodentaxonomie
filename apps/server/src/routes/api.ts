@@ -4,6 +4,7 @@ import type { FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import {
   DIFF_MATRIX_PERSONAS,
   FmtRequestError,
+  KennungIndex,
   QUICK_LEARNER_GROUP_PROFILES,
   istHilfe,
   getDifferentiationMetaSummary,
@@ -16,16 +17,18 @@ import {
   type SearchCriteria,
   type ZahlGrenze,
   ZAHL_GRENZEN,
-  fmt3
+  suchkern,
+  fmt4
 } from '@fmt/core';
+import { createHash } from 'node:crypto';
 import { differenzierungsMerkmale, merkmalsEntscheidungenFuerAnfrage, schemeValues, type CatalogStore } from '../catalog-store.js';
 import type { ServerConfig } from '../config.js';
 import { BYOK_PROVIDERS } from '../llm/client.js';
 import { buildAdaptScenarioZeroLlm, buildScenarioPlanZeroLlm, type ScenarioPlanArgs } from '../llm/briefings.js';
 import { anpassungsAnfrage, pruefSituationFehler, situationAus, situationFehler, teilgruppenAlternativen } from '../kandidaten.js';
 import { ersatzAntwort, klassifikationsAntwort, methodenDetail, methodenTreffer, pruefungsAntwort, vokabularUebersicht, zuordnungsAntwort } from '../antworten.js';
-import { anpassungLeerFehler, bausteinFehler, codeFehler, kettenschrittFehler, SCORE_LIMIT, zahlenFehler, type EingabeFehler } from '../eingaben.js';
-import { openapiV1 } from './openapi-v1.js';
+import { anpassungLeerFehler, bausteinFehler, begriffeAus, codeFehler, kettenschrittFehler, SCORE_LIMIT, zahlenFehler, type EingabeFehler } from '../eingaben.js';
+import { facettenNeutral, mitHerkunft, ohneHerkunft } from '../herkunft.js';
 import { MAX_TEXT_CHARS, groupFieldError, isGroupList, isPhaseList, tooLongMessage } from './validation.js';
 
 /**
@@ -42,7 +45,7 @@ export function applySubjectFilter(store: CatalogStore, criteria: SearchCriteria
   return erkannt;
 }
 
-/** Query parameters of GET /api/v1/methods that take a comma-separated list. */
+/** Query parameters of GET /api/methods that take a comma-separated list. */
 const SUCHE_LISTEN = new Set([
   'reichweite',
   'lernfunktion',
@@ -81,10 +84,10 @@ const SUCHE_ZAHLEN: Record<string, ZahlGrenze> = {
   limit: { min: 1 },
   offset: { min: 0 }
 };
-/** All parameters GET /api/v1/methods reads; any other one is answered with 400. */
+/** All parameters GET /api/methods reads; any other one is answered with 400. */
 const SUCHE_PARAMETER = new Set(['text', 'fach', 'kategorie', 'kettenschritt', ...SUCHE_CODES, ...SUCHE_SCHALTER, ...Object.keys(SUCHE_ZAHLEN)]);
 
-/** Bounds of the proposal limit of /match (as match_scenario's schema). */
+/** Bounds of the proposal limit of /match (as plan_scenario with umfang kandidaten). */
 const MATCH_LIMIT: ZahlGrenze = { min: 1, max: 100 };
 
 /** Wrong types in a body of /differentiation/score (the MCP tool checks them in its schema), or null. */
@@ -140,7 +143,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     if (anfrage.fach != null && typeof anfrage.fach !== 'string') {
       return reply.code(400).send({ fehler: 'Feld „fach“: erwartet wird ein Text.' });
     }
-    // limit caps the proposals in mode phase, as in match_scenario; it is no field of the matcher.
+    // limit caps the proposals in mode phase, as in plan_scenario (kandidaten); it is no field of the matcher.
     const { limit, ...rest } = anfrage;
     const badLimit = zahlenFehler({ limit }, { limit: MATCH_LIMIT });
     if (badLimit) return reply.code(400).send(badLimit);
@@ -157,7 +160,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     bausteine: store.bundle.bausteine.length
   }));
 
-  app.get('/api/v1/meta', async (_req, reply) => {
+  app.get('/api/meta', async (_req, reply) => {
     reply.header('Cache-Control', 'no-cache');
     return {
       name: 'FMT-Methodendatenbank',
@@ -171,7 +174,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
       license: store.bundle.license,
       licenseName: store.bundle.licenseName,
       repository: store.bundle.repository,
-      // Same entries as MCP list_vocabularies (shared builder): methods and helps counted apart (bausteine counts
+      // Same entries as MCP describe_vocabulary (katalog) (shared builder): methods and helps counted apart (bausteine counts
       // both), grid, chains, fit rules, planning profiles, subgroup table, personas and the request fields.
       ...vokabularUebersicht(store),
       llmConfigured: Boolean(config.llmApiKey),
@@ -184,7 +187,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     };
   });
 
-  app.get('/api/v1/catalog', async (req: FastifyRequest<{ Querystring: { v?: string } }>, reply) => {
+  app.get('/api/catalog', async (req: FastifyRequest<{ Querystring: { v?: string } }>, reply) => {
     reply.header('ETag', store.etag);
     const matchesVersion = typeof req.query?.v === 'string' && req.query.v === store.bundle.versionHash;
     reply.header(
@@ -197,7 +200,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     return reply.type('application/json; charset=utf-8').send(store.bundleJson);
   });
 
-  app.get('/api/v1/methods', async (req: FastifyRequest<{ Querystring: Record<string, string | string[]> }>, reply) => {
+  app.get('/api/methods', async (req: FastifyRequest<{ Querystring: Record<string, string | string[]> }>, reply) => {
     const q = req.query || {};
     const unbekannt = Object.keys(q).filter((k) => !SUCHE_PARAMETER.has(k));
     if (unbekannt.length) {
@@ -267,23 +270,72 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     };
   });
 
-  app.get('/api/v1/methods/:kennung', async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
+  app.get('/api/methods/:kennung', async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
     const b = store.blocksById.get(req.params.kennung);
     if (!b) return reply.code(404).send({ fehler: 'Unbekannter Baustein.' });
     reply.header('ETag', store.etag);
     return methodenDetail(store, b);
   });
 
-  app.get('/api/v1/fields', async () => store.matcher.felder());
-  app.get('/api/v1/schema', async () => store.matcher.schema());
-  // Teilbeschreibung von /api/v1: WLO-Suche, Kachel-Format und Parameter wlo von /plan.
-  const openapi = openapiV1();
-  app.get('/api/v1/openapi', async () => openapi);
+  app.get('/api/fields', async () => store.matcher.felder());
+  app.get('/api/schema', async () => store.matcher.schema());
 
-  app.get('/api/v1/match', async (req: FastifyRequest<{ Querystring: Record<string, unknown> }>, reply) =>
+  // FMT 4.1: Facettenregister mit Anfragevertrag, Vokabulare (Vokabulardienst) und Methodenprofile.
+  // Ohne Angabe ohne Herkunftsfelder (frühere Fassungen, Migration); ?herkunft=1 liefert das Register wie gespeichert.
+  const facetten = { version: store.fmt4.version, facetten: store.fmt4.facetten, szenarioFacetten: store.fmt4.szenarioFacetten, anfragevertrag: store.fmt4.anfragevertrag };
+  const facettenNeutralAntwort = {
+    version: store.fmt4.version,
+    facetten: facettenNeutral(store.fmt4.facetten, store.fmt4.vokabularVon),
+    szenarioFacetten: facettenNeutral(store.fmt4.szenarioFacetten, store.fmt4.vokabularVon),
+    anfragevertrag: ohneHerkunft(store.fmt4.anfragevertrag)
+  };
+  app.get('/api/facets', async (req) => (mitHerkunft(req.query) ? facetten : facettenNeutralAntwort));
+  const uebersicht = store.vokabular.uebersicht();
+  app.get('/api/vocabularies', async () => uebersicht);
+  app.get(
+    '/api/vocabularies/:id',
+    async (req: FastifyRequest<{ Params: { id: string }; Querystring: { seite?: string; proSeite?: string; suche?: string } }>, reply) => {
+      const q = req.query ?? {};
+      const zahl = (feld: 'seite' | 'proSeite') => (q[feld] != null && q[feld] !== '' ? Number(q[feld]) : undefined);
+      const bad = zahlenFehler({ seite: q.seite, proSeite: q.proSeite }, { seite: { min: 1 }, proSeite: { min: 1 } });
+      if (bad) return reply.code(400).send(bad);
+      const v = store.vokabular.vokabular(req.params.id, { seite: zahl('seite'), proSeite: zahl('proSeite'), ...(q.suche ? { suche: String(q.suche) } : {}) });
+      if (!v)
+        return reply.code(404).send({
+          fehler: `Unbekanntes Vokabular „${req.params.id}“ (Anfragefeld, Facetten-ID oder Vokabular-ID; Übersicht: GET /api/vocabularies).`,
+          vorschlaege: store.vokabular.naechsteVokabulare(req.params.id, 3)
+        });
+      return v;
+    }
+  );
+  // Profilbündel der Web-App: aktive Aussagen und Vorschläge je Methode, Facetten mit W-Feldern und Klartext der Werte;
+  // die Web-App ordnet mit fmt4.profilAusBuendel nach W-Feldern. Einmal beim Start gebaut.
+  const profilBuendel = (() => {
+    const wFelder = store.bundle.wfelder.map((w) => ({ id: w.id, name: w.name, frage: w.frage }));
+    const inhalt = fmt4.profilBuendel(store.fmt4, wFelder);
+    const versionHash = createHash('sha256').update(JSON.stringify(inhalt)).digest('hex');
+    return { versionHash, json: JSON.stringify({ versionHash, ...inhalt }) };
+  })();
+  app.get('/api/profiles', async (req: FastifyRequest<{ Querystring: { v?: string } }>, reply) => {
+    const fest = typeof req.query?.v === 'string' && req.query.v === profilBuendel.versionHash;
+    reply.header('Cache-Control', fest ? 'public, max-age=31536000, immutable' : 'public, no-cache');
+    return reply.type('application/json; charset=utf-8').send(profilBuendel.json);
+  });
+  app.get('/api/profiles/version', async (_req, reply) => {
+    reply.header('Cache-Control', 'no-cache');
+    return { versionHash: profilBuendel.versionHash };
+  });
+  const profile = new KennungIndex(store.fmt4.methoden.map((m) => [m.kennung, m] as const), store.bundle.weiterleitungen);
+  app.get('/api/profiles/:kennung', async (req: FastifyRequest<{ Params: { kennung: string }; Querystring: { herkunft?: string } }>, reply) => {
+    const m = profile.get(req.params.kennung);
+    if (!m) return reply.code(404).send({ fehler: `Unbekannte Methode „${req.params.kennung}“.` });
+    return mitHerkunft(req.query) ? m : ohneHerkunft(m);
+  });
+
+  app.get('/api/match', async (req: FastifyRequest<{ Querystring: Record<string, unknown> }>, reply) =>
     handleMatch(parseQueryToMatchRequest(req.query || {}), reply)
   );
-  app.post('/api/v1/match', async (req, reply) => {
+  app.post('/api/match', async (req, reply) => {
     const body = req.body;
     if (!body || typeof body !== 'object' || Array.isArray(body)) {
       return reply.code(400).send({ fehler: 'Erwartet wird ein JSON-Objekt.' });
@@ -292,7 +344,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
   });
 
   // Body: the arrangement itself (as before) or { arrangement, situation }; with situation the fit rules are checked too.
-  app.post('/api/v1/validate', async (req, reply) => {
+  app.post('/api/validate', async (req, reply) => {
     const body = req.body as Record<string, unknown> | null;
     const istArrangement = (x: unknown): x is Arrangement =>
       Boolean(x) && typeof x === 'object' && !Array.isArray(x) && (x as { typ?: unknown }).typ === 'Arrangement';
@@ -320,7 +372,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     }
   });
 
-  app.post('/api/v1/replacements', async (req, reply) => {
+  app.post('/api/replacements', async (req, reply) => {
     const body = req.body as ({ arrangement?: Arrangement; pfad?: string } & Record<string, unknown>) | null;
     if (!body?.arrangement || typeof body.pfad !== 'string') {
       return reply.code(400).send({ fehler: 'Erwartet wird { arrangement, pfad }.' });
@@ -336,7 +388,14 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     }
   });
 
-  app.post('/api/v1/classify', async (req, reply) => {
+  // FMT 4.1: a client's words → codes of the request fields (same resolution as the MCP tool resolve_terms).
+  app.post('/api/terms', async (req, reply) => {
+    const begriffe = begriffeAus(req.body);
+    if (typeof begriffe === 'string') return reply.code(400).send({ fehler: begriffe });
+    return { aufloesungen: store.begriffe.aufloesen(begriffe) };
+  });
+
+  app.post('/api/classify', async (req, reply) => {
     const body = req.body as { text?: string } | null;
     const text = typeof body?.text === 'string' ? body.text.trim() : '';
     if (!text) {
@@ -348,7 +407,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
 
   // Signals from a free text beyond the core's reading (learning-goal kind, method scores; E5 when loaded), for the
   // Baukasten, which runs the core in the browser and asks here before a proposal.
-  app.post('/api/v1/textsignale', async (req, reply) => {
+  app.post('/api/text-signals', async (req, reply) => {
     const body = req.body as { text?: unknown; fach?: unknown; fachbereich?: unknown; bildungsstufe?: unknown } | null;
     const text = typeof body?.text === 'string' ? body.text.trim() : '';
     if (!text) return reply.code(400).send({ fehler: 'Bitte ein Feld "text" übergeben.' });
@@ -360,7 +419,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     return textsignale(store, { text, fachbereich, stufe, gelesen });
   });
 
-  app.post('/api/v1/plan', async (req, reply) => {
+  app.post('/api/plan', async (req, reply) => {
     const body = req.body as Partial<ScenarioPlanArgs> | null;
     const text = typeof body?.text === 'string' ? body.text.trim() : '';
     if (!text) {
@@ -384,8 +443,8 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
         includeWloOer: Boolean(body?.includeWloOer),
         umfang: body?.umfang === 'kompakt' ? 'kompakt' : 'voll'
       });
-      // As build_scenario_plan: the sequence is an unchecked template (rule K9, D5); no note on a failed match.
-      return 'fehler' in plan && typeof plan.fehler === 'string' ? plan : { ...plan, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS };
+      // As plan_scenario: the sequence is an unchecked template (rule K9, D5); no note on a failed match.
+      return 'fehler' in plan && typeof plan.fehler === 'string' ? plan : { ...plan, ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS };
     } catch (e) {
       // Only requests the caller can fix become 400; anything else stays a server error.
       if (e instanceof FmtRequestError) return reply.code(400).send({ fehler: e.message });
@@ -393,19 +452,19 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     }
   });
 
-  app.get('/api/v1/differentiation/meta', async () => ({
+  app.get('/api/differentiation/meta', async () => ({
     ...getDifferentiationMetaSummary(),
     ...differenzierungsMerkmale(store.bundle),
     personas: DIFF_MATRIX_PERSONAS.map((p) => ({ id: p.id, name: p.name, description: p.description }))
   }));
 
-  app.post('/api/v1/adapt', async (req, reply) => {
+  app.post('/api/adapt', async (req, reply) => {
     const body = (req.body || {}) as Partial<AdaptScenarioInput & { text?: string }>;
     const notText = ['scenarioText', 'text', 'lerngruppenText', 'baustein', 'fach', 'fachbereich', 'thema', 'bildungsstufe', 'maxTechnik'].find(
       (k) => (body as Record<string, unknown>)[k] != null && typeof (body as Record<string, unknown>)[k] !== 'string'
     );
     if (notText) return reply.code(400).send({ fehler: `Feld „${notText}“: erwartet wird Text.` });
-    // Same codes as the MCP tool adapt_scenario accepts: the situation fields at the top level (raum, maxTechnik,
+    // Same codes as the MCP tool differentiate_plan accepts: the situation fields at the top level (raum, maxTechnik,
     // bildungsstufe …) and the codes of the matrix.
     const badCode =
       situationFehler(store, situationAus({ ...body, situation: undefined })) ||
@@ -426,11 +485,11 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     const anfrage = anpassungsAnfrage(body as Record<string, unknown>);
     const badSituation = situationFehler(store, anfrage) || bausteinFehler(store, body.baustein);
     if (badSituation) return reply.code(400).send(badSituation);
-    // As adapt_scenario: the sequence is an unchecked template (rule K9, D5).
-    return { ...buildAdaptScenarioZeroLlm(store, { ...body, ...(anfrage ? { anfrage } : {}) }), ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS };
+    // As differentiate_plan: the sequence is an unchecked template (rule K9, D5).
+    return { ...buildAdaptScenarioZeroLlm(store, { ...body, ...(anfrage ? { anfrage } : {}) }), ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS };
   });
 
-  app.post('/api/v1/differentiation/score', async (req, reply) => {
+  app.post('/api/differentiation/score', async (req, reply) => {
     const body = (req.body || {}) as {
       personaId?: string;
       quickProfileId?: string;
@@ -454,7 +513,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
       kettenschritt?: string;
       dauerMin?: number;
     } & Record<string, unknown>;
-    // Same codes as the MCP tool score_differentiation_matrix accepts; the situation is checked as in /adapt.
+    // Same codes as the MCP tool differentiate_plan (matrix) accepts; the situation is checked as in /adapt.
     const situation = situationAus(body) || {};
     const bad =
       codeFehler(store, body, ['quickProfileId', 'personaId', 'maxAufwand', 'ebenen', 'zieltyp']) ||

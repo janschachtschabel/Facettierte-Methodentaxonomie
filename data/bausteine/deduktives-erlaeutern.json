@@ -1,7 +1,12 @@
 {
   "kennung": "deduktives-erlaeutern",
   "name": "Deduktive Regelvermittlung",
+  "alternativname": [
+    "Deduktives Verfahren",
+    "Regel-Beispiel-Methode"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Allgemeines Prinzip oder Regel wird zuerst klar formuliert und anschließend systematisch auf konkrete Anwendungsfälle übertragen.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion"
@@ -10,36 +15,11 @@
     "mathe-informatik",
     "sprachen"
   ],
-  "kurzbeschreibung": "Allgemeines Prinzip oder Regel wird zuerst klar formuliert und anschließend systematisch auf konkrete Anwendungsfälle übertragen.",
-  "alternativname": [
-    "Deduktives Verfahren",
-    "Regel-Beispiel-Methode"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 15,
-  "dauerMax": 35,
-  "problem": "Eine klare Regel oder Definition soll zeitökonomisch eingeführt und unmittelbar korrekt angewendet werden.",
-  "durchfuehrung": [
-    "Regel oder Gesetzmäßigkeit präzise formulieren",
-    "Typisches Beispiel und Gegenbeispiel erläutern",
-    "Lernende wenden Regel auf gestufte Fälle an",
-    "Grenz- und Sonderfälle gemeinsam prüfen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "erwerb",
     "anwendung"
@@ -64,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "einzel"
@@ -87,11 +59,50 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "wohlstrukturiert",
+    "abstrakt"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "konzept-gesichert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Eine klare Regel oder Definition soll zeitökonomisch eingeführt und unmittelbar korrekt angewendet werden.",
+  "durchfuehrung": [
+    "Regel oder Gesetzmäßigkeit präzise formulieren",
+    "Typisches Beispiel und Gegenbeispiel erläutern",
+    "Lernende wenden Regel auf gestufte Fälle an",
+    "Grenz- und Sonderfälle gemeinsam prüfen"
   ],
   "kernkomponente": [
     {
@@ -103,10 +114,15 @@
       "name": "Abgrenzung über Gegenbeispiele"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Träges Regelwissen ohne tieferes Begriffsverständnis"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -127,17 +143,5 @@
   "plot": {
     "x": 0.94,
     "y": 1.54
-  },
-  "aufgabe": [
-    "konzepte",
-    "prozeduren",
-    "afb2",
-    "wohlstrukturiert",
-    "abstrakt"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

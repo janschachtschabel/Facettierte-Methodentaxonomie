@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "reziprokes-lesen",
   "name": "Reziprokes Lehren und Lesen",
-  "kurzbeschreibung": "Kleingruppen erschließen anspruchsvolle Sachtexte abschnittsweise mithilfe vier fester Strategierollen: Zusammenfassen, Fragen stellen, Klären und Vorhersagen.",
   "alternativname": [
     "Reziprokes Lehren",
     "Reciprocal Teaching",
     "Lesekonferenz",
     "Wechselseitiges Lesen"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Kleingruppen erschließen anspruchsvolle Sachtexte abschnittsweise mithilfe vier fester Strategierollen: Zusammenfassen, Fragen stellen, Klären und Vorhersagen.",
   "piktogramm": "gruppen",
   "ansatz": [
     "kooperativ",
@@ -19,20 +19,10 @@
     "gesellschaft",
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Reziprokes Lehren",
-      "url": "https://de.wikipedia.org/wiki/Reziprokes_Lehren",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Palincsar & Brown (1984); Rosenshine & Meister (1994)",
-      "quelltyp": "fachliteratur"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -62,12 +52,6 @@
     "mikro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "prozessebene"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -84,17 +68,56 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "prozessebene"
+  ],
   "aufgabe": [
     "konzepte",
     "metakognitiv",
     "afb2"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "konzept-gesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die vier formalisierten Lesestrategie-Rollen (Zusammenfassen, Fragen, Klären, Vorhersagen) überfordern die Lesekompetenz in der Grundschule.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 30,
+  "dauerMax": 60,
+  "gruppeMin": 4,
+  "gruppeMax": 36,
+  "teamMin": 4,
+  "teamMax": 4,
+  "vorbereitungMin": 25,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende lesen Fachtexte oberflächlich, ohne Verständnislücken zu bemerken oder Hauptaussagen zu verdichten.",
+  "durchfuehrung": [
+    "Die vier Strategien kurz modellieren",
+    "Text in Abschnitte gliedern und Vierergruppen bilden",
+    "Abschnitt lesen; jedes Gruppenmitglied führt seine Strategie-Rolle aus",
+    "Rollen rotieren für den nächsten Abschnitt",
+    "Kernaussagen und offene Fragen im Plenum sichern"
   ],
   "kernkomponente": [
     {
@@ -110,33 +133,12 @@
       "name": "Vorheriges Modellieren der Strategien"
     }
   ],
-  "dauerMin": 30,
-  "dauerMax": 60,
-  "problem": "Lernende lesen Fachtexte oberflächlich, ohne Verständnislücken zu bemerken oder Hauptaussagen zu verdichten.",
-  "durchfuehrung": [
-    "Die vier Strategien kurz modellieren",
-    "Text in Abschnitte gliedern und Vierergruppen bilden",
-    "Abschnitt lesen; jedes Gruppenmitglied führt seine Strategie-Rolle aus",
-    "Rollen rotieren für den nächsten Abschnitt",
-    "Kernaussagen und offene Fragen im Plenum sichern"
-  ],
   "material": [
     "Abschnittsweise nummerierter Fachtext",
     "Rollenkarten"
   ],
-  "gruppeMin": 4,
-  "gruppeMax": 36,
-  "teamMin": 4,
-  "teamMax": 4,
-  "vorbereitungMin": 25,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Tandem-Variante mit je zwei Rollen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4"
   ],
   "hinweis": "Braucht eine Einführung der vier Rollen, bevor die Gruppen eigenständig arbeiten.",
   "qualitaetsrisiko": [
@@ -151,18 +153,20 @@
       "geltung": "Schule (Primar und Sek I), USA; erfordert explizite Strategie-Einführung"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Reziprokes Lehren",
+      "url": "https://de.wikipedia.org/wiki/Reziprokes_Lehren",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Palincsar & Brown (1984); Rosenshine & Meister (1994)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.56,
     "y": 2.85
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die vier formalisierten Lesestrategie-Rollen (Zusammenfassen, Fragen, Klären, Vorhersagen) überfordern die Lesekompetenz in der Grundschule.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true
+  }
 }

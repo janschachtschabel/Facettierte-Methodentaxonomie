@@ -1,9 +1,6 @@
 {
-  "status": "entwurf",
   "kennung": "scaffolding-hilfen",
   "name": "Gestufte Hilfen (Scaffolding-Karten)",
-  "eintragsart": "hilfe",
-  "kurzbeschreibung": "Bei anspruchsvollen Aufgaben greifen Lernende bedarfsgerecht auf mehrstufige, verdeckte Impuls- und Lösungshilfen zurück.",
   "alternativname": [
     "Gestufte Lernhilfen",
     "Tippkarten",
@@ -11,6 +8,9 @@
     "Scaffolding",
     "Gestufte Hilfen beim Experimentieren"
   ],
+  "eintragsart": "hilfe",
+  "status": "entwurf",
+  "kurzbeschreibung": "Bei anspruchsvollen Aufgaben greifen Lernende bedarfsgerecht auf mehrstufige, verdeckte Impuls- und Lösungshilfen zurück.",
   "piktogramm": "stationen",
   "ansatz": [
     "instruktion",
@@ -19,17 +19,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Scaffolding",
-      "url": "https://de.wikipedia.org/wiki/Scaffolding",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Leisen (2010); Hänze et al. (2010): Gestufte Lernhilfen",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/28-4"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -59,13 +51,6 @@
     "diff-prozess",
     "udl"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "peer",
-    "unmittelbar",
-    "prozessebene",
-    "fb-elaboriert"
-  ],
   "interaktion": [
     "partner",
     "einzel",
@@ -85,6 +70,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "peer",
+    "unmittelbar",
+    "prozessebene",
+    "fb-elaboriert"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -98,6 +90,21 @@
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "teamMin": 1,
+  "teamMax": 2,
+  "vorbereitungMin": 45,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "In heterogenen Klassen blockieren manche Lernende an Zwischenschritten, während andere keine Hilfe brauchen.",
+  "durchfuehrung": [
+    "Komplexe Aufgabe vorstellen und Hilfesystem erklären",
+    "Lernende arbeiten im Tandem oder allein und ziehen bei Bedarf Karte 1, 2 oder 3",
+    "Lösungen vergleichen und klären, welche Strategie geholfen hat"
+  ],
   "kernkomponente": [
     {
       "kennung": "stufung",
@@ -112,32 +119,13 @@
       "name": "Verknüpfung von Impuls und Rückseite mit Antwort"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "In heterogenen Klassen blockieren manche Lernende an Zwischenschritten, während andere keine Hilfe brauchen.",
-  "durchfuehrung": [
-    "Komplexe Aufgabe vorstellen und Hilfesystem erklären",
-    "Lernende arbeiten im Tandem oder allein und ziehen bei Bedarf Karte 1, 2 oder 3",
-    "Lösungen vergleichen und klären, welche Strategie geholfen hat"
-  ],
   "material": [
     "Aufgabenblatt",
     "Gefaltete oder digitale gestufte Hilfekarten"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "teamMin": 1,
-  "teamMax": 2,
-  "vorbereitungMin": 45,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "QR-Code-Hilfekarten",
     "Sprachsensible Formulierungshilfen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/28-4"
   ],
   "hinweis": "Hilfekarten sollten erst Verständnis- und Strategieimpulse, erst zuletzt Teillösungen geben.",
   "qualitaetsrisiko": [
@@ -150,6 +138,18 @@
       "befund": "Scaffolding fördert Problemlösen und naturwissenschaftliches Lernen mittelstark, besonders bei geringem Vorwissen",
       "quelle": "Belland et al. 2017",
       "geltung": "MINT, Schule und Hochschule, international"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Scaffolding",
+      "url": "https://de.wikipedia.org/wiki/Scaffolding",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Leisen (2010); Hänze et al. (2010): Gestufte Lernhilfen",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

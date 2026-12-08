@@ -1,13 +1,13 @@
 {
   "kennung": "siebensprung-pbl",
   "name": "Siebensprung (Maastrichter PBL-Verfahren)",
-  "kurzbeschreibung": "Klassischer 7-stufiger Ablauf des Problemorientierten Lernens (PBL) von der Fallanalyse über selbst formulierte Lernziele und Selbststudium bis zur gemeinsamen Synthese.",
   "alternativname": [
     "7-Jump",
     "Maastrichter Siebensprung",
     "PBL-Siebensprung"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Klassischer 7-stufiger Ablauf des Problemorientierten Lernens (PBL) von der Fallanalyse über selbst formulierte Lernziele und Selbststudium bis zur gemeinsamen Synthese.",
   "piktogramm": "projekt",
   "ansatz": [
     "forschend",
@@ -15,9 +15,6 @@
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "schriftbedarf": [
-    "liest"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -50,10 +47,6 @@
     "diff-inhalt",
     "diff-tempo"
   ],
-  "feedback": [
-    "peer",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "einzel"
@@ -71,6 +64,10 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "schlecht-strukturiert",
@@ -80,6 +77,12 @@
     "problem-vor-instruktion",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -88,6 +91,36 @@
     "loesungsversuche",
     "konzept-gesichert",
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 120,
+  "dauerMax": 270,
+  "gruppeMin": 5,
+  "gruppeMax": 32,
+  "teamMin": 5,
+  "teamMax": 10,
+  "vorbereitungMin": 40,
+  "raumhinweis": "Gruppenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-projektion",
+  "internet": true,
+  "problem": "Abstrakte Theorien bleiben träges Wissen, wenn sie ohne authentischen Problemkontext vermittelt werden.",
+  "durchfuehrung": [
+    "Schritte 1–2: Unklare Begriffe im Falltext klären und das Kernproblem definieren.",
+    "Schritte 3–4: Brainstorming zum Vorwissen und systematische Ordnung von Hypothesen.",
+    "Schritt 5: Konkrete Lernziele und Wissenslücken der Gruppe festlegen.",
+    "Schritt 6: Gezieltes Selbststudium und Recherche außerhalb oder in Stillarbeitsphasen.",
+    "Schritt 7: Ergebnisse zusammentragen, kritisch prüfen und auf den Ausgangsfall anwenden."
   ],
   "kernkomponente": [
     {
@@ -99,33 +132,10 @@
       "name": "Gemeinsame fachliche Synthese und Rückbindung an den Fall (Schritt 7)"
     }
   ],
-  "dauerMin": 120,
-  "dauerMax": 270,
-  "problem": "Abstrakte Theorien bleiben träges Wissen, wenn sie ohne authentischen Problemkontext vermittelt werden.",
-  "durchfuehrung": [
-    "Schritte 1–2: Unklare Begriffe im Falltext klären und das Kernproblem definieren.",
-    "Schritte 3–4: Brainstorming zum Vorwissen und systematische Ordnung von Hypothesen.",
-    "Schritt 5: Konkrete Lernziele und Wissenslücken der Gruppe festlegen.",
-    "Schritt 6: Gezieltes Selbststudium und Recherche außerhalb oder in Stillarbeitsphasen.",
-    "Schritt 7: Ergebnisse zusammentragen, kritisch prüfen und auf den Ausgangsfall anwenden."
-  ],
   "material": [
     "Authentischer Falltext",
     "Whiteboard/Flipchart",
     "Fachquellen"
-  ],
-  "raumhinweis": "Gruppenraum",
-  "gruppeMin": 5,
-  "gruppeMax": 32,
-  "teamMin": 5,
-  "teamMax": 10,
-  "vorbereitungMin": 40,
-  "technik": "t-projektion",
-  "internet": true,
-  "kategorie": [
-    "pbl",
-    "forschend",
-    "fallarbeit"
   ],
   "qualitaetsrisiko": [
     "Ohne fachliche Qualitätssicherung in Schritt 7 können Fehlkonzepte unkorrigiert bleiben."
@@ -150,14 +160,5 @@
   "plot": {
     "x": 0.72,
     "y": 2.68
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
   }
 }

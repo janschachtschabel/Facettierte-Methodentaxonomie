@@ -1,13 +1,13 @@
 {
   "kennung": "mastery-learning-bloom",
   "name": "Mastery Learning (Zielerreichendes Lernen nach Bloom)",
-  "kurzbeschreibung": "Modulares Kurs- und Einheitenmodell mit klaren Lernzielen, formativen Diagnose-Checks sowie gezielten Korrektiv- oder Vertiefungsschleifen bis zur Beherrschung.",
   "alternativname": [
     "Zielerreichendes Lernen",
     "Bloom Mastery Learning",
     "Kompetenzorientiertes Lernen"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Modulares Kurs- und Einheitenmodell mit klaren Lernzielen, formativen Diagnose-Checks sowie gezielten Korrektiv- oder Vertiefungsschleifen bis zur Beherrschung.",
   "piktogramm": "stationen",
   "ansatz": [
     "instruktion",
@@ -16,6 +16,9 @@
   ],
   "fachbereich": [
     "uebergreifend"
+  ],
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-5"
   ],
   "reichweite": "r4",
   "lernfunktion": [
@@ -48,11 +51,6 @@
     "diff-prozess",
     "diff-inhalt"
   ],
-  "feedback": [
-    "formativ",
-    "bn-kriterial",
-    "selbstkontrolle"
-  ],
   "interaktion": [
     "einzel",
     "partner",
@@ -72,6 +70,11 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "formativ",
+    "bn-kriterial",
+    "selbstkontrolle"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -81,11 +84,31 @@
     "geblockt",
     "verschachtelt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "konzept-gesichert",
     "wissen-konsolidiert",
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 270,
+  "dauerMax": 900,
+  "gruppeMin": 1,
+  "gruppeMax": 60,
+  "vorbereitungMin": 60,
+  "raumhinweis": "Klassenraum oder Lernplattform",
+  "technik": "t-projektion",
+  "internet": false,
+  "problem": "Bei einheitlichem Unterrichtstempo kumulieren frühe Verständnislücken über ganze Kurseinheiten hinweg.",
+  "durchfuehrung": [
+    "Lernstoff in überschaubare Moduleinheiten mit transparenten Zielkriterien gliedern.",
+    "Nach jeder Einheit einen unbenoteten formativen Diagnose-Test durchführen.",
+    "Lernende unterhalb der Zielschwelle durchlaufen alternative Erklär-/Übungsmaterialien (Korrektive); Lernende oberhalb bearbeiten Vertiefungsaufgaben (Enrichment).",
+    "Zweiter paralleler Diagnose-Check bestätigt die Zielerreichung vor dem nächsten Modul."
   ],
   "kernkomponente": [
     {
@@ -97,30 +120,10 @@
       "name": "Parallele Korrektiv-Schleifen und Enrichment-Aufgaben nach Diagnose"
     }
   ],
-  "dauerMin": 270,
-  "dauerMax": 900,
-  "problem": "Bei einheitlichem Unterrichtstempo kumulieren frühe Verständnislücken über ganze Kurseinheiten hinweg.",
-  "durchfuehrung": [
-    "Lernstoff in überschaubare Moduleinheiten mit transparenten Zielkriterien gliedern.",
-    "Nach jeder Einheit einen unbenoteten formativen Diagnose-Test durchführen.",
-    "Lernende unterhalb der Zielschwelle durchlaufen alternative Erklär-/Übungsmaterialien (Korrektive); Lernende oberhalb bearbeiten Vertiefungsaufgaben (Enrichment).",
-    "Zweiter paralleler Diagnose-Check bestätigt die Zielerreichung vor dem nächsten Modul."
-  ],
   "material": [
     "Lernzielraster",
     "Formative Diagnose-Checks A/B",
     "Korrektiv- & Vertiefungsmaterial"
-  ],
-  "raumhinweis": "Klassenraum oder Lernplattform",
-  "gruppeMin": 1,
-  "gruppeMax": 60,
-  "vorbereitungMin": 60,
-  "technik": "t-projektion",
-  "internet": false,
-  "kategorie": [
-    "kursmodell",
-    "differenzierung",
-    "diagnose"
   ],
   "qualitaetsrisiko": [
     "Ohne echte alternative Zugänge in der Korrektivphase entsteht nur eintöniges Wiederholen."

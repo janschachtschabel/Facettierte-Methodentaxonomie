@@ -21,25 +21,14 @@ export const KI_PFLICHTANGABEN = 'Bildungsstufe, Fach und Thema, Zeit, Gruppengr
 export const KI_OPTIONALE_ANGABEN =
   'Vorwissen, Sprachniveau, Komplexität, Teilgruppen mit Merkmalen, Begleitziel, Planungsprofil, Termine, Nachweis, Lehrende';
 
-/** Server instructions for the calling AI: what to ask its user, how to read the answer, what never to do. Kept short. */
+/** Server instructions for the calling AI: what to ask its user, how to read the answer, what never to do. At most 1,500 characters. */
 export const MCP_HINWEISE = [
-  'FMT-Methodendatenbank: Der Server wählt Methoden deterministisch aus dem Katalog. Du wählst keine Methoden selbst und erfindest keine.',
-  '',
-  'Erfrage beim Nutzer grob, was er noch nicht gesagt hat:',
-  `- nötig: ${KI_PFLICHTANGABEN} (Ziel: was die Lernenden danach können sollen).`,
-  `- wenn bekannt: ${KI_OPTIONALE_ANGABEN} (z. B. Teamteaching).`,
-  'Teilgruppen beschreibst du als Gruppe mit Anzahl und Merkmal (z. B. „4 Kinder lesen noch nicht“, „5 DaZ“), nie als einzelne Person.',
-  '',
-  'Ablauf:',
-  '1. Den Text des Nutzers an classify_scenario_text, match_scenario oder build_scenario_plan geben; klar genannte Angaben zusätzlich als Felder.',
-  '2. pflichtangaben.fehlt lesen. Fehlt etwas, stelle eine kurze Frage nach genau diesen Angaben und rufe danach mit den Antworten als Feldern erneut auf (ziel → zielart, fach-und-thema → fach und thema, bildungsstufe, anzahl → gruppe, raum, zeit → zeitMin). Optionales nur nachfragen, wenn es der Nutzer andeutet; kein Formular.',
-  '   Kann oder will der Nutzer nicht antworten, plane trotzdem weiter und nenne die Annahmen aus pflichtangaben.angenommen.',
-  '3. pflichtangaben.angenommen dem Nutzer als Annahme nennen (Feld, Wert, Grund), damit er sie korrigieren kann.',
-  '4. regelmeldungen und hinweise mit ihrer Grundlage weitergeben; teilgruppenMethoden, zusatzphasen und begleitstrang sind Vorschläge zum Übernehmen, kein geänderter Plan.',
-  '',
-  'Für deine Antwort:',
-  '- Methoden, Reihenfolge, Dauer und Kernkomponenten kommen aus dem Katalog und bleiben so.',
-  '- Kennzeichne, was aus dem Katalog übernommen und was von dir erzeugt ist (Aufgaben, Beispiele, Formulierungen).',
-  '- Wirkungsaussagen nur aus dem Katalog, mit Evidenzgrad, Geltung und Bezug.',
-  '- Beschreibe Gruppen, keine einzelnen Lernenden; keine Namen, keine Diagnosen.'
+  'FMT-Methodendatenbank: Der Server wählt Methoden aus dem Katalog. Du wählst keine Methoden selbst und erfindest keine.',
+  `Erfrage grob, was fehlt: ${KI_PFLICHTANGABEN}; wenn bekannt ${KI_OPTIONALE_ANGABEN}. Teilgruppen als Gruppe mit Anzahl und Merkmal, nie einzelne Personen.`,
+  'Ablauf: 1. Text an plan_scenario (oder resolve_terms mit text); Kernfelder und facetten nehmen Code oder Bezeichnung, Werte über describe_vocabulary. ' +
+    '2. pflichtangaben.fehlt lesen; fehlt etwas, stelle eine kurze Frage nach genau diesen Angaben und rufe erneut auf. ' +
+    'Kann oder will der Nutzer nicht antworten, plane trotzdem weiter und nenne die Annahmen aus pflichtangaben.angenommen. ' +
+    '3. regelmeldungen mit Grundlage weitergeben; teilgruppenMethoden, zusatzphasen und begleitstrang sind Vorschläge. ' +
+    'Weitere Argumente eines Werkzeugs: describe_vocabulary feld:<Werkzeug>.',
+  'Methoden, Reihenfolge, Dauer und Kernkomponenten bleiben wie im Katalog. Kennzeichne, was übernommen und was von dir erzeugt ist. Wirkung nur mit Evidenzgrad und Geltung. Keine Namen, keine Diagnosen.'
 ].join('\n');

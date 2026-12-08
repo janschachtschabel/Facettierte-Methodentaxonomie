@@ -13,13 +13,17 @@
       "types": "./dist/src/load-data.d.ts",
       "import": "./dist/src/load-data.js"
     },
-    "./fmt3-laden": {
-      "types": "./dist/src/fmt3/laden.d.ts",
-      "import": "./dist/src/fmt3/laden.js"
+    "./suchkern-laden": {
+      "types": "./dist/src/suchkern/laden.d.ts",
+      "import": "./dist/src/suchkern/laden.js"
     },
-    "./fmt3-suche-laden": {
-      "types": "./dist/src/fmt3/suche-laden.d.ts",
-      "import": "./dist/src/fmt3/suche-laden.js"
+    "./fmt4-laden": {
+      "types": "./dist/src/fmt4/laden.d.ts",
+      "import": "./dist/src/fmt4/laden.js"
+    },
+    "./suchkern-suche-laden": {
+      "types": "./dist/src/suchkern/suche-laden.d.ts",
+      "import": "./dist/src/suchkern/suche-laden.js"
     }
   },
   "scripts": {

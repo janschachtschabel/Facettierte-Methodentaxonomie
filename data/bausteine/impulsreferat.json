@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "impulsreferat",
   "name": "Impulsreferat (Kurzinput)",
-  "kurzbeschreibung": "Knapper, zugespitzter Kurzvortrag von maximal 5 bis 10 Minuten als thematischer Anstoß für anschließende Eigenarbeit oder Diskussion.",
   "alternativname": [
     "Kurzinput",
     "Mini-Lecture",
     "Theseninput"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Knapper, zugespitzter Kurzvortrag von maximal 5 bis 10 Minuten als thematischer Anstoß für anschließende Eigenarbeit oder Diskussion.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion"
@@ -15,18 +15,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Referat (Vortrag)",
-      "url": "https://de.wikipedia.org/wiki/Referat_(Vortrag)",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
-      "url": "https://www.bpb.de/lernen/",
-      "quelltyp": "institution"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-1"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -54,9 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "verzoegert"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet"
   ],
@@ -73,6 +60,9 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "verzoegert"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -82,10 +72,39 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "erstwissen-ungesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Ein abstraktes Impulsreferat überfordert die Aufmerksamkeitsspanne und Hörverstehensroutine in der Grundschule.",
+      "grundlage": "S"
+    }
+  },
+  "kanal": [
+    "auditiv"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 12,
+  "gruppeMin": 4,
+  "gruppeMax": 300,
+  "vorbereitungMin": 20,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Eine Gruppe braucht einen gemeinsamen fachlichen Startpunkt, ohne die Unterrichtszeit mit einem langen Vortrag zu füllen.",
+  "durchfuehrung": [
+    "Zentrale Leitfrage oder These an den Anfang stellen",
+    "Kernbegriffe oder Daten knapp präsentieren",
+    "Direkt in Arbeitsauftrag oder Austausch überleiten"
   ],
   "kernkomponente": [
     {
@@ -97,27 +116,11 @@
       "name": "Zuspitzung auf eine Leitfrage oder These"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 12,
-  "problem": "Eine Gruppe braucht einen gemeinsamen fachlichen Startpunkt, ohne die Unterrichtszeit mit einem langen Vortrag zu füllen.",
-  "durchfuehrung": [
-    "Zentrale Leitfrage oder These an den Anfang stellen",
-    "Kernbegriffe oder Daten knapp präsentieren",
-    "Direkt in Arbeitsauftrag oder Austausch überleiten"
-  ],
   "material": [
     "1–3 Kernfolien oder Tafelbild"
   ],
-  "gruppeMin": 4,
-  "gruppeMax": 300,
-  "vorbereitungMin": 20,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Schüler-Impulsreferat als Diskussionsauftakt"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-1"
   ],
   "hinweis": "Immer mit einer aktivierenden Folgephase verbinden.",
   "qualitaetsrisiko": [
@@ -131,17 +134,21 @@
       "geltung": "Allgemeindidaktische Praxisempfehlung, keine isolierte Meta-Analyse"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Referat (Vortrag)",
+      "url": "https://de.wikipedia.org/wiki/Referat_(Vortrag)",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
+      "url": "https://www.bpb.de/lernen/",
+      "quelltyp": "institution"
+    }
+  ],
   "plot": {
     "x": 0.88,
     "y": 0.55
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Ein abstraktes Impulsreferat überfordert die Aufmerksamkeitsspanne und Hörverstehensroutine in der Grundschule.",
-      "grundlage": "S"
-    }
   }
 }

@@ -1,7 +1,12 @@
 {
   "kennung": "godly-play",
   "name": "Godly Play (Bodenbild-Erzählung & Ergründungsgespräch)",
+  "alternativname": [
+    "Bodenbild-Methode",
+    "Kett- / Godly-Play-Erzählung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ruhige, haptische Erzählung mit einfachen Bodenbild-Figuren, gefolgt von offenen „Ich frage mich…“-Impulsen und freier kreativer Antwortphase.",
   "piktogramm": "reflexion",
   "ansatz": [
     "spiel-simulation",
@@ -13,36 +18,11 @@
   "faecher": [
     "520"
   ],
-  "kurzbeschreibung": "Ruhige, haptische Erzählung mit einfachen Bodenbild-Figuren, gefolgt von offenen „Ich frage mich…“-Impulsen und freier kreativer Antwortphase.",
-  "alternativname": [
-    "Bodenbild-Methode",
-    "Kett- / Godly-Play-Erzählung"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 35,
-  "dauerMax": 55,
-  "problem": "Sinn-, Ethik- und Religionsthemen verlangen Raum für eigene Deutungen statt vorgefertigter Moralformeln.",
-  "durchfuehrung": [
-    "Geschichte langsam mit haptischen Bodenbild-Materialien erzählen",
-    "Offenes Ergründungsgespräch („Ich frage mich, welcher Teil am wichtigsten ist…“)",
-    "Kreative Antwortphase mit frei gewählten Materialien",
-    "Gemeinsamer ruhiger Abschluss"
-  ],
-  "material": [
-    "Bodenbild-Materialien",
-    "Kreativmaterial"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 6,
-  "gruppeMax": 25,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 20,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "metakognition"
@@ -70,14 +50,6 @@
     "udl",
     "diff-produkt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "einzel"
@@ -95,10 +67,63 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "einstellungen",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek1",
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Sekundarstufe wirkt sie kindlich.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 35,
+  "dauerMax": 55,
+  "gruppeMin": 6,
+  "gruppeMax": 25,
+  "vorbereitungMin": 20,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Sinn-, Ethik- und Religionsthemen verlangen Raum für eigene Deutungen statt vorgefertigter Moralformeln.",
+  "durchfuehrung": [
+    "Geschichte langsam mit haptischen Bodenbild-Materialien erzählen",
+    "Offenes Ergründungsgespräch („Ich frage mich, welcher Teil am wichtigsten ist…“)",
+    "Kreative Antwortphase mit frei gewählten Materialien",
+    "Gemeinsamer ruhiger Abschluss"
   ],
   "kernkomponente": [
     {
@@ -106,10 +131,15 @@
       "name": "Echte offene Ergründungsfragen ohne Richtig/Falsch-Zwang"
     }
   ],
+  "material": [
+    "Bodenbild-Materialien",
+    "Kreativmaterial"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Belehrende Deutung durch die Leitung zerstört die Offenheit"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -130,30 +160,5 @@
   "plot": {
     "x": 0.45,
     "y": 2.24
-  },
-  "aufgabe": [
-    "konzepte",
-    "einstellungen",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "sek1",
-    "sek2",
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Sekundarstufe wirkt sie kindlich.",
-      "grundlage": "S"
-    }
   }
 }

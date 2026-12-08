@@ -14,6 +14,8 @@ export * from './semantic.js';
 export { createMentionDetector } from './mentions.js';
 export type { FmtMentionDetector, MethodMention } from './mentions.js';
 export { extractSubjectAndTopic } from './thema.js';
+export { createBegriffsaufloesung } from './begriffe.js';
+export type { Aufloesung, Begriff, Begriffsaufloesung, Kandidat } from './begriffe.js';
 export { liesBegleitziele } from './begleitziel.js';
 export { liesTypisierung, TYP_LESEN_HINWEIS } from './typLesen.js';
 export type { GeleseneTypisierung } from './typLesen.js';
@@ -25,6 +27,9 @@ export * from './gruppe.js';
 export { raumBietet, raumFehlt, nutztRaum, schriftFehlt, setztKiEin, ungedeckterBedarf, mehrTechnikAls } from './bedarf.js';
 export type { BedarfLuecke } from './bedarf.js';
 export * from './zielart.js';
+export * from './niveau.js';
+export { explainSoftScore, softScore, SOFT_WEIGHTS } from './ranking.js';
+export type { SoftScoreParts, SoftScoreTrace } from './ranking.js';
 export { baueSituation } from './situation.js';
 export type { Situation, Annahme, Pflichtangabe } from './situation.js';
 export * from './raster.js';
@@ -62,5 +67,6 @@ export {
 export type { AlternativenKontext, AlternativenPruefung, GepruefteAlternative, KandidatAusschluss, TeilgruppenAlternative } from './alternativen.js';
 export { KI_OPTIONALE_ANGABEN, KI_PFLICHTANGABEN, MCP_HINWEISE, PFLICHTANGABEN_NAMEN } from './kiHinweise.js';
 // FMT 3.0 als Namensraum: der Name Merkmal ist im Bestand für das W-Raster aus 2.0 vergeben.
-export * as fmt3 from './fmt3/index.js';
+export * as suchkern from './suchkern/index.js';
+export * as fmt4 from './fmt4/index.js';
 export * from './ablaufpruefung.js';

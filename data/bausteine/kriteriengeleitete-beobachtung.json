@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "kriteriengeleitete-beobachtung",
   "name": "Kriteriengeleitete Beobachtung",
-  "kurzbeschreibung": "Lernende beobachten ein Objekt oder einen Vorgang nach vorab festgelegten Kriterien, halten die Beobachtungen fest und trennen sie von der Deutung, um belastbare Befunde zu einer Frage zu gewinnen.",
   "alternativname": [
     "Beobachtung",
     "Langzeitbeobachtung"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende beobachten ein Objekt oder einen Vorgang nach vorab festgelegten Kriterien, halten die Beobachtungen fest und trennen sie von der Deutung, um belastbare Befunde zu einer Frage zu gewinnen.",
   "piktogramm": "forschen",
   "ansatz": [
     "forschend"
@@ -14,21 +14,9 @@
   "fachbereich": [
     "nawi-technik"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Beobachtung",
-      "url": "https://de.wikipedia.org/wiki/Beobachtung",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Wellnitz & Mayer (2013): Erkenntnismethoden in der Biologie. Entwicklung und Evaluation eines Kompetenzmodells. Zeitschrift für Didaktik der Naturwissenschaften 19",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Kohlhauf, Rutke & Neuhaus (2011): Influence of Previous Knowledge, Language Skills and Domain-specific Interest on Observation Competency. Journal of Science Education and Technology 20",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -56,11 +44,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "aufgabenebene"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -78,6 +61,11 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "aufgabenebene"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -85,12 +73,35 @@
     "afb2",
     "authentisch"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "problem-vor-instruktion"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "erstwissen-ungesichert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 30,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende sehen ohne Auftrag das Auffällige statt des fachlich Wichtigen und vermischen, was sie wahrnehmen, mit dem, was sie vermuten.",
+  "durchfuehrung": [
+    "Beobachtungsfrage klären und Kriterien festlegen",
+    "Objekt oder Vorgang ohne Eingriff nach den Kriterien beobachten",
+    "Beobachtungen als Zeichnung, Tabelle oder Text festhalten",
+    "Protokolle vergleichen und Beobachtung von Deutung trennen",
+    "Befunde auf die Frage beziehen und deuten"
   ],
   "kernkomponente": [
     {
@@ -110,26 +121,22 @@
       "name": "Trennung von Beobachtung und Deutung"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 45,
-  "problem": "Lernende sehen ohne Auftrag das Auffällige statt des fachlich Wichtigen und vermischen, was sie wahrnehmen, mit dem, was sie vermuten.",
-  "durchfuehrung": [
-    "Beobachtungsfrage klären und Kriterien festlegen",
-    "Objekt oder Vorgang ohne Eingriff nach den Kriterien beobachten",
-    "Beobachtungen als Zeichnung, Tabelle oder Text festhalten",
-    "Protokolle vergleichen und Beobachtung von Deutung trennen",
-    "Befunde auf die Frage beziehen und deuten"
-  ],
   "material": [
     "Beobachtungsobjekt oder Vorgang (Original, Präparat oder Video)",
     "Beobachtungsbogen mit Kriterien",
     "Bei Bedarf Lupe, Fernglas, Mikroskop oder Stoppuhr"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
+  "variante": [
+    "Langzeitbeobachtung über Tage oder Wochen mit festen Beobachtungszeiten, etwa Pflanzenwachstum, Wetter oder Mondphasen",
+    "Kriterien gemeinsam aus der Frage entwickeln statt vorgeben",
+    "Vergleichende Beobachtung zweier Objekte"
+  ],
+  "hinweis": "Anders als im Experiment wird nicht in den Vorgang eingegriffen. Gemeint ist das Beobachten eines Fachgegenstands durch Lernende, nicht die Beobachtung von Lernenden mit einem Beobachtungsbogen.",
+  "qualitaetsrisiko": [
+    "Ungerichtetes Anschauen ohne Frage und Kriterien",
+    "Deutungen stehen als Beobachtung im Protokoll",
+    "Zu viele Kriterien auf einmal überfordern die Wahrnehmung"
+  ],
   "evidenz": [
     {
       "grad": "C",
@@ -139,23 +146,24 @@
       "geltung": "Biologieunterricht und frühe naturwissenschaftliche Bildung, deutschsprachiger Raum"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Beobachtung",
+      "url": "https://de.wikipedia.org/wiki/Beobachtung",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wellnitz & Mayer (2013): Erkenntnismethoden in der Biologie. Entwicklung und Evaluation eines Kompetenzmodells. Zeitschrift für Didaktik der Naturwissenschaften 19",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Kohlhauf, Rutke & Neuhaus (2011): Influence of Previous Knowledge, Language Skills and Domain-specific Interest on Observation Competency. Journal of Science Education and Technology 20",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.55,
     "y": 1.95
-  },
-  "qualitaetsrisiko": [
-    "Ungerichtetes Anschauen ohne Frage und Kriterien",
-    "Deutungen stehen als Beobachtung im Protokoll",
-    "Zu viele Kriterien auf einmal überfordern die Wahrnehmung"
-  ],
-  "hinweis": "Anders als im Experiment wird nicht in den Vorgang eingegriffen. Gemeint ist das Beobachten eines Fachgegenstands durch Lernende, nicht die Beobachtung von Lernenden mit einem Beobachtungsbogen.",
-  "variante": [
-    "Langzeitbeobachtung über Tage oder Wochen mit festen Beobachtungszeiten, etwa Pflanzenwachstum, Wetter oder Mondphasen",
-    "Kriterien gemeinsam aus der Frage entwickeln statt vorgeben",
-    "Vergleichende Beobachtung zweier Objekte"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4"
-  ]
+  }
 }

@@ -1,5 +1,5 @@
 /*
- * Szenario-Baukasten, Richtung „Zeitleiste“ (Paket 7). Vorlage: docs/fmt3/ui/prototyp-baukasten.html (?v=3).
+ * Szenario-Baukasten, Richtung „Zeitleiste“ (Paket 7). Vorlage: docs/suchkern/ui/prototyp-baukasten.html (?v=3).
  * Ein System: eine Knopfart in zwei Ausprägungen (ein gefüllter Hauptknopf je Ansicht, sonst Umriss), eine Kartenart,
  * Radius 8, Abstände 4/8/12/16/24/32/48/64. Hervorhebung über Kontrast, nicht über Farbflächen. Höchstens zwei Ebenen.
  * Bewegung: Druck scale(.97), Zuschalten einer Spur 200 ms ease-out (opacity/transform), nichts animiert Höhe,
@@ -525,10 +525,10 @@ textarea.bk-feld {
   gap: var(--s5);
   min-width: 0;
 }
-.bk-einstieg-seite .fmt3-bk-schritt1 {
+.bk-einstieg-seite .suchkern-bk-schritt1 {
   margin: 0;
 }
-.bk-einstieg-seite .fmt3-bk-felder {
+.bk-einstieg-seite .suchkern-bk-felder {
   grid-template-columns: 1fr;
 }
 .bk-einstieg-raum {

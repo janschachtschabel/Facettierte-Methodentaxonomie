@@ -1,7 +1,12 @@
 {
   "kennung": "nominal-group-technique",
   "name": "Nominal-Group-Technique (NGT)",
+  "alternativname": [
+    "Nominale Gruppentechnik",
+    "NGT-Priorisierung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Strukturiertes Gruppenverfahren: Stille Einzelideen, reihum Sammeln ohne Diskussion, Klären und anschließendes gewichtetes Punktevoting.",
   "piktogramm": "diskurs",
   "ansatz": [
     "diskurs",
@@ -10,39 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "wandflaeche"
-  ],
-  "kurzbeschreibung": "Strukturiertes Gruppenverfahren: Stille Einzelideen, reihum Sammeln ohne Diskussion, Klären und anschließendes gewichtetes Punktevoting.",
-  "alternativname": [
-    "Nominale Gruppentechnik",
-    "NGT-Priorisierung"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 40,
-  "problem": "Dominante Vielredner verzerren Gruppendiskussionen und verhindern ausgewogene Priorisierungen.",
-  "durchfuehrung": [
-    "5 Minuten stille Einzelarbeit zur Fragestellung",
-    "Reihum nennt jede Person je eine Idee (ohne Bewertung)",
-    "Verständnisfragen klären und Dopplungen zusammenfassen",
-    "Geheime oder offene Punktvergabe zur Priorisierung"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 5,
-  "gruppeMax": 25,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "orientierung",
     "problemloesen"
@@ -67,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "kleingruppe-kooperativ"
@@ -90,10 +59,65 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "problem-erschlossen"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "anlass": [
+    "kreativ"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 40,
+  "gruppeMin": 5,
+  "gruppeMax": 25,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Dominante Vielredner verzerren Gruppendiskussionen und verhindern ausgewogene Priorisierungen.",
+  "durchfuehrung": [
+    "5 Minuten stille Einzelarbeit zur Fragestellung",
+    "Reihum nennt jede Person je eine Idee (ohne Bewertung)",
+    "Verständnisfragen klären und Dopplungen zusammenfassen",
+    "Geheime oder offene Punktvergabe zur Priorisierung"
   ],
   "kernkomponente": [
     {
@@ -105,10 +129,15 @@
       "name": "Strukturierte, gleichberechtigte Priorisierung"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Vorzeitiges Ausdiskutieren während der Sammelrunde"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -129,25 +158,5 @@
   "plot": {
     "x": 0.42,
     "y": 2.46
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
   }
 }

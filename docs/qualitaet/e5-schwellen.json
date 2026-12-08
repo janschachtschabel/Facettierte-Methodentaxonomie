@@ -3,7 +3,7 @@
   "stufe": 294,
   "fach": 292,
   "zeit": 297,
-  "fehlbesetzt": 132,
+  "fehlbesetzt": 124,
   "experiment": 15,
   "sprechen": 15,
   "sicherheit": 22,
@@ -26,10 +26,10 @@
    "abstand": 0.01,
    "satzweise": true
   },
-  "vorwissen": {
-   "score": 0.84,
+  "komplexitaet": {
+   "score": 0.86,
    "abstand": 0.01,
-   "satzweise": false
+   "satzweise": true
   },
   "fachbereich": {
    "score": 0.84,
@@ -41,25 +41,45 @@
    "abstand": 0.01,
    "satzweise": true
   },
-  "raum": {
-   "score": 0.84,
-   "abstand": 0.01,
-   "satzweise": true
-  },
   "handlung": {
    "score": 0.84,
    "abstand": 0.01,
    "satzweise": true
+  },
+  "weltbezug": {
+   "score": 0.84,
+   "abstand": 0.01,
+   "satzweise": true
+  },
+  "repraesentation": {
+   "score": 0.84,
+   "abstand": 0.01,
+   "satzweise": true
+  },
+  "feedback": {
+   "score": 0.84,
+   "abstand": 0.01,
+   "satzweise": true
+  },
+  "rolle": {
+   "score": 0.84,
+   "abstand": 0.01,
+   "satzweise": true
+  },
+  "lernzielniveau": {
+   "score": 0.84,
+   "abstand": 0.01,
+   "satzweise": false
   }
  },
  "zusammen": {
   "stufe": 294,
   "fach": 292,
   "zeit": 297,
-  "fehlbesetzt": 112,
+  "fehlbesetzt": 96,
   "experiment": 15,
   "sprechen": 15,
-  "sicherheit": 23,
+  "sicherheit": 22,
   "ohneSchrift": 5,
   "stufenverstoesse": 0
  },
@@ -82,7 +102,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 129,
+    "fehlbesetzt": 121,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -105,7 +125,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -127,7 +147,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -157,7 +177,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 129,
+    "fehlbesetzt": 121,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -180,7 +200,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 131,
+    "fehlbesetzt": 123,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -202,7 +222,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -228,7 +248,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -253,7 +273,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -281,7 +301,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -306,7 +326,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -328,7 +348,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -352,7 +372,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -374,7 +394,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -398,7 +418,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 125,
     "experiment": 15,
     "sprechen": 14,
     "sicherheit": 22,
@@ -420,7 +440,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -445,7 +465,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 128,
+    "fehlbesetzt": 121,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -467,7 +487,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -492,7 +512,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 127,
+    "fehlbesetzt": 119,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -517,7 +537,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -539,7 +559,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -564,7 +584,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 128,
+    "fehlbesetzt": 121,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -588,7 +608,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 131,
+    "fehlbesetzt": 123,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -610,7 +630,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -635,7 +655,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -657,7 +677,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -683,7 +703,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -708,7 +728,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -731,7 +751,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -754,7 +774,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 116,
+    "fehlbesetzt": 109,
     "experiment": 6,
     "sprechen": 15,
     "sicherheit": 22,
@@ -776,7 +796,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 12,
     "sprechen": 15,
     "sicherheit": 22,
@@ -800,7 +820,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 123,
+    "fehlbesetzt": 115,
     "experiment": 10,
     "sprechen": 15,
     "sicherheit": 21,
@@ -824,7 +844,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 131,
+    "fehlbesetzt": 123,
     "experiment": 13,
     "sprechen": 15,
     "sicherheit": 22,
@@ -848,7 +868,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 131,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -872,7 +892,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 125,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -896,7 +916,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 133,
+    "fehlbesetzt": 125,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -919,7 +939,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -942,7 +962,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 125,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -966,7 +986,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -989,7 +1009,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 123,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1012,7 +1032,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1037,7 +1057,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1060,7 +1080,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1084,7 +1104,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1108,7 +1128,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1131,7 +1151,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1155,7 +1175,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 131,
+    "fehlbesetzt": 123,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1177,7 +1197,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1202,7 +1222,7 @@
     "stufe": 291,
     "fach": 292,
     "zeit": 294,
-    "fehlbesetzt": 128,
+    "fehlbesetzt": 120,
     "experiment": 15,
     "sprechen": 14,
     "sicherheit": 22,
@@ -1224,7 +1244,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1249,7 +1269,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1272,7 +1292,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1298,7 +1318,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1324,7 +1344,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1346,7 +1366,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1370,7 +1390,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1394,7 +1414,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1418,7 +1438,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 133,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1442,7 +1462,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 131,
+    "fehlbesetzt": 123,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1469,7 +1489,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 23,
@@ -1491,7 +1511,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1521,7 +1541,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 131,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 23,
@@ -1543,7 +1563,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1565,7 +1585,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1591,7 +1611,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1618,7 +1638,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1643,7 +1663,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1665,7 +1685,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1687,7 +1707,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1711,7 +1731,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1733,7 +1753,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1758,7 +1778,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1781,7 +1801,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1803,7 +1823,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1834,7 +1854,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 129,
+    "fehlbesetzt": 121,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1860,7 +1880,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 132,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1896,7 +1916,7 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 127,
+    "fehlbesetzt": 119,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,
@@ -1926,7 +1946,685 @@
     "stufe": 294,
     "fach": 292,
     "zeit": 297,
-    "fehlbesetzt": 129,
+    "fehlbesetzt": 121,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "weltbezug",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": false
+   },
+   "gefuellt": {
+    "gesellschaft": 2
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "weltbezug",
+   "schwelle": {
+    "score": 0.86,
+    "abstand": 0.01,
+    "satzweise": false
+   },
+   "gefuellt": {
+    "gesellschaft": 2
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "weltbezug",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "andere": 33,
+    "gegenstand": 9,
+    "selbst": 3,
+    "gesellschaft": 3
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 122,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "weltbezug",
+   "schwelle": {
+    "score": 0.86,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "andere": 5,
+    "gegenstand": 3,
+    "gesellschaft": 2
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "weltbezug",
+   "schwelle": {
+    "score": 0.88,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "gegenstand": 1,
+    "gesellschaft": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "repraesentation",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": false
+   },
+   "gefuellt": {
+    "symbolisch": 3,
+    "enaktiv": 9
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "repraesentation",
+   "schwelle": {
+    "score": 0.86,
+    "abstand": 0.01,
+    "satzweise": false
+   },
+   "gefuellt": {
+    "enaktiv": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "repraesentation",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "enaktiv": 117,
+    "ikonisch": 1,
+    "symbolisch": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 119,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "repraesentation",
+   "schwelle": {
+    "score": 0.86,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "enaktiv": 26
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 123,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "feedback",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": false
+   },
+   "gefuellt": {
+    "diagnostisch": 1,
+    "bn-sozial": 4,
+    "fb-elaboriert": 2,
+    "aufgabenebene": 1,
+    "fb-lehrkraft": 1,
+    "formativ": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 126,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "feedback",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "verzoegert": 11,
+    "unmittelbar": 5,
+    "aufgabenebene": 10,
+    "system": 3,
+    "bn-sozial": 6,
+    "diagnostisch": 4,
+    "summativ": 3,
+    "fb-lehrkraft": 5,
+    "fb-elaboriert": 1,
+    "peer": 1,
+    "formativ": 2
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 120,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "feedback",
+   "schwelle": {
+    "score": 0.86,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "unmittelbar": 1,
+    "aufgabenebene": 6,
+    "verzoegert": 6,
+    "system": 2,
+    "bn-sozial": 4,
+    "summativ": 1,
+    "fb-lehrkraft": 4,
+    "diagnostisch": 1,
+    "peer": 1,
+    "formativ": 2
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 123,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "feedback",
+   "schwelle": {
+    "score": 0.88,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "bn-sozial": 1,
+    "aufgabenebene": 1,
+    "peer": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "sequenz",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": false
+   },
+   "gefuellt": {
+    "massiert": 1,
+    "verteilt": 1,
+    "verschachtelt": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "sequenz",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "verschachtelt": 3,
+    "massiert": 4,
+    "verteilt": 14,
+    "geblockt": 6
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "sequenz",
+   "schwelle": {
+    "score": 0.86,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "geblockt": 2,
+    "massiert": 2,
+    "verteilt": 3
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "rolle",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": false
+   },
+   "gefuellt": {
+    "simulationsrolle": 7,
+    "belehrbarer-agent": 2,
+    "antwortgeber": 5,
+    "werkzeug": 1,
+    "coach": 1,
+    "instrukteur": 2,
+    "feedbackgeber": 2,
+    "tutor": 1,
+    "moderator": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "rolle",
+   "schwelle": {
+    "score": 0.86,
+    "abstand": 0.01,
+    "satzweise": false
+   },
+   "gefuellt": {
+    "simulationsrolle": 2
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "rolle",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "ko-lernende": 13,
+    "ki-keine": 12,
+    "instrukteur": 55,
+    "antwortgeber": 6,
+    "feedbackgeber": 1,
+    "simulationsrolle": 6,
+    "werkzeug": 2,
+    "tutor": 1,
+    "belehrbarer-agent": 2,
+    "moderator": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 123,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "rolle",
+   "schwelle": {
+    "score": 0.86,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "ki-keine": 8,
+    "ko-lernende": 3,
+    "simulationsrolle": 4,
+    "instrukteur": 4
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "rolle",
+   "schwelle": {
+    "score": 0.88,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "ki-keine": 5,
+    "ko-lernende": 1,
+    "simulationsrolle": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "lernzielniveau",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": false
+   },
+   "gefuellt": {
+    "anwenden": 1,
+    "erschaffen": 6,
+    "bewerten": 3,
+    "erinnern": 1,
+    "analysieren": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 123,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "lernzielniveau",
+   "schwelle": {
+    "score": 0.86,
+    "abstand": 0.01,
+    "satzweise": false
+   },
+   "gefuellt": {
+    "erschaffen": 2
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "lernzielniveau",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "verstehen": 3,
+    "anwenden": 12,
+    "analysieren": 5,
+    "erschaffen": 10,
+    "bewerten": 4,
+    "erinnern": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 125,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "lernzielniveau",
+   "schwelle": {
+    "score": 0.86,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "anwenden": 6,
+    "analysieren": 3,
+    "verstehen": 2,
+    "erschaffen": 3,
+    "bewerten": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "lernzielniveau",
+   "schwelle": {
+    "score": 0.88,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "verstehen": 1,
+    "erschaffen": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
+    "experiment": 15,
+    "sprechen": 15,
+    "sicherheit": 22,
+    "ohneSchrift": 5,
+    "stufenverstoesse": 0
+   }
+  },
+  {
+   "feld": "dqr",
+   "schwelle": {
+    "score": 0.84,
+    "abstand": 0.01,
+    "satzweise": true
+   },
+   "gefuellt": {
+    "dqr-4": 3,
+    "dqr-3": 5,
+    "dqr-1": 2,
+    "dqr-2": 1,
+    "dqr-7": 1,
+    "dqr-5": 2,
+    "dqr-6": 1
+   },
+   "ergebnis": {
+    "stufe": 294,
+    "fach": 292,
+    "zeit": 297,
+    "fehlbesetzt": 124,
     "experiment": 15,
     "sprechen": 15,
     "sicherheit": 22,

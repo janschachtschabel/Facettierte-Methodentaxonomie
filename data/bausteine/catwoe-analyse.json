@@ -1,7 +1,12 @@
 {
   "kennung": "catwoe-analyse",
   "name": "CATWOE-Perspektivenanalyse",
+  "alternativname": [
+    "CATWOE-Methode",
+    "Soft-Systems-Analyse"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Strukturierte Systemanalyse aus sechs Blickwinkeln (Customers, Actors, Transformation, Weltanschauung, Owners, Environmental constraints).",
   "piktogramm": "forschen",
   "ansatz": [
     "kreativ",
@@ -11,42 +16,11 @@
     "beruf-praxis",
     "gesellschaft"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Strukturierte Systemanalyse aus sechs Blickwinkeln (Customers, Actors, Transformation, Weltanschauung, Owners, Environmental constraints).",
-  "alternativname": [
-    "CATWOE-Methode",
-    "Soft-Systems-Analyse"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 25,
-  "dauerMax": 45,
-  "problem": "Komplexe gesellschaftliche oder betriebliche Problemstellungen werden oft eindimensional betrachtet.",
-  "durchfuehrung": [
-    "Ausgangssituation kurz beschreiben",
-    "Alle sechs CATWOE-Dimensionen systematisch ausfüllen",
-    "Zielkonflikte zwischen Akteuren und Weltanschauungen herausarbeiten",
-    "Tragfähige Problemdefinition formulieren"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "problemloesen"
@@ -72,14 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -94,11 +60,67 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "konzept-gesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 25,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Komplexe gesellschaftliche oder betriebliche Problemstellungen werden oft eindimensional betrachtet.",
+  "durchfuehrung": [
+    "Ausgangssituation kurz beschreiben",
+    "Alle sechs CATWOE-Dimensionen systematisch ausfüllen",
+    "Zielkonflikte zwischen Akteuren und Weltanschauungen herausarbeiten",
+    "Tragfähige Problemdefinition formulieren"
   ],
   "kernkomponente": [
     {
@@ -106,10 +128,15 @@
       "name": "Vollständige Betrachtung aller 6 Stakeholder-Dimensionen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Hohe Begriffsabstraktion verlangt gute Einführung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -130,25 +157,5 @@
   "plot": {
     "x": 0.51,
     "y": 2.38
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
   }
 }

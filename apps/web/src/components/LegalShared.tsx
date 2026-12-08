@@ -11,7 +11,7 @@ export function useContactAddress() {
   const [address, setAddress] = useState<string | null | undefined>(undefined);
   useEffect(() => {
     let alive = true;
-    fetch('/api/v1/kontakt/adresse')
+    fetch('/api/contact/address')
       .then((res) => (res.ok ? (res.json() as Promise<Address>) : Promise.reject(new Error())))
       .then((data) => {
         if (!alive) return;

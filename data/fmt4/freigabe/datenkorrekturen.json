@@ -1,0 +1,222 @@
+{
+  "hinweis": "Vorgeschlagene Korrekturen an Methodendaten. Sie wirken erst, wenn 'freigegeben' auf ein Datum gesetzt und `node scripts/fmt4/freigabe-anwenden.mjs` ausgeführt wird. Jede Korrektur nennt den Test, der danach grün wird.",
+  "korrekturen": [
+    {
+      "id": "K4-001",
+      "kennung": "teil-ganz-ueben",
+      "facette": "subject.area",
+      "hinzufuegen": [
+        "nawi-technik",
+        "beruf-praxis"
+      ],
+      "entfernen": [],
+      "begruendung": "Teil-Ganz-Lernen ist eine allgemeine Methode des motorischen Lernens und trägt auch handwerkliche Fertigkeiten (Sägen, Bohren, Löten). Mit Fachbereich nur Ästhetik/Sport wird sie im Technikunterricht als fachfremd gewertet, obwohl sie dort die passende Übungsform ist. Die Bindung an einzelne Schulfächer (faecher: Musik, Darstellendes Spiel/Tanz) entfällt aus demselben Grund.",
+      "test": "packages/fmt-core/test/ausgang.test.ts (Fälle r2-s1-technik-loeten-90, r3-ort-technik-werkstatt-90)",
+      "freigegeben": "2026-12-08",
+      "folgewirkung": "Im Werkstattfall (r3-ort-technik-werkstatt-90) rückt danach „Freispiel“ in einen Sek-I-Plan, weil „ungeeignet bei Stufe“ nur warnt. Vor der Freigabe die Engine-Regel ergänzen: stufenungeeignete Methoden nur ohne geeignete Alternative (siehe docs/fmt4/AENDERUNGEN-2.1-bis-4.0.md, offene Punkte).",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K4-001b",
+      "kennung": "teil-ganz-ueben",
+      "facette": "subject.discipline",
+      "hinzufuegen": [],
+      "entfernen": [
+        "420",
+        "12002"
+      ],
+      "begruendung": "Teil von K4-001: Teil-Ganz-Lernen ist nicht an einzelne Schulfächer gebunden.",
+      "test": "packages/fmt-core/test/ausgang.test.ts (Fälle r2-s1-technik-loeten-90, r3-ort-technik-werkstatt-90)",
+      "freigegeben": "2026-12-08",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K4-002",
+      "kennung": "fishbowl",
+      "facette": "requirements.space",
+      "hinzufuegen": [],
+      "entfernen": [
+        "bewegungsflaeche"
+      ],
+      "begruendung": "Zwei Stuhlkreise brauchen freie Stellfläche, aber keine Bewegungsfläche. Mit Bewegungsfläche meldet jeder Klassenraum eine Raumlücke, obwohl die Fishbowl dort üblich ist. Die FMT-3-Referenz führt ebenfalls nur Stellfläche; die Bewegungsfläche kam erst mit der Vollauszeichnung im Branch taxonomie-vollausnutzung hinzu.",
+      "test": "packages/fmt-core/test/mentions.test.ts (ohne Warnung und ohne Raumlücke gibt es keine Meldung zum Wunsch)",
+      "freigegeben": "2026-12-07",
+      "fmt3_abweichung": {
+        "aktion": "austragen",
+        "text": "Nach K4-002 stimmt der Baustein wieder mit der FMT-3-Referenz überein (bewegungsflaeche war eine nachträgliche Ergänzung)."
+      }
+    },
+    {
+      "id": "K4-003",
+      "kennung": "dauer-intervallmethode",
+      "facette": "requirements.literacy",
+      "hinzufuegen": [],
+      "entfernen": [
+        "schreibt"
+      ],
+      "begruendung": "Der letzte Schritt lautet „Belastungsempfinden kurz notieren oder einschätzen lassen“ – Schreiben ist eine Option, keine Voraussetzung. Die Methode läuft in Sporthalle oder Außengelände ohne Schreibplatz. Die FMT-3-Referenz führt keinen Schriftbedarf; „schreibt“ kam erst mit der Vollauszeichnung hinzu.",
+      "test": "packages/fmt-core/test/fmt2-daten.test.ts (wer schreibt, braucht in keinem Fall einen Raum ohne Schreibplatz …)",
+      "freigegeben": "2026-12-07",
+      "fmt3_abweichung": {
+        "aktion": "austragen",
+        "text": "Nach K4-003 stimmt der Baustein wieder mit der FMT-3-Referenz überein (schreibt war eine nachträgliche Ergänzung)."
+      }
+    },
+    {
+      "id": "K4-004",
+      "kennung": "live-abstimmung",
+      "facette": "requirements.technology",
+      "hinzufuegen": [
+        "t-einzeln"
+      ],
+      "entfernen": [
+        "t-keine"
+      ],
+      "begruendung": "Live-Abstimmung (Audience Response, z. B. Mentimeter, Kahoot) braucht ein Gerät je Person und eine Verbindung zum Abstimmungsdienst. Die Daten führen technik t-keine und internet false; dadurch kann sie in Pläne für Räume ohne Internet geraten (bs-it-netzwerk-ohneinternet, FMT 4.1) und steht im Gutachten der 300er-Messung als fehlbesetzt (u. a. Fall 175). E7 fängt das im Code über das Signal online-werkzeug (geraetearbeit) ab; mit der Korrektur trägt die Datenlage es selbst.",
+      "test": "packages/fmt-core/test/qualitaet.test.ts (bs-it-netzwerk-ohneinternet: keine Methode mit Internet); 300er-Messung (scripts/fmt4/messung-300.mts)",
+      "freigegeben": "2026-12-07",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "Live-Abstimmung braucht ein Gerät je Person und Internet (technik t-einzeln, internet true; K4-004/K4-004b)"
+      },
+      "folgewirkung": "Ohne Gerätebedarf in der Anfrage rückt die Live-Abstimmung hinter analoge Einstiege (Rangstufe für nicht erfragte Technik). Andere Einstiege können dadurch häufiger werden (Zielkonflikt „Einstiege wechseln“). Wirkung nicht gemessen; mit K4-004b zusammen freigeben."
+    },
+    {
+      "id": "K4-004b",
+      "kennung": "live-abstimmung",
+      "facette": "requirements.internet",
+      "hinzufuegen": [
+        true
+      ],
+      "entfernen": [
+        false
+      ],
+      "begruendung": "Siehe K4-004: der Abstimmungsdienst läuft im Netz.",
+      "test": "wie K4-004",
+      "freigegeben": "2026-12-07",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-E1-01",
+      "kennung": "entry-ticket",
+      "facette": "learning_state.produces",
+      "hinzufuegen": [
+        "fehlvorstellungen-sichtbar"
+      ],
+      "entfernen": [],
+      "begruendung": "1–3 Diagnosefragen zu Stundenbeginn, die alle einzeln schriftlich beantworten; die Schnellsichtung zeigt jede individuelle Vorstellung, auch die falschen, bevor neuer Stoff kommt (Durchführung: „präzise Diagnosefragen“, „Schnellsichtung nutzen“).",
+      "test": "packages/fmt-core/test/golden.test.ts (Einstiege wechseln)",
+      "freigegeben": "2026-12-08",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
+      }
+    },
+    {
+      "id": "K41-E1-02",
+      "kennung": "kwl-methode",
+      "facette": "learning_state.produces",
+      "hinzufuegen": [
+        "fehlvorstellungen-sichtbar"
+      ],
+      "entfernen": [],
+      "begruendung": "Spalte K hält vor der Einheit fest, was die Lernenden zu wissen glauben; die Durchführung sieht ausdrücklich vor, Fehlvorstellungen in K zu markieren.",
+      "test": "packages/fmt-core/test/golden.test.ts (Einstiege wechseln)",
+      "freigegeben": "2026-12-08",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
+      }
+    },
+    {
+      "id": "K41-E1-03",
+      "kennung": "rosenshine-daily-review",
+      "facette": "learning_state.produces",
+      "hinzufuegen": [
+        "fehlvorstellungen-sichtbar"
+      ],
+      "entfernen": [],
+      "begruendung": "3–5 Kernfragen werden still schriftlich oder auf Mini-Whiteboards beantwortet und abgeglichen; „Fehlerquellen direkt klären“ ist Teil der Methode, die Antworten der ganzen Klasse sind sichtbar. Einsatzposition ist bereits Einstieg.",
+      "test": "packages/fmt-core/test/golden.test.ts (Einstiege wechseln)",
+      "freigegeben": "2026-12-08",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
+      }
+    },
+    {
+      "id": "K41-E1-04",
+      "kennung": "tps",
+      "facette": "learning_state.produces",
+      "hinzufuegen": [
+        "fehlvorstellungen-sichtbar"
+      ],
+      "entfernen": [],
+      "begruendung": "Individuelle Denkzeit mit Notiz vor dem Austausch: Jede Person legt sich auf eine eigene Erklärung fest, die im Tandem und in der Vorstellung zufällig gewählter Paare offen wird – mit einer Konzeptfrage gestellt eine Diagnose der Schülervorstellungen.",
+      "test": "packages/fmt-core/test/golden.test.ts (Einstiege wechseln)",
+      "freigegeben": "2026-12-08",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
+      }
+    },
+    {
+      "id": "K41-E1-05",
+      "kennung": "erotematik",
+      "facette": "learning_state.produces",
+      "hinzufuegen": [
+        "fehlvorstellungen-sichtbar"
+      ],
+      "entfernen": [],
+      "begruendung": "Offene Warum-Fragen mit Wartezeit, Antworten werden an andere Lernende weitergegeben statt bewertet; so äußern viele ihre eigene Erklärung, Alltagsvorstellungen werden hörbar, bevor das Zwischenfazit sie ordnet.",
+      "test": "packages/fmt-core/test/golden.test.ts (Einstiege wechseln)",
+      "freigegeben": "2026-12-08",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
+      }
+    },
+    {
+      "id": "K41-E1-06",
+      "kennung": "freihandexperiment",
+      "facette": "learning_state.produces",
+      "hinzufuegen": [
+        "fehlvorstellungen-sichtbar"
+      ],
+      "entfernen": [],
+      "begruendung": "Die Klasse beschreibt ein Alltagsphänomen und versucht es zu erklären; die Erklärungsversuche werden gesammelt und als Vermutungen festgehalten – das ist der klassische Ort, an dem naturwissenschaftliche Alltagsvorstellungen offen liegen (nur Fachbereich Naturwissenschaft/Technik).",
+      "test": "packages/fmt-core/test/golden.test.ts (Einstiege wechseln)",
+      "freigegeben": "2026-12-08",
+      "fmt3_abweichung": {
+        "aktion": "ergaenzen",
+        "text": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
+      }
+    },
+    {
+      "id": "K41-002",
+      "kennung": "vorfuehrung-rueckmeldung",
+      "facette": "subject.area",
+      "hinzufuegen": [
+        "nawi-technik"
+      ],
+      "entfernen": [],
+      "begruendung": "Folgewirkung von K4-001 (Jan, 2026-12-08): Vorführen mit Rückmeldung ist wie Teil-Ganz-Üben ein allgemeines Verfahren des Fertigkeitslernens und trägt auch handwerkliche Fertigkeiten im Technikunterricht (Sägen, Bohren). Mit Fachbereich nur Ästhetik/Beruf/Sport wird es in der Technik-Werkstatt als fachfremd gewertet.",
+      "test": "packages/fmt-core/test/ausgang.test.ts (Fall r3-ort-technik-werkstatt-90)",
+      "freigegeben": "2026-12-08",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-003",
+      "kennung": "experiment",
+      "facette": "selection.excluded_occasion",
+      "hinzufuegen": [
+        "rechnerraum"
+      ],
+      "entfernen": [],
+      "begruendung": "Jan (2026-12-08, Karte „Datenregel ergänzen“): Ein Laborexperiment passt nicht in eine Stunde im Computerraum (z. B. Netzwerk-Fehlersuche, Subnetting); Situationssignal rechnerraum.",
+      "test": "packages/fmt-core/test/qualitaet.test.ts (Fall bs-it-netzwerk-ohneinternet)",
+      "freigegeben": "2026-12-08",
+      "fmt3_abweichung": null
+    }
+  ]
+}

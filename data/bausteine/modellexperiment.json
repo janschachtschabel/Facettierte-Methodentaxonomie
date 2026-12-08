@@ -1,18 +1,12 @@
 {
   "kennung": "modellexperiment",
-  "status": "entwurf",
-  "piktogramm": "experiment",
-  "raumzeit": [
-    "praesenz",
-    "synchron"
-  ],
-  "technik": "t-keine",
-  "internet": false,
   "name": "Modellexperiment",
   "alternativname": [
     "Modellversuch"
   ],
+  "status": "entwurf",
   "kurzbeschreibung": "Lernende untersuchen einen nicht direkt zugänglichen Vorgang an einem vereinfachten Modell- oder Analogieaufbau und übertragen das Ergebnis kritisch auf das Original.",
+  "piktogramm": "experiment",
   "ansatz": [
     "forschend",
     "spiel-simulation"
@@ -20,21 +14,9 @@
   "fachbereich": [
     "nawi-technik"
   ],
-  "teamMin": 2,
-  "teamMax": 4,
-  "quellen": [
-    {
-      "titel": "Kircher, Girwidz & Häußler (Hrsg.) (2015): Physikdidaktik. Theorie und Praxis. Springer",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Sommer, Wambach-Laicher & Pfeifer (Hrsg.) (2018): Konkrete Fachdidaktik Chemie. Aulis",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Duit (1991): On the role of analogies and metaphors in learning science. Science Education 75(6)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -61,10 +43,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar"
-  ],
   "interaktion": [
     "kleingruppe-unstrukturiert",
     "plenum-lehrergeleitet"
@@ -73,10 +51,18 @@
     "enaktiv",
     "ikonisch"
   ],
+  "raumzeit": [
+    "praesenz",
+    "synchron"
+  ],
   "rolle": [
     "coach",
     "moderator",
     "ki-keine"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar"
   ],
   "aufgabe": [
     "konzepte",
@@ -88,11 +74,34 @@
     "instruktion-vor-problem",
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "erstwissen-ungesichert"
+  ],
+  "dauerMin": 25,
+  "dauerMax": 60,
+  "gruppeMin": 2,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 45,
+  "raumhinweis": "Arbeitsplätze mit Versuchsmaterial; je nach Aufbau Fachraum",
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Bei mechanischen oder chemischen Modellaufbauten Sicherheitsregeln vorab klären.",
+  "problem": "Viele Vorgänge (z. B. Treibhauseffekt, Plattentektonik, Vorgänge im Körper oder auf Teilchenebene) lassen sich im Unterricht nicht direkt untersuchen.",
+  "durchfuehrung": [
+    "Vorgang im Original und die Frage dazu klären",
+    "Modellaufbau vorstellen und in einer Tabelle zuordnen, was wofür steht",
+    "Versuch am Modellaufbau durchführen und beobachten",
+    "Ergebnis auf das Original übertragen",
+    "Grenzen prüfen: Was stimmt nicht überein, was zeigt der Aufbau nicht?"
   ],
   "kernkomponente": [
     {
@@ -112,38 +121,20 @@
       "name": "Benannt wird, was der Aufbau nicht oder falsch wiedergibt"
     }
   ],
-  "dauerMin": 25,
-  "dauerMax": 60,
-  "problem": "Viele Vorgänge (z. B. Treibhauseffekt, Plattentektonik, Vorgänge im Körper oder auf Teilchenebene) lassen sich im Unterricht nicht direkt untersuchen.",
-  "durchfuehrung": [
-    "Vorgang im Original und die Frage dazu klären",
-    "Modellaufbau vorstellen und in einer Tabelle zuordnen, was wofür steht",
-    "Versuch am Modellaufbau durchführen und beobachten",
-    "Ergebnis auf das Original übertragen",
-    "Grenzen prüfen: Was stimmt nicht überein, was zeigt der Aufbau nicht?"
-  ],
   "material": [
     "Modell- oder Analogieaufbau je Gruppe (z. B. Gläser mit Folie und Lampe für den Treibhauseffekt, geschlossener Wasserstromkreis mit Pumpe für den elektrischen Stromkreis)",
     "Zuordnungstabelle Modell und Original"
   ],
-  "raumhinweis": "Arbeitsplätze mit Versuchsmaterial; je nach Aufbau Fachraum",
-  "gruppeMin": 2,
-  "gruppeMax": 32,
-  "vorbereitungMin": 45,
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1"
+  "variante": [
+    "Als Demonstration durch die Lehrkraft",
+    "Lernende entwickeln den Modellaufbau selbst",
+    "Vergleich zweier Modellaufbauten zum selben Vorgang"
   ],
   "hinweis": "Die Zuordnungstabelle vor dem Versuch anlegen und nach dem Versuch um eine Spalte „stimmt nicht überein“ ergänzen. Ein Modellexperiment zeigt, dass eine Erklärung möglich ist; es beweist sie nicht für das Original.",
   "qualitaetsrisiko": [
     "Der Modellaufbau wird für das Original gehalten, die Übertragung bleibt unausgesprochen",
     "Der Effekt im Modell hat eine andere Ursache als im Original (z. B. unterbundene Konvektion statt Strahlungsabsorption beim Treibhausglas)",
     "Analogien erzeugen neue Fehlvorstellungen, wenn ihre Grenzen nicht besprochen werden"
-  ],
-  "variante": [
-    "Als Demonstration durch die Lehrkraft",
-    "Lernende entwickeln den Modellaufbau selbst",
-    "Vergleich zweier Modellaufbauten zum selben Vorgang"
   ],
   "evidenz": [
     {
@@ -152,6 +143,20 @@
       "befund": "Verbreitete Praxis; keine kontrollierte Studie zur Methode selbst. Analogien können Verstehen stützen, führen aber zu Fehlvorstellungen, wenn Entsprechungen und Grenzen nicht ausdrücklich geklärt werden.",
       "quelle": "Duit 1991",
       "geltung": "Naturwissenschaftlicher Unterricht; Übersichtsarbeit zu Analogien, international"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Kircher, Girwidz & Häußler (Hrsg.) (2015): Physikdidaktik. Theorie und Praxis. Springer",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Sommer, Wambach-Laicher & Pfeifer (Hrsg.) (2018): Konkrete Fachdidaktik Chemie. Aulis",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Duit (1991): On the role of analogies and metaphors in learning science. Science Education 75(6)",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

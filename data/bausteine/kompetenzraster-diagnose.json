@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "kompetenzraster-diagnose",
   "name": "Diagnosebogen & Kompetenzraster-Check",
-  "kurzbeschreibung": "Lernende schätzen ihr Können vor oder während einer Einheit anhand konkreter Kompetenzstufen ein und prüfen ihre Einschätzung an kurzen Beispielaufgaben.",
   "alternativname": [
     "Checkliste mit Diagnoseaufgaben",
     "Selbsteinschätzungsbogen",
     "Lernstandscheck"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende schätzen ihr Können vor oder während einer Einheit anhand konkreter Kompetenzstufen ein und prüfen ihre Einschätzung an kurzen Beispielaufgaben.",
   "piktogramm": "quiz",
   "ansatz": [
     "diagnose-feedback",
@@ -16,17 +16,10 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Kompetenzraster",
-      "url": "https://de.wikipedia.org/wiki/Kompetenzraster",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Panadero, Brown & Strijbos (2016): Self-assessment",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-4"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -57,14 +50,6 @@
     "diff-inhalt",
     "diff-prozess"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "diagnostisch",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -81,6 +66,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "diagnostisch",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -88,11 +81,36 @@
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
+  ],
+  "familie": [
+    "kriterienraster"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 300,
+  "vorbereitungMin": 35,
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Reine Selbsteinschätzungen sind oft ungenau; Lernende brauchen konkrete Ankeraufgaben, um ihren Übungsbedarf zu erkennen.",
+  "durchfuehrung": [
+    "Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten",
+    "Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren",
+    "Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen"
   ],
   "kernkomponente": [
     {
@@ -108,29 +126,11 @@
       "name": "Verweis auf passende Übungsmaterialien"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Reine Selbsteinschätzungen sind oft ungenau; Lernende brauchen konkrete Ankeraufgaben, um ihren Übungsbedarf zu erkennen.",
-  "durchfuehrung": [
-    "Diagnosebogen mit Kompetenzaussagen und je 1–2 Kurzaufgaben bearbeiten",
-    "Mit Lösungsblatt abgleichen und Ampelstatus je Kompetenz markieren",
-    "Passende Übungsbausteine aus Lerntheke oder Wochenplan auswählen"
-  ],
   "material": [
     "Diagnosebogen mit Musterlösung und Materialverweisen"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 300,
-  "vorbereitungMin": 35,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Online-Selbsttest mit automatischer Aufgabenempfehlung"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-4",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-4"
   ],
   "hinweis": "Die Kopplung an konkrete Aufgaben verhindert Fehleinschätzungen.",
   "qualitaetsrisiko": [
@@ -143,6 +143,18 @@
       "befund": "Kriteriengeleitete Selbsteinschätzung mit Verankerung fördert Selbstregulation und Leistung leicht bis mittel",
       "quelle": "Panadero, Brown & Strijbos 2016",
       "geltung": "Schule und Hochschule, international"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Kompetenzraster",
+      "url": "https://de.wikipedia.org/wiki/Kompetenzraster",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Panadero, Brown & Strijbos (2016): Self-assessment",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

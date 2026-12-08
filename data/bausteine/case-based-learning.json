@@ -1,13 +1,13 @@
 {
   "kennung": "case-based-learning",
   "name": "Case-Based Learning (Fallbasiertes Lernen)",
-  "kurzbeschreibung": "Strukturierte Analyse eines realitätsnahen Entscheidungs- oder Diagnosefalls mit Leitfragen, Kriterienabwägung und begründeter Lösungsempfehlung.",
   "alternativname": [
     "Fallbasiertes Lernen",
     "Harvard-Fallmethode",
     "Case Method"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Strukturierte Analyse eines realitätsnahen Entscheidungs- oder Diagnosefalls mit Leitfragen, Kriterienabwägung und begründeter Lösungsempfehlung.",
   "piktogramm": "debatte",
   "ansatz": [
     "forschend",
@@ -16,6 +16,7 @@
   "fachbereich": [
     "uebergreifend"
   ],
+  "spezialisiert": true,
   "reichweite": "r2",
   "lernfunktion": [
     "orientierung",
@@ -45,10 +46,6 @@
     "diff-inhalt",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -66,6 +63,10 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "schlecht-strukturiert",
@@ -75,12 +76,45 @@
     "geblockt",
     "verschachtelt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "problem-erschlossen",
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Komplexe fallbasierte Analyse überfordert die Lese- und Abstraktionsfähigkeit in der Grundschule.",
+      "grundlage": "S"
+    }
+  },
+  "mindestKlasse": 7,
+  "dauerMin": 35,
+  "dauerMax": 90,
+  "gruppeMin": 6,
+  "gruppeMax": 45,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 25,
+  "raumhinweis": "Klassen- oder Seminarraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende kennen Regeln theoretisch, können sie aber in mehrdeutigen Praxissituationen nicht abwägend anwenden.",
+  "durchfuehrung": [
+    "Authentischen Kurzfall mit Daten, Perspektiven und Entscheidungsdilemma ausgeben.",
+    "Einzel- und Kleingruppenanalyse anhand strukturierter Leitfragen (Problem, Fakten, Optionen, Kriterien).",
+    "Moderierte Plenumsdiskussion der Lösungsvorschläge mit expliziter Sicherung übertragbarer Fachprinzipien."
   ],
   "kernkomponente": [
     {
@@ -92,30 +126,9 @@
       "name": "Ableitung übertragbarer Prinzipien über den Einzelfall hinaus"
     }
   ],
-  "dauerMin": 35,
-  "dauerMax": 90,
-  "problem": "Lernende kennen Regeln theoretisch, können sie aber in mehrdeutigen Praxissituationen nicht abwägend anwenden.",
-  "durchfuehrung": [
-    "Authentischen Kurzfall mit Daten, Perspektiven und Entscheidungsdilemma ausgeben.",
-    "Einzel- und Kleingruppenanalyse anhand strukturierter Leitfragen (Problem, Fakten, Optionen, Kriterien).",
-    "Moderierte Plenumsdiskussion der Lösungsvorschläge mit expliziter Sicherung übertragbarer Fachprinzipien."
-  ],
   "material": [
     "Fallvignette (1–2 Seiten)",
     "Analysematrix / Leitfragen"
-  ],
-  "raumhinweis": "Klassen- oder Seminarraum",
-  "gruppeMin": 6,
-  "gruppeMax": 45,
-  "teamMin": 3,
-  "teamMax": 5,
-  "vorbereitungMin": 25,
-  "technik": "t-keine",
-  "internet": false,
-  "kategorie": [
-    "fallarbeit",
-    "problemloesen",
-    "diskurs"
   ],
   "qualitaetsrisiko": [
     "Ohne abschließende Dekontextualisierung bleibt das Gelernte am konkreten Einzelfall haften."
@@ -140,15 +153,5 @@
   "plot": {
     "x": 0.56,
     "y": 2.58
-  },
-  "spezialisiert": true,
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Komplexe fallbasierte Analyse überfordert die Lese- und Abstraktionsfähigkeit in der Grundschule.",
-      "grundlage": "S"
-    }
   }
 }

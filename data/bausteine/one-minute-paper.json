@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "one-minute-paper",
   "name": "One-Minute-Paper",
-  "kurzbeschreibung": "Am Ende einer Sitzung beantworten alle in ein bis zwei Minuten schriftlich zwei Fragen: „Was war heute am wichtigsten?“ und „Welche Frage bleibt offen?“.",
   "alternativname": [
     "Ein-Minuten-Papier",
     "Muddiest Point",
     "Kurzbilanz"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Am Ende einer Sitzung beantworten alle in ein bis zwei Minuten schriftlich zwei Fragen: „Was war heute am wichtigsten?“ und „Welche Frage bleibt offen?“.",
   "piktogramm": "reflexion",
   "ansatz": [
     "diagnose-feedback",
@@ -16,23 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: One-Minute-Paper",
-      "url": "https://de.wikipedia.org/wiki/One-Minute-Paper",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Angelo & Cross (1993): Classroom Assessment Techniques",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -59,13 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "verzoegert",
-    "selbstregulationsebene",
-    "formativ",
-    "diagnostisch"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -82,18 +61,54 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "selbstregulationsebene",
+    "formativ",
+    "diagnostisch"
+  ],
   "aufgabe": [
     "konzepte",
     "metakognitiv",
     "afb2"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
+  ],
+  "einsatzposition": [
+    "abschluss"
+  ],
+  "dauerMin": 3,
+  "dauerMax": 6,
+  "gruppeMin": 1,
+  "gruppeMax": 300,
+  "vorbereitungMin": 3,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lehrkräfte erfahren in großen Kursen nicht, welche Verständnisfragen nach der Sitzung offen geblieben sind.",
+  "durchfuehrung": [
+    "Zwei Leitfragen einblenden",
+    "Lernende antworten 2 min anonym oder namentlich auf Zettel/Formular",
+    "Lehrkraft sichtet die Zettel und klärt die häufigsten Fragen zu Beginn der nächsten Stunde"
   ],
   "kernkomponente": [
     {
@@ -105,28 +120,11 @@
       "name": "Sichtbares Aufgreifen der offenen Fragen zu Beginn der Folgestunde"
     }
   ],
-  "dauerMin": 3,
-  "dauerMax": 6,
-  "problem": "Lehrkräfte erfahren in großen Kursen nicht, welche Verständnisfragen nach der Sitzung offen geblieben sind.",
-  "durchfuehrung": [
-    "Zwei Leitfragen einblenden",
-    "Lernende antworten 2 min anonym oder namentlich auf Zettel/Formular",
-    "Lehrkraft sichtet die Zettel und klärt die häufigsten Fragen zu Beginn der nächsten Stunde"
-  ],
   "material": [
     "Karteikarten oder digitales Kurzformular"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 300,
-  "vorbereitungMin": 3,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Nur „Muddiest Point“ (Was war heute am unklarsten?)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3"
   ],
   "hinweis": "Verliert sofort an Akzeptanz, wenn die offenen Fragen in der nächsten Stunde nicht aufgegriffen werden.",
   "qualitaetsrisiko": [
@@ -138,6 +136,18 @@
       "befund": "Weit verbreitete Classroom Assessment Technique in Hochschulen; kleine positive Effekte auf Verstehen und Kurszufriedenheit in Einzelstudien",
       "quelle": "Angelo & Cross 1993; Stead 2005",
       "geltung": "Hochschule und Sek II, international"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: One-Minute-Paper",
+      "url": "https://de.wikipedia.org/wiki/One-Minute-Paper",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Angelo & Cross (1993): Classroom Assessment Techniques",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

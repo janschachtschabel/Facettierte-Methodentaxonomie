@@ -1,5 +1,6 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { nurMethoden, type FmtData, type VocabValue, type fmt3 } from '@fmt/core';
+import { nurMethoden, type FmtData, type OehSubjectCrosswalk, type VocabValue, type suchkern } from '@fmt/core';
 import { methodenText, ZIELART_PROTOTYPEN } from './prototypen.js';
 
 /** A sentence encoder: normalised vectors, one per text. */
@@ -25,6 +26,15 @@ export interface E5Vektoren {
   dim: number;
   /** Key `art:schema:code` → vector. */
   eintraege: Record<string, Float32Array>;
+  /** Key → hash of the text the vector was computed from; a vector whose text changed is encoded again. */
+  textHash?: Record<string, string>;
+}
+
+/** A crosswalk vocabulary (e.g. OEH didacticPlanningTools): concepts with code (URI or id), label, altLabels, definition. */
+export interface E5Crosswalk {
+  id: string;
+  titel: string;
+  konzepte: Array<{ code: string; label: string; alt?: string[]; definition?: string }>;
 }
 
 export interface E5Analyse {
@@ -48,19 +58,53 @@ export interface E5Index {
 
 const schluessel = (t: E5Text) => `${t.art}:${t.schema || ''}:${t.code}`;
 
+/** sha256 of the text, first 16 hex digits. */
+export const textHash = (text: string) => crypto.createHash('sha256').update(text).digest('hex').slice(0, 16);
+
+/**
+ * Schemes without vectors: dqr is no method property since FMT 4.0 (construct error); a level named in the request
+ * stays context and is read by pattern.
+ */
+const OHNE_E5 = new Set(['dqr']);
+
+interface SkosKonzept {
+  id: string;
+  prefLabel?: Record<string, string>;
+  altLabel?: Record<string, string[]>;
+  definition?: Record<string, string>;
+  narrower?: SkosKonzept[];
+}
+
+/** Crosswalk from a SKOS concept scheme (hasTopConcept/narrower) with German labels. */
+export function crosswalkAusSkos(id: string, skos: { title?: Record<string, string>; hasTopConcept?: SkosKonzept[] }): E5Crosswalk {
+  const konzepte: E5Crosswalk['konzepte'] = [];
+  const walk = (k: SkosKonzept) => {
+    konzepte.push({ code: k.id, label: k.prefLabel?.de || k.id, alt: k.altLabel?.de, definition: k.definition?.de });
+    (k.narrower || []).forEach(walk);
+  };
+  (skos.hasTopConcept || []).forEach(walk);
+  return { id, titel: skos.title?.de || id, konzepte };
+}
+
+/** Crosswalk of the OEH school and university subjects (ids of data/crosswalk/oeh-faecher.json). */
+export function crosswalkAusFaechern(id: string, f: OehSubjectCrosswalk): E5Crosswalk {
+  const konzepte = [...f.schulfaecher, ...(f.hochschulfaecher || [])].map((s) => ({ code: s.id, label: s.label, alt: s.alt }));
+  return { id, titel: 'Fach', konzepte };
+}
+
 const werteVon = (s: FmtData['schemes'][number]): VocabValue[] => s.werte || (s.gruppen || []).flatMap((g) => g.werte);
 
 /** FMT 3.0 sources: vocabularies (terms with label and definition) and the categories of the input contract. */
-export type Fmt3Quellen = Pick<fmt3.Fmt3Data, 'vokabulare' | 'eingabevokabulare'>;
+export type SuchkernQuellen = Pick<suchkern.SuchkernData, 'vokabulare' | 'eingabevokabulare'> & Partial<Pick<suchkern.SuchkernData, 'typisierung'>>;
 
-const begriffText = (t: fmt3.Begriff) => [t.pref_label_de, ...(t.aliases || []).map((a) => a.label_de), t.definition_de].filter(Boolean).join('. ');
+const begriffText = (t: suchkern.Begriff) => [t.pref_label_de, ...(t.aliases || []).map((a) => a.label_de), t.definition_de].filter(Boolean).join('. ');
 
 /**
  * Values of the input contract's enumerations (eingabevokabulare): a value that stands for an FMT 3.0 term gets the
  * term's label and definition, a plain value its category and word. A category that repeats a vocabulary already
  * listed (handlung2, handlung_zuhause → actions) is left out: the same vectors serve it.
  */
-function eingabeTexte(f3: Fmt3Quellen): E5Text[] {
+function eingabeTexte(f3: SuchkernQuellen): E5Text[] {
   const begriffe = new Map(f3.vokabulare.flatMap((v) => v.terms.map((t) => [t.id, t] as const)));
   const gesehen = new Set<string>();
   const texte: E5Text[] = [];
@@ -86,13 +130,15 @@ function eingabeTexte(f3: Fmt3Quellen): E5Text[] {
 }
 
 /**
- * Everything that gets a precomputed vector: learning-goal kinds, methods (no helps), all vocabulary values and, with
- * FMT 3.0, the values of the input contract's categories and every term of every FMT 3.0 vocabulary (fmt3:<id>).
+ * Everything that gets a precomputed vector: learning-goal kinds, methods (no helps), all vocabulary values (except
+ * OHNE_E5) and, with FMT 3.0, the values of the input contract's categories, every term of every FMT 3.0 vocabulary
+ * (vokabular:<id>) and of the typing vocabularies (typisierung:<id>); with crosswalks every concept (crosswalk:<id>).
  */
-export function e5Texte(data: Pick<FmtData, 'bausteine' | 'schemes'>, f3?: Fmt3Quellen | null): E5Text[] {
+export function e5Texte(data: Pick<FmtData, 'bausteine' | 'schemes'>, f3?: SuchkernQuellen | null, crosswalks?: E5Crosswalk[] | null): E5Text[] {
   const texte: E5Text[] = ZIELART_PROTOTYPEN.map((z) => ({ art: 'zielart', code: z.code, text: `${z.label}: ${z.text}` }));
   for (const b of nurMethoden(data.bausteine)) texte.push({ art: 'methode', code: b.kennung, text: methodenText(b) });
   for (const s of data.schemes) {
+    if (OHNE_E5.has(s.id)) continue;
     for (const w of werteVon(s)) {
       const text = [w.label, ...(w.alt || []), w.definition || ''].filter(Boolean).join('. ');
       texte.push({ art: 'wert', code: w.id, schema: s.id, text: `${s.titel}: ${text}` });
@@ -100,8 +146,18 @@ export function e5Texte(data: Pick<FmtData, 'bausteine' | 'schemes'>, f3?: Fmt3Q
   }
   if (f3) {
     texte.push(...eingabeTexte(f3));
-    for (const v of f3.vokabulare) for (const t of v.terms) texte.push({ art: 'wert', code: t.id, schema: `fmt3:${v.id}`, text: `${v.label_de}: ${begriffText(t)}` });
+    for (const v of f3.vokabulare) for (const t of v.terms) texte.push({ art: 'wert', code: t.id, schema: `vokabular:${v.id}`, text: `${v.label_de}: ${begriffText(t)}` });
+    for (const v of f3.typisierung?.vokabulare || [])
+      for (const t of v.terms) {
+        const text = [t.pref_label_de, ...(t.aliases || []), t.definition_de].filter(Boolean).join('. ');
+        texte.push({ art: 'wert', code: t.id, schema: `typisierung:${v.id}`, text: `${v.label_de}: ${text}` });
+      }
   }
+  for (const c of crosswalks || [])
+    for (const k of c.konzepte) {
+      const text = [k.label, ...(k.alt || []), k.definition || ''].filter(Boolean).join('. ');
+      texte.push({ art: 'wert', code: k.code, schema: `crosswalk:${c.id}`, text: `${c.titel}: ${text}` });
+    }
   return texte;
 }
 
@@ -114,21 +170,33 @@ function dot(a: Float32Array, b: Float32Array): number {
 const rund = (x: number) => Math.round(x * 10000) / 10000;
 
 /**
- * Builds the index. Vectors from `vorberechnet` are taken when they come from the same model (checksum and
- * dimension); every missing text is encoded now, so a stale or partial file never mixes two models.
+ * Builds the index. Vectors from `vorberechnet` (one source or several, e.g. dist-data and the cache next to the
+ * model) are taken when they come from the same model (checksum and dimension) and from the same text (text hash);
+ * per key the first source with a matching entry wins. Every missing or stale text is encoded now, so a stale or
+ * partial file never mixes two models or an old text into the index.
  */
 export async function buildE5Index(
   encoder: TextEncoder,
   data: Pick<FmtData, 'bausteine' | 'schemes'>,
-  vorberechnet?: E5Vektoren | null,
-  f3?: Fmt3Quellen | null
+  vorberechnet?: E5Vektoren | null | Array<E5Vektoren | null>,
+  f3?: SuchkernQuellen | null,
+  crosswalks?: E5Crosswalk[] | null
 ): Promise<E5Index> {
-  const texte = e5Texte(data, f3);
-  const passt = vorberechnet && vorberechnet.pruefsumme === encoder.pruefsumme && vorberechnet.dim === encoder.dim;
+  const texte = e5Texte(data, f3, crosswalks);
+  const hash = new Map(texte.map((t) => [schluessel(t), textHash(t.text)]));
+  const quellen = (Array.isArray(vorberechnet) ? vorberechnet : [vorberechnet]).filter(
+    (q): q is E5Vektoren => !!q && q.pruefsumme === encoder.pruefsumme && q.dim === encoder.dim
+  );
   const vek = new Map<string, Float32Array>();
-  if (passt) for (const t of texte) {
-    const v = vorberechnet.eintraege[schluessel(t)];
-    if (v && v.length === encoder.dim) vek.set(schluessel(t), v);
+  for (const t of texte) {
+    const k = schluessel(t);
+    for (const q of quellen) {
+      const v = q.eintraege[k];
+      if (v && v.length === encoder.dim && q.textHash?.[k] === hash.get(k)) {
+        vek.set(k, v);
+        break;
+      }
+    }
   }
   const fehlend = texte.filter((t) => !vek.has(schluessel(t)));
   if (fehlend.length) {
@@ -165,7 +233,8 @@ export async function buildE5Index(
       return { zielart, methods, werte: werteTop, dauerMs: Date.now() - t0 };
     },
     vektoren(): E5Vektoren {
-      return { modelId: encoder.modelId, pruefsumme: encoder.pruefsumme, dim: encoder.dim, eintraege: Object.fromEntries(vek) };
+      const textHashe = Object.fromEntries([...vek.keys()].map((k) => [k, hash.get(k) as string]));
+      return { modelId: encoder.modelId, pruefsumme: encoder.pruefsumme, dim: encoder.dim, eintraege: Object.fromEntries(vek), textHash: textHashe };
     }
   };
 }
@@ -175,20 +244,26 @@ export function schreibeVektordatei(datei: string, v: E5Vektoren): void {
   const eintraege = Object.fromEntries(
     Object.entries(v.eintraege).map(([k, vec]) => [k, Buffer.from(vec.buffer, vec.byteOffset, vec.byteLength).toString('base64')])
   );
-  fs.writeFileSync(datei, JSON.stringify({ modelId: v.modelId, pruefsumme: v.pruefsumme, dim: v.dim, eintraege }));
+  fs.writeFileSync(datei, JSON.stringify({ modelId: v.modelId, pruefsumme: v.pruefsumme, dim: v.dim, textHash: v.textHash || {}, eintraege }));
 }
 
 /** Reads a vector file; null when it is missing or unreadable. */
 export function leseVektordatei(datei: string): E5Vektoren | null {
   try {
-    const roh = JSON.parse(fs.readFileSync(datei, 'utf8')) as { modelId: string; pruefsumme: string; dim: number; eintraege: Record<string, string> };
+    const roh = JSON.parse(fs.readFileSync(datei, 'utf8')) as {
+      modelId: string;
+      pruefsumme: string;
+      dim: number;
+      textHash?: Record<string, string>;
+      eintraege: Record<string, string>;
+    };
     if (typeof roh.pruefsumme !== 'string' || typeof roh.dim !== 'number' || !roh.eintraege) return null;
     const eintraege: Record<string, Float32Array> = {};
     for (const [k, b64] of Object.entries(roh.eintraege)) {
       const buf = Buffer.from(b64, 'base64');
       eintraege[k] = new Float32Array(buf.buffer.slice(buf.byteOffset, buf.byteOffset + buf.byteLength));
     }
-    return { modelId: roh.modelId, pruefsumme: roh.pruefsumme, dim: roh.dim, eintraege };
+    return { modelId: roh.modelId, pruefsumme: roh.pruefsumme, dim: roh.dim, eintraege, textHash: roh.textHash };
   } catch {
     return null;
   }

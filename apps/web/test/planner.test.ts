@@ -577,7 +577,7 @@ describe('Modular Scenario Planner Tree Operations', () => {
       expect(reimported.project.elaboration).toContain('\\frac{1}{2}');
     }
 
-    // 2. Direct import of API (/api/v1/plan) or MCP (build_scenario_plan) response JSON!
+    // 2. Direct import of API (/api/plan) or MCP (build_scenario_plan) response JSON!
     const apiPlanJson = JSON.stringify({
       fach: 'Biologie',
       thema: 'Ökosystem Wald',

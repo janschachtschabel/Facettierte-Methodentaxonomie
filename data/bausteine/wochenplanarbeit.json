@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "wochenplanarbeit",
   "name": "Wochenplanarbeit",
-  "kurzbeschreibung": "Lernende bearbeiten Pflicht- und Wahlaufgaben innerhalb einer Woche eigenverantwortlich in selbst gewählter Reihenfolge und Zeiteinteilung.",
   "alternativname": [
     "Wochenplanunterricht",
     "Wochenplan",
     "Tagesplanarbeit",
     "Tagesplan"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende bearbeiten Pflicht- und Wahlaufgaben innerhalb einer Woche eigenverantwortlich in selbst gewählter Reihenfolge und Zeiteinteilung.",
   "piktogramm": "stationen",
   "ansatz": [
     "offen",
@@ -17,14 +17,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "termineMin": 2,
-  "quellen": [
-    {
-      "titel": "Wikipedia: Wochenplanunterricht",
-      "url": "https://de.wikipedia.org/wiki/Wochenplanunterricht",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/113-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/310-3"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -55,13 +50,6 @@
     "diff-inhalt",
     "diff-tempo"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "fb-lehrkraft",
-    "verzoegert",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -80,6 +68,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "fb-lehrkraft",
+    "verzoegert",
+    "formativ",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "fakten",
     "prozeduren",
@@ -90,12 +85,32 @@
   "sequenz": [
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden",
+    "bewerten"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 180,
+  "dauerMax": 450,
+  "gruppeMin": 5,
+  "gruppeMax": 35,
+  "vorbereitungMin": 90,
+  "termineMin": 2,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende brauchen Übungszeit in individuellem Tempo und sollen zugleich Selbstorganisation trainieren.",
+  "durchfuehrung": [
+    "Wochenplan mit Pflicht- und Wahlaufgaben ausgeben und klären",
+    "Lernende planen Reihenfolge und Sozialform eigenständig",
+    "Lehrkraft berät individuell und gibt kurze Hilfen",
+    "Ergebnisse selbst kontrollieren und Woche gemeinsam bilanzieren"
   ],
   "kernkomponente": [
     {
@@ -111,31 +126,13 @@
       "name": "Auswertungs- und Reflexionsphase am Wochenschluss"
     }
   ],
-  "dauerMin": 180,
-  "dauerMax": 450,
-  "problem": "Lernende brauchen Übungszeit in individuellem Tempo und sollen zugleich Selbstorganisation trainieren.",
-  "durchfuehrung": [
-    "Wochenplan mit Pflicht- und Wahlaufgaben ausgeben und klären",
-    "Lernende planen Reihenfolge und Sozialform eigenständig",
-    "Lehrkraft berät individuell und gibt kurze Hilfen",
-    "Ergebnisse selbst kontrollieren und Woche gemeinsam bilanzieren"
-  ],
   "material": [
     "Wochenplan-Übersicht",
     "Differenzierte Aufgaben mit Lösungsblättern"
   ],
-  "gruppeMin": 5,
-  "gruppeMax": 35,
-  "vorbereitungMin": 90,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Digitaler Wochenplan im LMS",
     "Arbeitsplan über zwei Wochen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/113-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/310-3"
   ],
   "hinweis": "Setzt eingeführte Arbeitsroutinen und echte Rückmeldung auf Arbeitsergebnisse voraus.",
   "qualitaetsrisiko": [
@@ -148,6 +145,14 @@
       "befund": "Klassische Methode der Grund- und Sekundarschule; empirische Befunde zu offenem Unterricht sind uneinheitlich",
       "quelle": "Lipowsky 2002; Peschel 2002",
       "geltung": "Grundschule und Sek I, DACH"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Wochenplanunterricht",
+      "url": "https://de.wikipedia.org/wiki/Wochenplanunterricht",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

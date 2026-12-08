@@ -1,7 +1,11 @@
 {
   "kennung": "marshmallow-challenge",
   "name": "Marshmallow Challenge",
+  "alternativname": [
+    "Spaghetti-Turm-Challenge"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Teams bauen in 18 Minuten aus Spaghetti, Klebeband und Schnur den höchsten freistehenden Turm mit einem Marshmallow an der Spitze – Lehrstück für Prototyping.",
   "piktogramm": "spiel",
   "ansatz": [
     "spiel-simulation",
@@ -10,36 +14,13 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Teams bauen in 18 Minuten aus Spaghetti, Klebeband und Schnur den höchsten freistehenden Turm mit einem Marshmallow an der Spitze – Lehrstück für Prototyping.",
-  "alternativname": [
-    "Spaghetti-Turm-Challenge"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 20,
-  "dauerMax": 30,
-  "problem": "Bedeutung von frühem Testen (Prototyping), Teamrollen und Annahmenprüfung soll in 20 Minuten hautnah erlebt werden.",
-  "durchfuehrung": [
-    "Identische Materialpakete ausgeben und 18-Minuten-Timer starten",
-    "Teams planen, bauen und testen ihren Turm",
-    "Höhe messen und Vorgehensweisen (spätes vs. frühes Testen) auswerten"
-  ],
-  "material": [
-    "20 Spaghetti, 1m Klebeband, 1m Schnur, 1 Marshmallow je Team"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 6,
-  "gruppeMax": 40,
-  "teamMin": 3,
-  "teamMax": 5,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "problemloesen"
@@ -64,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -86,10 +59,52 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "metakognitiv",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "problem-erschlossen",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 30,
+  "gruppeMin": 6,
+  "gruppeMax": 40,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Bedeutung von frühem Testen (Prototyping), Teamrollen und Annahmenprüfung soll in 20 Minuten hautnah erlebt werden.",
+  "durchfuehrung": [
+    "Identische Materialpakete ausgeben und 18-Minuten-Timer starten",
+    "Teams planen, bauen und testen ihren Turm",
+    "Höhe messen und Vorgehensweisen (spätes vs. frühes Testen) auswerten"
   ],
   "kernkomponente": [
     {
@@ -101,10 +116,14 @@
       "name": "Reflexion von Planungs- vs. Prototyping-Verhalten"
     }
   ],
+  "material": [
+    "20 Spaghetti, 1m Klebeband, 1m Schnur, 1 Marshmallow je Team"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Reiner Spaß-Wettbewerb ohne Lern-Transfer"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -125,18 +144,5 @@
   "plot": {
     "x": 0.38,
     "y": 2.88
-  },
-  "aufgabe": [
-    "prozeduren",
-    "metakognitiv",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true
+  }
 }

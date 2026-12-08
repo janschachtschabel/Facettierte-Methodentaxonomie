@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "votum-ei",
   "name": "Votum-Ei (Zeichnerisches Vier-Quadranten-Feedback)",
-  "kurzbeschreibung": "Analoges, niedrigschwelliges Reflexions- und Feedbackformat: Lernende setzen Punkte oder kurze Symbole in ein viergeteiltes Ei-Diagramm (z. B. Verstehen, Tempo, Zusammenarbeit, Motivation).",
   "alternativname": [
     "Feedback-Ei",
     "Vier-Felder-Votum",
     "Zeichnerisches Unterrichtsfeedback"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Analoges, niedrigschwelliges Reflexions- und Feedbackformat: Lernende setzen Punkte oder kurze Symbole in ein viergeteiltes Ei-Diagramm (z. B. Verstehen, Tempo, Zusammenarbeit, Motivation).",
   "piktogramm": "reflexion",
   "ansatz": [
     "reflexion",
@@ -15,14 +15,6 @@
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch-Lernen: Votum-Ei",
-      "url": "https://deutsch-lernen.zum.de/wiki/Votum-Ei",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -50,13 +42,6 @@
   "adaptivitaet": [
     "udl"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "diagnostisch",
-    "selbstregulationsebene"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -73,14 +58,56 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "diagnostisch",
+    "selbstregulationsebene"
+  ],
   "aufgabe": [
     "metakognitiv",
     "afb1"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das spielerische Stimmungsbild-Format ist für Schulklassen konzipiert und wirkt in Hochschule und Erwachsenenbildung unangemessen.",
+      "grundlage": "S"
+    }
+  },
+  "einsatzposition": [
+    "abschluss"
+  ],
+  "dauerMin": 3,
+  "dauerMax": 8,
+  "gruppeMin": 4,
+  "gruppeMax": 35,
+  "vorbereitungMin": 3,
+  "raumhinweis": "Regulärer Klassenraum (Plakat nahe Ausgang oder Tafel)",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Schriftliche Reflexionsbögen kosten viel Zeit und stellen für sprachschwächere Lernende eine Hürde dar; das zeichnerische Votum-Ei macht das Stimmungs- und Verständnisbild sofort sichtbar.",
+  "durchfuehrung": [
+    "Großes viergeteiltes Ei auf Plakat oder Tafel zeichnen und die vier Bereiche benennen (z. B. Verständnis, Arbeitstempo, Gruppenarbeit, Eigenes Lernen)",
+    "Bedeutung der Position kurz erklären (nah an der Mitte = sehr gut / sicher; weit außen = noch unsicher / zu schwer)",
+    "Alle Lernenden setzen beim Verlassen des Raums oder zum Abschluss je einen Klebepunkt oder Strich pro Feld",
+    "Gesamtbild kurz gemeinsam ansehen und eine konkrete Konsequenz für die Folgestunde benennen"
   ],
   "kernkomponente": [
     {
@@ -96,25 +123,10 @@
       "name": "Kurze Rückmeldung der Lehrkraft, was aus dem Bild für die nächste Stunde abgeleitet wird"
     }
   ],
-  "dauerMin": 3,
-  "dauerMax": 8,
-  "problem": "Schriftliche Reflexionsbögen kosten viel Zeit und stellen für sprachschwächere Lernende eine Hürde dar; das zeichnerische Votum-Ei macht das Stimmungs- und Verständnisbild sofort sichtbar.",
-  "durchfuehrung": [
-    "Großes viergeteiltes Ei auf Plakat oder Tafel zeichnen und die vier Bereiche benennen (z. B. Verständnis, Arbeitstempo, Gruppenarbeit, Eigenes Lernen)",
-    "Bedeutung der Position kurz erklären (nah an der Mitte = sehr gut / sicher; weit außen = noch unsicher / zu schwer)",
-    "Alle Lernenden setzen beim Verlassen des Raums oder zum Abschluss je einen Klebepunkt oder Strich pro Feld",
-    "Gesamtbild kurz gemeinsam ansehen und eine konkrete Konsequenz für die Folgestunde benennen"
-  ],
   "material": [
     "Plakat oder Tafelzeichnung",
     "Klebepunkte oder Stifte"
   ],
-  "raumhinweis": "Regulärer Klassenraum (Plakat nahe Ausgang oder Tafel)",
-  "gruppeMin": 4,
-  "gruppeMax": 35,
-  "vorbereitungMin": 3,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Individuelles Mini-Votum-Ei auf dem Arbeitsblatt als persönlicher Selbstcheck",
     "Zwei Farben für Start- und Endstand einer Unterrichtsreihe"
@@ -132,18 +144,16 @@
       "geltung": "Schule und Erwachsenenbildung; für das Votum-Ei speziell liegt keine eigene Einzelstudie vor; Hattie & Timperley 2007 ist ein Überblick zum Feedback, keine Effektstärken-Rangfolge"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch-Lernen: Votum-Ei",
+      "url": "https://deutsch-lernen.zum.de/wiki/Votum-Ei",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.32,
     "y": 1.5
-  },
-  "ungeeignetBeiStufe": [
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Das spielerische Stimmungsbild-Format ist für Schulklassen konzipiert und wirkt in Hochschule und Erwachsenenbildung unangemessen.",
-      "grundlage": "S"
-    }
   }
 }

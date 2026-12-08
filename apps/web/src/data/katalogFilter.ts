@@ -23,26 +23,26 @@ const TEXTE = [
   'raum',
   'raumbedarf',
   'ohneRaumbedarf',
-  // FMT 3.0 (not core search criteria; the catalogue applies them to the 3.0 data, see FMT3_FILTER_SCHLUESSEL)
+  // Search data (not core search criteria; the catalogue applies them to the profile statements, see SUCHDATEN_FILTER_SCHLUESSEL)
   'lernhandlung',
   'stand3',
-  // Typisierung der Planungsinstrumente 3.2.9 (Vorschlag): Klasse, Einsatzzweck, Handlungsebene
+  // Typisierung der Planungsinstrumente (Vorschlag): Klasse, Einsatzzweck, Handlungsebene
   'klasse',
   'zweck',
   'ebene'
 ] as const;
 
 /**
- * Filters of the catalogue that read the FMT 3.0 data (F03 Lernhandlung, Suchfähigkeit, Typisierung 3.2.9) instead of
- * the core search.
+ * Filters of the catalogue that read the search data (learning action, its state, Typisierung) instead of the core
+ * search. The URL keys stay as they are, so old links keep working.
  */
-export const FMT3_FILTER_SCHLUESSEL = ['lernhandlung', 'stand3', 'klasse', 'zweck', 'ebene'] as const;
+export const SUCHDATEN_FILTER_SCHLUESSEL = ['lernhandlung', 'stand3', 'klasse', 'zweck', 'ebene'] as const;
 
 /** All URL keys of the catalogue, in a fixed order. */
 const ALLE_SCHLUESSEL: readonly string[] = [...TEXTE, ...ZAHLEN, ...SCHALTER, ...LISTEN];
 
-/** The URL keys that are criteria of the core search (and of GET /api/v1/methods); without the FMT 3.0 filters. */
-export const KATALOG_FILTER_SCHLUESSEL: readonly string[] = ALLE_SCHLUESSEL.filter((k) => !(FMT3_FILTER_SCHLUESSEL as readonly string[]).includes(k));
+/** The URL keys that are criteria of the core search (and of GET /api/methods); without the filters of the search by learning action. */
+export const KATALOG_FILTER_SCHLUESSEL: readonly string[] = ALLE_SCHLUESSEL.filter((k) => !(SUCHDATEN_FILTER_SCHLUESSEL as readonly string[]).includes(k));
 
 /** The filters of a catalogue link (core search criteria); unknown keys are ignored. */
 export function filterAusUrl(params: URLSearchParams): SearchCriteria {

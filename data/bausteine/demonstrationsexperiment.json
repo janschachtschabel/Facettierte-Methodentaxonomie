@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "demonstrationsexperiment",
   "name": "Demonstrationsexperiment",
-  "kurzbeschreibung": "Die Lehrkraft führt einen Versuch im Plenum vor, während die Lernenden strukturiert beobachten, protokollieren und deuten.",
   "alternativname": [
     "Lehrerdemonstration",
     "Schauversuch",
     "Demonstrationsversuch"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Die Lehrkraft führt einen Versuch im Plenum vor, während die Lernenden strukturiert beobachten, protokollieren und deuten.",
   "piktogramm": "experiment",
   "ansatz": [
     "instruktion",
@@ -16,13 +16,9 @@
   "fachbereich": [
     "nawi-technik"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Demonstrationsexperiment",
-      "url": "https://de.wikipedia.org/wiki/Demonstrationsexperiment",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -50,10 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet"
   ],
@@ -70,6 +62,10 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar"
+  ],
   "aufgabe": [
     "konzepte",
     "afb1",
@@ -79,10 +75,37 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "erstwissen-ungesichert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 4,
+  "gruppeMax": 300,
+  "vorbereitungMin": 30,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Fachraum oder Tisch mit Kamera/Projektion",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Gefährdungsbeurteilung und Schutzabstand für Lernende sicherstellen.",
+  "problem": "Ein Phänomen ist zu gefährlich, teuer oder komplex für Schülerexperimente, soll aber anschaulich erlebt werden.",
+  "durchfuehrung": [
+    "Fragestellung und Beobachtungsauftrag nennen",
+    "Versuch gut sichtbar durchführen",
+    "Beobachtungen zunächst wertfrei sammeln",
+    "Fachliche Deutung gemeinsam erarbeiten"
   ],
   "kernkomponente": [
     {
@@ -98,31 +121,12 @@
       "name": "Trennung von Beobachtung und Deutung"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 25,
-  "problem": "Ein Phänomen ist zu gefährlich, teuer oder komplex für Schülerexperimente, soll aber anschaulich erlebt werden.",
-  "durchfuehrung": [
-    "Fragestellung und Beobachtungsauftrag nennen",
-    "Versuch gut sichtbar durchführen",
-    "Beobachtungen zunächst wertfrei sammeln",
-    "Fachliche Deutung gemeinsam erarbeiten"
-  ],
   "material": [
     "Versuchsaufbau",
     "Protokollbogen oder Tafel"
   ],
-  "raumhinweis": "Fachraum oder Tisch mit Kamera/Projektion",
-  "gruppeMin": 4,
-  "gruppeMax": 300,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Kombination mit schriftlicher Vorhersage (VBE)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3"
   ],
   "hinweis": "Mit vorheriger Hypothesenbildung deutlich kognitiv aktivierender.",
   "qualitaetsrisiko": [
@@ -134,6 +138,14 @@
       "befund": "Fachdidaktisches Standardverfahren in Naturwissenschaften; hohe Aktivierung erst mit Vorhersage und Deutungsauftrag",
       "quelle": "Crouch et al. 2004",
       "geltung": "Hochschulphysik und naturwissenschaftliche Fachdidaktik"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Demonstrationsexperiment",
+      "url": "https://de.wikipedia.org/wiki/Demonstrationsexperiment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

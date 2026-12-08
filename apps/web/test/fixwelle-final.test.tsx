@@ -172,7 +172,7 @@ describe('Schlussreview-Fixwelle (API-Seite und Dev-Proxy)', () => {
         <ApiMcpPage />
       </MemoryRouter>
     );
-    const tabelle = screen.getByRole('table', { name: 'Neue Felder der FMT 2.0' });
+    const tabelle = screen.getByRole('table', { name: 'Felder der Ablaufplanung' });
     expect(within(tabelle).getByText('ohneMethode', { selector: 'td > code' })).toBeTruthy();
     expect(document.body.textContent).not.toContain('Hilfe in derselben Methode');
   });
@@ -184,7 +184,7 @@ describe('Schlussreview-Fixwelle (API-Seite und Dev-Proxy)', () => {
     expect(keys.length).toBeGreaterThan(3);
     expect(keys).not.toContain('/api');
     const matches = (url: string) => keys.some((k) => (k.startsWith('^') ? new RegExp(k).test(url) : url.startsWith(k)));
-    expect(matches('/api/v1/meta')).toBe(true);
+    expect(matches('/api/meta')).toBe(true);
     expect(matches('/api-mcp')).toBe(false);
   });
 });

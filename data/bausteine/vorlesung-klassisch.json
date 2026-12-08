@@ -1,7 +1,12 @@
 {
   "kennung": "vorlesung-klassisch",
   "name": "Vorlesung (Akademischer Überblicksvortrag)",
+  "alternativname": [
+    "Fachvorlesung",
+    "Überblicksvortrag"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Zusammenhängender, systematischer Fachvortrag für größere Gruppen zur raschen Übersicht über ein Themenfeld – als Kontrast- und Basiselement mit R-08-Bewusstsein.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion"
@@ -9,35 +14,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Zusammenhängender, systematischer Fachvortrag für größere Gruppen zur raschen Übersicht über ein Themenfeld – als Kontrast- und Basiselement mit R-08-Bewusstsein.",
-  "alternativname": [
-    "Fachvorlesung",
-    "Überblicksvortrag"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 90,
-  "problem": "Große Gruppen benötigen einen geordneten, wissenschaftlich präzisen Überblick über komplexe Strukturen und Forschungsstände.",
-  "durchfuehrung": [
-    "Gliederung und Leitfragen voranstellen",
-    "Systematische Darstellung mit Beispielen und visuellen Folien",
-    "Kurze Verständnisfragen oder Anschlussaufgaben zur Nachbereitung setzen"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 10,
-  "gruppeMax": 300,
-  "technik": "t-projektion",
-  "internet": false,
-  "vorbereitungMin": 45,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "erwerb"
   ],
@@ -60,14 +42,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet"
   ],
@@ -83,6 +57,14 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "fakten",
@@ -95,9 +77,30 @@
     "geblockt",
     "massiert"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert"
+  ],
+  "kanal": [
+    "auditiv"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 90,
+  "gruppeMin": 10,
+  "gruppeMax": 300,
+  "vorbereitungMin": 45,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-projektion",
+  "internet": false,
+  "problem": "Große Gruppen benötigen einen geordneten, wissenschaftlich präzisen Überblick über komplexe Strukturen und Forschungsstände.",
+  "durchfuehrung": [
+    "Gliederung und Leitfragen voranstellen",
+    "Systematische Darstellung mit Beispielen und visuellen Folien",
+    "Kurze Verständnisfragen oder Anschlussaufgaben zur Nachbereitung setzen"
   ],
   "kernkomponente": [
     {
@@ -105,10 +108,15 @@
       "name": "Klare rote Linie und explizite Gliederung"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Sinkende Aufmerksamkeit nach ~20 Minuten ohne aktivierende Unterbrechung (Regel R-08; Freeman et al. 2014)"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "B",
@@ -130,6 +138,5 @@
   "plot": {
     "x": 0.94,
     "y": 0.22
-  },
-  "spezialisiert": true
+  }
 }

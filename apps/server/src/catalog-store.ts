@@ -2,6 +2,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import {
+  createBegriffsaufloesung,
   createMatcher,
   createSearch,
   createSemanticClassifier,
@@ -11,6 +12,7 @@ import {
   DIFF_MATRIX_VARIABLES,
   getPersonaValues,
   type Baustein,
+  type Begriffsaufloesung,
   type CatalogBundle,
   type FmtData,
   type FmtMatcher,
@@ -25,8 +27,8 @@ import {
   type FmtSubjectDetector,
   createSubjectDetector
 } from '@fmt/core';
-import { KennungIndex, fmt3 } from '@fmt/core';
-import { baueFmt3Bundle } from '@fmt/core/fmt3-laden';
+import { KennungIndex, suchkern, fmt4 } from '@fmt/core';
+import { baueSuchkernBundle } from '@fmt/core/suchkern-laden';
 import { loadModel2VecClassifier, type Model2VecClassifier } from './embeddings/model2vec.js';
 import type { E5Index } from './embeddings/e5-index.js';
 import { E5_SCHWELLEN_STANDARD, type E5Schwelle } from './llm/textsignale.js';
@@ -55,6 +57,8 @@ export interface CatalogStore {
   validator: FmtValidator;
   search: FmtSearch;
   matcher: FmtMatcher;
+  /** Turns a client's words ("Sekundarstufe I", "Beamer") into the codes of the request fields (FMT 4.1). */
+  begriffe: Begriffsaufloesung;
   semantic: FmtSemanticClassifier;
   model2vec: Model2VecClassifier | null;
   /** Contextual embedding (multilingual-e5-small over ONNX), loaded after start when the model is there; else null. */
@@ -73,63 +77,67 @@ export interface CatalogStore {
   katalogJsonld: string;
   bausteineJsonld: Map<string, string>;
   beispieleJsonld: Map<string, string>;
-  /** FMT 3.0 (data/fmt3), einmal beim Start aus dist-data/fmt3.data.json geladen. */
-  fmt3: Fmt3Store;
+  /** Engine-Daten der Suche und Prüfungen (aus data/fmt4 abgeleitet), einmal beim Start aus dist-data/suchkern.data.json geladen. */
+  suchkern: SuchkernStore;
+  /** FMT 4.1 (data/fmt4: Facettenregister, Anfragevertrag, Profile, Vokabulare) aus dist-data/fmt4.data.json. */
+  fmt4: fmt4.Fmt4Data;
+  /** Werte je Anfragefeld, Facette oder Vokabular und nächste Treffer für unbekannte Eingaben (FMT 4.1). */
+  vokabular: fmt4.Vokabulardienst;
 }
 
-export interface Fmt3Store {
-  data: fmt3.Fmt3Data;
-  /** Bündel für die Web-App (ohne operativ) und seine JSON-Form für GET /api/v3/katalog. */
-  bundle: fmt3.Fmt3Bundle;
+export interface SuchkernStore {
+  data: suchkern.SuchkernData;
+  /** Bündel für die Web-App (ohne operativ) und seine JSON-Form für GET /api/bundle. */
+  bundle: suchkern.SuchkernBundle;
   bundleJson: string;
-  /** sha256 des Bündels; ETag und Versionsparameter v von /api/v3/katalog. */
+  /** sha256 des Bündels; ETag und Versionsparameter v von /api/bundle. */
   versionHash: string;
   etag: string;
   /** Methoden nach Kennung; frühere Kennungen (weiterleitungen.json) führen zur aktuellen Methode. */
-  methodenById: Map<string, fmt3.Methode3>;
+  methodenById: Map<string, suchkern.Methode3>;
   /**
    * Methodensuche (D4), einmal beim Start gebaut aus dist-data: operative Varianten aus `data.methoden[].operativ`,
    * Vertrag und Aktionen aus `data`, Dokumenttexte aus den Bausteinen des Katalogbündels (nicht aus data/).
    */
-  suche: fmt3.Fmt3Suche;
+  suche: suchkern.SuchkernSuche;
   /**
    * Suche 3.2.8 (Design 2026-12-04, E3): Schicht über dem Kern mit Katalog 3.2 (Methodendatenbank 3.2.7), Lernort, Zweck,
    * Verbindlichkeit und Gleichstand. Zustandslos; Profil und Namensnähe aus den Bausteinen des Katalogbündels.
    */
-  suche32: fmt3.Fmt3Suche32;
+  suche32: suchkern.SuchkernSuche32;
   /** Standardmodus der Suche: kuratiert, sobald die Kuration geprüfte Aussagen enthält, sonst streng. */
-  modusStandard: fmt3.Fmt3Modus;
+  modusStandard: suchkern.SuchkernModus;
   /** Ob alle Katalogangaben ungeprüft sind (aus den Daten abgeleitet); nur dann sagen Texte „alles ungeprüft“. */
   alleUngeprueft: boolean;
   /** Binnendifferenzierung (E50/F50) mit den Vokabularen actions und capabilities. */
-  differenzierung: fmt3.Differenzierungspruefung;
+  differenzierung: suchkern.Differenzierungspruefung;
   /** Komposition 3.1 (K1–K16) und Planungsauftrag 3.2 (K17–K19), zustandslos. */
-  komposition: fmt3.Komposition31;
-  auftrag: ReturnType<typeof fmt3.erstelleAuftrag32>;
+  komposition: suchkern.Komposition31;
+  auftrag: ReturnType<typeof suchkern.erstelleAuftrag32>;
   /** Bausteine der Methodendatenbank (Adapter baustein_aus_datenbank), Katalog für Plan- und Auftragsprüfung. */
-  katalog31: fmt3.Katalog31;
+  katalog31: suchkern.Katalog31;
   /** Operative Varianten nach variant_id mit ihrer Methode (Namen in der kompakten Suchantwort). */
-  variantenById: Map<string, { methode: fmt3.Methode3; variante: fmt3.OperativeVariante }>;
+  variantenById: Map<string, { methode: suchkern.Methode3; variante: suchkern.OperativeVariante }>;
   /** Bedingungen der operativen Varianten nach ihrer Kennung (Vorbehalte des Methodenkatalogs im Klartext). */
-  bedingungen: Map<string, fmt3.OperativeBedingung>;
+  bedingungen: Map<string, suchkern.OperativeBedingung>;
 }
 
 /**
- * Lädt FMT 3.0 aus dist-data/fmt3.data.json (geschrieben von build-artefacts aus data/fmt3). `bausteine` sind die
+ * Lädt die Engine-Daten aus dist-data/suchkern.data.json (geschrieben von build-artefacts aus data/fmt4). `bausteine` sind die
  * Bausteine des Katalogbündels; die Suche liest daraus Kurzbeschreibung und Durchführung für die Textnähe.
  */
-export function loadFmt3Store(
+export function loadSuchkernStore(
   distDataDir: string,
   weiterleitungen: Record<string, string> | undefined,
-  bausteine: ReadonlyArray<{ kennung: string } & fmt3.Baustein32>
-): Fmt3Store {
-  const data = JSON.parse(fs.readFileSync(path.join(distDataDir, 'fmt3.data.json'), 'utf8')) as fmt3.Fmt3Data;
-  const bundle = baueFmt3Bundle(data);
+  bausteine: ReadonlyArray<{ kennung: string } & suchkern.Baustein32>
+): SuchkernStore {
+  const data = JSON.parse(fs.readFileSync(path.join(distDataDir, 'suchkern.data.json'), 'utf8')) as suchkern.SuchkernData;
+  const bundle = baueSuchkernBundle(data);
   const bundleJson = JSON.stringify(bundle);
   const versionHash = crypto.createHash('sha256').update(bundleJson).digest('hex');
   const bausteinById = new Map(bausteine.map((b) => [b.kennung, b] as const));
-  const variantenById = new Map<string, { methode: fmt3.Methode3; variante: fmt3.OperativeVariante }>();
-  const bedingungen = new Map<string, fmt3.OperativeBedingung>();
+  const variantenById = new Map<string, { methode: suchkern.Methode3; variante: suchkern.OperativeVariante }>();
+  const bedingungen = new Map<string, suchkern.OperativeBedingung>();
   for (const methode of data.methoden) {
     for (const variante of methode.operativ ?? []) {
       variantenById.set(variante.variant_id, { methode, variante });
@@ -138,32 +146,32 @@ export function loadFmt3Store(
   }
   const begriffe = (id: string) => (data.vokabulare.find((v) => v.id === id)?.terms ?? []).map((t) => t.id);
   const kompDaten = { aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities'), lernfunktionen: begriffe('legacy_learning_functions') };
-  const komposition = fmt3.erstelleKomposition31(kompDaten);
+  const komposition = suchkern.erstelleKomposition31(kompDaten);
   return {
     data,
     bundle,
     bundleJson,
     versionHash,
     etag: `"${versionHash}"`,
-    // Aufgegangene Methoden (Zusammenführungen) stehen nicht im Index; ihre Kennung führt über weiterleitungen zur behaltenen.
+    // Aufgegangene Methoden (Zusammenführungen) haben kein Profil; ihre Kennung führt über weiterleitungen zur behaltenen.
     methodenById: new KennungIndex(
-      data.methoden.filter((m) => !m.aufgegangenIn).map((m) => [m.kennung, m] as const),
+      data.methoden.map((m) => [m.kennung, m] as const),
       weiterleitungen
     ),
-    suche: fmt3.erstelleSuche(fmt3.suchdatenAusFmt3(data, (k) => bausteinById.get(k) as never)),
-    suche32: fmt3.erstelleSuche32(data, (k) => bausteinById.get(k)),
-    modusStandard: fmt3.hatGepruefteAussagen(data.kuratiert) ? 'kuratiert' : 'streng',
-    alleUngeprueft: fmt3.katalogAlleUngeprueft(data),
-    differenzierung: fmt3.erstelleDifferenzierungspruefung({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities') }),
+    suche: suchkern.erstelleSuche(suchkern.suchdatenAusSuchkern(data, (k) => bausteinById.get(k) as never)),
+    suche32: suchkern.erstelleSuche32(data, (k) => bausteinById.get(k)),
+    modusStandard: suchkern.hatGepruefteAussagen(data.kuratiert) ? 'kuratiert' : 'streng',
+    alleUngeprueft: suchkern.katalogAlleUngeprueft(data),
+    differenzierung: suchkern.erstelleDifferenzierungspruefung({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities') }),
     komposition,
-    auftrag: fmt3.erstelleAuftrag32(kompDaten),
-    katalog31: komposition.bausteineAusDatenbank({ methoden: data.methoden.filter((m) => !m.aufgegangenIn) } as never),
+    auftrag: suchkern.erstelleAuftrag32(kompDaten),
+    katalog31: komposition.bausteineAusDatenbank({ methoden: data.methoden } as never),
     variantenById,
     bedingungen
   };
 }
 
-/** Codes and labels of one vocabulary (flat or grouped), as /api/v1/meta and the MCP tool list_vocabularies give them. */
+/** Codes and labels of one vocabulary (flat or grouped), as /api/meta and the MCP tool describe_vocabulary (katalog) give them. */
 export function schemeValues(bundle: CatalogBundle, id: string): { id: string; label: string }[] {
   const s = bundle.schemes.find((x) => x.id === id);
   const werte = s?.werte || (s?.gruppen || []).flatMap((g) => g.werte);
@@ -297,6 +305,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
   const validator = createValidator(data);
   const search = createSearch(data, validator);
   const matcher = createMatcher(data, validator);
+  const begriffe = createBegriffsaufloesung(data, matcher);
   const semantic = createSemanticClassifier(data);
 
   // Auto-load optional local Model2Vec static embeddings (e.g. JanSchachtschabel/m2v-qwen3-4b-256-edu)
@@ -402,6 +411,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
   }
 
   const anfrageSchemaJson = read('anfrage.schema.json');
+  const daten4 = JSON.parse(read('fmt4.data.json')) as fmt4.Fmt4Data;
 
   return {
     bundle,
@@ -411,6 +421,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     validator,
     search,
     matcher,
+    begriffe,
     semantic,
     subjects,
     model2vec,
@@ -426,7 +437,9 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     anfrageSchemaJson,
     anfrageSchemaObj: JSON.parse(anfrageSchemaJson) as Record<string, unknown>,
     katalogJsonld: read(path.join('bausteine', 'katalog.jsonld')),
-    fmt3: loadFmt3Store(distDataDir, bundle.weiterleitungen, bundle.bausteine),
+    suchkern: loadSuchkernStore(distDataDir, bundle.weiterleitungen, bundle.bausteine),
+    fmt4: daten4,
+    vokabular: fmt4.createVokabulardienst(daten4, begriffe),
     bausteineJsonld,
     beispieleJsonld
   };

@@ -10,9 +10,9 @@ import { erstelleRegeln } from '../src/regeln.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const D = loadFmtData(path.resolve(HERE, '..', '..', '..', 'data'));
-/** Neue Methoden der App vom 2026-12-04 (data/fmt3/ergaenzungen): jünger als die Fixtures der Durchsicht. */
+/** Neue Methoden der App vom 2026-12-04 (Ergänzungen zu FMT 3): jünger als die Fixtures der Durchsicht. */
 const ERGAENZUNGEN = new Set(
-  (JSON.parse(fs.readFileSync(path.resolve(HERE, '..', '..', '..', 'data', 'fmt3', 'ergaenzungen', 'ergaenzungen.json'), 'utf8')) as { reihenfolge: string[] }).reihenfolge
+  (JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'fmt3', 'archiv-auszug.json'), 'utf8')) as { ergaenzungen: string[] }).ergaenzungen
 );
 /** Old room fields before Durchsicht 1 (lernort, raum), kept as a test fixture for plausibility checks. */
 const ALT = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'vor-durchsicht-1.json'), 'utf8')) as Record<

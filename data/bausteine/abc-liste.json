@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "abc-liste",
   "name": "ABC-Liste (nach Birkenbihl)",
-  "kurzbeschreibung": "Lernende notieren zu den Buchstaben A bis Z möglichst viele Begriffe und Assoziationen zu einem Thema, um Vorwissen zu aktivieren oder Wissen abzurufen.",
   "alternativname": [
     "ABC-Methode",
     "Alphabet-Liste",
     "Wissens-ABC"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende notieren zu den Buchstaben A bis Z möglichst viele Begriffe und Assoziationen zu einem Thema, um Vorwissen zu aktivieren oder Wissen abzurufen.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "kreativ",
@@ -16,19 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: ABC-Liste",
-      "url": "https://de.wikipedia.org/wiki/ABC-Liste",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-1"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -56,11 +46,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "peer",
-    "unmittelbar"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -78,16 +63,48 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "peer",
+    "unmittelbar"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "geblockt"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 12,
+  "gruppeMin": 1,
+  "gruppeMax": 300,
+  "vorbereitungMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende kommen bei offenen Einstiegsfragen schwer ins Schreiben oder brauchen Abrufhinweise zum Wortschatz.",
+  "durchfuehrung": [
+    "Buchstaben A–Z senkrecht notieren und Thema nennen",
+    "3–5 min in beliebiger Reihenfolge passende Fachbegriffe eintragen",
+    "Im Tandem oder Plenum abgleichen und Begriffe fachlich einordnen"
   ],
   "kernkomponente": [
     {
@@ -103,28 +120,11 @@
       "name": "Austausch und Ergänzung neuer Begriffe"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 12,
-  "problem": "Lernende kommen bei offenen Einstiegsfragen schwer ins Schreiben oder brauchen Abrufhinweise zum Wortschatz.",
-  "durchfuehrung": [
-    "Buchstaben A–Z senkrecht notieren und Thema nennen",
-    "3–5 min in beliebiger Reihenfolge passende Fachbegriffe eintragen",
-    "Im Tandem oder Plenum abgleichen und Begriffe fachlich einordnen"
-  ],
   "material": [
     "Papier oder ABC-Vorlage"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 300,
-  "vorbereitungMin": 2,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Vorher-Nachher-ABC in zwei Farben zur Sichtbarmachung des Lernzuwachses"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-1"
   ],
   "hinweis": "Die Vorher-Nachher-Variante mit zwei Farben macht den eigenen Lernzuwachs unmittelbar erlebbar.",
   "qualitaetsrisiko": [
@@ -136,6 +136,14 @@
       "befund": "Verbreitete Praxis- und Aktivierungsmethode im deutschsprachigen Raum; keine kontrollierte Meta-Analyse",
       "quelle": "Birkenbihl 2001; Mattes 2011",
       "geltung": "Alle Bildungsstufen, DACH"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: ABC-Liste",
+      "url": "https://de.wikipedia.org/wiki/ABC-Liste",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

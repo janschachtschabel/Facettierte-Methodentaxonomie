@@ -1,7 +1,11 @@
 {
   "kennung": "lernentwicklungsgespraech",
   "name": "Lernentwicklungsgespräch & Zielvereinbarung",
+  "alternativname": [
+    "Bilanz- und Zielgespräch"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Strukturiertes Einzel- oder Kleingruppengespräch über Lernstand, Stärken und nächste verbindliche Lernziele auf Basis von Arbeitsproben.",
   "piktogramm": "feedback",
   "ansatz": [
     "diagnose-feedback",
@@ -10,36 +14,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "termineMin": 2,
-  "kurzbeschreibung": "Strukturiertes Einzel- oder Kleingruppengespräch über Lernstand, Stärken und nächste verbindliche Lernziele auf Basis von Arbeitsproben.",
-  "alternativname": [
-    "Bilanz- und Zielgespräch"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 15,
-  "dauerMax": 30,
-  "problem": "Ziffernnoten allein erklären nicht, woran ein Lernender konkret als Nächstes arbeiten sollte.",
-  "durchfuehrung": [
-    "Lernende bereiten Selbsteinschätzung und 2 Arbeitsproben vor",
-    "Stärken und Entwicklungspotenziale dialogisch abgleichen",
-    "1–2 konkrete, überprüfbare Lernziele und Unterstützungsmaßnahmen vereinbaren",
-    "Vereinbarung schriftlich festhalten und nach 4–6 Wochen prüfen"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 4,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "diagnose",
     "metakognition"
@@ -66,15 +45,6 @@
     "diff-prozess",
     "diff-inhalt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "selbstkontrolle",
-    "verzoegert",
-    "selbstregulationsebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "partner"
   ],
@@ -90,6 +60,15 @@
     "ko-lernende",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "selbstkontrolle",
+    "verzoegert",
+    "selbstregulationsebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "metakognitiv",
     "afb3",
@@ -101,6 +80,10 @@
     "geblockt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "bewerten"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -108,16 +91,45 @@
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
   ],
+  "dauerMin": 15,
+  "dauerMax": 30,
+  "gruppeMin": 1,
+  "gruppeMax": 4,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 15,
+  "termineMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ziffernnoten allein erklären nicht, woran ein Lernender konkret als Nächstes arbeiten sollte.",
+  "durchfuehrung": [
+    "Lernende bereiten Selbsteinschätzung und 2 Arbeitsproben vor",
+    "Stärken und Entwicklungspotenziale dialogisch abgleichen",
+    "1–2 konkrete, überprüfbare Lernziele und Unterstützungsmaßnahmen vereinbaren",
+    "Vereinbarung schriftlich festhalten und nach 4–6 Wochen prüfen"
+  ],
   "kernkomponente": [
     {
       "kennung": "zielvereinbarung",
       "name": "Verbindliche, überprüfbare nächste Schritte statt bloßem Rückblick"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Hoher Zeitbedarf pro Schüler:in erfordert gute Organisation im Klassenverband"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",

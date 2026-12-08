@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { Ajv2020 } from 'ajv/dist/2020.js';
-import { FMT_GUARDRAILS, extractSubjectAndTopic, fmt3, wiederkehrZeile, type Arrangement, type Entwurf, type MatchRequest, type Regelmeldung, type ValidationResult, type WiederkehrNode } from '@fmt/core';
+import { FMT_GUARDRAILS, extractSubjectAndTopic, suchkern, wiederkehrZeile, type Arrangement, type Entwurf, type MatchRequest, type Regelmeldung, type ValidationResult, type WiederkehrNode } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import type { ServerConfig } from '../config.js';
 import { LruTtlCache } from '../llm/cache.js';
@@ -110,7 +110,7 @@ export interface ElaboratePayload {
   bewertet?: boolean;
   hinweiseListe?: string[];
   /**
-   * Rule messages of the plan (answer field regelmeldungen of /plan, build_scenario_plan): listed under Reflexion with
+   * Rule messages of the plan (answer field regelmeldungen of /plan, plan_scenario): listed under Reflexion with
    * rule, effect and basis; a note in hinweiseListe with the same text is not listed again.
    */
   regelmeldungen?: Array<Pick<Regelmeldung, 'regel' | 'wirkung' | 'grundlage' | 'text'> & Partial<Pick<Regelmeldung, 'quelle' | 'baustein' | 'bausteine'>>>;
@@ -932,7 +932,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     return { felder };
   };
 
-  app.post('/api/v1/assistant/translate', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/translate', { config: rateLimitConfig }, async (req, reply) => {
     const body = req.body as ({ text?: string } & Record<string, unknown>) | null;
     const text = typeof body?.text === 'string' ? body.text.trim() : '';
     if (!text) return reply.code(400).send({ fehler: 'Bitte ein Szenario im Feld „text“ angeben.' });
@@ -1035,7 +1035,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
   // Ultra-fast Zero-LLM Briefing endpoint (<2 ms): prepares verified FMT prompts & deterministic
   // fallbacks so external API callers OR the Web App's Browser-Direct OpenAI-compatible client can
   // execute the LLM call directly against the user's own LLM without routing keys through the server.
-  app.post('/api/v1/assistant/briefing', async (req, reply) => {
+  app.post('/api/assistant/briefing', async (req, reply) => {
     const t0 = process.hrtime.bigint();
     const body = req.body as {
       task?: 'translate' | 'elaborate' | 'differentiate' | 'material';
@@ -1094,12 +1094,12 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
   });
 
-  app.post('/api/v1/assistant/elaborate', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/elaborate', { config: rateLimitConfig }, async (req, reply) => {
     const body = req.body as (Partial<ElaboratePayload> & { mode?: 'ki' | 'briefing' }) | null;
     if (!body?.arrangement || body.arrangement.typ !== 'Arrangement') {
       return reply.code(400).send({ fehler: ARRANGEMENT_FEHLER });
     }
-    // Codes (planungsprofil, bildungsstufe, begleitziel), anzahl and bewertet, as the MCP tool elaborate_scenario checks them.
+    // Codes (planungsprofil, bildungsstufe, begleitziel), anzahl and bewertet, as the MCP tool elaborate_plan checks them.
     const badField = entwurfFelderFehler(store, body as Record<string, unknown>);
     if (badField) return reply.code(400).send(badField);
 
@@ -1115,8 +1115,8 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
         llmBriefing: b.llmBriefing,
         tableBatches: b.tableBatches,
         leitplanken: FMT_GUARDRAILS,
-        // As elaborate_scenario: the sequence is an unchecked template (rule K9, D5).
-        ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS
+        // As elaborate_plan: the sequence is an unchecked template (rule K9, D5).
+        ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS
       });
     }
 
@@ -1137,7 +1137,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
 
     try {
       const res = await elaborateScenarioCore(store, config, override, body as ElaboratePayload);
-      return reply.send({ ...res, leitplanken: FMT_GUARDRAILS, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS });
+      return reply.send({ ...res, leitplanken: FMT_GUARDRAILS, ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS });
     } catch (e) {
       return reply.code(502).send({
         fehler: e instanceof Error ? e.message : 'LLM-Ausgestaltung fehlgeschlagen.'
@@ -1145,7 +1145,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
   });
 
-  app.post('/api/v1/assistant/differentiate', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/differentiate', { config: rateLimitConfig }, async (req, reply) => {
     const body = req.body as {
       phases?: Array<{ key: string; phaseLabel: string; methodId: string; durationMin: number }>;
       gruppen?: Array<{ id: string; label: string; profile: string; count?: number; matrixMeasures?: string[] }>;
@@ -1265,13 +1265,13 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     }
   });
 
-  app.post('/api/v1/assistant/material', { config: rateLimitConfig }, async (req, reply) => {
+  app.post('/api/assistant/material', { config: rateLimitConfig }, async (req, reply) => {
     const body = req.body as Partial<MaterialPayload> | null;
     const methodId = typeof body?.baustein === 'string' ? body.baustein.trim() : '';
     if (!store.blocksById.has(methodId)) {
       return reply.code(400).send({ fehler: 'Bitte einen gültigen FMT-Methodenbaustein auswählen.' });
     }
-    // materialTyp, planungsprofil and bildungsstufe, as the MCP tool generate_phase_material checks them.
+    // materialTyp, planungsprofil and bildungsstufe, as the MCP tool elaborate_plan (material) checks them.
     const badField = entwurfFelderFehler(store, body as Record<string, unknown>);
     if (badField) return reply.code(400).send(badField);
 

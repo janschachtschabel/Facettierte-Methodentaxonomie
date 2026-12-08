@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "gruppenturnier",
   "name": "Gruppenturnier (TGT)",
-  "kurzbeschreibung": "Heterogene Stammgruppen bereiten sich gemeinsam vor; anschließend treten jeweils leistungsähnliche Mitglieder an Turniertischen in Wissensrunden gegeneinander an.",
   "alternativname": [
     "TGT",
     "Teams-Games-Tournaments"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Heterogene Stammgruppen bereiten sich gemeinsam vor; anschließend treten jeweils leistungsähnliche Mitglieder an Turniertischen in Wissensrunden gegeneinander an.",
   "piktogramm": "quiz",
   "ansatz": [
     "kooperativ",
@@ -16,20 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Kooperatives Lernen",
-      "url": "https://de.wikipedia.org/wiki/Kooperatives_Lernen",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Slavin (1995): Cooperative Learning",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -56,13 +45,6 @@
     "makro",
     "diff-inhalt"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr",
-    "bn-sozial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -77,6 +59,13 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr",
+    "bn-sozial"
+  ],
   "aufgabe": [
     "fakten",
     "prozeduren",
@@ -87,11 +76,35 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 135,
+  "gruppeMin": 9,
+  "gruppeMax": 36,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 60,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Tische für 3er- bis 4er-Gruppen",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Wiederholungs- und Übungsphasen verlieren rasch an Motivation, und klassische Quiz-Wettbewerbe begünstigen immer dieselben.",
+  "durchfuehrung": [
+    "Stoff in heterogenen Stammgruppen gemeinsam erarbeiten und trainieren",
+    "Lernende nach Leistungsstand an Dreiertische einteilen",
+    "Fragenkarten im Uhrzeigersinn ziehen, beantworten und kontrollieren",
+    "Erzielte Punkte den Stammgruppen gutschreiben"
   ],
   "kernkomponente": [
     {
@@ -107,33 +120,12 @@
       "name": "Punkte fließen an die Stammgruppe zurück"
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 135,
-  "problem": "Wiederholungs- und Übungsphasen verlieren rasch an Motivation, und klassische Quiz-Wettbewerbe begünstigen immer dieselben.",
-  "durchfuehrung": [
-    "Stoff in heterogenen Stammgruppen gemeinsam erarbeiten und trainieren",
-    "Lernende nach Leistungsstand an Dreiertische einteilen",
-    "Fragenkarten im Uhrzeigersinn ziehen, beantworten und kontrollieren",
-    "Erzielte Punkte den Stammgruppen gutschreiben"
-  ],
   "material": [
     "Nummerierte Fragenkarten",
     "Antwortblatt je Turniertisch"
   ],
-  "raumhinweis": "Tische für 3er- bis 4er-Gruppen",
-  "gruppeMin": 9,
-  "gruppeMax": 36,
-  "teamMin": 3,
-  "teamMax": 4,
-  "vorbereitungMin": 60,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Regelmäßiger Auf- und Abstieg zwischen Turniertischen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1"
   ],
   "hinweis": "Leistungshomogene Tische schaffen faire Erfolgschancen für alle.",
   "qualitaetsrisiko": [
@@ -146,6 +138,18 @@
       "befund": "Positive Effekte strukturierter kooperativer Turnierformen mit individueller Verantwortlichkeit",
       "quelle": "Johnson, Johnson & Stanne 2000; Kyndt et al. 2013",
       "geltung": "Schule, überwiegend USA und Europa"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Kooperatives Lernen",
+      "url": "https://de.wikipedia.org/wiki/Kooperatives_Lernen",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Slavin (1995): Cooperative Learning",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

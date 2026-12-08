@@ -1,7 +1,16 @@
 {
   "kennung": "planspiel-simulation-computer",
   "name": "Computersimulation & Virtuelles Labor",
+  "alternativname": [
+    "Virtuelles Experiment",
+    "Interaktive Simulation",
+    "Interaktive Computersimulation / Virtuelles Labor",
+    "Virtuelles Labor",
+    "PhET-Simulation",
+    "Modell-Exploration"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Interaktive digitale Simulation (z. B. PhET, Ökosystem-, Wirtschaftsmodell), in der Lernende Parameter gezielt variieren, Hypothesen testen und Daten auswerten.",
   "piktogramm": "digital",
   "ansatz": [
     "digital-ki",
@@ -13,46 +22,12 @@
     "mathe-informatik",
     "gesellschaft"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Interaktive digitale Simulation (z. B. PhET, Ökosystem-, Wirtschaftsmodell), in der Lernende Parameter gezielt variieren, Hypothesen testen und Daten auswerten.",
-  "alternativname": [
-    "Virtuelles Experiment",
-    "Interaktive Simulation",
-    "Interaktive Computersimulation / Virtuelles Labor",
-    "Virtuelles Labor",
-    "PhET-Simulation",
-    "Modell-Exploration"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Viele reale Experimente (Atomphysik, Klimamodelle, Makroökonomie) sind im Klassenraum zu gefährlich, zu teuer oder zu langsam.",
-  "durchfuehrung": [
-    "Forschungsfrage und Hypothese vor dem ersten Klick festhalten",
-    "Systematisch jeweils eine Variable im Modell variieren",
-    "Messreihen dokumentieren und Zusammenhang formulieren",
-    "Modellgrenzen gegenüber der Realität kritisch reflektieren"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-geteilt",
-  "internet": true,
-  "vorbereitungMin": 15,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "problemloesen"
@@ -78,14 +53,6 @@
     "mikro",
     "diff-prozess"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "einzel"
@@ -103,6 +70,14 @@
     "coach",
     "werkzeug"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
@@ -115,12 +90,38 @@
     "verschachtelt",
     "massiert"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "loesungsversuche",
     "konzept-gesichert"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-geteilt",
+  "internet": true,
+  "betreuungshinweis": "Technische Begleitung sowie abschließendes Debriefing zur Einordnung der Simulationsergebnisse einplanen.",
+  "problem": "Viele reale Experimente (Atomphysik, Klimamodelle, Makroökonomie) sind im Klassenraum zu gefährlich, zu teuer oder zu langsam.",
+  "durchfuehrung": [
+    "Forschungsfrage und Hypothese vor dem ersten Klick festhalten",
+    "Systematisch jeweils eine Variable im Modell variieren",
+    "Messreihen dokumentieren und Zusammenhang formulieren",
+    "Modellgrenzen gegenüber der Realität kritisch reflektieren"
   ],
   "kernkomponente": [
     {
@@ -136,6 +137,11 @@
       "name": "Vorhersage vor dem Verstellen der Parameter formulieren"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
   "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
@@ -164,6 +170,5 @@
   "plot": {
     "x": 0.48,
     "y": 2.28
-  },
-  "spezialisiert": true
+  }
 }

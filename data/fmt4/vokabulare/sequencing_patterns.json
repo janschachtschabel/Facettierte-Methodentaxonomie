@@ -1,0 +1,83 @@
+{
+ "id": "sequencing_patterns",
+ "version": "3.1.0",
+ "label_de": "Anordnung von Lerngelegenheiten",
+ "closure": "extensible",
+ "max_terms_in_this_release": 6,
+ "default_decision_use": "descriptive",
+ "notes_de": "Beschreibende Klassifikation, aus dem früheren Feld sequenz.",
+ "terms": [
+  {
+   "id": "seq.blocked",
+   "pref_label_de": "Geblockt",
+   "definition_de": "Gleichartige Aufgaben folgen aufeinander.",
+   "counterexample_de": "Aufgabentypen wechseln ab.",
+   "aliases": [],
+   "distinctions_de": "Gegenstück: verschachtelt.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "seq.interleaved",
+   "pref_label_de": "Verschachtelt",
+   "definition_de": "Verschiedenartige Aufgaben wechseln sich ab.",
+   "counterexample_de": "Ein Aufgabentyp wird vollständig vor dem nächsten geübt.",
+   "aliases": [],
+   "distinctions_de": "Kein Ablaufoperator.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "seq.massed",
+   "pref_label_de": "Massiert",
+   "definition_de": "Die Lerngelegenheiten liegen zeitlich dicht beieinander.",
+   "counterexample_de": "Zwischen den Gelegenheiten liegen Tage.",
+   "aliases": [],
+   "distinctions_de": "Abstände stehen bei Wiederholung und Terminen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "seq.distributed",
+   "pref_label_de": "Verteilt",
+   "definition_de": "Die Lerngelegenheiten liegen zeitlich auseinander.",
+   "counterexample_de": "Alle Gelegenheiten liegen in einem Termin.",
+   "aliases": [],
+   "distinctions_de": "Abstände stehen bei Wiederholung und Terminen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "seq.instruction_first",
+   "pref_label_de": "Erklärung zuerst",
+   "definition_de": "Eine Erklärung geht der Problembearbeitung voraus.",
+   "counterexample_de": "Lernende beginnen mit einem ungelösten Problem.",
+   "aliases": [],
+   "distinctions_de": "Keine Aussage über Vorzüge.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "seq.problem_first",
+   "pref_label_de": "Problem zuerst",
+   "definition_de": "Die Problembearbeitung geht der Erklärung voraus.",
+   "counterexample_de": "Die Erklärung steht am Anfang.",
+   "aliases": [],
+   "distinctions_de": "Keine Aussage über Vorzüge.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  }
+ ]
+}

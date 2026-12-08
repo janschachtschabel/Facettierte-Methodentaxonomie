@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "walt-disney-methode",
   "name": "Walt-Disney-Methode",
-  "kurzbeschreibung": "Lernende betrachten eine Projektidee nacheinander aus drei klar getrennten Perspektiven an drei Orten: Träumer (Vision), Realist (Umsetzung) und Kritiker (Risiken).",
   "alternativname": [
     "Disney-Strategie",
     "Drei-Stühle-Methode"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende betrachten eine Projektidee nacheinander aus drei klar getrennten Perspektiven an drei Orten: Träumer (Vision), Realist (Umsetzung) und Kritiker (Risiken).",
   "piktogramm": "rolle",
   "ansatz": [
     "kreativ",
@@ -15,13 +15,10 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Walt-Disney-Methode",
-      "url": "https://de.wikipedia.org/wiki/Walt-Disney-Methode",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-4"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -49,10 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "prozessebene"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -69,6 +62,10 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "prozessebene"
+  ],
   "aufgabe": [
     "metakognitiv",
     "konzepte",
@@ -76,12 +73,37 @@
     "afb3",
     "schlecht-strukturiert"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "loesungsversuche"
+  ],
+  "anlass": [
+    "kreativ"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 60,
+  "gruppeMin": 3,
+  "gruppeMax": 30,
+  "teamMin": 3,
+  "teamMax": 6,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Platz für drei kleine Zonen je Team",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Frühe Kritik erstickt kreative Entwürfe, während reine Visionen an der praktischen Umsetzbarkeit scheitern.",
+  "durchfuehrung": [
+    "Drei Plätze/Stationen im Raum für Träumer, Realist und Kritiker festlegen",
+    "Alle entwickeln als Träumer hemmungslos Visionen (10 min)",
+    "Wechsel auf Realisten-Platz: konkreten Umsetzungsplan entwerfen (10 min)",
+    "Wechsel auf Kritiker-Platz: Schwachstellen konstruktiv prüfen und Plan nachschärfen (10 min)"
   ],
   "kernkomponente": [
     {
@@ -97,33 +119,12 @@
       "name": "Mindestens ein vollständiger Durchlauf aller drei Rollen"
     }
   ],
-  "dauerMin": 30,
-  "dauerMax": 60,
-  "problem": "Frühe Kritik erstickt kreative Entwürfe, während reine Visionen an der praktischen Umsetzbarkeit scheitern.",
-  "durchfuehrung": [
-    "Drei Plätze/Stationen im Raum für Träumer, Realist und Kritiker festlegen",
-    "Alle entwickeln als Träumer hemmungslos Visionen (10 min)",
-    "Wechsel auf Realisten-Platz: konkreten Umsetzungsplan entwerfen (10 min)",
-    "Wechsel auf Kritiker-Platz: Schwachstellen konstruktiv prüfen und Plan nachschärfen (10 min)"
-  ],
   "material": [
     "Drei Rollenkarten",
     "Plakate oder Moderationskarten"
   ],
-  "raumhinweis": "Platz für drei kleine Zonen je Team",
-  "gruppeMin": 3,
-  "gruppeMax": 30,
-  "teamMin": 3,
-  "teamMax": 6,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Einsatz bei der Projektplanung"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-4"
   ],
   "hinweis": "Der Kritiker prüft den Plan, nicht die Personen.",
   "qualitaetsrisiko": [
@@ -137,9 +138,16 @@
       "geltung": "Sekundarstufe II, Berufsbildung, Hochschule"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Walt-Disney-Methode",
+      "url": "https://de.wikipedia.org/wiki/Walt-Disney-Methode",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.5,
     "y": 2.55
-  },
-  "spezialisiert": true
+  }
 }

@@ -1,7 +1,12 @@
 {
   "kennung": "jenaplan-kreis",
   "name": "Jenaplan-Rhythmisierung (Gespräch, Spiel, Arbeit, Feier)",
+  "alternativname": [
+    "Jenaplan-Unterricht",
+    "Wochenkreis"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Reformpädagogische Wochen- und Tagesstruktur im Wechsel der vier Grundformen Gesprächskreis, Arbeit, Spiel und gemeinsamer Abschlussfeier.",
   "piktogramm": "offen",
   "ansatz": [
     "offen",
@@ -10,36 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Reformpädagogische Wochen- und Tagesstruktur im Wechsel der vier Grundformen Gesprächskreis, Arbeit, Spiel und gemeinsamer Abschlussfeier.",
-  "alternativname": [
-    "Jenaplan-Unterricht",
-    "Wochenkreis"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 90,
-  "dauerMax": 450,
-  "problem": "Unterricht soll soziales Miteinander, eigenständige Gruppenarbeit und gemeinsame Wertschätzung ausbalancieren.",
-  "durchfuehrung": [
-    "Wochen- oder Tagesbeginn im Gesprächskreis (Orientierung)",
-    "Individuelle und kooperative Gruppenarbeit an Lernaufgaben",
-    "Lernspiel oder Bewegungsphase als Ausgleich",
-    "Gemeinsame Präsentation und Würdigung von Ergebnissen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 30,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "orientierung",
     "verstehen",
@@ -68,14 +48,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lernendengeleitet",
     "kleingruppe-kooperativ"
@@ -92,10 +64,63 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Oberstufe wirkt sie kindlich.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 90,
+  "dauerMax": 450,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 30,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Unterricht soll soziales Miteinander, eigenständige Gruppenarbeit und gemeinsame Wertschätzung ausbalancieren.",
+  "durchfuehrung": [
+    "Wochen- oder Tagesbeginn im Gesprächskreis (Orientierung)",
+    "Individuelle und kooperative Gruppenarbeit an Lernaufgaben",
+    "Lernspiel oder Bewegungsphase als Ausgleich",
+    "Gemeinsame Präsentation und Würdigung von Ergebnissen"
   ],
   "kernkomponente": [
     {
@@ -107,10 +132,15 @@
       "name": "Verlässliche soziale Lerngemeinschaft"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Fehlende fachsystematische Tiefe ohne begleitende Kurse"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -131,28 +161,5 @@
   "plot": {
     "x": 0.32,
     "y": 2.4
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "sek2",
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Oberstufe wirkt sie kindlich.",
-      "grundlage": "S"
-    }
   }
 }

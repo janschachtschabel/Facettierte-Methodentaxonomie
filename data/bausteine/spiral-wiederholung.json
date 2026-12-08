@@ -1,7 +1,12 @@
 {
   "kennung": "spiral-wiederholung",
   "name": "Spiraliges Wiederholungs-Warm-up (Cumulative Review)",
+  "alternativname": [
+    "Cumulative Review",
+    "Spiral-Warm-up"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Regelmäßiger 5-Minuten-Stundenstart mischt gezielt 1 Frage von gestern, 1 von letzter Woche und 1 aus dem letzten Monat (verschachtelt & verteilt).",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung",
@@ -10,36 +15,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Regelmäßiger 5-Minuten-Stundenstart mischt gezielt 1 Frage von gestern, 1 von letzter Woche und 1 aus dem letzten Monat (verschachtelt & verteilt).",
-  "alternativname": [
-    "Cumulative Review",
-    "Spiral-Warm-up"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 8,
-  "problem": "Abgeschlossene Themen geraten im laufenden Schuljahr rasch in Vergessenheit, wenn immer nur der Stoff von gestern geübt wird.",
-  "durchfuehrung": [
-    "3–4 kurze gemischte Aufgaben aus verschiedenen zurückliegenden Zeiträumen zeigen",
-    "Alle lösen still aus dem Gedächtnis (ohne Heft)",
-    "Lösungswege knapp abgleichen und erkannte Lücken markieren"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "konsolidierung",
     "diagnose"
@@ -64,15 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "selbstkontrolle",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -86,6 +58,15 @@
   "rolle": [
     "instrukteur",
     "ki-keine"
+  ],
+  "feedback": [
+    "fb-lehrkraft",
+    "selbstkontrolle",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr",
+    "formativ",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "fakten",
@@ -101,6 +82,11 @@
     "verschachtelt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -108,12 +94,34 @@
     "wissen-konsolidiert",
     "lernstand-diagnostiziert"
   ],
+  "einsatzposition": [
+    "einstieg"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 8,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Abgeschlossene Themen geraten im laufenden Schuljahr rasch in Vergessenheit, wenn immer nur der Stoff von gestern geübt wird.",
+  "durchfuehrung": [
+    "3–4 kurze gemischte Aufgaben aus verschiedenen zurückliegenden Zeiträumen zeigen",
+    "Alle lösen still aus dem Gedächtnis (ohne Heft)",
+    "Lösungswege knapp abgleichen und erkannte Lücken markieren"
+  ],
   "kernkomponente": [
     {
       "kennung": "mischung",
       "name": "Bewusste zeitliche und thematische Durchmischung"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
   "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {

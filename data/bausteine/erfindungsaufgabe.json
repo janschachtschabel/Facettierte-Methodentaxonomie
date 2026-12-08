@@ -1,12 +1,12 @@
 {
   "kennung": "erfindungsaufgabe",
   "name": "Erfindungsaufgabe mit kontrastierenden Fällen",
-  "kurzbeschreibung": "Lernende entwickeln vor der Instruktion anhand kontrastierender Fälle eigene Lösungsansätze oder Kennzahlen.",
   "alternativname": [
     "Inventing with Contrasting Cases",
     "Erfinden mit Kontrastfällen"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Lernende entwickeln vor der Instruktion anhand kontrastierender Fälle eigene Lösungsansätze oder Kennzahlen.",
   "piktogramm": "experiment",
   "ansatz": [
     "forschend"
@@ -15,11 +15,10 @@
     "mathe-informatik",
     "nawi-technik"
   ],
-  "quellen": [
-    {
-      "titel": "Schwartz et al. (2011): Practicing versus inventing with contrasting cases",
-      "quelltyp": "fachliteratur"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -47,9 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "verzoegert"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "partner"
@@ -66,6 +62,9 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "verzoegert"
+  ],
   "aufgabe": [
     "konzepte",
     "afb3",
@@ -74,11 +73,31 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "loesungsversuche"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 50,
+  "gruppeMin": 4,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 60,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Eine fertig präsentierte Formel wird angewendet, ohne dass klar ist, welches Problem sie löst.",
+  "durchfuehrung": [
+    "Kontrastierende Fälle vorlegen",
+    "Auftrag geben: eine Kennzahl erfinden, die die Fälle ordnet",
+    "Gruppen entwickeln und prüfen Vorschläge",
+    "Vorschläge sichern, ohne sie zu bewerten"
   ],
   "kernkomponente": [
     {
@@ -94,28 +113,8 @@
       "name": "Keine Lösungsvorgabe"
     }
   ],
-  "dauerMin": 30,
-  "dauerMax": 50,
-  "problem": "Eine fertig präsentierte Formel wird angewendet, ohne dass klar ist, welches Problem sie löst.",
-  "durchfuehrung": [
-    "Kontrastierende Fälle vorlegen",
-    "Auftrag geben: eine Kennzahl erfinden, die die Fälle ordnet",
-    "Gruppen entwickeln und prüfen Vorschläge",
-    "Vorschläge sichern, ohne sie zu bewerten"
-  ],
   "material": [
     "Vier bis sechs kontrastierende Fälle"
-  ],
-  "gruppeMin": 4,
-  "gruppeMax": 35,
-  "vorbereitungMin": 60,
-  "technik": "t-keine",
-  "internet": false,
-  "teamMin": 2,
-  "teamMax": 4,
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3"
   ],
   "hinweis": "Für Dichte erprobt; braucht anschließende Instruktion.",
   "qualitaetsrisiko": [
@@ -129,9 +128,14 @@
       "geltung": "Klasse 8, USA"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Schwartz et al. (2011): Practicing versus inventing with contrasting cases",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.16,
     "y": 2.55
-  },
-  "spezialisiert": true
+  }
 }

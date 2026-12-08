@@ -298,19 +298,19 @@ describe('Eine Rückfrage zur Zeit', () => {
   ];
   it('zuerst die Lernhandlung, dann die Frage der Suche, dann die erste fehlende Angabe', () => {
     const liste = { art: 'liste' as const, antwort: { naechste_frage: { merkmal: 'participants', frage: 'Wie viele Lernende nehmen teil?', haelt_offen: 312 } } };
-    expect(eineRueckfrage({ fmt3: true, handlung: '', handlungsFrage: 'Was tun?', suche: liste, fehlt })).toEqual({ art: 'handlung', frage: 'Was tun?' });
-    expect(eineRueckfrage({ fmt3: true, handlung: 'act.explain', handlungsFrage: 'Was tun?', suche: liste, fehlt })).toEqual({
+    expect(eineRueckfrage({ suchkern: true, handlung: '', handlungsFrage: 'Was tun?', suche: liste, fehlt })).toEqual({ art: 'handlung', frage: 'Was tun?' });
+    expect(eineRueckfrage({ suchkern: true, handlung: 'act.explain', handlungsFrage: 'Was tun?', suche: liste, fehlt })).toEqual({
       art: 'suche',
       merkmal: 'participants',
       frage: 'Wie viele Lernende nehmen teil?',
       haeltOffen: 312
     });
-    expect(eineRueckfrage({ fmt3: true, handlung: 'act.explain', handlungsFrage: 'x', suche: { art: 'liste', antwort: { naechste_frage: null } }, fehlt })).toEqual({
+    expect(eineRueckfrage({ suchkern: true, handlung: 'act.explain', handlungsFrage: 'x', suche: { art: 'liste', antwort: { naechste_frage: null } }, fehlt })).toEqual({
       art: 'pflicht',
       feld: 'zeit',
       frage: 'Fehlt noch: Zeit'
     });
-    expect(eineRueckfrage({ fmt3: false, handlung: '', handlungsFrage: 'x', suche: { art: 'aus' }, fehlt: [] })).toBeNull();
+    expect(eineRueckfrage({ suchkern: false, handlung: '', handlungsFrage: 'x', suche: { art: 'aus' }, fehlt: [] })).toBeNull();
   });
 
   it('Klassen: die häufigste einmal, „alle gleich“ nur wenn jede Methode sie trägt', () => {

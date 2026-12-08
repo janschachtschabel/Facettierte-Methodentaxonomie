@@ -18,6 +18,7 @@ import { registerOerRoutes, setWloAreaLookup, setWloSubjectLookup } from './rout
 import { registerMcpHttpRoutes } from './mcp/http.js';
 import { registerContactRoutes } from './routes/contact.js';
 import { findTooLongString, tooLongMessage } from './routes/validation.js';
+import { erfasseRouten, registriereAliasse } from './routes/aliasse.js';
 
 /** The only request fields that reach the log. */
 export function requestLogFields(req: { method?: string; url?: string }) {
@@ -42,7 +43,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   // rules and Model2Vec/BM25, and uses E5 as soon as it is ready.
   if (options.e5 !== undefined) store.e5 = options.e5;
   else
-    void ladeE5(options.distDataDir, store.data, process.env, undefined, store.fmt3.data).then((index) => {
+    void ladeE5(options.distDataDir, store.data, process.env, undefined, store.suchkern.data).then((index) => {
       store.e5 = index;
     });
 
@@ -61,11 +62,15 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   }) as unknown as FastifyInstance & { fmtStore: CatalogStore };
 
   app.fmtStore = store;
+  // Vor allen Plugins: die Aliasse der früheren Pfade übernehmen die Optionen der neuen Route.
+  erfasseRouten(app);
 
   await app.register(cors, {
     origin: config.corsOrigin === '*' ? true : config.corsOrigin.split(',').map((s) => s.trim()),
     methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Accept', 'Mcp-Session-Id', 'X-LLM-Api-Key', 'X-LLM-Model', 'X-LLM-Provider']
+    allowedHeaders: ['Content-Type', 'Accept', 'Mcp-Session-Id', 'X-LLM-Api-Key', 'X-LLM-Model', 'X-LLM-Provider'],
+    // Browser lesen sonst nur die Standard-Header: Deprecation und Link nennen bei früheren Pfaden den neuen, Mcp-Session-Id die Sitzung.
+    exposedHeaders: ['Deprecation', 'Link', 'Mcp-Session-Id']
   });
 
   await app.register(compress, { global: true, threshold: 1024 });
@@ -73,9 +78,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   // Compute endpoints without their own (LLM) limit get a generous per-IP limit. Must be added before the
   // rate-limit plugin so that the plugin's own onRoute hook already sees the injected config.
   const isComputeRoute = (url: string, methods: string[]) =>
-    ((url.startsWith('/api/v1/') || url === '/zuordnung') &&
-      (methods.includes('POST') || url === '/api/v1/match' || url === '/zuordnung')) ||
-    (url.startsWith('/api/v3/') && methods.includes('POST'));
+    (url.startsWith('/api/') || url === '/zuordnung') && (methods.includes('POST') || url === '/api/match' || url === '/zuordnung');
   app.addHook('onRoute', (route) => {
     const methods = ([] as string[]).concat(route.method as string | string[]);
     const cfg = (route.config ?? {}) as { rateLimit?: unknown };
@@ -97,8 +100,8 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
     if (req.method !== 'POST' || !(req.url.startsWith('/api/') || req.url.startsWith('/zuordnung'))) return;
     const field = findTooLongString(req.body);
     if (!field) return;
-    // FMT 3.0: jeder Eingabefehler ist 422 mit Fehlerobjekt nach fehler_3.0.schema.json.
-    if (req.url.startsWith('/api/v3/')) return reply.code(422).send({ fehler: 'EingabeFehler', meldung: tooLongMessage(field) });
+    // Such- und Prüfpfade (früher /api/v3): jeder Eingabefehler ist 422 mit Fehlerobjekt nach fehler_3.0.schema.json.
+    if (req.routeOptions.config?.eingabefehler422) return reply.code(422).send({ fehler: 'EingabeFehler', meldung: tooLongMessage(field) });
     return reply.code(400).send({ fehler: tooLongMessage(field) });
   });
 
@@ -111,6 +114,7 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   registerOerRoutes(app, config);
   registerContactRoutes(app);
   registerMcpHttpRoutes(app, store, config);
+  registriereAliasse(app);
 
   const webDir = options.webDistDir;
   if (webDir && fs.existsSync(path.join(webDir, 'index.html'))) {

@@ -1,7 +1,13 @@
 {
   "kennung": "fantasiereise",
   "name": "Fantasiereise (Imaginative Hinführung)",
+  "alternativname": [
+    "Imaginationsübung",
+    "Gedankenreise",
+    "Traumreise"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ruhig gesprochene, bildhafte Vorstellungsreise zur Einstimmung auf ein historisches, literarisches oder naturwissenschaftliches Thema.",
   "piktogramm": "reflexion",
   "ansatz": [
     "reflexion",
@@ -12,37 +18,12 @@
     "sprachen",
     "gesellschaft"
   ],
-  "kurzbeschreibung": "Ruhig gesprochene, bildhafte Vorstellungsreise zur Einstimmung auf ein historisches, literarisches oder naturwissenschaftliches Thema.",
-  "alternativname": [
-    "Imaginationsübung",
-    "Gedankenreise",
-    "Traumreise"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 12,
-  "problem": "Unruhe oder abstrakte Themen erschweren emotionales und bildhaftes Eintauchen in den Lerngegenstand.",
-  "durchfuehrung": [
-    "Ruhige Atmosphäre schaffen (Augen schließen freiwillig)",
-    "Kurzen, präzisen Imaginationstext mit Pausen vorlesen",
-    "Sanfte Rückführung in den Raum",
-    "Innere Bilder kurz notieren oder austauschen und ans Thema anknüpfen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "metakognition"
@@ -68,14 +49,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -92,9 +65,55 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 12,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Unruhe oder abstrakte Themen erschweren emotionales und bildhaftes Eintauchen in den Lerngegenstand.",
+  "durchfuehrung": [
+    "Ruhige Atmosphäre schaffen (Augen schließen freiwillig)",
+    "Kurzen, präzisen Imaginationstext mit Pausen vorlesen",
+    "Sanfte Rückführung in den Raum",
+    "Innere Bilder kurz notieren oder austauschen und ans Thema anknüpfen"
   ],
   "kernkomponente": [
     {
@@ -102,10 +121,15 @@
       "name": "Bewusste Rückführung und Anbindung an die Fachaufgabe"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Bleibt ohne inhaltliche Weiterarbeit bloße Entspannung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -126,17 +150,5 @@
   "plot": {
     "x": 0.82,
     "y": 0.42
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true
+  }
 }

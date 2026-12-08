@@ -1,12 +1,12 @@
 {
   "kennung": "lernprodukt-galerie",
   "name": "Museumsgang mit Kriterien-Feedback (Structured Gallery Walk)",
-  "kurzbeschreibung": "Ausstellung von Gruppen- oder Einzelprodukten im Raum mit strukturiertem Rundgang, kriteriengeleiteten Feedback-Notizen und anschließender Überarbeitungsrunde.",
   "alternativname": [
     "Galerierundgang",
     "Ausstellungsmethode"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ausstellung von Gruppen- oder Einzelprodukten im Raum mit strukturiertem Rundgang, kriteriengeleiteten Feedback-Notizen und anschließender Überarbeitungsrunde.",
   "piktogramm": "stationen",
   "ansatz": [
     "offen",
@@ -15,12 +15,6 @@
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "raumbedarf": [
-    "wandflaeche"
-  ],
-  "schriftbedarf": [
-    "schreibt"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -49,11 +43,6 @@
   "adaptivitaet": [
     "diff-tempo"
   ],
-  "feedback": [
-    "peer",
-    "bn-kriterial",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "einzel"
@@ -70,6 +59,11 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "bn-kriterial",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb3",
@@ -79,6 +73,13 @@
     "verteilt",
     "verschachtelt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "loesungsversuche"
   ],
@@ -86,6 +87,29 @@
     "transfer-gezeigt",
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
+  ],
+  "familie": [
+    "galerie"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 6,
+  "gruppeMax": 40,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Klassenraum mit Wandfläche",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Frontal präsentierte Gruppenplakate kosten viel Zeit und führen bei den Zuhörenden oft zu nachlassender Aufmerksamkeit.",
+  "durchfuehrung": [
+    "Lernprodukte (Plakate, Modelle, Skizzen) gut sichtbar im Raum aufhängen.",
+    "Lernende gehen in Kleingruppen von Station zu Station und hinterlassen kriteriengeleitete Feedback-Karten.",
+    "Teams werten das Feedback an ihrem eigenen Produkt aus und formulieren eine konkrete Verbesserung."
   ],
   "kernkomponente": [
     {
@@ -97,29 +121,10 @@
       "name": "Kurze Überarbeitungsphase zur Nutzung des erhaltenen Peer-Feedbacks"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Frontal präsentierte Gruppenplakate kosten viel Zeit und führen bei den Zuhörenden oft zu nachlassender Aufmerksamkeit.",
-  "durchfuehrung": [
-    "Lernprodukte (Plakate, Modelle, Skizzen) gut sichtbar im Raum aufhängen.",
-    "Lernende gehen in Kleingruppen von Station zu Station und hinterlassen kriteriengeleitete Feedback-Karten.",
-    "Teams werten das Feedback an ihrem eigenen Produkt aus und formulieren eine konkrete Verbesserung."
-  ],
   "material": [
     "Plakate/Lernprodukte",
     "Klebepunkte/Feedback-Karten",
     "Kriterienliste"
-  ],
-  "raumhinweis": "Klassenraum mit Wandfläche",
-  "gruppeMin": 6,
-  "gruppeMax": 40,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
-  "kategorie": [
-    "praesentation",
-    "peer-feedback",
-    "sicherung"
   ],
   "qualitaetsrisiko": [
     "Ohne Beobachtungsauftrag verkommt der Rundgang zu unkonzentriertem Umherlaufen."

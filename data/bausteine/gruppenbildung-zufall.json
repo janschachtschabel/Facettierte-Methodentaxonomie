@@ -1,7 +1,12 @@
 {
   "kennung": "gruppenbildung-zufall",
   "name": "Methodische Gruppenbildung (Zufalls- & Kriterien-Matching)",
+  "alternativname": [
+    "Gruppeneinteilung",
+    "Zufallsgruppen"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Kurzes, transparentes Verfahren (Karten, Puzzleteile, Themenschwerpunkte), um leistungsheterogene oder themenbezogene Gruppen zügig zu bilden.",
   "piktogramm": "kooperativ",
   "ansatz": [
     "kooperativ"
@@ -9,34 +14,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Kurzes, transparentes Verfahren (Karten, Puzzleteile, Themenschwerpunkte), um leistungsheterogene oder themenbezogene Gruppen zügig zu bilden.",
-  "alternativname": [
-    "Gruppeneinteilung",
-    "Zufallsgruppen"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 2,
-  "dauerMax": 6,
-  "problem": "Feste Cliquen oder langwierige Gruppenfindung bremsen Kooperation und schließen Lernende aus.",
-  "durchfuehrung": [
-    "Passendes Zuordnungskriterium (Zufall, Themeninteresse oder Heterogenität) wählen",
-    "Karten/Symbole austeilen und Gruppenplätze markieren",
-    "Direkt mit kurzem Warm-up oder Rollenvergabe starten"
-  ],
-  "material": [
-    "Symbol- oder Themenkarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 6,
-  "gruppeMax": 40,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung"
   ],
@@ -59,14 +42,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "kleingruppe-kooperativ"
@@ -82,9 +57,48 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "dauerMin": 2,
+  "dauerMax": 6,
+  "gruppeMin": 6,
+  "gruppeMax": 40,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Feste Cliquen oder langwierige Gruppenfindung bremsen Kooperation und schließen Lernende aus.",
+  "durchfuehrung": [
+    "Passendes Zuordnungskriterium (Zufall, Themeninteresse oder Heterogenität) wählen",
+    "Karten/Symbole austeilen und Gruppenplätze markieren",
+    "Direkt mit kurzem Warm-up oder Rollenvergabe starten"
   ],
   "kernkomponente": [
     {
@@ -96,10 +110,14 @@
       "name": "Zügiger Übergang in die Arbeitsphase"
     }
   ],
+  "material": [
+    "Symbol- oder Themenkarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Unpassende Zufallskonstellationen bei Konflikten ohne Nachsteuerung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -120,17 +138,5 @@
   "plot": {
     "x": 0.85,
     "y": 1.15
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true
+  }
 }

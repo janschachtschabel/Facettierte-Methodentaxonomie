@@ -1,7 +1,12 @@
 {
   "kennung": "wandzeitung",
   "name": "Wandzeitung",
+  "alternativname": [
+    "Themenwand",
+    "Klassen-Wandzeitung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Großformatiges, fortlaufend ergänzbares Informations- und Meinungsplakat im Klassenraum zu einem aktuellen Unterrichts- oder Projektthema.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -10,45 +15,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "wandflaeche"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Großformatiges, fortlaufend ergänzbares Informations- und Meinungsplakat im Klassenraum zu einem aktuellen Unterrichts- oder Projektthema.",
-  "alternativname": [
-    "Themenwand",
-    "Klassen-Wandzeitung"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 30,
-  "dauerMax": 60,
-  "problem": "Arbeitsergebnisse, Quellen und Fragen sollen über mehrere Stunden hinweg sichtbar und kommentierbar bleiben.",
-  "durchfuehrung": [
-    "Rubriken und Gestaltungskriterien der Wandzeitung vereinbaren",
-    "Teams erstellen Texte, Grafiken und Quellenausschnitte",
-    "Wandzeitung im Raum anbringen und für Kommentare öffnen",
-    "In Folgestunden gezielt darauf zurückgreifen"
-  ],
-  "material": [
-    "Packpapier/Stellwand",
-    "Karten",
-    "Bilder",
-    "Kleber"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "anwendung",
     "verstehen"
@@ -73,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -96,11 +60,60 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 60,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Arbeitsergebnisse, Quellen und Fragen sollen über mehrere Stunden hinweg sichtbar und kommentierbar bleiben.",
+  "durchfuehrung": [
+    "Rubriken und Gestaltungskriterien der Wandzeitung vereinbaren",
+    "Teams erstellen Texte, Grafiken und Quellenausschnitte",
+    "Wandzeitung im Raum anbringen und für Kommentare öffnen",
+    "In Folgestunden gezielt darauf zurückgreifen"
   ],
   "kernkomponente": [
     {
@@ -108,10 +121,17 @@
       "name": "Klare redaktionelle Gliederung und Quellenangaben"
     }
   ],
+  "material": [
+    "Packpapier/Stellwand",
+    "Karten",
+    "Bilder",
+    "Kleber"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Deko-Orientierung statt fachlicher Durchdringung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -132,17 +152,5 @@
   "plot": {
     "x": 0.39,
     "y": 2.14
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true
+  }
 }

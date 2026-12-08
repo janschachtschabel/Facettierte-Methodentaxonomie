@@ -1,7 +1,11 @@
 {
   "kennung": "lernen-am-modell",
   "name": "Lernen am Modell",
+  "alternativname": [
+    "Modelllernen"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Die Lehrkraft oder Expert:innen machen Denk- und Handlungsprozesse explizit vor, coachen die Nachahmung und blenden Hilfen schrittweise aus.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion"
@@ -10,35 +14,11 @@
     "beruf-praxis",
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Die Lehrkraft oder Expert:innen machen Denk- und Handlungsprozesse explizit vor, coachen die Nachahmung und blenden Hilfen schrittweise aus.",
-  "alternativname": [
-    "Modelllernen"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Komplexe kognitive Strategien (z. B. Textanalyse, Beweisen) sind für Novizen unsichtbar.",
-  "durchfuehrung": [
-    "Expert:in modelliert Vorgehen inkl. Entscheidungsgründen laut",
-    "Lernende erproben analoge Aufgabe mit Coaching",
-    "Hilfestellungen schrittweise ausblenden (Fading)",
-    "Lernende artikulieren und reflektieren eigene Strategie"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "erwerb",
     "verstehen"
@@ -64,14 +44,6 @@
     "mikro",
     "diff-prozess"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "einzel"
@@ -89,12 +61,52 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig",
     "konzept-gesichert"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Komplexe kognitive Strategien (z. B. Textanalyse, Beweisen) sind für Novizen unsichtbar.",
+  "durchfuehrung": [
+    "Expert:in modelliert Vorgehen inkl. Entscheidungsgründen laut",
+    "Lernende erproben analoge Aufgabe mit Coaching",
+    "Hilfestellungen schrittweise ausblenden (Fading)",
+    "Lernende artikulieren und reflektieren eigene Strategie"
   ],
   "kernkomponente": [
     {
@@ -106,11 +118,16 @@
       "name": "Schrittweises Ausblenden der Hilfen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Reines Vormachen ohne Lautes Denken bleibt unverstanden",
     "Fehlendes Fading erzeugt Abhängigkeit"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "B",
@@ -132,17 +149,5 @@
   "plot": {
     "x": 0.65,
     "y": 2.08
-  },
-  "aufgabe": [
-    "prozeduren",
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

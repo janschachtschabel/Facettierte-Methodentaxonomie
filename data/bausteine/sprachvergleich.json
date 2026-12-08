@@ -1,13 +1,13 @@
 {
   "kennung": "sprachvergleich",
   "name": "Sprachvergleich",
-  "eintragsart": "hilfe",
-  "kurzbeschreibung": "Lernende vergleichen ein Fachwort, eine Wendung oder eine Satzstruktur im Deutschen mit ihrer Herkunftssprache oder einer anderen Sprache, die sie kennen, und klären so Bedeutung und Form.",
   "alternativname": [
     "Sprachen vergleichen",
     "Mehrsprachigkeit nutzen"
   ],
+  "eintragsart": "hilfe",
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende vergleichen ein Fachwort, eine Wendung oder eine Satzstruktur im Deutschen mit ihrer Herkunftssprache oder einer anderen Sprache, die sie kennen, und klären so Bedeutung und Form.",
   "piktogramm": "sprache",
   "ansatz": [
     "diskurs"
@@ -15,12 +15,6 @@
   "fachbereich": [
     "sprachen",
     "uebergreifend"
-  ],
-  "quellen": [
-    {
-      "titel": "Höfler, Woerfel et al. (2024): Wirkung sprachsensibler Unterrichtsansätze. Zeitschrift für Erziehungswissenschaft",
-      "quelltyp": "fachliteratur"
-    }
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -48,12 +42,6 @@
     "makro",
     "udl"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "formativ"
-  ],
   "interaktion": [
     "partner",
     "plenum-lehrergeleitet"
@@ -69,13 +57,32 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2"
   ],
-  "sequenz": [],
   "vorbedingung": [],
   "nachbedingung": [],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende mit anderer Herkunftssprache bringen sprachliches Wissen mit, das der Unterricht ungenutzt lässt; Unterschiede zwischen den Sprachen führen zu Fehlern, die niemand erklärt.",
+  "durchfuehrung": [
+    "Fachwort, Wendung oder Satzstruktur wählen, an der das Deutsche schwierig ist",
+    "Lernende nennen die Entsprechung in einer Sprache, die sie kennen, freiwillig und ohne Bewertung",
+    "Gemeinsam benennen, was gleich und was anders ist",
+    "Auf das Deutsche zurückkommen und die Form für die Aufgabe festhalten"
+  ],
   "kernkomponente": [
     {
       "kennung": "vergleich",
@@ -86,23 +93,9 @@
       "name": "Rückbezug auf das Deutsche und den Fachinhalt"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 15,
-  "problem": "Lernende mit anderer Herkunftssprache bringen sprachliches Wissen mit, das der Unterricht ungenutzt lässt; Unterschiede zwischen den Sprachen führen zu Fehlern, die niemand erklärt.",
-  "durchfuehrung": [
-    "Fachwort, Wendung oder Satzstruktur wählen, an der das Deutsche schwierig ist",
-    "Lernende nennen die Entsprechung in einer Sprache, die sie kennen, freiwillig und ohne Bewertung",
-    "Gemeinsam benennen, was gleich und was anders ist",
-    "Auf das Deutsche zurückkommen und die Form für die Aufgabe festhalten"
-  ],
   "material": [
     "Tafel oder Karte mit der Ausgangsform"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Vergleich mit einer gemeinsam gelernten Fremdsprache, wenn keine Herkunftssprachen eingebracht werden"
   ],
@@ -117,6 +110,12 @@
       "befund": "Sprachsensible Unterrichtsansätze schneiden nicht schlechter ab als Kontrollunterricht; die Evidenz ist methodisch dünn, eine Meta-Analyse war nicht möglich.",
       "quelle": "Höfler et al. 2024",
       "geltung": "Systematisches Review mit 55 Studien; Effektstärken fehlen, einzelne Werkzeuge sind nicht für sich untersucht. Der Regelsatz der FMT 2.0 nennt den Sprachvergleich „im Mercator-Review mehrfach geprüft“; dass dieser Review Höfler et al. 2024 ist, ist angenommen"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Höfler, Woerfel et al. (2024): Wirkung sprachsensibler Unterrichtsansätze. Zeitschrift für Erziehungswissenschaft",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

@@ -1,7 +1,12 @@
 {
   "kennung": "programmierte-unterweisung",
   "name": "Programmierter Unterricht",
+  "alternativname": [
+    "Programmiertes Lernen",
+    "Lernprogramm"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Selbsttaktende Lernsequenz in kleinen, verzweigten Lernschritten mit unmittelbarer Rückmeldung nach jeder Antwort.",
   "piktogramm": "uebung",
   "ansatz": [
     "instruktion",
@@ -10,36 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Selbsttaktende Lernsequenz in kleinen, verzweigten Lernschritten mit unmittelbarer Rückmeldung nach jeder Antwort.",
-  "alternativname": [
-    "Programmiertes Lernen",
-    "Lernprogramm"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 45,
-  "dauerMax": 180,
-  "problem": "Lernende benötigen individuell getaktete Kleinschritte mit sofortiger Fehlerkorrektur.",
-  "durchfuehrung": [
-    "Lernprogramm in kleine Informationseinheiten gliedern",
-    "Nach jeder Einheit sofortige Kontrollfrage bearbeiten",
-    "Unmittelbare Rückmeldung und ggf. Verzweigung nutzen",
-    "Lernergebnis im Plenum oder Test absichern"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-geteilt",
-  "internet": false,
-  "vorbereitungMin": 45,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "erwerb",
     "konsolidierung"
@@ -64,14 +44,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "system",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -87,10 +59,50 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "system",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "fakten",
+    "prozeduren",
+    "afb1",
+    "wohlstrukturiert",
+    "abstrakt"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "prozedur-gelaeufig"
+  ],
+  "dauerMin": 45,
+  "dauerMax": 180,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 45,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-geteilt",
+  "internet": false,
+  "problem": "Lernende benötigen individuell getaktete Kleinschritte mit sofortiger Fehlerkorrektur.",
+  "durchfuehrung": [
+    "Lernprogramm in kleine Informationseinheiten gliedern",
+    "Nach jeder Einheit sofortige Kontrollfrage bearbeiten",
+    "Unmittelbare Rückmeldung und ggf. Verzweigung nutzen",
+    "Lernergebnis im Plenum oder Test absichern"
   ],
   "kernkomponente": [
     {
@@ -102,11 +114,16 @@
       "name": "Unmittelbare Rückmeldung"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Monotonie und oberflächliches Durchklicken",
     "Wenig geeignet für offene oder diskursive Lernziele"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -127,17 +144,5 @@
   "plot": {
     "x": 0.87,
     "y": 1.08
-  },
-  "aufgabe": [
-    "fakten",
-    "prozeduren",
-    "afb1",
-    "wohlstrukturiert",
-    "abstrakt"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

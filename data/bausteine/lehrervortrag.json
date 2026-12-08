@@ -1,12 +1,12 @@
 {
   "kennung": "lehrervortrag",
   "name": "Lehrervortrag (klassisch)",
-  "kurzbeschreibung": "Strukturierte, zeitlich segmentierte Darbietung neuer Inhalte durch die Lehrkraft im Plenum.",
   "alternativname": [
     "Frontalvortrag",
     "Lehrerdarbietung"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Strukturierte, zeitlich segmentierte Darbietung neuer Inhalte durch die Lehrkraft im Plenum.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion"
@@ -14,19 +14,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Lehrervortrag",
-      "url": "https://de.wikipedia.org/wiki/Lehrervortrag",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Wikipedia: Frontalunterricht",
-      "url": "https://de.wikipedia.org/wiki/Frontalunterricht",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-1"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -51,9 +40,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "verzoegert"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet"
   ],
@@ -69,6 +55,9 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "verzoegert"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -78,9 +67,30 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert"
+  ],
+  "kanal": [
+    "auditiv"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 45,
+  "gruppeMin": 5,
+  "gruppeMax": 300,
+  "vorbereitungMin": 30,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Neues Wissen soll in kurzer Zeit an eine ganze Gruppe gelangen, die dazu wenig Vorwissen hat.",
+  "durchfuehrung": [
+    "Ziel und Gliederung nennen",
+    "An Vorwissen anknüpfen",
+    "In Abschnitten von höchstens 15 Minuten darbieten",
+    "Kernaussagen zusammenfassen"
   ],
   "kernkomponente": [
     {
@@ -96,29 +106,12 @@
       "name": "Segmente von höchstens 10 bis 15 Minuten"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 45,
-  "problem": "Neues Wissen soll in kurzer Zeit an eine ganze Gruppe gelangen, die dazu wenig Vorwissen hat.",
-  "durchfuehrung": [
-    "Ziel und Gliederung nennen",
-    "An Vorwissen anknüpfen",
-    "In Abschnitten von höchstens 15 Minuten darbieten",
-    "Kernaussagen zusammenfassen"
-  ],
   "material": [
     "Tafel oder Projektion"
   ],
-  "gruppeMin": 5,
-  "gruppeMax": 300,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Erklärvideo",
     "Kurzvortrag"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-1"
   ],
   "hinweis": "Effizient für Erwerb bei geringem Vorwissen; Aufmerksamkeit begrenzt.",
   "qualitaetsrisiko": [
@@ -132,6 +125,20 @@
       "befund": "Reiner Vortrag schneidet gegen aktivierende Formate schlechter ab (Prüfungsleistung SMD ≈ 0,47)",
       "quelle": "Freeman et al. 2014",
       "geltung": "Hochschule, MINT; Übertragung auf die Schule ungeprüft"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Lehrervortrag",
+      "url": "https://de.wikipedia.org/wiki/Lehrervortrag",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: Frontalunterricht",
+      "url": "https://de.wikipedia.org/wiki/Frontalunterricht",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "lernspiel",
   "name": "Lernspiel",
-  "kurzbeschreibung": "Lernende üben oder wiederholen Stoff in einem Regelspiel (z. B. Memory, Domino, Brett-, Karten- oder Würfelspiel), dessen Spielzüge nur mit einer fachlichen Leistung gelingen.",
   "alternativname": [
     "Lerndomino",
     "Lernmemory"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende üben oder wiederholen Stoff in einem Regelspiel (z. B. Memory, Domino, Brett-, Karten- oder Würfelspiel), dessen Spielzüge nur mit einer fachlichen Leistung gelingen.",
   "piktogramm": "spiel",
   "ansatz": [
     "spiel-simulation",
@@ -15,28 +15,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Lernspiel",
-      "url": "https://de.wikipedia.org/wiki/Lernspiel",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Einsiedler, W. (1999): Das Spiel der Kinder. Zur Pädagogik und Psychologie des Kinderspiels. 3. Aufl., Klinkhardt",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Roediger, H. L. & Karpicke, J. D. (2006): Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science 17(3)",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Adesope, O. O., Trevisan, D. A. & Sundararajan, N. (2017): Rethinking the use of tests: A meta-analysis of practice testing. Review of Educational Research 87(3)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -63,14 +44,6 @@
     "makro",
     "diff-inhalt"
   ],
-  "feedback": [
-    "peer",
-    "selbstkontrolle",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr",
-    "formativ"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-unstrukturiert"
@@ -88,6 +61,14 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "selbstkontrolle",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr",
+    "formativ"
+  ],
   "aufgabe": [
     "fakten",
     "prozeduren",
@@ -97,11 +78,47 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "wissen-konsolidiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Klassische spielerische Lernspielformate richten sich vorwiegend an Primar- und Sekundarstufe I.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 30,
+  "gruppeMin": 2,
+  "gruppeMax": 36,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 30,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Gruppentische, auf denen Karten oder Spielplan ausliegen können",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Wiederholendes Üben derselben Inhalte ermüdet, und im Klassenverband kommen nur wenige Lernende zum Zug.",
+  "durchfuehrung": [
+    "Spielmaterial je Gruppe ausgeben und die Regeln an einem Beispielzug zeigen",
+    "In Gruppen von zwei bis vier Personen spielen; jeder Zug wird mit Lösungskarte oder durch die Mitspielenden geprüft",
+    "Falsch gelöste Karten gehen zurück ins Spiel und kommen erneut an die Reihe",
+    "Die Lehrkraft beobachtet, welche Aufgaben häufig misslingen",
+    "Kurze Auswertung: Was war schwierig, was muss noch geübt werden?"
   ],
   "kernkomponente": [
     {
@@ -117,37 +134,15 @@
       "name": "Lösungskontrolle im Spiel (Rückseite, Lösungskarte, Mitspielende)"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 30,
-  "problem": "Wiederholendes Üben derselben Inhalte ermüdet, und im Klassenverband kommen nur wenige Lernende zum Zug.",
-  "durchfuehrung": [
-    "Spielmaterial je Gruppe ausgeben und die Regeln an einem Beispielzug zeigen",
-    "In Gruppen von zwei bis vier Personen spielen; jeder Zug wird mit Lösungskarte oder durch die Mitspielenden geprüft",
-    "Falsch gelöste Karten gehen zurück ins Spiel und kommen erneut an die Reihe",
-    "Die Lehrkraft beobachtet, welche Aufgaben häufig misslingen",
-    "Kurze Auswertung: Was war schwierig, was muss noch geübt werden?"
-  ],
   "material": [
     "Spielkarten, Dominosteine oder Spielplan mit Aufgabenfeldern",
     "Würfel und Spielfiguren je nach Spiel",
     "Lösungskarten oder Lösungen auf der Rückseite"
   ],
-  "raumhinweis": "Gruppentische, auf denen Karten oder Spielplan ausliegen können",
-  "gruppeMin": 2,
-  "gruppeMax": 36,
-  "teamMin": 2,
-  "teamMax": 4,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Lernende stellen die Spielkarten selbst her und spielen das Spiel einer anderen Gruppe",
     "Kooperative Fassung: die Gruppe spielt gemeinsam gegen die Zeit statt gegeneinander",
     "Kettendomino mit der ganzen Klasse („Ich habe …, wer hat …?“)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1"
   ],
   "hinweis": "Abgrenzung: Gamification legt Spielelemente wie Punkte und Quests als Rahmen um eine Übungs- oder Projektphase; das Lernspiel ist ein einzelnes Regelspiel. Gruppenturnier und Gruppenrallye sind kooperative Wettbewerbsformen mit Teamwertung, das Abrufquiz fragt ohne Spielhandlung ab. Die Vorbereitungszeit sinkt deutlich, wenn das Material wiederverwendet wird.",
   "qualitaetsrisiko": [
@@ -172,19 +167,28 @@
       "geltung": "Abrufübung allgemein, Schule und Hochschule; nicht am Spielformat selbst untersucht"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Lernspiel",
+      "url": "https://de.wikipedia.org/wiki/Lernspiel",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Einsiedler, W. (1999): Das Spiel der Kinder. Zur Pädagogik und Psychologie des Kinderspiels. 3. Aufl., Klinkhardt",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Roediger, H. L. & Karpicke, J. D. (2006): Test-enhanced learning: Taking memory tests improves long-term retention. Psychological Science 17(3)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Adesope, O. O., Trevisan, D. A. & Sundararajan, N. (2017): Rethinking the use of tests: A meta-analysis of practice testing. Review of Educational Research 87(3)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.6,
     "y": 1.7
-  },
-  "ungeeignetBeiStufe": [
-    "sek2",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Klassische spielerische Lernspielformate richten sich vorwiegend an Primar- und Sekundarstufe I.",
-      "grundlage": "S"
-    }
   }
 }

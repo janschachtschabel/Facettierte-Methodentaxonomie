@@ -1,12 +1,12 @@
 {
   "kennung": "methodische-uebungsreihe",
   "name": "Methodische Übungsreihe",
-  "kurzbeschreibung": "Eine Zielbewegung wird über eine Folge aufeinander aufbauender Vorübungen erlernt, die vom Leichten zum Schweren und vom Einfachen zum Komplexen führen.",
   "alternativname": [
     "Übungsreihe",
     "Methodische Reihe"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Eine Zielbewegung wird über eine Folge aufeinander aufbauender Vorübungen erlernt, die vom Leichten zum Schweren und vom Einfachen zum Komplexen führen.",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung",
@@ -14,15 +14,6 @@
   ],
   "fachbereich": [
     "sport"
-  ],
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "quellen": [
-    {
-      "titel": "Größing, S. (2007): Einführung in die Sportdidaktik. Limpert",
-      "quelltyp": "fachliteratur"
-    }
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -50,14 +41,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner",
@@ -76,6 +59,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "psychomotorik",
     "afb1",
@@ -85,9 +76,33 @@
     "instruktion-vor-problem",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "prozedur-gelaeufig"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 20,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Sporthalle, Sportplatz oder Gelände je nach Zielbewegung",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Komplexe Bewegungen wie eine Rolle, ein Sprung oder ein Wurf misslingen im Ganzen und verunsichern, wenn Teilfähigkeiten fehlen.",
+  "durchfuehrung": [
+    "Zielbewegung zeigen und die Teilfähigkeiten benennen, die sie verlangt",
+    "Vorübungen vom Leichten zum Schweren aufbauen, als Abfolge oder an Stationen",
+    "Jede Stufe vormachen, üben und an einem Kriterium prüfen",
+    "Lernende gehen zur nächsten Stufe, wenn die vorige gelingt",
+    "Zum Schluss die Zielbewegung im Ganzen ausführen"
   ],
   "kernkomponente": [
     {
@@ -103,26 +118,10 @@
       "name": "Weiter zur nächsten Stufe erst, wenn die vorige gelingt"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Komplexe Bewegungen wie eine Rolle, ein Sprung oder ein Wurf misslingen im Ganzen und verunsichern, wenn Teilfähigkeiten fehlen.",
-  "durchfuehrung": [
-    "Zielbewegung zeigen und die Teilfähigkeiten benennen, die sie verlangt",
-    "Vorübungen vom Leichten zum Schweren aufbauen, als Abfolge oder an Stationen",
-    "Jede Stufe vormachen, üben und an einem Kriterium prüfen",
-    "Lernende gehen zur nächsten Stufe, wenn die vorige gelingt",
-    "Zum Schluss die Zielbewegung im Ganzen ausführen"
-  ],
   "material": [
     "Geräte und Hilfsmittel für die Vorübungen",
     "Stufenkarte mit Kriterien"
   ],
-  "raumhinweis": "Sporthalle, Sportplatz oder Gelände je nach Zielbewegung",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 20,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Als Stationsbetrieb mit gestuften Stationen"
   ],
@@ -137,6 +136,12 @@
       "befund": "Fachdidaktische Tradition des Sportunterrichts; methodenspezifische Wirkungsstudien sind nicht benannt.",
       "quelle": "Größing 2007",
       "geltung": "Sportunterricht; Angabe „fachdidaktische Tradition“ aus dem Regelsatz der FMT 2.0"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Größing, S. (2007): Einführung in die Sportdidaktik. Limpert",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

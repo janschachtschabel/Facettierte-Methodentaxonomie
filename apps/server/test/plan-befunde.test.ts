@@ -32,7 +32,7 @@ describe('Szenariotest /plan: Befunde B1–B5 (REST und MCP)', () => {
   const rest = async (payload: Record<string, unknown>): Promise<Plan> =>
     (await app.inject({ method: 'POST', url: '/api/v1/plan', payload: { umfang: 'kompakt', ...payload } })).json();
   const mcp = async (args: Record<string, unknown>): Promise<Plan> => {
-    const r = await client.callTool({ name: 'build_scenario_plan', arguments: args });
+    const r = await client.callTool({ name: 'plan_scenario', arguments: args });
     return JSON.parse((r.content as Array<{ text: string }>)[0].text);
   };
 
@@ -69,13 +69,21 @@ describe('Szenariotest /plan: Befunde B1–B5 (REST und MCP)', () => {
 
   it('B3: ohne Zeitangabe stellt der Phasenhinweis keine erfundene Dauer als Angabe dar', async () => {
     const text = 'Online-Seminar Erwachsenenbildung, 30 Teilnehmende verteilt, asynchron über eine Woche, Peer-Feedback zu Projektskizzen';
+    // Until E3–E8 the shortest plan for this text overran the assumed 45 minutes, so /plan fell back to one phase with
+    // the hint "Keine Dauer angegeben: … angenommen" (briefings.ts). Since E3–E8 the time distribution fits every chain
+    // into the budget, and since FMT 4.1 (Entscheidung 3) a step that does not fit stays open instead of overrunning: the
+    // text now gets a plan of the assumed 45 minutes. B3 still holds: the assumption is stated as such, and no hint
+    // presents the 45 minutes as the requested time.
     for (const p of [await rest({ text }), await mcp({ text })]) {
-      expect(p.modus).toBe('phase');
-      expect(p.erkannteKriterien.zeitMin).toBeUndefined();
+      expect(p.modus).not.toBe('phase');
+      expect(p.thematischeTabelle?.length).toBeGreaterThan(0);
+      expect(p.pruefung.dauerMin).toBeLessThanOrEqual(45);
       expect(p.pflichtangaben.fehlt).toContain('zeit');
-      expect(p.hinweis).not.toMatch(/^\d+ Minuten reichen nicht/);
-      expect(p.hinweis).toMatch(/^Keine Dauer angegeben: Für einen Ablauf wurde eine Stunde von 45 Minuten angenommen; der kürzeste Ablauf braucht \d+ min\./);
-      expect(p.hinweis).toMatch(/Dauer angeben/);
+      expect(p.pflichtangaben.angenommen).toContainEqual(expect.objectContaining({ feld: 'zeit', wert: 45, grund: expect.stringMatching(/Keine Zeitangabe/) }));
+      for (const h of [p.hinweis, ...(p.hinweise || [])].filter(Boolean)) {
+        expect(h).not.toMatch(/^\d+ Minuten reichen nicht/);
+        expect(h).not.toMatch(/45 Minuten/);
+      }
     }
   });
 

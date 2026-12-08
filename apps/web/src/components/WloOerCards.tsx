@@ -12,7 +12,7 @@ export function wloPreviewPath(url: string | null | undefined): string | null {
   } catch {
     return null;
   }
-  return `/api/v1/oer/vorschau?u=${encodeURIComponent(url)}`;
+  return `/api/oer/vorschau?u=${encodeURIComponent(url)}`;
 }
 
 interface Props {
@@ -92,7 +92,7 @@ export function WloOerCards({
   }, [thema, query]);
 
   const fetchWlo = async (q: string, lrt: string, maxItems = 6) => {
-    const res = await fetch('/api/v1/oer/wlo-search', {
+    const res = await fetch('/api/oer/wlo-search', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({

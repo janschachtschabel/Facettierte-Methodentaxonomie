@@ -1,7 +1,12 @@
 {
   "kennung": "computerunterstuetztes-lernen",
   "name": "Adaptives computerunterstütztes Üben (ITS)",
+  "alternativname": [
+    "Computerunterstützter Unterricht",
+    "Intelligentes Tutorsystem"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Digitale Übungsumgebung oder intelligentes Tutorsystem passt Aufgabenschwierigkeit und Hilfestufen laufend an den individuellen Lernstand an.",
   "piktogramm": "digital",
   "ansatz": [
     "digital-ki",
@@ -10,35 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Digitale Übungsumgebung oder intelligentes Tutorsystem passt Aufgabenschwierigkeit und Hilfestufen laufend an den individuellen Lernstand an.",
-  "alternativname": [
-    "Computerunterstützter Unterricht",
-    "Intelligentes Tutorsystem"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 15,
-  "dauerMax": 45,
-  "problem": "Große Leistungsstreuung macht einheitliche Übungsblätter für viele Lernende entweder zu leicht oder zu schwer.",
-  "durchfuehrung": [
-    "Zielkompetenz und Systemzugang klären",
-    "Lernende üben individuell mit automatischer Rückmeldung und gestuften Hilfen",
-    "Lehrkraft wertet Fehlercluster aus und unterstützt gezielt"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-einzeln",
-  "internet": true,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "konsolidierung",
     "diagnose"
@@ -66,14 +47,6 @@
     "diff-inhalt",
     "diff-tempo"
   ],
-  "feedback": [
-    "system",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -89,6 +62,32 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "system",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -97,7 +96,40 @@
     "wissen-konsolidiert",
     "lernstand-diagnostiziert"
   ],
+  "dauerMin": 15,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-einzeln",
+  "internet": true,
+  "problem": "Große Leistungsstreuung macht einheitliche Übungsblätter für viele Lernende entweder zu leicht oder zu schwer.",
+  "durchfuehrung": [
+    "Zielkompetenz und Systemzugang klären",
+    "Lernende üben individuell mit automatischer Rückmeldung und gestuften Hilfen",
+    "Lehrkraft wertet Fehlercluster aus und unterstützt gezielt"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "adaptivitaet",
+      "name": "Lernstandsabhängige Anpassung von Aufgaben und Hilfen"
+    },
+    {
+      "kennung": "lehrkraft-einbindung",
+      "name": "Auswertung der Fehlercluster durch die Lehrkraft"
+    }
+  ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
   "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
+  "qualitaetsrisiko": [
+    "Isoliertes Klicken ohne konzeptuelle Reflexion",
+    "Fehlende Einbindung der Diagnoseergebnisse in den weiteren Unterricht"
+  ],
   "evidenz": [
     {
       "grad": "A",
@@ -119,31 +151,5 @@
   "plot": {
     "x": 0.64,
     "y": 1.78
-  },
-  "aufgabe": [
-    "konzepte",
-    "prozeduren",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "kernkomponente": [
-    {
-      "kennung": "adaptivitaet",
-      "name": "Lernstandsabhängige Anpassung von Aufgaben und Hilfen"
-    },
-    {
-      "kennung": "lehrkraft-einbindung",
-      "name": "Auswertung der Fehlercluster durch die Lehrkraft"
-    }
-  ],
-  "qualitaetsrisiko": [
-    "Isoliertes Klicken ohne konzeptuelle Reflexion",
-    "Fehlende Einbindung der Diagnoseergebnisse in den weiteren Unterricht"
-  ]
+  }
 }

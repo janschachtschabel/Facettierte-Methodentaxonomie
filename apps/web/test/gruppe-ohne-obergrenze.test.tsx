@@ -9,8 +9,10 @@ import { MethodDetailPage } from '../src/pages/MethodDetailPage.js';
 import { ComparePage } from '../src/pages/ComparePage.js';
 import { CatalogPage } from '../src/pages/CatalogPage.js';
 import { bedarfNachWFeld } from '../src/planner/bedarfAnzeige.js';
-import { Fmt3Provider } from '../src/data/Fmt3Context.js';
-import { FMT3 } from './katalogMock.js';
+import { SuchdatenProvider } from '../src/data/SuchdatenContext.js';
+import { SUCHKERN } from './katalogMock.js';
+import { ProfileProvider } from '../src/data/ProfileContext.js';
+import { PROFILE } from './suchkern-hilfe.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const BUNDLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8')) as CatalogBundle;
@@ -63,16 +65,18 @@ describe('Web: gruppeMax null heißt „ohne Obergrenze“', () => {
     expect(document.body.textContent).not.toMatch(/1–\s*Pers\./);
   });
 
-  it('Vergleich zeigt die Lerngruppe ohne Obergrenze (F14 Anzahl nach FMT 3.0)', () => {
+  it('Vergleich zeigt die Lerngruppe ohne Obergrenze (Zeile Gruppengröße)', () => {
     render(
-      <Fmt3Provider initial={FMT3}>
-        <MemoryRouter>
-          <ComparePage />
-        </MemoryRouter>
-      </Fmt3Provider>
+      <SuchdatenProvider initial={SUCHKERN}>
+        <ProfileProvider initial={PROFILE}>
+          <MemoryRouter>
+            <ComparePage />
+          </MemoryRouter>
+        </ProfileProvider>
+      </SuchdatenProvider>
     );
-    expect(screen.getByTestId('vergleich-F14').textContent).toContain('ab 1 Person, ohne Obergrenze');
-    expect(screen.getByTestId('vergleich-F14').textContent).not.toMatch(/null|undefined/);
+    expect(screen.getByTestId('vergleich-gruppengroesse').textContent).toContain('ab 1 Person, ohne Obergrenze');
+    expect(screen.getByTestId('vergleich-gruppengroesse').textContent).not.toMatch(/null|undefined/);
   });
 
   it('Katalogkarte zeigt „ab 1, ohne Obergrenze“', () => {

@@ -1,7 +1,12 @@
 {
   "kennung": "induktives-entdecken",
   "name": "Induktive Beispielreihe",
+  "alternativname": [
+    "Induktives Verfahren",
+    "Beispiel-Regel-Methode"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Aus sorgfältig kontrastierten Einzelbeispielen erschließen Lernende eigenständig die zugrunde liegende Regel oder Struktur.",
   "piktogramm": "forschen",
   "ansatz": [
     "instruktion",
@@ -11,36 +16,11 @@
     "mathe-informatik",
     "sprachen"
   ],
-  "kurzbeschreibung": "Aus sorgfältig kontrastierten Einzelbeispielen erschließen Lernende eigenständig die zugrunde liegende Regel oder Struktur.",
-  "alternativname": [
-    "Induktives Verfahren",
-    "Beispiel-Regel-Methode"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Regeln sollen nicht nur auswendig gelernt, sondern als Muster aus konkreten Fällen selbst entdeckt werden.",
-  "durchfuehrung": [
-    "Gezielte Sammlung aus Positiv- und Negativbeispielen vorlegen",
-    "Gemeinsamkeiten und Unterschiede in Partnerarbeit untersuchen",
-    "Hypothese zur Regel formulieren",
-    "Regel an neuen Testfällen überprüfen und präzisieren"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 20,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen"
   ],
@@ -64,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "plenum-lehrergeleitet"
@@ -88,12 +60,53 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "problem-vor-instruktion",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "loesungsversuche",
     "konzept-gesichert"
+  ],
+  "familie": [
+    "entdecken-induktiv"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 20,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Regeln sollen nicht nur auswendig gelernt, sondern als Muster aus konkreten Fällen selbst entdeckt werden.",
+  "durchfuehrung": [
+    "Gezielte Sammlung aus Positiv- und Negativbeispielen vorlegen",
+    "Gemeinsamkeiten und Unterschiede in Partnerarbeit untersuchen",
+    "Hypothese zur Regel formulieren",
+    "Regel an neuen Testfällen überprüfen und präzisieren"
   ],
   "kernkomponente": [
     {
@@ -105,10 +118,15 @@
       "name": "Explizite Überprüfung der abgeleiteten Regel"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Fehlerhafte Verallgemeinerung bleibt unkorrigiert ohne Abschluss-Sicherung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -129,16 +147,5 @@
   "plot": {
     "x": 0.49,
     "y": 2.34
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "problem-vor-instruktion",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

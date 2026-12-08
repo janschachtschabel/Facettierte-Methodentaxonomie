@@ -1,7 +1,12 @@
 {
   "kennung": "lehrgang",
   "name": "Lehrgang",
+  "alternativname": [
+    "Kursunterricht",
+    "Systematischer Lehrgang"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Systematisch aufbauende Folge angeleiteter Lerneinheiten zum schrittweisen Aufbau eines Wissens- oder Kompetenzgebiets.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion"
@@ -9,37 +14,12 @@
   "fachbereich": [
     "beruf-praxis"
   ],
-  "kurzbeschreibung": "Systematisch aufbauende Folge angeleiteter Lerneinheiten zum schrittweisen Aufbau eines Wissens- oder Kompetenzgebiets.",
-  "alternativname": [
-    "Kursunterricht",
-    "Systematischer Lehrgang"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 135,
-  "dauerMax": 450,
-  "problem": "Komplexe Grundlagen müssen geordnet, lückenlos und kumulativ vermittelt werden.",
-  "durchfuehrung": [
-    "Lernziele und Struktur des Lehrgangs transparent machen",
-    "Teilmodule in logischer Progression instruieren",
-    "Jeden Abschnitt durch geleitete Übung festigen",
-    "Zwischenstand diagnostizieren und Übergang sichern"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 45,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/31",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "erwerb",
     "verstehen",
@@ -65,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "einzel"
@@ -88,12 +60,64 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "fakten",
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "prozedur-gelaeufig"
+  ],
+  "dauerMin": 135,
+  "dauerMax": 450,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 45,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Komplexe Grundlagen müssen geordnet, lückenlos und kumulativ vermittelt werden.",
+  "durchfuehrung": [
+    "Lernziele und Struktur des Lehrgangs transparent machen",
+    "Teilmodule in logischer Progression instruieren",
+    "Jeden Abschnitt durch geleitete Übung festigen",
+    "Zwischenstand diagnostizieren und Übergang sichern"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "progression",
+      "name": "Sachlogische Progression"
+    },
+    {
+      "kennung": "uebungsphasen",
+      "name": "Eingebettete Übungs- und Sicherungsphasen"
+    }
   ],
   "slot": [
     {
@@ -118,21 +142,16 @@
       "nachKernphase": true
     }
   ],
-  "kernkomponente": [
-    {
-      "kennung": "progression",
-      "name": "Sachlogische Progression"
-    },
-    {
-      "kennung": "uebungsphasen",
-      "name": "Eingebettete Übungs- und Sicherungsphasen"
-    }
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
   ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Hohe Passivität bei zu langen Instruktionsblöcken",
     "Unter- oder Überforderung bei heterogenem Tempo"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -153,18 +172,5 @@
   "plot": {
     "x": 0.91,
     "y": 1.45
-  },
-  "aufgabe": [
-    "fakten",
-    "konzepte",
-    "prozeduren",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

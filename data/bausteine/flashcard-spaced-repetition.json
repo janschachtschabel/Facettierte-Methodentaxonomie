@@ -1,7 +1,12 @@
 {
   "kennung": "flashcard-spaced-repetition",
   "name": "Digitales Spaced-Repetition-Training (Anki / Leitner)",
+  "alternativname": [
+    "Spaced Repetition",
+    "Anki-Training"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Algorithmisch getaktete digitale Karteikarten wiederholen Fakten, Vokabeln und Konzepte genau vor dem Vergessen – verschachtelt über Themen hinweg.",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung",
@@ -10,38 +15,10 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "termineMin": 2,
-  "kurzbeschreibung": "Algorithmisch getaktete digitale Karteikarten wiederholen Fakten, Vokabeln und Konzepte genau vor dem Vergessen – verschachtelt über Themen hinweg.",
-  "alternativname": [
-    "Spaced Repetition",
-    "Anki-Training"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 15,
-  "problem": "Einmaliges Pauken vor Prüfungen führt zu raschem Vergessen nach wenigen Tagen.",
-  "durchfuehrung": [
-    "Präzise Frage-Antwort-Karten (ggf. selbst erstellt) ins Deck aufnehmen",
-    "Täglich 5–10 Minuten aktiv abrufen vor dem Aufdecken",
-    "Schwierigkeit ehrlich einstufen, sodass der Algorithmus Abstände skaliert"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 100,
-  "technik": "t-einzeln",
-  "internet": true,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "konsolidierung"
   ],
@@ -66,14 +43,6 @@
     "mikro",
     "diff-tempo"
   ],
-  "feedback": [
-    "system",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -89,6 +58,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "system",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr",
+    "formativ",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -101,11 +78,34 @@
     "verschachtelt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 1,
+  "gruppeMax": 100,
+  "vorbereitungMin": 15,
+  "termineMin": 2,
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-einzeln",
+  "internet": true,
+  "problem": "Einmaliges Pauken vor Prüfungen führt zu raschem Vergessen nach wenigen Tagen.",
+  "durchfuehrung": [
+    "Präzise Frage-Antwort-Karten (ggf. selbst erstellt) ins Deck aufnehmen",
+    "Täglich 5–10 Minuten aktiv abrufen vor dem Aufdecken",
+    "Schwierigkeit ehrlich einstufen, sodass der Algorithmus Abstände skaliert"
   ],
   "kernkomponente": [
     {
@@ -117,6 +117,11 @@
       "name": "Echter aktiver Abruf vor dem Anzeigen der Lösung"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
   "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {

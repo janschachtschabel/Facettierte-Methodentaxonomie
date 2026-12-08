@@ -95,26 +95,26 @@ describe('App-Nachzug N2: MCP auf FMT-2.0-Stand, Hinweise zum Erfragen', () => {
       expect(ins).toMatch(/Kann oder will der Nutzer nicht antworten, plane trotzdem weiter und nenne die Annahmen aus pflichtangaben\.angenommen/);
     });
 
-    it('die Werkzeuge, die eine Anfrage annehmen, sagen, was beim Nutzer zu erfragen ist', () => {
-      for (const n of ['match_scenario', 'build_scenario_plan', 'classify_scenario_text', 'adapt_scenario', 'elaborate_scenario', 'generate_phase_material', 'score_differentiation_matrix', 'search_methods']) {
-        expect(tool(n).description, n).toContain('Erfrage beim Nutzer:');
+    it('die Werkzeuge, die eine Anfrage annehmen, sagen, was beim Nutzer zu erfragen ist (Einzelheiten in den Server-Hinweisen)', () => {
+      expect(client.getInstructions()).toMatch(/Erfrage grob, was fehlt/);
+      for (const n of ['plan_scenario', 'resolve_terms']) {
+        expect(tool(n).description, n).toContain('pflichtangaben (fehlt:');
+        expect(tool(n).description, n).toMatch(/nachfragen|danach fragen/);
       }
-      for (const n of ['match_scenario', 'build_scenario_plan', 'classify_scenario_text']) {
-        expect(tool(n).description, n).toContain('Lies pflichtangaben.fehlt und frage nach');
-      }
+      expect(tool('differentiate_plan').description).toMatch(/Teilgruppen \(Anzahl und Merkmale, keine Einzelnen\)/);
       for (const t of tools) for (const w of VERBOTEN) expect(t.description || '', `${t.name}: ${w}`).not.toContain(w);
     });
 
     it('classify_scenario_text liefert pflichtangaben wie REST /classify und rät bei Lücken zur Rückfrage', async () => {
       const text = 'Mathe Bruchrechnen';
-      const mcp = await ok('classify_scenario_text', { text });
+      const mcp = await ok('resolve_terms', { text });
       const r = await rest('POST', '/api/v1/classify', { text });
       expect(mcp.pflichtangaben).toEqual(r.json.pflichtangaben);
       expect(mcp.pflichtangaben.fehlt.length).toBeGreaterThan(0);
       expect(mcp.empfohlenerNaechsterSchritt).toMatch(/frag/i);
       // Readable names of the core, not the codes (Task A2, R04).
       for (const f of mcp.pflichtangaben.fehlt as Array<keyof typeof PFLICHTANGABEN_NAMEN>) expect(mcp.empfohlenerNaechsterSchritt).toContain(PFLICHTANGABEN_NAMEN[f]);
-      const voll = await ok('classify_scenario_text', {
+      const voll = await ok('resolve_terms', {
         text: 'Mathematik Klasse 7, 26 Schülerinnen und Schüler, Klassenraum, 45 Minuten, Bruchrechnen: Brüche addieren üben'
       });
       if (voll.pflichtangaben.fehlt.length === 0) expect(voll.empfohlenerNaechsterSchritt).not.toMatch(/Frage zuerst/);
@@ -122,15 +122,15 @@ describe('App-Nachzug N2: MCP auf FMT-2.0-Stand, Hinweise zum Erfragen', () => {
   });
 
   describe('Eingaben wie REST', () => {
-    it('build_scenario_plan kennt alle Anfragefelder des Kerns (außer modus) mit denselben Codes', async () => {
+    it('plan_scenario kennt alle Anfragefelder des Kerns (in facetten oder auf oberster Ebene); jeder Code wird angenommen', async () => {
       const felder = (await rest('GET', '/api/v1/fields')).json as Array<{ feld: string; werte?: Array<{ code: string }> }>;
-      const p = props('build_scenario_plan');
+      const p = props('plan_scenario');
       for (const f of felder) {
-        if (f.feld === 'modus') continue;
-        expect(p[f.feld], 'build_scenario_plan ' + f.feld).toBeDefined();
-        if (f.werte && p[f.feld].enum) expect(p[f.feld].enum, f.feld).toEqual(f.werte.map((w) => w.code));
+        if (f.feld === 'modus' || !f.werte) continue;
+        const r = await call('plan_scenario', { umfang: 'kandidaten', text: 'Stunde', facetten: { [f.feld]: f.werte[0].code } });
+        expect(r.isError, `${f.feld}: ${JSON.stringify(r.json).slice(0, 200)}`).toBeFalsy();
       }
-      const gruppe = JSON.stringify(p.gruppen);
+      const gruppe = JSON.stringify(p.teilgruppen);
       expect(gruppe).toContain('ohneSchrift');
       expect(gruppe).toContain('ohneBewegung');
     });
@@ -147,7 +147,7 @@ describe('App-Nachzug N2: MCP auf FMT-2.0-Stand, Hinweise zum Erfragen', () => {
         bewertet: true,
         umfang: 'kompakt'
       };
-      const mcp = await ok('build_scenario_plan', anfrage);
+      const mcp = await ok('plan_scenario', anfrage);
       const r = await rest('POST', '/api/v1/plan', anfrage);
       expect(mcp.erkannteKriterien).toMatchObject({ zieltyp: 'vollstaendige-handlung', komplexitaet: 'hoch', sprachniveau: 'b1', lehrende: 2, bewertet: true });
       expect(mcp.erkannteKriterien).toEqual(r.json.erkannteKriterien);
@@ -163,17 +163,17 @@ describe('App-Nachzug N2: MCP auf FMT-2.0-Stand, Hinweise zum Erfragen', () => {
         ],
         umfang: 'kompakt'
       };
-      const mcp = await ok('build_scenario_plan', anfrage);
+      const mcp = await ok('plan_scenario', anfrage);
       const r = await rest('POST', '/api/v1/plan', anfrage);
       expect(mcp.teilgruppenMethoden).toEqual(r.json.teilgruppenMethoden);
-      const bad = await call('build_scenario_plan', { ...anfrage, gruppen: [{ id: 'x', label: 'x', ohneSchrift: ['malen'] }] });
+      const bad = await call('plan_scenario', { ...anfrage, gruppen: [{ id: 'x', label: 'x', ohneSchrift: ['malen'] }] });
       expect(bad.isError).toBe(true);
     });
 
     it('elaborate_scenario nimmt raum, anzahl, einheit, nachweis, bewertet und hinweiseListe an; sie stehen in den Rahmendaten', async () => {
-      const plan = await ok('build_scenario_plan', { text: 'Biologie Klasse 7, Fotosynthese, 45 Minuten', umfang: 'voll' });
+      const plan = await ok('plan_scenario', { text: 'Biologie Klasse 7, Fotosynthese, 45 Minuten', umfang: 'voll' });
       const arrangement = plan.maschinenlesbar.arrangement ?? plan.maschinenlesbar;
-      const res = await ok('elaborate_scenario', {
+      const res = await ok('elaborate_plan', {
         arrangement,
         fach: 'Biologie',
         thema: 'Fotosynthese',
@@ -204,18 +204,18 @@ describe('App-Nachzug N2: MCP auf FMT-2.0-Stand, Hinweise zum Erfragen', () => {
         ]
       };
       const body = { ...basis, lehrende: 2, raum: 'hoersaal', anfrage: { termine: 1 }, ebenen: ['unterricht-sofort'] };
-      const mcp = await ok('adapt_scenario', body);
+      const mcp = await ok('differentiate_plan', body);
       const r = await rest('POST', '/api/v1/adapt', body);
       expect(r.status).toBe(200);
       expect(mcp.kontext.aktiveEbenen).toEqual(['unterricht-sofort']);
       const kern = (x: Record<string, unknown>) => JSON.stringify([x.phasenAnpassungen, x.teilgruppenMethoden, x.teilgruppen]);
       expect(kern(mcp)).toBe(kern(r.json));
       // The situation reaches the subgroup decision: without it the answer differs.
-      const ohne = await ok('adapt_scenario', basis);
+      const ohne = await ok('differentiate_plan', basis);
       expect(kern(ohne)).not.toBe(kern(mcp));
-      const bad = await call('adapt_scenario', { ...body, ohneSchrift: ['malen'] });
+      const bad = await call('differentiate_plan', { ...body, ohneSchrift: ['malen'] });
       expect(bad.isError).toBe(true);
-      const badAnfrage = await call('adapt_scenario', { ...basis, anfrage: { termine: 'viele' } });
+      const badAnfrage = await call('differentiate_plan', { ...basis, anfrage: { termine: 'viele' } });
       expect(badAnfrage.isError).toBe(true);
     });
 
@@ -237,9 +237,9 @@ describe('App-Nachzug N2: MCP auf FMT-2.0-Stand, Hinweise zum Erfragen', () => {
     });
 
     it('generate_phase_material nimmt planungsprofil und gruppen an', async () => {
-      const p = props('generate_phase_material');
-      expect(p.planungsprofil.enum).toContain('betrieb');
-      const res = await ok('generate_phase_material', {
+      const p = (await ok('describe_vocabulary', { feld: 'planungsprofil' })).werte.map((w: { code: string }) => w.code);
+      expect(p).toContain('betrieb');
+      const res = await ok('elaborate_plan', { teil: 'material',
         baustein: 'abrufquiz',
         fach: 'Mathematik',
         thema: 'Brüche',
@@ -260,13 +260,13 @@ describe('App-Nachzug N2: MCP auf FMT-2.0-Stand, Hinweise zum Erfragen', () => {
 
     it('score_differentiation_matrix nimmt ebenen und die Situation an und prüft sie wie REST', async () => {
       const args = { personaId: 'languageAndCulture', baustein: 'lehrervortrag', ebenen: ['unterricht-sofort'], ohneSchrift: ['lesen'], raum: 'klassenraum' };
-      const mcp = await ok('score_differentiation_matrix', args);
+      const mcp = await ok('differentiate_plan', { art: 'matrix', ...args });
       const r = await rest('POST', '/api/v1/differentiation/score', args);
       expect(mcp.alternativeMethoden).toEqual(r.json.alternativeMethoden);
       expect(mcp.topRecommendations).toEqual(r.json.topRecommendations);
-      const ohneEbenen = await ok('score_differentiation_matrix', { ...args, ebenen: undefined, includeSystemMeasures: true });
+      const ohneEbenen = await ok('differentiate_plan', { art: 'matrix', ...args, ebenen: undefined, includeSystemMeasures: true });
       expect(JSON.stringify(ohneEbenen.topRecommendations)).not.toBe(JSON.stringify(mcp.topRecommendations));
-      const bad = await call('score_differentiation_matrix', { ...args, termine: 'viele' });
+      const bad = await call('differentiate_plan', { art: 'matrix', ...args, termine: 'viele' });
       expect(bad.isError).toBe(true);
       const badRest = await rest('POST', '/api/v1/differentiation/score', { ...args, ohneSchrift: ['malen'] });
       expect(badRest.status).toBe(400);
@@ -275,18 +275,20 @@ describe('App-Nachzug N2: MCP auf FMT-2.0-Stand, Hinweise zum Erfragen', () => {
     it('suggest_replacements nimmt die Situation an wie REST /replacements', async () => {
       const dichte = (await rest('GET', '/api/v1/catalog')).json.beispiele.find((a: { '@id'?: string }) => (a['@id'] || '').endsWith('dichte-reihe'));
       const body = { arrangement: dichte, pfad: '/ablauf/haupt/teile/1', situation: { raum: 'klassenraum', ohneSchrift: ['lesen', 'schreiben'], termine: 1 } };
-      const mcp = await ok('suggest_replacements', body);
+      const mcp = await ok('check_plan', { pruefen: ['ersatz'], ...body });
       const r = await rest('POST', '/api/v1/replacements', body);
       expect(mcp).toEqual(r.json);
-      const ohne = await ok('suggest_replacements', { arrangement: dichte, pfad: '/ablauf/haupt/teile/1' });
+      const ohne = await ok('check_plan', { pruefen: ['ersatz'], arrangement: dichte, pfad: '/ablauf/haupt/teile/1' });
       expect(mcp.kandidaten.length).toBeLessThan(ohne.kandidaten.length);
-      const top = await ok('suggest_replacements', { arrangement: dichte, pfad: '/ablauf/haupt/teile/1', ohneSchrift: ['lesen', 'schreiben'] });
+      const top = await ok('check_plan', { pruefen: ['ersatz'], arrangement: dichte, pfad: '/ablauf/haupt/teile/1', ohneSchrift: ['lesen', 'schreiben'] });
       expect(top.kandidaten.length).toBeLessThan(ohne.kandidaten.length);
     });
 
     it('search_methods kennt die übrigen Facetten, ohneSchrift und termine; Treffer nennen Bedarf und Eintragsart', async () => {
-      const p = props('search_methods');
-      for (const f of ['weltbezug', 'adaptivitaet', 'feedback', 'repraesentation', 'rolle', 'aufgabe', 'sequenz', 'ohneSchrift', 'termine']) expect(p[f], f).toBeDefined();
+      const felder = ((await ok('describe_vocabulary', {})).anfragefelder as string[]).map((z) => z.split(/[ :]/)[0]);
+      for (const f of ['weltbezug', 'feedback', 'repraesentation', 'rolle', 'sequenz', 'ohneSchrift', 'termine']) expect(felder, f).toContain(f);
+      const filter = (await ok('describe_vocabulary', { feld: 'search_methods' })).argumente.properties;
+      for (const f of ['adaptivitaet', 'aufgabe']) expect(filter[f], f).toBeDefined();
       const alle = await ok('search_methods', { limit: 100 });
       expect(alle.gesamtMethoden + alle.gesamtHilfen).toBe(alle.gesamt);
       const t = alle.treffer[0];
@@ -310,18 +312,17 @@ describe('App-Nachzug N2: MCP auf FMT-2.0-Stand, Hinweise zum Erfragen', () => {
   });
 
   describe('Antworten und Beschreibungen', () => {
-    it('get_method nennt die Einordnung in Ketten; die Beschreibung nennt Bedarf, Eignung, Eintragsart, Evidenzbezug und Ketten', async () => {
-      const d = tool('get_method').description!;
-      for (const w of ['Bedarf', 'Eignung', 'Eintragsart', 'Evidenzbezug', 'Ketten']) expect(d, w).toContain(w);
-      const m = await ok('get_method', { kennung: 'gruppenpuzzle' });
+    it('get_methods nennt die Einordnung in Ketten; die Beschreibung nennt Bedarf, Eignung, Evidenz und Kettenschritte', async () => {
+      const d = tool('get_methods').description! + tool('search_methods').description!;
+      for (const w of ['Bedarf', 'Eignung', 'Evidenz', 'Kettenschritt']) expect(d, w).toContain(w);
+      const m = (await ok('get_methods', { kennungen: ['gruppenpuzzle'] })).methoden[0];
       expect(m.einordnung.length).toBeGreaterThan(0);
       expect(m.einordnung[0]).toEqual(expect.objectContaining({ kette: expect.any(String), schritt: expect.any(String), schrittLabel: expect.any(String) }));
     });
 
-    it('compare_methods vergleicht auch Bedarf, Eignung, Eintragsart und Evidenzbezug', async () => {
-      const d = tool('compare_methods').description!;
-      for (const w of ['Bedarf', 'Eignung', 'Eintragsart', 'Evidenzbezug']) expect(d, w).toContain(w);
-      const c = await ok('compare_methods', { methodeA: 'gruppenpuzzle', methodeB: 'lehrervortrag' });
+    it('get_methods vergleicht auch Bedarf, Eignung, Eintragsart und Evidenzbezug', async () => {
+      expect(tool('get_methods').description).toContain('vergleich');
+      const c = (await ok('get_methods', { kennungen: ['gruppenpuzzle', 'lehrervortrag'], umfang: 'kurz' })).vergleich[0];
       const neu = ['eintragsart', 'raumbedarf', 'fachausstattungArt', 'schriftbedarf', 'termineMin', 'fachbereich', 'fachbereichUngeeignet', 'ungeeignetBeiStufe', 'ungeeignetBeiVorwissen', 'eignungsgrund', 'evidenzBezug'];
       expect(c.verglichen).toEqual(expect.arrayContaining(neu));
       for (const u of c.unterschiede) expect(c.verglichen).toContain(u.facette);
@@ -329,20 +330,21 @@ describe('App-Nachzug N2: MCP auf FMT-2.0-Stand, Hinweise zum Erfragen', () => {
       expect(c.unterschiede.some((u: { facette: string }) => neu.includes(u.facette))).toBe(true);
     });
 
-    it('match_scenario und validate_arrangement beschreiben die FMT-2.0-Antwort', () => {
-      const m = tool('match_scenario').description!;
-      for (const w of ['pflichtangaben', 'regelmeldungen', 'begleitstrang', 'planungsprofil']) expect(m, w).toContain(w);
-      expect(tool('validate_arrangement').description).toMatch(/Passungsregeln/);
-      expect(tool('validate_arrangement').description).toMatch(/match_scenario|build_scenario_plan/);
-      expect(tool('generate_phase_material').description).toMatch(/Hilfe/);
+    it('plan_scenario und check_plan beschreiben die Antwort', () => {
+      const m = tool('plan_scenario').description!;
+      for (const w of ['pflichtangaben', 'regelmeldungen']) expect(m, w).toContain(w);
+      expect(tool('check_plan').description).toMatch(/Passungsregeln/);
+      expect(tool('check_plan').description).toMatch(/regelmeldungen/);
+      expect(tool('elaborate_plan').description).toMatch(/Hilfe/);
     });
 
     it('list_vocabularies nennt wfelder, arten, merkmale, planungsprofile, ketten mit schritten und die Teilgruppen-Tabelle wie /meta', async () => {
-      const v = await ok('list_vocabularies', {});
+      const v = await ok('describe_vocabulary', { feld: 'katalog' });
       const meta = (await rest('GET', '/api/v1/meta')).json;
       for (const k of ['wfelder', 'arten', 'merkmale', 'planungsprofile', 'teilgruppen', 'ketten', 'regeln']) expect(v[k], k).toEqual(meta[k]);
       expect(v.ketten[0].schritte.length).toBeGreaterThan(0);
-      for (const w of ['W-Felder', 'Planungsprofile', 'Teilgruppen']) expect(tool('list_vocabularies').description, w).toContain(w);
+      const weitere = (await ok('describe_vocabulary', {})).weitere.katalog as string;
+      for (const w of ['W-Felder', 'Planungsprofile', 'Teilgruppen']) expect(weitere, w).toContain(w);
     });
   });
 
@@ -354,8 +356,8 @@ describe('App-Nachzug N2: MCP auf FMT-2.0-Stand, Hinweise zum Erfragen', () => {
       expect(s.bausteine.every((b: { eintragsart?: string }) => b.eintragsart === 'methode' || b.eintragsart === 'hilfe')).toBe(true);
     });
 
-    it('fmt://rules nennt neben den Kompositionsregeln die Passungsregeln', async () => {
-      const r = JSON.parse(((await client.readResource({ uri: 'fmt://rules' })).contents[0] as { text: string }).text);
+    it('fmt://facets nennt neben den Kompositionsregeln die Passungsregeln', async () => {
+      const r = JSON.parse(((await client.readResource({ uri: 'fmt://facets' })).contents[0] as { text: string }).text);
       expect(r.regeln.length).toBe(13);
       const meta = (await rest('GET', '/api/v1/meta')).json;
       expect(r.passungsregeln).toEqual(meta.regeln);

@@ -1,37 +1,23 @@
-import { useMemo, useState, type ReactNode } from 'react';
-import { fmt3 } from '@fmt/core';
-import { useFmt3 } from '../data/Fmt3Context.js';
+import { useEffect, useMemo, useState, type ReactNode } from 'react';
+import { suchkern } from '@fmt/core';
+import { useSuchdaten } from '../data/SuchdatenContext.js';
+import { useProfile } from '../data/ProfileContext.js';
 import { useCatalog } from '../data/CatalogContext.js';
-import { SichtMarke } from '../components/fmt3/grafik/gemeinsam.js';
-import { SichtenGrafik, sichtKacheln } from '../components/fmt3/grafik/SichtenGrafik.js';
-import { TraegerGrafik } from '../components/fmt3/grafik/TraegerGrafik.js';
-import { AussageGrafik, type AussageTeil } from '../components/fmt3/grafik/AussageGrafik.js';
-import { VertraegeGrafik, type VertraegeDaten } from '../components/fmt3/grafik/VertraegeGrafik.js';
-import { ZusageklasseGrafik, type ZusageklasseDaten } from '../components/fmt3/grafik/ZusageklasseGrafik.js';
-import { DifferenzierungGrafik, type DifferenzierungDaten } from '../components/fmt3/grafik/DifferenzierungGrafik.js';
-import { AussagenBalken, SuchfaehigkeitBalken } from '../components/fmt3/grafik/BestandGrafik.js';
-import { GesamtbildGrafik } from '../components/fmt3/grafik/GesamtbildGrafik.js';
-import { TaxonomieUebersicht } from '../components/fmt3/grafik/TaxonomieUebersicht.js';
-import { MerkmaleTabelle } from '../components/fmt3/systematik/MerkmaleTabelle.js';
-import { Vokabulare } from '../components/fmt3/systematik/Vokabulare.js';
-import { Ablaufplanung } from '../components/fmt3/systematik/Ablaufplanung.js';
+import { VertraegeGrafik, type VertraegeDaten } from '../components/suchkern/grafik/VertraegeGrafik.js';
+import { ZusageklasseGrafik, type ZusageklasseDaten } from '../components/suchkern/grafik/ZusageklasseGrafik.js';
+import { DifferenzierungGrafik, type DifferenzierungDaten } from '../components/suchkern/grafik/DifferenzierungGrafik.js';
+import { SuchfaehigkeitBalken } from '../components/suchkern/grafik/BestandGrafik.js';
+import { WFelderUebersicht } from '../components/profil/WFelderUebersicht.js';
+import { FacettenTabelle } from '../components/profil/FacettenTabelle.js';
+import { profilBestand, neueSprungmarke, type ProfilBestand } from '../components/profil/systematikDaten.js';
+import { Vokabulare } from '../components/suchkern/systematik/Vokabulare.js';
+import { Ablaufplanung } from '../components/suchkern/systematik/Ablaufplanung.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
-import {
-  PLAN_STATUS_KLARTEXT,
-  aussagenJeMerkmal,
-  bestand,
-  planStatus,
-  sichtVon,
-  traegerGruppen,
-  traegerKlartext,
-  verbindlichkeiten,
-  werttypKlartext
-} from '../components/fmt3/systematik/daten.js';
+import { PLAN_STATUS_KLARTEXT, bestand, planStatus, verbindlichkeiten } from '../components/suchkern/systematik/daten.js';
 
-export { zuordnungsStufen, GRUNDLAGE_TEXT } from '../components/fmt3/systematik/Ablaufplanung.js';
+export { zuordnungsStufen, GRUNDLAGE_TEXT } from '../components/suchkern/systematik/Ablaufplanung.js';
 
-type Bundle = fmt3.Fmt3Bundle;
-type SichtId = fmt3.SichtId;
+type Bundle = suchkern.SuchkernBundle;
 
 const zahl = (n: number) => n.toLocaleString('de-DE');
 
@@ -41,13 +27,13 @@ const zahl = (n: number) => n.toLocaleString('de-DE');
  */
 export const ABSCHNITTE: Array<[string, string]> = [
   ['einstieg', 'Worum es geht'],
-  ['sichten', 'Sechs Sichten'],
-  ['aussage', 'Aussagen und Träger'],
+  ['w-felder', 'Neun W-Felder'],
+  ['aussage', 'Rolle und Aussageart'],
   ['vertraege', 'Drei Verträge'],
   ['zusageklasse', 'Zusageklassen'],
   ['differenzierung', 'Binnendifferenzierung'],
   ['ablaufplanung', 'Ablaufplanung'],
-  ['merkmale', 'Alle Merkmale'],
+  ['facetten', 'Alle Facetten'],
   ['vokabulare', 'Vokabulare'],
   ['bestand', 'Stand der Datenbank'],
   ['grenzen', 'Grenzen und offene Punkte']
@@ -65,21 +51,20 @@ function Abschnitt({ id, titel, children }: { id: string; titel: string; childre
   );
 }
 
-/** Klartext der vier Rollen einer Aussage (NACHTRAG_METHODENDATENBANK_3.0.md, Aufbau je Methode; Projektion). */
+/** Klartext der drei Rollen einer Aussage im Methodenprofil. */
 const ROLLEN: Array<{ id: string; label: string; text: string }> = [
   { id: 'bedingung', label: 'Bedingung', text: 'Was gegeben sein muss, damit die Methode durchführbar ist, etwa Gruppengröße oder Mindestdauer. Eine Bedingung ist hart (bindet) oder weich (ergibt höchstens einen Vorbehalt).' },
   { id: 'angebot', label: 'Angebot', text: 'Was die Methode bietet, etwa eine Lernhandlung, eine Gruppierung oder eine Darstellungsform. Ein Angebot schließt nichts aus.' },
-  { id: 'interpretation', label: 'Interpretation', text: 'Eine deutende Einordnung, etwa die Klassifikation einer Methode (F47). Sie ist ein Kontrollwert und keine Suchbedingung.' },
-  { id: 'hinweis', label: 'Hinweis', text: 'Ordnet, schließt nie aus, etwa die Mindestzahl der Termine (F39).' }
+  { id: 'hinweis', label: 'Hinweis', text: 'Ordnet oder warnt, schließt nie aus, etwa die Mindestzahl der Termine oder eine Bildungsstufe, für die die Methode nicht gedacht ist.' }
 ];
 
-const E50_KLARTEXT: Record<string, string> = {
+const ANPASSUNG_KLARTEXT: Record<string, string> = {
   zugang: 'Zugang',
   unterstuetzung: 'Unterstützung',
   rolle: 'Rolle',
   methodenwechsel: 'Methodenwechsel'
 };
-const F50_KLARTEXT: Record<string, string> = { erhalten: 'erhalten', verändert: 'verändert', unbekannt: 'unbekannt' };
+const ZIELWIRKUNG_KLARTEXT: Record<string, string> = { erhalten: 'erhalten', verändert: 'verändert', unbekannt: 'unbekannt' };
 const ACHSWERT: Record<string, string> = {
   verletzt: 'verletzt',
   vorbehalt: 'Vorbehalt',
@@ -89,51 +74,10 @@ const ACHSWERT: Record<string, string> = {
   kein_bekannter_vorbehalt: 'kein bekannter Vorbehalt'
 };
 
-/** Status einer Aussage, wie die Systematik ihn nennt: beschreibt den heutigen Stand, keine Versionsgeschichte. */
-const STATUS_KLARTEXT: Record<string, string> = { migriert: 'übernommen' };
-
 /* ---------- Daten der Grafiken ---------- */
 
-function aussageBeispiel(b: Bundle) {
-  const methode = b.methoden.find((m) => m.kennung === 'tps' && m.merkmale.some((a) => a.merkmal === 'F14')) ?? b.methoden.find((m) => m.merkmale.some((a) => a.merkmal === 'F14'));
-  if (!methode) return null;
-  const a = methode.merkmale.find((x) => x.merkmal === 'F14')!;
-  const m = b.merkmale.find((x) => x.id === a.merkmal)!;
-  const sicht = sichtVon(b).get(m.id) ?? 'participants';
-  const rolleText: Record<string, string> = {
-    bedingung: 'Muss gegeben sein, damit die Methode durchführbar ist.',
-    angebot: 'Was die Methode bietet; schließt nichts aus.',
-    interpretation: 'Deutende Einordnung; keine Suchbedingung.',
-    hinweis: 'Ordnet, schließt nie aus.'
-  };
-  const teile: AussageTeil[] = [
-    { feld: 'Träger', wert: m.subject_types.map(traegerKlartext).join(', '), erklaerung: 'Woran die Aussage hängt. An einem anderen Träger wäre es eine andere Aussage.' },
-    { feld: 'Wert', wert: JSON.stringify(a.wert), mono: true, erklaerung: `Gespeichert nach dem Werttyp des Merkmals (${werttypKlartext(m, b)}).` },
-    { feld: 'Rolle', wert: fmt3.rolleKlartext(a.rolle), erklaerung: rolleText[a.rolle] ?? '' },
-    {
-      feld: 'Kraft',
-      wert: a.kraft ? fmt3.kraftKlartext(a.kraft) : 'keine (nur Bedingungen haben eine Kraft)',
-      erklaerung: 'Hart bindet: geprüft und verletzt heißt „Konflikt“. Weich ergibt höchstens einen Vorbehalt.'
-    },
-    { feld: 'Geltung', wert: 'ohne Einschränkung angegeben', erklaerung: 'Eine Bedingung gilt nur in ihrem Geltungsbereich, etwa einem Zeitfenster oder einer Teilgruppe.' },
-    { feld: 'Prüfstand', wert: fmt3.reviewKlartext(a.review), erklaerung: 'Nur eine fachlich geprüfte Aussage kann eine Zusage tragen.' },
-    { feld: 'Status', wert: STATUS_KLARTEXT[a.status] ?? fmt3.statusKlartext(a.status), erklaerung: 'Wie die Aussage in die Datenbank kam: übernommen, korrigiert, abgeleitet, gesetzt oder vorgeschlagen.' },
-    { feld: 'Herkunft', wert: a.quelle, mono: true, erklaerung: 'Datei und Feld, aus denen die Aussage stammt.' }
-  ];
-  return {
-    methode: methode.name,
-    merkmalId: m.id,
-    merkmalLabel: m.label_de,
-    sicht,
-    sichtLabel: b.sichten.views[sicht].label,
-    wert: fmt3.wertKlartext(a, b),
-    teile
-  };
-}
-
-function vertraegeDaten(b: Bundle): VertraegeDaten {
+function vertraegeDaten(b: Bundle, best: ProfilBestand): VertraegeDaten {
   const v = verbindlichkeiten(b);
-  const best = bestand(b);
   const status = planStatus(b).map((s) => PLAN_STATUS_KLARTEXT[s] ?? s);
   return {
     spalten: [
@@ -154,10 +98,7 @@ function vertraegeDaten(b: Bundle): VertraegeDaten {
         punkte: [
           { titel: 'Angebote', text: `${zahl(best.rollen.angebot ?? 0)} Aussagen, etwa Lernhandlung, Gruppierung, Darstellung.` },
           { titel: 'Bedingungen', text: `${zahl(best.rollen.bedingung ?? 0)} Aussagen, etwa Gruppengröße, Mindestdauer, Raum.` },
-          {
-            titel: 'Interpretationen und Hinweise',
-            text: `${zahl((best.rollen.interpretation ?? 0) + (best.rollen.hinweis ?? 0))} Aussagen; sie schließen nie aus.`
-          }
+          { titel: 'Hinweise', text: `${zahl(best.rollen.hinweis ?? 0)} Aussagen; sie schließen nie aus.` }
         ]
       },
       {
@@ -223,95 +164,105 @@ function zusageDaten(b: Bundle): ZusageklasseDaten {
   };
 }
 
+/** Klartext für Codes, die in Regeltexten ohne Klammer stehen. */
+const CODE_KLARTEXT: Record<string, string> = { E50: 'die Reihenfolge der Anpassungen', F22: 'die Zulässigkeit von Hilfen' };
+
+/** Entfernt Merkmalscodes wie „(F25, F40)“ aus Regeltexten der Daten; die Oberfläche nennt keine Codes. */
+export const ohneCodes = (t: string) =>
+  t
+    .replace(/\bnach E50\b/g, 'in der Reihenfolge der Anpassungen')
+    .replace(/\s*\([^()]*\b[FE]\d\d\b[^()]*\)/g, '')
+    .replace(/\b[FE]\d\d\b/g, (c) => CODE_KLARTEXT[c] ?? '')
+    .replace(/\s+([,.;])/g, '$1')
+    .replace(/\s{2,}/g, ' ')
+    .trim();
+
 function differenzierungDaten(b: Bundle): DifferenzierungDaten {
   const bd = (b.regeln.baukasten as { binnendifferenzierung?: Record<string, unknown> }).binnendifferenzierung ?? {};
   const stufen = ((bd.reihenfolge_E50 as string[] | undefined) ?? []).map((s) => {
     const [id, ...rest] = s.split(':');
-    return { titel: E50_KLARTEXT[id.trim()] ?? id.trim(), text: rest.join(':').trim() };
+    return { titel: ANPASSUNG_KLARTEXT[id.trim()] ?? id.trim(), text: ohneCodes(rest.join(':')) };
   });
   const bef = (bd.befunde_je_teilgruppe as Record<string, string> | undefined) ?? {};
   const zw = (bd.zielwirkung_F50 as Record<string, string> | undefined) ?? {};
   return {
     stufen,
     befunde: [
-      { titel: 'Zielerhaltung', text: bef.zielerhaltung ?? '' },
-      { titel: 'Durchführbarkeit', text: bef.durchfuehrbarkeit ?? '' },
-      { titel: 'Fachliche Eignung', text: bef.fachliche_eignung ?? '' }
+      { titel: 'Zielerhaltung', text: ohneCodes(bef.zielerhaltung ?? '') },
+      { titel: 'Durchführbarkeit', text: ohneCodes(bef.durchfuehrbarkeit ?? '') },
+      { titel: 'Fachliche Eignung', text: ohneCodes(bef.fachliche_eignung ?? '') }
     ],
     zusage: `Zusage für die Teilgruppe ${bef.zusage ?? 'nur, wenn alle drei gegeben sind'}.`,
-    sonst: 'Fehlt einer, bleibt die Teilgruppe „zu klären“; die Ausgabe nennt die Gründe (D7).',
-    zielwirkung: Object.entries(zw).map(([k, v]) => ({ titel: F50_KLARTEXT[k] ?? k, text: v }))
+    sonst: 'Fehlt einer, bleibt die Teilgruppe „zu klären“; die Ausgabe nennt die Gründe.',
+    zielwirkung: Object.entries(zw).map(([k, v]) => ({ titel: ZIELWIRKUNG_KLARTEXT[k] ?? k, text: ohneCodes(v) }))
   };
 }
 
 /* ---------- Seite ---------- */
 
 export function SystematikPage() {
-  const { fmt3: b, loading, error } = useFmt3();
-  const { bundle: katalog, valuesOf } = useCatalog();
-  const [sicht, setSicht] = useState<SichtId>('goals_contents');
+  const { suchkern: b, loading, error } = useSuchdaten();
+  const profile = useProfile();
+  const pb = profile.buendel;
+  const { bundle: katalog } = useCatalog();
+  const [wFeld, setWFeld] = useState('lernende');
 
   const abgeleitet = useMemo(() => {
-    if (!b) return null;
-    const kacheln = sichtKacheln(b.sichten);
-    const sichtJe = sichtVon(b);
-    const je = aussagenJeMerkmal(b);
-    return {
-      kacheln,
-      sichtJe,
-      gruppen: traegerGruppen(b),
-      best: bestand(b),
-      je,
-      balken: [...je.entries()]
-        .map(([id, anzahl]) => ({ id, anzahl, label: b.merkmale.find((m) => m.id === id)?.label_de ?? id, sicht: sichtJe.get(id) ?? ('activities' as SichtId) }))
-        .sort((x, y) => y.anzahl - x.anzahl),
-      aussage: aussageBeispiel(b),
-      vertraege: vertraegeDaten(b),
-      zusage: zusageDaten(b),
-      diff: differenzierungDaten(b)
-    };
-  }, [b]);
+    if (!b || !pb) return null;
+    const best = profilBestand(pb);
+    return { best, such: bestand(b), vertraege: vertraegeDaten(b, best), zusage: zusageDaten(b), diff: differenzierungDaten(b) };
+  }, [b, pb]);
 
-  if (error) return <div className="page-section">{error}</div>;
-  if (!b || !abgeleitet) return <div className="page-section">{loading ? 'Lade Systematik …' : 'Die FMT-3.0-Daten fehlen.'}</div>;
+  // Frühere Sprungmarken (#sichten, #merkmale) führen zu den heutigen Abschnitten.
+  useEffect(() => {
+    if (!abgeleitet || typeof window === 'undefined') return;
+    const neu = neueSprungmarke(window.location.hash);
+    if (!neu) return;
+    window.history.replaceState(null, '', `${window.location.pathname}${window.location.search}#${neu}`);
+    document.getElementById(neu)?.scrollIntoView?.();
+  }, [abgeleitet]);
 
-  const { kacheln, gruppen, best, balken, aussage } = abgeleitet;
-  const sichtListe = kacheln.map((k) => ({ id: k.id, label: k.label }));
-  const wFragen = kacheln.map((k) => k.w.join('/')).join(', ');
-  const gewaehlt = kacheln.find((k) => k.id === sicht) ?? kacheln[0];
-  const merkmalVon = new Map(b.merkmale.map((m) => [m.id, m]));
+  if (error || profile.error) return <div className="page-section">{error || profile.error}</div>;
+  if (!b || !pb || !abgeleitet) return <div className="page-section">{loading || profile.loading ? 'Lade Systematik …' : 'Die Daten der Systematik fehlen.'}</div>;
+
+  const { best, such } = abgeleitet;
   const uiT = b.uiTexte;
   const bk = b.regeln.baukasten as { binnendifferenzierung?: { regeln?: Array<{ id: string; regel: string }> }; zusagegrenzen?: { darf_nicht?: string[] } };
   const begriffe = b.vokabulare.reduce((n, v) => n + v.terms.length, 0);
   const klassenZahl = abgeleitet.zusage.klassen.length;
-  const ungeprueft = best.geprueft === 0 ? 'ungeprüft' : `bis auf ${zahl(best.geprueft)} ungeprüft`;
+  const arten = katalog?.arten ?? [];
+  const nF = pb.facetten.length;
+  const nW = pb.wFelder.length;
 
   /** Die Bausteine der Systematik in einem Satz je Baustein, mit Sprung zum Abschnitt. */
   const bausteine: Array<{ ziel: string; titel: string; text: ReactNode }> = [
-    { ziel: 'sichten', titel: `${b.merkmale.length} Merkmale`, text: 'Jedes Merkmal beschreibt eine Seite von Unterricht, etwa die verlangte Lernhandlung, die Gruppengröße oder die Zeit.' },
-    { ziel: 'sichten', titel: `${kacheln.length} Sichten`, text: `Sie ordnen die Merkmale nach den didaktischen W-Fragen: ${wFragen}.` },
+    { ziel: 'facetten', titel: `${nF} Facetten`, text: 'Jede Facette beschreibt eine Seite einer Methode, etwa die Lernhandlung, die Gruppengröße oder die Mindestdauer.' },
+    { ziel: 'w-felder', titel: `${nW} W-Felder`, text: `Sie ordnen die Facetten nach den didaktischen W-Fragen: ${pb.wFelder.map((w) => w.frage).join(' ')}` },
     {
       ziel: 'aussage',
       titel: 'Aussagen',
-      text: 'Jede Angabe ist eine einzelne Aussage mit Träger, Rolle, Herkunft und Prüfstand; eine Bedingung hat zudem eine Kraft.'
+      text: 'Jede Angabe an einer Methode ist eine einzelne Aussage mit Rolle und Aussageart; eine Bedingung hat zudem eine Kraft.'
     },
-    { ziel: 'vertraege', titel: 'Drei Verträge', text: 'Anfrage, Katalog und Plan verwenden dieselben Merkmale und lassen sich deshalb gegeneinander prüfen.' },
+    { ziel: 'vertraege', titel: 'Drei Verträge', text: 'Anfrage, Katalog und Plan verwenden dieselben Facetten und lassen sich deshalb gegeneinander prüfen.' },
     { ziel: 'zusageklasse', titel: `${klassenZahl} Zusageklassen`, text: 'Die Suche nennt je Methode eine Klasse mit Gründen und die nächste Rückfrage.' }
   ];
 
+  const ungeprueft = such.geprueft === 0 ? 'ungeprüft' : `bis auf ${zahl(such.geprueft)} ungeprüft`;
+  const wName = new Map(pb.wFelder.map((w) => [w.id, w.name]));
+
   return (
-    <div className="page-section fmt3-systematik">
-      <header className="fmt3-kopf">
+    <div className="page-section suchkern-systematik">
+      <header className="suchkern-kopf">
         <div>
-          <h1>Systematik: wie FMT {b.version} Unterricht beschreibt</h1>
+          <h1>Systematik: wie die Taxonomie Unterricht beschreibt</h1>
           <p className="muted" style={{ fontFamily: 'var(--display)', fontSize: 19, marginTop: 6 }}>
-            Facettierte Methodentaxonomie (FMT) · Version {b.version} · {b.merkmale.length} Merkmale · {kacheln.length} Sichten · {b.vokabulare.length} Vokabulare
+            Facettierte Methodentaxonomie · {nF} Methodenfacetten · {pb.szenarioFacetten.length} Szenariofacetten · {nW} W-Felder · {b.vokabulare.length} Vokabulare
           </p>
-          <p className="fmt3-kopf-lede">
-            Die Taxonomie beschreibt Unterricht in einzelnen Merkmalen. Jedes Merkmal gehört zu einer von sechs Sichten, die den
-            didaktischen W-Fragen folgen. Dieselben Merkmale beschreiben die Anfrage einer Lehrkraft und die Methoden im Katalog.
+          <p className="suchkern-kopf-lede">
+            Die Taxonomie beschreibt jede Methode in Facetten. Jede Facette gehört zu einem oder mehreren der neun W-Felder, die
+            den didaktischen W-Fragen folgen. Dieselben W-Felder ordnen die Anfrage einer Lehrkraft und die Methoden im Katalog.
           </p>
-          <nav aria-label="Abschnitte der Seite" className="card fmt3-kopf-nav" style={{ padding: '12px 14px' }}>
+          <nav aria-label="Abschnitte der Seite" className="card suchkern-kopf-nav" style={{ padding: '12px 14px' }}>
             <ol>
               {ABSCHNITTE.map(([id, t]) => (
                 <li key={id}>
@@ -321,19 +272,18 @@ export function SystematikPage() {
             </ol>
           </nav>
         </div>
-        <TaxonomieUebersicht kacheln={kacheln} merkmale={b.merkmale.length} vokabulare={b.vokabulare.length} begriffe={begriffe} />
       </header>
 
-      {/* 1 Einstieg: was die Systematik ist, links Text, rechts das Gesamtbild */}
+      {/* 1 Einstieg */}
       <section id="einstieg" aria-labelledby="einstieg-h" style={{ marginTop: 26 }}>
         <h2 id="einstieg-h">Worum es geht</h2>
-        <div className="fmt3-einstieg">
+        <div className="suchkern-einstieg">
           <div>
-            <p className="fmt3-text">
+            <p className="suchkern-text">
               Die Systematik beschreibt Unterricht so, dass sich Anfrage und Methode Angabe für Angabe vergleichen lassen. Sie
               besteht aus fünf Bausteinen:
             </p>
-            <dl className="fmt3-bausteine" aria-label="Bausteine der Systematik">
+            <dl className="suchkern-bausteine" aria-label="Bausteine der Systematik">
               {bausteine.map((x) => (
                 <div key={x.titel}>
                   <dt>
@@ -343,28 +293,26 @@ export function SystematikPage() {
                 </div>
               ))}
             </dl>
-            <p className="fmt3-text">
-              So bleibt sichtbar, was eine Methode für eine Anfrage stützt und was dafür noch fehlt.
-            </p>
+            <p className="suchkern-text">So bleibt sichtbar, was eine Methode für eine Anfrage stützt und was dafür noch fehlt.</p>
           </div>
-          <div className="fmt3-einstieg-karten">
+          <div className="suchkern-einstieg-karten">
             <div className="card" style={{ padding: 16 }}>
-              <h3 style={{ marginTop: 0 }}>Was FMT {b.version} kann</h3>
-              <ul className="fmt3-kartenliste">
+              <h3 style={{ marginTop: 0 }}>Was die Taxonomie kann</h3>
+              <ul className="suchkern-kartenliste">
                 <li>Methoden nach einem geschlossenen Eingabevertrag suchen und je Methode eine Zusageklasse mit Gründen nennen.</li>
                 <li>Offene Punkte, Vorbehalte mit ihrer Ursache und die eine nächste Rückfrage benennen.</li>
-                <li>Anpassungen für Teilgruppen in der Reihenfolge E50 prüfen, mit drei getrennten Befunden.</li>
-                <li>Jede Angabe mit Träger, Rolle, Herkunft und Prüfstand ausweisen.</li>
+                <li>Anpassungen für Teilgruppen in fester Reihenfolge prüfen, mit drei getrennten Befunden.</li>
+                <li>Jede Angabe an einer Methode mit Rolle, Aussageart und W-Feld ausweisen.</li>
               </ul>
             </div>
             <div className="card" style={{ padding: 16 }}>
-              <h3 style={{ marginTop: 0 }}>Was FMT {b.version} nicht zusagt</h3>
-              <ul aria-label="Zusagegrenzen" className="fmt3-kartenliste">
+              <h3 style={{ marginTop: 0 }}>Was die Taxonomie nicht zusagt</h3>
+              <ul aria-label="Zusagegrenzen" className="suchkern-kartenliste">
                 {Object.entries(uiT.zusagegrenzen).map(([k, v]) => (
                   <li key={k}>{k === 'profil' ? `Profil: ${v}.` : v}</li>
                 ))}
                 <li>
-                  Alle {zahl(best.aussagen)} Aussagen der Methodendatenbank sind {ungeprueft}.
+                  Alle {zahl(best.aussagen)} Aussagen der Methodenprofile sind {ungeprueft}.
                 </li>
               </ul>
             </div>
@@ -372,76 +320,47 @@ export function SystematikPage() {
         </div>
       </section>
 
-      {/* 2 Sichten */}
-      <Abschnitt id="sichten" titel="Sechs Sichten und die W-Fragen">
-        <p className="fmt3-text">
-          Eine Sicht ist ein Blick auf denselben Bestand von Aussagen. Jedes Merkmal hat eine Standardsicht, manche erscheinen
-          zusätzlich in einer zweiten. Ein Klick auf eine Sicht zeigt ihre Merkmale.{' '}
-          <InfoKnopf thema="Sichten">
-            Eine Aussage gibt es nur einmal: Sie steht an ihrem Träger, und andere Sichten verweisen auf sie. Die Sicht ändert
-            also nur, wo eine Aussage gezeigt wird, nicht was sie sagt.
+      {/* 2 W-Felder */}
+      <Abschnitt id="w-felder" titel={`${nW === 9 ? 'Neun' : nW} W-Felder`}>
+        <p className="suchkern-text">
+          Die W-Felder ordnen die Facetten nach den Fragen der Unterrichtsplanung. Eine Facette steht in dem W-Feld, zu dessen
+          Frage sie etwas sagt, manche in zweien. Ein Klick auf ein W-Feld zeigt seine Facetten.{' '}
+          <InfoKnopf thema="W-Felder">
+            Eine Aussage gibt es nur einmal: Sie steht an der Methode. Das W-Feld ändert nur, wo sie gezeigt wird, nicht was sie
+            sagt. Für Lernziele, Lerninhalte und Zeit sagt vor allem die Anfrage etwas, die Methode nur wenig.
           </InfoKnopf>
         </p>
-        <SichtenGrafik kacheln={kacheln} ausgewaehlt={gewaehlt.id} onWaehle={setSicht} />
-        <div aria-live="polite" className="card" style={{ padding: 16, marginTop: 8 }}>
-          <h3 style={{ marginTop: 0 }}>
-            <SichtMarke sicht={gewaehlt.id} groesse={16} />
-            {gewaehlt.label} <span className="muted">({gewaehlt.w.join(', ')})</span>
-          </h3>
-          <ul aria-label={`Merkmale der Sicht ${gewaehlt.label}`} className="fmt3-sicht-merkmale">
-            {[...gewaehlt.merkmale, ...gewaehlt.weitere].map((id, i) => {
-              const m = merkmalVon.get(id);
-              if (!m) return null;
-              return (
-                <li key={`${id}-${i}`}>
-                  <strong style={{ fontFamily: 'var(--display)', fontSize: 16 }}>
-                    {m.id} <span data-daten>{m.label_de}</span>
-                  </strong>
-                  {i >= gewaehlt.merkmale.length && <span className="muted"> · Standardsicht: {b.sichten.views[abgeleitet.sichtJe.get(id) ?? 'activities'].label}</span>}
-                  <div className="muted" style={{ fontSize: 13.5 }}>
-                    Träger: {m.subject_types.map(traegerKlartext).join(', ')}
-                  </div>
-                  <p data-daten style={{ margin: '4px 0', fontSize: 15 }}>
-                    {m.definition_de}
-                  </p>
-                  <div style={{ fontSize: 14 }}>
-                    <strong>Beispiel:</strong> <span data-daten>{m.coding_example_de}</span>
-                  </div>
-                  <div style={{ fontSize: 14 }}>
-                    <strong>Gegenbeispiel:</strong> <span data-daten>{m.counterexample_de}</span>
-                  </div>
-                </li>
-              );
-            })}
-          </ul>
-        </div>
+        <WFelderUebersicht buendel={pb} ausgewaehlt={wFeld} onWaehle={setWFeld} />
       </Abschnitt>
 
-      {/* 3 Aussagen und Träger */}
-      <Abschnitt id="aussage" titel="Aussagen und ihre Träger">
-        <p className="fmt3-text">
-          Eine Aussage ist mehr als ein Wert. Sie sagt, woran der Wert hängt, welche Rolle er spielt, wie stark er bindet, wo er
-          gilt, woher er kommt und ob ihn jemand fachlich geprüft hat. Das Beispiel stammt unverändert aus der
-          Methodendatenbank.
+      {/* 3 Rolle und Aussageart */}
+      <Abschnitt id="aussage" titel="Aussagen: Rolle und Aussageart">
+        <p className="suchkern-text">
+          Eine Aussage ist mehr als ein Wert. Ihre Aussageart sagt, was für eine Angabe sie ist, ihre Rolle, wie sie in der Suche
+          wirkt. Eine Bedingung hat zudem eine Kraft: hart bindet, weich ergibt höchstens einen Vorbehalt.
         </p>
-        {aussage && <AussageGrafik daten={aussage} />}
-
-        <h3>Träger: Woran hängt eine Aussage?</h3>
-        <p className="fmt3-text">
-          Der Träger ist der Gegenstand, über den eine Aussage etwas sagt: ein Ziel, die Handlung einer Person, eine
-          Personenmenge, eine Aktivität, ein Material oder eine Ressource. Ob „26“ die Zahl der Lernenden oder der Geräte meint,
-          entscheidet erst der Träger.{' '}
-          <InfoKnopf thema="Trägertypen">
-            Die Taxonomie kennt {new Set(b.merkmale.flatMap((m) => m.subject_types)).size} Trägertypen. Die Grafik fasst sie in{' '}
-            {gruppen.length} Gruppen zusammen und nennt je Gruppe die Merkmale, die an ihr hängen können.
-          </InfoKnopf>
-        </p>
-        <TraegerGrafik gruppen={gruppen.map((g) => ({ ...g, typen: g.typen.map(traegerKlartext) }))} sichten={sichtListe} />
-
-        <div className="fmt3-nebeneinander">
+        <div className="suchkern-nebeneinander">
           <div>
-            <h3>Die vier Rollen</h3>
-            <dl aria-label="Rollen einer Aussage" className="fmt3-dl">
+            <h3>Die {arten.length === 5 ? 'fünf' : arten.length} Aussagearten</h3>
+            <dl aria-label="Aussagearten" className="suchkern-dl">
+              {arten.map((x) => (
+                <div key={x.id} style={{ display: 'contents' }}>
+                  <dt>
+                    {x.name}
+                    <div className="muted" style={{ fontWeight: 400, fontSize: 13 }}>
+                      {pb.facetten.filter((f) => f.aussageart === x.id).length} Facetten · {zahl(best.arten[x.id] ?? 0)} Aussagen
+                    </div>
+                  </dt>
+                  <dd>
+                    Sagt, <span data-daten>{x.aussage}</span>. Wirkung: <span data-daten>{x.wirkung}</span>.
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+          <div>
+            <h3>Die drei Rollen</h3>
+            <dl aria-label="Rollen einer Aussage" className="suchkern-dl">
               {ROLLEN.map((r) => (
                 <div key={r.id} style={{ display: 'contents' }}>
                   <dt>
@@ -455,60 +374,42 @@ export function SystematikPage() {
               ))}
             </dl>
           </div>
-          <div className="card fmt3-merke fmt3-merke--h3">
-            <h3 style={{ marginTop: 0 }}>Warum ungeprüfte Angaben nie eine Zusage tragen</h3>
-            <p>
-              Eine Angabe aus dem Katalog bestätigt eine Bedingung nur, wenn sie fachlich geprüft ist. Weil heute{' '}
-              {best.geprueft === 0 ? 'alle Aussagen ungeprüft sind' : 'fast alle Aussagen ungeprüft sind'}, gibt die Suche keiner
-              Methode die Klasse „gestützt“.{' '}
-              <InfoKnopf thema="Symmetrisches Vertrauen" rechts>
-                Umgekehrt schließt eine ungeprüfte harte Bedingung des Katalogs eine Methode nicht aus: Sie bleibt offen statt
-                verletzt (symmetrisches Vertrauen). Weiche Vorbehalte des Katalogs stufen auch ungeprüft herab. Eine Zusage soll
-                nie auf Daten ruhen, die niemand geprüft hat.
-              </InfoKnopf>
-            </p>
-          </div>
+        </div>
+        <div className="card suchkern-merke suchkern-merke--h3" style={{ marginTop: 12 }}>
+          <h3 style={{ marginTop: 0 }}>Warum ungeprüfte Angaben nie eine Zusage tragen</h3>
+          <p>
+            Eine Angabe aus dem Katalog bestätigt eine Bedingung nur, wenn sie fachlich geprüft ist. Weil heute{' '}
+            {such.geprueft === 0 ? 'alle Aussagen ungeprüft sind' : 'fast alle Aussagen ungeprüft sind'}, gibt die Suche keiner
+            Methode die Klasse „gestützt“.{' '}
+            <InfoKnopf thema="Symmetrisches Vertrauen" rechts>
+              Umgekehrt schließt eine ungeprüfte harte Bedingung des Katalogs eine Methode nicht aus: Sie bleibt offen statt
+              verletzt (symmetrisches Vertrauen). Weiche Vorbehalte des Katalogs stufen auch ungeprüft herab. Eine Zusage soll
+              nie auf Daten ruhen, die niemand geprüft hat.
+            </InfoKnopf>
+          </p>
         </div>
       </Abschnitt>
 
       {/* 4 Verträge */}
       <Abschnitt id="vertraege" titel="Drei Verträge: Anfrage, Katalog, Plan">
-        <div className="fmt3-einstieg">
-        <p className="fmt3-text">
+        <p className="suchkern-text">
           Die Systematik trennt, wer etwas sagt. Die Lehrkraft sagt in der Anfrage, was verlangt und was gegeben ist. Die
-          Methodendatenbank sagt, was eine Methode bietet und braucht. Ein Plan würde sagen, was ein ganzer Ablauf zusagt. Alle
-          drei verwenden dieselben Merkmale; deshalb lassen sie sich gegeneinander prüfen.
+          Methodenprofile sagen, was eine Methode bietet und braucht. Ein Plan würde sagen, was ein ganzer Ablauf zusagt. Alle
+          drei verwenden dieselben W-Felder; deshalb lassen sie sich gegeneinander prüfen.
         </p>
-        <div className="fmt3-vorgehen-bild">
-            <GesamtbildGrafik
-              daten={{
-                merkmale: b.merkmale.length,
-                sichten: sichtListe,
-                vokabulare: b.vokabulare.length,
-                eintraege: best.eintraege,
-                aussagen: best.aussagen,
-                geprueft: best.geprueft,
-                klassen: klassenZahl,
-                stufen: abgeleitet.diff.stufen.map((s) => s.titel),
-                ketten: katalog?.ketten.length,
-                lernzustaende: katalog ? valuesOf('lernzustand').length : undefined
-              }}
-            />
-        </div>
-        </div>
         <VertraegeGrafik daten={abgeleitet.vertraege} />
       </Abschnitt>
 
       {/* 5 Zusageklasse */}
       <Abschnitt id="zusageklasse" titel="Von der Angabe zur Zusageklasse">
-        <p className="fmt3-text">
+        <p className="suchkern-text">
           Die Methodensuche läuft in festen Schritten. Am Ende steht für jede Methode eine von {klassenZahl} Zusageklassen. Nur
           „gestützt“ beschreibt eine Passung. Fehlende Angaben sind nie ein Fehler und schließen nie aus; sie halten Bedingungen
           offen und führen zu einer Rückfrage.
         </p>
         <ZusageklasseGrafik daten={abgeleitet.zusage} />
         <h3>Die Zusageklassen im Wortlaut der Oberfläche</h3>
-        <dl aria-label="Zusageklassen" className="fmt3-dl fmt3-dl--breit">
+        <dl aria-label="Zusageklassen" className="suchkern-dl suchkern-dl--breit">
           {abgeleitet.zusage.klassen.map((k) => (
             <div key={k.id} style={{ display: 'contents' }}>
               <dt>{k.label}</dt>
@@ -526,15 +427,15 @@ export function SystematikPage() {
       </Abschnitt>
 
       {/* 6 Binnendifferenzierung */}
-      <Abschnitt id="differenzierung" titel="Binnendifferenzierung: Reihenfolge E50 und Zielwirkung F50">
-        <div className="fmt3-nebeneinander">
-          <p className="fmt3-text" style={{ marginTop: 0 }}>
+      <Abschnitt id="differenzierung" titel="Binnendifferenzierung: Reihenfolge der Anpassungen und Zielwirkung">
+        <div className="suchkern-nebeneinander">
+          <p className="suchkern-text" style={{ marginTop: 0 }}>
             Braucht eine Teilgruppe etwas anderes, gilt eine feste Reihenfolge: zuerst ein anderer Zugang, dann eine Hilfe, dann
             eine Rolle, die weiter zur verlangten Handlung beiträgt, und erst zuletzt eine andere Methode. Eine Anpassung darf den
             Lernanspruch nicht still absenken. Teilgruppen gibt es nur als Anzahl mit Bedarf, nie als Angaben über einzelne
             Lernende.
           </p>
-          <div className="card fmt3-merke">
+          <div className="card suchkern-merke">
             <h3 style={{ marginTop: 0 }}>Was die Anzeige je Teilgruppe sagt</h3>
             <ul style={{ fontSize: 15, margin: 0, paddingLeft: 18 }}>
               {Object.entries((uiT.differenzierung as { befunde?: Record<string, string> }).befunde ?? {}).map(([k, v]) => (
@@ -549,7 +450,7 @@ export function SystematikPage() {
           <ul style={{ ...text, fontSize: 14.5 }}>
             {(bk.binnendifferenzierung?.regeln ?? []).map((r) => (
               <li key={r.id}>
-                <strong>{r.id}</strong> {r.regel}
+                <strong>{r.id}</strong> {ohneCodes(r.regel)}
               </li>
             ))}
           </ul>
@@ -558,7 +459,7 @@ export function SystematikPage() {
 
       {/* 7 Ablaufplanung */}
       <Abschnitt id="ablaufplanung" titel="Ablaufplanung: wie der Baukasten Methoden zu einem Ablauf zusammensetzt">
-        <p className="fmt3-text">
+        <p className="suchkern-text">
           Der Baukasten setzt Methoden entlang einer Funktionskette zu einem Ablauf zusammen. Dafür nutzt er Operatoren,
           Lernzustände, Zielarten, Zeitanteile, Kompositions- und Passungsregeln.
         </p>
@@ -569,33 +470,32 @@ export function SystematikPage() {
         <Ablaufplanung />
       </Abschnitt>
 
-      {/* 8 Merkmale */}
-      <Abschnitt id="merkmale" titel={`Alle ${b.merkmale.length} Merkmale`}>
-        <p className="fmt3-text">
-          Die Tabelle nennt jedes Merkmal mit Sicht, Träger, Werttyp und Definition; über „+“ öffnen sich Beispiel,
-          Gegenbeispiel und weitere Angaben. Nur {best.merkmaleMitAussagen} der {b.merkmale.length} Merkmale tragen heute Aussagen
-          an Methoden; die übrigen beschreiben Anfrage und Plan.
+      {/* 8 Facetten */}
+      <Abschnitt id="facetten" titel={`Alle ${nF} Methodenfacetten und ${pb.szenarioFacetten.length} Szenariofacetten`}>
+        <p className="suchkern-text">
+          Die Tabelle nennt jede Facette eines Methodenprofils mit W-Feldern, Aussageart, Rolle, Werttyp und Definition.{' '}
+          {best.facettenMitAussagen} der {nF} Facetten tragen heute Aussagen an Methoden.
         </p>
-        <MerkmaleTabelle fmt3={b} />
+        <FacettenTabelle buendel={pb} />
       </Abschnitt>
 
       {/* 9 Vokabulare */}
       <Abschnitt id="vokabulare" titel={`${b.vokabulare.length} Vokabulare`}>
-        <p className="fmt3-text">
-          Wo ein Merkmal einen Begriff als Wert hat, stammt er aus einem kontrollierten Vokabular. Die {b.vokabulare.length}{' '}
-          Vokabulare haben zusammen {zahl(begriffe)} Begriffe, jeder mit Definition und Gegenbeispiel. Die Kennungen (etwa{' '}
-          <code>act.explain</code>) bleiben stabil, die Bezeichnungen dürfen sich ändern.
+        <p className="suchkern-text">
+          Wo eine Facette einen Begriff als Wert hat, stammt er aus einem kontrollierten Vokabular. Die {b.vokabulare.length}{' '}
+          Vokabulare der Methodensuche haben zusammen {zahl(begriffe)} Begriffe, jeder mit Definition und Gegenbeispiel. Die
+          Kennungen (etwa <code>act.explain</code>) bleiben stabil, die Bezeichnungen dürfen sich ändern.
         </p>
-        <Vokabulare fmt3={b} />
+        <Vokabulare suchkern={b} />
       </Abschnitt>
 
       {/* 10 Bestand */}
-      <Abschnitt id="bestand" titel="Stand der Methodendatenbank">
-        <div className="fmt3-kacheln">
+      <Abschnitt id="bestand" titel="Stand der Methodenprofile">
+        <div className="suchkern-kacheln">
           {[
-            [zahl(best.eintraege), 'Einträge', best.alsHilfe ? `davon ${best.alsHilfe} als Hilfe statt als Methode zu führen` : ''],
-            [zahl(best.aussagen), 'Aussagen', `${zahl(best.geprueft)} davon fachlich geprüft`],
-            [`${best.merkmaleMitAussagen} von ${b.merkmale.length}`, 'Merkmale mit Aussagen', 'die übrigen beschreiben Anfrage und Plan']
+            [zahl(best.methoden), 'Einträge', best.methoden > best.mitAussagen ? `davon ${best.methoden - best.mitAussagen} Hilfen ohne Profil` : ''],
+            [zahl(best.aussagen), 'Aussagen', `${zahl(best.vorschlaege)} davon Vorschläge (ungeprüft)`],
+            [`${best.facettenMitAussagen} von ${nF}`, 'Facetten mit Aussagen', 'die übrigen sind vorgesehen, aber noch nicht belegt']
           ].map(([z, t, u]) => (
             <div key={t} className="card" style={{ padding: 14 }}>
               <div style={{ fontFamily: 'var(--display)', fontSize: 28, fontWeight: 700 }}>{z}</div>
@@ -609,38 +509,47 @@ export function SystematikPage() {
           ))}
         </div>
         <p className="card" style={{ padding: '10px 14px', borderLeft: '4px solid var(--ink)', maxWidth: 'none' }}>
-          <strong>Alle Aussagen sind ungeprüft.</strong> Die Suche braucht die Lernhandlung (F03): Nur Einträge mit gesetzter
+          <strong>Alle Aussagen sind ungeprüft.</strong> Die Suche braucht die Lernhandlung: Nur Einträge mit gesetzter
           Lernhandlung kommen über eine „Idee“ hinaus, eine Lernhandlung als Vorschlag filtert nie.{' '}
           <InfoKnopf thema="Prüfstand">
             Geprüft ist eine Aussage erst mit registrierten, voneinander unabhängigen Prüfpersonen und Datum; für die
             Lernhandlung braucht es zwei Fachpersonen. Erst dann läuft die Suche im Modus „kuratiert“.
           </InfoKnopf>
         </p>
-        <div className="fmt3-nebeneinander">
+        <div className="suchkern-nebeneinander">
           <div>
             <h3>Lernhandlung der Einträge</h3>
             <SuchfaehigkeitBalken
-              segmente={fmt3.SUCHSTAENDE.map((s) => ({ id: s, label: fmt3.suchstandKlartext(s), anzahl: best.suchfaehig[s] ?? 0 }))}
+              segmente={suchkern.SUCHSTAENDE.map((s) => ({ id: s, label: suchkern.suchstandKlartext(s), anzahl: such.suchfaehig[s] ?? 0 }))}
             />
           </div>
           <div>
-            <h3>Aussagen je Merkmal</h3>
-            <AussagenBalken zeilen={balken} sichten={sichtListe} />
+            <h3>Aussagen je W-Feld</h3>
+            <table aria-label="Aussagen je W-Feld" className="profil-facetten-tabelle">
+              <tbody>
+                {pb.wFelder.map((w) => (
+                  <tr key={w.id}>
+                    <th scope="row">{wName.get(w.id)}</th>
+                    <td style={{ textAlign: 'right' }}>{zahl(best.jeWFeld[w.id] ?? 0)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </Abschnitt>
 
       {/* 11 Grenzen */}
-      <Abschnitt id="grenzen" titel={`Grenzen und offene Punkte von FMT ${b.version}`}>
+      <Abschnitt id="grenzen" titel="Grenzen und offene Punkte">
         <ul aria-label="Grenzen" style={{ ...text, fontSize: 15, display: 'flex', flexDirection: 'column', gap: 8 }}>
           <li>
-            Alle {zahl(best.aussagen)} Aussagen der Methodendatenbank sind ungeprüft. Deshalb gibt die Suche heute keiner Methode die
+            Alle {zahl(best.aussagen)} Aussagen der Methodenprofile sind ungeprüft. Deshalb gibt die Suche heute keiner Methode die
             Klasse „gestützt“.
           </li>
           <li>
-            Die fachliche Kuration steht aus: {zahl(best.suchfaehig.vorlaeufig ?? 0)} Einträge haben eine Lernhandlung, die nur eine KI
-            geprüft hat (vorläufig), {zahl(best.suchfaehig.vorschlag ?? 0)} nur einen Vorschlag, {zahl(best.suchfaehig.nein ?? 0)} keine. Die
-            neuen Aussagen aus 3.2 sind ebenso nur von einer KI geprüft; die Prüfung durch Fachpersonen steht aus.
+            Die fachliche Kuration steht aus: {zahl(such.suchfaehig.vorlaeufig ?? 0)} Einträge haben eine Lernhandlung, die nur eine KI
+            geprüft hat (vorläufig), {zahl(such.suchfaehig.vorschlag ?? 0)} nur einen Vorschlag, {zahl(such.suchfaehig.nein ?? 0)} keine. Die
+            Prüfung durch Fachpersonen steht aus.
           </li>
           <li>Eine unabhängige Validierung mit einem eingefrorenen Fallsatz und die Erprobung mit Lehrkräften stehen aus.</li>
           <li>

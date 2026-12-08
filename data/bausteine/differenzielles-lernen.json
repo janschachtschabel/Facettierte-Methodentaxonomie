@@ -1,7 +1,11 @@
 {
   "kennung": "differenzielles-lernen",
   "name": "Differenzielles Lernen (Bewegungsvariation nach Schöllhorn)",
+  "alternativname": [
+    "Differenzielles Bewegungslernen"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Statt starrer Wiederholung derselben Idealbewegung variieren Lernende bewusst Parameter (Tempo, Rhythmus, Ausgangslage), um selbstorganisiert stabile Bewegungsmuster aufzubauen.",
   "piktogramm": "forschen",
   "ansatz": [
     "uebung",
@@ -14,38 +18,11 @@
   "faecher": [
     "12002"
   ],
-  "raumbedarf": [
-    "fachausstattung"
-  ],
-  "kurzbeschreibung": "Statt starrer Wiederholung derselben Idealbewegung variieren Lernende bewusst Parameter (Tempo, Rhythmus, Ausgangslage), um selbstorganisiert stabile Bewegungsmuster aufzubauen.",
-  "alternativname": [
-    "Differenzielles Bewegungslernen"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Monotones Einschleifen einer einzigen Soll-Technik überträgt sich schlecht auf variable Spiel- und Praxissituationen.",
-  "durchfuehrung": [
-    "Zielbewegung kurz ohne starres Fehlerverbot einführen",
-    "Bei jedem Versuch gezielt ein Bewegungsmerkmal variieren",
-    "Lernende beobachten Unterschiede im eigenen Bewegungsgefühl",
-    "Transfer in offene Spiel- oder Anwendungssituation prüfen"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Sporthalle, Musikraum oder Werkstatt",
-  "gruppeMin": 2,
-  "gruppeMax": 30,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "konsolidierung",
     "problemloesen"
@@ -71,14 +48,6 @@
     "mikro",
     "diff-prozess"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -94,6 +63,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "psychomotorik",
     "prozeduren",
@@ -106,6 +83,10 @@
     "verschachtelt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -113,16 +94,42 @@
     "prozedur-gelaeufig",
     "transfer-gezeigt"
   ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 30,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "fachausstattung",
+    "bewegungsflaeche"
+  ],
+  "fachausstattungArt": "werkstatt",
+  "raumhinweis": "Sporthalle, Musikraum oder Werkstatt",
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Bewegungs- oder Werkstattumgebung auf Unfallgefahren prüfen; sichere Auslaufzonen beachten.",
+  "problem": "Monotones Einschleifen einer einzigen Soll-Technik überträgt sich schlecht auf variable Spiel- und Praxissituationen.",
+  "durchfuehrung": [
+    "Zielbewegung kurz ohne starres Fehlerverbot einführen",
+    "Bei jedem Versuch gezielt ein Bewegungsmerkmal variieren",
+    "Lernende beobachten Unterschiede im eigenen Bewegungsgefühl",
+    "Transfer in offene Spiel- oder Anwendungssituation prüfen"
+  ],
   "kernkomponente": [
     {
       "kennung": "variation",
       "name": "Gezielte Variation ohne identische Wiederholung"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Überforderung bei sicherheitskritischen Bewegungen ohne Grundabsicherung"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "B",

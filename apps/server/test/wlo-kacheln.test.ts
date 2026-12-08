@@ -221,7 +221,7 @@ describe('WLO-Inhalte über REST und MCP', () => {
 
   it('MCP search_wlo_oer liefert ebenfalls das Kachel-Format', async () => {
     vi.stubGlobal('fetch', wloAttrappe(5, 'suche-mcp').fn);
-    const { json } = await mcp('search_wlo_oer', { query: 'Kachelsuche MCP', fach: 'Mathematik' });
+    const { json } = await mcp('search_oer', { query: 'Kachelsuche MCP', fach: 'Mathematik' });
     expect(json.einordnung).toBe(WLO_EINORDNUNG);
     expect(json.ergebnisse[0]).toMatchObject({ titel: 'suche-mcp Material 0', quelle: 'WirLernenOnline', fach: ['Mathematik'] });
   });
@@ -297,7 +297,7 @@ describe('WLO-Inhalte über REST und MCP', () => {
   it('MCP build_scenario_plan: kompakt bleibt kompakt (nur Kachel-Felder), voll ebenso je Phase', async () => {
     vi.stubGlobal('fetch', wloAttrappe(16, 'plan-mcp').fn);
     for (const umfang of ['kompakt', 'voll']) {
-      const { json, isError } = await mcp('build_scenario_plan', { text: `Mathematik Klasse 6, Bruchrechnung MCP ${umfang}, 45 Minuten`, wlo: { proPhase: 1 }, umfang });
+      const { json, isError } = await mcp('plan_scenario', { text: `Mathematik Klasse 6, Bruchrechnung MCP ${umfang}, 45 Minuten`, wlo: { proPhase: 1 }, umfang });
       expect(isError).toBeFalsy();
       expect(json.wlo.suchangaben.proPhase).toBe(1);
       for (const m of json.methodenDetails) {
@@ -306,24 +306,24 @@ describe('WLO-Inhalte über REST und MCP', () => {
       }
       if (umfang === 'kompakt') expect(json).not.toHaveProperty('llmBriefing');
     }
-    const ohne = await mcp('build_scenario_plan', { text: 'Mathematik Klasse 6, Bruchrechnung MCP ohne, 45 Minuten' });
+    const ohne = await mcp('plan_scenario', { text: 'Mathematik Klasse 6, Bruchrechnung MCP ohne, 45 Minuten' });
     expect(ohne.json).not.toHaveProperty('wlo');
   });
 
   it('MCP: Werkzeugbeschreibungen nennen den Parameter wlo und das Kachel-Format, ohne Zusagewort', async () => {
     const { tools } = await client.listTools();
-    const plan = tools.find((t) => t.name === 'build_scenario_plan')!;
-    const suche = tools.find((t) => t.name === 'search_wlo_oer')!;
-    expect(plan.description).toContain('wlo');
+    const plan = tools.find((t) => t.name === 'plan_scenario')!;
+    const suche = tools.find((t) => t.name === 'search_oer')!;
     expect(Object.keys((plan.inputSchema as { properties: Record<string, unknown> }).properties)).toContain('wlo');
-    for (const t of [plan, suche]) expect(t.description).toMatch(/Kachel/);
+    expect(JSON.stringify((plan.inputSchema as { properties: Record<string, unknown> }).properties.wlo)).toMatch(/Kachel/);
+    expect(suche.description).toMatch(/Kachel/);
     const wloTexte = [suche.description, JSON.stringify((plan.inputSchema as { properties: Record<string, unknown> }).properties.wlo)].join(' ');
     expect(wloTexte).not.toMatch(/passend|geeignet/i);
     // Die Binnendifferenzierung bleibt eigenständig nutzbar.
-    for (const name of ['score_differentiation_matrix', 'adapt_scenario', 'list_differentiation_options']) expect(tools.map((t) => t.name)).toContain(name);
+    for (const name of ['differentiate_plan', 'describe_vocabulary']) expect(tools.map((t) => t.name)).toContain(name);
   });
 
-  it('OpenAPI v1 beschreibt das Kachel-Schema, die Suche und den Parameter wlo von /plan', async () => {
+  it('OpenAPI beschreibt das Kachel-Schema, die Suche und den Parameter wlo von /plan', async () => {
     const res = await app.inject({ method: 'GET', url: '/api/v1/openapi' });
     expect(res.statusCode).toBe(200);
     const o = res.json();
@@ -331,8 +331,8 @@ describe('WLO-Inhalte über REST und MCP', () => {
     const kachel = o.components.schemas.WloKachel;
     expect(Object.keys(kachel.properties).sort()).toEqual([...KACHEL_FELDER].sort());
     expect(kachel.required.sort()).toEqual([...KACHEL_FELDER].sort());
-    expect(o.paths['/api/v1/oer/wlo-search'].post).toBeDefined();
-    const planSchema = o.paths['/api/v1/plan'].post.requestBody.content['application/json'].schema;
+    expect(o.paths['/api/oer/wlo-search'].post).toBeDefined();
+    const planSchema = o.paths['/api/plan'].post.requestBody.content['application/json'].schema;
     expect(planSchema.properties.wlo).toBeDefined();
     expect(JSON.stringify(o)).not.toMatch(/passend|geeignet/i);
   });

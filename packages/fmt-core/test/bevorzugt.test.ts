@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
-import { createMatcher, createValidator, fmt3 } from '../src/index.js';
+import { createMatcher, createValidator, suchkern } from '../src/index.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
@@ -35,8 +35,8 @@ describe('bevorzugt: Methoden einer äußeren Rangfolge stehen bei gleicher Eign
         { variant_id: 'a:2', achsen: { zielpassung: 'erfüllt' }, rang: {} }
       ]
     };
-    expect(fmt3.bevorzugtAusSuche(antwort)).toEqual(['a', 'c']);
-    expect(fmt3.bevorzugtAusSuche({ ergebnis: 'rueckfrage' })).toEqual([]);
+    expect(suchkern.bevorzugtAusSuche(antwort)).toEqual(['a', 'c']);
+    expect(suchkern.bevorzugtAusSuche({ ergebnis: 'rueckfrage' })).toEqual([]);
   });
 });
 

@@ -1,7 +1,13 @@
 {
   "kennung": "stegreiftheater",
   "name": "Stegreiftheater (Improvisationsszene)",
+  "alternativname": [
+    "Improvisationstheater",
+    "Spontanspiel",
+    "Stegreifspiel"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Spontanes szenisches Ausgestalten einer Konflikt-, Alltags- oder historischen Situation ohne festes Skript zur Förderung von Sprachfluss und Empathie.",
   "piktogramm": "spiel",
   "ansatz": [
     "spiel-simulation",
@@ -12,36 +18,12 @@
     "gesellschaft",
     "aesthetik"
   ],
-  "kurzbeschreibung": "Spontanes szenisches Ausgestalten einer Konflikt-, Alltags- oder historischen Situation ohne festes Skript zur Förderung von Sprachfluss und Empathie.",
-  "alternativname": [
-    "Improvisationstheater",
-    "Spontanspiel",
-    "Stegreifspiel"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 15,
-  "dauerMax": 35,
-  "problem": "Spontane Kommunikation (z. B. Fremdsprache, Konfliktlösung) lässt sich nicht allein schriftlich üben.",
-  "durchfuehrung": [
-    "Ausgangssituation, Rollen und klaren Startimpuls vorgeben",
-    "Kurze Spielsequenz (2–4 Min.) improvisieren; Freeze-Stopp möglich",
-    "Beobachtungen zu Sprache, Argumenten und Verhalten auswerten"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 4,
-  "gruppeMax": 30,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "anwendung",
     "verstehen"
@@ -67,14 +49,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -91,11 +65,57 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "einstellungen",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "anlass": [
+    "theater"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 4,
+  "gruppeMax": 30,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Spontane Kommunikation (z. B. Fremdsprache, Konfliktlösung) lässt sich nicht allein schriftlich üben.",
+  "durchfuehrung": [
+    "Ausgangssituation, Rollen und klaren Startimpuls vorgeben",
+    "Kurze Spielsequenz (2–4 Min.) improvisieren; Freeze-Stopp möglich",
+    "Beobachtungen zu Sprache, Argumenten und Verhalten auswerten"
   ],
   "kernkomponente": [
     {
@@ -107,10 +127,15 @@
       "name": "Auswertung nach dem Spiel"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Hemmungen bei schüchternen Lernenden ohne freiwillige Rollenwahl"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -131,18 +156,5 @@
   "plot": {
     "x": 0.28,
     "y": 2.82
-  },
-  "aufgabe": [
-    "prozeduren",
-    "einstellungen",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true
+  }
 }

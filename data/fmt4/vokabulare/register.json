@@ -1,0 +1,275 @@
+{
+  "version": "3.2.0",
+  "vocabularies": [
+    {
+      "id": "actions",
+      "datei": "actions.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "goal_determination",
+      "datei": "goal_determination.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "participation_mandate",
+      "datei": "participation_mandate.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "assessment_mandate",
+      "datei": "assessment_mandate.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "exposure_features",
+      "datei": "exposure_features.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "actor_kinds",
+      "datei": "actor_kinds.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "role_functions",
+      "datei": "role_functions.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "decision_domains",
+      "datei": "decision_domains.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "authority_modes",
+      "datei": "authority_modes.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "interaction_relations",
+      "datei": "interaction_relations.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "support_types",
+      "datei": "support_types.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "representation_forms",
+      "datei": "representation_forms.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "channels",
+      "datei": "channels.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "spatial_participation",
+      "datei": "spatial_participation.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "temporal_participation",
+      "datei": "temporal_participation.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "evidence_methods",
+      "datei": "evidence_methods.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "feedback_information",
+      "datei": "feedback_information.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "feedback_focus",
+      "datei": "feedback_focus.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "assessment_reference",
+      "datei": "assessment_reference.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "workflow_operators",
+      "datei": "workflow_operators.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "duration_kinds",
+      "datei": "duration_kinds.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "condition_force",
+      "datei": "condition_force.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "knowledge_reference",
+      "datei": "knowledge_reference.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "legacy_learning_functions",
+      "datei": "legacy_learning_functions.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "icap",
+      "datei": "icap.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "guidance_profile",
+      "datei": "guidance_profile.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "world_reference",
+      "datei": "world_reference.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "solution_path",
+      "datei": "solution_path.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "task_context",
+      "datei": "task_context.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "goal_effect",
+      "datei": "goal_effect.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "material_properties",
+      "datei": "material_properties.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "capabilities",
+      "datei": "capabilities.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "education_sectors",
+      "datei": "education_sectors.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "prior_knowledge_levels",
+      "datei": "prior_knowledge_levels.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "goal_profile_kinds",
+      "datei": "goal_profile_kinds.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "accessibility_features",
+      "datei": "accessibility_features.json",
+      "version": "3.0.0"
+    },
+    {
+      "id": "parallel_modes",
+      "datei": "parallel_modes.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "choice_holders",
+      "datei": "choice_holders.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "grouping_rules",
+      "datei": "grouping_rules.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "artifact_reach",
+      "datei": "artifact_reach.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "participation_modes",
+      "datei": "participation_modes.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "variant_effects",
+      "datei": "variant_effects.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "finding_results",
+      "datei": "finding_results.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "plan_status",
+      "datei": "plan_status.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "subgroup_status",
+      "datei": "subgroup_status.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "adaptation_types",
+      "datei": "adaptation_types.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "granularity",
+      "datei": "granularity.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "differentiation_dimensions",
+      "datei": "differentiation_dimensions.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "sequencing_patterns",
+      "datei": "sequencing_patterns.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "learning_states",
+      "datei": "learning_states.json",
+      "version": "3.1.0"
+    },
+    {
+      "id": "statement_status",
+      "datei": "statement_status.json",
+      "version": "3.2.0"
+    },
+    {
+      "id": "open_causes",
+      "datei": "open_causes.json",
+      "version": "3.2.0"
+    },
+    {
+      "id": "plan_stages",
+      "datei": "plan_stages.json",
+      "version": "3.2.0"
+    },
+    {
+      "id": "derivation_rules",
+      "datei": "derivation_rules.json",
+      "version": "3.2.0"
+    }
+  ]
+}

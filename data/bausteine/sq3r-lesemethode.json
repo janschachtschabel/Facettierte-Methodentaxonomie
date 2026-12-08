@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "sq3r-lesemethode",
   "name": "Fünf-Schritt-Lesemethode (SQ3R)",
-  "kurzbeschreibung": "Systematische Erschließung anspruchsvoller Fachtexte in fünf Schritten: Überblicken, Fragen stellen, genau Lesen, abschnittsweise Wiedergeben und Rückblicken.",
   "alternativname": [
     "SQ3R",
     "5-Schritt-Lesemethode",
     "PQ4R"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Systematische Erschließung anspruchsvoller Fachtexte in fünf Schritten: Überblicken, Fragen stellen, genau Lesen, abschnittsweise Wiedergeben und Rückblicken.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung"
@@ -17,26 +17,10 @@
     "gesellschaft",
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: SQ3R",
-      "url": "https://de.wikipedia.org/wiki/SQ3R",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Wikipedia: SQ3R-Methode",
-      "url": "https://de.wikipedia.org/wiki/SQ3R-Methode",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -64,10 +48,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "fb-lehrkraft"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -85,17 +65,47 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "fb-lehrkraft"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "konzept-gesichert"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 300,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende markieren beim Lesen halbe Seiten, ohne den Text wirklich zu durchdringen oder zu behalten.",
+  "durchfuehrung": [
+    "1. Text überfliegen (Überschriften, Bilder)",
+    "2. Fragen an den Text formulieren",
+    "3. Abschnittsweise gründlich lesen und Schlüsselwörter notieren",
+    "4. Jeden Abschnitt aus dem Gedächtnis in eigenen Worten zusammenfassen",
+    "5. Gesamtüberblick prüfen und offene Fragen klären"
   ],
   "kernkomponente": [
     {
@@ -111,31 +121,12 @@
       "name": "Freies Zusammenfassen aus dem Gedächtnis je Abschnitt"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Lernende markieren beim Lesen halbe Seiten, ohne den Text wirklich zu durchdringen oder zu behalten.",
-  "durchfuehrung": [
-    "1. Text überfliegen (Überschriften, Bilder)",
-    "2. Fragen an den Text formulieren",
-    "3. Abschnittsweise gründlich lesen und Schlüsselwörter notieren",
-    "4. Jeden Abschnitt aus dem Gedächtnis in eigenen Worten zusammenfassen",
-    "5. Gesamtüberblick prüfen und offene Fragen klären"
-  ],
   "material": [
     "Strukturierter Sachtext",
     "Schrittkarte"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 300,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "PQ4R mit explizitem Reflexionsschritt"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12-4",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4"
   ],
   "hinweis": "Besonders der 4. Schritt (Wiedergeben ohne Blick in den Text) nutzt den Testeffekt.",
   "qualitaetsrisiko": [
@@ -149,9 +140,22 @@
       "geltung": "Sekundarstufe und Hochschule, international"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: SQ3R",
+      "url": "https://de.wikipedia.org/wiki/SQ3R",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia: SQ3R-Methode",
+      "url": "https://de.wikipedia.org/wiki/SQ3R-Methode",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.72,
     "y": 2.15
-  },
-  "spezialisiert": true
+  }
 }

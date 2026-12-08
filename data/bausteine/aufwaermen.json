@@ -1,7 +1,13 @@
 {
   "kennung": "aufwaermen",
   "name": "Aufwärmen / Aufwärmspiel",
+  "alternativname": [
+    "Warm-up",
+    "Aufwärmspiel",
+    "Aufwärmübung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Allgemeines und spezielles Aufwärmen mit kleinem Spiel, Mobilisation und Bewegungen, die auf den Schwerpunkt der Stunde vorbereiten.",
   "piktogramm": "spiel",
   "ansatz": [
     "uebung",
@@ -10,39 +16,10 @@
   "fachbereich": [
     "sport"
   ],
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "kurzbeschreibung": "Allgemeines und spezielles Aufwärmen mit kleinem Spiel, Mobilisation und Bewegungen, die auf den Schwerpunkt der Stunde vorbereiten.",
-  "alternativname": [
-    "Warm-up",
-    "Aufwärmspiel",
-    "Aufwärmübung"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 12,
-  "problem": "Ohne Vorbereitung steigt das Verletzungsrisiko, und die Lernenden sind körperlich und gedanklich noch nicht beim Thema.",
-  "durchfuehrung": [
-    "Kleines Lauf- oder Fangspiel zur Erhöhung der Körpertemperatur",
-    "Mobilisation der Gelenke, die der Schwerpunkt belastet",
-    "Zwei bis drei spezielle Bewegungen, die auf die Technik der Stunde hinführen",
-    "Kurz ankündigen, was heute geübt wird"
-  ],
-  "material": [
-    "Ggf. Musik",
-    "Markierungen"
-  ],
-  "raumhinweis": "Sporthalle, Sportplatz oder Außengelände",
-  "gruppeMin": 4,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung"
   ],
@@ -66,11 +43,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "partner"
@@ -86,6 +58,11 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene"
+  ],
   "aufgabe": [
     "psychomotorik",
     "afb1"
@@ -93,9 +70,35 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "einsatzposition": [
+    "einstieg"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 12,
+  "gruppeMin": 4,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Sporthalle, Sportplatz oder Außengelände",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ohne Vorbereitung steigt das Verletzungsrisiko, und die Lernenden sind körperlich und gedanklich noch nicht beim Thema.",
+  "durchfuehrung": [
+    "Kleines Lauf- oder Fangspiel zur Erhöhung der Körpertemperatur",
+    "Mobilisation der Gelenke, die der Schwerpunkt belastet",
+    "Zwei bis drei spezielle Bewegungen, die auf die Technik der Stunde hinführen",
+    "Kurz ankündigen, was heute geübt wird"
   ],
   "kernkomponente": [
     {
@@ -103,17 +106,22 @@
       "name": "Vom allgemeinen zum speziellen, auf den Schwerpunkt bezogenen Aufwärmen"
     }
   ],
+  "material": [
+    "Ggf. Musik",
+    "Markierungen"
+  ],
+  "variante": [],
+  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "qualitaetsrisiko": [
     "Zu lang und ohne Bezug zum Stundenschwerpunkt",
     "Statisches Dehnen statt dynamischer Mobilisation vor schnellkräftigen Belastungen"
   ],
-  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "evidenz": [
     {
       "grad": "B",
+      "evidenzBezug": "programm",
       "befund": "Strukturierte Aufwärmprogramme senken das Verletzungsrisiko im Jugend- und Vereinssport deutlich.",
       "quelle": "Herman et al. 2012 (Systematic Review); Soligard et al. 2008 (FIFA 11+)",
-      "evidenzBezug": "programm",
       "geltung": "Sportunterricht und Vereinssport, Jugendliche und Erwachsene",
       "umstritten": "Leistungseffekte hängen von Art und Dauer des Aufwärmens ab"
     }

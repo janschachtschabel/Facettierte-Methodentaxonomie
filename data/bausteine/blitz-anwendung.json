@@ -1,7 +1,12 @@
 {
   "kennung": "blitz-anwendung",
   "name": "Kurztransfer-Aufgabe (Near-Transfer-Sprint)",
+  "alternativname": [
+    "Blitztransfer",
+    "Sofortanwendung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Kompakte 5–10-minütige Anwendungsaufgabe direkt im Anschluss an eine Erklärung, um ein neues Prinzip sofort auf einen leicht veränderten Fall zu übertragen.",
   "piktogramm": "uebung",
   "ansatz": [
     "uebung",
@@ -10,35 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Kompakte 5–10-minütige Anwendungsaufgabe direkt im Anschluss an eine Erklärung, um ein neues Prinzip sofort auf einen leicht veränderten Fall zu übertragen.",
-  "alternativname": [
-    "Blitztransfer",
-    "Sofortanwendung"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 12,
-  "problem": "Zwischen Verstehen einer Erklärung und eigenständigem Anwenden klafft oft eine Lücke, die erst bei der Hausaufgabe auffällt.",
-  "durchfuehrung": [
-    "Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen",
-    "Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem",
-    "Lösungsweg an einer Schülerlösung exemplarisch sichern"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 400,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "anwendung",
     "konsolidierung"
@@ -64,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -90,6 +63,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "konzepte",
@@ -102,6 +83,11 @@
     "verschachtelt",
     "massiert"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -109,16 +95,35 @@
     "transfer-gezeigt",
     "prozedur-gelaeufig"
   ],
+  "dauerMin": 5,
+  "dauerMax": 12,
+  "gruppeMin": 1,
+  "gruppeMax": 400,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Zwischen Verstehen einer Erklärung und eigenständigem Anwenden klafft oft eine Lücke, die erst bei der Hausaufgabe auffällt.",
+  "durchfuehrung": [
+    "Direkt nach dem Input einen leicht abgewandelten Anwendungsfall vorlegen",
+    "Lernende lösen 5 Minuten einzeln und vergleichen kurz im Tandem",
+    "Lösungsweg an einer Schülerlösung exemplarisch sichern"
+  ],
   "kernkomponente": [
     {
       "kennung": "variation",
       "name": "Leicht veränderter Kontext statt bloßer Kopie des Beispiels"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Zu großer Transfersprung überfordert ohne Zwischengerüst"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",

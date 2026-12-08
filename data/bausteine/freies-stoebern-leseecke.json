@@ -1,7 +1,13 @@
 {
   "kennung": "freies-stoebern-leseecke",
   "name": "Freie Lesezeit (Sustained Silent Reading)",
+  "alternativname": [
+    "Stille Lesezeit",
+    "Sustained Silent Reading",
+    "Freies Lesen"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Fest verankerte, ruhige Lesezeit mit selbst gewählten Büchern oder Sachtexten ohne sofortige Abfrage – fördert Lesemotivation und Lesemenge.",
   "piktogramm": "offen",
   "ansatz": [
     "offen"
@@ -9,39 +15,11 @@
   "fachbereich": [
     "sprachen"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "kurzbeschreibung": "Fest verankerte, ruhige Lesezeit mit selbst gewählten Büchern oder Sachtexten ohne sofortige Abfrage – fördert Lesemotivation und Lesemenge.",
-  "alternativname": [
-    "Stille Lesezeit",
-    "Sustained Silent Reading",
-    "Freies Lesen"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Pflichtlektüre mit ständiger Kontrolle dämpft oft die eigene Leselust und verhindert regelmäßige Lesevolumen.",
-  "durchfuehrung": [
-    "Breites Text- und Buchangebot nach Interesse bereitstellen",
-    "10–15 Minuten ungestörtes stilles Lesen (Lehrkraft liest mit)",
-    "Gelegentlicher freiwilliger kurzer Buchtipp im Anschluss"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 2,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "erwerb"
@@ -68,14 +46,6 @@
     "diff-inhalt",
     "diff-tempo"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -90,6 +60,14 @@
     "ko-lernende",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "einstellungen",
     "konzepte",
@@ -102,9 +80,42 @@
     "geblockt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "ungeeignetBeiStufe": [
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für die Schule beschrieben (Spielform, Klassenorganisation); mit Erwachsenen wirkt sie schulisch.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 2,
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Pflichtlektüre mit ständiger Kontrolle dämpft oft die eigene Leselust und verhindert regelmäßige Lesevolumen.",
+  "durchfuehrung": [
+    "Breites Text- und Buchangebot nach Interesse bereitstellen",
+    "10–15 Minuten ungestörtes stilles Lesen (Lehrkraft liest mit)",
+    "Gelegentlicher freiwilliger kurzer Buchtipp im Anschluss"
   ],
   "kernkomponente": [
     {
@@ -116,10 +127,15 @@
       "name": "Ruhige Atmosphäre ohne parallele Leistungsprüfung"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Schwache Lesende wählen unpassende Texte oder blättern nur durch ohne Lesebegleitung"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",
@@ -140,16 +156,5 @@
   "plot": {
     "x": 0.14,
     "y": 0.95
-  },
-  "ungeeignetBeiStufe": [
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für die Schule beschrieben (Spielform, Klassenorganisation); mit Erwachsenen wirkt sie schulisch.",
-      "grundlage": "S"
-    }
   }
 }

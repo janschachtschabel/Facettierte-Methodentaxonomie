@@ -1,12 +1,12 @@
 {
   "kennung": "vergleichende-instruktion",
   "name": "Vergleichende Instruktion an Schülerlösungen",
-  "kurzbeschreibung": "Systematischer Vergleich von Schülerlösungen im Plenum mit gezielter Herleitung der kanonischen Lösung und ihrer Merkmale.",
   "alternativname": [
     "Konsolidierungsphase",
     "Instruktion an Schülerlösungen"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Systematischer Vergleich von Schülerlösungen im Plenum mit gezielter Herleitung der kanonischen Lösung und ihrer Merkmale.",
   "piktogramm": "vortrag",
   "ansatz": [
     "instruktion",
@@ -15,11 +15,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Sinha & Kapur (2021): When problem solving followed by instruction works (RER)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -34,15 +32,16 @@
   "anleitung": [
     "explizit"
   ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "lehrkraft"
+  },
   "adaptivitaet": [
     "mikro",
     "diff-prozess"
-  ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "prozessebene",
-    "fb-elaboriert"
   ],
   "interaktion": [
     "plenum-lehrergeleitet"
@@ -59,6 +58,12 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "prozessebene",
+    "fb-elaboriert"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
@@ -67,11 +72,29 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [
     "loesungsversuche"
   ],
   "nachbedingung": [
     "konzept-gesichert"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 5,
+  "gruppeMax": 35,
+  "vorbereitungMin": 20,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Eigene Lösungsversuche bleiben folgenlos, wenn die anschließende Erklärung nicht an sie anknüpft.",
+  "durchfuehrung": [
+    "Typische Lösungsversuche auswählen und zeigen",
+    "Stärken und Grenzen jedes Versuchs herausarbeiten",
+    "Kanonische Lösung im Vergleich einführen",
+    "Kritische Merkmale festhalten"
   ],
   "kernkomponente": [
     {
@@ -87,26 +110,8 @@
       "name": "Herausarbeiten der kritischen Merkmale"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Eigene Lösungsversuche bleiben folgenlos, wenn die anschließende Erklärung nicht an sie anknüpft.",
-  "durchfuehrung": [
-    "Typische Lösungsversuche auswählen und zeigen",
-    "Stärken und Grenzen jedes Versuchs herausarbeiten",
-    "Kanonische Lösung im Vergleich einführen",
-    "Kritische Merkmale festhalten"
-  ],
   "material": [
     "Lösungen der Lernenden aus der Generierungsphase"
-  ],
-  "gruppeMin": 5,
-  "gruppeMax": 35,
-  "vorbereitungMin": 20,
-  "technik": "t-keine",
-  "internet": false,
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-4",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3"
   ],
   "hinweis": "Konsolidierungsphase von Productive Failure.",
   "qualitaetsrisiko": [
@@ -121,15 +126,14 @@
       "geltung": "Überwiegend Mathematik und Naturwissenschaften, Klasse 6 bis Hochschule; international"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Sinha & Kapur (2021): When problem solving followed by instruction works (RER)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.88,
     "y": 2.25
-  },
-  "steuerung": {
-    "organisation": "lehrkraft",
-    "lernweg": "lehrkraft",
-    "inhalt": "lehrkraft",
-    "sozial": "lehrkraft",
-    "bewertung": "lehrkraft"
   }
 }

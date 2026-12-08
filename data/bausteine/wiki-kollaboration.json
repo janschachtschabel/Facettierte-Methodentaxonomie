@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "wiki-kollaboration",
   "name": "Kollaboratives Unterrichtswiki",
-  "kurzbeschreibung": "Gemeinsamer digitaler Wissensspeicher, in dem Lernende über eine Unterrichtsreihe hinweg vernetzte Fachartikel, Begriffserklärungen und Quellen verfassen, verlinken und gegenseitig überarbeiten.",
   "alternativname": [
     "Klassen-Wiki",
     "Lernwiki",
     "Kurs-Wiki",
     "Wiki"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Gemeinsamer digitaler Wissensspeicher, in dem Lernende über eine Unterrichtsreihe hinweg vernetzte Fachartikel, Begriffserklärungen und Quellen verfassen, verlinken und gegenseitig überarbeiten.",
   "piktogramm": "digital",
   "ansatz": [
     "digital-ki",
@@ -17,27 +17,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "termineMin": 2,
-  "quellen": [
-    {
-      "titel": "Wikipedia: Wiki",
-      "url": "https://de.wikipedia.org/wiki/Wiki",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Herr Kalt: Arbeitsmethoden & Unterrichtswiki",
-      "url": "https://herr-kalt.de/arbeitsmethoden/start",
-      "quelltyp": "oer",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-1"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -68,13 +49,6 @@
     "diff-inhalt",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "einzel"
@@ -94,6 +68,13 @@
     "feedbackgeber",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "authentisch",
@@ -103,10 +84,39 @@
   "sequenz": [
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "wissen-konsolidiert",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 60,
+  "dauerMax": 360,
+  "gruppeMin": 4,
+  "gruppeMax": 35,
+  "vorbereitungMin": 30,
+  "termineMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-einzeln",
+  "internet": true,
+  "problem": "Einzelne Schülerprodukte verschwinden oft in Heften oder Ordnern, statt als gemeinsames Nachschlagewerk für die gesamte Lerngruppe nutzbar zu bleiben.",
+  "durchfuehrung": [
+    "Grundstruktur (Startseite, Artikelvorlage, Qualitäts- und Quellenkriterien) im Kurs-Wiki anlegen",
+    "Lernende oder Teams übernehmen abgegrenzte Artikelthemen und erstellen erste Entwürfe",
+    "Peer-Review-Runde: Andere Teams prüfen Verständlichkeit, Fachrichtigkeit und setzen Querverweise",
+    "Artikel überarbeiten und das fertige Wiki als gemeinsame Lern- und Prüfungsgrundlage nutzen"
   ],
   "kernkomponente": [
     {
@@ -122,30 +132,13 @@
       "name": "Verbindliche Quellen- und Lizenzangaben zu jedem Beitrag"
     }
   ],
-  "dauerMin": 60,
-  "dauerMax": 360,
-  "problem": "Einzelne Schülerprodukte verschwinden oft in Heften oder Ordnern, statt als gemeinsames Nachschlagewerk für die gesamte Lerngruppe nutzbar zu bleiben.",
-  "durchfuehrung": [
-    "Grundstruktur (Startseite, Artikelvorlage, Qualitäts- und Quellenkriterien) im Kurs-Wiki anlegen",
-    "Lernende oder Teams übernehmen abgegrenzte Artikelthemen und erstellen erste Entwürfe",
-    "Peer-Review-Runde: Andere Teams prüfen Verständlichkeit, Fachrichtigkeit und setzen Querverweise",
-    "Artikel überarbeiten und das fertige Wiki als gemeinsame Lern- und Prüfungsgrundlage nutzen"
-  ],
   "material": [
     "Endgeräte mit Zugang zu Schul-Wiki / LMS-Wiki",
     "Artikel-Vorlage und Kriterienraster"
   ],
-  "gruppeMin": 4,
-  "gruppeMax": 35,
-  "vorbereitungMin": 30,
-  "technik": "t-einzeln",
-  "internet": true,
   "variante": [
     "Jahrgangsübergreifend weitergeführtes Fachwiki",
     "Kombination mit Glossar und Quizfragen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/34-1"
   ],
   "hinweis": "Funktioniert auch hervorragend als digitaler Begleitstrang über eine ganze Unterrichtsreihe.",
   "qualitaetsrisiko": [
@@ -158,6 +151,20 @@
       "befund": "Kollaboratives Schreiben in Wikis unterstützt Wissenskonstruktion und Textqualität, sofern klare Review-Strukturen vorgegeben werden",
       "quelle": "Zheng et al. 2015 (Computers & Education)",
       "geltung": "Sekundarstufe und Hochschule"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Wiki",
+      "url": "https://de.wikipedia.org/wiki/Wiki",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Herr Kalt: Arbeitsmethoden & Unterrichtswiki",
+      "url": "https://herr-kalt.de/arbeitsmethoden/start",
+      "quelltyp": "oer",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

@@ -1,7 +1,6 @@
 {
   "kennung": "loesungsbeispiele",
   "name": "Lösungsbeispiele mit Fading",
-  "kurzbeschreibung": "Novizen analysieren vollständig ausgearbeitete Lösungswege und übernehmen schrittweise ausgeblendete Teilschritte (Fading).",
   "alternativname": [
     "Worked Examples",
     "Ausgearbeitete Lösungsbeispiele",
@@ -9,6 +8,7 @@
     "Lernen aus Lösungsbeispielen"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Novizen analysieren vollständig ausgearbeitete Lösungswege und übernehmen schrittweise ausgeblendete Teilschritte (Fading).",
   "piktogramm": "visualisierung",
   "ansatz": [
     "instruktion",
@@ -19,17 +19,8 @@
     "nawi-technik",
     "beruf-praxis"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Lernen aus Lösungsbeispielen",
-      "url": "https://de.wikipedia.org/wiki/Lernen_aus_L%C3%B6sungsbeispielen",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Barbieri et al. (2023): Worked Examples Meta-Analysis",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -57,13 +48,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "system",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -82,6 +66,13 @@
     "coach",
     "feedbackgeber"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "system",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr"
+  ],
   "aufgabe": [
     "prozeduren",
     "afb1",
@@ -91,11 +82,45 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig"
+  ],
+  "ungeeignetBeiVorwissen": [
+    "hoch"
+  ],
+  "eignungsgrund": {
+    "vorwissen": {
+      "text": "Der Vorteil ausgearbeiteter Lösungsbeispiele kehrt sich mit wachsendem Vorwissen um (Expertise-Reversal).",
+      "grundlage": "E",
+      "quelle": "Kalyuga et al. 2003; Tetzlaff et al. 2025"
+    }
+  },
+  "familie": [
+    "modellieren-ausblenden"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "teamMin": 1,
+  "teamMax": 2,
+  "vorbereitungMin": 45,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Problemlösen überfordert Anfänger, weil die Suche nach dem Lösungsweg die Aufmerksamkeit bindet.",
+  "durchfuehrung": [
+    "Vollständig gelöstes Beispiel durcharbeiten",
+    "Lösungsschritte begründen",
+    "Beispiele mit ausgelassenen Schritten ergänzen",
+    "Aufgaben ohne Hilfe lösen"
   ],
   "kernkomponente": [
     {
@@ -111,40 +136,11 @@
       "name": "Schrittweises Ausblenden"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "ungeeignetBeiVorwissen": [
-    "hoch"
-  ],
-  "eignungsgrund": {
-    "vorwissen": {
-      "text": "Der Vorteil ausgearbeiteter Lösungsbeispiele kehrt sich mit wachsendem Vorwissen um (Expertise-Reversal).",
-      "grundlage": "E",
-      "quelle": "Kalyuga et al. 2003; Tetzlaff et al. 2025"
-    }
-  },
-  "problem": "Problemlösen überfordert Anfänger, weil die Suche nach dem Lösungsweg die Aufmerksamkeit bindet.",
-  "durchfuehrung": [
-    "Vollständig gelöstes Beispiel durcharbeiten",
-    "Lösungsschritte begründen",
-    "Beispiele mit ausgelassenen Schritten ergänzen",
-    "Aufgaben ohne Hilfe lösen"
-  ],
   "material": [
     "Beispielserie mit schrittweise ausgeblendeten Lösungsschritten"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 45,
-  "technik": "t-keine",
-  "internet": false,
-  "teamMin": 1,
-  "teamMax": 2,
   "variante": [
     "Fehlerhafte Lösungsbeispiele finden und korrigieren"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13-3"
   ],
   "hinweis": "Novizen; kehrt sich bei Expertise um. Der Zusatznutzen von Selbsterklärungsprompts ist strittig.",
   "qualitaetsrisiko": [
@@ -166,6 +162,18 @@
       "befund": "Expertise-Reversal: Der Vorteil starker Anleitung kehrt sich mit wachsendem Vorwissen um",
       "quelle": "Kalyuga et al. 2003; Tetzlaff et al. 2025",
       "geltung": "Schule und Hochschule, überwiegend MINT; international"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Lernen aus Lösungsbeispielen",
+      "url": "https://de.wikipedia.org/wiki/Lernen_aus_L%C3%B6sungsbeispielen",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Barbieri et al. (2023): Worked Examples Meta-Analysis",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

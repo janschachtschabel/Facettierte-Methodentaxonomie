@@ -1,7 +1,11 @@
 {
   "kennung": "osborn-checkliste",
   "name": "Osborn-Checkliste",
+  "alternativname": [
+    "Osborn-Fragenkatalog"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Fragenkatalog zur gezielten Verfremdung (Vergrößern, Verkleinern, Umkehren, Ersetzen, Kombinieren) als Motor für Lösungsalternativen.",
   "piktogramm": "kreativ",
   "ansatz": [
     "kreativ"
@@ -9,40 +13,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Fragenkatalog zur gezielten Verfremdung (Vergrößern, Verkleinern, Umkehren, Ersetzen, Kombinieren) als Motor für Lösungsalternativen.",
-  "alternativname": [
-    "Osborn-Fragenkatalog"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Ideensammlungen versiegen nach den ersten naheliegenden Vorschlägen.",
-  "durchfuehrung": [
-    "Ausgangsidee oder Problem formulieren",
-    "Ausgewählte Fragen der Osborn-Checkliste anwenden",
-    "Entstandene Impulse dokumentieren und prüfen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "problemloesen",
     "orientierung"
@@ -66,14 +42,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -89,9 +57,56 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "loesungsversuche"
+  ],
+  "anlass": [
+    "kreativ"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ideensammlungen versiegen nach den ersten naheliegenden Vorschlägen.",
+  "durchfuehrung": [
+    "Ausgangsidee oder Problem formulieren",
+    "Ausgewählte Fragen der Osborn-Checkliste anwenden",
+    "Entstandene Impulse dokumentieren und prüfen"
   ],
   "kernkomponente": [
     {
@@ -99,10 +114,15 @@
       "name": "Strukturierte Verfremdungsfragen statt freiem Raten"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Mechanisches Abarbeiten ohne Bezug zum Sachkriterium"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -123,17 +143,5 @@
   "plot": {
     "x": 0.54,
     "y": 2.04
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true
+  }
 }

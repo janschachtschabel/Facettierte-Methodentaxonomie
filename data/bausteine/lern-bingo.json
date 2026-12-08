@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "lern-bingo",
   "name": "Begriffs- & Lern-Bingo",
-  "kurzbeschreibung": "Lernende füllen ein 3×3- oder 4×4-Raster mit Fachbegriffen, Ergebnissen oder Beispielen und markieren passende Felder, sobald Definitionen, Aufgaben oder Hörimpulse genannt werden.",
   "alternativname": [
     "Fachbegriffs-Bingo",
     "Vokabel-Bingo",
     "Rechen-Bingo",
     "Bingo"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende füllen ein 3×3- oder 4×4-Raster mit Fachbegriffen, Ergebnissen oder Beispielen und markieren passende Felder, sobald Definitionen, Aufgaben oder Hörimpulse genannt werden.",
   "piktogramm": "quiz",
   "ansatz": [
     "spiel-simulation",
@@ -16,21 +16,6 @@
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch-Lernen: Bingo im Unterricht",
-      "url": "https://deutsch-lernen.zum.de/wiki/Bingo",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -59,12 +44,6 @@
     "diff-inhalt",
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "fb-kcr",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -80,17 +59,62 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "fb-kcr",
+    "formativ"
+  ],
   "aufgabe": [
     "fakten",
     "prozeduren",
     "afb1"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "geblockt"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "wissen-konsolidiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das spielerische Bingo-Format richtet sich an jüngere Lerngruppen und wirkt in Sekundarstufe II, Hochschule und Erwachsenenbildung unangemessen.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 4,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Regulärer Klassenraum",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Reines Vokabel-, Formel- oder Fachbegriffswiederholen wirkt oft monoton; das Spielformat erzeugt hohe Aufmerksamkeit und sofortigen Gedächtnisabruf ohne Notendruck.",
+  "durchfuehrung": [
+    "Auswahl von 12–20 Fachbegriffen oder Rechenergebnissen an der Tafel bereitstellen",
+    "Alle Lernenden tragen 9 (3×3) bzw. 16 (4×4) Begriffe in beliebiger Reihenfolge in ihr Raster ein",
+    "Lehrkraft (oder Lernende) liest Umschreibungen, Beispiele oder kurze Aufgaben vor – ohne das Zielwort zu nennen",
+    "Wer eine vollständige Reihe waagerecht, senkrecht oder diagonal markiert hat, ruft „Bingo!“ und begründet die markierten Treffer kurz im Plenum"
   ],
   "kernkomponente": [
     {
@@ -106,25 +130,10 @@
       "name": "Gemeinsames Laut-Prüfen der Bingo-Reihe zur Fehlerkorrektur"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Reines Vokabel-, Formel- oder Fachbegriffswiederholen wirkt oft monoton; das Spielformat erzeugt hohe Aufmerksamkeit und sofortigen Gedächtnisabruf ohne Notendruck.",
-  "durchfuehrung": [
-    "Auswahl von 12–20 Fachbegriffen oder Rechenergebnissen an der Tafel bereitstellen",
-    "Alle Lernenden tragen 9 (3×3) bzw. 16 (4×4) Begriffe in beliebiger Reihenfolge in ihr Raster ein",
-    "Lehrkraft (oder Lernende) liest Umschreibungen, Beispiele oder kurze Aufgaben vor – ohne das Zielwort zu nennen",
-    "Wer eine vollständige Reihe waagerecht, senkrecht oder diagonal markiert hat, ruft „Bingo!“ und begründet die markierten Treffer kurz im Plenum"
-  ],
   "material": [
     "Blanko-Bingo-Raster (3×3 oder 4×4)",
     "Aufgaben-/Definitionsliste"
   ],
-  "raumhinweis": "Regulärer Klassenraum",
-  "gruppeMin": 4,
-  "gruppeMax": 35,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Lernende formulieren selbst die Definitionskarten für eine zweite Spielrunde",
     "Bilder-Bingo für Primarstufe und DaZ-Anfänger"
@@ -142,19 +151,16 @@
       "geltung": "Fakten-, Wortschatz- und Begriffskonsolidierung in Schule und Erwachsenenbildung"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch-Lernen: Bingo im Unterricht",
+      "url": "https://deutsch-lernen.zum.de/wiki/Bingo",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.34,
     "y": 1.8
-  },
-  "ungeeignetBeiStufe": [
-    "sek2",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Das spielerische Bingo-Format richtet sich an jüngere Lerngruppen und wirkt in Sekundarstufe II, Hochschule und Erwachsenenbildung unangemessen.",
-      "grundlage": "S"
-    }
   }
 }

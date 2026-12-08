@@ -15,7 +15,7 @@ const F = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'zugangsausschl
   zugangswerte: Record<string, string[]>;
   faelle: { id: string; auswahl: Record<string, string>; erwartet: Record<string, Erwartet> }[];
 };
-const BEDARF = JSON.parse(fs.readFileSync(path.resolve(HERE, '..', '..', '..', 'data', 'fmt3', 'regeln', 'teilgruppen_bedarf.json'), 'utf8')) as {
+const BEDARF = JSON.parse(fs.readFileSync(path.resolve(HERE, '..', '..', '..', 'data', 'fmt4', 'regeln', 'teilgruppen-bedarf.json'), 'utf8')) as {
   bedarf: { werte: Record<string, { bedarf?: string[] }> };
 };
 

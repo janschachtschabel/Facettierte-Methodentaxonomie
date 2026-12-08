@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "videoprojekt",
   "name": "Videoprojekt",
-  "kurzbeschreibung": "Kleingruppen planen mit einem Storyboard einen kurzen Film zu einem Unterrichtsthema (Reportage, Spielszene oder Interview), drehen und schneiden ihn und zeigen ihn der Klasse, die nach Kriterien Rückmeldung gibt.",
   "alternativname": [
     "Filmprojekt",
     "Videodreh"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Kleingruppen planen mit einem Storyboard einen kurzen Film zu einem Unterrichtsthema (Reportage, Spielszene oder Interview), drehen und schneiden ihn und zeigen ihn der Klasse, die nach Kriterien Rückmeldung gibt.",
   "piktogramm": "digital",
   "ansatz": [
     "kreativ",
@@ -17,21 +17,9 @@
     "aesthetik",
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Storyboard",
-      "url": "https://de.wikipedia.org/wiki/Storyboard",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Schell, Fred (2003): Aktive Medienarbeit mit Jugendlichen. Theorie und Praxis. 4. Auflage. München: kopaed",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Fiorella, Logan; Mayer, Richard E. (2016): Eight Ways to Promote Generative Learning. Educational Psychology Review 28, S. 717 bis 741",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-5",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -64,14 +52,6 @@
     "diff-produkt",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "aufgabenebene",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -90,6 +70,14 @@
     "feedbackgeber",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -101,11 +89,35 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "konzept-gesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "dauerMin": 135,
+  "dauerMax": 360,
+  "gruppeMin": 3,
+  "gruppeMax": 30,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 45,
+  "raumhinweis": "Ruhige Drehorte für jede Gruppe, etwa Nebenräume, Flur oder Schulhof",
+  "technik": "t-geteilt",
+  "internet": false,
+  "problem": "Fachinhalte werden oft nur wiedergegeben; wer sie für ein Publikum filmisch darstellen muss, ist gezwungen, auszuwählen, zu ordnen und verständlich zu erklären.",
+  "durchfuehrung": [
+    "Auftrag klären: Thema, Filmform, Länge (zwei bis vier Minuten), Kriterien und Regeln zu Bild- und Urheberrechten",
+    "In der Gruppe Inhalt recherchieren, Storyboard zeichnen, Texte schreiben und Aufgaben verteilen",
+    "Storyboard mit der Lehrkraft abstimmen, dann Einstellungen drehen und Ton aufnehmen",
+    "Material sichten, schneiden und bei Bedarf Titel und Ton ergänzen",
+    "Filme in der Klasse zeigen und nach den vereinbarten Kriterien fachlich und gestalterisch rückmelden"
   ],
   "kernkomponente": [
     {
@@ -121,38 +133,16 @@
       "name": "Vorführung vor der Klasse mit Rückmeldung nach Kriterien"
     }
   ],
-  "dauerMin": 135,
-  "dauerMax": 360,
-  "problem": "Fachinhalte werden oft nur wiedergegeben; wer sie für ein Publikum filmisch darstellen muss, ist gezwungen, auszuwählen, zu ordnen und verständlich zu erklären.",
-  "durchfuehrung": [
-    "Auftrag klären: Thema, Filmform, Länge (zwei bis vier Minuten), Kriterien und Regeln zu Bild- und Urheberrechten",
-    "In der Gruppe Inhalt recherchieren, Storyboard zeichnen, Texte schreiben und Aufgaben verteilen",
-    "Storyboard mit der Lehrkraft abstimmen, dann Einstellungen drehen und Ton aufnehmen",
-    "Material sichten, schneiden und bei Bedarf Titel und Ton ergänzen",
-    "Filme in der Klasse zeigen und nach den vereinbarten Kriterien fachlich und gestalterisch rückmelden"
-  ],
   "material": [
     "Tablets oder Smartphones mit Kamera, je Gruppe eines",
     "Schnitt-App oder Schnittprogramm",
     "Storyboard-Vorlage und Kriterienbogen",
     "Stativ und externes Mikrofon nach Möglichkeit"
   ],
-  "raumhinweis": "Ruhige Drehorte für jede Gruppe, etwa Nebenräume, Flur oder Schulhof",
-  "gruppeMin": 3,
-  "gruppeMax": 30,
-  "teamMin": 3,
-  "teamMax": 5,
-  "vorbereitungMin": 45,
-  "technik": "t-geteilt",
-  "internet": false,
   "variante": [
     "Film in einer einzigen Einstellung ohne Schnitt, wenn wenig Zeit ist",
     "Straßenumfrage oder Interview mit schriftlicher Einwilligung der Befragten",
     "Fremdsprachige Spielszene mit Untertiteln"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/38-5",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110"
   ],
   "hinweis": "Ohne abgenommenes Storyboard verliert der Dreh viel Zeit. Bild- und Persönlichkeitsrechte vorab klären; die Filme bleiben ohne Einwilligung aller Beteiligten in der Klasse. Abgrenzung: Beim Erklärvideo sehen Lernende ein fertiges Video an; Stop-Motion-Erklärfilm und Podcast-Produktion sind engere Produktionsformen mit Legetechnik beziehungsweise nur Ton.",
   "qualitaetsrisiko": [
@@ -167,6 +157,22 @@
       "befund": "Generatives Lernen durch Erklären und Darstellen für andere ist gut belegt; zur Videoproduktion durch Lernende selbst liegen überwiegend Praxisberichte und kleinere Studien vor, keine belastbare kontrollierte Studienlage",
       "quelle": "Fiorella & Mayer 2016; Schell 2003",
       "geltung": "Sekundarstufe, Berufsbildung und Hochschule; Übertragung des Prinzips auf die Filmproduktion ist eine Annahme"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Storyboard",
+      "url": "https://de.wikipedia.org/wiki/Storyboard",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Schell, Fred (2003): Aktive Medienarbeit mit Jugendlichen. Theorie und Praxis. 4. Auflage. München: kopaed",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Fiorella, Logan; Mayer, Richard E. (2016): Eight Ways to Promote Generative Learning. Educational Psychology Review 28, S. 717 bis 741",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

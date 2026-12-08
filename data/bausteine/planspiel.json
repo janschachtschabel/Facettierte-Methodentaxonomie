@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "planspiel",
   "name": "Planspiel",
-  "kurzbeschreibung": "Mehrstufige, regelgeleitete Simulation komplexer politischer, wirtschaftlicher oder ökologischer Entscheidungsprozesse mit verschiedenen Interessengruppen und Auswertungsphase.",
   "alternativname": [
     "Simulationsspiel",
     "Politisches Planspiel",
     "Unternehmensplanspiel"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Mehrstufige, regelgeleitete Simulation komplexer politischer, wirtschaftlicher oder ökologischer Entscheidungsprozesse mit verschiedenen Interessengruppen und Auswertungsphase.",
   "piktogramm": "rolle",
   "ansatz": [
     "spiel-simulation",
@@ -18,18 +18,11 @@
     "beruf-praxis",
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Planspiel",
-      "url": "https://de.wikipedia.org/wiki/Planspiel",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "bpb Methodenkoffer: Planspiel",
-      "url": "https://www.bpb.de/lernen/angebote/planspiele/",
-      "quelltyp": "institution"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/36-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/42-9"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -61,13 +54,6 @@
     "diff-inhalt",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -87,6 +73,13 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "einstellungen",
@@ -95,7 +88,16 @@
     "schlecht-strukturiert",
     "simulation"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "problem-vor-instruktion"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -103,6 +105,24 @@
     "konzept-gesichert",
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 180,
+  "dauerMax": 600,
+  "gruppeMin": 12,
+  "gruppeMax": 40,
+  "teamMin": 3,
+  "teamMax": 6,
+  "vorbereitungMin": 120,
+  "raumhinweis": "Mehrere Gruppenarbeitsbereiche plus Plenum",
+  "technik": "t-keine",
+  "internet": false,
+  "betreuungshinweis": "Klares Debriefing zum Trennen von Spielrolle und persönlicher Ebene einplanen.",
+  "problem": "Systemische Wechselwirkungen und politische/ökonomische Aushandlungsprozesse bleiben im Text oft abstrakt.",
+  "durchfuehrung": [
+    "Briefing: Szenario, Rollenprofile und Spielregeln einführen",
+    "Interessengruppen entwickeln Strategien und verhandeln in mehreren Runden",
+    "Beschlüsse fassen und Folgen simulieren",
+    "Debriefing: Entrollen, Systemdynamiken analysieren und mit der Realität vergleichen"
   ],
   "kernkomponente": [
     {
@@ -131,33 +151,11 @@
       "nachKernphase": true
     }
   ],
-  "dauerMin": 180,
-  "dauerMax": 600,
-  "problem": "Systemische Wechselwirkungen und politische/ökonomische Aushandlungsprozesse bleiben im Text oft abstrakt.",
-  "durchfuehrung": [
-    "Briefing: Szenario, Rollenprofile und Spielregeln einführen",
-    "Interessengruppen entwickeln Strategien und verhandeln in mehreren Runden",
-    "Beschlüsse fassen und Folgen simulieren",
-    "Debriefing: Entrollen, Systemdynamiken analysieren und mit der Realität vergleichen"
-  ],
   "material": [
     "Planspiel-Handbuch, Rollenprofile, Regelkarten"
   ],
-  "raumhinweis": "Mehrere Gruppenarbeitsbereiche plus Plenum",
-  "gruppeMin": 12,
-  "gruppeMax": 40,
-  "teamMin": 3,
-  "teamMax": 6,
-  "vorbereitungMin": 120,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Digitales Unternehmens- oder Klimaplanspiel"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/36-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/42-9"
   ],
   "hinweis": "Das Debriefing ist der wichtigste Lernort des Planspiels – nie aus Zeitmangel kürzen.",
   "qualitaetsrisiko": [
@@ -172,9 +170,21 @@
       "geltung": "Sekundarstufe II, Berufsbildung und Hochschule, international"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Planspiel",
+      "url": "https://de.wikipedia.org/wiki/Planspiel",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "bpb Methodenkoffer: Planspiel",
+      "url": "https://www.bpb.de/lernen/angebote/planspiele/",
+      "quelltyp": "institution"
+    }
+  ],
   "plot": {
     "x": 0.36,
     "y": 2.9
-  },
-  "spezialisiert": true
+  }
 }

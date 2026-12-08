@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "webquest",
   "name": "WebQuest",
-  "kurzbeschreibung": "Strukturierte, aufgabenorientierte Internetrecherche entlang vorgeprüfter Online-Quellen hin zu einem konkreten Lernprodukt.",
   "alternativname": [
     "Internet-Lernpfad",
     "Abenteuer-Recherche im Netz",
     "PrimarWebQuest"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Strukturierte, aufgabenorientierte Internetrecherche entlang vorgeprüfter Online-Quellen hin zu einem konkreten Lernprodukt.",
   "piktogramm": "stationen",
   "ansatz": [
     "forschend",
@@ -16,22 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: WebQuest",
-      "url": "https://de.wikipedia.org/wiki/WebQuest",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "ZUM-Unterrichten: WebQuest",
-      "url": "https://unterrichten.zum.de/wiki/WebQuest",
-      "quelltyp": "oer",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/25-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/310-4"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -62,12 +49,6 @@
     "diff-tempo",
     "diff-inhalt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "verzoegert",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-kooperativ",
@@ -87,6 +68,12 @@
     "coach",
     "werkzeug"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "verzoegert",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
@@ -96,12 +83,37 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 270,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 90,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-geteilt",
+  "internet": true,
+  "problem": "Freies Googeln überfordert Lernende, führt zu Zeitverlust und unzuverlässigen Quellen.",
+  "durchfuehrung": [
+    "Rahmengeschichte, Zielprodukt und Bewertungskriterien klären",
+    "Vorgegebene Quellen arbeitsteilig sichten und auswerten",
+    "Produkt erstellen (z. B. Dossier, Präsentation, Empfehlung)",
+    "Ergebnisse vorstellen und Quellenarbeit reflektieren"
   ],
   "kernkomponente": [
     {
@@ -117,32 +129,12 @@
       "name": "Transparente Bewertungskriterien vorab"
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 270,
-  "problem": "Freies Googeln überfordert Lernende, führt zu Zeitverlust und unzuverlässigen Quellen.",
-  "durchfuehrung": [
-    "Rahmengeschichte, Zielprodukt und Bewertungskriterien klären",
-    "Vorgegebene Quellen arbeitsteilig sichten und auswerten",
-    "Produkt erstellen (z. B. Dossier, Präsentation, Empfehlung)",
-    "Ergebnisse vorstellen und Quellenarbeit reflektieren"
-  ],
   "material": [
     "Digitale WebQuest-Seite mit geprüften Links",
     "Bewertungsraster"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "teamMin": 2,
-  "teamMax": 4,
-  "vorbereitungMin": 90,
-  "technik": "t-geteilt",
-  "internet": true,
   "variante": [
     "Mini-WebQuest für eine Doppelstunde"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/25-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/310-4"
   ],
   "hinweis": "Links vor jedem Einsatz prüfen; ideal als Training für Quellenkritik.",
   "qualitaetsrisiko": [
@@ -154,6 +146,20 @@
       "befund": "Vorwiegend Praxis- und Fallstudien; Wirksamkeit hängt an der Qualität der Transformationsaufgabe",
       "quelle": "Dodge 1995; Moser 2008",
       "geltung": "Sekundarstufe I/II und Hochschule"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: WebQuest",
+      "url": "https://de.wikipedia.org/wiki/WebQuest",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "ZUM-Unterrichten: WebQuest",
+      "url": "https://unterrichten.zum.de/wiki/WebQuest",
+      "quelltyp": "oer",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

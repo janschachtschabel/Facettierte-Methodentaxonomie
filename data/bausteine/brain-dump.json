@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "brain-dump",
   "name": "Freier Abruf (Brain Dump)",
-  "kurzbeschreibung": "Lernende schreiben ohne Hilfsmittel in drei bis fünf Minuten alles auf, was sie zu einem Thema behalten haben, und gleichen danach gezielt Lücken mit den Unterlagen ab.",
   "alternativname": [
     "Brain Dump",
     "Free Recall",
     "Wissens-Sprint",
     "Leeres-Blatt-Methode"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende schreiben ohne Hilfsmittel in drei bis fünf Minuten alles auf, was sie zu einem Thema behalten haben, und gleichen danach gezielt Lücken mit den Unterlagen ab.",
   "piktogramm": "quiz",
   "ansatz": [
     "uebung",
@@ -17,23 +17,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia (en): Testing effect",
-      "url": "https://en.wikipedia.org/wiki/Testing_effect",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Rowland (2014); Agarwal & Bain (2019): Powerful Teaching",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -61,13 +47,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -85,6 +64,13 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -94,12 +80,36 @@
   "sequenz": [
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "wissen-konsolidiert",
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 10,
+  "gruppeMin": 1,
+  "gruppeMax": 300,
+  "vorbereitungMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende überschätzen beim bloßen Nachlesen, wie viel sie tatsächlich noch abrufen können.",
+  "durchfuehrung": [
+    "Hefte schließen; 3–5 min alles Wichtige zum letzten Thema frei notieren oder skizzieren",
+    "Mit dem Sitznachbarn oder den Unterlagen vergleichen",
+    "Vergessene Schlüsselpunkte in anderer Farbe ergänzen"
   ],
   "kernkomponente": [
     {
@@ -111,28 +121,11 @@
       "name": "Nachfolgender Lückenabgleich mit Notizen oder Partner"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 10,
-  "problem": "Lernende überschätzen beim bloßen Nachlesen, wie viel sie tatsächlich noch abrufen können.",
-  "durchfuehrung": [
-    "Hefte schließen; 3–5 min alles Wichtige zum letzten Thema frei notieren oder skizzieren",
-    "Mit dem Sitznachbarn oder den Unterlagen vergleichen",
-    "Vergessene Schlüsselpunkte in anderer Farbe ergänzen"
-  ],
   "material": [
     "Leeres Blatt Papier"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 300,
-  "vorbereitungMin": 2,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Zwei-Farben-Abruf (Blau = gewusst, Grün = ergänzt)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1"
   ],
   "hinweis": "Minimaler Vorbereitungsaufwand bei sehr starker Gedächtniswirkung.",
   "qualitaetsrisiko": [
@@ -145,6 +138,18 @@
       "befund": "Freier Abruf erzielt im Vergleich zu Wiedererkennen und Wiederlesen besonders starke Testing-Effekte (g ≈ 0,60–0,80)",
       "quelle": "Rowland 2014; Adesope et al. 2017; Yang et al. 2021",
       "geltung": "Labor und Unterricht, Schule und Hochschule, international"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia (en): Testing effect",
+      "url": "https://en.wikipedia.org/wiki/Testing_effect",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Rowland (2014); Agarwal & Bain (2019): Powerful Teaching",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

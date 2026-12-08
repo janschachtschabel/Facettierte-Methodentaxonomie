@@ -1,7 +1,12 @@
 {
   "kennung": "barcamp",
   "name": "Barcamp (Unkonferenz)",
+  "alternativname": [
+    "Unkonferenz",
+    "EduCamp"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Offene Konferenzform mit gemeinsamer Sessionplanung am Beginn, kurzen Impuls- und Diskussionsrunden auf Augenhöhe und kollektiver Dokumentation.",
   "piktogramm": "offen",
   "ansatz": [
     "offen",
@@ -10,39 +15,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "wandflaeche"
-  ],
-  "kurzbeschreibung": "Offene Konferenzform mit gemeinsamer Sessionplanung am Beginn, kurzen Impuls- und Diskussionsrunden auf Augenhöhe und kollektiver Dokumentation.",
-  "alternativname": [
-    "Unkonferenz",
-    "EduCamp"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 90,
-  "dauerMax": 300,
-  "problem": "Wissen und Fragen innerhalb einer heterogenen Lerngruppe sollen auf Augenhöhe statt einseitig geteilt werden.",
-  "durchfuehrung": [
-    "Kurze Vorstellungsrunde (z. B. 3 Hashtags)",
-    "Session-Pitches sammeln und auf Raum-Zeit-Raster verteilen",
-    "Parallele 30–45-Minuten-Sessions mit gemeinsamem Pad/Protokoll",
-    "Gemeinsame Abschlussrunde"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 12,
-  "gruppeMax": 120,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 25,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "verstehen",
     "anwendung"
@@ -67,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-unstrukturiert",
     "plenum-lernendengeleitet"
@@ -91,12 +61,67 @@
     "ko-lernende",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 90,
+  "dauerMax": 300,
+  "gruppeMin": 12,
+  "gruppeMax": 120,
+  "vorbereitungMin": 25,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Wissen und Fragen innerhalb einer heterogenen Lerngruppe sollen auf Augenhöhe statt einseitig geteilt werden.",
+  "durchfuehrung": [
+    "Kurze Vorstellungsrunde (z. B. 3 Hashtags)",
+    "Session-Pitches sammeln und auf Raum-Zeit-Raster verteilen",
+    "Parallele 30–45-Minuten-Sessions mit gemeinsamem Pad/Protokoll",
+    "Gemeinsame Abschlussrunde"
   ],
   "kernkomponente": [
     {
@@ -108,10 +133,15 @@
       "name": "Offene Ergebnisdokumentation"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Geringe fachliche Tiefe bei rein anekdotischen Sessions"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -132,27 +162,5 @@
   "plot": {
     "x": 0.15,
     "y": 2.66
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar",
-    "sek1"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true
+  }
 }

@@ -18,7 +18,7 @@ export { getMeasureEnrichment, MEASURE_EFFORT_ORDER, MEASURE_LEVEL_ORDER };
 export type MeasureRelevance = 'kern' | 'ergaenzend' | 'neutral' | 'vermeiden' | 'ausgeschlossen';
 
 /**
- * Matrixwerte mit Zugangsbedarf (FMT 3.2.4; wie data/fmt3/regeln/teilgruppen_bedarf.json, bedarf.werte mit bedarf):
+ * Matrixwerte mit Zugangsbedarf (FMT 3.2.4; wie data/fmt4/regeln/teilgruppen-bedarf.json, bedarf.werte mit bedarf):
  * Bewertet einer davon eine Maßnahme mit -2, ist sie ausgeschlossen, gleich wie die übrigen Werte sie bewerten.
  */
 export const ZUGANGSWERTE: Readonly<Record<string, readonly string[]>> = {

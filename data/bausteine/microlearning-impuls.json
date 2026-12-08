@@ -1,7 +1,13 @@
 {
   "kennung": "microlearning-impuls",
   "name": "Microlearning-Impuls (Lernnugget)",
+  "alternativname": [
+    "Mikrolernen",
+    "Learning Nugget",
+    "Microlearning"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Fokussierte, 3–7-minütige digitale Lerneinheit zu genau einem Konzept oder einer Fertigkeit, unmittelbar gekoppelt mit einer kurzen Kontrollaufgabe.",
   "piktogramm": "digital",
   "ansatz": [
     "digital-ki",
@@ -10,39 +16,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "kurzbeschreibung": "Fokussierte, 3–7-minütige digitale Lerneinheit zu genau einem Konzept oder einer Fertigkeit, unmittelbar gekoppelt mit einer kurzen Kontrollaufgabe.",
-  "alternativname": [
-    "Mikrolernen",
-    "Learning Nugget",
-    "Microlearning"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 3,
-  "dauerMax": 8,
-  "problem": "Lange Informationsblöcke überlasten das Arbeitsgedächtnis und lassen sich schwer zwischendurch auffrischen.",
-  "durchfuehrung": [
-    "Genau ein eng umrissenes Lernziel definieren",
-    "Kompakten Erklärimpuls (Text, Grafik oder 3-Min.-Clip) bereitstellen",
-    "Unmittelbare 1- bis 2-Fragen-Anwendung zur Sicherung anschließen"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 100,
-  "technik": "t-einzeln",
-  "internet": true,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "erwerb",
     "konsolidierung"
@@ -67,14 +45,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "system",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -91,6 +61,14 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "system",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -103,9 +81,30 @@
     "geblockt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert"
+  ],
+  "dauerMin": 3,
+  "dauerMax": 8,
+  "gruppeMin": 1,
+  "gruppeMax": 100,
+  "vorbereitungMin": 15,
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-einzeln",
+  "internet": true,
+  "problem": "Lange Informationsblöcke überlasten das Arbeitsgedächtnis und lassen sich schwer zwischendurch auffrischen.",
+  "durchfuehrung": [
+    "Genau ein eng umrissenes Lernziel definieren",
+    "Kompakten Erklärimpuls (Text, Grafik oder 3-Min.-Clip) bereitstellen",
+    "Unmittelbare 1- bis 2-Fragen-Anwendung zur Sicherung anschließen"
   ],
   "kernkomponente": [
     {
@@ -113,10 +112,15 @@
       "name": "Beschränkung auf genau ein Lernziel plus Aktivitätsfrage"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Fragmentiertes Häppchenwissen ohne Vernetzung im Gesamtkontext"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",

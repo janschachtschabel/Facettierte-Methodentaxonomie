@@ -1,7 +1,11 @@
 {
   "kennung": "ecriture-automatique",
   "name": "Automatisches Schreiben (Ideenfluss)",
+  "alternativname": [
+    "Écriture automatique"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Kurzes, unkontrolliertes Niederschreiben spontaner Gedankenketten als künstlerisch-literarischer Einstieg oder Perspektivöffnung.",
   "piktogramm": "kreativ",
   "ansatz": [
     "visualisierung",
@@ -11,40 +15,12 @@
     "sprachen",
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Kurzes, unkontrolliertes Niederschreiben spontaner Gedankenketten als künstlerisch-literarischer Einstieg oder Perspektivöffnung.",
-  "alternativname": [
-    "Écriture automatique"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 10,
-  "problem": "Im Literatur- oder Kunstunterricht sollen sprachliche Routinen aufgebrochen und kreative Bilder freigesetzt werden.",
-  "durchfuehrung": [
-    "Kurzes Zeitfenster (3–5 Min.) und Startwort geben",
-    "Ohne Korrektur oder Nachdenken durchschreiben",
-    "Spannende Wortbilder herausgreifen und literarisch weiterverarbeiten"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 2,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "anwendung"
@@ -68,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -90,9 +58,54 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 10,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Im Literatur- oder Kunstunterricht sollen sprachliche Routinen aufgebrochen und kreative Bilder freigesetzt werden.",
+  "durchfuehrung": [
+    "Kurzes Zeitfenster (3–5 Min.) und Startwort geben",
+    "Ohne Korrektur oder Nachdenken durchschreiben",
+    "Spannende Wortbilder herausgreifen und literarisch weiterverarbeiten"
   ],
   "kernkomponente": [
     {
@@ -100,10 +113,15 @@
       "name": "Gezieltes Weiterarbeiten mit ausgewählten Textstellen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Befremden ohne klare Einbettung in das Unterrichtsthema"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -124,17 +142,5 @@
   "plot": {
     "x": 0.21,
     "y": 1.88
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "spezialisiert": true
+  }
 }

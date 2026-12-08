@@ -1,7 +1,12 @@
 {
   "kennung": "pair-programming",
   "name": "Pair Programming mit Live Coding",
+  "alternativname": [
+    "Paarprogrammierung",
+    "Driver-Navigator"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Die Lehrkraft programmiert eine Aufgabe laut denkend vor (Live Coding); danach lösen Paare eine ähnliche Aufgabe an einem Rechner mit festen Rollen Fahrer und Navigator, die regelmäßig wechseln.",
   "piktogramm": "digital",
   "ansatz": [
     "kooperativ",
@@ -10,37 +15,11 @@
   "fachbereich": [
     "mathe-informatik"
   ],
-  "kurzbeschreibung": "Die Lehrkraft programmiert eine Aufgabe laut denkend vor (Live Coding); danach lösen Paare eine ähnliche Aufgabe an einem Rechner mit festen Rollen Fahrer und Navigator, die regelmäßig wechseln.",
-  "alternativname": [
-    "Paarprogrammierung",
-    "Driver-Navigator"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Programmieranfänger sehen nur fertigen Code, nicht den Weg dorthin, und bleiben allein an Fehlern hängen.",
-  "durchfuehrung": [
-    "Live Coding: kleine Aufgabe vorprogrammieren, Gedanken und Fehler laut machen",
-    "Paare bilden, Rollen erklären: Fahrer tippt, Navigator denkt voraus und prüft",
-    "Ähnliche Aufgabe lösen, Rollen alle 7–10 Minuten wechseln",
-    "Zwei Lösungen kurz vergleichen und typische Fehler sammeln"
-  ],
-  "material": [
-    "Ein Rechner je Paar",
-    "Programmierumgebung",
-    "Aufgabenblatt"
-  ],
-  "raumhinweis": "Computerraum oder Klassenraum mit Geräten",
-  "gruppeMin": 2,
-  "gruppeMax": 32,
-  "technik": "t-geteilt",
-  "internet": false,
-  "vorbereitungMin": 20,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "erwerb",
     "konsolidierung",
@@ -67,14 +46,6 @@
   "adaptivitaet": [
     "diff-tempo"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "system",
-    "unmittelbar",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "partner"
   ],
@@ -90,6 +61,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "system",
+    "unmittelbar",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "prozeduren",
     "afb2",
@@ -98,12 +77,51 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "prozedur-gelaeufig",
     "transfer-gezeigt"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "anlass": [
+    "programmieren"
+  ],
+  "geraetearbeit": [
+    "rechnerarbeit"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 20,
+  "raumhinweis": "Computerraum oder Klassenraum mit Geräten",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-geteilt",
+  "internet": false,
+  "problem": "Programmieranfänger sehen nur fertigen Code, nicht den Weg dorthin, und bleiben allein an Fehlern hängen.",
+  "durchfuehrung": [
+    "Live Coding: kleine Aufgabe vorprogrammieren, Gedanken und Fehler laut machen",
+    "Paare bilden, Rollen erklären: Fahrer tippt, Navigator denkt voraus und prüft",
+    "Ähnliche Aufgabe lösen, Rollen alle 7–10 Minuten wechseln",
+    "Zwei Lösungen kurz vergleichen und typische Fehler sammeln"
   ],
   "kernkomponente": [
     {
@@ -115,19 +133,25 @@
       "name": "Lautes Vorprogrammieren einschließlich Fehlern"
     }
   ],
+  "material": [
+    "Ein Rechner je Paar",
+    "Programmierumgebung",
+    "Aufgabenblatt"
+  ],
+  "variante": [],
+  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "qualitaetsrisiko": [
     "Ein Partner programmiert allein, der andere schaut zu",
     "Live Coding ohne lautes Denken"
   ],
-  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "evidenz": [
     {
       "grad": "A",
+      "evidenzBezug": "methode",
       "befund": "Pair Programming verbessert in Einführungskursen Programmierleistung und Durchhaltequote; mittlere Effekte auf Codequalität.",
       "quelle": "Umapathy & Ritzhaupt 2017 (Meta-Analyse); Hannay et al. 2009",
       "geltung": "Informatik Sek II, Hochschule, berufliche Bildung",
-      "umstritten": "Effekte bei komplexen Aufgaben und heterogenen Paaren uneinheitlich",
-      "evidenzBezug": "methode"
+      "umstritten": "Effekte bei komplexen Aufgaben und heterogenen Paaren uneinheitlich"
     }
   ],
   "quellen": [
@@ -145,14 +169,5 @@
   "plot": {
     "x": 0.68,
     "y": 2.38
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
   }
 }

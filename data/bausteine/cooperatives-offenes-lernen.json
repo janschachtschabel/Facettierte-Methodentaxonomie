@@ -1,7 +1,12 @@
 {
   "kennung": "cooperatives-offenes-lernen",
   "name": "Cooperatives Offenes Lernen (COOL)",
+  "alternativname": [
+    "COOL-Unterricht",
+    "Daltonplan-orientiertes Lernen"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Fächerübergreifendes Arbeitskonzept mit schriftlichen Arbeitsaufträgen (Assignments), Wahlfreiheit in Tempo/Sozialform und verbindlichen Feedback-Schleifen.",
   "piktogramm": "offen",
   "ansatz": [
     "offen",
@@ -10,39 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "kurzbeschreibung": "Fächerübergreifendes Arbeitskonzept mit schriftlichen Arbeitsaufträgen (Assignments), Wahlfreiheit in Tempo/Sozialform und verbindlichen Feedback-Schleifen.",
-  "alternativname": [
-    "COOL-Unterricht",
-    "Daltonplan-orientiertes Lernen"
-  ],
-  "reichweite": "r4",
-  "dauerMin": 180,
-  "dauerMax": 900,
-  "problem": "Selbstständigkeit, Kooperation und Eigenverantwortung sollen systematisch in die Sekundarstufe und Berufsbildung integriert werden.",
-  "durchfuehrung": [
-    "Fächerübergreifendes Assignment mit Pflicht- und Wahlteilen ausgeben",
-    "Lernende planen Arbeitszeiten, Partner und Räume eigenverantwortlich",
-    "Lehrkräfte coachen individuell und führen Zwischenchecks durch",
-    "Abgabe, kriteriengeleitete Bewertung und Lernprozess-Reflexion"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 60,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18"
   ],
+  "reichweite": "r4",
   "lernfunktion": [
     "verstehen",
     "anwendung",
@@ -71,14 +48,6 @@
     "diff-tempo",
     "diff-inhalt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner",
@@ -95,6 +64,31 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -102,6 +96,27 @@
     "konzept-gesichert",
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 180,
+  "dauerMax": 900,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 60,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Selbstständigkeit, Kooperation und Eigenverantwortung sollen systematisch in die Sekundarstufe und Berufsbildung integriert werden.",
+  "durchfuehrung": [
+    "Fächerübergreifendes Assignment mit Pflicht- und Wahlteilen ausgeben",
+    "Lernende planen Arbeitszeiten, Partner und Räume eigenverantwortlich",
+    "Lehrkräfte coachen individuell und führen Zwischenchecks durch",
+    "Abgabe, kriteriengeleitete Bewertung und Lernprozess-Reflexion"
   ],
   "kernkomponente": [
     {
@@ -113,10 +128,15 @@
       "name": "Verbindliche Lehrer-Coaching- und Feedback-Kontakte"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Aufschiebeverhalten bei schwacher Selbstregulation ohne Meilensteine"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -137,16 +157,5 @@
   "plot": {
     "x": 0.28,
     "y": 2.28
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

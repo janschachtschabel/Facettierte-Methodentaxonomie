@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "digitale-messwerterfassung",
   "name": "Digitale Messwerterfassung",
-  "kurzbeschreibung": "Lernende erfassen Messgrößen mit Smartphone-Sensoren, Messinterface oder Videoanalyse und werten die aufgezeichneten Daten am Gerät als Diagramm aus, um einen Zusammenhang zu prüfen.",
   "alternativname": [
     "Smartphone-Experiment",
     "Sensorexperiment",
     "Videoanalyse"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende erfassen Messgrößen mit Smartphone-Sensoren, Messinterface oder Videoanalyse und werten die aufgezeichneten Daten am Gerät als Diagramm aus, um einen Zusammenhang zu prüfen.",
   "piktogramm": "experiment",
   "ansatz": [
     "forschend",
@@ -16,19 +16,9 @@
   "fachbereich": [
     "nawi-technik"
   ],
-  "quellen": [
-    {
-      "titel": "Staacks, Hütz, Heinke & Stampfer (2018): Advanced tools for smartphone-based experiments: phyphox. Physics Education 53(4)",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Hochberg, Kuhn & Müller (2018): Using Smartphones as Experimental Tools. Effects on Interest, Curiosity, and Learning in Physics Education. Journal of Science Education and Technology 27",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Kuhn & Vogt (Hrsg.) (2019): Physik ganz smart. Die Gesetze der Welt mit dem Smartphone entdecken. Springer",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -55,10 +45,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "prozessebene"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-unstrukturiert"
@@ -76,6 +62,10 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "prozessebene"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -86,12 +76,45 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "loesungsversuche",
     "erstwissen-ungesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt Messreihen, Diagramme und Variablenkontrolle, die erst in der Sekundarstufe aufgebaut werden.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 30,
+  "dauerMax": 90,
+  "gruppeMin": 2,
+  "gruppeMax": 32,
+  "teamMin": 2,
+  "teamMax": 3,
+  "vorbereitungMin": 45,
+  "raumhinweis": "Klassen- oder Fachraum; für Bewegungsaufnahmen genügend freie Strecke und gutes Licht",
+  "technik": "t-geteilt",
+  "internet": false,
+  "problem": "Schnelle oder kurze Vorgänge lassen sich von Hand nicht genau genug messen, und für klassische Messtechnik fehlen oft Gerätesätze.",
+  "durchfuehrung": [
+    "Messfrage und erwarteten Zusammenhang klären",
+    "Sensor oder Kamera auswählen, Aufbau einrichten und Probemessung machen",
+    "Messreihe aufzeichnen und bei Bedarf wiederholen",
+    "Daten am Gerät als Diagramm auswerten und Kenngrößen bestimmen",
+    "Ergebnis mit der Erwartung vergleichen und Messunsicherheit besprechen"
   ],
   "kernkomponente": [
     {
@@ -107,30 +130,23 @@
       "name": "Prüfung von Messbereich, Abtastrate und Messunsicherheit"
     }
   ],
-  "dauerMin": 30,
-  "dauerMax": 90,
-  "problem": "Schnelle oder kurze Vorgänge lassen sich von Hand nicht genau genug messen, und für klassische Messtechnik fehlen oft Gerätesätze.",
-  "durchfuehrung": [
-    "Messfrage und erwarteten Zusammenhang klären",
-    "Sensor oder Kamera auswählen, Aufbau einrichten und Probemessung machen",
-    "Messreihe aufzeichnen und bei Bedarf wiederholen",
-    "Daten am Gerät als Diagramm auswerten und Kenngrößen bestimmen",
-    "Ergebnis mit der Erwartung vergleichen und Messunsicherheit besprechen"
-  ],
   "material": [
     "Smartphone, Tablet oder Messinterface je Team",
     "Mess-App (z. B. phyphox) oder Videoanalyseprogramm",
     "Versuchsmaterial und Stativ oder Halterung",
     "Auswertungsbogen"
   ],
-  "raumhinweis": "Klassen- oder Fachraum; für Bewegungsaufnahmen genügend freie Strecke und gutes Licht",
-  "gruppeMin": 2,
-  "gruppeMax": 32,
-  "teamMin": 2,
-  "teamMax": 3,
-  "vorbereitungMin": 45,
-  "technik": "t-geteilt",
-  "internet": false,
+  "variante": [
+    "Videoanalyse einer Bewegung mit Maßstab im Bild",
+    "Messinterface mit externen Sensoren als Demonstration im Plenum",
+    "Messung außerhalb des Unterrichtsraums, etwa im Aufzug oder auf dem Sportplatz"
+  ],
+  "hinweis": "App und Aufbau vorab an einem Gerät erproben; private Geräte nur freiwillig einsetzen und Leihgeräte bereithalten. Bei Videoaufnahmen keine Personen ohne Einwilligung filmen.",
+  "qualitaetsrisiko": [
+    "Die App liefert fertige Kurven, die niemand deutet",
+    "Technikprobleme und Gerätebedienung verdrängen die fachliche Frage",
+    "Messwerte werden ohne Blick auf Messunsicherheit und Sensorgrenzen übernommen"
+  ],
   "evidenz": [
     {
       "grad": "C",
@@ -141,32 +157,22 @@
       "umstritten": "Ein durchgängiger Lernvorteil gegenüber klassischer Messtechnik ist nicht belegt"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Staacks, Hütz, Heinke & Stampfer (2018): Advanced tools for smartphone-based experiments: phyphox. Physics Education 53(4)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Hochberg, Kuhn & Müller (2018): Using Smartphones as Experimental Tools. Effects on Interest, Curiosity, and Learning in Physics Education. Journal of Science Education and Technology 27",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Kuhn & Vogt (Hrsg.) (2019): Physik ganz smart. Die Gesetze der Welt mit dem Smartphone entdecken. Springer",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.46,
     "y": 2.45
-  },
-  "qualitaetsrisiko": [
-    "Die App liefert fertige Kurven, die niemand deutet",
-    "Technikprobleme und Gerätebedienung verdrängen die fachliche Frage",
-    "Messwerte werden ohne Blick auf Messunsicherheit und Sensorgrenzen übernommen"
-  ],
-  "hinweis": "App und Aufbau vorab an einem Gerät erproben; private Geräte nur freiwillig einsetzen und Leihgeräte bereithalten. Bei Videoaufnahmen keine Personen ohne Einwilligung filmen.",
-  "variante": [
-    "Videoanalyse einer Bewegung mit Maßstab im Bild",
-    "Messinterface mit externen Sensoren als Demonstration im Plenum",
-    "Messung außerhalb des Unterrichtsraums, etwa im Aufzug oder auf dem Sportplatz"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt Messreihen, Diagramme und Variablenkontrolle, die erst in der Sekundarstufe aufgebaut werden.",
-      "grundlage": "S"
-    }
   }
 }

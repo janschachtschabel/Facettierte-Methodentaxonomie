@@ -1,7 +1,12 @@
 {
   "kennung": "gebundene-musik-rhythmus",
   "name": "Bodypercussion & Rhythmische Erarbeitung",
+  "alternativname": [
+    "Bodypercussion",
+    "Rhythmus-Warm-up"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Rhythmische Muster werden gemeinsam über Klatschen, Schnipsen und Stampfen direkt am Körper eingeübt, geschichtet und musikalisch variiert.",
   "piktogramm": "spiel",
   "ansatz": [
     "spiel-simulation",
@@ -14,36 +19,11 @@
   "faecher": [
     "420"
   ],
-  "kurzbeschreibung": "Rhythmische Muster werden gemeinsam über Klatschen, Schnipsen und Stampfen direkt am Körper eingeübt, geschichtet und musikalisch variiert.",
-  "alternativname": [
-    "Bodypercussion",
-    "Rhythmus-Warm-up"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 15,
-  "problem": "Rhythmus, Koordination und gemeinsames Timing bleiben über bloße Notentheorie unzugänglich.",
-  "durchfuehrung": [
-    "Grundpuls gemeinsam stabilisieren",
-    "Kurze Rhythmusbausteine im Call-and-Response einüben",
-    "Gruppen schichten mehrstimmige Patterns übereinander",
-    "Kurze Reflexion oder Übertragung auf Notation"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Musik- oder Klassenraum",
-  "gruppeMin": 4,
-  "gruppeMax": 40,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "anwendung",
@@ -70,14 +50,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "kleingruppe-kooperativ"
@@ -94,6 +66,14 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "psychomotorik",
     "prozeduren",
@@ -106,10 +86,32 @@
     "geblockt",
     "massiert"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "prozedur-gelaeufig"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 4,
+  "gruppeMax": 40,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Musik- oder Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Rhythmus, Koordination und gemeinsames Timing bleiben über bloße Notentheorie unzugänglich.",
+  "durchfuehrung": [
+    "Grundpuls gemeinsam stabilisieren",
+    "Kurze Rhythmusbausteine im Call-and-Response einüben",
+    "Gruppen schichten mehrstimmige Patterns übereinander",
+    "Kurze Reflexion oder Übertragung auf Notation"
   ],
   "kernkomponente": [
     {
@@ -117,10 +119,15 @@
       "name": "Direktes Nachahmen im gemeinsamen Grundpuls"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Abbruch der Konzentration bei zu schnellem Tempo"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",

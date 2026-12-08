@@ -1,11 +1,11 @@
 {
-  "status": "entwurf",
   "kennung": "meldekette",
   "name": "Meldekette",
   "alternativname": [
     "Redekette",
     "Drannehmkette"
   ],
+  "status": "entwurf",
   "kurzbeschreibung": "Wer gesprochen hat, ruft selbst die nächste Person auf, sodass das Gespräch ohne Lehrkraft als Verteiler von Lernendem zu Lernendem läuft.",
   "piktogramm": "dialog",
   "ansatz": [
@@ -14,15 +14,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Mehan, H. (1979): Learning Lessons. Social Organization in the Classroom. Harvard University Press",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Cazden, C. B. (2001): Classroom Discourse. The Language of Teaching and Learning. 2. Auflage. Heinemann",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -49,10 +42,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar"
-  ],
   "interaktion": [
     "plenum-lernendengeleitet"
   ],
@@ -68,14 +57,37 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar"
+  ],
   "aufgabe": [
     "konzepte",
     "afb1",
     "afb2"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert"
+  ],
+  "dauerMin": 3,
+  "dauerMax": 15,
+  "gruppeMin": 6,
+  "gruppeMax": 35,
+  "vorbereitungMin": 1,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Im Plenum geht jeder Beitrag über die Lehrkraft zurück an die Klasse, sodass Lernende zur Lehrkraft statt miteinander sprechen.",
+  "durchfuehrung": [
+    "Impuls oder Frage stellen und die Kettenregel nennen",
+    "Die erste Person äußert sich und ruft unter den Meldenden die nächste auf",
+    "Die Kette läuft weiter; die Lehrkraft hört zu, notiert und greift nur bei Stocken oder Sachfehlern ein",
+    "Kette beenden, Beiträge bündeln und offene oder falsche Punkte klären"
   ],
   "kernkomponente": [
     {
@@ -91,28 +103,13 @@
       "name": "Aufrufregel: wer noch nicht dran war, hat Vorrang"
     }
   ],
-  "dauerMin": 3,
-  "dauerMax": 15,
-  "problem": "Im Plenum geht jeder Beitrag über die Lehrkraft zurück an die Klasse, sodass Lernende zur Lehrkraft statt miteinander sprechen.",
-  "durchfuehrung": [
-    "Impuls oder Frage stellen und die Kettenregel nennen",
-    "Die erste Person äußert sich und ruft unter den Meldenden die nächste auf",
-    "Die Kette läuft weiter; die Lehrkraft hört zu, notiert und greift nur bei Stocken oder Sachfehlern ein",
-    "Kette beenden, Beiträge bündeln und offene oder falsche Punkte klären"
-  ],
   "material": [
     "Kein Material nötig (optional Ball oder Redegegenstand)"
   ],
-  "gruppeMin": 6,
-  "gruppeMax": 35,
-  "vorbereitungMin": 1,
   "variante": [
     "Weitergabe mit Ball oder Redegegenstand",
     "Bezugsregel: jeder Beitrag knüpft ausdrücklich an den vorigen an",
     "Auch Nichtmeldende dürfen freundlich aufgerufen werden und dürfen weitergeben"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17"
   ],
   "hinweis": "Kurze Gesprächstechnik für Sammel-, Vergleichs- und Auswertungsphasen, die sich in andere Gesprächsformen einbauen lässt. Abgrenzung: Bei der Redestabrunde wandert das Wort reihum im Kreis, hier wählen die Sprechenden frei unter den Meldenden. Die Aufrufregel mehrfach einüben.",
   "qualitaetsrisiko": [
@@ -136,11 +133,18 @@
       "geltung": "Beobachtungsstudien zum Unterrichtsgespräch, international"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Mehan, H. (1979): Learning Lessons. Social Organization in the Classroom. Harvard University Press",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Cazden, C. B. (2001): Classroom Discourse. The Language of Teaching and Learning. 2. Auflage. Heinemann",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.62,
     "y": 1.8
-  },
-  "technik": "t-keine",
-  "internet": false,
-  "sequenz": []
+  }
 }

@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
-import { MCP_HINWEISE, createSearch, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
+import { MCP_HINWEISE, fmt4, createSearch, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
 import { MethodDetailPage, HILFE_ERKLAERUNG } from '../src/pages/MethodDetailPage.js';
 import { ComparePage } from '../src/pages/ComparePage.js';
 import { CatalogPage } from '../src/pages/CatalogPage.js';
@@ -14,9 +14,10 @@ import { SystematikPage, zuordnungsStufen } from '../src/pages/SystematikPage.js
 import { ApiMcpPage } from '../src/pages/ApiMcpPage.js';
 import { Layout } from '../src/components/Layout.js';
 import { filterAusUrl, filterInUrl } from '../src/data/katalogFilter.js';
-import { Fmt3Provider } from '../src/data/Fmt3Context.js';
-import { FMT3 } from './katalogMock.js';
-import { MitFmt3 } from './fmt3-hilfe.js';
+import { SuchdatenProvider } from '../src/data/SuchdatenContext.js';
+import { SUCHKERN } from './katalogMock.js';
+import { MitSuchdaten, PROFILE } from './suchkern-hilfe.js';
+import { ProfileProvider } from '../src/data/ProfileContext.js';
 
 /** Öffnet auf der Seite „Binnendifferenzierungsmatrix“ den Aufklapper der bisherigen Funktion (Szenario prüfen). */
 const oeffneSzenarioPruefung = () => fireEvent.click(screen.getByText('Szenario prüfen (bisherige Funktion)'));
@@ -148,31 +149,24 @@ describe('Methodendetail nach W-Raster (App-Nachzug N5)', () => {
 describe('Vergleich (App-Nachzug N5)', () => {
   it('hat Zeilen für Eintragsart, Raumbedarf, Schriftbedarf, Termine, Fachbereich, Eignung und Evidenzbezug; Hilfen sind gekennzeichnet', () => {
     render(
-      <Fmt3Provider initial={FMT3}>
-        <MemoryRouter>
-          <ComparePage />
-        </MemoryRouter>
-      </Fmt3Provider>
+      <SuchdatenProvider initial={SUCHKERN}>
+        <ProfileProvider initial={PROFILE}>
+          <MemoryRouter>
+            <ComparePage />
+          </MemoryRouter>
+        </ProfileProvider>
+      </SuchdatenProvider>
     );
-    // Since FMT 3.0: room, writing and dates are the features F40, F15 and F39 of the comparison by views.
-    const merkmale = screen.getByRole('table', { name: 'Merkmale im Vergleich' });
-    for (const [id, feld] of [
-      ['F40', 'raumbedarf'],
-      ['F15', 'schriftbedarf'],
-      ['F39', 'termineMin']
-    ] as const) {
-      const traegt = ['fehleranalyse', 'scaffolding-hilfen'].some((k) => FMT3.methoden.find((m) => m.kennung === k)!.merkmale.some((a) => a.merkmal === id));
-      const bestand = ['fehleranalyse', 'scaffolding-hilfen'].some((k) => {
-        const v = methode(k)[feld];
-        return Array.isArray(v) ? v.length > 0 : v != null && v > 1;
-      });
-      expect(traegt, id).toBe(bestand);
-      if (traegt) expect(within(merkmale).getByTestId(`vergleich-${id}`)).toBeTruthy();
-    }
-    expect(within(merkmale).getByTestId('vergleich-F14')).toBeTruthy();
-    expect(within(merkmale).getByTestId('vergleich-F37')).toBeTruthy();
-    // What 3.0 does not carry stays in the legacy table.
-    const tabelle = within(sectionOf('Weitere Angaben (Altbestand)')).getByRole('table');
+    // The comparison is ordered by W-fields; every facet of both profiles has a row, group size first.
+    const eigenschaften = screen.getByRole('table', { name: 'Eigenschaften im Vergleich' });
+    expect(within(eigenschaften).getByTestId('vergleich-gruppengroesse')).toBeTruthy();
+    const facetten = new Set(
+      ['fehleranalyse', 'scaffolding-hilfen'].flatMap((k) => (fmt4.profilAusBuendel(PROFILE, k)?.felder || []).flatMap((f) => f.eintraege.map((e) => e.facette)))
+    );
+    expect(facetten.size).toBeGreaterThan(0);
+    for (const id of facetten) expect(within(eigenschaften).getAllByTestId(`vergleich-${id}`).length, id).toBeGreaterThan(0);
+    // What the profile does not carry stays in the table of the building block.
+    const tabelle = within(sectionOf('Weitere Angaben des Bausteins')).getByRole('table');
     const zeile = (label: string) => within(tabelle).getByText(label).closest('tr') as HTMLElement;
     expect(zeile('Eintragsart').textContent).toContain('Methode');
     expect(zeile('Eintragsart').textContent).toContain('Hilfe');
@@ -352,9 +346,9 @@ describe('Systematik: Zuordnungsstufen und Eintragsart Hilfe (App-Nachzug N5)', 
     expect(stufen[4].join(' ')).toMatch(/Begleitziel ordnet nur innerhalb der Toleranz/);
 
     render(
-      <MitFmt3>
+      <MitSuchdaten>
         <SystematikPage />
-      </MitFmt3>
+      </MitSuchdaten>
     );
     expect(screen.getByRole('heading', { name: 'Eintragsart Hilfe' })).toBeTruthy();
     const liste = screen.getByRole('list', { name: 'Hilfen im Katalog' });
@@ -370,11 +364,11 @@ describe('API-Seite und Fußzeile (App-Nachzug N5)', () => {
         <ApiMcpPage />
       </MemoryRouter>
     );
-    const weitere = screen.getByRole('table', { name: 'Weitere Anfragefelder der FMT 2.0' });
+    const weitere = screen.getByRole('table', { name: 'Weitere Anfragefelder' });
     for (const f of ['zielart', 'komplexitaet', 'sprachniveau', 'lehrende', 'einheit', 'bewertet', 'raumBietet', 'fachausstattungArt'])
       expect(within(weitere).getByText(f, { selector: 'td > code' }), f).toBeTruthy();
     expect(weitere.textContent).toContain('handlung');
-    const methodenfelder = screen.getByRole('table', { name: 'Neue Felder einer Methode' });
+    const methodenfelder = screen.getByRole('table', { name: 'Felder einer Methode' });
     for (const f of ['eintragsart', 'raumbedarf', 'schriftbedarf', 'termineMin', 'eignungsgrund', 'evidenz[].evidenzBezug'])
       expect(within(methodenfelder).getByText(f, { selector: 'td > code' }), f).toBeTruthy();
     expect(methodenfelder.textContent).toContain('programm');
@@ -384,23 +378,24 @@ describe('API-Seite und Fußzeile (App-Nachzug N5)', () => {
     expect(MCP_HINWEISE).toContain('Kann oder will der Nutzer nicht antworten');
 
     const body = document.body.textContent || '';
-    // One SKOS file per scheme plus the chain vocabulary (build-artefacts).
-    expect(body).toContain(`${BUNDLE.schemes.length + 1} SKOS-Vokabulare`);
+    // Je Vokabular eine SKOS-Datei (build-artefacts schreibt auch die FMT-4.1-Vokabulare); die Zahl der Schemata allein wäre zu klein.
+    expect(body).toContain('je Vokabular eine SKOS-Datei');
+    expect(body).not.toContain(`${BUNDLE.schemes.length + 1} SKOS-Vokabulare`);
     for (const alt of ['5-Stufen', '6 Skalen', '13-Regeln-Validator']) expect(body, alt).not.toContain(alt);
-    for (const t of ['match_scenario', 'adapt_scenario', 'build_scenario_plan', 'list_vocabularies', 'search_methods', 'elaborate_scenario']) {
+    for (const t of ['plan_scenario', 'differentiate_plan', 'describe_vocabulary', 'search_methods', 'elaborate_plan']) {
       const li = screen.getAllByText(t, { selector: 'li > code' })[0].closest('li') as HTMLElement;
       expect(li.textContent, t).toBeTruthy();
     }
     const li = (t: string) => screen.getAllByText(t, { selector: 'li > code' })[0].closest('li')!.textContent || '';
-    expect(li('match_scenario')).toContain('pflichtangaben');
-    expect(li('match_scenario')).toContain('regelmeldungen');
-    expect(li('adapt_scenario')).toMatch(/passt, Hilfe oder Tausch/);
-    expect(li('list_vocabularies')).toMatch(/Passungsregeln.*Raumtypen.*Zielarten/);
-    expect(li('elaborate_scenario')).toMatch(/sieben Kernfeldern/);
+    expect(li('plan_scenario')).toContain('pflichtangaben');
+    expect(li('plan_scenario')).toContain('regelmeldungen');
+    expect(li('differentiate_plan')).toMatch(/passt, Hilfe oder Tausch/);
+    expect(li('describe_vocabulary')).toMatch(/Passungsregeln.*Raumtypen.*Zielarten/);
+    expect(li('elaborate_plan')).toMatch(/sieben Kernfeldern/);
     expect(li('search_methods')).toMatch(/eintragsart.*raum.*schriftbedarf/);
-    const meta = screen.getByText('GET /api/v1/meta').closest('tr')!.textContent || '';
+    const meta = screen.getAllByText('GET /api/meta')[0].closest('tr')!.textContent || '';
     for (const k of ['wfelder', 'arten', 'merkmale', 'regeln', 'raumtypen', 'zielarten', 'planungsprofile', 'ketten']) expect(meta, k).toContain(k);
-    const methods = screen.getByText(/GET \/api\/v1\/methods\?/).closest('tr')!.textContent || '';
+    const methods = screen.getAllByText(/GET \/api\/methods\?/)[0].closest('tr')!.textContent || '';
     for (const k of ['eintragsart', 'raum', 'raumbedarf', 'schriftbedarf', 'ohneSchrift', 'termine']) expect(methods, k).toContain(k);
   });
 
@@ -415,8 +410,8 @@ describe('API-Seite und Fußzeile (App-Nachzug N5)', () => {
     const fuss = document.querySelector('footer')!.textContent || '';
     expect(fuss).toContain(`Version ${BUNDLE.version}`);
     expect(fuss).not.toContain('1.0.0');
-    // FMT 3.0 (D12): Paket- und Datenversion 3.0.0.
-    expect(fuss).toContain('Version 3.2.9');
+    // Paket- und Datenversion: seit 9f74729 (FMT 4.1) 4.1.0 statt 3.2.9.
+    expect(fuss).toContain('Version 4.1.0');
   });
 });
 
@@ -428,28 +423,28 @@ describe('API-Seite: gleiche Eingaben und Antworten (Task A3)', () => {
       </MemoryRouter>
     );
     const li = (t: string) => screen.getAllByText(t, { selector: 'li > code' })[0].closest('li')!.textContent || '';
-    expect(li('match_scenario')).toMatch(/erkanntesFach/);
-    expect(li('match_scenario')).toMatch(/erkanntesThema/);
-    const match = screen.getByText('POST /api/v1/match', { exact: false, selector: 'td > code' }).closest('tr')!.textContent || '';
+    expect(li('plan_scenario')).toMatch(/erkanntesFach/);
+    expect(li('plan_scenario')).toMatch(/erkanntesThema/);
+    const match = screen.getAllByText('POST /api/match', { selector: 'td > code' })[0].closest('tr')!.textContent || '';
     expect(match).toMatch(/erkanntesFach/);
-    expect(li('build_scenario_plan')).toMatch(/kompakt/);
-    const plan = screen.getByText('POST /api/v1/plan', { selector: 'td > code' }).closest('tr')!.textContent || '';
+    expect(li('plan_scenario')).toMatch(/kompakt/);
+    const plan = screen.getAllByText('POST /api/plan', { selector: 'td > code' })[0].closest('tr')!.textContent || '';
     expect(plan).toMatch(/ohne Angabe.*voll/);
-    const meta = screen.getByText('GET /api/v1/meta').closest('tr')!.textContent || '';
+    const meta = screen.getAllByText('GET /api/meta')[0].closest('tr')!.textContent || '';
     expect(meta).toMatch(/anfrageFelder/);
     expect(meta).toMatch(/differenzierungsPersonas/);
-    expect(li('elaborate_scenario')).toMatch(/regelmeldungen/);
+    expect(li('elaborate_plan')).toMatch(/regelmeldungen/);
   });
 });
 
 describe('API-Seite: Blättern in /methods und Fehler der MCP-Schemaprüfung (Task A6, R18)', () => {
-  it('nennt limit und offset bei GET /api/v1/methods und dass Schemafehler als SDK-Text mit isError kommen', () => {
+  it('nennt limit und offset bei GET /api/methods und dass Schemafehler als SDK-Text mit isError kommen', () => {
     render(
       <MemoryRouter>
         <ApiMcpPage />
       </MemoryRouter>
     );
-    const methods = screen.getByText(/GET \/api\/v1\/methods\?/).closest('tr')!.textContent || '';
+    const methods = screen.getAllByText(/GET \/api\/methods\?/)[0].closest('tr')!.textContent || '';
     for (const k of ['limit', 'offset', 'angezeigt', 'zieltyp', 'kettenschritt']) expect(methods, k).toContain(k);
     const fehler = screen.getByLabelText('Fehler der MCP-Tools').textContent || '';
     expect(fehler).toMatch(/isError/);

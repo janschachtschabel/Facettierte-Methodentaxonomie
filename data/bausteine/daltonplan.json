@@ -1,7 +1,12 @@
 {
   "kennung": "daltonplan",
   "name": "Daltonplan-Lernorganisation",
+  "alternativname": [
+    "Dalton-System",
+    "Daltonstunden"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Schul- und Kursstruktur aus Lernpensen (Assignments), freien Lernbüro-Zeiten, Fachräumen und verbindlichen Planungs- und Rückmeldegesprächen.",
   "piktogramm": "offen",
   "ansatz": [
     "offen",
@@ -10,37 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "termineMin": 2,
-  "kurzbeschreibung": "Schul- und Kursstruktur aus Lernpensen (Assignments), freien Lernbüro-Zeiten, Fachräumen und verbindlichen Planungs- und Rückmeldegesprächen.",
-  "alternativname": [
-    "Dalton-System",
-    "Daltonstunden"
-  ],
-  "reichweite": "r4",
-  "dauerMin": 360,
-  "dauerMax": 1800,
-  "problem": "Lernende benötigen systematische Räume für Selbstorganisation, ohne auf fachliche Begleitung zu verzichten.",
-  "durchfuehrung": [
-    "Mehrwöchige Pensenpläne (Assignments) mit klaren Standards ausgeben",
-    "Lernende wählen in Dalton-Zeiten Fachraum, Lehrkraft und Sozialform",
-    "Lernfortschritt im Dalton-Logbuch dokumentieren und diagnostizieren",
-    "Abschlussreflexion und Leistungsnachweis durchführen"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 90,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112"
   ],
+  "reichweite": "r4",
   "lernfunktion": [
     "orientierung",
     "verstehen",
@@ -71,14 +50,6 @@
     "diff-tempo",
     "diff-inhalt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner",
@@ -95,6 +66,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -109,11 +88,35 @@
     "geblockt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "konzept-gesichert",
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 360,
+  "dauerMax": 1800,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 90,
+  "termineMin": 2,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende benötigen systematische Räume für Selbstorganisation, ohne auf fachliche Begleitung zu verzichten.",
+  "durchfuehrung": [
+    "Mehrwöchige Pensenpläne (Assignments) mit klaren Standards ausgeben",
+    "Lernende wählen in Dalton-Zeiten Fachraum, Lehrkraft und Sozialform",
+    "Lernfortschritt im Dalton-Logbuch dokumentieren und diagnostizieren",
+    "Abschlussreflexion und Leistungsnachweis durchführen"
   ],
   "kernkomponente": [
     {
@@ -121,10 +124,15 @@
       "name": "Balance aus freier Zeit-/Raumwahl und verbindlichen Pensen"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Überforderung schwächerer Selbstregulierer ohne enges Coaching"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",

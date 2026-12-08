@@ -1,7 +1,13 @@
 {
   "kennung": "markt-der-moeglichkeiten",
   "name": "Markt der Möglichkeiten",
+  "alternativname": [
+    "Info-Markt",
+    "Messe-Methode",
+    "Messestand-Methode"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Themenstände präsentieren Ergebnisse, Projekte oder Perspektiven gleichzeitig; Teilnehmende zirkulieren frei und tauschen sich direkt aus.",
   "piktogramm": "kooperativ",
   "ansatz": [
     "kooperativ",
@@ -10,38 +16,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Themenstände präsentieren Ergebnisse, Projekte oder Perspektiven gleichzeitig; Teilnehmende zirkulieren frei und tauschen sich direkt aus.",
-  "alternativname": [
-    "Info-Markt",
-    "Messe-Methode",
-    "Messestand-Methode"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 30,
-  "dauerMax": 75,
-  "problem": "Viele parallele Gruppenergebnisse sollen lebendig und ohne endlose Frontalpräsentationen geteilt werden.",
-  "durchfuehrung": [
-    "Jede Gruppe gestaltet einen übersichtlichen Marktstand",
-    "Standbetreuung und Besuchende wechseln im Halbzeit-Rhythmus",
-    "Besuchende nutzen Leitfragen oder Feedback-Karten",
-    "Kurze gemeinsame Auswertung der wichtigsten Entdeckungen"
-  ],
-  "material": [
-    "Plakate",
-    "Tische oder Stellwände",
-    "Feedback-Karten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 10,
-  "gruppeMax": 120,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 20,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "anwendung",
     "verstehen"
@@ -65,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -89,11 +61,56 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "dauerMin": 30,
+  "dauerMax": 75,
+  "gruppeMin": 10,
+  "gruppeMax": 120,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 20,
+  "raumbedarf": [
+    "bewegungsflaeche"
+  ],
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Viele parallele Gruppenergebnisse sollen lebendig und ohne endlose Frontalpräsentationen geteilt werden.",
+  "durchfuehrung": [
+    "Jede Gruppe gestaltet einen übersichtlichen Marktstand",
+    "Standbetreuung und Besuchende wechseln im Halbzeit-Rhythmus",
+    "Besuchende nutzen Leitfragen oder Feedback-Karten",
+    "Kurze gemeinsame Auswertung der wichtigsten Entdeckungen"
   ],
   "kernkomponente": [
     {
@@ -105,10 +122,16 @@
       "name": "Konkreter Erkundungsauftrag für Besuchende"
     }
   ],
+  "material": [
+    "Plakate",
+    "Tische oder Stellwände",
+    "Feedback-Karten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Unverbindliches Schlendern ohne Ergebnissicherung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -129,20 +152,5 @@
   "plot": {
     "x": 0.6,
     "y": 2.68
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "raumbedarf": [
-    "bewegungsflaeche"
-  ],
-  "spezialisiert": true
+  }
 }

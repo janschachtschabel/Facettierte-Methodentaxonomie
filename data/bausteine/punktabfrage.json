@@ -1,5 +1,4 @@
 {
-  "status": "entwurf",
   "kennung": "punktabfrage",
   "name": "Punktabfrage",
   "alternativname": [
@@ -7,6 +6,7 @@
     "Dot Voting",
     "Mehrpunktabfrage"
   ],
+  "status": "entwurf",
   "kurzbeschreibung": "Lernende gewichten gesammelte Themen, Fragen oder Vorschläge, indem sie einen oder mehrere Klebepunkte verteilen, und machen so die Prioritäten der Gruppe auf einen Blick sichtbar.",
   "piktogramm": "visualisierung",
   "ansatz": [
@@ -16,15 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Klebert, K., Schrader, E. & Straub, W. G. (2002): ModerationsMethode. Das Standardwerk. Windmühle",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Seifert, J. W. (2011): Visualisieren, Präsentieren, Moderieren. Gabal",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -50,10 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "unmittelbar",
-    "diagnostisch"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -70,16 +60,48 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "unmittelbar",
+    "diagnostisch"
+  ],
   "aufgabe": [
     "einstellungen",
     "metakognitiv",
     "afb1"
   ],
-  "raumbedarf": [
-    "wandflaeche"
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten",
+    "erschaffen"
   ],
   "vorbedingung": [],
   "nachbedingung": [],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 4,
+  "gruppeMax": 60,
+  "vorbereitungMin": 3,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Frei zugängliche Tafel, Pinnwand oder Wandfläche",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Aus vielen gesammelten Themen oder Vorschlägen soll schnell und ohne lange Aussprache sichtbar werden, was der Gruppe am wichtigsten ist.",
+  "durchfuehrung": [
+    "Optionen gut lesbar untereinander an Tafel oder Pinnwand schreiben, Doppelungen zusammenfassen",
+    "Entscheidungsfrage und Regel nennen: Zahl der Punkte, ob mehrere Punkte auf eine Option erlaubt sind",
+    "Alle kleben ihre Punkte, möglichst gleichzeitig und ohne Absprache",
+    "Punkte auszählen, Rangfolge notieren, Auffälligkeiten kurz besprechen",
+    "Festhalten, wie mit dem Ergebnis weitergearbeitet wird"
+  ],
   "kernkomponente": [
     {
       "kennung": "liste",
@@ -94,32 +116,14 @@
       "name": "Auszählen zu einer Rangfolge, die das weitere Vorgehen bestimmt"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 15,
-  "problem": "Aus vielen gesammelten Themen oder Vorschlägen soll schnell und ohne lange Aussprache sichtbar werden, was der Gruppe am wichtigsten ist.",
-  "durchfuehrung": [
-    "Optionen gut lesbar untereinander an Tafel oder Pinnwand schreiben, Doppelungen zusammenfassen",
-    "Entscheidungsfrage und Regel nennen: Zahl der Punkte, ob mehrere Punkte auf eine Option erlaubt sind",
-    "Alle kleben ihre Punkte, möglichst gleichzeitig und ohne Absprache",
-    "Punkte auszählen, Rangfolge notieren, Auffälligkeiten kurz besprechen",
-    "Festhalten, wie mit dem Ergebnis weitergearbeitet wird"
-  ],
   "material": [
     "Klebepunkte oder Stifte",
     "Tafel, Pinnwand oder Plakat mit den Optionen"
   ],
-  "raumhinweis": "Frei zugängliche Tafel, Pinnwand oder Wandfläche",
-  "gruppeMin": 4,
-  "gruppeMax": 60,
-  "vorbereitungMin": 3,
   "variante": [
     "Einpunktabfrage auf einer Skala oder in einem Koordinatenfeld als Stimmungsbild",
     "Verdeckte Abfrage: Tafel umdrehen oder Punkte erst auf Zuruf gleichzeitig kleben",
     "Digitale Punktvergabe auf einem geteilten Board"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3"
   ],
   "hinweis": "Faustregel für das Punktbudget: etwa die Hälfte der Optionen, höchstens fünf Punkte. Abgrenzung: Die Pinnwandmoderation sammelt und ordnet Karten, die Punktabfrage gewichtet das Gesammelte; das Zielscheiben-Feedback bewertet Unterricht nach festen Kriterien; die Live-Abstimmung prüft Fachfragen mit richtigen und falschen Antworten.",
   "qualitaetsrisiko": [
@@ -136,11 +140,18 @@
       "geltung": "Schule, Hochschule, Erwachsenenbildung, DACH"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Klebert, K., Schrader, E. & Straub, W. G. (2002): ModerationsMethode. Das Standardwerk. Windmühle",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Seifert, J. W. (2011): Visualisieren, Präsentieren, Moderieren. Gabal",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.74,
     "y": 1.15
-  },
-  "technik": "t-keine",
-  "internet": false,
-  "sequenz": []
+  }
 }

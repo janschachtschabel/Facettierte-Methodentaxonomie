@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "freie-internetrecherche",
   "name": "Freie Internetrecherche (ohne Leitfragen)",
-  "kurzbeschreibung": "Lernende recherchieren ohne vorgegebene Quellen, Kriterien oder Leitfragen frei im Internet – typisches Beispiel der FMT-Gefahrenzone (offen & passiv/oberflächlich).",
   "alternativname": [
     "Ungeführte Webrecherche",
     "Freies Googeln"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende recherchieren ohne vorgegebene Quellen, Kriterien oder Leitfragen frei im Internet – typisches Beispiel der FMT-Gefahrenzone (offen & passiv/oberflächlich).",
   "piktogramm": "ki",
   "ansatz": [
     "offen",
@@ -15,20 +15,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Suchmaschine",
-      "url": "https://de.wikipedia.org/wiki/Suchmaschine",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -57,9 +45,6 @@
     "diff-inhalt",
     "diff-tempo"
   ],
-  "feedback": [
-    "system"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -76,6 +61,9 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "system"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -86,35 +74,52 @@
     "problem-vor-instruktion",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [],
-  "kernkomponente": [
-    {
-      "kennung": "warnbeispiel",
-      "name": "Kontrastbaustein: Ohne Leitfragen & Quellenkritik dominiert Copy-Paste"
-    }
+  "ungeeignetBeiStufe": [
+    "primar"
   ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 15,
   "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-einzeln",
+  "internet": true,
   "problem": "Wird häufig als vermeintlich selbstständiges Lernen eingesetzt, überfordert aber Lernende mit geringem Vorwissen (Cognitive Overload).",
   "durchfuehrung": [
     "Thema nennen und freie Recherche am Endgerät starten",
     "Lernende suchen selbstständig Websites und kopieren/notieren Informationen",
     "Wichtig zur Heilung (Regel R-05): Unbedingt durch Quellenkritik & geleitete Sicherung ergänzen (oder WebQuest nutzen)"
   ],
+  "kernkomponente": [
+    {
+      "kennung": "warnbeispiel",
+      "name": "Kontrastbaustein: Ohne Leitfragen & Quellenkritik dominiert Copy-Paste"
+    }
+  ],
   "material": [
     "Endgeräte mit Internetzugang"
   ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 5,
-  "technik": "t-einzeln",
-  "internet": true,
   "variante": [],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
-  ],
   "hinweis": "Gezielte Dimensions-Lückenschließung im 240er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Gefahrenzone offen & passiv: Copy-Paste ohne Verarbeitung, Fehlinformationen, Verlust der Orientierung"
@@ -129,17 +134,16 @@
       "umstritten": "Nur bei hoher Informationskompetenz und klarem Forschungsauftrag sinnvoll; sonst WebQuest vorziehen"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Suchmaschine",
+      "url": "https://de.wikipedia.org/wiki/Suchmaschine",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.12,
     "y": 0.34
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
   }
 }

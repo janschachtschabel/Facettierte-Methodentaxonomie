@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "makerspace-tueftelwerkstatt",
   "name": "Makerspace / Tüftelwerkstatt (FabLab)",
-  "kurzbeschreibung": "Offene Werkstattumgebung, in der Lernende durch Bauen, Tüfteln, Prototypen und digitales/analoges Fertigen eigene Lösungen entwickeln.",
   "alternativname": [
     "Maker Education",
     "FabLab-Lernen",
     "Tüftelwerkstatt"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Offene Werkstattumgebung, in der Lernende durch Bauen, Tüfteln, Prototypen und digitales/analoges Fertigen eigene Lösungen entwickeln.",
   "piktogramm": "projekt",
   "ansatz": [
     "offen",
@@ -20,17 +20,8 @@
     "aesthetik",
     "beruf-praxis"
   ],
-  "raumbedarf": [
-    "fachausstattung"
-  ],
-  "fachausstattungArt": "werkstatt",
-  "quellen": [
-    {
-      "titel": "Wikipedia: FabLab",
-      "url": "https://de.wikipedia.org/wiki/FabLab",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -59,13 +50,6 @@
     "diff-inhalt",
     "diff-tempo"
   ],
-  "feedback": [
-    "peer",
-    "selbstkontrolle",
-    "unmittelbar",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "kleingruppe-unstrukturiert",
     "partner",
@@ -84,6 +68,13 @@
     "ko-lernende",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "selbstkontrolle",
+    "unmittelbar",
+    "formativ",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "prozeduren",
     "psychomotorik",
@@ -96,10 +87,36 @@
     "problem-vor-instruktion",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "loesungsversuche",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 60,
+  "dauerMax": 240,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 40,
+  "raumbedarf": [
+    "fachausstattung"
+  ],
+  "fachausstattungArt": "werkstatt",
+  "raumhinweis": "Makerspace / Werkraum",
+  "technik": "t-einzeln",
+  "internet": false,
+  "betreuungshinweis": "Werkzeug- und Gerätesicherheit vorab einweisen; aktive Aufsicht an Maschinen/Lötstationen.",
+  "problem": "Theoretisches MINT- und Gestaltungswissen bleibt ohne haptisches Ausprobieren und konstruktives Scheitern oft abstrakt.",
+  "durchfuehrung": [
+    "Offene Design- oder Funktionsherausforderung vorstellen (oder eigene Idee wählen)",
+    "Materialien/Werkzeuge wählen und ersten Prototyp bauen",
+    "Testen, Schwachstellen beobachten und iterativ weiterentwickeln",
+    "Prototyp und Lernprozess im Galeriegang vorstellen"
   ],
   "kernkomponente": [
     {
@@ -111,28 +128,10 @@
       "name": "Werkzeugeinweisung vor freier Nutzung"
     }
   ],
-  "dauerMin": 60,
-  "dauerMax": 240,
-  "problem": "Theoretisches MINT- und Gestaltungswissen bleibt ohne haptisches Ausprobieren und konstruktives Scheitern oft abstrakt.",
-  "durchfuehrung": [
-    "Offene Design- oder Funktionsherausforderung vorstellen (oder eigene Idee wählen)",
-    "Materialien/Werkzeuge wählen und ersten Prototyp bauen",
-    "Testen, Schwachstellen beobachten und iterativ weiterentwickeln",
-    "Prototyp und Lernprozess im Galeriegang vorstellen"
-  ],
   "material": [
     "Werkstattmaterial (Karton, Elektronik, Mikrocontroller, Werkzeug)"
   ],
-  "raumhinweis": "Makerspace / Werkraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 40,
-  "technik": "t-einzeln",
-  "internet": false,
   "variante": [],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
-  ],
   "hinweis": "Gezielte Dimensions-Lückenschließung im 240er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Reines Basteln ohne konzeptuelle Reflexion (Regel R-05: anschließende Sicherung einplanen)"
@@ -145,6 +144,14 @@
       "quelle": "Papavlasopoulou et al. 2017; Blikstein 2013",
       "geltung": "Allgemeinbildende & berufliche Schulen, Hochschulen",
       "umstritten": "Hoher Material- und Betreuungsaufwand; fachliche Konzepte müssen explizit gesichert werden"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: FabLab",
+      "url": "https://de.wikipedia.org/wiki/FabLab",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

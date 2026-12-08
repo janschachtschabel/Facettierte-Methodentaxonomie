@@ -1,7 +1,12 @@
 {
   "kennung": "lernpodcast-hoeren",
   "name": "Lern-Podcast / Hörtext-Rezeption",
+  "alternativname": [
+    "Hörverstehen",
+    "Audio-Input"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Selbstgetaktetes Anhören eines fachlichen Podcasts oder Hörbeitrags (auch asynchron) mit Leitfragen oder Sketchnote-Protokoll.",
   "piktogramm": "digital",
   "ansatz": [
     "digital-ki",
@@ -10,35 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Selbstgetaktetes Anhören eines fachlichen Podcasts oder Hörbeitrags (auch asynchron) mit Leitfragen oder Sketchnote-Protokoll.",
-  "alternativname": [
-    "Hörverstehen",
-    "Audio-Input"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 10,
-  "dauerMax": 25,
-  "problem": "Auditive Fachbeiträge bieten aktuelle Perspektiven und entlasten von reiner Textlektüre, verlangen aber aktives Zuhören.",
-  "durchfuehrung": [
-    "Hörfokus (z. B. 3 Kernaussagen + 1 offene Frage) vorgeben",
-    "Individuelles oder gemeinsames Hören mit Pausenfunktion",
-    "Gehörte Argumente kurz schriftlich oder im Tandem sichern"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "technik": "t-einzeln",
-  "internet": true,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "erwerb",
     "orientierung"
@@ -64,14 +45,6 @@
     "udl",
     "diff-tempo"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -87,6 +60,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "fakten",
@@ -100,9 +81,35 @@
     "geblockt",
     "massiert"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 25,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-einzeln",
+  "internet": true,
+  "problem": "Auditive Fachbeiträge bieten aktuelle Perspektiven und entlasten von reiner Textlektüre, verlangen aber aktives Zuhören.",
+  "durchfuehrung": [
+    "Hörfokus (z. B. 3 Kernaussagen + 1 offene Frage) vorgeben",
+    "Individuelles oder gemeinsames Hören mit Pausenfunktion",
+    "Gehörte Argumente kurz schriftlich oder im Tandem sichern"
   ],
   "kernkomponente": [
     {
@@ -110,10 +117,15 @@
       "name": "Strukturierter Hör- und Sicherungsauftrag"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Flüchtiges Zuhören nebenbei ohne eigene Notizen"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",

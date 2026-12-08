@@ -1,10 +1,10 @@
 {
-  "status": "entwurf",
   "kennung": "fuenf-finger-feedback",
   "name": "Fünf-Finger-Feedback",
   "alternativname": [
     "Handfeedback"
   ],
+  "status": "entwurf",
   "kurzbeschreibung": "Lernende geben Rückmeldung zu Stunde, Einheit oder Zusammenarbeit entlang der fünf Finger: Das war super, darauf möchte ich hinweisen, das hat mir nicht gefallen, das nehme ich mit, das kam zu kurz.",
   "piktogramm": "feedback",
   "ansatz": [
@@ -14,15 +14,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Bastian, J., Combe, A. & Langer, R. (2003): Feedback-Methoden. Erprobte Konzepte, evaluierte Erfahrungen. Beltz",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Röhl, S. (2021): Effects of Student Feedback on Teaching and Classes: An Overview and Meta-Analysis of Intervention Studies. In: Rollett, W., Bijlsma, H. & Röhl, S. (Hrsg.): Student Feedback on Teaching in Schools. Springer",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-2"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -49,10 +43,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -71,14 +61,60 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "metakognitiv",
     "einstellungen",
     "afb2"
   ],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das spielerische Fünf-Finger-Feedback richtet sich an Schulklassen und wirkt in Hochschule und Erwachsenenbildung unangemessen.",
+      "grundlage": "S"
+    }
+  },
+  "einsatzposition": [
+    "abschluss"
+  ],
+  "schulgepraegt": true,
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 3,
+  "gruppeMax": 35,
+  "vorbereitungMin": 2,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Offene Rückmeldefragen liefern oft nur pauschales Lob oder pauschale Kritik; es fehlt eine einfache Struktur für eine ausgewogene, begründete Rückmeldung.",
+  "durchfuehrung": [
+    "Bedeutung der Finger zeigen: Daumen (das war super), Zeigefinger (darauf möchte ich hinweisen), Mittelfinger (das hat mir nicht gefallen), Ringfinger (das nehme ich mit), kleiner Finger (das kam zu kurz)",
+    "Gegenstand der Rückmeldung nennen: Stunde, Einheit, Projekt oder Zusammenarbeit",
+    "Alle notieren zu jedem Finger einen Satz, etwa in einen Handumriss, oder überlegen ihn still",
+    "Blätter einsammeln oder einige Rückmeldungen je Finger im Plenum hören, ohne sie zu kommentieren",
+    "Die Lehrkraft fasst Muster zusammen und nennt, was sie daraus ändert oder beibehält"
   ],
   "kernkomponente": [
     {
@@ -94,31 +130,14 @@
       "name": "Die Lehrkraft wertet aus und benennt eine Konsequenz"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 15,
-  "problem": "Offene Rückmeldefragen liefern oft nur pauschales Lob oder pauschale Kritik; es fehlt eine einfache Struktur für eine ausgewogene, begründete Rückmeldung.",
-  "durchfuehrung": [
-    "Bedeutung der Finger zeigen: Daumen (das war super), Zeigefinger (darauf möchte ich hinweisen), Mittelfinger (das hat mir nicht gefallen), Ringfinger (das nehme ich mit), kleiner Finger (das kam zu kurz)",
-    "Gegenstand der Rückmeldung nennen: Stunde, Einheit, Projekt oder Zusammenarbeit",
-    "Alle notieren zu jedem Finger einen Satz, etwa in einen Handumriss, oder überlegen ihn still",
-    "Blätter einsammeln oder einige Rückmeldungen je Finger im Plenum hören, ohne sie zu kommentieren",
-    "Die Lehrkraft fasst Muster zusammen und nennt, was sie daraus ändert oder beibehält"
-  ],
   "material": [
     "Vorlage mit Handumriss oder eigene Hand auf Papier umfahren",
     "Stifte"
   ],
-  "gruppeMin": 3,
-  "gruppeMax": 35,
-  "vorbereitungMin": 2,
   "variante": [
     "Mündlich reihum mit einem frei gewählten Finger",
     "Anonym auf Blättern oder digital in einem Formular",
     "Als Rückmeldung an eine Gruppe nach einer Präsentation"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-3",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-2"
   ],
   "hinweis": "Die Zuordnung der Finger variiert in der Praxis leicht; in der Klasse eine Fassung beibehalten. Abgrenzung: Die Fingerabfrage (Fist-to-Five) der Ampelabfrage misst Zustimmung auf einer Skala von null bis fünf Fingern, das Zielscheiben-Feedback bewertet vorgegebene Kriterien mit Punkten; hier entstehen fünf frei formulierte Aussagen.",
   "qualitaetsrisiko": [
@@ -143,21 +162,18 @@
       "umstritten": "Kleine und heterogene Effekte; untersucht wurden meist Fragebögen, nicht offene Kurzformate."
     }
   ],
+  "quellen": [
+    {
+      "titel": "Bastian, J., Combe, A. & Langer, R. (2003): Feedback-Methoden. Erprobte Konzepte, evaluierte Erfahrungen. Beltz",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Röhl, S. (2021): Effects of Student Feedback on Teaching and Classes: An Overview and Meta-Analysis of Intervention Studies. In: Rollett, W., Bijlsma, H. & Röhl, S. (Hrsg.): Student Feedback on Teaching in Schools. Springer",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.76,
     "y": 1.1
-  },
-  "technik": "t-keine",
-  "internet": false,
-  "sequenz": [],
-  "ungeeignetBeiStufe": [
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Das spielerische Fünf-Finger-Feedback richtet sich an Schulklassen und wirkt in Hochschule und Erwachsenenbildung unangemessen.",
-      "grundlage": "S"
-    }
   }
 }

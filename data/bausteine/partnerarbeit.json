@@ -1,7 +1,12 @@
 {
   "kennung": "partnerarbeit",
   "name": "Strukturierte Partnerarbeit",
+  "alternativname": [
+    "Tandemarbeit",
+    "Zweierarbeit"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Zwei Lernende lösen eine klar umrissene Aufgabe gemeinsam, vergleichen Lösungswege und prüfen sich gegenseitig.",
   "piktogramm": "kooperativ",
   "ansatz": [
     "kooperativ"
@@ -9,37 +14,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Zwei Lernende lösen eine klar umrissene Aufgabe gemeinsam, vergleichen Lösungswege und prüfen sich gegenseitig.",
-  "alternativname": [
-    "Tandemarbeit",
-    "Zweierarbeit"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 20,
-  "problem": "Alle Lernenden sollen gleichzeitig aktiv sprechen, vergleichen und Rückmeldung erhalten.",
-  "durchfuehrung": [
-    "Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen",
-    "Beide bearbeiten oder prüfen abwechselnd die Aufgabe",
-    "Unterschiede begründen und Lösung abgleichen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 40,
-  "teamMin": 2,
-  "teamMax": 2,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "verstehen",
     "konsolidierung"
@@ -63,14 +42,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner"
   ],
@@ -85,10 +56,50 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 20,
+  "gruppeMin": 2,
+  "gruppeMax": 40,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 5,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Alle Lernenden sollen gleichzeitig aktiv sprechen, vergleichen und Rückmeldung erhalten.",
+  "durchfuehrung": [
+    "Auftrag und Wechselregel (z. B. Coach & Löser) klar benennen",
+    "Beide bearbeiten oder prüfen abwechselnd die Aufgabe",
+    "Unterschiede begründen und Lösung abgleichen"
   ],
   "kernkomponente": [
     {
@@ -100,10 +111,15 @@
       "name": "Wechselseitiges Begründen statt bloßem Abschreiben"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Dominanz einer Person bei unstrukturierter Aufgabe"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -124,16 +140,5 @@
   "plot": {
     "x": 0.54,
     "y": 2.52
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

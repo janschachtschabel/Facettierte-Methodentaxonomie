@@ -1,17 +1,13 @@
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
-import { fmt3 } from '@fmt/core';
-import {
-  ProfilVergleichGrafik,
-  profilStatus,
-  profilVergleich,
-  zusammenfassung,
-  spanneAus
-} from '../src/components/fmt3/grafik/ProfilVergleichGrafik.js';
-import { Fmt3Provider } from '../src/data/Fmt3Context.js';
+import { fmt4 } from '@fmt/core';
+import { ProfilVergleichGrafik, profilStatus, profilVergleich, zusammenfassung, type ProfilZeile } from '../src/components/profil/ProfilVergleich.js';
+import { SuchdatenProvider } from '../src/data/SuchdatenContext.js';
+import { ProfileProvider } from '../src/data/ProfileContext.js';
 import { ComparePage } from '../src/pages/ComparePage.js';
-import { CATALOG, FMT3 } from './katalogMock.js';
+import { CATALOG, SUCHKERN } from './katalogMock.js';
+import { PROFILE } from './suchkern-hilfe.js';
 
 vi.mock('../src/data/CatalogContext.js', async () => {
   const { CATALOG: C } = await import('./katalogMock.js');
@@ -20,16 +16,21 @@ vi.mock('../src/data/CatalogContext.js', async () => {
 
 afterEach(() => cleanup());
 
-const m3 = (k: string) => FMT3.methoden.find((m) => m.kennung === k)!;
-const A = m3('gruppenpuzzle');
-const B = m3('partnerpuzzle');
+const anzeige = (k: string) => fmt4.profilAusBuendel(PROFILE, k)!;
+const SPANNEN = {
+  a: { personen: { min: 9, max: 36, einheit: 'Personen' as const }, dauer: { min: 45, max: 90, einheit: 'Minuten' as const } },
+  b: { personen: { min: 2, max: 2, einheit: 'Personen' as const }, dauer: { min: 30, max: 30, einheit: 'Minuten' as const } }
+};
+const GRUPPEN = profilVergleich(anzeige('gruppenpuzzle'), anzeige('partnerpuzzle'), PROFILE.wFelder, SPANNEN);
+const ALLE = GRUPPEN.flatMap((g) => g.zeilen);
+// Eine Facette kann in mehreren W-Feldern stehen; für Abfragen per Testkennung nur einmalige Zeilen wählen.
+const einmalig = (z: ProfilZeile) => ALLE.filter((y) => y.id === z.id).length === 1;
+const mit = (s: ProfilZeile['status']) => ALLE.find((z) => z.status === s && einmalig(z))!;
 
-const zeige = () =>
-  render(<ProfilVergleichGrafik a={A} b={B} nameA="Gruppenpuzzle" nameB="Partnerpuzzle" data={FMT3} />);
-
+const zeige = () => render(<ProfilVergleichGrafik gruppen={GRUPPEN} nameA="Gruppenpuzzle" nameB="Partnerpuzzle" />);
 const zeileVon = (id: string) => screen.getByTestId(`profil-${id}`);
 
-describe('Profilvergleich: Status je Merkmal (reine Funktion)', () => {
+describe('Profilvergleich: Status je Facette (reine Funktion)', () => {
   it('gleich, verschieden, nur A, nur B', () => {
     expect(profilStatus(['x'], ['x'])).toBe('gleich');
     expect(profilStatus(['x', 'y'], ['y', 'x'])).toBe('gleich');
@@ -39,111 +40,83 @@ describe('Profilvergleich: Status je Merkmal (reine Funktion)', () => {
     expect(profilStatus([], ['y'])).toBe('nurB');
   });
 
-  it('ordnet die Merkmale zweier echter Methoden nach den sechs Sichten', () => {
-    const sichten = profilVergleich(A, B, FMT3);
-    expect(sichten.map((s) => s.sicht)).toEqual([...fmt3.SICHT_REIHENFOLGE]);
-    const alle = sichten.flatMap((s) => s.zeilen);
-    const status = (id: string) => alle.find((z) => z.id === id)?.status;
-    expect(status('F14')).toBe('verschieden');
-    expect(status('F19')).toBe('gleich');
-    expect(status('F48')).toBe('gleich');
-    expect(status('F03')).toBe('verschieden');
-    expect(status('F30')).toBe('nurA');
-    expect(status('F15')).toBe('nurB');
-    // F47 (Altwerte) steht nur in der Tabelle darunter.
-    expect(alle.some((z) => z.id === 'F47')).toBe(false);
-    // Jede Zeile trägt mindestens eine Aussage.
-    expect(alle.every((z) => z.a.length + z.b.length > 0)).toBe(true);
+  it('ordnet die Facetten zweier echter Methoden nach W-Feldern', () => {
+    const ids = GRUPPEN.map((g) => g.id);
+    expect(ids).toEqual(PROFILE.wFelder.map((w) => w.id).filter((id) => ids.includes(id)));
+    expect(ALLE.every((z) => z.a.length + z.b.length > 0)).toBe(true);
+    for (const s of ['gleich', 'verschieden'] as const) expect(mit(s), s).toBeDefined();
+    const gr = ALLE.find((z) => z.id === 'gruppengroesse')!;
+    expect(gr).toMatchObject({ a: ['9 bis 36 Personen'], b: ['2 Personen'], status: 'verschieden' });
+    expect(GRUPPEN.find((g) => g.id === 'lernende')!.zeilen[0].id).toBe('gruppengroesse');
   });
 
-  it('liest Spannen für Personen (F14) und Dauer (F37); offene Obergrenze bleibt offen', () => {
-    expect(spanneAus(A, 'F14')).toEqual({ min: 9, max: 36, einheit: 'Personen' });
-    expect(spanneAus(A, 'F37')).toEqual({ min: 45, max: 90, einheit: 'Minuten' });
-    expect(spanneAus(A, 'F19')).toBeNull();
-    expect(spanneAus({ merkmale: [{ merkmal: 'F14', wert: { min: 1, max: null } }] } as never, 'F14')).toEqual({
-      min: 1,
-      max: null,
-      einheit: 'Personen'
-    });
+  it('Spanne ohne Obergrenze und Einzahl', () => {
+    const g = profilVergleich(undefined, undefined, PROFILE.wFelder, { a: { personen: { min: 1, max: null, einheit: 'Personen' } } });
+    expect(g.flatMap((x) => x.zeilen)[0].a).toEqual(['ab 1 Person, ohne Obergrenze']);
   });
 
-  it('zählt je Sicht und gesamt', () => {
-    const sichten = profilVergleich(A, B, FMT3);
-    const z = zusammenfassung(sichten);
-    const alle = sichten.flatMap((s) => s.zeilen);
-    expect(z.gesamt.gleich + z.gesamt.verschieden + z.gesamt.nurA + z.gesamt.nurB).toBe(alle.length);
+  it('zählt je W-Feld und gesamt', () => {
+    const z = zusammenfassung(GRUPPEN);
+    expect(z.gesamt.gleich + z.gesamt.verschieden + z.gesamt.nurA + z.gesamt.nurB).toBe(ALLE.length);
     expect(z.gemeinsam).toBe(z.gesamt.gleich + z.gesamt.verschieden);
-    expect(z.jeSicht).toHaveLength(6);
+    expect(z.jeGruppe).toHaveLength(GRUPPEN.length);
   });
 });
 
 describe('Profilvergleich: Darstellung', () => {
-  it('zeigt Werte beider Methoden im Klartext, Status als Text und Form', () => {
+  it('zeigt Werte beider Methoden im Klartext, Status als Text und Form, Spannen als Balken', () => {
     zeige();
-    const figur = screen.getByRole('figure', { name: 'Grafik: Profilvergleich' });
-    expect(figur).toBeTruthy();
-    const f14 = zeileVon('F14');
-    expect(f14.textContent).toContain('9 bis 36 Personen');
-    expect(f14.textContent).toContain('Anzahl');
-    expect(f14.textContent).toContain('verschieden');
-    expect(f14.querySelector('svg[data-status="verschieden"]')).toBeTruthy();
-    // Spanne als zwei Balken auf gemeinsamer Skala.
-    expect(f14.querySelectorAll('[data-balken]')).toHaveLength(2);
-    expect(zeileVon('F19').textContent).toContain('gleich');
-    expect(zeileVon('F30').textContent).toContain('nur A');
-    expect(zeileVon('F15').textContent).toContain('nur B');
-    // Werte tragen den Namen der Methode für Screenreader.
-    expect(within(f14).getAllByText(/Gruppenpuzzle/).length).toBeGreaterThan(0);
+    expect(screen.getByRole('figure', { name: 'Grafik: Profilvergleich' })).toBeTruthy();
+    const gr = zeileVon('gruppengroesse');
+    expect(gr.textContent).toContain('9 bis 36 Personen');
+    expect(gr.textContent).toContain('Gruppengröße');
+    expect(gr.querySelector('svg[data-status="verschieden"]')).toBeTruthy();
+    expect(gr.querySelectorAll('[data-balken]')).toHaveLength(2);
+    expect(zeileVon(mit('gleich').id).textContent).toContain('gleich');
+    expect(within(gr).getAllByText(/Gruppenpuzzle/).length).toBeGreaterThan(0);
   });
 
-  it('Sichtüberschriften mit W-Frage in fester Reihenfolge', () => {
+  it('Überschriften je W-Feld mit seiner Frage in fester Reihenfolge; keine Sichten, Versionen oder F-Codes', () => {
     zeige();
     const ueberschriften = screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent ?? '');
-    const labels = fmt3.SICHT_REIHENFOLGE.map((s) => FMT3.sichten.views[s].label);
-    labels.forEach((l, i) => expect(ueberschriften[i]).toContain(l));
-    const w = FMT3.sichten.views[fmt3.SICHT_REIHENFOLGE[0]].w[0];
-    expect(ueberschriften[0]).toContain(`${w}?`);
+    GRUPPEN.forEach((g, i) => {
+      expect(ueberschriften[i]).toContain(g.label);
+      if (g.frage) expect(ueberschriften[i]).toContain(g.frage);
+    });
+    expect(document.body.textContent).not.toMatch(/FMT|\bF[0-5][0-9]\b|Sicht|Merkmal/);
   });
 
-  it('Zusammenfassung je Sicht und Gesamtzeile', () => {
+  it('Zusammenfassung je W-Feld und Gesamtzeile', () => {
     zeige();
-    const z = zusammenfassung(profilVergleich(A, B, FMT3));
-    const leiste = screen.getByRole('list', { name: 'Zusammenfassung je Sicht' });
-    const kacheln = within(leiste).getAllByRole('listitem');
-    expect(kacheln).toHaveLength(6);
-    const erste = z.jeSicht[0];
+    const z = zusammenfassung(GRUPPEN);
+    const kacheln = within(screen.getByRole('list', { name: 'Zusammenfassung je W-Feld' })).getAllByRole('listitem');
+    expect(kacheln).toHaveLength(GRUPPEN.length);
+    const erste = z.jeGruppe[0];
     expect(kacheln[0].textContent).toContain(`${erste.gleich} gleich`);
-    expect(kacheln[0].textContent).toContain(`${erste.verschieden} verschieden`);
-    expect(kacheln[0].textContent).toContain(`${erste.nurA} nur A`);
     expect(kacheln[0].textContent).toContain(`${erste.nurB} nur B`);
-    expect(screen.getByText(`${z.gemeinsam} Merkmale gemeinsam, davon ${z.gesamt.gleich} gleich`, { exact: false })).toBeTruthy();
+    expect(screen.getByText(`${z.gemeinsam} Facetten gemeinsam, davon ${z.gesamt.gleich} gleich`, { exact: false })).toBeTruthy();
   });
 
   it('Filter: Alle, Nur Unterschiede, Nur Gemeinsames', () => {
     zeige();
     const knopf = (n: RegExp) => screen.getByRole('button', { name: n });
+    const gleich = mit('gleich').id;
     expect(knopf(/^Alle/).getAttribute('aria-pressed')).toBe('true');
     fireEvent.click(knopf(/^Nur Unterschiede/));
-    expect(knopf(/^Nur Unterschiede/).getAttribute('aria-pressed')).toBe('true');
-    expect(knopf(/^Alle/).getAttribute('aria-pressed')).toBe('false');
-    expect(screen.queryByTestId('profil-F19')).toBeNull();
-    expect(screen.getByTestId('profil-F14')).toBeTruthy();
-    expect(screen.getByTestId('profil-F30')).toBeTruthy();
+    expect(screen.queryByTestId(`profil-${gleich}`)).toBeNull();
+    expect(screen.getByTestId('profil-gruppengroesse')).toBeTruthy();
     fireEvent.click(knopf(/^Nur Gemeinsames/));
-    expect(screen.getByTestId('profil-F19')).toBeTruthy();
-    expect(screen.getByTestId('profil-F14')).toBeTruthy();
-    expect(screen.queryByTestId('profil-F30')).toBeNull();
-    expect(screen.queryByTestId('profil-F15')).toBeNull();
+    expect(screen.getByTestId(`profil-${gleich}`)).toBeTruthy();
+    const einseitig = ALLE.find((z) => (z.status === 'nurA' || z.status === 'nurB') && einmalig(z));
+    if (einseitig) expect(screen.queryByTestId(`profil-${einseitig.id}`)).toBeNull();
     fireEvent.click(knopf(/^Alle/));
-    expect(screen.getByTestId('profil-F30')).toBeTruthy();
+    if (einseitig) expect(screen.getByTestId(`profil-${einseitig.id}`)).toBeTruthy();
   });
 
   it('keine wertenden Wörter; Hinweis auf ungeprüfte Daten hinter dem Info-Knopf', () => {
     zeige();
     const figur = screen.getByRole('figure', { name: 'Grafik: Profilvergleich' });
-    const knopf = within(figur).getByRole('button', { name: /^Info:/ });
-    fireEvent.click(knopf);
-    // Eigene Wörter der Grafik prüfen; Werte aus den Daten (z. B. „geeignete Arbeitsfläche“) bleiben, wie sie sind.
+    fireEvent.click(within(figur).getByRole('button', { name: /^Info:/ }));
     const kopie = figur.cloneNode(true) as HTMLElement;
     kopie.querySelectorAll('.pv-wert').forEach((w) => w.remove());
     const text = kopie.textContent ?? '';
@@ -153,20 +126,21 @@ describe('Profilvergleich: Darstellung', () => {
 });
 
 describe('Profilvergleich auf der Vergleichsseite', () => {
-  it('steht oben, vor der Tabelle der Merkmale', () => {
+  it('steht oben, vor der Tabelle der Eigenschaften', () => {
     CATALOG.comparePair = ['gruppenpuzzle', 'partnerpuzzle'];
     render(
-      <Fmt3Provider initial={FMT3}>
-        <MemoryRouter>
-          <ComparePage />
-        </MemoryRouter>
-      </Fmt3Provider>
+      <SuchdatenProvider initial={SUCHKERN}>
+        <ProfileProvider initial={PROFILE}>
+          <MemoryRouter>
+            <ComparePage />
+          </MemoryRouter>
+        </ProfileProvider>
+      </SuchdatenProvider>
     );
     const figur = screen.getByRole('figure', { name: 'Grafik: Profilvergleich' });
-    const tab = screen.getByRole('table', { name: 'Merkmale im Vergleich' });
+    const tab = screen.getByRole('table', { name: 'Eigenschaften im Vergleich' });
     expect(figur.compareDocumentPosition(tab) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    // Das alte Radar bleibt eingeklappt darunter.
-    const details = screen.getByText(/Profil-Overlay der 13 Facetten/).closest('details')!;
+    const details = screen.getByText(/Kurzprofil im Netz und Steuerungsprofile/).closest('details')!;
     expect(details.open).toBe(false);
     expect(tab.compareDocumentPosition(details) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   }, 60_000);

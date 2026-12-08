@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { CatalogProvider } from './data/CatalogContext.js';
-import { Fmt3Provider } from './data/Fmt3Context.js';
+import { SuchdatenProvider } from './data/SuchdatenContext.js';
+import { ProfileProvider } from './data/ProfileContext.js';
 import { Layout } from './components/Layout.js';
 import { CatalogPage } from './pages/CatalogPage.js';
 import { MethodDetailPage } from './pages/MethodDetailPage.js';
@@ -16,25 +17,27 @@ import { NutzungsbedingungenPage } from './pages/NutzungsbedingungenPage.js';
 export function App() {
   return (
     <CatalogProvider>
-      <Fmt3Provider>
-      <BrowserRouter>
-        <Layout>
-          <Routes>
-            <Route path="/" element={<CatalogPage />} />
-            <Route path="/methoden/:kennung" element={<MethodDetailPage />} />
-            <Route path="/vergleich" element={<ComparePage />} />
-            <Route path="/planer" element={<PlannerPage />} />
-            <Route path="/differenzierung" element={<DifferentiationPage />} />
-            <Route path="/matrix" element={<DifferentiationPage />} />
-            <Route path="/systematik" element={<SystematikPage />} />
-            <Route path="/api-mcp" element={<ApiMcpPage />} />
-            <Route path="/impressum" element={<ImpressumPage />} />
-            <Route path="/datenschutz" element={<DatenschutzPage />} />
-            <Route path="/nutzungsbedingungen" element={<NutzungsbedingungenPage />} />
-          </Routes>
-        </Layout>
-      </BrowserRouter>
-      </Fmt3Provider>
+      <SuchdatenProvider>
+        <ProfileProvider>
+          <BrowserRouter>
+            <Layout>
+              <Routes>
+                <Route path="/" element={<CatalogPage />} />
+                <Route path="/methoden/:kennung" element={<MethodDetailPage />} />
+                <Route path="/vergleich" element={<ComparePage />} />
+                <Route path="/planer" element={<PlannerPage />} />
+                <Route path="/differenzierung" element={<DifferentiationPage />} />
+                <Route path="/matrix" element={<DifferentiationPage />} />
+                <Route path="/systematik" element={<SystematikPage />} />
+                <Route path="/api-mcp" element={<ApiMcpPage />} />
+                <Route path="/impressum" element={<ImpressumPage />} />
+                <Route path="/datenschutz" element={<DatenschutzPage />} />
+                <Route path="/nutzungsbedingungen" element={<NutzungsbedingungenPage />} />
+              </Routes>
+            </Layout>
+          </BrowserRouter>
+        </ProfileProvider>
+      </SuchdatenProvider>
     </CatalogProvider>
   );
 }

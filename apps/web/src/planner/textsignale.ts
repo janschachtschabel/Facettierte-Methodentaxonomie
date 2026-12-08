@@ -1,6 +1,6 @@
 import type { MatchRequest } from '@fmt/core';
 
-/** What the server reads from a text beyond the core (POST /api/v1/textsignale): verb rules and, when loaded, E5. */
+/** What the server reads from a text beyond the core (POST /api/text-signals): verb rules and, when loaded, E5. */
 export interface Textsignale {
   text: string;
   zielart?: string;
@@ -15,7 +15,7 @@ type Abruf = (url: string, init: RequestInit) => Promise<Pick<Response, 'ok' | '
 export async function holeTextsignale(text: string, fach: string, abruf: Abruf, signal?: AbortSignal): Promise<Textsignale | null> {
   if (!text.trim()) return null;
   try {
-    const res = await abruf('/api/v1/textsignale', {
+    const res = await abruf('/api/text-signals', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
       body: JSON.stringify({ text, ...(fach.trim() ? { fach: fach.trim() } : {}) }),

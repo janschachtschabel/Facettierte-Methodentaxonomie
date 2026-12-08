@@ -1,39 +1,20 @@
 {
   "kennung": "satzmuster-redemittel",
   "name": "Satzmuster und Redemittel",
-  "eintragsart": "hilfe",
-  "kurzbeschreibung": "Eine Karte oder ein Tafelanschrieb gibt Satzanfänge und Wendungen für die Sprachhandlung der Phase vor, etwa beschreiben, begründen oder vergleichen; Lernende nutzen sie beim Sprechen und Schreiben.",
   "alternativname": [
     "Satzanfänge",
     "Satzbausteine",
     "Redemittelkarte"
   ],
+  "eintragsart": "hilfe",
   "status": "entwurf",
+  "kurzbeschreibung": "Eine Karte oder ein Tafelanschrieb gibt Satzanfänge und Wendungen für die Sprachhandlung der Phase vor, etwa beschreiben, begründen oder vergleichen; Lernende nutzen sie beim Sprechen und Schreiben.",
   "piktogramm": "sprache",
   "ansatz": [
     "instruktion"
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "quellen": [
-    {
-      "titel": "Leisen (2013): Handbuch Sprachförderung im Fach",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Prediger & Wessel (2018)",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Wikipedia: Scaffolding",
-      "url": "https://de.wikipedia.org/wiki/Scaffolding",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -60,10 +41,6 @@
     "makro",
     "udl"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "partner",
@@ -83,15 +60,35 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
   "vorbedingung": [],
   "nachbedingung": [],
+  "dauerMin": 5,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende wissen, was sie sagen wollen, finden aber die sprachlichen Mittel zum Beschreiben, Begründen oder Vergleichen im Fach nicht.",
+  "durchfuehrung": [
+    "Sprachhandlung der Aufgabe bestimmen, etwa begründen oder vergleichen",
+    "Drei bis sechs passende Satzanfänge und Wendungen auf Karte oder Tafel geben",
+    "Beim Sprechen und Schreiben auf die Redemittel verweisen",
+    "Redemittel schrittweise wegnehmen, sobald Lernende frei formulieren"
+  ],
   "kernkomponente": [
     {
       "kennung": "sprachhandlung",
@@ -102,23 +99,9 @@
       "name": "Abbau, sobald Lernende frei formulieren"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 45,
-  "problem": "Lernende wissen, was sie sagen wollen, finden aber die sprachlichen Mittel zum Beschreiben, Begründen oder Vergleichen im Fach nicht.",
-  "durchfuehrung": [
-    "Sprachhandlung der Aufgabe bestimmen, etwa begründen oder vergleichen",
-    "Drei bis sechs passende Satzanfänge und Wendungen auf Karte oder Tafel geben",
-    "Beim Sprechen und Schreiben auf die Redemittel verweisen",
-    "Redemittel schrittweise wegnehmen, sobald Lernende frei formulieren"
-  ],
   "material": [
     "Redemittelkarte oder Tafelanschrieb"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Redemittel in zwei Stufen für unterschiedliche Sprachstände"
   ],
@@ -140,6 +123,22 @@
       "befund": "Satzmuster und Wortspeicher sind als einzelne Werkzeuge nicht untersucht, nur als Teil einer Sequenz sprachsensiblen Unterrichts.",
       "quelle": "Höfler et al. 2024",
       "geltung": "Systematisches Review mit 55 Studien; Effektstärken fehlen"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Leisen (2013): Handbuch Sprachförderung im Fach",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Prediger & Wessel (2018)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Wikipedia: Scaffolding",
+      "url": "https://de.wikipedia.org/wiki/Scaffolding",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

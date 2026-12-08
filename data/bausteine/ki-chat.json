@@ -1,12 +1,12 @@
 {
   "kennung": "ki-chat",
   "name": "Ungeführter KI-Chat zur Aufgabenbearbeitung",
-  "kurzbeschreibung": "Kontrast-Baustein: ungeführtes Auslagern von Aufgaben an einen KI-Chatbot als Antwortgeber (erzeugt keinen verlässlichen Lernzustand).",
   "alternativname": [
     "Freie Chatbot-Nutzung",
     "KI als Antwortmaschine"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Kontrast-Baustein: ungeführtes Auslagern von Aufgaben an einen KI-Chatbot als Antwortgeber (erzeugt keinen verlässlichen Lernzustand).",
   "piktogramm": "ki",
   "ansatz": [
     "digital-ki"
@@ -14,16 +14,7 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Bastani et al. (2025): Generative AI without guardrails can harm learning (Preprint / arXiv)",
-      "url": "https://arxiv.org/abs/2407.01850",
-      "quelltyp": "fachliteratur",
-      "lizenz": "CC BY 4.0"
-    }
-  ],
   "reichweite": "r1",
-  "ki": true,
   "lernfunktion": [
     "problemloesen"
   ],
@@ -47,12 +38,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "system",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -66,28 +51,45 @@
   "rolle": [
     "antwortgeber"
   ],
-  "aufgabe": [],
-  "sequenz": [],
+  "feedback": [
+    "system",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr"
+  ],
+  "lernzielniveau": [
+    "analysieren"
+  ],
   "vorbedingung": [],
   "nachbedingung": [],
-  "kernkomponente": [],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die üblichen KI-Werkzeuge sind erst ab 13 Jahren oder mit Einwilligung der Eltern freigegeben; im Grundschulalter fehlen zudem Lese- und Prüffähigkeit für KI-Ausgaben.",
+      "grundlage": "S"
+    }
+  },
   "dauerMin": 5,
   "dauerMax": 30,
-  "problem": "Kein didaktisches Problem: beschreibt eine verbreitete Nutzung, die Lernen ersetzt statt stützt.",
-  "durchfuehrung": [
-    "Aufgabe eingeben",
-    "Antwort übernehmen"
-  ],
-  "material": [
-    "Endgerät",
-    "KI-Chat"
-  ],
   "gruppeMin": 1,
   "gruppeMax": 300,
   "vorbereitungMin": 0,
   "technik": "t-einzeln",
   "internet": true,
-  "kategorie": [],
+  "ki": true,
+  "betreuungshinweis": "Datenschutz (keine personenbezogenen Daten), Altersfreigabe und fachliche Prüfung von KI-Ausgaben sicherstellen.",
+  "problem": "Kein didaktisches Problem: beschreibt eine verbreitete Nutzung, die Lernen ersetzt statt stützt.",
+  "durchfuehrung": [
+    "Aufgabe eingeben",
+    "Antwort übernehmen"
+  ],
+  "kernkomponente": [],
+  "material": [
+    "Endgerät",
+    "KI-Chat"
+  ],
   "hinweis": "Kein didaktisches Muster; erzeugt keinen verlässlichen Lernzustand.",
   "qualitaetsrisiko": [
     "Leistungsillusion",
@@ -101,17 +103,16 @@
       "geltung": "Mathematik, Sekundarstufe, Türkei"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Bastani et al. (2025): Generative AI without guardrails can harm learning (Preprint / arXiv)",
+      "url": "https://arxiv.org/abs/2407.01850",
+      "quelltyp": "fachliteratur",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.1,
     "y": 0.45
-  },
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die üblichen KI-Werkzeuge sind erst ab 13 Jahren oder mit Einwilligung der Eltern freigegeben; im Grundschulalter fehlen zudem Lese- und Prüffähigkeit für KI-Ausgaben.",
-      "grundlage": "S"
-    }
   }
 }

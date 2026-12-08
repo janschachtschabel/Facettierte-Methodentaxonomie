@@ -1,0 +1,311 @@
+{
+ "id": "capabilities",
+ "version": "3.0.0",
+ "label_de": "Kleine Startliste konkreter Fähigkeiten und Ressourcenleistungen",
+ "closure": "extensible",
+ "max_terms_in_this_release": 14,
+ "default_decision_use": "descriptive",
+ "notes_de": "Gemeinsames Begriffsregister mit strikt getrennten zulässigen Trägern für Personenfähigkeiten und Ressourcenleistungen. Ein Mensch kann zugleich eine Ressource bereitstellen; deren Angebot ist trotzdem keine Eigenschaft eines Gegenstands, der menschlich versteht.",
+ "terms": [
+  {
+   "id": "cap.read_content",
+   "pref_label_de": "Schriftlichen Inhalt erschließen",
+   "definition_de": "Eine Person kann den bezeichneten schriftlichen Inhalt unter den angegebenen Zugangs- und Hilfebedingungen erschließen.",
+   "counterexample_de": "Eine Altersstufe wird als sicherer individueller Lesebefund behandelt.",
+   "aliases": [
+    {
+     "label_de": "liest",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Textanspruch, Sprache und Unterstützung begrenzen die Geltung; kein globaler Lese-Score.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ],
+   "permitted_holder_kinds": [
+    "human_actor",
+    "human_participant_set"
+   ],
+   "permitted_attribute_ids": [
+    "F15"
+   ]
+  },
+  {
+   "id": "cap.create_text",
+   "pref_label_de": "Eigenen sprachlichen Text formulieren",
+   "definition_de": "Eine Person kann unter benannten Bedingungen einen eigenen sprachlichen Text formulieren.",
+   "counterexample_de": "Eine fremdgenerierte Antwort als selbst formulierten Text zählen.",
+   "aliases": [
+    {
+     "label_de": "schreibt",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Eigenständige Formulierung, Handschrift und Bedienung einer Eingabehilfe sind verschieden.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ],
+   "permitted_holder_kinds": [
+    "human_actor",
+    "human_participant_set"
+   ],
+   "permitted_attribute_ids": [
+    "F15"
+   ]
+  },
+  {
+   "id": "cap.spoken_instruction",
+   "pref_label_de": "Gesprochene Anweisung erschließen",
+   "definition_de": "Eine Person kann die bezeichnete gesprochene Anweisung unter den gegebenen Bedingungen verstehen.",
+   "counterexample_de": "Gehörlose Person ohne konkrete Prüfung pauschal als unfähig zur Zielhandlung einstufen.",
+   "aliases": [
+    {
+     "label_de": "mündliche Anweisung verstehen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Kanal und angebotene alternative Darstellung beachten; keine Diagnose ersetzen.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ],
+   "permitted_holder_kinds": [
+    "human_actor",
+    "human_participant_set"
+   ],
+   "permitted_attribute_ids": [
+    "F15"
+   ]
+  },
+  {
+   "id": "cap.relocate",
+   "pref_label_de": "Eigenen Ort wechseln",
+   "definition_de": "Eine Person kann den konkret benötigten Ortswechsel unter den benannten Bedingungen durchführen.",
+   "counterexample_de": "Benötigte Bewegung allein aus einem Raumtyp oder Fach ableiten.",
+   "aliases": [
+    {
+     "label_de": "sich bewegen",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Bewegungsumfang und vorhandene Hilfen konkretisieren.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ],
+   "permitted_holder_kinds": [
+    "human_actor",
+    "human_participant_set"
+   ],
+   "permitted_attribute_ids": [
+    "F15"
+   ]
+  },
+  {
+   "id": "cap.visual_output",
+   "pref_label_de": "Visuelle Information bereitstellen",
+   "definition_de": "Eine Ressource kann die für die Aufgabe benötigte visuelle Darstellung bereitstellen.",
+   "counterexample_de": "Ein vorhandenes ausgeschaltetes oder unzugängliches Display als nutzbare Darstellung zählen.",
+   "aliases": [
+    {
+     "label_de": "Anzeige",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Technische Leistung ist kein bestätigter individueller Zugang.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ],
+   "permitted_holder_kinds": [
+    "resource"
+   ],
+   "permitted_attribute_ids": [
+    "F40"
+   ]
+  },
+  {
+   "id": "cap.audio_output",
+   "pref_label_de": "Akustische Information bereitstellen",
+   "definition_de": "Eine Ressource kann die benötigte akustische Darstellung bereitstellen.",
+   "counterexample_de": "Lautsprecher ohne verfügbaren Inhalt oder zulässige Nutzung als vollständigen Zugang behandeln.",
+   "aliases": [
+    {
+     "label_de": "Audioausgabe",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Verfügbarkeit, Lautstärkeumgebung und individuelle Zugriffsmöglichkeit bleiben gesondert.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ],
+   "permitted_holder_kinds": [
+    "resource"
+   ],
+   "permitted_attribute_ids": [
+    "F40"
+   ]
+  },
+  {
+   "id": "cap.work_surface",
+   "pref_label_de": "Geeignete Arbeitsfläche bereitstellen",
+   "definition_de": "Eine Ressource bietet eine für die bezeichnete Tätigkeit passende nutzbare Fläche.",
+   "counterexample_de": "Jeder Raumtyp wird automatisch als für alle Schreib- oder Montageaufgaben geeignet behandelt.",
+   "aliases": [
+    {
+     "label_de": "Schreibplatz",
+     "type": "legacy",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Kapazität und konkrete Tätigkeit zählen; nicht jede Oberfläche erfüllt jeden Bedarf.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ],
+   "permitted_holder_kinds": [
+    "resource"
+   ],
+   "permitted_attribute_ids": [
+    "F40"
+   ]
+  },
+  {
+   "id": "cap.guidance",
+   "pref_label_de": "Gebundene Anleitung bereitstellen",
+   "definition_de": "Eine qualifizierte oder im Auftrag akzeptierte Person kann die bezeichnete Anleitung in der benötigten Zeit anbieten.",
+   "counterexample_de": "Eine Lehrkraft ist gleichzeitig für zwei unvereinbare Tätigkeiten eingeplant.",
+   "aliases": [
+    {
+     "label_de": "Betreuung",
+     "type": "near",
+     "automatic_label_normalization": false
+    }
+   ],
+   "distinctions_de": "Die Fähigkeit ersetzt weder freie Kapazität noch eine konkrete Reservierung.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "architecture"
+   ],
+   "permitted_holder_kinds": [
+    "resource"
+   ],
+   "permitted_attribute_ids": [
+    "F40"
+   ]
+  },
+  {
+   "id": "cap.standing_surface",
+   "pref_label_de": "Stellfläche bereitstellen",
+   "definition_de": "Eine Ressource bietet eine für den benannten Gebrauch geeignete Stellfläche; Menge und Zeit gehören zu Kapazität, Termin und Ressourcenbindung.",
+   "counterexample_de": "Der Raumname garantiert weder freie Fläche noch Zugang.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ],
+   "permitted_holder_kinds": [
+    "resource"
+   ],
+   "permitted_attribute_ids": [
+    "F40"
+   ]
+  },
+  {
+   "id": "cap.movement_space",
+   "pref_label_de": "Bewegungsfläche bereitstellen",
+   "definition_de": "Eine Ressource bietet für die konkret beschriebene Bewegung nutzbaren Raum.",
+   "counterexample_de": "Vorhandene Fläche bestätigt keine sichere Durchführung.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ],
+   "permitted_holder_kinds": [
+    "resource"
+   ],
+   "permitted_attribute_ids": [
+    "F40"
+   ]
+  },
+  {
+   "id": "cap.digital_execution",
+   "pref_label_de": "Digitale Bearbeitung bereitstellen",
+   "definition_de": "Eine Ressource ermöglicht die konkret bezeichnete digitale Aufgabe bei benanntem Betriebszustand.",
+   "counterexample_de": "Ein Gerät ist nicht automatisch geeignet, verfügbar oder vernetzt.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ],
+   "permitted_holder_kinds": [
+    "resource"
+   ],
+   "permitted_attribute_ids": [
+    "F40"
+   ]
+  },
+  {
+   "id": "cap.network_access",
+   "pref_label_de": "Netzzugang bereitstellen",
+   "definition_de": "Eine Ressource ermöglicht den benannten Netzzugriff für den betrachteten Ort und Zeitraum.",
+   "counterexample_de": "Internet in der Schule bestätigt keinen Zugang zu Hause.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ],
+   "permitted_holder_kinds": [
+    "resource"
+   ],
+   "permitted_attribute_ids": [
+    "F40"
+   ]
+  },
+  {
+   "id": "cap.hear_spoken",
+   "pref_label_de": "Gesprochenes akustisch wahrnehmen",
+   "definition_de": "Eine Person kann das konkret bezeichnete Sprachsignal unter den genannten Bedingungen wahrnehmen; Sprachverstehen bleibt davon verschieden.",
+   "counterexample_de": "Akustische Wahrnehmung bestätigt kein Verstehen oder Lernen.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ],
+   "permitted_holder_kinds": [
+    "human_actor",
+    "human_participant_set"
+   ],
+   "permitted_attribute_ids": [
+    "F15"
+   ]
+  },
+  {
+   "id": "cap.see_visual",
+   "pref_label_de": "Visuelle Darstellung wahrnehmen",
+   "definition_de": "Eine Person kann die bezeichnete visuelle Darstellung unter den genannten Bedingungen wahrnehmen; Erschließen und Hilfen separat.",
+   "counterexample_de": "Ein Diagnose- oder Alterslabel entscheidet den Zugang nicht.",
+   "aliases": [],
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "feedback_audit_2026_11_29"
+   ],
+   "permitted_holder_kinds": [
+    "human_actor",
+    "human_participant_set"
+   ],
+   "permitted_attribute_ids": [
+    "F15"
+   ]
+  }
+ ]
+}

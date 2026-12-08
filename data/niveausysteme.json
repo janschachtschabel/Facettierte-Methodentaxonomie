@@ -1,0 +1,201 @@
+{
+  "titel": "Niveausysteme, gemeinsames 3-Stufen-Anspruchsband und Handlungs-Plausibilität",
+  "stand": "2026-12-06",
+  "review": "unreviewed",
+  "hinweis": "Alle Zuordnungen zwischen Systemen und zum Anspruchsband sind Setzungen (K-3, nicht von Fachpersonen geprüft). GER, DQR, affektiv_krathwohl und dreyfus werden bewusst nicht auf das Anspruchsband abgebildet und bleiben Kontext.",
+  "baender": [
+    { "band": 1, "id": "band-1", "label": "1 · wiedergeben", "beschreibung": "Bekanntes wiedergeben oder nachmachen" },
+    { "band": 2, "id": "band-2", "label": "2 · anwenden", "beschreibung": "Bekanntes in neuem Zusammenhang anwenden, Zusammenhänge herstellen" },
+    { "band": 3, "id": "band-3", "label": "3 · urteilen und gestalten", "beschreibung": "Neues beurteilen, begründen, entwerfen" }
+  ],
+  "systeme": {
+    "bloom_revidiert": {
+      "label": "Bloom revidiert (Anderson & Krathwohl)",
+      "bereich": "kognitiv",
+      "quelle": "Anderson & Krathwohl 2001; Krathwohl 2002",
+      "abbildung": "band",
+      "stufen": {
+        "erinnern": [1],
+        "verstehen": [1, 2],
+        "anwenden": [2],
+        "analysieren": [2, 3],
+        "bewerten": [3],
+        "erschaffen": [3]
+      }
+    },
+    "kmk_afb": {
+      "label": "KMK Anforderungsbereiche (I–III)",
+      "bereich": "kognitiv, schulisch",
+      "quelle": "KMK-Bildungsstandards und EPA",
+      "abbildung": "band",
+      "stufen": {
+        "I": [1],
+        "II": [2],
+        "III": [3]
+      }
+    },
+    "psychomotorisch_dave": {
+      "label": "Psychomotorische Taxonomie (Dave)",
+      "bereich": "psychomotorisch, allgemein",
+      "quelle": "Dave 1970",
+      "abbildung": "band",
+      "stufen": {
+        "imitation": [1],
+        "manipulation": [1],
+        "praezision": [2],
+        "handlungsgliederung": [3],
+        "naturalisierung": [3]
+      }
+    },
+    "psychomotorisch_simpson": {
+      "label": "Psychomotorische Taxonomie (Simpson)",
+      "bereich": "psychomotorisch, berufliche und technische Fertigkeiten",
+      "quelle": "Simpson 1972",
+      "abbildung": "band",
+      "stufen": {
+        "wahrnehmung": [1],
+        "bereitschaft": [1],
+        "gelenkte_ausfuehrung": [1],
+        "mechanismus": [2],
+        "komplexe_ausfuehrung": [2],
+        "anpassung": [3],
+        "neuschoepfung": [3]
+      }
+    },
+    "psychomotorisch_harrow": {
+      "label": "Psychomotorische Taxonomie (Harrow)",
+      "bereich": "Bewegung, Elementar und Sport",
+      "quelle": "Harrow 1972",
+      "abbildung": "band",
+      "stufen": {
+        "reflexbewegungen": [1],
+        "grundbewegungen": [1],
+        "wahrnehmungsfaehigkeiten": [1],
+        "koerperliche_faehigkeiten": [2],
+        "fertige_bewegungen": [2, 3],
+        "ausdrucksbewegung": [3]
+      }
+    },
+    "motorik_meinel_schnabel": {
+      "label": "Motorisches Lernen (Meinel & Schnabel)",
+      "bereich": "Sport, Bewegungslernen",
+      "quelle": "Meinel & Schnabel, Bewegungslehre Sportmotorik",
+      "abbildung": "band",
+      "stufen": {
+        "grobkoordination": [1],
+        "feinkoordination": [2],
+        "stabilisierung_variable_verfuegbarkeit": [3]
+      }
+    },
+    "motorik_fitts_posner": {
+      "label": "Bewegungslernen (Fitts & Posner)",
+      "bereich": "Sport und Berufspraxis",
+      "quelle": "Fitts & Posner 1967",
+      "abbildung": "band",
+      "stufen": {
+        "kognitiv": [1],
+        "assoziativ": [2],
+        "autonom": [3]
+      }
+    },
+    "miller": {
+      "label": "Klinische Kompetenzpyramide (Miller)",
+      "bereich": "Gesundheitsberufe und berufliche Handlung",
+      "quelle": "Miller 1990",
+      "abbildung": "band",
+      "hinweis": "Der Übergang von zeigt_wie zu handelt liegt wesentlich im Aufgabenrahmen (F49: simuliert vs. echt).",
+      "stufen": {
+        "weiss": [1],
+        "weiss_wie": [1],
+        "zeigt_wie": [2],
+        "handelt": [3]
+      }
+    },
+    "solo": {
+      "label": "SOLO-Taxonomie (Biggs & Collis)",
+      "bereich": "Verstehenstiefe",
+      "quelle": "Biggs & Collis 1982",
+      "abbildung": "band",
+      "stufen": {
+        "praestrukturell": [1],
+        "unistrukturell": [1],
+        "multistrukturell": [1],
+        "relational": [2],
+        "erweitert_abstrakt": [3]
+      }
+    },
+    "dreyfus": {
+      "label": "Kompetenzstufenmodell (Dreyfus & Dreyfus)",
+      "bereich": "berufliche Expertise (Stand der Lernenden)",
+      "quelle": "Dreyfus & Dreyfus 1980/1986",
+      "abbildung": "kontext",
+      "hinweis": "Beschreibt Personen/Vorwissen, nicht Aufgaben; wird nicht auf das Anspruchsband abgebildet.",
+      "stufen": {
+        "neuling": [],
+        "fortgeschrittener_anfaenger": [],
+        "kompetent": [],
+        "gewandt": [],
+        "experte": []
+      }
+    },
+    "affektiv_krathwohl": {
+      "label": "Affektive Taxonomie (Krathwohl, Bloom & Masia)",
+      "bereich": "affektiv",
+      "quelle": "Krathwohl, Bloom & Masia 1964",
+      "abbildung": "kontext",
+      "hinweis": "Haltungen werden nicht auf das kognitive/motorische Anspruchsband abgebildet; bleibt Kontext.",
+      "stufen": {
+        "aufnehmen": [],
+        "reagieren": [],
+        "werten": [],
+        "wertordnung_bilden": [],
+        "verinnerlichen": []
+      }
+    },
+    "ger": {
+      "label": "Gemeinsamer europäischer Referenzrahmen für Sprachen (GER)",
+      "bereich": "Sprachen",
+      "quelle": "Europarat 2020",
+      "abbildung": "kontext",
+      "hinweis": "Beschreibt Sprachstand (sprachniveau), nicht Aufgabenanspruch; bleibt Kontext.",
+      "stufen": {
+        "a1": [], "a2": [], "b1": [], "b2": [], "c1": [], "c2": []
+      }
+    },
+    "dqr": {
+      "label": "Deutscher / Europäischer Qualifikationsrahmen (DQR / EQR 1–8)",
+      "bereich": "berufliche und Hochschulbildung",
+      "quelle": "AK DQR 2011 / EQR",
+      "abbildung": "kontext",
+      "hinweis": "Beschreibt Qualifikationsniveau des Abschlusses/Kontexts, nicht den Anspruch einer Einzelaufgabe; wird nicht auf das Anspruchsband abgebildet.",
+      "stufen": {
+        "dqr-1": [], "dqr-2": [], "dqr-3": [], "dqr-4": [],
+        "dqr-5": [], "dqr-6": [], "dqr-7": [], "dqr-8": []
+      }
+    }
+  },
+  "handlung_baender": {
+    "act.recall": [1],
+    "act.observe": [1],
+    "act.listen_watch": [1],
+    "act.describe": [1, 2],
+    "act.read": [1, 2],
+    "act.execute_procedure": [1, 2],
+    "act.perform_movement": [1, 2],
+    "act.present": [1, 2],
+    "act.explain": [2, 3],
+    "act.compare": [2, 3],
+    "act.analyse": [2, 3],
+    "act.investigate": [2, 3],
+    "act.ask_questions": [2, 3],
+    "act.explore": [2, 3],
+    "act.justify": [2, 3],
+    "act.judge": [2, 3],
+    "act.plan": [2, 3],
+    "act.create": [2, 3],
+    "act.negotiate": [2, 3],
+    "act.monitor_adjust": [2, 3],
+    "act.give_feedback": [2, 3],
+    "act.perform_artistic": [2, 3]
+  }
+}

@@ -1,7 +1,12 @@
 {
   "kennung": "herausforderung-projekt",
   "name": "Herausforderung (Außerschulisches Großprojekt)",
+  "alternativname": [
+    "Projekt Herausforderung",
+    "Expeditionslernen"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Kleingruppen planen eigenverantwortlich ein mehrtägiges außerschulisches Vorhaben mit begrenztem Budget und reflektieren Selbstwirksamkeit.",
   "piktogramm": "spiel",
   "ansatz": [
     "offen",
@@ -10,36 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Kleingruppen planen eigenverantwortlich ein mehrtägiges außerschulisches Vorhaben mit begrenztem Budget und reflektieren Selbstwirksamkeit.",
-  "alternativname": [
-    "Projekt Herausforderung",
-    "Expeditionslernen"
-  ],
-  "reichweite": "r4",
-  "dauerMin": 480,
-  "dauerMax": 1800,
-  "problem": "Selbstständigkeit, Teamfähigkeit und Problemlösen unter realen Bedingungen sollen tiefgreifend erfahren werden.",
-  "durchfuehrung": [
-    "Team bilden und realistische Herausforderung definieren",
-    "Route, Budget, Sicherheit und Begleitung eigenständig planen",
-    "Mehrtägige Durchführung außerhalb der Schule",
-    "Ausführliche Rückschau und Präsentation vor Schulgemeinschaft"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 3,
-  "gruppeMax": 30,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 90,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r4",
   "lernfunktion": [
     "problemloesen",
     "metakognition",
@@ -67,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -89,12 +61,63 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "einstellungen",
+    "metakognitiv",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Lernende planen Route, Budget und Sicherheit eines mehrtägigen Vorhabens außerhalb der Schule selbst.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 480,
+  "dauerMax": 1800,
+  "gruppeMin": 3,
+  "gruppeMax": 30,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 90,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Selbstständigkeit, Teamfähigkeit und Problemlösen unter realen Bedingungen sollen tiefgreifend erfahren werden.",
+  "durchfuehrung": [
+    "Team bilden und realistische Herausforderung definieren",
+    "Route, Budget, Sicherheit und Begleitung eigenständig planen",
+    "Mehrtägige Durchführung außerhalb der Schule",
+    "Ausführliche Rückschau und Präsentation vor Schulgemeinschaft"
   ],
   "kernkomponente": [
     {
@@ -106,19 +129,15 @@
       "name": "Auswertungs- und Transferphase nach Rückkehr"
     }
   ],
-  "ungeeignetBeiStufe": [
-    "primar"
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
   ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Lernende planen Route, Budget und Sicherheit eines mehrtägigen Vorhabens außerhalb der Schule selbst.",
-      "grundlage": "S"
-    }
-  },
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Überforderung ohne gründliche Vorbereitungs- und Begleitstruktur"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -139,17 +158,5 @@
   "plot": {
     "x": 0.16,
     "y": 2.86
-  },
-  "aufgabe": [
-    "einstellungen",
-    "metakognitiv",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

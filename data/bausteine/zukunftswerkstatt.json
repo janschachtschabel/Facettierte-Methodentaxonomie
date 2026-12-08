@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "zukunftswerkstatt",
   "name": "Zukunftswerkstatt (nach Jungk)",
-  "kurzbeschreibung": "Partizipatives Großformat in drei klar getrennten Phasen: Kritikphase (Probleme sammeln), Fantasiephase (Utopien entwerfen) und Verwirklichungsphase (konkrete Projekte planen).",
   "alternativname": [
     "Zukunftswerkstatt",
     "Future Workshop"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Partizipatives Großformat in drei klar getrennten Phasen: Kritikphase (Probleme sammeln), Fantasiephase (Utopien entwerfen) und Verwirklichungsphase (konkrete Projekte planen).",
   "piktogramm": "projekt",
   "ansatz": [
     "spiel-simulation",
@@ -17,24 +17,10 @@
     "gesellschaft",
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "wandflaeche"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Zukunftswerkstatt",
-      "url": "https://de.wikipedia.org/wiki/Zukunftswerkstatt",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
-      "url": "https://www.bpb.de/lernen/",
-      "quelltyp": "institution"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-2"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -64,11 +50,6 @@
     "makro",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert"
-  ],
   "interaktion": [
     "plenum-lernendengeleitet",
     "kleingruppe-kooperativ"
@@ -86,6 +67,11 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert"
+  ],
   "aufgabe": [
     "einstellungen",
     "afb3",
@@ -95,6 +81,12 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -102,6 +94,32 @@
     "problem-erschlossen",
     "loesungsversuche",
     "transfer-gezeigt"
+  ],
+  "anlass": [
+    "kreativ"
+  ],
+  "dauerMin": 180,
+  "dauerMax": 600,
+  "gruppeMin": 10,
+  "gruppeMax": 40,
+  "teamMin": 4,
+  "teamMax": 6,
+  "vorbereitungMin": 60,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Großer Raum mit Wandflächen",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Gesellschaftliche oder schulische Zukunftsfragen erzeugen Ohnmachtsgefühle, wenn Kritik nicht in eigene Handlungsideen mündet.",
+  "durchfuehrung": [
+    "Vorbereitung und Themenklärung",
+    "1. Kritikphase: Ärger und Probleme sammeln und gewichten",
+    "2. Fantasiephase: Wunschbilder ohne „Ja, aber“ entwerfen",
+    "3. Verwirklichungsphase: realistische nächste Schritte und Projektpläne ausarbeiten"
   ],
   "kernkomponente": [
     {
@@ -129,32 +147,11 @@
       "pflicht": false
     }
   ],
-  "dauerMin": 180,
-  "dauerMax": 600,
-  "problem": "Gesellschaftliche oder schulische Zukunftsfragen erzeugen Ohnmachtsgefühle, wenn Kritik nicht in eigene Handlungsideen mündet.",
-  "durchfuehrung": [
-    "Vorbereitung und Themenklärung",
-    "1. Kritikphase: Ärger und Probleme sammeln und gewichten",
-    "2. Fantasiephase: Wunschbilder ohne „Ja, aber“ entwerfen",
-    "3. Verwirklichungsphase: realistische nächste Schritte und Projektpläne ausarbeiten"
-  ],
   "material": [
     "Moderationswand, Karten, Plakate, Klebepunkte"
   ],
-  "raumhinweis": "Großer Raum mit Wandflächen",
-  "gruppeMin": 10,
-  "gruppeMax": 40,
-  "teamMin": 4,
-  "teamMax": 6,
-  "vorbereitungMin": 60,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Kompakte Halbtags-Zukunftswerkstatt für Schulentwicklung / BNE"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-2"
   ],
   "hinweis": "Strenge Trennung der drei Phasen schützt die Fantasiephase vor vorschnellem Abwerten.",
   "qualitaetsrisiko": [
@@ -168,9 +165,21 @@
       "geltung": "Sekundarstufe, Jugend- und Erwachsenenbildung, DACH"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Zukunftswerkstatt",
+      "url": "https://de.wikipedia.org/wiki/Zukunftswerkstatt",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
+      "url": "https://www.bpb.de/lernen/",
+      "quelltyp": "institution"
+    }
+  ],
   "plot": {
     "x": 0.22,
     "y": 2.7
-  },
-  "spezialisiert": true
+  }
 }

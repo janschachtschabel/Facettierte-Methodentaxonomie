@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "woerterwiese",
   "name": "Wörterwiese",
-  "kurzbeschreibung": "Lernende sammeln, ordnen und verknüpfen Schlüsselbegriffe zu einem neuen Thema oder Hör-/Lesetext visuell auf einer gemeinsamen Fläche zur sprachsensiblen Vorwissensaktivierung.",
   "alternativname": [
     "Wortschatzwiese",
     "Begriffsteppich",
     "Vorentlastungs-Wortfeld"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende sammeln, ordnen und verknüpfen Schlüsselbegriffe zu einem neuen Thema oder Hör-/Lesetext visuell auf einer gemeinsamen Fläche zur sprachsensiblen Vorwissensaktivierung.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -19,20 +19,6 @@
   "faecher": [
     "120",
     "28002"
-  ],
-  "raumbedarf": [
-    "wandflaeche"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch-Lernen: Wörterwiese",
-      "url": "https://deutsch-lernen.zum.de/wiki/W%C3%B6rterwiese",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -62,12 +48,6 @@
     "udl",
     "diff-inhalt"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "unmittelbar",
-    "diagnostisch"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet",
     "kleingruppe-kooperativ"
@@ -84,16 +64,62 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar",
+    "diagnostisch"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
     "afb1"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "erstwissen-ungesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek1",
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Sekundarstufe wirkt sie kindlich.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 4,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 4,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Klassenraum mit gut sichtbarer Wand- oder Tafelfläche",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Fach- und Bildungssprache überfordert Lernende (insbesondere mit DaZ oder geringem Vorwissen), wenn zentrale Begriffe vor einem Text oder Thema nicht gemeinsam vorentlastet werden.",
+  "durchfuehrung": [
+    "Thema, Bildimpuls oder Überschrift in der Mitte der Tafel/Pinwand sichtbar machen",
+    "Lernende notieren oder kleben passende Wörter, Assoziationen und bekannte Fachbegriffe als „Wörterwiese“ auf",
+    "Gemeinsam unbekannte Schlüsselbegriffe ergänzen, mit Symbolen/Skizzen verknüpfen und nach Oberbegriffen gruppieren",
+    "Wörterwiese während der anschließenden Hör-, Lese- oder Erarbeitungsphase als sichtbare Sprachhilfe hängen lassen"
   ],
   "kernkomponente": [
     {
@@ -105,25 +131,10 @@
       "name": "Sichtbares Clustern und Klären von Wortbedeutungen vor der Text-/Facharbeit"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Fach- und Bildungssprache überfordert Lernende (insbesondere mit DaZ oder geringem Vorwissen), wenn zentrale Begriffe vor einem Text oder Thema nicht gemeinsam vorentlastet werden.",
-  "durchfuehrung": [
-    "Thema, Bildimpuls oder Überschrift in der Mitte der Tafel/Pinwand sichtbar machen",
-    "Lernende notieren oder kleben passende Wörter, Assoziationen und bekannte Fachbegriffe als „Wörterwiese“ auf",
-    "Gemeinsam unbekannte Schlüsselbegriffe ergänzen, mit Symbolen/Skizzen verknüpfen und nach Oberbegriffen gruppieren",
-    "Wörterwiese während der anschließenden Hör-, Lese- oder Erarbeitungsphase als sichtbare Sprachhilfe hängen lassen"
-  ],
   "material": [
     "Tafel, Packpapier oder Wortkarten",
     "Stifte, ggf. Bildkarten"
   ],
-  "raumhinweis": "Klassenraum mit gut sichtbarer Wand- oder Tafelfläche",
-  "gruppeMin": 4,
-  "gruppeMax": 35,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Digitale Wörterwiese auf einer kollaborativen Pinnwand oder als Wortwolke",
     "Mehrsprachige Wörterwiese mit Erstsprachen-Brücken"
@@ -141,21 +152,16 @@
       "geltung": "Sprachsensibler Fach- und Sprachunterricht in Primar- und Sekundarstufe; für das Format Wörterwiese speziell keine eigene Einzelstudie"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch-Lernen: Wörterwiese",
+      "url": "https://deutsch-lernen.zum.de/wiki/W%C3%B6rterwiese",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.45,
     "y": 1.9
-  },
-  "ungeeignetBeiStufe": [
-    "sek1",
-    "sek2",
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Sekundarstufe wirkt sie kindlich.",
-      "grundlage": "S"
-    }
   }
 }

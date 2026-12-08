@@ -7,8 +7,8 @@ import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { createSearch, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
 import { MethodDetailPage } from '../src/pages/MethodDetailPage.js';
 import { CatalogPage } from '../src/pages/CatalogPage.js';
-import { Fmt3Provider } from '../src/data/Fmt3Context.js';
-import { FMT3 } from './katalogMock.js';
+import { SuchdatenProvider } from '../src/data/SuchdatenContext.js';
+import { SUCHKERN } from './katalogMock.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const BUNDLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8')) as CatalogBundle;
@@ -41,13 +41,13 @@ afterEach(() => cleanup());
 describe('Web: Typisierung 3.2.9', () => {
   it('Methodenseite zeigt Art, Einsatzzwecke mit Hauptzweck, Ebene und den Hinweis „Vorschlag einer KI“', () => {
     render(
-      <Fmt3Provider initial={FMT3}>
+      <SuchdatenProvider initial={SUCHKERN}>
         <MemoryRouter initialEntries={['/methoden/flipped']}>
           <Routes>
             <Route path="/methoden/:kennung" element={<MethodDetailPage />} />
           </Routes>
         </MemoryRouter>
-      </Fmt3Provider>
+      </SuchdatenProvider>
     );
     const t = screen.getByTestId('typisierung');
     expect(within(t).getByText('Ablaufgerüst')).toBeTruthy();
@@ -59,11 +59,11 @@ describe('Web: Typisierung 3.2.9', () => {
 
   it('Katalog filtert nach Art: nur die sechs Ablaufgerüste', () => {
     render(
-      <Fmt3Provider initial={FMT3}>
+      <SuchdatenProvider initial={SUCHKERN}>
         <MemoryRouter initialEntries={['/?klasse=klasse.geruest']}>
           <CatalogPage />
         </MemoryRouter>
-      </Fmt3Provider>
+      </SuchdatenProvider>
     );
     expect(screen.getByTestId('typ-filter')).toBeTruthy();
     expect(document.body.textContent).toMatch(/Art \(KI-Vorschlag\): Ablaufgerüst/);
@@ -73,11 +73,11 @@ describe('Web: Typisierung 3.2.9', () => {
 
   it('ein unbekannter Wert im Link wirkt nicht und der Chip sagt es', () => {
     render(
-      <Fmt3Provider initial={FMT3}>
+      <SuchdatenProvider initial={SUCHKERN}>
         <MemoryRouter initialEntries={['/?ebene=ebene.jahr']}>
           <CatalogPage />
         </MemoryRouter>
-      </Fmt3Provider>
+      </SuchdatenProvider>
     );
     expect(document.body.textContent).toMatch(/Handlungsebene: ebene\.jahr \(unbekannt, ohne Wirkung\)/);
     expect(screen.getAllByText(/^Brainstorming$/).length).toBeGreaterThan(0);

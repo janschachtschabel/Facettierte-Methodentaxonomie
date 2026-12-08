@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "fragenzirkel",
   "name": "Fragenzirkel (Kollaborative Leitfragen-Entwicklung)",
-  "kurzbeschreibung": "Lernende formulieren zu einem Thema zunächst eigene Ausgangsfragen, geben sie im Kreis weiter, vertiefen und schärfen sie reihum durch Folgefragen und wählen tragfähige Forschungs- oder Leitfragen aus.",
   "alternativname": [
     "Fragenkarussell",
     "Fragengenerierung im Kreis",
     "Question Formulation Circle"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende formulieren zu einem Thema zunächst eigene Ausgangsfragen, geben sie im Kreis weiter, vertiefen und schärfen sie reihum durch Folgefragen und wählen tragfähige Forschungs- oder Leitfragen aus.",
   "piktogramm": "dialog",
   "ansatz": [
     "forschend",
@@ -15,20 +15,6 @@
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "herr-kalt.de: Fragenzirkel zur Themenfindung einer wissenschaftlichen Arbeit",
-      "url": "https://herr-kalt.de/arbeitsmethoden/fragenzirkel-thema",
-      "quelltyp": "oer",
-      "lizenz": "CC BY-SA 4.0"
-    }
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -58,12 +44,6 @@
     "diff-inhalt",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "formativ",
-    "aufgabenebene"
-  ],
   "interaktion": [
     "einzel",
     "kleingruppe-kooperativ"
@@ -80,18 +60,54 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "formativ",
+    "aufgabenebene"
+  ],
   "aufgabe": [
     "konzepte",
     "schlecht-strukturiert",
     "afb2",
     "afb3"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "problem-vor-instruktion"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "problem-erschlossen"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 30,
+  "gruppeMin": 4,
+  "gruppeMax": 32,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Gruppentische",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Bei Projekten, Facharbeiten und forschendem Lernen wählen Lernende oft zu breite oder rein reproduktive Themen statt fokussierter, erforschbarer Leitfragen.",
+  "durchfuehrung": [
+    "Themenfeld eingrenzen; jede Person schreibt ihren Interessensbereich oben auf ein Blatt und bildet Vierer- bis Fünfergruppen",
+    "Blatt im Uhrzeigersinn weiterreichen: Jede Person ergänzt in 2 Minuten mindestens zwei vertiefende Fragen (Warum…? Inwiefern…? Welche Folgen…?)",
+    "Weitergeben, bis jedes Blatt wieder bei der ursprünglichen Person ankommt",
+    "Eigentümer:in sichtet alle Fragen, markiert die interessantesten und formuliert daraus eine präzise Leitfrage",
+    "Leitfragen kurz auf Bearbeitbarkeit (Umfang, Materialzugang, Fachbezug) im Paar oder mit der Lehrkraft gegenprüfen"
   ],
   "kernkomponente": [
     {
@@ -107,28 +123,10 @@
       "name": "Prüfen und Zuspitzen auf eine bearbeitbare Leit- oder Forschungsfrage"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 30,
-  "problem": "Bei Projekten, Facharbeiten und forschendem Lernen wählen Lernende oft zu breite oder rein reproduktive Themen statt fokussierter, erforschbarer Leitfragen.",
-  "durchfuehrung": [
-    "Themenfeld eingrenzen; jede Person schreibt ihren Interessensbereich oben auf ein Blatt und bildet Vierer- bis Fünfergruppen",
-    "Blatt im Uhrzeigersinn weiterreichen: Jede Person ergänzt in 2 Minuten mindestens zwei vertiefende Fragen (Warum…? Inwiefern…? Welche Folgen…?)",
-    "Weitergeben, bis jedes Blatt wieder bei der ursprünglichen Person ankommt",
-    "Eigentümer:in sichtet alle Fragen, markiert die interessantesten und formuliert daraus eine präzise Leitfrage",
-    "Leitfragen kurz auf Bearbeitbarkeit (Umfang, Materialzugang, Fachbezug) im Paar oder mit der Lehrkraft gegenprüfen"
-  ],
   "material": [
     "A4- oder A3-Bögen (1 pro Person)",
     "Stifte"
   ],
-  "raumhinweis": "Gruppentische",
-  "gruppeMin": 4,
-  "gruppeMax": 32,
-  "teamMin": 3,
-  "teamMax": 5,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Kombination mit der Unterscheidung geschlossener vs. offener Fragen (Question Formulation Technique)"
   ],
@@ -143,6 +141,14 @@
       "befund": "Eigenständiges Generieren und Schärfen von Lern- und Forschungsfragen fördert tiefes Verstehen, Problemorientierung und Selbstregulation",
       "quelle": "Rosenshine, Meister & Chapman 1996; Chin & Osborne 2008",
       "geltung": "Sekundarstufe I/II und Hochschule insbesondere vor Projekten, Facharbeiten und Inquiry-Phasen"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "herr-kalt.de: Fragenzirkel zur Themenfindung einer wissenschaftlichen Arbeit",
+      "url": "https://herr-kalt.de/arbeitsmethoden/fragenzirkel-thema",
+      "quelltyp": "oer",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

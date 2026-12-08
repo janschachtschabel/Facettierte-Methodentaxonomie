@@ -1,0 +1,35 @@
+{
+ "id": "artifact_reach",
+ "version": "3.1.0",
+ "label_de": "Reichweite eines Artefakts",
+ "closure": "extensible",
+ "max_terms_in_this_release": 2,
+ "default_decision_use": "structural",
+ "notes_de": "Planwert im Feld produziert.reichweite (Vorgänger- und Materialabhängigkeit).",
+ "terms": [
+  {
+   "id": "reach.eigen",
+   "pref_label_de": "Nur für die Erzeugenden",
+   "definition_de": "Das Artefakt steht den Personen zur Verfügung, die es erzeugt haben.",
+   "counterexample_de": "Ein eigenes Blatt gilt als Anschluss für alle.",
+   "aliases": [],
+   "distinctions_de": "Geprüft wird je Person (K4).",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  },
+  {
+   "id": "reach.gemeinsam",
+   "pref_label_de": "Für alle",
+   "definition_de": "Das Artefakt steht allen Personen des Plans zur Verfügung.",
+   "counterexample_de": "Ein Plakat hängt nur im Nebenraum einer Gruppe.",
+   "aliases": [],
+   "distinctions_de": "Keine Aussage über seine Qualität.",
+   "review_status": "proposal_unreviewed",
+   "source_refs": [
+    "fmt-3.1"
+   ]
+  }
+ ]
+}

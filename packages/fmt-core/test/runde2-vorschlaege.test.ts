@@ -5,7 +5,7 @@ import { loadFmtData } from '../src/load-data.js';
 import { createMatcher, createValidator, ZIELART_NACH_HANDLUNG, type MatchResult } from '../src/index.js';
 
 /**
- * Vorschläge 1–6 aus dem Szenariotest Runde 2 (2026-12-03, /mnt/project-files/fmt3/musterszenarien/runde2/):
+ * Vorschläge 1–6 aus dem Szenariotest Runde 2 (2026-12-03, /mnt/project-files/suchkern/musterszenarien/runde2/):
  * 1 Lernhandlung wählt die Kette, 2 Kreativtechniken nur bei Problemlösen/Gestalten, 3 Gruppengröße aus dem Text,
  * 4 genannte Methode mit ganzem Zeitbudget wird Hauptphase, 5 Bildungsstufe (Schreiben Kl. 1–2, kurze Vorträge).
  */

@@ -1,10 +1,10 @@
 {
-  "status": "entwurf",
   "kennung": "mathekonferenz",
   "name": "Mathekonferenz",
   "alternativname": [
     "Rechenkonferenz"
   ],
+  "status": "entwurf",
   "kurzbeschreibung": "Lernende stellen sich in Kleingruppen ihre eigenen Lösungswege zu einer Aufgabe vor, vollziehen sie gegenseitig nach, vergleichen und prüfen sie und halten gemeinsame Entdeckungen fest.",
   "piktogramm": "kooperativ",
   "ansatz": [
@@ -17,24 +17,9 @@
   "faecher": [
     "380"
   ],
-  "quellen": [
-    {
-      "titel": "Götze, D. (2007): Mathematische Gespräche unter Kindern. Zum Einfluss sozialer Interaktion von Grundschulkindern beim Lösen komplexer Aufgaben. Franzbecker",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Sundermann, B. & Selter, C. (2013): Beurteilen und Fördern im Mathematikunterricht. 4. Auflage. Cornelsen Scriptor",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "PIKAS (Deutsches Zentrum für Lehrkräftebildung Mathematik): Mathe-Konferenzen",
-      "url": "https://pikas.dzlm.de/",
-      "quelltyp": "institution"
-    },
-    {
-      "titel": "Rittle-Johnson, B. & Star, J. R. (2007): Does comparing solution methods facilitate conceptual and procedural knowledge? Journal of Educational Psychology 99(3)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-2"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -62,13 +47,6 @@
   "adaptivitaet": [
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -84,23 +62,52 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "prozeduren",
     "konzepte",
     "afb2",
     "afb3"
   ],
-  "raumbedarf": [
-    "schreibplatz"
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
   ],
-  "teamMin": 2,
-  "teamMax": 4,
   "vorbedingung": [
     "loesungsversuche"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 30,
+  "gruppeMin": 3,
+  "gruppeMax": 30,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Gruppentisch oder Konferenzecke abseits der Einzelarbeit",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Eigene Lösungswege bleiben nach der Einzelarbeit privat; im Plenum kommen nur wenige Wege zur Sprache, und kaum ein Kind muss den Weg eines anderen wirklich verstehen.",
+  "durchfuehrung": [
+    "Nach der Einzelarbeit an einer ergiebigen Aufgabe melden sich Kinder mit fertigem Lösungsweg zur Konferenz an und bilden Gruppen von etwa drei",
+    "Reihum stellt jedes Kind seinen Weg vor; die anderen fragen nach, bis sie ihn mit eigenen Worten erklären können",
+    "Die Gruppe vergleicht die Wege: Was ist gleich, was verschieden, welcher Weg ist geschickt, wo steckt ein Fehler?",
+    "Ergebnisse auf Richtigkeit prüfen und Entdeckungen sowie offene Fragen im Konferenzprotokoll oder auf einem Plakat festhalten",
+    "Ausgewählte Gruppen stellen ihre Entdeckungen im Plenum vor"
   ],
   "kernkomponente": [
     {
@@ -116,34 +123,16 @@
       "name": "Gemeinsames Protokoll oder Plakat mit Entdeckungen und offenen Fragen"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 30,
-  "problem": "Eigene Lösungswege bleiben nach der Einzelarbeit privat; im Plenum kommen nur wenige Wege zur Sprache, und kaum ein Kind muss den Weg eines anderen wirklich verstehen.",
-  "durchfuehrung": [
-    "Nach der Einzelarbeit an einer ergiebigen Aufgabe melden sich Kinder mit fertigem Lösungsweg zur Konferenz an und bilden Gruppen von etwa drei",
-    "Reihum stellt jedes Kind seinen Weg vor; die anderen fragen nach, bis sie ihn mit eigenen Worten erklären können",
-    "Die Gruppe vergleicht die Wege: Was ist gleich, was verschieden, welcher Weg ist geschickt, wo steckt ein Fehler?",
-    "Ergebnisse auf Richtigkeit prüfen und Entdeckungen sowie offene Fragen im Konferenzprotokoll oder auf einem Plakat festhalten",
-    "Ausgewählte Gruppen stellen ihre Entdeckungen im Plenum vor"
-  ],
   "material": [
     "Eigene Lösungsnotizen aller Kinder",
     "Konferenzprotokoll oder Plakat",
     "Leitfaden mit Ablauf und Satzanfängen",
     "Anmeldeliste für die Konferenz"
   ],
-  "raumhinweis": "Gruppentisch oder Konferenzecke abseits der Einzelarbeit",
-  "gruppeMin": 3,
-  "gruppeMax": 30,
-  "vorbereitungMin": 10,
   "variante": [
     "Feste Rollen in der Gruppe: Leitung, Protokoll, Zeit",
     "Konferenz mit bewusst unterschiedlichen Wegen, von der Lehrkraft zusammengestellt",
     "Übertragung auf die Sekundarstufe als Vergleich von Lösungsstrategien"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-2"
   ],
   "hinweis": "Übertragung der Schreibkonferenz auf den Mathematikunterricht. Die Aufgabe muss mehrere Wege zulassen, sonst gibt es nichts zu vergleichen. Abgrenzung: Think-Pair-Share tauscht kurz zu zweit Gedanken aus, die Schreibkonferenz überarbeitet Texte; hier ist der Gegenstand der Vergleich fertiger Lösungswege mit gemeinsamem Protokoll. Satzanfänge wie „Ich habe so gerechnet …“ oder „Bei dir verstehe ich nicht …“ stützen sprachlich.",
   "qualitaetsrisiko": [
@@ -168,11 +157,27 @@
       "umstritten": "Übertragbarkeit auf selbst erzeugte Lösungswege jüngerer Kinder ist nicht geprüft; Lernende mit wenig Vorwissen profitieren vom Vergleichen weniger."
     }
   ],
+  "quellen": [
+    {
+      "titel": "Götze, D. (2007): Mathematische Gespräche unter Kindern. Zum Einfluss sozialer Interaktion von Grundschulkindern beim Lösen komplexer Aufgaben. Franzbecker",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Sundermann, B. & Selter, C. (2013): Beurteilen und Fördern im Mathematikunterricht. 4. Auflage. Cornelsen Scriptor",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "PIKAS (Deutsches Zentrum für Lehrkräftebildung Mathematik): Mathe-Konferenzen",
+      "url": "https://pikas.dzlm.de/",
+      "quelltyp": "institution"
+    },
+    {
+      "titel": "Rittle-Johnson, B. & Star, J. R. (2007): Does comparing solution methods facilitate conceptual and procedural knowledge? Journal of Educational Psychology 99(3)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.5,
     "y": 2.65
-  },
-  "technik": "t-keine",
-  "internet": false,
-  "sequenz": []
+  }
 }

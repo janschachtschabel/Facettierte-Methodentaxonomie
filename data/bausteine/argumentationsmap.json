@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "argumentationsmap",
   "name": "Argumentationsmap",
-  "kurzbeschreibung": "Lernende stellen eine These mit stützenden Argumenten, Einwänden und Belegen als Baumdiagramm dar und prüfen, ob jede Verbindung die Aussage darüber wirklich stützt oder angreift.",
   "alternativname": [
     "Argument Map",
     "Argumentationslandkarte"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende stellen eine These mit stützenden Argumenten, Einwänden und Belegen als Baumdiagramm dar und prüfen, ob jede Verbindung die Aussage darüber wirklich stützt oder angreift.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -15,39 +15,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia (englisch): Argument map",
-      "url": "https://en.wikipedia.org/wiki/Argument_map",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Toulmin, S. E. (1958): The Uses of Argument. Cambridge University Press",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "van Gelder, T. (2005): Teaching critical thinking: Some lessons from cognitive science. College Teaching 53(1)",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Davies, M. (2011): Concept mapping, mind mapping and argument mapping: What are the differences and do they matter? Higher Education 62(3)",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Harrell, M. (2011): Argument diagramming and critical thinking in introductory philosophy. Higher Education Research & Development 30(3)",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Cullen, S., Fan, J., van der Brugge, E. & Elga, A. (2018): Improving analytical reasoning and argument understanding: A quasi-experimental field study of argument visualization. npj Science of Learning 3",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-8",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -76,13 +46,6 @@
     "makro",
     "diff-produkt"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -101,18 +64,53 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
     "afb3",
     "schlecht-strukturiert"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "konzept-gesichert"
+  ],
+  "dauerMin": 25,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "In Texten und Diskussionen bleibt unklar, welche Aussage welche stützt; Gründe, Belege und Einwände werden bloß aufgezählt statt aufeinander bezogen.",
+  "durchfuehrung": [
+    "Streitfrage oder Text vorgeben; die These als ganzen Satz oben notieren",
+    "Stützende Argumente und Einwände sammeln und als Kästen unter die These setzen",
+    "Zu jedem Argument Belege und Gegeneinwände auf der nächsten Ebene ergänzen",
+    "Jede Verbindung prüfen und stillschweigende Annahmen ergänzen",
+    "Maps mit einem anderen Paar tauschen, die schwächste Verbindung markieren und überarbeiten",
+    "Auf Grundlage der Map ein begründetes Urteil zur These formulieren"
   ],
   "kernkomponente": [
     {
@@ -128,35 +126,15 @@
       "name": "Prüfung jeder Verbindung: Folgt das Obere aus dem Unteren, und welche Annahme wird stillschweigend mitgedacht?"
     }
   ],
-  "dauerMin": 25,
-  "dauerMax": 45,
-  "problem": "In Texten und Diskussionen bleibt unklar, welche Aussage welche stützt; Gründe, Belege und Einwände werden bloß aufgezählt statt aufeinander bezogen.",
-  "durchfuehrung": [
-    "Streitfrage oder Text vorgeben; die These als ganzen Satz oben notieren",
-    "Stützende Argumente und Einwände sammeln und als Kästen unter die These setzen",
-    "Zu jedem Argument Belege und Gegeneinwände auf der nächsten Ebene ergänzen",
-    "Jede Verbindung prüfen und stillschweigende Annahmen ergänzen",
-    "Maps mit einem anderen Paar tauschen, die schwächste Verbindung markieren und überarbeiten",
-    "Auf Grundlage der Map ein begründetes Urteil zur These formulieren"
-  ],
   "material": [
     "Großes Papier (A3) oder Kartenmaterial",
     "Zwei Stiftfarben für stützende Aussagen und Einwände",
     "Ggf. Ausgangstext oder Materialsammlung"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Rekonstruktion: die Argumentation eines vorgegebenen Textes (Kommentar, Rede) als Map nachzeichnen",
     "Digital mit einem Mapping-Werkzeug; dann sind Geräte nötig",
     "Als Vorbereitung einer Debatte oder Erörterung: beide Teams arbeiten an derselben Map"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-8",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17"
   ],
   "hinweis": "Abgrenzung: Die Concept Map ordnet Fachbegriffe und beschriftet beliebige Beziehungen, die Mind Map gliedert ein Thema in Äste; die Argumentationsmap enthält nur Aussagen und nur die Beziehungen Stützen und Angreifen. Debattenformate (Pro-Contra-Debatte, Strukturierte Kontroverse) tragen Argumente mündlich aus; die Map macht deren Struktur sichtbar und eignet sich als Vor- oder Nachbereitung.",
   "qualitaetsrisiko": [
@@ -172,6 +150,34 @@
       "quelle": "van Gelder 2005; Harrell 2011; Cullen et al. 2018",
       "geltung": "Überwiegend Hochschule (Philosophie, kritisches Denken), mehrwöchiges angeleitetes Üben mit Rückmeldung",
       "umstritten": "Meist quasi-experimentell ohne Zufallszuteilung; für die Schule und für eine einzelne Einheit gibt es kaum kontrollierte Studien"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia (englisch): Argument map",
+      "url": "https://en.wikipedia.org/wiki/Argument_map",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Toulmin, S. E. (1958): The Uses of Argument. Cambridge University Press",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "van Gelder, T. (2005): Teaching critical thinking: Some lessons from cognitive science. College Teaching 53(1)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Davies, M. (2011): Concept mapping, mind mapping and argument mapping: What are the differences and do they matter? Higher Education 62(3)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Harrell, M. (2011): Argument diagramming and critical thinking in introductory philosophy. Higher Education Research & Development 30(3)",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Cullen, S., Fan, J., van der Brugge, E. & Elga, A. (2018): Improving analytical reasoning and argument understanding: A quasi-experimental field study of argument visualization. npj Science of Learning 3",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

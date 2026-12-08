@@ -1,10 +1,10 @@
 {
-  "status": "entwurf",
   "kennung": "klassendiskussion",
   "name": "Moderierte Klassendiskussion",
   "alternativname": [
     "Diskussion"
   ],
+  "status": "entwurf",
   "kurzbeschreibung": "Die ganze Klasse erörtert eine offene Frage im Plenum nach vereinbarten Gesprächsregeln, moderiert von Lernenden mit Redeliste, und bündelt am Ende Positionen und offene Punkte.",
   "piktogramm": "diskurs",
   "ansatz": [
@@ -13,21 +13,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Diskussion",
-      "url": "https://de.wikipedia.org/wiki/Diskussion",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Meyer, H. (1987): Unterrichtsmethoden II. Praxisband. Cornelsen Scriptor",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Murphy, P. K., Wilkinson, I. A. G., Soter, A. O., Hennessey, M. N. & Alexander, J. F. (2009): Examining the effects of classroom discussion on students' comprehension of text: A meta-analysis. Journal of Educational Psychology 101(3)",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-2"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -56,12 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "prozessebene"
-  ],
   "interaktion": [
     "plenum-lernendengeleitet"
   ],
@@ -77,6 +59,12 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "prozessebene"
+  ],
   "aufgabe": [
     "konzepte",
     "einstellungen",
@@ -84,11 +72,39 @@
     "afb3",
     "schlecht-strukturiert"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "problem-erschlossen"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 8,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Sitzordnung mit Blickkontakt (Kreis oder U-Form) ist günstig, aber keine Bedingung",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Im Plenumsgespräch läuft jeder Beitrag über die Lehrkraft, sodass Lernende kaum aufeinander eingehen und Positionen unverbunden nebeneinander stehen.",
+  "durchfuehrung": [
+    "Diskussionsfrage klären, Gesprächsregeln erinnern, Moderation und Redeliste an Lernende vergeben",
+    "Kurze Denkzeit: alle notieren eine erste Position mit einem Grund",
+    "Die Moderation eröffnet, erteilt das Wort nach Redeliste und fasst Zwischenstände zusammen",
+    "Beiträge nehmen Bezug auf Vorredende; die Lehrkraft greift nur bei Sachfehlern oder Regelverstößen ein",
+    "Positionen, Hauptargumente und offene Punkte an der Tafel bündeln; kurzer Rückblick auf den Gesprächsverlauf"
   ],
   "kernkomponente": [
     {
@@ -108,33 +124,15 @@
       "name": "Abschließende Bündelung der Positionen und offenen Punkte"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Im Plenumsgespräch läuft jeder Beitrag über die Lehrkraft, sodass Lernende kaum aufeinander eingehen und Positionen unverbunden nebeneinander stehen.",
-  "durchfuehrung": [
-    "Diskussionsfrage klären, Gesprächsregeln erinnern, Moderation und Redeliste an Lernende vergeben",
-    "Kurze Denkzeit: alle notieren eine erste Position mit einem Grund",
-    "Die Moderation eröffnet, erteilt das Wort nach Redeliste und fasst Zwischenstände zusammen",
-    "Beiträge nehmen Bezug auf Vorredende; die Lehrkraft greift nur bei Sachfehlern oder Regelverstößen ein",
-    "Positionen, Hauptargumente und offene Punkte an der Tafel bündeln; kurzer Rückblick auf den Gesprächsverlauf"
-  ],
   "material": [
     "Redeliste",
     "Karte mit Gesprächsregeln und Moderationshilfen",
     "Tafel oder Plakat für die Bündelung"
   ],
-  "raumhinweis": "Sitzordnung mit Blickkontakt (Kreis oder U-Form) ist günstig, aber keine Bedingung",
-  "gruppeMin": 8,
-  "gruppeMax": 35,
-  "vorbereitungMin": 10,
   "variante": [
     "Zweiköpfiges Moderationsteam (Gesprächsleitung und Redeliste)",
     "Vorgeschaltete Murmelphase, damit alle eine Position mitbringen",
     "Beobachtungsgruppe wertet das Gesprächsverhalten aus"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/17-2"
   ],
   "hinweis": "Grundform des offenen Plenumsgesprächs. Abgrenzung: Im fragend-entwickelnden Unterrichtsgespräch lenkt die Lehrkraft auf ein Ergebnis hin; Fishbowl, Pro-Contra-Debatte und Podiumsdiskussion geben Sitzordnung oder Rollen fest vor; das Sokratische Gespräch klärt Begriffe. Hier diskutieren alle ohne Rollenvorgabe.",
   "qualitaetsrisiko": [
@@ -152,11 +150,24 @@
       "umstritten": "Mehr Schülerrede führt nicht von selbst zu besserem Verstehen; viele Primärstudien ohne Kontrollgruppe. Zur frei moderierten Klassendiskussion selbst liegt keine kontrollierte Studie vor."
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Diskussion",
+      "url": "https://de.wikipedia.org/wiki/Diskussion",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Meyer, H. (1987): Unterrichtsmethoden II. Praxisband. Cornelsen Scriptor",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Murphy, P. K., Wilkinson, I. A. G., Soter, A. O., Hennessey, M. N. & Alexander, J. F. (2009): Examining the effects of classroom discussion on students' comprehension of text: A meta-analysis. Journal of Educational Psychology 101(3)",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.48,
     "y": 2.5
-  },
-  "technik": "t-keine",
-  "internet": false,
-  "sequenz": []
+  }
 }

@@ -84,7 +84,7 @@
 }
 
 /* Stand nach FMT 3.0 im Kopf des Anpassungsplans */
-.diff-fmt3-stand {
+.diff-suchkern-stand {
   margin: 0 0 16px;
   padding: 12px 16px;
   border: 1px solid var(--rule);
@@ -92,15 +92,15 @@
   border-radius: 8px;
   background: var(--surface);
 }
-.diff-fmt3-stand-titel {
+.diff-suchkern-stand-titel {
   margin: 0 0 8px;
   font-size: 15px;
 }
-.diff-fmt3-stand-leer {
+.diff-suchkern-stand-leer {
   margin: 0;
   font-size: 12.5px;
 }
-.diff-fmt3-stand-liste {
+.diff-suchkern-stand-liste {
   list-style: none;
   margin: 0;
   padding: 0;
@@ -108,26 +108,26 @@
   flex-direction: column;
   gap: 8px;
 }
-.diff-fmt3-stand-liste li {
+.diff-suchkern-stand-liste li {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 4px 12px;
   min-width: 0;
 }
-.diff-fmt3-stand-name {
+.diff-suchkern-stand-name {
   font-family: var(--display);
   font-weight: 700;
   font-size: 13.5px;
   min-width: 0;
   overflow-wrap: anywhere;
 }
-.diff-fmt3-stand-marken {
+.diff-suchkern-stand-marken {
   display: inline-flex;
   flex-wrap: wrap;
   gap: 6px;
 }
-.diff-fmt3-stand-zahl {
+.diff-suchkern-stand-zahl {
   font-weight: 500;
 }
 .diff-link-btn {
@@ -161,7 +161,7 @@
 }
 
 /* Sprungziel der Befunde: sichtbarer Fokus ohne Verschiebung */
-.diff-seite [data-fmt3-bereich='teilgruppen'] article:focus {
+.diff-seite [data-suchkern-bereich='teilgruppen'] article:focus {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
 }

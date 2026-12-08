@@ -247,58 +247,57 @@ describe('Eingaben prüfen: REST und MCP (Task A1, Lücken R03, R06, R07, R11–
 
   describe('MCP (R11, R12, R13, R16, R17)', () => {
     it('adapt_scenario weist leere Eingaben ab, nimmt text an und kennt unbekannte Bausteine', async () => {
-      const leer = await call('adapt_scenario', {});
+      const leer = await call('differentiate_plan', {});
       expect(leer.isError).toBe(true);
       expect(leer.text).toMatch(/Bitte mindestens scenarioText\/text/);
-      expect((await call('adapt_scenario', { text: 'Gruppenarbeit zu Brüchen, 5 DaZ' })).isError).toBe(false);
-      const unbekannt = await call('adapt_scenario', { baustein: 'gibtsnicht' });
+      expect((await call('differentiate_plan', { text: 'Gruppenarbeit zu Brüchen, 5 DaZ' })).isError).toBe(false);
+      const unbekannt = await call('differentiate_plan', { baustein: 'gibtsnicht' });
       expect(unbekannt.isError).toBe(true);
       expect(unbekannt.text).toMatch(/Unbekannter Baustein „gibtsnicht“/);
-      expect((await call('adapt_scenario', { scenarioText: 'Stunde', anfrage: { raum: 'mondbasis' } })).isError).toBe(true);
-      expect((await call('adapt_scenario', { scenarioText: 'Stunde', anfrage: { lernort: 'klassenraum', termine: 0 } })).isError).toBe(false);
+      expect((await call('differentiate_plan', { scenarioText: 'Stunde', anfrage: { raum: 'mondbasis' } })).isError).toBe(true);
+      expect((await call('differentiate_plan', { scenarioText: 'Stunde', anfrage: { lernort: 'klassenraum', termine: 0 } })).isError).toBe(false);
     });
 
     it('elaborate_scenario prüft das Arrangement auch ohne Server-LLM', async () => {
-      const r = await call('elaborate_scenario', { arrangement: { foo: 1 } });
+      const r = await call('elaborate_plan', { arrangement: { foo: 1 } });
       expect(r.isError).toBe(true);
       expect(r.text).toMatch(/gültiges FMT-Arrangement/);
-      expect((await call('elaborate_scenario', { arrangement: dichte })).isError).toBe(false);
+      expect((await call('elaborate_plan', { arrangement: dichte })).isError).toBe(false);
     });
 
     it('classify_scenario_text weist leeren Text ab', async () => {
-      expect((await call('classify_scenario_text', { text: '' })).isError).toBe(true);
-      expect((await call('classify_scenario_text', { text: '   ' })).isError).toBe(true);
+      expect((await call('resolve_terms', { text: '' })).isError).toBe(true);
+      expect((await call('resolve_terms', { text: '   ' })).isError).toBe(true);
     });
 
     it('score_differentiation_matrix kennt unbekannte Bausteine', async () => {
-      const r = await call('score_differentiation_matrix', { quickProfileId: 'daz', baustein: 'gibtsnicht' });
+      const r = await call('differentiate_plan', { art: 'matrix', quickProfileId: 'daz', baustein: 'gibtsnicht' });
       expect(r.isError).toBe(true);
       expect(r.text).toMatch(/Unbekannter Baustein „gibtsnicht“/);
     });
 
-    it('Schemata: Enums aus dem Kern, anfrage als Objekt der Anfragefelder, Zahlgrenzen aus ZAHL_GRENZEN', async () => {
-      expect(props('score_differentiation_matrix').maxTechnik.enum).toEqual(codesOf('maxTechnik'));
-      expect(props('score_differentiation_matrix').bildungsstufe.enum).toEqual(codesOf('bildungsstufe'));
-      expect(props('generate_phase_material').bildungsstufe.enum).toEqual(codesOf('bildungsstufe'));
-      const anfrage = props('adapt_scenario').anfrage as { type?: string; properties?: Record<string, { enum?: string[] }> };
-      expect(anfrage.type).toBe('object');
-      expect(anfrage.properties?.raum.enum).toEqual(codesOf('raum'));
-      const min = (tool: string, feld: string) => props(tool)[feld].minimum;
-      for (const [tool, feld] of [
-        ['search_methods', 'gruppe'],
-        ['search_methods', 'termine'],
-        ['match_scenario', 'gruppe'],
-        ['match_scenario', 'termine'],
-        ['match_scenario', 'lehrende'],
-        ['build_scenario_plan', 'zeitMin'],
-        ['build_scenario_plan', 'gruppe'],
-        ['build_scenario_plan', 'termine'],
-        ['score_differentiation_matrix', 'lehrende'],
-        ['adapt_scenario', 'lehrende']
-      ] as const) {
-        expect(min(tool, feld), `${tool}.${feld}`).toBe(ZAHL_GRENZEN[feld].min);
+    it('Werte und Grenzen aus dem Kern: describe_vocabulary nennt die Codes, Zahlen außerhalb von ZAHL_GRENZEN sind Fehler', async () => {
+      for (const feld of ['maxTechnik', 'bildungsstufe', 'raum']) {
+        const v = JSON.parse((await call('describe_vocabulary', { feld })).text);
+        expect(v.werte.map((w: { code: string }) => w.code), feld).toEqual(codesOf(feld));
       }
-      expect(props('build_scenario_plan').zeitMin.maximum).toBe(ZAHL_GRENZEN.zeitMin.max);
+      // anfrage als Objekt der Anfragefelder: ein unbekannter Raum darin ist ein Fehler.
+      expect((await call('differentiate_plan', { text: 'Stunde', anfrage: { raum: 'mond' } })).isError).toBe(true);
+      for (const [tool, feld, extra] of [
+        ['search_methods', 'gruppe', {}],
+        ['search_methods', 'termine', {}],
+        ['plan_scenario', 'gruppe', { umfang: 'kandidaten' }],
+        ['plan_scenario', 'termine', { umfang: 'kandidaten' }],
+        ['plan_scenario', 'lehrende', { umfang: 'kandidaten' }],
+        ['plan_scenario', 'zeitMin', { text: 'Mathe' }],
+        ['differentiate_plan', 'lehrende', { text: 'Stunde' }]
+      ] as const) {
+        const min = ZAHL_GRENZEN[feld].min;
+        const r = await call(tool, { ...extra, [feld]: min - 1 });
+        expect(r.isError, `${tool}.${feld}`).toBe(true);
+        expect(r.text, `${tool}.${feld}`).toContain(feld);
+      }
+      expect((await call('plan_scenario', { text: 'Mathe', zeitMin: ZAHL_GRENZEN.zeitMin.max! + 1 })).isError).toBe(true);
     });
   });
 });

@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "ampelspiel",
   "name": "Ampelspiel (Positionierung mit Rot–Gelb–Grün)",
-  "kurzbeschreibung": "Schnelle Urteils- und Positionierungsmethode, bei der Lernende zu Thesen oder Fallbeispielen gleichzeitig mit roten, gelben oder grünen Karten Stellung beziehen und ihre Einschätzung anschließend begründen.",
   "alternativname": [
     "Ampel-Positionierung",
     "Ampelkarten-Diskussion"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Schnelle Urteils- und Positionierungsmethode, bei der Lernende zu Thesen oder Fallbeispielen gleichzeitig mit roten, gelben oder grünen Karten Stellung beziehen und ihre Einschätzung anschließend begründen.",
   "piktogramm": "feedback",
   "ansatz": [
     "diagnose-feedback",
@@ -15,13 +15,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch Lernen: Ampelspiel",
-      "url": "https://deutsch-lernen.zum.de/wiki/Ampelspiel",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -51,12 +47,6 @@
   "adaptivitaet": [
     "mikro"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "peer",
-    "unmittelbar",
-    "diagnostisch"
-  ],
   "interaktion": [
     "plenum-lehrergeleitet"
   ],
@@ -73,6 +63,12 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "peer",
+    "unmittelbar",
+    "diagnostisch"
+  ],
   "aufgabe": [
     "einstellungen",
     "konzepte",
@@ -81,10 +77,42 @@
   "sequenz": [
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "fehlvorstellungen-sichtbar",
     "lernstand-diagnostiziert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek2",
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das spielerische Ampel-Kartenformat ist für Primar- und Sekundarstufe I konzipiert und wirkt in Sek II und Hochschule unangemessen. In der Erwachsenenbildung (etwa Grundbildung, Kurse ohne Schrift) sind Ampelkarten als schnelle Abfrage verbreitet.",
+      "grundlage": "S"
+    }
+  },
+  "exposition": [
+    "positionierung"
+  ],
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 4,
+  "gruppeMax": 200,
+  "vorbereitungMin": 10,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Bei offenen Plenumsfragen melden sich oft nur wenige Wortführer, während das Meinungs- oder Verständnisbild der Klasse unsichtbar bleibt.",
+  "durchfuehrung": [
+    "Bedeutung der drei Farben klären (Grün = Zustimmung/richtig, Gelb = unsicher/teils, Rot = Ablehnung/falsch)",
+    "Eine zugespitzte These oder fachliche Aussage vorlesen und 10 Sekunden stille Bedenkzeit geben",
+    "Auf ein gemeinsames Zeichen halten alle gleichzeitig ihre Karte hoch",
+    "Je eine Person aus Rot, Gelb und Grün begründet ihre Entscheidung; danach optional erneute Abstimmung"
   ],
   "kernkomponente": [
     {
@@ -96,31 +124,13 @@
       "name": "Gezieltes Aufrufen unterschiedlicher Farben zur Argumentation"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 15,
-  "problem": "Bei offenen Plenumsfragen melden sich oft nur wenige Wortführer, während das Meinungs- oder Verständnisbild der Klasse unsichtbar bleibt.",
-  "durchfuehrung": [
-    "Bedeutung der drei Farben klären (Grün = Zustimmung/richtig, Gelb = unsicher/teils, Rot = Ablehnung/falsch)",
-    "Eine zugespitzte These oder fachliche Aussage vorlesen und 10 Sekunden stille Bedenkzeit geben",
-    "Auf ein gemeinsames Zeichen halten alle gleichzeitig ihre Karte hoch",
-    "Je eine Person aus Rot, Gelb und Grün begründet ihre Entscheidung; danach optional erneute Abstimmung"
-  ],
   "material": [
     "Rot-, Gelb- und Grün-Karten (oder farbige Becher) je Person",
     "3–6 vorbereitete Thesen oder Fachfragen"
   ],
-  "gruppeMin": 4,
-  "gruppeMax": 200,
-  "vorbereitungMin": 10,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Einsatz für Richtig/Falsch-Diagnoseaussagen",
     "Einsatz für ethische oder politische Urteilsbildung"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15-1"
   ],
   "hinweis": "Macht Kontroversen und Fehlvorstellungen in Sekunden für alle sichtbar – ganz ohne digitale Abstimmungstools.",
   "qualitaetsrisiko": [
@@ -135,18 +145,16 @@
       "geltung": "Schule, fächerübergreifend"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch Lernen: Ampelspiel",
+      "url": "https://deutsch-lernen.zum.de/wiki/Ampelspiel",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.15,
     "y": 1.65
-  },
-  "ungeeignetBeiStufe": [
-    "sek2",
-    "hochschule"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Das spielerische Ampel-Kartenformat ist für Primar- und Sekundarstufe I konzipiert und wirkt in Sek II und Hochschule unangemessen. In der Erwachsenenbildung (etwa Grundbildung, Kurse ohne Schrift) sind Ampelkarten als schnelle Abfrage verbreitet.",
-      "grundlage": "S"
-    }
   }
 }

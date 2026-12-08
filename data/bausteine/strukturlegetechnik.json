@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "strukturlegetechnik",
   "name": "Strukturlegetechnik",
-  "kurzbeschreibung": "Lernende legen vorgegebene Begriffs- und Pfeilkarten auf dem Tisch zu einem fachlichen Wirkungs- oder Begriffsgefüge zusammen und begründen ihre Anordnung.",
   "alternativname": [
     "Strukturlegen",
     "Begriffe legen",
     "SLT"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Lernende legen vorgegebene Begriffs- und Pfeilkarten auf dem Tisch zu einem fachlichen Wirkungs- oder Begriffsgefüge zusammen und begründen ihre Anordnung.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -16,13 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Strukturlegetechnik",
-      "url": "https://de.wikipedia.org/wiki/Strukturlegetechnik",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-8",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -52,13 +48,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-kooperativ"
@@ -76,18 +65,45 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
     "afb3"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "fehlvorstellungen-sichtbar"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 40,
+  "gruppeMin": 2,
+  "gruppeMax": 36,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 30,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Beim freien Zeichnen scheuen Lernende Korrekturen, während bewegliche Karten zum probeweisen Umordnen einladen.",
+  "durchfuehrung": [
+    "Kartenset (Begriffe + Relationspfeile wie „führt zu“, „ist Teil von“) austeilen",
+    "Im Tandem oder Kleinteam Anordnung legen, diskutieren und umbauen",
+    "Lösungen im Museumsgang oder mit Vorlage vergleichen und abfotografieren/übertragen"
   ],
   "kernkomponente": [
     {
@@ -103,30 +119,11 @@
       "name": "Festhalten und Vergleichen der gelegten Struktur"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 40,
-  "problem": "Beim freien Zeichnen scheuen Lernende Korrekturen, während bewegliche Karten zum probeweisen Umordnen einladen.",
-  "durchfuehrung": [
-    "Kartenset (Begriffe + Relationspfeile wie „führt zu“, „ist Teil von“) austeilen",
-    "Im Tandem oder Kleinteam Anordnung legen, diskutieren und umbauen",
-    "Lösungen im Museumsgang oder mit Vorlage vergleichen und abfotografieren/übertragen"
-  ],
   "material": [
     "Zugeschnittene Begriffs- und Relationskarten je Gruppe"
   ],
-  "gruppeMin": 2,
-  "gruppeMax": 36,
-  "teamMin": 2,
-  "teamMax": 4,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Mit leeren Blankokarten für eigene Ergänzungen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/41-8",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-3"
   ],
   "hinweis": "Macht Fehlvorstellungen unmittelbar auf dem Tisch sichtbar.",
   "qualitaetsrisiko": [
@@ -138,6 +135,14 @@
       "befund": "Entwickelt in der psychologischen Wissensdiagnostik (Scheele & Groeben); stützt aktive Relationsbildung",
       "quelle": "Scheele & Groeben 1988; Wahl 2013",
       "geltung": "Schule und Hochschule, DACH"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Strukturlegetechnik",
+      "url": "https://de.wikipedia.org/wiki/Strukturlegetechnik",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

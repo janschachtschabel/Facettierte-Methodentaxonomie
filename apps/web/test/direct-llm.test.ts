@@ -5,16 +5,16 @@ import type { ByokSettings } from '../src/data/CatalogContext.js';
 afterEach(() => vi.unstubAllGlobals());
 
 describe('runDirectTranslate (KI direkt aus dem Browser)', () => {
-  it('sends the request text along to /api/v1/match, so named methods still count (Runde 5, P1)', async () => {
+  it('sends the request text along to /api/match, so named methods still count (Runde 5, P1)', async () => {
     const bodies: Record<string, unknown>[] = [];
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string, init?: { body?: string }) => {
         const json = (x: unknown) => ({ ok: true, status: 200, json: async () => x });
-        if (url === '/api/v1/assistant/briefing') {
+        if (url === '/api/assistant/briefing') {
           return json({ llmBriefing: { systemPrompt: 's', userPrompt: 'u' }, vorfilterung: { kriterien: { zeitMin: 90 } } });
         }
-        if (url === '/api/v1/match') {
+        if (url === '/api/match') {
           bodies.push(JSON.parse(init?.body || '{}'));
           return json({ modus: 'ablauf' });
         }
@@ -28,15 +28,15 @@ describe('runDirectTranslate (KI direkt aus dem Browser)', () => {
     expect(bodies[0].zieltyp).toBe('kooperatives-lernen');
   });
 
-  it('structured fields go to the briefing and win over the model in /api/v1/match (App-Nachzug N3)', async () => {
+  it('structured fields go to the briefing and win over the model in /api/match (App-Nachzug N3)', async () => {
     const bodies: Array<{ url: string; body: Record<string, unknown> }> = [];
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string, init?: { body?: string }) => {
         const json = (x: unknown) => ({ ok: true, status: 200, json: async () => x });
         if (url.startsWith('/api/')) bodies.push({ url, body: JSON.parse(init?.body || '{}') });
-        if (url === '/api/v1/assistant/briefing') return json({ llmBriefing: { systemPrompt: 's', userPrompt: 'u' } });
-        if (url === '/api/v1/match') return json({ modus: 'ablauf' });
+        if (url === '/api/assistant/briefing') return json({ llmBriefing: { systemPrompt: 's', userPrompt: 'u' } });
+        if (url === '/api/match') return json({ modus: 'ablauf' });
         return json({ choices: [{ message: { content: JSON.stringify({ zielart: 'verstehen', bildungsstufe: 'sek2' }) } }] });
       })
     );

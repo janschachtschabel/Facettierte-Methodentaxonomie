@@ -36,7 +36,7 @@ describe('Runde 5: Szenarioplan in REST und MCP', () => {
     // The rule message names every hands-on method (bausteine), not only the one it is attached to.
     const s = (p.regelmeldungen || []).find((x: { regel: string }) => x.regel === 'sicherheitshinweis');
     expect(s.bausteine).toEqual(expect.arrayContaining([s.baustein]));
-    const m = await tool('build_scenario_plan', { text: 'Chemie Klasse 8: Schülerexperiment zu Säuren und Laugen, 90 Minuten' });
+    const m = await tool('plan_scenario', { text: 'Chemie Klasse 8: Schülerexperiment zu Säuren und Laugen, 90 Minuten' });
     expect((m.json.hinweise || []).join(' ')).toMatch(/Kläre vorher Sicherheit und Aufsicht/);
   });
 
@@ -53,7 +53,7 @@ describe('Runde 5: Szenarioplan in REST und MCP', () => {
     expect(p.vorschlaege.length).toBeGreaterThan(0);
     expect(p.hinweis).toMatch(/10 Minuten/);
     expect(p.thematischeTabelle).toBeUndefined();
-    const m = await tool('build_scenario_plan', { text });
+    const m = await tool('plan_scenario', { text });
     expect(m.isError).toBe(false);
     expect(m.json.modus).toBe('phase');
     expect(m.json.vorschlaege.map((v: { baustein: string }) => v.baustein)).toEqual(p.vorschlaege.map((v: { baustein: string }) => v.baustein));

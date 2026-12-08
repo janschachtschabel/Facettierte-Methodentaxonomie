@@ -15,7 +15,7 @@ import {
   type MatchResult,
   type PhasenAntwort,
   waehlePlanungsprofil,
-  fmt3,
+  suchkern,
   pruefeAblauf
 } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
@@ -25,19 +25,19 @@ import { VerlaufsplanView } from '../components/VerlaufsplanView.js';
 import { ScenarioStudioPanel, type StudioTab } from '../components/ScenarioStudioPanel.js';
 import { TimelineBandSvg } from '../components/TimelineBandSvg.js';
 import { TeilgruppenEntscheidung } from '../components/TeilgruppenEntscheidung.js';
-import { useFmt3 } from '../data/Fmt3Context.js';
+import { useSuchdaten } from '../data/SuchdatenContext.js';
 import {
   ABLAUF_TITEL,
-  Fmt3AblaufHinweis,
-  Fmt3BaukastenPruefung,
-  Fmt3Datenschutz,
-  Fmt3KlassenEtikett,
-  Fmt3Schritt1,
-  Fmt3Teilgruppen,
-  type Fmt3Schritt1Werte
-} from '../components/fmt3/Baukasten3.js';
-import { methodeVon, SUCHE_URL, useFmt3Suche } from '../components/fmt3/baukastenSuche.js';
-import { abbildungFmt3, FELD, SPRUNGZIEL } from '../planner/fmt3Eingabe.js';
+  SuchkernAblaufHinweis,
+  SuchkernBaukastenPruefung,
+  SuchkernDatenschutz,
+  SuchkernKlassenEtikett,
+  SuchkernSchritt1,
+  SuchkernTeilgruppen,
+  type SuchkernSchritt1Werte
+} from '../components/suchkern/Baukasten3.js';
+import { methodeVon, SUCHE_URL, useSuchkernSuche } from '../components/suchkern/baukastenSuche.js';
+import { abbildungSuchkern, FELD, SPRUNGZIEL } from '../planner/suchkernEingabe.js';
 import { Abschnitt } from '../components/baukasten/Abschnitt.js';
 import { Alternativen } from '../components/baukasten/Alternativen.js';
 import { Blatt } from '../components/baukasten/Blatt.js';
@@ -61,7 +61,7 @@ import { ablehnSchluessel, teilgruppenSpur, zellenAn, type SpurZelle } from '../
 import { zeitleistenModell, zeitSummen } from '../planner/zeitleiste.js';
 import { planModell, planModellHtml } from '../planner/planTabelle.js';
 import '../styles/baukasten.css';
-import { pruefeTeilgruppen3 } from '../planner/fmt3Teilgruppen.js';
+import { pruefeTeilgruppen3 } from '../planner/suchkernTeilgruppen.js';
 import { buildServerByokHeaders, isUserLlmConfigured, runDirectTranslate } from '../lib/directLlm.js';
 import {
   appendBlockToArrangement,
@@ -329,7 +329,7 @@ export function PlannerPage() {
   const [jsonImportDraft, setJsonImportDraft] = useState('');
   const [saveNotice, setSaveNotice] = useState<string | null>(null);
   // FMT 3.0 in step 1: nothing preselected; a jump from a question of step 2 targets one field.
-  const [fmt3Werte, setFmt3Werte] = useState<Fmt3Schritt1Werte>({ handlung: '', handlung2: '', pruef: {} });
+  const [suchkernWerte, setSuchkernWerte] = useState<SuchkernSchritt1Werte>({ handlung: '', handlung2: '', pruef: {} });
   // M1 (Musterszenarien 2026-12-03): methods whose learning action fits (FMT 3.0) come first in each step of the flow.
   const [bevorzugt, setBevorzugt] = useState<string[]>([]);
   // Without a chosen action, the one the text names ("die Lernenden untersuchen …") orders the methods (Lesetest 2026-12-04).
@@ -337,7 +337,7 @@ export function PlannerPage() {
     const k = matcher && scenarioText.trim() ? matcher.lesen(scenarioText).kriterien : {};
     return [k.handlung, k.handlung2].map((x) => (typeof x === 'string' ? x : '')).join('|');
   }, [matcher, scenarioText]);
-  const [handlungA, handlungB] = fmt3Werte.handlung ? [fmt3Werte.handlung, fmt3Werte.handlung2] : textHandlung.split('|');
+  const [handlungA, handlungB] = suchkernWerte.handlung ? [suchkernWerte.handlung, suchkernWerte.handlung2] : textHandlung.split('|');
   useEffect(() => {
     if (!handlungA) {
       setBevorzugt([]);
@@ -348,11 +348,11 @@ export function PlannerPage() {
     if (handlungB && handlungB !== handlungA) angaben.handlung2 = handlungB;
     fetch(SUCHE_URL, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ id: 'baukasten-ablauf', angaben }), signal: ctrl.signal })
       .then((r) => (r.ok ? r.json() : null))
-      .then((j) => setBevorzugt(fmt3.bevorzugtAusSuche(j)))
+      .then((j) => setBevorzugt(suchkern.bevorzugtAusSuche(j)))
       .catch(() => {});
     return () => ctrl.abort();
   }, [handlungA, handlungB]);
-  const [fmt3Sprung, setFmt3Sprung] = useState<string | null>(null);
+  const [suchkernSprung, setSuchkernSprung] = useState<string | null>(null);
 
   const svgRef = useRef<SVGSVGElement | null>(null);
   const fileInputRef = useRef<HTMLInputElement | null>(null);
@@ -511,13 +511,13 @@ export function PlannerPage() {
       groups,
       ...(matchResult?.kriterien ? { anfrage: matchResult.kriterien as MatchRequest } : {}),
       // FMT 3.0: only what step 1 states explicitly (learning action, class size, teachers) for the subgroup check.
-      fmt3: {
-        handlungen: [fmt3Werte.handlung, fmt3Werte.handlung2].filter(Boolean),
+      suchkern: {
+        handlungen: [suchkernWerte.handlung, suchkernWerte.handlung2].filter(Boolean),
         ...(Number(gruppeSize) > 0 && Number.isInteger(Number(gruppeSize)) ? { anzahl: Number(gruppeSize) } : {}),
         ...(mehr.lehrende ? { lehrende: mehr.lehrende } : {})
       }
     });
-  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, fmt3Werte, gruppeSize, mehr.lehrende]);
+  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, suchkernWerte, gruppeSize, mehr.lehrende]);
 
   useEffect(() => {
     if (matchAuftrag) runMatchRef.current?.(matchAuftrag);
@@ -613,12 +613,12 @@ export function PlannerPage() {
   }, [step, gesperrtHinweis]);
 
   // FMT 3.0 (D8): Lernhandlung und Prüfangaben aus Schritt 1, ihre Abbildung auf den Eingabevertrag und die Suche.
-  const f3 = useFmt3();
-  const fmt3Aktionen = useMemo(
-    () => new Map((f3.fmt3?.vokabulare.find((v) => v.id === 'actions')?.terms ?? []).map((t) => [t.id, t.pref_label_de] as const)),
-    [f3.fmt3]
+  const f3 = useSuchdaten();
+  const suchkernAktionen = useMemo(
+    () => new Map((f3.suchkern?.vokabulare.find((v) => v.id === 'actions')?.terms ?? []).map((t) => [t.id, t.pref_label_de] as const)),
+    [f3.suchkern]
   );
-  const fmt3Abbildung = useMemo(() => {
+  const suchkernAbbildung = useMemo(() => {
     const raumAngebot = valuesOf('raumtyp').find((w) => w.id === raum)?.bietet || [];
     const sonstige = [
       { feld: 'Fach', wert: fach },
@@ -637,11 +637,11 @@ export function PlannerPage() {
       { feld: 'Raum-Zeit-Modus', wert: raumzeitFilter },
       { feld: 'Begleitziele', wert: begleitziele.join(',') }
     ];
-    return abbildungFmt3(
+    return abbildungSuchkern(
       {
         text: scenarioText,
-        handlung: fmt3Werte.handlung,
-        handlung2: fmt3Werte.handlung2,
+        handlung: suchkernWerte.handlung,
+        handlung2: suchkernWerte.handlung2,
         klassengroesse: gruppeSize,
         zeitMin: mehr.zeitMin,
         zeitErgaenzt: zeitErg,
@@ -657,29 +657,29 @@ export function PlannerPage() {
         bildungsstufe: mehr.bildungsstufe,
         sprachniveau: mehr.sprachniveau,
         vorwissen: mehr.vorwissen,
-        pruef: fmt3Werte.pruef,
+        pruef: suchkernWerte.pruef,
         sonstige,
         ausText: ausTextWerte(matchResult)
       },
-      { aktionen: fmt3Aktionen }
+      { aktionen: suchkernAktionen }
     );
   }, [
-    fmt3Werte, scenarioText, gruppeSize, mehr, zeitErg, termine, raum, raumBietet, ohneInternet, ohneKI, ohneSchrift, maxTechnik,
-    fach, thema, didaktischerAnsatzLabel, lernziele, problemstellung, lehrkraefteInfo, raumzeitFilter, begleitziele, fmt3Aktionen,
+    suchkernWerte, scenarioText, gruppeSize, mehr, zeitErg, termine, raum, raumBietet, ohneInternet, ohneKI, ohneSchrift, maxTechnik,
+    fach, thema, didaktischerAnsatzLabel, lernziele, problemstellung, lehrkraefteInfo, raumzeitFilter, begleitziele, suchkernAktionen,
     valuesOf, labelOf, matchResult
   ]);
-  const fmt3Suche = useFmt3Suche(fmt3Abbildung.eingabe, Boolean(f3.fmt3) && (step === 2 || step === 3));
+  const suchkernSuche = useSuchkernSuche(suchkernAbbildung.eingabe, Boolean(f3.suchkern) && (step === 2 || step === 3));
 
   // Sprung aus einer Rückfrage zum Feld in Schritt 1: aufgeklappt, sichtbar und fokussiert.
   useEffect(() => {
-    if (step !== 1 || !fmt3Sprung) return;
-    const el = document.getElementById(fmt3Sprung);
-    setFmt3Sprung(null);
+    if (step !== 1 || !suchkernSprung) return;
+    const el = document.getElementById(suchkernSprung);
+    setSuchkernSprung(null);
     if (!el) return;
     for (let d = el.closest('details'); d; d = d.parentElement?.closest('details') ?? null) d.open = true;
     el.scrollIntoView?.({ block: 'center' });
     el.focus();
-  }, [step, fmt3Sprung]);
+  }, [step, suchkernSprung]);
 
   if (!bundle || !validator || !search || !matcher || !arrangement || !validation) {
     return <div className="page-section">Lade Szenario-Baukasten…</div>;
@@ -687,7 +687,7 @@ export function PlannerPage() {
 
   const springeZuFeld = (feld: string) => {
     setStep(1);
-    setFmt3Sprung(feld);
+    setSuchkernSprung(feld);
   };
 
   const byokHeaders = (): Record<string, string> => buildServerByokHeaders(byok);
@@ -969,7 +969,7 @@ export function PlannerPage() {
     if (stufeErg && !ausText.bildungsstufe) req.bildungsstufe = stufeErg;
     if (Number(zeitErg) > 0 && !ausText.zeitMin) req.zeitMin = Number(zeitErg);
     if (themaErg.trim() && !extractSubjectAndTopic(scenarioText).thema) req.thema = themaErg.trim();
-    // The optional "Fach" field counts like in the AI mode and in /api/v1/plan, unless the text names a subject.
+    // The optional "Fach" field counts like in the AI mode and in /api/plan, unless the text names a subject.
     const fbFeld = matcher ? fachbereichFromField(matcher, scenarioText, fach) : undefined;
     if (fbFeld) req.fachbereich = fbFeld;
     // "Mehr Angaben" are explicit choices of the teacher: they win over the text and over a completion.
@@ -1129,7 +1129,7 @@ export function PlannerPage() {
       if (byok.enabled && byok.directBrowser) {
         json = await runDirectTranslate(byok, buildEnrichedAiText(), felder);
       } else {
-        const res = await fetch('/api/v1/assistant/translate', {
+        const res = await fetch('/api/assistant/translate', {
           method: 'POST',
           headers: byokHeaders(),
           body: JSON.stringify({ ...felder, text: buildEnrichedAiText() })
@@ -1581,21 +1581,21 @@ export function PlannerPage() {
   autoVorschlag.current.bedarf = hasFlow && subgroups.length > 0 && adjustedFor !== groupSignature ? subgroups.map((g) => g.id).join('|') : null;
   // Step 3 after FMT 3.0 (D7): the answers of the last check through the adapter, only for the subgroups the teacher
   // set up, with group size and learning action only as stated in step 1.
-  const fmt3Handlungen = fmt3Abbildung.uebertragen.filter((u) => u.kategorie === 'handlung' || u.kategorie === 'handlung2').map((u) => String(u.wert));
-  const fmt3Teilgruppen =
-    step === 3 && f3.fmt3 && pruefung && !adjustmentStale
+  const suchkernHandlungen = suchkernAbbildung.uebertragen.filter((u) => u.kategorie === 'handlung' || u.kategorie === 'handlung2').map((u) => String(u.wert));
+  const suchkernTeilgruppen =
+    step === 3 && f3.suchkern && pruefung && !adjustmentStale
       ? pruefeTeilgruppen3({
-          bundle: f3.fmt3,
+          bundle: f3.suchkern,
           regelsatz: bundle.teilgruppen,
           phasen: adjustmentPhases(scenarioRows),
           gruppen: adjustmentGroups(groups).map((g) => ({ ...g, anzahl: groups.find((x) => x.id === g.id)?.count })),
           antworten: pruefung.antworten,
           baustein: (k) => blocksById.get(k),
           anzahl: Number(gruppeSize) > 0 ? Number(gruppeSize) : undefined,
-          handlungen: fmt3Handlungen,
+          handlungen: suchkernHandlungen,
           lehrende: mehr.lehrende,
           gestuetzt: (k) =>
-            fmt3Suche.art === 'liste' && fmt3Suche.antwort.liste.some((e) => e.variant_id.split(':')[0] === k && e.klasse === 'gestützt')
+            suchkernSuche.art === 'liste' && suchkernSuche.antwort.liste.some((e) => e.variant_id.split(':')[0] === k && e.klasse === 'gestützt')
         })
       : null;
   // In step 2 another proposal is only offered while it cannot discard own work:
@@ -1693,8 +1693,8 @@ export function PlannerPage() {
         })
       };
     });
-  const klasseVon = (k: string) => (fmt3Suche.art === 'liste' ? fmt3Suche.antwort.liste.find((e) => methodeVon(e.variant_id) === k)?.klasse : undefined);
-  const klassenLabel = (k: string) => f3.fmt3?.uiTexte.klassen[k]?.label ?? k;
+  const klasseVon = (k: string) => (suchkernSuche.art === 'liste' ? suchkernSuche.antwort.liste.find((e) => methodeVon(e.variant_id) === k)?.klasse : undefined);
+  const klassenLabel = (k: string) => f3.suchkern?.uiTexte.klassen[k]?.label ?? k;
   const klassen = klassenUebersicht(zeitModell.haupt.map((p) => klasseVon(p.methodId)));
   const markeVon = (m: string) => {
     const k = klasseVon(m);
@@ -1703,14 +1703,14 @@ export function PlannerPage() {
   const rueckfrage =
     step === 2
       ? eineRueckfrage({
-          fmt3: Boolean(f3.fmt3),
-          handlung: fmt3Werte.handlung,
-          handlungsFrage: f3.fmt3?.uiTexte.rueckfragen.actions ?? '',
-          suche: fmt3Suche as SucheKurz,
+          suchkern: Boolean(f3.suchkern),
+          handlung: suchkernWerte.handlung,
+          handlungsFrage: f3.suchkern?.uiTexte.rueckfragen.actions ?? '',
+          suche: suchkernSuche as SucheKurz,
           fehlt: verstanden?.fehlt ?? []
         })
       : null;
-  const fmt3Aktionsliste = f3.fmt3?.vokabulare.find((v) => v.id === 'actions')?.terms ?? [];
+  const suchkernAktionsliste = f3.suchkern?.vokabulare.find((v) => v.id === 'actions')?.terms ?? [];
   const planTitel = thema ? `${fach ? `${fach}: ` : ''}${thema}` : arrangement.name;
   const materialZahl = (k: string) => (oerByStep[k]?.length || 0) + generatedMaterials.filter((m) => m.stepKey === k).length;
   // Was die Lehrkraft sofort angehen sollte: Fehler im Ablauf und offene Schritte (Hinweiszeile).
@@ -2057,18 +2057,18 @@ export function PlannerPage() {
       pruefung3={
         ausgewaehlteRow ? (
           <MethodenPruefung3
-            zustand={fmt3Suche}
+            zustand={suchkernSuche}
             kennung={ausgewaehlteRow.methodId}
-            abbildung={fmt3Abbildung}
+            abbildung={suchkernAbbildung}
             onSprung={springeZuFeld}
             lernhandlungWahl={
               <label className="bk-antwort">
                 <span className="bk-lbl" style={{ margin: 0 }}>
                   Lernhandlung des Vorhabens
                 </span>
-                <select className="bk-feld" style={{ width: 'auto' }} value="" onChange={(e) => setFmt3Werte({ ...fmt3Werte, handlung: e.target.value })}>
+                <select className="bk-feld" style={{ width: 'auto' }} value="" onChange={(e) => setSuchkernWerte({ ...suchkernWerte, handlung: e.target.value })}>
                   <option value="">bitte wählen</option>
-                  {fmt3Aktionsliste.map((t) => (
+                  {suchkernAktionsliste.map((t) => (
                     <option key={t.id} value={t.id}>
                       {t.pref_label_de}
                     </option>
@@ -2186,7 +2186,7 @@ export function PlannerPage() {
               aria-label="Szenario-JSON"
               value={jsonImportDraft}
               onChange={(e) => setJsonImportDraft(e.target.value)}
-              placeholder='{"@type":"FmtScenarioProject", ...} oder Ausgabe aus POST /api/v1/plan bzw. MCP build_scenario_plan hier einfügen…'
+              placeholder='{"@type":"FmtScenarioProject", ...} oder Ausgabe aus POST /api/plan bzw. MCP plan_scenario hier einfügen…'
             />
             <div className="bk-aktionen">
               <button
@@ -2282,7 +2282,7 @@ export function PlannerPage() {
               onChange={(e) => handleScenarioTextChange(e.target.value)}
               placeholder="z. B. Mathematik Klasse 6, Brüche addieren, Doppelstunde mit 90 Minuten, 26 Lernende"
             />
-            <Fmt3Datenschutz />
+            <SuchkernDatenschutz />
 
             <fieldset className="bk-ansatz">
               <legend>
@@ -2543,7 +2543,7 @@ export function PlannerPage() {
 
             </div>
             <aside className="bk-einstieg-seite" aria-label="Lernhandlung und Raum">
-            <Fmt3Schritt1 werte={fmt3Werte} onChange={setFmt3Werte} abbildung={fmt3Abbildung} />
+            <SuchkernSchritt1 werte={suchkernWerte} onChange={setSuchkernWerte} abbildung={suchkernAbbildung} />
             {/* Room: a required detail, visible in step 1 (spec §8), with the properties it offers. */}
             <div className="planner-raum bk-einstieg-raum">
               <span className="bk-feldkopf">
@@ -2759,16 +2759,16 @@ export function PlannerPage() {
                     onChange={(e) => setGruppeSize(e.target.value)}
                   />
                 </label>
-                {f3.fmt3 && fmt3Werte.handlung && (
+                {f3.suchkern && suchkernWerte.handlung && (
                   <label>
                     <span className="bk-lbl">Lernhandlung</span>
                     <select
                       className="bk-feld"
-                      value={fmt3Werte.handlung}
-                      onChange={(e) => setFmt3Werte({ ...fmt3Werte, handlung: e.target.value, handlung2: e.target.value === fmt3Werte.handlung2 ? '' : fmt3Werte.handlung2 })}
+                      value={suchkernWerte.handlung}
+                      onChange={(e) => setSuchkernWerte({ ...suchkernWerte, handlung: e.target.value, handlung2: e.target.value === suchkernWerte.handlung2 ? '' : suchkernWerte.handlung2 })}
                     >
                       <option value="">nicht angegeben</option>
-                      {fmt3Aktionsliste.map((t) => (
+                      {suchkernAktionsliste.map((t) => (
                         <option key={t.id} value={t.id}>
                           {t.pref_label_de}
                         </option>
@@ -2793,7 +2793,7 @@ export function PlannerPage() {
             )}
 
             {rueckfrage && (
-              <section className="bk-zeile-rueckfrage" aria-label="Offene Rückfrage" data-fmt3-bereich="rueckfrage">
+              <section className="bk-zeile-rueckfrage" aria-label="Offene Rückfrage" data-suchkern-bereich="rueckfrage">
                 {rueckfrage.art === 'pflicht' ? (
                   <p>
                     Fehlt noch: {verstanden?.fehlt.map((f) => f.label).join(', ')}.{' '}
@@ -2810,9 +2810,9 @@ export function PlannerPage() {
                       <span className="bk-lbl" style={{ margin: 0 }}>
                         Lernhandlung
                       </span>
-                      <select className="bk-feld" style={{ width: 'auto' }} value="" onChange={(e) => setFmt3Werte({ ...fmt3Werte, handlung: e.target.value })}>
+                      <select className="bk-feld" style={{ width: 'auto' }} value="" onChange={(e) => setSuchkernWerte({ ...suchkernWerte, handlung: e.target.value })}>
                         <option value="">bitte wählen</option>
-                        {fmt3Aktionsliste.map((t) => (
+                        {suchkernAktionsliste.map((t) => (
                           <option key={t.id} value={t.id}>
                             {t.pref_label_de}
                           </option>
@@ -2932,24 +2932,24 @@ export function PlannerPage() {
             {hasFlow ? (
               <div className="bk-flaeche">
                 <div style={{ minWidth: 0 }}>
-                  <div className="bk-katalogzeile" data-fmt3-bereich="katalog">
-                    {f3.fmt3 ? (
-                      fmt3Suche.art === 'liste' ? (
+                  <div className="bk-katalogzeile" data-suchkern-bereich="katalog">
+                    {f3.suchkern ? (
+                      suchkernSuche.art === 'liste' ? (
                         <span>
                           Katalogangaben ungeprüft ·{' '}
                           {klassen.haeufigste
                             ? klassen.alleGleich
-                              ? `Prüfung nach FMT 3.0 für alle Methoden: „${klassenLabel(klassen.haeufigste)}“`
-                              : `Prüfung nach FMT 3.0 für die meisten Methoden: „${klassenLabel(klassen.haeufigste)}“; Abweichungen stehen am Block`
+                              ? `Prüfung für alle Methoden: „${klassenLabel(klassen.haeufigste)}“`
+                              : `Prüfung für die meisten Methoden: „${klassenLabel(klassen.haeufigste)}“; Abweichungen stehen am Block`
                             : 'keine Methode des Ablaufs ist in der Methodensuche'}
                           .
                         </span>
-                      ) : fmt3Suche.art === 'leer' || fmt3Suche.art === 'rueckfrage' ? (
-                        <span>Prüfung nach FMT 3.0: wartet auf die Lernhandlung.</span>
-                      ) : fmt3Suche.art === 'fehler' || fmt3Suche.art === 'eingabefehler' ? (
-                        <span>Prüfung nach FMT 3.0: gerade nicht erreichbar; der Ablauf bleibt ungeprüft.</span>
+                      ) : suchkernSuche.art === 'leer' || suchkernSuche.art === 'rueckfrage' ? (
+                        <span>Prüfung: wartet auf die Lernhandlung.</span>
+                      ) : suchkernSuche.art === 'fehler' || suchkernSuche.art === 'eingabefehler' ? (
+                        <span>Prüfung: gerade nicht erreichbar; der Ablauf bleibt ungeprüft.</span>
                       ) : (
-                        <span role="status">Prüfung nach FMT 3.0 läuft …</span>
+                        <span role="status">Prüfung läuft …</span>
                       )
                     ) : null}
                   </div>
@@ -2958,7 +2958,7 @@ export function PlannerPage() {
                     ausgewaehlt={ausgewaehlterKey}
                     onWahl={waehlePhase}
                     onBewegen={bewegePhase}
-                    markeVon={f3.fmt3 ? markeVon : undefined}
+                    markeVon={f3.suchkern ? markeVon : undefined}
                     spuren={[]}
                     veraltet={false}
                     onSchalten={() => {}}
@@ -3010,7 +3010,7 @@ export function PlannerPage() {
                   <VerlaufsplanView
                     rows={scenarioRows}
                     groups={step2Groups}
-                    etikett={f3.fmt3 ? (kennung) => <Fmt3KlassenEtikett zustand={fmt3Suche} kennung={kennung} /> : undefined}
+                    etikett={f3.suchkern ? (kennung) => <SuchkernKlassenEtikett zustand={suchkernSuche} kennung={kennung} /> : undefined}
                     lehrkraefteInfo={lehrendeZeile}
                     spalten={verlaufSpalten}
                     allBlocks={bundle.bausteine}
@@ -3062,12 +3062,12 @@ export function PlannerPage() {
                   </div>
                 </Abschnitt>
               )}
-              {f3.fmt3 || f3.loading || f3.error ? (
-                <Abschnitt titel="Prüfung nach FMT 3.0 für alle Methoden" zusatz="Zusageklassen, offene Punkte, Zusagegrenzen">
-                  {hasFlow && <Fmt3AblaufHinweis />}
-                  <Fmt3BaukastenPruefung
-                    zustand={fmt3Suche}
-                    abbildung={fmt3Abbildung}
+              {f3.suchkern || f3.loading || f3.error ? (
+                <Abschnitt titel="Prüfung für alle Methoden" zusatz="Zusageklassen, offene Punkte, Zusagegrenzen">
+                  {hasFlow && <SuchkernAblaufHinweis />}
+                  <SuchkernBaukastenPruefung
+                    zustand={suchkernSuche}
+                    abbildung={suchkernAbbildung}
                     geplant={hasFlow ? scenarioRows.filter((r) => r.methodId).map((r) => ({ methodId: r.methodId, methodName: r.methodName, orderLabel: r.orderLabel })) : []}
                     onSprung={springeZuFeld}
                   />
@@ -3359,7 +3359,7 @@ export function PlannerPage() {
                     </div>
                   </section>
 
-                  <Abschnitt titel="Begründungen und Belege je Teilgruppe" zusatz="Was die Gruppen noch nicht können, Hilfen mit Abbau, Belege, Prüfung nach FMT 3.0">
+                  <Abschnitt titel="Begründungen und Belege je Teilgruppe" zusatz="Was die Gruppen noch nicht können, Hilfen mit Abbau, Belege, Prüfung">
                     <TeilgruppenEntscheidung
                       subgroups={subgroups}
                       onGroupChange={updateGroup}
@@ -3373,13 +3373,13 @@ export function PlannerPage() {
                       onHilfeUebernehmen={takeOverSupport}
                       onHilfeZuruecknehmen={undoSupport}
                     />
-                    {f3.fmt3 && (
-                      <Fmt3Teilgruppen
-                        pruefung={fmt3Teilgruppen}
+                    {f3.suchkern && (
+                      <SuchkernTeilgruppen
+                        pruefung={suchkernTeilgruppen}
                         phaseLabel={phaseLabelIn(scenarioRows)}
                         hinweis={
                           adjustmentStale
-                            ? 'Teilgruppen, Ablauf oder Rahmen haben sich geändert. Nach „Erneut prüfen“ steht hier die Prüfung nach FMT 3.0.'
+                            ? 'Teilgruppen, Ablauf oder Rahmen haben sich geändert. Nach „Erneut prüfen“ steht hier die Prüfung.'
                             : undefined
                         }
                       />
@@ -3387,7 +3387,7 @@ export function PlannerPage() {
                   </Abschnitt>
 
                   <Abschnitt titel="Ablauf mit allen Teilgruppen als Tabelle" zusatz="Je Teilgruppe eine Spalte mit Hinweisen; Hinweise von Hand ändern">
-                    <Fmt3AblaufHinweis />
+                    <SuchkernAblaufHinweis />
                     <div style={{ marginTop: 8 }}>
                       <TimelineBandSvg
                         arrangement={arrangement}

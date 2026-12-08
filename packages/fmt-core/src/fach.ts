@@ -99,7 +99,9 @@ const LEARNER_AFTER = /^-?\s?(?:kind|schuler|lernend|sus\b|anteil|hintergrund)|^
  * may be the topic or plain language ("Politik der Weimarer Republik", "die Chemie stimmt nicht").
  */
 const SUFFIX = '(?:s?unterricht|s?stunde|-(?:unterricht|stunde|ag|kurs|lk|gk|leistungskurs|grundkurs|forderkurs|forderunterricht|vorlesung|seminar))';
-const BOUNDARY_AFTER = /^\s*(?:[,;:.]|$)/;
+// „Politik / Gemeinschaftskunde:“, „Englisch für Techniker:“ (FMT 4.0, Test 300): ein zweiter Fachname nach Schrägstrich
+// oder eine Zielgruppe mit „für …“ vor dem Satzzeichen stört die Grenze nicht.
+const BOUNDARY_AFTER = /^\s*(?:\/\s*[\w-]+\s*)?(?:fur\s+[\w-]+\s*)?(?:[,;:.]|$)/;
 const BOUNDARY_BEFORE = /(?:^|[,;:.])\s*$/;
 const NOT_A_GRADE = '(?!\\s*(?:min\\b|minuten|std\\b|stunden|kinder|schuler|lernende|studierende|teilnehm|x\\b|×|%|[.,]\\d))';
 const FRAME_AFTER = new RegExp(
@@ -111,7 +113,7 @@ const FRAME_AFTER = new RegExp(
     ')'
 );
 // „Hochschule Sportwissenschaft: …“, „FH Bauingenieurwesen: …“ (Test 300): die Hochschule vor dem Fach rahmt es wie ein Kurs.
-const COURSE_BEFORE = /\b(?:seminar|vorlesung|ubung|tutorium|kurs|fach|studiengang|lehrveranstaltung|modul|leistungskurs|grundkurs|lk|gk|vhs|unterricht\s+in|ausbildung(?:\s+(?:zur|zum|in))?|hochschule|universitat|uni|fh|tu|studium|master|bachelor)\s+$/;
+const COURSE_BEFORE = /\b(?:seminar|vorlesung|ubung|tutorium|kurs|fach|studiengang|lehrveranstaltung|modul|leistungskurs|grundkurs|lk|gk|vhs|unterricht\s+in|ausbildung(?:\s+(?:zur|zum|in))?|hochschule|universitat|uni|fh|tu|studium|master|bachelor|berufsschule|berufskolleg|berufsfachschule|fachschule|berufliches\s+gymnasium|meisterschule|weiterbildung|fortbildung|blockseminar)\s+$/;
 
 interface Entry {
   re: RegExp;

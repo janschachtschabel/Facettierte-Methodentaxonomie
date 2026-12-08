@@ -114,7 +114,7 @@ export interface QuickLearnerGroupProfile {
 
 /**
  * Single Source of Truth for quick learner-group presets across Core, Web UI (/differenzierung & Baukasten Step 3),
- * REST API (/api/v1/differentiation/meta), and MCP (list_differentiation_options).
+ * REST API (/api/differentiation/meta), and MCP (describe_vocabulary, feld differenzierung).
  * Every variable ID and value ID is strictly validated against DIFF_MATRIX_VARIABLES.
  */
 export const QUICK_LEARNER_GROUP_PROFILES: QuickLearnerGroupProfile[] = [

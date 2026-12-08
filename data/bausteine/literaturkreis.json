@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "literaturkreis",
   "name": "Literaturkreis",
-  "kurzbeschreibung": "Kleingruppen lesen dasselbe selbst gewählte Buch abschnittsweise und besprechen es regelmäßig mit verteilten, wechselnden Rollen wie Fragensteller, Zusammenfasser und Wortfinder, um eigene Lesarten zu entwickeln und zu vergleichen.",
   "alternativname": [
     "Literature Circles",
     "Lesekreis"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Kleingruppen lesen dasselbe selbst gewählte Buch abschnittsweise und besprechen es regelmäßig mit verteilten, wechselnden Rollen wie Fragensteller, Zusammenfasser und Wortfinder, um eigene Lesarten zu entwickeln und zu vergleichen.",
   "piktogramm": "sprache",
   "ansatz": [
     "kooperativ",
@@ -16,21 +16,9 @@
   "fachbereich": [
     "sprachen"
   ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Literature circle (englisch)",
-      "url": "https://en.wikipedia.org/wiki/Literature_circle",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Daniels, Harvey (2002): Literature Circles. Voice and Choice in Book Clubs and Reading Groups. 2. Auflage. Portland: Stenhouse",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -62,13 +50,6 @@
     "diff-inhalt",
     "diff-tempo"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "prozessebene",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "kleingruppe-kooperativ"
@@ -85,6 +66,13 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "prozessebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "einstellungen",
@@ -95,10 +83,44 @@
   "sequenz": [
     "verteilt"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "konzept-gesichert",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 240,
+  "gruppeMin": 3,
+  "gruppeMax": 36,
+  "teamMin": 3,
+  "teamMax": 6,
+  "vorbereitungMin": 60,
+  "termineMin": 4,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Gruppentische oder Stuhlkreise mit etwas Abstand zueinander",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Bei der gemeinsamen Klassenlektüre bestimmt die Lehrkraft Buch, Tempo und Fragen; viele Lernende lesen nur für die Abfrage und kommen kaum selbst über Bücher ins Gespräch.",
+  "durchfuehrung": [
+    "Mehrere Bücher kurz vorstellen; Lernende wählen und bilden Gruppen von drei bis sechs Personen je Buch",
+    "Gruppe teilt das Buch in Abschnitte, legt die Gesprächstermine fest und verteilt die Rollen für den ersten Abschnitt",
+    "Abschnitt allein lesen und die eigene Rolle mit Notizen vorbereiten (zum Beispiel Fragen, Zusammenfassung, auffällige Wörter, Textstellen, Bezüge zur eigenen Erfahrung)",
+    "Im Kreis mit den Rollenbeiträgen über den Abschnitt sprechen; die Lehrkraft hört zu und hält sich zurück",
+    "Rollen wechseln und den nächsten Abschnitt vereinbaren; Schritte drei und vier bis zum Ende des Buches wiederholen",
+    "Buch der Klasse vorstellen und die Gesprächsarbeit der Gruppe auswerten"
   ],
   "kernkomponente": [
     {
@@ -118,39 +140,15 @@
       "name": "Von den Lernenden selbst geführtes Gespräch über das Gelesene"
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 240,
-  "termineMin": 4,
-  "problem": "Bei der gemeinsamen Klassenlektüre bestimmt die Lehrkraft Buch, Tempo und Fragen; viele Lernende lesen nur für die Abfrage und kommen kaum selbst über Bücher ins Gespräch.",
-  "durchfuehrung": [
-    "Mehrere Bücher kurz vorstellen; Lernende wählen und bilden Gruppen von drei bis sechs Personen je Buch",
-    "Gruppe teilt das Buch in Abschnitte, legt die Gesprächstermine fest und verteilt die Rollen für den ersten Abschnitt",
-    "Abschnitt allein lesen und die eigene Rolle mit Notizen vorbereiten (zum Beispiel Fragen, Zusammenfassung, auffällige Wörter, Textstellen, Bezüge zur eigenen Erfahrung)",
-    "Im Kreis mit den Rollenbeiträgen über den Abschnitt sprechen; die Lehrkraft hört zu und hält sich zurück",
-    "Rollen wechseln und den nächsten Abschnitt vereinbaren; Schritte drei und vier bis zum Ende des Buches wiederholen",
-    "Buch der Klasse vorstellen und die Gesprächsarbeit der Gruppe auswerten"
-  ],
   "material": [
     "Buchauswahl mit mehreren Exemplaren je Titel",
     "Rollenkarten oder Rollenblätter",
     "Leseplan der Gruppe"
   ],
-  "raumhinweis": "Gruppentische oder Stuhlkreise mit etwas Abstand zueinander",
-  "gruppeMin": 3,
-  "gruppeMax": 36,
-  "teamMin": 3,
-  "teamMax": 6,
-  "vorbereitungMin": 60,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Rollenblätter nach der Einübung weglassen und frei mit eigenen Lesenotizen sprechen",
     "Alle Gruppen lesen verschiedene Bücher zu einem gemeinsamen Thema und tauschen sich am Ende aus",
     "Kreise im Fremdsprachenunterricht mit vereinfachten Lektüren"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-4"
   ],
   "hinweis": "Die Rollen sind ein Einstiegsgerüst für das Gespräch und sollen mit wachsender Übung zurücktreten. Im Unterschied zum reziproken Lesen geht es nicht um das Training von Lesestrategien an kurzen Textabschnitten in einer Stunde, sondern um das Gespräch über eine selbst gewählte Ganzschrift über mehrere Termine.",
   "qualitaetsrisiko": [
@@ -166,6 +164,18 @@
       "quelle": "Daniels 2002",
       "geltung": "Primarstufe ab etwa Klasse 3 und Sekundarstufe, Erst- und Fremdsprachenunterricht; überwiegend USA",
       "umstritten": "Feste Rollenblätter können das Gespräch mechanisch machen; Daniels selbst empfiehlt, sie nur vorübergehend einzusetzen"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Literature circle (englisch)",
+      "url": "https://en.wikipedia.org/wiki/Literature_circle",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Daniels, Harvey (2002): Literature Circles. Voice and Choice in Book Clubs and Reading Groups. 2. Auflage. Portland: Stenhouse",
+      "quelltyp": "fachliteratur"
     }
   ],
   "plot": {

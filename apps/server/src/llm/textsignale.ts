@@ -1,7 +1,7 @@
 import type { CatalogStore } from '../catalog-store.js';
 import type { E5Analyse } from '../embeddings/e5-index.js';
 
-/** Request field of the core ← vocabulary whose E5 hits may fill it (scheme id, eingabe:<kategorie> or fmt3:<id>). */
+/** Request field of the core ← vocabulary whose E5 hits may fill it (scheme id, eingabe:<kategorie> or vokabular:<id>). */
 export const E5_FELDER: Record<string, string> = {
   ansatz: 'ansatz',
   lernfunktion: 'lernfunktion',
@@ -20,7 +20,13 @@ export const E5_FELDER: Record<string, string> = {
   raum: 'raumtyp',
   fachausstattungArt: 'fachausstattungart',
   nachweis: 'nachweisform',
-  handlung: 'eingabe:handlung'
+  handlung: 'eingabe:handlung',
+  weltbezug: 'weltbezug',
+  repraesentation: 'repraesentation',
+  feedback: 'feedback',
+  sequenz: 'sequenzlogik',
+  rolle: 'agentenrolle',
+  lernzielniveau: 'lernzielniveau'
 };
 
 /** E5 fills a field only above this similarity and this lead over the second value; satzweise: best sentence. */
@@ -35,15 +41,22 @@ export interface E5Schwelle {
  * A field without an entry is never filled by E5.
  */
 export const E5_SCHWELLEN_STANDARD: Record<string, E5Schwelle> = {
-  // Gemessen 2026-12-05 (docs/qualitaet/e5-schwellen.md): 300 Fälle Fehlbesetzt 132 → 112, Sicherheit 22 → 23, Rest gleich.
+  // Gemessen & kalibriert 2026-12-06 (docs/qualitaet/e5-schwellen.md + LLM-Judge-Audit loop14):
+  // Hoehere Schwellen (0.86) fuer satzweise Taxonomie-Felder verhindern Ueber-Triggerung (z. B. enaktiv 117/300 -> 26/300).
   ansatz: { score: 0.84, abstand: 0.01 },
-  engagement: { score: 0.84, abstand: 0.01, satzweise: true },
-  interaktion: { score: 0.84, abstand: 0.01, satzweise: true },
+  engagement: { score: 0.84, abstand: 0.01 },
+  interaktion: { score: 0.86, abstand: 0.01, satzweise: true },
   vorwissen: { score: 0.84, abstand: 0.01 },
+  komplexitaet: { score: 0.86, abstand: 0.01, satzweise: true },
   fachbereich: { score: 0.84, abstand: 0.01 },
   begleitziel: { score: 0.86, abstand: 0.01, satzweise: true },
-  raum: { score: 0.84, abstand: 0.01, satzweise: true },
-  handlung: { score: 0.84, abstand: 0.01, satzweise: true }
+  raum: { score: 0.86, abstand: 0.02, satzweise: true },
+  handlung: { score: 0.84, abstand: 0.01, satzweise: true },
+  weltbezug: { score: 0.86, abstand: 0.01, satzweise: true },
+  repraesentation: { score: 0.86, abstand: 0.01, satzweise: true },
+  feedback: { score: 0.86, abstand: 0.01, satzweise: true },
+  rolle: { score: 0.86, abstand: 0.01, satzweise: true },
+  lernzielniveau: { score: 0.86, abstand: 0.01 }
 };
 
 const leer = (v: unknown) => v == null || v === '' || (Array.isArray(v) && !v.length);
@@ -97,6 +110,15 @@ async function felderAusE5(store: CatalogStore, e: TextsignalEingang, ganz: E5An
     const kandidaten = [ganz, ...(s.satzweise ? satz : [])].map((a) => a.werte[schema]).filter((h) => h?.length);
     const best = kandidaten.sort((a, b) => b[0][1] - a[0][1])[0];
     if (!best || best[0][1] < s.score || best[0][1] - (best[1]?.[1] ?? 0) < s.abstand) continue;
+    // Hoersaal-Gate: E5 darf 'hoersaal' nur bei explizitem Raum-/Vorlesungsbeleg setzen (nicht bei Online-Vorlesung oder blossem Hochschulkontext).
+    if (
+      feld === 'raum' &&
+      best[0][0] === 'hoersaal' &&
+      (!/\b(?:hörsaal|hoersaal|auditorium|vorlesungssaal|vorlesung|feste\s+bestuhlung)\b/i.test(e.text) ||
+        /\bonline-?vorlesung\b/i.test(e.text))
+    ) {
+      continue;
+    }
     felder[feld] = typ.get(feld) === 'codes' ? [best[0][0]] : best[0][0];
     treffer[feld] = best[0];
   }
@@ -106,7 +128,7 @@ async function felderAusE5(store: CatalogStore, e: TextsignalEingang, ganz: E5An
 /**
  * Signals from a free text beyond what the core reads: the learning-goal kind from verb rules, then from a
  * contextual embedding (E5, else Model2Vec), and method scores from E5. One place for the plan (REST, MCP) and the
- * Baukasten (POST /api/v1/textsignale), so both read a text the same way.
+ * Baukasten (POST /api/text-signals), so both read a text the same way.
  */
 export async function textsignale(store: CatalogStore, e: TextsignalEingang): Promise<Textsignale> {
   const t = e.text;
@@ -119,20 +141,27 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
   let zielart: string | undefined;
   if (!e.vorgegeben && !e.gelesen.zielart && !e.gelesen.zieltyp) {
     const fb = e.fachbereich || (e.gelesen.fachbereich as string | undefined) || '';
-    const isPhysContext = fb === 'sport' || /\b(?:sporthalle|hallenbad|schwimm|werkstatt|werkraum|lehrküche|küche|sägen|löten|bohren|feilen|schweißen|nähen|kochen|backen|balancieren|klettern|turnen)\b/i.test(t);
+    const isPhysContext = fb === 'sport' || /\b(?:sporthalle|hallenbad|schwimm|werkstatt|werkraum|lehrküche|küche|sägen|löten|bohren|feilen|schweißen|nähen|kochen|backen|balancieren|klettern|turnen|feuerwehr|knoten\s+und\s+stiche|erste\s+hilfe)\b/i.test(t);
+    const hasProductionPair =
+      /\b(?:eigene[nrs]?\s+)?(?:fabel|brief|erzählung|bericht|essay|geschichte|gedicht|artikel|rede|plakat|poster|bild|zeichnung|zentralperspektive|skizze|collage|modell|prototyp|podcast|video|song|musikstück|standbild\w*|szene|programm|app|code)\b[^.?!]{0,45}\b(?:schreiben|verfassen|zeichnen|skizzieren|malen|gestalten|entwerfen|erstellen|komponier\w*|produzier\w*|drehen|bauen|entwickeln|programmier\w*|inszenier\w*|darstellen)\b/i.test(t) ||
+      /\b(?:schreiben|verfassen|zeichnen|skizzieren|malen|gestalten|entwerfen|erstellen|komponier\w*|produzier\w*|drehen|bauen|entwickeln|programmier\w*|inszenier\w*)\b[^.?!]{0,45}\b(?:eigene[nrs]?\s+)?(?:fabel|brief|erzählung|bericht|essay|geschichte|gedicht|plakat|poster|bild|zeichnung|zentralperspektive|skizze|collage|modell|prototyp|podcast|video|song|musikstück|standbild\w*|szene|programm|app|code)\b/i.test(t);
     let inferred: string | undefined;
     if (/\b(?:diskutier\w*|debattier\w*|argumentier\w*|dilemma\w*|stellung\s+bezieh\w*|pro\s+und\s+contra|kontrovers\w*|bewerten|beurteilen|streit\s+schlichten|ethisch\w*\s+(?:frage|konflikt|urteil))\b/i.test(t)) {
       inferred = 'urteilen';
+    } else if (/\b(?:sägen|anreißen|feilen|löten|bohren|schweißen|hobeln|nähen|kochen|backen|knoten\s+und\s+stiche|turnen|klettern|balancieren|schwimmen|dribbeln|passen\s+und\s+fangen|werfen\s+und\s+fangen)\b/i.test(t) && isPhysContext) {
+      inferred = 'bewegung';
     } else if (/\b(?:experiment\w*|versuch\w*\s+(?:durchführen|planen|bauen)|hypothese\w*|forschend\w*|forschungsfrage|phänomen\w*\s+untersuch\w*)\b/i.test(t) && !/\blaplace|zufallsversuch\b/i.test(t)) {
       inferred = 'problemloesen';
     } else if (/\b(?:kundengespräch|beratungsgespräch|verkaufsgespräch|bewerbungsgespräch|konfliktgespräch|aufklärungsgespräch|lernfeld|arbeitsauftrag|fallbearbeitung|fallbesprechung|rollenspiel|dialoge?\s+(?:üben|führen|spielen)|patienten\s+aufklären)\b/i.test(t)) {
       inferred = 'handlung';
-    } else if (/\b(?:gestalten|basteln|malen|töpfern|drucken|farbmischen|komponier\w*|aufsatz\s+schreiben|geschichte\s+schreiben|gedicht\s+schreiben|plakat\s+erstellen|podcast|video\s+(?:drehen|erstellen|produzieren)|programmier\w*|scratch|app\s+entwickeln|entwerfen)\b/i.test(t)) {
+    } else if (hasProductionPair || /\b(?:gestalten|basteln|malen|töpfern|drucken|farbmischen|komponier\w*|aufsatz\s+schreiben|programmier\w*|scratch|entwerfen)\b/i.test(t)) {
       inferred = 'gestalten';
     } else if (/\b(?:vokabel\w*|wortschatz|fachbegriffe\s+(?:lernen|merken|wiederholen|abrufen)|auswendig|einprägen)\b/i.test(t)) {
       inferred = 'fakten';
-    } else if (/\b(?:üben|einüben|trainier\w*|festigen|automatisier\w*|wiederholen\s+vor|rechenverfahren|schriftliche\s+(?:addition|subtraktion|multiplikation|division)|rechtschreibung|einmaleins|leseflüssigkeit)\b/i.test(t) && fb !== 'gesellschaft') {
+    } else if (/\b(?:üben|einüben|trainier\w*|festigen|automatisier\w*|wiederholen\s+vor|rechenverfahren|prozentrechnung|bruchrechnung|dreisatz|gleichungen\s+lösen|formale\w*\s+(?:aussagen)?logik|mediation|sprachmittlung|schriftliche\s+(?:addition|subtraktion|multiplikation|division)|rechtschreibung|einmaleins|leseflüssigkeit|einkaufen\s+mit\s+bargeld)\b/i.test(t) && fb !== 'gesellschaft') {
       inferred = 'prozeduren';
+    } else if (/\b(?:unterscheiden|verwechslungsgefahr|funktionsweise|aufbau\s+von|zusammenhang\s+zwischen|erkunden\s+und\s+verstehen|entdecken\s+und\s+überprüfen|spiegelachsen|symmetrie|instrumentenkunde)\b/i.test(t)) {
+      inferred = 'konzepte';
     } else if (extZielart?.length) {
       const isHandlungContext = e.stufe === 'berufsbildung' || e.stufe === 'erwachsenenbildung' || fb === 'beruf-praxis' || fb === 'sprachen';
       const allowedByFb = (code: string): boolean => {
@@ -141,15 +170,18 @@ export async function textsignale(store: CatalogStore, e: TextsignalEingang): Pr
         if (fb === 'gesellschaft' && (code === 'prozeduren' || code === 'fakten')) return false;
         if (fb === 'aesthetik' && (code === 'prozeduren' || code === 'fakten')) return false;
         if (fb === 'nawi-technik' && code === 'fakten') return false;
+        if (fb === 'mathe-informatik' && code === 'urteilen') return false;
         return true;
       };
       const filtered = extZielart.filter(([code]) => allowedByFb(code));
       const top = filtered[0];
       const second = filtered[1];
-      const needMargin = top?.[0] === 'fakten' ? 0.018 : 0.004;
-      if (top && (!second || top[1] - second[1] >= needMargin)) {
+      const isStrictZielart = top?.[0] === 'urteilen' || top?.[0] === 'gestalten' || top?.[0] === 'fakten';
+      const needMargin = isStrictZielart ? 0.016 : top?.[0] === 'problemloesen' ? 0.012 : 0.005;
+      const minScore = isStrictZielart ? 0.835 : 0.80;
+      if (top && top[1] >= minScore && (!second || top[1] - second[1] >= needMargin)) {
         inferred = top[0];
-      } else if (top?.[0] === 'fakten' && second && second[1] >= 0.815) {
+      } else if (isStrictZielart && second && second[1] >= 0.815 && second[0] !== 'urteilen' && second[0] !== 'gestalten') {
         inferred = second[0];
       }
     } else if (store.model2vec) {

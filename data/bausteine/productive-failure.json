@@ -1,13 +1,13 @@
 {
   "kennung": "productive-failure",
   "name": "Productive Failure",
-  "kurzbeschreibung": "Zweiphasiger Kompositbaustein aus eigenständiger Generierungsphase vor Instruktion und anschließender vergleichender Konsolidierung.",
   "alternativname": [
     "Produktives Scheitern",
     "PS-I",
     "Problemlösen vor Instruktion"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Zweiphasiger Kompositbaustein aus eigenständiger Generierungsphase vor Instruktion und anschließender vergleichender Konsolidierung.",
   "piktogramm": "experiment",
   "ansatz": [
     "forschend"
@@ -17,20 +17,11 @@
     "nawi-technik",
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Problemlösen",
-      "url": "https://de.wikipedia.org/wiki/Probleml%C3%B6sen",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Sinha & Kapur (2021): Review of Educational Research",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-2",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
   ],
   "reichweite": "r3",
-  "komposit": true,
   "lernfunktion": [
     "verstehen",
     "problemloesen"
@@ -47,14 +38,16 @@
     "offen",
     "explizit"
   ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "geteilt",
+    "bewertung": "lehrkraft"
+  },
   "adaptivitaet": [
     "mikro",
     "diff-prozess"
-  ],
-  "feedback": [
-    "fb-lehrkraft",
-    "verzoegert",
-    "prozessebene"
   ],
   "interaktion": [
     "kleingruppe-kooperativ",
@@ -73,6 +66,11 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "prozessebene"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
@@ -82,11 +80,30 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "konzept-gesichert"
+  ],
+  "dauerMin": 60,
+  "dauerMax": 270,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 90,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Ein Konzept soll tief verstanden werden; frühe Erklärung verdeckt, was daran schwierig ist.",
+  "durchfuehrung": [
+    "Problem vor jeder Instruktion bearbeiten lassen",
+    "Lösungsversuche sammeln",
+    "Instruktion, die die Versuche vergleicht und die kanonische Lösung herleitet"
   ],
   "kernkomponente": [
     {
@@ -120,25 +137,9 @@
       "pflicht": true
     }
   ],
-  "dauerMin": 60,
-  "dauerMax": 270,
-  "problem": "Ein Konzept soll tief verstanden werden; frühe Erklärung verdeckt, was daran schwierig ist.",
-  "durchfuehrung": [
-    "Problem vor jeder Instruktion bearbeiten lassen",
-    "Lösungsversuche sammeln",
-    "Instruktion, die die Versuche vergleicht und die kanonische Lösung herleitet"
-  ],
+  "komposit": true,
   "material": [
     "Reichhaltiges Problem mit mehreren Lösungswegen"
-  ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 90,
-  "technik": "t-keine",
-  "internet": false,
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-2",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
   ],
   "hinweis": "Konzeptuelles Wissen; genug Vorwissen für eigene Lösungsansätze. Für Klassen 2 bis 5 und für fachübergreifende Fähigkeiten nicht belegt. Bei sehr kleinen Gruppen typische Lösungsversuche vorbereitet einbringen: Die Konsolidierung lebt vom Vergleich mehrerer Ansätze.",
   "qualitaetsrisiko": [
@@ -153,15 +154,20 @@
       "geltung": "Überwiegend Mathematik und Naturwissenschaften, Klasse 6 bis Hochschule; international"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Problemlösen",
+      "url": "https://de.wikipedia.org/wiki/Probleml%C3%B6sen",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Sinha & Kapur (2021): Review of Educational Research",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.28,
     "y": 2.35
-  },
-  "steuerung": {
-    "organisation": "lehrkraft",
-    "lernweg": "geteilt",
-    "inhalt": "lehrkraft",
-    "sozial": "geteilt",
-    "bewertung": "lehrkraft"
   }
 }

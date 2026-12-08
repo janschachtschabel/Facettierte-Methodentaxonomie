@@ -5,7 +5,7 @@ import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
 
 /**
- * Befunde aus dem Musterszenarientest vom 2026-12-03 (/mnt/project-files/fmt3/musterszenarien/, Bericht als Claude Doc):
+ * Befunde aus dem Musterszenarientest vom 2026-12-03 (/mnt/project-files/suchkern/musterszenarien/, Bericht als Claude Doc):
  * M7 genannte Methoden, die nicht in den Ablauf passen, stehen mit Grund in den Hinweisen; M9 kleinere Fehler.
  */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -65,7 +65,7 @@ describe('Musterszenarien 2026-12-03 (Server)', () => {
     const mit = await plan({ ...anfrage, handlung: 'act.execute_procedure' });
     expect(mit.status).toBe(200);
     const ids = (mit.json.thematischeTabelle as Array<{ methodId: string }>).map((r) => r.methodId);
-    const r = await app.inject({ method: 'POST', url: '/api/v3/suche?modus=streng', payload: { id: 't', angaben: { handlung: 'act.execute_procedure' } } });
+    const r = await app.inject({ method: 'POST', url: '/api/search?modus=streng', payload: { id: 't', angaben: { handlung: 'act.execute_procedure' } } });
     const passend = (r.json().liste as Array<{ variant_id: string; rang: { vorlaeufig_erfuellte_pflichten_negativ: number } }>)
       .filter((e) => e.rang.vorlaeufig_erfuellte_pflichten_negativ < 0)
       .map((e) => e.variant_id.split(':')[0]);

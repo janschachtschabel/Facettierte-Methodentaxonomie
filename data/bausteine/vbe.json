@@ -1,12 +1,12 @@
 {
   "kennung": "vbe",
   "name": "Vorhersage–Beobachtung–Erklärung",
-  "kurzbeschreibung": "Lernende formulieren eine schriftliche Vorhersage, beobachten ein Phänomen und klären Abweichungen zu Alltagsvorstellungen.",
   "alternativname": [
     "Predict–Observe–Explain",
     "POE"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Lernende formulieren eine schriftliche Vorhersage, beobachten ein Phänomen und klären Abweichungen zu Alltagsvorstellungen.",
   "piktogramm": "experiment",
   "ansatz": [
     "forschend"
@@ -14,23 +14,9 @@
   "fachbereich": [
     "nawi-technik"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Schülerexperiment",
-      "url": "https://de.wikipedia.org/wiki/Sch%C3%BClerexperiment",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "White & Gunstone (1992): Probing Understanding",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -46,13 +32,15 @@
   "anleitung": [
     "geleitet"
   ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "geteilt",
+    "inhalt": "lehrkraft",
+    "sozial": "geteilt",
+    "bewertung": "geteilt"
+  },
   "adaptivitaet": [
     "uniform"
-  ],
-  "feedback": [
-    "selbstkontrolle",
-    "unmittelbar",
-    "diagnostisch"
   ],
   "interaktion": [
     "einzel",
@@ -71,6 +59,11 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "unmittelbar",
+    "diagnostisch"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
@@ -80,9 +73,33 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "fehlvorstellungen-sichtbar"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 40,
+  "gruppeMin": 1,
+  "gruppeMax": 200,
+  "vorbereitungMin": 30,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Alltagsvorstellungen bleiben unbemerkt und überdauern die Instruktion.",
+  "durchfuehrung": [
+    "Situation vorstellen",
+    "Vorhersage mit Begründung schriftlich festhalten",
+    "Phänomen beobachten",
+    "Abweichung zwischen Vorhersage und Beobachtung erklären"
   ],
   "kernkomponente": [
     {
@@ -110,30 +127,12 @@
       "pflicht": false
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 40,
-  "problem": "Alltagsvorstellungen bleiben unbemerkt und überdauern die Instruktion.",
-  "durchfuehrung": [
-    "Situation vorstellen",
-    "Vorhersage mit Begründung schriftlich festhalten",
-    "Phänomen beobachten",
-    "Abweichung zwischen Vorhersage und Beobachtung erklären"
-  ],
   "material": [
     "Phänomen als Versuch, Video oder Simulation"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 200,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Demonstrationsversuch",
     "Schülerversuch"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/32-4",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11-2"
   ],
   "hinweis": "Macht Fehlvorstellungen sichtbar, bevor instruiert wird.",
   "qualitaetsrisiko": [
@@ -147,15 +146,20 @@
       "geltung": "Naturwissenschaften, Schule; keine Synthese"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Schülerexperiment",
+      "url": "https://de.wikipedia.org/wiki/Sch%C3%BClerexperiment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "White & Gunstone (1992): Probing Understanding",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.56,
     "y": 2.2
-  },
-  "steuerung": {
-    "organisation": "lehrkraft",
-    "lernweg": "geteilt",
-    "inhalt": "lehrkraft",
-    "sozial": "geteilt",
-    "bewertung": "geteilt"
   }
 }

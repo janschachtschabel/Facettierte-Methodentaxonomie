@@ -141,8 +141,7 @@ export const REIHE5: Qualitaetsfall[] = [
       nicht: ['differenzielles-lernen']
     },
     // Gelöst mit der Fachbindung (Test 300, 2026-12-05): Differenzielles Lernen ist im Bereich Ästhetik ans
-    // Darstellende Spiel gebunden.
-    bekannt: { hinweis: Q4 }
+    // Darstellende Spiel gebunden. FMT 4.1: kein Hinweis auf Positionslinie oder Klassenspaziergang mehr (vorher: wartet auf Q4).
   },
   {
     id: 's1-musik-songwriting-tablets',
@@ -183,8 +182,8 @@ export const REIHE5: Qualitaetsfall[] = [
     id: 's1-mathe-bruch-test',
     text: 'Mathe Klasse 6 Bruchrechnen, schriftlicher Test mit Note, 45 Minuten, 27 Schüler',
     // The graded test is the lesson: the check step gets the main share of the time (Q2) and must use a written check.
-    erwartet: { kriterien: { nachweis: 'schriftlich', bewertet: true }, leistungskontrolle: true, pruefschritt: { anteil: 0.5, nachweis: 'schriftlich' } },
-    bekannt: { pruefschritt: QD2_PRUEFUNG }
+    erwartet: { kriterien: { nachweis: 'schriftlich', bewertet: true }, leistungskontrolle: true, pruefschritt: { anteil: 0.5, nachweis: 'schriftlich' } }
+    // FMT 4.0: Der Prüfschritt besteht inzwischen; die frühere Markierung „bekannt“ (QD2_PRUEFUNG) entfällt.
   },
   {
     id: 's1-mathe-pythagoras-gruppen',
@@ -266,14 +265,14 @@ export const REIHE5: Qualitaetsfall[] = [
       regeln: ['sicherheitshinweis'],
       hinweisNicht: ['Positionslinie', 'Klassenspaziergang'],
       thema: '1. Lehrjahr'
-    },
-    bekannt: { hinweis: Q4 }
+    }
+    // FMT 4.1 (Freigaben 2026-12-08): der Hinweis besteht jetzt, der Marker „wartet auf Q4“ ist entfernt.
   },
   {
     id: 'bs-it-netzwerk-ohneinternet',
     text: 'Fachinformatiker Berufsschule: Netzwerk-Fehlersuche und Subnetting, Computerraum ohne Internet, 90 Minuten, 20 Azubis',
-    erwartet: { kriterien: { ohneInternet: true }, regelnNicht: ['sicherheitshinweis'] },
-    bekannt: { regelNicht: Q4 }
+    erwartet: { kriterien: { ohneInternet: true }, regelnNicht: ['sicherheitshinweis'] }
+    // FMT 4.1: der Computerraum ohne Experiment bekommt keinen Sicherheitshinweis mehr (vorher: wartet auf Q4).
   },
   {
     id: 'betrieb-kasse-unterweisung',

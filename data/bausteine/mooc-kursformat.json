@@ -1,7 +1,12 @@
 {
   "kennung": "mooc-kursformat",
   "name": "Offener Online-Kurs (MOOC / Selbstlernkurs)",
+  "alternativname": [
+    "MOOC",
+    "Online-Selbstlernmodul"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Modularer, zeit- und ortsunabhängiger Online-Kurs aus kurzen Erklärvideos, automatisierten Selbsttests, Diskussionsforen und Peer-Aufgaben.",
   "piktogramm": "digital",
   "ansatz": [
     "digital-ki",
@@ -10,41 +15,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "termineMin": 2,
-  "kurzbeschreibung": "Modularer, zeit- und ortsunabhängiger Online-Kurs aus kurzen Erklärvideos, automatisierten Selbsttests, Diskussionsforen und Peer-Aufgaben.",
-  "alternativname": [
-    "MOOC",
-    "Online-Selbstlernmodul"
-  ],
-  "reichweite": "r4",
-  "dauerMin": 300,
-  "dauerMax": 1800,
-  "problem": "Große oder räumlich verteilte Lerngruppen sollen asynchron auf hochwertige Materialien und Selbsttests zugreifen können.",
-  "durchfuehrung": [
-    "Kurs in klare Wochenmodule mit Lernzielen gliedern",
-    "Kurze Video-/Text-Inputs mit unmittelbaren Abruf-Quizzes kombinieren",
-    "Asynchronen Austausch in moderierten Foren anregen",
-    "Abschlussdiagnose oder Zertifikatsaufgabe auswerten"
-  ],
-  "material": [
-    "Arbeitsmaterial",
-    "Kriterienbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 500,
-  "technik": "t-einzeln",
-  "internet": true,
-  "vorbereitungMin": 120,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/13",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112"
   ],
+  "reichweite": "r4",
   "lernfunktion": [
     "erwerb",
     "konsolidierung",
@@ -72,15 +48,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "system",
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "kleingruppe-unstrukturiert"
@@ -98,6 +65,15 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "system",
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -111,11 +87,44 @@
     "geblockt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "wissen-konsolidiert",
     "lernstand-diagnostiziert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar",
+    "sek1"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 300,
+  "dauerMax": 1800,
+  "gruppeMin": 1,
+  "gruppeMax": 500,
+  "vorbereitungMin": 120,
+  "termineMin": 2,
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-einzeln",
+  "internet": true,
+  "problem": "Große oder räumlich verteilte Lerngruppen sollen asynchron auf hochwertige Materialien und Selbsttests zugreifen können.",
+  "durchfuehrung": [
+    "Kurs in klare Wochenmodule mit Lernzielen gliedern",
+    "Kurze Video-/Text-Inputs mit unmittelbaren Abruf-Quizzes kombinieren",
+    "Asynchronen Austausch in moderierten Foren anregen",
+    "Abschlussdiagnose oder Zertifikatsaufgabe auswerten"
   ],
   "kernkomponente": [
     {
@@ -123,10 +132,15 @@
       "name": "Eingebettete Selbsttests statt reiner Videostreams"
     }
   ],
+  "material": [
+    "Arbeitsmaterial",
+    "Kriterienbogen"
+  ],
+  "variante": [],
+  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Hohe Abbruchquoten ohne soziale Einbindung und verbindliche Meilensteine"
   ],
-  "hinweis": "Gezielte Lückenschließung im 225er-Katalog (Ersterfassung).",
   "evidenz": [
     {
       "grad": "C",
@@ -147,15 +161,5 @@
   "plot": {
     "x": 0.72,
     "y": 1.38
-  },
-  "ungeeignetBeiStufe": [
-    "primar",
-    "sek1"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt Selbststeuerung, Fachsprache und Formen der Oberstufe oder Hochschule; für Kinder und jüngere Jugendliche ist sie zu anspruchsvoll.",
-      "grundlage": "S"
-    }
   }
 }

@@ -401,7 +401,7 @@ export function ScenarioStudioPanel({
       if (byok?.enabled && byok.directBrowser) {
         json = await runDirectElaborate(byok, elaboratePayload);
       } else {
-        const res = await fetch('/api/v1/assistant/elaborate', {
+        const res = await fetch('/api/assistant/elaborate', {
           method: 'POST',
           headers: byokHeaders(),
           body: JSON.stringify(elaboratePayload)
@@ -468,7 +468,7 @@ export function ScenarioStudioPanel({
       if (byok?.enabled && byok.directBrowser) {
         json = await runDirectDifferentiate(byok, diffRequestPayload);
       } else {
-        const res = await fetch('/api/v1/assistant/differentiate', {
+        const res = await fetch('/api/assistant/differentiate', {
           method: 'POST',
           headers: byokHeaders(),
           body: JSON.stringify(diffRequestPayload)
@@ -528,7 +528,7 @@ export function ScenarioStudioPanel({
       if (mode === 'ki' && byok?.enabled && byok.directBrowser) {
         json = await runDirectMaterial(byok, matRequestPayload);
       } else {
-        const res = await fetch('/api/v1/assistant/material', {
+        const res = await fetch('/api/assistant/material', {
           method: 'POST',
           headers: byokHeaders(),
           body: JSON.stringify(matRequestPayload)

@@ -1,7 +1,12 @@
 {
   "kennung": "zwei-sterne-ein-wunsch",
   "name": "Two Stars and a Wish (Kriterienfeedback)",
+  "alternativname": [
+    "Zwei Sterne und ein Wunsch",
+    "2+1-Feedback"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Wertschätzende, lernförderliche Rückmeldeform: Zwei konkrete gelungene Aspekte (Sterne) und ein gezielter Verbesserungsvorschlag (Wunsch).",
   "piktogramm": "feedback",
   "ansatz": [
     "diagnose-feedback",
@@ -10,35 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Wertschätzende, lernförderliche Rückmeldeform: Zwei konkrete gelungene Aspekte (Sterne) und ein gezielter Verbesserungsvorschlag (Wunsch).",
-  "alternativname": [
-    "Zwei Sterne und ein Wunsch",
-    "2+1-Feedback"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 12,
-  "problem": "Peer-Feedback gerät ohne Struktur oft zu pauschal („war gut“) oder zu verletzend.",
-  "durchfuehrung": [
-    "Qualitätskriterien für das Produkt kurz erinnern",
-    "Partner benennt zwei spezifische Stärken (Sterne)",
-    "Partner formuliert einen umsetzbaren nächsten Schritt (Wunsch)"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 2,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/26-2",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "diagnose",
     "metakognition"
@@ -63,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar",
-    "prozessebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner"
   ],
@@ -85,6 +58,31 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "prozessebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
@@ -92,16 +90,48 @@
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
   ],
+  "ungeeignetBeiStufe": [
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Das kindgerechte Feedback-Format Zwei Sterne und ein Wunsch richtet sich an Schulklassen.",
+      "grundlage": "S"
+    }
+  },
+  "schulgepraegt": true,
+  "dauerMin": 5,
+  "dauerMax": 12,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 2,
+  "vorbereitungMin": 2,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Peer-Feedback gerät ohne Struktur oft zu pauschal („war gut“) oder zu verletzend.",
+  "durchfuehrung": [
+    "Qualitätskriterien für das Produkt kurz erinnern",
+    "Partner benennt zwei spezifische Stärken (Sterne)",
+    "Partner formuliert einen umsetzbaren nächsten Schritt (Wunsch)"
+  ],
   "kernkomponente": [
     {
       "kennung": "spezifisch",
       "name": "Begründung an konkreten Merkmalen statt allgemeinem Lob"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Floskelhafte „Sterne“ ohne fachlichen Gehalt"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -122,26 +152,5 @@
   "plot": {
     "x": 0.4,
     "y": 2.54
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Das kindgerechte Feedback-Format Zwei Sterne und ein Wunsch richtet sich an Schulklassen.",
-      "grundlage": "S"
-    }
   }
 }

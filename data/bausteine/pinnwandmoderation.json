@@ -1,7 +1,14 @@
 {
   "kennung": "pinnwandmoderation",
   "name": "Pinnwandmoderation (Kartenabfrage)",
+  "alternativname": [
+    "Metaplan-Technik",
+    "Kartenabfrage",
+    "Kartenmethode",
+    "Metaplanmethode"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Alle Teilnehmenden notieren Beiträge anonym oder offen auf Moderationskarten, die an der Pinnwand gemeinsam geclustert und weiterbearbeitet werden.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -10,47 +17,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz",
-    "wandflaeche"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Alle Teilnehmenden notieren Beiträge anonym oder offen auf Moderationskarten, die an der Pinnwand gemeinsam geclustert und weiterbearbeitet werden.",
-  "alternativname": [
-    "Metaplan-Technik",
-    "Kartenabfrage",
-    "Kartenmethode",
-    "Metaplanmethode"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 15,
-  "dauerMax": 35,
-  "problem": "Im Plenum melden sich oft immer dieselben Personen; alle Stimmen sollen sichtbar und geordnet erfasst werden.",
-  "durchfuehrung": [
-    "Präzise Leitfrage und Kartenregeln (groß schreiben, 1 Gedanke/Karte) nennen",
-    "Stilles Beschriften durch alle Teilnehmenden",
-    "Karten einsammeln, vorlesen und thematisch an der Pinnwand clustern",
-    "Cluster benennen und Schwerpunkte gewichten"
-  ],
-  "material": [
-    "Moderationskarten",
-    "Pinnwand",
-    "Nadeln",
-    "Filzstifte"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/11",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "orientierung",
     "verstehen",
@@ -76,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -100,10 +63,57 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "lernstand-diagnostiziert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 35,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz",
+    "wandflaeche"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Im Plenum melden sich oft immer dieselben Personen; alle Stimmen sollen sichtbar und geordnet erfasst werden.",
+  "durchfuehrung": [
+    "Präzise Leitfrage und Kartenregeln (groß schreiben, 1 Gedanke/Karte) nennen",
+    "Stilles Beschriften durch alle Teilnehmenden",
+    "Karten einsammeln, vorlesen und thematisch an der Pinnwand clustern",
+    "Cluster benennen und Schwerpunkte gewichten"
   ],
   "kernkomponente": [
     {
@@ -115,10 +125,17 @@
       "name": "Sichtbares Ordnen zu Oberthemen"
     }
   ],
+  "material": [
+    "Moderationskarten",
+    "Pinnwand",
+    "Nadeln",
+    "Filzstifte"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Unleserliche oder zu lange Karten bremsen die Auswertung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -139,16 +156,5 @@
   "plot": {
     "x": 0.5,
     "y": 1.94
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

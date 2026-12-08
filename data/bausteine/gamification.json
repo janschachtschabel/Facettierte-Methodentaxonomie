@@ -1,7 +1,13 @@
 {
   "kennung": "gamification",
   "name": "Gamification im Unterricht",
+  "alternativname": [
+    "Spielifizierung",
+    "Lern-Quest"
+  ],
+  "eintragsart": "hilfe",
   "status": "entwurf",
+  "kurzbeschreibung": "Spieltypische Designelemente (Quests, Fortschrittsbalken, kooperative Boss-Aufgaben, direktes Feedback) rahmen eine Übungs- oder Projektphase motivierend ein.",
   "piktogramm": "spiel",
   "ansatz": [
     "spiel-simulation",
@@ -10,36 +16,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Spieltypische Designelemente (Quests, Fortschrittsbalken, kooperative Boss-Aufgaben, direktes Feedback) rahmen eine Übungs- oder Projektphase motivierend ein.",
-  "alternativname": [
-    "Spielifizierung",
-    "Lern-Quest"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 45,
-  "dauerMax": 240,
-  "problem": "Längere Übungs- und Wiederholungsstrecken verlieren rasch an Durchhaltevermögen.",
-  "durchfuehrung": [
-    "Klar definierte Fachziele in gestufte Aufgaben („Quests“) übersetzen",
-    "Fortschritt sichtbar und unmittelbar rückmeldefähig gestalten",
-    "Kooperative Meilensteine statt reiner Ranglisten einsetzen",
-    "Fachlichen Lernzuwachs am Ende unabhängig vom Spielrahmen sichern"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 35,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "orientierung",
     "konsolidierung",
@@ -65,15 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "system",
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-kcr",
-    "formativ",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel",
     "kleingruppe-kooperativ"
@@ -90,20 +62,60 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "system",
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-kcr",
+    "formativ",
+    "bn-individuell"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [],
+  "dauerMin": 45,
+  "dauerMax": 240,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "vorbereitungMin": 35,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Längere Übungs- und Wiederholungsstrecken verlieren rasch an Durchhaltevermögen.",
+  "durchfuehrung": [
+    "Klar definierte Fachziele in gestufte Aufgaben („Quests“) übersetzen",
+    "Fortschritt sichtbar und unmittelbar rückmeldefähig gestalten",
+    "Kooperative Meilensteine statt reiner Ranglisten einsetzen",
+    "Fachlichen Lernzuwachs am Ende unabhängig vom Spielrahmen sichern"
+  ],
   "kernkomponente": [
     {
       "kennung": "zielkopplung",
       "name": "Spielmechanik unterstützt das Fachziel statt es zu verdrängen"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Verdrängung intrinsischer Motivation durch oberflächliche Punktejagd"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "B",
@@ -125,17 +137,5 @@
   "plot": {
     "x": 0.54,
     "y": 1.66
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "eintragsart": "hilfe"
+  }
 }

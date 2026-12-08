@@ -1,13 +1,13 @@
 {
   "kennung": "exit-ticket",
   "name": "Exit-Ticket",
-  "kurzbeschreibung": "Kurze, individuelle Abschlussfrage am Stundenende zur raschen Lernstandsdiagnose für die Planung der Folgestunde.",
   "alternativname": [
     "Exit Slip",
     "Ausgangsticket",
     "Lernstandsticket"
   ],
   "status": "kuratiert",
+  "kurzbeschreibung": "Kurze, individuelle Abschlussfrage am Stundenende zur raschen Lernstandsdiagnose für die Planung der Folgestunde.",
   "piktogramm": "quiz",
   "ansatz": [
     "diagnose-feedback"
@@ -15,23 +15,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Formatives Assessment",
-      "url": "https://de.wikipedia.org/wiki/Formatives_Assessment",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Kingston & Nash (2011): Formative assessment meta-analysis",
-      "quelltyp": "fachliteratur"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -47,15 +32,15 @@
   "anleitung": [
     "explizit"
   ],
+  "steuerung": {
+    "organisation": "lehrkraft",
+    "lernweg": "lehrkraft",
+    "inhalt": "lehrkraft",
+    "sozial": "lehrkraft",
+    "bewertung": "geteilt"
+  },
   "adaptivitaet": [
     "uniform"
-  ],
-  "feedback": [
-    "fb-lehrkraft",
-    "verzoegert",
-    "aufgabenebene",
-    "formativ",
-    "bn-kriterial"
   ],
   "interaktion": [
     "einzel"
@@ -73,6 +58,13 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "konzepte",
     "fakten",
@@ -80,10 +72,40 @@
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "instruktion-vor-problem"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "lernstand-diagnostiziert"
+  ],
+  "einsatzposition": [
+    "abschluss"
+  ],
+  "dauerMin": 3,
+  "dauerMax": 7,
+  "gruppeMin": 1,
+  "gruppeMax": 300,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Am Stundenende ist unklar, wer das Ziel erreicht hat.",
+  "durchfuehrung": [
+    "Eine Kernfrage zum Stundenziel stellen",
+    "Alle antworten einzeln und schriftlich",
+    "Antworten vor der nächsten Stunde sichten",
+    "Die nächste Stunde danach ausrichten"
   ],
   "kernkomponente": [
     {
@@ -95,28 +117,11 @@
       "name": "Auswertung vor der nächsten Stunde"
     }
   ],
-  "dauerMin": 3,
-  "dauerMax": 7,
-  "problem": "Am Stundenende ist unklar, wer das Ziel erreicht hat.",
-  "durchfuehrung": [
-    "Eine Kernfrage zum Stundenziel stellen",
-    "Alle antworten einzeln und schriftlich",
-    "Antworten vor der nächsten Stunde sichten",
-    "Die nächste Stunde danach ausrichten"
-  ],
   "material": [
     "Zettel oder digitales Formular"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 300,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "One-Minute-Paper"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/112-1"
   ],
   "hinweis": "Steuert die nächste Stunde.",
   "qualitaetsrisiko": [
@@ -132,15 +137,20 @@
       "umstritten": "Effektgröße strittig; die Methodik beider Synthesen wurde kritisiert"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Formatives Assessment",
+      "url": "https://de.wikipedia.org/wiki/Formatives_Assessment",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Kingston & Nash (2011): Formative assessment meta-analysis",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.86,
     "y": 1.15
-  },
-  "steuerung": {
-    "organisation": "lehrkraft",
-    "lernweg": "lehrkraft",
-    "inhalt": "lehrkraft",
-    "sozial": "lehrkraft",
-    "bewertung": "geteilt"
   }
 }

@@ -3,11 +3,14 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
-import { loadFmt3Data } from '../src/fmt3/laden.js';
+import { loadSuchkernData } from '../src/suchkern/laden.js';
+import { loadFmt4Data } from '../src/fmt4/laden.js';
 import { createValidator } from '../src/validate.js';
 import { createMatcher } from '../src/zuordnung.js';
 import { FMT_RULES } from '../src/rules.js';
 import { oehDisciplinesForFachbereich } from '../src/fach.js';
+import { vokabularDatei } from '../src/fmt4/vokabular.js';
+import type { Fmt4Data, Vokabular, VerweisArt } from '../src/fmt4/typen.js';
 import type { Arrangement, Baustein, CatalogBundle, FmtData, Scheme, VocabValue } from '../src/types.js';
 
 export const VOCAB_PROPS: Array<[string, string, boolean]> = [
@@ -41,7 +44,15 @@ export const VOCAB_PROPS: Array<[string, string, boolean]> = [
   ['raumbedarf', 'raumbedarf', true],
   ['fachausstattungArt', 'fachausstattungart', false],
   ['schriftbedarf', 'schriftbedarf', true],
-  ['eintragsart', 'eintragsart', false]
+  ['eintragsart', 'eintragsart', false],
+  // Rule knowledge (FMT 4.1).
+  ['einsatzposition', 'einsatzposition', true],
+  ['exposition', 'exposition', true],
+  ['familie', 'methodenfamilie', true],
+  ['anlass', 'situationssignal', true],
+  ['anlassUnpassend', 'situationssignal', true],
+  ['kanal', 'kanal', true],
+  ['geraetearbeit', 'geraetearbeit', true]
 ];
 
 const STEUERUNG_DIMS = ['organisation', 'lernweg', 'inhalt', 'sozial', 'bewertung'];
@@ -116,6 +127,64 @@ export function schemeTtl(D: FmtData, s: Scheme): string {
         out += conceptTtl(s.id, w, gr.id) + '\n';
       });
     });
+  }
+  return out;
+}
+
+/** SKOS-Eigenschaft je Verweisart eines FMT-4.1-Werts (`uri`: der Wert ist dieses Fremdkonzept). */
+const VERWEIS_SKOS: Record<VerweisArt, string> = {
+  closeMatch: 'closeMatch',
+  relatedMatch: 'relatedMatch',
+  broadMatch: 'broadMatch',
+  exactMatch: 'exactMatch',
+  uri: 'exactMatch'
+};
+
+/**
+ * SKOS für ein Vokabular des FMT-4.1-Datenkerns, das nicht schon als Schema aus vocab.json ausgeliefert wird:
+ * Gruppen eines Schemas (`agentenrolle/lehrkraftrolle`; Konzepte sind die des Schemas), Crosswalks, Vokabulardateien unter
+ * data/fmt4/vokabulare, Typisierung, Registerwerte, Ablaufmuster und Steuerlisten der Anfrage. Schema-IRI
+ * `<NS>vocab/<vokabularDatei(id)>/`.
+ */
+export function fmt4VokabularTtl(D: FmtData, v: Vokabular): string {
+  const NS = D.NS;
+  const datei = vokabularDatei(v.id);
+  const schemeIri = `<${NS}vocab/${datei}/>`;
+  const gruppe = v.quelle === 'vocab' && v.id.includes('/') ? v.id.split('/')[0] : undefined;
+  const conceptIri = (code: string) => `<${NS}vocab/${gruppe ?? datei}/${encodeURIComponent(code)}>`;
+  let out =
+    prefixes(NS) +
+    `\n${schemeIri} a skos:ConceptScheme ;\n` +
+    `  dct:title ${lit(v.label)}@de ;\n` +
+    (v.definition ? `  dct:description ${lit(v.definition)}@de ;\n` : '') +
+    `  dct:creator ${lit(D.creator)} ;\n` +
+    `  dct:license <${D.license}> ;\n` +
+    `  owl:versionInfo ${lit(D.VERSION)}` +
+    (v.werte.length ? ` ;\n  skos:hasTopConcept ${v.werte.map((w) => conceptIri(w.code)).join(', ')}` : '') +
+    ' .\n\n';
+  for (const w of v.werte) {
+    const lines = [
+      `${conceptIri(w.code)} a skos:Concept`,
+      `  skos:prefLabel ${lit(w.label)}@de`,
+      `  skos:notation ${lit(w.code)}`,
+      `  skos:inScheme ${schemeIri}`,
+      `  skos:topConceptOf ${schemeIri}`
+    ];
+    if (w.definition) lines.push(`  skos:definition ${lit(w.definition)}@de`);
+    w.altLabels.forEach((x) => lines.push(`  skos:altLabel ${lit(x)}@de`));
+    w.verweise.forEach((x) => lines.push(`  skos:${VERWEIS_SKOS[x.art]} <${x.uri}>`));
+    out += lines.join(' ;\n') + ' .\n\n';
+  }
+  return out;
+}
+
+/** Alle Vokabulare des FMT-4.1-Datenkerns, die nicht schon als Schema aus vocab.json eine Datei haben: Dateiname → TTL. */
+export function fmt4VokabularDateien(D: FmtData, F4: Fmt4Data): Map<string, string> {
+  const schon = new Set(D.schemes.map((s) => s.id));
+  const out = new Map<string, string>();
+  for (const v of Object.values(F4.vokabulare)) {
+    if (schon.has(v.id)) continue;
+    out.set(vokabularDatei(v.id), fmt4VokabularTtl(D, v));
   }
   return out;
 }
@@ -227,6 +296,8 @@ export function ontologyTtl(D: FmtData): string {
     ['termineMin', 'xsd:integer'],
     ['internet', 'xsd:boolean'],
     ['ki', 'xsd:boolean'],
+    ['mindestKlasse', 'xsd:integer'],
+    ['schulgepraegt', 'xsd:boolean'],
     ['raumhinweis', 'xsd:string'],
     ['betreuungshinweis', 'xsd:string']
   ];
@@ -306,6 +377,10 @@ export function buildContext(D: FmtData) {
     teamMax: { '@id': 'fmt:teamMax', '@type': 'xsd:integer' },
     komposit: { '@id': 'fmt:komposit', '@type': 'xsd:boolean' },
     spezialisiert: { '@id': 'fmt:spezialisiert', '@type': 'xsd:boolean' },
+    mindestKlasse: { '@id': 'fmt:mindestKlasse', '@type': 'xsd:integer' },
+    schulgepraegt: { '@id': 'fmt:schulgepraegt', '@type': 'xsd:boolean' },
+    lernzielniveau: { '@id': 'fmt:lernzielniveau', '@type': '@vocab', '@container': '@set' },
+    dqr: { '@id': 'fmt:dqr', '@type': '@vocab', '@container': '@set' },
     kennung: 'fmt:kennung',
     befund: 'fmt:befund',
     quelle: 'fmt:quelle',
@@ -472,6 +547,8 @@ export function buildSchema(D: FmtData) {
       alternativname: { type: 'array', items: { type: 'string' }, uniqueItems: true },
       komposit: { type: 'boolean' },
       spezialisiert: { type: 'boolean' },
+      lernzielniveau: { type: 'array', items: { $ref: '#/$defs/code_lernzielniveau' }, uniqueItems: true },
+      dqr: { type: 'array', items: { $ref: '#/$defs/code_dqr' }, uniqueItems: true },
       problem: { type: 'string' },
       raumhinweis: { type: 'string' },
       betreuungshinweis: { type: 'string' },
@@ -489,6 +566,15 @@ export function buildSchema(D: FmtData) {
       ungeeignetBeiStufe: vocabProp.ungeeignetBeiStufe,
       ungeeignetBeiVorwissen: vocabProp.ungeeignetBeiVorwissen,
       eintragsart: vocabProp.eintragsart,
+      einsatzposition: vocabProp.einsatzposition,
+      exposition: vocabProp.exposition,
+      familie: vocabProp.familie,
+      anlass: vocabProp.anlass,
+      anlassUnpassend: vocabProp.anlassUnpassend,
+      kanal: vocabProp.kanal,
+      geraetearbeit: vocabProp.geraetearbeit,
+      mindestKlasse: { type: 'integer', minimum: 1, maximum: 13 },
+      schulgepraegt: { type: 'boolean' },
       eignungsgrund: {
         type: 'object',
         additionalProperties: false,
@@ -699,6 +785,9 @@ export function buildAllArtefacts(rootDir: string) {
 
   D.schemes.forEach((s) => write(`vocabs/${s.id}.ttl`, schemeTtl(D, s)));
   write('vocabs/funktionskette.ttl', chainTtl(D));
+  const F4 = loadFmt4Data(dataDir);
+  const fmt4Vokabulare = fmt4VokabularDateien(D, F4);
+  fmt4Vokabulare.forEach((ttl, datei) => write(`vocabs/${datei}.ttl`, ttl));
   write('ontologie.ttl', ontologyTtl(D));
   write('context.jsonld', json(buildContext(D)));
   write('fmt.schema.json', json(buildSchema(D)));
@@ -764,9 +853,13 @@ export function buildAllArtefacts(rootDir: string) {
     weiterleitungen: D.weiterleitungen
   };
   write('catalog.bundle.json', json(bundle));
-  // FMT 3.0 (data/fmt3) für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.
-  write('fmt3.data.json', JSON.stringify(loadFmt3Data(dataDir)));
-  return { version: D.VERSION, versionHash, blocks: D.bausteine.length, schemes: D.schemes.length + 1 };
+  // Engine-Daten der FMT-3-Schicht für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.
+  write('suchkern.data.json', JSON.stringify(loadSuchkernData(dataDir)));
+  // FMT 4.1 (data/fmt4: Facettenregister, Anfragevertrag, Profile, Vokabulare) für den Server, ebenso nur aus dist-data.
+  write('fmt4.data.json', JSON.stringify(F4));
+  // Crosswalk vocabularies with labels, altLabels and definitions for the server's E5 index (FMT_E5_CROSSWALKS).
+  write('crosswalk/oeh-didacticPlanningTools.json', fs.readFileSync(path.join(dataDir, 'crosswalk', 'oeh-didacticPlanningTools.json'), 'utf8'));
+  return { version: D.VERSION, versionHash, blocks: D.bausteine.length, schemes: D.schemes.length + 1 + fmt4Vokabulare.size };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));

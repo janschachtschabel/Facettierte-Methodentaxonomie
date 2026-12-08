@@ -1,13 +1,13 @@
 {
-  "status": "entwurf",
   "kennung": "methode-66",
   "name": "Methode 66 (Phillips 66)",
-  "kurzbeschreibung": "Große Gruppen teilen sich spontan in Sechsergruppen, die genau sechs Minuten eine eng gefasste Frage beraten und je ein Ergebnis ins Plenum liefern.",
   "alternativname": [
     "Phillips 66",
     "66-Methode",
     "Sechsergespräch"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Große Gruppen teilen sich spontan in Sechsergruppen, die genau sechs Minuten eine eng gefasste Frage beraten und je ein Ergebnis ins Plenum liefern.",
   "piktogramm": "gruppen",
   "ansatz": [
     "kreativ",
@@ -16,13 +16,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Discussion 66 (Methode 66)",
-      "url": "https://de.wikipedia.org/wiki/Discussion_66",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-10",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-1"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -49,11 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "unmittelbar"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lehrergeleitet"
@@ -69,15 +60,39 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "unmittelbar"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "problem-erschlossen"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 18,
+  "gruppeMin": 12,
+  "gruppeMax": 240,
+  "teamMin": 5,
+  "teamMax": 6,
+  "vorbereitungMin": 5,
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "In sehr großen Lerngruppen oder Vorlesungen sollen binnen weniger Minuten fokussierte Fragen oder Vorschläge entstehen.",
+  "durchfuehrung": [
+    "Sechsergruppen bilden (z. B. drei Personen drehen sich zur Reihe dahinter)",
+    "1 min Sprecher bestimmen, 5 min eng gefasste Frage beraten",
+    "Sprecher melden jeweils ihr wichtigstes Ergebnis ans Plenum"
   ],
   "kernkomponente": [
     {
@@ -93,30 +108,11 @@
       "name": "Ein konkretes Kernergebnis je Gruppe"
     }
   ],
-  "dauerMin": 10,
-  "dauerMax": 18,
-  "problem": "In sehr großen Lerngruppen oder Vorlesungen sollen binnen weniger Minuten fokussierte Fragen oder Vorschläge entstehen.",
-  "durchfuehrung": [
-    "Sechsergruppen bilden (z. B. drei Personen drehen sich zur Reihe dahinter)",
-    "1 min Sprecher bestimmen, 5 min eng gefasste Frage beraten",
-    "Sprecher melden jeweils ihr wichtigstes Ergebnis ans Plenum"
-  ],
   "material": [
     "1 Karteikarte pro Gruppe"
   ],
-  "gruppeMin": 12,
-  "gruppeMax": 240,
-  "teamMin": 5,
-  "teamMax": 6,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Methode 44 (4 Personen, 4 Minuten)"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/24-10",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110-1"
   ],
   "hinweis": "Funktioniert sogar im Hörsaal mit fester Bestuhlung.",
   "qualitaetsrisiko": [
@@ -128,6 +124,14 @@
       "befund": "Klassische Großgruppenmethode der Hochschul- und Erwachsenenbildung",
       "quelle": "Phillips 1948; Mattes 2011",
       "geltung": "Hochschule, Erwachsenenbildung, Sek II"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Discussion 66 (Methode 66)",
+      "url": "https://de.wikipedia.org/wiki/Discussion_66",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

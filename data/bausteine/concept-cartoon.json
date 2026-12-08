@@ -1,7 +1,13 @@
 {
   "kennung": "concept-cartoon",
   "name": "Concept Cartoon (Meinungsbild zu einer Streitfrage)",
+  "alternativname": [
+    "Concept Cartoons",
+    "Denkblasen-Bild",
+    "Meinungsbild mit Figuren"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ein Bild zeigt mehrere Figuren mit unterschiedlichen Aussagen zu einem Phänomen; Lernende wählen die Aussage, der sie zustimmen, und begründen kurz.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "diagnose-feedback",
@@ -12,41 +18,10 @@
     "gesellschaft",
     "mathe-informatik"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Ein Bild zeigt mehrere Figuren mit unterschiedlichen Aussagen zu einem Phänomen; Lernende wählen die Aussage, der sie zustimmen, und begründen kurz.",
-  "alternativname": [
-    "Concept Cartoons",
-    "Denkblasen-Bild",
-    "Meinungsbild mit Figuren"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 5,
-  "dauerMax": 12,
-  "problem": "Lernende geben ihre eigenen, oft falschen Vorstellungen ungern preis; eine fremde Figur zu wählen fällt leichter.",
-  "durchfuehrung": [
-    "Cartoon mit 3–4 Figuren und Aussagen (darunter verbreitete Fehlvorstellungen) zeigen",
-    "Alle wählen still eine Aussage und notieren einen Grund",
-    "Wahl per Handzeichen oder Karte sichtbar machen, zwei Begründungen hören",
-    "Offen lassen und im Lauf der Stunde klären"
-  ],
-  "material": [
-    "Concept Cartoon (Folie oder Ausdruck)"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 200,
-  "technik": "t-projektion",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "diagnose"
@@ -70,12 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "verzoegert",
-    "aufgabenebene",
-    "diagnostisch"
-  ],
   "interaktion": [
     "einzel",
     "plenum-lehrergeleitet"
@@ -92,6 +61,12 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene",
+    "diagnostisch"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2"
@@ -99,10 +74,37 @@
   "sequenz": [
     "problem-vor-instruktion"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "fehlvorstellungen-sichtbar",
     "vorwissen-aktiviert"
+  ],
+  "schulgepraegt": true,
+  "dauerMin": 5,
+  "dauerMax": 12,
+  "gruppeMin": 1,
+  "gruppeMax": 200,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-projektion",
+  "internet": false,
+  "problem": "Lernende geben ihre eigenen, oft falschen Vorstellungen ungern preis; eine fremde Figur zu wählen fällt leichter.",
+  "durchfuehrung": [
+    "Cartoon mit 3–4 Figuren und Aussagen (darunter verbreitete Fehlvorstellungen) zeigen",
+    "Alle wählen still eine Aussage und notieren einen Grund",
+    "Wahl per Handzeichen oder Karte sichtbar machen, zwei Begründungen hören",
+    "Offen lassen und im Lauf der Stunde klären"
   ],
   "kernkomponente": [
     {
@@ -114,19 +116,23 @@
       "name": "Wahl mit kurzer Begründung"
     }
   ],
+  "material": [
+    "Concept Cartoon (Folie oder Ausdruck)"
+  ],
+  "variante": [],
+  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "qualitaetsrisiko": [
     "Auflösung sofort statt im Lauf der Stunde",
     "Aussagen ohne echte Fehlvorstellungen"
   ],
-  "hinweis": "Ergänzt nach dem Qualitätstest der Szenariovorschläge (2026-11-26).",
   "evidenz": [
     {
       "grad": "B",
+      "evidenzBezug": "methode",
       "befund": "Concept Cartoons regen Diskussion an und machen Alltagsvorstellungen sichtbar; positive Effekte auf Beteiligung und Begriffsverständnis in mehreren Studien.",
       "quelle": "Keogh & Naylor 1999; Kabapinar 2005",
       "geltung": "Naturwissenschaften Primar bis Sek II, übertragbar",
-      "umstritten": "Effekte auf Leistung über Diskussionsbeteiligung hinaus wenig untersucht",
-      "evidenzBezug": "methode"
+      "umstritten": "Effekte auf Leistung über Diskussionsbeteiligung hinaus wenig untersucht"
     }
   ],
   "quellen": [

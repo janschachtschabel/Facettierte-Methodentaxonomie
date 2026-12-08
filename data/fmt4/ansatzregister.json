@@ -1,0 +1,672 @@
+{
+  "schema_version": "4.0.0",
+  "hinweis": "Didaktische Ansätze, typisiert. art: approach_family (bestimmt oder variiert ein Ablaufmuster), principle (Regel, die auf Ereignisse aller Muster wirkt), education_task (Bildungsaufgabe/Zielbezug), frame (umschließt ein Kernmuster). Ein Ansatz erzeugt nur dann ein eigenes Muster, wenn er eine eigene Folge von Pflichtereignissen verlangt.",
+  "arten": {
+    "approach_family": "Ansatzfamilie",
+    "principle": "Querschnittsprinzip",
+    "education_task": "Bildungsaufgabe",
+    "frame": "Rahmen"
+  },
+  "ansaetze": [
+    {
+      "id": "approach.spielbasiert",
+      "name": "Spielbasiert",
+      "bereich": "Elementar/Primar",
+      "art": "approach_family",
+      "einordnung": "neu",
+      "muster": [
+        "sequence.play_based"
+      ],
+      "methoden": [
+        "freispiel-primar",
+        "rollenspiel"
+      ]
+    },
+    {
+      "id": "approach.situationsorientiert",
+      "name": "Situationsorientiert",
+      "bereich": "Elementar/Primar",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.project_based"
+      ],
+      "methoden": [
+        "exkursion"
+      ],
+      "parameter": "Initiative bei den Kindern"
+    },
+    {
+      "id": "approach.selbstbildungsorientiert",
+      "name": "Selbstbildungsorientiert",
+      "bereich": "Elementar/Primar",
+      "art": "approach_family",
+      "einordnung": "neu",
+      "muster": [
+        "sequence.observe_interpret_respond"
+      ],
+      "methoden": [
+        "beobachtungsbogen"
+      ],
+      "parameter": "Zyklus der Fachkraft",
+      "methoden_fehlen": [
+        "Bildungs- und Lerngeschichten"
+      ]
+    },
+    {
+      "id": "approach.sinnlich-aesthetisch",
+      "name": "Sinnlich-ästhetisch",
+      "bereich": "Elementar/Primar",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.creative_production"
+      ],
+      "methoden": [
+        "aesthetische-forschung"
+      ],
+      "parameter": "Wahrnehmen als Pflichtereignis",
+      "methoden_fehlen": [
+        "Sinnesstationen"
+      ]
+    },
+    {
+      "id": "approach.bewegt",
+      "name": "Bewegt",
+      "bereich": "Elementar/Primar",
+      "art": "principle",
+      "einordnung": "prinzip",
+      "muster": [],
+      "methoden": [
+        "stationenlernen",
+        "bewegungspause"
+      ],
+      "parameter": "Bewegungsanteil als Anpassung je Ereignis"
+    },
+    {
+      "id": "approach.anschaulich",
+      "name": "Anschaulich",
+      "bereich": "Elementar/Primar",
+      "art": "principle",
+      "einordnung": "prinzip",
+      "muster": [
+        "sequence.concept_building"
+      ],
+      "methoden": [
+        "demonstrationsexperiment"
+      ],
+      "parameter": "Reihenfolge Phänomen → Begriff"
+    },
+    {
+      "id": "approach.handlungsorientiert-werkstueck",
+      "name": "Handlungsorientiert (Werkstück)",
+      "bereich": "Elementar/Primar",
+      "art": "approach_family",
+      "einordnung": "neu",
+      "muster": [
+        "sequence.design_cycle"
+      ],
+      "methoden": [
+        "makerspace-tueftelwerkstatt",
+        "design-thinking"
+      ]
+    },
+    {
+      "id": "approach.entdeckend",
+      "name": "Entdeckend",
+      "bereich": "Elementar/Primar",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.inquiry_5e"
+      ],
+      "methoden": [
+        "lernwerkstatt"
+      ]
+    },
+    {
+      "id": "approach.forschend",
+      "name": "Forschend",
+      "bereich": "Elementar/Primar",
+      "art": "approach_family",
+      "einordnung": "muster",
+      "muster": [
+        "sequence.scientific_inquiry"
+      ],
+      "methoden": [
+        "experiment"
+      ]
+    },
+    {
+      "id": "approach.projektorientiert",
+      "name": "Projektorientiert",
+      "bereich": "Elementar/Primar",
+      "art": "approach_family",
+      "einordnung": "muster",
+      "muster": [
+        "sequence.project_based"
+      ],
+      "methoden": []
+    },
+    {
+      "id": "approach.problemorientiert",
+      "name": "Problemorientiert",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "muster",
+      "muster": [
+        "sequence.problem_based_learning"
+      ],
+      "methoden": [],
+      "parameter": "Einzelsitzung als Variante"
+    },
+    {
+      "id": "approach.fallbasiert",
+      "name": "Fallbasiert",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.problem_based_learning"
+      ],
+      "methoden": [
+        "fallstudie",
+        "case-based-learning"
+      ],
+      "parameter": "problem.structure decision/diagnostic"
+    },
+    {
+      "id": "approach.exemplarisch",
+      "name": "Exemplarisch",
+      "bereich": "Schule",
+      "art": "principle",
+      "einordnung": "prinzip",
+      "muster": [],
+      "methoden": [
+        "lehrkunst"
+      ],
+      "parameter": "Kriterium der Inhaltsauswahl am Lernziel"
+    },
+    {
+      "id": "approach.genetisch",
+      "name": "Genetisch",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.concept_building"
+      ],
+      "methoden": [
+        "lehrkunst",
+        "sokratisches-gespraech"
+      ],
+      "parameter": "genetisch-sokratische Reihenfolge"
+    },
+    {
+      "id": "approach.induktiv",
+      "name": "Induktiv",
+      "bereich": "Schule",
+      "art": "principle",
+      "einordnung": "prinzip",
+      "muster": [],
+      "methoden": [],
+      "parameter": "sequencing.order = problem-vor-instruktion"
+    },
+    {
+      "id": "approach.deduktiv",
+      "name": "Deduktiv",
+      "bereich": "Schule",
+      "art": "principle",
+      "einordnung": "prinzip",
+      "muster": [
+        "sequence.explicit_instruction"
+      ],
+      "methoden": [
+        "direkte-instruktion"
+      ],
+      "parameter": "sequencing.order = instruktion-vor-problem"
+    },
+    {
+      "id": "approach.kooperativ",
+      "name": "Kooperativ",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "muster",
+      "muster": [
+        "sequence.cooperative_construction"
+      ],
+      "methoden": [
+        "placemat",
+        "drei-schritt-interview"
+      ]
+    },
+    {
+      "id": "approach.kollaborativ",
+      "name": "Kollaborativ",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.cooperative_construction"
+      ],
+      "methoden": [],
+      "parameter": "gemeinsames Produkt"
+    },
+    {
+      "id": "approach.peer-gestuetzt",
+      "name": "Peer-gestützt",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.creative_production"
+      ],
+      "methoden": [
+        "schreibkonferenz",
+        "peer-tutoring"
+      ],
+      "parameter": "Peer-Überarbeitung"
+    },
+    {
+      "id": "approach.lernen-durch-lehren",
+      "name": "Lernen durch Lehren",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.cooperative_construction"
+      ],
+      "methoden": [
+        "lernen-durch-lehren",
+        "gruppenpuzzle"
+      ],
+      "parameter": "Expertenrolle; eigenes Muster prüfen"
+    },
+    {
+      "id": "approach.differenziert",
+      "name": "Differenziert",
+      "bereich": "Schule",
+      "art": "principle",
+      "einordnung": "prinzip",
+      "muster": [],
+      "methoden": [
+        "scaffolding-hilfen"
+      ],
+      "parameter": "Anpassungen je Ereignis (differentiation.*)"
+    },
+    {
+      "id": "approach.individualisiert",
+      "name": "Individualisiert",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "neu",
+      "muster": [
+        "sequence.mastery_loop"
+      ],
+      "methoden": [
+        "lernbuero",
+        "wochenplanarbeit",
+        "kompetenzraster-checkliste"
+      ]
+    },
+    {
+      "id": "approach.inklusiv",
+      "name": "Inklusiv",
+      "bereich": "Schule",
+      "art": "principle",
+      "einordnung": "prinzip",
+      "muster": [],
+      "methoden": [],
+      "parameter": "gemeinsamer Gegenstand mit Zugangsebenen; Accessibility-Bedarfe"
+    },
+    {
+      "id": "approach.sprachsensibel",
+      "name": "Sprachsensibel",
+      "bereich": "Schule",
+      "art": "principle",
+      "einordnung": "prinzip",
+      "muster": [],
+      "methoden": [],
+      "parameter": "Sprachgerüst vor jedem Produktionsereignis"
+    },
+    {
+      "id": "approach.mehrsprachig",
+      "name": "Mehrsprachig",
+      "bereich": "Schule",
+      "art": "principle",
+      "einordnung": "prinzip",
+      "muster": [],
+      "methoden": [],
+      "methoden_fehlen": [
+        "Sprachenporträt"
+      ]
+    },
+    {
+      "id": "approach.interkulturell",
+      "name": "Interkulturell",
+      "bereich": "Schule",
+      "art": "education_task",
+      "einordnung": "bildungsaufgabe",
+      "muster": [],
+      "methoden": [
+        "experteninterview"
+      ],
+      "parameter": "Muster je Ziel (Begegnung, Projekt, Urteilsbildung)"
+    },
+    {
+      "id": "approach.global-bne",
+      "name": "Global (BNE)",
+      "bereich": "Schule",
+      "art": "education_task",
+      "einordnung": "bildungsaufgabe",
+      "muster": [
+        "sequence.argumentation_judgment"
+      ],
+      "methoden": [],
+      "parameter": "Ereignis „Handeln planen“ (Erkennen – Bewerten – Handeln)"
+    },
+    {
+      "id": "approach.demokratisch",
+      "name": "Demokratisch",
+      "bereich": "Schule",
+      "art": "education_task",
+      "einordnung": "bildungsaufgabe",
+      "muster": [
+        "sequence.experiential_cycle",
+        "sequence.argumentation_judgment"
+      ],
+      "methoden": [
+        "planspiel",
+        "parlamentssimulation"
+      ],
+      "parameter": "Planspiel oder Urteilsbildung"
+    },
+    {
+      "id": "approach.sozial",
+      "name": "Sozial",
+      "bereich": "Schule",
+      "art": "education_task",
+      "einordnung": "bildungsaufgabe",
+      "muster": [
+        "sequence.procedure_skill"
+      ],
+      "methoden": [
+        "rollenspiel"
+      ],
+      "parameter": "Lernziel-Domäne sozial-emotional; auch Rollenspiel",
+      "methoden_fehlen": [
+        "Konflikttraining/Streitschlichtung"
+      ]
+    },
+    {
+      "id": "approach.reflexiv",
+      "name": "Reflexiv",
+      "bereich": "Schule",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.self_regulated_learning"
+      ],
+      "methoden": [
+        "lernportfolio",
+        "lerntagebuch"
+      ]
+    },
+    {
+      "id": "approach.faecheruebergreifend",
+      "name": "Fächerübergreifend",
+      "bereich": "Schule",
+      "art": "frame",
+      "einordnung": "rahmen",
+      "muster": [],
+      "methoden": [],
+      "parameter": "Kompositionsoperator parallel + mehrere Fachbereiche"
+    },
+    {
+      "id": "approach.interdisziplinaer",
+      "name": "Interdisziplinär",
+      "bereich": "Schule",
+      "art": "frame",
+      "einordnung": "rahmen",
+      "muster": [],
+      "methoden": [],
+      "parameter": "parallel arbeiten → integrieren"
+    },
+    {
+      "id": "approach.dual",
+      "name": "Dual",
+      "bereich": "Beruf",
+      "art": "frame",
+      "einordnung": "rahmen",
+      "muster": [
+        "sequence.experiential_cycle"
+      ],
+      "methoden": [],
+      "parameter": "Lernortrahmen: Betrieb → Schule → Betrieb"
+    },
+    {
+      "id": "approach.arbeitsprozessorientiert",
+      "name": "Arbeitsprozessorientiert",
+      "bereich": "Beruf",
+      "art": "approach_family",
+      "einordnung": "muster",
+      "muster": [
+        "sequence.vocational_complete_action"
+      ],
+      "methoden": []
+    },
+    {
+      "id": "approach.berufsorientiert",
+      "name": "Berufsorientiert",
+      "bereich": "Beruf",
+      "art": "education_task",
+      "einordnung": "bildungsaufgabe",
+      "muster": [],
+      "methoden": [],
+      "parameter": "Berufsorientierung, Granularität programme"
+    },
+    {
+      "id": "approach.arbeitsplatzbezogen",
+      "name": "Arbeitsplatzbezogen",
+      "bereich": "Beruf",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.procedure_skill"
+      ],
+      "methoden": [
+        "cognitive-apprenticeship",
+        "vier-stufen-methode"
+      ],
+      "parameter": "Vier-Stufen-Methode"
+    },
+    {
+      "id": "approach.simulationsbasiert",
+      "name": "Simulationsbasiert",
+      "bereich": "Beruf",
+      "art": "approach_family",
+      "einordnung": "muster",
+      "muster": [
+        "sequence.experiential_cycle"
+      ],
+      "methoden": [
+        "planspiel-simulation-computer"
+      ],
+      "parameter": "Variante Simulation"
+    },
+    {
+      "id": "approach.service-learning",
+      "name": "Service Learning",
+      "bereich": "Beruf",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.experiential_cycle"
+      ],
+      "methoden": [
+        "service-learning"
+      ],
+      "parameter": "öffentliches Ergebnis"
+    },
+    {
+      "id": "approach.selbstgesteuert",
+      "name": "Selbstgesteuert",
+      "bereich": "Hochschule/Erwachsene",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.self_regulated_learning"
+      ],
+      "methoden": [
+        "lernvertrag"
+      ]
+    },
+    {
+      "id": "approach.selbstorganisiert",
+      "name": "Selbstorganisiert",
+      "bereich": "Hochschule/Erwachsene",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.project_based"
+      ],
+      "methoden": [
+        "eduscrum"
+      ],
+      "parameter": "iterativ (Sprints, Retrospektive)"
+    },
+    {
+      "id": "approach.transformativ",
+      "name": "Transformativ",
+      "bereich": "Hochschule/Erwachsene",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.argumentation_judgment"
+      ],
+      "methoden": [
+        "dilemmadiskussion"
+      ],
+      "parameter": "mit Handlungsplan"
+    },
+    {
+      "id": "approach.biografieorientiert",
+      "name": "Biografieorientiert",
+      "bereich": "Hochschule/Erwachsene",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.self_regulated_learning"
+      ],
+      "methoden": [],
+      "parameter": "persönliche Daten: Datenschutzhinweis"
+    },
+    {
+      "id": "approach.erfahrungsorientiert",
+      "name": "Erfahrungsorientiert",
+      "bereich": "Hochschule/Erwachsene",
+      "art": "approach_family",
+      "einordnung": "muster",
+      "muster": [
+        "sequence.experiential_cycle"
+      ],
+      "methoden": [
+        "supervision-gruppe",
+        "kollegiale-fallberatung"
+      ]
+    },
+    {
+      "id": "approach.situiert",
+      "name": "Situiert",
+      "bereich": "Hochschule/Erwachsene",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.project_based"
+      ],
+      "methoden": [],
+      "parameter": "task.context = authentisch"
+    },
+    {
+      "id": "approach.digital",
+      "name": "Digital",
+      "bereich": "Digital",
+      "art": "frame",
+      "einordnung": "rahmen",
+      "muster": [],
+      "methoden": [],
+      "parameter": "delivery.place = distanz"
+    },
+    {
+      "id": "approach.hybrid-blended",
+      "name": "Hybrid / Blended",
+      "bereich": "Digital",
+      "art": "frame",
+      "einordnung": "rahmen",
+      "muster": [],
+      "methoden": [
+        "flipped",
+        "blended-learning",
+        "station-rotation-blended"
+      ],
+      "parameter": "Modalitätsrahmen: Vorphase → Präsenz → Nachphase"
+    },
+    {
+      "id": "approach.mobil",
+      "name": "Mobil",
+      "bereich": "Digital",
+      "art": "frame",
+      "einordnung": "rahmen",
+      "muster": [
+        "sequence.retrieval_facts"
+      ],
+      "methoden": [],
+      "parameter": "Lieferform und Gerät"
+    },
+    {
+      "id": "approach.gamebasiert-escape-room",
+      "name": "Gamebasiert / Escape-Room",
+      "bereich": "Digital",
+      "art": "frame",
+      "einordnung": "rahmen",
+      "muster": [],
+      "methoden": [
+        "gamification",
+        "schnitzeljagd"
+      ],
+      "parameter": "Spielrahmen (Mission, Level, Belohnung, Reflexion) über einem Kernmuster",
+      "methoden_fehlen": [
+        "Escape-Room"
+      ]
+    },
+    {
+      "id": "approach.ki-gestuetzt",
+      "name": "KI-gestützt",
+      "bereich": "Digital",
+      "art": "frame",
+      "einordnung": "rahmen",
+      "muster": [
+        "sequence.text_media_analysis"
+      ],
+      "methoden": [
+        "ki-tutor",
+        "ki-lernbegleiter-adaptiv"
+      ],
+      "parameter": "Werkzeugfacette + KMK-KI-Kompetenzen 2026"
+    },
+    {
+      "id": "approach.adaptiv",
+      "name": "Adaptiv",
+      "bereich": "Digital",
+      "art": "approach_family",
+      "einordnung": "variante",
+      "muster": [
+        "sequence.mastery_loop"
+      ],
+      "methoden": [
+        "computerunterstuetztes-lernen"
+      ],
+      "parameter": "Pfad vom System gesteuert"
+    }
+  ]
+}

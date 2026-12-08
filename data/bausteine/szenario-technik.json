@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "szenario-technik",
   "name": "Szenario-Technik",
-  "kurzbeschreibung": "Gruppen identifizieren zentrale Einflussfaktoren einer Zukunftsfrage und entwerfen begründete Best-Case-, Worst-Case- und Trendszenarien.",
   "alternativname": [
     "Szenariomethode",
     "Zukunftsszenarien",
     "Szenariotrichter",
     "Szenario-Plan-Methode"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Gruppen identifizieren zentrale Einflussfaktoren einer Zukunftsfrage und entwerfen begründete Best-Case-, Worst-Case- und Trendszenarien.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "forschend",
@@ -18,21 +18,9 @@
     "gesellschaft",
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Szenariotechnik",
-      "url": "https://de.wikipedia.org/wiki/Szenariotechnik",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
-      "url": "https://www.bpb.de/lernen/",
-      "quelltyp": "institution"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-1",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -60,11 +48,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "prozessebene"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lehrergeleitet"
@@ -82,6 +65,11 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "prozessebene"
+  ],
   "aufgabe": [
     "konzepte",
     "einstellungen",
@@ -89,12 +77,43 @@
     "schlecht-strukturiert",
     "simulation"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "problem-vor-instruktion"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "dauerMin": 90,
+  "dauerMax": 270,
+  "gruppeMin": 8,
+  "gruppeMax": 35,
+  "teamMin": 3,
+  "teamMax": 5,
+  "vorbereitungMin": 45,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Zukunftsfragen mit hoher Unsicherheit lassen sich nicht eindimensional prognostizieren.",
+  "durchfuehrung": [
+    "Gegenstand und Zeithorizont festlegen",
+    "Einflussfaktoren sammeln und Schlüsselfaktoren auswählen",
+    "Extremszenarien (Best-/Worst-Case) und Trendszenario ausformulieren",
+    "Szenarien präsentieren und Handlungsoptionen ableiten"
   ],
   "kernkomponente": [
     {
@@ -110,33 +129,13 @@
       "name": "Ableitung von Handlungsstrategien"
     }
   ],
-  "dauerMin": 90,
-  "dauerMax": 270,
-  "problem": "Zukunftsfragen mit hoher Unsicherheit lassen sich nicht eindimensional prognostizieren.",
-  "durchfuehrung": [
-    "Gegenstand und Zeithorizont festlegen",
-    "Einflussfaktoren sammeln und Schlüsselfaktoren auswählen",
-    "Extremszenarien (Best-/Worst-Case) und Trendszenario ausformulieren",
-    "Szenarien präsentieren und Handlungsoptionen ableiten"
-  ],
   "material": [
     "Szenariotrichter-Vorlage",
     "Faktenkarten",
     "Plakate"
   ],
-  "gruppeMin": 8,
-  "gruppeMax": 35,
-  "teamMin": 3,
-  "teamMax": 5,
-  "vorbereitungMin": 45,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Störereignis-Karte mitten in der Erarbeitung einspielen"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16-1",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-1"
   ],
   "hinweis": "Besonders stark in BNE, Geografie, Politik, Wirtschaft und Ethik.",
   "qualitaetsrisiko": [
@@ -148,6 +147,19 @@
       "befund": "Bewährte Methode der politischen Bildung und BNE; keine Meta-Analyse zur Lernwirksamkeit",
       "quelle": "Weinert 2001; bpb Methodenkoffer",
       "geltung": "Sekundarstufe II, Berufsbildung und Erwachsenenbildung, DACH"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Szenariotechnik",
+      "url": "https://de.wikipedia.org/wiki/Szenariotechnik",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Bundeszentrale für politische Bildung (bpb): Lernen & Methoden",
+      "url": "https://www.bpb.de/lernen/",
+      "quelltyp": "institution"
     }
   ],
   "plot": {

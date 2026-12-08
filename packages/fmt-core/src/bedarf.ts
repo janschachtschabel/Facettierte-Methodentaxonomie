@@ -75,6 +75,9 @@ export function ungedeckterBedarf(
   if (given(a.zeitMin) && b.dauerMin > Number(a.zeitMin)) return { merkmal: 'dauerMin', grund: `braucht mindestens ${b.dauerMin} min` };
   if (given(a.gruppe) && Number(a.gruppe) < b.gruppeMin) return { merkmal: 'gruppeMin', grund: `erst ab ${b.gruppeMin} Personen` };
   if (given(a.gruppe) && ueberObergrenze(b, Number(a.gruppe))) return { merkmal: 'gruppeMax', grund: `höchstens ${b.gruppeMax} Personen` };
+  if (given(a.gruppe) && b.teamMin != null && Number(a.gruppe) < b.teamMin) {
+    return { merkmal: 'teamMin', grund: `braucht Teams ab ${b.teamMin} Personen` };
+  }
   if (given(a.maxTechnik) && (rank.get(b.technik) ?? 0) > (rank.get(String(a.maxTechnik)) ?? 0)) {
     return { merkmal: 'technik', grund: `braucht: ${labelOf(data, 'technikbedarf', b.technik)}` };
   }

@@ -1,7 +1,15 @@
 {
   "kennung": "drei-schritt-interview",
   "name": "Drei-Schritt-Interview",
+  "alternativname": [
+    "Three-Step-Interview",
+    "Dreischritt-Interview",
+    "Partner-Team-Interview",
+    "Partnerinterview",
+    "Wechselseitiges Interview"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "In Vierergruppen interviewen sich erst je zwei Partner wechselseitig und stellen danach die Sicht des Gegenübers in der Gruppe vor.",
   "piktogramm": "kooperativ",
   "ansatz": [
     "kooperativ",
@@ -10,42 +18,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "In Vierergruppen interviewen sich erst je zwei Partner wechselseitig und stellen danach die Sicht des Gegenübers in der Gruppe vor.",
-  "alternativname": [
-    "Three-Step-Interview",
-    "Dreischritt-Interview",
-    "Partner-Team-Interview",
-    "Partnerinterview",
-    "Wechselseitiges Interview"
-  ],
-  "reichweite": "r1",
-  "dauerMin": 10,
-  "dauerMax": 20,
-  "problem": "Aktives Zuhören und Perspektivübernahme sollen verbindlich für alle Teilnehmenden gesichert werden.",
-  "durchfuehrung": [
-    "Schritt 1 (3 min): In Zweierpaaren interviewt A Person B anhand von 2–3 Leitfragen und macht Stichpunkte.",
-    "Schritt 2 (3 min): Rollenwechsel – B interviewt A.",
-    "Schritt 3 (6 min): Zwei Paare bilden ein Viererteam; jede Person fasst die wichtigsten Aussagen ihres Gegenübers zusammen."
-  ],
-  "material": [
-    "2–3 Interview-Leitfragen",
-    "Notizkarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 4,
-  "gruppeMax": 40,
-  "teamMin": 4,
-  "teamMax": 4,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 5,
-  "variante": [
-    "Kennenlern-Interview zu Kursbeginn"
-  ],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r1",
   "lernfunktion": [
     "orientierung",
     "verstehen"
@@ -70,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-kooperativ"
@@ -93,10 +62,56 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
     "erstwissen-ungesichert"
+  ],
+  "dauerMin": 10,
+  "dauerMax": 20,
+  "gruppeMin": 4,
+  "gruppeMax": 40,
+  "teamMin": 4,
+  "teamMax": 4,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Aktives Zuhören und Perspektivübernahme sollen verbindlich für alle Teilnehmenden gesichert werden.",
+  "durchfuehrung": [
+    "Schritt 1 (3 min): In Zweierpaaren interviewt A Person B anhand von 2–3 Leitfragen und macht Stichpunkte.",
+    "Schritt 2 (3 min): Rollenwechsel – B interviewt A.",
+    "Schritt 3 (6 min): Zwei Paare bilden ein Viererteam; jede Person fasst die wichtigsten Aussagen ihres Gegenübers zusammen."
   ],
   "kernkomponente": [
     {
@@ -108,11 +123,18 @@
       "name": "Symmetrischer Rollenwechsel mit Zeitlimit"
     }
   ],
+  "material": [
+    "2–3 Interview-Leitfragen",
+    "Notizkarten"
+  ],
+  "variante": [
+    "Kennenlern-Interview zu Kursbeginn"
+  ],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen. Fördert aktives Zuhören durch die Verpflichtung zur späteren Wiedergabe.",
   "qualitaetsrisiko": [
     "Abkürzen zu bloßem Nacherzählen der eigenen Meinung",
     "Ohne klare Zeitansage und Notizpflicht geraten die Interviewphasen aus dem Gleichgewicht."
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen. Fördert aktives Zuhören durch die Verpflichtung zur späteren Wiedergabe.",
   "evidenz": [
     {
       "grad": "B",
@@ -144,16 +166,5 @@
   "plot": {
     "x": 0.49,
     "y": 2.82
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

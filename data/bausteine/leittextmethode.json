@@ -1,7 +1,12 @@
 {
   "kennung": "leittextmethode",
   "name": "Leittextmethode",
+  "alternativname": [
+    "Leittextverfahren",
+    "Vollständige Handlung mit Leittext"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Sechsphasiges selbstständiges Arbeiten (Informieren, Planen, Entscheiden, Ausführen, Kontrollieren, Bewerten) anhand strukturierter Leitfragen.",
   "piktogramm": "forschen",
   "ansatz": [
     "forschend",
@@ -10,40 +15,11 @@
   "fachbereich": [
     "beruf-praxis"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "kurzbeschreibung": "Sechsphasiges selbstständiges Arbeiten (Informieren, Planen, Entscheiden, Ausführen, Kontrollieren, Bewerten) anhand strukturierter Leitfragen.",
-  "alternativname": [
-    "Leittextverfahren",
-    "Vollständige Handlung mit Leittext"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 120,
-  "dauerMax": 360,
-  "problem": "Lernende sollen komplexe Arbeits- oder Fachaufgaben zunehmend eigenständig planen und qualitätsgesichert ausführen.",
-  "durchfuehrung": [
-    "Informieren anhand von Leitfragen und Fachquellen",
-    "Arbeitsplan selbstständig erstellen",
-    "Plan im Fachgespräch mit Lehrkraft entscheiden",
-    "Ausführen, selbst kontrollieren und Ergebnis gemeinsam bewerten"
-  ],
-  "material": [
-    "Leittextbogen",
-    "Fachquellen/Werkzeug",
-    "Kontrollbogen"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 30,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 45,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "verstehen",
     "anwendung",
@@ -69,14 +45,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -93,6 +61,34 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "prozeduren",
+    "konzepte",
+    "afb2",
+    "afb3",
+    "wohlstrukturiert",
+    "authentisch"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
@@ -100,6 +96,33 @@
     "prozedur-gelaeufig",
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 120,
+  "dauerMax": 360,
+  "gruppeMin": 1,
+  "gruppeMax": 30,
+  "vorbereitungMin": 45,
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende sollen komplexe Arbeits- oder Fachaufgaben zunehmend eigenständig planen und qualitätsgesichert ausführen.",
+  "durchfuehrung": [
+    "Informieren anhand von Leitfragen und Fachquellen",
+    "Arbeitsplan selbstständig erstellen",
+    "Plan im Fachgespräch mit Lehrkraft entscheiden",
+    "Ausführen, selbst kontrollieren und Ergebnis gemeinsam bewerten"
   ],
   "kernkomponente": [
     {
@@ -111,10 +134,16 @@
       "name": "Verbindliches Entscheidungs- und Auswertungsgespräch"
     }
   ],
+  "material": [
+    "Leittextbogen",
+    "Fachquellen/Werkzeug",
+    "Kontrollbogen"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Abarbeiten des Leittexts als bloßes Fragen-Beantworten ohne echtes Planen"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -135,27 +164,5 @@
   "plot": {
     "x": 0.45,
     "y": 2.26
-  },
-  "aufgabe": [
-    "prozeduren",
-    "konzepte",
-    "afb2",
-    "afb3",
-    "wohlstrukturiert",
-    "authentisch"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
   }
 }

@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "museumsgang",
   "name": "Museumsgang (Gallery Walk)",
-  "kurzbeschreibung": "Gruppen präsentieren Arbeitsergebnisse an Wandstationen; die Lerngruppe wandert im Rundgang, gibt strukturiertes Feedback und sichert Kernaussagen.",
   "alternativname": [
     "Gallery Walk",
     "Galeriegang",
     "Vernissage",
     "Marktplatz"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Gruppen präsentieren Arbeitsergebnisse an Wandstationen; die Lerngruppe wandert im Rundgang, gibt strukturiertes Feedback und sichert Kernaussagen.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "kooperativ",
@@ -17,25 +17,10 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "wandflaeche"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Galeriemethode",
-      "url": "https://de.wikipedia.org/wiki/Galeriemethode",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    },
-    {
-      "titel": "Wikipedia (en): Gallery walk",
-      "url": "https://en.wikipedia.org/wiki/Gallery_walk",
-      "quelltyp": "oer",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "spezialisiert": true,
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-2"
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -65,12 +50,6 @@
     "makro",
     "diff-tempo"
   ],
-  "feedback": [
-    "peer",
-    "unmittelbar",
-    "aufgabenebene",
-    "formativ"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "partner"
@@ -87,18 +66,56 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "unmittelbar",
+    "aufgabenebene",
+    "formativ"
+  ],
   "aufgabe": [
     "konzepte",
     "afb2",
     "afb3"
   ],
-  "sequenz": [],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernstand-diagnostiziert"
+  ],
+  "familie": [
+    "galerie"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 8,
+  "gruppeMax": 40,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Raum mit freier Wand- oder Tischfläche",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Frontale Gruppenpräsentationen nacheinander kosten viel Zeit und ermüden die Zuhörenden.",
+  "durchfuehrung": [
+    "Plakate oder Produkte an den Wänden aufhängen",
+    "Beobachtungs- oder Klebezettel-Feedbackauftrag geben",
+    "In kleinen Gruppen von Station zu Station wandern (optional mit 1 Host pro Stand)",
+    "Rückmeldungen am eigenen Produkt auswerten und Erkenntnisse sichern"
   ],
   "kernkomponente": [
     {
@@ -114,34 +131,13 @@
       "name": "Rückkehr zur Auswertung der Kommentare"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Frontale Gruppenpräsentationen nacheinander kosten viel Zeit und ermüden die Zuhörenden.",
-  "durchfuehrung": [
-    "Plakate oder Produkte an den Wänden aufhängen",
-    "Beobachtungs- oder Klebezettel-Feedbackauftrag geben",
-    "In kleinen Gruppen von Station zu Station wandern (optional mit 1 Host pro Stand)",
-    "Rückmeldungen am eigenen Produkt auswerten und Erkenntnisse sichern"
-  ],
   "material": [
     "Ausgestellte Plakate/Produkte",
     "Klebezettel und Stifte"
   ],
-  "raumhinweis": "Raum mit freier Wand- oder Tischfläche",
-  "gruppeMin": 8,
-  "gruppeMax": 40,
-  "teamMin": 2,
-  "teamMax": 4,
-  "vorbereitungMin": 15,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "One Stay, Three Stray (eine Person erklärt am Stand)",
     "Digitaler Gallery Walk"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111-2"
   ],
   "hinweis": "Ohne gezielten Beobachtungs- oder Vergleichsauftrag verkommt der Rundgang zum Schlendern.",
   "qualitaetsrisiko": [
@@ -155,9 +151,22 @@
       "geltung": "Deutschsprachige Unterrichtspraxis, Schule und Hochschule"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Galeriemethode",
+      "url": "https://de.wikipedia.org/wiki/Galeriemethode",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    },
+    {
+      "titel": "Wikipedia (en): Gallery walk",
+      "url": "https://en.wikipedia.org/wiki/Gallery_walk",
+      "quelltyp": "oer",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.45,
     "y": 2.2
-  },
-  "spezialisiert": true
+  }
 }

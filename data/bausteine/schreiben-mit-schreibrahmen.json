@@ -1,13 +1,13 @@
 {
   "kennung": "schreiben-mit-schreibrahmen",
   "name": "Schreiben mit Schreibrahmen",
-  "kurzbeschreibung": "Lernende verfassen einen Fachtext einer bestimmten Textsorte mit einem Rahmen aus Gliederung, Satzanfängen und Verbindungswörtern, der mit wachsender Sicherheit dünner wird und wegfällt.",
   "alternativname": [
     "Schreibgerüst",
     "Textgerüst",
     "Writing Frame"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende verfassen einen Fachtext einer bestimmten Textsorte mit einem Rahmen aus Gliederung, Satzanfängen und Verbindungswörtern, der mit wachsender Sicherheit dünner wird und wegfällt.",
   "piktogramm": "sprache",
   "ansatz": [
     "visualisierung",
@@ -16,23 +16,7 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "Leisen (2013): Handbuch Sprachförderung im Fach",
-      "quelltyp": "fachliteratur"
-    },
-    {
-      "titel": "Höfler, Woerfel et al. (2024): Wirkung sprachsensibler Unterrichtsansätze. Zeitschrift für Erziehungswissenschaft",
-      "quelltyp": "fachliteratur"
-    }
-  ],
+  "spezialisiert": true,
   "reichweite": "r2",
   "lernfunktion": [
     "anwendung",
@@ -58,14 +42,6 @@
     "makro",
     "diff-prozess"
   ],
-  "feedback": [
-    "peer",
-    "fb-lehrkraft",
-    "verzoegert",
-    "aufgabenebene",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -83,6 +59,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "peer",
+    "fb-lehrkraft",
+    "verzoegert",
+    "aufgabenebene",
+    "formativ",
+    "bn-kriterial"
+  ],
   "aufgabe": [
     "prozeduren",
     "konzepte",
@@ -92,11 +76,38 @@
   "sequenz": [
     "instruktion-vor-problem"
   ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "erstwissen-ungesichert"
   ],
   "nachbedingung": [
     "transfer-gezeigt"
+  ],
+  "dauerMin": 20,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 30,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende kennen den Inhalt, scheitern aber an Aufbau und Sprache der verlangten Textsorte, etwa Versuchsprotokoll, Beschreibung oder Erörterung.",
+  "durchfuehrung": [
+    "Textsorte und Zweck klären; ein kurzer Mustertext zeigt den Aufbau",
+    "Schreibrahmen mit Gliederung, Satzanfängen und Verbindungswörtern ausgeben, je nach Sicherheit unterschiedlich dicht",
+    "Lernende schreiben ihren Text in den Rahmen und ergänzen eigene Sätze",
+    "Partner prüfen den Text an zwei Merkmalen der Textsorte",
+    "Beim nächsten Text einen dünneren Rahmen geben, bis er wegfällt"
   ],
   "kernkomponente": [
     {
@@ -108,25 +119,10 @@
       "name": "Der Rahmen wird mit wachsender Sicherheit dünner und fällt weg"
     }
   ],
-  "dauerMin": 20,
-  "dauerMax": 45,
-  "problem": "Lernende kennen den Inhalt, scheitern aber an Aufbau und Sprache der verlangten Textsorte, etwa Versuchsprotokoll, Beschreibung oder Erörterung.",
-  "durchfuehrung": [
-    "Textsorte und Zweck klären; ein kurzer Mustertext zeigt den Aufbau",
-    "Schreibrahmen mit Gliederung, Satzanfängen und Verbindungswörtern ausgeben, je nach Sicherheit unterschiedlich dicht",
-    "Lernende schreiben ihren Text in den Rahmen und ergänzen eigene Sätze",
-    "Partner prüfen den Text an zwei Merkmalen der Textsorte",
-    "Beim nächsten Text einen dünneren Rahmen geben, bis er wegfällt"
-  ],
   "material": [
     "Mustertext der Textsorte",
     "Schreibrahmen in zwei oder drei Stufen"
   ],
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 30,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Schreibrahmen mit Wortspeicher",
     "Gemeinsames Schreiben im Tandem"
@@ -144,9 +140,18 @@
       "geltung": "Systematisches Review mit 55 Studien; Effektstärken fehlen"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Leisen (2013): Handbuch Sprachförderung im Fach",
+      "quelltyp": "fachliteratur"
+    },
+    {
+      "titel": "Höfler, Woerfel et al. (2024): Wirkung sprachsensibler Unterrichtsansätze. Zeitschrift für Erziehungswissenschaft",
+      "quelltyp": "fachliteratur"
+    }
+  ],
   "plot": {
     "x": 0.5,
     "y": 2
-  },
-  "spezialisiert": true
+  }
 }

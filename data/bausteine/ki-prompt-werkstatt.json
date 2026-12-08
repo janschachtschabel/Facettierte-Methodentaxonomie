@@ -1,7 +1,12 @@
 {
   "kennung": "ki-prompt-werkstatt",
   "name": "KI-Prompt-Werkstatt & Output-Kritik",
+  "alternativname": [
+    "Prompt-Labor",
+    "Kritische KI-Prüfung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende formulieren präzise Fach-Prompts für ein Sprachmodell, prüfen dessen Ausgaben systematisch auf Fehler/Halluzinationen und überarbeiten selbstständig ohne KI.",
   "piktogramm": "ki",
   "ansatz": [
     "digital-ki",
@@ -10,43 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "liest",
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Lernende formulieren präzise Fach-Prompts für ein Sprachmodell, prüfen dessen Ausgaben systematisch auf Fehler/Halluzinationen und überarbeiten selbstständig ohne KI.",
-  "alternativname": [
-    "Prompt-Labor",
-    "Kritische KI-Prüfung"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 25,
-  "dauerMax": 45,
-  "problem": "Unreflektiertes Kopieren von KI-Ausgaben verhindert eigenes Lernen und verbreitet unbemerkte Fachfehler.",
-  "durchfuehrung": [
-    "Eigenes Fachwissen/Kriterien vor dem ersten Prompt notieren",
-    "Prompt iterativ schärfen und KI-Antwort dokumentieren",
-    "KI-Ausgabe anhand verlässlicher Fachquellen faktisch und logisch prüfen",
-    "Eigene korrigierte Endfassung ohne KI verfassen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-geteilt",
-  "internet": true,
-  "vorbereitungMin": 15,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/111"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "metakognition",
@@ -73,14 +46,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-kooperativ"
@@ -96,7 +61,31 @@
     "coach",
     "dialogpartner"
   ],
-  "ki": true,
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert",
     "erstwissen-ungesichert"
@@ -104,6 +93,32 @@
   "nachbedingung": [
     "konzept-gesichert",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 25,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 15,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-geteilt",
+  "internet": true,
+  "ki": true,
+  "betreuungshinweis": "Datenschutz- und Urheberrechtsregeln vorab klären; KI-Ergebnisse gemeinsam auf Fehler prüfen.",
+  "problem": "Unreflektiertes Kopieren von KI-Ausgaben verhindert eigenes Lernen und verbreitet unbemerkte Fachfehler.",
+  "durchfuehrung": [
+    "Eigenes Fachwissen/Kriterien vor dem ersten Prompt notieren",
+    "Prompt iterativ schärfen und KI-Antwort dokumentieren",
+    "KI-Ausgabe anhand verlässlicher Fachquellen faktisch und logisch prüfen",
+    "Eigene korrigierte Endfassung ohne KI verfassen"
   ],
   "kernkomponente": [
     {
@@ -115,10 +130,15 @@
       "name": "Eigenständige Endfassung ohne KI-Copy-Paste"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Kognitives Auslagern, wenn der eigene Prüf- und Schreibschritt entfällt (Bastani et al. 2025)"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -139,16 +159,5 @@
   "plot": {
     "x": 0.48,
     "y": 2.4
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

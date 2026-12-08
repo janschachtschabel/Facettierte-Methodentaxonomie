@@ -1,7 +1,12 @@
 {
   "kennung": "gemeinschaftliche-wissenskonstruktion",
   "name": "Gemeinsame Wissenskonstruktion (Knowledge Building)",
+  "alternativname": [
+    "Knowledge Building",
+    "CSCL-Wissenskonstruktion"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lerngemeinschaft entwickelt über mehrere Sitzungen hinweg kollektiv verbesserbare Erklärungen, Wikis oder Wissensartefakte zu echten Fragen.",
   "piktogramm": "kooperativ",
   "ansatz": [
     "kooperativ",
@@ -10,42 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "kurzbeschreibung": "Lerngemeinschaft entwickelt über mehrere Sitzungen hinweg kollektiv verbesserbare Erklärungen, Wikis oder Wissensartefakte zu echten Fragen.",
-  "alternativname": [
-    "Knowledge Building",
-    "CSCL-Wissenskonstruktion"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 120,
-  "dauerMax": 360,
-  "problem": "Wissen soll nicht isoliert reproduziert, sondern als gemeinschaftlich verfeinerbares Produkt entstehen.",
-  "durchfuehrung": [
-    "Echte Leitfragen der Lerngruppe sammeln",
-    "Erste Erklärungsentwürfe in geteiltem Wissensraum verfassen",
-    "Wechselseitiges Kommentieren, Belegen und Überarbeiten",
-    "Wissensstand gemeinsam synthetisieren und kritisch prüfen"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-geteilt",
-  "internet": true,
-  "vorbereitungMin": 30,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/18",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-2"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "verstehen",
     "problemloesen",
@@ -71,14 +45,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ",
     "plenum-lernendengeleitet"
@@ -97,12 +63,59 @@
     "ko-lernende",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "konzept-gesichert",
     "transfer-gezeigt"
+  ],
+  "dauerMin": 120,
+  "dauerMax": 360,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 30,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-geteilt",
+  "internet": true,
+  "problem": "Wissen soll nicht isoliert reproduziert, sondern als gemeinschaftlich verfeinerbares Produkt entstehen.",
+  "durchfuehrung": [
+    "Echte Leitfragen der Lerngruppe sammeln",
+    "Erste Erklärungsentwürfe in geteiltem Wissensraum verfassen",
+    "Wechselseitiges Kommentieren, Belegen und Überarbeiten",
+    "Wissensstand gemeinsam synthetisieren und kritisch prüfen"
   ],
   "kernkomponente": [
     {
@@ -114,10 +127,15 @@
       "name": "Evidenzbasierte Überarbeitung durch Peers"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Verflachung zu nebeneinanderstehenden Einzeltexten ohne Bezugnahme"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -138,16 +156,5 @@
   "plot": {
     "x": 0.23,
     "y": 2.86
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

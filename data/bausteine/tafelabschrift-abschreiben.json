@@ -1,12 +1,12 @@
 {
-  "status": "entwurf",
   "kennung": "tafelabschrift-abschreiben",
   "name": "Tafelabschrift / Strukturiertes Abschreiben",
-  "kurzbeschreibung": "Übertragen eines vorgegebenen Tafelbildes, Merksatzes oder Folieninhalts ins eigene Heft – rezeptiv-reproduktive Sicherungsform.",
   "alternativname": [
     "Hefteintrag abschreiben",
     "Merksatzübernahme"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Übertragen eines vorgegebenen Tafelbildes, Merksatzes oder Folieninhalts ins eigene Heft – rezeptiv-reproduktive Sicherungsform.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "instruktion"
@@ -14,16 +14,8 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "raumbedarf": [
-    "wandflaeche"
-  ],
-  "quellen": [
-    {
-      "titel": "Wikipedia: Abschreiben",
-      "url": "https://de.wikipedia.org/wiki/Abschreiben",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
   ],
   "reichweite": "r1",
   "lernfunktion": [
@@ -49,9 +41,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -67,6 +56,9 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft"
+  ],
   "aufgabe": [
     "fakten",
     "afb1",
@@ -76,9 +68,39 @@
     "instruktion-vor-problem",
     "geblockt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert"
+  ],
+  "ungeeignetBeiStufe": [
+    "hochschule"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 5,
+  "dauerMax": 15,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 10,
+  "raumbedarf": [
+    "wandflaeche"
+  ],
+  "raumhinweis": "Klassenraum",
+  "technik": "t-projektion",
+  "internet": false,
+  "problem": "Alle Lernenden benötigen eine verlässliche, fehlerfreie schriftliche Grundlage im Heft.",
+  "durchfuehrung": [
+    "Kompaktes Tafelbild oder Folie präsentieren und kurz erläutern",
+    "Lernende übertragen den Eintrag sauber ins Heft",
+    "Tipp zur Aktivierung: Mindestens eine eigene Beispielzeile oder Lücke selbst ergänzen lassen"
   ],
   "kernkomponente": [
     {
@@ -86,28 +108,11 @@
       "name": "Übersichtliche, fehlerfreie Vorlage mit klarem Fokus auf das Wesentliche"
     }
   ],
-  "dauerMin": 5,
-  "dauerMax": 15,
-  "problem": "Alle Lernenden benötigen eine verlässliche, fehlerfreie schriftliche Grundlage im Heft.",
-  "durchfuehrung": [
-    "Kompaktes Tafelbild oder Folie präsentieren und kurz erläutern",
-    "Lernende übertragen den Eintrag sauber ins Heft",
-    "Tipp zur Aktivierung: Mindestens eine eigene Beispielzeile oder Lücke selbst ergänzen lassen"
-  ],
   "material": [
     "Tafel / Beamer",
     "Heft"
   ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 10,
-  "technik": "t-projektion",
-  "internet": false,
   "variante": [],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"
-  ],
   "hinweis": "Gezielte Dimensions-Lückenschließung im 240er-Katalog (Ersterfassung).",
   "qualitaetsrisiko": [
     "Mechanisches Abschreiben ohne Mitdenken bindet Zeit bei minimaler kognitiver Aktivierung"
@@ -122,17 +127,16 @@
       "umstritten": "Als alleinige Sicherung ineffizient; durch Lücken- oder Eigenbeispiele leicht konstruktiv aufwertbar"
     }
   ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Abschreiben",
+      "url": "https://de.wikipedia.org/wiki/Abschreiben",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
+    }
+  ],
   "plot": {
     "x": 0.91,
     "y": 0.36
-  },
-  "ungeeignetBeiStufe": [
-    "hochschule"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für den Schulunterricht beschrieben; in Hochschullehre wirkt sie schulisch.",
-      "grundlage": "S"
-    }
   }
 }

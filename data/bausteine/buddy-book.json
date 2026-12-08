@@ -1,14 +1,14 @@
 {
-  "status": "entwurf",
   "kennung": "buddy-book",
   "name": "Buddy Book (Faltbüchlein)",
-  "kurzbeschreibung": "Aus einem einzigen A4-Blatt falten und schneiden Lernende ein achtseitiges Mini-Buch, in dem sie Kernkonzepte, Regeln, Beispiele oder ein Glossar eigenständig verdichten.",
   "alternativname": [
     "Faltbuch",
     "Faltfibel",
     "Mini-Book",
     "8-Seiten-Heft"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Aus einem einzigen A4-Blatt falten und schneiden Lernende ein achtseitiges Mini-Buch, in dem sie Kernkonzepte, Regeln, Beispiele oder ein Glossar eigenständig verdichten.",
   "piktogramm": "visualisierung",
   "ansatz": [
     "visualisierung",
@@ -17,20 +17,6 @@
   ],
   "fachbereich": [
     "uebergreifend"
-  ],
-  "raumbedarf": [
-    "schreibplatz"
-  ],
-  "schriftbedarf": [
-    "schreibt"
-  ],
-  "quellen": [
-    {
-      "titel": "ZUM Deutsch-Lernen: Buddy Book (Falt- und Schneidevorlage)",
-      "url": "https://deutsch-lernen.zum.de/wiki/Buddy_Book",
-      "quelltyp": "oer",
-      "lizenz": "CC BY 4.0"
-    }
   ],
   "reichweite": "r2",
   "lernfunktion": [
@@ -60,11 +46,6 @@
     "diff-tempo",
     "udl"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "peer",
-    "formativ"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -82,18 +63,66 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "peer",
+    "formativ"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
     "afb1",
     "afb2"
   ],
-  "sequenz": [],
+  "sequenz": [
+    "geblockt"
+  ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "bewerten",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "konzept-gesichert"
   ],
   "nachbedingung": [
     "wissen-konsolidiert"
+  ],
+  "ungeeignetBeiStufe": [
+    "sek1",
+    "sek2",
+    "berufsbildung",
+    "hochschule",
+    "erwachsenenbildung"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Sekundarstufe wirkt sie kindlich.",
+      "grundlage": "S"
+    }
+  },
+  "dauerMin": 15,
+  "dauerMax": 30,
+  "gruppeMin": 1,
+  "gruppeMax": 35,
+  "vorbereitungMin": 5,
+  "raumbedarf": [
+    "schreibplatz"
+  ],
+  "raumhinweis": "Regulärer Klassenraum",
+  "schriftbedarf": [
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Längere Hefteinträge werden oft unreflektiert abgeschrieben und selten wiederholt; ein kompaktes, selbst gestaltetes Taschenbuch zwingt zur sinnvollen Verdichtung.",
+  "durchfuehrung": [
+    "A4-Blatt gemeinsam nach Faltanleitung in 8 Felder falten, in der Mitte einschneiden und zum Mini-Buch zusammenlegen",
+    "Seitenstruktur festlegen (Titelblatt, 6 Inhalts-/Beispielseiten, Rückseite für Selbstcheck oder Merkformeln)",
+    "Lernende füllen jede Seite knapp in eigenen Worten mit Skizzen, Merksätzen oder Fachbegriffen",
+    "Im Partnervergleich Lücken prüfen und das Buddy Book als persönliches Nachschlage- und Lernheft nutzen"
   ],
   "kernkomponente": [
     {
@@ -105,26 +134,11 @@
       "name": "Seitenweise Reduktion auf Kernaussagen, Beispiele und Merkhilfen"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 30,
-  "problem": "Längere Hefteinträge werden oft unreflektiert abgeschrieben und selten wiederholt; ein kompaktes, selbst gestaltetes Taschenbuch zwingt zur sinnvollen Verdichtung.",
-  "durchfuehrung": [
-    "A4-Blatt gemeinsam nach Faltanleitung in 8 Felder falten, in der Mitte einschneiden und zum Mini-Buch zusammenlegen",
-    "Seitenstruktur festlegen (Titelblatt, 6 Inhalts-/Beispielseiten, Rückseite für Selbstcheck oder Merkformeln)",
-    "Lernende füllen jede Seite knapp in eigenen Worten mit Skizzen, Merksätzen oder Fachbegriffen",
-    "Im Partnervergleich Lücken prüfen und das Buddy Book als persönliches Nachschlage- und Lernheft nutzen"
-  ],
   "material": [
     "1 Blatt DIN-A4-Papier pro Person",
     "Schere",
     "Stifte"
   ],
-  "raumhinweis": "Regulärer Klassenraum",
-  "gruppeMin": 1,
-  "gruppeMax": 35,
-  "vorbereitungMin": 5,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Vorgedruckte Seitenüberschriften als Scaffolding für Basisgruppen",
     "Fächerübergreifendes Formel- oder Vokabel-Buddy-Book zur Prüfungsvorbereitung"
@@ -142,21 +156,16 @@
       "geltung": "Generative Zusammenfassungs- und Visualisierungsstrategien allgemein; für Buddy Books speziell liegt keine eigene Meta-Analyse vor"
     }
   ],
+  "quellen": [
+    {
+      "titel": "ZUM Deutsch-Lernen: Buddy Book (Falt- und Schneidevorlage)",
+      "url": "https://deutsch-lernen.zum.de/wiki/Buddy_Book",
+      "quelltyp": "oer",
+      "lizenz": "CC BY 4.0"
+    }
+  ],
   "plot": {
     "x": 0.42,
     "y": 2.3
-  },
-  "ungeeignetBeiStufe": [
-    "sek1",
-    "sek2",
-    "berufsbildung",
-    "hochschule",
-    "erwachsenenbildung"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode ist für Kinder im Grundschulalter beschrieben (Material, Sprache, Spielform); ab der Sekundarstufe wirkt sie kindlich.",
-      "grundlage": "S"
-    }
   }
 }

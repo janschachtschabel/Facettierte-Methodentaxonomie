@@ -83,13 +83,13 @@ describe('Neue Wege nach außen: REST und MCP (Task A4, Lücken R08, R19)', () =
       expect(mcp.json().anzahl).toBe(r.anzahl);
     });
 
-    it('ein unbekannter zieltyp wird abgewiesen (REST 400 mit den Ketten, MCP-Schema mit denselben Codes)', async () => {
+    it('ein unbekannter zieltyp wird abgewiesen (REST 400 mit den Ketten, MCP mit Fehler; describe_vocabulary nennt dieselben Codes)', async () => {
       const res = await get('/api/v1/methods?zieltyp=kochen');
       expect(res.statusCode).toBe(400);
       expect(res.json().fehler).toContain('Feld „zieltyp“: unbekannter Wert „kochen“');
       expect(res.json().erlaubt).toEqual(expect.arrayContaining(['konzeptaufbau', 'prozedur']));
-      const schema = tool('search_methods').inputSchema.properties!.zieltyp as { enum?: string[]; anyOf?: unknown[] };
-      expect(JSON.stringify(schema)).toContain('konzeptaufbau');
+      const codes = (await call('describe_vocabulary', { feld: 'zieltyp' })).json().werte.map((w: { code: string }) => w.code);
+      expect(codes).toEqual(expect.arrayContaining(['konzeptaufbau', 'prozedur']));
       const mcp = await call('search_methods', { zieltyp: 'kochen' });
       expect(mcp.isError).toBe(true);
     });
@@ -113,9 +113,11 @@ describe('Neue Wege nach außen: REST und MCP (Task A4, Lücken R08, R19)', () =
       expect(mcp.json().fehler).toBe(res.json().fehler);
     });
 
-    it('die Beschreibung von search_methods nennt zieltyp und kettenschritt', () => {
+    it('die Beschreibung von search_methods nennt zieltyp und kettenschritt; describe_vocabulary erklärt kettenschritt', async () => {
       expect(tool('search_methods').description).toContain('zieltyp');
       expect(tool('search_methods').description).toContain('kettenschritt');
+      const args = (await call('describe_vocabulary', { feld: 'search_methods' })).json().argumente.properties;
+      expect(args.kettenschritt.description).toContain('zieltyp');
     });
   });
 
@@ -144,11 +146,11 @@ describe('Neue Wege nach außen: REST und MCP (Task A4, Lücken R08, R19)', () =
 
     it('validate_arrangement mit situation gibt dieselben regelmeldungen wie REST', async () => {
       const rest = (await post('/api/v1/validate', { arrangement: dichte, situation: { vorwissen: 'hoch', lernort: 'klassenraum' } })).json() as Pruefung;
-      const mcp = await call('validate_arrangement', { arrangement: dichte, situation: { vorwissen: 'hoch', lernort: 'klassenraum' } });
+      const mcp = await call('check_plan', { arrangement: dichte, situation: { vorwissen: 'hoch', lernort: 'klassenraum' } });
       expect(mcp.isError).toBe(false);
       expect(mcp.json().regelmeldungen).toEqual(rest.regelmeldungen);
       expect(mcp.json().meldungen).toEqual(rest.meldungen);
-      const ohne = await call('validate_arrangement', { arrangement: dichte });
+      const ohne = await call('check_plan', { arrangement: dichte });
       expect(ohne.json()).not.toHaveProperty('regelmeldungen');
     });
 
@@ -159,7 +161,7 @@ describe('Neue Wege nach außen: REST und MCP (Task A4, Lücken R08, R19)', () =
       expect(rest.regelmeldungen!.some((m) => m.regel === 'problemloesen-vor-instruktion-primar' && !m.baustein)).toBe(true);
       expect(ids).toContain('begleitziel-braucht-termine');
       expect(ids).toContain('sicherheitshinweis');
-      const mcp = await call('validate_arrangement', { arrangement: dichte, situation: lage });
+      const mcp = await call('check_plan', { arrangement: dichte, situation: lage });
       expect(mcp.json().regelmeldungen).toEqual(rest.regelmeldungen);
       // Enough dates, a classroom in a subject area without practical work: these messages go.
       const ruhig = (await post('/api/v1/validate', { arrangement: dichte, situation: { ...lage, termine: 3, raum: 'klassenraum' } })).json() as Pruefung;
@@ -167,8 +169,8 @@ describe('Neue Wege nach außen: REST und MCP (Task A4, Lücken R08, R19)', () =
       expect(ruhig.regelmeldungen!.map((m) => m.regel)).not.toContain('sicherheitshinweis');
     });
 
-    it('die Beschreibung von validate_arrangement nennt alle gelesenen Felder und die Meldungen der Lage', () => {
-      const d = tool('validate_arrangement').description || '';
+    it('check_plan nennt (über describe_vocabulary) alle gelesenen Felder und die Meldungen der Lage', async () => {
+      const d = (await call('describe_vocabulary', { feld: 'check_plan' })).json().argumente.properties.situation.description as string;
       for (const f of ['vorwissen', 'bildungsstufe', 'komplexitaet', 'sprachniveau', 'fachbereich', 'raum', 'begleitziel', 'termine']) expect(d, f).toContain(f);
       expect(d).toContain('sicherheitshinweis');
       expect(d).toContain('begleitziel-braucht-termine');
@@ -192,13 +194,14 @@ describe('Neue Wege nach außen: REST und MCP (Task A4, Lücken R08, R19)', () =
       const keinObjekt = await post('/api/v1/validate', { arrangement: dichte, situation: 'hoch' });
       expect(keinObjekt.statusCode).toBe(400);
       expect(keinObjekt.json().fehler).toContain('situation');
-      const mcp = await call('validate_arrangement', { arrangement: dichte, situation: { farbe: 'blau' } });
+      const mcp = await call('check_plan', { arrangement: dichte, situation: { farbe: 'blau' } });
       expect(mcp.isError).toBe(true);
-      expect(mcp.json().fehler).toBe(feld.json().fehler);
+      expect(mcp.json().fehler).toContain('Unbekanntes Feld „farbe“');
+      expect(mcp.json().feld).toBe('farbe');
     });
 
-    it('die Beschreibung von validate_arrangement nennt situation und regelmeldungen', () => {
-      const d = tool('validate_arrangement').description!;
+    it('die Beschreibung von check_plan nennt situation und regelmeldungen', () => {
+      const d = tool('check_plan').description!;
       expect(d).toContain('situation');
       expect(d).toContain('regelmeldungen');
       expect(d).not.toContain('prüft dieses Werkzeug nicht');

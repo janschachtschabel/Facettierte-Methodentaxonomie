@@ -1,14 +1,14 @@
 /**
  * Seitenleiste der Arbeitsfläche (Paket 7) zur gewählten Phase: Ablauf der Methode Schritt für Schritt nach Rollen
- * (dazu, was aktive Teilgruppen anders tun), Prüfung nach FMT 3.0 für die Methode, Teilgruppen in dieser Phase mit
+ * (dazu, was aktive Teilgruppen anders tun), Prüfung für die Methode, Teilgruppen in dieser Phase mit
  * „Übernehmen“ und „Nicht übernehmen“, Material und der Weg zur Methodenseite, und „Methode tauschen“ mit nur den
  * Methoden, die in den Rahmen dieser Phase gehen.
  */
 import type { ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { fmt3, type Baustein } from '@fmt/core';
-import { useFmt3 } from '../../data/Fmt3Context.js';
-import { TeilgruppenKarte } from '../fmt3/Baukasten3.js';
+import { suchkern, type Baustein } from '@fmt/core';
+import { useSuchdaten } from '../../data/SuchdatenContext.js';
+import { TeilgruppenKarte } from '../suchkern/Baukasten3.js';
 import { HINWEIS_ROLLEN, schritteNachRollen } from '../../planner/ablaufRollen.js';
 import type { LearnerGroup, ScenarioPhaseRow } from '../../planner/scenarioModel.js';
 import type { SpurZelle } from '../../planner/teilgruppenSpur.js';
@@ -25,7 +25,7 @@ export interface PhasenGruppe {
    */
   zellen: SpurZelle[];
   /** Befunde des Adapters nach FMT 3.0 für diese Phase und Gruppe. */
-  befund?: fmt3.TeilgruppenPruefung;
+  befund?: suchkern.TeilgruppenPruefung;
 }
 
 export interface TauschZustand {
@@ -81,7 +81,7 @@ export function Seitenleiste({
    */
   nurKlasse?: boolean;
 }) {
-  const { fmt3: b3, methode } = useFmt3();
+  const { suchkern: b3, methode } = useSuchdaten();
   if (!row) {
     return (
       <aside className="bk-seite" aria-labelledby="bk-seite-titel">
@@ -148,8 +148,8 @@ export function Seitenleiste({
               ))}
               {befund && b3 && (
                 <details className="bk-auf" style={{ marginTop: 'var(--s2)' }}>
-                  <summary>Befunde nach FMT 3.0</summary>
-                  <div data-fmt3-bereich="teilgruppe-phase">
+                  <summary>Befunde der Prüfung</summary>
+                  <div data-suchkern-bereich="teilgruppe-phase">
                     <TeilgruppenKarte t={befund} ui={b3.uiTexte} phase={`${row.orderLabel} · ${row.methodName}`} />
                   </div>
                 </details>
@@ -244,10 +244,10 @@ export function Seitenleiste({
 
   // Lernhandlungen, die die Methode laut Katalog anbietet (F03): eine Eigenschaft der Methode, nicht des Vorhabens.
   const m3 = row.methodId ? methode(row.methodId) : undefined;
-  const lhMethode = m3 && b3 ? [...new Set(fmt3.lernhandlungen(m3).map((l) => fmt3.begriffLabel(l.handlung, b3)))] : [];
+  const lhMethode = m3 && b3 ? [...new Set(suchkern.lernhandlungen(m3).map((l) => suchkern.begriffLabel(l.handlung, b3)))] : [];
 
   const tauschListe = tausch.kandidaten ? (
-              <div data-fmt3-bereich="tausch">
+              <div data-suchkern-bereich="tausch">
                 {tausch.kandidaten.length === 0 ? (
                   <p className="bk-klein" style={{ marginTop: 'var(--s3)' }}>
                     Keine weitere Methode für diese Phase: Keine andere Methode deckt Lernfunktion, Zeit, Gruppengröße und Raum dieser Phase.
@@ -367,7 +367,7 @@ export function Seitenleiste({
 
       {b3 && (
         <section aria-labelledby="bk-seite-pruefung">
-          <h3 id="bk-seite-pruefung">Prüfung dieser Methode nach FMT 3.0</h3>
+          <h3 id="bk-seite-pruefung">Prüfung dieser Methode</h3>
           {pruefung3}
         </section>
       )}

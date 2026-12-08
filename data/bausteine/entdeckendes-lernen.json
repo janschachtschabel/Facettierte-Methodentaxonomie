@@ -1,7 +1,12 @@
 {
   "kennung": "entdeckendes-lernen",
   "name": "Geleitet-entdeckendes Lernen",
+  "alternativname": [
+    "Guided Discovery",
+    "Angeleitetes Entdecken"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende erkunden ein vorbereitetes Problem- oder Materialfeld eigenständig mit gezielten Hinweisen, Strukturhilfen und abschließender Systematisierung.",
   "piktogramm": "forschen",
   "ansatz": [
     "forschend"
@@ -9,36 +14,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Lernende erkunden ein vorbereitetes Problem- oder Materialfeld eigenständig mit gezielten Hinweisen, Strukturhilfen und abschließender Systematisierung.",
-  "alternativname": [
-    "Guided Discovery",
-    "Angeleitetes Entdecken"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 15,
-  "dauerMax": 60,
-  "problem": "Eigene Erkenntnisprozesse sollen gefördert werden, ohne Novizen durch unangeleitetes Suchen zu überfordern.",
-  "durchfuehrung": [
-    "Klares Erkundungsproblem und strukturiertes Material bereitstellen",
-    "Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten",
-    "Entdeckungen im Plenum vergleichen und prüfen",
-    "Zentrale Erkenntnis explizit festhalten"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 25,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14-1",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/14"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "verstehen",
     "problemloesen"
@@ -64,14 +44,6 @@
     "mikro",
     "diff-prozess"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "partner",
     "kleingruppe-kooperativ"
@@ -89,12 +61,58 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "problem-vor-instruktion",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "loesungsversuche",
     "konzept-gesichert"
+  ],
+  "familie": [
+    "entdecken-induktiv"
+  ],
+  "anlassUnpassend": [
+    "gefahrstoff-ungeschuetzt"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 60,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 25,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Eigene Erkenntnisprozesse sollen gefördert werden, ohne Novizen durch unangeleitetes Suchen zu überfordern.",
+  "durchfuehrung": [
+    "Klares Erkundungsproblem und strukturiertes Material bereitstellen",
+    "Eigenständige Erprobung mit gestuften Hinweisen (Scaffolds) begleiten",
+    "Entdeckungen im Plenum vergleichen und prüfen",
+    "Zentrale Erkenntnis explizit festhalten"
   ],
   "kernkomponente": [
     {
@@ -106,10 +124,15 @@
       "name": "Explizite Sicherung der entdeckten Regel/Struktur"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Ohne Anleitung sinkt die Wirksamkeit deutlich unter explizite Instruktion (Alfieri et al. 2011)"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "A",
@@ -131,16 +154,5 @@
   "plot": {
     "x": 0.39,
     "y": 2.38
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "problem-vor-instruktion",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

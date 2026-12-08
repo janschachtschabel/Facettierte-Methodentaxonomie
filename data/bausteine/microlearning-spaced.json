@@ -1,11 +1,11 @@
 {
   "kennung": "microlearning-spaced",
   "name": "Microlearning mit verteiltem Abruf (Spaced Micro-Units)",
-  "kurzbeschreibung": "Zerlegung von Lernstoff in 5–10-minütige, fokussierte digitale Mikro-Einheiten kombiniert mit zeitlich gestaffelten Kurz-Abrufen über mehrere Tage.",
   "alternativname": [
     "Lernhäppchen mit Spaced Retrieval"
   ],
   "status": "entwurf",
+  "kurzbeschreibung": "Zerlegung von Lernstoff in 5–10-minütige, fokussierte digitale Mikro-Einheiten kombiniert mit zeitlich gestaffelten Kurz-Abrufen über mehrere Tage.",
   "piktogramm": "ki",
   "ansatz": [
     "digital-ki",
@@ -14,10 +14,6 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "schriftbedarf": [
-    "liest"
-  ],
-  "termineMin": 2,
   "reichweite": "r2",
   "lernfunktion": [
     "erwerb",
@@ -45,11 +41,6 @@
   "adaptivitaet": [
     "diff-tempo"
   ],
-  "feedback": [
-    "system",
-    "unmittelbar",
-    "selbstkontrolle"
-  ],
   "interaktion": [
     "einzel"
   ],
@@ -66,6 +57,11 @@
     "instrukteur",
     "ki-keine"
   ],
+  "feedback": [
+    "system",
+    "unmittelbar",
+    "selbstkontrolle"
+  ],
   "aufgabe": [
     "fakten",
     "konzepte",
@@ -75,10 +71,33 @@
     "geblockt",
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "erstwissen-ungesichert",
     "wissen-konsolidiert"
+  ],
+  "dauerMin": 15,
+  "dauerMax": 45,
+  "gruppeMin": 1,
+  "gruppeMax": 500,
+  "vorbereitungMin": 25,
+  "termineMin": 2,
+  "raumhinweis": "Digital / Hybrid",
+  "schriftbedarf": [
+    "liest"
+  ],
+  "technik": "t-einzeln",
+  "internet": true,
+  "problem": "Lange Selbstlernmodule oder Videos führen im digitalen Lernen schnell zu kognitiver Ermüdung und Abbrüchen.",
+  "durchfuehrung": [
+    "Lerninhalt in 3–4 prägnante Mikro-Einheiten (je 3–5 Min. Text/Video/Grafik) gliedern.",
+    "Direkt nach jedem Abschnitt 2–3 aktive Verständnis- oder Abruffragen mit Sofortfeedback bearbeiten lassen.",
+    "Nach 2 und 7 Tagen kurze Wiederholungs-Nuggets im LMS oder per Karteikarten-App anstoßen."
   ],
   "kernkomponente": [
     {
@@ -90,28 +109,9 @@
       "name": "Jede Mikro-Einheit schließt mit einer aktiven Abruf- oder Transferfrage"
     }
   ],
-  "dauerMin": 15,
-  "dauerMax": 45,
-  "problem": "Lange Selbstlernmodule oder Videos führen im digitalen Lernen schnell zu kognitiver Ermüdung und Abbrüchen.",
-  "durchfuehrung": [
-    "Lerninhalt in 3–4 prägnante Mikro-Einheiten (je 3–5 Min. Text/Video/Grafik) gliedern.",
-    "Direkt nach jedem Abschnitt 2–3 aktive Verständnis- oder Abruffragen mit Sofortfeedback bearbeiten lassen.",
-    "Nach 2 und 7 Tagen kurze Wiederholungs-Nuggets im LMS oder per Karteikarten-App anstoßen."
-  ],
   "material": [
     "LMS / H5P / Lernkarten-App",
     "Kurze OER-Nuggets"
-  ],
-  "raumhinweis": "Digital / Hybrid",
-  "gruppeMin": 1,
-  "gruppeMax": 500,
-  "vorbereitungMin": 25,
-  "technik": "t-einzeln",
-  "internet": true,
-  "kategorie": [
-    "digital",
-    "abruf",
-    "selbstlernen"
   ],
   "qualitaetsrisiko": [
     "Ohne abschließende Vernetzungsphase droht fragmentiertes Inselwissen."

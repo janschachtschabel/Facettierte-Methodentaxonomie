@@ -1,7 +1,12 @@
 {
   "kennung": "synektik",
   "name": "Synektik (Analogie-Verfremdung)",
+  "alternativname": [
+    "Synektische Methode",
+    "Bionik-Analogie"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Ein vertrautes Problem wird über Natur-, Alltags- oder persönliche Analogien gezielt verfremdet, um unerwartete Lösungsprinzipien rückzuübertragen.",
   "piktogramm": "kreativ",
   "ansatz": [
     "kreativ"
@@ -9,36 +14,12 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Ein vertrautes Problem wird über Natur-, Alltags- oder persönliche Analogien gezielt verfremdet, um unerwartete Lösungsprinzipien rückzuübertragen.",
-  "alternativname": [
-    "Synektische Methode",
-    "Bionik-Analogie"
-  ],
-  "reichweite": "r2",
-  "dauerMin": 25,
-  "dauerMax": 45,
-  "problem": "Festgefahrene Fachperspektiven blockieren originelle Lösungsansätze.",
-  "durchfuehrung": [
-    "Problem analysieren und auf Kernfunktion zuspitzen",
-    "Analogien aus Natur, Technik oder Alltag suchen",
-    "Lösungsmechanismen der Analogie beschreiben",
-    "Übertragbare Prinzipien zurück auf das Ausgangsproblem anwenden"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Moderationskarten"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 10,
-  "variante": [],
+  "spezialisiert": true,
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/12"
   ],
+  "reichweite": "r2",
   "lernfunktion": [
     "problemloesen",
     "verstehen"
@@ -63,14 +44,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -85,11 +58,64 @@
     "moderator",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "analysieren",
+    "erschaffen"
+  ],
   "vorbedingung": [
     "problem-erschlossen"
   ],
   "nachbedingung": [
     "loesungsversuche"
+  ],
+  "ungeeignetBeiStufe": [
+    "primar"
+  ],
+  "eignungsgrund": {
+    "stufe": {
+      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
+      "grundlage": "S"
+    }
+  },
+  "anlass": [
+    "kreativ"
+  ],
+  "dauerMin": 25,
+  "dauerMax": 45,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 10,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Festgefahrene Fachperspektiven blockieren originelle Lösungsansätze.",
+  "durchfuehrung": [
+    "Problem analysieren und auf Kernfunktion zuspitzen",
+    "Analogien aus Natur, Technik oder Alltag suchen",
+    "Lösungsmechanismen der Analogie beschreiben",
+    "Übertragbare Prinzipien zurück auf das Ausgangsproblem anwenden"
   ],
   "kernkomponente": [
     {
@@ -101,10 +127,15 @@
       "name": "Gezielte Rückübertragung auf das Zielproblem"
     }
   ],
+  "material": [
+    "Arbeitsblätter",
+    "Moderationskarten"
+  ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Verharren in assoziativen Bildern ohne sachliche Rückbindung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -125,26 +156,5 @@
   "plot": {
     "x": 0.6,
     "y": 2.42
-  },
-  "aufgabe": [
-    "konzepte",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ],
-  "ungeeignetBeiStufe": [
-    "primar"
-  ],
-  "eignungsgrund": {
-    "stufe": {
-      "text": "Die Methode verlangt abstraktes, systematisches Arbeiten (Matrix, Analyseraster, Fachsprache), das Kinder im Grundschulalter überfordert.",
-      "grundlage": "S"
-    }
-  },
-  "spezialisiert": true
+  }
 }

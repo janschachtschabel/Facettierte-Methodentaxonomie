@@ -1,8 +1,6 @@
 {
-  "status": "entwurf",
   "kennung": "lernbuero",
   "name": "Lernbüro mit Kompetenzrastern",
-  "kurzbeschreibung": "Dauerhaft eingerichtetes, kompetenzorientiertes Selbstlernformat mit transparenten Rastern, Lernbausteinen, Beratung und flexiblen Leistungsnachweisen.",
   "alternativname": [
     "Lernbüro",
     "Kompetenzraster-Arbeit",
@@ -10,6 +8,8 @@
     "Lernatelier",
     "Lernstudio"
   ],
+  "status": "entwurf",
+  "kurzbeschreibung": "Dauerhaft eingerichtetes, kompetenzorientiertes Selbstlernformat mit transparenten Rastern, Lernbausteinen, Beratung und flexiblen Leistungsnachweisen.",
   "piktogramm": "stationen",
   "ansatz": [
     "offen",
@@ -18,14 +18,9 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "termineMin": 2,
-  "quellen": [
-    {
-      "titel": "Wikipedia: Lernbüro",
-      "url": "https://de.wikipedia.org/wiki/Lernb%C3%BCro",
-      "quelltyp": "wikipedia",
-      "lizenz": "CC BY-SA 4.0"
-    }
+  "kategorie": [
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/43-4",
+    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/310-5"
   ],
   "reichweite": "r3",
   "lernfunktion": [
@@ -58,14 +53,6 @@
     "diff-inhalt",
     "diff-tempo"
   ],
-  "feedback": [
-    "selbstkontrolle",
-    "fb-lehrkraft",
-    "formativ",
-    "summativ",
-    "bn-kriterial",
-    "bn-individuell"
-  ],
   "interaktion": [
     "einzel",
     "partner"
@@ -82,6 +69,14 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "selbstkontrolle",
+    "fb-lehrkraft",
+    "formativ",
+    "summativ",
+    "bn-kriterial",
+    "bn-individuell"
+  ],
   "aufgabe": [
     "konzepte",
     "prozeduren",
@@ -93,11 +88,38 @@
   "sequenz": [
     "verteilt"
   ],
+  "lernzielniveau": [
+    "erinnern",
+    "verstehen",
+    "anwenden",
+    "analysieren",
+    "bewerten"
+  ],
   "vorbedingung": [],
   "nachbedingung": [
     "prozedur-gelaeufig",
     "lernstand-diagnostiziert",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 180,
+  "dauerMax": 900,
+  "gruppeMin": 8,
+  "gruppeMax": 32,
+  "vorbereitungMin": 180,
+  "termineMin": 2,
+  "raumhinweis": "Fach-Lernbüro mit ruhigen Einzel- und Partnerplätzen",
+  "schriftbedarf": [
+    "liest",
+    "schreibt"
+  ],
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Lernende sollen mittel- bis langfristig eigenverantwortlich an individuellen Kompetenzstufen arbeiten können.",
+  "durchfuehrung": [
+    "Standort im Kompetenzraster bestimmen und Wochenziel setzen",
+    "Passende Lernbausteine eigenständig oder im Tandem bearbeiten",
+    "Selbsttests durchführen und Lernberatung nutzen",
+    "Kompetenznachweis ablegen und nächsten Baustein wählen"
   ],
   "kernkomponente": [
     {
@@ -113,33 +135,14 @@
       "name": "Regelmäßige Lernberatung und Gelingensnachweise"
     }
   ],
-  "dauerMin": 180,
-  "dauerMax": 900,
-  "problem": "Lernende sollen mittel- bis langfristig eigenverantwortlich an individuellen Kompetenzstufen arbeiten können.",
-  "durchfuehrung": [
-    "Standort im Kompetenzraster bestimmen und Wochenziel setzen",
-    "Passende Lernbausteine eigenständig oder im Tandem bearbeiten",
-    "Selbsttests durchführen und Lernberatung nutzen",
-    "Kompetenznachweis ablegen und nächsten Baustein wählen"
-  ],
   "material": [
     "Kompetenzraster",
     "Lernbausteine",
     "Logbuch",
     "Diagnosetests"
   ],
-  "raumhinweis": "Fach-Lernbüro mit ruhigen Einzel- und Partnerplätzen",
-  "gruppeMin": 8,
-  "gruppeMax": 32,
-  "vorbereitungMin": 180,
-  "technik": "t-keine",
-  "internet": false,
   "variante": [
     "Digitales Lernbüro mit adaptivem Lernpfad"
-  ],
-  "kategorie": [
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/43-4",
-    "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/310-5"
   ],
   "hinweis": "Wird häufig mit kurzen gemeinsamen Input- oder Plenumsphasen kombiniert.",
   "qualitaetsrisiko": [
@@ -151,6 +154,14 @@
       "befund": "Schulentwicklungskonzept (u. a. Deutscher Schulpreis-Schulen); kontrollierte Wirksamkeitsstudien rar",
       "quelle": "Müller 2012",
       "geltung": "Sekundarstufe I/II, Deutschland"
+    }
+  ],
+  "quellen": [
+    {
+      "titel": "Wikipedia: Lernbüro",
+      "url": "https://de.wikipedia.org/wiki/Lernb%C3%BCro",
+      "quelltyp": "wikipedia",
+      "lizenz": "CC BY-SA 4.0"
     }
   ],
   "plot": {

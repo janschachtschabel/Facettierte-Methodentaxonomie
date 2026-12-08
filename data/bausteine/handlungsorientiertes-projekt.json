@@ -1,7 +1,12 @@
 {
   "kennung": "handlungsorientiertes-projekt",
   "name": "Handlungsorientierter Unterricht (Vollständige Handlung)",
+  "alternativname": [
+    "Handlungsorientierung",
+    "Vollständige Lernhandlung"
+  ],
   "status": "entwurf",
+  "kurzbeschreibung": "Lernende planen, erstellen und reflektieren ein ganzheitliches Handlungsprodukt mit realem Gebrauchswert in enger Verbindung von Kopf- und Handarbeit.",
   "piktogramm": "forschen",
   "ansatz": [
     "forschend",
@@ -10,36 +15,11 @@
   "fachbereich": [
     "uebergreifend"
   ],
-  "kurzbeschreibung": "Lernende planen, erstellen und reflektieren ein ganzheitliches Handlungsprodukt mit realem Gebrauchswert in enger Verbindung von Kopf- und Handarbeit.",
-  "alternativname": [
-    "Handlungsorientierung",
-    "Vollständige Lernhandlung"
-  ],
-  "reichweite": "r3",
-  "dauerMin": 135,
-  "dauerMax": 450,
-  "problem": "Theoretisches Wissen bleibt ohne konkrete Anwendung und sichtbares Handlungsprodukt oft träge.",
-  "durchfuehrung": [
-    "Authentische Handlungsaufgabe und Produktziel klären",
-    "Erforderliche Fachgrundlagen erarbeiten und Planung erstellen",
-    "Handlungsprodukt arbeitsteilig herstellen und testen",
-    "Produkt präsentieren und Fachbezug reflektieren"
-  ],
-  "material": [
-    "Arbeitsblätter",
-    "Tafel oder Pinnwand"
-  ],
-  "raumhinweis": "Klassenraum",
-  "gruppeMin": 2,
-  "gruppeMax": 35,
-  "technik": "t-keine",
-  "internet": false,
-  "vorbereitungMin": 45,
-  "variante": [],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/110",
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/16"
   ],
+  "reichweite": "r3",
   "lernfunktion": [
     "anwendung",
     "problemloesen",
@@ -67,14 +47,6 @@
   "adaptivitaet": [
     "uniform"
   ],
-  "feedback": [
-    "fb-lehrkraft",
-    "unmittelbar",
-    "aufgabenebene",
-    "fb-elaboriert",
-    "formativ",
-    "bn-kriterial"
-  ],
   "interaktion": [
     "kleingruppe-kooperativ"
   ],
@@ -91,12 +63,64 @@
     "coach",
     "ki-keine"
   ],
+  "feedback": [
+    "fb-lehrkraft",
+    "unmittelbar",
+    "aufgabenebene",
+    "fb-elaboriert",
+    "formativ",
+    "bn-kriterial"
+  ],
+  "aufgabe": [
+    "konzepte",
+    "prozeduren",
+    "afb2",
+    "wohlstrukturiert",
+    "fall"
+  ],
+  "sequenz": [
+    "instruktion-vor-problem",
+    "geblockt",
+    "massiert"
+  ],
+  "lernzielniveau": [
+    "verstehen",
+    "anwenden",
+    "analysieren"
+  ],
   "vorbedingung": [
     "vorwissen-aktiviert"
   ],
   "nachbedingung": [
     "transfer-gezeigt",
     "lernen-reflektiert"
+  ],
+  "dauerMin": 135,
+  "dauerMax": 450,
+  "gruppeMin": 2,
+  "gruppeMax": 35,
+  "teamMin": 2,
+  "teamMax": 4,
+  "vorbereitungMin": 45,
+  "raumhinweis": "Klassenraum",
+  "technik": "t-keine",
+  "internet": false,
+  "problem": "Theoretisches Wissen bleibt ohne konkrete Anwendung und sichtbares Handlungsprodukt oft träge.",
+  "durchfuehrung": [
+    "Authentische Handlungsaufgabe und Produktziel klären",
+    "Erforderliche Fachgrundlagen erarbeiten und Planung erstellen",
+    "Handlungsprodukt arbeitsteilig herstellen und testen",
+    "Produkt präsentieren und Fachbezug reflektieren"
+  ],
+  "kernkomponente": [
+    {
+      "kennung": "handlungsprodukt",
+      "name": "Konkretes, vorzeigbares Handlungsprodukt"
+    },
+    {
+      "kennung": "reflexion",
+      "name": "Verknüpfung von Handeln und fachlicher Begriffsbildung"
+    }
   ],
   "slot": [
     {
@@ -121,20 +145,15 @@
       "nachKernphase": true
     }
   ],
-  "kernkomponente": [
-    {
-      "kennung": "handlungsprodukt",
-      "name": "Konkretes, vorzeigbares Handlungsprodukt"
-    },
-    {
-      "kennung": "reflexion",
-      "name": "Verknüpfung von Handeln und fachlicher Begriffsbildung"
-    }
+  "material": [
+    "Arbeitsblätter",
+    "Tafel oder Pinnwand"
   ],
+  "variante": [],
+  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "qualitaetsrisiko": [
     "Aktionismus ohne begriffliche Durchdringung"
   ],
-  "hinweis": "Vorläufige Ersterfassung im 200er-Katalog; Kodierung fachspezifisch prüfen.",
   "evidenz": [
     {
       "grad": "C",
@@ -155,17 +174,5 @@
   "plot": {
     "x": 0.26,
     "y": 2.45
-  },
-  "aufgabe": [
-    "konzepte",
-    "prozeduren",
-    "afb2",
-    "wohlstrukturiert",
-    "fall"
-  ],
-  "sequenz": [
-    "instruktion-vor-problem",
-    "geblockt",
-    "massiert"
-  ]
+  }
 }

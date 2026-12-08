@@ -15,11 +15,11 @@ import { useCatalog } from '../../data/CatalogContext.js';
 import { InfoKnopf } from '../InfoKnopf.js';
 import { ANTWORT_TITEL, TeilgruppenEntscheidung } from '../TeilgruppenEntscheidung.js';
 import { pruefungAusAnpassung } from '../../planner/differentiationFlow.js';
-import { useFmt3 } from '../../data/Fmt3Context.js';
-import { Fmt3Teilgruppen } from '../fmt3/Baukasten3.js';
-import { pruefeTeilgruppen3 } from '../../planner/fmt3Teilgruppen.js';
-import { klassenSchluessel } from '../fmt3/baukastenSuche.js';
-import type { fmt3 } from '@fmt/core';
+import { useSuchdaten } from '../../data/SuchdatenContext.js';
+import { SuchkernTeilgruppen } from '../suchkern/Baukasten3.js';
+import { pruefeTeilgruppen3 } from '../../planner/suchkernTeilgruppen.js';
+import { klassenSchluessel } from '../suchkern/baukastenSuche.js';
+import type { suchkern } from '@fmt/core';
 import '../../styles/differenzierung.css';
 import { regelZeile } from '../../planner/regelmeldung.js';
 import { exportMarkdownToPrintableHtml } from '../../planner/arrangementOps.js';
@@ -35,7 +35,7 @@ import {
 export { DIFF_HANDOFF_KEY };
 
 type InputMode = 'planner' | 'free' | 'saved';
-type ResultTab = 'fmt3' | 'udl' | 'konflikte' | 'teilgruppen' | 'phasen' | 'alle';
+type ResultTab = 'suchkern' | 'udl' | 'konflikte' | 'teilgruppen' | 'phasen' | 'alle';
 
 interface QuickPreset {
   id: string;
@@ -175,23 +175,23 @@ function formatTechSummary(maxTechnik: string, ohneInternet: boolean, ohneKI: bo
 
 /** FMT 3.0 prüft nur ausdrücklich genannte Teilgruppen (E10), nie die drei Standardgruppen. */
 export const STANDARDGRUPPEN_3 =
-  'Keine Teilgruppe ausdrücklich genannt. Die drei Standardgruppen oben sind ein Vorschlag der App; FMT 3.0 prüft nur Teilgruppen, die du nennst (mit Anzahl und Bedarf).';
+  'Keine Teilgruppe ausdrücklich genannt. Die drei Standardgruppen oben sind ein Vorschlag der App; geprüft werden nur Teilgruppen, die du nennst (mit Anzahl und Bedarf).';
 
 /** Ohne Ablauf mit Methoden gibt es nichts, was FMT 3.0 je Teilgruppe prüfen könnte. */
-export const OHNE_PLAN_3 = 'Die Prüfung nach FMT 3.0 braucht einen Ablauf mit Methoden je Phase.';
+export const OHNE_PLAN_3 = 'Die Prüfung braucht einen Ablauf mit Methoden je Phase.';
 
 /** Einordnung der Prozentwerte: einmal je Abschnitt und im Export. */
 export const MATRIX_HINWEIS =
-  'Die Prozentwerte stammen aus der Differenzierungsmatrix der Version 2. Sie sind keine geprüfte Eignung.';
+  'Die Prozentwerte stammen aus der Differenzierungsmatrix. Sie sind keine geprüfte Eignung.';
 
 /** Erklärtext der Marke „Matrixwert“ (Info-Knopf). */
 export const MATRIX_TITEL =
   'Normalisierter Passungswert aus der Differenzierungsmatrix (-100 % bis +100 %), keine empirische Effektstärke.';
 
 /** Wortlaut des Stands einer Teilgruppe in einer Phase, wie ihn die Karte der 3.0-Prüfung nennt. */
-export function standWort(t: fmt3.TeilgruppenPruefung): string {
+export function standWort(t: suchkern.TeilgruppenPruefung): string {
   if (t.anzeige && t.ergebnis) return t.ergebnis.stand;
-  return t.status === 'ausserhalb' ? 'außerhalb der 3.0-Prüfung' : t.status === 'keine_anpassung' ? 'keine Anpassung vorgeschlagen' : 'nicht prüfbar';
+  return t.status === 'ausserhalb' ? 'außerhalb der Prüfung' : t.status === 'keine_anpassung' ? 'keine Anpassung vorgeschlagen' : 'nicht prüfbar';
 }
 
 export interface StandJeTeilgruppe {
@@ -201,7 +201,7 @@ export interface StandJeTeilgruppe {
 }
 
 /** Je Teilgruppe (in der Reihenfolge des ersten Auftretens) die Stände über alle Phasen, mit Zahl der Phasen. */
-export function standJeTeilgruppe(p: fmt3.PlanPruefung): StandJeTeilgruppe[] {
+export function standJeTeilgruppe(p: suchkern.PlanPruefung): StandJeTeilgruppe[] {
   const je = new Map<string, { groupId: string; groupLabel: string; staende: Map<string, StandJeTeilgruppe['staende'][number]> }>();
   for (const t of p.teilgruppen) {
     const g = je.get(t.groupId) ?? { groupId: t.groupId, groupLabel: t.groupLabel, staende: new Map() };
@@ -222,7 +222,7 @@ export const OHNE_METHODE_TEXT =
 const antwortKurz = (ti: { antwort: 'passt' | 'hilfe' | 'tausch'; ohneMethode?: true }) =>
   ti.ohneMethode ? 'Noch keine Methode geplant' : ANTWORT_TITEL[ti.antwort];
 
-function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string, pruefung3?: fmt3.PlanPruefung | null): string {
+function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string, pruefung3?: suchkern.PlanPruefung | null): string {
   const lines: string[] = [
     '# Binnendifferenzierungs- & Anpassungsplan',
     '',
@@ -234,7 +234,7 @@ function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string, 
     lines.push('## Ausgangsszenario', scenarioText.trim(), '');
   }
   if (pruefung3 && pruefung3.teilgruppen.length) {
-    lines.push('## Prüfung nach FMT 3.0 je Teilgruppe');
+    lines.push('## Prüfung je Teilgruppe');
     for (const g of standJeTeilgruppe(pruefung3)) {
       lines.push(`- **${g.groupLabel}:** ${g.staende.map((st) => `${st.wort} (${st.phasen} ${st.phasen === 1 ? 'Phase' : 'Phasen'})`).join(', ')}`);
     }
@@ -269,7 +269,7 @@ function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string, 
   for (const p of res.phasenAnpassungen) {
     lines.push(`### ${p.orderLabel}. ${p.phaseLabel}${p.durationMin ? ` (${p.durationMin} min)` : ''}${p.bausteinName ? ` – ${p.bausteinName}` : ''}`);
     if (p.passendeFmtMethoden.length) {
-      lines.push(`- **Methoden mit dieser Lernfunktion (Version 2, ungeprüft):** ${p.passendeFmtMethoden.map((m) => `${m.name} (${m.dauerMin}–${m.dauerMax} min${m.evidenzgrad ? `, Grad ${m.evidenzgrad}` : ''})`).join(' · ')}`);
+      lines.push(`- **Methoden mit dieser Lernfunktion (ungeprüft):** ${p.passendeFmtMethoden.map((m) => `${m.name} (${m.dauerMin}–${m.dauerMax} min${m.evidenzgrad ? `, Grad ${m.evidenzgrad}` : ''})`).join(' · ')}`);
     }
     for (const ti of p.teilgruppenImpulse) {
       const hilfen = ti.hilfen.length ? ` Hilfen: ${ti.hilfen.map((h) => `${h.name} (entfällt: ${h.abbau})`).join('; ')}.` : '';
@@ -294,7 +294,7 @@ function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string, 
 
 /**
  * Bisherige Funktion der Seite „Differenzierung“: ein Unterrichtsszenario (Freitext, gespeichert oder live aus dem
- * Baukasten) mit Teilgruppen prüfen, Anpassungsplan je Teilgruppe und Phase, Prüfung nach FMT 3.0, Checkliste/PDF/JSON.
+ * Baukasten) mit Teilgruppen prüfen, Anpassungsplan je Teilgruppe und Phase, Prüfung, Checkliste/PDF/JSON.
  * Steht auf der Seite „Binnendifferenzierungsmatrix“ hinter dem Aufklapper „Szenario prüfen (bisherige Funktion)“,
  * solange der Baukasten nicht alles davon gleichwertig kann (Freitext ohne Ablauf, max. Vorbereitung, Exporte).
  */
@@ -336,7 +336,7 @@ export function SzenarioPruefung() {
   const [maxAufwand, setMaxAufwand] = useState<MeasureEffort | ''>('');
   const [includeSystemMeasures, setIncludeSystemMeasures] = useState(false);
   const [selectedSavedId, setSelectedSavedId] = useState<string>('');
-  const [gewaehlterTab, setActiveTab] = useState<ResultTab>('fmt3');
+  const [gewaehlterTab, setActiveTab] = useState<ResultTab>('suchkern');
   const [sprungZiel, setSprungZiel] = useState<string | null>(null);
   const [copyNotice, setCopyNotice] = useState<string | null>(null);
 
@@ -458,19 +458,21 @@ export function SzenarioPruefung() {
 
   // FMT 3.0 (D7): the same answers through the adapter, for the groups of the adaptation; standard groups are not
   // checked. Learning action, class size and teachers only as step 1 of the planner states them.
-  const f3 = useFmt3();
+  const f3 = useSuchdaten();
   const teilgruppen3 = useMemo(() => {
-    if (!f3.fmt3 || !bundle || !result || !anpassungsEingabe || !entscheidung) return null;
+    if (!f3.suchkern || !bundle || !result || !anpassungsEingabe || !entscheidung) return null;
     const { resolvedGroups, gruppenQuelle } = gruppenAufloesen(anpassungsEingabe);
     if (gruppenQuelle === 'standard-heterogenitaet') return { pruefung: null, hinweis: STANDARDGRUPPEN_3 };
-    const plan = inputMode === 'planner' ? livePlannerDraft?.fmt3 : undefined;
+    // Entwürfe von vor der Umbenennung tragen die Angaben noch unter `fmt3`.
+    const entwurf = livePlannerDraft as (ActivePlannerDraft & { fmt3?: ActivePlannerDraft['suchkern'] }) | null;
+    const plan = inputMode === 'planner' ? entwurf?.suchkern ?? entwurf?.fmt3 : undefined;
     const handlungen = Array.isArray(plan?.handlungen) ? plan.handlungen.filter((h): h is string => typeof h === 'string') : [];
     const ganz = (n: unknown) => (typeof n === 'number' && Number.isInteger(n) && n > 0 ? n : undefined);
     const anzahl = new Map(resolvedGroups.map((g) => [g.id, g.count] as const));
     const bausteine = new Map(bundle.bausteine.map((b) => [b.kennung, b] as const));
     return {
       pruefung: pruefeTeilgruppen3({
-        bundle: f3.fmt3,
+        bundle: f3.suchkern,
         regelsatz: bundle.teilgruppen,
         phasen: result.phasenAnpassungen.map((p) => ({
           key: p.key,
@@ -487,16 +489,16 @@ export function SzenarioPruefung() {
       }),
       hinweis: undefined
     };
-  }, [f3.fmt3, bundle, result, anpassungsEingabe, entscheidung, inputMode, livePlannerDraft]);
+  }, [f3.suchkern, bundle, result, anpassungsEingabe, entscheidung, inputMode, livePlannerDraft]);
 
   // Ohne FMT-3.0-Daten gibt es den Reiter der Prüfung nicht; dann öffnet die Basis für alle.
-  const activeTab: ResultTab = gewaehlterTab === 'fmt3' && !teilgruppen3 ? 'udl' : gewaehlterTab;
+  const activeTab: ResultTab = gewaehlterTab === 'suchkern' && !teilgruppen3 ? 'udl' : gewaehlterTab;
   const staende3 = useMemo(() => (teilgruppen3?.pruefung ? standJeTeilgruppe(teilgruppen3.pruefung) : []), [teilgruppen3]);
 
   // Sprung zu den Befunden einer Teilgruppe: erst den Reiter zeigen, dann zur ersten Karte der Gruppe.
   useEffect(() => {
     if (!sprungZiel) return;
-    const bereich = document.querySelector<HTMLElement>('[data-fmt3-bereich="teilgruppen"]');
+    const bereich = document.querySelector<HTMLElement>('[data-suchkern-bereich="teilgruppen"]');
     const karte = bereich
       ? [...bereich.querySelectorAll<HTMLElement>('article[aria-label]')].find((a) => a.getAttribute('aria-label')?.startsWith(`${sprungZiel}, `))
       : undefined;
@@ -510,7 +512,7 @@ export function SzenarioPruefung() {
   }, [sprungZiel]);
 
   const zuDenBefunden = (groupLabel: string) => {
-    if (activeTab !== 'alle') setActiveTab('fmt3');
+    if (activeTab !== 'alle') setActiveTab('suchkern');
     setSprungZiel(groupLabel);
   };
 
@@ -627,7 +629,7 @@ export function SzenarioPruefung() {
   };
 
   const showSection = (tab: Exclude<ResultTab, 'alle'>) => activeTab === 'alle' || activeTab === tab;
-  const tabOrder: ResultTab[] = teilgruppen3 ? ['fmt3', 'udl', 'konflikte', 'teilgruppen', 'phasen', 'alle'] : ['udl', 'konflikte', 'teilgruppen', 'phasen', 'alle'];
+  const tabOrder: ResultTab[] = teilgruppen3 ? ['suchkern', 'udl', 'konflikte', 'teilgruppen', 'phasen', 'alle'] : ['udl', 'konflikte', 'teilgruppen', 'phasen', 'alle'];
 
   const filterSummary = [
     formatStageLabel(bildungsstufe),
@@ -643,7 +645,7 @@ export function SzenarioPruefung() {
     <div className="diff-seite mx-alt">
       <p className="diff-einleitung">
         Lege für einen Unterrichtsentwurf oder dein Szenario aus dem Baukasten die Teilgruppen fest und bekomme je Teilgruppe
-        und Phase Hinweise aus der Differenzierungsmatrix der Version 2. Die Prüfung nach FMT 3.0 sagt dazu je Teilgruppe,
+        und Phase Hinweise aus der Differenzierungsmatrix. Die Prüfung sagt dazu je Teilgruppe,
         ob eine Anpassung geprüft, zu klären oder nicht gedeckt ist, und nennt die Gründe.
       </p>
 
@@ -923,12 +925,12 @@ export function SzenarioPruefung() {
           </div>
 
           {teilgruppen3 && (
-            <div className="diff-fmt3-stand" data-fmt3-bereich="stand-kurz" role="region" aria-label="Stand nach FMT 3.0 je Teilgruppe">
-              <h3 className="diff-fmt3-stand-titel">Prüfung nach FMT 3.0 je Teilgruppe</h3>
+            <div className="diff-suchkern-stand" data-suchkern-bereich="stand-kurz" role="region" aria-label="Stand je Teilgruppe">
+              <h3 className="diff-suchkern-stand-titel">Prüfung je Teilgruppe</h3>
               {staende3.length === 0 ? (
-                <p className="diff-fmt3-stand-leer">
+                <p className="diff-suchkern-stand-leer">
                   {teilgruppen3.hinweis ? (
-                    'Keine Teilgruppe ausdrücklich genannt; FMT 3.0 prüft nur Teilgruppen mit Anzahl und Bedarf.'
+                    'Keine Teilgruppe ausdrücklich genannt; geprüft werden nur Teilgruppen mit Anzahl und Bedarf.'
                   ) : (
                     <>
                       <strong>Noch keine Prüfung</strong> für {result.teilgruppen.map((tg) => tg.label).join(', ')}: {OHNE_PLAN_3}{' '}
@@ -939,15 +941,15 @@ export function SzenarioPruefung() {
                   )}
                 </p>
               ) : (
-                <ul className="diff-fmt3-stand-liste">
+                <ul className="diff-suchkern-stand-liste">
                   {staende3.map((g) => (
                     <li key={g.groupId}>
-                      <span className="diff-fmt3-stand-name">{g.groupLabel}</span>
-                      <span className="diff-fmt3-stand-marken">
+                      <span className="diff-suchkern-stand-name">{g.groupLabel}</span>
+                      <span className="diff-suchkern-stand-marken">
                         {g.staende.map((st) => (
-                          <span key={st.wort} className={`fmt3-bk-klasse fmt3-klasse-${st.schluessel}`}>
+                          <span key={st.wort} className={`suchkern-bk-klasse suchkern-klasse-${st.schluessel}`}>
                             {st.wort}
-                            <span className="diff-fmt3-stand-zahl">
+                            <span className="diff-suchkern-stand-zahl">
                               {' '}
                               · {st.phasen} {st.phasen === 1 ? 'Phase' : 'Phasen'}
                             </span>
@@ -989,15 +991,15 @@ export function SzenarioPruefung() {
           >
             {teilgruppen3 && (
               <button
-                id="diff-tab-fmt3"
+                id="diff-tab-suchkern"
                 type="button"
                 role="tab"
-                aria-selected={activeTab === 'fmt3'}
+                aria-selected={activeTab === 'suchkern'}
                 aria-controls="diff-panel-content"
-                className={`diff-tab ${activeTab === 'fmt3' ? 'is-active' : ''}`}
-                onClick={() => setActiveTab('fmt3')}
+                className={`diff-tab ${activeTab === 'suchkern' ? 'is-active' : ''}`}
+                onClick={() => setActiveTab('suchkern')}
               >
-                Prüfung nach FMT 3.0{staende3.length ? ` (${staende3.length})` : ''}
+                Prüfung{staende3.length ? ` (${staende3.length})` : ''}
               </button>
             )}
             <button
@@ -1063,9 +1065,9 @@ export function SzenarioPruefung() {
             aria-labelledby={`diff-tab-${activeTab}`}
             style={{ display: 'flex', flexDirection: 'column', gap: 26 }}
           >
-            {/* Prüfung nach FMT 3.0 je Teilgruppe (D7) */}
-            {teilgruppen3 && showSection('fmt3') && (
-              <Fmt3Teilgruppen
+            {/* Prüfung je Teilgruppe (D7) */}
+            {teilgruppen3 && showSection('suchkern') && (
+              <SuchkernTeilgruppen
                 pruefung={teilgruppen3.pruefung}
                 hinweis={teilgruppen3.hinweis ?? (staende3.length ? undefined : OHNE_PLAN_3)}
                 phaseLabel={(k) => {
@@ -1311,7 +1313,7 @@ export function SzenarioPruefung() {
                       {p.passendeFmtMethoden.length > 0 && (
                         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', fontSize: 13 }}>
                           <span className="muted" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>
-                            Methoden mit dieser Lernfunktion (Version 2, ungeprüft)
+                            Methoden mit dieser Lernfunktion (ungeprüft)
                             <InfoKnopf thema={`Methoden für ${p.phaseLabel}`}>
                               {p.passendeFmtMethoden.map((m) => `${m.name}: ${m.grund}`).join(' · ')}
                             </InfoKnopf>
@@ -1367,7 +1369,7 @@ export function SzenarioPruefung() {
           {/* Quiet Methodological Footer */}
           <div style={{ marginTop: 22, paddingTop: 14, borderTop: '1px solid var(--rule)', fontSize: 13, color: 'var(--ink-2)' }}>
             <strong>Einordnung:</strong> {result.epistemischerHinweis}{' '}
-            Auch per REST-API (<code>POST /api/v1/adapt</code>) und MCP-Tool (<code>adapt_scenario</code>) direkt im Chat nutzbar.
+            Auch per REST-API (<code>POST /api/adapt</code>) und MCP-Werkzeug (<code>differentiate_plan</code>) direkt im Chat nutzbar.
           </div>
         </section>
       )}

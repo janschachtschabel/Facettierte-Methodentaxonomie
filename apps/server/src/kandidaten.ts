@@ -58,11 +58,11 @@ export function situationFehler(store: CatalogStore, s: MatchRequest | undefined
   return null;
 }
 
-/** Message for a situation of a check that is no object (REST /validate, MCP validate_arrangement). */
+/** Message for a situation of a check that is no object (REST /validate, MCP check_plan). */
 export const PRUEF_SITUATION_FEHLER = 'Feld „situation“: erwartet wird ein Objekt mit Feldern der Anfrage (wie bei /match), z. B. vorwissen, bildungsstufe, komplexitaet, sprachniveau, fachbereich oder fach.';
 
 /**
- * First fault of the situation of a check (REST /validate, MCP validate_arrangement), or null: an object with request
+ * First fault of the situation of a check (REST /validate, MCP check_plan), or null: an object with request
  * fields of the core (lernort and fach as in /match), so the kriterien of a match answer can be passed on. Unknown
  * fields are named as the matcher names them; codes and numbers are checked by situationFehler.
  */
@@ -78,7 +78,7 @@ export function pruefSituationFehler(store: CatalogStore, s: unknown): EingabeFe
   return situationFehler(store, rest as MatchRequest);
 }
 
-/** Note on replacement candidates, as REST /replacements and MCP suggest_replacements give it. */
+/** Note on replacement candidates, as REST /replacements and MCP check_plan (ersatz) give it. */
 export function ersatzHinweis(situation: MatchRequest | undefined): string {
   return (
     'Kandidaten passen formal (Arrangement bleibt gültig), sind Methoden und tragen die Wissensart des Kettenschritts' +
@@ -123,7 +123,7 @@ export interface TeilgruppenAlternativenArgs {
 
 /**
  * Parallel methods for a subgroup and a planned method, as REST /differentiation/score and the MCP tool
- * score_differentiation_matrix give them: methods only, needs covered in the situation, equivalent to the planned
+ * differentiate_plan (matrix) give them: methods only, needs covered in the situation, equivalent to the planned
  * method (core istGleichwertig).
  */
 export function teilgruppenAlternativen(store: CatalogStore, a: TeilgruppenAlternativenArgs): AlternativenPruefung<TeilgruppenAlternative> {
@@ -176,7 +176,7 @@ export function fachbereichAusFach(store: CatalogStore, fach: string | undefined
 
 /**
  * A match request with `fach` (not a core field) resolved to `fachbereich`, so the required detail "fach-und-thema"
- * clears for /match and match_scenario as it does for /plan. An explicit fachbereich wins.
+ * clears for /match and plan_scenario (kandidaten) as it does for /plan. An explicit fachbereich wins.
  */
 export function mitFachAufgeloest(store: CatalogStore, anfrage: MatchRequest & { fach?: unknown }): MatchRequest {
   const { fach, ...rest } = anfrage;
