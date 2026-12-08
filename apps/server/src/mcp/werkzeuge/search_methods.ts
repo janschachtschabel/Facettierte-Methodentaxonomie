@@ -89,13 +89,14 @@ export function registriere(ctx: WerkzeugKontext) {
     {
       description:
         'Sucht Methoden und Hilfen im Katalog: Freitext (auch Synonym, Phasenname), Kernfelder und Facetten, Kette (zieltyp) mit kettenschritt. Treffer mit Bedarf, Eignung, Evidenz und Kettenschritten. ' +
-        'modus lernhandlung: Suche nach dem, was die Lernenden tun (facetten.handlung), mit Zusageklassen (gestützt … Konflikt); Angaben: describe_vocabulary feld "suchvertrag". ' +
+        'modus lernhandlung: Suche nach dem, was die Lernenden tun, mit Zusageklassen (gestützt … Konflikt); braucht angaben (describe_vocabulary feld "suchvertrag"). ' +
         'Eine Stunde planen: plan_scenario.',
       inputSchema: offen({
         text: text('Suchwort, Synonym oder Phasenname').optional(),
         ...kernfelder,
         facetten,
         modus: z.enum(['katalog', 'lernhandlung']).optional().describe('katalog (Standard) oder lernhandlung'),
+        angaben: LERNHANDLUNG.angaben.optional().describe('modus lernhandlung: Angaben nach dem Suchvertrag, z. B. {"handlung":"act.explain","anzahl":26}'),
         limit: z.number().int().min(1).max(SUCHE_LIMIT_MAX).optional().describe('Höchstzahl der Treffer (katalog ≤ 100, Standard 20; lernhandlung Standard 10)')
       })
     },

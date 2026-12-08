@@ -66,10 +66,13 @@ export function registriere(ctx: WerkzeugKontext) {
     {
       description:
         'Prüft einen Plan. regeln (Standard): Arrangement gegen R-00 bis R-12 mit Grundlage, mit der Situation (Kernfelder, facetten, situation) auch regelmeldungen der Passungsregeln. ' +
-        'ersatz: geprüfte Ersatzmethoden am Knoten pfad, deren Bedarf die Situation deckt. ablauf: Kompositionsplan (K1–K16); auftrag: Planungsauftrag (K17–K19). Keine Aussage über Lernwirksamkeit.',
+        'ersatz (braucht pfad): geprüfte Ersatzmethoden am Knoten, deren Bedarf die Situation deckt. ablauf: Kompositionsplan (K1–K16); auftrag: Planungsauftrag (K17–K19); beide nehmen bausteine. ' +
+        'Keine Aussage über Lernwirksamkeit.',
       inputSchema: offen({
         plan: plan.optional().describe('Arrangement (JSON-LD), Kompositionsplan oder Planungsauftrag'),
         pruefen: z.array(z.enum(PRUEFUNGEN)).min(1).max(4).optional().describe('regeln (Standard), ersatz, ablauf, auftrag'),
+        pfad: EIGENE.pfad.optional().describe('ersatz: JSON-Pfad des Knotens, z. B. "/ablauf/teile/0"'),
+        bausteine: EIGENE.bausteine.optional().describe('ablauf, auftrag: eigene Bausteine mit id'),
         ...kernfelder,
         facetten
       })

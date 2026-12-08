@@ -93,14 +93,20 @@ export function registriere(ctx: WerkzeugKontext) {
     'differentiate_plan',
     {
       description:
-        'Differenziert für Teilgruppen (Anzahl und Merkmale, keine Einzelnen). anpassen (Standard): je Gruppe und Phase passt, Hilfe oder Tausch mit Beleg, UDL-Basis, Zielkonflikte, parallele Methoden, Zusatzphasen. ' +
-        'matrix: Maßnahmen der Punkte-Matrix für eine Gruppe, mit baustein Alternativen. pruefen: Anpassungen einer Variante prüfen. Merkmale: describe_vocabulary feld "differenzierung".',
+        'Differenziert für Teilgruppen (Anzahl und Merkmale, keine Einzelnen). anpassen (Standard): je Gruppe und Phase passt, Hilfe oder Tausch mit Beleg, UDL-Basis, parallele Methoden, Zusatzphasen. ' +
+        'matrix (quickProfileId, personaId oder selectedValues): Maßnahmen der Punkte-Matrix, mit baustein Alternativen. pruefen (anfrage, variante, anpassungen): Anpassungen einer Variante prüfen.',
       inputSchema: offen({
         art: z.enum(ARTEN).optional().describe('anpassen (Standard), matrix oder pruefen'),
         text: text('Unterrichtsvorhaben oder Entwurf').optional(),
         plan: plan.optional().describe('Arrangement aus plan_scenario (maschinenlesbar)'),
         baustein: z.string().max(200).optional().describe('Kennung einer einzelnen Methode'),
         teilgruppen,
+        quickProfileId: z.string().max(80).optional().describe('matrix: Schnellprofil, z. B. daz, adhs, lrs (describe_vocabulary feld "differenzierung")'),
+        personaId: z.string().max(80).optional().describe('matrix: Persona (describe_vocabulary feld "differenzierung")'),
+        selectedValues: EIGENE.matrix.selectedValues.optional().describe('matrix: Ausprägung je Merkmal, z. B. {"vorwissen":"vorwissen-gering"}'),
+        anfrage: EIGENE.pruefen.anfrage.optional().describe('pruefen: anzahl, handlungen, teilgruppen, ueberlappungen; anpassen: erkannteKriterien des Plans'),
+        variante: EIGENE.pruefen.variante.optional().describe('pruefen: variant_id, handlungen, braucht'),
+        anpassungen: EIGENE.pruefen.anpassungen.optional().describe('pruefen: [{id, teilgruppe, art, deckt, mittel, uebernimmt, handlung_nachher}]'),
         ...kernfelder,
         facetten
       })

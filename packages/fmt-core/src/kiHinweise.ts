@@ -28,6 +28,7 @@ export const MCP_HINWEISE = [
   'Ablauf: 1. Text an plan_scenario (oder resolve_terms mit text); Kernfelder und facetten nehmen Code oder Bezeichnung, Werte über describe_vocabulary. ' +
     '2. pflichtangaben.fehlt lesen; fehlt etwas, stelle eine kurze Frage nach genau diesen Angaben und rufe erneut auf. ' +
     'Kann oder will der Nutzer nicht antworten, plane trotzdem weiter und nenne die Annahmen aus pflichtangaben.angenommen. ' +
-    '3. regelmeldungen mit Grundlage weitergeben; teilgruppenMethoden, zusatzphasen und begleitstrang sind Vorschläge.',
+    '3. regelmeldungen mit Grundlage weitergeben; teilgruppenMethoden, zusatzphasen und begleitstrang sind Vorschläge. ' +
+    'Weitere Argumente eines Werkzeugs: describe_vocabulary feld:<Werkzeug>.',
   'Methoden, Reihenfolge, Dauer und Kernkomponenten bleiben wie im Katalog. Kennzeichne, was übernommen und was von dir erzeugt ist. Wirkung nur mit Evidenzgrad und Geltung. Keine Namen, keine Diagnosen.'
 ].join('\n');
