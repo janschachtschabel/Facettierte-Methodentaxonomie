@@ -40,6 +40,9 @@ export interface ProfilAnzeige {
 }
 
 const lesbar = (s: string) => s.replace(/_/g, ' ');
+/** Grund einer Aussage als Text (in Profilen Text oder `{ text, grundlage, quelle }`). */
+const grundText = (g: unknown): string | undefined =>
+  typeof g === 'string' ? g : g && typeof g === 'object' && typeof (g as { text?: unknown }).text === 'string' ? (g as { text: string }).text : undefined;
 
 /** Klartext eines Aussagewerts: Codes über das Vokabular, Listen mit Komma, Records als „Schlüssel: Wert“. */
 export function wertKlartext(wert: unknown, vok: Vokabular | undefined): string {
@@ -75,7 +78,7 @@ export function profilAnzeige(p: Profil, data: Pick<Fmt4Data, 'facetten' | 'voka
       wertLabel: wertKlartext(a.wert, vok) || String(a.wert ?? ''),
       ...(a.rolle ?? f.rolle ? { rolle: (a.rolle ?? f.rolle) as string } : {}),
       ...(a.kraft ? { kraft: a.kraft } : {}),
-      ...(a.eignung === 'not_recommended' ? { ungeeignet: true as const, ...(a.grund ? { grund: a.grund } : {}) } : {}),
+      ...(a.eignung === 'not_recommended' ? { ungeeignet: true as const, ...(grundText(a.grund) ? { grund: grundText(a.grund) } : {}) } : {}),
       ...(a.stand === 'vorschlag' ? { vorschlag: true as const } : {})
     };
     if (!e.wertLabel.trim()) continue;
@@ -140,7 +143,8 @@ export function profilBuendel(data: Pick<Fmt4Data, 'facetten' | 'vokabulare' | '
       if (x.kraft) extra.k = x.kraft;
       if (x.eignung === 'not_recommended') {
         extra.u = 1;
-        if (x.grund) extra.g = x.grund;
+        const g = grundText(x.grund);
+        if (g) extra.g = g;
       }
       if (x.stand === 'vorschlag') extra.v = 1;
       a.push(Object.keys(extra).length ? [i, x.wert, extra] : [i, x.wert]);

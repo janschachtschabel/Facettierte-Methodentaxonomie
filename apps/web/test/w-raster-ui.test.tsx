@@ -124,9 +124,9 @@ describe('W-Raster in der Oberfläche', () => {
         </Routes>
       </MemoryRouter>
     );
-    // Since FMT 3.0 the W-Raster stands folded under „Weitere Angaben aus FMT 2.1 (Altbestand)“.
+    // The W-Raster stands folded under „Weitere Angaben des Bausteins“.
     const sec = sectionOf('Was die Methode braucht (W-Raster)');
-    expect(sec.closest('details')!.textContent).toContain('Weitere Angaben aus FMT 2.1 (Altbestand)');
+    expect(sec.closest('details')!.textContent).toContain('Weitere Angaben des Bausteins');
     expect(within(sec).getByText('Lernumgebung')).toBeTruthy();
     expect(within(sec).getByText('Zeit')).toBeTruthy();
     expect(within(sec).getByText(RAUM_EIGENSCHAFT_KLARTEXT[b.raumbedarf![0]], { exact: false })).toBeTruthy();

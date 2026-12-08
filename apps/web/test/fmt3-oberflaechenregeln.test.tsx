@@ -9,6 +9,8 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { cleanup, render, fireEvent, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { Fmt3Provider } from '../src/data/Fmt3Context.js';
+import { ProfileProvider } from '../src/data/ProfileContext.js';
+import { PROFILE } from './fmt3-hilfe.js';
 import { MethodDetailPage } from '../src/pages/MethodDetailPage.js';
 import { CatalogPage } from '../src/pages/CatalogPage.js';
 import { ComparePage } from '../src/pages/ComparePage.js';
@@ -82,15 +84,17 @@ describe('Oberflächenregeln FMT 3.0 auf Methodendetail, Katalog und Vergleich',
   it.each(METHODEN)('Methodendetail %s: keine verbotene Wendung im App-Text', (kennung) => {
     render(
       <Fmt3Provider initial={FMT3}>
-        <MemoryRouter initialEntries={[`/methoden/${kennung}`]}>
-          <Routes>
-            <Route path="/methoden/:kennung" element={<MethodDetailPage />} />
-          </Routes>
-        </MemoryRouter>
+        <ProfileProvider initial={PROFILE}>
+          <MemoryRouter initialEntries={[`/methoden/${kennung}`]}>
+            <Routes>
+              <Route path="/methoden/:kennung" element={<MethodDetailPage />} />
+            </Routes>
+          </MemoryRouter>
+        </ProfileProvider>
       </Fmt3Provider>
     );
-    // The page really carries the 3.0 sections and catalogue texts (the test would be empty otherwise).
-    expect(screen.getByRole('heading', { name: 'Merkmale nach FMT 3.0' })).toBeTruthy();
+    // The page really carries the property sections and catalogue texts (the test would be empty otherwise).
+    expect(screen.getByRole('heading', { name: 'Eigenschaften der Methode' })).toBeTruthy();
     expect(document.querySelectorAll('[data-katalogtext]').length).toBeGreaterThan(3);
     expect(pruefe(`/methoden/${kennung}`)).toEqual([]);
   });

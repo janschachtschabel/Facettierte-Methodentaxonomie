@@ -12,19 +12,19 @@ export const SICHT_OHNE_AUSSAGE = 'Für diese Sicht gibt es an der Methode noch 
 
 /** Hinweis, solange das 3.0-Bündel lädt, fehlt oder die Methode dort nicht steht. */
 export function Fmt3Zustand({ state, methode }: { state: Pick<Fmt3ContextValue, 'loading' | 'error' | 'fmt3'>; methode?: Methode }) {
-  if (state.loading) return <p className="muted fmt3-hinweis">Die Angaben nach FMT 3.0 werden geladen …</p>;
+  if (state.loading) return <p className="muted fmt3-hinweis">Die Angaben zur Methode werden geladen …</p>;
   if (state.error) return <p className="msg msg-err fmt3-hinweis">{state.error}</p>;
-  if (!state.fmt3) return <p className="muted fmt3-hinweis">Die Angaben nach FMT 3.0 liegen in dieser Ansicht nicht vor.</p>;
-  if (!methode) return <p className="muted fmt3-hinweis">Zu diesem Eintrag gibt es in der Methodendatenbank 3.0 keine Angaben.</p>;
+  if (!state.fmt3) return <p className="muted fmt3-hinweis">Die Angaben zur Methode liegen in dieser Ansicht nicht vor.</p>;
+  if (!methode) return <p className="muted fmt3-hinweis">Zu diesem Eintrag gibt es keine Angaben.</p>;
   return null;
 }
 
-/** Kopfkasten „Stand im Modell FMT 3.0“. */
+/** Kopfkasten „Stand der Angaben“. */
 export function Fmt3Stand({ methode, data }: { methode: Methode; data: Bundle }) {
   const lh = lernhandlungText(methode, data);
   return (
-    <div className="card fmt3-stand" role="region" aria-label="Stand im Modell FMT 3.0" data-fmt3-bereich>
-      <h3>Stand im Modell FMT 3.0</h3>
+    <div className="card fmt3-stand" role="region" aria-label="Stand der Angaben" data-fmt3-bereich>
+      <h3>Stand der Angaben</h3>
       <p className="fmt3-ungeprueft">
         <strong>{data.uiTexte.datengrundlage['ungeprüft']}</strong> · Alle Angaben ungeprüft
       </p>
@@ -33,7 +33,7 @@ export function Fmt3Stand({ methode, data }: { methode: Methode; data: Bundle })
           <span className="muted">Lernhandlung:</span> {fmt3.suchstandKlartext(fmt3.suchstand(methode))}
         </li>
         <li>
-          <span className="muted">Umfang:</span> {methode.merkmale.length} Aussagen zu Merkmalen
+          <span className="muted">Umfang:</span> {methode.merkmale.length} Aussagen
         </li>
         <li>
           <span className="muted">Lernhandlung:</span> {lh ?? 'keine angegeben'}
@@ -165,15 +165,15 @@ type Bestand = { raumbedarf?: string[]; schriftbedarf?: string[]; termineMin?: n
 /** Vorschläge der Prüfliste FMT 2.2: lesbar, mit Abweichung zum Bestand; sie filtern nie. */
 export function Vorschlaege22({ methode, bestand, labelOf }: { methode: Methode; bestand: Bestand; labelOf: (s: string, c: string) => string }) {
   const v = methode.vorschlaege_2_2;
-  if (!v) return <p>Für diesen Eintrag liegen keine Vorschläge aus FMT 2.2 vor.</p>;
+  if (!v) return <p>Für diesen Eintrag liegen keine Feldvorschläge vor.</p>;
   const zeilen = vorschlagZeilen(v, bestand, labelOf);
   return (
     <>
       {zeilen.length === 0 ? (
-        <p>Die Prüfliste 2.2 schlägt für diesen Eintrag keine Werte vor.</p>
+        <p>Die Prüfliste schlägt für diesen Eintrag keine Werte vor.</p>
       ) : (
         <div className="scroll">
-          <table aria-label="Vorschläge aus FMT 2.2" className="fmt3-tabelle">
+          <table aria-label="Feldvorschläge" className="fmt3-tabelle">
             <thead>
               <tr>
                 <th>Feld</th>
@@ -256,7 +256,7 @@ export function EvidenzListe({ eintraege }: { eintraege: EvidenzEintrag[] }) {
             )}
             {e.bezug && (
               <div className="muted fmt3-klein">
-                <strong>Bezug (FMT 2.1):</strong> Der Befund {e.bezug}.
+                <strong>Bezug:</strong> Der Befund {e.bezug}.
               </div>
             )}
             {e.umstritten && (

@@ -3,6 +3,8 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { MemoryRouter, Route, Routes, useLocation } from 'react-router-dom';
 import { fmt3 } from '@fmt/core';
 import { Fmt3Provider, type Fmt3Fetch } from '../src/data/Fmt3Context.js';
+import { ProfileProvider, type ProfileFetch } from '../src/data/ProfileContext.js';
+import { PROFILE } from './fmt3-hilfe.js';
 import { MethodDetailPage } from '../src/pages/MethodDetailPage.js';
 import { CatalogPage } from '../src/pages/CatalogPage.js';
 import { ComparePage } from '../src/pages/ComparePage.js';
@@ -26,23 +28,29 @@ afterEach(() => cleanup());
 const m3 = (k: string) => FMT3.methoden.find((m) => m.kennung === k)!;
 const sectionOf = (heading: string | RegExp) => screen.getByRole('heading', { name: heading }).closest('section') as HTMLElement;
 
-function zeigeMethode(kennung: string, provider: { initial?: fmt3.Fmt3Bundle; fetcher?: Fmt3Fetch } = { initial: FMT3 }) {
+function zeigeMethode(
+  kennung: string,
+  provider: { initial?: fmt3.Fmt3Bundle; fetcher?: Fmt3Fetch } = { initial: FMT3 },
+  profil: { initial?: typeof PROFILE; fetcher?: ProfileFetch } = { initial: PROFILE }
+) {
   return render(
     <Fmt3Provider {...provider}>
-      <MemoryRouter initialEntries={[`/methoden/${kennung}`]}>
-        <Routes>
-          <Route path="/methoden/:kennung" element={<MethodDetailPage />} />
-        </Routes>
-      </MemoryRouter>
+      <ProfileProvider {...profil}>
+        <MemoryRouter initialEntries={[`/methoden/${kennung}`]}>
+          <Routes>
+            <Route path="/methoden/:kennung" element={<MethodDetailPage />} />
+          </Routes>
+        </MemoryRouter>
+      </ProfileProvider>
     </Fmt3Provider>
   );
 }
 
-describe('Methodendetail nach FMT 3.0 (D10)', () => {
-  it('Kopf: Stand im Modell mit Suchfähigkeit, Zahl der Aussagen, „Ungeprüfte Katalogangaben“ und Lernhandlung (Setzung)', () => {
+describe('Methodendetail: Eigenschaften nach W-Feldern', () => {
+  it('Kuration: Stand der Angaben mit Suchfähigkeit, Zahl der Aussagen, „Ungeprüfte Katalogangaben“ und Lernhandlung (Setzung)', () => {
     const m = m3('gruppenpuzzle');
     zeigeMethode('gruppenpuzzle');
-    const stand = screen.getByRole('region', { name: 'Stand im Modell FMT 3.0' });
+    const stand = screen.getByRole('region', { name: 'Stand der Angaben' });
     expect(stand.textContent).toContain(fmt3.suchstandKlartext('pilot'));
     expect(stand.textContent).toContain(`${m.merkmale.length} Aussagen`);
     expect(stand.textContent).toContain(FMT3.uiTexte.datengrundlage['ungeprüft']);
@@ -53,48 +61,31 @@ describe('Methodendetail nach FMT 3.0 (D10)', () => {
 
   it('Kopf: ein von der KI bestätigter Vorschlag heißt vorläufig', () => {
     zeigeMethode('egg-race');
-    const stand = screen.getByRole('region', { name: 'Stand im Modell FMT 3.0' });
+    const stand = screen.getByRole('region', { name: 'Stand der Angaben' });
     expect(stand.textContent).toContain(fmt3.suchstandKlartext('vorlaeufig'));
     expect(stand.textContent).toContain('Lernhandlung: Ergebnis gestalten oder herstellen, Untersuchung durchführen, Planen (vorläufig, von einer KI geprüft)');
   });
 
-  it('Merkmale nach FMT 3.0: sechs Sichten in fester Reihenfolge mit W-Fragen, leere Sicht mit ehrlichem Satz', () => {
+  it('Eigenschaften der Methode: W-Felder in der Reihenfolge des W-Rasters mit ihrer Frage', () => {
     zeigeMethode('gruppenpuzzle');
-    const sec = sectionOf('Merkmale nach FMT 3.0');
-    const sichten = within(sec).getAllByRole('heading', { level: 3 }).map((h) => h.textContent);
-    const erwartet = fmt3.SICHT_REIHENFOLGE.map((s) => FMT3.sichten.views[s].label);
-    expect(sichten.map((t) => erwartet.find((e) => t!.startsWith(e)))).toEqual(erwartet);
-    for (const s of fmt3.SICHT_REIHENFOLGE) {
-      const kasten = within(sec).getByRole('region', { name: FMT3.sichten.views[s].label });
-      for (const w of FMT3.sichten.views[s].w) expect(kasten.textContent).toContain(`${w}?`);
-    }
-    // gruppenbildung-zufall trägt keine Aussage zur Sicht „Rückmeldung und Beurteilung“.
-    cleanup();
-    zeigeMethode('gruppenbildung-zufall');
-    const rueck = within(sectionOf('Merkmale nach FMT 3.0')).getByRole('region', { name: 'Rückmeldung und Beurteilung' });
-    expect(rueck.textContent).toContain('Für diese Sicht gibt es an der Methode noch keine Aussage.');
+    const sec = sectionOf('Eigenschaften der Methode');
+    const felder = within(sec).getAllByRole('heading', { level: 3 }).map((h) => h.textContent ?? '');
+    const erwartet = PROFILE.wFelder.filter((w) => felder.some((t) => t.startsWith(w.name)));
+    expect(felder.map((t) => erwartet.find((w) => t.startsWith(w.name))?.id)).toEqual(erwartet.map((w) => w.id));
+    expect(felder.length).toBeGreaterThan(4);
+    const methode = within(sec).getByRole('region', { name: 'Lehr- und Lernmethode' });
+    expect(methode.textContent).toContain('Wie wird gelernt?');
+    expect(methode.textContent).toContain('Didaktischer Ansatz');
   });
 
-  it('je Merkmal die gesetzten Werte mit Rolle und Kraft, ohne Status, Prüfstand und Herkunft (Jan, 2026-12-03)', () => {
-    const m = m3('gruppenpuzzle');
+  it('Werte im Klartext; Bedingungen und Vorschläge gekennzeichnet; keine Versionen, Sichten oder F-Codes', () => {
     zeigeMethode('gruppenpuzzle');
-    const sec = sectionOf('Merkmale nach FMT 3.0');
-    const f14 = within(sec).getByTestId('merkmal-F14');
-    expect(f14.textContent).toContain('F14');
-    expect(f14.textContent).toContain(FMT3.merkmale.find((x) => x.id === 'F14')!.label_de);
-    expect(f14.textContent).toContain('9 bis 36 Personen');
-    expect(within(f14).getByText('Bedingung', { selector: '.fmt3-rolle' })).toBeTruthy();
-    expect(f14.textContent).toContain('hart');
-    expect(sec.textContent).not.toContain('aus FMT 2.1');
-    expect(sec.textContent).not.toContain('ungeprüft');
-    expect(sec.querySelector('details')).toBeNull();
-
-    const f03 = within(sec).getByTestId('merkmal-F03');
-    expect(f03.textContent).toContain('Analysieren');
-    expect(within(f03).getAllByText('Angebot', { selector: '.fmt3-rolle' }).length).toBe(2);
-    // Every statement of the method appears (F47 in its own block).
-    const zeilen = sec.querySelectorAll('[data-aussage]');
-    expect(zeilen.length).toBe(m.merkmale.length);
+    const sec = sectionOf('Eigenschaften der Methode');
+    const t = sec.textContent ?? '';
+    expect(t).not.toMatch(/FMT|\b[23]\.[0-9]\b|\bF[0-5][0-9]\b|Sicht/);
+    expect(within(sec).getAllByText('Bedingung').length).toBeGreaterThan(0);
+    const a = PROFILE.methoden.find((m) => m.kennung === 'gruppenpuzzle')!;
+    if (a.a.some(([, , e]) => e?.v)) expect(within(sec).getAllByText('Vorschlag (ungeprüft)').length).toBeGreaterThan(0);
   });
 
   it('Herkunft jeder Aussage steht zugeklappt unter „Angaben zur Kuration“ ganz unten', () => {
@@ -110,30 +101,16 @@ describe('Methodendetail nach FMT 3.0 (D10)', () => {
     expect(zeile.textContent).toContain(a14.quelle);
     expect(zeile.textContent).toContain(a14.hinweis!);
     expect(tab.querySelectorAll('[data-herkunft]').length).toBe(m.merkmale.length);
-    expect(within(kuration).getByRole('region', { name: 'Stand im Modell FMT 3.0' })).toBeTruthy();
+    expect(within(kuration).getByRole('region', { name: 'Stand der Angaben' })).toBeTruthy();
     expect(kuration.textContent).toContain('Redaktionsstatus');
   });
 
-  it('F47-Altwerte stehen als „Weitere Einordnung“ nachrangig am Ende ihrer Sicht, ohne Herkunft', () => {
-    const m = m3('gruppenpuzzle');
+  it('Feldvorschläge (ungeprüft): Werte lesbar, Abweichung zum Bestand gekennzeichnet, Vorschläge filtern nie', () => {
     zeigeMethode('gruppenpuzzle');
-    const sec = sectionOf('Merkmale nach FMT 3.0');
-    const alt = within(sec).getByTestId('merkmal-F47');
-    expect(alt.className).toContain('fmt3-nachrangig');
-    expect(alt.textContent).toContain('Weitere Einordnung');
-    expect(alt.textContent).not.toContain('FMT 2.1');
-    for (const a of m.merkmale.filter((x) => x.merkmal === 'F47')) expect(alt.textContent).toContain(fmt3.wertKlartext(a, FMT3, { endnutzer: true }));
-    const kasten = alt.closest('[role="region"]') as HTMLElement;
-    const merkmale = [...kasten.querySelectorAll('[data-testid^="merkmal-"]')];
-    expect(merkmale.at(-1)).toBe(alt);
-  });
-
-  it('Vorschläge aus FMT 2.2 (ungeprüft): Werte lesbar, Abweichung zum Bestand gekennzeichnet, Vorschläge filtern nie', () => {
-    zeigeMethode('gruppenpuzzle');
-    const sec = sectionOf('Vorschläge aus FMT 2.2 (ungeprüft)');
+    const sec = sectionOf('Feldvorschläge (ungeprüft)');
     expect(sec.textContent).toContain('nie');
     expect(sec.textContent).toMatch(/filter/i);
-    const tab = within(sec).getByRole('table', { name: 'Vorschläge aus FMT 2.2' });
+    const tab = within(sec).getByRole('table', { name: 'Feldvorschläge' });
     const wissen = within(tab).getByText('Wissensart').closest('tr') as HTMLElement;
     expect(wissen.textContent).toContain('Fakten, Konzepte');
     const raum = within(tab).getByText('Raumbedarf').closest('tr') as HTMLElement;
@@ -164,13 +141,13 @@ describe('Methodendetail nach FMT 3.0 (D10)', () => {
     expect(within(liste).getAllByRole('listitem').map((li) => li.textContent)).toEqual(m.kuration_offen);
   });
 
-  it('alte Hauptabschnitte entfallen; ihr Inhalt steht zugeklappt unter „Weitere Angaben aus FMT 2.1 (Altbestand)“', () => {
+  it('alte Hauptabschnitte entfallen; ihr Inhalt steht zugeklappt unter „Weitere Angaben des Bausteins“', () => {
     zeigeMethode('fehleranalyse');
     for (const h of ['13-Facetten-Profil', 'Vollständiges 13-Facetten-Profil', 'Was die Methode beiträgt', 'Was die Methode braucht', 'Eignung'])
       expect(screen.queryByRole('heading', { name: h, level: 2 })).toBeNull();
-    const alt = screen.getByText('Weitere Angaben aus FMT 2.1 (Altbestand)', { selector: 'summary *, summary' }).closest('details') as HTMLElement;
+    const alt = screen.getByText('Weitere Angaben des Bausteins', { selector: 'summary *, summary' }).closest('details') as HTMLElement;
     expect((alt as HTMLDetailsElement).open).toBe(false);
-    for (const t of ['Eignung nach W-Feld', 'Bedarf nach W-Feld', 'Einordnung nach W-Feld', '13 Facetten']) expect(within(alt).getByRole('table', { name: t })).toBeTruthy();
+    for (const t of ['Eignung nach W-Feld', 'Bedarf nach W-Feld', 'Einordnung nach W-Feld', 'Kurzprofil']) expect(within(alt).getByRole('table', { name: t })).toBeTruthy();
     expect(alt.textContent).toContain('Steuerungsort');
     expect(alt.textContent).toContain('Kernkomponenten');
     expect(alt.textContent).toContain('Grundlage: belegt');
@@ -180,15 +157,15 @@ describe('Methodendetail nach FMT 3.0 (D10)', () => {
     expect(sectionOf('Einordnung in Funktionsketten')).toBeTruthy();
   });
 
-  it('lädt das 3.0-Bündel noch: Ladehinweis an der Stelle der Merkmale, Altinhalte bleiben', () => {
-    zeigeMethode('gruppenpuzzle', { fetcher: () => new Promise(() => {}) });
-    expect(sectionOf('Merkmale nach FMT 3.0').textContent).toContain('werden geladen');
+  it('lädt das Profilbündel noch: Ladehinweis an der Stelle der Eigenschaften, übrige Inhalte bleiben', () => {
+    zeigeMethode('gruppenpuzzle', { initial: FMT3 }, { fetcher: () => new Promise(() => {}) });
+    expect(sectionOf('Eigenschaften der Methode').textContent).toContain('werden geladen');
     expect(sectionOf('Durchführung & Praxis')).toBeTruthy();
   });
 
-  it('schlägt das Laden fehl: Fehlermeldung an der Stelle der Merkmale, Altinhalte bleiben', async () => {
-    zeigeMethode('gruppenpuzzle', { fetcher: () => Promise.resolve({ ok: false, status: 503, json: async () => ({}) }) });
-    expect(await within(sectionOf('Merkmale nach FMT 3.0')).findByText(/konnten nicht geladen werden/)).toBeTruthy();
+  it('schlägt das Laden fehl: neutrale Meldung an der Stelle der Eigenschaften, übrige Inhalte bleiben', async () => {
+    zeigeMethode('gruppenpuzzle', { initial: FMT3 }, { fetcher: () => Promise.resolve({ ok: false, status: 503, json: async () => ({}) }) });
+    expect(await within(sectionOf('Eigenschaften der Methode')).findByText('Die Eigenschaften der Methode sind gerade nicht verfügbar.')).toBeTruthy();
     expect(screen.getByRole('heading', { level: 1 }).textContent).toContain('Gruppenpuzzle');
     expect(sectionOf('Durchführung & Praxis')).toBeTruthy();
   });

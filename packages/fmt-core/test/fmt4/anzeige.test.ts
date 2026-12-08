@@ -55,6 +55,7 @@ describe('profilAnzeige', () => {
       .felder.flatMap((f) => f.eintraege)
       .find((x) => x.ungeeignet);
     expect(e).toBeDefined();
+    for (const q of F4.methoden) for (const x of fmt4.profilAnzeige(q, F4, W).felder.flatMap((f) => f.eintraege)) if (x.grund !== undefined) expect(typeof x.grund).toBe('string');
   });
 
   it('Wahrheitswerte, Zahlen und Records in Klartext', () => {
