@@ -20,6 +20,7 @@ import {
   errorResult,
   facetten,
   fehlerResult,
+  freierText,
   kernfelder,
   mitUebersetzt,
   normalFehler,
@@ -34,7 +35,7 @@ import {
 
 const ARTEN = ['anpassen', 'matrix', 'pruefen'] as const;
 const kurz = z.string().max(MAX_TEXT_CHARS);
-const ebenen = z.array(z.enum(Object.keys(MEASURE_LEVEL_ORDER) as [MeasureLevel, ...MeasureLevel[]])).describe('unterricht-sofort, material-planung, organisation-system');
+const ebenen = z.array(z.enum(Object.keys(MEASURE_LEVEL_ORDER) as [MeasureLevel, ...MeasureLevel[]])).max(3).describe('unterricht-sofort, material-planung, organisation-system');
 
 export function registriere(ctx: WerkzeugKontext) {
   const { server, store } = ctx;
@@ -65,6 +66,7 @@ export function registriere(ctx: WerkzeugKontext) {
             beschreibung: kurz.optional()
           })
         )
+        .max(100)
         .describe('Eigene Phasenliste, auch ohne Kennungen'),
       gruppen: teilgruppen.describe('Früherer Name von teilgruppen'),
       anfrage: z.record(z.string(), z.unknown()).describe('Anfrage des Plans (erkannteKriterien aus plan_scenario)')
@@ -83,7 +85,7 @@ export function registriere(ctx: WerkzeugKontext) {
     pruefen: {
       anfrage: z.record(z.string(), z.unknown()).describe('anzahl, handlungen, teilgruppen [{id, anzahl, bedarf}], ueberlappungen'),
       variante: z.record(z.string(), z.unknown()).describe('variant_id, handlungen, braucht'),
-      anpassungen: z.array(z.unknown()).describe('[{id, teilgruppe, art, deckt, mittel, uebernimmt, handlung_nachher, beleg?, ressourcen?}]'),
+      anpassungen: z.array(z.unknown()).max(500).describe('[{id, teilgruppe, art, deckt, mittel, uebernimmt, handlung_nachher, beleg?, ressourcen?}]'),
       verfuegbar: z.record(z.string(), z.number()).describe('verfügbare Ressourcen je Kennung')
     }
   };
@@ -191,7 +193,7 @@ export function registriere(ctx: WerkzeugKontext) {
       // anpassen: dieselben Prüfungen wie REST /api/adapt.
       let anfrageObjekt: Record<string, unknown> | undefined;
       if (e.anfrage) {
-        const a = normalisiereAnfrage(store, e.anfrage as Record<string, unknown>, { zusatz: { fach: null } });
+        const a = normalisiereAnfrage(store, e.anfrage as Record<string, unknown>, { zusatz: { fach: freierText } });
         if ('fehler' in a) return normalFehler(a);
         anfrageObjekt = a.anfrage;
       }

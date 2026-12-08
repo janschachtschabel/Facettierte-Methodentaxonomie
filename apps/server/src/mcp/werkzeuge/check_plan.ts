@@ -8,6 +8,7 @@ import {
   errorResult,
   facetten,
   fehlerResult,
+  freierText,
   kernfelder,
   mitUebersetzt,
   normalFehler,
@@ -86,7 +87,7 @@ export function registriere(ctx: WerkzeugKontext) {
       let situation: Record<string, unknown> | undefined;
       const uebersetzt = [...n.uebersetzt];
       if (e.situation) {
-        const s = normalisiereAnfrage(store, e.situation, { zusatz: { fach: null } });
+        const s = normalisiereAnfrage(store, e.situation, { zusatz: { fach: freierText } });
         if ('fehler' in s) return normalFehler(s);
         situation = s.anfrage;
         uebersetzt.push(...s.uebersetzt);

@@ -162,7 +162,8 @@ export function createVokabulardienst(data: Fmt4Data, aufloesung: Pick<Begriffsa
       const feld = feldVonFacette.get(schluessel);
       return { ...(feld ? { feld } : {}), ...(id ? { vokabular: data.vokabulare[id] } : {}) };
     }
-    return data.vokabulare[schluessel] ? { vokabular: data.vokabulare[schluessel] } : {};
+    // Nur eigene Schlüssel: „constructor“ ist kein Vokabular, auch wenn das Objekt ihn erbt.
+    return Object.hasOwn(data.vokabulare, schluessel) ? { vokabular: data.vokabulare[schluessel] } : {};
   };
 
   const typVon = (feld: string, facette?: Facette): Feldtyp => {

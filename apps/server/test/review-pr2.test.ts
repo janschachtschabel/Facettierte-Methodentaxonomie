@@ -79,3 +79,67 @@ describe('Befund 1: Pflichtargumente der Modi stehen im Schema', () => {
     expect(p.text).not.toMatch(/Unbekanntes Feld/);
   });
 });
+
+describe('Befund 2: Typprüfung der freien Zusatzfelder', () => {
+  const T = 'Mathe Klasse 7, Brüche addieren, 45 Minuten, 26 Lernende';
+  const sauber = (r: { fehler: boolean; json: any }, feld: string) => {
+    expect(r.fehler).toBe(true);
+    expect(r.json.feld).toBe(feld);
+    expect(typeof r.json.fehler).toBe('string');
+    expect(r.json.fehler).toContain(feld);
+  };
+
+  it.each([
+    ['fach', 5],
+    ['fach', {}],
+    ['fach', ['Mathe']],
+    ['thema', {}],
+    ['einheit', 7]
+  ])('plan_scenario mit %s = %j ist ein Eingabefehler, kein interner', async (feld, wert) => {
+    sauber(await rufe('plan_scenario', { text: T, [feld]: wert }), feld);
+  });
+
+  it('search_methods: maxDauer muss eine Zahl sein; "30" zählt als Zahl', async () => {
+    sauber(await rufe('search_methods', { maxDauer: 'abc', limit: 1 }), 'maxDauer');
+    sauber(await rufe('search_methods', { maxDauer: { a: 1 }, limit: 1 }), 'maxDauer');
+    sauber(await rufe('search_methods', { maxDauer: -1, limit: 1 }), 'maxDauer');
+    sauber(await rufe('search_methods', { fach: 5, limit: 1 }), 'fach');
+    sauber(await rufe('search_methods', { kettenschritt: {}, zieltyp: 'konzeptaufbau', limit: 1 }), 'kettenschritt');
+    const ok = await rufe('search_methods', { maxDauer: '30', limit: 50 });
+    expect(ok.fehler).toBe(false);
+    const zahl = await rufe('search_methods', { maxDauer: 30, limit: 50 });
+    expect(zahl.json.anzahl).toBe(ok.json.anzahl);
+    expect(zahl.json.anzahl).toBeLessThan(zahl.json.gesamt);
+  });
+
+  it.each(['constructor', 'toString', 'hasOwnProperty', '__defineGetter__'])('Schlüssel %s trifft nicht die Prototypkette', async (k) => {
+    for (const [name, args] of [
+      ['plan_scenario', { text: T, [k]: 'x' }],
+      ['plan_scenario', { text: T, facetten: { [k]: 'x' } }],
+      ['search_methods', { [k]: 'x', limit: 1 }],
+      ['search_methods', { facetten: { [k]: 'x' }, limit: 1 }],
+      ['check_plan', { plan: {}, [k]: 'x' }],
+      ['differentiate_plan', { text: T, [k]: 'x' }]
+    ] as const) {
+      const r = await rufe(name, args as Record<string, unknown>);
+      expect(r.fehler, `${name} ${k}`).toBe(true);
+      expect(r.json.feld, `${name} ${k}: ${r.text.slice(0, 200)}`).toBe(k);
+    }
+    const lern = await rufe('search_methods', { modus: 'lernhandlung', [k]: 'x' });
+    expect(lern.fehler).toBe(true);
+    expect(lern.text).not.toMatch(/is not a function|Cannot read/);
+    const v = await rufe('describe_vocabulary', { feld: k });
+    expect(v.fehler).toBe(true);
+    expect(v.json.feld).toBe('feld');
+  });
+
+  it('Listen sind begrenzt: phasen ≤ 100, anpassungen ≤ 500, ebenen ≤ 3, ohneSchrift ≤ 2', async () => {
+    sauber(await rufe('differentiate_plan', { text: T, phasen: Array.from({ length: 101 }, () => ({ phaseLabel: 'x' })) }), 'phasen');
+    const a = await rufe('differentiate_plan', { art: 'pruefen', anpassungen: Array.from({ length: 501 }, () => ({})) });
+    expect(a.fehler).toBe(true);
+    expect(a.text).toContain('anpassungen');
+    sauber(await rufe('differentiate_plan', { art: 'matrix', quickProfileId: 'daz', ebenen: Array(4).fill('unterricht-sofort') }), 'ebenen');
+    const g = await rufe('plan_scenario', { text: T, teilgruppen: [{ id: 'a', label: 'A', ohneSchrift: ['lesen', 'lesen', 'lesen'] }] });
+    expect(g.fehler).toBe(true);
+  });
+});

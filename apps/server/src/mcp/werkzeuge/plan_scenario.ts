@@ -8,6 +8,7 @@ import {
   errorResult,
   facetten,
   fehlerResult,
+  freierText,
   kernfelder,
   mitUebersetzt,
   normalFehler,
@@ -51,7 +52,7 @@ export function registriere(ctx: WerkzeugKontext) {
     },
     async (args) => {
       const { umfang, teilgruppen: gruppen, wlo, ...rest } = args as Record<string, unknown> & { umfang?: string };
-      const n = normalisiereAnfrage(store, rest, { eigene: EIGENE, zusatz: { fach: null }, ohne: ['text'] });
+      const n = normalisiereAnfrage(store, rest, { eigene: EIGENE, zusatz: { fach: freierText }, ohne: ['text'] });
       if ('fehler' in n) return normalFehler(n);
       const { limit, gruppen: alteGruppen, ...eigene } = n.eigene as { limit?: number; gruppen?: unknown };
       const extra = mitUebersetzt(n.uebersetzt);

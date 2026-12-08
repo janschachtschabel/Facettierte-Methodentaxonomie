@@ -56,6 +56,12 @@ export const facetten = z
   .optional()
   .describe('Weitere Angaben: Anfragefeld oder Facetten-ID → Wert(e), z. B. {"zielart":"konzepte"}; Liste: describe_vocabulary');
 
+/** Freier Text außerhalb des Schemas (z. B. fach), begrenzt wie bei REST. */
+export const freierText = z.string().max(MAX_TEXT_CHARS);
+/** Ganze Zahl außerhalb des Schemas; eine Zahl als Text („30“) zählt wie bei REST-Abfrageparametern. */
+export const ganzeZahl = (min: number, max = 100000) =>
+  z.preprocess((v) => (typeof v === 'string' && /^\s*\d+\s*$/.test(v) ? Number(v) : v), z.number().int().min(min).max(max));
+
 export const text = (beschreibung = 'Anfrage in eigenen Worten') => z.string().max(MAX_TEXT_CHARS).describe(beschreibung);
 
 /** Lerngruppen (keine einzelnen Lernenden), wie Plan und Anpassung sie lesen. */
@@ -69,7 +75,7 @@ export const teilgruppe = z
     text: z.string().max(MAX_TEXT_CHARS).optional(),
     selectedValues: z.record(z.string().max(MAX_TEXT_CHARS), z.string().max(MAX_TEXT_CHARS)).optional(),
     genannt: z.array(z.string().max(MAX_TEXT_CHARS)).max(50).optional(),
-    ohneSchrift: z.array(z.enum(['lesen', 'schreiben'])).optional(),
+    ohneSchrift: z.array(z.enum(['lesen', 'schreiben'])).max(2).optional(),
     ohneBewegung: z.boolean().optional()
   })
   .describe('Gruppe mit id ("regel" = Regelgruppe), label, count und Merkmalen');
@@ -100,8 +106,8 @@ export interface Normalfehler {
 export interface NormalOptionen {
   /** Argumente des Werkzeugs außerhalb der Anfrage, mit zod geprüft und nicht übersetzt. */
   eigene?: Record<string, z.ZodTypeAny>;
-  /** Weitere Codefelder des Werkzeugs (z. B. Suchfilter): Schlüssel → erlaubte Codes, oder null für freie Werte. */
-  zusatz?: Record<string, readonly string[] | null>;
+  /** Weitere Felder des Werkzeugs (z. B. Suchfilter): Schlüssel → erlaubte Codes, oder ein zod-Typ für freie Werte. */
+  zusatz?: Record<string, readonly string[] | z.ZodTypeAny>;
   /** Schlüssel, die das Werkzeug selbst schon gelesen hat (werden übergangen). */
   ohne?: readonly string[];
   /** Codefelder mit einem Wert, die hier auch eine Liste nehmen (z. B. fachbereich in der Suche). */
@@ -214,6 +220,24 @@ function zahlAus(feld: string, v: unknown): Ergebnis<unknown> {
   return bad ? { fehler: { fehler: bad.fehler, feld, eingabe: v, vorschlaege: [] } } : { ok: n };
 }
 
+/** Freie Werte eines Anfragefelds ohne Werteliste: Text (thema, einheit) oder Kennungen (bevorzugt). */
+function freiAus(feld: string, typ: string | undefined, v: unknown): Ergebnis<unknown> {
+  const textOk = (x: unknown) => typeof x === 'string';
+  const ok = typ === 'codes' ? textOk(v) || (Array.isArray(v) && v.length <= 50 && v.every(textOk)) : textOk(v);
+  if (ok) return { ok: v };
+  const erwartet = typ === 'codes' ? 'ein Text oder eine Liste von Texten' : 'ein Text';
+  return { fehler: { fehler: `Feld „${feld}“: erwartet wird ${erwartet}.`, feld, eingabe: v, vorschlaege: [] } };
+}
+
+/** Prüft einen Wert mit zod; der Fehler nennt das Feld (und den Pfad darin). */
+function zodAus(schluessel: string, typ: z.ZodTypeAny, wert: unknown): Ergebnis<unknown> {
+  const r = typ.safeParse(wert);
+  if (r.success) return { ok: r.data };
+  const issue = r.error.issues[0];
+  const pfad = [schluessel, ...(issue?.path ?? [])].join('.');
+  return { fehler: { fehler: `Feld „${pfad}“: ${issue?.message ?? 'ungültig'}`, feld: schluessel, eingabe: wert, vorschlaege: [] } };
+}
+
 function jaNeinAus(feld: string, v: unknown): Ergebnis<unknown> {
   if (typeof v === 'boolean') return { ok: v };
   if (v === 'true' || v === 'false') return { ok: v === 'true' };
@@ -238,24 +262,20 @@ export function normalisiereAnfrage(store: CatalogStore, roh: Record<string, unk
     // Freier Text ist wie bei REST begrenzt, auch in Feldern außerhalb des Schemas.
     if ([wert].flat().some((x) => typeof x === 'string' && x.length > MAX_TEXT_CHARS))
       return { fehler: { fehler: `Feld „${schluessel}“: höchstens ${MAX_TEXT_CHARS} Zeichen.`, feld: schluessel, eingabe: String(wert).slice(0, 80), vorschlaege: [] } };
-    const eigen = opt.eigene?.[schluessel];
-    if (eigen) {
-      const r = eigen.safeParse(wert);
-      if (!r.success) {
-        const issue = r.error.issues[0];
-        const pfad = [schluessel, ...(issue?.path ?? [])].join('.');
-        return { fehler: { fehler: `Feld „${pfad}“: ${issue?.message ?? 'ungültig'}`, feld: schluessel, eingabe: wert, vorschlaege: [] } };
-      }
-      eigene[schluessel] = r.data;
+    // Nur eigene Schlüssel: „constructor“ oder „toString“ sind keine Argumente, auch wenn ein Objekt sie erbt.
+    if (opt.eigene && Object.hasOwn(opt.eigene, schluessel)) {
+      const r = zodAus(schluessel, opt.eigene[schluessel], wert);
+      if ('fehler' in r) return r;
+      eigene[schluessel] = r.ok;
       continue;
     }
-    if (opt.zusatz && schluessel in opt.zusatz) {
+    if (opt.zusatz && Object.hasOwn(opt.zusatz, schluessel)) {
       const erlaubt = opt.zusatz[schluessel];
-      if (!erlaubt || wert === null || wert === '') {
+      if (wert === null || wert === '') {
         anfrage[schluessel] = wert;
         continue;
       }
-      const r = codesAus(store, schluessel, erlaubt, wert, uebersetzt);
+      const r = Array.isArray(erlaubt) ? codesAus(store, schluessel, erlaubt, wert, uebersetzt) : zodAus(schluessel, erlaubt as z.ZodTypeAny, wert);
       if ('fehler' in r) return r;
       anfrage[schluessel] = r.ok;
       continue;
@@ -287,7 +307,7 @@ export function normalisiereAnfrage(store: CatalogStore, roh: Record<string, unk
           ? jaNeinAus(feld, wert)
           : erlaubt
             ? codesAus(store, schluessel, erlaubt, typ === 'code' && Array.isArray(wert) && wert.length === 1 ? wert[0] : wert, uebersetzt, feld)
-            : { ok: wert };
+            : freiAus(schluessel, typ, wert);
     if ('fehler' in r) return r;
     if (typ === 'code' && Array.isArray(r.ok) && !opt.liste?.includes(feld))
       return { fehler: { fehler: `Feld „${schluessel}“: nur ein Wert erlaubt.`, feld: schluessel, eingabe: wert, vorschlaege: [] } };

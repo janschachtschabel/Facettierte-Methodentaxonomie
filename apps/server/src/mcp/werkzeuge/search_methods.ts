@@ -12,6 +12,8 @@ import {
   facetten,
   feldZu,
   fehlerResult,
+  freierText,
+  ganzeZahl,
   kernfelder,
   mitUebersetzt,
   normalFehler,
@@ -47,13 +49,13 @@ export function registriere(ctx: WerkzeugKontext) {
   const raumCodes = codes(store, 'raumBietet');
   const schrift = [...(store.bundle.schemes.find((s) => s.id === 'schriftbedarf')?.werte || []).map((w) => w.id), 'lesen', 'schreiben'];
   /** Suchfilter außerhalb der Anfragefelder (wie REST /api/methods). */
-  const ZUSATZ: Record<string, readonly string[] | null> = {
+  const ZUSATZ: Record<string, readonly string[] | z.ZodTypeAny> = {
     status: codes(store, 'status'),
     minEvidenz: codes(store, 'minEvidenz'),
     eintragsart: codes(store, 'eintragsart'),
-    fach: null,
+    fach: freierText,
     fuerFachbereich: codes(store, 'fachbereich'),
-    maxDauer: null,
+    maxDauer: ganzeZahl(0),
     raumbedarf: raumCodes,
     ohneRaumbedarf: raumCodes,
     'requirements.space': raumCodes,
@@ -61,7 +63,7 @@ export function registriere(ctx: WerkzeugKontext) {
     'requirements.literacy': schrift,
     adaptivitaet: codes(store, 'adaptivitaet'),
     aufgabe: codes(store, 'aufgabe'),
-    kettenschritt: null
+    kettenschritt: z.string().max(80)
   };
   const NAME: Record<string, string> = { 'requirements.space': 'raumbedarf', 'requirements.literacy': 'schriftbedarf' };
   /** Bedeutung der Suchfilter (describe_vocabulary feld "search_methods"). */
@@ -104,7 +106,7 @@ export function registriere(ctx: WerkzeugKontext) {
       const { modus, limit, ...rest } = args as Record<string, unknown> & { modus?: string; limit?: number; text?: string };
       if (modus === 'lernhandlung') {
         // Unbekannte Schlüssel prüft der Kern nach dem Suchvertrag, damit der Fehler derselbe ist wie bei REST /api/search.
-        const fremd = Object.fromEntries(Object.entries(rest).filter(([k]) => !['text', 'facetten'].includes(k) && !(k in LERNHANDLUNG) && !feldZu(store, k)));
+        const fremd = Object.fromEntries(Object.entries(rest).filter(([k]) => !['text', 'facetten'].includes(k) && !Object.hasOwn(LERNHANDLUNG, k) && !feldZu(store, k)));
         for (const k of Object.keys(fremd)) delete rest[k];
         const n = normalisiereAnfrage(store, rest, { eigene: LERNHANDLUNG, ohne: ['text'] });
         if ('fehler' in n) return normalFehler(n);
