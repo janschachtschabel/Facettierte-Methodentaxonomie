@@ -265,8 +265,8 @@ export const REIHE5: Qualitaetsfall[] = [
       regeln: ['sicherheitshinweis'],
       hinweisNicht: ['Positionslinie', 'Klassenspaziergang'],
       thema: '1. Lehrjahr'
-    },
-    bekannt: { hinweis: Q4 }
+    }
+    // FMT 4.1 (Freigaben 2026-12-08): der Hinweis besteht jetzt, der Marker „wartet auf Q4“ ist entfernt.
   },
   {
     id: 'bs-it-netzwerk-ohneinternet',

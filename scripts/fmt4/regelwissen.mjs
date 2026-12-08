@@ -42,8 +42,6 @@ const REGELN = [
   ['selection.excluded_occasion', 'gefahrstoff-ungeschuetzt', 'hinweis', 'Kein Schülerexperiment mit Gefahrstoffen ohne Schutzausstattung (+4.0).', ['entdeckendes-lernen', 'experiment']],
   ['selection.excluded_occasion', 'maschinensicherheit', 'hinweis', 'Keine Peer-Anleitung bei Maschinensicherheit (+3.2).', ['peer-tutoring']],
   ['selection.excluded_occasion', 'theorie-wirtschaft-ethik', 'hinweis', 'Keine Vorführmethode in rein theoretischer Wirtschafts-, Rechts- oder Ethikstunde (+3.5).', ['vorfuehrung-rueckmeldung', 'demonstration-nachmachen']],
-  ['selection.excluded_occasion', 'zeichnen-ohne-bewegung', 'hinweis', 'Vormachen und Nachmachen nicht im bildnerischen Kunstunterricht ohne Bewegung (+3.2).', ['demonstration-nachmachen']],
-  ['selection.excluded_occasion', 'perspektivkonstruktion', 'hinweis', 'Keine offene Gestaltungsaufgabe bei konstruktivem Zeichnen (+3.0).', ['gestaltungsaufgabe-gruppen']],
   ['selection.excluded_occasion', 'latein', 'hinweis', 'Kein Sprachtandem in Latein oder Altgriechisch (+3.0).', ['tandem-lernen']],
   ['selection.excluded_occasion', 'programmieren-im-rechnerraum', 'hinweis', 'Kein Plakat oder Poster beim Programmieren im Rechnerraum (+3.2).', ['lernplakat', 'poster-session']],
   ['selection.excluded_occasion', 'schrift-gering', 'hinweis', 'Kooperatives Skript und Exzerpieren nicht bei sehr geringer Schriftsprache (+3.2).', ['kooperatives-skript', 'text-exzerpieren']],

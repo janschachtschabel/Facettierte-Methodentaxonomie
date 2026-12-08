@@ -23,7 +23,7 @@
     "drei-schritt-interview": "schriftbedarf ergänzt (schreibt); raumbedarf ergänzt (schreibplatz)",
     "dynamische-urteilsbildung": "teamMin/teamMax fuer kooperative Gruppenstrukturen ergaenzt (F14)",
     "entdeckendes-lernen": "dauerMin 15 statt 30",
-    "entry-ticket": "nur Orientierung (ohne diagnose), nie am Stundenende",
+    "entry-ticket": "nur Orientierung (ohne diagnose), nie am Stundenende; nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)",
     "erlebnispaedagogik": "raumbedarf ergänzt (bewegungsflaeche, aussenort, fachausstattung); fachausstattungArt=sport",
     "exit-ticket": "sequenz ergänzt (instruktion-vor-problem)",
     "exkursion": "sequenz ergänzt (problem-vor-instruktion)",
@@ -112,7 +112,7 @@
     "tandem-lernen": "raumbedarf ergänzt (schreibplatz)",
     "teil-ganz-ueben": "teamMin/teamMax fuer kooperative Gruppenstrukturen ergaenzt (F14)",
     "textlupe": "ohne anwendung und transfer-gezeigt: Rückmeldung ersetzt keine Anwendungsphase",
-    "tps": "schriftbedarf ergänzt (schreibt); raumbedarf ergänzt (schreibplatz)",
+    "tps": "schriftbedarf ergänzt (schreibt); raumbedarf ergänzt (schreibplatz); nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)",
     "unangeleitete-gruppenarbeit": "teamMin/teamMax fuer kooperative Gruppenstrukturen ergaenzt (F14)",
     "ursache-wirkungs-diagramm": "teamMin/teamMax fuer kooperative Gruppenstrukturen ergaenzt (F14)",
     "verschachteltes-ueben": "schriftbedarf ergänzt (liest)",
@@ -130,6 +130,9 @@
     "zickzack-dialog": "braucht Bewegungsfläche (raumbedarf bewegungsflaeche)",
     "zielscheiben-feedback": "sequenz ergänzt (instruktion-vor-problem)",
     "zukunftskonferenz": "teamMin/teamMax fuer kooperative Gruppenstrukturen ergaenzt (F14)",
-    "zwei-sterne-ein-wunsch": "teamMin/teamMax fuer kooperative Gruppenstrukturen ergaenzt (F14)"
+    "zwei-sterne-ein-wunsch": "teamMin/teamMax fuer kooperative Gruppenstrukturen ergaenzt (F14)",
+    "kwl-methode": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)",
+    "rosenshine-daily-review": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)",
+    "erotematik": "nachbedingung ergänzt (fehlvorstellungen-sichtbar; Entscheidung 1)"
   }
 }

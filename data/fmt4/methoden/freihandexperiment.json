@@ -337,6 +337,14 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-E1-06"
+    },
+    {
       "facette": "classification.oeh_planning_tool",
       "wert": "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/19-3",
       "rolle": "hinweis",
@@ -795,6 +803,23 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-E1-06",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "problem-erschlossen",
+          "vorwissen-aktiviert"
+        ],
+        "nachher": [
+          "problem-erschlossen",
+          "vorwissen-aktiviert",
+          "fehlvorstellungen-sichtbar"
+        ],
+        "freigegeben": "2026-12-08",
+        "begruendung": "Die Klasse beschreibt ein Alltagsphänomen und versucht es zu erklären; die Erklärungsversuche werden gesammelt und als Vermutungen festgehalten – das ist der klassische Ort, an dem naturwissenschaftliche Alltagsvorstellungen offen liegen (nur Fachbereich Naturwissenschaft/Technik)."
       }
     ]
   }

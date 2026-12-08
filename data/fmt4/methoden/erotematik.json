@@ -342,6 +342,14 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-E1-05"
+    },
+    {
       "facette": "task.knowledge_type",
       "wert": "konzepte",
       "rolle": "angebot",
@@ -856,6 +864,23 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-E1-05",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "vorwissen-aktiviert",
+          "erstwissen-ungesichert"
+        ],
+        "nachher": [
+          "vorwissen-aktiviert",
+          "erstwissen-ungesichert",
+          "fehlvorstellungen-sichtbar"
+        ],
+        "freigegeben": "2026-12-08",
+        "begruendung": "Offene Warum-Fragen mit Wartezeit, Antworten werden an andere Lernende weitergegeben statt bewertet; so äußern viele ihre eigene Erklärung, Alltagsvorstellungen werden hörbar, bevor das Zwischenfazit sie ordnet."
       }
     ]
   }

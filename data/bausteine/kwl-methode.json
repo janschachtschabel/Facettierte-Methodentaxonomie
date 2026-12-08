@@ -84,7 +84,8 @@
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
-    "lernen-reflektiert"
+    "lernen-reflektiert",
+    "fehlvorstellungen-sichtbar"
   ],
   "dauerMin": 8,
   "dauerMax": 15,

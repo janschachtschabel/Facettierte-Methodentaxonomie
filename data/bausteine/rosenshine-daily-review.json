@@ -79,7 +79,8 @@
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
-    "lernstand-diagnostiziert"
+    "lernstand-diagnostiziert",
+    "fehlvorstellungen-sichtbar"
   ],
   "einsatzposition": [
     "einstieg"

@@ -14,11 +14,9 @@
   ],
   "fachbereich": [
     "aesthetik",
-    "sport"
-  ],
-  "faecher": [
-    "420",
-    "12002"
+    "sport",
+    "nawi-technik",
+    "beruf-praxis"
   ],
   "kategorie": [
     "http://w3id.org/openeduhub/vocabs/didacticPlanningTools/15"

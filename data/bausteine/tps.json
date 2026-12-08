@@ -75,7 +75,8 @@
   ],
   "vorbedingung": [],
   "nachbedingung": [
-    "vorwissen-aktiviert"
+    "vorwissen-aktiviert",
+    "fehlvorstellungen-sichtbar"
   ],
   "dauerMin": 5,
   "dauerMax": 12,

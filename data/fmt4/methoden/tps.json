@@ -312,6 +312,14 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-E1-04"
+    },
+    {
       "facette": "requirements.technology",
       "wert": "t-keine",
       "rolle": "bedingung",
@@ -774,6 +782,21 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-E1-04",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "vorwissen-aktiviert"
+        ],
+        "nachher": [
+          "vorwissen-aktiviert",
+          "fehlvorstellungen-sichtbar"
+        ],
+        "freigegeben": "2026-12-08",
+        "begruendung": "Individuelle Denkzeit mit Notiz vor dem Austausch: Jede Person legt sich auf eine eigene Erklärung fest, die im Tandem und in der Vorstellung zufällig gewählter Paare offen wird – mit einer Konzeptfrage gestellt eine Diagnose der Schülervorstellungen."
       }
     ]
   }

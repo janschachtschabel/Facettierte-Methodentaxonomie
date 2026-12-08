@@ -84,9 +84,6 @@
   "nachbedingung": [
     "transfer-gezeigt"
   ],
-  "anlassUnpassend": [
-    "perspektivkonstruktion"
-  ],
   "dauerMin": 45,
   "dauerMax": 90,
   "gruppeMin": 6,

@@ -79,7 +79,8 @@
   "vorbedingung": [],
   "nachbedingung": [
     "problem-erschlossen",
-    "vorwissen-aktiviert"
+    "vorwissen-aktiviert",
+    "fehlvorstellungen-sichtbar"
   ],
   "anlassUnpassend": [
     "gefahrstoff"

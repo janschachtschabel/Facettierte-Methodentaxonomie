@@ -5,7 +5,7 @@
     "karikaturenanalyse",
     "tandem-sprachlernen"
   ],
-  "anzahl": 86,
+  "anzahl": 84,
   "eintraege": [
     {
       "kennung": "aufwaermen",
@@ -573,26 +573,6 @@
       "wert": "theorie-wirtschaft-ethik",
       "rolle": "hinweis",
       "regel": "Keine Vorführmethode in rein theoretischer Wirtschafts-, Rechts- oder Ethikstunde (+3.5).",
-      "quelle": "regel:e3-e8",
-      "commits": "bb37ec3..beb8809",
-      "freigegeben": null
-    },
-    {
-      "kennung": "demonstration-nachmachen",
-      "facette": "selection.excluded_occasion",
-      "wert": "zeichnen-ohne-bewegung",
-      "rolle": "hinweis",
-      "regel": "Vormachen und Nachmachen nicht im bildnerischen Kunstunterricht ohne Bewegung (+3.2).",
-      "quelle": "regel:e3-e8",
-      "commits": "bb37ec3..beb8809",
-      "freigegeben": null
-    },
-    {
-      "kennung": "gestaltungsaufgabe-gruppen",
-      "facette": "selection.excluded_occasion",
-      "wert": "perspektivkonstruktion",
-      "rolle": "hinweis",
-      "regel": "Keine offene Gestaltungsaufgabe bei konstruktivem Zeichnen (+3.0).",
       "quelle": "regel:e3-e8",
       "commits": "bb37ec3..beb8809",
       "freigegeben": null

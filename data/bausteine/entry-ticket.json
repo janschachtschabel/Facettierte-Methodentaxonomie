@@ -83,7 +83,8 @@
   "vorbedingung": [],
   "nachbedingung": [
     "vorwissen-aktiviert",
-    "lernstand-diagnostiziert"
+    "lernstand-diagnostiziert",
+    "fehlvorstellungen-sichtbar"
   ],
   "dauerMin": 3,
   "dauerMax": 7,

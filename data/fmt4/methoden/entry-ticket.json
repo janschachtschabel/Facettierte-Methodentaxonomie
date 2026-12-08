@@ -342,6 +342,14 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-E1-01"
+    },
+    {
       "facette": "task.knowledge_type",
       "wert": "konzepte",
       "rolle": "angebot",
@@ -849,6 +857,23 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-E1-01",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "vorwissen-aktiviert",
+          "lernstand-diagnostiziert"
+        ],
+        "nachher": [
+          "vorwissen-aktiviert",
+          "lernstand-diagnostiziert",
+          "fehlvorstellungen-sichtbar"
+        ],
+        "freigegeben": "2026-12-08",
+        "begruendung": "1–3 Diagnosefragen zu Stundenbeginn, die alle einzeln schriftlich beantworten; die Schnellsichtung zeigt jede individuelle Vorstellung, auch die falschen, bevor neuer Stoff kommt (Durchführung: „präzise Diagnosefragen“, „Schnellsichtung nutzen“)."
       }
     ]
   }

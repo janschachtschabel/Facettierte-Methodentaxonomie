@@ -356,6 +356,14 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-E1-03"
+    },
+    {
       "facette": "requirements.technology",
       "wert": "t-keine",
       "rolle": "bedingung",
@@ -805,6 +813,21 @@
         "nachher": [],
         "angewendet": "2026-12-07",
         "begruendung": "Eindeutiger Datenfehler: Kurzcode aus FMT 2.1 statt Konzept aus OEH didacticPlanningTools. Abgebildet, wo Bezeichnung oder altLabel gleich lautet und genau ein Konzept trifft; sonst gestrichen (docs/fmt4/datenkorrekturen-41.md)."
+      },
+      {
+        "id": "K41-E1-03",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "vorwissen-aktiviert",
+          "lernstand-diagnostiziert"
+        ],
+        "nachher": [
+          "vorwissen-aktiviert",
+          "lernstand-diagnostiziert",
+          "fehlvorstellungen-sichtbar"
+        ],
+        "freigegeben": "2026-12-08",
+        "begruendung": "3–5 Kernfragen werden still schriftlich oder auf Mini-Whiteboards beantwortet und abgeglichen; „Fehlerquellen direkt klären“ ist Teil der Methode, die Antworten der ganzen Klasse sind sichtbar. Einsatzposition ist bereits Einstieg."
       }
     ]
   }

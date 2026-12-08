@@ -614,15 +614,6 @@
       "regel": "Keine Vorführmethode in rein theoretischer Wirtschafts-, Rechts- oder Ethikstunde (+3.5)."
     },
     {
-      "facette": "selection.excluded_occasion",
-      "wert": "zeichnen-ohne-bewegung",
-      "rolle": "hinweis",
-      "stand": "aktiv",
-      "review": "aus_code_uebernommen",
-      "quelle": "regel:e3-e8",
-      "regel": "Vormachen und Nachmachen nicht im bildnerischen Kunstunterricht ohne Bewegung (+3.2)."
-    },
-    {
       "facette": "method.class",
       "wert": "klasse.methode",
       "rolle": "hinweis",

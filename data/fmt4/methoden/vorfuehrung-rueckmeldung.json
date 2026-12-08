@@ -566,6 +566,14 @@
       }
     },
     {
+      "facette": "subject.area",
+      "wert": "nawi-technik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-002"
+    },
+    {
       "facette": "selection.excluded_occasion",
       "wert": "theorie-wirtschaft-ethik",
       "rolle": "hinweis",
@@ -946,6 +954,25 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-002",
+        "facette": "subject.area",
+        "vorher": [
+          "aesthetik",
+          "beruf-praxis",
+          "sport"
+        ],
+        "nachher": [
+          "aesthetik",
+          "beruf-praxis",
+          "sport",
+          "nawi-technik"
+        ],
+        "freigegeben": "2026-12-08",
+        "begruendung": "Folgewirkung von K4-001 (Jan, 2026-12-08): Vorführen mit Rückmeldung ist wie Teil-Ganz-Üben ein allgemeines Verfahren des Fertigkeitslernens und trägt auch handwerkliche Fertigkeiten im Technikunterricht (Sägen, Bohren). Mit Fachbereich nur Ästhetik/Beruf/Sport wird es in der Technik-Werkstatt als fachfremd gewertet."
       }
     ]
   }

@@ -72,22 +72,6 @@
       "quelle": "fmt2.1"
     },
     {
-      "facette": "subject.discipline",
-      "wert": "420",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
-      "facette": "subject.discipline",
-      "wert": "12002",
-      "rolle": "angebot",
-      "stand": "aktiv",
-      "review": "entwurf",
-      "quelle": "fmt2.1"
-    },
-    {
       "facette": "method.granularity",
       "wert": "r1",
       "rolle": "angebot",
@@ -554,6 +538,22 @@
       }
     },
     {
+      "facette": "subject.area",
+      "wert": "nawi-technik",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K4-001"
+    },
+    {
+      "facette": "subject.area",
+      "wert": "beruf-praxis",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K4-001"
+    },
+    {
       "facette": "method.class",
       "wert": "klasse.methode",
       "rolle": "hinweis",
@@ -916,6 +916,35 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K4-001",
+        "facette": "subject.area",
+        "vorher": [
+          "aesthetik",
+          "sport"
+        ],
+        "nachher": [
+          "aesthetik",
+          "sport",
+          "nawi-technik",
+          "beruf-praxis"
+        ],
+        "freigegeben": "2026-12-08",
+        "begruendung": "Teil-Ganz-Lernen ist eine allgemeine Methode des motorischen Lernens und trägt auch handwerkliche Fertigkeiten (Sägen, Bohren, Löten). Mit Fachbereich nur Ästhetik/Sport wird sie im Technikunterricht als fachfremd gewertet, obwohl sie dort die passende Übungsform ist. Die Bindung an einzelne Schulfächer (faecher: Musik, Darstellendes Spiel/Tanz) entfällt aus demselben Grund."
+      },
+      {
+        "id": "K4-001b",
+        "facette": "subject.discipline",
+        "vorher": [
+          "420",
+          "12002"
+        ],
+        "nachher": [],
+        "freigegeben": "2026-12-08",
+        "begruendung": "Teil von K4-001: Teil-Ganz-Lernen ist nicht an einzelne Schulfächer gebunden."
       }
     ]
   }

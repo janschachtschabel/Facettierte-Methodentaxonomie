@@ -367,6 +367,14 @@
       "quelle": "fmt2.1"
     },
     {
+      "facette": "learning_state.produces",
+      "wert": "fehlvorstellungen-sichtbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-E1-02"
+    },
+    {
       "facette": "requirements.technology",
       "wert": "t-keine",
       "rolle": "bedingung",
@@ -938,6 +946,23 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-E1-02",
+        "facette": "learning_state.produces",
+        "vorher": [
+          "vorwissen-aktiviert",
+          "lernen-reflektiert"
+        ],
+        "nachher": [
+          "vorwissen-aktiviert",
+          "lernen-reflektiert",
+          "fehlvorstellungen-sichtbar"
+        ],
+        "freigegeben": "2026-12-08",
+        "begruendung": "Spalte K hält vor der Einheit fest, was die Lernenden zu wissen glauben; die Durchführung sieht ausdrücklich vor, Fehlvorstellungen in K zu markieren."
       }
     ]
   }

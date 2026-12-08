@@ -138,7 +138,8 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     // +30: Die Ergänzungen sind aus den Bausteinen abgeleitet; die Bausteinpflege nach dem Abgleich (2714a22: +8 F15
     // Schriftbedarf, +16 F40 Raum/Technik, +7 F47 Sequenz; 561c372: −1 bei videoprojekt) gab ihnen 30 Aussagen mehr,
     // dokumentiert in data/fmt3/ergaenzungen/abweichungen.json. Kein Fehler, die Zählung war veraltet.
-    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(10968 - 29 - 43 - 30 - 42 + 1280 - 2 + 30);
+    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(10968 - 29 - 43 - 30 - 42 + 1280 - 2 + 30 + 1);
+    // +1: freihandexperiment liefert seit Jans Freigabe vom 2026-12-08 auch fehlvorstellungen-sichtbar (Entscheidung 1).
   });
 
   it('GET /api/v3/methoden/:kennung: ganze 3.0-Datei, frühere Kennung aufgelöst, sonst 404', async () => {
