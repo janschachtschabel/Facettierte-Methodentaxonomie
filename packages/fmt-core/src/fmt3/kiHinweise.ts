@@ -1,6 +1,6 @@
 /**
- * Hinweise an KI-Clients für FMT 3.0 (Entscheidung D6). Der MCP-Server nennt sie in der Beschreibung von fmt3_search und
- * gibt sie in jeder Antwort von fmt3_search als Feld `hinweise` mit. Der Satz „alle Katalogangaben ungeprüft“ steht nur,
+ * Hinweise an KI-Clients für FMT 3.0 (Entscheidung D6). Der MCP-Server gibt sie in jeder Antwort von search_methods (modus lernhandlung)
+ * als Feld `hinweise` mit. Der Satz „alle Katalogangaben ungeprüft“ steht nur,
  * solange er stimmt: Der Aufrufer leitet `alleUngeprueft` mit `katalogAlleUngeprueft` aus den Daten ab. Die Sprachregeln kommen aus regeln/ui_texte_3.1.json
  * (regel, verbotene_wendungen, nicht_gestuetzt_verboten); ein Test prüft, dass die Regelsätze selbst keine der Wendungen
  * enthalten, die sie verbieten (außer den erlaubten Ausnahmen).
@@ -17,7 +17,7 @@ export const FMT3_KI_TEILWEISE_GEPRUEFT =
 /** Regeln für die Wiedergabe einer Antwort der Methodensuche; der Satz zur Datengrundlage folgt dem Prüfstand der Daten. */
 export function fmt3KiRegeln(alleUngeprueft: boolean): string[] {
   return [
-    'FMT 3.0 Methodensuche: Der Server prüft Methoden gegen den Eingabevertrag und ordnet jede in eine Zusageklasse ein. Du wählst keine Methoden selbst und erfindest keine.',
+    'Suche nach Lernhandlung: Der Server prüft Methoden gegen den Suchvertrag und ordnet jede in eine Zusageklasse ein. Du wählst keine Methoden selbst und erfindest keine.',
     'Nur Einträge der Klasse „gestützt“ darfst du als Passung beschreiben; nenne bei jedem Eintrag den Namen seiner Klasse unverändert und bei „gestützt mit Vorbehalt“ immer den Vorbehalt.',
     'Keine Aussage über Lernwirksamkeit.',
     'Fehlt die Lernhandlung (handlung, was die Lernenden selbst tun sollen), frag den Nutzer danach, statt sie zu raten oder aus dem Text abzuleiten; strukturierte Angaben gehen vor dem Text.',
@@ -67,4 +67,4 @@ export function katalogAlleUngeprueft(data: { methoden: ReadonlyArray<Pruefbar>;
 
 /** Satz für die Planungswerkzeuge der Version 2 (Ablaufplaner): ihr Ablauf ist nicht geprüft (Regel K9). */
 export const FMT3_ABLAUF_HINWEIS =
-  'Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist fmt3_search da.';
+  'Der Ablauf ist eine ungeprüfte Ablaufvorlage (Regel K9); für die geprüfte Methodensuche mit Zusageklassen ist search_methods mit modus lernhandlung da.';

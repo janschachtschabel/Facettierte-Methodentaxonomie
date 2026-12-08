@@ -80,9 +80,9 @@ describe('fmt3KiHinweise', () => {
     }
   });
 
-  it('der Hinweis zur Ablaufvorlage nennt Regel K9 und fmt3_search', () => {
+  it('der Hinweis zur Ablaufvorlage nennt Regel K9 und die Suche nach Lernhandlung', () => {
     expect(fmt3.FMT3_ABLAUF_HINWEIS).toMatch(/ungeprüfte Ablaufvorlage/);
     expect(fmt3.FMT3_ABLAUF_HINWEIS).toMatch(/K9/);
-    expect(fmt3.FMT3_ABLAUF_HINWEIS).toMatch(/fmt3_search/);
+    expect(fmt3.FMT3_ABLAUF_HINWEIS).toMatch(/search_methods mit modus lernhandlung/);
   });
 });

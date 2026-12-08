@@ -481,7 +481,7 @@ export function bausteineImArrangement(arr: Pick<Arrangement, 'ablauf'>): string
 }
 
 /**
- * Rule messages for a given flow in a situation (REST /validate, MCP validate_arrangement with situation): what
+ * Rule messages for a given flow in a situation (REST /validate, MCP check_plan with situation): what
  * regelmeldungenNeuPruefen computes for the methods of the arrangement (bausteineImArrangement; former ids are
  * followed, unknown ids skipped) and the request fields MELDUNG_LAGE_FELDER: method warnings, fit rules of the
  * situation, the safety note and begleitziel-braucht-termine. Same shape and wording as the regelmeldungen of a match
