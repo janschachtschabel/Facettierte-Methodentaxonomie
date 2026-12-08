@@ -27,7 +27,7 @@ describe('Impressum & Kontakt', () => {
     const { container } = withRouter(<ImpressumPage />);
     expect(screen.getByText(/Steubenstr\. 34/)).toBeTruthy();
     await waitFor(() => expect(container.textContent).toContain('info@example.org'));
-    expect(fetchMock).toHaveBeenCalledWith('/api/v1/kontakt/adresse');
+    expect(fetchMock).toHaveBeenCalledWith('/api/contact/address');
     expect(container.querySelector('a[href^="mailto:"]')).toBeNull();
   });
 
@@ -80,7 +80,7 @@ describe('Datenschutz und Nutzungsbedingungen', () => {
 
   it('Vorschaubilder laufen nur von WLO über den eigenen Server', () => {
     expect(wloPreviewPath('https://redaktion.openeduhub.net/edu-sharing/preview?nodeId=1')).toBe(
-      '/api/v1/oer/vorschau?u=' + encodeURIComponent('https://redaktion.openeduhub.net/edu-sharing/preview?nodeId=1')
+      '/api/oer/vorschau?u=' + encodeURIComponent('https://redaktion.openeduhub.net/edu-sharing/preview?nodeId=1')
     );
     expect(wloPreviewPath('https://example.org/bild.png')).toBeNull();
     expect(wloPreviewPath(null)).toBeNull();

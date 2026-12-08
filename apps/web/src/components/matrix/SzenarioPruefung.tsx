@@ -1367,7 +1367,7 @@ export function SzenarioPruefung() {
           {/* Quiet Methodological Footer */}
           <div style={{ marginTop: 22, paddingTop: 14, borderTop: '1px solid var(--rule)', fontSize: 13, color: 'var(--ink-2)' }}>
             <strong>Einordnung:</strong> {result.epistemischerHinweis}{' '}
-            Auch per REST-API (<code>POST /api/v1/adapt</code>) und MCP-Tool (<code>adapt_scenario</code>) direkt im Chat nutzbar.
+            Auch per REST-API (<code>POST /api/adapt</code>) und MCP-Werkzeug (<code>differentiate_plan</code>) direkt im Chat nutzbar.
           </div>
         </section>
       )}

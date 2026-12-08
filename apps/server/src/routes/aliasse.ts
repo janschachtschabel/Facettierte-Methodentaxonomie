@@ -136,9 +136,10 @@ export function alias(app: FastifyInstance, alterPfad: string, neuerPfad: string
   for (const k of UEBERNOMMEN) if (r[k] !== undefined) o[k] = Array.isArray(r[k]) ? [...(r[k] as unknown[])] : r[k];
   // Die Hooks der neuen Route samt Ratenlimit (schon von dessen onRoute-Hook eingehängt) gelten auch hier: alter und neuer
   // Pfad teilen sich so einen Zähler. rateLimit: false verhindert einen zweiten, eigenen Zähler für den Alias.
+  // Typ ohne Modulerweiterung von @fastify/rate-limit (die Web-Tests lesen diese Datei mit eigenem tsconfig).
   const config = { ...((r.config as Record<string, unknown> | undefined) ?? {}), rateLimit: false as const };
   const eigene = ([] as unknown[]).concat(r.onRequest ?? []);
-  app.route({ ...(o as unknown as RouteOptions), method: methode as HTTPMethods, url: alterPfad, config, onRequest: [veraltetHeader(neuerPfad), ...eigene] as never });
+  app.route({ ...(o as unknown as RouteOptions), method: methode as HTTPMethods, url: alterPfad, config: config as never, onRequest: [veraltetHeader(neuerPfad), ...eigene] as never });
 }
 
 /** Alle Aliasse der Tabelle; nach dem Registrieren der Routen aufrufen. */

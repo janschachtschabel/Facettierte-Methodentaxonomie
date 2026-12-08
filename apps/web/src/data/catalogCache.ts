@@ -127,14 +127,14 @@ export async function loadCatalogWithCache(
   if (cached) {
     const revalidated = (async (): Promise<ServerMeta | null> => {
       try {
-        const metaRes = await fetcher('/api/v1/meta', {
+        const metaRes = await fetcher('/api/meta', {
           cache: 'no-cache',
           headers: { Accept: 'application/json' }
         });
         if (!metaRes.ok) return null;
         const meta = (await metaRes.json()) as ServerMeta;
         if (meta.versionHash && meta.versionHash !== cached.versionHash) {
-          const catUrl = `/api/v1/catalog?v=${encodeURIComponent(meta.versionHash)}`;
+          const catUrl = `/api/catalog?v=${encodeURIComponent(meta.versionHash)}`;
           const catRes = await fetcher(catUrl, {
             cache: 'no-cache',
             headers: { Accept: 'application/json' }
@@ -157,8 +157,8 @@ export async function loadCatalogWithCache(
   }
 
   const [catRes, metaRes] = await Promise.all([
-    fetcher('/api/v1/catalog', { cache: 'no-cache', headers: { Accept: 'application/json' } }),
-    fetcher('/api/v1/meta', { cache: 'no-cache', headers: { Accept: 'application/json' } }).catch(() => null)
+    fetcher('/api/catalog', { cache: 'no-cache', headers: { Accept: 'application/json' } }),
+    fetcher('/api/meta', { cache: 'no-cache', headers: { Accept: 'application/json' } }).catch(() => null)
   ]);
 
   if (!catRes.ok) {

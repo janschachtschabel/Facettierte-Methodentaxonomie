@@ -969,7 +969,7 @@ export function PlannerPage() {
     if (stufeErg && !ausText.bildungsstufe) req.bildungsstufe = stufeErg;
     if (Number(zeitErg) > 0 && !ausText.zeitMin) req.zeitMin = Number(zeitErg);
     if (themaErg.trim() && !extractSubjectAndTopic(scenarioText).thema) req.thema = themaErg.trim();
-    // The optional "Fach" field counts like in the AI mode and in /api/v1/plan, unless the text names a subject.
+    // The optional "Fach" field counts like in the AI mode and in /api/plan, unless the text names a subject.
     const fbFeld = matcher ? fachbereichFromField(matcher, scenarioText, fach) : undefined;
     if (fbFeld) req.fachbereich = fbFeld;
     // "Mehr Angaben" are explicit choices of the teacher: they win over the text and over a completion.
@@ -1129,7 +1129,7 @@ export function PlannerPage() {
       if (byok.enabled && byok.directBrowser) {
         json = await runDirectTranslate(byok, buildEnrichedAiText(), felder);
       } else {
-        const res = await fetch('/api/v1/assistant/translate', {
+        const res = await fetch('/api/assistant/translate', {
           method: 'POST',
           headers: byokHeaders(),
           body: JSON.stringify({ ...felder, text: buildEnrichedAiText() })
@@ -2186,7 +2186,7 @@ export function PlannerPage() {
               aria-label="Szenario-JSON"
               value={jsonImportDraft}
               onChange={(e) => setJsonImportDraft(e.target.value)}
-              placeholder='{"@type":"FmtScenarioProject", ...} oder Ausgabe aus POST /api/v1/plan bzw. MCP build_scenario_plan hier einfügen…'
+              placeholder='{"@type":"FmtScenarioProject", ...} oder Ausgabe aus POST /api/plan bzw. MCP plan_scenario hier einfügen…'
             />
             <div className="bk-aktionen">
               <button

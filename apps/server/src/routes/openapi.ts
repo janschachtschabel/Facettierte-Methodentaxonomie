@@ -417,7 +417,7 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
       },
       '/api/bundle': {
         get: {
-          summary: 'Bündel FMT 3.0 für die Web-App (ohne operative Projektion); ETag, mit ?v=<Hash> unveränderlich',
+          summary: 'Methodenbündel der Web-App (ohne operative Projektion); ETag, mit ?v=<Hash> unveränderlich',
           parameters: [{ name: 'v', in: 'query', required: false, schema: { type: 'string' } }],
           responses: { ...ok('Bündel'), '304': { description: 'unverändert (If-None-Match, schwacher Vergleich: W/"…" zählt wie "…")' } }
         }

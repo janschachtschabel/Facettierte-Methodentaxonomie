@@ -2,7 +2,7 @@
  * Abbildung der Baukasten-Rahmenbedingungen (Schritt 1) auf den Eingabevertrag FMT 3.0 (D8): nur ausdrücklich Genanntes,
  * nichts erfinden, keine Lernhandlung aus dem Freitext. Was der Vertrag nicht kennt, wird nicht übertragen und als
  * „nicht Teil der 3.0-Prüfung“ geführt; Widersprüche zwischen zwei Feldern werden genannt und nicht still aufgelöst.
- * Jede erzeugte Eingabe muss die Prüfung des Vertrags bestehen (dieselbe Prüfung wie POST /api/v3/suche).
+ * Jede erzeugte Eingabe muss die Prüfung des Vertrags bestehen (dieselbe Prüfung wie POST /api/search).
  */
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';

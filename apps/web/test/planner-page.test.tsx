@@ -897,7 +897,7 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
       'fetch',
       vi.fn(async (url: string, init?: { body?: string }) => {
         const body = JSON.parse(init?.body || '{}') as Record<string, unknown>;
-        if (url === '/api/v1/assistant/translate') bodies.push(body);
+        if (url === '/api/assistant/translate') bodies.push(body);
         const { text, ...felder } = body;
         const ergebnis = CATALOG.matcher.zuordnen({ ...felder, text: String(text || '') });
         return { ok: true, status: 200, json: async () => ({ quelle: 'regeln-fallback', ergebnis }) };

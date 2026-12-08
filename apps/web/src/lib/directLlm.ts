@@ -224,8 +224,8 @@ export async function testOpenAiConnection(byok: ByokSettings): Promise<{ ok: bo
       const ms = Math.round(performance.now() - t0);
       return { ok: true, ms, message: `Direktverbindung aktiv (${byok.model}, ${ms} ms): „${reply.trim().slice(0, 40)}“` };
     }
-    // Proxy-mode test via /api/v1/assistant/translate
-    const res = await fetch('/api/v1/assistant/translate', {
+    // Proxy-mode test via /api/assistant/translate
+    const res = await fetch('/api/assistant/translate', {
       method: 'POST',
       headers: buildServerByokHeaders({ ...byok, enabled: true }),
       body: JSON.stringify({ text: 'Kurzer Einstieg 10 Minuten Klasse 7' })
@@ -247,7 +247,7 @@ export async function testOpenAiConnection(byok: ByokSettings): Promise<{ ok: bo
 
 /** `felder`: structured request fields next to the text (e.g. the Baukasten's completions); they always win. */
 export async function runDirectTranslate(byok: ByokSettings, text: string, felder: Record<string, unknown> = {}) {
-  const bRes = await fetch('/api/v1/assistant/briefing', {
+  const bRes = await fetch('/api/assistant/briefing', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ task: 'translate', payload: { ...felder, text } })
@@ -265,7 +265,7 @@ export async function runDirectTranslate(byok: ByokSettings, text: string, felde
   delete parsed.text;
   // The matcher reads the text as in the rule path; the LLM fields are explicit and take precedence.
   const merged = { ...parsed, ...felder, text };
-  const matchRes = await fetch('/api/v1/match', {
+  const matchRes = await fetch('/api/match', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify(merged)
@@ -273,7 +273,7 @@ export async function runDirectTranslate(byok: ByokSettings, text: string, felde
   const ergebnis = await matchRes.json();
   if (!matchRes.ok) {
     // Graceful fallback to pre-classified match if model invented an enum
-    const fbRes = await fetch('/api/v1/match', {
+    const fbRes = await fetch('/api/match', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ ...felder, text })
@@ -300,7 +300,7 @@ export async function runDirectTranslate(byok: ByokSettings, text: string, felde
 
 export async function runDirectElaborate(byok: ByokSettings, payload: Record<string, unknown>) {
   const startedAt = performance.now();
-  const bRes = await fetch('/api/v1/assistant/briefing', {
+  const bRes = await fetch('/api/assistant/briefing', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ task: 'elaborate', payload })
@@ -386,7 +386,7 @@ export async function runDirectElaborate(byok: ByokSettings, payload: Record<str
 }
 
 export async function runDirectDifferentiate(byok: ByokSettings, payload: Record<string, unknown>) {
-  const bRes = await fetch('/api/v1/assistant/briefing', {
+  const bRes = await fetch('/api/assistant/briefing', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ task: 'differentiate', payload })
@@ -406,7 +406,7 @@ export async function runDirectDifferentiate(byok: ByokSettings, payload: Record
 }
 
 export async function runDirectMaterial(byok: ByokSettings, payload: Record<string, unknown>) {
-  const bRes = await fetch('/api/v1/assistant/briefing', {
+  const bRes = await fetch('/api/assistant/briefing', {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ task: 'material', payload })

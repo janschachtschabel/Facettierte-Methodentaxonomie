@@ -7,7 +7,7 @@ describe('Textsignale im Baukasten', () => {
   it('holt Zielart und Methodenwerte vom Server', async () => {
     const abruf = antwort({ zielart: 'urteilen', semanticScores: { 'pro-contra-debatte': 0.4, x: 'kaputt' }, engine: 'e5' });
     const sig = await holeTextsignale('Wir diskutieren', 'Ethik', abruf);
-    expect(abruf).toHaveBeenCalledWith('/api/v1/textsignale', expect.objectContaining({ method: 'POST', body: JSON.stringify({ text: 'Wir diskutieren', fach: 'Ethik' }) }));
+    expect(abruf).toHaveBeenCalledWith('/api/text-signals', expect.objectContaining({ method: 'POST', body: JSON.stringify({ text: 'Wir diskutieren', fach: 'Ethik' }) }));
     expect(sig).toEqual({ text: 'Wir diskutieren', zielart: 'urteilen', semanticScores: { 'pro-contra-debatte': 0.4 } });
   });
 

@@ -54,11 +54,11 @@ const mitDaten = (ui: React.ReactNode, initial: fmt3.Fmt3Bundle | undefined = FM
 /* ---------------------------------------------------------------- Abruf */
 
 describe('Abruf der Methodensuche', () => {
-  it('fragt POST /api/v3/suche?modus=streng mit der Eingabe und gibt die Antwort der API unverändert weiter', async () => {
+  it('fragt POST /api/search?modus=streng mit der Eingabe und gibt die Antwort der API unverändert weiter', async () => {
     AUFRUFE.length = 0;
     const a = abbildung({ handlung: 'act.explain', klassengroesse: 26, zeitMin: 15 });
     const z = await frageSuche(a.eingabe, abrufWieApi);
-    expect(SUCHE_URL).toBe('/api/v3/suche?modus=streng&vorlaeufig=1');
+    expect(SUCHE_URL).toBe('/api/search?modus=streng&vorlaeufig=1');
     expect(AUFRUFE).toEqual([{ url: SUCHE_URL, body: a.eingabe }]);
     expect(z.art).toBe('liste');
     expect(z.art === 'liste' && z.antwort).toEqual(JSON.parse(JSON.stringify(antwortFuer({ handlung: 'act.explain', anzahl: 26, zeit: 15 }))));

@@ -1,8 +1,8 @@
 /**
  * Methodensuche FMT 3.0 für den Baukasten (D8, Schritt 2): Abruf über REST und Klartext je Listeneintrag.
  *
- * Warum REST und nicht im Browser: Das Bündel der Web-App (/api/v3/katalog) enthält die Methoden ohne operative
- * Projektion; die Suche liest genau diese Projektion. Über POST /api/v3/suche?modus=streng zeigt der Baukasten die
+ * Warum REST und nicht im Browser: Das Bündel der Web-App (/api/bundle) enthält die Methoden ohne operative
+ * Projektion; die Suche liest genau diese Projektion. Über POST /api/search?modus=streng zeigt der Baukasten die
  * Antwort, die auch die API liefert (gleiche Eingabe, gleiche Antwort), ohne das Bündel zu vergrößern.
  *
  * Die Klartexte kommen aus ui_texte_3.1.json (Klassen, Ursachen, Rückfragen, Zusagegrenzen); nichts wird umgedeutet:
@@ -13,7 +13,7 @@ import { fmt3 } from '@fmt/core';
 import type { Fmt3Abbildung } from '../../planner/fmt3Eingabe.js';
 
 // vorlaeufig=1: die Antwort nennt je Methode, welche Bedingungen vorläufig verletzt wären (Musterszenarien 2026-12-03, M3).
-export const SUCHE_URL = '/api/v3/suche?modus=streng&vorlaeufig=1';
+export const SUCHE_URL = '/api/search?modus=streng&vorlaeufig=1';
 
 export type SucheZustand =
   | { art: 'aus' }

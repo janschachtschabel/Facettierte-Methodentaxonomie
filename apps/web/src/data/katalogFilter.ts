@@ -41,7 +41,7 @@ export const FMT3_FILTER_SCHLUESSEL = ['lernhandlung', 'stand3', 'klasse', 'zwec
 /** All URL keys of the catalogue, in a fixed order. */
 const ALLE_SCHLUESSEL: readonly string[] = [...TEXTE, ...ZAHLEN, ...SCHALTER, ...LISTEN];
 
-/** The URL keys that are criteria of the core search (and of GET /api/v1/methods); without the FMT 3.0 filters. */
+/** The URL keys that are criteria of the core search (and of GET /api/methods); without the filters of the search by learning action. */
 export const KATALOG_FILTER_SCHLUESSEL: readonly string[] = ALLE_SCHLUESSEL.filter((k) => !(FMT3_FILTER_SCHLUESSEL as readonly string[]).includes(k));
 
 /** The filters of a catalogue link (core search criteria); unknown keys are ignored. */

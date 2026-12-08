@@ -1,6 +1,6 @@
 /**
  * Testdaten für den Baukasten nach FMT 3.0: die echte Methodensuche (wie der Server sie baut) als Abruf, der wie
- * POST /api/v3/suche?modus=streng antwortet (Antwort oder 422 mit Fehlerobjekt), und eine Teilgruppenprüfung mit
+ * POST /api/search?modus=streng antwortet (Antwort oder 422 mit Fehlerobjekt), und eine Teilgruppenprüfung mit
  * echten Antworten der App.
  */
 import path from 'node:path';
@@ -10,7 +10,7 @@ import { BUNDLE, CATALOG, FMT3, ROOT } from './katalogMock.js';
 import type { SucheAbruf } from '../src/components/fmt3/baukastenSuche.js';
 import { pruefeTeilgruppen3 } from '../src/planner/fmt3Teilgruppen.js';
 
-/** Die Suche 3.2.8 wie der Server sie baut (POST /api/v3/suche ohne kern). */
+/** Die Suche 3.2.8 wie der Server sie baut (POST /api/search ohne kern). */
 export const SUCHE = ladeSuche32(path.join(ROOT, 'data'));
 
 /** Aufrufe des Abrufs (URL und Körper) für Prüfungen im Test. */
