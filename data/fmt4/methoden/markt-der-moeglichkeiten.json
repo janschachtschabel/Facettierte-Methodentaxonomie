@@ -797,6 +797,39 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.kooperation": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.describe",
+            "Lernhandlung act.explain"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 75,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Gleiche Bauform wie Gruppen-Karussell und Museumsgang (Stände präsentieren, Teilnehmende zirkulieren und tauschen sich aus); Hauptzweck angeglichen.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

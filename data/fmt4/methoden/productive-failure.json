@@ -762,6 +762,61 @@
           }
         ],
         "rahmen": "rahmen:productive-failure"
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.compare",
+            "Lernhandlung act.explore"
+          ]
+        },
+        "dauer_typisch_min": 100,
+        "ansatz": "ansatz.problem",
+        "pattern": false,
+        "probleme": []
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "bedingungen": [
+          {
+            "id": "productive-failure:gruppe-min",
+            "key": "participants",
+            "operator": "ge",
+            "expected": 6,
+            "force": "hard",
+            "scope": {},
+            "subject": "context",
+            "source_refs": [
+              "repo:productive-failure.json"
+            ]
+          },
+          {
+            "id": "productive-failure:vorwissen",
+            "key": "prior_knowledge",
+            "operator": "ne",
+            "expected": "none",
+            "force": "soft",
+            "scope": {},
+            "subject": "context",
+            "source_refs": [
+              "repo:productive-failure.json"
+            ]
+          },
+          {
+            "id": "productive-failure:stufe",
+            "key": "education_context",
+            "operator": "ne",
+            "expected": "primar",
+            "force": "soft",
+            "scope": {},
+            "subject": "context",
+            "source_refs": [
+              "repo:productive-failure.json"
+            ]
+          }
+        ]
       }
     }
   },

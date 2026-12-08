@@ -866,6 +866,34 @@
         "variantennamen_2_1": [
           "Ich – Wir – Du"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernhandlung act.recall",
+            "Lernstand state.procedure_fluent"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": "ansatz.angeleitet",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Vormachen, angeleitetes und selbstständiges Üben"
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "fakten": {
+          "methods": [
+            "lehrkraft:vormachen"
+          ]
+        }
       }
     }
   },

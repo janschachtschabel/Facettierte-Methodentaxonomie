@@ -655,6 +655,26 @@
         "variantennamen_2_1": [
           "Ein-Wort-Blitzlicht bei großen Gruppen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Name: quiz"
+          ],
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 10,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

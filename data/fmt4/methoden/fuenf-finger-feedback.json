@@ -724,6 +724,17 @@
           "Anonym auf Blättern oder digital in einem Formular",
           "Als Rückmeldung an eine Gruppe nach einer Präsentation"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.reflexion": [
+            "Lernende blicken auf Stunde oder Einheit zurück und geben der Lehrkraft Rückmeldung; ein fachlicher Lernstand wird nicht erhoben."
+          ]
+        },
+        "dauer_typisch_min": 10,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

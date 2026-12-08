@@ -825,6 +825,20 @@
           "Planung mit gestuften Hilfekarten",
           "Planung an einer Simulation mit sofortiger Erprobung"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernende übertragen ihr Wissen auf ein Untersuchungsproblem und entwerfen dafür einen Plan; dabei erarbeiten sie die Variablenkontrolle als Verfahren. Kleingruppe ist nur Sozialform, keine kooperative Struktur."
+          ],
+          "zweck.erarbeitung": [
+            "Lernende übertragen ihr Wissen auf ein Untersuchungsproblem und entwerfen dafür einen Plan; dabei erarbeiten sie die Variablenkontrolle als Verfahren. Kleingruppe ist nur Sozialform, keine kooperative Struktur."
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

@@ -787,6 +787,37 @@
           }
         ],
         "rahmen": "rahmen:lehrgang"
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernstand state.procedure_fluent"
+          ]
+        },
+        "dauer_typisch_min": 450,
+        "ansatz": "ansatz.angeleitet",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "systematisch angeleiteter Aufbau",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Themenneutrale Folge angeleiteter Lerneinheiten; Instruktion, Übung und Orientierungsphase werden erst mit anderen Methoden gefüllt, also Gerüst (angeleitet und strukturiert).",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.darbietung",
+              "zweck.uebung"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

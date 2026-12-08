@@ -777,6 +777,41 @@
         "variantennamen_2_1": [
           "Mit Musterlösung zur Selbstkontrolle nach dem Partnerabgleich"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernstand state.knowledge_consolidated",
+            "Lernstand state.procedure_fluent"
+          ],
+          "zweck.kooperation": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.compare",
+            "Lernhandlung act.explain"
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Der Partnerabgleich im Tandem ist der Kern der Methode; strukturierter Austausch zu zweit (Kooperation) fehlte.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.uebung",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

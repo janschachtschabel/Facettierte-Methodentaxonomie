@@ -850,6 +850,38 @@
           "Paralleles Rollenspiel in Kleingruppen (weniger Bühnenangst)",
           "Forumtheater mit Stopp-und-Tausch"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernhandlung act.observe",
+            "Name: rollenspiel",
+            "Name: planspiel"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Im Rollenspiel wird gehandelt und ausgewertet, nicht neuer Inhalt erschlossen; Erarbeitung war Auffangzweck.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erfahrung",
+              "zweck.anwendung",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

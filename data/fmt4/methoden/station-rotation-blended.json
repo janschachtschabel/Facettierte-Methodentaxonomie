@@ -781,6 +781,35 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernstand state.knowledge_consolidated",
+            "Lernstand state.procedure_fluent"
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": "ansatz.flexibel",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Rotationsmodell",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Die drei Stationen (Instruktion, digitales Lernen, kollaborative Anwendung) werden erst mit anderen Methoden gefüllt; als Blended-Rotationsmodell ein Gerüst mit verzahnten Online- und Präsenzanteilen.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.organisation",
+              "zweck.uebung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

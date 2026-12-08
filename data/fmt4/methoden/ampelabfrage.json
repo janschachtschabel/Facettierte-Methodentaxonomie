@@ -650,6 +650,19 @@
         "variantennamen_2_1": [
           "Ampelbecher auf dem Gruppentisch während Stillarbeitsphasen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed",
+            "Name: quiz"
+          ]
+        },
+        "dauer_typisch_min": 4,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

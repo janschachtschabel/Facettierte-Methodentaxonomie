@@ -830,6 +830,20 @@
           "PALS: leistungsgemischte Lesepaare mit den Schritten Partnerlesen, Zusammenfassen von Abschnitten und Vorhersagen",
           "Altersübergreifend: ältere Lernende tutorieren jüngere, hier ohne Rollenwechsel"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Hauptzweck ist das Einüben bereits eingeführten Stoffs mit sofortiger Korrektur (Übung); feste, wechselnde Rollen und gegenseitige Korrektur sind eine kooperative Struktur und nicht bloß Sozialform (Kooperation). Neues wird nicht erschlossen."
+          ],
+          "zweck.kooperation": [
+            "Hauptzweck ist das Einüben bereits eingeführten Stoffs mit sofortiger Korrektur (Übung); feste, wechselnde Rollen und gegenseitige Korrektur sind eine kooperative Struktur und nicht bloß Sozialform (Kooperation). Neues wird nicht erschlossen."
+          ]
+        },
+        "dauer_typisch_min": 25,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

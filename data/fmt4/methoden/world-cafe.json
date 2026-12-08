@@ -783,6 +783,28 @@
         "variantennamen_2_1": [
           "Online-World-Café in Breakout-Räumen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Lernhandlung act.negotiate"
+          ],
+          "zweck.kooperation": [
+            "Lernhandlung act.negotiate",
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.describe",
+            "Lernstand state.problem_explored"
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Gesprächsrunden an Tischen"
       }
     }
   },

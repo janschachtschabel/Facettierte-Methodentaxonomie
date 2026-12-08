@@ -849,6 +849,34 @@
         "variantennamen_2_1": [
           "Peer-Tutoring in Tandems"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.erarbeitung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 270,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Teams erschließen neuen Stoff und erklären ihn der Klasse: gegenseitig erklären (Kooperation) und Erarbeitung; Anwendung und Reflexion sind nicht belegt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.kooperation",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

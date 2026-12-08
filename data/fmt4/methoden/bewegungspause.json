@@ -497,6 +497,17 @@
           "Bewegung mit Stoffbezug, z. B. Aufstehen bei richtigen Aussagen oder Rechenreihen im Sprungrhythmus",
           "Am Platz im Sitzen für enge Räume und Hörsäle"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.einstieg": [
+            "Aktivierung und Wiederherstellen der Aufmerksamkeit; nach der Überführungsregel gehören Energizer und Auflockerungsübungen zu Einstieg und Aktivierung, auch wenn sie mitten in der Stunde liegen."
+          ]
+        },
+        "dauer_typisch_min": 4,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

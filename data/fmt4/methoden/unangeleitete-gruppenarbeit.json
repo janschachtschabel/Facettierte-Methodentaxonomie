@@ -625,6 +625,34 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernhandlung act.compare"
+          ],
+          "zweck.kooperation": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "ohne kooperative Struktur",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Ein offener Arbeitsauftrag zu einem Thema ist keine Übertragung auf Fälle oder Produkte; getragen wird die Phase von gemeinsamer Erarbeitung in der Gruppe mit selbst organisierter Arbeitsteilung (Kooperation, mangels Struktur nachrangig).",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

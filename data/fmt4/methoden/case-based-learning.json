@@ -762,6 +762,25 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown",
+            "Name: fall"
+          ],
+          "zweck.erarbeitung": [
+            "Lernhandlung act.analyse",
+            "Lernstand state.problem_explored"
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Fallarbeit, kein Einstieg"
       }
     }
   },

@@ -789,6 +789,27 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Konstruktionsaufgabe im Team"
       }
     }
   },

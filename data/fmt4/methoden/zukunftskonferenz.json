@@ -907,6 +907,37 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.diskurs": [
+            "Lernhandlung act.negotiate"
+          ]
+        },
+        "dauer_typisch_min": 480,
+        "ansatz": "ansatz.projekt",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Großgruppenverfahren",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Mehrphasiges Großgruppenformat wie die Zukunftswerkstatt; die Phasen werden mit anderen Methoden gefüllt und münden in gemeinsame Handlungsschritte.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.diskurs"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

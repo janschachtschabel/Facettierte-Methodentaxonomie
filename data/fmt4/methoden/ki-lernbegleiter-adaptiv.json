@@ -808,6 +808,27 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernhandlung act.recall",
+            "Lernstand state.knowledge_consolidated",
+            "Name: wiederhol"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed",
+            "Name: quiz"
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "adaptives Üben, kein Diskurs"
       }
     }
   },

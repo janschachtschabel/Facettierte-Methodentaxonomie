@@ -719,6 +719,35 @@
         "variantennamen_2_1": [
           "Kombination mit schriftlicher Vorhersage (VBE)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Name: vortrag"
+          ],
+          "zweck.erarbeitung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 25,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Lehrkraft führt vor",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Die Lehrkraft experimentiert, die Lernenden beobachten und deuten gemeinsam; das ist kein Lernen durch eigenes Tun (Erfahrung), sondern angeleitete Erarbeitung der Deutung.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.darbietung",
+              "zweck.erfahrung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

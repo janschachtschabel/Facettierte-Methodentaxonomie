@@ -1011,6 +1011,40 @@
           "Fremdsprachen-/DaZ-Klassiker „L’Immeuble“ (Ein Wohnhaus gestalten)",
           "BNE-/Politik-Variante „Nachhaltige Gemeinde planen“"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown",
+            "Name: projekt"
+          ],
+          "zweck.erfahrung": [
+            "Name: planspiel"
+          ],
+          "zweck.gestaltung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 540,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Die Gruppe erfindet und inszeniert Ort, Rollen und Produkte (Gestaltung); Erarbeitung neuer Inhalte ist nicht beschrieben und war Auffangzweck.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.erfahrung",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

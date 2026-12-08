@@ -717,6 +717,32 @@
         "variantennamen_2_1": [
           "One-Minute-Paper"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed",
+            "Name: quiz"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.recall"
+          ]
+        },
+        "dauer_typisch_min": 5,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "fakten": {
+          "methods": [
+            "zweck:diagnose"
+          ]
+        }
       }
     }
   },

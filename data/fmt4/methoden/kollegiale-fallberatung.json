@@ -877,6 +877,40 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown",
+            "Name: fall"
+          ],
+          "zweck.kooperation": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Rollenverteilte Gruppenberatung ist Kooperation (Rollen koordinieren); neue Inhalte werden nicht erschlossen, Erarbeitung entfällt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.erarbeitung",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

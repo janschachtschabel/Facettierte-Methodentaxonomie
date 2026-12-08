@@ -872,6 +872,26 @@
           "Harvard-Methode (ausführliches Dossier)",
           "Incident-Methode (Informationen auf gezielte Nachfrage)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown",
+            "Name: fall"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.investigate",
+            "Lernstand state.problem_explored"
+          ]
+        },
+        "dauer_typisch_min": 270,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

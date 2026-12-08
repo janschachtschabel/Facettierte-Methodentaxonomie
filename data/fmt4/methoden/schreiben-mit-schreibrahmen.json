@@ -780,6 +780,18 @@
           "Schreibrahmen mit Wortspeicher",
           "Gemeinsames Schreiben im Tandem"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

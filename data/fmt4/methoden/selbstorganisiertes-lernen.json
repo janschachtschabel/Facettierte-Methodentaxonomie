@@ -783,6 +783,37 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [
+            "Lernhandlung act.plan"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.give_feedback",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 360,
+        "ansatz": "ansatz.selbstreguliert",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Organisationsform",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "SOL ist ein Rahmenkonzept, dessen Sandwich-Phasen mit anderen Methoden (Advance Organizer, kooperative Sicherung) gefüllt werden; mit regelmäßiger Selbstkontrolle über mehrere Termine ist es eine Einheit, kein einzelner Block.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.organisation",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

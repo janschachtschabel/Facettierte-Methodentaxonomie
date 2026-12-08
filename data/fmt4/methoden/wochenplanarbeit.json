@@ -823,6 +823,43 @@
           "Digitaler Wochenplan im LMS",
           "Arbeitsplan über zwei Wochen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [
+            "Lernhandlung act.plan",
+            "wählbarer Lernweg (F10)",
+            "Name: lernvertrag"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernstand state.procedure_fluent"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 450,
+        "ansatz": "ansatz.wahl",
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Der Wochenplan gibt nur den Organisationsrahmen (Plan ausgeben, selbst einteilen, Beratung, Bilanz) vor; die Pflicht- und Wahlaufgaben der Arbeitsphase werden mit beliebigen anderen Methoden gefüllt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.organisation",
+              "zweck.uebung",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

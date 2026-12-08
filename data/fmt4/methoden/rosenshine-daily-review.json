@@ -695,6 +695,25 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.recall",
+            "Name: wiederhol"
+          ],
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated",
+            "Name: energizer"
+          ]
+        },
+        "dauer_typisch_min": 10,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "täglicher Abruf"
       }
     }
   },

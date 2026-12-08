@@ -954,6 +954,38 @@
         "variantennamen_2_1": [
           "Kompakte 2-Sitzungs-Variante für die Sekundarstufe II"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.describe",
+            "Lernstand state.problem_explored"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 600,
+        "ansatz": "ansatz.problem",
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "POL ist das Rahmenformat, dessen Schritte erst durch ein Verfahren wie den Siebensprung und frei gewählte Recherche- und Sicherungsmethoden gefüllt werden; daher Gerüst mit problemlösendem Ansatz.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

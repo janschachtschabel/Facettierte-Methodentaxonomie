@@ -816,6 +816,20 @@
           "Spielphase als Hausaufgabe, Auswertung im Unterricht",
           "Die Lehrkraft spielt am Beamer, die Klasse entscheidet gemeinsam über die Spielzüge"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernen durch eigenes Handeln im Spiel ist Hauptzweck (wie bei Computersimulation und Planspiel); in der Auswertung wird der Sachverhalt aus der Spielerfahrung erschlossen."
+          ],
+          "zweck.erarbeitung": [
+            "Lernen durch eigenes Handeln im Spiel ist Hauptzweck (wie bei Computersimulation und Planspiel); in der Auswertung wird der Sachverhalt aus der Spielerfahrung erschlossen."
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

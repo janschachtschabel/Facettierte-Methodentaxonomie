@@ -827,6 +827,39 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed"
+          ],
+          "zweck.organisation": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Zielvereinbarung ist Lernorganisation (Ziele setzen, Vereinbarungen) und fehlte; 30 min sind Phase, nicht Stunde.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.reflexion",
+              "zweck.lernstand"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

@@ -840,6 +840,39 @@
         "variantennamen_2_1": [
           "Mit Zwischenpräsentation des Entwurfs vor der Ausführung"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.kooperation": [
+            "Lernhandlung act.negotiate",
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Ein offener Gestaltungsauftrag (Bild, Collage, Szene, Klangstück) ist im Kern kreative Produktion; dieser Zweck fehlte ganz.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.kooperation"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

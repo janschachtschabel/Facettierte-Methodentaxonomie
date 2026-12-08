@@ -635,6 +635,18 @@
         "variantennamen_2_1": [
           "Zwei kontrastierende Bilder nebeneinander"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ]
+        },
+        "dauer_typisch_min": 12,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

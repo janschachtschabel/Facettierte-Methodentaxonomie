@@ -725,6 +725,23 @@
         "variantennamen_2_1": [
           "Einsatz bei der Projektplanung"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan"
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Kreativtechnik"
       }
     }
   },

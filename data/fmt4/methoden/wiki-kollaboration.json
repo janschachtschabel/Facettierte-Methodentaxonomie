@@ -890,6 +890,32 @@
           "Jahrgangsübergreifend weitergeführtes Fachwiki",
           "Kombination mit Glossar und Quizfragen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ],
+          "zweck.kooperation": []
+        },
+        "dauer_typisch_min": 360,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "gemeinsam Texte gestalten",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Das Wiki wächst laut Beschreibung über eine Unterrichtsreihe hinweg (Entwurf, Peer-Review, Überarbeitung an mehreren Terminen); das ist Einheit, kein zusammenhängender Block.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.gestaltung",
+              "zweck.kooperation"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

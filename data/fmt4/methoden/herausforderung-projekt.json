@@ -823,6 +823,36 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown",
+            "Name: projekt"
+          ],
+          "zweck.erfahrung": []
+        },
+        "dauer_typisch_min": 1800,
+        "ansatz": "ansatz.erfahrung",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "außerschulisches Großprojekt",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Inhaltlich offenes, selbst geplantes Vorhaben mit Planung, Durchführung und Reflexion; gleich eingestuft wie FREI DAY und Projektmethode.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.erfahrung"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

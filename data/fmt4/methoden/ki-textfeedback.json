@@ -949,6 +949,27 @@
         "variantennamen_2_1": [
           "Kombination aus KI-Erstcheck und anschließendem Peer-Feedback"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Name: feedback"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed"
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

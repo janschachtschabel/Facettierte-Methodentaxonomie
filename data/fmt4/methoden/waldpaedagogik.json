@@ -884,6 +884,24 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernhandlung act.investigate",
+            "Lernhandlung act.observe"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.describe"
+          ]
+        },
+        "dauer_typisch_min": 240,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Naturerkundung vor Ort"
       }
     }
   },

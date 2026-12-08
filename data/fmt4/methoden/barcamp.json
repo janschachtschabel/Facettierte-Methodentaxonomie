@@ -787,6 +787,35 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [
+            "Lernhandlung act.plan"
+          ],
+          "zweck.diskurs": [
+            "Lernhandlung act.ask",
+            "Lernhandlung act.judge"
+          ]
+        },
+        "dauer_typisch_min": 300,
+        "ansatz": "ansatz.wahl",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Teilnehmende organisieren Sitzungen selbst",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Rahmenformat mit leeren Session-Plätzen: die Kernphase (Sessions) wird erst durch andere Methoden (Impuls, Diskussion, Workshop) gefüllt. Gleich behandelt wie Open Space und Stationenlernen; Themen- und Sessionwahl liegt bei den Teilnehmenden.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.organisation",
+              "zweck.diskurs"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

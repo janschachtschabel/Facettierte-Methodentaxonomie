@@ -872,6 +872,27 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Name: rollenspiel",
+            "Name: planspiel"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse"
+          ]
+        },
+        "dauer_typisch_min": 40,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

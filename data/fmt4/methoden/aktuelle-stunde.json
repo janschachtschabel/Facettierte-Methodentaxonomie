@@ -755,6 +755,20 @@
           "Wochenrückblick mit drei Schlagzeilen statt einer Nachricht",
           "Themengebundene Runde, etwa nur Wirtschafts- oder Wissenschaftsnachrichten"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Kern ist das kurze Gespräch über eine eingeordnete Nachricht (Diskurs); daneben verortet die Runde das Tagesgeschehen für die Klasse (Orientierung)."
+          ],
+          "zweck.orientierung": [
+            "Kern ist das kurze Gespräch über eine eingeordnete Nachricht (Diskurs); daneben verortet die Runde das Tagesgeschehen für die Klasse (Orientierung)."
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

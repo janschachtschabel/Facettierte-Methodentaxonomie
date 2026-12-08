@@ -763,6 +763,23 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.perform_movement",
+            "Lernstand state.procedure_fluent"
+          ],
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "rhythmisches Üben in der Gruppe"
       }
     }
   },

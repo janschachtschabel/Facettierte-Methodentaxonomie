@@ -802,6 +802,88 @@
         "variantennamen_2_1": [
           "In-Class Flip: Vorbereitung als Station im Unterricht"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [],
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung"
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": "ansatz.flexibel",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Verzahnung von Zuhause und Präsenz"
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "bedingungen": [
+          {
+            "id": "flipped:zeit-zuhause",
+            "key": "available_time_seconds",
+            "operator": "ge",
+            "expected": 1200,
+            "force": "hard",
+            "scope": {
+              "time_window_ref": "phase:zuhause"
+            },
+            "subject": "context",
+            "source_refs": [
+              "repo:flipped.json"
+            ]
+          },
+          {
+            "id": "flipped:zeit-praesenz",
+            "key": "available_time_seconds",
+            "operator": "ge",
+            "expected": 2700,
+            "force": "hard",
+            "scope": {
+              "time_window_ref": "phase:praesenz"
+            },
+            "subject": "context",
+            "source_refs": [
+              "repo:flipped.json"
+            ]
+          }
+        ],
+        "geltung": [
+          {
+            "key": "network",
+            "operator": "eq",
+            "expected": true,
+            "scope": {
+              "time_window_ref": "phase:zuhause"
+            }
+          }
+        ],
+        "fakten_mit_geltung": [
+          {
+            "key": "actions",
+            "value": [
+              {
+                "actor": "learners",
+                "action": "act.listen_watch",
+                "object": "param:gegenstand"
+              }
+            ],
+            "scope": {
+              "time_window_ref": "phase:zuhause"
+            },
+            "state": "known",
+            "review": "unreviewed",
+            "source_refs": [
+              "repo:flipped.json"
+            ],
+            "coverage": "complete"
+          }
+        ]
       }
     }
   },

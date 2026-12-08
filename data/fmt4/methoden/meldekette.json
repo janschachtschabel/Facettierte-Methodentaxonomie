@@ -557,6 +557,17 @@
           "Bezugsregel: jeder Beitrag knüpft ausdrücklich an den vorigen an",
           "Auch Nichtmeldende dürfen freundlich aufgerufen werden und dürfen weitergeben"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Die Technik verändert allein die Rederechtsverteilung im Gespräch, damit Lernende aufeinander eingehen; weitere Zwecke bringt erst der jeweilige Gesprächsanlass mit."
+          ]
+        },
+        "dauer_typisch_min": 8,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

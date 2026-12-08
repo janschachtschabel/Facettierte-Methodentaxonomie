@@ -812,6 +812,22 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.create",
+            "Name: brainstorm"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

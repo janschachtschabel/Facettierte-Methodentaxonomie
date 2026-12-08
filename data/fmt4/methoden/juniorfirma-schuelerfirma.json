@@ -931,6 +931,42 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown",
+            "Name: projekt"
+          ],
+          "zweck.erfahrung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.kooperation": [
+            "Lernhandlung act.negotiate",
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 1800,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Ausdrücklich Kursmodul über ein Halbjahr oder Schuljahr, also Modul; Übung ist nur Namenstreffer (Übungsfirma), gemeint ist simulierendes Handeln (Erfahrung).",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.uebung",
+              "zweck.kooperation"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

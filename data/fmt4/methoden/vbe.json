@@ -720,6 +720,19 @@
           "Demonstrationsversuch",
           "Schülerversuch"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.compare",
+            "Lernhandlung act.explain"
+          ]
+        },
+        "dauer_typisch_min": 40,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

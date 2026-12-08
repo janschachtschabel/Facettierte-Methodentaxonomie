@@ -558,6 +558,20 @@
           "Erklärvideo",
           "Kurzvortrag"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch",
+            "rezeptiv und explizit angeleitet (F47)",
+            "Name: vortrag"
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

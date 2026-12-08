@@ -868,6 +868,19 @@
         "variantennamen_2_1": [
           "Partner-Laufdiktat (eine Person läuft und diktiert, die andere schreibt)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.recall",
+            "Lernstand state.procedure_fluent"
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

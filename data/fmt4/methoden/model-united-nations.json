@@ -928,6 +928,28 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernhandlung act.investigate",
+            "Name: planspiel"
+          ],
+          "zweck.diskurs": [
+            "Lernhandlung act.judge",
+            "Lernhandlung act.justify"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 600,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Simulation von Verhandlungen"
       }
     }
   },

@@ -943,6 +943,38 @@
           "E-Portfolio (z. B. Mahara)",
           "Präsentationsportfolio"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected",
+            "Name: lerntagebuch"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Zweck Bewertung (Kuration 3.2.6)"
+          ]
+        },
+        "dauer_typisch_min": 900,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Sammeln, Begründen und Reflektieren von Belegen ist Reflexion und Leistungsnachweis; ein Übertragen auf Fälle oder Probleme (Anwendung) ist nicht beschrieben.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.reflexion",
+              "zweck.lernstand",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

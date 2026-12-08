@@ -834,6 +834,37 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernhandlung act.recall",
+            "Lernstand state.knowledge_consolidated"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed"
+          ]
+        },
+        "dauer_typisch_min": 900,
+        "ansatz": "ansatz.uebend",
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Kurs- und Einheitenmodell aus Zielen, Checks und Korrektivschleifen; Instruktions- und Übungsphasen werden mit anderen Methoden gefüllt, also Gerüst (übend und festigend).",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.uebung",
+              "zweck.lernstand"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

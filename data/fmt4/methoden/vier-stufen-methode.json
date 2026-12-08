@@ -860,6 +860,44 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernstand state.knowledge_consolidated",
+            "Lernstand state.procedure_fluent"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Die Unterweisung lebt vom Vormachen und Erklären durch die Ausbilderin oder den Ausbilder (Vormachen und Modellieren); dieser Oberzweck fehlte, das Üben folgt erst daraus.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.uebung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "fakten": {
+          "methods": [
+            "lehrkraft:vormachen"
+          ]
+        }
       }
     }
   },

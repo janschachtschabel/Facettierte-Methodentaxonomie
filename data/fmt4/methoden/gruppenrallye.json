@@ -805,6 +805,27 @@
         "variantennamen_2_1": [
           "Vereinfachte Punktewertung ohne komplexe Basiswerte"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernhandlung act.recall",
+            "Lernstand state.knowledge_consolidated"
+          ],
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed"
+          ]
+        },
+        "dauer_typisch_min": 180,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

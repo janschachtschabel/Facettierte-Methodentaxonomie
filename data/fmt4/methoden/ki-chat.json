@@ -529,6 +529,17 @@
       },
       "komposition": {
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion problemloesen"
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

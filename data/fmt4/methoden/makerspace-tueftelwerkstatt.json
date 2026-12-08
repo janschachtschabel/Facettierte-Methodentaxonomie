@@ -917,6 +917,37 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 240,
+        "ansatz": "ansatz.projekt",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Bauen und Tüfteln",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Offene Werkstattumgebung als Rahmen ohne eigene Schrittfolge; gleich eingestuft wie Lernwerkstatt und Werkstattunterricht. Eigene Lösungen und Prototypen werden entworfen und hergestellt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.gestaltung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

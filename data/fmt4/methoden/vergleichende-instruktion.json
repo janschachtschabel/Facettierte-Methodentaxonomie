@@ -601,6 +601,43 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.compare"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Lehrkraftgesteuerte Instruktionsphase: Die kanonische Lösung wird im Vergleich eingeführt und zusammengefasst (Darbietung, Lösungsbeispiele); das Herausarbeiten von Stärken und Grenzen der Versuche ist der nachrangige Erarbeitungsanteil.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "fakten": {
+          "methods": [
+            "rahmen:fall"
+          ]
+        }
       }
     }
   },

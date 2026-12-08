@@ -849,6 +849,20 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.explain",
+            "Lernstand state.problem_explored"
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

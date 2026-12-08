@@ -769,6 +769,24 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed",
+            "Name: quiz"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

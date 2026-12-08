@@ -779,6 +779,24 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.compare"
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Kartenabfrage"
       }
     }
   },

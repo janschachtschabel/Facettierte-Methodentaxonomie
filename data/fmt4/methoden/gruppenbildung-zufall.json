@@ -599,6 +599,16 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": []
+        },
+        "dauer_typisch_min": 6,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Gruppen bilden ist Organisation"
       }
     }
   },

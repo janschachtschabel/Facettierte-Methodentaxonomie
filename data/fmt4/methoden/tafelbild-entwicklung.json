@@ -738,6 +738,23 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.orientierung": [
+            "Lernfunktion erwerb",
+            "Name: advance organizer"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.describe",
+            "Lernhandlung act.explain"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

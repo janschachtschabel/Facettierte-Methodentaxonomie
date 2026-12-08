@@ -742,6 +742,36 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.perform_movement",
+            "Lernstand state.procedure_fluent"
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Die bereits geübte Technik wird unter Spielbedingungen angewendet (Transfer); Anwendung ist der Hauptzweck, Übung nachrangig.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.uebung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

@@ -751,6 +751,23 @@
         "variantennamen_2_1": [
           "Regelmäßiger Auf- und Abstieg zwischen Turniertischen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernhandlung act.recall",
+            "Lernstand state.knowledge_consolidated"
+          ],
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 135,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

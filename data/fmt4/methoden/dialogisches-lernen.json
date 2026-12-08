@@ -870,6 +870,38 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.compare",
+            "Lernhandlung act.explain"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected",
+            "Name: lerntagebuch"
+          ]
+        },
+        "dauer_typisch_min": 300,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Der Zyklus dient dem eigenen Erschließen fachlicher Inhalte von der Kernidee zur Norm, Journal und Rückmeldung sind das Mittel; er läuft mit Journalsichtung zwischen den Terminen über mehrere Stunden, nicht als ein Block.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.reflexion",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

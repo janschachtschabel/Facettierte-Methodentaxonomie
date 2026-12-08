@@ -662,6 +662,36 @@
           "Mit Rollenkarten: jede Person schätzt die eigene Rolle ein",
           "Als kurzer schriftlicher Gruppenbogen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected",
+            "Name: lerntagebuch"
+          ],
+          "zweck.organisation": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 10,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Orientierung und Vorstrukturierung von Inhalten findet nicht statt; die Gruppe vereinbart ein Vorhaben für die nächste Zusammenarbeit, das ist Lernorganisation (Vereinbarungen).",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.reflexion",
+              "zweck.orientierung"
+            ],
+            "ebene": "ebene.aufgabe",
+            "ansatz": null
+          }
+        }
       }
     }
   },

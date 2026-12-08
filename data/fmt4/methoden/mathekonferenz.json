@@ -833,6 +833,20 @@
           "Konferenz mit bewusst unterschiedlichen Wegen, von der Lehrkraft zusammengestellt",
           "Übertragung auf die Sekundarstufe als Vergleich von Lösungsstrategien"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Kern ist das Erklären, Begründen und Abwägen von Lösungswegen (Argumentation); dabei erschließen sich die Kinder weitere Strategien (Erarbeitung). Kooperation ist nicht gesetzt, weil die Gruppe kein arbeitsteiliges Produkt herstellt."
+          ],
+          "zweck.erarbeitung": [
+            "Kern ist das Erklären, Begründen und Abwägen von Lösungswegen (Argumentation); dabei erschließen sich die Kinder weitere Strategien (Erarbeitung). Kooperation ist nicht gesetzt, weil die Gruppe kein arbeitsteiliges Produkt herstellt."
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

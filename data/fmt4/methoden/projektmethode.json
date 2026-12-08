@@ -938,6 +938,36 @@
           }
         ],
         "rahmen": "rahmen:projektmethode"
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown",
+            "Name: projekt"
+          ],
+          "zweck.organisation": [
+            "Lernhandlung act.plan"
+          ],
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ]
+        },
+        "dauer_typisch_min": 1800,
+        "ansatz": "ansatz.projekt",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Projekt mit Planung und Produkt"
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "fakten": {
+          "choice_options": [
+            "weg"
+          ]
+        }
       }
     }
   },

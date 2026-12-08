@@ -762,6 +762,25 @@
           "Wanderndes Schreibgespräch zwischen Tischen",
           "Digitales Schreibgespräch auf Etherpad/TaskCards"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Lernhandlung act.justify",
+            "Name: debatte"
+          ],
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

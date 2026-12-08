@@ -935,6 +935,42 @@
           "Jugend-forscht-Projekt",
           "Forschendes Lernen im Hochschulseminar"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.explain"
+          ],
+          "zweck.erfahrung": [
+            "Lernhandlung act.investigate"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 900,
+        "ansatz": "ansatz.entdeckend",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "eigene Untersuchung",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Der Forschungszyklus gibt nur die Phasen vor; Erhebung und Auswertung werden je nach Frage mit anderen Methoden (Experiment, Befragung, Recherche) gefüllt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.erfahrung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

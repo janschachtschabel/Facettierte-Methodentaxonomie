@@ -861,6 +861,20 @@
         "variantennamen_2_1": [
           "Störereignis-Karte mitten in der Erarbeitung einspielen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 270,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

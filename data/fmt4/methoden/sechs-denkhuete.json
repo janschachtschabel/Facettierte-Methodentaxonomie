@@ -743,6 +743,24 @@
         "variantennamen_2_1": [
           "Kurzform mit 4 Hüten (Fakten, Chancen, Risiken, Ideen)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Lernhandlung act.judge",
+            "Lernhandlung act.justify"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernstand state.problem_explored"
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Perspektivwechsel"
       }
     }
   },

@@ -811,6 +811,37 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [
+            "Lernhandlung act.plan",
+            "wählbarer Lernweg (F10)"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 1800,
+        "ansatz": "ansatz.selbstreguliert",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Organisationsform mit Wochenaufträgen",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Organisationsrahmen aus Pensen, freien Lernzeiten und Rückmeldegesprächen; womit in den Dalton-Zeiten gearbeitet wird, füllen andere Methoden.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.organisation",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

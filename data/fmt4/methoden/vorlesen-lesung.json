@@ -554,6 +554,23 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch",
+            "rezeptiv und explizit angeleitet (F47)"
+          ],
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

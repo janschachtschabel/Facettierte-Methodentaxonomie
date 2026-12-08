@@ -811,6 +811,40 @@
         "variantennamen_2_1": [
           "Gemeinsame Klassen-Mindmap an der Tafel"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.orientierung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.compare"
+          ],
+          "zweck.gestaltung": [
+            "Lernhandlung act.create",
+            "Name: brainstorm"
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Mind Mapping ist eine Strukturierungstechnik (Inhalte ordnen, Übersicht schaffen), keine kreative Produktion; Orientierung ist Hauptzweck, Ideenordnung bleibt Nebenzweck.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.gestaltung",
+              "zweck.erarbeitung",
+              "zweck.einstieg"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

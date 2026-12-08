@@ -742,6 +742,37 @@
           "Zweisprachiger Wortspeicher (DaZ)",
           "Digitales Kurs-Glossar"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.explain"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.recall",
+            "Lernstand state.knowledge_consolidated"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Prozessbegleitend über die Einheit geführt; je Termin werden nur kurz Begriffskarten ergänzt oder genutzt, das ist ein Abschnitt und keine Stunde.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.uebung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

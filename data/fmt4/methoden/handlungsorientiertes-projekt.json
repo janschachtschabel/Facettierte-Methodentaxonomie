@@ -885,6 +885,42 @@
           }
         ],
         "rahmen": "rahmen:handlungsorientiertes-projekt"
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.investigate"
+          ],
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 450,
+        "ansatz": "ansatz.projekt",
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Die vollständige Handlung ist ein Phasenrahmen (klären, planen, herstellen, reflektieren), dessen Erarbeitungs- und Planungsphase mit anderen Methoden gefüllt wird; analog zur Projektmethode.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.erarbeitung",
+              "zweck.kooperation"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

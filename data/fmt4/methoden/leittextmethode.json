@@ -905,6 +905,42 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.investigate"
+          ]
+        },
+        "dauer_typisch_min": 360,
+        "ansatz": "ansatz.selbstreguliert",
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Modell der vollständigen Handlung wie der handlungsorientierte Unterricht (Gerüst): die Phase Ausführen wird erst durch den jeweiligen Arbeitsauftrag gefüllt. Planen, Ausführen und Bewerten liegen bei den Lernenden.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.reflexion",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

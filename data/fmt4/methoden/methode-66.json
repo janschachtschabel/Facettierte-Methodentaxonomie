@@ -644,6 +644,34 @@
         "variantennamen_2_1": [
           "Methode 44 (4 Personen, 4 Minuten)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.kooperation": [
+            "Lernhandlung act.negotiate",
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 18,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Kurzdiskussion in Sechsergruppen mit Ergebnisbericht ist eine Diskussionsform; Diskurs ist Hauptzweck, Einstieg ist nicht belegt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.kooperation",
+              "zweck.einstieg"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

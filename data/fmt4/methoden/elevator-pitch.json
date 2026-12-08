@@ -815,6 +815,35 @@
           "Pitch-Runde vor Projektstart zur Ideenprüfung",
           "Audio-Pitch als kurze Sprachnotiz"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernstand state.knowledge_consolidated"
+          ],
+          "zweck.darbietung": [
+            "Name: vortrag"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Lernende verdichten Gelerntes oder ein Ergebnis auf eine Kernbotschaft (Sicherung); Darbietung als Hauptzweck stammt aus dem Namenstreffer Präsentation, Anwendung ist nicht gedeckt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.darbietung",
+              "zweck.uebung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

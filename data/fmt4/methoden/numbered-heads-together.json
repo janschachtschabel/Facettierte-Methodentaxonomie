@@ -678,6 +678,35 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.kooperation": [
+            "Lernhandlung act.negotiate",
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.uebung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Teams sichern eine Antwort so, dass jedes Mitglied sie begründen kann: Kooperation und Festigung; Anwendung und Einstieg sind aus der Beschreibung nicht gedeckt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.kooperation",
+              "zweck.anwendung",
+              "zweck.einstieg"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

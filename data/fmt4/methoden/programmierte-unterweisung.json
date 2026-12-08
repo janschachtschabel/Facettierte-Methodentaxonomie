@@ -761,6 +761,34 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.recall",
+            "Lernstand state.procedure_fluent"
+          ]
+        },
+        "dauer_typisch_min": 180,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Ein Lernprogramm vermittelt neuen Stoff in kleinen Informationseinheiten (angeleitete Erarbeitung); die Kontrollfragen festigen nur begleitend.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.uebung"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

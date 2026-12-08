@@ -729,6 +729,37 @@
         "variantennamen_2_1": [
           "Philosophieren mit Kindern anhand kurzer Bilderbücher (Primarstufe)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Lernhandlung act.ask",
+            "Lernhandlung act.judge",
+            "Name: debatte"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernstand state.problem_explored"
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Werte reflektieren ist inhaltliche Urteilsbildung, keine Reflexion des eigenen Lernens; der Zweck Reflexion war eine Begriffsverwechslung.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.diskurs",
+              "zweck.reflexion",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

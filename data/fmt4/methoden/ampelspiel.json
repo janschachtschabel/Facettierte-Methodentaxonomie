@@ -707,6 +707,24 @@
           "Einsatz für Richtig/Falsch-Diagnoseaussagen",
           "Einsatz für ethische oder politische Urteilsbildung"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Lernhandlung act.judge",
+            "Lernhandlung act.justify",
+            "Name: debatte"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed",
+            "Lernstand state.misconceptions_visible"
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

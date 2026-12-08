@@ -690,6 +690,25 @@
         "variantennamen_2_1": [
           "Digitale Zielscheibe (z. B. Oncoo)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.give_feedback",
+            "Lernstand state.learning_reflected",
+            "Name: feedback"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernhandlung act.give_feedback",
+            "Lernstand state.learning_diagnosed"
+          ]
+        },
+        "dauer_typisch_min": 12,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

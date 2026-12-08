@@ -780,6 +780,20 @@
           "Historisches Gedankenexperiment nachvollziehen und seine Rolle im Streit der Theorien klären",
           "Anschließend mit Realexperiment oder Simulation prüfen, soweit möglich"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernende erschließen einen Zusammenhang durch eigenes Folgern (Erarbeitung) und begründen und prüfen ihre Folgerungen im Gespräch (Diskurs); Erfahrung trifft nicht zu, weil nichts real getan oder beobachtet wird."
+          ],
+          "zweck.diskurs": [
+            "Lernende erschließen einen Zusammenhang durch eigenes Folgern (Erarbeitung) und begründen und prüfen ihre Folgerungen im Gespräch (Diskurs); Erfahrung trifft nicht zu, weil nichts real getan oder beobachtet wird."
+          ]
+        },
+        "dauer_typisch_min": 25,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

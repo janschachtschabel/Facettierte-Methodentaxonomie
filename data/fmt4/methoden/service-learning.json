@@ -880,6 +880,43 @@
         "variantennamen_2_1": [
           "Schulinterne Patenschaftsprojekte"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.erfahrung": [
+            "Lernhandlung act.investigate"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 1800,
+        "ansatz": "ansatz.erfahrung",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Engagement mit Reflexion",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Langzeit-Rahmenformat wie Projektmethode und FREI DAY: Unterrichtsanteil, Engagementprojekt und Reflexion werden jeweils mit anderen Methoden gefüllt. Erfahrung, Auswertung und Übertragung wechseln sich ab.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.erfahrung",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

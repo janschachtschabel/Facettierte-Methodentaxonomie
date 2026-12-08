@@ -772,6 +772,20 @@
           "Lernende entwickeln den Modellaufbau selbst",
           "Vergleich zweier Modellaufbauten zum selben Vorgang"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernende experimentieren selbst an einem Stellvertreter und erschließen durch Übertragung und Modellkritik den Vorgang im Original; Kleingruppe ist nur Sozialform."
+          ],
+          "zweck.erarbeitung": [
+            "Lernende experimentieren selbst an einem Stellvertreter und erschließen durch Übertragung und Modellkritik den Vorgang im Original; Kleingruppe ist nur Sozialform."
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

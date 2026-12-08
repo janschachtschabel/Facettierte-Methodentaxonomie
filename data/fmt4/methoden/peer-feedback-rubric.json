@@ -847,6 +847,39 @@
           "Zwei Sterne und ein Wunsch (Primar / Sek I)",
           "Digitales anonymisiertes Peer-Review"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.give_feedback",
+            "Lernhandlung act.monitor_adjust",
+            "Name: feedback"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernhandlung act.give_feedback",
+            "Lernstand state.learning_diagnosed"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Reine Feedbackform; Anwendung auf Fälle, Probleme oder Produkte ist nicht gedeckt (gleich wie beim Peer Assessment).",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.reflexion",
+              "zweck.lernstand",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

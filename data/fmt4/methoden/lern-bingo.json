@@ -707,6 +707,20 @@
           "Lernende formulieren selbst die Definitionskarten für eine zweite Spielrunde",
           "Bilder-Bingo für Primarstufe und DaZ-Anfänger"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.recall",
+            "Lernstand state.knowledge_consolidated",
+            "Name: wiederhol"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

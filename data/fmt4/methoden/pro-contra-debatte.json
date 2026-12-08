@@ -784,6 +784,32 @@
         "variantennamen_2_1": [
           "Kleingruppen-Debatte (4 Debattierende + 2 Juroren parallel)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Lernhandlung act.justify",
+            "Name: debatte"
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Reine Debattenform; Anwendung ist nicht gedeckt, Erarbeitung beträfe allenfalls die Vorbereitung.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.diskurs",
+              "zweck.erarbeitung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

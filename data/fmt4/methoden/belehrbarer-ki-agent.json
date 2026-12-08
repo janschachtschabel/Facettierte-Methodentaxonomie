@@ -826,6 +826,34 @@
         "variantennamen_2_1": [
           "Feynman-Technik im Dialog mit einem Teachable Agent"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust"
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Lernende erklären bereits Gelerntes und festigen ihr Verständnis (Lernen durch Lehren); sie erschließen nichts Neues, Erarbeitung war Auffangzweck.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

@@ -824,6 +824,20 @@
           "Gemeinsames Gruppenprotokoll",
           "Digitales Protokoll mit Fotos und Messdaten"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Das getrennte Festhalten von Beobachtung und Deutung und die Auswertung erschließen das Ergebnis des Versuchs; das fertige Protokoll dient als Arbeitsprobe für den Lernstand."
+          ],
+          "zweck.lernstand": [
+            "Das getrennte Festhalten von Beobachtung und Deutung und die Auswertung erschließen das Ergebnis des Versuchs; das fertige Protokoll dient als Arbeitsprobe für den Lernstand."
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

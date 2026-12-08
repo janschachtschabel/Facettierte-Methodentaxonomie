@@ -955,6 +955,40 @@
         "variantennamen_2_1": [
           "90-Minuten-Mini-Sprint"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 450,
+        "ansatz": "ansatz.projekt",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Entwerfen und Prototypen bauen",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Phasenmodell vom Verstehen bis zum Testen; Phasen wie die Ideenfindung werden erst mit anderen Methoden gefüllt, also Gerüst (projektbasiert und gestaltend).",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.gestaltung",
+              "zweck.anwendung",
+              "zweck.kooperation"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

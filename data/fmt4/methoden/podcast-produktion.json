@@ -872,6 +872,22 @@
           "Fiktives historisches Interview im Geschichtsunterricht",
           "Fremdsprachen-Podcast als Sprechprüfungsvorbereitung"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ],
+          "zweck.kooperation": [
+            "Lernhandlung act.negotiate",
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 135,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Medienproduktion"
       }
     }
   },

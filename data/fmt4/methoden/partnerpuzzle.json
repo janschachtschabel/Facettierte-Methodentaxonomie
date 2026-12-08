@@ -740,6 +740,36 @@
           "Differenzierte Textlängen für A und B",
           "Mit abschließendem Kurzvortrag ausgeloster Paare"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion erwerb",
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.explain"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Baugleich zum Gruppenpuzzle (gegenseitig erklären); die kooperative Struktur ist der Hauptzweck.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.kooperation"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

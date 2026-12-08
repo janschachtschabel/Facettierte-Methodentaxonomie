@@ -936,6 +936,30 @@
           }
         ],
         "rahmen": "rahmen:fuenf-e-zyklus"
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.explain",
+            "Lernhandlung act.explore"
+          ],
+          "zweck.erfahrung": [
+            "Lernhandlung act.investigate",
+            "Lernhandlung act.observe",
+            "Name: experiment"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 270,
+        "ansatz": "ansatz.entdeckend",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "entdeckendes Erarbeiten zuerst"
       }
     }
   },

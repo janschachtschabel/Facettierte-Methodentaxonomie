@@ -867,6 +867,38 @@
           "Ausschnitt-Methode (Karikatur schrittweise aufdecken)",
           "Eigene Gegen-Karikatur skizzieren"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.compare",
+            "Lernstand state.problem_explored"
+          ],
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Lernstand stammt nur aus einem Namenstreffer (Check/Quiz) und ist inhaltlich nicht gedeckt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.lernstand",
+              "zweck.einstieg"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

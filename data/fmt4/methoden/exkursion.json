@@ -875,6 +875,30 @@
           "Expertenbefragung vor Ort",
           "Digitale Rallye (z. B. Actionbound)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernhandlung act.investigate",
+            "Lernhandlung act.observe",
+            "Name: exkursion"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.describe",
+            "Lernhandlung act.explain"
+          ]
+        },
+        "dauer_typisch_min": 480,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

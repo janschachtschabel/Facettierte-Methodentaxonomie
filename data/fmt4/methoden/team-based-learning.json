@@ -908,6 +908,40 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.kooperation": [
+            "Lernhandlung act.negotiate",
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.anwendung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed",
+            "Zweck Bewertung (Kuration 3.2.6)"
+          ]
+        },
+        "dauer_typisch_min": 180,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "TBL ist eine kooperative Struktur mit festen Teams, deren Schwerpunkt die gemeinsame Fallentscheidung (4S-Anwendung) ist; die Tests sichern die Vorbereitung (Lernstand), Übung und Festigung ist nicht der Kern.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.uebung",
+              "zweck.kooperation",
+              "zweck.lernstand"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

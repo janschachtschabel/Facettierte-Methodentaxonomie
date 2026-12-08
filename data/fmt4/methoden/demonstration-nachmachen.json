@@ -802,6 +802,23 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Name: vortrag"
+          ],
+          "zweck.uebung": [
+            "Lernhandlung act.execute_procedure",
+            "Lernhandlung act.perform_movement",
+            "Lernstand state.procedure_fluent"
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

@@ -10,8 +10,10 @@
  * - Katalogvariante (`operativ`): `projektion` des Bausteins mit den Lernhandlungen des Profils (alle Aussagen
  *   `performance.action` ohne `fmt3.aus`, aktiv und Vorschlag) und den feinen Lernhandlungen der Suche 3.2.6.
  * - Typisierung: Klasse, Zwecke (nach Rang) und Handlungsebene aus den Aussagen `method.*`.
- * - Ziele einer Zusammenführung (data/weiterleitungen.json) tragen ihre Alternativnamen als `suchnamen`: Die Suche findet
- *   sie so auch unter dem Namen der aufgegangenen Methode (die Namen stehen seit der Migration unter den Alternativnamen).
+ * - Ziele einer Zusammenführung tragen `kuration.fmt3.suchnamen` (Name und Alternativnamen der aufgegangenen Methoden) als
+ *   `suchnamen`: Die Suche findet sie so auch unter dem Namen der aufgegangenen Methode.
+ * - Kuratierte Zusätze der Pilotvariante (`kuration.fmt3.pilot_operativ`) und die Teile der Typisierung ohne Aussage
+ *   (`kuration.fmt3.typisierung`), nachgetragen aus dem Archiv (scripts/fmt4/archiv-nachtrag.mts).
  * Ein Vorschlag (`stand: vorschlag`) wird dabei nicht aktiv: er behält seinen FMT-3-Status (Vorschlag oder ki_geprueft).
  */
 import type { Baustein } from '../types.js';
@@ -48,6 +50,19 @@ interface Fmt3Kuration {
   vorschlaege_2_2?: Vorschlaege22 | null;
   komposition?: Partial<Komposition3>;
   ki?: KiKuration & { baustein_3_2_2?: Obj | null; suche_3_2_6?: KiKuration['suche_3_2_6'] };
+  /** Kuratierte Zusätze der Pilotvariante (Nachtrag aus dem Archiv, scripts/fmt4/archiv-nachtrag.mts). */
+  pilot_operativ?: {
+    bedingungen?: OperativeVariante['requirements'];
+    fakten?: Record<string, unknown[]>;
+    /** Geltung (scope) für Bedingungen der Projektion, z. B. Netz nur in der Phase zu Hause */
+    geltung?: { key: string; operator: string; expected: unknown; scope: Record<string, unknown> }[];
+    /** Fakten mit eigener Geltung, unverändert aus der Pilotvariante */
+    fakten_mit_geltung?: OperativeVariante['facts'];
+  };
+  /** Bei Zielen einer Zusammenführung: Name und Alternativnamen der aufgegangenen Methoden (für das Suchdokument). */
+  suchnamen?: string[];
+  /** Teile der Typisierung 3.2.9, die keine Aussage method.* trägt (Ablaufansatz, Nachprüfung, Gründe …). */
+  typisierung?: Partial<Typisierung3>;
 }
 
 const fmt3Kuration = (p: Profil): Fmt3Kuration => ((p.kuration as { fmt3?: Fmt3Kuration } | undefined)?.fmt3 ?? {}) as Fmt3Kuration;
@@ -117,11 +132,29 @@ function ergaenzeVariante(v: OperativeVariante, merkmale: Aussage[], zweckBewert
   if (zweckBewertung) ergaenze(v, 'methods', ['zweck:bewertung'], 'ki_kuration_3.2.6');
 }
 
+/**
+ * Kuratierte Zusätze der Pilotvariante (FMT 3.0): Bedingungen ohne Geltung nur, wenn die Projektion Schlüssel und Operator
+ * nicht schon setzt (dann gilt der heutige Wert), Bedingungen mit Geltung (Phase) immer; Faktwerte werden angehängt, Fakten
+ * mit Geltung übernommen, und Bedingungen der Projektion bekommen die Geltung der Pilotvariante.
+ */
+function pilotZusaetze(v: OperativeVariante, z: Fmt3Kuration['pilot_operativ']): void {
+  if (!z) return;
+  for (const r of z.bedingungen ?? []) {
+    const mitGeltung = Object.keys(r.scope ?? {}).length > 0;
+    if (!mitGeltung && v.requirements.some((x) => x.key === r.key && x.operator === r.operator)) continue;
+    v.requirements.push({ ...r });
+  }
+  for (const [key, werte] of Object.entries(z.fakten ?? {})) ergaenze(v, key, werte, 'pilot_3.0');
+  for (const g of z.geltung ?? [])
+    for (const r of v.requirements) if (r.key === g.key && r.operator === g.operator && JSON.stringify(r.expected) === JSON.stringify(g.expected)) r.scope = { ...g.scope };
+  for (const f of z.fakten_mit_geltung ?? []) v.facts.push(JSON.parse(JSON.stringify(f)));
+}
+
 /** Bereich einer F17-Aussage (decision.*). */
 const bereichVon = (a: Aussage): string | undefined => (a.merkmal === 'F17' ? String((a.wert as { bereich?: unknown }).bereich ?? '') : undefined);
 
 /** Eine Methode der FMT-3-Schicht aus Profil und projiziertem Baustein. */
-export function methodeAusProfil(p: Profil, b: Baustein, _facetten: Facette[] = [], aufgenommen = false): Methode3 {
+export function methodeAusProfil(p: Profil, b: Baustein, _facetten: Facette[] = []): Methode3 {
   const k = p.kennung;
   const kur = fmt3Kuration(p);
   const ki = kur.ki;
@@ -163,6 +196,11 @@ export function methodeAusProfil(p: Profil, b: Baustein, _facetten: Facette[] = 
   const variante = projektion(k, bo, handlungen, quellen.length ? quellen : [`fmt4:${k}`]) as unknown as OperativeVariante;
   const merkmale = [...ausAussagen.filter((a) => a.merkmal === 'F03'), ...ausBaustein, ...ausAussagen.filter((a) => a.merkmal !== 'F03')];
   ergaenzeVariante(variante, merkmale, ki?.suche_3_2_6?.zweck_bewertung === true);
+  pilotZusaetze(variante, kur.pilot_operativ);
+  // Bekannt ohne Lernhandlung (KI-Prüfung 3.2.7, etwa Gruppenbildung): der Katalog führt die Tätigkeit als bekannt leer.
+  const kiHandlungen = (ki?.baustein_3_2_2 as { handlungen?: unknown } | null | undefined)?.handlungen;
+  if (!handlungen.length && Array.isArray(kiHandlungen) && kiHandlungen.length === 0 && !variante.facts.some((f) => f.key === 'actions'))
+    variante.facts.unshift({ key: 'actions', value: [], scope: {}, state: 'known', review: 'unreviewed', source_refs: [pruefung ?? 'ki_pruefung_3.2.7'], coverage: 'complete' } as never);
 
   const evidenz = ((p.evidenz as (Obj & { fmt3?: Obj })[] | undefined) ?? []).map(
     (e) => ({ grad: e.grad, befund: e.befund, geltung: e.geltung, quelle: e.quelle, ...(e.fmt3 ?? {}) }) as unknown as Evidenz3
@@ -194,7 +232,7 @@ export function methodeAusProfil(p: Profil, b: Baustein, _facetten: Facette[] = 
     },
     ...(ki_kuration ? { ki_kuration } : {}),
     ...(abgeloest?.length ? { abgeloeste_merkmale: abgeloest } : {}),
-    ...(aufgenommen && p.alternativnamen?.length ? { suchnamen: [...p.alternativnamen] } : {})
+    ...(kur.suchnamen?.length ? { suchnamen: [...kur.suchnamen] } : {})
   };
 }
 
@@ -206,8 +244,10 @@ export function typisierungAusProfil(p: Profil): Typisierung3 | undefined {
   const zwecke = von('method.purpose').sort((a, b) => Number(a.rang ?? 99) - Number(b.rang ?? 99));
   const ebene = von('method.action_level')[0];
   const belegZweck = zwecke.map((z) => String(z.beleg ?? '')).find((x) => x.startsWith('zweck_quelle:'));
-  const ki = fmt3Kuration(p).ki;
+  const kur = fmt3Kuration(p);
+  const ki = kur.ki;
   const dauer = (ki?.baustein_3_2_2 as { dauer?: { typisch?: number } } | null | undefined)?.dauer?.typisch;
+  const t = kur.typisierung ?? {};
   return {
     kennung: p.kennung,
     name: p.name,
@@ -221,6 +261,8 @@ export function typisierungAusProfil(p: Profil): Typisierung3 | undefined {
     ansatz: null,
     pattern: klasse.wert === 'klasse.geruest',
     probleme: [],
+    // Aus kuration.fmt3.typisierung: Ablaufansatz, Muster, Probleme, Gründe, Nachprüfung, Dauer (Nachtrag aus dem Archiv).
+    ...t,
     review: 'unreviewed',
     status: 'ki_vorschlag',
     quelle: 'ki_typisierung_3.2.9'
@@ -245,13 +287,11 @@ export function fmt3DatenAusProfilen(q: ProfilQuellen): Fmt3Data {
   const profile = [...q.profile].sort((a, b) => (a.kennung < b.kennung ? -1 : a.kennung > b.kennung ? 1 : 0));
   const methoden: Methode3[] = [];
   const typ: Record<string, Typisierung3> = {};
-  // Ziele von Zusammenführungen: die Suche findet sie auch unter den Namen der aufgegangenen Methoden (Alternativnamen).
-  const ziele = new Set(Object.values(q.weiterleitungen));
   for (const p of profile) {
     if (Object.hasOwn(q.weiterleitungen, p.kennung)) throw new Error(`FMT 3: Profil ${p.kennung} steht in weiterleitungen.json`);
     const b = bausteine.get(p.kennung);
     if (!b) throw new Error(`FMT 3: Baustein ${p.kennung} zum Profil fehlt (node scripts/fmt4/projektion.mjs)`);
-    methoden.push(methodeAusProfil(p, b, q.facetten, ziele.has(p.kennung)));
+    methoden.push(methodeAusProfil(p, b, q.facetten));
     const t = typisierungAusProfil(p);
     if (t) typ[p.kennung] = t;
   }

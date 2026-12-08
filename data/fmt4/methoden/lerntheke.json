@@ -815,6 +815,38 @@
         "variantennamen_2_1": [
           "Digitale Lerntheke (Padlet / Lernplattform)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [
+            "Lernhandlung act.plan",
+            "wählbarer Lernweg (F10)"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernhandlung act.recall",
+            "Lernstand state.procedure_fluent"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": "ansatz.wahl",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Material zur Wahl",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Baugleich mit dem offenen Stationenlernen (Gerüst): bereitgestelltes Aufgabenangebot nach Wahl oder Diagnose, die Bearbeitung wird durch die jeweiligen Aufgaben und Übungsmethoden gefüllt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.organisation",
+              "zweck.uebung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

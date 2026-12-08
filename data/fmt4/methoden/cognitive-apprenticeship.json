@@ -881,6 +881,40 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch"
+          ],
+          "zweck.uebung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 240,
+        "ansatz": "ansatz.angeleitet",
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Stufenmodell vom Vormachen über gestütztes Üben zum selbstständigen Tun, dessen Stufen mit anderen Methoden gefüllt werden (analog direkte Instruktion); Kern ist Modellieren und gestütztes Üben, nicht Erarbeitung.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.reflexion",
+              "zweck.darbietung"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

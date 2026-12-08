@@ -966,6 +966,20 @@
           "Szenische Interpretation von Musiktheater mit Singhaltungen und Musik zur Einfühlung",
           "Kurzform in einer Doppelstunde mit Rollenkarte, einem Standbild und Auswertung am Text"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Ziel ist das Erschließen und Deuten eines Textes (Erarbeitung), der Weg dorthin ist szenisches Spiel in Rollen (Erfahrung); eine Übertragung auf andere Fälle ist nicht beschrieben."
+          ],
+          "zweck.erfahrung": [
+            "Ziel ist das Erschließen und Deuten eines Textes (Erarbeitung), der Weg dorthin ist szenisches Spiel in Rollen (Erfahrung); eine Übertragung auf andere Fälle ist nicht beschrieben."
+          ]
+        },
+        "dauer_typisch_min": 180,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

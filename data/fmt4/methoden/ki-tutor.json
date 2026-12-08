@@ -824,6 +824,51 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernhandlung act.recall",
+            "Lernstand state.procedure_fluent"
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Dialogische Einzelübung mit gestuften Hinweisen; Diskurs (Standpunkte austauschen und abwägen) ist nur Namenstreffer auf Dialog/sokratisch.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.diskurs",
+              "zweck.uebung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "bedingungen": [
+          {
+            "id": "ki-tutor:gruppe-max",
+            "key": "participants",
+            "operator": "le",
+            "expected": 10000,
+            "force": "hard",
+            "scope": {},
+            "subject": "context",
+            "source_refs": [
+              "repo:ki-tutor.json"
+            ]
+          }
+        ]
       }
     }
   },

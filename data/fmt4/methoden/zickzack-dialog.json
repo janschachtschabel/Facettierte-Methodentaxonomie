@@ -702,6 +702,18 @@
         "variantennamen_2_1": [
           "Mehrere parallele Kleinketten (je 6–8 Personen) bei großen Klassen, damit niemand lange warten muss"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernstand state.knowledge_consolidated"
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

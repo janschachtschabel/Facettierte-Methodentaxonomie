@@ -797,6 +797,19 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [],
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Gesprächstechnik"
       }
     }
   },

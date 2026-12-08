@@ -657,6 +657,22 @@
         "variantennamen_2_1": [
           "Wochenplanungsbogen über mehrere Stunden"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [
+            "Lernhandlung act.plan"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust"
+          ]
+        },
+        "dauer_typisch_min": 10,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Ziele setzen und planen"
       }
     }
   },

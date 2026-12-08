@@ -877,6 +877,22 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Name: planspiel"
+          ],
+          "zweck.diskurs": [
+            "Lernhandlung act.judge",
+            "Lernhandlung act.justify"
+          ]
+        },
+        "dauer_typisch_min": 360,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Simulation politischer Verfahren"
       }
     }
   },

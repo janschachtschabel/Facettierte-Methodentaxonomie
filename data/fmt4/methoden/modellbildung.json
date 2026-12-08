@@ -860,6 +860,20 @@
           "Gegenständliches Modell bauen statt zeichnen",
           "Computergestützte Modellbildung mit einem Simulationswerkzeug"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernende erschließen eine Erklärung selbst, indem sie ein Modell bilden, und wenden es an, wenn sie Vorhersagen ableiten und prüfen; Kleingruppe ist nur Sozialform."
+          ],
+          "zweck.anwendung": [
+            "Lernende erschließen eine Erklärung selbst, indem sie ein Modell bilden, und wenden es an, wenn sie Vorhersagen ableiten und prüfen; Kleingruppe ist nur Sozialform."
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

@@ -908,6 +908,43 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown",
+            "Name: projekt"
+          ],
+          "zweck.organisation": [
+            "Lernhandlung act.plan"
+          ],
+          "zweck.kooperation": [
+            "Lernhandlung act.negotiate",
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 540,
+        "ansatz": "ansatz.projekt",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Projektarbeit mit Organisation in Sprints",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Sprint-Rahmen aus Zielklärung, Board, Stand-up, Review und Retrospektive; die eigentliche Projektarbeit im Sprint wird mit anderen Methoden gefüllt, analog zur Projektmethode ein Gerüst.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.organisation",
+              "zweck.kooperation"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

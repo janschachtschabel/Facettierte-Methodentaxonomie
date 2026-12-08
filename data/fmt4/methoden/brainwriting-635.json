@@ -729,6 +729,21 @@
         "variantennamen_2_1": [
           "Methode 4-3-3 für kürzere Unterrichtsphasen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ],
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Kreativtechnik zur Ideenfindung"
       }
     }
   },

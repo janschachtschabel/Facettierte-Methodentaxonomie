@@ -906,6 +906,60 @@
           }
         ],
         "rahmen": "rahmen:experiment"
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernhandlung act.investigate",
+            "Lernhandlung act.observe",
+            "Name: experiment"
+          ],
+          "zweck.erarbeitung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Hypothesengeleitetes Experimentieren mit Rückbezug auf das Fachkonzept ist Erarbeitung; Kleingruppe ist hier nur Sozialform, keine kooperative Struktur.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erfahrung",
+              "zweck.anwendung",
+              "zweck.kooperation"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "bedingungen": [
+          {
+            "id": "experiment:sicherheit",
+            "key": "safety_cleared",
+            "operator": "eq",
+            "expected": true,
+            "force": "hard",
+            "scope": {},
+            "subject": "context",
+            "source_refs": [
+              "repo:experiment.json"
+            ]
+          }
+        ]
       }
     }
   },

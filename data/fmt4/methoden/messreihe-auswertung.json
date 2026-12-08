@@ -849,6 +849,20 @@
           "Klassenmessreihe: alle Gruppen tragen Werte in eine gemeinsame Tabelle ein und vergleichen die Streuung",
           "Auswertung vorgegebener Messdaten ohne eigene Messung"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernende messen selbst und erschließen aus den eigenen Daten einen Zusammenhang; die Kleingruppe ist nur Sozialform, keine kooperative Struktur."
+          ],
+          "zweck.erarbeitung": [
+            "Lernende messen selbst und erschließen aus den eigenen Daten einen Zusammenhang; die Kleingruppe ist nur Sozialform, keine kooperative Struktur."
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

@@ -883,6 +883,29 @@
         "variantennamen_2_1": [
           "Analog mit farbigen A/B/C/D-Karten statt digitalem Clicker"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Lernhandlung act.judge",
+            "Lernhandlung act.justify"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed",
+            "Lernstand state.misconceptions_visible",
+            "Name: quiz"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.explain"
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Konzeptfragen, Abstimmung, Diskussion"
       }
     }
   },

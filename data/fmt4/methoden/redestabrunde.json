@@ -716,6 +716,22 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Lernhandlung act.negotiate"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Gesprächsrunde"
       }
     }
   },

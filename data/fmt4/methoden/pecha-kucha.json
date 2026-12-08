@@ -803,6 +803,21 @@
           "Pecha Kucha Light (10 Folien à 20 Sekunden)",
           "Analoges Bilder-Timing mit gedruckten Großkarten"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Name: vortrag"
+          ],
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Kurzpräsentation gestalten"
       }
     }
   },

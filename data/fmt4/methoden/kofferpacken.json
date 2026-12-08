@@ -698,6 +698,23 @@
           "Mit Gesten oder Gegenständen (enaktive Merkhilfen für Primarstufe und DaZ)",
           "Grammatik-Kofferpacken (z. B. mit Artikel- und Akkusativtraining)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.recall",
+            "Lernstand state.knowledge_consolidated",
+            "Name: wiederhol"
+          ],
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 12,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

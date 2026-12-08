@@ -850,6 +850,36 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernhandlung act.observe",
+            "Name: rollenspiel"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Im Spontanspiel wird nichts Neues selbst erschlossen; Erarbeitung war nur Auffangzweck, es tragen szenisches Spiel und das Ausgestalten einer Situation.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erfahrung",
+              "zweck.erarbeitung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

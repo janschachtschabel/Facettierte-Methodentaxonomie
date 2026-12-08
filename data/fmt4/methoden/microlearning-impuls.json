@@ -698,6 +698,36 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernhandlung act.recall"
+          ]
+        },
+        "dauer_typisch_min": 8,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Kern ist der kompakte Erklärimpuls zu einem Konzept (Kurzvortrag und Impuls); die ein bis zwei Kontrollfragen sichern nur, die Reihenfolge war vertauscht.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.uebung",
+              "zweck.darbietung"
+            ],
+            "ebene": "ebene.aufgabe",
+            "ansatz": null
+          }
+        }
       }
     }
   },

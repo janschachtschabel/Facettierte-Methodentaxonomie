@@ -899,6 +899,20 @@
           "Maschinen- oder Werkzeugführerschein in Werkstatt und Technikunterricht",
           "Stufenmodell mit Erweiterung in höheren Jahrgängen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Kern ist das Einüben sicherer Handgriffe bis zur Beherrschung (Übung); die praktische Prüfung erhebt und bescheinigt den Stand (Lernstand)."
+          ],
+          "zweck.lernstand": [
+            "Kern ist das Einüben sicherer Handgriffe bis zur Beherrschung (Übung); die praktische Prüfung erhebt und bescheinigt den Stand (Lernstand)."
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

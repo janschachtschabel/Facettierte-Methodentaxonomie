@@ -740,6 +740,47 @@
           "Partnerpuzzle",
           "Jigsaw II mit Einzeltest und Gruppenwertung"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion erwerb",
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.explain"
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "kooperative Struktur ist die Form"
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "bedingungen": [
+          {
+            "id": "gruppenpuzzle:lesen",
+            "key": "supports_reading",
+            "operator": "eq",
+            "expected": true,
+            "force": "hard",
+            "scope": {},
+            "subject": "context",
+            "source_refs": [
+              "repo:gruppenpuzzle.json"
+            ]
+          }
+        ],
+        "fakten": {
+          "methods": [
+            "struktur:expertengruppen"
+          ]
+        }
       }
     }
   },

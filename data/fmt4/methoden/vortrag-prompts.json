@@ -669,6 +669,24 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch",
+            "Name: vortrag"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion erwerb",
+            "Lernfunktion verstehen",
+            "Lernhandlung act.explain"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

@@ -773,6 +773,17 @@
           "Kooperative Fassung: die Gruppe spielt gemeinsam gegen die Zeit statt gegeneinander",
           "Kettendomino mit der ganzen Klasse („Ich habe …, wer hat …?“)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Die Spielzüge verlangen das Abrufen und Einüben bekannten Stoffs; das Spiel ist Einkleidung, keine Erfahrung eines Sachverhalts, und die Gruppe ist nur Sozialform, keine kooperative Struktur."
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

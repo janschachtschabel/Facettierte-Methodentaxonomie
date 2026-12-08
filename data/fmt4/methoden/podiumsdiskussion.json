@@ -769,6 +769,33 @@
         "variantennamen_2_1": [
           "Mit realen externen Gästen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Lernhandlung act.ask",
+            "Lernhandlung act.judge",
+            "Name: debatte"
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Reine Diskussionsform mit Perspektivwechsel; Anwendung ist nicht gedeckt, Erarbeitung beträfe nur die Vorbereitung.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.diskurs",
+              "zweck.anwendung",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

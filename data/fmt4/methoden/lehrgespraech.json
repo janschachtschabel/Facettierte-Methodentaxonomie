@@ -680,6 +680,35 @@
         "variantennamen_2_1": [
           "Kombination mit kurzer Murmelphase vor dem Aufrufen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion erwerb",
+            "Lernfunktion verstehen",
+            "Lernhandlung act.compare",
+            "Lernhandlung act.describe"
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Fragend-entwickelndes Gespräch ist wörtlich ein Teilzweck von Kommunikation und Diskurs; der Oberzweck fehlte.; Abgleich: Das fragend-entwickelnde Gespräch ist im Vokabular Teilzweck von Kommunikation und Diskurs; baugleich mit Erotematik und Sokratischem Gespräch, dort Hauptzweck Diskurs.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

@@ -811,6 +811,37 @@
           "Persönliche Lern-SWOT zur Prüfungsvorbereitung",
           "Einsatz in Politik, Wirtschaft, Geographie und BNE"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.compare"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Analyseraster wie Kraftfeldanalyse, CATWOE, Relevanzbaum, Ishikawa und Papiercomputer, die alle Erarbeitung (Analysieren) als Hauptzweck führen.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

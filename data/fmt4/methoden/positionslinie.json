@@ -755,6 +755,33 @@
         "variantennamen_2_1": [
           "Wiederholung am Ende der Stunde zur Sichtbarmachung von Meinungsänderungen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Standpunkte beziehen, erläutern und mit dem Gegenpol austauschen ist Diskurs; dieser Zweck fehlte.; Abgleich: Baugleich mit Vier-Ecken-Methode und Ampelspiel (räumliche Positionierung zu einer These mit Begründung), dort Hauptzweck Diskurs.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.einstieg"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

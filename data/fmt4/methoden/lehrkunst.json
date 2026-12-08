@@ -743,6 +743,36 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.compare",
+            "Lernhandlung act.explain"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 540,
+        "ansatz": "ansatz.entdeckend",
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Allgemein beschrieben ist Lehrkunst ein Einheitengerüst (Phänomen – eigene Deutungen – Rekonstruktion – Transfer), dessen Phasen mit anderen Methoden gefüllt werden; Ansatz entdeckend.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

@@ -701,6 +701,20 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.orientierung": [
+            "Lernfunktion erwerb",
+            "Lernfunktion orientierung",
+            "Lernhandlung act.read"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Lesen als Rezeption"
       }
     }
   },

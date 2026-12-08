@@ -784,6 +784,20 @@
           "Messinterface mit externen Sensoren als Demonstration im Plenum",
           "Messung außerhalb des Unterrichtsraums, etwa im Aufzug oder auf dem Sportplatz"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernende messen selbst an einem realen Vorgang (Erfahrung) und erschließen aus den Daten einen fachlichen Zusammenhang (Erarbeitung); die Arbeit im Team ist nur Sozialform."
+          ],
+          "zweck.erarbeitung": [
+            "Lernende messen selbst an einem realen Vorgang (Erfahrung) und erschließen aus den Daten einen fachlichen Zusammenhang (Erarbeitung); die Arbeit im Team ist nur Sozialform."
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

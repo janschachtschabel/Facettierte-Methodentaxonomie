@@ -794,6 +794,25 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernstand state.learning_reflected",
+            "Name: lerntagebuch"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Name: fall"
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Reflexion von Praxis"
       }
     }
   },

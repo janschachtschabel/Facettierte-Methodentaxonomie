@@ -839,6 +839,26 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Name: vortrag"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernhandlung act.plan"
+          ],
+          "zweck.lernstand": [
+            "Lernhandlung act.give_feedback",
+            "Zweck Bewertung (Kuration 3.2.6)"
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

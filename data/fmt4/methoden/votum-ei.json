@@ -710,6 +710,24 @@
           "Individuelles Mini-Votum-Ei auf dem Arbeitsblatt als persönlicher Selbstcheck",
           "Zwei Farben für Start- und Endstand einer Unterrichtsreihe"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.give_feedback",
+            "Lernstand state.learning_reflected",
+            "Name: feedback"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernhandlung act.give_feedback"
+          ]
+        },
+        "dauer_typisch_min": 8,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

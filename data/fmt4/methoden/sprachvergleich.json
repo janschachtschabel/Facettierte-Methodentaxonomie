@@ -596,6 +596,19 @@
         "variantennamen_2_1": [
           "Vergleich mit einer gemeinsam gelernten Fremdsprache, wenn keine Herkunftssprachen eingebracht werden"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.compare",
+            "Lernhandlung act.describe"
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

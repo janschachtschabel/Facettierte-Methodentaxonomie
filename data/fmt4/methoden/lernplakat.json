@@ -784,6 +784,26 @@
         "variantennamen_2_1": [
           "Wissenschaftliche Poster-Session (Sek II / Hochschule)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ],
+          "zweck.darbietung": [
+            "Lernhandlung act.listen_watch",
+            "Name: vortrag"
+          ],
+          "zweck.kooperation": [
+            "Lernhandlung act.negotiate",
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Plakat gestalten und vorstellen"
       }
     }
   },

@@ -1221,7 +1221,24 @@
           }
         ],
         "rahmen": null
-      }
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.create",
+            "Name: brainstorm"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
+      },
+      "suchnamen": [
+        "Kopfstandmethode (Umkehrtechnik)",
+        "Umkehrmethode",
+        "Flip-Flop-Technik"
+      ]
     }
   },
   "provenienz": {

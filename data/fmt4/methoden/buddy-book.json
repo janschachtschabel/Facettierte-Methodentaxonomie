@@ -853,6 +853,38 @@
           "Vorgedruckte Seitenüberschriften als Scaffolding für Basisgruppen",
           "Fächerübergreifendes Formel- oder Vokabel-Buddy-Book zur Prüfungsvorbereitung"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernstand state.knowledge_consolidated"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.compare",
+            "Lernhandlung act.describe"
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Verdichten bekannter Kernkonzepte zu einem Lern- und Nachschlageheft ist Sicherung und Festigung; Reflexion des eigenen Lernens findet nicht statt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.uebung",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

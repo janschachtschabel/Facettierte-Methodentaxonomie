@@ -824,6 +824,25 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.describe",
+            "Lernstand state.problem_explored"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 40,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

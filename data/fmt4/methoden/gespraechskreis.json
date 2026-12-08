@@ -658,6 +658,23 @@
           "Abschlusskreis mit Rückblick auf Gelungenes und Schwieriges",
           "Erzählkreis am Montag mit begrenzter Zahl an Erzählkindern"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.einstieg": [
+            "Hauptzweck ist Ankommen und Lernklima zu Tagesbeginn (Einstieg); als Routine mit Tagesplanung dient der Kreis der Lernorganisation, als Abschlusskreis dem Rückblick (Reflexion)."
+          ],
+          "zweck.organisation": [
+            "Hauptzweck ist Ankommen und Lernklima zu Tagesbeginn (Einstieg); als Routine mit Tagesplanung dient der Kreis der Lernorganisation, als Abschlusskreis dem Rückblick (Reflexion)."
+          ],
+          "zweck.reflexion": [
+            "Hauptzweck ist Ankommen und Lernklima zu Tagesbeginn (Einstieg); als Routine mit Tagesplanung dient der Kreis der Lernorganisation, als Abschlusskreis dem Rückblick (Reflexion)."
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

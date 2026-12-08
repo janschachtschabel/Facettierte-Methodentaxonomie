@@ -883,6 +883,24 @@
         "variantennamen_2_1": [
           "Mini-WebQuest für eine Doppelstunde"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.analyse"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 270,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "angeleitete Recherche"
       }
     }
   },

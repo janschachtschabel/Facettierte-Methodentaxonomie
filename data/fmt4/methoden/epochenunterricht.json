@@ -760,6 +760,33 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [],
+          "zweck.erarbeitung": [
+            "Lernfunktion erwerb",
+            "Lernfunktion verstehen"
+          ]
+        },
+        "dauer_typisch_min": 1800,
+        "ansatz": "ansatz.angeleitet",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Organisationsform der Zeit",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Zeitliche Organisationsform aus Einführung, täglichen Arbeitsphasen, Rückblicken und Abschluss; die Arbeitsphasen werden erst mit anderen Methoden gefüllt. Der Ansatz ist nur die nächstliegende Zuordnung, keiner der elf passt genau.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.organisation",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

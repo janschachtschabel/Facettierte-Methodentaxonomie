@@ -763,6 +763,36 @@
         "variantennamen_2_1": [
           "Mit leeren Blankokarten für eigene Ergänzungen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.orientierung": [
+            "Name: advance organizer"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.compare"
+          ]
+        },
+        "dauer_typisch_min": 40,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Begriffe ordnen und Beziehungen begründen trägt Orientierung und Begriffsbildung; eine Lernstandserhebung oder Beurteilung ist in den Schritten nicht angelegt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.orientierung",
+              "zweck.erarbeitung",
+              "zweck.lernstand"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

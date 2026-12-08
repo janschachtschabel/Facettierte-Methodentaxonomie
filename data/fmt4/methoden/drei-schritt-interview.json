@@ -880,7 +880,40 @@
           }
         ],
         "rahmen": null
-      }
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Strukturierter Austausch zu zweit mit Wiedergabe der Partnersicht; neue Inhalte werden dabei nicht erschlossen, Erarbeitung war Auffangzweck.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.kooperation",
+              "zweck.einstieg",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
+      },
+      "suchnamen": [
+        "Partnerinterview",
+        "Wechselseitiges Interview"
+      ]
     },
     "partnerinterview": {
       "merkmale_der_aufgegangenen_methode": [

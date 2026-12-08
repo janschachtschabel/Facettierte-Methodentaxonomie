@@ -840,6 +840,20 @@
           "Kleingruppen befragen verschiedene Personen außerhalb der Schule und vergleichen die Ergebnisse",
           "Arbeit mit aufgezeichneten Zeitzeugeninterviews, wenn keine Zeitzeugen mehr befragt werden können"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernende erschließen neue Inhalte durch eigenes Erheben und Auswerten (Erarbeitung) in der Begegnung mit einer realen Person (Erfahrung); die Vorbereitungsgruppen sind nur Sozialform, keine kooperative Struktur."
+          ],
+          "zweck.erfahrung": [
+            "Lernende erschließen neue Inhalte durch eigenes Erheben und Auswerten (Erarbeitung) in der Begegnung mit einer realen Person (Erfahrung); die Vorbereitungsgruppen sind nur Sozialform, keine kooperative Struktur."
+          ]
+        },
+        "dauer_typisch_min": 135,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

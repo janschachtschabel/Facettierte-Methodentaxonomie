@@ -850,6 +850,39 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.investigate"
+          ],
+          "zweck.gestaltung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 600,
+        "ansatz": "ansatz.projekt",
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Themenneutrale Rahmenerzählung über eine ganze Reihe, deren Erarbeitungsphasen mit anderen Methoden gefüllt werden; Einstieg kann nicht Hauptzweck einer Einheit sein, das Entwickeln und Visualisieren von Schauplatz und Figuren ist Gestaltung.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.einstieg",
+              "zweck.erarbeitung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

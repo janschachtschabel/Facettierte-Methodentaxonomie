@@ -882,6 +882,39 @@
         "variantennamen_2_1": [
           "Fokussierte Textlupe auf genau zwei Kriterien (z. B. Argumentationslogik + Übergänge)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.give_feedback",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected",
+            "Name: feedback"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernhandlung act.give_feedback",
+            "Lernstand state.learning_diagnosed"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "fakten": {
+          "methods": [
+            "funktion:anwendung"
+          ]
+        }
       }
     }
   },

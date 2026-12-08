@@ -815,6 +815,35 @@
           "Digitale Wörterwiese auf einer kollaborativen Pinnwand oder als Wortwolke",
           "Mehrsprachige Wörterwiese mit Erstsprachen-Brücken"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ],
+          "zweck.orientierung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Wortschatz sammeln",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Die Wörterwiese aktiviert Vorwissen und entlastet die folgende Phase sprachlich vor (Begriffe ordnen, sichtbare Sprachhilfe); geübt oder gefestigt wird dabei nichts.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.einstieg",
+              "zweck.uebung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

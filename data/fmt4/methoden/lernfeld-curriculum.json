@@ -847,6 +847,37 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.organisation": [
+            "Lernhandlung act.plan"
+          ]
+        },
+        "dauer_typisch_min": 1800,
+        "ansatz": "ansatz.problem",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Lernfeld als Organisationsrahmen",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Modulrahmen aus Lernsituation, Planung, bedarfsorientierter Erarbeitung und Diagnose; die Kernphasen werden mit anderen Methoden gefüllt, die Lernsituation steuert die Arbeit (problemlösend).; Abgleich: Name und Beschreibung nennen ausdrücklich ein Modul; ein Lernfeld umfasst ein ganzes Modul, nicht eine Reihe. Gleich wie die anderen Kursformate (MOOC, Schülerfirma).",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.organisation"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

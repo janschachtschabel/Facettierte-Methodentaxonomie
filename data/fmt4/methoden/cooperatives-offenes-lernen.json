@@ -813,6 +813,39 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [
+            "Lernhandlung act.plan",
+            "wählbarer Lernweg (F10)"
+          ],
+          "zweck.kooperation": [],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 900,
+        "ansatz": "ansatz.selbstreguliert",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Organisationsform offenen Lernens",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Arbeitskonzept aus Assignment, frei geplanter Arbeitszeit und Feedbackschleifen; die Arbeitsphase selbst wird mit anderen Methoden gefüllt, Planen und Reflektieren liegen bei den Lernenden.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.organisation",
+              "zweck.kooperation",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

@@ -735,6 +735,25 @@
           "Nur mit Stimme und Bodypercussion, ohne Instrumente",
           "Als Bläser- oder Streicherklasse über ein oder mehrere Schuljahre"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.perform_artistic"
+          ],
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernstand state.procedure_fluent"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "künstlerisch gemeinsam ausführen"
       }
     }
   },

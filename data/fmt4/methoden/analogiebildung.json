@@ -700,6 +700,17 @@
           "Vorgegebene Analogie prüfen: Die Lehrkraft liefert das Bild (z. B. Wasserkreislauf für den Stromkreis), die Lernenden ordnen zu und suchen die Grenzen",
           "Zwei Analogien zum selben Sachverhalt vergleichen und ihre jeweiligen Stärken benennen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Die Analogie dient der Begriffsbildung an neuem Stoff; Ideenfindung wie bei der Synektik oder Übung sind in den Schritten nicht angelegt."
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

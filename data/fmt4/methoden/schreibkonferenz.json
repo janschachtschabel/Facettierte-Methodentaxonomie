@@ -862,6 +862,24 @@
           "Fokussierte Schreibkonferenz mit arbeitsteiligen Prüfrollen (Inhalt, Struktur, Sprache)",
           "Asynchrone digitale Schreibkonferenz über Kommentarfunktion"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.give_feedback",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernstand state.knowledge_consolidated"
+          ]
+        },
+        "dauer_typisch_min": 40,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

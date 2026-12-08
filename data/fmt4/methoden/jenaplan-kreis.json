@@ -812,6 +812,34 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.give_feedback",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 450,
+        "ansatz": "ansatz.selbstreguliert",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Rhythmisierung des Schulalltags",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Wochen- und Tagesrhythmus aus Gespräch, Arbeit, Spiel und Feier ist ein reines Rahmenformat; die Arbeitsphase wird mit anderen Methoden gefüllt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.organisation",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

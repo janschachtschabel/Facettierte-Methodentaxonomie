@@ -721,6 +721,36 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernstand state.procedure_fluent"
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": "ansatz.angeleitet",
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Phasenfolge Ich – Wir – Ihr – Du ist baugleich zur Direkten Instruktion ein Gerüst; die Wir-, Ihr- und Du-Phase werden mit anderen Methoden gefüllt.; Abgleich: Gleiche Bauform wie Direkte Instruktion, Cognitive Apprenticeship und Vier-Stufen-Methode (vom Vormachen zum selbstständigen Tun); dort überall Darbietung vor Übung.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.uebung",
+              "zweck.darbietung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

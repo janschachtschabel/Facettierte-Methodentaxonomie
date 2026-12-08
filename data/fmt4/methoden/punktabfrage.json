@@ -643,6 +643,17 @@
           "Verdeckte Abfrage: Tafel umdrehen oder Punkte erst auf Zuruf gleichzeitig kleben",
           "Digitale Punktvergabe auf einem geteilten Board"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [
+            "Die Abfrage dient der Auswahl und Priorisierung dessen, woran die Gruppe weiterarbeitet (Wahl und Vereinbarung); ein Lernstand wird nicht erhoben."
+          ]
+        },
+        "dauer_typisch_min": 10,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

@@ -660,6 +660,25 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.investigate"
+          ],
+          "zweck.orientierung": [
+            "Lernfunktion erwerb",
+            "Lernfunktion orientierung",
+            "Lernhandlung act.read"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Recherche"
       }
     }
   },

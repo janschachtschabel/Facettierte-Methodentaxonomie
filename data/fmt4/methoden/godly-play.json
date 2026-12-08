@@ -877,6 +877,36 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.diskurs": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.gestaltung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 55,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Erzählung der Lehrkraft, Ergründungsgespräch und kreative Antwortphase; Reflexion meint hier inhaltliches Nachsinnen, nicht das eigene Lernen, Erarbeitung war Auffangzweck.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

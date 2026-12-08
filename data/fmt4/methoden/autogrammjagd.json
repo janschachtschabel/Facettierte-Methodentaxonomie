@@ -677,6 +677,21 @@
           "Fachliche Wiederholungs-Autogrammjagd vor Klassenarbeiten",
           "Kennenlern-Autogrammjagd zu Kursbeginn"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

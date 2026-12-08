@@ -815,6 +815,23 @@
           "Mehrere Kleingruppen entwickeln je eine Szene; das Forum wählt eine für die Bearbeitung aus",
           "Zuschauende schlagen Lösungen nur vor, die Spielenden setzen sie um (Vorstufe bei großer Spielscheu)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Szenisches Erproben von Handlungsweisen in einer gespielten Konfliktsituation trägt Erfahrung und Anwendung; das Forum wägt die Versuche gemeinsam ab (Diskurs), neue Inhalte werden nicht erschlossen."
+          ],
+          "zweck.anwendung": [
+            "Szenisches Erproben von Handlungsweisen in einer gespielten Konfliktsituation trägt Erfahrung und Anwendung; das Forum wägt die Versuche gemeinsam ab (Diskurs), neue Inhalte werden nicht erschlossen."
+          ],
+          "zweck.diskurs": [
+            "Szenisches Erproben von Handlungsweisen in einer gespielten Konfliktsituation trägt Erfahrung und Anwendung; das Forum wägt die Versuche gemeinsam ab (Diskurs), neue Inhalte werden nicht erschlossen."
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

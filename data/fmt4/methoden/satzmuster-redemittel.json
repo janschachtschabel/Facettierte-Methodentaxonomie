@@ -642,6 +642,32 @@
         "variantennamen_2_1": [
           "Redemittel in zwei Stufen für unterschiedliche Sprachstände"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.orientierung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Vorgegebene Redemittel sind eine Strukturhilfe, mit der Sprachhandlungen bis zum freien Formulieren eingeübt werden; Lernende erschließen dabei nichts Neues.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

@@ -781,6 +781,38 @@
           "Peer-Beobachterrolle in Gruppenphasen",
           "Fokusbeobachtung ausgewählter Schülergruppen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernhandlung act.give_feedback",
+            "Lernstand state.learning_diagnosed"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.give_feedback",
+            "Lernhandlung act.monitor_adjust",
+            "Name: feedback"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Kriteriengeleitetes formatives Beobachten erhebt den Lernstand; die Rückmeldung in der Sicherung ist nachgeordnet, die Reihenfolge war vertauscht.; Abgleich: Prozessbegleitendes Instrument, das während einer Arbeitsphase eingesetzt wird; gleich eingestuft wie die anderen prozessbegleitenden Instrumente (Kanban-Lernboard, Glossar), die nach dem Einsatz je Termin als Phase geführt sind.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.reflexion",
+              "zweck.lernstand"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

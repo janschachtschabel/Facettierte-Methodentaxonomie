@@ -699,6 +699,20 @@
           "Als Hausexperiment mit Material aus dem Haushalt",
           "Mit schriftlicher Vorhersage vorab (dann VBE)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.einstieg": [
+            "Das kurze Phänomen weckt Interesse und wirft eine Frage auf; Beschreiben und Erklärungsversuche sind der Beginn der Erarbeitung, eigenes Experimentieren der Lernenden ist nur eine Variante."
+          ],
+          "zweck.erarbeitung": [
+            "Das kurze Phänomen weckt Interesse und wirft eine Frage auf; Beschreiben und Erklärungsversuche sind der Beginn der Erarbeitung, eigenes Experimentieren der Lernenden ist nur eine Variante."
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

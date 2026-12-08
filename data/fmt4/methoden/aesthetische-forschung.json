@@ -873,6 +873,40 @@
         "variantennamen_2_1": [
           "In der Gruppe zu einer gemeinsamen Frage"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ],
+          "zweck.erfahrung": [
+            "Lernhandlung act.investigate"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.monitor_adjust",
+            "Lernstand state.learning_reflected"
+          ]
+        },
+        "dauer_typisch_min": 900,
+        "ansatz": "ansatz.entdeckend",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "künstlerisch-forschende Gestaltung",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Mehrwöchiges Rahmenformat zu einer eigenen Forschungsfrage; die Arbeitstermine werden erst mit frei gewählten künstlerischen und wissenschaftlichen Verfahren gefüllt, also Gerüst (forschend).",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.gestaltung",
+              "zweck.erfahrung",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

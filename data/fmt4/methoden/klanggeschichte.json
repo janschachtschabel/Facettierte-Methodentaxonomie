@@ -902,6 +902,20 @@
           "Die Geschichte wird ohne Erzähltext nur mit Klängen gespielt, die Zuhörenden erraten den Ablauf",
           "Aufnahme als Hörspiel"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Kern ist das Erfinden und Inszenieren einer Klanggestaltung (Gestaltung), getragen vom gemeinsamen Musizieren und Spielen (Erfahrung); die Gruppenphase ist nur Sozialform, keine kooperative Struktur."
+          ],
+          "zweck.erfahrung": [
+            "Kern ist das Erfinden und Inszenieren einer Klanggestaltung (Gestaltung), getragen vom gemeinsamen Musizieren und Spielen (Erfahrung); die Gruppenphase ist nur Sozialform, keine kooperative Struktur."
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

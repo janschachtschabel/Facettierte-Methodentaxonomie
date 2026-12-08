@@ -794,6 +794,38 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernhandlung act.give_feedback",
+            "Lernstand state.learning_diagnosed",
+            "Zweck Bewertung (Kuration 3.2.6)"
+          ],
+          "zweck.reflexion": [
+            "Lernhandlung act.give_feedback",
+            "Name: feedback"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Darbietung stammt nur aus dem Namenstreffer Vorführung; Lernende zeigen Geübtes und erhalten kriteriengeleitete Peer-Rückmeldung, es wird nichts instruiert.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.lernstand",
+              "zweck.reflexion",
+              "zweck.darbietung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

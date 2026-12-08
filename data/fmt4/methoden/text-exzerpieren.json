@@ -837,6 +837,25 @@
           "Farbcodierung (z. B. Gelb = Hauptaussage, Blau = Beispiel, Rot = unklar)",
           "Mit Satzstartern für sprachsensible Lerngruppen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.orientierung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.read",
+            "Name: advance organizer"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion erwerb",
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.compare"
+          ]
+        },
+        "dauer_typisch_min": 40,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

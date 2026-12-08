@@ -1046,7 +1046,36 @@
           }
         ],
         "rahmen": null
-      }
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernhandlung act.investigate",
+            "Lernhandlung act.observe",
+            "Name: planspiel",
+            "Name: experiment"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.describe"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
+      },
+      "suchnamen": [
+        "Interaktive Computersimulation / Virtuelles Labor",
+        "Virtuelles Labor",
+        "PhET-Simulation",
+        "Modell-Exploration"
+      ]
     },
     "simulationsspiel-digital": {
       "merkmale_der_aufgegangenen_methode": [

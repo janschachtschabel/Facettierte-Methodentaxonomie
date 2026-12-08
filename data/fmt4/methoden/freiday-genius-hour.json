@@ -816,6 +816,38 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown",
+            "Name: projekt"
+          ],
+          "zweck.organisation": [
+            "Lernhandlung act.plan"
+          ]
+        },
+        "dauer_typisch_min": 1200,
+        "ansatz": "ansatz.projekt",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "freie Projektzeit",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Selbstbestimmte Projektzeit gibt nur den Rahmen vor, die Arbeitsphasen werden mit anderen Methoden gefüllt; analog zur Projektmethode ein Gerüst.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.organisation"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

@@ -929,6 +929,40 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [],
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernhandlung act.recall",
+            "Lernstand state.knowledge_consolidated"
+          ]
+        },
+        "dauer_typisch_min": 1800,
+        "ansatz": "ansatz.flexibel",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Kursformat",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Kursformat aus Wochenmodulen, deren Inputs, Quizze, Foren und Peer-Aufgaben mit anderen Methoden gefüllt werden, also Gerüst (zeitlich und örtlich flexibel); ein ganzer Kurs ist Ebene Modul.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.organisation",
+              "zweck.darbietung",
+              "zweck.uebung"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

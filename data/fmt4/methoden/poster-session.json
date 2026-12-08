@@ -864,6 +864,38 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.darbietung": [
+            "Name: vortrag"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Lernende gestalten und verteidigen ein Produkt (Produktaufgabe, Medienproduktion); Darbietung war nur Namenstreffer und ist nachrangig.; Abgleich: Baugleich mit Lernplakat und Posterpräsentation (Poster gestalten und im Kurzvortrag vertreten); Hauptzweck und Reihenfolge angeglichen.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.darbietung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

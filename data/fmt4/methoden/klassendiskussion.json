@@ -680,6 +680,17 @@
           "Vorgeschaltete Murmelphase, damit alle eine Position mitbringen",
           "Beobachtungsgruppe wertet das Gesprächsverhalten aus"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Reine Diskussionsform: Standpunkte austauschen, begründen und abwägen; Erarbeitung oder Anwendung sind nicht eigens gedeckt."
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

@@ -884,6 +884,42 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.explain",
+            "Lernstand state.problem_explored"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ],
+          "zweck.kooperation": []
+        },
+        "dauer_typisch_min": 270,
+        "ansatz": "ansatz.problem",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Problemfall in der Gruppe",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Dasselbe Verfahren wie Problemorientiertes Lernen (Gerüst, problemlösend); die Selbststudienphase wird mit anderen Methoden gefüllt. Hauptzweck an POL angeglichen.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.erarbeitung",
+              "zweck.kooperation"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

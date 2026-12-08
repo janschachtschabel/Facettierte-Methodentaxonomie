@@ -779,6 +779,42 @@
         "variantennamen_2_1": [
           "Als Teil eines Programms zum sozialen Lernen über ein Schuljahr"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernstand state.procedure_fluent",
+            "Name: wiederhol"
+          ],
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernhandlung act.plan"
+          ]
+        },
+        "dauer_typisch_min": 360,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Kurze, wiederkehrende Einheiten mit Auswertung in der Folgeeinheit verteilen sich über Wochen; das ist kein zusammenhängender Block, sondern eine Reihe.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.uebung",
+              "zweck.darbietung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

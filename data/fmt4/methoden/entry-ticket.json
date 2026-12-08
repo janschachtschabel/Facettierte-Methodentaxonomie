@@ -709,6 +709,37 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed",
+            "Name: quiz"
+          ],
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated",
+            "Name: energizer"
+          ]
+        },
+        "dauer_typisch_min": 7,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Als Eingangsdiagnose benannt, die Vorwissen und Hausaufgabenverständnis prüft; kurzer formativer Check ist der Hauptzweck, analog zum Exit-Ticket.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.einstieg",
+              "zweck.lernstand"
+            ],
+            "ebene": "ebene.aufgabe",
+            "ansatz": null
+          }
+        }
       }
     }
   },

@@ -789,6 +789,34 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [
+            "Lernhandlung act.plan"
+          ],
+          "zweck.diskurs": [
+            "Lernhandlung act.negotiate"
+          ]
+        },
+        "dauer_typisch_min": 360,
+        "ansatz": "ansatz.wahl",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "selbstorganisierte Konferenz",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Baugleich mit Barcamp: Marktplatz und selbstorganisierte Sessions sind ein methodenneutraler Rahmen, die Sessions werden mit anderen Methoden gefüllt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.organisation",
+              "zweck.diskurs"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

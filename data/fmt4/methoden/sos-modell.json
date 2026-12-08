@@ -769,6 +769,20 @@
           "Übertragung auf Mathematik/Naturwissenschaften (Gesetzmäßigkeiten aus Beispielfällen ableiten)",
           "Differenzierte Beispielsätze mit farblichen Hinweisankern für Basisgruppen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion erwerb",
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.compare"
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

@@ -683,6 +683,66 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.compare",
+            "Lernhandlung act.investigate"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion problemloesen",
+            "Name: fall"
+          ]
+        },
+        "dauer_typisch_min": 40,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Erfinden vor der Instruktion ist entdeckende Erarbeitung, kein Übertragen vorhandenen Wissens; Problemlösen bleibt als Nebenzweck.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "bedingungen": [
+          {
+            "id": "erfindungsaufgabe:vorwissen",
+            "key": "prior_knowledge",
+            "operator": "ne",
+            "expected": "none",
+            "force": "soft",
+            "scope": {},
+            "subject": "context",
+            "source_refs": [
+              "repo:erfindungsaufgabe.json"
+            ]
+          },
+          {
+            "id": "erfindungsaufgabe:stufe",
+            "key": "education_context",
+            "operator": "ne",
+            "expected": "primar",
+            "force": "soft",
+            "scope": {},
+            "subject": "context",
+            "source_refs": [
+              "repo:erfindungsaufgabe.json"
+            ]
+          }
+        ]
       }
     }
   },

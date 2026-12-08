@@ -893,6 +893,38 @@
           "Differenzierte Wahlaufgaben nach Lesekompetenz",
           "Kombination mit Buchvorstellung oder Standbild"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.compare"
+          ],
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernhandlung act.give_feedback",
+            "Lernstand state.learning_reflected",
+            "Name: lerntagebuch"
+          ]
+        },
+        "dauer_typisch_min": 120,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Textstellen kommentieren und Figuren analysieren ist Erarbeitung (Analysieren und Interpretieren), keine Reflexion des eigenen Lernens; das Journal läuft über eine ganze Lektüreeinheit, nicht als zusammenhängender Block.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.reflexion",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

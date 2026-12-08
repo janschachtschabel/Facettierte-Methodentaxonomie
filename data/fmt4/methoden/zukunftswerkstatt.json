@@ -916,6 +916,37 @@
         "variantennamen_2_1": [
           "Kompakte Halbtags-Zukunftswerkstatt für Schulentwicklung / BNE"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernhandlung act.plan",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 600,
+        "ansatz": "ansatz.projekt",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Kritik, Fantasie, Umsetzung",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Dreiphasiges Großformat, dessen Phasen erst mit Moderations- und Kreativmethoden (Kartenabfrage, Brainstorming, Projektplanung) gefüllt werden; gleich eingestuft wie Design Thinking.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.gestaltung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

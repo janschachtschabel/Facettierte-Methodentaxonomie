@@ -794,6 +794,36 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.describe",
+            "Lernhandlung act.explore"
+          ],
+          "zweck.organisation": [
+            "Lernhandlung act.plan"
+          ]
+        },
+        "dauer_typisch_min": 300,
+        "ansatz": "ansatz.entdeckend",
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "offene Lernumgebung",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Abgleich: Vorbereitete Lernumgebung als Rahmen, die Arbeit selbst wird durch Aufträge und Methoden gefüllt; gleich eingestuft wie Werkstattunterricht und Freiarbeit. Ansatz entdeckend wegen des eigenaktiven Forschens und Ausprobierens.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.organisation"
+            ],
+            "ebene": "ebene.block",
+            "ansatz": null
+          }
+        }
       }
     }
   },

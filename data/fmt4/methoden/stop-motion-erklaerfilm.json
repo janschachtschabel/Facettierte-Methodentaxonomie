@@ -910,6 +910,22 @@
           "Analoges Live-Legetrick-Erklären unter der Dokumentenkamera ohne Schnitt",
           "Digitales Whiteboard-Screencast-Erklärvideo"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ],
+          "zweck.kooperation": [
+            "Lernhandlung act.negotiate",
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 180,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Medienproduktion"
       }
     }
   },

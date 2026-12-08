@@ -927,6 +927,20 @@
           "Alle Gruppen lesen verschiedene Bücher zu einem gemeinsamen Thema und tauschen sich am Ende aus",
           "Kreise im Fremdsprachenunterricht mit vereinfachten Lektüren"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Das gemeinsame Erschließen und Deuten eines Buches ist Erarbeitung; die verteilten, wechselnden Gesprächsrollen sind eine kooperative Struktur und nicht bloß Sozialform."
+          ],
+          "zweck.kooperation": [
+            "Das gemeinsame Erschließen und Deuten eines Buches ist Erarbeitung; die verteilten, wechselnden Gesprächsrollen sind eine kooperative Struktur und nicht bloß Sozialform."
+          ]
+        },
+        "dauer_typisch_min": 180,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

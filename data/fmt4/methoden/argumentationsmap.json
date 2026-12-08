@@ -847,6 +847,20 @@
           "Digital mit einem Mapping-Werkzeug; dann sind Geräte nötig",
           "Als Vorbereitung einer Debatte oder Erörterung: beide Teams arbeiten an derselben Map"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Kern ist das Begründen und Abwägen von Standpunkten (Argumentation); daneben wird die Struktur eines Streitstands analysierend erschlossen. Eine Lernstandserhebung ist in den Schritten nicht angelegt."
+          ],
+          "zweck.erarbeitung": [
+            "Kern ist das Begründen und Abwägen von Standpunkten (Argumentation); daneben wird die Struktur eines Streitstands analysierend erschlossen. Eine Lernstandserhebung ist in den Schritten nicht angelegt."
+          ]
+        },
+        "dauer_typisch_min": 35,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

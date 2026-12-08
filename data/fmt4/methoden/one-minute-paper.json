@@ -755,6 +755,22 @@
         "variantennamen_2_1": [
           "Nur „Muddiest Point“ (Was war heute am unklarsten?)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.reflexion": [
+            "Lernfunktion metakognition",
+            "Lernstand state.learning_reflected"
+          ],
+          "zweck.lernstand": [
+            "Lernfunktion diagnose",
+            "Lernstand state.learning_diagnosed"
+          ]
+        },
+        "dauer_typisch_min": 6,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

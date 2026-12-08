@@ -765,6 +765,22 @@
         "variantennamen_2_1": [
           "Kombination mit der Unterscheidung geschlossener vs. offener Fragen (Question Formulation Technique)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ],
+          "zweck.kooperation": [
+            "kooperative Kernbedingung (F20)"
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Fragen gemeinsam entwickeln"
       }
     }
   },

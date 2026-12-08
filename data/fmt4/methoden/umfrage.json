@@ -949,6 +949,23 @@
           "Mündliche Kurzbefragung mit Strichliste in der Primarstufe",
           "Vergleich der eigenen Ergebnisse mit einer veröffentlichten Erhebung"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernende erschließen durch eine eigene Erhebung neue Befunde zu ihrer Frage (Erarbeitung), erheben dazu selbst bei realen Personen (Erfahrung) und wenden statistische Verfahren auf eigene Daten an (Anwendung); Teamarbeit ist nur Sozialform."
+          ],
+          "zweck.erfahrung": [
+            "Lernende erschließen durch eine eigene Erhebung neue Befunde zu ihrer Frage (Erarbeitung), erheben dazu selbst bei realen Personen (Erfahrung) und wenden statistische Verfahren auf eigene Daten an (Anwendung); Teamarbeit ist nur Sozialform."
+          ],
+          "zweck.anwendung": [
+            "Lernende erschließen durch eine eigene Erhebung neue Befunde zu ihrer Frage (Erarbeitung), erheben dazu selbst bei realen Personen (Erfahrung) und wenden statistische Verfahren auf eigene Daten an (Anwendung); Teamarbeit ist nur Sozialform."
+          ]
+        },
+        "dauer_typisch_min": 225,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

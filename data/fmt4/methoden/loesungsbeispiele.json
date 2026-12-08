@@ -790,6 +790,57 @@
         "variantennamen_2_1": [
           "Fehlerhafte Lösungsbeispiele finden und korrigieren"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernstand state.procedure_fluent"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Lösungsbeispiele ist wörtlich ein Teilzweck von Darbietung und Instruktion; das Fading führt dann ins Üben an Musteraufgaben.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.uebung",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
+      },
+      "pilot_operativ": {
+        "quelle": "fmt3:pilot_3.0",
+        "grund": "Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).",
+        "bedingungen": [
+          {
+            "id": "loesungsbeispiele:novizen",
+            "key": "prior_knowledge",
+            "operator": "eq",
+            "expected": "none",
+            "force": "soft",
+            "scope": {},
+            "subject": "context",
+            "source_refs": [
+              "repo:loesungsbeispiele.json"
+            ]
+          }
+        ]
       }
     }
   },

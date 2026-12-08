@@ -735,6 +735,28 @@
         "variantennamen_2_1": [
           "Eine Person bleibt als Tisch-Gastgeber:in sitzen, während die übrigen weiterziehen (Übergang zum World Café)"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Lernhandlung act.justify",
+            "Lernhandlung act.negotiate",
+            "Name: debatte"
+          ],
+          "zweck.kooperation": [
+            "Lernhandlung act.negotiate",
+            "kooperative Kernbedingung (F20)"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.compare",
+            "Lernhandlung act.describe"
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

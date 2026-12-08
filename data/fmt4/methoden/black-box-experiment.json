@@ -833,6 +833,20 @@
           "Elektrische Black Box mit verborgener Schaltung",
           "Digitale Black Box: Funktion oder Programm mit unbekannter Regel"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernende erschließen den verborgenen Aufbau selbst und entdeckend und tun dies durch eigenes Experimentieren an der Box; Kleingruppe ist nur Sozialform."
+          ],
+          "zweck.erfahrung": [
+            "Lernende erschließen den verborgenen Aufbau selbst und entdeckend und tun dies durch eigenes Experimentieren an der Box; Kleingruppe ist nur Sozialform."
+          ]
+        },
+        "dauer_typisch_min": 40,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

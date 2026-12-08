@@ -800,6 +800,25 @@
           "Interaktives H5P-Video mit Stopp-Fragen",
           "Gemeinsame Sichtung per Beamer mit Stopppunkten"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch",
+            "Name: vortrag"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion erwerb",
+            "Lernfunktion verstehen",
+            "Lernhandlung act.describe",
+            "Lernhandlung act.explain"
+          ]
+        },
+        "dauer_typisch_min": 25,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

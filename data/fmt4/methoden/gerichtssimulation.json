@@ -931,6 +931,23 @@
           "Zivil- oder arbeitsrechtlicher Streitfall statt Strafprozess",
           "Besuch einer echten Verhandlung vor oder nach der Simulation"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Simulation eines Verfahrens in Rollen (Erfahrung), in der Rechtsnormen auf einen Fall angewendet werden (Anwendung); das geregelte Streiten und Abwägen bis zum Urteil trägt Diskurs als dritten Zweck."
+          ],
+          "zweck.anwendung": [
+            "Simulation eines Verfahrens in Rollen (Erfahrung), in der Rechtsnormen auf einen Fall angewendet werden (Anwendung); das geregelte Streiten und Abwägen bis zum Urteil trägt Diskurs als dritten Zweck."
+          ],
+          "zweck.diskurs": [
+            "Simulation eines Verfahrens in Rollen (Erfahrung), in der Rechtsnormen auf einen Fall angewendet werden (Anwendung); das geregelte Streiten und Abwägen bis zum Urteil trägt Diskurs als dritten Zweck."
+          ]
+        },
+        "dauer_typisch_min": 135,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

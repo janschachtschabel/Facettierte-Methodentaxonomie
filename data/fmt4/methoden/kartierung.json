@@ -859,6 +859,20 @@
           "Digitale Kartierung mit Tablet und Geodaten-App",
           "Wiederholungskartierung zum Vergleich mit einem früheren Stand"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [
+            "Lernende erkunden einen realen Raum durch eigene Erhebung vor Ort (Erfahrung) und erschließen aus der Karte räumliche Muster (Erarbeitung); die Arbeitsteilung dient der Erhebung, nicht dem kooperativen Lernen als Zweck."
+          ],
+          "zweck.erarbeitung": [
+            "Lernende erkunden einen realen Raum durch eigene Erhebung vor Ort (Erfahrung) und erschließen aus der Karte räumliche Muster (Erarbeitung); die Arbeitsteilung dient der Erhebung, nicht dem kooperativen Lernen als Zweck."
+          ]
+        },
+        "dauer_typisch_min": 150,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

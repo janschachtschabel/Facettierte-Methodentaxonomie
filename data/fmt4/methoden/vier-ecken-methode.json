@@ -758,6 +758,37 @@
         "variantennamen_2_1": [
           "Diagnostische Vier-Ecken-Abfrage mit vier Konzept-Antworten"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Lernhandlung act.judge",
+            "Lernhandlung act.justify",
+            "Name: debatte"
+          ],
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Positionieren und Begründen zu Thesen ist Meinungsbildung und Diskurs; ein Lernstand wird dabei weder erhoben noch beurteilt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.diskurs",
+              "zweck.einstieg",
+              "zweck.lernstand"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

@@ -579,6 +579,32 @@
           "Fehler bewusst einbauen und laut korrigieren",
           "Schüler-Tandem denkt laut"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch",
+            "rezeptiv und explizit angeleitet (F47)"
+          ]
+        },
+        "dauer_typisch_min": 15,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Die Lehrkraft modelliert, die Lernenden erschließen nichts selbst; Erarbeitung widerspricht der Definition.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.darbietung",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

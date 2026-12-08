@@ -549,6 +549,17 @@
           "Atemübung: zehn Atemzüge still mitzählen",
           "Stilleübung nach Montessori: einen Gegenstand lautlos weitergeben oder leise gerufene Namen hören"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.einstieg": [
+            "Ankommen und Sammeln vor einer Arbeitsphase (wie Fantasiereise und Energizer); Reflexion über das eigene Lernen findet nicht statt."
+          ]
+        },
+        "dauer_typisch_min": 5,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

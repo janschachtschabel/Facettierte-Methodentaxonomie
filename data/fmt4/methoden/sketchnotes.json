@@ -724,6 +724,19 @@
         "variantennamen_2_1": [
           "Gemeinsame Tafel-Sketchnote zur Stundensicherung"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.orientierung": [],
+          "zweck.gestaltung": [
+            "Lernhandlung act.create"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "visuelle Notizen"
       }
     }
   },

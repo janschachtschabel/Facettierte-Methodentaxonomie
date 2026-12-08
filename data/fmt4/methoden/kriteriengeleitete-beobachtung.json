@@ -799,6 +799,20 @@
           "Kriterien gemeinsam aus der Frage entwickeln statt vorgeben",
           "Vergleichende Beobachtung zweier Objekte"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernende erschließen Merkmale und Zusammenhänge angeleitet aus eigenen Befunden (Erarbeitung) und gewinnen diese am realen Objekt oder Vorgang selbst (Erfahrung)."
+          ],
+          "zweck.erfahrung": [
+            "Lernende erschließen Merkmale und Zusammenhänge angeleitet aus eigenen Befunden (Erarbeitung) und gewinnen diese am realen Objekt oder Vorgang selbst (Erfahrung)."
+          ]
+        },
+        "dauer_typisch_min": 30,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

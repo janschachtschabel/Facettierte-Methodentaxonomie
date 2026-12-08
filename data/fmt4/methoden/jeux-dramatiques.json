@@ -805,6 +805,19 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erfahrung": [],
+          "zweck.gestaltung": [
+            "Lernhandlung act.perform_artistic"
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "szenisches Ausdrucksspiel"
       }
     }
   },

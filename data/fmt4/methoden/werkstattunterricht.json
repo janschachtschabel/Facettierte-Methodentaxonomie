@@ -855,6 +855,38 @@
           "Geschichtswerkstatt",
           "Naturwissenschaftliche Lernwerkstatt"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.explain",
+            "Lernhandlung act.investigate"
+          ],
+          "zweck.erfahrung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.organisation": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 600,
+        "ansatz": "ansatz.wahl",
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Rahmenformat aus Pflicht- und Wahlaufträgen, Werkstattpass und Konferenzen; die Aufträge selbst werden mit anderen Methoden gefüllt. Experimentier- und Forschungsaufträge tragen Erfahrung und Handlung, die Wahlstruktur Lernorganisation; Anwendung ist nicht belegt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.einheit",
+            "ansatz": null
+          }
+        }
       }
     }
   },

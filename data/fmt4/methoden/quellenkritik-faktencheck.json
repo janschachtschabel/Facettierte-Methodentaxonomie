@@ -1538,7 +1538,45 @@
           "Analoges Quellen-Dossier mit vorgefertigten Hintergrund-Steckbriefen",
           "Prüfung KI-generierter Behauptungen und Quellenangaben"
         ]
-      }
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse",
+            "Lernhandlung act.compare"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernfunktion problemloesen",
+            "Lernstand state.transfer_shown"
+          ]
+        },
+        "dauer_typisch_min": 60,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Geprüft werden Quellen, nicht Lernstände; Lernstand war ein Namenstreffer (Check, Bewertung).; Abgleich: Baugleich mit der kriteriengeleiteten Quellen- und Informationsprüfung; Hauptzweck dort Erarbeitung (Analysieren und Interpretieren). Reihenfolge angeglichen.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.erarbeitung",
+              "zweck.lernstand"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
+      },
+      "suchnamen": [
+        "Kriteriengeleitete Quellen- & Informationsprüfung",
+        "Website- & Quellencheck",
+        "Informationsbewertung",
+        "Faktencheck-Methode"
+      ]
     }
   },
   "provenienz": {

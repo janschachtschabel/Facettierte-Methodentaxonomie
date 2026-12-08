@@ -788,6 +788,28 @@
         "variantennamen_2_1": [
           "Lerntheke"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.organisation": [
+            "Lernhandlung act.plan",
+            "wählbarer Lernweg (F10)",
+            "Name: lernvertrag"
+          ],
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernstand state.procedure_fluent"
+          ],
+          "zweck.anwendung": [
+            "Lernfunktion anwendung",
+            "Lernhandlung act.plan"
+          ]
+        },
+        "dauer_typisch_min": 90,
+        "ansatz": "ansatz.wahl",
+        "pattern": false,
+        "probleme": []
       }
     }
   },

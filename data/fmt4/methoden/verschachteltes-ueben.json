@@ -718,6 +718,34 @@
         "variantennamen_2_1": [
           "Gemischte Wochen-Rückblicksaufgaben"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.uebung": [
+            "Lernfunktion konsolidierung",
+            "Lernhandlung act.execute_procedure",
+            "Lernstand state.knowledge_consolidated",
+            "Lernstand state.procedure_fluent",
+            "Name: wiederhol"
+          ]
+        },
+        "dauer_typisch_min": 40,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Gemischtes Üben bereits eingeführter Verfahren samt Besprechung von Verwechslungsfehlern ist reine Übung und Festigung; eine Übertragung auf neue Fälle oder Produkte findet nicht statt.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.uebung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

@@ -894,6 +894,34 @@
           }
         ],
         "rahmen": null
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.anwendung": [
+            "Lernhandlung act.plan"
+          ],
+          "zweck.uebung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "korrektur_grund": "Prompts schreiben und Ergebnisse kritisieren",
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Geprüft wird die KI-Ausgabe, nicht das eigene Lernen – keine Metakognition; Fehler finden und korrigieren ist Teilzweck von Übung.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.anwendung",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },

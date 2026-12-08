@@ -641,6 +641,27 @@
         "variantennamen_2_1": [
           "Lücken-Organizer zum gemeinsamen Ergänzen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.orientierung": [
+            "Lernfunktion erwerb",
+            "Lernfunktion orientierung",
+            "Name: advance organizer"
+          ],
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ],
+          "zweck.darbietung": [
+            "Lernfunktion erwerb",
+            "Lernhandlung act.listen_watch"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": []
       }
     }
   },

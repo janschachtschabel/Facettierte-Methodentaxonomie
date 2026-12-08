@@ -631,6 +631,34 @@
         "variantennamen_2_1": [
           "Online in kurzen Zufalls-Breakouts"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.einstieg": [
+            "Lernfunktion orientierung",
+            "Lernstand state.prior_knowledge_activated"
+          ],
+          "zweck.kooperation": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 8,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Zwei bis drei Minuten Nachbargespräch erschließen keine neuen Inhalte; statt des Auffangzwecks Erarbeitung trägt der Austausch zu zweit (Kooperation).",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.einstieg",
+              "zweck.erarbeitung"
+            ],
+            "ebene": "ebene.aufgabe",
+            "ansatz": null
+          }
+        }
       }
     }
   },

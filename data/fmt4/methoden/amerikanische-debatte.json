@@ -721,6 +721,33 @@
         "variantennamen_2_1": [
           "Joker-Karte für eine spontane Zwischenfrage"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Lernhandlung act.judge",
+            "Lernhandlung act.justify",
+            "Name: debatte"
+          ]
+        },
+        "dauer_typisch_min": 40,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Reine Debattenform; Erarbeitung ist nur Auffangzweck und das Argumentesammeln im Team trägt Kooperation nicht als eigenen Zweck.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.diskurs",
+              "zweck.erarbeitung",
+              "zweck.kooperation"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

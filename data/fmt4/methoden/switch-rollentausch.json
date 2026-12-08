@@ -801,6 +801,34 @@
           "Freeze-Tag im Kreis: Zuschauende klatschen „Freeze!“, übernehmen die Körperhaltung einer Person und lenken die Szene neu",
           "Paralleles Paar-Switch ohne Publikum zur Senkung von Sprechhemmungen"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.diskurs": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.erfahrung": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 20,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Kern ist der Perspektivwechsel im gespielten Dialog (Diskurs, Rollenspiel); Erarbeitung und Anwendung waren Auffangzwecke, und die Auswertung der Argumente ist keine Reflexion des eigenen Lernens.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.erarbeitung",
+              "zweck.anwendung",
+              "zweck.reflexion"
+            ],
+            "ebene": "ebene.phase",
+            "ansatz": null
+          }
+        }
       }
     }
   },

@@ -846,6 +846,38 @@
           "One Stay, Three Stray (eine Person erklärt am Stand)",
           "Digitaler Gallery Walk"
         ]
+      },
+      "typisierung": {
+        "zweck_gruende": {
+          "zweck.kooperation": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ],
+          "zweck.erarbeitung": [
+            "Lernfunktion verstehen",
+            "Lernhandlung act.analyse"
+          ],
+          "zweck.reflexion": [
+            "Nachprüfung an der Methodenbeschreibung"
+          ]
+        },
+        "dauer_typisch_min": 45,
+        "ansatz": null,
+        "pattern": false,
+        "probleme": [],
+        "nachpruefung": {
+          "stand": "2026-12-04",
+          "grund": "Strukturiertes Feedback am Produkt ist Rückmeldung geben und nehmen (Reflexion); Anwendung ist bei dieser Feedbackform nicht gedeckt.; Abgleich: Baugleich mit dem Gruppen-Karussell (Ergebnisse an Stationen, Rundgang, Feedback), dort Hauptzweck Kooperation. Lernstand als Hauptzweck war ein Restfehler: es wird präsentiert und ausgetauscht, nicht erhoben.",
+          "vorher": {
+            "klasse": "klasse.methode",
+            "zwecke": [
+              "zweck.lernstand",
+              "zweck.erarbeitung",
+              "zweck.anwendung"
+            ],
+            "ebene": "ebene.stunde",
+            "ansatz": null
+          }
+        }
       }
     }
   },
