@@ -117,7 +117,7 @@ export function registriere(ctx: WerkzeugKontext) {
       }
       // Ein Prüfschritt: sein Ergebnis direkt; mehrere: je Schritt ein Feld.
       const antwort = schritte.length === 1 ? (ergebnis[schritte[0]] as Record<string, unknown>) : ergebnis;
-      return textResult({ ...antwort, ...mitUebersetzt(uebersetzt) });
+      return textResult({ ...antwort, ...mitUebersetzt(uebersetzt, n.hinweise) });
     }
   );
 }

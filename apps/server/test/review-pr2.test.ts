@@ -222,3 +222,59 @@ describe('Befund 4: keine Versionsreste in neuen Antworten', () => {
     expect(JSON.stringify({ f: j.facetten, s: j.szenarioFacetten, a: j.anfragevertrag })).not.toMatch(/"legacy"|"fmt3"|fmt21|"quelle":"fmt/);
   });
 });
+
+describe('Befund 5: Kleinigkeiten', () => {
+  it.each([
+    ['zeitMin', 'zahl'],
+    ['gruppe', 'zahl'],
+    ['ohneInternet', 'bool'],
+    ['thema', 'text'],
+    ['bevorzugt', 'kennungen']
+  ])('describe_vocabulary feld %s nennt Typ (und Grenzen) statt „unbekannt“', async (feld, typ) => {
+    const r = await rufe('describe_vocabulary', { feld });
+    expect(r.fehler, r.text.slice(0, 200)).toBe(false);
+    expect(r.json).toMatchObject({ feld, typ });
+    if (typ === 'zahl') expect(r.json.grenzen).toBeDefined();
+  });
+
+  it('describe_vocabulary feld lernort: die Werte von raum', async () => {
+    const r = await rufe('describe_vocabulary', { feld: 'lernort' });
+    expect(r.fehler).toBe(false);
+    expect(r.json.werte.map((w: { code: string }) => w.code)).toContain('klassenraum');
+  });
+
+  it('Widerspruch zwischen Kernfeld und facetten: der Wert oben gilt, mit Hinweis', async () => {
+    const r = await rufe('plan_scenario', { umfang: 'kandidaten', limit: 1, raum: 'klassenraum', facetten: { raum: 'draussen' } });
+    expect(r.fehler).toBe(false);
+    expect(r.json.eingabehinweise?.join(' ')).toMatch(/raum/);
+    const gleich = await rufe('plan_scenario', { umfang: 'kandidaten', limit: 1, raum: 'klassenraum', facetten: { 'scenario.room': 'klassenraum' } });
+    expect(gleich.json.eingabehinweise).toBeUndefined();
+  });
+
+  it('fachbereich: Einzelwert im Schema der Planung und Prüfung, Liste nur in der Suche', () => {
+    const typ = (name: string) => JSON.stringify((tools.find((t) => t.name === name)!.inputSchema.properties as Record<string, unknown>).fachbereich);
+    for (const name of ['plan_scenario', 'check_plan', 'differentiate_plan', 'search_oer']) expect(typ(name), name).not.toContain('array');
+    expect(typ('search_methods')).toContain('array');
+  });
+
+  it('Ressourcen kompakt; großes Vokabular begrenzt mit gesamt und Hinweis auf describe_vocabulary', async () => {
+    const f = (await client.readResource({ uri: 'fmt://facets' })).contents[0] as { text: string };
+    expect(f.text).not.toContain('\n  ');
+    const v = (await client.readResource({ uri: 'fmt://vocab/crosswalk:oeh-faecher' })).contents[0] as { text: string };
+    expect(v.text).not.toContain('\n  ');
+    const j = JSON.parse(v.text);
+    expect(j.werte).toHaveLength(100);
+    expect(j.gesamt).toBe(414);
+    expect(j.hinweis).toMatch(/describe_vocabulary/);
+    const klein = JSON.parse(((await client.readResource({ uri: 'fmt://vocab/bildungsstufe' })).contents[0] as { text: string }).text);
+    expect(klein.werte).toHaveLength(6);
+    expect(klein.hinweis).toBeUndefined();
+  });
+
+  it('CORS: Deprecation und Link sind für Browser lesbar', async () => {
+    const r = await app.inject({ url: '/api/v1/meta', headers: { origin: 'https://example.org' } });
+    const expose = String(r.headers['access-control-expose-headers'] ?? '');
+    expect(expose).toMatch(/Deprecation/);
+    expect(expose).toMatch(/Link/);
+  });
+});

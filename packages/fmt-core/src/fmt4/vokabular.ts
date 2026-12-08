@@ -174,6 +174,8 @@ export function createVokabulardienst(data: Fmt4Data, aufloesung: Pick<Begriffsa
 
   /** Vokabular und Anfragefeld zu einem Anfragefeld, einer Facetten-ID oder einer Vokabular-ID. */
   const finde = (schluessel: string): { vokabular?: Vokabular; feld?: string } => {
+    // lernort ist der frühere Name von raum (die Anfrage nimmt beide).
+    if (schluessel === 'lernort' && !felder.has('lernort')) return finde('raum');
     if (felder.has(schluessel)) {
       const id = feldVokabular(schluessel);
       return { feld: schluessel, ...(id ? { vokabular: data.vokabulare[id] } : {}) };

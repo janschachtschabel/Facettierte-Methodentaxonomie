@@ -55,7 +55,7 @@ export function registriere(ctx: WerkzeugKontext) {
       const n = normalisiereAnfrage(store, rest, { eigene: EIGENE, zusatz: { fach: freierText }, ohne: ['text'] });
       if ('fehler' in n) return normalFehler(n);
       const { limit, gruppen: alteGruppen, ...eigene } = n.eigene as { limit?: number; gruppen?: unknown };
-      const extra = mitUebersetzt(n.uebersetzt);
+      const extra = mitUebersetzt(n.uebersetzt, n.hinweise);
       const t = typeof rest.text === 'string' ? rest.text : undefined;
       if (umfang === 'kandidaten') {
         if (gruppen || alteGruppen) return errorResult('Teilgruppen gelten nur für den Plan (umfang kompakt oder voll) und differentiate_plan.');

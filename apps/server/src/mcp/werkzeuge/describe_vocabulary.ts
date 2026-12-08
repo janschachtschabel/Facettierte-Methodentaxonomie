@@ -3,6 +3,7 @@ import { DIFF_MATRIX_PERSONAS, getDifferentiationMetaSummary } from '@fmt/core';
 import { differenzierungsMerkmale } from '../../catalog-store.js';
 import { vokabularUebersicht } from '../../antworten.js';
 import { fmt3Vertrag, fmt3Vokabular } from '../../fmt3-antworten.js';
+import { MAX_TEXT_CHARS } from '../../routes/validation.js';
 import { aehnlichste, argumenteAlsSchema, fehlerResult, textResult, type WerkzeugKontext } from '../schema.js';
 
 /** Höchstens so viele Werte je Seite; größere Vokabulare kommen ohne Angabe seitenweise. */
@@ -13,6 +14,14 @@ const WEITERE: Record<string, string> = {
   differenzierung: 'Lernvoraussetzungen, Schnellprofile, Personas und Handlungsebenen der Differenzierung (suche = Oberkategorie)',
   katalog: 'Ketten mit Schritten, Passungsregeln, Planungsprofile, W-Felder, Teilgruppen-Tabelle, Zahl der Methoden',
   suchvertrag: 'Angaben der Suche nach Lernhandlung (search_methods modus lernhandlung) mit Werten und Beispiel'
+};
+
+/** Was ein Feld ohne Werteliste nimmt, je Typ. */
+const TYP_HINWEIS: Record<string, string> = {
+  zahl: 'ganze Zahl innerhalb der Grenzen; eine Zahl als Text („30“) geht auch',
+  bool: 'true oder false',
+  text: `freier Text, höchstens ${MAX_TEXT_CHARS} Zeichen`,
+  kennungen: 'Kennung oder Liste von Kennungen aus dem Katalog (search_methods, get_methods)'
 };
 
 /** Kurze Übersicht (≤ 8.000 Zeichen): je Feld und Facette Name, Zahl der Werte und Bezeichnung. */
@@ -71,6 +80,12 @@ export function registriere(ctx: WerkzeugKontext) {
       const alt = fmt3Vokabular(store.fmt3, feld);
       if (alt) return textResult(alt);
       const u = store.vokabular.uebersicht();
+      // Anfragefelder ohne Werteliste (Zahl, Ja/Nein, Text, Kennungen): Typ und Grenzen.
+      const ohneListe = u.anfragefelder.find((a) => !a.vokabular && (a.feld === feld || a.facette === feld));
+      if (ohneListe) {
+        const { feld: name, facette, label, typ, grenzen } = ohneListe;
+        return textResult({ feld: name, ...(facette ? { facette } : {}), label, typ, ...(grenzen ? { grenzen } : {}), hinweis: TYP_HINWEIS[typ] ?? 'freier Wert' });
+      }
       const namen = [...u.anfragefelder.map((a) => a.feld), ...u.facetten.map((f) => f.id), ...Object.keys(store.fmt4.vokabulare), ...Object.keys(WEITERE)];
       const nah = aehnlichste(feld, namen).map((n) => ({ code: n, label: u.anfragefelder.find((a) => a.feld === n)?.label ?? u.facetten.find((f) => f.id === n)?.label ?? n }));
       return fehlerResult({

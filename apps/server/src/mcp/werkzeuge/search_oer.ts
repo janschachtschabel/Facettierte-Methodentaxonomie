@@ -33,7 +33,7 @@ export function registriere(ctx: WerkzeugKontext) {
           nurOffeneLizenz: nurOffeneLizenz ?? false,
           maxItems: maxItems ?? 6
         });
-        return textResult({ ...res, ...mitUebersetzt(n.uebersetzt) });
+        return textResult({ ...res, ...mitUebersetzt(n.uebersetzt, n.hinweise) });
       } catch (e) {
         return errorResult(e instanceof Error ? e.message : 'WLO-OER-Suche fehlgeschlagen.');
       }

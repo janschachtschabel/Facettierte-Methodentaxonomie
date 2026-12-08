@@ -106,7 +106,7 @@ export function registriere(ctx: WerkzeugKontext) {
       const n = normalisiereAnfrage(store, material ? (({ text: _t, ...x }) => x)(rest) : rest, { eigene: material ? MATERIAL : AUSARBEITUNG, ohne: ['text'] });
       if ('fehler' in n) return normalFehler(n);
       const e = n.eigene as Record<string, unknown>;
-      const extra = mitUebersetzt(n.uebersetzt);
+      const extra = mitUebersetzt(n.uebersetzt, n.hinweise);
       const budget = () => serverLlmBudget(config).tryTake();
       const t0 = process.hrtime.bigint();
       const dauer = () => Math.round(Number(process.hrtime.bigint() - t0) / 1e4) / 100;

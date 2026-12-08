@@ -68,7 +68,9 @@ export async function buildApp(options: BuildAppOptions): Promise<FastifyInstanc
   await app.register(cors, {
     origin: config.corsOrigin === '*' ? true : config.corsOrigin.split(',').map((s) => s.trim()),
     methods: ['GET', 'POST', 'DELETE', 'OPTIONS'],
-    allowedHeaders: ['Content-Type', 'Accept', 'Mcp-Session-Id', 'X-LLM-Api-Key', 'X-LLM-Model', 'X-LLM-Provider']
+    allowedHeaders: ['Content-Type', 'Accept', 'Mcp-Session-Id', 'X-LLM-Api-Key', 'X-LLM-Model', 'X-LLM-Provider'],
+    // Browser lesen sonst nur die Standard-Header: Deprecation und Link nennen bei früheren Pfaden den neuen, Mcp-Session-Id die Sitzung.
+    exposedHeaders: ['Deprecation', 'Link', 'Mcp-Session-Id']
   });
 
   await app.register(compress, { global: true, threshold: 1024 });

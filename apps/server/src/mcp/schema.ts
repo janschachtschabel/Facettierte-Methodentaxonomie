@@ -39,16 +39,18 @@ export const errorResult = (fehler: string) => fehlerResult({ fehler });
 const WERTE = 'Code, Bezeichnung oder URI; Werte: describe_vocabulary';
 const wort = z.string().max(200);
 
-/** Die sechs Kernfelder, in allen Planungswerkzeugen gleich und ohne Enum-Listen. */
+/** Die sechs Kernfelder, in allen Planungswerkzeugen gleich und ohne Enum-Listen; je ein Wert (die Suche: kernfelderSuche). */
 export const kernfelder = {
   bildungsstufe: wort.optional().describe(WERTE),
-  fachbereich: z.union([wort, z.array(wort).max(20)]).optional().describe(WERTE),
+  fachbereich: wort.optional().describe(WERTE),
   zeitMin: z.number().int().optional().describe('Minuten'),
   gruppe: z.number().int().optional().describe('Anzahl der Lernenden'),
   raum: wort.optional().describe(WERTE),
   maxTechnik: wort.optional().describe(WERTE)
 };
 export const KERNFELDER = Object.keys(kernfelder);
+/** Kernfelder der Suche: fachbereich nimmt auch eine Liste (Methoden eines der Bereiche). */
+export const kernfelderSuche = { ...kernfelder, fachbereich: z.union([wort, z.array(wort).max(20)]).optional().describe(`${WERTE}; auch Liste`) };
 
 /** Alle weiteren Angaben: Schlüssel Anfragefeld oder Facetten-ID, Wert Code, Bezeichnung, Zahl, Ja/Nein oder Liste. */
 export const facetten = z
@@ -117,6 +119,8 @@ export interface Normalisiert {
   anfrage: Record<string, unknown>;
   eigene: Record<string, unknown>;
   uebersetzt: Uebersetzung[];
+  /** Hinweise, z. B. ein Feld oben und in facetten mit verschiedenen Werten (der Wert oben gilt). */
+  hinweise: string[];
 }
 
 const kompakt = (s: string) =>
@@ -257,7 +261,12 @@ export function normalisiereAnfrage(store: CatalogStore, roh: Record<string, unk
   const anfrage: Record<string, unknown> = {};
   const eigene: Record<string, unknown> = {};
   const uebersetzt: Uebersetzung[] = [];
-  for (const [schluessel, wert] of eintraege) {
+  const hinweise: string[] = [];
+  /** Woher der Wert eines Anfragefelds kam (Schlüssel und Eingabe), um einen Widerspruch zu nennen. */
+  const herkunft = new Map<string, { schluessel: string; eingabe: unknown }>();
+  const ausFacetten = Object.keys((fac as Record<string, unknown>) ?? {}).length;
+  for (const [i, [schluessel, wert]] of eintraege.entries()) {
+    const name = i < ausFacetten ? `facetten.${schluessel}` : schluessel;
     if (wert === undefined || opt.ohne?.includes(schluessel)) continue;
     // Freier Text ist wie bei REST begrenzt, auch in Feldern außerhalb des Schemas.
     if ([wert].flat().some((x) => typeof x === 'string' && x.length > MAX_TEXT_CHARS))
@@ -314,16 +323,28 @@ export function normalisiereAnfrage(store: CatalogStore, roh: Record<string, unk
     // Der Kern prüft zuletzt wie bei REST (Grenzen, Schreibweisen); er sieht hier nur noch Codes.
     const bad = (feld === 'ohneSchrift' && typeof r.ok === 'boolean') || Array.isArray(r.ok) ? null : store.matcher.pruefeFeld(feld, r.ok);
     if (bad) return { fehler: { fehler: bad.fehler, feld: schluessel, eingabe: wert, vorschlaege: store.vokabular.naechste(feld, String(wert), 3) } };
+    const vorher = herkunft.get(feld);
+    if (vorher && feld in anfrage && JSON.stringify(anfrage[feld]) !== JSON.stringify(r.ok))
+      hinweise.push(
+        `Feld „${feld}“ steht zweimal mit verschiedenen Werten (${vorher.schluessel}: ${JSON.stringify(vorher.eingabe)}, ${name}: ${JSON.stringify(wert)}); es gilt ${JSON.stringify(r.ok)}.`
+      );
+    herkunft.set(feld, { schluessel: name, eingabe: wert });
     anfrage[feld] = r.ok;
   }
-  return { anfrage, eigene, uebersetzt };
+  return { anfrage, eigene, uebersetzt, hinweise };
 }
 
 /** Fehlerantwort für ein Ergebnis von normalisiereAnfrage. */
 export const normalFehler = (r: { fehler: Normalfehler }) => fehlerResult({ ...r.fehler });
 
-/** `uebersetzt` nur, wenn etwas übersetzt wurde. */
-export const mitUebersetzt = (uebersetzt: Uebersetzung[]) => (uebersetzt.length ? { uebersetzt } : {});
+/**
+ * `uebersetzt` nur, wenn etwas übersetzt wurde; `eingabehinweise` (z. B. ein Widerspruch zwischen Kernfeld und
+ * facetten) nur, wenn es welche gibt. Eigener Name, weil manche Antworten schon `hinweise` tragen.
+ */
+export const mitUebersetzt = (uebersetzt: Uebersetzung[], hinweise: readonly string[] = []) => ({
+  ...(uebersetzt.length ? { uebersetzt } : {}),
+  ...(hinweise.length ? { eingabehinweise: [...hinweise] } : {})
+});
 
 /** Erlaubte Codes eines Felds außerhalb der Anfrage (Suchfilter, Differenzierung), wie REST sie prüft. */
 export const codes = (store: CatalogStore, feld: string): string[] => erlaubteCodes(store, feld) ?? [];

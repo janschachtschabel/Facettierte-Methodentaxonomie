@@ -3,8 +3,10 @@ import { DIFF_MATRIX_PERSONAS, FMT_GUARDRAILS, FMT_RULES, getDifferentiationMeta
 import { differenzierungsMerkmale } from '../catalog-store.js';
 import { facettenNeutral, ohneHerkunft } from '../herkunft.js';
 import type { WerkzeugKontext } from './schema.js';
+import { PRO_SEITE_MAX } from './werkzeuge/describe_vocabulary.js';
 
-const json = (uri: URL, obj: unknown, mimeType = 'application/json') => ({ contents: [{ uri: uri.href, mimeType, text: JSON.stringify(obj, null, 2) }] });
+/** Kompaktes JSON wie die Werkzeugantworten: Einrückung macht die Ressource größer und sagt einem Modell nichts. */
+const json = (uri: URL, obj: unknown, mimeType = 'application/json') => ({ contents: [{ uri: uri.href, mimeType, text: JSON.stringify(obj) }] });
 
 /** Ressourcen: Katalogübersicht, Methode, Vokabular, Facetten (mit Regeln und Schemas) und Differenzierung. */
 export function registriereRessourcen({ server, store }: WerkzeugKontext) {
@@ -62,7 +64,14 @@ export function registriereRessourcen({ server, store }: WerkzeugKontext) {
   });
 
   server.registerResource('vocab', new ResourceTemplate('fmt://vocab/{id}', { list: undefined }), {}, async (uri, { id }) => {
-    const v = store.vokabular.vokabular(decodeURIComponent(String(id)));
-    return json(uri, v ?? { fehler: `Unbekanntes Vokabular „${String(id)}“ (Anfragefeld, Facetten-ID oder Vokabular-ID).` });
+    const name = decodeURIComponent(String(id));
+    const v = store.vokabular.vokabular(name);
+    if (!v) return json(uri, { fehler: `Unbekanntes Vokabular „${String(id)}“ (Anfragefeld, Facetten-ID oder Vokabular-ID).`, vorschlaege: store.vokabular.naechsteVokabulare(name, 3) });
+    // Große Vokabulare (Fächer, Lernhandlungen) nur mit der ersten Seite; weitere über describe_vocabulary.
+    if (v.gesamt <= PRO_SEITE_MAX) return json(uri, v);
+    return json(uri, {
+      ...store.vokabular.vokabular(name, { proSeite: PRO_SEITE_MAX }),
+      hinweis: `Erste ${PRO_SEITE_MAX} von ${v.gesamt} Werten; weitere mit describe_vocabulary (feld "${name}", seite, suche).`
+    });
   });
 }

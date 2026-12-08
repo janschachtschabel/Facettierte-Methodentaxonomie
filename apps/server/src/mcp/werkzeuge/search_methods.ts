@@ -14,7 +14,7 @@ import {
   fehlerResult,
   freierText,
   ganzeZahl,
-  kernfelder,
+  kernfelderSuche,
   mitUebersetzt,
   normalFehler,
   normalisiereAnfrage,
@@ -95,7 +95,7 @@ export function registriere(ctx: WerkzeugKontext) {
         'Eine Stunde planen: plan_scenario.',
       inputSchema: offen({
         text: text('Suchwort, Synonym oder Phasenname').optional(),
-        ...kernfelder,
+        ...kernfelderSuche,
         facetten,
         modus: z.enum(['katalog', 'lernhandlung']).optional().describe('katalog (Standard) oder lernhandlung'),
         angaben: LERNHANDLUNG.angaben.optional().describe('modus lernhandlung: Angaben nach dem Suchvertrag, z. B. {"handlung":"act.explain","anzahl":26}'),
@@ -129,7 +129,7 @@ export function registriere(ctx: WerkzeugKontext) {
           ctx.log?.error({ err: e }, 'Suche nach Lernhandlung: interner Fehler');
           return errorResult(fmt3InterneMeldung(e));
         }
-        const extra = mitUebersetzt(n.uebersetzt);
+        const extra = mitUebersetzt(n.uebersetzt, n.hinweise);
         if (umfang !== 'voll') return textResult({ ...fmt3SucheKompakt(f3, antwort, limit ?? 10), ...extra });
         // Wie REST /api/search?limit=: nur liste wird gekürzt, liste_gesamt nennt die Anzahl davor.
         if (limit !== undefined) return textResult({ ...antwort, liste: antwort.liste.slice(0, limit), liste_gesamt: antwort.liste.length, ...extra });
@@ -161,7 +161,7 @@ export function registriere(ctx: WerkzeugKontext) {
         angezeigt: Math.min(hits.length, max),
         dauerMs,
         ...(fachErkannt !== undefined ? { fachErkannt } : {}),
-        ...mitUebersetzt(n.uebersetzt),
+        ...mitUebersetzt(n.uebersetzt, n.hinweise),
         treffer: hits.slice(0, max).map((b) => methodenTreffer(store, b)),
         ...(semantic ? { semantischeVorschlaege: semantic.methodenVorschlaege.slice(0, 6), skalenHinweise: semantic.skalen } : {}),
         lizenz: `${store.bundle.licenseName} (${store.bundle.creator})`

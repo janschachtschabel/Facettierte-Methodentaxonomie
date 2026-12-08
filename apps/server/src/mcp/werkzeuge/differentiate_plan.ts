@@ -117,7 +117,7 @@ export function registriere(ctx: WerkzeugKontext) {
       const { art = 'anpassen', ...rest } = args as Record<string, unknown> & { art?: (typeof ARTEN)[number] };
       const n = normalisiereAnfrage(store, rest, { eigene: EIGENE[art], ohne: ['text', 'plan', 'baustein', 'teilgruppen'] });
       if ('fehler' in n) return normalFehler(n);
-      const extra = mitUebersetzt(n.uebersetzt);
+      const extra = mitUebersetzt(n.uebersetzt, n.hinweise);
       const e = n.eigene as Record<string, unknown>;
       const baustein = rest.baustein as string | undefined;
       const gruppen = (rest.teilgruppen ?? e.gruppen) as Array<Record<string, unknown>> | undefined;
