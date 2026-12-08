@@ -56,7 +56,7 @@ describe('Abschlussaudit: REST und MCP unterstützen die neuen Zuordnungen gleic
       expect(keys.has(t.stepKey)).toBe(true);
       expect(t.groupId).not.toBe('regel');
     }
-    const mcp = await tool('build_scenario_plan', { text: TEXT });
+    const mcp = await tool('plan_scenario', { text: TEXT });
     expect(mcp.isError).toBe(false);
     expect(mcp.json.teilgruppenMethoden).toEqual(rest.teilgruppenMethoden);
     expect(mcp.json.zusatzphasen).toEqual(rest.zusatzphasen);
@@ -68,7 +68,7 @@ describe('Abschlussaudit: REST und MCP unterstützen die neuen Zuordnungen gleic
     const ok = await app.inject({ method: 'POST', url: '/api/v1/plan', payload: { text: 'Stunde zu Gedichten', fachbereich: 'sprachen' } });
     expect(ok.statusCode).toBe(200);
     expect(ok.json().erkannteKriterien.fachbereich).toBe('sprachen');
-    const mcpBad = await tool('build_scenario_plan', { text: 'Stunde zu Gedichten', fachbereich: 'gibtsnicht' });
+    const mcpBad = await tool('plan_scenario', { text: 'Stunde zu Gedichten', fachbereich: 'gibtsnicht' });
     expect(mcpBad.isError).toBe(true);
   });
 
@@ -79,7 +79,7 @@ describe('Abschlussaudit: REST und MCP unterstützen die neuen Zuordnungen gleic
     expect(rest.kontext.fachbereich).toBe('mathe-informatik');
     expect(Array.isArray(rest.teilgruppenMethoden)).toBe(true);
     expect(rest.zusatzphasen.length).toBeGreaterThanOrEqual(0);
-    const mcp = await tool('adapt_scenario', payload);
+    const mcp = await tool('differentiate_plan', payload);
     expect(mcp.json.teilgruppenMethoden).toEqual(rest.teilgruppenMethoden);
     expect(mcp.json.zusatzphasen).toEqual(rest.zusatzphasen);
   });
@@ -89,7 +89,7 @@ describe('Abschlussaudit: REST und MCP unterstützen die neuen Zuordnungen gleic
     expect(bad.statusCode).toBe(400);
     const ok = await app.inject({ method: 'POST', url: '/api/v1/adapt', payload: { scenarioText: 'Stunde', maxTechnik: 't-geteilt', bildungsstufe: 'sek1' } });
     expect(ok.statusCode).toBe(200);
-    expect((await tool('adapt_scenario', { scenarioText: 'Stunde', maxTechnik: 'constructor' })).isError).toBe(true);
+    expect((await tool('differentiate_plan', { scenarioText: 'Stunde', maxTechnik: 'constructor' })).isError).toBe(true);
   });
 
   it('Methodensuche nach Fach und Fachbereich in REST und MCP', async () => {
@@ -113,8 +113,8 @@ describe('Abschlussaudit: REST und MCP unterstützen die neuen Zuordnungen gleic
     const rest = await app.inject({ method: 'GET', url: '/api/v1/methods/dreischritt-interview' });
     expect(rest.statusCode).toBe(200);
     expect(rest.json().kennung).toBe('drei-schritt-interview');
-    const mcp = await tool('get_method', { kennung: 'dreischritt-interview' });
-    expect(mcp.json.kennung).toBe('drei-schritt-interview');
+    const mcp = await tool('get_methods', { kennungen: ['dreischritt-interview'] });
+    expect(mcp.json.methoden[0].kennung).toBe('drei-schritt-interview');
     const ld = await app.inject({ method: 'GET', url: '/baustein/dreischritt-interview', headers: { accept: 'application/ld+json' } });
     expect(ld.statusCode).toBeLessThan(400);
   });

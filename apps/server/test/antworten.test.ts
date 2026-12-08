@@ -74,7 +74,7 @@ describe('Lesbare und gleiche Antworten: REST und MCP (Task A2, Lücken R01, R04
     });
 
     it('empfohlenerNaechsterSchritt nennt die Namen, keine Codes', async () => {
-      const r = (await call('classify_scenario_text', { text: 'Mathe Bruchrechnen' })).json();
+      const r = (await call('resolve_terms', { text: 'Mathe Bruchrechnen' })).json();
       expect(r.pflichtangaben.fehlt.length).toBeGreaterThan(0);
       for (const f of r.pflichtangaben.fehlt as Array<keyof typeof PFLICHTANGABEN_NAMEN>) {
         expect(r.empfohlenerNaechsterSchritt).toContain(PFLICHTANGABEN_NAMEN[f]);
@@ -86,12 +86,13 @@ describe('Lesbare und gleiche Antworten: REST und MCP (Task A2, Lücken R01, R04
   describe('Methoden: Treffer und Eintrag (R09, R10)', () => {
     it('REST /methods/:kennung trägt eintragsart, evidenzgrad und einordnung wie get_method', async () => {
       const rest = (await get('/api/v1/methods/gruppenpuzzle')).json();
-      const mcp = (await call('get_method', { kennung: 'gruppenpuzzle' })).json();
+      const mcp = (await call('get_methods', { kennungen: ['gruppenpuzzle'] })).json().methoden[0];
       expect(rest.eintragsart).toBe('methode');
       expect(rest.evidenzgrad).toMatch(/^[ABC]$/);
       expect(Array.isArray(rest.einordnung)).toBe(true);
       expect(rest.einordnung.length).toBeGreaterThan(0);
-      expect(rest).toEqual(mcp);
+      // MCP nennt dazu Facettenprofil und Prüfstand; der Eintrag selbst ist derselbe.
+      expect(mcp).toMatchObject(rest);
     });
 
     it('REST /methods: jeder Treffer trägt eintragsart und evidenzgrad und behält den vollen Eintrag', async () => {
@@ -149,7 +150,7 @@ describe('Lesbare und gleiche Antworten: REST und MCP (Task A2, Lücken R01, R04
     it('suggest_replacements antwortet gleich wie REST /replacements', async () => {
       const args = { ...base(), raum: 'klassenraum', ohneSchrift: ['lesen'] };
       const rest = (await post('/api/v1/replacements', args)).json();
-      const mcp = (await call('suggest_replacements', args)).json();
+      const mcp = (await call('check_plan', { pruefen: ['ersatz'], ...args })).json();
       expect(mcp).toEqual(rest);
     });
   });
@@ -208,7 +209,7 @@ describe('Lesbare und gleiche Antworten: REST und MCP (Task A2, Lücken R01, R04
     it('/classify antwortet wie classify_scenario_text (empfohlenerNaechsterSchritt, leitplanken)', async () => {
       const text = 'Mathe Bruchrechnen';
       const rest = (await post('/api/v1/classify', { text })).json();
-      const mcp = (await call('classify_scenario_text', { text })).json();
+      const mcp = (await call('resolve_terms', { text })).json();
       expect(rest.empfohlenerNaechsterSchritt).toBeTruthy();
       expect(rest.leitplanken).toBeTruthy();
       expect(ohneZeit(rest)).toEqual(ohneZeit(mcp));
@@ -217,7 +218,7 @@ describe('Lesbare und gleiche Antworten: REST und MCP (Task A2, Lücken R01, R04
     it('/match antwortet wie match_scenario (Fach, Thema, Matrix-Merkmale, leitplanken, vorschlaegeGesamt, limit)', async () => {
       const anfrage = { text: 'Mathematik Bruchrechnen Klasse 6, 20 Minuten Einstieg, 5 DaZ', modus: 'phase' };
       const rest = (await post('/api/v1/match', { ...anfrage, limit: 3 })).json();
-      const mcp = (await call('match_scenario', { ...anfrage, limit: 3 })).json();
+      const mcp = (await call('plan_scenario', { umfang: 'kandidaten', ...anfrage, limit: 3 })).json();
       expect(rest.vorschlaege.length).toBeLessThanOrEqual(3);
       expect(rest.vorschlaegeGesamt).toBeGreaterThanOrEqual(rest.vorschlaege.length);
       expect(rest.limit).toBe(3);
@@ -243,17 +244,16 @@ describe('Lesbare und gleiche Antworten: REST und MCP (Task A2, Lücken R01, R04
 
     it('list_vocabularies zählt Methoden und Hilfen wie REST /meta', async () => {
       const meta = (await get('/api/v1/meta')).json();
-      const v = (await call('list_vocabularies', {})).json();
+      const v = (await call('describe_vocabulary', { feld: 'katalog' })).json();
       expect(v.methoden).toBe(meta.methoden);
       expect(v.hilfen).toBe(meta.hilfen);
     });
   });
 
   describe('Texte (R01, R26) und gleiche Fehlermeldung bei elaborate', () => {
-    it('adapt_scenario: teilgruppenHilfen, gesperrt und regelmeldungen stehen immer oben, als eigener Satz', () => {
-      const d = tools.find((t) => t.name === 'adapt_scenario')!.description!;
-      expect(d).toContain('über eine Methode. `teilgruppenHilfen`');
-      expect(d).toMatch(/stehen immer auf oberster Ebene/);
+    it('differentiate_plan: teilgruppenHilfen, gesperrt und regelmeldungen stehen immer oben', async () => {
+      const r = (await call('differentiate_plan', { text: 'Gruppenpuzzle zur Fotosynthese', lerngruppenText: '5 DaZ, 3 Lerntyp visuell' })).json();
+      for (const k of ['teilgruppenHilfen', 'gesperrt', 'regelmeldungen']) expect(r, k).toHaveProperty(k);
     });
 
     it('Prompt adapt_lesson_differentiation fragt nach Raum und Lehrenden und liest die Antwort wie adapt_scenario', async () => {
@@ -266,7 +266,7 @@ describe('Lesbare und gleiche Antworten: REST und MCP (Task A2, Lücken R01, R04
 
     it('ein ungültiges Arrangement hat bei REST /assistant/elaborate und elaborate_scenario denselben Text', async () => {
       const rest = await post('/api/v1/assistant/elaborate', { arrangement: { typ: 'Kein' }, mode: 'briefing' });
-      const mcp = await call('elaborate_scenario', { arrangement: { typ: 'Kein' } });
+      const mcp = await call('elaborate_plan', { arrangement: { typ: 'Kein' } });
       expect(rest.statusCode).toBe(400);
       expect(mcp.isError).toBe(true);
       expect(mcp.json().fehler).toBe(rest.json().fehler);

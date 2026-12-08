@@ -110,7 +110,7 @@ export interface ElaboratePayload {
   bewertet?: boolean;
   hinweiseListe?: string[];
   /**
-   * Rule messages of the plan (answer field regelmeldungen of /plan, build_scenario_plan): listed under Reflexion with
+   * Rule messages of the plan (answer field regelmeldungen of /plan, plan_scenario): listed under Reflexion with
    * rule, effect and basis; a note in hinweiseListe with the same text is not listed again.
    */
   regelmeldungen?: Array<Pick<Regelmeldung, 'regel' | 'wirkung' | 'grundlage' | 'text'> & Partial<Pick<Regelmeldung, 'quelle' | 'baustein' | 'bausteine'>>>;
@@ -1099,7 +1099,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     if (!body?.arrangement || body.arrangement.typ !== 'Arrangement') {
       return reply.code(400).send({ fehler: ARRANGEMENT_FEHLER });
     }
-    // Codes (planungsprofil, bildungsstufe, begleitziel), anzahl and bewertet, as the MCP tool elaborate_scenario checks them.
+    // Codes (planungsprofil, bildungsstufe, begleitziel), anzahl and bewertet, as the MCP tool elaborate_plan checks them.
     const badField = entwurfFelderFehler(store, body as Record<string, unknown>);
     if (badField) return reply.code(400).send(badField);
 
@@ -1115,7 +1115,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
         llmBriefing: b.llmBriefing,
         tableBatches: b.tableBatches,
         leitplanken: FMT_GUARDRAILS,
-        // As elaborate_scenario: the sequence is an unchecked template (rule K9, D5).
+        // As elaborate_plan: the sequence is an unchecked template (rule K9, D5).
         ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS
       });
     }
@@ -1271,7 +1271,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
     if (!store.blocksById.has(methodId)) {
       return reply.code(400).send({ fehler: 'Bitte einen gültigen FMT-Methodenbaustein auswählen.' });
     }
-    // materialTyp, planungsprofil and bildungsstufe, as the MCP tool generate_phase_material checks them.
+    // materialTyp, planungsprofil and bildungsstufe, as the MCP tool elaborate_plan (material) checks them.
     const badField = entwurfFelderFehler(store, body as Record<string, unknown>);
     if (badField) return reply.code(400).send(badField);
 

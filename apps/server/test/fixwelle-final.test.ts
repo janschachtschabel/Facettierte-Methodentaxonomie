@@ -58,10 +58,10 @@ describe('Schlussreview-Fixwelle: MCP folgt dem eigenen Leitfaden', () => {
     const rahmen = { text: 'Stunde planen', zielart: 'konzepte', bildungsstufe: 'sek1', gruppe: 24, raum: 'klassenraum', zeitMin: 45 };
 
     it('match_scenario nimmt fach an; mit fach und thema fehlt fach-und-thema nicht mehr', async () => {
-      expect(props('match_scenario').fach).toBeDefined();
-      const ohne = await ok('match_scenario', { ...rahmen, modus: 'ablauf' });
+      // fach steht in facetten oder auf oberster Ebene (Zusatzfeld), nicht im Schema.
+      const ohne = await ok('plan_scenario', { umfang: 'kandidaten', ...rahmen, modus: 'ablauf' });
       expect(ohne.pflichtangaben.fehlt).toContain('fach-und-thema');
-      const mit = await ok('match_scenario', { ...rahmen, modus: 'ablauf', fach: 'Mathematik', thema: 'Bruchrechnen' });
+      const mit = await ok('plan_scenario', { umfang: 'kandidaten', ...rahmen, modus: 'ablauf', fach: 'Mathematik', thema: 'Bruchrechnen' });
       expect(mit.pflichtangaben.fehlt).not.toContain('fach-und-thema');
       expect(mit.kriterien.fachbereich).toBe('mathe-informatik');
     });
@@ -76,13 +76,13 @@ describe('Schlussreview-Fixwelle: MCP folgt dem eigenen Leitfaden', () => {
     });
 
     it('ein Fach, das der Wortschatz nicht kennt, ersetzt keinen ausdrücklich gesetzten Fachbereich', async () => {
-      const r = await ok('match_scenario', { ...rahmen, fach: 'Mathematik', fachbereich: 'sprachen', thema: 'Bruchrechnen' });
+      const r = await ok('plan_scenario', { umfang: 'kandidaten', ...rahmen, fach: 'Mathematik', fachbereich: 'sprachen', thema: 'Bruchrechnen' });
       expect(r.kriterien.fachbereich).toBe('sprachen');
     });
 
     it('der Leitfaden mit match_scenario endet: classify → fehlt → Felder nachreichen → fehlt leer', async () => {
       const text = 'Ich möchte eine Stunde planen';
-      const cls = await ok('classify_scenario_text', { text });
+      const cls = await ok('resolve_terms', { text });
       const fehlt: string[] = cls.pflichtangaben.fehlt;
       expect(fehlt.length).toBeGreaterThan(0);
       // Answers of the user, mapped as the guide says (ziel → zielart, fach-und-thema → fach und thema, …).
@@ -95,37 +95,36 @@ describe('Schlussreview-Fixwelle: MCP folgt dem eigenen Leitfaden', () => {
         zeit: { zeitMin: 45 }
       };
       const felder = Object.assign({}, ...fehlt.map((f) => antworten[f]));
-      for (const name of ['match_scenario', 'build_scenario_plan']) {
+      for (const name of ['plan_scenario', 'plan_scenario']) {
         const r = await ok(name, { text, ...felder });
         expect(r.pflichtangaben.fehlt, name).toEqual([]);
       }
     });
 
-    it('match_scenario fragt nicht nach Teilgruppen (kein Feld dafür), sondern verweist auf adapt_scenario und build_scenario_plan', () => {
-      const d = tool('match_scenario').description || '';
-      const erfrage = d.slice(d.indexOf('Erfrage beim Nutzer:'));
-      expect(erfrage).not.toMatch(/Teilgruppen mit/);
-      expect(d).toContain('adapt_scenario');
-      expect(d).toContain('build_scenario_plan');
+    it('Kandidaten nehmen keine Teilgruppen an und verweisen auf den Plan und differentiate_plan', async () => {
+      const r = await client.callTool({ name: 'plan_scenario', arguments: { umfang: 'kandidaten', text: 'Stunde', teilgruppen: [{ id: 'daz', label: 'DaZ', count: 4 }] } });
+      expect(r.isError).toBe(true);
+      expect((r.content as Array<{ text: string }>)[0].text).toContain('differentiate_plan');
     });
   });
 
   describe('Minor 1: ohneMethode ist beschrieben', () => {
-    it('adapt_scenario erklärt ohneMethode und liest hilfe nicht als Hilfe in derselben Methode', () => {
-      const d = tool('adapt_scenario').description || '';
-      expect(d).toContain('ohneMethode');
-      expect(d).not.toContain('Hilfe in derselben Methode');
+    it('differentiate_plan nennt ohneMethode in der Antwort, wenn keine Methode geplant ist', async () => {
+      const r = await ok('differentiate_plan', { text: 'Wir lesen ein Gedicht', lerngruppenText: '4 DaZ' });
+      expect(JSON.stringify(r)).toContain('"ohneMethode":true');
+      expect(tool('differentiate_plan').description).not.toContain('Hilfe in derselben Methode');
     });
   });
 
   describe('Gap 8: elaborate_scenario nimmt die übrigen REST-Felder an', () => {
-    it('text, entwurfTeilgruppen, differenzierung, phasen und materialien stehen im Schema', () => {
-      const p = props('elaborate_scenario');
-      for (const f of ['text', 'entwurfTeilgruppen', 'differenzierung', 'phasen', 'materialien']) expect(p[f], f).toBeDefined();
+    it('text, entwurfTeilgruppen, differenzierung, phasen und materialien sind beschrieben (Schema oder describe_vocabulary)', async () => {
+      expect(props('elaborate_plan').text).toBeDefined();
+      const args = (await ok('describe_vocabulary', { feld: 'elaborate_plan' })).argumente.properties;
+      for (const f of ['entwurfTeilgruppen', 'differenzierung', 'phasen', 'materialien']) expect(args[f], f).toBeDefined();
     });
 
     it('der Entwurf ist derselbe wie bei REST /assistant/elaborate (mode briefing)', async () => {
-      const plan = await ok('build_scenario_plan', { text: 'Biologie Klasse 7, Fotosynthese, 45 Minuten', umfang: 'voll' });
+      const plan = await ok('plan_scenario', { text: 'Biologie Klasse 7, Fotosynthese, 45 Minuten', umfang: 'voll' });
       const arrangement = plan.maschinenlesbar.arrangement ?? plan.maschinenlesbar;
       const extra = {
         text: 'Ausbildungsbetrieb, Biologie Klasse 7',
@@ -133,7 +132,7 @@ describe('Schlussreview-Fixwelle: MCP folgt dem eigenen Leitfaden', () => {
         differenzierung: [{ id: 'daz', gruppe: 'DaZ', anzahl: 4, matrixMassnahmen: ['Wortspeicher an der Tafel'] }],
         materialien: [{ titel: 'Arbeitsblatt Blattquerschnitt', typ: 'arbeitsblatt' }]
       };
-      const mcp = await ok('elaborate_scenario', { arrangement, fach: 'Biologie', thema: 'Fotosynthese', ...extra });
+      const mcp = await ok('elaborate_plan', { arrangement, fach: 'Biologie', thema: 'Fotosynthese', ...extra });
       const rest = await app.inject({
         method: 'POST',
         url: '/api/v1/assistant/elaborate',

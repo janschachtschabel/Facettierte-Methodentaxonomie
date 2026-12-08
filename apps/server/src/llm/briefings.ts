@@ -152,7 +152,7 @@ export function buildTranslateBriefing(store: CatalogStore, text: string, festge
     llmBriefing: {
       zweck: 'Freitext-Unterrichtsszenario auf das strenge FMT-Anfrage-JSON-Schema abbilden',
       ausfuehrungHinweis:
-        'Das Ergebnis-JSON anschließend an POST /api/v1/match (oder MCP match_scenario) übergeben, um einen deterministisch geprüften Ablauf zu erzeugen. Bereits festgelegte Felder haben Vorrang vor dem Ergebnis.',
+        'Das Ergebnis-JSON anschließend an POST /api/match (oder MCP plan_scenario mit umfang "kandidaten") übergeben, um einen deterministisch geprüften Ablauf zu erzeugen. Bereits festgelegte Felder haben Vorrang vor dem Ergebnis.',
       systemPrompt,
       userPrompt: translateUserPrompt(text, festgelegt),
       jsonMode: true,
@@ -737,7 +737,7 @@ export function bevorzugtNachHandlung(store: CatalogStore, args: Pick<ScenarioPl
   const f3 = store.fmt3;
   for (const [feld, wert] of [['handlung', args.handlung], ['handlung2', args.handlung2]] as const) {
     if (wert != null && (typeof wert !== 'string' || !f3.suche.aktionen.has(wert))) {
-      throw new FmtRequestError(`Feld „${feld}“: unbekannte Lernhandlung „${String(wert)}“. Erlaubt sind die Kennungen des Vokabulars actions (act.*), siehe fmt3_contract.`);
+      throw new FmtRequestError(`Feld „${feld}“: unbekannte Lernhandlung „${String(wert)}“. Erlaubt sind die Kennungen des Vokabulars actions (act.*), siehe describe_vocabulary mit feld "handlung".`);
     }
   }
   if (!args.handlung) {

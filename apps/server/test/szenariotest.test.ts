@@ -75,7 +75,7 @@ describe('Szenariotest 2026-11-27 (Server)', () => {
     const mcp = SZ.filter((s) => s.mcp);
     expect(mcp.length).toBeGreaterThan(0);
     for (const s of mcp) {
-      const res = await call('build_scenario_plan', planAnfrage(s));
+      const res = await call('plan_scenario', planAnfrage(s));
       expect(res.isError, s.id).toBe(false);
       const { status: _status, ...rest } = plan(s.id);
       expect(ohneZeit(res.json), s.id).toEqual(ohneZeit(rest));
@@ -126,7 +126,7 @@ describe('Szenariotest 2026-11-27 (Server)', () => {
 
     it('MCP build_scenario_plan gibt dieselbe Tabelle wie REST /plan', async () => {
       for (const id of ['gs1-deutsch-anlaute-ohneschrift', 's1-mathe-pythagoras-gruppen']) {
-        const res = await call('build_scenario_plan', planAnfrage(szenario(id)));
+        const res = await call('plan_scenario', planAnfrage(szenario(id)));
         expect(res.json.thematischeTabelle, id).toEqual(plan(id).thematischeTabelle);
         expect(res.json.hinweise, id).toEqual(plan(id).hinweise);
       }
@@ -186,7 +186,7 @@ describe('Szenariotest 2026-11-27 (Server)', () => {
       expect(p.modus).toBe('phase');
       expect(p.pflichtangaben).toEqual(expect.objectContaining({ fehlt: expect.any(Array), angenommen: expect.any(Array) }));
       expect(p.pflichtangaben.fehlt).toContain('raum');
-      const res = await call('build_scenario_plan', planAnfrage(szenario(id)));
+      const res = await call('plan_scenario', planAnfrage(szenario(id)));
       expect(res.json.pflichtangaben).toEqual(p.pflichtangaben);
     });
 

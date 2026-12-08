@@ -84,7 +84,7 @@ const SUCHE_ZAHLEN: Record<string, ZahlGrenze> = {
 /** All parameters GET /api/methods reads; any other one is answered with 400. */
 const SUCHE_PARAMETER = new Set(['text', 'fach', 'kategorie', 'kettenschritt', ...SUCHE_CODES, ...SUCHE_SCHALTER, ...Object.keys(SUCHE_ZAHLEN)]);
 
-/** Bounds of the proposal limit of /match (as match_scenario's schema). */
+/** Bounds of the proposal limit of /match (as plan_scenario with umfang kandidaten). */
 const MATCH_LIMIT: ZahlGrenze = { min: 1, max: 100 };
 
 /** Wrong types in a body of /differentiation/score (the MCP tool checks them in its schema), or null. */
@@ -140,7 +140,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     if (anfrage.fach != null && typeof anfrage.fach !== 'string') {
       return reply.code(400).send({ fehler: 'Feld „fach“: erwartet wird ein Text.' });
     }
-    // limit caps the proposals in mode phase, as in match_scenario; it is no field of the matcher.
+    // limit caps the proposals in mode phase, as in plan_scenario (kandidaten); it is no field of the matcher.
     const { limit, ...rest } = anfrage;
     const badLimit = zahlenFehler({ limit }, { limit: MATCH_LIMIT });
     if (badLimit) return reply.code(400).send(badLimit);
@@ -171,7 +171,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
       license: store.bundle.license,
       licenseName: store.bundle.licenseName,
       repository: store.bundle.repository,
-      // Same entries as MCP list_vocabularies (shared builder): methods and helps counted apart (bausteine counts
+      // Same entries as MCP describe_vocabulary (katalog) (shared builder): methods and helps counted apart (bausteine counts
       // both), grid, chains, fit rules, planning profiles, subgroup table, personas and the request fields.
       ...vokabularUebersicht(store),
       llmConfigured: Boolean(config.llmApiKey),
@@ -412,7 +412,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
         includeWloOer: Boolean(body?.includeWloOer),
         umfang: body?.umfang === 'kompakt' ? 'kompakt' : 'voll'
       });
-      // As build_scenario_plan: the sequence is an unchecked template (rule K9, D5); no note on a failed match.
+      // As plan_scenario: the sequence is an unchecked template (rule K9, D5); no note on a failed match.
       return 'fehler' in plan && typeof plan.fehler === 'string' ? plan : { ...plan, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS };
     } catch (e) {
       // Only requests the caller can fix become 400; anything else stays a server error.
@@ -433,7 +433,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
       (k) => (body as Record<string, unknown>)[k] != null && typeof (body as Record<string, unknown>)[k] !== 'string'
     );
     if (notText) return reply.code(400).send({ fehler: `Feld „${notText}“: erwartet wird Text.` });
-    // Same codes as the MCP tool adapt_scenario accepts: the situation fields at the top level (raum, maxTechnik,
+    // Same codes as the MCP tool differentiate_plan accepts: the situation fields at the top level (raum, maxTechnik,
     // bildungsstufe …) and the codes of the matrix.
     const badCode =
       situationFehler(store, situationAus({ ...body, situation: undefined })) ||
@@ -454,7 +454,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     const anfrage = anpassungsAnfrage(body as Record<string, unknown>);
     const badSituation = situationFehler(store, anfrage) || bausteinFehler(store, body.baustein);
     if (badSituation) return reply.code(400).send(badSituation);
-    // As adapt_scenario: the sequence is an unchecked template (rule K9, D5).
+    // As differentiate_plan: the sequence is an unchecked template (rule K9, D5).
     return { ...buildAdaptScenarioZeroLlm(store, { ...body, ...(anfrage ? { anfrage } : {}) }), ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS };
   });
 
@@ -482,7 +482,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
       kettenschritt?: string;
       dauerMin?: number;
     } & Record<string, unknown>;
-    // Same codes as the MCP tool score_differentiation_matrix accepts; the situation is checked as in /adapt.
+    // Same codes as the MCP tool differentiate_plan (matrix) accepts; the situation is checked as in /adapt.
     const situation = situationAus(body) || {};
     const bad =
       codeFehler(store, body, ['quickProfileId', 'personaId', 'maxAufwand', 'ebenen', 'zieltyp']) ||

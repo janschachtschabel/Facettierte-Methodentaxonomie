@@ -153,7 +153,7 @@ function taetigkeitText(f3: Fmt3Store, befunde: TaetigkeitBefund[]): string {
   return saetze.join(' ');
 }
 
-/** Kompakte Antwort der Methodensuche für fmt3_search (die ersten `limit` Einträge). */
+/** Kompakte Antwort der Methodensuche für search_methods im modus lernhandlung (die ersten `limit` Einträge). */
 export function fmt3SucheKompakt(f3: Fmt3Store, antwort: fmt3.Fmt3Antwort32, limit: number) {
   const ui = f3.data.uiTexte;
   const hinweise = fmt3.fmt3KiHinweise(f3.alleUngeprueft);
@@ -214,7 +214,7 @@ export function fmt3InterneMeldung(e: unknown): string {
   return 'Die Anfrage konnte wegen eines internen Fehlers nicht bearbeitet werden. Der Fehler ist protokolliert.';
 }
 
-/** Eingabevertrag für fmt3_contract: Kategorien mit Typ, Werten, Hinweis; Lernhandlungen mit Label und Definition. */
+/** Eingabevertrag für describe_vocabulary (feld suchvertrag): Kategorien mit Typ, Werten, Hinweis; Lernhandlungen mit Label und Definition. */
 export function fmt3Vertrag(f3: Fmt3Store) {
   const v = f3.data.eingabevertrag;
   const actions = f3.data.vokabulare.find((x) => x.id === 'actions');
@@ -260,7 +260,7 @@ function verbindlichkeitTeil() {
   };
 }
 
-/** Kurzfassung der Ergänzung 3.2 für fmt3_contract: neue Kategorien, neue Werte, Verbindlichkeit, Gleichstand. */
+/** Kurzfassung der Ergänzung 3.2 für den Suchvertrag: neue Kategorien, neue Werte, Verbindlichkeit, Gleichstand. */
 function ergaenzungKompakt(f3: Fmt3Store) {
   const e = f3.data.suche32?.vertragErgaenzung as { kategorien?: Record<string, Record<string, unknown>>; rangfolge?: { gleichstand?: string } } | undefined;
   const k = e?.kategorien ?? {};
@@ -284,7 +284,7 @@ export function fmt3VertragErgaenzung(f3: Fmt3Store) {
   return { ...(f3.data.suche32?.vertragErgaenzung ?? {}), suche_version: fmt3.SUCHE32_VERSION, verbindlichkeit: verbindlichkeitTeil() };
 }
 
-/** Merkmale kompakt für fmt3_features (optional gefiltert nach Sicht oder Kennung). */
+/** Merkmale kompakt (optional gefiltert nach Sicht oder Kennung); nur noch REST /api/v3. */
 export function fmt3Merkmale(f3: Fmt3Store, filter: { sicht?: string; id?: string }) {
   const zuordnung = new Map(f3.data.sichten.assignments.map((z) => [z.attribute_id, z]));
   const views = f3.data.sichten.views as Record<string, { label: string; w: string[] }>;
@@ -311,7 +311,7 @@ export function fmt3Merkmale(f3: Fmt3Store, filter: { sicht?: string; id?: strin
   };
 }
 
-/** Ein Vokabular kompakt (fmt3_features mit vokabular). */
+/** Ein Vokabular kompakt (describe_vocabulary für Vokabulare, die das Register noch nicht führt). */
 export function fmt3Vokabular(f3: Fmt3Store, id: string) {
   const v = f3.data.vokabulare.find((x) => x.id === id);
   if (!v) return null;
@@ -327,12 +327,12 @@ const ALLE_UNGEPRUEFT =
   'Alle Aussagen sind ungeprüft (Prüfstand „ungeprüft“ oder „Vorschlag“); sie sind Katalogangaben vor der Kuration, keine Aussage über Lernwirksamkeit.';
 const TEILS_GEPRUEFT = 'Die Aussagen sind nur zum Teil geprüft; der Prüfstand steht bei jeder Aussage. Keine Aussage über Lernwirksamkeit.';
 
-/** Hinweis, wenn eine frühere Kennung angefragt wurde (REST GET /api/v3/methoden/:kennung und fmt3_method gleich). */
+/** Hinweis, wenn eine frühere Kennung angefragt wurde (REST GET /api/v3/methoden/:kennung und MCP get_methods gleich). */
 export function fmt3KennungHinweis(m: fmt3.Methode3, angefragt: string): { angefragt?: string; hinweis_kennung?: string } {
   return angefragt !== m.kennung ? { angefragt, hinweis_kennung: `„${angefragt}“ ist in „${m.kennung}“ aufgegangen oder umbenannt.` } : {};
 }
 
-/** Die 3.0-Aussagen einer Methode im Klartext, nach Sichten gruppiert (fmt3_method). */
+/** Die 3.0-Aussagen einer Methode im Klartext, nach Sichten gruppiert (REST; MCP get_methods nimmt daraus den Prüfstand). */
 export function fmt3Methode(f3: Fmt3Store, m: fmt3.Methode3, angefragt: string) {
   const d = f3.data;
   return {

@@ -158,18 +158,18 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
     afterEach(() => log.error.mockClear());
 
     it('fmt3_search mit 20000-fach geschachteltem Wert: isError mit Eingabefehler', async () => {
-      const r = await rufe('fmt3_search', { id: 'M1', angaben: { handlung: 'act.explain', anzahl: JSON.parse(tiefJson(20000)) } });
+      const r = await rufe('search_methods', { modus: 'lernhandlung', id: 'M1', angaben: { handlung: 'act.explain', anzahl: JSON.parse(tiefJson(20000)) } });
       expect(r.isError).toBe(true);
       expect(r.json().fehler).toBe('EingabeFehler');
       expect(r.json().meldung).toMatch(/geschachtelt|Eingabe/);
     });
 
     it('fmt3_check_differentiation mit 20000-fach geschachteltem Wert und mit 20000 gleichen Kennungen: isError in unter 2 s', async () => {
-      const tief = await rufe('fmt3_check_differentiation', { anfrage: { anzahl: 24, teilgruppen: JSON.parse(tiefJson(20000)) }, variante: {}, anpassungen: [] });
+      const tief = await rufe('differentiate_plan', { art: 'pruefen', anfrage: { anzahl: 24, teilgruppen: JSON.parse(tiefJson(20000)) }, variante: {}, anpassungen: [] });
       expect(tief.isError).toBe(true);
       expect(tief.json().fehler).toBe('EingabeFehler');
       const t0 = Date.now();
-      const viele = await rufe('fmt3_check_differentiation', {
+      const viele = await rufe('differentiate_plan', { art: 'pruefen', 
         anfrage: {
           anzahl: 24,
           teilgruppen: Array.from({ length: 20000 }, () => ({ id: 'a', anzahl: 1, bedarf: ['cap.hear_spoken'] })),
@@ -191,7 +191,7 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
         vi.spyOn(app.fmtStore.fmt3.suche32.kern, 'beantworten').mockImplementation(() => {
           throw fehler();
         });
-        const r = await rufe('fmt3_search', { id: 'M2', angaben: { handlung: 'act.explain' } });
+        const r = await rufe('search_methods', { modus: 'lernhandlung', id: 'M2', angaben: { handlung: 'act.explain' } });
         expect(r.isError).toBe(true);
         expect(r.text).not.toMatch(/geheim|stack|Kurationsaussage|Prüfer weist/);
         expect(r.json().fehler).toMatch(/Kurationsdaten|Prüfung/);
@@ -204,7 +204,7 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
       vi.spyOn(app.fmtStore.fmt3.differenzierung, 'pruefe').mockImplementation(() => {
         throw new TypeError(GEHEIM);
       });
-      const r = await rufe('fmt3_check_differentiation', { anfrage: { anzahl: 1 }, variante: {}, anpassungen: [] });
+      const r = await rufe('differentiate_plan', { art: 'pruefen', anfrage: { anzahl: 1 }, variante: {}, anpassungen: [] });
       expect(r.isError).toBe(true);
       expect(r.text).not.toContain('geheim');
       expect(log.error).toHaveBeenCalledTimes(1);

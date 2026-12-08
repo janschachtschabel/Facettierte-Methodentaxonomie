@@ -23,23 +23,23 @@ import { MAX_TEXT_CHARS, tooLongMessage } from './routes/validation.js';
  */
 export type EingabeFehler = FeldFehler;
 
-/** Kinds of material the template and the briefing know (REST /assistant/material, MCP generate_phase_material). */
+/** Kinds of material the template and the briefing know (REST /assistant/material, MCP elaborate_plan (material)). */
 export const MATERIAL_TYPEN = ['arbeitsblatt', 'infoblatt', 'quiz', 'checkliste', 'versuchsanleitung', 'diskussionskarten', 'glossar'] as const;
 
-/** Message for a draft request without a valid arrangement (REST /assistant/elaborate, MCP elaborate_scenario). */
+/** Message for a draft request without a valid arrangement (REST /assistant/elaborate, MCP elaborate_plan). */
 export const ARRANGEMENT_FEHLER = 'Bitte ein gültiges FMT-Arrangement (typ: "Arrangement") übergeben.';
 
-/** Message for a list of rule messages that is not in the form of the plan (REST /assistant/elaborate, MCP elaborate_scenario). */
+/** Message for a list of rule messages that is not in the form of the plan (REST /assistant/elaborate, MCP elaborate_plan). */
 export const REGELMELDUNGEN_FEHLER = 'Feld „regelmeldungen“: erwartet wird eine Liste von Objekten mit regel, wirkung, grundlage und text (wie im Plan).';
 
 /** Effects and bases a rule message can have (core). */
 export const REGEL_WIRKUNGEN = Object.keys(WIRKUNG_KLARTEXT) as [Wirkung, ...Wirkung[]];
 export const REGEL_GRUNDLAGEN = Object.keys(GRUNDLAGE_KLARTEXT) as [Grundlage, ...Grundlage[]];
 
-/** Most rule messages a draft takes (REST /assistant/elaborate, MCP elaborate_scenario). */
+/** Most rule messages a draft takes (REST /assistant/elaborate, MCP elaborate_plan). */
 export const REGELMELDUNGEN_MAX = 50;
 
-/** Bounds of limit in the differentiation score (REST /differentiation/score, MCP score_differentiation_matrix). */
+/** Bounds of limit in the differentiation score (REST /differentiation/score, MCP differentiate_plan (matrix)). */
 export const SCORE_LIMIT: ZahlGrenze = { min: 1, max: 40 };
 
 type Wert = { code: string; label?: string };
@@ -171,7 +171,7 @@ export function kettenschrittFehler(store: CatalogStore, werte: Record<string, u
   return ids.includes(String(schritt)) ? null : { fehler: unbekannterWert('kettenschritt', String(schritt), ids), erlaubt: ids };
 }
 
-/** Message for a catalogue entry that is named but unknown (as get_method words it), or null. */
+/** Message for a catalogue entry that is named but unknown (as get_methods words it), or null. */
 export function bausteinFehler(store: CatalogStore, baustein: unknown): EingabeFehler | null {
   if (baustein == null || baustein === '') return null;
   const kennung = typeof baustein === 'string' ? baustein.trim() : '';
@@ -181,7 +181,7 @@ export function bausteinFehler(store: CatalogStore, baustein: unknown): EingabeF
 
 /**
  * Fields of the draft and the material (REST /assistant/elaborate, /assistant/briefing, /assistant/material; MCP
- * elaborate_scenario and generate_phase_material check the same codes in their schemas). bildungsstufe and
+ * elaborate_plan checks the same codes in their schemas). bildungsstufe and
  * begleitziel take labels too, as the web app sends them.
  */
 export function entwurfFelderFehler(store: CatalogStore, body: Record<string, unknown>): EingabeFehler | null {
@@ -215,7 +215,7 @@ export function regelmeldungenFehler(meldungen: unknown): EingabeFehler | null {
   return null;
 }
 
-/** Message when an adaptation request names nothing to adapt (REST /adapt, MCP adapt_scenario), or null. */
+/** Message when an adaptation request names nothing to adapt (REST /adapt, MCP differentiate_plan), or null. */
 export function anpassungLeerFehler(body: Record<string, unknown>): EingabeFehler | null {
   const text = (k: string) => typeof body[k] === 'string' && (body[k] as string).trim().length > 0;
   const nichtLeer = (k: string) => Array.isArray(body[k]) && (body[k] as unknown[]).length > 0;

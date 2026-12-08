@@ -21,12 +21,12 @@ import { extractSubjectAndTopicFromText } from './routes/assistant.js';
  * the match and the replacements. The routes and tools only read input and send.
  */
 
-/** Basis of an entry's evidence (methode, prinzip, programm), sorted, as compare_methods compares it. */
+/** Basis of an entry's evidence (methode, prinzip, programm), sorted, as get_methods compares it. */
 export const evidenzBezugVon = (b: Baustein): string[] => [...new Set((b.evidenz || []).map((e) => e.evidenzBezug || 'methode'))].sort();
 
 /**
  * One search hit (REST /methods, MCP search_methods): profile, needs, fit with its reasons, evidence and a short
- * placing in the chains (chain and step ids; get_method gives the labels).
+ * placing in the chains (chain and step ids; get_methods gives the labels).
  */
 export function methodenTreffer(store: CatalogStore, b: Baustein) {
   return {
@@ -65,7 +65,7 @@ export function methodenTreffer(store: CatalogStore, b: Baustein) {
   };
 }
 
-/** The full entry (REST /methods/:kennung, MCP get_method): entry kind, best evidence grade and the chain steps it can fill. */
+/** The full entry (REST /methods/:kennung, MCP get_methods): entry kind, best evidence grade and the chain steps it can fill. */
 export function methodenDetail(store: CatalogStore, b: Baustein) {
   return {
     ...b,
@@ -80,7 +80,7 @@ export function methodenDetail(store: CatalogStore, b: Baustein) {
 }
 
 /**
- * Classification of a free text (REST /classify, MCP classify_scenario_text): scales, subject and topic, the required
+ * Classification of a free text (REST /classify, MCP resolve_terms (text)): scales, subject and topic, the required
  * details the text leaves open (with their readable names in the next step) and the guardrails.
  */
 export function klassifikationsAntwort(store: CatalogStore, text: string) {
@@ -91,8 +91,8 @@ export function klassifikationsAntwort(store: CatalogStore, text: string) {
   const typ = store.matcher.lesen(text).typisierung;
   const weiter =
     cls.kriterien.modus === 'phase'
-      ? 'match_scenario (modus: "phase") oder search_methods aufrufen'
-      : 'build_scenario_plan mit den vorab erkannten Kriterien aufrufen';
+      ? 'plan_scenario (umfang: "kandidaten", modus: "phase") oder search_methods aufrufen'
+      : 'plan_scenario mit den vorab erkannten Kriterien aufrufen';
   const fehlt = (pflichtangaben?.fehlt || []).map((f) => PFLICHTANGABEN_NAMEN[f]);
   return {
     ...cls,
@@ -109,7 +109,7 @@ export function klassifikationsAntwort(store: CatalogStore, text: string) {
 }
 
 /**
- * Match of a request (REST /match, MCP match_scenario). In mode phase `limit` caps the proposals and
+ * Match of a request (REST /match, MCP plan_scenario (kandidaten)). In mode phase `limit` caps the proposals and
  * `vorschlaegeGesamt` counts all; without limit every proposal stays. With a text the answer names the subject and
  * topic read from it (erkanntesFach, erkanntesThema, as /classify) and the traits of the differentiation matrix.
  * Throws on a request the matcher rejects.
@@ -143,7 +143,7 @@ export function zuordnungsAntwort(store: CatalogStore, anfrage: MatchRequest, li
 }
 
 /**
- * Replacements at a path (REST /replacements, MCP suggest_replacements): candidates with their needs and the methods
+ * Replacements at a path (REST /replacements, MCP check_plan (ersatz)): candidates with their needs and the methods
  * left out with the reason of the core check. Throws on a path that names no method.
  */
 export function ersatzAntwort(store: CatalogStore, arrangement: Arrangement, pfad: string, situation?: MatchRequest) {
@@ -159,7 +159,7 @@ export function ersatzAntwort(store: CatalogStore, arrangement: Arrangement, pfa
 }
 
 /**
- * Check of an arrangement (REST /validate, MCP validate_arrangement): the composition rules R-00 to R-12 as before;
+ * Check of an arrangement (REST /validate, MCP check_plan): the composition rules R-00 to R-12 as before;
  * with a situation (request fields, fach resolved as in /match) also the fit rules for the methods of the flow
  * (core passungImArrangement), in the shape of the regelmeldungen of /match and /plan. Throws on a malformed arrangement.
  */
@@ -173,7 +173,7 @@ export function pruefungsAntwort(store: CatalogStore, arrangement: Arrangement, 
 export const ERSATZ_AUSGESCHLOSSEN_MAX = 20;
 
 /**
- * Vocabularies and rule sets of the catalogue (REST /meta, MCP list_vocabularies): W fields, kinds and traits of the
+ * Vocabularies and rule sets of the catalogue (REST /meta, MCP describe_vocabulary (katalog)): W fields, kinds and traits of the
  * grid, chains, fit rules, planning profiles, the subgroup table, room types, goal kinds, the personas of the
  * differentiation matrix, the request fields of the core and the number of methods and helps.
  */

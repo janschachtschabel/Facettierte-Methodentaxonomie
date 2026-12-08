@@ -65,13 +65,16 @@ describe('FMT 4.1 Begriffsauflösung über REST und MCP', () => {
     expect(rest.aufloesungen[0].kandidaten[0]).toMatchObject({ feld: 'maxTechnik', wert: 't-projektion' });
   });
 
-  it('Codefelder der Tools nehmen Bezeichnungen und alternative Bezeichnungen; das Schema behält das Enum', async () => {
-    const r = await rufe('match_scenario', { text: 'Bruchrechnung, 45 Minuten', bildungsstufe: 'Sekundarstufe I', raum: 'Turnhalle' });
+  it('Codefelder der Tools nehmen Bezeichnungen und alternative Bezeichnungen; die Werte nennt describe_vocabulary', async () => {
+    const r = await rufe('plan_scenario', { umfang: 'kandidaten', text: 'Bruchrechnung, 45 Minuten', bildungsstufe: 'Sekundarstufe I', raum: 'Turnhalle' });
     expect(r.fehler, r.text).toBe(false);
     const kriterien = JSON.parse(r.text).kriterien;
     expect(kriterien).toMatchObject({ bildungsstufe: 'sek1', raum: 'bewegungsraum' });
-    const { tools } = await client.listTools();
-    const raum = (tools.find((t) => t.name === 'match_scenario')!.inputSchema.properties as Record<string, { enum?: string[] }>).raum;
-    expect(raum.enum).toContain('bewegungsraum');
+    expect(JSON.parse(r.text).uebersetzt).toEqual([
+      { feld: 'bildungsstufe', eingabe: 'Sekundarstufe I', code: 'sek1' },
+      { feld: 'raum', eingabe: 'Turnhalle', code: 'bewegungsraum' }
+    ]);
+    const raum = JSON.parse((await rufe('describe_vocabulary', { feld: 'raum' })).text);
+    expect(raum.werte.map((w: { code: string }) => w.code)).toContain('bewegungsraum');
   });
 });

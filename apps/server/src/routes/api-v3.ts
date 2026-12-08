@@ -116,7 +116,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   app.get('/api/v3/methoden/:kennung', veraltet('/api/profiles/:kennung'), async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
     const m = f3.methodenById.get(req.params.kennung);
     if (!m) return reply.code(404).send({ fehler: `Unbekannte Methode „${req.params.kennung}“.` });
-    // Frühere Kennung (aufgegangen oder umbenannt): Zielmethode mit angefragt und hinweis_kennung wie fmt3_method.
+    // Frühere Kennung (aufgegangen oder umbenannt): Zielmethode mit angefragt und hinweis_kennung wie MCP get_methods.
     return m.kennung === req.params.kennung ? m : { ...m, ...fmt3KennungHinweis(m, req.params.kennung) };
   });
 

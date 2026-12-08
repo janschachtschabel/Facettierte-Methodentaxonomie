@@ -171,7 +171,7 @@ export function loadFmt3Store(
   };
 }
 
-/** Codes and labels of one vocabulary (flat or grouped), as /api/meta and the MCP tool list_vocabularies give them. */
+/** Codes and labels of one vocabulary (flat or grouped), as /api/meta and the MCP tool describe_vocabulary (katalog) give them. */
 export function schemeValues(bundle: CatalogBundle, id: string): { id: string; label: string }[] {
   const s = bundle.schemes.find((x) => x.id === id);
   const werte = s?.werte || (s?.gruppen || []).flatMap((g) => g.werte);

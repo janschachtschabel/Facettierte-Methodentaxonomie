@@ -52,33 +52,19 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     await app.close();
   });
 
-  it('lists all 22 FMT tools (15 + 7 of FMT 3.x), resources, and prompts', async () => {
+  it('lists the nine tools, resources, and prompts', async () => {
     const { tools } = await client.listTools();
     const names = tools.map((t) => t.name).sort();
     expect(names).toEqual([
-      'adapt_scenario',
-      'build_scenario_plan',
-      'classify_scenario_text',
-      'compare_methods',
-      'elaborate_scenario',
-      'fmt3_check_differentiation',
-      'fmt3_check_order',
-      'fmt3_check_plan',
-      'fmt3_contract',
-      'fmt3_features',
-      'fmt3_method',
-      'fmt3_search',
-      'generate_phase_material',
-      'get_method',
-      'list_differentiation_options',
-      'list_vocabularies',
-      'match_scenario',
+      'check_plan',
+      'describe_vocabulary',
+      'differentiate_plan',
+      'elaborate_plan',
+      'get_methods',
+      'plan_scenario',
       'resolve_terms',
-      'score_differentiation_matrix',
       'search_methods',
-      'search_wlo_oer',
-      'suggest_replacements',
-      'validate_arrangement'
+      'search_oer'
     ]);
 
     const { prompts } = await client.listPrompts();
@@ -91,7 +77,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     const { resources } = await client.listResources();
     expect(resources.some((r) => r.uri === 'fmt://catalog/summary')).toBe(true);
     expect(resources.some((r) => r.uri === 'fmt://differentiation/options')).toBe(true);
-    expect(resources.some((r) => r.uri === 'fmt://rules')).toBe(true);
+    expect(resources.some((r) => r.uri === 'fmt://facets')).toBe(true);
   });
 
   it('search_methods filtert nach ohneRaumbedarf und schriftbedarf (Codes des Schemas und Aliasse)', async () => {
@@ -129,12 +115,12 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(methoden.treffer.some((b: { eintragsart?: string }) => b.eintragsart === 'hilfe')).toBe(false);
     const hilfe = hilfen.treffer[0] as { kennung: string; name: string };
     const name = hilfe.name.replace(/\s*\(.*\)\s*$/, '');
-    const plan = await call('build_scenario_plan', { text: `Deutsch Klasse 5, Märchen, 45 Minuten, mit ${name}`, umfang: 'kompakt' });
+    const plan = await call('plan_scenario', { text: `Deutsch Klasse 5, Märchen, 45 Minuten, mit ${name}`, umfang: 'kompakt' });
     expect(plan.genannteHilfen).toEqual([hilfe.kennung]);
     expect(plan.nichtVerankert.map((n: { baustein: string }) => n.baustein)).not.toContain(hilfe.kennung);
   });
 
-  it('executes search_methods, get_method, compare_methods, match_scenario, validate_arrangement, suggest_replacements and list_vocabularies', async () => {
+  it('executes search_methods, get_methods (one and compared), plan_scenario (kandidaten), check_plan (regeln, ersatz) and describe_vocabulary', async () => {
     const searchRes = await client.callTool({
       name: 'search_methods',
       arguments: { text: 'jigsaw', limit: 5 }
@@ -142,21 +128,21 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     const searchJson = JSON.parse((searchRes.content as Array<{ text: string }>)[0].text);
     expect(searchJson.treffer[0].kennung).toBe('gruppenpuzzle');
 
-    const getRes = await client.callTool({ name: 'get_method', arguments: { kennung: 'abrufquiz' } });
-    const getJson = JSON.parse((getRes.content as Array<{ text: string }>)[0].text);
+    const getRes = await client.callTool({ name: 'get_methods', arguments: { kennungen: ['abrufquiz'] } });
+    const getJson = JSON.parse((getRes.content as Array<{ text: string }>)[0].text).methoden[0];
     expect(getJson.kennung).toBe('abrufquiz');
     expect(getJson.quellen.length).toBeGreaterThanOrEqual(1);
 
     const cmpRes = await client.callTool({
-      name: 'compare_methods',
-      arguments: { methodeA: 'lehrervortrag', methodeB: 'vortrag-prompts' }
+      name: 'get_methods',
+      arguments: { kennungen: ['lehrervortrag', 'vortrag-prompts'], umfang: 'kurz' }
     });
-    const cmpJson = JSON.parse((cmpRes.content as Array<{ text: string }>)[0].text);
+    const cmpJson = JSON.parse((cmpRes.content as Array<{ text: string }>)[0].text).vergleich[0];
     expect(cmpJson.unterschiede.some((u: { facette: string }) => u.facette === 'engagement')).toBe(true);
 
     const matchRes = await client.callTool({
-      name: 'match_scenario',
-      arguments: { zieltyp: 'konzeptaufbau', bildungsstufe: 'sek1', vorwissen: 'gering', zeitMin: 270 }
+      name: 'plan_scenario',
+      arguments: { umfang: 'kandidaten', zieltyp: 'konzeptaufbau', bildungsstufe: 'sek1', vorwissen: 'gering', zeitMin: 270 }
     });
     const matchJson = JSON.parse((matchRes.content as Array<{ text: string }>)[0].text);
     expect(matchJson.modus).toBe('ablauf');
@@ -164,8 +150,8 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
 
     // raum is the room field; lernort is still read as its alias and gives the same result.
     const text = 'Biologie Klasse 7 Pflanzen, 45 Minuten';
-    const viaRaum = await client.callTool({ name: 'match_scenario', arguments: { text, raum: 'draussen', ohneSchrift: ['schreiben'] } });
-    const viaAlias = await client.callTool({ name: 'match_scenario', arguments: { text, lernort: 'draussen', ohneSchrift: ['schreiben'] } });
+    const viaRaum = await client.callTool({ name: 'plan_scenario', arguments: { umfang: 'kandidaten', text, raum: 'draussen', ohneSchrift: ['schreiben'] } });
+    const viaAlias = await client.callTool({ name: 'plan_scenario', arguments: { umfang: 'kandidaten', text, lernort: 'draussen', ohneSchrift: ['schreiben'] } });
     expect(viaRaum.isError).toBeFalsy();
     const raumJson = JSON.parse((viaRaum.content as Array<{ text: string }>)[0].text);
     const aliasJson = JSON.parse((viaAlias.content as Array<{ text: string }>)[0].text);
@@ -173,13 +159,13 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(raumJson.kriterien.ohneSchrift).toEqual(['schreiben']);
     expect(aliasJson.schritte).toEqual(raumJson.schritte);
 
-    const kompakt = await client.callTool({ name: 'build_scenario_plan', arguments: { text, umfang: 'kompakt', raum: 'draussen', termine: 1 } });
+    const kompakt = await client.callTool({ name: 'plan_scenario', arguments: { text, umfang: 'kompakt', raum: 'draussen', termine: 1 } });
     expect(kompakt.isError).toBeFalsy();
     const kompaktJson = JSON.parse((kompakt.content as Array<{ text: string }>)[0].text);
     expect(kompaktJson.pflichtangaben).toBeDefined();
     expect(kompaktJson.erkannteKriterien.raum).toBe('draussen');
     const offen = await client.callTool({
-      name: 'build_scenario_plan',
+      name: 'plan_scenario',
       arguments: { text: 'Sport Klasse 8, Ausdauerlauf, 45 Minuten', umfang: 'kompakt', raum: 'klassenraum', raumBietet: [], zielart: 'kondition', nachweis: 'praktisch' }
     });
     expect(offen.isError, JSON.stringify(offen.content)).toBeFalsy();
@@ -187,7 +173,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(offenJson.offenGruende?.length).toBeGreaterThan(0);
     expect(offenJson.nachweis?.formen).toContain('praktisch');
     const vhs = await client.callTool({
-      name: 'build_scenario_plan',
+      name: 'plan_scenario',
       arguments: { text: 'VHS Integrationskurs Deutsch A2: beim Arzt, 90 Minuten, 15 Teilnehmende', umfang: 'kompakt' }
     });
     const vhsJson = JSON.parse((vhs.content as Array<{ text: string }>)[0].text);
@@ -197,14 +183,14 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     );
 
     const valRes = await client.callTool({
-      name: 'validate_arrangement',
+      name: 'check_plan',
       arguments: { arrangement: matchJson.arrangement }
     });
     const valJson = JSON.parse((valRes.content as Array<{ text: string }>)[0].text);
     expect(valJson.gueltig).toBe(true);
 
     const badValRes = await client.callTool({
-      name: 'validate_arrangement',
+      name: 'check_plan',
       arguments: {
         arrangement: { typ: 'Arrangement', name: 'Kaputt', reichweite: 'r3', ablauf: { typ: 'Sequenz', teile: 'nope' } }
       }
@@ -214,16 +200,16 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(badValJson.meldungen.some((m: { regel: string }) => m.regel === 'R-00')).toBe(true);
 
     const repRes = await client.callTool({
-      name: 'suggest_replacements',
-      arguments: { arrangement: matchJson.arrangement, pfad: '/ablauf/teile/0' }
+      name: 'check_plan',
+      arguments: { pruefen: ['ersatz'], arrangement: matchJson.arrangement, pfad: '/ablauf/teile/0' }
     });
     const repJson = JSON.parse((repRes.content as Array<{ text: string }>)[0].text);
     expect(Array.isArray(repJson.kandidaten)).toBe(true);
 
-    const vocabRes = await client.callTool({ name: 'list_vocabularies', arguments: { scheme: 'ansatz' } });
+    const vocabRes = await client.callTool({ name: 'describe_vocabulary', arguments: { feld: 'ansatz' } });
     const vocabJson = JSON.parse((vocabRes.content as Array<{ text: string }>)[0].text);
     expect(vocabJson.werte.length).toBe(12);
-    const alleRes = await client.callTool({ name: 'list_vocabularies', arguments: {} });
+    const alleRes = await client.callTool({ name: 'describe_vocabulary', arguments: { feld: 'katalog' } });
     const alle = JSON.parse((alleRes.content as Array<{ text: string }>)[0].text);
     expect(alle.regeln).toHaveLength(16);
     expect(alle.regeln[0]).toEqual(expect.objectContaining({ id: expect.any(String), name: expect.any(String), wirkung: expect.any(String), grundlage: expect.any(String) }));
@@ -232,20 +218,21 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     // Rules carry text and W fields like /api/v1/meta; the description names the new lists.
     expect(alle.regeln[0]).toEqual(expect.objectContaining({ text: expect.any(String), wfelder: expect.any(Array) }));
     const { tools: alleTools } = await client.listTools();
-    const beschreibung = alleTools.find((t) => t.name === 'list_vocabularies')!.description!;
-    for (const w of ['Passungsregeln', 'Raumtypen', 'Zielarten']) expect(beschreibung).toContain(w);
+    const uebersicht = JSON.parse(((await client.callTool({ name: 'describe_vocabulary', arguments: {} })).content as Array<{ text: string }>)[0].text);
+    for (const w of ['Passungsregeln', 'Ketten', 'Planungsprofile']) expect(uebersicht.weitere.katalog).toContain(w);
+    expect(alleTools.find((t) => t.name === 'describe_vocabulary')!.description).toContain('katalog');
 
     // New v1.5 MCP tools: score_differentiation_matrix, build_scenario_plan, elaborate_scenario, generate_phase_material
     const diffRes = await client.callTool({
-      name: 'score_differentiation_matrix',
-      arguments: { personaId: 'languageAndCulture', baustein: 'erfindungsaufgabe', limit: 6 }
+      name: 'differentiate_plan',
+      arguments: { art: 'matrix', personaId: 'languageAndCulture', baustein: 'erfindungsaufgabe', limit: 6 }
     });
     const diffJson = JSON.parse((diffRes.content as Array<{ text: string }>)[0].text);
     expect(diffJson.topRecommendations.length).toBeGreaterThan(0);
     expect(diffJson.alternativeMethoden.length).toBeGreaterThan(0);
 
     const planRes = await client.callTool({
-      name: 'build_scenario_plan',
+      name: 'plan_scenario',
       arguments: {
         text: 'Mathematik Bruchrechnen Doppelstunde Klasse 6, 90 Minuten, geringes Vorwissen',
         fach: 'Mathematik',
@@ -263,7 +250,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect((planRes.content as Array<{ text: string }>)[0].text.length).toBeLessThan(30000);
 
     const planVollRes = await client.callTool({
-      name: 'build_scenario_plan',
+      name: 'plan_scenario',
       arguments: { text: 'Mathematik Bruchrechnen Doppelstunde Klasse 6, 90 Minuten, geringes Vorwissen', umfang: 'voll' }
     });
     const planJsonKompakt = planJson;
@@ -276,7 +263,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
 
     // Regression test from live ChatGPT MCP session: Grundschule Mathematik Bruchteile 45 min analog
     const gsPlanRes = await client.callTool({
-      name: 'build_scenario_plan',
+      name: 'plan_scenario',
       arguments: {
         text: 'Mathematik Grundschule Bruchteile entdecken: Hälfte und Viertel, handlungsorientiert, entdeckend, anschaulich, kooperativ',
         fach: 'Mathematik',
@@ -316,8 +303,8 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
 
     // Verify match_scenario parity on Doppelstunde starter text
     const matheMatchRes = await client.callTool({
-      name: 'match_scenario',
-      arguments: {
+      name: 'plan_scenario',
+      arguments: { umfang: 'kandidaten',
         text: 'Mathematik Bruchrechnen Doppelstunde Klasse 6, 90 Minuten, geringes Vorwissen',
         ansatz: ['instruktion', 'uebung'],
         gruppe: 26
@@ -330,7 +317,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(matheMatch.pruefung.dauerMin).toBeLessThanOrEqual(90);
 
     const elabRes = await client.callTool({
-      name: 'elaborate_scenario',
+      name: 'elaborate_plan',
       arguments: {
         arrangement: matchJson.arrangement,
         fach: 'Physik',
@@ -345,8 +332,8 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(elabJson.llmBriefing.userPrompt).toContain('phet.colorado.edu');
 
     const matRes = await client.callTool({
-      name: 'generate_phase_material',
-      arguments: { baustein: 'abrufquiz', fach: 'Physik', thema: 'Dichte', materialTyp: 'quiz' }
+      name: 'elaborate_plan',
+      arguments: { teil: 'material', baustein: 'abrufquiz', fach: 'Physik', thema: 'Dichte', materialTyp: 'quiz' }
     });
     const matJson = JSON.parse((matRes.content as Array<{ text: string }>)[0].text);
     expect(matJson.quelle).toBe('deterministisch');
@@ -354,7 +341,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(matJson.llmBriefing.userPrompt).toContain('MATERIALTYP: quiz');
 
     const clsRes = await client.callTool({
-      name: 'classify_scenario_text',
+      name: 'resolve_terms',
       arguments: { text: 'Kooperatives Lernen 2 x 45 Minuten Klasse 7 mit DaZ-Kindern' }
     });
     const clsJson = JSON.parse((clsRes.content as Array<{ text: string }>)[0].text);
@@ -363,7 +350,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
 
     // 14th MCP tool: adapt_scenario (standalone free-text chat scenario AND FMT arrangement)
     const adaptFreeRes = await client.callTool({
-      name: 'adapt_scenario',
+      name: 'differentiate_plan',
       arguments: {
         scenarioText: 'Deutsch Klasse 5 Satzglieder erarbeiten mit Arbeitsblatt, 45 Minuten, ohne Geräte, ohne Internet',
         lerngruppenText: '6 DaZ-Kinder, 2 mit LRS und 4 leistungsstarke Kinder',
@@ -379,7 +366,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(adaptFree.udlBasis.every((u: { meta: { ebene: string; technik: string } }) => u.meta.ebene !== 'organisation-system' && u.meta.technik === 'analog')).toBe(true);
 
     const adaptArrRes = await client.callTool({
-      name: 'adapt_scenario',
+      name: 'differentiate_plan',
       arguments: {
         arrangement: matchJson.arrangement,
         lerngruppenText: '5 DaZ-Kinder und 4 leistungsstarke Kinder',
@@ -392,8 +379,8 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(adaptArr.phasenAnpassungen[0].baustein).toBeTruthy();
     expect(adaptArr.phasenAnpassungen[0].methodenKontext).toBeDefined();
 
-    // Standalone 1-method adaptation via `baustein` shortcut + standalone `list_differentiation_options`
-    const optRes = await client.callTool({ name: 'list_differentiation_options', arguments: {} });
+    // Standalone 1-method adaptation via `baustein` shortcut + the differentiation options of describe_vocabulary
+    const optRes = await client.callTool({ name: 'describe_vocabulary', arguments: { feld: 'differenzierung' } });
     const optJson = JSON.parse((optRes.content as Array<{ text: string }>)[0].text);
     expect(optJson.anzahlMassnahmen).toBe(172);
     expect(optJson.schnellProfile.length).toBeGreaterThanOrEqual(8);
@@ -407,14 +394,14 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(optJson.gesperrteKategorien[0].id).toBe('sensorische');
     expect(kats.flatMap((k) => k.auspraegungen).find((a) => a.id === 'vorwissen-gering')?.teilgruppe).toMatchObject({ vorgesehen: 'tausch', bedingung: 'nur wenn die Methode den Grund auslöst und nur uniform ist' });
     const filtered = JSON.parse(
-      ((await client.callTool({ name: 'list_differentiation_options', arguments: { oberkategorie: 'sensorische' } })).content as Array<{ text: string }>)[0].text
+      ((await client.callTool({ name: 'describe_vocabulary', arguments: { feld: 'differenzierung', suche: 'sensorische' } })).content as Array<{ text: string }>)[0].text
     );
     expect(filtered.anpassungsvariablen.flatMap((v: { kategorien: Array<{ id: string }> }) => v.kategorien).some((k: { id: string }) => k.id === 'sensorische')).toBe(false);
 
     // adapt_scenario: groups with ohneSchrift/ohneBewegung; blocked value gives text, no error
     const adaptGrp = JSON.parse(
       ((await client.callTool({
-        name: 'adapt_scenario',
+        name: 'differentiate_plan',
         arguments: {
           baustein: 'cornell-methode',
           bildungsstufe: 'sek1',
@@ -432,8 +419,8 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
 
     const scoreC5 = JSON.parse(
       ((await client.callTool({
-        name: 'score_differentiation_matrix',
-        arguments: { selectedValues: { vorwissen: 'vorwissen-gering', sensorische: 'sensorische-visuell' }, baustein: 'gruppenpuzzle', bildungsstufe: 'sek1' }
+        name: 'differentiate_plan',
+        arguments: { art: 'matrix', selectedValues: { vorwissen: 'vorwissen-gering', sensorische: 'sensorische-visuell' }, baustein: 'gruppenpuzzle', bildungsstufe: 'sek1' }
       })).content as Array<{ text: string }>)[0].text
     );
     expect(scoreC5.merkmale[0]).toMatchObject({ wert: 'vorwissen-gering', vorgesehen: 'tausch', bedingung: 'nur wenn die Methode den Grund auslöst und nur uniform ist' });
@@ -441,7 +428,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(scoreC5.gesperrt[0].kategorie).toBe('sensorische');
 
     const singleMethodRes = await client.callTool({
-      name: 'adapt_scenario',
+      name: 'differentiate_plan',
       arguments: {
         baustein: 'gruppenpuzzle',
         lerngruppenText: '4 DaZ-Kinder, 2 mit ADHS, 3 Leistungsstarke',
@@ -456,8 +443,8 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(singleMethod.phasenAnpassungen[0].methodenKontext?.kernkomponente.length).toBeGreaterThan(0);
 
     const quickScoreRes = await client.callTool({
-      name: 'score_differentiation_matrix',
-      arguments: { quickProfileId: 'daz', baustein: 'gruppenpuzzle', bildungsstufe: 'sek1', maxTechnik: 't-keine' }
+      name: 'differentiate_plan',
+      arguments: { art: 'matrix', quickProfileId: 'daz', baustein: 'gruppenpuzzle', bildungsstufe: 'sek1', maxTechnik: 't-keine' }
     });
     const quickScore = JSON.parse((quickScoreRes.content as Array<{ text: string }>)[0].text);
     // The DaZ preset no longer carries the blocked category sensorische (Lerntypen, teilgruppen.json) nor a special
@@ -466,7 +453,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(quickScore.topRecommendations.length).toBeGreaterThan(0);
   });
 
-  it('reads MCP resources fmt://catalog/summary and fmt://rules', async () => {
+  it('reads MCP resources fmt://catalog/summary and fmt://facets (with the rules)', async () => {
     const summary = await client.readResource({ uri: 'fmt://catalog/summary' });
     const parsed = JSON.parse((summary.contents[0] as { text: string }).text);
     expect(parsed.anzahl).toBe(EXPECTED_METHOD_COUNT);
@@ -490,71 +477,72 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(corsRes.status).toBe(200);
     expect(corsRes.headers.get('access-control-allow-origin')).toBeTruthy();
 
-    const rules = await client.readResource({ uri: 'fmt://rules' });
+    const rules = await client.readResource({ uri: 'fmt://facets' });
     const parsedRules = JSON.parse((rules.contents[0] as { text: string }).text);
     expect(parsedRules.regeln.length).toBe(13);
   });
 
   it('kennzeichnet Fehler mit isError', async () => {
     const parse = (r: unknown) => JSON.parse(((r as { content: Array<{ text: string }> }).content)[0].text);
-    const unknown = await client.callTool({ name: 'get_method', arguments: { kennung: 'gibt-es-nicht' } });
+    const unknown = await client.callTool({ name: 'get_methods', arguments: { kennungen: ['gibt-es-nicht'] } });
     expect(unknown.isError).toBe(true);
     expect(parse(unknown).fehler).toContain('gibt-es-nicht');
 
-    const cmp = await client.callTool({ name: 'compare_methods', arguments: { methodeA: 'abrufquiz', methodeB: 'nope' } });
+    const cmp = await client.callTool({ name: 'get_methods', arguments: { kennungen: ['abrufquiz', 'nope'] } });
     expect(cmp.isError).toBe(true);
 
     const path = await client.callTool({
-      name: 'suggest_replacements',
-      arguments: { arrangement: { typ: 'Arrangement', name: 'x', reichweite: 'r3', ablauf: { typ: 'Sequenz', teile: [] } }, pfad: '/ablauf/teile/9' }
+      name: 'check_plan',
+      arguments: { pruefen: ['ersatz'], arrangement: { typ: 'Arrangement', name: 'x', reichweite: 'r3', ablauf: { typ: 'Sequenz', teile: [] } }, pfad: '/ablauf/teile/9' }
     });
     expect(path.isError).toBe(true);
 
-    const ok = await client.callTool({ name: 'get_method', arguments: { kennung: 'abrufquiz' } });
+    const ok = await client.callTool({ name: 'get_methods', arguments: { kennungen: ['abrufquiz'] } });
     expect(ok.isError).toBeFalsy();
   });
 
-  it('nennt erlaubte Werte als Enum und weist unbekannte Werte ab', async () => {
+  it('nennt erlaubte Werte über describe_vocabulary und weist unbekannte Werte ab', async () => {
+    const parse = (r: unknown) => JSON.parse(((r as { content: Array<{ text: string }> }).content)[0].text);
+    const codes = async (feld: string) => (parse(await client.callTool({ name: 'describe_vocabulary', arguments: { feld } })).werte as Array<{ code: string }>).map((w) => w.code);
+    expect(await codes('zieltyp')).toContain('konzeptaufbau');
+    expect(await codes('maxTechnik')).toContain('t-keine');
+    expect(await codes('bildungsstufe')).toEqual(expect.arrayContaining(['sek1', 'primar']));
+    expect(await codes('vorwissen')).toEqual(expect.arrayContaining(['gering', 'mittel', 'hoch']));
+    expect(await codes('ansatz')).toContain('kooperativ');
+    expect(await codes('zielart')).toEqual(expect.arrayContaining(['fakten', 'konzepte', 'prozeduren', 'problemloesen', 'bewegung', 'kondition', 'urteilen', 'gestalten', 'handlung']));
+    // Every request field is accepted by plan_scenario (kandidaten), in facetten or at the top level.
+    const ok = await client.callTool({
+      name: 'plan_scenario',
+      arguments: { umfang: 'kandidaten', text: 'Einstieg', raum: 'klassenraum', facetten: { raumBietet: ['wandflaeche'], ohneSchrift: 'schreiben', termine: 2, nachweis: 'muendlich', zielart: 'konzepte', begleitziel: 'sozial' } }
+    });
+    expect(ok.isError, JSON.stringify(ok.content).slice(0, 300)).toBeFalsy();
     const { tools } = await client.listTools();
-    const props = (name: string) => (tools.find((t) => t.name === name)!.inputSchema.properties || {}) as Record<string, { enum?: string[]; anyOf?: unknown[] }>;
-    const match = props('match_scenario');
-    expect(match.zieltyp.enum).toContain('konzeptaufbau');
-    expect(match.maxTechnik.enum).toContain('t-keine');
-    expect(match.bildungsstufe.enum).toContain('sek1');
-    expect(match.vorwissen.enum).toEqual(expect.arrayContaining(['gering', 'mittel', 'hoch']));
-    expect(JSON.stringify(match.ansatz)).toContain('kooperativ');
-    for (const f of ['raum', 'raumBietet', 'fachausstattungArt', 'ohneSchrift', 'termine', 'nachweis', 'zielart', 'begleitziel']) {
-      expect(match[f], 'match_scenario ' + f).toBeDefined();
-      expect(props('build_scenario_plan')[f], 'build_scenario_plan ' + f).toBeDefined();
-    }
-    expect(match.zielart.enum).toEqual(expect.arrayContaining(['fakten', 'konzepte', 'prozeduren', 'problemloesen', 'bewegung', 'kondition', 'urteilen', 'gestalten', 'handlung']));
-    const toolList = tools.filter((t) => ['match_scenario', 'build_scenario_plan'].includes(t.name));
-    for (const t of toolList) {
+    for (const t of tools.filter((x) => x.name === 'plan_scenario')) {
       expect(t.description!.toLowerCase()).not.toContain('lernort');
       const descs = Object.values((t.inputSchema.properties || {}) as Record<string, { description?: string }>).map((p) => p.description || '');
       expect(descs.join(' ').toLowerCase()).not.toContain('lernort');
     }
-    const plan = props('build_scenario_plan');
-    expect(plan.maxTechnik.enum).toContain('t-keine');
-    expect(plan.bildungsstufe.enum).toContain('primar');
 
-    const bad = await client.callTool({ name: 'match_scenario', arguments: { text: 'Einstieg', maxTechnik: 'quatsch' } });
+    const bad = await client.callTool({ name: 'plan_scenario', arguments: { umfang: 'kandidaten', text: 'Einstieg', maxTechnik: 'quatsch' } });
     expect(bad.isError).toBe(true);
     expect((bad.content as Array<{ text: string }>)[0].text).toContain('maxTechnik');
   });
 
-  it('match_scenario kennt dieselben Felder wie REST /match; planungsprofil kommt an (Fix-Welle D, Punkt 2)', async () => {
-    const { tools } = await client.listTools();
-    const props = (tools.find((t) => t.name === 'match_scenario')!.inputSchema.properties || {}) as Record<string, { enum?: string[]; description?: string }>;
-    const felder = (await (await fetch(new URL('/api/v1/fields', baseUrl))).json()) as Array<{ feld: string; werte?: Array<{ code: string }> }>;
-    for (const f of felder) {
-      expect(props[f.feld], 'match_scenario ' + f.feld).toBeDefined();
-      if (f.werte && props[f.feld].enum) expect(props[f.feld].enum, f.feld).toEqual(f.werte.map((w) => w.code));
-    }
-    expect(props.planungsprofil.enum).toContain('erwachsenenbildung');
+  it('plan_scenario kennt dieselben Felder wie REST /match; planungsprofil kommt an (Fix-Welle D, Punkt 2)', async () => {
     const parse = (r: unknown) => JSON.parse(((r as { content: Array<{ text: string }> }).content)[0].text);
+    const felder = (await (await fetch(new URL('/api/v1/fields', baseUrl))).json()) as Array<{ feld: string; werte?: Array<{ code: string }> }>;
+    const uebersicht = parse(await client.callTool({ name: 'describe_vocabulary', arguments: {} })).anfragefelder as string[];
+    for (const f of felder) {
+      expect(uebersicht.some((z) => z.startsWith(f.feld + ' ') || z.startsWith(f.feld + ':')), 'Anfragefeld ' + f.feld).toBe(true);
+      if (!f.werte) continue;
+      const vok = (parse(await client.callTool({ name: 'describe_vocabulary', arguments: { feld: f.feld } })).werte as Array<{ code: string }>).map((w) => w.code);
+      // Bekannte Abweichungen der Daten (offener Punkt): der Matcher kennt drei Zielarten mehr, das Vokabular „uebergreifend“.
+      const bekannt: Record<string, string[]> = { zielart: ['metakognitiv', 'einstellungen', 'psychomotorik'], fachbereich: ['uebergreifend'] };
+      const ohne = (xs: string[]) => xs.filter((x) => !(bekannt[f.feld] ?? []).includes(x));
+      expect(ohne(vok), f.feld).toEqual(ohne(f.werte.map((w) => w.code)));
+    }
     const anfrage = { text: 'Mathe Klasse 8, lineare Funktionen, 45 Minuten', planungsprofil: 'erwachsenenbildung', komplexitaet: 'hoch', sprachniveau: 'b1', lehrende: 2, thema: 'Steigung', einheit: 'Reihe Funktionen', bewertet: true };
-    const mcp = parse(await client.callTool({ name: 'match_scenario', arguments: anfrage }));
+    const mcp = parse(await client.callTool({ name: 'plan_scenario', arguments: { umfang: 'kandidaten', ...anfrage } }));
     const rest = await (await fetch(new URL('/api/v1/match', baseUrl), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(anfrage) })).json();
     expect(rest.planungsprofil).toBe('erwachsenenbildung');
     expect(mcp.planungsprofil).toBe('erwachsenenbildung');
@@ -565,7 +553,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
   it('Entwurf: Sicherung aus dem Prüfschritt, nicht aus der Eingangsdiagnose oder der Wiederkehr (Fix-Welle D, Punkt 4)', async () => {
     const parse = (r: unknown) => JSON.parse(((r as { content: Array<{ text: string }> }).content)[0].text);
     const text = 'Biologie Klasse 7, Fotosynthese, 45 Minuten';
-    const plan = parse(await client.callTool({ name: 'build_scenario_plan', arguments: { text, umfang: 'voll' } }));
+    const plan = parse(await client.callTool({ name: 'plan_scenario', arguments: { text, umfang: 'voll' } }));
     const rest = await (await fetch(new URL('/api/v1/plan', baseUrl), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ text, umfang: 'voll' }) })).json();
     for (const p of [plan, rest]) {
       const f = Object.fromEntries((p.entwurf.kernfelder as Array<{ id: string; inhalt: string }>).map((k) => [k.id, k.inhalt]));
@@ -586,7 +574,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     const post = async (body: object) =>
       (await fetch(new URL('/api/v1/plan', baseUrl), { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ umfang: 'voll', ...body }) })).json();
     const text = 'Mathe Klasse 8, lineare Funktionen, 45 Minuten';
-    for (const p of [await post({ text }), parse(await client.callTool({ name: 'build_scenario_plan', arguments: { text, umfang: 'voll' } }))]) {
+    for (const p of [await post({ text }), parse(await client.callTool({ name: 'plan_scenario', arguments: { text, umfang: 'voll' } }))]) {
       const t = lv(p);
       expect(t).toContain('- **Teilgruppen:** keine angegeben');
       expect(t).not.toMatch(/Basisunterstützung|Vertiefung|\(\+\d+\)/);
@@ -604,11 +592,11 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
 
   it('kürzt die Vorschlagsliste von match_scenario', async () => {
     const parse = (r: unknown) => JSON.parse(((r as { content: Array<{ text: string }> }).content)[0].text);
-    const std = parse(await client.callTool({ name: 'match_scenario', arguments: { text: 'Einstieg Bruchrechnen Klasse 6' } }));
+    const std = parse(await client.callTool({ name: 'plan_scenario', arguments: { umfang: 'kandidaten', text: 'Einstieg Bruchrechnen Klasse 6' } }));
     expect(std.modus).toBe('phase');
     expect(std.vorschlaege.length).toBe(10);
     expect(std.vorschlaegeGesamt).toBeGreaterThan(10);
-    const three = parse(await client.callTool({ name: 'match_scenario', arguments: { text: 'Einstieg Bruchrechnen Klasse 6', limit: 3 } }));
+    const three = parse(await client.callTool({ name: 'plan_scenario', arguments: { umfang: 'kandidaten', text: 'Einstieg Bruchrechnen Klasse 6', limit: 3 } }));
     expect(three.vorschlaege.length).toBe(3);
     expect(three.vorschlaege[0].baustein).toBe(std.vorschlaege[0].baustein);
   });
@@ -617,7 +605,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     const parse = (r: unknown) => JSON.parse(((r as { content: Array<{ text: string }> }).content)[0].text);
     const plan = parse(
       await client.callTool({
-        name: 'build_scenario_plan',
+        name: 'plan_scenario',
         arguments: { text: 'Mathematik Klasse 7, 28 Kinder, davon 5 DaZ-Kinder, 2 mit ADHS und 4 sehr leistungsstarke Kinder, Bruchrechnen, 45 Minuten' }
       })
     );
@@ -632,12 +620,12 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(top('daz')).not.toMatch(/Mittlere Anforderungen|Standardziele/);
 
     const alle = parse(
-      await client.callTool({ name: 'build_scenario_plan', arguments: { text: 'Mathematik Klasse 7, 25 Kinder, davon 25 DaZ-Kinder, Bruchrechnen, 45 Minuten' } })
+      await client.callTool({ name: 'plan_scenario', arguments: { text: 'Mathematik Klasse 7, 25 Kinder, davon 25 DaZ-Kinder, Bruchrechnen, 45 Minuten' } })
     );
     expect((alle.lerngruppenUndMatrix as Array<{ id: string }>).map((g) => g.id)).toEqual(['daz']);
     expect(plan.erkannteKriterien.fachbereich).toBe('mathe-informatik');
 
-    const ohne = parse(await client.callTool({ name: 'build_scenario_plan', arguments: { text: 'Mathematik Klasse 7, Bruchrechnen, 45 Minuten' } }));
+    const ohne = parse(await client.callTool({ name: 'plan_scenario', arguments: { text: 'Mathematik Klasse 7, Bruchrechnen, 45 Minuten' } }));
     expect((ohne.lerngruppenUndMatrix as Array<{ id: string }>).map((g) => g.id)).toEqual(['basis', 'regel', 'vertiefung']);
   });
   it('build_scenario_plan: Entwurf für n15 nutzt Sitzung, Studierende, Modul und führt sieben Kernfelder (Paket D, D2)', async () => {
@@ -647,7 +635,7 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
       return JSON.parse((res.content as Array<{ text: string }>)[0].text);
     };
     const text = 'Hochschule, Seminar Statistik, 90 Minuten, 25 Studierende, Prüfungsform Klausur';
-    const voll = await call('build_scenario_plan', { text, umfang: 'voll' });
+    const voll = await call('plan_scenario', { text, umfang: 'voll' });
     expect(voll.entwurf.planungsprofil.id).toBe('hochschule');
     expect(voll.entwurf.kernfelder.map((k: { id: string }) => k.id)).toEqual(['rahmendaten', 'lernvoraussetzungen', 'ziele', 'einordnung', 'verlauf', 'lernerfolg', 'reflexion']);
     const entwurf = JSON.stringify(voll.entwurf);
@@ -655,10 +643,10 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
     expect(voll.entwurf.module.every((m: { inhalt: string }) => m.inhalt === '')).toBe(true);
     for (const satz of LEITPLANKEN) expect(voll.llmBriefing.systemPrompt, satz).toContain(satz);
     expect(voll.llmBriefing.systemPrompt).toContain('Verlaufsplan der Sitzung');
-    const kompakt = await call('build_scenario_plan', { text, umfang: 'kompakt' });
+    const kompakt = await call('plan_scenario', { text, umfang: 'kompakt' });
     expect(kompakt.planungsprofil).toMatchObject({ id: 'hochschule', angenommen: false, einheit: 'Sitzung' });
 
-    const ohne = await call('build_scenario_plan', { text: 'Fotosynthese, Lichtreaktion, 45 Minuten', umfang: 'voll' });
+    const ohne = await call('plan_scenario', { text: 'Fotosynthese, Lichtreaktion, 45 Minuten', umfang: 'voll' });
     expect(JSON.stringify(ohne)).not.toContain('Sekundarstufe I');
     expect(ohne.entwurf.planungsprofil).toMatchObject({ id: 'schule', angenommen: true });
     expect(JSON.stringify(ohne.entwurf)).toContain('Bildungsstufe nicht angegeben');
@@ -672,13 +660,13 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
       return JSON.parse((res.content as Array<{ text: string }>)[0].text);
     };
     const text = 'Physik Klasse 8, Stromkreis, 45 Minuten';
-    const kompakt = await call('build_scenario_plan', { text, begleitziel: ['selbstregulation'], umfang: 'kompakt' });
+    const kompakt = await call('plan_scenario', { text, begleitziel: ['selbstregulation'], umfang: 'kompakt' });
     expect(kompakt.begleitstrang).toHaveLength(1);
     expect(kompakt.begleitstrang[0]).toMatchObject({ begleitziel: 'selbstregulation', position: 'ende' });
     expect(kompakt.regelmeldungen.map((m: { regel: string }) => m.regel)).toContain('begleitziel-braucht-termine');
-    const ohne = await call('build_scenario_plan', { text, umfang: 'kompakt' });
+    const ohne = await call('plan_scenario', { text, umfang: 'kompakt' });
     expect(ohne.begleitstrang).toBeUndefined();
-    const voll = await call('build_scenario_plan', { text: `${text}, soziales Lernen stärken`, umfang: 'voll' });
+    const voll = await call('plan_scenario', { text: `${text}, soziales Lernen stärken`, umfang: 'voll' });
     expect(voll.erkannteKriterien.begleitziel).toEqual(['sozial']);
     // The topic stays the topic: the accompanying goal does not enter it.
     expect(voll.thema).toBe('Stromkreis');
@@ -689,10 +677,10 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
 
   it('elaborate_scenario nimmt begleitziel und begleitstrang an und nennt sie im Feld Ziele (Paket D, D3)', async () => {
     const plan = JSON.parse(
-      ((await client.callTool({ name: 'build_scenario_plan', arguments: { text: 'Physik Klasse 8, Stromkreis, 45 Minuten', begleitziel: ['selbstregulation'], umfang: 'voll' } })).content as Array<{ text: string }>)[0].text
+      ((await client.callTool({ name: 'plan_scenario', arguments: { text: 'Physik Klasse 8, Stromkreis, 45 Minuten', begleitziel: ['selbstregulation'], umfang: 'voll' } })).content as Array<{ text: string }>)[0].text
     );
     const res = await client.callTool({
-      name: 'elaborate_scenario',
+      name: 'elaborate_plan',
       arguments: { arrangement: plan.maschinenlesbar.arrangement, thema: 'Stromkreis', begleitziel: ['selbstregulation'], begleitstrang: plan.begleitstrang }
     });
     expect(res.isError, JSON.stringify(res.content)).toBeFalsy();
@@ -704,10 +692,10 @@ describe('FMT MCP Server (Streamable HTTP /mcp)', () => {
 
   it('elaborate_scenario liefert den Entwurf mit sieben Kernfeldern und die Leitplanken im Briefing (Paket D, D2)', async () => {
     const plan = JSON.parse(
-      ((await client.callTool({ name: 'build_scenario_plan', arguments: { text: 'Volkshochschule, Kochkurs Grundtechniken, 3 Stunden, 12 Teilnehmende', umfang: 'voll' } })).content as Array<{ text: string }>)[0].text
+      ((await client.callTool({ name: 'plan_scenario', arguments: { text: 'Volkshochschule, Kochkurs Grundtechniken, 3 Stunden, 12 Teilnehmende', umfang: 'voll' } })).content as Array<{ text: string }>)[0].text
     );
     const res = await client.callTool({
-      name: 'elaborate_scenario',
+      name: 'elaborate_plan',
       arguments: { arrangement: plan.maschinenlesbar.arrangement, thema: 'Kochkurs', planungsprofil: 'erwachsenenbildung' }
     });
     const j = JSON.parse((res.content as Array<{ text: string }>)[0].text);

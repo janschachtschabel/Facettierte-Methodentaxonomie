@@ -32,7 +32,7 @@ describe('Szenariotest /plan: Befunde B1–B5 (REST und MCP)', () => {
   const rest = async (payload: Record<string, unknown>): Promise<Plan> =>
     (await app.inject({ method: 'POST', url: '/api/v1/plan', payload: { umfang: 'kompakt', ...payload } })).json();
   const mcp = async (args: Record<string, unknown>): Promise<Plan> => {
-    const r = await client.callTool({ name: 'build_scenario_plan', arguments: args });
+    const r = await client.callTool({ name: 'plan_scenario', arguments: args });
     return JSON.parse((r.content as Array<{ text: string }>)[0].text);
   };
 
