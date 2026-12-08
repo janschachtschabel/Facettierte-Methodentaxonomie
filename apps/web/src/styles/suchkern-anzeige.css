@@ -808,3 +808,19 @@
     grid-template-columns: 1fr;
   }
 }
+
+/* Übersicht der Taxonomie: W-Felder in zwei Gruppen (Anfrage gibt vor, Planung schlägt vor) */
+.suchkern-taxo-gruppe + .suchkern-taxo-gruppe {
+  margin-top: 12px;
+}
+.suchkern-taxo-gruppentitel {
+  font-family: var(--display);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--ink-2);
+  margin-bottom: 6px;
+}
+.suchkern-taxo-sichten .suchkern-taxo-kopf {
+  align-items: flex-start;
+  gap: 6px;
+}
