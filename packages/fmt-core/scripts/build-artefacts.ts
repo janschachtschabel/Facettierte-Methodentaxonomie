@@ -9,6 +9,8 @@ import { createValidator } from '../src/validate.js';
 import { createMatcher } from '../src/zuordnung.js';
 import { FMT_RULES } from '../src/rules.js';
 import { oehDisciplinesForFachbereich } from '../src/fach.js';
+import { vokabularDatei } from '../src/fmt4/vokabular.js';
+import type { Fmt4Data, Vokabular, VerweisArt } from '../src/fmt4/typen.js';
 import type { Arrangement, Baustein, CatalogBundle, FmtData, Scheme, VocabValue } from '../src/types.js';
 
 export const VOCAB_PROPS: Array<[string, string, boolean]> = [
@@ -125,6 +127,64 @@ export function schemeTtl(D: FmtData, s: Scheme): string {
         out += conceptTtl(s.id, w, gr.id) + '\n';
       });
     });
+  }
+  return out;
+}
+
+/** SKOS-Eigenschaft je Verweisart eines FMT-4.1-Werts (`uri`: der Wert ist dieses Fremdkonzept). */
+const VERWEIS_SKOS: Record<VerweisArt, string> = {
+  closeMatch: 'closeMatch',
+  relatedMatch: 'relatedMatch',
+  broadMatch: 'broadMatch',
+  exactMatch: 'exactMatch',
+  uri: 'exactMatch'
+};
+
+/**
+ * SKOS für ein Vokabular des FMT-4.1-Datenkerns, das nicht schon als Schema aus vocab.json ausgeliefert wird:
+ * Gruppen eines Schemas (`agentenrolle/lehrkraftrolle`; Konzepte sind die des Schemas), Crosswalks, Vokabulare aus
+ * data/fmt3, Typisierung, Registerwerte, Ablaufmuster und Steuerlisten der Anfrage. Schema-IRI
+ * `<NS>vocab/<vokabularDatei(id)>/`.
+ */
+export function fmt4VokabularTtl(D: FmtData, v: Vokabular): string {
+  const NS = D.NS;
+  const datei = vokabularDatei(v.id);
+  const schemeIri = `<${NS}vocab/${datei}/>`;
+  const gruppe = v.quelle === 'vocab' && v.id.includes('/') ? v.id.split('/')[0] : undefined;
+  const conceptIri = (code: string) => `<${NS}vocab/${gruppe ?? datei}/${encodeURIComponent(code)}>`;
+  let out =
+    prefixes(NS) +
+    `\n${schemeIri} a skos:ConceptScheme ;\n` +
+    `  dct:title ${lit(v.label)}@de ;\n` +
+    (v.definition ? `  dct:description ${lit(v.definition)}@de ;\n` : '') +
+    `  dct:creator ${lit(D.creator)} ;\n` +
+    `  dct:license <${D.license}> ;\n` +
+    `  owl:versionInfo ${lit(D.VERSION)}` +
+    (v.werte.length ? ` ;\n  skos:hasTopConcept ${v.werte.map((w) => conceptIri(w.code)).join(', ')}` : '') +
+    ' .\n\n';
+  for (const w of v.werte) {
+    const lines = [
+      `${conceptIri(w.code)} a skos:Concept`,
+      `  skos:prefLabel ${lit(w.label)}@de`,
+      `  skos:notation ${lit(w.code)}`,
+      `  skos:inScheme ${schemeIri}`,
+      `  skos:topConceptOf ${schemeIri}`
+    ];
+    if (w.definition) lines.push(`  skos:definition ${lit(w.definition)}@de`);
+    w.altLabels.forEach((x) => lines.push(`  skos:altLabel ${lit(x)}@de`));
+    w.verweise.forEach((x) => lines.push(`  skos:${VERWEIS_SKOS[x.art]} <${x.uri}>`));
+    out += lines.join(' ;\n') + ' .\n\n';
+  }
+  return out;
+}
+
+/** Alle Vokabulare des FMT-4.1-Datenkerns, die nicht schon als Schema aus vocab.json eine Datei haben: Dateiname → TTL. */
+export function fmt4VokabularDateien(D: FmtData, F4: Fmt4Data): Map<string, string> {
+  const schon = new Set(D.schemes.map((s) => s.id));
+  const out = new Map<string, string>();
+  for (const v of Object.values(F4.vokabulare)) {
+    if (schon.has(v.id)) continue;
+    out.set(vokabularDatei(v.id), fmt4VokabularTtl(D, v));
   }
   return out;
 }
@@ -725,6 +785,9 @@ export function buildAllArtefacts(rootDir: string) {
 
   D.schemes.forEach((s) => write(`vocabs/${s.id}.ttl`, schemeTtl(D, s)));
   write('vocabs/funktionskette.ttl', chainTtl(D));
+  const F4 = loadFmt4Data(dataDir);
+  const fmt4Vokabulare = fmt4VokabularDateien(D, F4);
+  fmt4Vokabulare.forEach((ttl, datei) => write(`vocabs/${datei}.ttl`, ttl));
   write('ontologie.ttl', ontologyTtl(D));
   write('context.jsonld', json(buildContext(D)));
   write('fmt.schema.json', json(buildSchema(D)));
@@ -793,10 +856,10 @@ export function buildAllArtefacts(rootDir: string) {
   // FMT 3.0 (data/fmt3) für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.
   write('fmt3.data.json', JSON.stringify(loadFmt3Data(dataDir)));
   // FMT 4.1 (data/fmt4: Facettenregister, Anfragevertrag, Profile, Vokabulare) für den Server, ebenso nur aus dist-data.
-  write('fmt4.data.json', JSON.stringify(loadFmt4Data(dataDir)));
+  write('fmt4.data.json', JSON.stringify(F4));
   // Crosswalk vocabularies with labels, altLabels and definitions for the server's E5 index (FMT_E5_CROSSWALKS).
   write('crosswalk/oeh-didacticPlanningTools.json', fs.readFileSync(path.join(dataDir, 'crosswalk', 'oeh-didacticPlanningTools.json'), 'utf8'));
-  return { version: D.VERSION, versionHash, blocks: D.bausteine.length, schemes: D.schemes.length + 1 };
+  return { version: D.VERSION, versionHash, blocks: D.bausteine.length, schemes: D.schemes.length + 1 + fmt4Vokabulare.size };
 }
 
 const isMain = process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url));

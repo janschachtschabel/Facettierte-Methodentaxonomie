@@ -132,6 +132,12 @@ const vergleichstexte = (w: Wert): string[] => [
     .filter((t) => t && t.split(/\s+/).length <= 3)
 ];
 
+/**
+ * Dateiname (ohne `.ttl`) und Pfadsegment unter `vocab/` für ein Vokabular: `/` und `:` werden zu `__`
+ * (`agentenrolle/lehrkraftrolle` → `agentenrolle__lehrkraftrolle`, `crosswalk:oeh-faecher` → `crosswalk__oeh-faecher`).
+ */
+export const vokabularDatei = (id: string): string => id.replace(/[/:]/g, '__');
+
 export function createVokabulardienst(data: Fmt4Data, aufloesung: Pick<Begriffsaufloesung, 'aufloesen'>) {
   const facetten = new Map<string, Facette>([...data.facetten, ...data.szenarioFacetten].map((f) => [f.id, f]));
   const felder = new Map(data.anfragevertrag.map((a) => [a.feld, a]));
