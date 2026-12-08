@@ -74,8 +74,9 @@ describe('Prüfmeldungen in den Hinweisen (Task Q1, U7)', () => {
   });
 
   it('eine genannte Vorlesung über 20 min: R-08 steht in den Hinweisen mit Regel und Phase', () => {
-    // Test 300 (2026-12-05): hs-vorlesung-statistik-250 has no passive stretch over 20 minutes any more.
-    const r = M.zuordnen({ text: 'Hochschule Informatik-Vorlesung Algorithmen & Datenstrukturen, 90 Min, 120 Studierende im Hörsaal: Dijkstra-Algorithmus verstehen und typische Denkfehler aufdecken.' });
+    // Test 300 (2026-12-05): hs-vorlesung-statistik-250 has no passive stretch over 20 minutes any more; since worked examples
+    // allow up to 300 people (2026-12-08), the Dijkstra lecture has none either.
+    const r = M.zuordnen({ text: 'Hochschule Vorlesung Geschichte, 90 Min, 200 Studierende im Hörsaal: Ursachen des Ersten Weltkriegs kennenlernen.' });
     expect(r.hinweise).toContainEqual(expect.stringMatching(/^Mehr als 20 Minuten am Stück im passiven Modus\. \(Prüfregel R-08, Phase „.+“: .+\)$/));
   });
 
