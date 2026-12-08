@@ -612,6 +612,14 @@
       "regel": "Kein Schülerexperiment mit Gefahrstoffen ohne Schutzausstattung (+4.0)."
     },
     {
+      "facette": "selection.excluded_occasion",
+      "wert": "rechnerraum",
+      "rolle": "hinweis",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-003"
+    },
+    {
       "facette": "method.class",
       "wert": "klasse.methode",
       "rolle": "hinweis",
@@ -1071,6 +1079,21 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-003",
+        "facette": "selection.excluded_occasion",
+        "vorher": [
+          "gefahrstoff-ungeschuetzt"
+        ],
+        "nachher": [
+          "gefahrstoff-ungeschuetzt",
+          "rechnerraum"
+        ],
+        "freigegeben": "2026-12-08",
+        "begruendung": "Jan (2026-12-08, Karte „Datenregel ergänzen“): Ein Laborexperiment passt nicht in eine Stunde im Computerraum (z. B. Netzwerk-Fehlersuche, Subnetting); Situationssignal rechnerraum."
       }
     ]
   }

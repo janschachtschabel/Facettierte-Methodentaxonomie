@@ -13,6 +13,18 @@ const profil = (aussagen: object[], korrektur: object) => ({
 });
 
 describe('Verlusttest: dokumentierte Korrekturen', () => {
+  it('ein Feld, das es im Ausgangsstand noch nicht gab (4.1), vergleicht „vorher“ nicht mit dem Ausgang', () => {
+    const p = profil([aktiv('selection.excluded_occasion', 'gefahrstoff-ungeschuetzt'), aktiv('selection.excluded_occasion', 'rechnerraum')], {
+      facette: 'selection.excluded_occasion',
+      vorher: ['gefahrstoff-ungeschuetzt'],
+      nachher: ['gefahrstoff-ungeschuetzt', 'rechnerraum']
+    });
+    const alt: Record<string, unknown> = {};
+    const neu: Record<string, unknown> = { anlassUnpassend: ['gefahrstoff-ungeschuetzt', 'rechnerraum'] };
+    expect(korrigierteFelder(p, alt, neu)).toEqual([]);
+    expect(neu.anlassUnpassend).toBeUndefined();
+  });
+
   it('nimmt bei einem geteilten Feld nur die Werte der korrigierten Facette aus', () => {
     const p = profil([aktiv('feedback.source', 'fb-lehrkraft'), aktiv('feedback.timing', 'unmittelbar')], {
       facette: 'feedback.source',

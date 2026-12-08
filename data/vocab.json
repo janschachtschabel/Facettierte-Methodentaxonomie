@@ -2099,6 +2099,15 @@
           "gewicht": 3.2
         },
         {
+          "id": "rechnerraum",
+          "label": "Arbeit im Rechnerraum",
+          "definition": "Die Stunde findet im Computerraum statt: Laborexperimente mit Fachausstattung passen dort nicht.",
+          "raum": [
+            "computerraum"
+          ],
+          "gewicht": 3.2
+        },
+        {
           "id": "medienproduktion",
           "label": "Medienproduktion gewünscht",
           "definition": "Die Anfrage nennt ein Medienprodukt (Podcast, Film, Erklärvideo).",

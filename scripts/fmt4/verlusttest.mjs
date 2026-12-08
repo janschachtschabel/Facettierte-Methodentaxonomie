@@ -84,7 +84,8 @@ export function korrigierteFelder(p, alt, neu) {
     const aktiv = p.aussagen.filter((a) => a.facette === fac && a.stand === 'aktiv' && a.eignung !== 'not_recommended').map((a) => a.wert);
     if (alsMenge(aktiv) !== alsMenge(ks.at(-1).nachher)) fehl.push(`${p.kennung}: Korrektur ${ks.at(-1).id} – aktive Werte ${fac} passen nicht zu „nachher“`);
     if (!geteilt.has(feld)) {
-      if (alsMenge(alt[feld]) !== alsMenge(ks[0].vorher)) fehl.push(`${p.kennung}: Korrektur ${ks[0].id} – Ausgangswert ${feld} passt nicht zu „vorher“`);
+      // A field the baseline did not have yet (the nine fields of 4.1) has no starting value to compare with.
+      if (Object.hasOwn(alt, feld) && alsMenge(alt[feld]) !== alsMenge(ks[0].vorher)) fehl.push(`${p.kennung}: Korrektur ${ks[0].id} – Ausgangswert ${feld} passt nicht zu „vorher“`);
       delete alt[feld];
       delete neu[feld];
       continue;

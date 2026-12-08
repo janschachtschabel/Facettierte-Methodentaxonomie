@@ -204,6 +204,19 @@
       "test": "packages/fmt-core/test/ausgang.test.ts (Fall r3-ort-technik-werkstatt-90)",
       "freigegeben": "2026-12-08",
       "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-003",
+      "kennung": "experiment",
+      "facette": "selection.excluded_occasion",
+      "hinzufuegen": [
+        "rechnerraum"
+      ],
+      "entfernen": [],
+      "begruendung": "Jan (2026-12-08, Karte „Datenregel ergänzen“): Ein Laborexperiment passt nicht in eine Stunde im Computerraum (z. B. Netzwerk-Fehlersuche, Subnetting); Situationssignal rechnerraum.",
+      "test": "packages/fmt-core/test/qualitaet.test.ts (Fall bs-it-netzwerk-ohneinternet)",
+      "freigegeben": "2026-12-08",
+      "fmt3_abweichung": null
     }
   ]
 }

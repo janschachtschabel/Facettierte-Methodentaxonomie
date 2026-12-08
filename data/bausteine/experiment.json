@@ -90,7 +90,8 @@
     "transfer-gezeigt"
   ],
   "anlassUnpassend": [
-    "gefahrstoff-ungeschuetzt"
+    "gefahrstoff-ungeschuetzt",
+    "rechnerraum"
   ],
   "dauerMin": 30,
   "dauerMax": 90,
