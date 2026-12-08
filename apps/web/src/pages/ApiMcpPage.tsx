@@ -325,7 +325,7 @@ export const FRUEHERE_WERKZEUGE: Array<[string, string]> = [
 ];
 
 /**
- * Frühere REST-Pfade → neue (wie WEITERLEITUNGEN und VERALTET in apps/server/src/routes/aliasse.ts; ein Test vergleicht
+ * Frühere REST-Pfade → neue (wie WEITERLEITUNGEN in apps/server/src/routes/aliasse.ts; ein Test vergleicht
  * beide). Die früheren Pfade antworten weiter, mit `Deprecation: true` und `Link` auf den neuen Pfad.
  */
 export const FRUEHERE_PFADE: Array<[string, string]> = [
@@ -354,7 +354,14 @@ export const FRUEHERE_PFADE: Array<[string, string]> = [
   ['POST /api/v1/assistant/material', 'POST /api/assistant/material'],
   ['GET /api/v1/oer/vorschau', 'GET /api/oer/vorschau'],
   ['POST /api/v1/oer/wlo-search', 'POST /api/oer/wlo-search'],
-  ['GET /api/v1/kontakt/adresse', 'GET /api/contact/address'],
+  ['GET /api/v1/kontakt/adresse', 'GET /api/contact/address']
+];
+
+/**
+ * Beendete REST-Pfade → Ersatz (wie BEENDET in apps/server/src/routes/aliasse.ts; ein Test vergleicht beide).
+ * Sie antworten mit 410 Gone und nennen den Ersatz im `Link`-Kopf und im Feld `ersatz`.
+ */
+export const BEENDETE_PFADE: Array<[string, string]> = [
   ['GET /api/v3/openapi', 'GET /api/openapi'],
   ['GET /api/v3/katalog', 'GET /api/bundle'],
   ['GET /api/v3/version', 'GET /api/bundle/version'],
@@ -925,6 +932,30 @@ export function ApiMcpPage() {
             </thead>
             <tbody>
               {FRUEHERE_PFADE.map(([alt, neu]) => (
+                <tr key={alt}>
+                  <td>
+                    <code>{alt}</code>
+                  </td>
+                  <td>
+                    <code>{neu}</code>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <h3>Beendete Pfade</h3>
+        <p>Diese Pfade antworten mit 410 Gone. Der Ersatz steht im Kopf <code>Link</code> und im Feld <code>ersatz</code>.</p>
+        <div className="scroll">
+          <table aria-label="Beendete Pfade">
+            <thead>
+              <tr>
+                <th>Früher</th>
+                <th>Ersatz</th>
+              </tr>
+            </thead>
+            <tbody>
+              {BEENDETE_PFADE.map(([alt, neu]) => (
                 <tr key={alt}>
                   <td>
                     <code>{alt}</code>

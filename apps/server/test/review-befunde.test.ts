@@ -22,7 +22,7 @@ const baue = (apiRateLimitPerMin: number) =>
     config: { ...loadConfig({}), host: '127.0.0.1', llmBaseUrl: '', llmApiKey: '', llmRateLimitPerMin: 1000, apiRateLimitPerMin }
   });
 
-describe('W5: Ratenlimit auf POST /api/v3/* antwortet 429 (nicht 422)', () => {
+describe('W5: Ratenlimit auf den Such- und Prüfpfaden antwortet 429 (nicht 422)', () => {
   let app: FastifyInstance;
   beforeAll(async () => {
     app = await baue(3);
@@ -33,9 +33,9 @@ describe('W5: Ratenlimit auf POST /api/v3/* antwortet 429 (nicht 422)', () => {
   });
 
   const faelle: Array<[string, unknown]> = [
-    ['/api/v3/suche', { id: 'R1', angaben: { handlung: 'act.explain' } }],
+    ['/api/search', { id: 'R1', angaben: { handlung: 'act.explain' } }],
     [
-      '/api/v3/differenzierung/pruefen',
+      '/api/checks/differentiation',
       { anfrage: { anzahl: 20, handlungen: ['act.explain'] }, variante: { variant_id: 'x', handlungen: ['act.explain'] }, anpassungen: [] }
     ]
   ];
@@ -56,7 +56,7 @@ describe('W5: Ratenlimit auf POST /api/v3/* antwortet 429 (nicht 422)', () => {
   }
 
   it('OpenAPI beschreibt 429 und 415 für die POST-Endpunkte mit Körper', async () => {
-    const o = (await app.inject({ method: 'GET', url: '/api/v3/openapi' })).json();
+    const o = (await app.inject({ method: 'GET', url: '/api/openapi' })).json();
     for (const p of ['/api/search', '/api/checks/differentiation']) {
       expect(Object.keys(o.paths[p].post.responses)).toEqual(expect.arrayContaining(['413', '415', '422', '429']));
     }
@@ -78,7 +78,7 @@ describe('MCP fmt3_* wie REST /api/v3 (K1, K2)', () => {
     }
     return { fehler: r.isError === true, json: json as Record<string, unknown>, text: r.content[0].text };
   };
-  const rest = (payload: unknown, query = '') => app.inject({ method: 'POST', url: `/api/v3/suche${query}`, payload: payload as object });
+  const rest = (payload: unknown, query = '') => app.inject({ method: 'POST', url: `/api/search${query}`, payload: payload as object });
 
   beforeAll(async () => {
     app = (await baue(100000)) as FastifyInstance & { fmtStore: CatalogStore };
@@ -155,7 +155,7 @@ describe('MCP fmt3_* wie REST /api/v3 (K1, K2)', () => {
   });
 });
 
-describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
+describe('REST: Beispiele, limit, ETag (K4, K5; K8 entfällt mit /api/v3)', () => {
   let app: FastifyInstance;
   beforeAll(async () => {
     app = await baue(100000);
@@ -167,7 +167,7 @@ describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
   const get = (url: string, headers: Record<string, string> = {}) => app.inject({ method: 'GET', url, headers });
 
   it('K4: /beispiele ist in OpenAPI als Referenzantwort des Pakets (Pilotkatalog, 23 Varianten) beschrieben', async () => {
-    const o = (await get('/api/v3/openapi')).json();
+    const o = (await get('/api/openapi')).json();
     const b = o.paths['/api/search/examples'].get;
     const text = `${b.summary} ${b.description ?? ''}`;
     expect(text).toMatch(/Referenzantwort des Pakets/);
@@ -176,7 +176,7 @@ describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
   });
 
   it('K4: jedes Beispiel trägt ein kurzes Hinweisfeld; die Liste bleibt eine Liste mit id, name, eingabe, antwort', async () => {
-    const b = (await get('/api/v3/beispiele')).json() as Array<Record<string, unknown>>;
+    const b = (await get('/api/search/examples')).json() as Array<Record<string, unknown>>;
     expect(Array.isArray(b)).toBe(true);
     for (const x of b) {
       expect(Object.keys(x)).toEqual(expect.arrayContaining(['id', 'name', 'eingabe', 'antwort', 'hinweis']));
@@ -184,41 +184,24 @@ describe('REST /api/v3: Beispiele, limit, Methoden, ETag (K4, K5, K8)', () => {
     }
   });
 
-  it('K8: GET /methoden/<aufgegangene Kennung> liefert die Zielmethode mit angefragt und hinweis_kennung wie fmt3_method', async () => {
-    const r = await get('/api/v3/methoden/kopfstandmethode');
-    expect(r.statusCode).toBe(200);
-    const m = r.json();
-    expect(m.kennung).not.toBe('kopfstandmethode');
-    expect(m.angefragt).toBe('kopfstandmethode');
-    expect(m.hinweis_kennung).toBe(`„kopfstandmethode“ ist in „${m.kennung}“ aufgegangen oder umbenannt.`);
-    const direkt = (await get(`/api/v3/methoden/${m.kennung}`)).json();
-    expect(direkt).not.toHaveProperty('hinweis_kennung');
-    expect(direkt).not.toHaveProperty('angefragt');
-    const { angefragt: _a, hinweis_kennung: _h, ...rest } = m;
-    expect(rest).toEqual(direkt);
-    const o = (await get('/api/v3/openapi')).json();
-    // /api/v3/methoden ist ein früherer Pfad ohne Entsprechung und steht nicht mehr in der Beschreibung.
-    expect(o.paths['/api/v3/methoden/{kennung}']).toBeUndefined();
-  });
-
   it('K5: schwaches ETag in If-None-Match (W/"…", auch in einer Liste oder *) ergibt 304 auf /katalog', async () => {
-    const etag = (await get('/api/v3/katalog')).headers.etag as string;
-    expect((await get('/api/v3/katalog', { 'if-none-match': `W/${etag}` })).statusCode).toBe(304);
-    expect((await get('/api/v3/katalog', { 'if-none-match': `"anders", W/${etag}` })).statusCode).toBe(304);
-    expect((await get('/api/v3/katalog', { 'if-none-match': '*' })).statusCode).toBe(304);
-    expect((await get('/api/v3/katalog', { 'if-none-match': 'W/"anders"' })).statusCode).toBe(200);
-    expect((await get('/api/v3/katalog', { 'if-none-match': etag.slice(1, -1) })).statusCode).toBe(200);
+    const etag = (await get('/api/bundle')).headers.etag as string;
+    expect((await get('/api/bundle', { 'if-none-match': `W/${etag}` })).statusCode).toBe(304);
+    expect((await get('/api/bundle', { 'if-none-match': `"anders", W/${etag}` })).statusCode).toBe(304);
+    expect((await get('/api/bundle', { 'if-none-match': '*' })).statusCode).toBe(304);
+    expect((await get('/api/bundle', { 'if-none-match': 'W/"anders"' })).statusCode).toBe(200);
+    expect((await get('/api/bundle', { 'if-none-match': etag.slice(1, -1) })).statusCode).toBe(200);
   });
 
   it('K4: limit nur als kanonische ganze Zahl (01, +1, 1.0 sind 422; 1 und 400 gehen)', async () => {
     const ein = { id: 'L1', absicht: 'suche', angaben: { handlung: 'act.explain' } };
     for (const l of ['01', '+1', '1.0', '0400', '00']) {
-      const r = await app.inject({ method: 'POST', url: `/api/v3/suche?limit=${encodeURIComponent(l)}`, payload: ein });
+      const r = await app.inject({ method: 'POST', url: `/api/search?limit=${encodeURIComponent(l)}`, payload: ein });
       expect(r.statusCode, l).toBe(422);
       expect(r.json().kategorie).toBe('limit');
     }
     for (const l of ['1', '400']) {
-      const r = await app.inject({ method: 'POST', url: `/api/v3/suche?limit=${l}`, payload: ein });
+      const r = await app.inject({ method: 'POST', url: `/api/search?limit=${l}`, payload: ein });
       expect(r.statusCode, l).toBe(200);
     }
   });
@@ -266,7 +249,7 @@ describe('K6: „alles ungeprüft“ nur, solange es stimmt (aus den Daten abgel
     const s = text(await c.callTool({ name: 'search_methods', arguments: { modus: 'lernhandlung', id: 'U1', angaben: { handlung: 'act.explain' } } }));
     expect(s.hinweise).toEqual(fmt3.fmt3KiHinweise(true));
     expect(text(await c.callTool({ name: 'get_methods', arguments: { kennungen: ['abc-liste'] } })).methoden[0].pruefstand.hinweis).toMatch(/Alle Aussagen sind ungeprüft/);
-    const o = (await app.inject({ method: 'GET', url: '/api/v3/openapi' })).json();
+    const o = (await app.inject({ method: 'GET', url: '/api/openapi' })).json();
     expect(o.info.description).toMatch(/alle Katalogangaben sind derzeit ungeprüft/);
     await c.close();
   });

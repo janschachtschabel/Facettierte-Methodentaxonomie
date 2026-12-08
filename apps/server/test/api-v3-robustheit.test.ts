@@ -55,7 +55,7 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
 
   describe('REST', () => {
     it('(a) 20000-fach geschachtelter Wert in angaben: 422 mit Fehlerobjekt, kein 500', async () => {
-      const r = await postRoh('/api/v3/suche', `{"id":"T1","angaben":{"handlung":"act.explain","anzahl":${tiefJson(20000)}}}`);
+      const r = await postRoh('/api/search', `{"id":"T1","angaben":{"handlung":"act.explain","anzahl":${tiefJson(20000)}}}`);
       expect(r.statusCode).toBe(422);
       expect(r.json().fehler).toBe('EingabeFehler');
       expect(typeof r.json().meldung).toBe('string');
@@ -63,7 +63,7 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
 
     it('(a) 20000-fach geschachtelter Wert in der Differenzierung: 422, kein 500', async () => {
       const r = await postRoh(
-        '/api/v3/differenzierung/pruefen',
+        '/api/checks/differentiation',
         `{"anfrage":{"anzahl":24,"teilgruppen":${tiefJson(20000)}},"variante":{"handlungen":["act.explain"]},"anpassungen":[]}`
       );
       expect(r.statusCode).toBe(422);
@@ -84,7 +84,7 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
       const text = JSON.stringify(koerper);
       expect(text.length).toBeLessThan(100 * 1024);
       const t0 = Date.now();
-      const r = await postRoh('/api/v3/differenzierung/pruefen', text);
+      const r = await postRoh('/api/checks/differentiation', text);
       expect(Date.now() - t0).toBeLessThan(2000);
       expect(r.statusCode).toBe(422);
       expect(r.json().fehler).toBe('EingabeFehler');
@@ -92,7 +92,7 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
 
     it('(b) 20000 gleiche Teilgruppen in teilgruppen (Körper über 100 kB): 413, kein 500', async () => {
       const teilgruppen = Array.from({ length: 20000 }, () => ({ id: 'a', anzahl: 1 }));
-      const r = await postRoh('/api/v3/differenzierung/pruefen', JSON.stringify({ anfrage: { anzahl: 24, teilgruppen }, variante: {}, anpassungen: [] }));
+      const r = await postRoh('/api/checks/differentiation', JSON.stringify({ anfrage: { anzahl: 24, teilgruppen }, variante: {}, anpassungen: [] }));
       expect(r.statusCode).toBe(413);
       expect(r.json().fehler).toBe('EingabeFehler');
     });
@@ -101,11 +101,11 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
       ['Fmt3KurationFehler', () => new fmt3.Fmt3KurationFehler(GEHEIM), GEHEIM],
       ['Fmt3PrueferFehler', () => new fmt3.Fmt3PrueferFehler(PRUEFER_GEHEIM), PRUEFER_GEHEIM]
     ] as const) {
-      it(`(c) ${name} in POST /api/v3/suche: 500 mit neutraler Meldung, Logeintrag, keine internen Details`, async () => {
+      it(`(c) ${name} in POST /api/search: 500 mit neutraler Meldung, Logeintrag, keine internen Details`, async () => {
         vi.spyOn(app.fmtStore.fmt3.suche32.kern, 'beantworten').mockImplementation(() => {
           throw fehler();
         });
-        const r = await postRoh('/api/v3/suche', JSON.stringify({ id: 'T2', angaben: { handlung: 'act.explain' } }));
+        const r = await postRoh('/api/search', JSON.stringify({ id: 'T2', angaben: { handlung: 'act.explain' } }));
         expect(r.statusCode).toBe(500);
         expect(r.body).not.toContain(roh);
         expect(r.body).not.toMatch(/geheim|stack|Kurationsaussage|Prüfer weist/);
@@ -116,13 +116,13 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
     }
 
     it('(c) ungültiger Modus ist ein Eingabefehler mit kategorie modus (422), auch wenn der Kern ihn meldet', async () => {
-      const r = await postRoh('/api/v3/suche?modus=pilot', JSON.stringify({ id: 'T3', angaben: { handlung: 'act.explain' } }));
+      const r = await postRoh('/api/search?modus=pilot', JSON.stringify({ id: 'T3', angaben: { handlung: 'act.explain' } }));
       expect(r.statusCode).toBe(422);
       expect(r.json()).toMatchObject({ fehler: 'EingabeFehler', kategorie: 'modus' });
       vi.spyOn(app.fmtStore.fmt3.suche32.kern, 'beantworten').mockImplementation(() => {
         throw new fmt3.Fmt3EingabeFehler('Modus x wird nicht angeboten', 'modus');
       });
-      const k = await postRoh('/api/v3/suche', JSON.stringify({ id: 'T3', angaben: { handlung: 'act.explain' } }));
+      const k = await postRoh('/api/search', JSON.stringify({ id: 'T3', angaben: { handlung: 'act.explain' } }));
       expect(k.statusCode).toBe(422);
       expect(k.json()).toEqual({ fehler: 'EingabeFehler', meldung: 'Modus x wird nicht angeboten', kategorie: 'modus' });
     });
@@ -131,7 +131,7 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
       vi.spyOn(app.fmtStore.fmt3.differenzierung, 'pruefe').mockImplementation(() => {
         throw new TypeError(GEHEIM);
       });
-      const r = await postRoh('/api/v3/differenzierung/pruefen', JSON.stringify({ anfrage: { anzahl: 1 }, variante: {}, anpassungen: [] }));
+      const r = await postRoh('/api/checks/differentiation', JSON.stringify({ anfrage: { anzahl: 1 }, variante: {}, anpassungen: [] }));
       expect(r.statusCode).toBe(500);
       expect(r.body).not.toContain('geheim');
       expect(r.json().fehler).toBe('Interner Fehler.');

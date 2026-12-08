@@ -1,6 +1,6 @@
 /**
- * Neutrale REST-Pfade unter /api; die früheren Pfade unter /api/v1 und /api/v3 antworten als Alias gleich, mit
- * Deprecation- und Link-Header.
+ * Neutrale REST-Pfade unter /api; die früheren Pfade unter /api/v1 antworten als Alias gleich, mit Deprecation- und
+ * Link-Header; die unter /api/v3 sind beendet (410 mit Link und ersatz).
  */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import path from 'node:path';
@@ -8,7 +8,7 @@ import { fileURLToPath } from 'node:url';
 import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
 import { loadConfig } from '../src/config.js';
-import { VERALTET, WEITERLEITUNGEN, registrierteRouten } from '../src/routes/aliasse.js';
+import { BEENDET, WEITERLEITUNGEN, registrierteRouten } from '../src/routes/aliasse.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DIST_DATA = path.join(ROOT, 'dist-data');
@@ -34,7 +34,7 @@ const ohneLaufzeit = (x: unknown): unknown =>
       ? Object.fromEntries(Object.entries(x).filter(([k]) => !['dauerMs', 'builtAt', 'zeitMs'].includes(k)).map(([k, v]) => [k, ohneLaufzeit(v)]))
       : x;
 
-describe('REST-Pfade ohne Version, v1/v3 als Alias', () => {
+describe('REST-Pfade ohne Version, v1 als Alias, v3 beendet', () => {
   let app: FastifyInstance;
   beforeAll(async () => {
     app = await buildApp({
@@ -64,17 +64,26 @@ describe('REST-Pfade ohne Version, v1/v3 als Alias', () => {
     });
   }
 
-  it('frühere Pfade ohne Entsprechung antworten weiter, mit Deprecation und Link', async () => {
-    for (const v of VERALTET) {
-      const r = await app.inject({ method: 'GET', url: pfad(v.alt) });
-      expect(r.statusCode, v.alt).toBe(200);
-      expect(r.headers.deprecation, v.alt).toBe('true');
-      expect(r.headers.link, v.alt).toMatch(/^<\/api\/[a-z]/);
+  it('jeder beendete Pfad unter /api/v3 antwortet 410 mit Link und ersatz (18 Pfade)', async () => {
+    expect(BEENDET.length).toBe(18);
+    for (const b of BEENDET) {
+      const r = await app.inject(b.methode === 'GET' ? { method: 'GET', url: pfad(b.alt) } : { method: 'POST', url: pfad(b.alt), payload: {} });
+      expect(r.statusCode, b.alt).toBe(410);
+      expect(r.headers.link, b.alt).toBe(`<${pfad(b.ersatz)}>; rel="successor-version"`);
+      expect(r.json(), b.alt).toEqual({ fehler: 'Dieser Pfad wurde beendet.', ersatz: pfad(b.ersatz) });
     }
+    // Eine aufgegangene Kennung im Pfad bleibt im Ersatz stehen (die Profile lösen sie selbst auf).
+    expect((await app.inject({ method: 'GET', url: '/api/v3/methoden/kopfstandmethode' })).json().ersatz).toBe('/api/profiles/kopfstandmethode');
+  });
+
+  it('GET /api/v1/methods antwortet weiter 200 mit Deprecation', async () => {
+    const r = await app.inject({ method: 'GET', url: '/api/v1/methods' });
+    expect(r.statusCode).toBe(200);
+    expect(r.headers.deprecation).toBe('true');
   });
 
   it('kein Pfad unter /api außer den früheren enthält eine Versionsnummer', () => {
-    const frueher = new Set([...WEITERLEITUNGEN, ...VERALTET].map((w) => `${w.methode} ${w.alt}`));
+    const frueher = new Set([...WEITERLEITUNGEN, ...BEENDET].map((w) => `${w.methode} ${w.alt}`));
     const routen = registrierteRouten(app).filter((r) => / \/api\//.test(r) && !r.startsWith('HEAD '));
     expect(routen.length).toBeGreaterThan(40);
     expect(routen.filter((r) => /\/v\d\//.test(r) && !frueher.has(r))).toEqual([]);
@@ -132,9 +141,9 @@ describe('REST-Pfade ohne Version, v1/v3 als Alias', () => {
     expect((await app.inject({ method: 'GET', url: v.katalog })).statusCode).toBe(200);
   });
 
-  it('Eingabefehler der Prüfpfade im Format von /api/v3 (422), auch für zu lange Texte', async () => {
+  it('Eingabefehler der Prüfpfade als 422 mit Fehlerobjekt, auch für zu lange Texte', async () => {
     const lang = 'x'.repeat(20000);
-    for (const url of ['/api/checks/plan', '/api/v3/baukasten/pruefen']) {
+    for (const url of ['/api/checks/plan', '/api/checks/order']) {
       const r = await app.inject({ method: 'POST', url, payload: { plan: { text: lang } } });
       expect(r.statusCode, url).toBe(422);
       expect(r.json().fehler).toBe('EingabeFehler');

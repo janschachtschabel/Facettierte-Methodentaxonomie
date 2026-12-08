@@ -4,9 +4,9 @@ import { WLO_PRO_PHASE } from '../wlo-plan.js';
 /**
  * OpenAPI-Beschreibung der REST-API unter /api (eine Beschreibung für alle Pfade; früher /api/v1/openapi und
  * /api/v3/openapi). Ausführlich beschrieben sind die WLO-Suche mit dem Kachel-Format, der Parameter `wlo` von POST /api/plan,
- * die Suche nach Lernhandlung und die Prüfpfade (Schemas aus data/fmt3/schemas als Komponenten); die übrigen Pfade
+ * die Suche nach Lernhandlung und die Prüfpfade (Schemas aus data/fmt4/suche/schemas als Komponenten); die übrigen Pfade
  * stehen mit einer Zusammenfassung darin. GET /api/openapi liefert sie; ein Test prüft, dass jeder Pfad eine Route hat.
- * Die früheren Pfade (aliasse.ts) stehen nicht darin.
+ * Die früheren Pfade (aliasse.ts: Weiterleitungen und beendete Pfade) stehen nicht darin.
  */
 
 type Schema = Record<string, unknown>;
@@ -144,7 +144,7 @@ const pfadParameter = (name: string) => ({ name, in: 'path', required: true, sch
 const abfrage = (name: string, description: string, schema: Schema = { type: 'string' }) => ({ name, in: 'query', required: false, description, schema });
 
 export interface OpenapiOptionen {
-  /** Schemas des Pakets (data/fmt3/schemas) für die Suche und die Prüfpfade. */
+  /** Schemas des Pakets (data/fmt4/suche/schemas) für die Suche und die Prüfpfade. */
   schemas: Record<string, Schema>;
   beispielHinweis?: string;
   alleUngeprueft?: boolean;
@@ -160,7 +160,7 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
       version,
       description:
         'Methodendatenbank, Planung ohne LLM, Suche nach Lernhandlung, Prüfung von Plan, Auftrag und Binnendifferenzierung, ' +
-        'Vokabulare und Facetten. Frühere Pfade unter /api/v1 und /api/v3 antworten bis auf Weiteres gleich (Header Deprecation, Link). ' +
+        'Vokabulare und Facetten. Frühere Pfade unter /api/v1 antworten bis auf Weiteres gleich (Header Deprecation, Link), die unter /api/v3 mit 410 und einem Verweis auf den Ersatz. ' +
         'Keine Aussage über Lernwirksamkeit; ' +
         (alleUngeprueft ? 'alle Katalogangaben sind derzeit ungeprüft. ' : 'den Prüfstand der Katalogangaben nennt jeder Eintrag (datengrundlage). ') +
         'Eingabefehler der Suche und der Prüfpfade: HTTP 422 mit Fehlerobjekt, sonst 400 mit {fehler}. ' +

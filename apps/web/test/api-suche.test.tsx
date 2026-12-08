@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 import {
   ApiMcpPage,
   FRUEHERE_PFADE,
+  BEENDETE_PFADE,
   SUCHE_BEISPIEL_ANFRAGE,
   SUCHE_BEISPIEL_ANTWORT,
   SUCHE_BEISPIEL_FEHLER,
@@ -95,9 +96,12 @@ describe('API-Seite: Vokabular, Suche und Prüfungen oben, Ablaufplanung darunte
 
   it('die früheren Pfade auf der Seite decken sich mit den Weiterleitungen des Servers; Parameter, 413 und 422 sind genannt', async () => {
     // Die früheren Pfade (Alias oder veraltet, aliasse.ts) stehen nur in der Tabelle „Frühere Namen“.
-    const { WEITERLEITUNGEN, VERALTET } = await import('../../server/src/routes/aliasse.js');
+    const { WEITERLEITUNGEN, BEENDET } = await import('../../server/src/routes/aliasse.js');
     expect(FRUEHERE_PFADE.map(([a, n]) => `${a} → ${n}`).sort()).toEqual(
-      [...WEITERLEITUNGEN, ...VERALTET].map((w) => `${w.methode} ${w.alt} → ${w.methode} ${w.neu}`).sort()
+      WEITERLEITUNGEN.map((w) => `${w.methode} ${w.alt} → ${w.methode} ${w.neu}`).sort()
+    );
+    expect(BEENDETE_PFADE.map(([a, n]) => `${a} → ${n}`).sort()).toEqual(
+      BEENDET.map((b) => `${b.methode} ${b.alt} → ${b.methode} ${b.ersatz}`).sort()
     );
     zeige();
     const tabelle = within(teilSuche()).getByRole('table', { name: 'Endpunkte für Vokabular, Suche und Prüfungen' });

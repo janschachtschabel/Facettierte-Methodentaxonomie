@@ -52,7 +52,7 @@ function erwartet(f: any): Array<{ schema: string; codes: string[] }> {
   }
   if (v.quelle === 'datei') {
     const j = readJson(path.join('data', 'fmt4', 'vokabulare', v.datei));
-    return [{ schema: `fmt3:${j.id}`, codes: j.terms.map((t: any) => t.id) }];
+    return [{ schema: `vokabular:${j.id}`, codes: j.terms.map((t: any) => t.id) }];
   }
   if (v.quelle === 'crosswalk') {
     const id = path.basename(v.datei, '.json');

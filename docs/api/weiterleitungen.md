@@ -1,15 +1,13 @@
 # Weiterleitungen der REST-API
 
-Seit FMT 4.1 stehen alle Endpunkte ohne Versionsnummer unter `/api/…`. Die früheren Pfade unter `/api/v1/…` und
-`/api/v3/…` antworten weiter: Sie hängen denselben Handler ein (kein Redirect, POST-Aufrufe brechen also nicht) und
-schicken zusätzlich die Header `Deprecation: true` und `Link: <neuer Pfad>; rel="successor-version"`. Alter und neuer
-Pfad teilen sich das Ratenlimit. Quelle der Tabelle ist `apps/server/src/routes/aliasse.ts` (`WEITERLEITUNGEN`,
-`VERALTET`); der Test `apps/server/test/api-pfade.test.ts` prüft, dass beide Pfade gleich antworten.
+Seit FMT 4.1 stehen alle Endpunkte ohne Versionsnummer unter `/api/…`. Die früheren Pfade unter `/api/v1/…`
+antworten weiter: Sie hängen denselben Handler ein (kein Redirect, POST-Aufrufe brechen also nicht) und schicken
+zusätzlich die Header `Deprecation: true` und `Link: <neuer Pfad>; rel="successor-version"`. Alter und neuer Pfad
+teilen sich das Ratenlimit. Die früheren Pfade unter `/api/v3/…` sind beendet und antworten mit `410 Gone`. Quelle
+beider Tabellen ist `apps/server/src/routes/aliasse.ts` (`WEITERLEITUNGEN`, `BEENDET`); der Test
+`apps/server/test/api-pfade.test.ts` prüft beide.
 
 `GET /api/openapi` beschreibt nur die neuen Pfade.
-
-**Nach PR 3 (Umzug der FMT-3-Daten nach `data/fmt4`) können die Pfade unter `/api/v1` und `/api/v3` entfernt werden**;
-`/api/v3/*` antwortet dann mit `410 Gone` und einem Verweis auf den neuen Pfad.
 
 ## Gleich antwortende Pfade (Alias)
 
@@ -41,26 +39,24 @@ Pfad teilen sich das Ratenlimit. Quelle der Tabelle ist `apps/server/src/routes/
 | `GET /api/oer/vorschau` | `/api/v1/oer/vorschau` |
 | `POST /api/oer/wlo-search` | `/api/v1/oer/wlo-search` |
 | `GET /api/contact/address` | `/api/v1/kontakt/adresse` |
-| `GET /api/openapi` | `/api/v3/openapi` |
-| `GET /api/bundle` | `/api/v3/katalog` |
-| `GET /api/bundle/version` | `/api/v3/version` |
-| `GET /api/typisierung` | `/api/v3/typisierung` |
-| `GET /api/search/examples` | `/api/v3/beispiele` |
-| `POST /api/search` | `/api/v3/suche` |
-| `POST /api/checks/differentiation` | `/api/v3/differenzierung/pruefen` |
-| `POST /api/checks/plan` | `/api/v3/baukasten/pruefen` |
-| `POST /api/checks/order` | `/api/v3/auftrag/pruefen` |
 
-`GET /api/bundle/version` nennt im Feld `katalog` jetzt `/api/bundle?v=<Hash>` (früher `/api/v3/katalog?v=<Hash>`);
-beide Pfade liefern dasselbe Bündel.
+## Beendete Pfade (410)
 
-## Frühere Pfade ohne gleich antwortende Entsprechung
+Diese Pfade lieferten Daten der FMT-3-Taxonomie oder hingen denselben Handler ein wie ein neuer Pfad. Sie antworten
+mit Status `410 Gone`, dem Header `Link: <Ersatz>; rel="successor-version"` und dem Körper
+`{ "fehler": "Dieser Pfad wurde beendet.", "ersatz": "<Pfad>" }`. Platzhalter wie `:kennung` werden im Ersatz eingesetzt.
 
-Diese Pfade liefern Daten der FMT-3-Taxonomie. Sie antworten bis PR 3 unverändert, mit `Deprecation: true` und einem
-`Link` auf den Pfad, der ihren Inhalt in FMT 4.1 trägt.
-
-| Früherer Pfad | Inhalt jetzt unter |
+| Früherer Pfad | Ersatz |
 |---|---|
+| `GET /api/v3/openapi` | `/api/openapi` |
+| `GET /api/v3/katalog` | `/api/bundle` |
+| `GET /api/v3/version` | `/api/bundle/version` |
+| `GET /api/v3/typisierung` | `/api/typisierung` |
+| `GET /api/v3/beispiele` | `/api/search/examples` |
+| `POST /api/v3/suche` | `/api/search` |
+| `POST /api/v3/differenzierung/pruefen` | `/api/checks/differentiation` |
+| `POST /api/v3/baukasten/pruefen` | `/api/checks/plan` |
+| `POST /api/v3/auftrag/pruefen` | `/api/checks/order` |
 | `GET /api/v3/vertrag` | `/api/facets` |
 | `GET /api/v3/vertrag/ergaenzung` | `/api/facets` |
 | `GET /api/v3/merkmale` | `/api/facets` |
@@ -70,6 +66,8 @@ Diese Pfade liefern Daten der FMT-3-Taxonomie. Sie antworten bis PR 3 unverände
 | `GET /api/v3/vokabulare/:id` | `/api/vocabularies` |
 | `GET /api/v3/methoden` | `/api/methods` |
 | `GET /api/v3/methoden/:kennung` | `/api/profiles/:kennung` |
+
+`GET /api/bundle/version` nennt im Feld `katalog` `/api/bundle?v=<Hash>`.
 
 ## Neue Pfade ohne Vorgänger
 

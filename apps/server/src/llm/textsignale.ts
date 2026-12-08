@@ -1,7 +1,7 @@
 import type { CatalogStore } from '../catalog-store.js';
 import type { E5Analyse } from '../embeddings/e5-index.js';
 
-/** Request field of the core ← vocabulary whose E5 hits may fill it (scheme id, eingabe:<kategorie> or fmt3:<id>). */
+/** Request field of the core ← vocabulary whose E5 hits may fill it (scheme id, eingabe:<kategorie> or vokabular:<id>). */
 export const E5_FELDER: Record<string, string> = {
   ansatz: 'ansatz',
   lernfunktion: 'lernfunktion',

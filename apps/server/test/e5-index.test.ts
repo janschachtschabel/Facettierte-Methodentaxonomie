@@ -57,10 +57,24 @@ describe('E5-Index', () => {
     expect(texte.some((t) => t.schema === 'eingabe:zeit')).toBe(false);
   });
 
-  it('nennt mit FMT 3.0 alle Begriffe aller Vokabulare', () => {
-    const texte = e5Texte(data, f3).filter((t) => t.schema?.startsWith('fmt3:'));
+  it('nennt alle Begriffe aller Vokabulardateien (Schema vokabular:<id>)', () => {
+    const texte = e5Texte(data, f3).filter((t) => t.schema?.startsWith('vokabular:'));
     expect(texte.length).toBe(f3.vokabulare.reduce((n, v) => n + v.terms.length, 0));
-    expect(texte.find((t) => t.schema === 'fmt3:accessibility_features' && t.code === 'access.captions')?.text).toMatch(/Untertitel/);
+    expect(texte.find((t) => t.schema === 'vokabular:accessibility_features' && t.code === 'access.captions')?.text).toMatch(/Untertitel/);
+  });
+
+  it('ein Cache mit den früheren Schlüsseln fmt3:<id> wird nicht verwendet und fällt beim Speichern weg', async () => {
+    const voll = (await buildE5Index(fake('a'), data, null, f3)).vektoren();
+    const neu = 'wert:vokabular:actions:act.explain';
+    const alt = 'wert:fmt3:actions:act.explain';
+    expect(voll.eintraege[neu]).toBeDefined();
+    // Nur unter dem alten Schlüssel: gleicher Text (Hash), aber der neue Schlüssel fehlt im Cache.
+    const cache = { ...voll, eintraege: { ...voll.eintraege, [alt]: voll.eintraege[neu] }, textHash: { ...voll.textHash!, [alt]: voll.textHash![neu] } };
+    delete cache.eintraege[neu];
+    delete cache.textHash[neu];
+    const index = await buildE5Index(fake('a'), data, cache, f3);
+    expect(index.neuBerechnet).toBe(1);
+    expect(Object.keys(index.vektoren().eintraege).some((k) => k.includes(':fmt3:'))).toBe(false);
   });
 
   it('ordnet die Zielart nach Ähnlichkeit zum Text', async () => {

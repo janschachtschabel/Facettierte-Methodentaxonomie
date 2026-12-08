@@ -22,7 +22,7 @@ export interface Weiterleitung {
   methode: Methode;
 }
 
-/** Frühere Pfade (v1, v3) → neue Pfade; beide antworten gleich. */
+/** Frühere Pfade (v1) → neue Pfade; beide antworten gleich. */
 export const WEITERLEITUNGEN: readonly Weiterleitung[] = [
   { alt: '/api/v1/meta', neu: '/api/meta', methode: 'GET' },
   { alt: '/api/v1/catalog', neu: '/api/catalog', methode: 'GET' },
@@ -49,32 +49,40 @@ export const WEITERLEITUNGEN: readonly Weiterleitung[] = [
   { alt: '/api/v1/assistant/material', neu: '/api/assistant/material', methode: 'POST' },
   { alt: '/api/v1/oer/vorschau', neu: '/api/oer/vorschau', methode: 'GET' },
   { alt: '/api/v1/oer/wlo-search', neu: '/api/oer/wlo-search', methode: 'POST' },
-  { alt: '/api/v1/kontakt/adresse', neu: '/api/contact/address', methode: 'GET' },
-  { alt: '/api/v3/openapi', neu: '/api/openapi', methode: 'GET' },
-  { alt: '/api/v3/katalog', neu: '/api/bundle', methode: 'GET' },
-  { alt: '/api/v3/version', neu: '/api/bundle/version', methode: 'GET' },
-  { alt: '/api/v3/typisierung', neu: '/api/typisierung', methode: 'GET' },
-  { alt: '/api/v3/beispiele', neu: '/api/search/examples', methode: 'GET' },
-  { alt: '/api/v3/suche', neu: '/api/search', methode: 'POST' },
-  { alt: '/api/v3/differenzierung/pruefen', neu: '/api/checks/differentiation', methode: 'POST' },
-  { alt: '/api/v3/baukasten/pruefen', neu: '/api/checks/plan', methode: 'POST' },
-  { alt: '/api/v3/auftrag/pruefen', neu: '/api/checks/order', methode: 'POST' }
+  { alt: '/api/v1/kontakt/adresse', neu: '/api/contact/address', methode: 'GET' }
 ];
 
+export interface BeendeterPfad {
+  alt: string;
+  /** Pfad, der den Inhalt jetzt trägt */
+  ersatz: string;
+  methode: Methode;
+}
+
 /**
- * Frühere Pfade ohne gleich antwortende Entsprechung (Daten der FMT-3-Taxonomie): Sie antworten bis zum Umzug (PR 3)
- * wie bisher, mit `Deprecation: true` und einem Link auf den Pfad, der ihren Inhalt jetzt trägt.
+ * Beendete Pfade der früheren FMT-3-Schicht (/api/v3): Sie antworten mit 410, `Link: <ersatz>; rel="successor-version"`
+ * und `{ fehler, ersatz }`. Die ersten neun antworteten bis PR 3 gleich wie ihr Ersatz, die übrigen neun lieferten Daten
+ * der FMT-3-Taxonomie, die jetzt die Facetten, Vokabulare und Profile tragen.
  */
-export const VERALTET: readonly Weiterleitung[] = [
-  { alt: '/api/v3/vertrag', neu: '/api/facets', methode: 'GET' },
-  { alt: '/api/v3/vertrag/ergaenzung', neu: '/api/facets', methode: 'GET' },
-  { alt: '/api/v3/merkmale', neu: '/api/facets', methode: 'GET' },
-  { alt: '/api/v3/sichten', neu: '/api/facets', methode: 'GET' },
-  { alt: '/api/v3/texte', neu: '/api/facets', methode: 'GET' },
-  { alt: '/api/v3/vokabulare', neu: '/api/vocabularies', methode: 'GET' },
-  { alt: '/api/v3/vokabulare/:id', neu: '/api/vocabularies', methode: 'GET' },
-  { alt: '/api/v3/methoden', neu: '/api/methods', methode: 'GET' },
-  { alt: '/api/v3/methoden/:kennung', neu: '/api/profiles/:kennung', methode: 'GET' }
+export const BEENDET: readonly BeendeterPfad[] = [
+  { alt: '/api/v3/openapi', ersatz: '/api/openapi', methode: 'GET' },
+  { alt: '/api/v3/katalog', ersatz: '/api/bundle', methode: 'GET' },
+  { alt: '/api/v3/version', ersatz: '/api/bundle/version', methode: 'GET' },
+  { alt: '/api/v3/typisierung', ersatz: '/api/typisierung', methode: 'GET' },
+  { alt: '/api/v3/beispiele', ersatz: '/api/search/examples', methode: 'GET' },
+  { alt: '/api/v3/suche', ersatz: '/api/search', methode: 'POST' },
+  { alt: '/api/v3/differenzierung/pruefen', ersatz: '/api/checks/differentiation', methode: 'POST' },
+  { alt: '/api/v3/baukasten/pruefen', ersatz: '/api/checks/plan', methode: 'POST' },
+  { alt: '/api/v3/auftrag/pruefen', ersatz: '/api/checks/order', methode: 'POST' },
+  { alt: '/api/v3/vertrag', ersatz: '/api/facets', methode: 'GET' },
+  { alt: '/api/v3/vertrag/ergaenzung', ersatz: '/api/facets', methode: 'GET' },
+  { alt: '/api/v3/merkmale', ersatz: '/api/facets', methode: 'GET' },
+  { alt: '/api/v3/sichten', ersatz: '/api/facets', methode: 'GET' },
+  { alt: '/api/v3/texte', ersatz: '/api/facets', methode: 'GET' },
+  { alt: '/api/v3/vokabulare', ersatz: '/api/vocabularies', methode: 'GET' },
+  { alt: '/api/v3/vokabulare/:id', ersatz: '/api/vocabularies', methode: 'GET' },
+  { alt: '/api/v3/methoden', ersatz: '/api/methods', methode: 'GET' },
+  { alt: '/api/v3/methoden/:kennung', ersatz: '/api/profiles/:kennung', methode: 'GET' }
 ];
 
 /** Optionen einer Route, die ein Alias übernimmt (alles außer Methode und Pfad). */
@@ -142,7 +150,17 @@ export function alias(app: FastifyInstance, alterPfad: string, neuerPfad: string
   app.route({ ...(o as unknown as RouteOptions), method: methode as HTTPMethods, url: alterPfad, config: config as never, onRequest: [veraltetHeader(neuerPfad), ...eigene] as never });
 }
 
-/** Alle Aliasse der Tabelle; nach dem Registrieren der Routen aufrufen. */
+/** Alle Aliasse der Tabelle und die beendeten Pfade (410); nach dem Registrieren der Routen aufrufen. */
 export function registriereAliasse(app: FastifyInstance) {
   for (const w of WEITERLEITUNGEN) alias(app, w.alt, w.neu, w.methode);
+  for (const b of BEENDET)
+    app.route({
+      method: b.methode as HTTPMethods,
+      url: b.alt,
+      handler: async (req, reply) => {
+        const ersatz = einsetzen(b.ersatz, req.params);
+        reply.header('Link', `<${ersatz}>; rel="successor-version"`);
+        return reply.code(410).send({ fehler: 'Dieser Pfad wurde beendet.', ersatz });
+      }
+    });
 }

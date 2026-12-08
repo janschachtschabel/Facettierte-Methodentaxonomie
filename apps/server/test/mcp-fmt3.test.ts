@@ -189,7 +189,7 @@ describe('MCP FMT 3.0', () => {
 
     it('umfang voll liefert die Rohantwort des Kerns wie REST', async () => {
       const { json } = await rufe('search_methods', { modus: 'lernhandlung', ...B01, umfang: 'voll' });
-      const rest = (await app.inject({ method: 'POST', url: '/api/v3/suche', payload: B01 })).json();
+      const rest = (await app.inject({ method: 'POST', url: '/api/search', payload: B01 })).json();
       expect(json).toEqual(rest);
     });
 
@@ -197,7 +197,7 @@ describe('MCP FMT 3.0', () => {
       const eingabe = fix('suche-beispiele/05_hoeren_gleichstand.eingabe.json');
       const { fehler, json } = await rufe('search_methods', { modus: 'lernhandlung', ...eingabe });
       expect(fehler).toBe(false);
-      const rest = (await app.inject({ method: 'POST', url: '/api/v3/suche', payload: eingabe })).json();
+      const rest = (await app.inject({ method: 'POST', url: '/api/search', payload: eingabe })).json();
       expect(json.quittung_3_2).toEqual(rest.quittung_3_2);
       expect(json.gleichstand_spitze).toBe(rest.gleichstand_spitze);
       expect(json.liste[0].platz).toBe(1);
@@ -314,7 +314,7 @@ describe('MCP FMT 3.0', () => {
     it('wie der REST-Endpunkt', async () => {
       const f = FAELLE.find((x) => x.id === 'B2')!;
       const m = await rufe('differentiate_plan', { art: 'pruefen', ...koerper(f) });
-      const r = (await app.inject({ method: 'POST', url: '/api/v3/differenzierung/pruefen', payload: koerper(f) })).json();
+      const r = (await app.inject({ method: 'POST', url: '/api/checks/differentiation', payload: koerper(f) })).json();
       expect(m.fehler).toBe(false);
       expect(m.json).toEqual(r);
     });
@@ -331,12 +331,12 @@ describe('MCP FMT 3.0', () => {
     it('wie die REST-Endpunkte, Eingabefehler als isError', async () => {
       const fall = (fix('abnahmefaelle-komposition.json').faelle as Array<{ plan: unknown; bausteine: unknown[] }>)[0];
       const m = await rufe('check_plan', { pruefen: ['ablauf'], plan: fall.plan, bausteine: fall.bausteine });
-      const r = (await app.inject({ method: 'POST', url: '/api/v3/baukasten/pruefen', payload: { plan: fall.plan, bausteine: fall.bausteine } })).json();
+      const r = (await app.inject({ method: 'POST', url: '/api/checks/plan', payload: { plan: fall.plan, bausteine: fall.bausteine } })).json();
       expect(m.fehler).toBe(false);
       expect(m.json).toEqual(r);
       const d = fix('szenarien.json') as { bausteine: unknown[]; szenarien: Array<{ auftrag: unknown }> };
       const a = await rufe('check_plan', { pruefen: ['auftrag'], auftrag: d.szenarien[0].auftrag, bausteine: d.bausteine });
-      const ra = (await app.inject({ method: 'POST', url: '/api/v3/auftrag/pruefen', payload: { auftrag: d.szenarien[0].auftrag, bausteine: d.bausteine } })).json();
+      const ra = (await app.inject({ method: 'POST', url: '/api/checks/order', payload: { auftrag: d.szenarien[0].auftrag, bausteine: d.bausteine } })).json();
       expect(a.json).toEqual(ra);
       const f = await rufe('check_plan', { pruefen: ['ablauf'], plan: {}, bausteine: [{ x: 1 }] });
       expect(f.fehler).toBe(true);

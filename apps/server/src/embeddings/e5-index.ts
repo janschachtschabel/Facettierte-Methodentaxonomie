@@ -132,7 +132,7 @@ function eingabeTexte(f3: Fmt3Quellen): E5Text[] {
 /**
  * Everything that gets a precomputed vector: learning-goal kinds, methods (no helps), all vocabulary values (except
  * OHNE_E5) and, with FMT 3.0, the values of the input contract's categories, every term of every FMT 3.0 vocabulary
- * (fmt3:<id>) and of the typing vocabularies (typisierung:<id>); with crosswalks every concept (crosswalk:<id>).
+ * (vokabular:<id>) and of the typing vocabularies (typisierung:<id>); with crosswalks every concept (crosswalk:<id>).
  */
 export function e5Texte(data: Pick<FmtData, 'bausteine' | 'schemes'>, f3?: Fmt3Quellen | null, crosswalks?: E5Crosswalk[] | null): E5Text[] {
   const texte: E5Text[] = ZIELART_PROTOTYPEN.map((z) => ({ art: 'zielart', code: z.code, text: `${z.label}: ${z.text}` }));
@@ -146,7 +146,7 @@ export function e5Texte(data: Pick<FmtData, 'bausteine' | 'schemes'>, f3?: Fmt3Q
   }
   if (f3) {
     texte.push(...eingabeTexte(f3));
-    for (const v of f3.vokabulare) for (const t of v.terms) texte.push({ art: 'wert', code: t.id, schema: `fmt3:${v.id}`, text: `${v.label_de}: ${begriffText(t)}` });
+    for (const v of f3.vokabulare) for (const t of v.terms) texte.push({ art: 'wert', code: t.id, schema: `vokabular:${v.id}`, text: `${v.label_de}: ${begriffText(t)}` });
     for (const v of f3.typisierung?.vokabulare || [])
       for (const t of v.terms) {
         const text = [t.pref_label_de, ...(t.aliases || []), t.definition_de].filter(Boolean).join('. ');

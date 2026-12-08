@@ -36,11 +36,14 @@ describe('Web-App ruft /api ohne Version auf', () => {
     expect(treffer).toEqual([]);
   });
 
-  it('ApiMcpPage nennt frühere Pfade nur in FRUEHERE_PFADE', () => {
-    const src = fs.readFileSync(path.join(WEB, 'src', 'pages', 'ApiMcpPage.tsx'), 'utf8');
-    const start = src.indexOf('export const FRUEHERE_PFADE');
-    const ende = src.indexOf('];', start);
-    const ausserhalb = src.slice(0, start) + src.slice(ende);
+  it('ApiMcpPage nennt frühere Pfade nur in FRUEHERE_PFADE und BEENDETE_PFADE', () => {
+    let ausserhalb = fs.readFileSync(path.join(WEB, 'src', 'pages', 'ApiMcpPage.tsx'), 'utf8');
+    for (const name of ['FRUEHERE_PFADE', 'BEENDETE_PFADE']) {
+      const start = ausserhalb.indexOf(`export const ${name}`);
+      expect(start, name).toBeGreaterThan(-1);
+      const ende = ausserhalb.indexOf('];', start);
+      ausserhalb = ausserhalb.slice(0, start) + ausserhalb.slice(ende);
+    }
     expect(ausserhalb).not.toMatch(VERSIONIERT);
   });
 });

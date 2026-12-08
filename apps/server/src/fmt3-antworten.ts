@@ -279,38 +279,6 @@ function ergaenzungKompakt(f3: Fmt3Store) {
   };
 }
 
-/** GET /api/v3/vertrag/ergaenzung: die gelieferte Ergänzung 3.2 und die Verbindlichkeit der Suchschicht. */
-export function fmt3VertragErgaenzung(f3: Fmt3Store) {
-  return { ...(f3.data.suche32?.vertragErgaenzung ?? {}), suche_version: fmt3.SUCHE32_VERSION, verbindlichkeit: verbindlichkeitTeil() };
-}
-
-/** Merkmale kompakt (optional gefiltert nach Sicht oder Kennung); nur noch REST /api/v3. */
-export function fmt3Merkmale(f3: Fmt3Store, filter: { sicht?: string; id?: string }) {
-  const zuordnung = new Map(f3.data.sichten.assignments.map((z) => [z.attribute_id, z]));
-  const views = f3.data.sichten.views as Record<string, { label: string; w: string[] }>;
-  const merkmale = f3.data.merkmale
-    .filter((m) => !filter.id || m.id === filter.id)
-    .filter((m) => !filter.sicht || zuordnung.get(m.id)?.default_view === filter.sicht)
-    .map((m) => {
-      const z = zuordnung.get(m.id);
-      const s = z ? views[z.default_view] : undefined;
-      return {
-        id: m.id,
-        label: m.label_de,
-        sicht: z ? { id: z.default_view, label: s?.label ?? z.default_view } : null,
-        ...(z?.additional_views.length ? { weitere_sichten: z.additional_views } : {}),
-        w_fragen: s?.w ?? [],
-        traeger: m.subject_types,
-        definition: m.definition_de,
-        ...(m.value_type?.vocabulary_id ? { vokabular: m.value_type.vocabulary_id } : {})
-      };
-    });
-  return {
-    sichten: fmt3.SICHT_REIHENFOLGE.map((id) => ({ id, label: views[id].label, w: views[id].w })),
-    merkmale
-  };
-}
-
 /** Ein Vokabular kompakt (describe_vocabulary für Vokabulare, die das Register noch nicht führt). */
 export function fmt3Vokabular(f3: Fmt3Store, id: string) {
   const v = f3.data.vokabulare.find((x) => x.id === id);
@@ -327,7 +295,7 @@ const ALLE_UNGEPRUEFT =
   'Alle Aussagen sind ungeprüft (Prüfstand „ungeprüft“ oder „Vorschlag“); sie sind Katalogangaben vor der Kuration, keine Aussage über Lernwirksamkeit.';
 const TEILS_GEPRUEFT = 'Die Aussagen sind nur zum Teil geprüft; der Prüfstand steht bei jeder Aussage. Keine Aussage über Lernwirksamkeit.';
 
-/** Hinweis, wenn eine frühere Kennung angefragt wurde (REST GET /api/v3/methoden/:kennung und MCP get_methods gleich). */
+/** Hinweis, wenn eine frühere Kennung angefragt wurde (MCP get_methods). */
 export function fmt3KennungHinweis(m: fmt3.Methode3, angefragt: string): { angefragt?: string; hinweis_kennung?: string } {
   return angefragt !== m.kennung ? { angefragt, hinweis_kennung: `„${angefragt}“ ist in „${m.kennung}“ aufgegangen oder umbenannt.` } : {};
 }

@@ -1,9 +1,8 @@
 import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
 import { fmt3 } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
-import { fmt3InterneMeldung, fmt3KennungHinweis, fmt3Typisierung, fmt3VertragErgaenzung } from '../fmt3-antworten.js';
+import { fmt3InterneMeldung, fmt3Typisierung } from '../fmt3-antworten.js';
 import { beispieleHinweis, openapiBeschreibung, SUCHE_LIMIT_MAX, V3_KOERPER_MAX } from './openapi.js';
-import { veraltetHeader } from './aliasse.js';
 
 /** Fehlerobjekt nach fehler_3.0.schema.json. */
 type V3Fehler = { fehler: 'EingabeFehler'; meldung: string; kategorie?: string };
@@ -51,34 +50,17 @@ export function etagPasst(kopf: string | string[] | undefined, etag: string): bo
 /** Gemeinsame Optionen der POST-Endpunkte: 100 kB Körper und Fehler im 3.0-Format (auch für zu lange Texte, app.ts). */
 const POST_OPTIONEN = { bodyLimit: V3_KOERPER_MAX, errorHandler: v3Fehlerbehandlung, config: { eingabefehler422: true } };
 
-/** Frühere Pfade ohne gleich antwortende Entsprechung (aliasse.ts, VERALTET): Header Deprecation und Link. */
-const veraltet = (nachfolger: string) => ({ onRequest: veraltetHeader(nachfolger) });
 
 const DIFF_FELDER = ['anfrage', 'variante', 'anpassungen', 'verfuegbar'];
 
 /**
- * Endpunkte von FMT 3.0 (D5): Katalogbündel, Eingabevertrag, Merkmale, Sichten, Vokabulare, Oberflächentexte, die
- * Methodendatenbank, Beispiele und OpenAPI; dazu Suche (POST /suche), Binnendifferenzierung (POST /differenzierung/pruefen)
- * der Baukasten (Komposition 3.1) und der Planungsauftrag (3.2). Eingabefehler: HTTP 422 mit Fehlerobjekt nach fehler_3.0.schema.json.
+ * Such- und Prüfpfade: Katalogbündel (/api/bundle), Typisierung, Beispiele und OpenAPI; dazu Suche (POST /api/search),
+ * Binnendifferenzierung (POST /api/checks/differentiation), Ablaufprüfung (POST /api/checks/plan) und Auftragsprüfung
+ * (POST /api/checks/order). Eingabefehler: HTTP 422 mit Fehlerobjekt nach fehler_3.0.schema.json. Die früheren Pfade unter
+ * /api/v3 antworten mit 410 (aliasse.ts, BEENDET).
  */
 export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   const f3 = store.fmt3;
-  const vokabulare = new Map(f3.data.vokabulare.map((v) => [v.id, v]));
-  const methodenListe = f3.data.methoden.map((m) => ({
-    kennung: m.kennung,
-    name: m.name,
-    suchfaehig: m.suchfaehig,
-    suchstand: fmt3.suchstand(m),
-    lernhandlungen: fmt3.lernhandlungen(m).map((l) => ({ handlung: l.handlung, label: fmt3.begriffLabel(l.handlung, f3.data), status: l.status })),
-    aussagen: m.merkmale.length,
-    kuration_offen: m.kuration_offen.length,
-    // Typisierung 3.2.9 (Vorschlag einer KI): Art, Einsatzzwecke, Handlungsebene
-    ...(f3.data.typisierung?.methoden[m.kennung]
-      ? (({ klasse, zwecke, ebene, review }) => ({ typisierung: { klasse, zwecke, ebene, review, hinweis: 'Vorschlag einer KI, ungeprüft' } }))(
-          f3.data.typisierung.methoden[m.kennung]
-        )
-      : {})
-  }));
 
   // Wie /api/catalog: mit passendem v unveränderlich zwischenspeicherbar, sonst immer nachfragen (ETag).
   app.get('/api/bundle', async (req: FastifyRequest<{ Querystring: { v?: string } }>, reply) => {
@@ -94,30 +76,6 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   app.get('/api/bundle/version', async (_req, reply) => {
     reply.header('Cache-Control', 'no-cache');
     return version;
-  });
-
-  app.get('/api/v3/vertrag', veraltet('/api/facets'), async () => f3.data.eingabevertrag);
-  // Suche 3.2.8: was die Suchschicht über den Vertrag 3.0 hinaus annimmt (Lernort, Zweck, feine Handlungen, Verbindlichkeit).
-  app.get('/api/v3/vertrag/ergaenzung', veraltet('/api/facets'), async () => fmt3VertragErgaenzung(f3));
-  app.get('/api/v3/merkmale', veraltet('/api/facets'), async () => f3.data.merkmale);
-  app.get('/api/v3/sichten', veraltet('/api/facets'), async () => f3.data.sichten);
-  app.get('/api/v3/texte', veraltet('/api/facets'), async () => f3.data.uiTexte);
-
-  app.get('/api/v3/vokabulare', veraltet('/api/vocabularies'), async () =>
-    f3.data.vokabulare.map((v) => ({ id: v.id, label_de: v.label_de, begriffe: v.terms.length }))
-  );
-  app.get('/api/v3/vokabulare/:id', veraltet('/api/vocabularies'), async (req: FastifyRequest<{ Params: { id: string } }>, reply) => {
-    const v = vokabulare.get(req.params.id);
-    if (!v) return reply.code(404).send({ fehler: `Unbekanntes Vokabular „${req.params.id}“.`, erlaubt: [...vokabulare.keys()] });
-    return v;
-  });
-
-  app.get('/api/v3/methoden', veraltet('/api/methods'), async () => methodenListe);
-  app.get('/api/v3/methoden/:kennung', veraltet('/api/profiles/:kennung'), async (req: FastifyRequest<{ Params: { kennung: string } }>, reply) => {
-    const m = f3.methodenById.get(req.params.kennung);
-    if (!m) return reply.code(404).send({ fehler: `Unbekannte Methode „${req.params.kennung}“.` });
-    // Frühere Kennung (aufgegangen oder umbenannt): Zielmethode mit angefragt und hinweis_kennung wie MCP get_methods.
-    return m.kennung === req.params.kennung ? m : { ...m, ...fmt3KennungHinweis(m, req.params.kennung) };
   });
 
   // Die Referenzantworten stammen vom Pilotkatalog des Pakets (katalogstand.varianten), nicht von diesem Server.

@@ -45,8 +45,8 @@ describe('Seite API & MCP mit neutralen Namen', () => {
   });
 
   it('jeder neue Pfad des Servers steht in einer REST-Tabelle', async () => {
-    const { WEITERLEITUNGEN, VERALTET } = await import('../../server/src/routes/aliasse.js');
-    const neu = [...new Set([...WEITERLEITUNGEN, ...VERALTET].map((w) => `${w.methode} ${w.neu}`))];
+    const { WEITERLEITUNGEN, BEENDET } = await import('../../server/src/routes/aliasse.js');
+    const neu = [...new Set([...WEITERLEITUNGEN.map((w) => `${w.methode} ${w.neu}`), ...BEENDET.map((b) => `${b.methode} ${b.ersatz}`)])];
     zeige();
     const ohneFruehere = [...document.querySelectorAll('td > code')].filter((c) => !fruehere().contains(c)).map((c) => c.textContent || '');
     for (const p of neu) expect(ohneFruehere.some((c) => c === p || c.startsWith(p + '?') || c.startsWith(p + ' ')), p).toBe(true);
@@ -65,7 +65,7 @@ describe('Seite API & MCP mit neutralen Namen', () => {
   });
 
   it('„Frühere Namen“: jedes frühere Werkzeug mit seinem neuen Aufruf, jeder frühere Pfad mit dem neuen', async () => {
-    const { WEITERLEITUNGEN, VERALTET } = await import('../../server/src/routes/aliasse.js');
+    const { WEITERLEITUNGEN, BEENDET } = await import('../../server/src/routes/aliasse.js');
     zeige();
     const werkzeuge = within(fruehere()).getByRole('table', { name: 'Frühere MCP-Werkzeuge' });
     const zeilen = within(werkzeuge).getAllByRole('row').slice(1).map((z) => [...z.querySelectorAll('td')].map((d) => d.textContent || ''));
@@ -75,6 +75,9 @@ describe('Seite API & MCP mit neutralen Namen', () => {
     for (const [, neu] of zeilen) expect(NEUN.some((n) => neu.startsWith(n)) || neu.startsWith('fmt://'), neu).toBe(true);
     const pfade = within(fruehere()).getByRole('table', { name: 'Frühere Pfade' });
     const rest = within(pfade).getAllByRole('row').slice(1).map((z) => [...z.querySelectorAll('td')].map((d) => d.textContent || '').join(' → '));
-    expect(rest.sort()).toEqual([...WEITERLEITUNGEN, ...VERALTET].map((w) => `${w.methode} ${w.alt} → ${w.methode} ${w.neu}`).sort());
+    expect(rest.sort()).toEqual(WEITERLEITUNGEN.map((w) => `${w.methode} ${w.alt} → ${w.methode} ${w.neu}`).sort());
+    const beendet = within(fruehere()).getByRole('table', { name: 'Beendete Pfade' });
+    const zeilen410 = within(beendet).getAllByRole('row').slice(1).map((z) => [...z.querySelectorAll('td')].map((d) => d.textContent || '').join(' → '));
+    expect(zeilen410.sort()).toEqual(BEENDET.map((b) => `${b.methode} ${b.alt} → ${b.methode} ${b.ersatz}`).sort());
   });
 });

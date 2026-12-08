@@ -65,7 +65,7 @@ describe('Musterszenarien 2026-12-03 (Server)', () => {
     const mit = await plan({ ...anfrage, handlung: 'act.execute_procedure' });
     expect(mit.status).toBe(200);
     const ids = (mit.json.thematischeTabelle as Array<{ methodId: string }>).map((r) => r.methodId);
-    const r = await app.inject({ method: 'POST', url: '/api/v3/suche?modus=streng', payload: { id: 't', angaben: { handlung: 'act.execute_procedure' } } });
+    const r = await app.inject({ method: 'POST', url: '/api/search?modus=streng', payload: { id: 't', angaben: { handlung: 'act.execute_procedure' } } });
     const passend = (r.json().liste as Array<{ variant_id: string; rang: { vorlaeufig_erfuellte_pflichten_negativ: number } }>)
       .filter((e) => e.rang.vorlaeufig_erfuellte_pflichten_negativ < 0)
       .map((e) => e.variant_id.split(':')[0]);
