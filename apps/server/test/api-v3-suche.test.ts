@@ -32,6 +32,10 @@ const GOLD = JSON.parse(
   zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages', 'fmt-core', 'test', 'fixtures', 'fmt3', 'suche_gold.json.gz'))).toString('utf8')
 ) as { faelle: GoldFall[] };
 const BEISPIELE = GOLD.faelle.filter((f) => f.satz === 'beispiel');
+/** PR3-Vergleich: Klasse/Status, die seit der Umstellung auf die 4.1-Profile von der Goldantwort abweichen (je Beispiel). */
+const PR3_ABWEICHUNGEN: Record<string, string[]> = {
+  B03: ['ki-tutor: Idee/conditional → Idee/unknown', 'lernentwicklungsgespraech: Idee/unknown → Idee/conditional']
+};
 
 /** Paarform der Goldfälle → Objektform nach eingabe_3.0.schema.json (die Beispiele nennen keine Kategorie doppelt). */
 const objektform = (e: GoldFall['eingabe']) => ({ ...e, angaben: Object.fromEntries(e.angaben) });
@@ -94,17 +98,22 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
           return;
         }
         expect(ist.katalogstand.modus).toBe('streng');
-        // 315 gelieferte Varianten ohne die der vier aufgegangenen Methoden, dazu 35 Ergänzungen der App.
-        expect(ist.katalogstand.varianten).toBe(346);
+        // Eine Variante je Profil (345); die Pilotvarianten experiment:labor/:alltag sind seit der Migration eine (Grund d).
+        expect(ist.katalogstand.varianten).toBe(345);
         const gold = new Map(soll.liste.map((e) => [e.variant_id, e]));
         // Aufgegangene Methoden (Zusammenführung) führt die App nicht mehr; alle übrigen Varianten sind dabei.
         expect(ist.liste.length).toBe(ist.katalogstand.varianten);
+        const abweichend: string[] = [];
         for (const e of ist.liste as Eintrag[]) {
           if (ERGAENZUNGEN.has(e.variant_id.split(':')[0])) continue;
+          // Grund d: experiment:labor/:alltag sind seit der Migration die eine Variante experiment.
+          if (e.variant_id === 'experiment') continue;
           const g = gold.get(e.variant_id);
           expect(g, e.variant_id).toBeDefined();
-          expect([e.klasse, e.status], e.variant_id).toEqual([g!.klasse, g!.status]);
+          if (e.klasse !== g!.klasse || e.status !== g!.status) abweichend.push(`${e.variant_id}: ${g!.klasse}/${g!.status} → ${e.klasse}/${e.status}`);
         }
+        // PR3-Vergleich: suche-beispiele – Abweichungen seit der Umstellung auf die Profile, Gründe in Aufgabe 6.
+        expect(abweichend.sort(), fall.eingabe.id).toEqual(PR3_ABWEICHUNGEN[fall.eingabe.id] ?? []);
       });
     }
   });

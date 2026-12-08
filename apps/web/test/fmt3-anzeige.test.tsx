@@ -246,7 +246,7 @@ describe('Katalog nach FMT 3.0', () => {
     const sel = screen.getByLabelText('Stand in FMT 3.0') as HTMLSelectElement;
     for (const s of fmt3.SUCHSTAENDE) {
       fireEvent.change(sel, { target: { value: s } });
-      expect(anzahl(), s).toBe(FMT3.methoden.filter((m) => !m.aufgegangenIn && fmt3.suchstand(m) === s).length);
+      expect(anzahl(), s).toBe(FMT3.methoden.filter((m) => fmt3.suchstand(m) === s).length);
       expect(screen.getByTestId('ort').textContent).toContain(`stand3=${s}`);
     }
   }, 60_000);

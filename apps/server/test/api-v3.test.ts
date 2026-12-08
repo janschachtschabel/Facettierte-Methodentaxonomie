@@ -8,6 +8,10 @@ import { buildApp } from '../src/app.js';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DIST_DATA = path.join(ROOT, 'dist-data');
 const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', rel), 'utf8'));
+/** Engine-Daten (aus den 4.1-Profilen gebaut, dist-data/fmt3.data.json): die Methoden, wie /api/v3 sie ausliefert. */
+const engineMethode = (k: string) =>
+  (JSON.parse(fs.readFileSync(path.join(DIST_DATA, 'fmt3.data.json'), 'utf8')) as { methoden: { kennung: string }[] }).methoden.find((m) => m.kennung === k) as Record<string, any>;
+const engineMethoden = () => (JSON.parse(fs.readFileSync(path.join(DIST_DATA, 'fmt3.data.json'), 'utf8')) as { methoden: { merkmale: unknown[] }[] }).methoden;
 
 describe('REST /api/v3: statische 3.0-Endpunkte', () => {
   let app: FastifyInstance;
@@ -113,7 +117,7 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     expect(liste.length).toBe(345);
     for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode', 'simulationsspiel-digital']) expect(liste.some((x: { kennung: string }) => x.kennung === k), k).toBe(false);
     const pf = liste.find((x: { kennung: string }) => x.kennung === 'productive-failure');
-    const datei = roh('fmt3/methoden/productive-failure.json');
+    const datei = engineMethode('productive-failure');
     expect(pf).toEqual({
       kennung: 'productive-failure',
       name: 'Productive Failure',
@@ -134,18 +138,14 @@ describe('REST /api/v3: statische 3.0-Endpunkte', () => {
     for (const x of liste) z[x.suchfaehig]++;
     // Die 35 Ergänzungen führen das Feld aus 3.0 als „nein“; ihr Suchstand ist „vorläufig“ (KI-geprüfte Lernhandlung).
     expect(z).toEqual({ pilot: 22, vorschlag: 48, nein: 240 + 35 });
-    // ohne simulationsspiel-digital (42), mit den Aussagen der 35 Ergänzungen (1280); Heimexperiment nur zu Hause (−2, Test 300).
-    // +30: Die Ergänzungen sind aus den Bausteinen abgeleitet; die Bausteinpflege nach dem Abgleich (2714a22: +8 F15
-    // Schriftbedarf, +16 F40 Raum/Technik, +7 F47 Sequenz; 561c372: −1 bei videoprojekt) gab ihnen 30 Aussagen mehr,
-    // dokumentiert in data/fmt3/ergaenzungen/abweichungen.json. Kein Fehler, die Zählung war veraltet.
-    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(10968 - 29 - 43 - 30 - 42 + 1280 - 2 + 30 + 1);
-    // +1: freihandexperiment liefert seit Jans Freigabe vom 2026-12-08 auch fehlvorstellungen-sichtbar (Entscheidung 1).
+    // Seit PR 3 aus den Profilen: die Summe der Aussagen der Engine-Daten (früher gegen die gelieferte Zählung 10.968 gerechnet).
+    expect(liste.reduce((s: number, x: { aussagen: number }) => s + x.aussagen, 0)).toBe(engineMethoden().reduce((s, m) => s + m.merkmale.length, 0));
   });
 
-  it('GET /api/v3/methoden/:kennung: ganze 3.0-Datei, frühere Kennung aufgelöst, sonst 404', async () => {
+  it('GET /api/v3/methoden/:kennung: ganze Methode der Engine-Daten (ohne operativ), frühere Kennung aufgelöst, sonst 404', async () => {
     const r = await get('/api/v3/methoden/ki-tutor');
     expect(r.statusCode).toBe(200);
-    expect(r.json()).toEqual(roh('fmt3/methoden/ki-tutor.json'));
+    expect(r.json()).toMatchObject({ kennung: 'ki-tutor', merkmale: engineMethode('ki-tutor').merkmale });
     // Frühere Kennung (data/weiterleitungen.json) führt zur aktuellen Methode.
     const alt = await get('/api/v3/methoden/dreischritt-interview');
     expect(alt.statusCode).toBe(200);

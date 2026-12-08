@@ -409,7 +409,7 @@ export function fmt3Typisierung(f3: Fmt3Store, filter: fmt3.TypFilter): Typisier
   // Nur Methoden mit Typisierung: eine neue Methode ohne Eintrag fehlt hier, statt die Antwort scheitern zu lassen.
   const methoden = f3.data.methoden.flatMap((m) => {
     const e = t.methoden[m.kennung];
-    return !m.aufgegangenIn && e && fmt3.passtZuTypFilter(e, filter) ? [{ kennung: m.kennung, name: m.name, ...typisierungKlartext(t, e) }] : [];
+    return e && fmt3.passtZuTypFilter(e, filter) ? [{ kennung: m.kennung, name: m.name, ...typisierungKlartext(t, e) }] : [];
   });
   return {
     version: t.version,

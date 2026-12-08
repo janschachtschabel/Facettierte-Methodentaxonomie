@@ -60,9 +60,8 @@ describe('fmt3 Anzeige: wertKlartext', () => {
     expect(zahl.pilot).toBe(22);
     expect(zahl.keine).toBe(1);
     expect(zahl.nein ?? 0).toBe(0);
-    expect((zahl.vorlaeufig ?? 0) + (zahl.vorschlag ?? 0)).toBe(314 - 23 + 35);
-    // Die 35 Ergänzungen der App (2026-12-04) sind KI-geprüft wie die KI-Kuration: vorläufig.
-    expect(F3.methoden.filter((x) => x.ergaenzung).every((x) => suchstand(x) === 'vorlaeufig')).toBe(true);
+    // Alle Methoden der Profile (die vier aufgegangenen haben keins), ohne die 22 Piloten und die eine ohne Lernhandlung.
+    expect((zahl.vorlaeufig ?? 0) + (zahl.vorschlag ?? 0)).toBe(F3.methoden.length - 23);
     expect(suchstand(m('gruppenbildung-zufall'))).toBe('keine');
     expect(suchstandKlartext('vorlaeufig')).toMatch(/vorläufig/);
   });

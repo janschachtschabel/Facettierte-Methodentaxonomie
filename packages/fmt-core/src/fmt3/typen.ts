@@ -282,7 +282,7 @@ export interface OperativeVariante {
   [k: string]: unknown;
 }
 
-/** Eine Methode der Methodendatenbank 3.0 (data/fmt3/methoden/<kennung>.json). */
+/** Eine Methode der FMT-3-Schicht, vom Adapter aus Profil und Baustein gebaut (aus-profilen.ts). */
 export interface Methode3 {
   kennung: string;
   name: string;
@@ -309,29 +309,14 @@ export interface Methode3 {
    */
   ergaenzung?: { stand: string; grund: string; verfasst: string; pruefung: string };
   /**
-   * Nur vom Lader gesetzt, nicht Teil der gelieferten Datei: die Kennung steht in data/weiterleitungen.json, die Methode
-   * ist in einer anderen aufgegangen (Zusammenführung Z1–Z3). Bündel, REST, MCP und Suche der App führen sie nicht mehr.
+   * Nur bei Methoden, in die andere aufgegangen sind (Zusammenführung, data/weiterleitungen.json): Namen, unter denen die
+   * Suche die Methode zusätzlich findet (die Alternativnamen des Profils, darunter die Namen der aufgegangenen Methoden).
    */
-  aufgegangenIn?: string;
+  suchnamen?: string[];
 }
 
 /** Methode ohne operative Projektion (für die Web-App). */
 export type Methode3Anzeige = Omit<Methode3, 'operativ'>;
-
-/** Kopf der Methodendatenbank (methodendatenbank.kopf.json). */
-export interface MethodendatenbankKopf {
-  id: string;
-  version: string;
-  stand: string;
-  taxonomie: string;
-  quelle: string;
-  bedeutung: string;
-  zaehlung: { methoden: number; suchfaehig: Record<Suchfaehig, number>; aussagen: number };
-  reihenfolge: string[];
-  /** Datei, Prüfsumme und Schlüsselreihenfolge der gelieferten Datenbank (zum Zusammensetzen). */
-  lieferung: { datei: string; sha256: string; schluessel?: string[] };
-  [k: string]: unknown;
-}
 
 /* ---------- Regeln: Eingabevertrag und Oberflächentexte ---------- */
 
@@ -504,16 +489,10 @@ export interface TypisierungDaten {
 export interface Fmt3Data {
   /** Stand der FMT-3-Anzeige (data/fmt4/uebergang/stand.json, bis Schritt 4 „3.2.9“). */
   version: string;
-  /** Prüfsumme des Referenzpakets (Archiv data/fmt3/REFERENZ.sha256); entfällt mit der Umstellung auf die Profile. */
-  referenzSha256?: string;
   merkmale: Merkmal3[];
-  /** entfällt mit der Umstellung auf die Profile */
-  merkmaleRegisterSha256?: string;
   sichten: Sichten;
   /** Die 54 Vokabulare (data/fmt4/vokabulare), sortiert nach Kennung. */
   vokabulare: Vokabular[];
-  /** entfällt mit der Umstellung auf die Profile */
-  vokabulareRegisterSha256?: string;
   eingabevokabulare: Eingabevokabulare;
   eingabevertrag: Eingabevertrag;
   uiTexte: UiTexte;
@@ -534,24 +513,19 @@ export interface Fmt3Data {
   suche32?: { vertragErgaenzung: Regeldatei; merkmaleInDerSuche: Regeldatei };
   /** JSON-Schemas der Suche und der Anzeige unter ihrem bisherigen Dateinamen (data/fmt4/suche/schemas, uebergang/schemas). */
   schemas: Record<string, Record<string, unknown>>;
-  /** Kopf der gelieferten Methodendatenbank (Archiv); entfällt mit der Umstellung auf die Profile. */
-  kopf?: MethodendatenbankKopf;
-  /** Die 314 gelieferten Methoden in der Reihenfolge des Kopfs; aufgegangene tragen `aufgegangenIn`. */
+  /** Die Methoden aus den Profilen (data/fmt4/methoden), nach Kennung; aufgegangene Methoden haben kein Profil. */
   methoden: Methode3[];
   altwerte: Altwerte;
   /** Die sieben Beispielanfragen mit Referenzantwort (data/fmt4/suche/beispiele), sortiert nach Dateiname. */
   beispiele: Fmt3Beispiel[];
-  /** Kuration für den Modus kuratiert (data/fmt3/kuratiert.json), nur wenn die Datei existiert. */
+  /** Kuration für den Modus kuratiert (derzeit ohne Quelle; der Lader setzt sie nicht). */
   kuratiert?: { katalogrevision: number | null; assertions: Fmt3Kurationsaussage[] };
-  /** Typisierung der Planungsinstrumente 3.2.9 (data/fmt3/typisierung), nur wenn die Dateien da sind. */
+  /** Typisierung der Planungsinstrumente 3.2.9: Vokabulare aus data/fmt4/vokabulare, Zuordnung aus den Aussagen method.* der Profile. */
   typisierung?: TypisierungDaten;
 }
 
 /** Was nicht Methodendaten ist: Vokabulare, Suchvertrag, Regeln, Texte, Beispiele und die Übergangsdaten der Anzeige. */
-export type Fmt3Statisch = Omit<
-  Fmt3Data,
-  'methoden' | 'typisierung' | 'kuratiert' | 'kopf' | 'referenzSha256' | 'merkmaleRegisterSha256' | 'vokabulareRegisterSha256'
-> & {
+export type Fmt3Statisch = Omit<Fmt3Data, 'methoden' | 'typisierung' | 'kuratiert'> & {
   /** Vokabulare und Entscheidungsregel der Typisierung (data/fmt4/vokabulare/planungsinstrumente.json). */
   typVokabulare: Pick<TypisierungDaten, 'label_de' | 'alt_labels_de' | 'entscheidungsregel' | 'felder' | 'vokabulare'>;
 };

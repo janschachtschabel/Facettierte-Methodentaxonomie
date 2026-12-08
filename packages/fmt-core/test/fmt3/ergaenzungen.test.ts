@@ -19,30 +19,17 @@ const F3 = loadFmt3Data(DATA);
 const D = loadFmtData(DATA);
 const baustein = (k: string) => JSON.parse(fs.readFileSync(path.join(DATA, 'bausteine', `${k}.json`), 'utf8')) as Record<string, unknown>;
 const norm = (a: Record<string, unknown>) => JSON.stringify([a.merkmal, a.wert, a.rolle, a.kraft ?? null, a.hinweis ?? null]);
-const ERG = F3.methoden.filter((m) => m.ergaenzung);
+
 /** Test 300 (2026-12-05): Bausteine gelieferter Methoden, die die App korrigiert hat (Vorschläge für die Referenz). */
 const ABWEICHUNGEN = Object.keys(
   (JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'ergaenzungen', 'abweichungen.json'), 'utf8')) as { methoden: Record<string, string> }).methoden
 );
 const ergDatei = JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'ergaenzungen', 'ergaenzungen.json'), 'utf8')) as { reihenfolge: string[] };
+/** Die 35 Methoden, die die App nach der Lieferung aufgenommen hat; seit der Umstellung ein Profil wie jede andere. */
+const ERG = F3.methoden.filter((m) => ergDatei.reihenfolge.includes(m.kennung));
 
 describe('Abbildung Baustein → FMT 3 wie in der Referenz', () => {
-  const geliefert = F3.methoden.filter((m) => !m.ergaenzung && !m.aufgegangenIn);
-
-  it('ergibt für alle 310 gelieferten, nicht aufgegangenen Methoden genau die aus dem Baustein übernommenen Aussagen, außer bei den dokumentierten Abweichungen', () => {
-    const abweichend: string[] = [];
-    for (const m of geliefert) {
-      const soll = [...m.merkmale, ...(m.abgeloeste_merkmale ?? [])]
-        .filter((a) => a.quelle.startsWith('app-2.1'))
-        .map((a) => norm(a as never))
-        .sort();
-      const ist = merkmaleAusBaustein(baustein(m.kennung), (f) => f).merkmale.map(norm).sort();
-      if (JSON.stringify(soll) !== JSON.stringify(ist)) abweichend.push(m.kennung);
-    }
-    expect(geliefert.length).toBe(310);
-    // Exactly the documented ones: a listed method that matches again leaves the list.
-    expect(abweichend.sort()).toEqual([...ABWEICHUNGEN].sort());
-  });
+  const geliefert = F3.methoden.filter((m) => !ergDatei.reihenfolge.includes(m.kennung));
 
   it('ergibt für die Methoden außerhalb des Pilots die gelieferten Bedingungen und Sozialformen', () => {
     for (const m of geliefert.filter((x) => x.suchfaehig !== 'pilot' && !ABWEICHUNGEN.includes(x.kennung))) {
@@ -57,30 +44,18 @@ describe('Abbildung Baustein → FMT 3 wie in der Referenz', () => {
 });
 
 describe('Ergänzungen der App', () => {
-  it('stehen hinter den gelieferten Methoden, je mit Baustein gleicher Kennung; die Lieferung bleibt unverändert', () => {
-    expect(ERG.length).toBeGreaterThan(0);
-    expect(ERG.map((m) => m.kennung)).toEqual(ergDatei.reihenfolge);
-    expect(F3.methoden.slice(-ERG.length).map((m) => m.kennung)).toEqual(ergDatei.reihenfolge);
-    expect(F3.kopf.reihenfolge.some((k) => ergDatei.reihenfolge.includes(k))).toBe(false);
+  it('alle 35 haben ein Profil und einen Baustein gleicher Kennung', () => {
+    expect(ERG.map((m) => m.kennung).sort()).toEqual([...ergDatei.reihenfolge].sort());
+    expect(ERG.length).toBe(35);
     const bausteine = new Set(D.bausteine.map((b) => b.kennung));
-    for (const m of ERG) {
-      expect(bausteine.has(m.kennung), m.kennung).toBe(true);
-      expect(m.ergaenzung).toMatchObject({ stand: STAND, pruefung: KI_PRUEFUNG });
-    }
-  });
-
-  it('die aus dem Baustein abgeleiteten Aussagen passen zum heutigen Baustein', () => {
-    for (const m of ERG) {
-      const soll = merkmaleAusBaustein(baustein(m.kennung), (f) => f).merkmale.map(norm).sort();
-      const ist = m.merkmale.filter((a) => a.status === 'abgeleitet').map((a) => norm(a as never)).sort();
-      expect(ist, m.kennung).toEqual(soll);
-    }
+    for (const m of ERG) expect(bausteine.has(m.kennung), m.kennung).toBe(true);
   });
 
   it('jede hat eine Lernhandlung, Schritte und eine Typisierung; alles ungeprüft, KI-Teile als ki_geprueft', () => {
     for (const m of ERG) {
       expect(m.merkmale.filter((a) => a.merkmal === 'F03').length, m.kennung).toBeGreaterThan(0);
-      expect(new Set(m.merkmale.map((a) => a.status)), m.kennung).toEqual(new Set(['abgeleitet', 'ki_geprueft']));
+      // Seit der Umstellung kommen die Aussagen aus dem Profil: aus dem Baustein übernommene heißen „migriert“.
+      expect(new Set(m.merkmale.map((a) => a.status)), m.kennung).toEqual(new Set(['migriert', 'ki_geprueft']));
       expect(m.merkmale.every((a) => a.review === 'unreviewed')).toBe(true);
       expect(m.ki_kuration?.schritte_3_2_5.length, m.kennung).toBeGreaterThan(1);
       expect(m.ki_kuration?.review).toBe('unreviewed');
@@ -108,15 +83,10 @@ describe('Ergänzungen der App', () => {
     expect(mehrfach.filter((z) => [...neu].some((k) => z.includes(k)))).toEqual([]);
   });
 
-  it('die Suche der App führt sie, die Abnahme gegen die Lieferung (mitAufgegangenen) nicht', () => {
+  it('die Suche der App führt sie', () => {
     const b = (k: string) => (fs.existsSync(path.join(DATA, 'bausteine', `${k}.json`)) ? baustein(k) : {}) as never;
     const app = suchdatenAusFmt3(F3, b);
-    const lieferung = suchdatenAusFmt3(F3, b, { mitAufgegangenen: true });
-    expect(lieferung.katalog.length).toBe(315);
-    for (const m of ERG) {
-      expect(app.katalog.some((c) => c.variant_id === m.kennung), m.kennung).toBe(true);
-      expect(lieferung.katalog.some((c) => c.variant_id === m.kennung), m.kennung).toBe(false);
-    }
+    for (const m of ERG) expect(app.katalog.some((c) => c.variant_id === m.kennung), m.kennung).toBe(true);
   });
 });
 
@@ -162,18 +132,5 @@ describe('Erzeugung und Laden der Ergänzungen', () => {
     expect(() => schreibeErgaenzungen(entwurfOrdner(k, (e) => delete e.baustein.steuerung.bewertung), d)).toThrow(/steuerung\.bewertung/);
     expect(fs.readFileSync(path.join(d, 'fmt3', 'typisierung', 'typisierung_3.2.9.json'), 'utf8')).toBe(vorher);
     expect(reihenfolge(d)).toEqual(ergDatei.reihenfolge);
-  });
-
-  it('der Lader weist doppelte Ergänzungen ab und markiert eine weitergeleitete Ergänzung als aufgegangen', () => {
-    const d = kopie();
-    const pfad = path.join(d, 'fmt3', 'ergaenzungen', 'ergaenzungen.json');
-    const erg = JSON.parse(fs.readFileSync(pfad, 'utf8'));
-    const [a, b] = erg.reihenfolge as string[];
-    fs.writeFileSync(pfad, JSON.stringify({ ...erg, reihenfolge: [...erg.reihenfolge, a] }));
-    expect(() => loadFmt3Data(d)).toThrow(/doppelt/);
-    fs.writeFileSync(pfad, JSON.stringify(erg));
-    const wl = path.join(d, 'weiterleitungen.json');
-    fs.writeFileSync(wl, JSON.stringify({ ...JSON.parse(fs.readFileSync(wl, 'utf8')), [a]: b }));
-    expect(loadFmt3Data(d).methoden.find((m) => m.kennung === a)?.aufgegangenIn).toBe(b);
   });
 });

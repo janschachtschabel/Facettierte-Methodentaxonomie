@@ -67,12 +67,13 @@ describe('Methodensuche FMT 3.0: Goldfälle des Referenzkerns', () => {
     expect(GOLD.faelle).toHaveLength(120);
   });
 
-  it('mit Aufgegangenen 315 Varianten wie die Goldantworten, ohne (Standard der App) 346: 311 gelieferte und 35 Ergänzungen', () => {
+  it('mit Aufgegangenen 315 Varianten wie die Goldantworten, ohne (Standard der App) 345: eine Variante je Profil', () => {
     const ein = { id: 'Z0', angaben: { handlung: 'act.recall' } };
     const stand = (s: Fmt3Suche) => (s.beantworten(ein) as unknown as { katalogstand: { varianten: number } }).katalogstand.varianten;
     expect(stand(suche)).toBe(315);
     const app = ladeSuche(DATA);
-    expect(stand(app)).toBe(346);
+    // Die Pilotvarianten experiment:labor/:alltag sind seit der Migration eine (PR 3, Grund d).
+    expect(stand(app)).toBe(345);
     const ids = (app.beantworten(ein) as unknown as Antwort).liste.map((e) => e.variant_id.split(':')[0]);
     for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode', 'simulationsspiel-digital']) expect(ids).not.toContain(k);
   });

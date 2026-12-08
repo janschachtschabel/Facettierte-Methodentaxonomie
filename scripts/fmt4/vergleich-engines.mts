@@ -67,7 +67,7 @@ export function aufnehmen(): Aufnahme {
 
   const methoden: Aufnahme['methoden'] = {};
   for (const m of F3.methoden) {
-    if (m.aufgegangenIn) continue;
+    if ((m as { aufgegangenIn?: string }).aufgegangenIn) continue; // nur in der Aufnahme des Archivs
     methoden[m.kennung] = methodeBild(m, F3.typisierung?.methoden[m.kennung]);
   }
 

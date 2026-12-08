@@ -5,7 +5,7 @@
  * - Vertrag: `eingabevertrag`; Aktionen: Vokabular `actions`
  * - Katalog: Feld `operativ` der Methoden in ihrer Reihenfolge
  * - Textnähe: Label der operativen Variante + Kurzbeschreibung + Durchführung des Bausteins `basis(variant_id)`; im
- *   produktiven Aufbau dazu Name und Alternativnamen der in die Methode aufgegangenen Methoden (`aufgegangenIn`), damit die
+ *   produktiven Aufbau dazu die `suchnamen` einer Methode, in die andere aufgegangen sind (Zusammenführung), damit die
  *   Suche die behaltene Methode auch unter dem alten Namen findet. Nicht mit `mitAufgegangenen` (Goldtest): Dort stehen die
  *   aufgegangenen Methoden selbst im Katalog, und die Dokumente bleiben genau die der Referenz.
  * - Kuration (Modus kuratiert): `kuratiert`, falls vorhanden
@@ -16,15 +16,15 @@ import type { Fmt3Eingabevertrag } from './vertrag.js';
 export interface Fmt3SuchdatenQuelle {
   eingabevertrag: unknown;
   vokabulare: { id: string; terms: { id: string }[] }[];
-  methoden: { kennung: string; name?: string; alternativnamen?: string[]; operativ?: unknown[]; aufgegangenIn?: string; ergaenzung?: unknown }[];
+  methoden: { kennung: string; name?: string; alternativnamen?: string[]; operativ?: unknown[]; suchnamen?: string[]; ergaenzung?: unknown }[];
   kuratiert?: Partial<Fmt3Kuration> | null;
 }
 
 export interface Fmt3SuchdatenOptionen {
   /**
-   * Auch die Varianten aufgegangener Methoden (Zusammenführung, `aufgegangenIn`) aufnehmen. Nur für die Abnahme gegen
-   * den vollständigen gelieferten Katalog (Goldtest); die App führt aufgegangene Methoden nicht mehr. Ergänzungen der App
-   * (`ergaenzung`) gehören nicht zur Lieferung und fehlen dann.
+   * Aufbau für die Abnahme gegen den vollständigen gelieferten Katalog (Goldtest, der seinen Katalog mit den aufgegangenen
+   * Methoden mitbringt): keine `suchnamen` in den Dokumenten; Ergänzungen der App (`ergaenzung`) gehören nicht zur
+   * Lieferung und fehlen dann.
    */
   mitAufgegangenen?: boolean;
 }
@@ -44,11 +44,7 @@ export function suchdatenAusFmt3(
   const alteNamen = new Map<string, string[]>();
   for (const m of quelle.methoden) {
     if (m.ergaenzung && optionen.mitAufgegangenen) continue;
-    if (m.aufgegangenIn && !optionen.mitAufgegangenen) {
-      const namen = [m.name, ...(m.alternativnamen ?? [])].filter((n): n is string => typeof n === 'string' && n.length > 0);
-      alteNamen.set(m.aufgegangenIn, [...(alteNamen.get(m.aufgegangenIn) ?? []), ...namen]);
-      continue;
-    }
+    if (m.suchnamen?.length && !optionen.mitAufgegangenen) alteNamen.set(m.kennung, m.suchnamen);
     katalog.push(...((m.operativ ?? []) as Fmt3Variante[]));
   }
   const dokumente: Record<string, string> = {};

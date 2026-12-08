@@ -1,7 +1,7 @@
 /**
  * Abnahme der Suche 3.2.8 (Design 2026-12-04, E3/E4): Die sechs Beispiele des Entwicklerpakets (test/fixtures/fmt3/suche-beispiele) liefern
  * byteidentisch die gelieferte Antwort (json.dumps-Form). Dafür baut der Test die Suche wie die Referenz: alle 314 Methoden
- * der Datenbank 3.2.7 (auch die in Z1–Z3 aufgegangenen) und Profil und Texte aus dem Referenzstand 2.1.
+ * der Datenbank 3.2.7 (Testgut fixtures/fmt3/katalog_3.2.7.suche.json.gz) (auch die in Z1–Z3 aufgegangenen) und Profil und Texte aus dem Referenzstand 2.1.
  * Dazu: Eingabe und Antwort gegen die Schemas 3.2.8, Nebenläufigkeit ohne gemeinsamen Zustand, Fehler bei falscher Eingabe.
  */
 import { describe, it, expect, beforeAll } from 'vitest';
@@ -25,9 +25,15 @@ const fix = <T>(rel: string): T => JSON.parse(fs.readFileSync(FIX(rel), 'utf8'))
 const BEISPIELE = ['01_sportplatz_leistung', '02_text_schreiben', '03_online_seminar', '04_wiederholen', '05_hoeren_gleichstand', '06_verbindlichkeit'];
 const REF = gz<{ bausteine: Record<string, Baustein32> }>('referenzstand_2_1.json.gz').bausteine;
 
+/** Katalog der gelieferten Datenbank 3.2.7 (314 Methoden, auch die aufgegangenen; aus dem Archiv data/fmt3). */
+const KATALOG_327 = (JSON.parse(zlib.gunzipSync(fs.readFileSync(FIX('katalog_3.2.7.suche.json.gz'))).toString('utf8')) as {
+  methoden: Parameters<typeof erstelleSuche32>[0]['methoden'];
+}).methoden;
+
 let suche: Fmt3Suche32;
 beforeAll(() => {
-  suche = erstelleSuche32(loadFmt3Data(DATA), (k) => REF[k], { mitAufgegangenen: true });
+  // Vertrag, Vokabulare und Regeln aus data/fmt4 (in 3.2 byteidentisch), der Katalog aus der Lieferung.
+  suche = erstelleSuche32({ ...loadFmt3Data(DATA), methoden: KATALOG_327 }, (k) => REF[k], { mitAufgegangenen: true });
 });
 
 describe('Suche 3.2.8: Beispiele des Entwicklerpakets', () => {
@@ -137,13 +143,14 @@ describe('Suche 3.2.8: Eingabe', () => {
   });
 });
 
-describe('Suche 3.2.8 im Aufbau der App (data/bausteine, ohne aufgegangene, mit den Ergänzungen)', () => {
-  it('346 Varianten (311 geliefert, 35 Ergänzungen), keine aufgegangene Methode in der Liste; Beispiel 01 mit gleichem Kopf wie die Referenz bis auf den Katalogstand', async () => {
+describe('Suche 3.2.8 im Aufbau der App (Profile aus data/fmt4, ohne aufgegangene)', () => {
+  // Eine Variante je Profil: die Pilotvarianten experiment:labor/:alltag sind seit der Migration eine (PR 3, Grund d).
+  it('345 Varianten (eine je Profil), keine aufgegangene Methode in der Liste; Beispiel 01 mit gleichem Kopf wie die Referenz bis auf den Katalogstand', async () => {
     const { ladeSuche32 } = await import('../../src/fmt3/suche-laden.js');
     const app = ladeSuche32(DATA);
     const eingabe = fix<Record<string, unknown>>('suche-beispiele/01_sportplatz_leistung.eingabe.json');
     const a = app.sucheJson(eingabe as never) as unknown as { katalogstand: { varianten: number }; liste: { variant_id: string; platz: number }[]; quittung_3_2: unknown };
-    expect(a.katalogstand.varianten).toBe(346);
+    expect(a.katalogstand.varianten).toBe(345);
     const ids = a.liste.map((e) => e.variant_id.split(':')[0]);
     for (const k of ['partnerinterview', 'quellenkritik-check', 'kopfstandmethode', 'simulationsspiel-digital']) expect(ids).not.toContain(k);
     expect(a.quittung_3_2).toEqual(gz<{ quittung_3_2: unknown }>('01_sportplatz_leistung.antwort.json.gz').quittung_3_2);

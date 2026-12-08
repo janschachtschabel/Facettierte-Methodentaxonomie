@@ -4,7 +4,9 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import { resolveKennung } from '../kennung.js';
+import { loadFmt4Data } from '../fmt4/laden.js';
+import type { Baustein } from '../types.js';
+import { fmt3DatenAusProfilen } from './aus-profilen.js';
 import type {
   Altwerte,
   Eingabevertrag,
@@ -14,8 +16,6 @@ import type {
   Fmt3Data,
   Fmt3Statisch,
   MerkmaleDatei,
-  Methode3,
-  MethodendatenbankKopf,
   Regeldatei,
   Sichten,
   TeilgruppenBedarfTabelle,
@@ -127,72 +127,30 @@ export function ladeFmt3Statisch(dataDir: string): Fmt3Statisch {
 }
 
 /**
- * Engine-Daten der FMT-3-Schicht: Statisches über `ladeFmt3Statisch` (data/fmt4), Methoden, Kopf und Zuordnung der
- * Typisierung noch aus `<dataDir>/fmt3` (bis zur Umstellung auf die 4.1-Profile). `dataDir` ist das Datenverzeichnis (data/).
+ * Engine-Daten der FMT-3-Schicht aus `<dataDir>` (data/): Statisches über `ladeFmt3Statisch` (data/fmt4), Methoden und
+ * Typisierung über den Adapter `fmt3DatenAusProfilen` aus den Profilen (data/fmt4/methoden), den projizierten Bausteinen
+ * (data/bausteine) und data/weiterleitungen.json. Kein Zugriff auf `<dataDir>/fmt3`.
  */
 export function loadFmt3Data(dataDir: string): Fmt3Data {
-  const basis = path.join(dataDir, 'fmt3');
-  const lies = <T>(rel: string): T => JSON.parse(fs.readFileSync(path.join(basis, rel), 'utf8')) as T;
-  const text = (rel: string) => fs.readFileSync(path.join(basis, rel), 'utf8');
-  const { typVokabulare, ...statisch } = ladeFmt3Statisch(dataDir);
-
-  const kopf = lies<MethodendatenbankKopf>('methodendatenbank.kopf.json');
-  // Methoden, deren Kennung in data/weiterleitungen.json steht, sind in einer anderen aufgegangen (Zusammenführungen):
-  // Die gelieferten Dateien bleiben unverändert (Prüfsumme der Lieferung), der Lader markiert sie.
-  const weiterleitungenPfad = path.join(dataDir, 'weiterleitungen.json');
-  const weiterleitungen = fs.existsSync(weiterleitungenPfad)
-    ? (JSON.parse(fs.readFileSync(weiterleitungenPfad, 'utf8')) as Record<string, string>)
-    : {};
-  const methoden = kopf.reihenfolge.map((k) => {
-    const m = lies<Methode3>(`methoden/${k}.json`);
-    return Object.hasOwn(weiterleitungen, k) ? { ...m, aufgegangenIn: resolveKennung(k, weiterleitungen) } : m;
-  });
-  // Ergänzungen der App (neue Methoden nach der Lieferung) im selben Format; sie stehen hinter den gelieferten.
-  const ergPfad = path.join(basis, 'ergaenzungen', 'ergaenzungen.json');
-  if (fs.existsSync(ergPfad)) {
-    const erg = JSON.parse(fs.readFileSync(ergPfad, 'utf8')) as { reihenfolge: string[] };
-    const gesehen = new Set<string>();
-    for (const k of erg.reihenfolge) {
-      if (kopf.reihenfolge.includes(k)) throw new Error(`FMT 3: Ergänzung ${k} steht schon in der gelieferten Datenbank`);
-      if (gesehen.has(k)) throw new Error(`FMT 3: Ergänzung ${k} steht doppelt in ergaenzungen.json`);
-      gesehen.add(k);
-      // Eine später zusammengeführte Ergänzung wird markiert wie eine gelieferte.
-      const m = lies<Methode3>(`ergaenzungen/methoden/${k}.json`);
-      methoden.push(Object.hasOwn(weiterleitungen, k) ? { ...m, aufgegangenIn: resolveKennung(k, weiterleitungen) } : m);
-    }
-  }
-  const typisierung = ladeTypisierung(basis, typVokabulare);
-  const kurationsPfad = path.join(basis, 'kuratiert.json');
-  const kuratiertRoh = fs.existsSync(kurationsPfad) ? lies<Partial<NonNullable<Fmt3Data['kuratiert']>>>('kuratiert.json') : undefined;
-
-  return {
-    ...statisch,
-    referenzSha256: text('REFERENZ.sha256').trim().split(/\s+/)[0],
-    kopf,
-    methoden,
-    ...(typisierung ? { typisierung } : {}),
-    ...(kuratiertRoh ? { kuratiert: { katalogrevision: kuratiertRoh.katalogrevision ?? null, assertions: kuratiertRoh.assertions ?? [] } } : {})
-  };
-}
-
-/**
- * Typisierung der Planungsinstrumente 3.2.9: Vokabulare aus data/fmt4 (`typVokabulare`), Zuordnung der Methoden aus
- * `<fmt3>/typisierung/typisierung_3.2.9.json`. Ohne die Datei: undefined.
- */
-function ladeTypisierung(basis: string, vok: Fmt3Statisch['typVokabulare']): TypisierungDaten | undefined {
-  const datPfad = path.join(basis, 'typisierung', 'typisierung_3.2.9.json');
-  if (!fs.existsSync(datPfad)) return undefined;
-  const dat = JSON.parse(fs.readFileSync(datPfad, 'utf8')) as { version: string; stand: string; review: string; methoden: Record<string, Typisierung3> };
-  return { version: dat.version, stand: dat.stand, review: dat.review, ...vok, methoden: dat.methoden };
+  const d4 = loadFmt4Data(dataDir);
+  const ordner = path.join(dataDir, 'bausteine');
+  const bausteine = fs
+    .readdirSync(ordner)
+    .filter((f) => f.endsWith('.json'))
+    .sort()
+    .map((f) => JSON.parse(fs.readFileSync(path.join(ordner, f), 'utf8')) as Baustein);
+  const wPfad = path.join(dataDir, 'weiterleitungen.json');
+  const weiterleitungen = fs.existsSync(wPfad) ? (JSON.parse(fs.readFileSync(wPfad, 'utf8')) as Record<string, string>) : {};
+  return fmt3DatenAusProfilen({ statisch: ladeFmt3Statisch(dataDir), profile: d4.methoden, bausteine, facetten: d4.facetten, weiterleitungen });
 }
 
 /**
  * Bündel für die Web-App: alles außer der operativen Projektion der Methoden und der Kuration (beides liest nur die Suche
- * im Server) und ohne aufgegangene Methoden (Zusammenführungen).
+ * im Server). Aufgegangene Methoden (Zusammenführungen) haben kein Profil und kommen nicht vor.
  */
 export function baueFmt3Bundle(data: Fmt3Data): Fmt3Bundle {
   const { kuratiert: _kuratiert, ...rest } = data;
-  const methoden = rest.methoden.filter((m) => !m.aufgegangenIn);
+  const methoden = rest.methoden;
   // Typisierung nur für die Methoden des Bündels, ohne Punkte der Ableitung (die nennt die Datei des Pakets).
   const typisierung = rest.typisierung && {
     ...rest.typisierung,

@@ -10,6 +10,8 @@
  * - Katalogvariante (`operativ`): `projektion` des Bausteins mit den Lernhandlungen des Profils (alle Aussagen
  *   `performance.action` ohne `fmt3.aus`, aktiv und Vorschlag) und den feinen Lernhandlungen der Suche 3.2.6.
  * - Typisierung: Klasse, Zwecke (nach Rang) und Handlungsebene aus den Aussagen `method.*`.
+ * - Ziele einer Zusammenführung (data/weiterleitungen.json) tragen ihre Alternativnamen als `suchnamen`: Die Suche findet
+ *   sie so auch unter dem Namen der aufgegangenen Methode (die Namen stehen seit der Migration unter den Alternativnamen).
  * Ein Vorschlag (`stand: vorschlag`) wird dabei nicht aktiv: er behält seinen FMT-3-Status (Vorschlag oder ki_geprueft).
  */
 import type { Baustein } from '../types.js';
@@ -119,7 +121,7 @@ function ergaenzeVariante(v: OperativeVariante, merkmale: Aussage[], zweckBewert
 const bereichVon = (a: Aussage): string | undefined => (a.merkmal === 'F17' ? String((a.wert as { bereich?: unknown }).bereich ?? '') : undefined);
 
 /** Eine Methode der FMT-3-Schicht aus Profil und projiziertem Baustein. */
-export function methodeAusProfil(p: Profil, b: Baustein, _facetten: Facette[] = []): Methode3 {
+export function methodeAusProfil(p: Profil, b: Baustein, _facetten: Facette[] = [], aufgenommen = false): Methode3 {
   const k = p.kennung;
   const kur = fmt3Kuration(p);
   const ki = kur.ki;
@@ -191,7 +193,8 @@ export function methodeAusProfil(p: Profil, b: Baustein, _facetten: Facette[] = 
       variantennamen_2_1: kur.komposition?.variantennamen_2_1 ?? []
     },
     ...(ki_kuration ? { ki_kuration } : {}),
-    ...(abgeloest?.length ? { abgeloeste_merkmale: abgeloest } : {})
+    ...(abgeloest?.length ? { abgeloeste_merkmale: abgeloest } : {}),
+    ...(aufgenommen && p.alternativnamen?.length ? { suchnamen: [...p.alternativnamen] } : {})
   };
 }
 
@@ -242,11 +245,13 @@ export function fmt3DatenAusProfilen(q: ProfilQuellen): Fmt3Data {
   const profile = [...q.profile].sort((a, b) => (a.kennung < b.kennung ? -1 : a.kennung > b.kennung ? 1 : 0));
   const methoden: Methode3[] = [];
   const typ: Record<string, Typisierung3> = {};
+  // Ziele von Zusammenführungen: die Suche findet sie auch unter den Namen der aufgegangenen Methoden (Alternativnamen).
+  const ziele = new Set(Object.values(q.weiterleitungen));
   for (const p of profile) {
     if (Object.hasOwn(q.weiterleitungen, p.kennung)) throw new Error(`FMT 3: Profil ${p.kennung} steht in weiterleitungen.json`);
     const b = bausteine.get(p.kennung);
     if (!b) throw new Error(`FMT 3: Baustein ${p.kennung} zum Profil fehlt (node scripts/fmt4/projektion.mjs)`);
-    methoden.push(methodeAusProfil(p, b, q.facetten));
+    methoden.push(methodeAusProfil(p, b, q.facetten, ziele.has(p.kennung)));
     const t = typisierungAusProfil(p);
     if (t) typ[p.kennung] = t;
   }

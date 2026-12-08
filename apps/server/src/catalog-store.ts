@@ -153,9 +153,9 @@ export function loadFmt3Store(
     bundleJson,
     versionHash,
     etag: `"${versionHash}"`,
-    // Aufgegangene Methoden (Zusammenführungen) stehen nicht im Index; ihre Kennung führt über weiterleitungen zur behaltenen.
+    // Aufgegangene Methoden (Zusammenführungen) haben kein Profil; ihre Kennung führt über weiterleitungen zur behaltenen.
     methodenById: new KennungIndex(
-      data.methoden.filter((m) => !m.aufgegangenIn).map((m) => [m.kennung, m] as const),
+      data.methoden.map((m) => [m.kennung, m] as const),
       weiterleitungen
     ),
     suche: fmt3.erstelleSuche(fmt3.suchdatenAusFmt3(data, (k) => bausteinById.get(k) as never)),
@@ -165,7 +165,7 @@ export function loadFmt3Store(
     differenzierung: fmt3.erstelleDifferenzierungspruefung({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities') }),
     komposition,
     auftrag: fmt3.erstelleAuftrag32(kompDaten),
-    katalog31: komposition.bausteineAusDatenbank({ methoden: data.methoden.filter((m) => !m.aufgegangenIn) } as never),
+    katalog31: komposition.bausteineAusDatenbank({ methoden: data.methoden } as never),
     variantenById,
     bedingungen
   };
