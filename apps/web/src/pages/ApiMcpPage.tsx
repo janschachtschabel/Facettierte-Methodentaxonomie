@@ -162,6 +162,8 @@ export const SUCHE_ENDPUNKTE: Array<[string, ReactNode]> = [
     </>
   ],
   ['GET /api/facets', 'Das Facettenregister (Methoden- und Szenariofacetten) und der Anfragevertrag: welches Anfragefeld welche Facette trägt; mit ?herkunft=1 samt Herkunftsfeldern.'],
+  ['GET /api/ablaufmuster', 'Die Ablaufmuster: Pflichtschritte mit Lernfunktion, Lernzustand und Zeitanteil, Nachweis, Varianten und Ansätze; imBaukasten nennt die Muster, die der Baukasten nutzt. Ein Muster: GET /api/ablaufmuster/:id.'],
+  ['GET /api/ansaetze', 'Die didaktischen Ansätze nach Art (Ansatzfamilie, Querschnittsprinzip, Bildungsaufgabe, Rahmen) mit Mustern und Beispielmethoden.'],
   ['GET /api/profiles', 'Alle Methodenprofile kompakt: W-Felder, Facetten mit Klartext der Werte, aktive Aussagen und Vorschläge je Methode; mit ?v=<Hash> aus GET /api/profiles/version unveränderlich zwischenspeicherbar.'],
   ['GET /api/profiles/:kennung', 'Das Methodenprofil: Aussagen je Facette mit Prüfstand, Beschreibung, Ausführung und Quellen; mit ?herkunft=1 samt Herkunftsfeldern.'],
   [
@@ -659,7 +661,8 @@ export function ApiMcpPage() {
             </p>
             <p style={{ fontSize: 14 }} className="muted">
               <strong>Ressourcen:</strong> <code>fmt://catalog/summary</code> · <code>fmt://method/{'{kennung}'}</code> ·{' '}
-              <code>fmt://vocab/{'{id}'}</code> · <code>fmt://facets</code> · <code>fmt://differentiation/options</code>
+              <code>fmt://vocab/{'{id}'}</code> · <code>fmt://facets</code> · <code>fmt://differentiation/options</code> ·{' '}
+              <code>fmt://sequence-patterns</code> · <code>fmt://approaches</code>
             </p>
             <p style={{ fontSize: 14, marginBottom: 0 }} className="muted">
               <strong>Prompts:</strong> <code>design_learning_scenario</code> · <code>adapt_lesson_differentiation</code> ·{' '}

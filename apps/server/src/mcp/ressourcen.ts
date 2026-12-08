@@ -42,6 +42,14 @@ export function registriereRessourcen({ server, store }: WerkzeugKontext) {
     });
   });
 
+  // Ablaufmuster und didaktische Ansätze (wie GET /api/ablaufmuster und /api/ansaetze): erklären, nach welchem Muster ein Plan gebaut ist.
+  server.registerResource('sequence-patterns', 'fmt://sequence-patterns', { mimeType: 'application/json' }, async (uri) =>
+    json(uri, { regeln: store.muster.regeln, muster: store.muster.muster })
+  );
+  server.registerResource('approaches', 'fmt://approaches', { mimeType: 'application/json' }, async (uri) =>
+    json(uri, { arten: store.muster.arten, ansaetze: store.muster.ansaetze })
+  );
+
   // Facettenregister und Anfragevertrag; dazu Kompositions- und Passungsregeln und die JSON-Schemas (früher eigene Ressourcen).
   server.registerResource('facets', 'fmt://facets', { mimeType: 'application/json' }, async (uri) =>
     json(uri, {

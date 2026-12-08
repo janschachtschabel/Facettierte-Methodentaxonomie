@@ -384,6 +384,11 @@ export function MethodDetailPage() {
                     <tr key={k.kette}>
                       <td>
                         <strong>{k.label}</strong>
+                        <div>
+                          <Link to={`/ablaufmuster?kette=${encodeURIComponent(k.kette)}`} style={{ fontSize: 12 }}>
+                            Ablaufmuster ansehen
+                          </Link>
+                        </div>
                         {k.zielart && <div className="muted">{k.zielart}</div>}
                       </td>
                       <td>

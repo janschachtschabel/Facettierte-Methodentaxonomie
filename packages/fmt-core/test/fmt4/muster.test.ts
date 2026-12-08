@@ -1,0 +1,90 @@
+/**
+ * Ablaufmuster und didaktische Ansätze als Ansicht für Seite, REST und MCP (keine Datenänderung).
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { describe, it, expect } from 'vitest';
+import { ladeMusterRegister } from '../../src/fmt4/laden.js';
+import { musterAnsicht, type MusterKontext } from '../../src/fmt4/muster.js';
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
+const DATA = path.join(ROOT, 'data');
+const vocab = JSON.parse(fs.readFileSync(path.join(DATA, 'vocab.json'), 'utf8'));
+const label = (schema: string, code: string): string | undefined => {
+  const s = vocab.schemes.find((x: any) => x.id === schema);
+  const w = (s?.werte || (s?.gruppen || []).flatMap((g: any) => g.werte)).find((x: any) => x.id === code);
+  return w?.label;
+};
+const methodeName = (k: string) => {
+  const f = path.join(DATA, 'fmt4', 'methoden', `${k}.json`);
+  return fs.existsSync(f) ? (JSON.parse(fs.readFileSync(f, 'utf8')).name as string) : undefined;
+};
+const KONTEXT: MusterKontext = { label, methodeName };
+const REG = ladeMusterRegister(DATA);
+const A = musterAnsicht(REG, KONTEXT);
+
+describe('Ablaufmuster und Ansätze', () => {
+  it('24 Muster: 16 im Baukasten mit Kette, 8 Entwurf ohne Kette', () => {
+    expect(A.muster.length).toBe(24);
+    const aktiv = A.muster.filter((m) => m.imBaukasten);
+    expect(aktiv.length).toBe(16);
+    expect(aktiv.every((m) => typeof m.kette === 'string')).toBe(true);
+    expect(A.muster.filter((m) => !m.imBaukasten).every((m) => m.kette === undefined && m.status === 'entwurf')).toBe(true);
+  });
+
+  it('Schritte tragen Klartext: Lernfunktion, Lernzustand, Rolle, Wissensart; Zeitanteile summieren sich', () => {
+    const k = A.muster.find((m) => m.id === 'sequence.concept_building')!;
+    expect(k.label).toBe('Konzept aufbauen und vernetzen');
+    expect(k.zielarten).toEqual([{ id: 'konzepte', label: label('zielart', 'konzepte') }]);
+    const s = k.schritte[0];
+    expect(s.label).toBe('Vorwissen und Fehlvorstellungen sichtbar machen');
+    expect(s.funktionen[0]).toEqual({ id: 'orientierung', label: label('lernfunktion', 'orientierung') });
+    expect(s.erzeugt).toEqual({ id: 'fehlvorstellungen-sichtbar', label: label('lernzustand', 'fehlvorstellungen-sichtbar') });
+    expect(s.rolle).toBe('Randschritt');
+    expect(s.pflicht).toBe(true);
+    expect(k.schritte[1].wissensarten).toEqual(['Konzepte']);
+    expect(k.schritte.reduce((n, x) => n + x.zeitanteil, 0)).toBe(100);
+  });
+
+  it('Nachweis: Schritt markiert oder Lücke benannt', () => {
+    const e = A.muster.find((m) => m.id === 'sequence.inquiry_5e')!;
+    expect(e.schritte.find((s) => s.id === 'e5')!.nachweis).toBe(true);
+    expect(e.nachweisLuecke).toBe(false);
+    const k = A.muster.find((m) => m.id === 'sequence.concept_building')!;
+    expect(k.nachweisLuecke).toBe(true);
+    expect(k.schritte.some((s) => s.nachweis)).toBe(false);
+    expect(A.muster.filter((m) => m.nachweisLuecke).length).toBe(8);
+  });
+
+  it('Beispielmethoden je Schritt mit Namen; Varianten und geplante Änderungen', () => {
+    const x = A.muster.find((m) => m.id === 'sequence.scientific_inquiry')!;
+    const mitMethoden = x.schritte.flatMap((s) => s.beispielmethoden);
+    expect(mitMethoden.length).toBeGreaterThan(0);
+    expect(mitMethoden[0]).toEqual({ kennung: 'freihandexperiment', name: methodeName('freihandexperiment') });
+    expect(A.muster.find((m) => m.id === 'sequence.concept_building')!.varianten).toContain('genetisch');
+    expect(A.muster.find((m) => m.id === 'sequence.concept_building')!.geplant).toEqual(['Beispiele und Gegenbeispiele als Pflichtereignis']);
+  });
+
+  it('Katalog-Ansätze (Filterwerte) und Register-Ansätze am Muster', () => {
+    const di = A.muster.find((m) => m.id === 'sequence.explicit_instruction')!;
+    expect(di.katalogAnsaetze).toEqual([{ id: 'instruktion', label: label('ansatz', 'instruktion') }]);
+    expect(di.ansaetze.map((a) => a.id)).toContain('approach.deduktiv');
+  });
+
+  it('50 Ansätze mit Art im Klartext, aufgelösten Mustern und Methoden; unbekannte Methoden fallen weg', () => {
+    expect(A.ansaetze.length).toBe(50);
+    expect(A.arten.map((a) => a.id)).toEqual(['approach_family', 'principle', 'education_task', 'frame']);
+    const sp = A.ansaetze.find((a) => a.id === 'approach.spielbasiert')!;
+    expect(sp.artLabel).toBe('Ansatzfamilie');
+    expect(sp.muster).toEqual([{ id: 'sequence.play_based', label: 'Spielbasiert lernen', imBaukasten: false }]);
+    expect(sp.methoden.map((m) => m.kennung)).toEqual(['freispiel-primar', 'rollenspiel']);
+    const ohne = musterAnsicht(REG, { label, methodeName: (k) => (k === 'rollenspiel' ? undefined : methodeName(k)) });
+    expect(ohne.ansaetze.find((a) => a.id === 'approach.spielbasiert')!.methoden.map((m) => m.kennung)).toEqual(['freispiel-primar']);
+  });
+
+  it('allgemeine Regeln der Muster als Sätze', () => {
+    expect(A.regeln.length).toBe(3);
+    expect(A.regeln.join(' ')).toContain('nie gestrichen');
+  });
+});

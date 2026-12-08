@@ -83,6 +83,8 @@ export interface CatalogStore {
   fmt4: fmt4.Fmt4Data;
   /** Werte je Anfragefeld, Facette oder Vokabular und nächste Treffer für unbekannte Eingaben (FMT 4.1). */
   vokabular: fmt4.Vokabulardienst;
+  /** Ablaufmuster und didaktische Ansätze mit Klartext (aus dist-data/muster.data.json). */
+  muster: fmt4.MusterAnsicht;
 }
 
 export interface SuchkernStore {
@@ -440,6 +442,13 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     suchkern: loadSuchkernStore(distDataDir, bundle.weiterleitungen, bundle.bausteine),
     fmt4: daten4,
     vokabular: fmt4.createVokabulardienst(daten4, begriffe),
+    muster: fmt4.musterAnsicht(JSON.parse(read('muster.data.json')) as fmt4.MusterRegister, {
+      label: (schema, code) => {
+        const sch = bundle.schemes.find((x) => x.id === schema);
+        return (sch?.werte || (sch?.gruppen || []).flatMap((g) => g.werte)).find((w) => w.id === code)?.label;
+      },
+      methodeName: (kennung) => blocksById.get(kennung)?.name
+    }),
     bausteineJsonld,
     beispieleJsonld
   };

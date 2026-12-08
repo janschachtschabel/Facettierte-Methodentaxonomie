@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
 import { loadSuchkernData } from '../src/suchkern/laden.js';
-import { loadFmt4Data } from '../src/fmt4/laden.js';
+import { ladeMusterRegister, loadFmt4Data } from '../src/fmt4/laden.js';
 import { createValidator } from '../src/validate.js';
 import { createMatcher } from '../src/zuordnung.js';
 import { FMT_RULES } from '../src/rules.js';
@@ -857,6 +857,8 @@ export function buildAllArtefacts(rootDir: string) {
   write('suchkern.data.json', JSON.stringify(loadSuchkernData(dataDir)));
   // FMT 4.1 (data/fmt4: Facettenregister, Anfragevertrag, Profile, Vokabulare) für den Server, ebenso nur aus dist-data.
   write('fmt4.data.json', JSON.stringify(F4));
+  // Ablaufmuster und Ansatzregister (Seite „Ablaufmuster und Ansätze“, GET /api/ablaufmuster, MCP fmt://sequence-patterns).
+  write('muster.data.json', JSON.stringify(ladeMusterRegister(dataDir)));
   // Crosswalk vocabularies with labels, altLabels and definitions for the server's E5 index (FMT_E5_CROSSWALKS).
   write('crosswalk/oeh-didacticPlanningTools.json', fs.readFileSync(path.join(dataDir, 'crosswalk', 'oeh-didacticPlanningTools.json'), 'utf8'));
   return { version: D.VERSION, versionHash, blocks: D.bausteine.length, schemes: D.schemes.length + 1 + fmt4Vokabulare.size };

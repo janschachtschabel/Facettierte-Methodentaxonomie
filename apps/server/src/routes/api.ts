@@ -332,6 +332,17 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     return mitHerkunft(req.query) ? m : ohneHerkunft(m);
   });
 
+  // Ablaufmuster und didaktische Ansätze (nur Anzeige; keine Suchbedingung).
+  const musterAntwort = { regeln: store.muster.regeln, muster: store.muster.muster };
+  const ansatzAntwort = { arten: store.muster.arten, ansaetze: store.muster.ansaetze };
+  app.get('/api/ablaufmuster', async () => musterAntwort);
+  app.get('/api/ablaufmuster/:id', async (req: FastifyRequest<{ Params: { id: string } }>, reply) => {
+    const m = store.muster.muster.find((x) => x.id === req.params.id);
+    if (!m) return reply.code(404).send({ fehler: `Unbekanntes Ablaufmuster „${req.params.id}“.` });
+    return m;
+  });
+  app.get('/api/ansaetze', async () => ansatzAntwort);
+
   app.get('/api/match', async (req: FastifyRequest<{ Querystring: Record<string, unknown> }>, reply) =>
     handleMatch(parseQueryToMatchRequest(req.query || {}), reply)
   );

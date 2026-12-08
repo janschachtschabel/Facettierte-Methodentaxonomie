@@ -5,6 +5,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Anfragefeld, Facette, Fmt4Data, Profil, Verweis, VerweisArt, Vokabular, VokabularVerweis, Wert } from './typen.js';
+import type { MusterRegister } from './muster.js';
 
 type Json = Record<string, any>;
 
@@ -181,4 +182,11 @@ export function loadFmt4Data(dataDir: string): Fmt4Data {
     vokabulare,
     vokabularVon
   };
+}
+
+/** Ablaufmuster und Ansatzregister aus data/fmt4 (für `musterAnsicht`; der Build schreibt sie nach dist-data/muster.data.json). */
+export function ladeMusterRegister(dataDir: string): MusterRegister {
+  const m = lies(path.join(dataDir, 'fmt4', 'ablaufmuster.json'));
+  const a = lies(path.join(dataDir, 'fmt4', 'ansatzregister.json'));
+  return { regeln: m.regeln ?? {}, muster: m.muster ?? [], arten: a.arten ?? {}, ansaetze: a.ansaetze ?? [] };
 }
