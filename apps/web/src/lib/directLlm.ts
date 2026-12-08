@@ -311,13 +311,14 @@ export async function runDirectElaborate(byok: ByokSettings, payload: Record<str
   const tableBatches = (briefing.tableBatches || []) as Array<{
     prompt: { systemPrompt: string; userPrompt: string; maxTokens: number };
   }>;
-  const narrativePrompt = briefing.narrativePrompt as { systemPrompt: string; userPrompt: string; maxTokens: number };
+  // Short core-field text without the Verlaufsplan next to the phase batches; the server puts the draft together.
+  const rahmenPrompt = briefing.rahmenPrompt as { systemPrompt: string; userPrompt: string; maxTokens: number };
   const fallbackTable = (briefing.fallbackTable || []) as ThematicPhaseRow[];
 
-  const [narrSettled, ...batchSettled] = await Promise.allSettled([
-    callBrowserDirectChat(byok, narrativePrompt.systemPrompt, narrativePrompt.userPrompt, {
+  const [rahmenSettled, ...batchSettled] = await Promise.allSettled([
+    callBrowserDirectChat(byok, rahmenPrompt.systemPrompt, rahmenPrompt.userPrompt, {
       jsonMode: false,
-      maxTokens: narrativePrompt.maxTokens
+      maxTokens: rahmenPrompt.maxTokens
     }),
     ...tableBatches.map((b) =>
       callBrowserDirectChat(byok, b.prompt.systemPrompt, b.prompt.userPrompt, {
@@ -334,48 +335,50 @@ export async function runDirectElaborate(byok: ByokSettings, payload: Record<str
 
   for (const s of batchSettled) {
     if (s.status === 'fulfilled') {
-      succeeded++;
       const parsed = extractJsonObject(s.value) as { thematischeTabelle?: Array<Partial<ThematicPhaseRow>> } | null;
-      for (const r of parsed?.thematischeTabelle || []) {
-        if (r?.key) llmRows.set(r.key, r);
+      const rows = (parsed?.thematischeTabelle || []).filter((r) => r?.key);
+      if (!rows.length) {
+        failed++;
+        continue;
       }
+      succeeded++;
+      for (const r of rows) llmRows.set(r.key!, r);
     } else {
       failed++;
       if (!firstError) firstError = s.reason instanceof Error ? s.reason : new Error(String(s.reason));
     }
   }
 
-  let ausarbeitung = String(briefing.fallbackMarkdown || '');
-  if (narrSettled.status === 'fulfilled' && narrSettled.value.trim()) {
+  let rahmenText: string | null = null;
+  if (rahmenSettled.status === 'fulfilled' && rahmenSettled.value.trim()) {
     succeeded++;
-    ausarbeitung = narrSettled.value.trim();
+    rahmenText = rahmenSettled.value.trim();
   } else {
     failed++;
-    if (narrSettled.status === 'rejected' && !firstError) {
-      firstError = narrSettled.reason instanceof Error ? narrSettled.reason : new Error(String(narrSettled.reason));
+    if (rahmenSettled.status === 'rejected' && !firstError) {
+      firstError = rahmenSettled.reason instanceof Error ? rahmenSettled.reason : new Error(String(rahmenSettled.reason));
     }
   }
 
   if (succeeded === 0) throw firstError || new Error('Direkte LLM-Ausgestaltung fehlgeschlagen.');
 
-  const mergedTable: ThematicPhaseRow[] = fallbackTable.map((base) => {
+  const zeilen = fallbackTable.map((base) => {
     const hit = llmRows.get(base.key);
-    if (!hit) return base;
-    return {
-      ...base,
-      methodProcedure: hit.methodProcedure?.trim() || base.methodProcedure,
-      teacherAction: hit.teacherAction?.trim() || base.teacherAction,
-      learnerAction: hit.learnerAction?.trim() || base.learnerAction,
-      groupAdaptations: { ...base.groupAdaptations, ...(hit.groupAdaptations || {}) },
-      materialsAndOer: hit.materialsAndOer?.trim() || base.materialsAndOer
-    };
+    return hit ? { ...base, ...hit, key: base.key, groupAdaptations: { ...base.groupAdaptations, ...(hit.groupAdaptations || {}) } } : base;
   });
+  const zRes = await fetch('/api/assistant/briefing', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ task: 'elaborate-zusammensetzen', payload: { ...payload, zeilen, rahmenText } })
+  });
+  const zusammen = await zRes.json();
+  if (!zRes.ok) throw new Error(zusammen.fehler || 'Entwurf konnte nicht zusammengesetzt werden.');
 
   return {
     quelle: 'llm' as const,
     gecacht: false,
-    ausarbeitung,
-    thematischeTabelle: mergedTable,
+    ausarbeitung: String(zusammen.ausarbeitung || briefing.fallbackMarkdown || ''),
+    thematischeTabelle: (zusammen.thematischeTabelle || zeilen) as ThematicPhaseRow[],
     meta: {
       teilprompts: 1 + tableBatches.length,
       erfolgreich: succeeded,

@@ -8,14 +8,15 @@ import { LruTtlCache } from '../llm/cache.js';
 import {
   ByokValidationError,
   callChatCompletion,
+  callChatCompletionMitEnde,
   extractJsonObject,
   resolveLlmTarget,
   type LlmOverride
 } from '../llm/client.js';
 import {
+  ausarbeitungZusammensetzen,
   buildDifferentiateBriefing,
   buildElaborateBriefing,
-  buildEntwurfFuerAusarbeitung,
   buildMaterialBriefing,
   buildTranslateBriefing,
   translateSystemPrompt,
@@ -352,61 +353,34 @@ export async function elaborateScenarioCore(
     teilprompts: number;
     erfolgreich: number;
     fehlgeschlagen: number;
+    /** Answers that stopped at the token limit (their part keeps the checked content). */
+    abgeschnitten: number;
     dauerMs: number;
+    /** Each call with its time: the slowest one sets the waiting time. */
+    teile: Array<{ art: 'rahmen' | 'phasen'; ms: number; ok: boolean }>;
   };
 }> {
   const startedAt = Date.now();
   const pruefung = store.validator.validate(body.arrangement, store.exampleRegistry);
-  const usedIds = [...collectUsedBlocks(body.arrangement.ablauf)];
-  // Include any subgroup alternative methods too
-  for (const p of body.phasen || []) {
-    for (const sub of Object.values(p.subgroupMethods || {})) {
-      if (sub?.methodId && !usedIds.includes(sub.methodId)) usedIds.push(sub.methodId);
-    }
-  }
-  const catalogById = new Map(
-    usedIds
-      .map((id) => store.blocksById.get(id))
-      .filter((b): b is NonNullable<typeof b> => Boolean(b))
-      .map((b) => [
-        b.kennung,
-        {
-          kennung: b.kennung,
-          name: b.name,
-          reichweite: b.reichweite,
-          kurzbeschreibung: b.kurzbeschreibung,
-          problem: b.problem,
-          durchfuehrung: b.durchfuehrung,
-          material: b.material,
-          raumhinweis: b.raumhinweis,
-          kernkomponente: b.kernkomponente.map((k) => k.name),
-          qualitaetsrisiko: b.qualitaetsrisiko,
-          evidenz: b.evidenz,
-          quellen: b.quellen
-        }
-      ])
-  );
 
   // Draft with the seven core fields; the same prompts as the briefing for the caller's own LLM (guardrails, terms).
-  const buildStructuredMarkdownFallback = (rows: ThematicTableRow[]) => buildEntwurfFuerAusarbeitung(store, body, pruefung, rows).markdown;
   const briefing = buildElaborateBriefing(store, body);
   const entwurf = briefing.entwurf;
-
-  const fallbackTable = buildDeterministicThematicTable(store, body);
+  const fallbackTable = briefing.fallbackTable;
   const target = resolveLlmTarget(config, override);
   if (!target) {
     return {
       quelle: 'deterministisch',
       gecacht: false,
       pruefung,
-      ausarbeitung: buildStructuredMarkdownFallback(fallbackTable),
+      ausarbeitung: briefing.fallbackMarkdown,
       thematischeTabelle: fallbackTable,
       entwurf
     };
   }
 
   const cacheKey = hashKey([
-    'elaborate-v7',
+    'elaborate-v8',
     store.bundle.versionHash,
     target.model,
     body.bildungsstufe || '',
@@ -443,178 +417,101 @@ export async function elaborateScenarioCore(
     }
   }
 
-  // Shared compact scenario header used across all parallel sub-prompts
-  const sharedContextHeader =
-    `FACH: ${body.fach || 'nicht angegeben'} · THEMA: ${body.thema || 'nicht angegeben'} · GESAMTDAUER: ${pruefung.dauerMin} min\n` +
-    (body.didaktischerAnsatz ? `Didaktischer Ansatz: ${body.didaktischerAnsatz}\n` : '') +
-    (body.akteure ? `Akteure / Personenanzahl: ${body.akteure}\n` : '') +
-    (body.lernziele ? `Lernziele:\n${body.lernziele}\n` : '') +
-    (body.problemstellung ? `Didaktische Ausgangslage / Problemstellung:\n${body.problemstellung}\n` : '') +
-    (body.hinweise ? `Zusätzliche Hinweise: ${body.hinweise}\n` : '') +
-    (body.differenzierung?.length
-      ? `Lerngruppen & Binnendifferenzierungsmatrix:\n${JSON.stringify(body.differenzierung)}\n`
-      : '');
-
-  const arcOverview = fallbackTable
-    .map((r) => `${r.orderLabel}. ${r.phaseLabel} [${r.methodName}, ${r.durationMin} min]`)
-    .join(' → ');
-
   const subTimeoutMs = Math.max(config.llmTimeoutMs, 60000);
-
-  // Split thematic table into small parallel batches (max 3 phases per batch) so each call finishes quickly & reliably
-  // At most MAX_LLM_CHUNKS calls per request: a long arrangement must not fan out into dozens of paid
-  // LLM calls behind a single rate-limited request. Phases beyond the cap keep the deterministic rows.
-  const CHUNK_SIZE = 3;
-  const MAX_LLM_CHUNKS = 8;
-  const phaseChunks: ThematicTableRow[][] = [];
-  for (let i = 0; i < fallbackTable.length && phaseChunks.length < MAX_LLM_CHUNKS; i += CHUNK_SIZE) {
-    phaseChunks.push(fallbackTable.slice(i, i + CHUNK_SIZE));
-  }
-
-  const tableSystemPrompt = briefing.tableBatches[0]?.prompt.systemPrompt || '';
-
-  const tableBatchPromises = phaseChunks.map((chunk, chunkIdx) => {
-    const chunkKeys = new Set(chunk.map((r) => r.key));
-    const chunkMethodIds = new Set<string>();
-    for (const r of chunk) {
-      chunkMethodIds.add(r.methodId);
-      const subMap = body.phasen?.find((p) => p.key === r.key)?.subgroupMethods || {};
-      for (const sub of Object.values(subMap)) {
-        if (sub?.methodId) chunkMethodIds.add(sub.methodId);
-      }
-    }
-    const chunkCatalog = [...chunkMethodIds]
-      .map((id) => catalogById.get(id))
-      .filter((x): x is NonNullable<typeof x> => Boolean(x))
-      .map((b) => ({
-        kennung: b.kennung,
-        name: b.name,
-        kurzbeschreibung: b.kurzbeschreibung,
-        durchfuehrung: b.durchfuehrung,
-        kernkomponente: b.kernkomponente,
-        material: b.material
-      }));
-    const chunkOers = (body.oerRessourcen || []).filter((o) => !o.stepKey || chunkKeys.has(o.stepKey));
-    const chunkMats = (body.materialien || []).filter((m) => !m.stepKey || chunkKeys.has(m.stepKey));
-
-    const chunkUserPrompt =
-      `${sharedContextHeader}\n` +
-      `Gesamtverlauf zur Einordnung (Abschnitt ${chunkIdx + 1}/${phaseChunks.length}):\n${arcOverview}\n\n` +
-      `DIESE PHASEN KONKRETISIEREN (exakte Keys verwenden):\n${JSON.stringify(
-        chunk.map((r) => ({
-          key: r.key,
-          orderLabel: r.orderLabel,
-          phaseLabel: r.phaseLabel,
-          durationMin: r.durationMin,
-          methodId: r.methodId,
-          methodName: r.methodName,
-          subgroupMethods: body.phasen?.find((p) => p.key === r.key)?.subgroupMethods
-        }))
-      )}\n` +
-      (chunkOers.length ? `\nZugeordnete WLO-OER (wwwurl exakt übernehmen!):\n${JSON.stringify(chunkOers)}\n` : '') +
-      (chunkMats.length ? `\nErstellte Materialien:\n${JSON.stringify(chunkMats)}\n` : '') +
-      `\nFMT-Methodenbeschreibungen für diesen Abschnitt:\n${JSON.stringify(chunkCatalog)}`;
-
-    return callChatCompletion(
-      target,
-      [
-        { role: 'system', content: tableSystemPrompt },
-        { role: 'user', content: chunkUserPrompt }
-      ],
-      {
-        jsonMode: true,
-        maxTokens: 2800,
-        timeoutMs: subTimeoutMs,
-        reasoningEffort: config.llmReasoningEffort
-      }
-    );
+  const optionen = (p: { jsonMode: boolean; maxTokens: number }) => ({
+    jsonMode: p.jsonMode,
+    maxTokens: p.maxTokens,
+    timeoutMs: subTimeoutMs,
+    reasoningEffort: config.llmReasoningEffort
   });
-
-  // Narrative prose lesson plan runs concurrently in plain Markdown (no JSON escaping overhead!)
-  const narrativeSystemPrompt = briefing.narrativePrompt.systemPrompt;
-  const narrativeUserPrompt = briefing.narrativePrompt.userPrompt;
-
-  const narrativePromise = callChatCompletion(
-    target,
-    [
-      { role: 'system', content: narrativeSystemPrompt },
-      { role: 'user', content: narrativeUserPrompt }
-    ],
-    {
-      jsonMode: false,
-      maxTokens: 3200,
-      timeoutMs: subTimeoutMs,
-      reasoningEffort: config.llmReasoningEffort
+  /** One call with its time, so that meta names the slowest part. */
+  const timed = async (art: 'rahmen' | 'phasen', p: { systemPrompt: string; userPrompt: string; jsonMode: boolean; maxTokens: number }) => {
+    const t0 = Date.now();
+    try {
+      const r = await callChatCompletionMitEnde(
+        target,
+        [
+          { role: 'system', content: p.systemPrompt },
+          { role: 'user', content: p.userPrompt }
+        ],
+        optionen(p)
+      );
+      return { ...r, art, ms: Date.now() - t0 };
+    } catch (e) {
+      throw Object.assign(e instanceof Error ? e : new Error(String(e)), { art, ms: Date.now() - t0 });
     }
-  );
+  };
 
-  // Run all phase batches + narrative Markdown in parallel with fault tolerance
-  const [narrativeSettled, ...batchSettled] = await Promise.allSettled([narrativePromise, ...tableBatchPromises]);
+  // All calls at once: the short core-field text and the phase batches (at most MAX_TABLE_BATCHES, two phases each).
+  // No call writes the whole draft again; the Verlaufsplan is put together from the phase rows.
+  const [rahmenSettled, ...batchSettled] = await Promise.allSettled([
+    timed('rahmen', briefing.rahmenPrompt),
+    ...briefing.tableBatches.map((b) => timed('phasen', b.prompt))
+  ]);
 
-  const llmRowsByKey = new Map<
-    string,
-    {
-      methodProcedure?: string;
-      teacherAction?: string;
-      learnerAction?: string;
-      groupAdaptations?: Record<string, string>;
-      materialsAndOer?: string;
-    }
-  >();
-
+  type LlmRow = {
+    key?: string;
+    methodProcedure?: string;
+    teacherAction?: string;
+    learnerAction?: string;
+    groupAdaptations?: Record<string, string>;
+    materialsAndOer?: string;
+  };
+  const llmRowsByKey = new Map<string, LlmRow>();
   let succeeded = 0;
   let failed = 0;
+  let abgeschnitten = 0;
   let firstError: Error | null = null;
+  const teile: Array<{ art: 'rahmen' | 'phasen'; ms: number; ok: boolean }> = [];
+  const fehler = (reason: unknown) => {
+    failed++;
+    const err = reason instanceof Error ? reason : new Error(String(reason));
+    if (!firstError) firstError = err;
+    const r = reason as { art?: 'rahmen' | 'phasen'; ms?: number };
+    if (r?.art) teile.push({ art: r.art, ms: r.ms ?? 0, ok: false });
+  };
 
   for (const res of batchSettled) {
-    if (res.status === 'fulfilled') {
-      succeeded++;
-      const parsed = extractJsonObject(res.value) as {
-        thematischeTabelle?: Array<{
-          key?: string;
-          methodProcedure?: string;
-          teacherAction?: string;
-          learnerAction?: string;
-          groupAdaptations?: Record<string, string>;
-          materialsAndOer?: string;
-        }>;
-      } | null;
-      const rows = Array.isArray(parsed?.thematischeTabelle) ? parsed!.thematischeTabelle : [];
-      for (const r of rows) {
-        if (r && typeof r.key === 'string' && r.key.trim()) {
-          llmRowsByKey.set(r.key.trim(), r);
-        }
-      }
-    } else {
-      failed++;
-      if (!firstError) firstError = res.reason instanceof Error ? res.reason : new Error(String(res.reason));
+    if (res.status === 'rejected') {
+      fehler(res.reason);
+      continue;
     }
+    const parsed = extractJsonObject(res.value.content) as { thematischeTabelle?: LlmRow[] } | null;
+    const rows = Array.isArray(parsed?.thematischeTabelle) ? parsed!.thematischeTabelle : [];
+    const gueltig = rows.filter((r) => r && typeof r.key === 'string' && r.key.trim());
+    if (!gueltig.length) {
+      // Cut off or not JSON: the phases keep their checked rows.
+      failed++;
+      if (res.value.abgeschnitten) abgeschnitten++;
+      if (!firstError) firstError = new Error('Die KI-Antwort für einen Phasenabschnitt war kein gültiges JSON.');
+      teile.push({ art: 'phasen', ms: res.value.ms, ok: false });
+      continue;
+    }
+    succeeded++;
+    teile.push({ art: 'phasen', ms: res.value.ms, ok: true });
+    for (const r of gueltig) llmRowsByKey.set(r.key!.trim(), r);
   }
 
-  let ausarbeitung = '';
-  if (narrativeSettled.status === 'fulfilled' && narrativeSettled.value.trim()) {
+  let rahmenText: string | null = null;
+  let rahmenAbgeschnitten = false;
+  if (rahmenSettled.status === 'fulfilled' && rahmenSettled.value.content.trim()) {
     succeeded++;
-    const rawNarr = narrativeSettled.value.trim();
-    // In case a mock or model still returned JSON with an ausarbeitung field, unwrap gracefully
-    const maybeJson = rawNarr.startsWith('{') ? (extractJsonObject(rawNarr) as { ausarbeitung?: string } | null) : null;
-    ausarbeitung =
-      typeof maybeJson?.ausarbeitung === 'string' && maybeJson.ausarbeitung.trim()
-        ? maybeJson.ausarbeitung.trim()
-        : rawNarr;
+    rahmenText = rahmenSettled.value.content.trim();
+    rahmenAbgeschnitten = rahmenSettled.value.abgeschnitten;
+    if (rahmenAbgeschnitten) abgeschnitten++;
+    teile.push({ art: 'rahmen', ms: rahmenSettled.value.ms, ok: true });
+  } else if (rahmenSettled.status === 'rejected') {
+    fehler(rahmenSettled.reason);
   } else {
     failed++;
-    if (narrativeSettled.status === 'rejected' && !firstError) {
-      firstError =
-        narrativeSettled.reason instanceof Error
-          ? narrativeSettled.reason
-          : new Error(String(narrativeSettled.reason));
-    }
+    teile.push({ art: 'rahmen', ms: rahmenSettled.value.ms, ok: false });
   }
 
   if (succeeded === 0) {
     throw firstError || new Error('KI-Ausgestaltung fehlgeschlagen.');
   }
 
+  const text = (v: unknown, base: string) => (typeof v === 'string' && v.trim() ? v.trim() : base);
   const mergedTable: ThematicTableRow[] = fallbackTable.map((baseRow) => {
     const match = llmRowsByKey.get(baseRow.key);
     if (!match) return baseRow;
@@ -626,38 +523,26 @@ export async function elaborateScenarioCore(
     }
     return {
       ...baseRow,
-      methodProcedure:
-        typeof match.methodProcedure === 'string' && match.methodProcedure.trim()
-          ? match.methodProcedure.trim()
-          : baseRow.methodProcedure,
-      teacherAction:
-        typeof match.teacherAction === 'string' && match.teacherAction.trim()
-          ? match.teacherAction.trim()
-          : baseRow.teacherAction,
-      learnerAction:
-        typeof match.learnerAction === 'string' && match.learnerAction.trim()
-          ? match.learnerAction.trim()
-          : baseRow.learnerAction,
+      methodProcedure: text(match.methodProcedure, baseRow.methodProcedure),
+      teacherAction: text(match.teacherAction, baseRow.teacherAction),
+      learnerAction: text(match.learnerAction, baseRow.learnerAction),
       groupAdaptations: mergedGroups,
-      materialsAndOer:
-        typeof match.materialsAndOer === 'string' && match.materialsAndOer.trim()
-          ? match.materialsAndOer.trim()
-          : baseRow.materialsAndOer
+      materialsAndOer: text(match.materialsAndOer, baseRow.materialsAndOer)
     };
   });
 
-  if (!ausarbeitung) {
-    ausarbeitung = buildStructuredMarkdownFallback(mergedTable);
-  }
+  const ausarbeitung = ausarbeitungZusammensetzen(store, body, pruefung, mergedTable, rahmenText, rahmenAbgeschnitten);
 
   const meta = {
-    teilprompts: 1 + phaseChunks.length,
+    teilprompts: 1 + briefing.tableBatches.length,
     erfolgreich: succeeded,
     fehlgeschlagen: failed,
-    dauerMs: Date.now() - startedAt
+    abgeschnitten,
+    dauerMs: Date.now() - startedAt,
+    teile
   };
   const result = { ausarbeitung, thematischeTabelle: mergedTable };
-  if (!target.isByok && failed === 0) sharedElaborateCache.set(cacheKey, result);
+  if (!target.isByok && failed === 0 && abgeschnitten === 0) sharedElaborateCache.set(cacheKey, result);
   return { quelle: 'llm', gecacht: false, pruefung, ...result, entwurf, meta };
 }
 
@@ -1038,7 +923,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
   app.post('/api/assistant/briefing', async (req, reply) => {
     const t0 = process.hrtime.bigint();
     const body = req.body as {
-      task?: 'translate' | 'elaborate' | 'differentiate' | 'material';
+      task?: 'translate' | 'elaborate' | 'elaborate-zusammensetzen' | 'differentiate' | 'material';
       payload?: Record<string, unknown>;
     } | null;
     const task = body?.task;
@@ -1064,6 +949,37 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
         const b = buildElaborateBriefing(store, p);
         return reply.send({ task, dauerMs: ms(), ...b, leitplanken: FMT_GUARDRAILS });
       }
+      if (task === 'elaborate-zusammensetzen') {
+        // Direct browser connection: the browser ran rahmenPrompt and tableBatches itself; the server puts the draft together.
+        const p = payload as unknown as ElaboratePayload & { zeilen?: ThematicTableRow[]; rahmenText?: string; abgeschnitten?: boolean };
+        if (!p?.arrangement || p.arrangement.typ !== 'Arrangement') {
+          return reply.code(400).send({ fehler: 'Bitte ein gültiges payload.arrangement übergeben.' });
+        }
+        const badField = entwurfFelderFehler(store, payload);
+        if (badField) return reply.code(400).send(badField);
+        const pruefung = store.validator.validate(p.arrangement, store.exampleRegistry);
+        const basis = buildElaborateBriefing(store, p).fallbackTable;
+        // Only the text fields of known phases come from the browser; time, method and order stay checked.
+        const vonBrowser = new Map((Array.isArray(p.zeilen) ? p.zeilen : []).filter((z) => z && typeof z.key === 'string').map((z) => [z.key, z]));
+        const t = (v: unknown, b: string) => (typeof v === 'string' && v.trim() ? v.trim().slice(0, 4000) : b);
+        const zeilen = basis.map((b) => {
+          const z = vonBrowser.get(b.key);
+          if (!z) return b;
+          const gruppen: Record<string, string> = { ...b.groupAdaptations };
+          for (const [k, v] of Object.entries(z.groupAdaptations || {})) if (typeof v === 'string' && v.trim()) gruppen[k] = v.trim().slice(0, 2000);
+          return {
+            ...b,
+            methodProcedure: t(z.methodProcedure, b.methodProcedure),
+            teacherAction: t(z.teacherAction, b.teacherAction),
+            learnerAction: t(z.learnerAction, b.learnerAction),
+            groupAdaptations: gruppen,
+            materialsAndOer: t(z.materialsAndOer, b.materialsAndOer)
+          };
+        });
+        const rahmenText = typeof p.rahmenText === 'string' ? p.rahmenText.slice(0, 40000) : null;
+        const ausarbeitung = ausarbeitungZusammensetzen(store, p, pruefung, zeilen, rahmenText, p.abgeschnitten === true);
+        return reply.send({ task, dauerMs: ms(), ausarbeitung, thematischeTabelle: zeilen });
+      }
       if (task === 'differentiate') {
         const p = payload as unknown as DifferentiateBriefingPayload;
         if (!Array.isArray(p?.phases) || !p.phases.length || !Array.isArray(p?.gruppen) || !p.gruppen.length) {
@@ -1087,7 +1003,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
         });
       }
       return reply.code(400).send({
-        fehler: 'Unbekannter task. Erlaubt: translate, elaborate, differentiate, material.'
+        fehler: 'Unbekannter task. Erlaubt: translate, elaborate, elaborate-zusammensetzen, differentiate, material.'
       });
     } catch (e) {
       return reply.code(400).send({ fehler: e instanceof Error ? e.message : 'Briefing konnte nicht erstellt werden.' });

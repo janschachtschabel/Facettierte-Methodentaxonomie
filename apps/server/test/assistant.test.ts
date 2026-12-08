@@ -262,7 +262,8 @@ describe('FMT Hybrid LLM Assistant (OpenAI-compatible, Cache, Fallback, BYOK SSR
     expect(res.statusCode).toBe(200);
     const j = res.json();
     expect(j.pruefung.gueltig).toBe(true);
-    expect(j.ausarbeitung).toContain('Ausgestaltung');
+    // The Verlaufsplan of the draft comes from the phase sub-prompts (no call writes the whole draft again).
+    expect(j.ausarbeitung).toContain('Konkretes Vorgehen der Methode am Thema.');
     expect(j.thematischeTabelle.length).toBeGreaterThan(3);
     expect(j.thematischeTabelle[0].methodProcedure).toContain('Konkretes Vorgehen');
     expect(j.meta.teilprompts).toBeGreaterThan(2);

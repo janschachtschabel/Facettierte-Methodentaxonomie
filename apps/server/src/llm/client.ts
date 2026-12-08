@@ -125,6 +125,15 @@ export async function callChatCompletion(
   messages: ChatMessage[],
   opts: ChatCompletionOptions
 ): Promise<string> {
+  return (await callChatCompletionMitEnde(target, messages, opts)).content;
+}
+
+/** As callChatCompletion; also says whether the answer stopped at the token limit (finish_reason "length"). */
+export async function callChatCompletionMitEnde(
+  target: ResolvedLlmTarget,
+  messages: ChatMessage[],
+  opts: ChatCompletionOptions
+): Promise<{ content: string; abgeschnitten: boolean }> {
   const controller = new AbortController();
   const timer = setTimeout(() => controller.abort(), opts.timeoutMs);
   try {
@@ -160,7 +169,7 @@ export async function callChatCompletion(
           : 'Leere LLM-Antwort.'
       );
     }
-    return content;
+    return { content, abgeschnitten: choice?.finish_reason === 'length' };
   } catch (err) {
     if (err instanceof Error && (err.name === 'AbortError' || /aborted/i.test(err.message))) {
       throw new Error(

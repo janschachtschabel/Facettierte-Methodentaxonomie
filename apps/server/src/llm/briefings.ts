@@ -61,6 +61,11 @@ export interface ElaborateBriefingResult {
   fallbackMarkdown: string;
   tableBatches: Array<{ chunkIndex: number; phaseKeys: string[]; prompt: PromptPair }>;
   narrativePrompt: PromptPair;
+  /**
+   * Short prompt for the core fields without the Verlaufsplan; the Verlaufsplan comes from the table batches
+   * (ausarbeitungZusammensetzen). Runs next to the batches: no call writes the whole draft again.
+   */
+  rahmenPrompt: PromptPair;
   llmBriefing: LlmBriefingPacket;
   /** Draft with the seven core fields and the terms and modules of the planning profile. */
   entwurf: Entwurf;
@@ -163,6 +168,9 @@ export function buildTranslateBriefing(store: CatalogStore, text: string, festge
 }
 
 /** Time of a table row as text: minutes in the lesson, or the minutes of a repetition in later sessions. */
+/** At most this many parallel phase calls for one draft (cost guard). */
+export const MAX_TABLE_BATCHES = 8;
+
 const zeitDerZeile = (r: Pick<ThematicTableRow, 'durationMin' | 'dauerAusserhalbMin'>) =>
   r.dauerAusserhalbMin != null ? `in Folgestunden, ${r.dauerAusserhalbMin} min` : `${r.durationMin} min`;
 
@@ -170,6 +178,88 @@ const zeitDerZeile = (r: Pick<ThematicTableRow, 'durationMin' | 'dauerAusserhalb
  * Draft with the seven core fields for an elaboration: profile, terms and modules, from the given table rows
  * (deterministic or merged with LLM rows), as object and as Markdown.
  */
+/** Label of a subgroup id for the draft (differenzierung, otherwise the subgroups named in the request). */
+function gruppenName(body: ElaboratePayload, id: string): string {
+  const g = (body.differenzierung || []).find((x) => x.id === id) || (body.entwurfTeilgruppen || []).find((x) => x.id === id);
+  return g?.gruppe || id;
+}
+
+/** The draft as Markdown: header, the seven core fields and, under the Verlaufsplan, the phases one by one. */
+function ausarbeitungMarkdown(entwurf: Entwurf, body: ElaboratePayload, pruefung: ValidationResult, rows: ThematicTableRow[]): string {
+  const { spalten } = entwurf;
+  return [
+    `# ${entwurf.planungsprofil.dokument}: ${body.fach ? `${body.fach} – ` : ''}${body.thema || body.arrangement.name}`,
+    '',
+    `- **Gesamtdauer:** ${pruefung.dauerMin} min · **Prüfstatus:** ${pruefung.gueltig ? 'Gültig' : 'Prüfhinweise offen'}`,
+    ...(body.didaktischerAnsatz ? [`- **Didaktischer Ansatz:** ${body.didaktischerAnsatz}`] : []),
+    ...(body.akteure ? [`- **Akteure / Lerngruppe:** ${body.akteure}`] : []),
+    '',
+    entwurfMarkdown(entwurf, 2, {
+      verlauf: [
+        '### Durchführung Phase für Phase',
+        ...rows.map((r) => {
+          const gruppen = Object.entries(r.groupAdaptations || {}).filter(([, t]) => typeof t === 'string' && t.trim());
+          return (
+            `#### ${r.orderLabel}. ${r.phaseLabel} – ${r.methodName} (${zeitDerZeile(r)})\n- **Methodisches Vorgehen:** ${r.methodProcedure}\n- **${spalten.lehrende}:** ${r.teacherAction}\n- **${spalten.lernende}:** ${r.learnerAction}\n- **Materialien & OER:** ${r.materialsAndOer}` +
+            (gruppen.length ? `\n- **Teilgruppen:** ${gruppen.map(([id, t]) => `**${gruppenName(body, id)}:** ${t.trim()}`).join(' · ')}` : '')
+          );
+        })
+      ].join('\n')
+    })
+  ].join('\n');
+}
+
+/**
+ * Sections of the short core-field text by their number ("## 3. Ziele …"); a section of the Verlaufsplan is
+ * dropped (it comes from the table), and when the text stopped at the token limit the last section too.
+ */
+export function rahmenAbschnitte(text: string, entwurf: Entwurf, abgeschnitten = false): Map<string, string> {
+  const out = new Map<string, string>();
+  const teile: Array<{ id: string; zeilen: string[] }> = [];
+  let aktuell: { id: string; zeilen: string[] } | null = null;
+  const norm = (x: string) => x.toLowerCase().replace(/[^a-zäöüß]/g, '');
+  for (const zeile of text.split('\n')) {
+    const m = zeile.match(/^(#{1,4})\s*(?:(\d+)\.?\s+)?(.*)$/);
+    if (m) {
+      // A number counts only on the top two levels ("## 3. …"); a sub-heading "### 1. …" stays content.
+      const nr = m[2] && m[1].length <= 2 ? Number(m[2]) : NaN;
+      // The title wins over the number (a model may count the fields without the Verlaufsplan).
+      const feld =
+        entwurf.kernfelder.find((k) => norm(k.titel) === norm(m[3] || '')) || (Number.isInteger(nr) ? entwurf.kernfelder[nr - 1] : undefined);
+      if (feld) {
+        aktuell = { id: feld.id, zeilen: [] };
+        teile.push(aktuell);
+        continue;
+      }
+    }
+    aktuell?.zeilen.push(zeile);
+  }
+  if (abgeschnitten) teile.pop();
+  for (const t of teile) {
+    const inhalt = t.zeilen.join('\n').trim();
+    if (t.id !== 'verlauf' && inhalt) out.set(t.id, inhalt);
+  }
+  return out;
+}
+
+/**
+ * The finished draft from the merged phase rows (Verlaufsplan) and the short core-field text of the language model;
+ * a field the text does not bring keeps the checked content.
+ */
+export function ausarbeitungZusammensetzen(
+  store: CatalogStore,
+  body: ElaboratePayload,
+  pruefung: ValidationResult,
+  rows: ThematicTableRow[],
+  rahmenText: string | null,
+  abgeschnitten = false
+): string {
+  const { entwurf } = buildEntwurfFuerAusarbeitung(store, body, pruefung, rows);
+  const abschnitte = rahmenText ? rahmenAbschnitte(rahmenText, entwurf, abgeschnitten) : new Map<string, string>();
+  const mitKi: Entwurf = { ...entwurf, kernfelder: entwurf.kernfelder.map((k) => (abschnitte.has(k.id) ? { ...k, inhalt: abschnitte.get(k.id)! } : k)) };
+  return ausarbeitungMarkdown(mitKi, body, pruefung, rows);
+}
+
 export function buildEntwurfFuerAusarbeitung(
   store: CatalogStore,
   body: ElaboratePayload,
@@ -221,25 +311,7 @@ export function buildEntwurfFuerAusarbeitung(
     },
     rows
   );
-  const { spalten } = entwurf;
-
-  const markdown = [
-    `# ${entwurf.planungsprofil.dokument}: ${body.fach ? `${body.fach} – ` : ''}${body.thema || body.arrangement.name}`,
-    '',
-    `- **Gesamtdauer:** ${pruefung.dauerMin} min · **Prüfstatus:** ${pruefung.gueltig ? 'Gültig' : 'Prüfhinweise offen'}`,
-    ...(body.didaktischerAnsatz ? [`- **Didaktischer Ansatz:** ${body.didaktischerAnsatz}`] : []),
-    ...(body.akteure ? [`- **Akteure / Lerngruppe:** ${body.akteure}`] : []),
-    '',
-    entwurfMarkdown(entwurf, 2, {
-      verlauf: [
-        '### Durchführung Phase für Phase',
-        ...rows.map(
-          (r) =>
-            `#### ${r.orderLabel}. ${r.phaseLabel} – ${r.methodName} (${zeitDerZeile(r)})\n- **Methodisches Vorgehen:** ${r.methodProcedure}\n- **${spalten.lehrende}:** ${r.teacherAction}\n- **${spalten.lernende}:** ${r.learnerAction}\n- **Materialien & OER:** ${r.materialsAndOer}`
-        )
-      ].join('\n')
-    })
-  ].join('\n');
+  const markdown = ausarbeitungMarkdown(entwurf, body, pruefung, rows);
 
   return { entwurf, markdown, rahmen };
 }
@@ -297,10 +369,12 @@ export function buildElaborateBriefing(store: CatalogStore, body: ElaboratePaylo
     .map((r) => `${r.orderLabel}. ${r.phaseLabel} [${r.methodName}, ${zeitDerZeile(r)}]`)
     .join(' → ');
 
-  const CHUNK_SIZE = 3;
+  // Small batches (two phases each) so that each call ends soon; a long sequence gets larger batches, never more
+  // than MAX_TABLE_BATCHES calls, and every phase is covered.
+  const chunkSize = Math.max(2, Math.ceil(fallbackTable.length / MAX_TABLE_BATCHES));
   const phaseChunks: ThematicTableRow[][] = [];
-  for (let i = 0; i < fallbackTable.length; i += CHUNK_SIZE) {
-    phaseChunks.push(fallbackTable.slice(i, i + CHUNK_SIZE));
+  for (let i = 0; i < fallbackTable.length; i += chunkSize) {
+    phaseChunks.push(fallbackTable.slice(i, i + chunkSize));
   }
 
   const tableSystemPrompt =
@@ -415,12 +489,37 @@ export function buildElaborateBriefing(store: CatalogStore, body: ElaboratePaylo
     maxTokens: 3200
   };
 
+  // Core fields without the Verlaufsplan: a short text that runs next to the table batches.
+  const rahmenFelder = entwurf.kernfelder.map((k, i) => ({ k, nr: i + 1 })).filter(({ k }) => k.id !== 'verlauf');
+  const verlaufNr = entwurf.kernfelder.findIndex((k) => k.id === 'verlauf') + 1;
+  const rahmenSystemPrompt =
+    'Du bist ein didaktischer Planungsassistent für die Facettierte Methodentaxonomie (FMT). ' +
+    `Formuliere für einen deutschen Entwurf (${entwurf.planungsprofil.dokument}) NUR die folgenden Kernfelder in Markdown aus (KEIN JSON), knapp und konkret auf Fach, Thema und Lerngruppe bezogen:\n` +
+    rahmenFelder.map(({ k, nr }) => `## ${nr}. ${k.titel}`).join('\n') +
+    '\n' +
+    `Verwende genau diese Überschriften mit ihren Nummern. Den Verlaufsplan (Feld ${verlaufNr}) schreibst du NICHT: Er wird aus der Phasentabelle eingesetzt.\n` +
+    `BEGRIFFE DES PLANUNGSPROFILS: ${rahmen.zeile}.\n` +
+    'Übernimm die Angaben des mitgelieferten Entwurfs; was dort „nicht angegeben“ ist, bleibt so. ' +
+    'Binnendifferenzierung: Matrix-Empfehlungen sind Werte der FMT-Punktematrix, keine empirischen Effektstärken.\n' +
+    'STRENGE REGELN: Erfinde KEINE neuen Methoden, Studien oder URLs.\n' +
+    LEITPLANKEN_BLOCK;
+  const rahmenUserPrompt =
+    `RAHMENTEXT DES ENTWURFS (Markdown, ohne Verlaufsplan):\n${sharedContextHeader}\n` +
+    `Phasenfolge: ${arcOverview}\n` +
+    `Prüfstatus: ${pruefung.gueltig ? 'Formal gültig' : 'Prüfhinweise vorhanden'} (${pruefung.dauerMin} min)\n\n` +
+    `Entwurf (deterministisch aus dem geprüften Ablauf, übernommen):\n${rahmenFelder.map(({ k, nr }) => `## ${nr}. ${k.titel}\n${k.inhalt}`).join('\n\n')}\n\n` +
+    `FMT-Katalogdaten (Kernkomponenten, Risiken, Evidenz, Quellen):\n${JSON.stringify(
+      catalogContext.map((b) => ({ name: b.name, kurzbeschreibung: b.kurzbeschreibung, kernkomponente: b.kernkomponente, qualitaetsrisiko: b.qualitaetsrisiko, evidenz: b.evidenz, quellen: b.quellen }))
+    )}`;
+  const rahmenPrompt: PromptPair = { systemPrompt: rahmenSystemPrompt, userPrompt: rahmenUserPrompt, jsonMode: false, maxTokens: 1800 };
+
   return {
     pruefung,
     fallbackTable,
     fallbackMarkdown,
     tableBatches,
     narrativePrompt,
+    rahmenPrompt,
     entwurf,
     llmBriefing: {
       zweck: 'Geprüftes FMT-Arrangement mit vorselektierten Methodendaten, Matrix-Maßnahmen und WLO-Links im eigenen LLM thematisch ausformulieren',
