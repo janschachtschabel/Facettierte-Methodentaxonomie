@@ -364,7 +364,7 @@ liest stattdessen aus einem Ordner mit der Struktur von `data/`). Ein flacher Kl
 | Eingabevertrag, Merkmale der Suche, Schemas, Beispiele | `data/fmt4/suche/` |
 | Regeln (Suche, Ablauf, Auftrag, Projektion, Kuration, Texte, Differenzierungsfälle) | `data/fmt4/regeln/` |
 | Datenkorrekturen 1–25, Merkmalsliste | `data/fmt4/uebergang/` |
-| Methodendatenbank (`methoden/`, `ergaenzungen/methoden/`), Typisierung 3.2.9 | abgeleitet aus den Profilen (`packages/fmt-core/src/fmt3/aus-profilen.ts`); was die Migration verworfen hatte, steht unter `kuration.fmt3.{typisierung,pilot_operativ,suchnamen}` |
+| Methodendatenbank (`methoden/`, `ergaenzungen/methoden/`), Typisierung 3.2.9 | abgeleitet aus den Profilen (`packages/fmt-core/src/suchkern/aus-profilen.ts`); was die Migration verworfen hatte, steht unter `kuration.fmt3.{typisierung,pilot_operativ,suchnamen}` |
 | Goldantworten, Abnahmefälle, Katalog 3.2.7 | Testgut unter `packages/fmt-core/test/fixtures/fmt3/` |
 | Pakete, Prüfsummen, Kopf der Methodendatenbank | entfallen; Archiv in Git (`3d3d7fc`, `a3c6086`) |
 
@@ -376,3 +376,25 @@ Antworten. 300er-Messung ohne E5: Fehlbesetzungen 128 → 120 von 469, keine lee
 Arbeitsablauf ab jetzt: Eine neue Methode ist ein 4.1-Profil unter `data/fmt4/methoden/` plus
 `node scripts/fmt4/projektion.mjs` für den Baustein; Suche und Prüfungen sehen sie ohne weiteren Schritt. Der Wächtertest
 `packages/fmt-core/test/fmt4/ohne-fmt3.test.ts` verhindert, dass Code wieder `data/fmt3` liest.
+
+## 17. Oberfläche und Namen (Schritt 4, 2026-12-08)
+
+Die Web-App zeigt die Methoden nach den Facetten von 4.1 und nennt keine frühere Fassung mehr.
+
+| Bereich | Jetzt |
+|---|---|
+| Methodenseite | „Eigenschaften der Methode“ je W-Feld (Frage als Überschrift); Rolle „Bedingung“/„Hinweis“, „Vorschlag (ungeprüft)“, ausgeschlossene Werte als „nicht für …“ |
+| Vergleich | Zeilen = Facetten je W-Feld, dazu Gruppengröße, Dauer und Termine aus dem Baustein; Filter „Nur Unterschiede“/„Nur Gemeinsames“ |
+| Katalog | Filtergruppen nach W-Feldern; Kennzeichen „2.1“/„3.0“ entfallen, nur „ungeprüft“; alte Links (`lernhandlung`, `stand3`, `klasse`, `zweck`, `ebene`) wirken weiter |
+| Systematik | „Neun W-Felder“, „Rolle und Aussageart“, „Alle 65 Methodenfacetten und 9 Szenariofacetten“; `#sichten` → `#w-felder`, `#merkmale` → `#facetten` |
+| Baukasten, Planer, Prüfungen | „Prüfung“ statt „Prüfung nach FMT 3.0“, keine Merkmalscodes (F…, E50) |
+
+Daten der Anzeige: `GET /api/profiles` liefert alle Profile kompakt (Facettenregister mit Klartext der vorkommenden Werte,
+Werttyp, Szenariofacetten; je Methode die aktiven Aussagen und Vorschläge), cachebar über `?v=` aus
+`GET /api/profiles/version`. Der Kern bildet daraus mit `fmt4.profilAusBuendel` dieselbe Anzeige wie `fmt4.profilAnzeige`.
+
+Namen im Code ohne Fassung: Namensraum `fmt3` → `suchkern` (`packages/fmt-core/src/suchkern/`), `components/suchkern`,
+`SuchdatenProvider`/`useSuchdaten`, `store.suchkern`, `dist-data/suchkern.data.json`, Exporte `@fmt/core/suchkern-laden`
+und `@fmt/core/suchkern-suche-laden`. Datenfelder in `data/fmt4` (`kuration.fmt3`, `fmt3_abgeloest` …), frühere
+Werkzeugnamen und das Testgut `fixtures/fmt3` behalten ihren Namen. Wächter: `apps/web/test/ohne-versionen.test.ts`
+(sichtbare Texte) und `packages/fmt-core/test/neutrale-namen.test.ts` (Datei- und Bezeichnernamen).

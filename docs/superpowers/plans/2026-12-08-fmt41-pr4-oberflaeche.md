@@ -89,3 +89,10 @@
 ## Nicht in diesem Plan
 
 `data/fmt4/uebergang/` abbauen und Suchvertrag auf Facetten-IDs statt F-Codes (ändert Anfragen von außen; eigener Schritt nach Rückmeldung), `/api/v1`-Aliasse entfernen.
+
+## Umsetzungsnotizen (2026-12-08)
+
+- `profilAnzeige` liegt in `packages/fmt-core/src/fmt4/anzeige.ts` (nicht `src/profil`); die Reihenfolge der W-Felder kommt aus `data/vocab.json → wfelder`.
+- Ausgeschlossene Werte heißen „nicht für …“ statt „ungeeignet für …“: „geeignet“ ist in den Prüfbereichen ein verbotenes Passungswort.
+- Namensraum `fmt3` heißt `suchkern` (nicht `suche`: `suche` ist dort schon Funktion und Variable); Kontext `SuchdatenProvider`/`useSuchdaten`.
+- Das Profilbündel trägt zusätzlich `werttyp` je Facette und `szenarioFacetten` (für die Systematik).
