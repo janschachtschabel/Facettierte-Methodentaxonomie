@@ -183,6 +183,14 @@ export function openapiBeschreibung({ schemas, beispielHinweis = beispieleHinwei
           responses: { ...ok('Profil'), '404': { description: 'unbekannte Methode', content: json(fehlerText) } }
         })
       },
+      '/api/ablaufmuster': { get: kurz('Ablaufmuster: Pflichtschritte mit Lernfunktion, Lernzustand und Zeitanteil, Nachweis, Varianten, Ansätze; imBaukasten nennt die Muster, die der Baukasten nutzt') },
+      '/api/ablaufmuster/{id}': {
+        get: kurz('Ein Ablaufmuster', {
+          parameters: [pfadParameter('id')],
+          responses: { ...ok('Ablaufmuster'), '404': { description: 'unbekanntes Ablaufmuster', content: json(fehlerText) } }
+        })
+      },
+      '/api/ansaetze': { get: kurz('Didaktische Ansätze nach Art (Ansatzfamilie, Querschnittsprinzip, Bildungsaufgabe, Rahmen) mit Mustern und Beispielmethoden') },
       '/api/fields': { get: kurz('Anfragefelder mit Typ und Werten') },
       '/api/schema': { get: kurz('JSON-Schema der Anfrage') },
       '/api/facets': {

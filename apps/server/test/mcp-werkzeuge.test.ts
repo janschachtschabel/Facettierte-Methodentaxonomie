@@ -84,7 +84,7 @@ describe('MCP-Werkzeuge (neuer Zuschnitt)', () => {
 
     it('Ressourcen und Prompts mit neutralen Namen', async () => {
       const { resources } = await client.listResources();
-      expect(resources.map((r) => r.uri).sort()).toEqual(['fmt://catalog/summary', 'fmt://differentiation/options', 'fmt://facets']);
+      expect(resources.map((r) => r.uri).sort()).toEqual(['fmt://approaches', 'fmt://catalog/summary', 'fmt://differentiation/options', 'fmt://facets', 'fmt://sequence-patterns']);
       const { resourceTemplates } = await client.listResourceTemplates();
       expect(resourceTemplates.map((r) => r.uriTemplate).sort()).toEqual(['fmt://method/{kennung}', 'fmt://vocab/{id}']);
       const facets = JSON.parse(((await client.readResource({ uri: 'fmt://facets' })).contents[0] as { text: string }).text);
