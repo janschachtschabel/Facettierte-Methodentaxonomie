@@ -7,20 +7,12 @@ import {
   DIFF_MATRIX_MEASURES,
   DIFF_MATRIX_VARIABLES,
   lehrkraftGebunden,
-  teilgruppenAntworten,
-  zeilenHilfe,
-  type MethodAdjustmentGroup
+  zeilenHilfe
 } from '../../src/index.js';
-import {
-  ADAPTER_TEXTE,
-  baueDifferenzierungspruefungFuerPlan,
-  type PlanPhase,
-  type PlanPruefung,
-  type PlanTeilgruppe,
-  type TeilgruppenPruefung
-} from '../../src/fmt3/anpassungen.js';
+import { ADAPTER_TEXTE, type PlanPruefung, type TeilgruppenPruefung } from '../../src/fmt3/anpassungen.js';
 import type { DiffBeleg } from '../../src/fmt3/differenzierung.js';
 import { METHODEN_HILFE_IDS } from '../../src/methodenHilfen.js';
+import { G, pruefeTeilgruppen, type Lauf } from './anpassungen-faelle.js';
 
 // Adapter zwischen der vorhandenen Binnendifferenzierung der App (teilgruppenAntworten) und der Prüfung der
 // Binnendifferenzierung in FMT 3.0 (Entscheidung D7). Alle Szenarien laufen über die echten Daten: Antworten der App aus
@@ -30,7 +22,6 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const DATA = path.join(ROOT, 'data');
 const D = loadFmtData(DATA);
 const F3 = loadFmt3Data(DATA);
-const R = { teilgruppen: D.teilgruppen, regeln: D.regeln, schemes: D.schemes };
 const T = F3.regeln.teilgruppenBedarf;
 const UI = F3.uiTexte.differenzierung as {
   status: Record<string, string>;
@@ -46,57 +37,13 @@ const block = (k: string) => {
   if (!b) throw new Error(`Baustein ${k} fehlt`);
   return b;
 };
-const MAIN: MethodAdjustmentGroup = { id: 'alle', label: 'Alle', isMain: true };
 const AUSSERHALB = 'Für dieses Merkmal kennt FMT 3.0 keinen prüfbaren Bedarf; der Vorschlag der App ist ein ungeprüfter didaktischer Hinweis.';
 const UNBEKANNT = 'Ob die Methode diesen Bedarf berührt, ist im Katalog nicht angegeben.';
-
-const G = {
-  bewegung: { id: 'bewegung', label: 'Kann sich nicht frei bewegen', selectedValues: { 'foerderbedarf-koerperlich': 'foerderbedarf-koerperlich-deutlich' }, anzahl: 2 },
-  ohneBewegung: { id: 'ohne-bewegung', label: 'Ohne Bewegung', ohneBewegung: true, anzahl: 2 },
-  ohneBewegung2: { id: 'ohne-bewegung-2', label: 'Ohne Bewegung (zweite Gruppe)', ohneBewegung: true, anzahl: 2 },
-  lesen: { id: 'lesen', label: 'Kann nicht lesen', ohneSchrift: ['lesen'], anzahl: 3 },
-  sehen: { id: 'sehen', label: 'Sehbeeinträchtigung', selectedValues: { 'foerderbedarf-sehen': 'foerderbedarf-sehen-deutlich' }, anzahl: 1 },
-  hoeren: { id: 'hoeren', label: 'Hörbeeinträchtigung', selectedValues: { 'foerderbedarf-hoeren': 'foerderbedarf-hoeren-beeintraechtigung' }, anzahl: 2 },
-  vorwissen: { id: 'vorwissen', label: 'Geringes Vorwissen', selectedValues: { vorwissen: 'vorwissen-gering' }, anzahl: 5 }
-} satisfies Record<string, PlanTeilgruppe>;
-
-interface Lauf {
-  gruppen: PlanTeilgruppe[];
-  handlungen?: string[];
-  anzahl?: number;
-  lehrende?: number;
-  zustimmungen?: Set<string>;
-  beleg?: (a: { id: string }, standard: DiffBeleg) => DiffBeleg;
-  tabelle?: typeof T;
-  /** Replace the helps of every 'hilfe' answer by these entries of the table (to test one help on its own). */
-  nurHilfen?: string[];
-}
 
 const alleErgebnisse: PlanPruefung[] = [];
 
 function pruefe(kennung: string, lauf: Lauf): PlanPruefung {
-  const phasen: PlanPhase[] = [{ key: 's1', label: 'Erarbeitung', block: block(kennung), durationMin: 20 }];
-  const alle = teilgruppenAntworten(D.bausteine, phasen, [MAIN, ...lauf.gruppen], lauf.lehrende ? { lehrende: lauf.lehrende } : {}, R);
-  const nur = lauf.nurHilfen;
-  const antworten = nur
-    ? alle.map((a) => (a.antwort === 'hilfe' ? { ...a, hilfen: nur.map((id) => ({ id, name: T.hilfen.eintraege[id].name, abbau: '' })) } : a))
-    : alle;
-  const p = baueDifferenzierungspruefungFuerPlan({
-    tabelle: lauf.tabelle ?? T,
-    uiTexte: F3.uiTexte,
-    vokabulare: F3.vokabulare,
-    regelsatz: D.teilgruppen,
-    anzahl: 'anzahl' in lauf ? lauf.anzahl : 24,
-    handlungen: lauf.handlungen,
-    teilgruppen: lauf.gruppen,
-    phasen,
-    antworten,
-    methode3: (k) => M3.get(k),
-    baustein: (k) => B.get(k),
-    lehrende: lauf.lehrende,
-    zustimmungen: lauf.zustimmungen,
-    beleg: lauf.beleg
-  });
+  const p = pruefeTeilgruppen({ D, F3 }, kennung, lauf);
   alleErgebnisse.push(p);
   return p;
 }
