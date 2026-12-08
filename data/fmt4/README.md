@@ -1,6 +1,9 @@
 # FMT 4.x – kanonischer Datenkern
 
-FMT 4.0 führt FMT 2.1 (`data/bausteine`) und FMT 3 (`data/fmt3/methoden`) in **einem** Methodenprofil je Methode zusammen.
+FMT 4.0 hat FMT 2.1 (`data/bausteine`) und FMT 3 (früher `data/fmt3/methoden`) in **einem** Methodenprofil je Methode zusammengeführt.
+Seit 2026-12-08 ist `data/fmt3` aus dem Betrieb: Suche und Prüfungen leiten ihre Daten aus den Profilen und den Ordnern
+unten ab. Der frühere Stand liegt nur noch in der Git-Historie (Migrationsstand `3d3d7fc`, letzter Stand `a3c6086`, der
+Elternteil des Löschcommits); die Pflegeskripte lesen ihn über `scripts/fmt4/archiv.mjs`.
 Jede fachliche Eigenschaft ist genau einmal definiert (`facetten.json`) und wird als Aussage im FMT-3-Aussagemodell gespeichert.
 
 | Pfad | Inhalt | Quelle der Wahrheit |
@@ -11,6 +14,10 @@ Jede fachliche Eigenschaft ist genau einmal definiert (`facetten.json`) und wird
 | `ansatzregister.json` | 50 didaktische Ansätze, typisiert (Ansatzfamilie, Prinzip, Bildungsaufgabe, Rahmen) | ja |
 | `kompetenzrahmen.json` | Register der Kompetenz- und Qualifikationsrahmen (ohne erfundene Kompetenz-IDs) | ja |
 | `zielarchitektur.json` | Soll-Ist-Verzeichnis der Zielgliederung (FMT 4.1): Elemente je Ebene mit Status, Fundstelle, Änderungsbedarf und benannten Beziehungen | ja |
+| `vokabulare/` | Begriffsvokabulare der Suche und Prüfungen (Bezeichnung, Definition, `altLabels`, Verweise) | ja |
+| `suche/` | Suchvertrag (`vertrag.json`, `vertrag-ergaenzung.json`), Merkmale in der Suche, JSON-Schemas und Beispiele | ja |
+| `regeln/` | Regeln der Suche, Ablauf- und Auftragsprüfung, Projektion, Kuration, Oberflächentexte, Differenzierungsfälle | ja |
+| `uebergang/` | Übergangsdaten aus FMT 3 (Datenkorrekturen, Merkmalsliste), solange Engines sie lesen | ja |
 | `migration/bericht.json` | Zählung und Streichliste der Migration | Bericht |
 | `migration/fmt3-merkmale.json` | Migrationsstatus je FMT-3-Merkmal, Kompositionsmerkmal und Typisierungsteil (erzeugt von `scripts/fmt4/migrationsregister.mjs`) | Bericht |
 | `freigabe/` | Datenänderungen, die fachlich freigegeben werden müssen, bevor sie wirken: FMT-3-Vorschläge, Regelwissen aus E3–E8, Typisierung 3.2.9, Datenkorrekturen | Bericht |

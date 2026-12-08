@@ -77,7 +77,7 @@ export interface CatalogStore {
   katalogJsonld: string;
   bausteineJsonld: Map<string, string>;
   beispieleJsonld: Map<string, string>;
-  /** FMT 3.0 (data/fmt3), einmal beim Start aus dist-data/fmt3.data.json geladen. */
+  /** Engine-Daten der Suche und Prüfungen (aus data/fmt4 abgeleitet), einmal beim Start aus dist-data/fmt3.data.json geladen. */
   fmt3: Fmt3Store;
   /** FMT 4.1 (data/fmt4: Facettenregister, Anfragevertrag, Profile, Vokabulare) aus dist-data/fmt4.data.json. */
   fmt4: fmt4.Fmt4Data;
@@ -123,7 +123,7 @@ export interface Fmt3Store {
 }
 
 /**
- * Lädt FMT 3.0 aus dist-data/fmt3.data.json (geschrieben von build-artefacts aus data/fmt3). `bausteine` sind die
+ * Lädt die Engine-Daten aus dist-data/fmt3.data.json (geschrieben von build-artefacts aus data/fmt4). `bausteine` sind die
  * Bausteine des Katalogbündels; die Suche liest daraus Kurzbeschreibung und Durchführung für die Textnähe.
  */
 export function loadFmt3Store(

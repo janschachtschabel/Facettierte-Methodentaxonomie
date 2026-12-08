@@ -93,7 +93,7 @@ const PLAN_ANTWORT = JSON.stringify(
 
 /* ---------- Suche nach Lernhandlung, Prüfungen, Vokabular ---------- */
 
-/** Beispielanfrage, wörtlich wie data/fmt3/beispiele/01_suche_zielpassung.eingabe.json (ein Test vergleicht beide). */
+/** Beispielanfrage, wörtlich wie data/fmt4/suche/beispiele/01_suche_zielpassung.eingabe.json (ein Test vergleicht beide). */
 export const SUCHE_BEISPIEL_ANFRAGE = {
   id: 'B01',
   text: 'Klasse 7 Englisch, die Lernenden sollen sich gegenseitig neue Wörter erklären, 26 Lernende, 15 Minuten.',
@@ -109,7 +109,7 @@ export const SUCHE_BEISPIEL_ANFRAGE = {
 };
 
 /**
- * Gekürzte Antwort auf die Beispielanfrage, Werte aus data/fmt3/beispiele/01_suche_zielpassung.antwort.json: die erste
+ * Gekürzte Antwort auf die Beispielanfrage, Werte aus data/fmt4/suche/beispiele/01_suche_zielpassung.antwort.json: die erste
  * Methode der Liste ohne Rang, Entscheidungsnachweis und Nachweise; „…“ markiert Ausgelassenes.
  */
 export const SUCHE_BEISPIEL_ANTWORT = {
@@ -134,7 +134,7 @@ export const SUCHE_BEISPIEL_ANTWORT = {
   ]
 };
 
-/** Eingabefehler, wörtlich aus data/fmt3/beispiele/06_eingabefehler.antwort.json. */
+/** Eingabefehler, wörtlich aus data/fmt4/suche/beispiele/06_eingabefehler.antwort.json. */
 export const SUCHE_BEISPIEL_FEHLER = { fehler: 'EingabeFehler', meldung: 'B06: raum muss eine Menge sein, nicht str' };
 
 /** Endpunkte für Vokabular, Begriffe, Suche nach Lernhandlung und Prüfungen. */

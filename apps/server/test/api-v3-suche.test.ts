@@ -12,13 +12,11 @@ import { buildApp } from '../src/app.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const DIST_DATA = path.join(ROOT, 'dist-data');
-const FMT3 = path.join(ROOT, 'data', 'fmt3');
-const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(FMT3, rel), 'utf8'));
 const FMT4 = path.join(ROOT, 'data', 'fmt4');
 const fix = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'packages', 'fmt-core', 'test', 'fixtures', 'fmt3', rel), 'utf8'));
 const roh4 = (rel: string) => JSON.parse(fs.readFileSync(path.join(FMT4, rel), 'utf8'));
 /** Neue Methoden der App (2026-12-04): nicht in den Goldantworten der Lieferung. */
-const ERGAENZUNGEN = new Set<string>(roh('ergaenzungen/ergaenzungen.json').reihenfolge);
+const ERGAENZUNGEN = new Set<string>(fix('archiv-auszug.json').ergaenzungen);
 
 type Paar = [string, unknown];
 type Eintrag = { variant_id: string; klasse: string; status: string };

@@ -1,5 +1,5 @@
 /**
- * Typen der FMT-3.0-Daten unter data/fmt3 (Entwicklerpaket 3.0.0, unverändert übernommen).
+ * Typen der Engine-Daten der Suche und Prüfungen (Format des Entwicklerpakets 3.0.0; seit FMT 4.1 aus data/fmt4 abgeleitet).
  * Die Felder heißen wie in den Paketdateien; wo die Dateien mehr tragen als die App liest, bleibt der Rest offen
  * (Indexsignatur), damit nichts still verloren geht.
  */
@@ -304,7 +304,7 @@ export interface Methode3 {
   /** Seit Datenbank 3.2.7: ersetzte Aussagen mit Grund (nicht anzeigen). */
   abgeloeste_merkmale?: AbgeloesteAussage[];
   /**
-   * Nur bei Methoden, die die App nach der Lieferung aufgenommen hat (data/fmt3/ergaenzungen): wann, warum, wer sie
+   * Nur bei Methoden, die die App nach der Lieferung aufgenommen hat (Ergänzungen vom 2026-12-04): wann, warum, wer sie
    * beschrieben und geprüft hat. Alles bleibt ungeprüft.
    */
   ergaenzung?: { stand: string; grund: string; verfasst: string; pruefung: string };

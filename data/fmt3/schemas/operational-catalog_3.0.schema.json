@@ -1,8 +1,0 @@
-{
- "$schema": "https://json-schema.org/draft/2020-12/schema",
- "$id": "urn:fmt:operational-catalog:3.0.0",
- "type": "array",
- "items": {
-  "$ref": "urn:fmt:operational-projection:3.0.0#/$defs/candidate"
- }
-}

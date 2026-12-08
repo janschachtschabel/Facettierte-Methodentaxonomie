@@ -2,7 +2,7 @@
  * Baukasten → Eingabevertrag FMT 3.0 (Entscheidung D8, Schritt 1).
  *
  * Bildet die Rahmenbedingungen aus Schritt 1 auf die Eingabe der Methodensuche ab (`{ id, text?, angaben }`, Vertrag
- * data/fmt3/regeln/eingabevertrag_3.0.json). Regeln:
+ * data/fmt4/suche/vertrag.json). Regeln:
  * - Nur ausdrücklich Genanntes: leere Felder bleiben leer. Der Text geht wörtlich als `text` mit (die Suche nutzt ihn
  *   nur für die Textnähe in der Rangfolge, nie für eine Lernhandlung, SR-22). Ausnahme (M8, Musterszenarien
  *   2026-12-03): Teilnehmerzahl und Zeit, die der Vorschlag im Text gelesen hat (`ausText`), gehen mit, solange das

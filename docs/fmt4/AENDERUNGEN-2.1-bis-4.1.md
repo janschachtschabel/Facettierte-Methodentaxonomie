@@ -110,7 +110,7 @@ Jede Aussage trägt `stand` (aktiv | vorschlag), `review` (kuratiert, entwurf, u
 | abgelöste Aussagen | 667 | Historie `provenienz.fmt3_abgeloest` |
 | **gesamt** | **12.943** | 12.943 verbucht (`scripts/fmt4/verlusttest.mjs`) |
 
-Vier FMT-3-Datensätze ohne eigenen Baustein (`partnerinterview`, `kopfstandmethode`, `quellenkritik-check`, `simulationsspiel-digital`) sind über `data/weiterleitungen.json` in ihre Zielmethoden zusammengeführt; ihre Werte stehen dort als Historie bzw. Vorschlag. F47 (Spiegel der 2.1-Altwerte) wird nicht mehr als eigene Eigenschaft geführt. `fmt3.operativ` ist vollständig aus 2.1 ableitbar und nicht übernommen (`provenienz.nicht_uebernommen`).
+Vier FMT-3-Datensätze ohne eigenen Baustein (`partnerinterview`, `kopfstandmethode`, `quellenkritik-check`, `simulationsspiel-digital`) sind über `data/weiterleitungen.json` in ihre Zielmethoden zusammengeführt; ihre Werte stehen dort als Historie bzw. Vorschlag. F47 (Spiegel der 2.1-Altwerte) wird nicht mehr als eigene Eigenschaft geführt. `fmt3.operativ` wurde als vollständig aus 2.1 ableitbar nicht übernommen (`provenienz.nicht_uebernommen`); für die 13 Pilotmethoden stimmte das nicht, ihre kuratierten Bedingungen und Fakten stehen seit PR 3 unter `kuration.fmt3.pilot_operativ` (siehe Abschnitt 16).
 
 **4.1 – aus dem Archiv gehoben** (`scripts/fmt4/archiv-heben.mjs`, alles `stand: vorschlag`):
 
@@ -303,8 +303,9 @@ Geprüft wurden Vokabulare, Auszeichnungen der Profile und E5-Vektoren entlang `
 
 REST steht ohne Versionsnummer unter `/api` (`/api/methods`, `/api/plan`, `/api/search`, `/api/checks/*`,
 `/api/bundle` …); neu sind `/api/vocabularies`, `/api/vocabularies/:id`, `/api/terms`, `/api/facets` und
-`/api/profiles/:kennung`. Die früheren Pfade unter `/api/v1` und `/api/v3` antworten weiter, mit `Deprecation: true` und
-`Link` auf den neuen Pfad; die vollständige Tabelle steht in [docs/api/weiterleitungen.md](../api/weiterleitungen.md).
+`/api/profiles/:kennung`. Die früheren Pfade unter `/api/v1` antworten weiter, mit `Deprecation: true` und `Link` auf den neuen Pfad; die 18
+früheren Pfade unter `/api/v3` sind beendet und antworten mit `410 Gone` und dem Ersatz (Kopf `Link`, Feld `ersatz`). Die
+vollständigen Tabellen stehen in [docs/api/weiterleitungen.md](../api/weiterleitungen.md).
 Die Web-App ruft nur noch `/api/*` auf. SKOS gibt es für jedes Vokabular des Datenkerns (`/vocabs/<id>.ttl`, `/` und `:`
 in der ID werden zu `__`).
 
@@ -339,12 +340,39 @@ Ressourcen: `fmt://catalog/summary`, `fmt://method/{kennung}`, `fmt://vocab/{id}
 ```bash
 node scripts/fmt4/projektion.mjs              # data/bausteine aus data/fmt4/methoden erzeugen
 node scripts/fmt4/projektion.mjs --pruefen    # Abweichungen erkennen
-node scripts/fmt4/verlusttest.mjs             # Rundlauf gegen 3d3d7fc: 345/345, FMT 3 12.943/12.943
+node scripts/fmt4/verlusttest.mjs             # Rundlauf gegen 3d3d7fc (aus Git): 345/345, FMT 3 12.943/12.943
 node scripts/fmt4/register.mjs --pruefen      # Register (Träger, W-Felder, Aussageart, Anfragevertrag) aktuell?
 node scripts/fmt4/regelwissen.mjs --pruefen   # Regelwissen aus E3–E8 vollständig in den Profilen?
 node scripts/fmt4/migrationsregister.mjs      # Migrationsstatus FMT 3 neu schreiben
 node scripts/fmt4/archiv-heben.mjs            # Typisierung/Schritte aus dem Archiv heben (idempotent)
+npx tsx scripts/fmt4/archiv-nachtrag.mts      # Pilotbedingungen, Typisierung, Suchnamen aus dem Archiv (idempotent)
 node scripts/fmt4/freigabe-anwenden.mjs       # freigegebene Korrekturen übernehmen
 npm run build:data                            # Artefakte bauen
 npx tsx scripts/fmt4/messung-300.mts <label>  # Erkennung und Planung messen (vorher bauen)
 ```
+
+Alle Skripte, die den früheren FMT-3-Stand brauchen, lesen ihn über `scripts/fmt4/archiv.mjs` aus Git (`--quelle <ordner>`
+liest stattdessen aus einem Ordner mit der Struktur von `data/`). Ein flacher Klon braucht dafür `git fetch --unshallow`.
+
+## 16. Ablösung der FMT-3-Daten (PR 3, 2026-12-08)
+
+`data/fmt3` ist aus dem Betrieb (Entscheidung Jan, 2026-12-08). Was umgezogen ist und was abgeleitet wird:
+
+| Früher in `data/fmt3` | Jetzt |
+|---|---|
+| Vokabulare | `data/fmt4/vokabulare/` |
+| Eingabevertrag, Merkmale der Suche, Schemas, Beispiele | `data/fmt4/suche/` |
+| Regeln (Suche, Ablauf, Auftrag, Projektion, Kuration, Texte, Differenzierungsfälle) | `data/fmt4/regeln/` |
+| Datenkorrekturen 1–25, Merkmalsliste | `data/fmt4/uebergang/` |
+| Methodendatenbank (`methoden/`, `ergaenzungen/methoden/`), Typisierung 3.2.9 | abgeleitet aus den Profilen (`packages/fmt-core/src/fmt3/aus-profilen.ts`); was die Migration verworfen hatte, steht unter `kuration.fmt3.{typisierung,pilot_operativ,suchnamen}` |
+| Goldantworten, Abnahmefälle, Katalog 3.2.7 | Testgut unter `packages/fmt-core/test/fixtures/fmt3/` |
+| Pakete, Prüfsummen, Kopf der Methodendatenbank | entfallen; Archiv in Git (`3d3d7fc`, `a3c6086`) |
+
+Vergleich der Engines vor und nach dem Umbau ([Bericht](../qualitaet/2026-12-08-fmt3-abloesung.md)): Suchstand und
+Typisierung unverändert (K1, K2 = 0); 110 von 133 Suchergebnislisten geändert, alle begründet: Die Bausteine haben sich
+seit FMT 4 geändert, die alte Methodendatenbank war dazu veraltet. Mit den alten Daten liefert die neue Engine die alten
+Antworten. 300er-Messung ohne E5: Fehlbesetzungen 128 → 120 von 469, keine leeren Pläne, keine Stufenverstöße.
+
+Arbeitsablauf ab jetzt: Eine neue Methode ist ein 4.1-Profil unter `data/fmt4/methoden/` plus
+`node scripts/fmt4/projektion.mjs` für den Baustein; Suche und Prüfungen sehen sie ohne weiteren Schritt. Der Wächtertest
+`packages/fmt-core/test/fmt4/ohne-fmt3.test.ts` verhindert, dass Code wieder `data/fmt3` liest.
