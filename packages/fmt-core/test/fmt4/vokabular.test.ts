@@ -53,7 +53,23 @@ describe('FMT 4.1 Vokabulardienst', () => {
     expect(V.naechste('maxTechnik', 'Projektor')[0].code).toBe('t-projektion');
     expect(V.naechste('bildungsstufe', 'sek 1').length).toBeLessThanOrEqual(3);
     expect(V.naechste('scenario.sector', 'Sekundarstufe 1')[0].code).toBe('sek1');
-    expect(V.naechste('bildungsstufe', 'xyzxyzxyz')).toEqual([]);
+  });
+
+  it('nächste Treffer: Präfix und Teilwort zählen; ohne Treffer über der Schwelle die drei ähnlichsten, nie leer', () => {
+    expect(V.naechste('zieltyp', 'konzept')[0].code).toBe('konzeptaufbau');
+    expect(V.naechste('zieltyp', 'Konzept')[0].code).toBe('konzeptaufbau');
+    expect(V.naechste('dqr', '4')[0].code).toBe('dqr-4');
+    expect(V.naechste('vorhanden', 'aktiviert')[0].code).toBe('vorwissen-aktiviert');
+    expect(V.naechste('raum', 'Klassenzimer')[0].code).toBe('klassenraum');
+    expect(V.naechste('zielart', 'Wissen')[0].code).toBe('fakten');
+    expect(V.naechste('bildungsstufe', 'xyzxyzxyz')).toHaveLength(3);
+    expect(V.naechste('gibtsnicht', 'xyz')).toEqual([]);
+  });
+
+  it('nächste Vokabulare zu einer unbekannten ID: Anfragefelder, Facetten und Vokabular-IDs, nie leer', () => {
+    expect(V.naechsteVokabulare('bildungstufe')[0].code).toBe('bildungsstufe');
+    expect(V.naechsteVokabulare('crosswalk:oeh').map((x) => x.code)).toContain('crosswalk:oeh-faecher');
+    expect(V.naechsteVokabulare('qqqqqq')).toHaveLength(3);
   });
 
   it('jede Facette mit Code-Vokabular löst auf ein Vokabular auf', () => {

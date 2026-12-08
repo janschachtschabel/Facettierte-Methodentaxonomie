@@ -290,7 +290,11 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
       const bad = zahlenFehler({ seite: q.seite, proSeite: q.proSeite }, { seite: { min: 1 }, proSeite: { min: 1 } });
       if (bad) return reply.code(400).send(bad);
       const v = store.vokabular.vokabular(req.params.id, { seite: zahl('seite'), proSeite: zahl('proSeite'), ...(q.suche ? { suche: String(q.suche) } : {}) });
-      if (!v) return reply.code(404).send({ fehler: `Unbekanntes Vokabular „${req.params.id}“ (Anfragefeld, Facetten-ID oder Vokabular-ID; Übersicht: GET /api/vocabularies).` });
+      if (!v)
+        return reply.code(404).send({
+          fehler: `Unbekanntes Vokabular „${req.params.id}“ (Anfragefeld, Facetten-ID oder Vokabular-ID; Übersicht: GET /api/vocabularies).`,
+          vorschlaege: store.vokabular.naechsteVokabulare(req.params.id, 3)
+        });
       return v;
     }
   );

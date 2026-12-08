@@ -121,6 +121,27 @@ function aehnlichkeit(a: string, b: string): number {
 /** Ab dieser Ähnlichkeit gilt ein Wert als Vorschlag für eine unbekannte Eingabe. */
 const SCHWELLE = 0.6;
 
+/**
+ * Ähnlichkeit einer kompakten Eingabe zu einem kompakten Text: gleich 1, Präfix (einer beginnt mit dem anderen) 0,9,
+ * Teilwort (einer enthält den anderen) 0,75 bis 0,95 je nach Längenverhältnis, sonst der Editierabstand. Ein Text ist
+ * erst ab drei Zeichen Teilwort der Eingabe, damit kurze Codes („a“) nicht in jeder Eingabe stecken.
+ */
+function treffer(e: string, t: string): number {
+  if (!e || !t) return 0;
+  if (e === t) return 1;
+  const kurz = Math.min(e.length, t.length) / Math.max(e.length, t.length);
+  if (t.startsWith(e) || (t.length >= 3 && e.startsWith(t))) return Math.max(0.9, 0.9 + 0.09 * kurz);
+  if (t.includes(e) || (t.length >= 3 && e.includes(t))) return 0.75 + 0.2 * kurz;
+  return aehnlichkeit(e, t);
+}
+
+/** Die n besten Einträge nach Punkten; über der Schwelle, sonst (nie leer) die ähnlichsten überhaupt. */
+function beste<T>(eintraege: Array<{ x: T; punkte: number }>, n: number): T[] {
+  const sortiert = eintraege.map((e, i) => ({ ...e, i })).sort((a, b) => b.punkte - a.punkte || a.i - b.i);
+  const gut = sortiert.filter((e) => e.punkte >= SCHWELLE);
+  return (gut.length ? gut : sortiert).slice(0, n).map((e) => e.x);
+}
+
 /** Texte eines Werts, mit denen eine Eingabe verglichen wird: Code, Bezeichnung, altLabels und kurze Teile der Definition. */
 const vergleichstexte = (w: Wert): string[] => [
   w.code,
@@ -228,8 +249,9 @@ export function createVokabulardienst(data: Fmt4Data, aufloesung: Pick<Begriffsa
 
     /**
      * Die nächsten Werte zu einer Eingabe, die kein Wert des Felds ist: zuerst die Begriffsauflösung (Bezeichnung,
-     * altLabel, URI, Textregeln der Anfrage), sonst Zeichenähnlichkeit auf gefalteten Codes, Bezeichnungen und altLabels.
-     * `feld` ist ein Anfragefeld, eine Facetten-ID oder eine Vokabular-ID. Leer, wenn nichts ähnlich genug ist.
+     * altLabel, URI, Textregeln der Anfrage), sonst Präfix, Teilwort und Zeichenähnlichkeit auf gefalteten Codes,
+     * Bezeichnungen und altLabels. `feld` ist ein Anfragefeld, eine Facetten-ID oder eine Vokabular-ID. Ist nichts
+     * ähnlich genug, kommen die n ähnlichsten Werte; leer nur, wenn das Feld kein Vokabular mit Werten hat.
      */
     naechste(feld: string, eingabe: string, n = 3): Array<{ code: string; label: string }> {
       const { vokabular, feld: anfragefeld } = finde(feld);
@@ -246,12 +268,27 @@ export function createVokabulardienst(data: Fmt4Data, aufloesung: Pick<Begriffsa
         if (out.length) return out;
       }
       const e = kompakt(eingabe);
-      vokabular.werte
-        .map((w, i) => ({ w, i, punkte: Math.max(...vergleichstexte(w).map((t) => aehnlichkeit(e, kompakt(t)))) }))
-        .filter((x) => x.punkte >= SCHWELLE)
-        .sort((a, b) => b.punkte - a.punkte || a.i - b.i)
-        .forEach((x) => nimm(x.w));
+      beste(
+        vokabular.werte.map((w) => ({ x: w, punkte: Math.max(...vergleichstexte(w).map((t) => treffer(e, kompakt(t)))) })),
+        n
+      ).forEach(nimm);
       return out;
+    },
+
+    /**
+     * Die nächsten Anfragefelder, Facetten-IDs und Vokabular-IDs zu einer unbekannten ID (für eine 404 oder einen
+     * Fehler von describe_vocabulary), mit Bezeichnung; nie leer.
+     */
+    naechsteVokabulare(eingabe: string, n = 3): Array<{ code: string; label: string }> {
+      const namen = new Map<string, string>();
+      for (const a of data.anfragevertrag) if (!namen.has(a.feld)) namen.set(a.feld, FELDER[a.feld]?.label ?? facetten.get(a.facette)?.label ?? a.feld);
+      for (const f of facetten.values()) if (!namen.has(f.id)) namen.set(f.id, f.label);
+      for (const v of Object.values(data.vokabulare)) if (!namen.has(v.id)) namen.set(v.id, v.label);
+      const e = kompakt(eingabe ?? '');
+      return beste(
+        [...namen].map(([code, label]) => ({ x: { code, label }, punkte: Math.max(treffer(e, kompakt(code)), treffer(e, kompakt(label))) })),
+        n
+      );
     }
   };
 }

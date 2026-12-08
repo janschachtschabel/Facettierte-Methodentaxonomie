@@ -4,6 +4,8 @@ import { fileURLToPath } from 'node:url';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
 import { MCP_HINWEISE } from '@fmt/core';
+import type { FastifyInstance } from 'fastify';
+import { buildApp } from '../src/app.js';
 import { loadCatalogStore, type CatalogStore } from '../src/catalog-store.js';
 import { createFmtMcpServer } from '../src/mcp/server.js';
 import { loadConfig } from '../src/config.js';
@@ -36,8 +38,14 @@ beforeAll(async () => {
   await Promise.all([server.connect(a), client.connect(b)]);
   tools = (await client.listTools()).tools;
 });
+let app: FastifyInstance;
+beforeAll(async () => {
+  app = await buildApp({ distDataDir: path.join(ROOT, 'dist-data'), config: { ...loadConfig({}), llmBaseUrl: '', llmApiKey: '', apiRateLimitPerMin: 100000 } });
+  await app.ready();
+});
 afterAll(async () => {
   await client.close();
+  await app.close();
 });
 
 describe('Befund 1: Pflichtargumente der Modi stehen im Schema', () => {
@@ -141,5 +149,33 @@ describe('Befund 2: Typprüfung der freien Zusatzfelder', () => {
     sauber(await rufe('differentiate_plan', { art: 'matrix', quickProfileId: 'daz', ebenen: Array(4).fill('unterricht-sofort') }), 'ebenen');
     const g = await rufe('plan_scenario', { text: T, teilgruppen: [{ id: 'a', label: 'A', ohneSchrift: ['lesen', 'lesen', 'lesen'] }] });
     expect(g.fehler).toBe(true);
+  });
+});
+
+describe('Befund 3: unbekannte Werte mit Vorschlag', () => {
+  it.each([
+    ['zieltyp', 'konzept', 'konzeptaufbau'],
+    ['dqr', 4, 'dqr-4'],
+    ['vorhanden', 'aktiviert', 'vorwissen-aktiviert'],
+    ['raum', 'Klassenzimer', 'klassenraum'],
+    ['zielart', 'Wissen', 'fakten']
+  ])('%s = %j: Fehler mit Vorschlag %s', async (feld, wert, code) => {
+    const r = await rufe('plan_scenario', { umfang: 'kandidaten', [feld]: wert });
+    expect(r.fehler).toBe(true);
+    expect(r.json.feld).toBe(feld);
+    expect(r.json.vorschlaege.map((v: { code: string }) => v.code)).toContain(code);
+  });
+
+  it('auch ganz Fremdes bekommt bis zu drei Vorschläge', async () => {
+    const r = await rufe('plan_scenario', { umfang: 'kandidaten', bildungsstufe: 'xyzxyzxyz' });
+    expect(r.json.vorschlaege).toHaveLength(3);
+  });
+
+  it('REST: unbekanntes Vokabular 404 mit vorschlaege', async () => {
+    const r = await app.inject({ url: '/api/vocabularies/bildungstufe' });
+    expect(r.statusCode).toBe(404);
+    expect(r.json().vorschlaege[0].code).toBe('bildungsstufe');
+    const fremd = await app.inject({ url: '/api/vocabularies/qqqqqq' });
+    expect(fremd.json().vorschlaege.length).toBeGreaterThan(0);
   });
 });

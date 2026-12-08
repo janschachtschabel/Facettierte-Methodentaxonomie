@@ -72,11 +72,13 @@ export function registriere(ctx: WerkzeugKontext) {
       if (alt) return textResult(alt);
       const u = store.vokabular.uebersicht();
       const namen = [...u.anfragefelder.map((a) => a.feld), ...u.facetten.map((f) => f.id), ...Object.keys(store.fmt4.vokabulare), ...Object.keys(WEITERE)];
+      const nah = aehnlichste(feld, namen).map((n) => ({ code: n, label: u.anfragefelder.find((a) => a.feld === n)?.label ?? u.facetten.find((f) => f.id === n)?.label ?? n }));
       return fehlerResult({
         fehler: `Unbekanntes Feld oder Vokabular „${feld}“.`,
         feld: 'feld',
         eingabe: feld,
-        vorschlaege: aehnlichste(feld, namen).map((n) => ({ code: n, label: u.anfragefelder.find((a) => a.feld === n)?.label ?? u.facetten.find((f) => f.id === n)?.label ?? n }))
+        // Ohne ähnlichen Namen die nächsten Vokabulare des Vokabulardiensts: nie ohne Vorschlag.
+        vorschlaege: nah.length ? nah : store.vokabular.naechsteVokabulare(feld, 3)
       });
     }
   );
