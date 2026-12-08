@@ -12,5 +12,6 @@ const M = createMatcher(D, createValidator(D));
 describe('Ausgangsstand der Qualitätsfälle', () => {
   it('kein Qualitätsfall ist schlechter als im Ausgangsstand', () => {
     expect(vergleicheMitAusgang(alleFallergebnisse(M, D))).toEqual([]);
-  });
+    // Plans every quality case (about 5 s on CI runners); the default 5 s timeout is too tight.
+  }, 60000);
 });
