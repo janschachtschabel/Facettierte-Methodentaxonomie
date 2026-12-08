@@ -1,6 +1,6 @@
 /**
  * Abnahme der Komposition 3.1 (K1–K16) gegen die Python-Referenz baukasten/komposition31.py:
- * 1. die 33 Abnahmefälle aus regeln/abnahmefaelle_komposition_3.1.json und die 10 Beispielpläne byteidentisch
+ * 1. die 33 Abnahmefälle aus test/fixtures/fmt3/abnahmefaelle-komposition.json und die 10 Beispielpläne byteidentisch
  *    (json.dumps-Form; Goldantworten mit python -I aus der Referenz erzeugt, nie von Hand),
  * 2. Plan und Katalog bleiben unverändert, Antworten gültig nach baukasten_antwort_3.1.schema.json,
  * 3. ausgewählte Unit-Tests aus tests/test_komposition31.py (Randfälle und Eingabefehler).
@@ -13,6 +13,7 @@ import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import { erstelleKomposition31, Fmt3KompositionFehler, type Katalog31, type Plan31 } from '../../src/fmt3/komposition31.js';
 import { pythonJson } from '../../src/fmt3/pythonform.js';
+import { FIX } from '../fixtures/fmt3/pfad.js';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HIER, '..', '..', '..', '..', 'data');
@@ -22,7 +23,7 @@ const begriffe = (vid: string): string[] => lies(path.join(DATA, 'fmt4', 'vokabu
 
 const K = erstelleKomposition31({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities'), lernfunktionen: begriffe('legacy_learning_functions') });
 const ajv = new Ajv2020({ strict: false, allErrors: true });
-const SCHEMA = ajv.compile(lies(path.join(DATA, 'fmt3', 'schemas', 'baukasten_antwort_3.1.schema.json')));
+const SCHEMA = ajv.compile(lies(FIX('schemas/baukasten-antwort.schema.json')));
 
 type Gold = { id: string; ok?: unknown; fehler?: string };
 function lauf(plan: Plan31, katalog: Katalog31): Gold {
@@ -47,7 +48,7 @@ function pruefeFall(id: string, plan: Plan31, katalog: Katalog31, soll: Gold) {
 }
 
 describe('Komposition 3.1: Abnahmefälle byteidentisch zur Referenz', () => {
-  const faelle = lies(path.join(DATA, 'fmt3', 'regeln', 'abnahmefaelle_komposition_3.1.json')).faelle as { id: string; plan: Plan31; bausteine: { id: string }[] }[];
+  const faelle = lies(FIX('abnahmefaelle-komposition.json')).faelle as { id: string; plan: Plan31; bausteine: { id: string }[] }[];
   const gold: Gold[] = gz('komposition_abnahme.json.gz');
   it('33 Fälle', () => expect(faelle.length).toBe(33));
   faelle.forEach((fall, i) => {

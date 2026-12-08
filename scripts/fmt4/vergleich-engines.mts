@@ -38,10 +38,10 @@ const CORE_TEST = path.join(ROOT, 'packages', 'fmt-core', 'test');
 
 /** Fundstellen der Fälle (ziehen mit dem Testgut um). */
 const PFADE = {
-  gold: path.join(CORE_TEST, 'fmt3', 'suche_gold.json.gz'),
-  sucheBeispiele: path.join(DATA, 'fmt3', 'suche', 'beispiele'),
-  szenarien: [path.join(DATA, 'fmt3', 'regeln', 'szenarien_3.2.json'), path.join(DATA, 'fmt3', 'regeln', 'szenarien100_3.2.json')],
-  abnahmefaelle: path.join(DATA, 'fmt3', 'regeln', 'abnahmefaelle_komposition_3.1.json'),
+  gold: path.join(CORE_TEST, 'fixtures', 'fmt3', 'suche_gold.json.gz'),
+  sucheBeispiele: path.join(CORE_TEST, 'fixtures', 'fmt3', 'suche-beispiele'),
+  szenarien: [path.join(CORE_TEST, 'fixtures', 'fmt3', 'szenarien.json'), path.join(CORE_TEST, 'fixtures', 'fmt3', 'szenarien100.json')],
+  abnahmefaelle: path.join(CORE_TEST, 'fixtures', 'fmt3', 'abnahmefaelle-komposition.json'),
   differenzierungFaelle: path.join(DATA, 'fmt4', 'regeln', 'differenzierung-faelle.json')
 };
 

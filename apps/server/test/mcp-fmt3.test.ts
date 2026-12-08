@@ -16,6 +16,7 @@ import { loadConfig } from '../src/config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'data', rel), 'utf8'));
+const fix = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'packages', 'fmt-core', 'test', 'fixtures', 'fmt3', rel), 'utf8'));
 const UI = roh('fmt4/regeln/texte.json');
 const B01 = roh('fmt4/suche/beispiele/01_suche_zielpassung.eingabe.json');
 
@@ -193,7 +194,7 @@ describe('MCP FMT 3.0', () => {
     });
 
     it('Suche 3.2.8: Lernort, Verbindlichkeit, Platz und Gleichstand in der kompakten Antwort', async () => {
-      const eingabe = roh('fmt3/suche/beispiele/05_hoeren_gleichstand.eingabe.json');
+      const eingabe = fix('suche-beispiele/05_hoeren_gleichstand.eingabe.json');
       const { fehler, json } = await rufe('search_methods', { modus: 'lernhandlung', ...eingabe });
       expect(fehler).toBe(false);
       const rest = (await app.inject({ method: 'POST', url: '/api/v3/suche', payload: eingabe })).json();
@@ -328,12 +329,12 @@ describe('MCP FMT 3.0', () => {
 
   describe('fmt3_check_plan und fmt3_check_order (Komposition 3.1, Auftrag 3.2)', () => {
     it('wie die REST-Endpunkte, Eingabefehler als isError', async () => {
-      const fall = (roh('fmt3/regeln/abnahmefaelle_komposition_3.1.json').faelle as Array<{ plan: unknown; bausteine: unknown[] }>)[0];
+      const fall = (fix('abnahmefaelle-komposition.json').faelle as Array<{ plan: unknown; bausteine: unknown[] }>)[0];
       const m = await rufe('check_plan', { pruefen: ['ablauf'], plan: fall.plan, bausteine: fall.bausteine });
       const r = (await app.inject({ method: 'POST', url: '/api/v3/baukasten/pruefen', payload: { plan: fall.plan, bausteine: fall.bausteine } })).json();
       expect(m.fehler).toBe(false);
       expect(m.json).toEqual(r);
-      const d = roh('fmt3/regeln/szenarien_3.2.json') as { bausteine: unknown[]; szenarien: Array<{ auftrag: unknown }> };
+      const d = fix('szenarien.json') as { bausteine: unknown[]; szenarien: Array<{ auftrag: unknown }> };
       const a = await rufe('check_plan', { pruefen: ['auftrag'], auftrag: d.szenarien[0].auftrag, bausteine: d.bausteine });
       const ra = (await app.inject({ method: 'POST', url: '/api/v3/auftrag/pruefen', payload: { auftrag: d.szenarien[0].auftrag, bausteine: d.bausteine } })).json();
       expect(a.json).toEqual(ra);

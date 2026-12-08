@@ -1,6 +1,6 @@
 /**
  * Abnahme der Auftragsschicht 3.2 (AU1–AU13, K17–K19, H1–H5) gegen die Python-Referenz baukasten/auftrag32.py:
- * 1. die 52 Szenarien aus regeln/szenarien_3.2.json und die 100 aus szenarien100_3.2.json byteidentisch
+ * 1. die 52 Szenarien aus test/fixtures/fmt3/szenarien.json und die 100 aus szenarien100.json byteidentisch
  *    (json.dumps-Form; Goldantworten mit python -I aus der Referenz erzeugt, nie von Hand),
  * 2. Auftrag und Katalog bleiben unverändert, Antworten gültig nach auftrag_antwort_3.2.schema.json,
  * 3. ausgewählte Unit-Tests aus tests/test_auftrag32.py (Randfälle und Eingabefehler).
@@ -14,6 +14,7 @@ import Ajv2020 from 'ajv/dist/2020.js';
 import { erstelleAuftrag32, type Auftrag32 } from '../../src/fmt3/auftrag32.js';
 import { Fmt3KompositionFehler, type Katalog31 } from '../../src/fmt3/komposition31.js';
 import { pythonJson } from '../../src/fmt3/pythonform.js';
+import { FIX } from '../fixtures/fmt3/pfad.js';
 
 const HIER = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HIER, '..', '..', '..', '..', 'data');
@@ -23,7 +24,7 @@ const begriffe = (vid: string): string[] => lies(path.join(DATA, 'fmt4', 'vokabu
 
 const A = erstelleAuftrag32({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities'), lernfunktionen: begriffe('legacy_learning_functions') });
 const ajv = new Ajv2020({ strict: false, allErrors: true });
-const SCHEMA = ajv.compile(lies(path.join(DATA, 'fmt3', 'schemas', 'auftrag_antwort_3.2.schema.json')));
+const SCHEMA = ajv.compile(lies(FIX('schemas/auftrag-antwort.schema.json')));
 
 type Gold = { id: string; ok?: unknown; fehler?: string };
 type Datei = { bausteine: { id: string }[]; szenarien: { id: string; auftrag: Auftrag32 }[] };
@@ -38,9 +39,9 @@ function lauf(auftrag: Auftrag32, katalog: Katalog31): Omit<Gold, 'id'> {
   }
 }
 
-for (const [datei, goldDatei, anzahl] of [['szenarien_3.2.json', 'auftrag_szenarien_3.2.json.gz', 52], ['szenarien100_3.2.json', 'auftrag_szenarien100_3.2.json.gz', 100]] as const) {
+for (const [datei, goldDatei, anzahl] of [['szenarien.json', 'auftrag_szenarien_3.2.json.gz', 52], ['szenarien100.json', 'auftrag_szenarien100_3.2.json.gz', 100]] as const) {
   describe(`Auftrag 3.2: ${datei} byteidentisch zur Referenz`, () => {
-    const d: Datei = lies(path.join(DATA, 'fmt3', 'regeln', datei));
+    const d: Datei = lies(FIX(datei));
     const kat = katalogAus(d);
     const gold: Gold[] = gz(goldDatei);
     it(`${anzahl} Szenarien`, () => expect([d.szenarien.length, gold.length]).toEqual([anzahl, anzahl]));
@@ -63,7 +64,7 @@ for (const [datei, goldDatei, anzahl] of [['szenarien_3.2.json', 'auftrag_szenar
 
 // ---------------------------------------------------------------- Unit-Tests aus tests/test_auftrag32.py
 
-const D: Datei = lies(path.join(DATA, 'fmt3', 'regeln', 'szenarien_3.2.json'));
+const D: Datei = lies(FIX('szenarien.json'));
 const KAT = katalogAus(D);
 const SZ = Object.fromEntries(D.szenarien.map((s) => [s.id, s]));
 const auftrag = (nr: string): Auftrag32 => structuredClone(SZ[nr].auftrag);

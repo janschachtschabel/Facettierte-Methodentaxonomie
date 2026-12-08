@@ -1,5 +1,4 @@
 import { describe, it, expect } from 'vitest';
-import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -17,16 +16,12 @@ const GELIEFERT = F3.methoden.filter((m) => !m.ergaenzung);
 const alleAussagen = GELIEFERT.flatMap((m) => m.merkmale.map((a) => ({ kennung: m.kennung, ...a })));
 
 describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
-  // Since 9f74729 (FMT 4.1) the app's catalog and package version is 4.1.0; the FMT 3 reference package keeps 3.2.9 and
-  // its checksum (data/fmt3 is unchanged).
-  it('lädt Version 3.2.9 und die Prüfsumme des Referenzpakets; Paket- und Datenversion der App sind 4.1.0', () => {
+  // Since 9f74729 (FMT 4.1) the app's catalog and package version is 4.1.0; the FMT 3 display keeps 3.2.9 until step 4
+  // (data/fmt4/uebergang/stand.json). The checksum of the reference package is no longer checked (PR 3).
+  it('lädt den Stand 3.2.9 der Anzeige; Paket- und Datenversion der App sind 4.1.0', () => {
     expect(F3.version).toBe('3.2.9');
     expect(D.VERSION).toBe('4.1.0');
     expect((JSON.parse(fs.readFileSync(path.join(DATA, '..', 'package.json'), 'utf8')) as { version: string }).version).toBe('4.1.0');
-    expect(F3.referenzSha256).toBe('3859b89d402443c836d33b1ab6af53b8af61f59a99295e754791a94a987b7c8b');
-    expect(fs.readFileSync(path.join(DATA, 'fmt3', 'REFERENZ.sha256'), 'utf8')).toContain(
-      '3859b89d402443c836d33b1ab6af53b8af61f59a99295e754791a94a987b7c8b'
-    );
   });
 
   // Zusammenführungen Z1–Z3 (entschieden von Jan Schachtschabel am 2026-12-02; Z4 Cocktail-Party bleibt eigene Methode):
@@ -66,17 +61,6 @@ describe('FMT 3.0: Daten unter data/fmt3 (D1, D12)', () => {
         expect(m.zusammenfuehrung?.behalten ?? app[m.kennung]?.behalten, m.kennung).toBe(m.aufgegangenIn);
       } else expect(D.weiterleitungen?.[m.kennung], m.kennung).toBeUndefined();
     }
-  });
-
-  it('zusammengesetzt ergibt die gelieferte Methodendatenbank (sha256 der Lieferung)', () => {
-    const { reihenfolge, lieferung, ...kopf } = F3.kopf;
-    const roh = (k: string) => JSON.parse(fs.readFileSync(path.join(DATA, 'fmt3', 'methoden', `${k}.json`), 'utf8')) as unknown;
-    // Schlüssel in der Reihenfolge der Lieferung (methoden steht dort vor rahmen und grundlage).
-    const alle: Record<string, unknown> = { ...kopf, methoden: reihenfolge.map(roh) };
-    const ganz = Object.fromEntries((lieferung.schluessel ?? Object.keys(alle)).map((k) => [k, alle[k]]));
-    // Die Lieferung 3.2.7 endet mit einem Zeilenumbruch.
-    const sha = crypto.createHash('sha256').update(JSON.stringify(ganz, null, 1) + '\n').digest('hex');
-    expect(sha).toBe(lieferung.sha256);
   });
 
   it('55 Merkmale F01–F55, sechs Sichten, jedes Merkmal mit genau einer Standardsicht', () => {

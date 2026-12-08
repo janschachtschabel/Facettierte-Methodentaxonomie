@@ -15,6 +15,7 @@ const DIST_DATA = path.join(ROOT, 'dist-data');
 const FMT3 = path.join(ROOT, 'data', 'fmt3');
 const roh = (rel: string) => JSON.parse(fs.readFileSync(path.join(FMT3, rel), 'utf8'));
 const FMT4 = path.join(ROOT, 'data', 'fmt4');
+const fix = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, 'packages', 'fmt-core', 'test', 'fixtures', 'fmt3', rel), 'utf8'));
 const roh4 = (rel: string) => JSON.parse(fs.readFileSync(path.join(FMT4, rel), 'utf8'));
 /** Neue Methoden der App (2026-12-04): nicht in den Goldantworten der Lieferung. */
 const ERGAENZUNGEN = new Set<string>(roh('ergaenzungen/ergaenzungen.json').reihenfolge);
@@ -28,7 +29,7 @@ type GoldFall = {
   fehler?: string;
 };
 const GOLD = JSON.parse(
-  zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages', 'fmt-core', 'test', 'fmt3', 'suche_gold.json.gz'))).toString('utf8')
+  zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages', 'fmt-core', 'test', 'fixtures', 'fmt3', 'suche_gold.json.gz'))).toString('utf8')
 ) as { faelle: GoldFall[] };
 const BEISPIELE = GOLD.faelle.filter((f) => f.satz === 'beispiel');
 
@@ -265,7 +266,7 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
   });
 
   it('POST /api/v3/baukasten/pruefen: Komposition 3.1 wie die Referenz (Abnahmefälle), Eingabefehler 422', async () => {
-    const abnahme = roh('regeln/abnahmefaelle_komposition_3.1.json') as { faelle: Array<{ id: string; plan: unknown; bausteine: unknown[] }> };
+    const abnahme = fix('abnahmefaelle-komposition.json') as { faelle: Array<{ id: string; plan: unknown; bausteine: unknown[] }> };
     const gold = new Map(
       (JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages/fmt-core/test/fmt3/komposition/komposition_abnahme.json.gz'))).toString('utf8')) as Array<{
         id: string;
@@ -292,7 +293,7 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
   });
 
   it('POST /api/v3/auftrag/pruefen: Planungsauftrag 3.2 wie die Referenz (Szenarien), Eingabefehler 422', async () => {
-    const d = roh('regeln/szenarien_3.2.json') as { bausteine: unknown[]; szenarien: Array<{ id: string; auftrag: unknown }> };
+    const d = fix('szenarien.json') as { bausteine: unknown[]; szenarien: Array<{ id: string; auftrag: unknown }> };
     const gold = new Map(
       (JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages/fmt-core/test/fmt3/komposition/auftrag_szenarien_3.2.json.gz'))).toString('utf8')) as Array<{
         id: string;

@@ -13,6 +13,7 @@ import { suchdatenAusFmt3, type Fmt3SuchdatenQuelle } from '../../src/fmt3/suche
 import { erstelleSuche } from '../../src/fmt3/suche.js';
 import { Fmt3EingabeFehler } from '../../src/fmt3/vertrag.js';
 import type { Fmt3Suche, Fmt3Paareingabe } from '../../src/fmt3/suche.js';
+import { FIX } from '../fixtures/fmt3/pfad.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const DATA = path.resolve(HERE, '..', '..', '..', '..', 'data');
@@ -21,7 +22,7 @@ type Eintrag = Record<string, unknown> & { variant_id: string; rang: Record<stri
 type Antwort = Record<string, unknown> & { ergebnis: string; liste: Eintrag[] };
 type Fall = { satz: string; eingabe: Fmt3Paareingabe; antwort?: Antwort; fehler?: string };
 
-const GOLD = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(HERE, 'suche_gold.json.gz'))).toString('utf8')) as {
+const GOLD = JSON.parse(zlib.gunzipSync(fs.readFileSync(FIX('suche_gold.json.gz'))).toString('utf8')) as {
   faelle: Fall[];
 };
 
@@ -48,14 +49,14 @@ beforeAll(() => {
   // Ihre Bausteine sind gelöscht; Kurzbeschreibung und Durchführung (Textnähe) kommen aus aufgegangen_texte.json.
   // Mit mitAufgegangenen nimmt suchdatenAusFmt3 die Namen der aufgegangenen Methoden NICHT in die Dokumente der behaltenen
   // auf (K7, nur im produktiven Aufbau): Die Dokumente bleiben genau die der Referenz, die Goldantworten unverändert.
-  const ersatz = (JSON.parse(fs.readFileSync(path.join(HERE, 'aufgegangen_texte.json'), 'utf8')) as {
+  const ersatz = (JSON.parse(fs.readFileSync(FIX('aufgegangen_texte.json'), 'utf8')) as {
     bausteine: Record<string, { kurzbeschreibung: string; durchfuehrung: unknown }>;
   }).bausteine;
   const baustein = (k: string) =>
     ersatz[k] ?? (JSON.parse(fs.readFileSync(path.join(DATA, 'bausteine', `${k}.json`), 'utf8')) as { kurzbeschreibung?: unknown; durchfuehrung?: unknown });
   // Seit FMT 3.2 führt data/fmt3 die Methodendatenbank 3.2.7. Die Goldantworten stammen vom Katalog 3.0: Dessen operative
   // Varianten liegen dafür unverändert in katalog_3.0.operativ.json.gz (Vertrag und Vokabulare sind in 3.2 byteidentisch).
-  const katalog30 = (JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(HERE, 'katalog_3.0.operativ.json.gz'))).toString('utf8')) as {
+  const katalog30 = (JSON.parse(zlib.gunzipSync(fs.readFileSync(FIX('katalog_3.0.operativ.json.gz'))).toString('utf8')) as {
     methoden: Fmt3SuchdatenQuelle['methoden'];
   }).methoden;
   suche = erstelleSuche(suchdatenAusFmt3({ ...loadFmt3Data(DATA), methoden: katalog30 }, baustein, { mitAufgegangenen: true }));
