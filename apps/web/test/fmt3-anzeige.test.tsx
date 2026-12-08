@@ -96,7 +96,7 @@ describe('Methodendetail: Eigenschaften nach W-Feldern', () => {
     const tab = within(kuration).getByRole('table', { name: 'Herkunft der Aussagen' });
     const a14 = m.merkmale.find((a) => a.merkmal === 'F14')!;
     const zeile = tab.querySelector('[data-herkunft="F14"]') as HTMLElement;
-    expect(zeile.textContent).toContain('aus FMT 2.1 übernommen');
+    expect(zeile.textContent).toContain('aus dem Baustein übernommen');
     expect(zeile.textContent).toContain('ungeprüft');
     expect(zeile.textContent).toContain(a14.quelle);
     expect(zeile.textContent).toContain(a14.hinweis!);

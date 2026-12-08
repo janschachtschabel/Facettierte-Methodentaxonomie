@@ -274,7 +274,7 @@ describe('Oberflächenregeln FMT 3.0 im Baukasten', () => {
     fireEvent.click(screen.getByRole('button', { name: /Ablauf vorschlagen/ }));
     await waitFor(() => expect(schritt(3).disabled).toBe(false));
     fireEvent.click(schritt(2));
-    const bereich = await screen.findByRole('region', { name: 'Prüfung nach FMT 3.0' });
+    const bereich = await screen.findByRole('region', { name: 'Prüfung' });
     await waitFor(() => expect(within(bereich).getByText(/Methoden geprüft/)).toBeTruthy(), { timeout: 5000 });
     alleEintraege();
     expect(screen.getAllByText(/Ablaufvorlage, ungeprüft\./).length).toBeGreaterThan(0);
@@ -301,7 +301,7 @@ describe('Oberflächenregeln FMT 3.0 im Baukasten', () => {
     vi.unstubAllGlobals();
   }, 60_000);
 
-  it('Differenzierungsseite: die Befunde nach FMT 3.0 bestehen beide Listen', async () => {
+  it('Differenzierungsseite: die Befunde der Prüfung bestehen beide Listen', async () => {
     const { ACTIVE_PLANNER_DRAFT_KEY } = await import('../src/planner/scenarioStorage.js');
     window.sessionStorage.setItem(
       ACTIVE_PLANNER_DRAFT_KEY,
@@ -334,7 +334,7 @@ describe('Oberflächenregeln FMT 3.0 im Baukasten', () => {
       </Fmt3Provider>
     );
     fireEvent.click(screen.getByRole('tab', { name: /Gesamtansicht/i }));
-    const bereich = screen.getByRole('region', { name: 'Prüfung der Anpassungen nach FMT 3.0' });
+    const bereich = screen.getByRole('region', { name: 'Prüfung der Anpassungen' });
     expect(within(bereich).getAllByRole('article').length).toBeGreaterThan(0);
     expect(pruefeBereiche('Differenzierung')).toEqual([]);
     window.sessionStorage.clear();

@@ -132,9 +132,9 @@ describe('Schritt 1: Lernhandlung', () => {
     const zweite = screen.getByLabelText('Zweite Lernhandlung (freiwillig)') as HTMLSelectElement;
     expect(zweite.disabled).toBe(false);
     expect(within(zweite).queryByRole('option', { name: 'Erklären' })).toBeNull();
-    const nicht = screen.getByRole('list', { name: 'Nicht Teil der 3.0-Prüfung' });
+    const nicht = screen.getByRole('list', { name: 'Nicht Teil der Prüfung' });
     expect(nicht.textContent).toContain('Thema');
-    expect(nicht.textContent).toContain('nicht Teil der 3.0-Prüfung');
+    expect(nicht.textContent).toContain('nicht Teil der Prüfung');
   });
 
   it('weitere Prüfangaben: Klassenstufe und Geräte je Person', () => {
@@ -165,7 +165,7 @@ function pruefung(zustand: SucheZustand, a: Fmt3Abbildung = abbildung({ handlung
   return onSprung;
 }
 
-describe('Schritt 2: Prüfung nach FMT 3.0', () => {
+describe('Schritt 2: Prüfung', () => {
   it('Ladefall: Hinweis, keine Liste; Zusagegrenzen stehen trotzdem da', () => {
     pruefung({ art: 'laedt' });
     expect(screen.getByRole('status').textContent).toMatch(/prüft/);
@@ -281,8 +281,8 @@ describe('Schritt 2: Prüfung nach FMT 3.0', () => {
     expect(screen.getByRole('note').textContent).toBe(`${ABLAUF_TITEL}. ${UI.zusagegrenzen.plan}`);
     expect(ABLAUF_TITEL).toBe('Ablaufvorlage, ungeprüft');
     const klasse = antwort.liste.find((x) => x.variant_id === 'tps')!.klasse;
-    expect(screen.getByText(`FMT 3.0: ${UI.klassen[klasse].label}`).getAttribute('title')).toBe(UI.klassen[klasse].erklaerung);
-    expect(screen.getByText('FMT 3.0: ohne Prüfung, Lernhandlung fehlt')).toBeTruthy();
+    expect(screen.getByText(`Prüfung: ${UI.klassen[klasse].label}`).getAttribute('title')).toBe(UI.klassen[klasse].erklaerung);
+    expect(screen.getByText('Prüfung: Lernhandlung fehlt')).toBeTruthy();
   });
 
   it('3.0-Daten fehlen (Fehler beim Laden): Meldung statt Prüfung', async () => {
@@ -293,7 +293,7 @@ describe('Schritt 2: Prüfung nach FMT 3.0', () => {
         </MemoryRouter>
       </Fmt3Provider>
     );
-    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/FMT-3.0-Daten konnten nicht geladen werden \(HTTP 503\)/));
+    await waitFor(() => expect(screen.getByRole('alert').textContent).toMatch(/Prüfdaten konnten nicht geladen werden \(HTTP 503\)/));
   });
 });
 
@@ -306,7 +306,7 @@ describe('Schritt 3: Anpassungen nach FMT 3.0', () => {
     mitDaten(<Fmt3Teilgruppen pruefung={p} phaseLabel={() => '1 · Gruppenpuzzle'} />);
     const karte = screen.getByRole('article', { name: 'Kann sich nicht frei bewegen, 1 · Gruppenpuzzle' });
     expect(within(karte).getByLabelText('Bedarf gedeckt?')).toBeTruthy();
-    expect(within(karte).getByLabelText('Zielwirkung (F50)')).toBeTruthy();
+    expect(within(karte).getByLabelText('Zielwirkung')).toBeTruthy();
     expect(within(karte).getByLabelText('Ressourcenkonflikte')).toBeTruthy();
     const t = p.teilgruppen.find((x) => x.groupId === 'bewegung')!;
     expect(t.status).toBe('geprueft');
@@ -314,11 +314,11 @@ describe('Schritt 3: Anpassungen nach FMT 3.0', () => {
     expect(karte.textContent).toContain(t.anzeige!.stand);
     for (const b of t.anzeige!.bedarfe) expect(karte.textContent).toContain(b.texte[0]);
     // E50: Zugang und Unterstützung vor dem Methodenwechsel. Sachfremde Hilfen sind keine Anpassungen, sondern Hinweise.
-    const arten = [...within(karte).getByLabelText('Zielwirkung (F50)').querySelectorAll('.fmt3-bk-art')].map((x) => x.textContent);
+    const arten = [...within(karte).getByLabelText('Zielwirkung').querySelectorAll('.fmt3-bk-art')].map((x) => x.textContent);
     expect(arten.length).toBeGreaterThan(0);
     const rang = (a: string | null) => ['Zugang', 'Unterstützung', 'Rolle', 'Methodenwechsel'].indexOf(a!);
     expect(arten.map(rang)).toEqual([...arten.map(rang)].sort((a, b) => a - b));
-    expect(within(karte).getByLabelText('Zielwirkung (F50)').textContent).toMatch(/Zielwirkung (erhalten|verändert|unbekannt)/);
+    expect(within(karte).getByLabelText('Zielwirkung').textContent).toMatch(/Zielwirkung (erhalten|verändert|unbekannt)/);
     expect(screen.getByText(/Zugang → Unterstützung → Rolle → Methodenwechsel/)).toBeTruthy();
     // Teilgruppe ohne prüfbaren Bedarf: Text des Adapters.
     const vw = screen.getByRole('article', { name: 'Geringes Vorwissen, 1 · Gruppenpuzzle' });
@@ -332,7 +332,7 @@ describe('Schritt 3: Anpassungen nach FMT 3.0', () => {
     mitDaten(<Fmt3Teilgruppen pruefung={p} phaseLabel={() => 'Phase 1'} />);
     const karte = screen.getByRole('article', { name: 'Kann sich nicht frei bewegen, Phase 1' });
     expect(karte.textContent).toContain(fmt3.ADAPTER_TEXTE.keineHandlung);
-    expect(within(karte).getByLabelText('Zielwirkung (F50)').textContent).toContain('Zielwirkung unbekannt');
+    expect(within(karte).getByLabelText('Zielwirkung').textContent).toContain('Zielwirkung unbekannt');
   });
 
   it('ohne Prüfung: Hinweis statt Befunde; Zusagegrenzen wörtlich', () => {
@@ -369,7 +369,7 @@ describe('Baukasten-Seite mit FMT 3.0', () => {
     expect(screen.getByText(UI.datenschutz.hinweis_freitext as string)).toBeTruthy();
     fireEvent.change(screen.getByLabelText('Unterrichtsvorhaben beschreiben'), { target: { value: 'Klasse 7 Englisch, 26 Lernende, 15 Minuten' } });
     fireEvent.click(stepButton(2));
-    const bereich = await screen.findByRole('region', { name: 'Prüfung nach FMT 3.0' });
+    const bereich = await screen.findByRole('region', { name: 'Prüfung' });
     // Nur der Text ist angegeben: keine Angabe für den Vertrag, also die Rückfrage, ohne Liste.
     await waitFor(() => expect(within(bereich).getByText(UI.rueckfragen.actions)).toBeTruthy());
     expect(within(bereich).queryAllByRole('article')).toEqual([]);
@@ -383,7 +383,7 @@ describe('Baukasten-Seite mit FMT 3.0', () => {
     const groesse = document.getElementById(FELD.klassengroesse) as HTMLInputElement;
     fireEvent.change(groesse, { target: { value: '26' } });
     fireEvent.click(stepButton(2));
-    const bereich = await screen.findByRole('region', { name: 'Prüfung nach FMT 3.0' });
+    const bereich = await screen.findByRole('region', { name: 'Prüfung' });
     await waitFor(() => expect(within(bereich).getByText(/Methoden geprüft/)).toBeTruthy(), { timeout: 5000 });
     expect(bereich.textContent).toContain('Lernhandlung: Erklären');
     expect(bereich.textContent).toContain('Klassengröße: 26 Lernende');
@@ -452,18 +452,18 @@ describe('Differenzierungsseite mit FMT 3.0', () => {
       })
     );
     await renderDiff('/differenzierung?source=planner');
-    const bereich = screen.getByRole('region', { name: 'Prüfung der Anpassungen nach FMT 3.0' });
+    const bereich = screen.getByRole('region', { name: 'Prüfung der Anpassungen' });
     const karten = within(bereich).getAllByRole('article');
     expect(karten.length).toBeGreaterThan(0);
     expect(karten.every((k) => k.getAttribute('aria-label')?.startsWith('Gruppe X'))).toBe(true);
     expect(within(karten[0]).getByLabelText('Bedarf gedeckt?')).toBeTruthy();
-    expect(within(karten[0]).getByLabelText('Zielwirkung (F50)')).toBeTruthy();
+    expect(within(karten[0]).getByLabelText('Zielwirkung')).toBeTruthy();
     expect(within(karten[0]).getByLabelText('Ressourcenkonflikte')).toBeTruthy();
     // Die Lernhandlung kam aus Schritt 1: keine Rückfrage danach.
     expect(bereich.textContent).not.toContain(fmt3.ADAPTER_TEXTE.keineHandlung);
   });
 
-  it('Prüfung nach FMT 3.0 ist vorn: erster Reiter, offen beim Start, Stand je Teilgruppe im Kopf des Plans mit Sprung', async () => {
+  it('Prüfung ist vorn: erster Reiter, offen beim Start, Stand je Teilgruppe im Kopf des Plans mit Sprung', async () => {
     const { DifferentiationPage, standJeTeilgruppe } = await import('../src/pages/DifferentiationPage.js');
     const { ACTIVE_PLANNER_DRAFT_KEY } = await import('../src/planner/scenarioStorage.js');
     window.sessionStorage.setItem(
@@ -497,15 +497,15 @@ describe('Differenzierungsseite mit FMT 3.0', () => {
       </Fmt3Provider>
     );
     const reiter = screen.getAllByRole('tab');
-    expect(reiter[0].textContent).toMatch(/^Prüfung nach FMT 3\.0/);
+    expect(reiter[0].textContent).toMatch(/^Prüfung/);
     expect(reiter[0].getAttribute('aria-selected')).toBe('true');
-    const bereich = screen.getByRole('region', { name: 'Prüfung der Anpassungen nach FMT 3.0' });
+    const bereich = screen.getByRole('region', { name: 'Prüfung der Anpassungen' });
     const karten = within(bereich).getAllByRole('article');
     expect(karten.length).toBeGreaterThan(0);
     // Die übrigen Reiter bleiben
     for (const n of [/1\. Basis für alle/, /2\. Zielkonflikte/, /3\. Nach Teilgruppe/, /4\. Nach Phase/, /Gesamtansicht/]) expect(screen.getByRole('tab', { name: n })).toBeTruthy();
 
-    const kurz = screen.getByRole('region', { name: 'Stand nach FMT 3.0 je Teilgruppe' });
+    const kurz = screen.getByRole('region', { name: 'Stand je Teilgruppe' });
     const zeilen = within(kurz).getAllByRole('listitem');
     // Je Teilgruppe eine Zeile, der Stand in den Worten der Karten
     const labels = [...new Set(karten.map((k) => k.getAttribute('aria-label')!.split(', ')[0]))];
@@ -522,7 +522,7 @@ describe('Differenzierungsseite mit FMT 3.0', () => {
 
     // Sprung aus der Gesamtansicht und aus einem anderen Reiter
     fireEvent.click(screen.getByRole('tab', { name: /2\. Zielkonflikte/ }));
-    expect(screen.queryByRole('region', { name: 'Prüfung der Anpassungen nach FMT 3.0' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Prüfung der Anpassungen' })).toBeNull();
     fireEvent.click(within(zeilen[0]).getByRole('button', { name: /Befunde ansehen/ }));
     expect(screen.getAllByRole('tab')[0].getAttribute('aria-selected')).toBe('true');
     const ziel = document.activeElement as HTMLElement;
@@ -542,7 +542,7 @@ describe('Differenzierungsseite mit FMT 3.0', () => {
     );
     oeffneSzenarioPruefung();
     expect(screen.getAllByRole('tab')[0].getAttribute('aria-selected')).toBe('true');
-    const kurz = screen.getByRole('region', { name: 'Stand nach FMT 3.0 je Teilgruppe' });
+    const kurz = screen.getByRole('region', { name: 'Stand je Teilgruppe' });
     expect(kurz.textContent).toContain('Noch keine Prüfung');
     expect(kurz.textContent).toContain(OHNE_PLAN_3);
     expect(kurz.textContent).toMatch(/DaZ/);
@@ -554,7 +554,7 @@ describe('Differenzierungsseite mit FMT 3.0', () => {
     await renderDiff('/differenzierung');
     fireEvent.change(document.getElementById('diff-scenario-input')!, { target: { value: 'Mathematik Klasse 7, Gruppenpuzzle zu Brüchen' } });
     fireEvent.change(document.getElementById('diff-groups-input')!, { target: { value: '' } });
-    const bereich = await screen.findByRole('region', { name: 'Prüfung der Anpassungen nach FMT 3.0' });
+    const bereich = await screen.findByRole('region', { name: 'Prüfung der Anpassungen' });
     expect(within(bereich).getByRole('status').textContent).toBe(STANDARDGRUPPEN_3);
     expect(within(bereich).queryAllByRole('article')).toEqual([]);
   });

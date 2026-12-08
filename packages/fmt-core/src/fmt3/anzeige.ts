@@ -212,7 +212,7 @@ export function wertKlartext(
   if (hat(w, 'granularitaet') && typeof w.granularitaet === 'string') {
     const g = GRANULARITAET_KLARTEXT[w.granularitaet] ?? w.granularitaet;
     const r = typeof w.reichweite_2_1 === 'string' ? data.altwerte.reichweite?.werte[w.reichweite_2_1] ?? w.reichweite_2_1 : null;
-    return r && !optionen.endnutzer ? `${g} (Reichweite in FMT 2.1: ${r})` : g;
+    return r && !optionen.endnutzer ? `${g} (Reichweite des Bausteins: ${r})` : g;
   }
   // F47 Klassifikation mit Altwert aus 2.1.
   if (hat(w, 'vokabular', 'wert_2_1') && typeof w.vokabular === 'string' && typeof w.wert_2_1 === 'string') {
@@ -220,7 +220,7 @@ export function wertKlartext(
     const name = schema?.titel ?? data.vokabulare.find((v) => v.id === w.vokabular)?.label_de ?? w.vokabular;
     const wert = schema?.werte[w.wert_2_1] ?? w.wert_2_1;
     // Endnutzer brauchen die Herkunft nicht (Jan, 2026-12-03); sie steht in den Angaben zur Kuration.
-    return optionen.endnutzer ? `${name}: ${wert}` : `${name} (Altwert aus FMT 2.1): ${wert}`;
+    return optionen.endnutzer ? `${name}: ${wert}` : `${name} (Klassifikation des Bausteins): ${wert}`;
   }
   return zusammengesetzt32(w, data) ?? kurzform(w, data);
 }
@@ -234,7 +234,7 @@ const KRAFT: Record<string, string> = { hart: 'hart', weich: 'weich' };
 export const kraftKlartext = (kraft: string): string => (Object.hasOwn(KRAFT, kraft) ? (KRAFT as Record<string, string>)[kraft] : kraft);
 
 const STATUS: Record<AussageStatus, string> = {
-  migriert: 'aus FMT 2.1 übernommen',
+  migriert: 'aus dem Baustein übernommen',
   korrigiert: 'korrigiert (Datenkorrektur)',
   abgeleitet: 'abgeleitet',
   'setzung (Pilot)': 'Setzung (Pilot)',

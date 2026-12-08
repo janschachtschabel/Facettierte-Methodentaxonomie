@@ -175,14 +175,14 @@ function formatTechSummary(maxTechnik: string, ohneInternet: boolean, ohneKI: bo
 
 /** FMT 3.0 prüft nur ausdrücklich genannte Teilgruppen (E10), nie die drei Standardgruppen. */
 export const STANDARDGRUPPEN_3 =
-  'Keine Teilgruppe ausdrücklich genannt. Die drei Standardgruppen oben sind ein Vorschlag der App; FMT 3.0 prüft nur Teilgruppen, die du nennst (mit Anzahl und Bedarf).';
+  'Keine Teilgruppe ausdrücklich genannt. Die drei Standardgruppen oben sind ein Vorschlag der App; geprüft werden nur Teilgruppen, die du nennst (mit Anzahl und Bedarf).';
 
 /** Ohne Ablauf mit Methoden gibt es nichts, was FMT 3.0 je Teilgruppe prüfen könnte. */
-export const OHNE_PLAN_3 = 'Die Prüfung nach FMT 3.0 braucht einen Ablauf mit Methoden je Phase.';
+export const OHNE_PLAN_3 = 'Die Prüfung braucht einen Ablauf mit Methoden je Phase.';
 
 /** Einordnung der Prozentwerte: einmal je Abschnitt und im Export. */
 export const MATRIX_HINWEIS =
-  'Die Prozentwerte stammen aus der Differenzierungsmatrix der Version 2. Sie sind keine geprüfte Eignung.';
+  'Die Prozentwerte stammen aus der Differenzierungsmatrix. Sie sind keine geprüfte Eignung.';
 
 /** Erklärtext der Marke „Matrixwert“ (Info-Knopf). */
 export const MATRIX_TITEL =
@@ -191,7 +191,7 @@ export const MATRIX_TITEL =
 /** Wortlaut des Stands einer Teilgruppe in einer Phase, wie ihn die Karte der 3.0-Prüfung nennt. */
 export function standWort(t: fmt3.TeilgruppenPruefung): string {
   if (t.anzeige && t.ergebnis) return t.ergebnis.stand;
-  return t.status === 'ausserhalb' ? 'außerhalb der 3.0-Prüfung' : t.status === 'keine_anpassung' ? 'keine Anpassung vorgeschlagen' : 'nicht prüfbar';
+  return t.status === 'ausserhalb' ? 'außerhalb der Prüfung' : t.status === 'keine_anpassung' ? 'keine Anpassung vorgeschlagen' : 'nicht prüfbar';
 }
 
 export interface StandJeTeilgruppe {
@@ -234,7 +234,7 @@ function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string, 
     lines.push('## Ausgangsszenario', scenarioText.trim(), '');
   }
   if (pruefung3 && pruefung3.teilgruppen.length) {
-    lines.push('## Prüfung nach FMT 3.0 je Teilgruppe');
+    lines.push('## Prüfung je Teilgruppe');
     for (const g of standJeTeilgruppe(pruefung3)) {
       lines.push(`- **${g.groupLabel}:** ${g.staende.map((st) => `${st.wort} (${st.phasen} ${st.phasen === 1 ? 'Phase' : 'Phasen'})`).join(', ')}`);
     }
@@ -269,7 +269,7 @@ function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string, 
   for (const p of res.phasenAnpassungen) {
     lines.push(`### ${p.orderLabel}. ${p.phaseLabel}${p.durationMin ? ` (${p.durationMin} min)` : ''}${p.bausteinName ? ` – ${p.bausteinName}` : ''}`);
     if (p.passendeFmtMethoden.length) {
-      lines.push(`- **Methoden mit dieser Lernfunktion (Version 2, ungeprüft):** ${p.passendeFmtMethoden.map((m) => `${m.name} (${m.dauerMin}–${m.dauerMax} min${m.evidenzgrad ? `, Grad ${m.evidenzgrad}` : ''})`).join(' · ')}`);
+      lines.push(`- **Methoden mit dieser Lernfunktion (ungeprüft):** ${p.passendeFmtMethoden.map((m) => `${m.name} (${m.dauerMin}–${m.dauerMax} min${m.evidenzgrad ? `, Grad ${m.evidenzgrad}` : ''})`).join(' · ')}`);
     }
     for (const ti of p.teilgruppenImpulse) {
       const hilfen = ti.hilfen.length ? ` Hilfen: ${ti.hilfen.map((h) => `${h.name} (entfällt: ${h.abbau})`).join('; ')}.` : '';
@@ -294,7 +294,7 @@ function buildMarkdownChecklist(res: AdaptScenarioResult, scenarioText: string, 
 
 /**
  * Bisherige Funktion der Seite „Differenzierung“: ein Unterrichtsszenario (Freitext, gespeichert oder live aus dem
- * Baukasten) mit Teilgruppen prüfen, Anpassungsplan je Teilgruppe und Phase, Prüfung nach FMT 3.0, Checkliste/PDF/JSON.
+ * Baukasten) mit Teilgruppen prüfen, Anpassungsplan je Teilgruppe und Phase, Prüfung, Checkliste/PDF/JSON.
  * Steht auf der Seite „Binnendifferenzierungsmatrix“ hinter dem Aufklapper „Szenario prüfen (bisherige Funktion)“,
  * solange der Baukasten nicht alles davon gleichwertig kann (Freitext ohne Ablauf, max. Vorbereitung, Exporte).
  */
@@ -643,7 +643,7 @@ export function SzenarioPruefung() {
     <div className="diff-seite mx-alt">
       <p className="diff-einleitung">
         Lege für einen Unterrichtsentwurf oder dein Szenario aus dem Baukasten die Teilgruppen fest und bekomme je Teilgruppe
-        und Phase Hinweise aus der Differenzierungsmatrix der Version 2. Die Prüfung nach FMT 3.0 sagt dazu je Teilgruppe,
+        und Phase Hinweise aus der Differenzierungsmatrix. Die Prüfung sagt dazu je Teilgruppe,
         ob eine Anpassung geprüft, zu klären oder nicht gedeckt ist, und nennt die Gründe.
       </p>
 
@@ -923,12 +923,12 @@ export function SzenarioPruefung() {
           </div>
 
           {teilgruppen3 && (
-            <div className="diff-fmt3-stand" data-fmt3-bereich="stand-kurz" role="region" aria-label="Stand nach FMT 3.0 je Teilgruppe">
-              <h3 className="diff-fmt3-stand-titel">Prüfung nach FMT 3.0 je Teilgruppe</h3>
+            <div className="diff-fmt3-stand" data-fmt3-bereich="stand-kurz" role="region" aria-label="Stand je Teilgruppe">
+              <h3 className="diff-fmt3-stand-titel">Prüfung je Teilgruppe</h3>
               {staende3.length === 0 ? (
                 <p className="diff-fmt3-stand-leer">
                   {teilgruppen3.hinweis ? (
-                    'Keine Teilgruppe ausdrücklich genannt; FMT 3.0 prüft nur Teilgruppen mit Anzahl und Bedarf.'
+                    'Keine Teilgruppe ausdrücklich genannt; geprüft werden nur Teilgruppen mit Anzahl und Bedarf.'
                   ) : (
                     <>
                       <strong>Noch keine Prüfung</strong> für {result.teilgruppen.map((tg) => tg.label).join(', ')}: {OHNE_PLAN_3}{' '}
@@ -997,7 +997,7 @@ export function SzenarioPruefung() {
                 className={`diff-tab ${activeTab === 'fmt3' ? 'is-active' : ''}`}
                 onClick={() => setActiveTab('fmt3')}
               >
-                Prüfung nach FMT 3.0{staende3.length ? ` (${staende3.length})` : ''}
+                Prüfung{staende3.length ? ` (${staende3.length})` : ''}
               </button>
             )}
             <button
@@ -1063,7 +1063,7 @@ export function SzenarioPruefung() {
             aria-labelledby={`diff-tab-${activeTab}`}
             style={{ display: 'flex', flexDirection: 'column', gap: 26 }}
           >
-            {/* Prüfung nach FMT 3.0 je Teilgruppe (D7) */}
+            {/* Prüfung je Teilgruppe (D7) */}
             {teilgruppen3 && showSection('fmt3') && (
               <Fmt3Teilgruppen
                 pruefung={teilgruppen3.pruefung}
@@ -1311,7 +1311,7 @@ export function SzenarioPruefung() {
                       {p.passendeFmtMethoden.length > 0 && (
                         <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', alignItems: 'center', fontSize: 13 }}>
                           <span className="muted" style={{ fontWeight: 600, display: 'inline-flex', alignItems: 'center' }}>
-                            Methoden mit dieser Lernfunktion (Version 2, ungeprüft)
+                            Methoden mit dieser Lernfunktion (ungeprüft)
                             <InfoKnopf thema={`Methoden für ${p.phaseLabel}`}>
                               {p.passendeFmtMethoden.map((m) => `${m.name}: ${m.grund}`).join(' · ')}
                             </InfoKnopf>

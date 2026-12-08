@@ -64,8 +64,8 @@ export const VORSCHLAG_FELDER: Record<string, { label: string; schema?: string; 
   schriftbedarf_vorschlag: { label: 'Schriftbedarf', schema: 'schriftbedarf', bestand: 'schriftbedarf', pruef: 'schrift_pruefstatus' },
   termineMin_vorschlag: { label: 'Mindestzahl der Termine', bestand: 'termineMin', pruef: 'termine_pruefstatus' },
   fach_ungeeignet_vorschlag: { label: 'Fachausschluss (Hinweis)', schema: 'fachbereich' },
-  stufe_ungeeignet_alt: { label: 'Stufenausschluss (Altwert)', schema: 'bildungsstufe' },
-  vorwissen_alt: { label: 'Vorwissen (Altwert)', schema: 'vorwissen' },
+  stufe_ungeeignet_alt: { label: 'Stufenausschluss (Baustein)', schema: 'bildungsstufe' },
+  vorwissen_alt: { label: 'Vorwissen (Baustein)', schema: 'vorwissen' },
   fachausstattung_art: { label: 'Art der Fachausstattung', schema: 'fachausstattungart', pruef: 'fachausstattung_pruefstatus' }
 };
 
@@ -220,7 +220,7 @@ export function vergleichGruppen(ma: Pick<Methode, 'merkmale'>, mb: Pick<Methode
       const w = a.wert as { vokabular?: string };
       const text = fmt3.wertKlartext(a, data);
       const i = text.indexOf('): ');
-      const name = i > 0 ? text.slice(0, text.indexOf(' (Altwert')) : w.vokabular ?? 'Klassifikation';
+      const name = i > 0 ? text.slice(0, text.indexOf(' (Klassifikation des Bausteins')) : w.vokabular ?? 'Klassifikation';
       const wert = i > 0 ? text.slice(i + 3) : text;
       if (!je.has(name)) je.set(name, []);
       je.get(name)!.push(wert);
@@ -232,7 +232,7 @@ export function vergleichGruppen(ma: Pick<Methode, 'merkmale'>, mb: Pick<Methode
   const namen = [...new Set([...aa.keys(), ...ab.keys()])];
   gruppen.push({
     sicht: 'altwerte',
-    label: 'Klassifikation (Altwerte aus FMT 2.1, F47)',
+    label: 'Klassifikation des Bausteins',
     w: [],
     zeilen: namen.map((n) => {
       const a = aa.get(n) ?? [];

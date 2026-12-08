@@ -2939,17 +2939,17 @@ export function PlannerPage() {
                           Katalogangaben ungeprüft ·{' '}
                           {klassen.haeufigste
                             ? klassen.alleGleich
-                              ? `Prüfung nach FMT 3.0 für alle Methoden: „${klassenLabel(klassen.haeufigste)}“`
-                              : `Prüfung nach FMT 3.0 für die meisten Methoden: „${klassenLabel(klassen.haeufigste)}“; Abweichungen stehen am Block`
+                              ? `Prüfung für alle Methoden: „${klassenLabel(klassen.haeufigste)}“`
+                              : `Prüfung für die meisten Methoden: „${klassenLabel(klassen.haeufigste)}“; Abweichungen stehen am Block`
                             : 'keine Methode des Ablaufs ist in der Methodensuche'}
                           .
                         </span>
                       ) : fmt3Suche.art === 'leer' || fmt3Suche.art === 'rueckfrage' ? (
-                        <span>Prüfung nach FMT 3.0: wartet auf die Lernhandlung.</span>
+                        <span>Prüfung: wartet auf die Lernhandlung.</span>
                       ) : fmt3Suche.art === 'fehler' || fmt3Suche.art === 'eingabefehler' ? (
-                        <span>Prüfung nach FMT 3.0: gerade nicht erreichbar; der Ablauf bleibt ungeprüft.</span>
+                        <span>Prüfung: gerade nicht erreichbar; der Ablauf bleibt ungeprüft.</span>
                       ) : (
-                        <span role="status">Prüfung nach FMT 3.0 läuft …</span>
+                        <span role="status">Prüfung läuft …</span>
                       )
                     ) : null}
                   </div>
@@ -3063,7 +3063,7 @@ export function PlannerPage() {
                 </Abschnitt>
               )}
               {f3.fmt3 || f3.loading || f3.error ? (
-                <Abschnitt titel="Prüfung nach FMT 3.0 für alle Methoden" zusatz="Zusageklassen, offene Punkte, Zusagegrenzen">
+                <Abschnitt titel="Prüfung für alle Methoden" zusatz="Zusageklassen, offene Punkte, Zusagegrenzen">
                   {hasFlow && <Fmt3AblaufHinweis />}
                   <Fmt3BaukastenPruefung
                     zustand={fmt3Suche}
@@ -3359,7 +3359,7 @@ export function PlannerPage() {
                     </div>
                   </section>
 
-                  <Abschnitt titel="Begründungen und Belege je Teilgruppe" zusatz="Was die Gruppen noch nicht können, Hilfen mit Abbau, Belege, Prüfung nach FMT 3.0">
+                  <Abschnitt titel="Begründungen und Belege je Teilgruppe" zusatz="Was die Gruppen noch nicht können, Hilfen mit Abbau, Belege, Prüfung">
                     <TeilgruppenEntscheidung
                       subgroups={subgroups}
                       onGroupChange={updateGroup}
@@ -3379,7 +3379,7 @@ export function PlannerPage() {
                         phaseLabel={phaseLabelIn(scenarioRows)}
                         hinweis={
                           adjustmentStale
-                            ? 'Teilgruppen, Ablauf oder Rahmen haben sich geändert. Nach „Erneut prüfen“ steht hier die Prüfung nach FMT 3.0.'
+                            ? 'Teilgruppen, Ablauf oder Rahmen haben sich geändert. Nach „Erneut prüfen“ steht hier die Prüfung.'
                             : undefined
                         }
                       />

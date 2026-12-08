@@ -50,7 +50,7 @@ export function Fmt3Uebertragung({ abbildung, kompakt, knapp }: { abbildung: Fmt
   const { uebertragen, nichtTeil } = abbildung;
   const textHinweis = 'Aus der Beschreibung liest die Prüfung nichts ab; sie ordnet mit dem Text nur Methoden gleicher Klasse (Textnähe).';
   const liste = (
-    <ul className="fmt3-bk-liste" aria-label="Nicht Teil der 3.0-Prüfung">
+    <ul className="fmt3-bk-liste" aria-label="Nicht Teil der Prüfung">
       {nichtTeil.map((n, i) => (
         <li key={`${n.feld}-${i}`}>
           {n.feld}: <span className="muted">{n.grund}</span>
@@ -61,7 +61,7 @@ export function Fmt3Uebertragung({ abbildung, kompakt, knapp }: { abbildung: Fmt
   return (
     <div className="fmt3-bk-uebertragung" data-fmt3-bereich="uebertragung">
       <p className="fmt3-bk-zeile">
-        <strong>In die Prüfung nach FMT 3.0 gehen ein:</strong>
+        <strong>In die Prüfung gehen ein:</strong>
         {knapp ? <InfoKnopf thema="Was in die Prüfung eingeht">{textHinweis}</InfoKnopf> : null}{' '}
         {uebertragen.length ? (
           <span>{uebertragen.map((u) => `${u.feld}: ${u.klartext}`).join(' · ')}</span>
@@ -72,16 +72,16 @@ export function Fmt3Uebertragung({ abbildung, kompakt, knapp }: { abbildung: Fmt
       {nichtTeil.length > 0 &&
         (knapp ? (
           <details className="fmt3-bk-nichtteil">
-            <summary>Nicht Teil der 3.0-Prüfung ({nichtTeil.length})</summary>
+            <summary>Nicht Teil der Prüfung ({nichtTeil.length})</summary>
             {liste}
           </details>
         ) : kompakt ? (
           <p className="fmt3-bk-zeile muted">
-            <strong>Nicht Teil der 3.0-Prüfung:</strong> {nichtTeil.map((n) => n.feld).join(' · ')}
+            <strong>Nicht Teil der Prüfung:</strong> {nichtTeil.map((n) => n.feld).join(' · ')}
           </p>
         ) : (
           <div className="fmt3-bk-zeile">
-            <strong>Nicht Teil der 3.0-Prüfung:</strong>
+            <strong>Nicht Teil der Prüfung:</strong>
             {liste}
           </div>
         ))}
@@ -98,7 +98,7 @@ const JANEIN = [
 
 /**
  * Schritt 1: „Was sollen die Lernenden selbst tun?“ (Lernhandlung aus dem Vokabular actions, nichts vorausgewählt) und
- * die Angaben, die nur die Prüfung nach FMT 3.0 braucht. Ohne 3.0-Daten erscheint nichts.
+ * die Angaben, die nur die Prüfung braucht. Ohne 3.0-Daten erscheint nichts.
  */
 export function Fmt3Schritt1({
   werte,
@@ -137,14 +137,14 @@ export function Fmt3Schritt1({
     <fieldset className="fmt3-bk-schritt1" data-fmt3-bereich="lernhandlung">
       <legend>Was sollen die Lernenden selbst tun?</legend>
       <p className="muted fmt3-bk-klein" style={{ margin: '0 0 8px' }}>
-        Einzige Pflichtangabe für die Prüfung nach FMT 3.0.
+        Einzige Pflichtangabe für die Prüfung.
       </p>
       <div className="fmt3-bk-felder">
         <div className="fmt3-bk-feld">
           <span className="fmt3-bk-feldkopf">
             <label htmlFor={FELD.handlung}>Lernhandlung</label>
             <InfoKnopf thema="Lernhandlung">
-              Die Lernhandlung ist die Grundlage der Prüfung nach FMT 3.0. Sie wird nie aus deiner Beschreibung abgeleitet; ohne sie prüft die
+              Die Lernhandlung ist die Grundlage der Prüfung. Sie wird nie aus deiner Beschreibung abgeleitet; ohne sie prüft die
               Methodensuche keine Methode, sondern fragt nach.
             </InfoKnopf>
           </span>
@@ -182,7 +182,7 @@ export function Fmt3Schritt1({
       )}
 
       <details className="fmt3-bk-mehr" open={nPruef > 0 || undefined}>
-        <summary>Weitere Angaben für die Prüfung nach FMT 3.0 (freiwillig{nPruef ? `, ${nPruef} angegeben` : ''})</summary>
+        <summary>Weitere Angaben für die Prüfung (freiwillig{nPruef ? `, ${nPruef} angegeben` : ''})</summary>
         <div className="fmt3-bk-felder">
           <label className="fmt3-bk-feld">
             Klassenstufe oder Bildungsbereich
@@ -196,7 +196,7 @@ export function Fmt3Schritt1({
             </select>
           </label>
           <label className="fmt3-bk-feld">
-            Vorwissen (FMT 3.0)
+            Vorwissen (für die Prüfung)
             <select id={FELD.vorwissen} value={p.vorwissen ?? ''} onChange={(e) => setPruef('vorwissen', e.target.value)}>
               <option value="">nicht angegeben</option>
               {Object.keys(VORWISSEN_3).map((w) => (
@@ -257,8 +257,8 @@ export function Fmt3Schritt1({
         <p className="muted fmt3-bk-klein" style={{ margin: '6px 0 0' }}>
           Leer heißt: nicht angegeben.
           <InfoKnopf thema="Weitere Angaben">
-            Diese Felder gibt es, weil die Skalen aus FMT 2.x (etwa Vorwissen gering, mittel, hoch) nicht eindeutig auf den Eingabevertrag 3.0
-            passen.
+            Diese Felder gibt es, weil die Skalen der Planung (etwa Vorwissen gering, mittel, hoch) nicht eindeutig auf die Angaben der
+            Prüfung passen.
           </InfoKnopf>
         </p>
       </details>
@@ -295,16 +295,16 @@ export function Fmt3KlassenEtikett({ zustand, kennung }: { zustand: SucheZustand
       schluessel = klassenSchluessel(e.klasse);
     } else {
       text = 'nicht in der Methodensuche';
-      titel = 'Für diese Methode gibt es keine operative Variante im Katalog 3.0.';
+      titel = 'Für diese Methode gibt es keine operative Variante im Katalog.';
     }
   } else if (zustand.art === 'leer' || zustand.art === 'rueckfrage') {
-    text = 'ohne Prüfung, Lernhandlung fehlt';
+    text = 'Lernhandlung fehlt';
   } else if (zustand.art === 'laedt') {
     text = 'Prüfung läuft';
   } else return null;
   return (
     <span className={`fmt3-bk-etikett fmt3-klasse-${schluessel}`} data-fmt3-bereich="etikett" title={titel}>
-      FMT 3.0: {text}
+      Prüfung: {text}
     </span>
   );
 }
@@ -443,7 +443,7 @@ export function EintragKarte({
 const SCHRITT = 10;
 
 /**
- * Schritt 2: „Prüfung nach FMT 3.0“. Zeigt den Zustand der Methodensuche für die Angaben aus Schritt 1. Ohne
+ * Schritt 2: „Prüfung“. Zeigt den Zustand der Methodensuche für die Angaben aus Schritt 1. Ohne
  * Lernhandlung steht die Rückfrage der Suche da, keine Liste.
  */
 export function Fmt3BaukastenPruefung({
@@ -464,8 +464,8 @@ export function Fmt3BaukastenPruefung({
     if (zustand.art === 'aus') return null;
     return (
       <section className="card fmt3-bk-pruefung" data-fmt3-bereich="pruefung">
-        <h3>Prüfung nach FMT 3.0</h3>
-        <p role={error ? 'alert' : 'status'}>{error ?? (loading ? 'Die FMT-3.0-Daten werden geladen …' : 'Die FMT-3.0-Daten fehlen.')}</p>
+        <h3>Prüfung</h3>
+        <p role={error ? 'alert' : 'status'}>{error ?? (loading ? 'Die Prüfdaten werden geladen …' : 'Die Prüfdaten fehlen.')}</p>
       </section>
     );
   }
@@ -592,7 +592,7 @@ export function Fmt3BaukastenPruefung({
                     <EintragKarte key={g.methodId} e={e} ui={ui} name={name} angabeText={angabeText} onSprung={onSprung} offen verletzt={a.vorlaeufig_verletzt?.[e.variant_id]} />
                   ) : (
                     <p key={g.methodId} className="fmt3-bk-eintrag">
-                      <span data-katalogtext>{g.methodName}</span>: nicht in der Methodensuche (keine operative Variante im Katalog 3.0).
+                      <span data-katalogtext>{g.methodName}</span>: nicht in der Methodensuche (keine operative Variante im Katalog).
                     </p>
                   )
                 )}
@@ -622,7 +622,7 @@ export function Fmt3BaukastenPruefung({
 
   return (
     <section className="card fmt3-bk-pruefung" data-fmt3-bereich="pruefung" aria-labelledby="fmt3-bk-pruefung-titel">
-      <h3 id="fmt3-bk-pruefung-titel">Prüfung nach FMT 3.0</h3>
+      <h3 id="fmt3-bk-pruefung-titel">Prüfung</h3>
       <p className="muted fmt3-bk-klein" style={{ marginTop: 0 }}>
         {zusagegrenzen(ui).profil} für deine Angaben unter „Vorhaben“, gegen die ungeprüften Katalogangaben. Der Ablauf unten bleibt
         davon unberührt.
@@ -640,7 +640,7 @@ const ART_LABEL: Record<string, string> = { zugang: 'Zugang', unterstuetzung: 'U
 const ZIELWIRKUNG: Record<string, string> = { erhalten: 'erhalten', verändert: 'verändert', unbekannt: 'unbekannt' };
 export const DIFF_GRENZE =
   'Keine Eignung für einzelne Lernende. Zielerhaltung und Durchführbarkeit werden geprüft; fachliche Eignung gilt nur mit geprüftem Beleg.';
-const E50_TEXT = 'Reihenfolge der Anpassungen (E50): Zugang → Unterstützung → Rolle → Methodenwechsel';
+const E50_TEXT = 'Reihenfolge der Anpassungen: Zugang → Unterstützung → Rolle → Methodenwechsel';
 
 export function TeilgruppenKarte({ t, ui, phase }: { t: fmt3.TeilgruppenPruefung; ui: Ui; phase: string }) {
   const kopf = (
@@ -652,7 +652,7 @@ export function TeilgruppenKarte({ t, ui, phase }: { t: fmt3.TeilgruppenPruefung
         <span className={`fmt3-bk-klasse fmt3-klasse-${klassenSchluessel(t.ergebnis?.stand ?? 'offen')}`}>{t.ergebnis?.stand}</span>
       ) : (
         <span className="fmt3-bk-klasse fmt3-klasse-offen">
-          {t.status === 'ausserhalb' ? 'außerhalb der 3.0-Prüfung' : t.status === 'keine_anpassung' ? 'keine Anpassung vorgeschlagen' : 'nicht prüfbar'}
+          {t.status === 'ausserhalb' ? 'außerhalb der Prüfung' : t.status === 'keine_anpassung' ? 'keine Anpassung vorgeschlagen' : 'nicht prüfbar'}
         </span>
       )}
     </div>
@@ -701,8 +701,8 @@ export function TeilgruppenKarte({ t, ui, phase }: { t: fmt3.TeilgruppenPruefung
             ))}
           </ul>
         </section>
-        <section aria-label="Zielwirkung (F50)">
-          <strong className="fmt3-bk-unter">2 Zielwirkung (F50)</strong>
+        <section aria-label="Zielwirkung">
+          <strong className="fmt3-bk-unter">2 Zielwirkung</strong>
           <ol className="fmt3-bk-liste fmt3-bk-e50">
             {anpassungen.map((x) => {
               const bef = r.anpassungen[x.id];
@@ -772,10 +772,10 @@ export function Fmt3Teilgruppen({
   const ui = b.uiTexte;
   return (
     <section className="card fmt3-bk-pruefung" data-fmt3-bereich="teilgruppen" aria-labelledby="fmt3-bk-tg-titel">
-      <h3 id="fmt3-bk-tg-titel">Prüfung der Anpassungen nach FMT 3.0</h3>
+      <h3 id="fmt3-bk-tg-titel">Prüfung der Anpassungen</h3>
       <p className="muted fmt3-bk-klein" style={{ marginTop: 0 }}>
         Je Phase und Teilgruppe drei getrennte Befunde: Ist der Bedarf gedeckt, bleibt die verlangte Tätigkeit erhalten
-        (Zielwirkung F50), gibt es Ressourcenkonflikte. {E50_TEXT}.
+        (Zielwirkung), gibt es Ressourcenkonflikte. {E50_TEXT}.
       </p>
       {!pruefung || pruefung.teilgruppen.length === 0 ? (
         <p role="status">{hinweis ?? 'Noch keine Prüfung: Lege Teilgruppen an und lass das Vorgehen anpassen.'}</p>
@@ -784,7 +784,7 @@ export function Fmt3Teilgruppen({
           <p className="fmt3-bk-zeile">
             <strong>{pruefung.zusammenfassung.teilgruppen} Prüfungen:</strong> {pruefung.zusammenfassung.geprueft} geprüft (davon{' '}
             {pruefung.zusammenfassung.zuKlaeren} zu klären, {pruefung.zusammenfassung.nichtGedeckt} nicht gedeckt,{' '}
-            {pruefung.zusammenfassung.gestuetzt} gestützt) · {pruefung.zusammenfassung.ausserhalb} außerhalb der 3.0-Prüfung ·{' '}
+            {pruefung.zusammenfassung.gestuetzt} gestützt) · {pruefung.zusammenfassung.ausserhalb} außerhalb der Prüfung ·{' '}
             {pruefung.zusammenfassung.keineAnpassung} ohne Anpassung · {pruefung.zusammenfassung.nichtPruefbar} nicht prüfbar
           </p>
           <div className="fmt3-bk-eintraege">

@@ -1,14 +1,12 @@
 import { fmt3 } from '@fmt/core';
 import type { Fmt3ContextValue } from '../../data/Fmt3Context.js';
 import { EvidenceBadge } from '../EvidenceBadge.js';
-import { lernhandlungText, richtungKlartext, sichtenDerMethode, vorschlagZeilen, wFragen, type SichtAnsicht } from './fmt3Ansicht.js';
+import { lernhandlungText, richtungKlartext, vorschlagZeilen } from './fmt3Ansicht.js';
 import '../../styles/fmt3-anzeige.css';
 
 type Bundle = fmt3.Fmt3Bundle;
 type Methode = fmt3.Methode3Anzeige;
 
-/** Leerer Zustand einer Sicht: ehrlich benannt, nicht ausgeblendet (zeigt den Kurationsbedarf). */
-export const SICHT_OHNE_AUSSAGE = 'Für diese Sicht gibt es an der Methode noch keine Aussage.';
 
 /** Hinweis, solange das 3.0-Bündel lädt, fehlt oder die Methode dort nicht steht. */
 export function Fmt3Zustand({ state, methode }: { state: Pick<Fmt3ContextValue, 'loading' | 'error' | 'fmt3'>; methode?: Methode }) {
@@ -46,29 +44,6 @@ export function Fmt3Stand({ methode, data }: { methode: Methode; data: Bundle })
   );
 }
 
-const ROLLE_KLASSE: Record<string, string> = {
-  bedingung: 'fmt3-rolle-bedingung',
-  angebot: 'fmt3-rolle-angebot',
-  interpretation: 'fmt3-rolle-interpretation',
-  hinweis: 'fmt3-rolle-hinweis'
-};
-
-/**
- * Eine Aussage für Nutzende: der gesetzte Wert und seine Rolle (bei einer Bedingung mit Kraft). Status, Prüfstand und
- * Herkunft gehören zur Kuration und stehen unten in „Angaben zur Kuration“ (Jan, 2026-12-03).
- */
-function AussageZeile({ a, data }: { a: fmt3.Aussage; data: Bundle }) {
-  return (
-    <li className="fmt3-aussage" data-aussage={a.merkmal}>
-      <span className="fmt3-wert">{fmt3.wertKlartext(a, data, { endnutzer: true })}</span>
-      <span className="fmt3-etiketten">
-        <span className={`fmt3-rolle ${ROLLE_KLASSE[a.rolle] ?? ''}`}>{fmt3.rolleKlartext(a.rolle)}</span>
-        {a.rolle === 'bedingung' && a.kraft && <span className="fmt3-tag">{fmt3.kraftKlartext(a.kraft)}</span>}
-      </span>
-    </li>
-  );
-}
-
 /** Herkunft jeder Aussage für die Kuration: Status, Prüfstand, Quelle und Hinweis. */
 export function HerkunftDerAussagen({ methode, data }: { methode: Methode; data: Bundle }) {
   const label = (id: string) => data.merkmale.find((m) => m.id === id)?.label_de ?? id;
@@ -77,7 +52,7 @@ export function HerkunftDerAussagen({ methode, data }: { methode: Methode; data:
       <table aria-label="Herkunft der Aussagen" className="fmt3-tabelle">
         <thead>
           <tr>
-            <th>Merkmal</th>
+            <th>Angabe</th>
             <th>Wert</th>
             <th>Status und Prüfstand</th>
             <th>Quelle und Hinweis</th>
@@ -87,7 +62,7 @@ export function HerkunftDerAussagen({ methode, data }: { methode: Methode; data:
           {methode.merkmale.map((a, i) => (
             <tr key={i} data-herkunft={a.merkmal}>
               <td className="fmt3-feld">
-                <span className="fmt3-kennung">{a.merkmal}</span> {label(a.merkmal)}
+                {label(a.merkmal)}
               </td>
               <td>{fmt3.wertKlartext(a, data)}</td>
               <td>
@@ -105,57 +80,6 @@ export function HerkunftDerAussagen({ methode, data }: { methode: Methode; data:
           ))}
         </tbody>
       </table>
-    </div>
-  );
-}
-
-function SichtKasten({ s, data }: { s: SichtAnsicht; data: Bundle }) {
-  const id = `sicht-${s.sicht}`;
-  return (
-    <div className="card fmt3-sicht" role="region" aria-label={s.label}>
-      <h3 id={id}>
-        <span>{s.label}</span>
-        <span className="fmt3-w"> {wFragen(s.w)}</span>
-      </h3>
-      {s.merkmale.length === 0 && !s.altwerte && <p className="muted fmt3-leer">{SICHT_OHNE_AUSSAGE}</p>}
-      {s.merkmale.map((m) => (
-        <div key={m.id} className="fmt3-merkmal" data-testid={`merkmal-${m.id}`}>
-          <div className="fmt3-merkmal-kopf">
-            <span className="fmt3-kennung">{m.id}</span> <span>{m.label}</span>
-          </div>
-          <ul className="fmt3-aussagen">
-            {m.aussagen.map((a, i) => (
-              <AussageZeile key={i} a={a} data={data} />
-            ))}
-          </ul>
-        </div>
-      ))}
-      {s.altwerte && (
-        <div className="fmt3-merkmal fmt3-nachrangig" data-testid={`merkmal-${s.altwerte.id}`}>
-          <div className="fmt3-merkmal-kopf">
-            <span className="fmt3-kennung">{s.altwerte.id}</span> <span>{s.altwerte.label}</span>
-            <div className="fmt3-altwert-titel">Weitere Einordnung</div>
-          </div>
-          <ul className="fmt3-aussagen fmt3-altwerte">
-            {s.altwerte.aussagen.map((a, i) => (
-              <li key={i} data-aussage={a.merkmal}>
-                {fmt3.wertKlartext(a, data, { endnutzer: true })}
-              </li>
-            ))}
-          </ul>
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** Hauptteil: die Aussagen der Methode nach den sechs Sichten. */
-export function MerkmaleNachSichten({ methode, data }: { methode: Methode; data: Bundle }) {
-  return (
-    <div className="fmt3-sichten">
-      {sichtenDerMethode(methode, data).map((s) => (
-        <SichtKasten key={s.sicht} s={s} data={data} />
-      ))}
     </div>
   );
 }

@@ -1,6 +1,6 @@
 /**
  * Seitenleiste der Arbeitsfläche (Paket 7) zur gewählten Phase: Ablauf der Methode Schritt für Schritt nach Rollen
- * (dazu, was aktive Teilgruppen anders tun), Prüfung nach FMT 3.0 für die Methode, Teilgruppen in dieser Phase mit
+ * (dazu, was aktive Teilgruppen anders tun), Prüfung für die Methode, Teilgruppen in dieser Phase mit
  * „Übernehmen“ und „Nicht übernehmen“, Material und der Weg zur Methodenseite, und „Methode tauschen“ mit nur den
  * Methoden, die in den Rahmen dieser Phase gehen.
  */
@@ -148,7 +148,7 @@ export function Seitenleiste({
               ))}
               {befund && b3 && (
                 <details className="bk-auf" style={{ marginTop: 'var(--s2)' }}>
-                  <summary>Befunde nach FMT 3.0</summary>
+                  <summary>Befunde der Prüfung</summary>
                   <div data-fmt3-bereich="teilgruppe-phase">
                     <TeilgruppenKarte t={befund} ui={b3.uiTexte} phase={`${row.orderLabel} · ${row.methodName}`} />
                   </div>
@@ -367,7 +367,7 @@ export function Seitenleiste({
 
       {b3 && (
         <section aria-labelledby="bk-seite-pruefung">
-          <h3 id="bk-seite-pruefung">Prüfung dieser Methode nach FMT 3.0</h3>
+          <h3 id="bk-seite-pruefung">Prüfung dieser Methode</h3>
           {pruefung3}
         </section>
       )}

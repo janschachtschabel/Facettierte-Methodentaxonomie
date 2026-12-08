@@ -10,7 +10,7 @@
  * - Nichts erfinden, nichts still reparieren: Werte außerhalb des Vertrags (keine ganze Zahl, außerhalb der Grenzen,
  *   unbekannter Begriff) werden nicht übertragen, sondern mit Grund genannt. Widersprechen sich zwei Felder, geht
  *   keines mit (Widerspruch).
- * - Was der Vertrag nicht kennt, wird nicht übertragen und als „nicht Teil der 3.0-Prüfung“ geführt.
+ * - Was der Vertrag nicht kennt, wird nicht übertragen und als „nicht Teil der Prüfung“ geführt.
  * Rein, ohne Zugriff auf React oder Netz.
  */
 import { RAUM_EIGENSCHAFT_KLARTEXT } from './rahmen.js';
@@ -64,7 +64,7 @@ export interface Fmt3Rahmen {
   sprachniveau?: string;
   /** Vorwissen (2.x: gering | mittel | hoch). */
   vorwissen?: string;
-  /** Angaben für die Prüfung nach FMT 3.0 (eigene Felder in Schritt 1). */
+  /** Angaben für die Prüfung (eigene Felder in Schritt 1). */
   pruef?: Fmt3Pruefangaben;
   /** Weitere gesetzte Felder ohne Gegenstück im Vertrag (Feldname, Wert). */
   sonstige?: Array<{ feld: string; wert: string }>;
@@ -101,7 +101,7 @@ export interface Fmt3Kontext {
   aktionen: ReadonlyMap<string, string>;
 }
 
-export const NICHT_TEIL = 'nicht Teil der 3.0-Prüfung';
+export const NICHT_TEIL = 'nicht Teil der Prüfung';
 const TEXT_MAX = 4000;
 
 /** Werte der Kategorie stufe in der Reihenfolge des Vertrags. */
@@ -344,7 +344,7 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
     else setze('stufe', p.stufe, 'Klassenstufe', stufeLabel(p.stufe!));
   } else if (gesetzt(r.bildungsstufe)) {
     if (bereich2x && STUFEN_3.includes(bereich2x)) setze('stufe', bereich2x, 'Bildungsstufe', stufeLabel(bereich2x));
-    else if (bereich2x) nicht('Bildungsstufe', 'für die 3.0-Prüfung fehlt die Klassenstufe; bitte unter „Klassenstufe“ angeben');
+    else if (bereich2x) nicht('Bildungsstufe', 'für die Prüfung fehlt die Klassenstufe; bitte unter „Klassenstufe“ angeben');
     else nicht('Bildungsstufe', NICHT_TEIL);
   }
 
@@ -354,7 +354,7 @@ export function abbildungFmt3(r: Fmt3Rahmen, k: Fmt3Kontext): Fmt3Abbildung {
     if (vorwissen !== undefined) setze('vorwissen', p.vorwissen, 'Vorwissen', vorwissen);
     else nicht('Vorwissen', 'unbekannter Wert; nicht übertragen');
   }
-  if (gesetzt(r.vorwissen)) nicht('Vorwissen (FMT 2.x)', 'andere Skala als in FMT 3.0; nicht übertragen, bitte unter „Vorwissen“ (3.0) angeben');
+  if (gesetzt(r.vorwissen)) nicht('Vorwissen (Planung)', 'andere Skala als in der Prüfung; nicht übertragen, bitte unter „Vorwissen (für die Prüfung)“ angeben');
 
   if (gesetzt(r.sprachniveau)) {
     const s = r.sprachniveau!.toUpperCase();

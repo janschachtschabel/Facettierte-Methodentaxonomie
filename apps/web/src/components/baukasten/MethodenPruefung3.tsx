@@ -1,5 +1,5 @@
 /**
- * Prüfung nach FMT 3.0 für die gewählte Methode in der Seitenleiste (Paket 7): Zusageklasse mit ihrer Erklärung,
+ * Prüfung für die gewählte Methode in der Seitenleiste (Paket 7): Zusageklasse mit ihrer Erklärung,
  * offene Punkte, eine Zusagegrenze in einem Satz; alles Weitere aufklappbar. Texte wörtlich aus ui_texte. Der Platz ist
  * reserviert, damit nichts springt, wenn die Prüfung nachlädt.
  */
@@ -32,7 +32,7 @@ export function MethodenPruefung3({
   if (zustand.art === 'liste') {
     const e = zustand.antwort.liste.find((x) => methodeVon(x.variant_id) === kennung);
     if (!e) {
-      inhalt = <p>Nicht in der Methodensuche: Für diese Methode gibt es keine operative Variante im Katalog 3.0.</p>;
+      inhalt = <p>Nicht in der Methodensuche: Für diese Methode gibt es keine operative Variante im Katalog.</p>;
     } else {
       const k = ui.klassen[e.klasse];
       const verletzt = zustand.antwort.vorlaeufig_verletzt?.[e.variant_id] ?? [];

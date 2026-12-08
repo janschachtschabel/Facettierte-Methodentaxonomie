@@ -101,19 +101,19 @@ describe('fmt3 Anzeige: wertKlartext', () => {
     expect(wertKlartext(a('F41', { ressource: 'geraet', je: 'gruppe' }), F3)).toBe('ein Gerät je Gruppe');
     expect(wertKlartext(a('F44', { bedingung: 'ki_nutzung', wert: true }), F3)).toBe('KI-Nutzung: ja');
     expect(wertKlartext(a('F44', { bedingung: 'ki_nutzung', wert: false }), F3)).toBe('KI-Nutzung: nein');
-    expect(wertKlartext(a('F46', { granularitaet: 'activity', reichweite_2_1: 'r2' }), F3)).toBe('Aktivität (Reichweite in FMT 2.1: Szenario)');
-    expect(wertKlartext(a('F46', { granularitaet: 'sequence', reichweite_2_1: 'r3' }), F3)).toBe('Sequenz (Reichweite in FMT 2.1: Ensemble / Reihe)');
-    expect(wertKlartext(a('F46', { granularitaet: 'programme', reichweite_2_1: 'r4' }), F3)).toBe('Programm (Reichweite in FMT 2.1: Modul / Kurs)');
+    expect(wertKlartext(a('F46', { granularitaet: 'activity', reichweite_2_1: 'r2' }), F3)).toBe('Aktivität (Reichweite des Bausteins: Szenario)');
+    expect(wertKlartext(a('F46', { granularitaet: 'sequence', reichweite_2_1: 'r3' }), F3)).toBe('Sequenz (Reichweite des Bausteins: Ensemble / Reihe)');
+    expect(wertKlartext(a('F46', { granularitaet: 'programme', reichweite_2_1: 'r4' }), F3)).toBe('Programm (Reichweite des Bausteins: Modul / Kurs)');
   });
 
   it('F47 Altwert aus FMT 2.1 mit Vokabularname und Klartext', () => {
     expect(wertKlartext(a('F47', { vokabular: 'legacy_learning_functions', wert_2_1: 'verstehen' }), F3)).toBe(
-      'Lernfunktion (Altwert aus FMT 2.1): Verstehen & Konzeptaufbau'
+      'Lernfunktion (Klassifikation des Bausteins): Verstehen & Konzeptaufbau'
     );
-    expect(wertKlartext(a('F47', { vokabular: 'icap', wert_2_1: 'konstruktiv' }), F3)).toBe('Engagementmodus (Altwert aus FMT 2.1): konstruktiv');
-    expect(wertKlartext(a('F47', { vokabular: 'world_reference', wert_2_1: 'gesellschaft' }), F3)).toBe('Weltbezug (Altwert aus FMT 2.1): Gesellschaft');
+    expect(wertKlartext(a('F47', { vokabular: 'icap', wert_2_1: 'konstruktiv' }), F3)).toBe('Engagementmodus (Klassifikation des Bausteins): konstruktiv');
+    expect(wertKlartext(a('F47', { vokabular: 'world_reference', wert_2_1: 'gesellschaft' }), F3)).toBe('Weltbezug (Klassifikation des Bausteins): Gesellschaft');
     expect(wertKlartext(a('F47', { vokabular: 'guidance_profile', wert_2_1: 'geleitet' }), F3)).toBe(
-      'Anleitungsgrad (Altwert aus FMT 2.1): geleitet-entdeckend'
+      'Anleitungsgrad (Klassifikation des Bausteins): geleitet-entdeckend'
     );
   });
 
@@ -174,7 +174,7 @@ describe('fmt3 Anzeige: Sichten und Klartexte', () => {
     expect(rolleKlartext('interpretation')).toBe('Interpretation');
     expect(rolleKlartext('hinweis')).toBe('Hinweis');
     expect(kraftKlartext('hart')).toBe('hart');
-    expect(statusKlartext('migriert')).toBe('aus FMT 2.1 übernommen');
+    expect(statusKlartext('migriert')).toBe('aus dem Baustein übernommen');
     expect(statusKlartext('korrigiert')).toBe('korrigiert (Datenkorrektur)');
     expect(statusKlartext('abgeleitet')).toBe('abgeleitet');
     expect(statusKlartext('setzung (Pilot)')).toBe('Setzung (Pilot)');

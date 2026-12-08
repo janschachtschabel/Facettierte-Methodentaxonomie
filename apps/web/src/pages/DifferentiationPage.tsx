@@ -34,7 +34,7 @@ export {
 } from '../components/matrix/SzenarioPruefung.js';
 
 /** Herkunft der Werte, einmal sichtbar auf der Seite. */
-export const MATRIXWERT_HERKUNFT = 'Die Werte stammen aus der Differenzierungsmatrix der Version 2; sie sind keine geprüfte Eignung.';
+export const MATRIXWERT_HERKUNFT = 'Die Werte stammen aus der Differenzierungsmatrix; sie sind keine geprüfte Eignung.';
 /** Was die Marke „Matrixwert“ bedeutet (Info-Knopf). */
 export const MATRIXWERT_INFO =
   'Summe der Matrixwerte (−2 bis +2) über die gewählten Lernvoraussetzungen, im Verhältnis zum Höchstwert: −100 % bis +100 %. Keine empirische Effektstärke.';
@@ -317,7 +317,7 @@ export function DifferentiationPage() {
           }}
         >
           <span className="mx-alt-titel">Szenario prüfen (bisherige Funktion)</span>
-          <span className="mx-alt-zusatz">Unterrichtsszenario mit Teilgruppen prüfen, Anpassungsplan je Phase, Prüfung nach FMT 3.0</span>
+          <span className="mx-alt-zusatz">Unterrichtsszenario mit Teilgruppen prüfen, Anpassungsplan je Phase, Prüfung</span>
         </summary>
         {altOffen && <SzenarioPruefung />}
       </details>

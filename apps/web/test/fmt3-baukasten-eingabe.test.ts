@@ -1,7 +1,7 @@
 /**
  * Abbildung der Baukasten-Rahmenbedingungen (Schritt 1) auf den Eingabevertrag FMT 3.0 (D8): nur ausdrücklich Genanntes,
  * nichts erfinden, keine Lernhandlung aus dem Freitext. Was der Vertrag nicht kennt, wird nicht übertragen und als
- * „nicht Teil der 3.0-Prüfung“ geführt; Widersprüche zwischen zwei Feldern werden genannt und nicht still aufgelöst.
+ * „nicht Teil der Prüfung“ geführt; Widersprüche zwischen zwei Feldern werden genannt und nicht still aufgelöst.
  * Jede erzeugte Eingabe muss die Prüfung des Vertrags bestehen (dieselbe Prüfung wie POST /api/search).
  */
 import { describe, it, expect } from 'vitest';
@@ -168,18 +168,18 @@ describe('abbildungFmt3: Rahmen aus Schritt 1', () => {
   it('Sprachniveau geht mit; Vorwissen aus FMT 2.x hat eine andere Skala und geht nicht mit', () => {
     const a = gueltig({ sprachniveau: 'b1', vorwissen: 'gering' });
     expect(a.eingabe.angaben).toEqual({ sprachniveau: 'B1' });
-    expect(a.nichtTeil.map((n) => n.feld)).toEqual(['Vorwissen (FMT 2.x)']);
+    expect(a.nichtTeil.map((n) => n.feld)).toEqual(['Vorwissen (Planung)']);
   });
 
   it('weitere Angaben ohne Gegenstück im Vertrag werden genannt, nicht übertragen', () => {
     const a = gueltig({ sonstige: [{ feld: 'Thema', wert: 'Brüche' }, { feld: 'Didaktischer Ansatz', wert: 'Projektlernen' }] });
     expect(a.eingabe.angaben).toEqual({});
     expect(a.nichtTeil.map((n) => n.feld)).toEqual(['Thema', 'Didaktischer Ansatz']);
-    expect(a.nichtTeil.every((n) => n.grund === 'nicht Teil der 3.0-Prüfung')).toBe(true);
+    expect(a.nichtTeil.every((n) => n.grund === 'nicht Teil der Prüfung')).toBe(true);
   });
 });
 
-describe('abbildungFmt3: Angaben für die Prüfung nach FMT 3.0', () => {
+describe('abbildungFmt3: Angaben für die Prüfung', () => {
   it('Klassenstufe, Vorwissen, Geräte, Internet, Lesen und Schreiben', () => {
     const a = gueltig({
       pruef: { stufe: 'sek1-7', vorwissen: 'keins', geraete: '12', netz: 'ja', lesen: 'ja', schreiben: 'nein' }
@@ -240,7 +240,7 @@ describe('abbildungFmt3: Befunde K10 (Zeit, Prototyp-Schlüssel, unbekannte Ja/N
       expect(a.eingabe.angaben, x).toEqual({});
       const gruende = Object.fromEntries(a.nichtTeil.map((n) => [n.feld, n.grund]));
       expect(gruende['Verfügbare Technik'], x).toMatch(/ohne Anzahl der Geräte/);
-      expect(gruende['Bildungsstufe'], x).toBe('nicht Teil der 3.0-Prüfung');
+      expect(gruende['Bildungsstufe'], x).toBe('nicht Teil der Prüfung');
       expect(gruende['Vorwissen'], x).toMatch(/unbekannter Wert/);
       // Mit Klassenstufe: kein angeblicher Widerspruch zur unbekannten Bildungsstufe.
       expect(gueltig({ bildungsstufe: x, pruef: { stufe: 'sek1-7' } }).eingabe.angaben, x).toEqual({ stufe: 'sek1-7' });

@@ -54,7 +54,7 @@ export function Fmt3Provider({ children, fetcher, initial }: { children: React.R
         if (aktiv) setBundle(b);
       })
       .catch((e: unknown) => {
-        if (aktiv) setError(`Die FMT-3.0-Daten konnten nicht geladen werden (${e instanceof Error ? e.message : String(e)}).`);
+        if (aktiv) setError(`Die Prüfdaten konnten nicht geladen werden (${e instanceof Error ? e.message : String(e)}).`);
       })
       .finally(() => {
         if (aktiv) setLoading(false);
