@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { FMT_GUARDRAILS, fmt3, type Arrangement } from '@fmt/core';
+import { FMT_GUARDRAILS, suchkern, type Arrangement } from '@fmt/core';
 import { schemeValues } from '../../catalog-store.js';
 import { ARRANGEMENT_FEHLER, MATERIAL_TYPEN, REGEL_GRUNDLAGEN, REGEL_WIRKUNGEN, REGELMELDUNGEN_MAX, regelmeldungenFehler } from '../../eingaben.js';
 import { elaborateScenarioCore, generateMaterialCore } from '../../routes/assistant.js';
@@ -146,7 +146,7 @@ export function registriere(ctx: WerkzeugKontext) {
         if (e.useServerLlm && config.llmApiKey) {
           if (!budget()) return errorResult(LLM_BUDGET_EXCEEDED);
           const res = await elaborateScenarioCore(store, config, {}, payload);
-          return textResult({ ...res, leitplanken: FMT_GUARDRAILS, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS, ...extra });
+          return textResult({ ...res, leitplanken: FMT_GUARDRAILS, ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS, ...extra });
         }
         const briefing = buildElaborateBriefing(store, payload);
         return textResult({
@@ -158,7 +158,7 @@ export function registriere(ctx: WerkzeugKontext) {
           entwurf: briefing.entwurf,
           llmBriefing: briefing.llmBriefing,
           leitplanken: FMT_GUARDRAILS,
-          ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS,
+          ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS,
           ...extra
         });
       } catch (err) {

@@ -17,14 +17,14 @@ export type SucheKurz =
 
 export function eineRueckfrage(opts: {
   /** Die 3.0-Daten sind geladen (sonst gibt es keine Lernhandlung zu fragen). */
-  fmt3: boolean;
+  suchkern: boolean;
   handlung: string;
   /** Rückfrage nach der Lernhandlung, wörtlich aus ui_texte.rueckfragen.actions. */
   handlungsFrage: string;
   suche: SucheKurz;
   fehlt: Array<{ feld: string; label: string }>;
 }): EineRueckfrage | null {
-  if (opts.fmt3 && !opts.handlung) return { art: 'handlung', frage: opts.handlungsFrage };
+  if (opts.suchkern && !opts.handlung) return { art: 'handlung', frage: opts.handlungsFrage };
   const s = opts.suche;
   if (s.art === 'liste' && s.antwort.naechste_frage) {
     const nf = s.antwort.naechste_frage;

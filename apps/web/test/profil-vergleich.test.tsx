@@ -3,11 +3,11 @@ import { cleanup, fireEvent, render, screen, within } from '@testing-library/rea
 import { MemoryRouter } from 'react-router-dom';
 import { fmt4 } from '@fmt/core';
 import { ProfilVergleichGrafik, profilStatus, profilVergleich, zusammenfassung, type ProfilZeile } from '../src/components/profil/ProfilVergleich.js';
-import { Fmt3Provider } from '../src/data/Fmt3Context.js';
+import { SuchdatenProvider } from '../src/data/SuchdatenContext.js';
 import { ProfileProvider } from '../src/data/ProfileContext.js';
 import { ComparePage } from '../src/pages/ComparePage.js';
-import { CATALOG, FMT3 } from './katalogMock.js';
-import { PROFILE } from './fmt3-hilfe.js';
+import { CATALOG, SUCHKERN } from './katalogMock.js';
+import { PROFILE } from './suchkern-hilfe.js';
 
 vi.mock('../src/data/CatalogContext.js', async () => {
   const { CATALOG: C } = await import('./katalogMock.js');
@@ -129,13 +129,13 @@ describe('Profilvergleich auf der Vergleichsseite', () => {
   it('steht oben, vor der Tabelle der Eigenschaften', () => {
     CATALOG.comparePair = ['gruppenpuzzle', 'partnerpuzzle'];
     render(
-      <Fmt3Provider initial={FMT3}>
+      <SuchdatenProvider initial={SUCHKERN}>
         <ProfileProvider initial={PROFILE}>
           <MemoryRouter>
             <ComparePage />
           </MemoryRouter>
         </ProfileProvider>
-      </Fmt3Provider>
+      </SuchdatenProvider>
     );
     const figur = screen.getByRole('figure', { name: 'Grafik: Profilvergleich' });
     const tab = screen.getByRole('table', { name: 'Eigenschaften im Vergleich' });

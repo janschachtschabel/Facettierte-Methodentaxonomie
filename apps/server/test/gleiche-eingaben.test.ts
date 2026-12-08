@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 import type { FastifyInstance } from 'fastify';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { StreamableHTTPClientTransport } from '@modelcontextprotocol/sdk/client/streamableHttp.js';
-import { fmt3 } from '@fmt/core';
+import { suchkern } from '@fmt/core';
 import { buildApp } from '../src/app.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -155,7 +155,7 @@ describe('Gleiche Eingaben: REST und MCP (Task A3, Lücken R22, R23, R24)', () =
       const mcp = await call('differentiate_plan', args);
       expect(mcp.isError).toBe(false);
       // Beide nennen die ungeprüfte Ablaufvorlage (Regel K9, D5); sonst dieselbe Antwort.
-      expect(rest.ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+      expect(rest.ablaufvorlage).toBe(suchkern.SUCHKERN_ABLAUF_HINWEIS);
       expect(ohneZeit(mcp.json())).toEqual(ohneZeit(rest));
       // lernort is checked as raum, with the same message.
       const badArgs = { baustein: 'gruppenpuzzle', lerngruppenText: '24 Kinder, 4 DaZ', lernort: 'mond' };
@@ -191,7 +191,7 @@ describe('Gleiche Eingaben: REST und MCP (Task A3, Lücken R22, R23, R24)', () =
       const mcp = await call('plan_scenario', args);
       expect(mcp.isError).toBe(false);
       // Beide nennen die ungeprüfte Ablaufvorlage (Regel K9, D5); sonst dieselbe Antwort.
-      expect(rest.ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+      expect(rest.ablaufvorlage).toBe(suchkern.SUCHKERN_ABLAUF_HINWEIS);
       expect(ohneZeit(mcp.json())).toEqual(ohneZeit(rest));
       expect(tool('plan_scenario').inputSchema.properties!.teilgruppen).toBeTruthy();
       expect(JSON.stringify(tool('plan_scenario').inputSchema.properties!.teilgruppen)).toContain('genannt');
@@ -212,12 +212,12 @@ describe('Gleiche Eingaben: REST und MCP (Task A3, Lücken R22, R23, R24)', () =
     it('match im Modus ablauf (POST, GET und Alias /zuordnung) trägt ablaufvorlage und gleicht match_scenario', async () => {
       const rest = (await post('/api/v1/match', { text, modus: 'ablauf' })).json();
       expect(rest.modus).toBe('ablauf');
-      expect(rest.ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+      expect(rest.ablaufvorlage).toBe(suchkern.SUCHKERN_ABLAUF_HINWEIS);
       const mcp = await call('plan_scenario', { umfang: 'kandidaten', text, modus: 'ablauf' });
       expect(ohneZeit(mcp.json())).toEqual(ohneZeit(rest));
       const viaGet = (await get(`/api/v1/match?text=${encodeURIComponent(text)}&modus=ablauf`)).json();
-      expect(viaGet.ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
-      expect((await post('/zuordnung', { text, modus: 'ablauf' })).json().ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+      expect(viaGet.ablaufvorlage).toBe(suchkern.SUCHKERN_ABLAUF_HINWEIS);
+      expect((await post('/zuordnung', { text, modus: 'ablauf' })).json().ablaufvorlage).toBe(suchkern.SUCHKERN_ABLAUF_HINWEIS);
     });
 
     it('match im Modus phase trägt keine ablaufvorlage (kein Ablauf), wie match_scenario', async () => {
@@ -231,7 +231,7 @@ describe('Gleiche Eingaben: REST und MCP (Task A3, Lücken R22, R23, R24)', () =
     it('plan (voll und kompakt) trägt ablaufvorlage und gleicht build_scenario_plan', async () => {
       for (const umfang of ['voll', 'kompakt']) {
         const rest = (await post('/api/v1/plan', { text, umfang })).json();
-        expect(rest.ablaufvorlage, umfang).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+        expect(rest.ablaufvorlage, umfang).toBe(suchkern.SUCHKERN_ABLAUF_HINWEIS);
         const mcp = await call('plan_scenario', { text, umfang });
         expect(ohneZeit(mcp.json()), umfang).toEqual(ohneZeit(rest));
       }
@@ -239,7 +239,7 @@ describe('Gleiche Eingaben: REST und MCP (Task A3, Lücken R22, R23, R24)', () =
 
     it('elaborate (briefing) trägt ablaufvorlage wie elaborate_scenario', async () => {
       const rest = (await post('/api/v1/assistant/elaborate', { mode: 'briefing', arrangement: dichte })).json();
-      expect(rest.ablaufvorlage).toBe(fmt3.FMT3_ABLAUF_HINWEIS);
+      expect(rest.ablaufvorlage).toBe(suchkern.SUCHKERN_ABLAUF_HINWEIS);
       const mcp = (await call('elaborate_plan', { arrangement: dichte })).json();
       expect(mcp.ablaufvorlage).toBe(rest.ablaufvorlage);
       expect(mcp.entwurf).toEqual(rest.entwurf);

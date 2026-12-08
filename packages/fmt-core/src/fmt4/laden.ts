@@ -1,6 +1,6 @@
 /**
  * Lädt den FMT-4.1-Datenkern aus `data/fmt4` (node:fs) und die Vokabulare, auf die das Facettenregister verweist.
- * Nicht im Browser-Einstieg von @fmt/core (Namensraum fmt4), sondern über `@fmt/core/fmt4-laden`, wie `@fmt/core/fmt3-laden`.
+ * Nicht im Browser-Einstieg von @fmt/core (Namensraum fmt4), sondern über `@fmt/core/fmt4-laden`, wie `@fmt/core/suchkern-laden`.
  */
 import fs from 'node:fs';
 import path from 'node:path';

@@ -3,7 +3,7 @@ import {
   DIFF_MATRIX_PERSONAS,
   MEASURE_LEVEL_ORDER,
   QUICK_LEARNER_GROUP_PROFILES,
-  fmt3,
+  suchkern,
   scoreDifferentiationMatrix,
   type Arrangement,
   type MeasureEffort,
@@ -13,7 +13,7 @@ import { merkmalsEntscheidungenFuerAnfrage } from '../../catalog-store.js';
 import { anpassungsAnfrage, situationAus, situationFehler, teilgruppenAlternativen } from '../../kandidaten.js';
 import { anpassungLeerFehler, bausteinFehler, kettenschrittFehler, SCORE_LIMIT } from '../../eingaben.js';
 import { buildAdaptScenarioZeroLlm } from '../../llm/briefings.js';
-import { fmt3InterneMeldung } from '../../fmt3-antworten.js';
+import { suchkernInterneMeldung } from '../../suchkern-antworten.js';
 import { MAX_TEXT_CHARS } from '../../routes/validation.js';
 import {
   codes,
@@ -39,7 +39,7 @@ const ebenen = z.array(z.enum(Object.keys(MEASURE_LEVEL_ORDER) as [MeasureLevel,
 
 export function registriere(ctx: WerkzeugKontext) {
   const { server, store } = ctx;
-  const f3 = store.fmt3;
+  const f3 = store.suchkern;
   const enumVon = (feld: string) => z.enum(codes(store, feld) as [string, ...string[]]);
   const gemeinsam = {
     maxAufwand: enumVon('maxAufwand').describe('Höchster Vorbereitungsaufwand der Maßnahmen'),
@@ -127,9 +127,9 @@ export function registriere(ctx: WerkzeugKontext) {
         try {
           return textResult(f3.differenzierung.pruefe((e.anfrage ?? {}) as never, (e.variante ?? {}) as never, (e.anpassungen ?? []) as never, (e.verfuegbar ?? null) as never));
         } catch (err) {
-          if (err instanceof fmt3.Fmt3DifferenzierungFehler) return fehlerResult({ fehler: 'EingabeFehler', meldung: err.message });
+          if (err instanceof suchkern.SuchkernDifferenzierungFehler) return fehlerResult({ fehler: 'EingabeFehler', meldung: err.message });
           ctx.log?.error({ err }, 'differentiate_plan: interner Fehler');
-          return errorResult(fmt3InterneMeldung(err));
+          return errorResult(suchkernInterneMeldung(err));
         }
       }
 
@@ -218,7 +218,7 @@ export function registriere(ctx: WerkzeugKontext) {
           ebenen: body.ebenen as MeasureLevel[] | undefined,
           ...(anfrage ? { anfrage } : {})
         } as never);
-        return textResult({ ...res, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS, ...extra });
+        return textResult({ ...res, ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS, ...extra });
       } catch (err) {
         return errorResult(err instanceof Error ? err.message : 'Anpassung fehlgeschlagen.');
       }

@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { fmt3, istHilfe, type SearchCriteria } from '@fmt/core';
+import { suchkern, istHilfe, type SearchCriteria } from '@fmt/core';
 import { methodenTreffer } from '../../antworten.js';
 import { kettenschrittFehler } from '../../eingaben.js';
-import { fmt3InterneMeldung, fmt3SucheKompakt } from '../../fmt3-antworten.js';
+import { suchkernInterneMeldung, suchkernSucheKompakt } from '../../suchkern-antworten.js';
 import { SUCHE_LIMIT_MAX } from '../../routes/openapi.js';
 import { applySubjectFilter } from '../../routes/api.js';
 import { MAX_TEXT_CHARS } from '../../routes/validation.js';
@@ -45,7 +45,7 @@ const LERNHANDLUNG = {
 
 export function registriere(ctx: WerkzeugKontext) {
   const { server, store } = ctx;
-  const f3 = store.fmt3;
+  const f3 = store.suchkern;
   const raumCodes = codes(store, 'raumBietet');
   const schrift = [...(store.bundle.schemes.find((s) => s.id === 'schriftbedarf')?.werte || []).map((w) => w.id), 'lesen', 'schreiben'];
   /** Suchfilter außerhalb der Anfragefelder (wie REST /api/methods). */
@@ -118,19 +118,19 @@ export function registriere(ctx: WerkzeugKontext) {
           if (angaben != null && (typeof angaben !== 'object' || Array.isArray(angaben))) return errorResult('Feld „angaben“: erwartet wird ein Objekt.');
           alle = { ...Object.fromEntries(Object.entries(n.anfrage).map(([k, v]) => [ALS_ANGABE[k], v])), ...((angaben as object) ?? {}) };
         }
-        let antwort: fmt3.Fmt3Antwort32;
+        let antwort: suchkern.SuchkernAntwort32;
         try {
           antwort = f3.suche32.sucheJson(
-            { id: id ?? 'mcp', ...(rest.text !== undefined ? { text: rest.text } : {}), ...eingabe, ...fremd, ...(alle !== undefined ? { angaben: alle } : {}) } as fmt3.Fmt3Eingabe32,
+            { id: id ?? 'mcp', ...(rest.text !== undefined ? { text: rest.text } : {}), ...eingabe, ...fremd, ...(alle !== undefined ? { angaben: alle } : {}) } as suchkern.SuchkernEingabe32,
             f3.modusStandard
           );
         } catch (e) {
-          if (e instanceof fmt3.Fmt3EingabeFehler) return fehlerResult({ ...fmt3.fehlerAntwort(e) });
+          if (e instanceof suchkern.SuchkernEingabeFehler) return fehlerResult({ ...suchkern.fehlerAntwort(e) });
           ctx.log?.error({ err: e }, 'Suche nach Lernhandlung: interner Fehler');
-          return errorResult(fmt3InterneMeldung(e));
+          return errorResult(suchkernInterneMeldung(e));
         }
         const extra = mitUebersetzt(n.uebersetzt, n.hinweise);
-        if (umfang !== 'voll') return textResult({ ...fmt3SucheKompakt(f3, antwort, limit ?? 10), ...extra });
+        if (umfang !== 'voll') return textResult({ ...suchkernSucheKompakt(f3, antwort, limit ?? 10), ...extra });
         // Wie REST /api/search?limit=: nur liste wird gekürzt, liste_gesamt nennt die Anzahl davor.
         if (limit !== undefined) return textResult({ ...antwort, liste: antwort.liste.slice(0, limit), liste_gesamt: antwort.liste.length, ...extra });
         return textResult({ ...antwort, ...extra });

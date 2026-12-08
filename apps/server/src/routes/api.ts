@@ -17,7 +17,7 @@ import {
   type SearchCriteria,
   type ZahlGrenze,
   ZAHL_GRENZEN,
-  fmt3,
+  suchkern,
   fmt4
 } from '@fmt/core';
 import { createHash } from 'node:crypto';
@@ -444,7 +444,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
         umfang: body?.umfang === 'kompakt' ? 'kompakt' : 'voll'
       });
       // As plan_scenario: the sequence is an unchecked template (rule K9, D5); no note on a failed match.
-      return 'fehler' in plan && typeof plan.fehler === 'string' ? plan : { ...plan, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS };
+      return 'fehler' in plan && typeof plan.fehler === 'string' ? plan : { ...plan, ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS };
     } catch (e) {
       // Only requests the caller can fix become 400; anything else stays a server error.
       if (e instanceof FmtRequestError) return reply.code(400).send({ fehler: e.message });
@@ -486,7 +486,7 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
     const badSituation = situationFehler(store, anfrage) || bausteinFehler(store, body.baustein);
     if (badSituation) return reply.code(400).send(badSituation);
     // As differentiate_plan: the sequence is an unchecked template (rule K9, D5).
-    return { ...buildAdaptScenarioZeroLlm(store, { ...body, ...(anfrage ? { anfrage } : {}) }), ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS };
+    return { ...buildAdaptScenarioZeroLlm(store, { ...body, ...(anfrage ? { anfrage } : {}) }), ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS };
   });
 
   app.post('/api/differentiation/score', async (req, reply) => {

@@ -69,13 +69,13 @@
 .pv-zahlen .pv-null {
   color: var(--ink-2);
 }
-/* Die Grafik-Regel `.fmt3-grafik svg { width: 100% }` gilt für Zeichenflächen, nicht für Marken neben Text. */
-.pv-kachel-titel .fmt3-grafik-marke,
-.pv-kopf .fmt3-grafik-marke {
+/* Die Grafik-Regel `.suchkern-grafik svg { width: 100% }` gilt für Zeichenflächen, nicht für Marken neben Text. */
+.pv-kachel-titel .suchkern-grafik-marke,
+.pv-kopf .suchkern-grafik-marke {
   width: 14px;
   height: 14px;
 }
-.pv-sicht-titel .fmt3-grafik-marke {
+.pv-sicht-titel .suchkern-grafik-marke {
   width: 16px;
   height: 16px;
 }
@@ -208,7 +208,7 @@
   line-height: 1.25;
   color: var(--ink);
 }
-.pv-merkmal .fmt3-kennung {
+.pv-merkmal .suchkern-kennung {
   font-size: 10.5px;
 }
 .pv-status {

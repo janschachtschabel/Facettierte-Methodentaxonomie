@@ -1,7 +1,7 @@
 import type { FastifyError, FastifyInstance, FastifyReply, FastifyRequest } from 'fastify';
-import { fmt3 } from '@fmt/core';
+import { suchkern } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
-import { fmt3InterneMeldung, fmt3Typisierung } from '../fmt3-antworten.js';
+import { suchkernInterneMeldung, suchkernTypisierung } from '../suchkern-antworten.js';
 import { beispieleHinweis, openapiBeschreibung, SUCHE_LIMIT_MAX, V3_KOERPER_MAX } from './openapi.js';
 
 /** Fehlerobjekt nach fehler_3.0.schema.json. */
@@ -30,7 +30,7 @@ function v3Fehlerbehandlung(err: FastifyError, req: FastifyRequest, reply: Fasti
   if (status >= 500) {
     // Kurations- und Prüferfehler und alles Unerwartete: Einzelheiten nur ins Log, nach außen eine neutrale Meldung.
     req.log.error({ err }, 'FMT 3.0: interner Fehler');
-    return reply.code(500).send({ fehler: 'Interner Fehler.', meldung: fmt3InterneMeldung(err) });
+    return reply.code(500).send({ fehler: 'Interner Fehler.', meldung: suchkernInterneMeldung(err) });
   }
   if (status === 413) return reply.code(413).send(eingabeFehler(`Eingabe: Körper zu groß (höchstens ${V3_KOERPER_MAX / 1024} kB)`));
   if (status === 415) return reply.code(415).send(eingabeFehler('Eingabe: erwartet wird application/json'));
@@ -60,7 +60,7 @@ const DIFF_FELDER = ['anfrage', 'variante', 'anpassungen', 'verfuegbar'];
  * /api/v3 antworten mit 410 (aliasse.ts, BEENDET).
  */
 export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
-  const f3 = store.fmt3;
+  const f3 = store.suchkern;
 
   // Wie /api/catalog: mit passendem v unveränderlich zwischenspeicherbar, sonst immer nachfragen (ETag).
   app.get('/api/bundle', async (req: FastifyRequest<{ Querystring: { v?: string } }>, reply) => {
@@ -89,7 +89,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
   // Typisierung der Planungsinstrumente 3.2.9: Vokabulare, Regel und Zuordnung, gefiltert nach klasse, zweck und ebene.
   app.get('/api/typisierung', async (req: FastifyRequest<{ Querystring: { klasse?: string; zweck?: string; ebene?: string } }>, reply) => {
     const q = req.query ?? {};
-    const r = fmt3Typisierung(f3, { klasse: q.klasse || undefined, zweck: q.zweck || undefined, ebene: q.ebene || undefined });
+    const r = suchkernTypisierung(f3, { klasse: q.klasse || undefined, zweck: q.zweck || undefined, ebene: q.ebene || undefined });
     if (r.art === 'fehlt') return reply.code(503).send({ fehler: 'NichtVerfuegbar', meldung: 'Keine Typisierung geladen (Daten 3.2.9 fehlen).' });
     if (r.art === 'wert') {
       const { art: _art, ...fehler } = r;
@@ -108,7 +108,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
       const q = req.query ?? {};
       // Standard: Suche 3.2.8 (Eingabe und Antwort nach suche_eingabe/suche_antwort_3.2.8); kern=3.0 nur der Kern 3.0.
       if (q.kern !== undefined && q.kern !== '3.0') return reply.code(422).send(eingabeFehler(`kern ${String(q.kern)} wird nicht angeboten (zulässig: 3.0)`, 'kern'));
-      let modus: fmt3.Fmt3Modus = f3.modusStandard;
+      let modus: suchkern.SuchkernModus = f3.modusStandard;
       if (q.modus !== undefined) {
         if (q.modus !== 'streng' && q.modus !== 'kuratiert') {
           return reply.code(422).send(eingabeFehler(`Modus ${String(q.modus)} wird nicht angeboten (zulässig: streng, kuratiert)`, 'modus'));
@@ -123,13 +123,13 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
           return reply.code(422).send(eingabeFehler(`limit muss eine ganze Zahl von 1 bis ${SUCHE_LIMIT_MAX} sein`, 'limit'));
         }
       }
-      let antwort: fmt3.Fmt3Antwort;
+      let antwort: suchkern.SuchkernAntwort;
       try {
         // vorlaeufig=1: Merkmale vorläufig verletzter Pflichten je Methode (Baukasten; Musterszenarien 2026-12-03, M3).
         const opt = q.vorlaeufig === '1' ? { vorlaeufig: true } : {};
-        antwort = q.kern === '3.0' ? f3.suche.beantworten(req.body as fmt3.Fmt3Eingabe, modus, opt) : f3.suche32.sucheJson(req.body as fmt3.Fmt3Eingabe32, modus, opt);
+        antwort = q.kern === '3.0' ? f3.suche.beantworten(req.body as suchkern.SuchkernEingabe, modus, opt) : f3.suche32.sucheJson(req.body as suchkern.SuchkernEingabe32, modus, opt);
       } catch (e) {
-        if (e instanceof fmt3.Fmt3EingabeFehler) return reply.code(422).send(fmt3.fehlerAntwort(e));
+        if (e instanceof suchkern.SuchkernEingabeFehler) return reply.code(422).send(suchkern.fehlerAntwort(e));
         throw e;
       }
       // Das Antwortschema erlaubt weitere Felder auf oberster Ebene (kein additionalProperties: false), nicht aber in den Einträgen.
@@ -148,7 +148,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     try {
       return f3.differenzierung.pruefe(b.anfrage as never, b.variante as never, b.anpassungen as never, (b.verfuegbar ?? null) as never);
     } catch (e) {
-      if (e instanceof fmt3.Fmt3DifferenzierungFehler) return reply.code(422).send(eingabeFehler(e.message));
+      if (e instanceof suchkern.SuchkernDifferenzierungFehler) return reply.code(422).send(eingabeFehler(e.message));
       throw e;
     }
   });
@@ -159,11 +159,11 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
    */
   // Keine Kennung, die das Objekt selbst verändert (__proto__) oder verdeckt (Review PR 2).
   const RESERVIERT = new Set(['__proto__', 'constructor', 'prototype']);
-  const katalogMit = (bausteine: unknown): fmt3.Katalog31 | string => {
+  const katalogMit = (bausteine: unknown): suchkern.Katalog31 | string => {
     if (bausteine === undefined) return f3.katalog31;
     if (!Array.isArray(bausteine) || bausteine.some((x) => !istObjekt(x) || typeof x.id !== 'string' || !x.id || RESERVIERT.has(x.id)))
       return 'Eingabe: bausteine muss eine Liste von Bausteinen mit id sein';
-    const k: fmt3.Katalog31 = { ...f3.katalog31 };
+    const k: suchkern.Katalog31 = { ...f3.katalog31 };
     for (const x of bausteine as Array<{ id: string }>) k[x.id] = x as never;
     return k;
   };
@@ -185,7 +185,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     try {
       return f3.komposition.oeffentlich(f3.komposition.pruefePlan(b.plan as never, katalog));
     } catch (e) {
-      if (e instanceof fmt3.Fmt3KompositionFehler) return reply.code(422).send(eingabeFehler(e.message));
+      if (e instanceof suchkern.SuchkernKompositionFehler) return reply.code(422).send(eingabeFehler(e.message));
       throw e;
     }
   });
@@ -200,7 +200,7 @@ export function registerApiV3Routes(app: FastifyInstance, store: CatalogStore) {
     try {
       return f3.auftrag.pruefeAuftrag(b.auftrag as never, katalog);
     } catch (e) {
-      if (e instanceof fmt3.Fmt3KompositionFehler) return reply.code(422).send(eingabeFehler(e.message));
+      if (e instanceof suchkern.SuchkernKompositionFehler) return reply.code(422).send(eingabeFehler(e.message));
       throw e;
     }
   });

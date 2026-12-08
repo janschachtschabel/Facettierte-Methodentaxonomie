@@ -74,39 +74,39 @@ describe('REST /api/typisierung', () => {
   });
 });
 
-describe('fmt3Typisierung ohne vollständige Daten', () => {
+describe('suchkernTypisierung ohne vollständige Daten', () => {
   const lade = async () => {
-    const { loadFmt3Store } = await import('../src/catalog-store.js');
+    const { loadSuchkernStore } = await import('../src/catalog-store.js');
     const fs = await import('node:fs');
     const katalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8'));
-    return loadFmt3Store(path.join(ROOT, 'dist-data'), katalog.weiterleitungen, katalog.bausteine);
+    return loadSuchkernStore(path.join(ROOT, 'dist-data'), katalog.weiterleitungen, katalog.bausteine);
   };
 
   it('eine Methode ohne Eintrag fehlt in der Liste, statt die Antwort scheitern zu lassen', async () => {
-    const { fmt3Typisierung } = await import('../src/fmt3-antworten.js');
+    const { suchkernTypisierung } = await import('../src/suchkern-antworten.js');
     const f3 = await lade();
     const t = f3.data.typisierung!;
     const ohne = { ...f3, data: { ...f3.data, typisierung: { ...t, methoden: Object.fromEntries(Object.entries(t.methoden).filter(([k]) => k !== 'brainstorming')) } } };
-    const r = fmt3Typisierung(ohne, {}) as { methoden: Array<{ kennung: string }> };
+    const r = suchkernTypisierung(ohne, {}) as { methoden: Array<{ kennung: string }> };
     expect(r.methoden.length).toBeGreaterThan(300);
     expect(r.methoden.map((m) => m.kennung)).not.toContain('brainstorming');
   });
 
   it('ohne Typisierung meldet die Funktion das Fehlen der Daten', async () => {
-    const { fmt3Typisierung } = await import('../src/fmt3-antworten.js');
+    const { suchkernTypisierung } = await import('../src/suchkern-antworten.js');
     const f3 = await lade();
-    expect(fmt3Typisierung({ ...f3, data: { ...f3.data, typisierung: undefined } }, {})).toEqual({ art: 'fehlt' });
+    expect(suchkernTypisierung({ ...f3, data: { ...f3.data, typisierung: undefined } }, {})).toEqual({ art: 'fehlt' });
   });
 });
 
 describe('MCP fmt3_method: Typisierung', () => {
   it('nennt Art, Zwecke mit Gründen, Ebene und den Hinweis', async () => {
-    const { fmt3Methode } = await import('../src/fmt3-antworten.js');
-    const { loadFmt3Store } = await import('../src/catalog-store.js');
+    const { suchkernMethode } = await import('../src/suchkern-antworten.js');
+    const { loadSuchkernStore } = await import('../src/catalog-store.js');
     const fs = await import('node:fs');
     const katalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8'));
-    const f3 = loadFmt3Store(path.join(ROOT, 'dist-data'), katalog.weiterleitungen, katalog.bausteine);
-    const r = fmt3Methode(f3, f3.methodenById.get('flipped')!, 'flipped') as { typisierung?: Record<string, unknown> };
+    const f3 = loadSuchkernStore(path.join(ROOT, 'dist-data'), katalog.weiterleitungen, katalog.bausteine);
+    const r = suchkernMethode(f3, f3.methodenById.get('flipped')!, 'flipped') as { typisierung?: Record<string, unknown> };
     expect(r.typisierung).toMatchObject({ klasse: { id: 'klasse.geruest', label: 'Ablaufgerüst' }, ansatz: { id: 'ansatz.flexibel' }, review: 'unreviewed' });
     expect(String(r.typisierung!.hinweis)).toMatch(/Rangfolge der Suche nicht/);
   });

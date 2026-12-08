@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useSearchParams } from 'react-router-dom';
-import { fmt3, gruppenspanne, istHilfe, type EvidenceGrade, type SearchCriteria } from '@fmt/core';
+import { suchkern, gruppenspanne, istHilfe, type EvidenceGrade, type SearchCriteria } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
 import { MethodPictogram } from '../components/MethodPictogram.js';
 import { MethodCardDiagram } from '../components/MethodCardDiagram.js';
@@ -9,9 +9,9 @@ import { EvidenceBadge } from '../components/EvidenceBadge.js';
 import { AnsatzLeiste } from '../components/AnsatzLeiste.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import { SUCHDATEN_FILTER_SCHLUESSEL, filterAusUrl, filterInUrl } from '../data/katalogFilter.js';
-import { useFmt3 } from '../data/Fmt3Context.js';
-import { Fmt3Bestand } from '../components/fmt3/Fmt3Bestand.js';
-import { STAND3_LABEL, lernhandlungText, passtZuFmt3Filter } from '../components/fmt3/fmt3Ansicht.js';
+import { useSuchdaten } from '../data/SuchdatenContext.js';
+import { SuchkernBestand } from '../components/suchkern/SuchkernBestand.js';
+import { STAND3_LABEL, lernhandlungText, passtZuSuchkernFilter } from '../components/suchkern/suchkernAnsicht.js';
 import '../styles/katalog.css';
 
 /** Filter groups by W-field: label and question of the W-field (data/vocab.json → wfelder). */
@@ -108,52 +108,52 @@ export function CatalogPage() {
     setFilter('ohneSchrift', (['lesen', 'schreiben'] as const).filter((x) => (x === was ? an : ohneSchrift.includes(x))));
 
   // Filters on the statements of the profiles (learning action, its state); the rest goes to the core search.
-  const f3 = useFmt3();
+  const f3 = useSuchdaten();
   const f3Filter = { lernhandlung: typeof filters.lernhandlung === 'string' ? filters.lernhandlung : undefined, stand3: typeof filters.stand3 === 'string' ? filters.stand3 : undefined };
   const textFilter = (k: string) => (typeof filters[k] === 'string' ? (filters[k] as string) : undefined);
   // Typisierung: nur bekannte Werte filtern. Solange sie nicht geladen ist oder bei einem unbekannten Wert (alter
   // Link, Tippfehler) wirkt der Filter nicht; der Chip sagt das.
-  const typDaten = f3.fmt3?.typisierung;
-  const typGueltig = (feld: fmt3.TypFilterFeld): string | undefined => {
+  const typDaten = f3.suchkern?.typisierung;
+  const typGueltig = (feld: suchkern.TypFilterFeld): string | undefined => {
     const w = textFilter(feld);
-    return w && fmt3.typWerte(typDaten, feld).some((b) => b.id === w) ? w : undefined;
+    return w && suchkern.typWerte(typDaten, feld).some((b) => b.id === w) ? w : undefined;
   };
-  const typFilter: fmt3.TypFilter = { klasse: typGueltig('klasse'), zweck: typGueltig('zweck'), ebene: typGueltig('ebene') };
+  const typFilter: suchkern.TypFilter = { klasse: typGueltig('klasse'), zweck: typGueltig('zweck'), ebene: typGueltig('ebene') };
   const hits = useMemo(() => {
     if (!search) return [];
     const kern: Record<string, unknown> = { ...filters };
     for (const k of SUCHDATEN_FILTER_SCHLUESSEL) delete kern[k];
     const treffer = search.suche(kern as SearchCriteria);
-    if (!f3.fmt3) return treffer;
-    const typ = f3.fmt3.typisierung;
-    return treffer.filter((b) => passtZuFmt3Filter(f3.methode(b.kennung), f3Filter) && fmt3.passtZuTypFilter(typ?.methoden[b.kennung], typFilter));
+    if (!f3.suchkern) return treffer;
+    const typ = f3.suchkern.typisierung;
+    return treffer.filter((b) => passtZuSuchkernFilter(f3.methode(b.kennung), f3Filter) && suchkern.passtZuTypFilter(typ?.methoden[b.kennung], typFilter));
   }, [search, filters, f3]);
   // Typisierung (Vorschlag einer KI): Werte der drei Filter mit Anzahl der Methoden.
-  const typ = f3.fmt3?.typisierung;
-  const typWerte = (feld: fmt3.TypFilterFeld): Wert[] => {
-    const z = fmt3.typAnzahlen(Object.values(typ?.methoden ?? {}), feld);
-    return fmt3.typWerte(typ, feld).map((b) => ({ id: b.id, label: `${b.pref_label_de} (${z.get(b.id) ?? 0})` }));
+  const typ = f3.suchkern?.typisierung;
+  const typWerte = (feld: suchkern.TypFilterFeld): Wert[] => {
+    const z = suchkern.typAnzahlen(Object.values(typ?.methoden ?? {}), feld);
+    return suchkern.typWerte(typ, feld).map((b) => ({ id: b.id, label: `${b.pref_label_de} (${z.get(b.id) ?? 0})` }));
   };
-  const actions = f3.fmt3?.vokabulare.find((v) => v.id === 'actions')?.terms ?? [];
+  const actions = f3.suchkern?.vokabulare.find((v) => v.id === 'actions')?.terms ?? [];
   const handlungZahl = useMemo(() => {
     const z = new Map<string, number>();
-    for (const m of f3.fmt3?.methoden ?? []) for (const a of new Set(m.merkmale.filter((x) => x.merkmal === 'F03').map((x) => String(x.wert)))) z.set(a, (z.get(a) ?? 0) + 1);
+    for (const m of f3.suchkern?.methoden ?? []) for (const a of new Set(m.merkmale.filter((x) => x.merkmal === 'F03').map((x) => String(x.wert)))) z.set(a, (z.get(a) ?? 0) + 1);
     return z;
-  }, [f3.fmt3]);
+  }, [f3.suchkern]);
   // Learning actions of a method for card and table: setting or proposal, both unreviewed.
   const lhText = (kennung: string) => {
     const m = f3.methode(kennung);
-    return m && f3.fmt3 ? lernhandlungText(m, f3.fmt3) : null;
+    return m && f3.suchkern ? lernhandlungText(m, f3.suchkern) : null;
   };
   const lernhandlungZeile = (kennung: string) => {
     const m = f3.methode(kennung);
-    const lh = m ? fmt3.lernhandlungen(m) : [];
-    if (!m || !f3.fmt3 || !lh.length) return <div className="method-card-lh">{' '}</div>;
+    const lh = m ? suchkern.lernhandlungen(m) : [];
+    if (!m || !f3.suchkern || !lh.length) return <div className="method-card-lh">{' '}</div>;
     // Ohne Setzung im Pilot ist die Lernhandlung nur Vorschlag oder vorläufig (KI-Kuration, nicht fachlich geprüft).
     const vorlaeufig = lh.every((l) => l.status !== 'setzung');
     return (
       <div className="method-card-lh" title={`Lernhandlung: ${lhText(kennung)}`}>
-        <strong>{vorlaeufig ? 'Lernhandlung (vorläufig):' : 'Lernhandlung:'}</strong> {lh.map((l) => fmt3.begriffLabel(l.handlung, f3.fmt3!)).join(', ')}
+        <strong>{vorlaeufig ? 'Lernhandlung (vorläufig):' : 'Lernhandlung:'}</strong> {lh.map((l) => suchkern.begriffLabel(l.handlung, f3.suchkern!)).join(', ')}
       </div>
     );
   };
@@ -259,7 +259,7 @@ export function CatalogPage() {
       nimm(
         k,
         typFilter[k]
-          ? `${name} (KI-Vorschlag): ${fmt3.typLabel(typ, filters[k] as string)}`
+          ? `${name} (KI-Vorschlag): ${suchkern.typLabel(typ, filters[k] as string)}`
           : typ
             ? `${name}: ${filters[k]} (unbekannt, ohne Wirkung)`
             : `${name}: ${filters[k]}`
@@ -295,7 +295,7 @@ export function CatalogPage() {
             {bundle.bausteine.length - hilfenAnzahl} Unterrichtsmethoden und {hilfenAnzahl} Hilfen für Bildung im deutschsprachigen Raum – beschrieben
             in Facetten nach W-Feldern, verknüpfbar über Lernzustände und maschinenlesbar unter CC BY 4.0 (Jan Schachtschabel).
           </p>
-          {f3.fmt3 && <Fmt3Bestand data={f3.fmt3} />}
+          {f3.suchkern && <SuchkernBestand data={f3.suchkern} />}
         </div>
         <div className="kat-kopf-aktionen">
           <Link to="/planer" className="btn btn-primary">
@@ -380,7 +380,7 @@ export function CatalogPage() {
             werte: actions.map((t) => ({ id: t.id, label: `${t.pref_label_de} (${handlungZahl.get(t.id) ?? 0})` })),
             kennz: KENNZ_UNGEPRUEFT,
             info: 'Lernhandlung: an der Methode als Setzung im Pilot oder als Vorschlag, beides ungeprüft. In der Methodensuche des Baukastens wirken Vorschläge nie als Filter.',
-            disabled: !f3.fmt3
+            disabled: !f3.suchkern
           })}
           {auswahl({
             key: 'fuerFachbereich',
@@ -518,9 +518,9 @@ export function CatalogPage() {
                   key: 'stand3',
                   label: 'Stand der Lernhandlung',
                   leer: 'alle',
-                  werte: fmt3.SUCHSTAENDE.map((s) => ({ id: s, label: STAND3_LABEL[s] })),
+                  werte: suchkern.SUCHSTAENDE.map((s) => ({ id: s, label: STAND3_LABEL[s] })),
                   info: 'Stand der Lernhandlung an der Methode: gesetzt (Pilot), vorläufig (von einer KI geprüft), nur als Vorschlag, bekannt ohne oder keine Lernhandlung.',
-                  disabled: !f3.fmt3
+                  disabled: !f3.suchkern
                 })}
                 {auswahl({
                   key: 'minEvidenz',

@@ -1,12 +1,12 @@
 /**
  * PR 3, Schritt 1: Was keine Methodendaten sind (Vokabulare, Suchvertrag, Regeln, Texte, Übergangsdaten der Anzeige),
- * liegt inhaltsgleich unter data/fmt4 und wird ohne data/fmt3 geladen (ladeFmt3Statisch).
+ * liegt inhaltsgleich unter data/fmt4 und wird ohne data/fmt3 geladen (ladeSuchkernStatisch).
  */
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { ladeFmt3Statisch } from '../../src/fmt3/laden.js';
+import { ladeSuchkernStatisch } from '../../src/suchkern/laden.js';
 import { loadFmt4Data } from '../../src/fmt4/laden.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -18,7 +18,7 @@ const alleDateien = (ordner: string): string[] =>
   fs.readdirSync(ordner, { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? alleDateien(path.join(ordner, e.name)) : [path.join(ordner, e.name)]));
 
 describe('Statische Daten unter data/fmt4', () => {
-  const S = ladeFmt3Statisch(DATA);
+  const S = ladeSuchkernStatisch(DATA);
 
   it('register.json nennt 54 Vokabulare; jede Datei existiert und trägt dieselbe id', () => {
     const register = lies<{ vocabularies: { id: string; datei: string; version: string }[] }>('vokabulare/register.json');
@@ -36,7 +36,7 @@ describe('Statische Daten unter data/fmt4', () => {
     expect(namen.filter((n) => /_\d|\d\.\d/.test(n))).toEqual([]);
   });
 
-  it('ladeFmt3Statisch: Vokabulare, Vertrag, Texte, Regeln, Sichten, Merkmale, Beispiele und Schemas', () => {
+  it('ladeSuchkernStatisch: Vokabulare, Vertrag, Texte, Regeln, Sichten, Merkmale, Beispiele und Schemas', () => {
     expect(S.vokabulare).toHaveLength(54);
     expect(S.eingabevertrag.kategorien).toBeTruthy();
     expect(S.uiTexte.klassen).toBeTruthy();

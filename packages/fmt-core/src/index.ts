@@ -67,6 +67,6 @@ export {
 export type { AlternativenKontext, AlternativenPruefung, GepruefteAlternative, KandidatAusschluss, TeilgruppenAlternative } from './alternativen.js';
 export { KI_OPTIONALE_ANGABEN, KI_PFLICHTANGABEN, MCP_HINWEISE, PFLICHTANGABEN_NAMEN } from './kiHinweise.js';
 // FMT 3.0 als Namensraum: der Name Merkmal ist im Bestand für das W-Raster aus 2.0 vergeben.
-export * as fmt3 from './fmt3/index.js';
+export * as suchkern from './suchkern/index.js';
 export * as fmt4 from './fmt4/index.js';
 export * from './ablaufpruefung.js';

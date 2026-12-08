@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import type { fmt4 } from '@fmt/core';
-import { GrafikRahmen, useBreite } from '../fmt3/grafik/gemeinsam.js';
+import { GrafikRahmen, useBreite } from '../suchkern/grafik/gemeinsam.js';
 import { InfoKnopf } from '../InfoKnopf.js';
 import '../../styles/profil-vergleich.css';
 

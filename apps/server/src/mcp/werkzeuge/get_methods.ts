@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { KennungIndex, type Baustein } from '@fmt/core';
 import { evidenzBezugVon, methodenDetail, methodenTreffer } from '../../antworten.js';
-import { fmt3Methode } from '../../fmt3-antworten.js';
+import { suchkernMethode } from '../../suchkern-antworten.js';
 import type { CatalogStore } from '../../catalog-store.js';
 import { aehnlichste, fehlerResult, textResult, type WerkzeugKontext } from '../schema.js';
 import { ohneHerkunft } from '../../herkunft.js';
@@ -40,7 +40,7 @@ export function vergleiche(store: CatalogStore, a: Baustein, b: Baustein) {
 export function registriere(ctx: WerkzeugKontext) {
   const { server, store } = ctx;
   const profile = new KennungIndex(store.fmt4.methoden.map((m) => [m.kennung, m] as const), store.bundle.weiterleitungen);
-  const f3 = store.fmt3;
+  const f3 = store.suchkern;
   server.registerTool(
     'get_methods',
     {
@@ -71,8 +71,8 @@ export function registriere(ctx: WerkzeugKontext) {
         const m = f3.methodenById.get(angefragt.split(':')[0]) ?? f3.methodenById.get(b.kennung);
         // Prüfstand und Lernhandlungen der Methode; die Aussagen selbst stehen im Facettenprofil.
         const { sichten: _s, suchfaehig: _f, kennung: _k, name: _n, alternativnamen: _a, kurzbeschreibung: _b, angefragt: frueher, hinweis_kennung, ...pruefung } = m
-          ? fmt3Methode(f3, m, angefragt.split(':')[0])
-          : ({} as Partial<ReturnType<typeof fmt3Methode>>);
+          ? suchkernMethode(f3, m, angefragt.split(':')[0])
+          : ({} as Partial<ReturnType<typeof suchkernMethode>>);
         const profil = profile.get(b.kennung);
         return {
           ...methodenDetail(store, b),

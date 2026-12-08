@@ -9,7 +9,7 @@ import {
   schreibeVektordatei,
   type E5Crosswalk,
   type E5Index,
-  type Fmt3Quellen
+  type SuchkernQuellen
 } from './e5-index.js';
 import { e5Vollstaendig, ladeE5Herunter } from './e5-download.js';
 import { loadE5Encoder, type E5Variante } from './e5.js';
@@ -71,7 +71,7 @@ export async function ladeE5(
   data: FmtData,
   env: NodeJS.ProcessEnv = process.env,
   log: (zeile: string) => void = (z) => console.info(`[FMT] ${z}`),
-  f3?: Fmt3Quellen | null
+  f3?: SuchkernQuellen | null
 ): Promise<E5Index | null> {
   const { dir, variante, herunterladen } = e5Einstellung(distDataDir, env);
   if (!dir) return null;

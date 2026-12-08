@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { describe, it, expect } from 'vitest';
-import { loadFmt3Data } from '../../src/fmt3/laden.js';
+import { loadSuchkernData } from '../../src/suchkern/laden.js';
 import { loadFmt4Data } from '../../src/fmt4/laden.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..', '..');
@@ -50,7 +50,7 @@ describe('ohne data/fmt3', () => {
 
   it('die Lader laden ohne data/fmt3', () => {
     expect(loadFmt4Data(DATA).methoden.length).toBe(345);
-    const f3 = loadFmt3Data(DATA);
+    const f3 = loadSuchkernData(DATA);
     expect(f3.methoden.length).toBe(345);
     expect(f3.vokabulare.length).toBeGreaterThan(0);
   });

@@ -12,7 +12,7 @@ describe('Runde 4: Ordnung der Seiten', () => {
       expect(i, t).toBeGreaterThan(-1);
       return i;
     };
-    const folge = ['Durchführung &amp; Praxis', 'Schnittstelle &amp; Anschlussfähigkeit', '<h2>Eigenschaften der Methode</h2>', '<h2>Evidenz (ungeprüft)</h2>', 'Quellen &amp; Lizenz', '<span>Angaben zur Kuration</span>', '<Fmt3Stand', '<h3>Offene Kurationspunkte</h3>'].map(ort);
+    const folge = ['Durchführung &amp; Praxis', 'Schnittstelle &amp; Anschlussfähigkeit', '<h2>Eigenschaften der Methode</h2>', '<h2>Evidenz (ungeprüft)</h2>', 'Quellen &amp; Lizenz', '<span>Angaben zur Kuration</span>', '<SuchkernStand', '<h3>Offene Kurationspunkte</h3>'].map(ort);
     expect([...folge].sort((a, b) => a - b)).toEqual(folge);
   });
 

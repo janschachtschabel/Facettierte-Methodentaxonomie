@@ -1,6 +1,6 @@
 /**
  * FMT 4.1 im Kern (Namensraum `fmt4` von @fmt/core). Reine Typen und Funktionen ohne Dateizugriff;
- * der Lader `loadFmt4Data` liegt in `@fmt/core/fmt4-laden` (node:fs), wie `@fmt/core/fmt3-laden`.
+ * der Lader `loadFmt4Data` liegt in `@fmt/core/fmt4-laden` (node:fs), wie `@fmt/core/suchkern-laden`.
  */
 export * from './typen.js';
 export * from './vokabular.js';

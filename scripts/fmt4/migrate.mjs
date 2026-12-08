@@ -22,7 +22,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  FACETTEN, AUSFUEHRUNG, BESCHREIBUNG, STREICHLISTE, FMT3_NEU, FMT3_IMMER_VORSCHLAG, FMT3_ABGELEITET, SZENARIO_FACETTEN
+  FACETTEN, AUSFUEHRUNG, BESCHREIBUNG, STREICHLISTE, SUCHKERN_NEU, SUCHKERN_IMMER_VORSCHLAG, SUCHKERN_ABGELEITET, SZENARIO_FACETTEN
 } from './facetten.mjs';
 import { archiv } from './archiv.mjs';
 
@@ -152,17 +152,17 @@ for (const datei of bausteinDateien) {
       }
       if (abgeleitet) {
         const feld = q.includes('#') ? q.split('#')[1] : null;
-        const ziel = a.merkmal === 'F47' && feld ? (facettenJeFeld.get(feld)?.[0]?.id ?? `fmt21.${feld}`) : FMT3_ABGELEITET[a.merkmal] || null;
+        const ziel = a.merkmal === 'F47' && feld ? (facettenJeFeld.get(feld)?.[0]?.id ?? `fmt21.${feld}`) : SUCHKERN_ABGELEITET[a.merkmal] || null;
         if (!ziel) { bericht.fmt3_nicht_zuordenbar.push({ kennung: k, merkmal: a.merkmal, quelle: q }); continue; }
         bericht.aussagen.fmt3_herkunftsnachweise++;
         if (a.hinweis) herkunft.push({ merkmal: a.merkmal, facette: ziel, hinweis: a.hinweis, status: a.status });
         continue;
       }
-      const facette = FMT3_NEU[a.merkmal];
+      const facette = SUCHKERN_NEU[a.merkmal];
       if (!facette) { bericht.fmt3_nicht_zuordenbar.push({ kennung: k, merkmal: a.merkmal, quelle: q }); continue; }
       let stand;
       if (weitergeleitet) stand = 'vorschlag';
-      else if (FMT3_IMMER_VORSCHLAG.has(a.merkmal)) stand = 'vorschlag';
+      else if (SUCHKERN_IMMER_VORSCHLAG.has(a.merkmal)) stand = 'vorschlag';
       else if (a.status === 'vorschlag') stand = 'vorschlag';
       else if (a.merkmal === 'F39') stand = b.termineMin !== undefined && b.termineMin === a.wert?.termine_min ? 'bestaetigt' : 'vorschlag';
       else stand = facettenAus21.has(facette) ? 'vorschlag' : 'aktiv';
@@ -173,7 +173,7 @@ for (const datei of bausteinDateien) {
       neu.fmt3 = { merkmal: a.merkmal, status: a.status, ...(weitergeleitet ? { aus: m.kennung } : {}) };
       add(neu);
       if (stand === 'aktiv') bericht.aussagen.fmt3_aktiv++;
-      else { bericht.aussagen.fmt3_vorschlag++; freigabe.push({ kennung: k, facette, wert: a.wert, quelle: neu.quelle, fmt3: neu.fmt3, grund: weitergeleitet ? `aus zusammengeführter Methode ${m.kennung}` : FMT3_IMMER_VORSCHLAG.has(a.merkmal) ? 'andere Formulierung einer 2.1-Eigenschaft' : a.status === 'vorschlag' ? 'in FMT 3 als Vorschlag geführt' : 'weicht von belegtem 2.1-Wert ab bzw. ergänzt ihn' }); }
+      else { bericht.aussagen.fmt3_vorschlag++; freigabe.push({ kennung: k, facette, wert: a.wert, quelle: neu.quelle, fmt3: neu.fmt3, grund: weitergeleitet ? `aus zusammengeführter Methode ${m.kennung}` : SUCHKERN_IMMER_VORSCHLAG.has(a.merkmal) ? 'andere Formulierung einer 2.1-Eigenschaft' : a.status === 'vorschlag' ? 'in FMT 3 als Vorschlag geführt' : 'weicht von belegtem 2.1-Wert ab bzw. ergänzt ihn' }); }
     }
     for (const a of m.abgeloeste_merkmale || []) { abgeloest.push({ ...a, ...(weitergeleitet ? { aus: m.kennung } : {}) }); bericht.aussagen.fmt3_abgeloest++; }
     // Evidenz: zusätzliche FMT-3-Felder an gleichlautende Einträge hängen, fehlende Einträge ergänzen

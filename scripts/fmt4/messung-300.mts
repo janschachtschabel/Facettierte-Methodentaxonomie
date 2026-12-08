@@ -58,7 +58,7 @@ if (process.env.FMT_E5_MODEL_DIR !== 'none') {
     app.fmtStore.data,
     process.env,
     (z) => console.error(`[FMT] ${z}`),
-    app.fmtStore.fmt3.data
+    app.fmtStore.suchkern.data
   );
 }
 const faelle = ladeFaelle300();

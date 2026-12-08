@@ -18,12 +18,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
-import { loadFmt3Data } from '../../packages/fmt-core/src/fmt3/laden.js';
-import { suchdatenAusFmt3 } from '../../packages/fmt-core/src/fmt3/suche-daten.js';
-import { erstelleSuche } from '../../packages/fmt-core/src/fmt3/suche.js';
-import { erstelleSuche32 } from '../../packages/fmt-core/src/fmt3/suche32.js';
-import { merkmaleAusBaustein, projektion } from '../../packages/fmt-core/src/fmt3/aus-baustein.js';
-import { kanonisch, methodeBild, sortiert, vergleiche, type Aufnahme } from '../../packages/fmt-core/src/fmt3/vergleich.js';
+import { loadSuchkernData } from '../../packages/fmt-core/src/suchkern/laden.js';
+import { suchdatenAusSuchkern } from '../../packages/fmt-core/src/suchkern/suche-daten.js';
+import { erstelleSuche } from '../../packages/fmt-core/src/suchkern/suche.js';
+import { erstelleSuche32 } from '../../packages/fmt-core/src/suchkern/suche32.js';
+import { merkmaleAusBaustein, projektion } from '../../packages/fmt-core/src/suchkern/aus-baustein.js';
+import { kanonisch, methodeBild, sortiert, vergleiche, type Aufnahme } from '../../packages/fmt-core/src/suchkern/vergleich.js';
 import { aufnehmen } from './vergleich-engines.mjs';
 import { archiv } from './archiv.mjs';
 
@@ -43,7 +43,7 @@ const ausGit = (rel: string): Obj | null => vorFmt4.liesJson(rel);
 const cache = new Map<string, Obj | null>();
 const alt = (rel: string) => (cache.has(rel) ? cache.get(rel)! : (cache.set(rel, ausGit(rel)), cache.get(rel)!));
 const altBaustein = (k: string) => alt(`bausteine/${k}.json`);
-const archivMethode = (k: string) => alt(`fmt3/methoden/${k}.json`) ?? alt(`fmt3/ergaenzungen/methoden/${k}.json`);
+const archivMethode = (k: string) => alt(`suchkern/methoden/${k}.json`) ?? alt(`suchkern/ergaenzungen/methoden/${k}.json`);
 const neuBaustein = (k: string) => {
   const p = path.join(ROOT, 'data', 'bausteine', `${k}.json`);
   return fs.existsSync(p) ? (JSON.parse(fs.readFileSync(p, 'utf8')) as Obj) : null;
@@ -52,7 +52,7 @@ const neuBaustein = (k: string) => {
 const A: Aufnahme = JSON.parse(zlib.gunzipSync(fs.readFileSync(altDatei)).toString('utf8'));
 const N = aufnehmen();
 const abw = vergleiche(A, N);
-const F3 = loadFmt3Data(path.join(ROOT, 'data'));
+const F3 = loadSuchkernData(path.join(ROOT, 'data'));
 const gruende: Grund[] = [];
 const ohne: string[] = [];
 
@@ -149,7 +149,7 @@ const Fa = {
   })
 };
 const bAlt = (k: string) => altBaustein(k) ?? undefined;
-const s30 = erstelleSuche(suchdatenAusFmt3(Fa as never, (k) => (bAlt(k) ?? {}) as never));
+const s30 = erstelleSuche(suchdatenAusSuchkern(Fa as never, (k) => (bAlt(k) ?? {}) as never));
 const s32 = erstelleSuche32(Fa as never, (k) => bAlt(k) as never);
 const json = (x: unknown) => sortiert(JSON.parse(JSON.stringify(x ?? null)));
 const gold = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages', 'fmt-core', 'test', 'fixtures', 'fmt3', 'suche_gold.json.gz'))).toString('utf8'));

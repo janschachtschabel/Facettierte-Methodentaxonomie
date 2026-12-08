@@ -168,16 +168,16 @@ export const STREICHLISTE = {
 export const PFLICHT_21 = ['vorbedingung', 'nachbedingung', 'kernkomponente'];
 
 /** FMT-3-Merkmal → 4.0-Facette für neue (nicht aus 2.1 abgeleitete) Aussagen. */
-export const FMT3_NEU = {
+export const SUCHKERN_NEU = {
   F03: 'performance.action', F10: 'task.solution_path', F17: 'decision.authority', F20: 'cooperation.condition',
   F21: 'support.function', F30: 'evidence.method', F31: 'feedback.participants', F33: 'feedback.follow_up',
   F39: 'workflow.repetition', F49: 'task.reference_practice', F51: 'education.sector', F52: 'subject.area'
 };
 /** Diese FMT-3-Merkmale formulieren eine 2.1-Eigenschaft anders (positiv statt negativ, Freitext statt Code) → immer Vorschlag. */
-export const FMT3_IMMER_VORSCHLAG = new Set(['F51', 'F52']);
+export const SUCHKERN_IMMER_VORSCHLAG = new Set(['F51', 'F52']);
 
 /** FMT-3-Merkmal → 4.0-Facette für aus 2.1 abgeleitete Aussagen (Herkunftsnachweis). */
-export const FMT3_ABGELEITET = {
+export const SUCHKERN_ABGELEITET = {
   F14: 'ausfuehrung.gruppe', F15: 'requirements.literacy', F17: 'decision.authority', F18: 'activity.grouping', F19: 'activity.grouping',
   F24: 'representation.form', F26: 'delivery.place', F27: 'delivery.time', F37: 'ausfuehrung.dauer', F39: 'ausfuehrung.termine_min',
   F40: 'requirements.space', F41: 'requirements.technology', F44: 'requirements.ai', F46: 'method.granularity', F47: 'legacy', F48: 'task.knowledge_type'

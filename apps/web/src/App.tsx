@@ -1,6 +1,6 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { CatalogProvider } from './data/CatalogContext.js';
-import { Fmt3Provider } from './data/Fmt3Context.js';
+import { SuchdatenProvider } from './data/SuchdatenContext.js';
 import { ProfileProvider } from './data/ProfileContext.js';
 import { Layout } from './components/Layout.js';
 import { CatalogPage } from './pages/CatalogPage.js';
@@ -17,7 +17,7 @@ import { NutzungsbedingungenPage } from './pages/NutzungsbedingungenPage.js';
 export function App() {
   return (
     <CatalogProvider>
-      <Fmt3Provider>
+      <SuchdatenProvider>
         <ProfileProvider>
           <BrowserRouter>
             <Layout>
@@ -37,7 +37,7 @@ export function App() {
             </Layout>
           </BrowserRouter>
         </ProfileProvider>
-      </Fmt3Provider>
+      </SuchdatenProvider>
     </CatalogProvider>
   );
 }

@@ -1,14 +1,14 @@
 /**
  * PR 3 – Vergleich der Engines vor und nach der Ablösung von data/fmt3.
  *
- * Nimmt die Antworten aller Engines der FMT-3-Schicht über die Lader des Kerns auf (loadFmt3Data, ladeSuche,
+ * Nimmt die Antworten aller Engines der FMT-3-Schicht über die Lader des Kerns auf (loadSuchkernData, ladeSuche,
  * ladeSuche32, Bausteine aus data/bausteine) und vergleicht eine Aufnahme mit dem aktuellen Stand:
  *   suche30          die 120 Eingaben der Goldsuche gegen den Katalog der App (Paarform, Modus streng)
  *   suche32          die Beispiele der Suche (sieben 3.0-Beispiele und die Beispiele der Suche 3.2.8), Modus streng
  *   auftrag          die Szenarien der Auftragsprüfung 3.2 (52 + 100)
  *   ablauf           die Abnahmefälle der Ablaufprüfung 3.1
  *   differenzierung  die Fälle der Differenzierungsprüfung 3.0
- *   teilgruppen      die Fälle der Teilgruppenprüfung (test/fmt3/anpassungen-faelle.ts)
+ *   teilgruppen      die Fälle der Teilgruppenprüfung (test/suchkern/anpassungen-faelle.ts)
  * Dazu je Methode ihr Bild (Suchstand, Typisierung, Merkmale ohne Quellen, Katalogvarianten).
  *
  * Aufruf:
@@ -21,16 +21,16 @@ import path from 'node:path';
 import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../../packages/fmt-core/src/load-data.js';
-import { loadFmt3Data } from '../../packages/fmt-core/src/fmt3/laden.js';
-import { ladeSuche, ladeSuche32 } from '../../packages/fmt-core/src/fmt3/suche-laden.js';
-import { erstelleAuftrag32 } from '../../packages/fmt-core/src/fmt3/auftrag32.js';
-import { erstelleKomposition31, type Katalog31, type Plan31 } from '../../packages/fmt-core/src/fmt3/komposition31.js';
-import { erstelleDifferenzierungspruefung } from '../../packages/fmt-core/src/fmt3/differenzierung.js';
-import type { Fmt3Paareingabe } from '../../packages/fmt-core/src/fmt3/suche.js';
-import type { Auftrag32 } from '../../packages/fmt-core/src/fmt3/auftrag32.js';
-import type { Fmt3Data } from '../../packages/fmt-core/src/fmt3/typen.js';
-import { kennzahlen, methodeBild, sortiert, vergleiche, type Abweichung, type Aufnahme, type Gruppe } from '../../packages/fmt-core/src/fmt3/vergleich.js';
-import { TEILGRUPPEN_FAELLE, pruefeTeilgruppen } from '../../packages/fmt-core/test/fmt3/anpassungen-faelle.js';
+import { loadSuchkernData } from '../../packages/fmt-core/src/suchkern/laden.js';
+import { ladeSuche, ladeSuche32 } from '../../packages/fmt-core/src/suchkern/suche-laden.js';
+import { erstelleAuftrag32 } from '../../packages/fmt-core/src/suchkern/auftrag32.js';
+import { erstelleKomposition31, type Katalog31, type Plan31 } from '../../packages/fmt-core/src/suchkern/komposition31.js';
+import { erstelleDifferenzierungspruefung } from '../../packages/fmt-core/src/suchkern/differenzierung.js';
+import type { SuchkernPaareingabe } from '../../packages/fmt-core/src/suchkern/suche.js';
+import type { Auftrag32 } from '../../packages/fmt-core/src/suchkern/auftrag32.js';
+import type { SuchkernData } from '../../packages/fmt-core/src/suchkern/typen.js';
+import { kennzahlen, methodeBild, sortiert, vergleiche, type Abweichung, type Aufnahme, type Gruppe } from '../../packages/fmt-core/src/suchkern/vergleich.js';
+import { TEILGRUPPEN_FAELLE, pruefeTeilgruppen } from '../../packages/fmt-core/test/suchkern/anpassungen-faelle.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DATA = path.join(ROOT, 'data');
@@ -51,12 +51,13 @@ const versuch = (f: () => unknown): unknown => {
   try {
     return json(f());
   } catch (e) {
-    return { fehler: `${(e as Error).name}: ${(e as Error).message}` };
+    // Die Aufnahme des Ausgangs nennt die Fehlerklassen mit ihrem früheren Namen (Fmt3…Fehler); für den Vergleich gleich benennen.
+    return { fehler: `${(e as Error).name.replace(/^Suchkern/, 'Fmt3')}: ${(e as Error).message}` };
   }
 };
 
 export function aufnehmen(): Aufnahme {
-  const F3: Fmt3Data = loadFmt3Data(DATA);
+  const F3: SuchkernData = loadSuchkernData(DATA);
   const D = loadFmtData(DATA);
   const faelle: Aufnahme['faelle'] = {};
   const fall = (gruppe: Gruppe, id: string, f: () => unknown) => {
@@ -73,7 +74,7 @@ export function aufnehmen(): Aufnahme {
 
   // suche30: Goldeingaben gegen den Katalog der App
   const suche = ladeSuche(DATA);
-  const gold = JSON.parse(zlib.gunzipSync(fs.readFileSync(PFADE.gold)).toString('utf8')) as { faelle: { eingabe: Fmt3Paareingabe & { id: string } }[] };
+  const gold = JSON.parse(zlib.gunzipSync(fs.readFileSync(PFADE.gold)).toString('utf8')) as { faelle: { eingabe: SuchkernPaareingabe & { id: string } }[] };
   gold.faelle.forEach((g, i) => fall('suche30', `${String(i + 1).padStart(3, '0')}:${g.eingabe.id}`, () => suche.beantworten(g.eingabe, 'streng', { paarform: true })));
 
   // suche32: Beispiele der App (3.0) und der Suche 3.2.8

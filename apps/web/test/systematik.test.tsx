@@ -4,9 +4,9 @@ import { describe, it, expect, afterEach, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { createSearch, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
 import { SystematikPage } from '../src/pages/SystematikPage.js';
-import { bestand, verboteneWendungen } from '../src/components/fmt3/systematik/daten.js';
+import { bestand, verboteneWendungen } from '../src/components/suchkern/systematik/daten.js';
 import { profilBestand, neueSprungmarke } from '../src/components/profil/systematikDaten.js';
-import { FMT3, MitFmt3, PROFILE, ROOT } from './fmt3-hilfe.js';
+import { SUCHKERN, MitSuchdaten, PROFILE, ROOT } from './suchkern-hilfe.js';
 
 /** Öffnet den Info-Knopf „Info: <thema>“ und gibt den Text seiner Karte zurück. */
 function infoText(thema: string, wurzel: HTMLElement = document.body): string {
@@ -39,9 +39,9 @@ afterEach(() => cleanup());
 
 const zeige = () =>
   render(
-    <MitFmt3>
+    <MitSuchdaten>
       <SystematikPage />
-    </MitFmt3>
+    </MitSuchdaten>
   );
 
 /** Sichtbarer Text eines Bereichs, Textknoten mit Leerzeichen getrennt; wörtliche Daten und Zitate ausgenommen. */
@@ -60,7 +60,7 @@ function oberflaechentext(wurzel: Element, ohne: string[] = []): string {
 /** Fundstellen eines Treffers mit Umgebung, für eine lesbare Fehlermeldung. */
 function umgebung(roh: string, treffer: string[]): string {
   let text = roh;
-  for (const a of FMT3.uiTexte.erlaubte_ausnahmen) text = text.split(a).join(' ');
+  for (const a of SUCHKERN.uiTexte.erlaubte_ausnahmen) text = text.split(a).join(' ');
   const klein = text.toLowerCase();
   return treffer
     .map((w) => {
@@ -83,11 +83,11 @@ describe('Systematik nach Facetten und W-Feldern', () => {
     expect(kopf).toContain('65 Methodenfacetten');
     expect(kopf).toContain('9 Szenariofacetten');
     expect(kopf).toContain('9 W-Felder');
-    expect(kopf).toContain(`${FMT3.vokabulare.length} Vokabulare`);
+    expect(kopf).toContain(`${SUCHKERN.vokabulare.length} Vokabulare`);
     const nav = screen.getByRole('navigation', { name: 'Abschnitte der Seite' });
     const links = within(nav).getAllByRole('link');
     expect(links.map((a) => a.getAttribute('href'))).toEqual(ABSCHNITT_IDS.map((id) => `#${id}`));
-    const reihenfolge = [...document.querySelectorAll('.fmt3-systematik > section[id]')].map((s) => s.id);
+    const reihenfolge = [...document.querySelectorAll('.suchkern-systematik > section[id]')].map((s) => s.id);
     expect(reihenfolge).toEqual(ABSCHNITT_IDS);
     expect(document.getElementById('sichten')).toBeNull();
     expect(document.getElementById('merkmale')).toBeNull();
@@ -127,10 +127,10 @@ describe('Systematik nach Facetten und W-Feldern', () => {
     const sec = document.getElementById('einstieg')!;
     const bausteine = sec.querySelector('dl[aria-label="Bausteine der Systematik"]') as HTMLElement;
     const links = within(bausteine).getAllByRole('link');
-    expect(links.map((a) => a.textContent)).toEqual(['65 Facetten', '9 W-Felder', 'Aussagen', 'Drei Verträge', `${Object.keys(FMT3.uiTexte.klassen).length} Zusageklassen`]);
+    expect(links.map((a) => a.textContent)).toEqual(['65 Facetten', '9 W-Felder', 'Aussagen', 'Drei Verträge', `${Object.keys(SUCHKERN.uiTexte.klassen).length} Zusageklassen`]);
     for (const a of links) expect(document.getElementById(a.getAttribute('href')!.slice(1)), a.textContent ?? '').not.toBeNull();
     const grenzen = within(sec).getByRole('list', { name: 'Zusagegrenzen' });
-    for (const [k, v] of Object.entries(FMT3.uiTexte.zusagegrenzen)) expect(grenzen.textContent, k).toContain(v);
+    for (const [k, v] of Object.entries(SUCHKERN.uiTexte.zusagegrenzen)) expect(grenzen.textContent, k).toContain(v);
     expect(grenzen.textContent).toContain(`Alle ${de(profilBestand(PROFILE).aussagen)} Aussagen der Methodenprofile sind ungeprüft.`);
   });
 
@@ -169,7 +169,7 @@ describe('Systematik nach Facetten und W-Feldern', () => {
   it('die fünf Zusageklassen stehen wörtlich auf der Seite', () => {
     zeige();
     const liste = document.getElementById('zusageklasse')!.querySelector('dl[aria-label="Zusageklassen"]') as HTMLElement;
-    const klassen = Object.values(FMT3.uiTexte.klassen);
+    const klassen = Object.values(SUCHKERN.uiTexte.klassen);
     expect(klassen.length).toBe(5);
     for (const k of klassen) {
       expect(within(liste).getByText(k.label)).toBeTruthy();
@@ -206,24 +206,24 @@ describe('Systematik nach Facetten und W-Feldern', () => {
   });
 
   it('die Prüfung auf verbotene Wendungen findet Beugungen und Zusammensetzungen, lässt erlaubte Sätze stehen', () => {
-    const v = FMT3.uiTexte.verbotene_wendungen;
-    const a = FMT3.uiTexte.erlaubte_ausnahmen;
+    const v = SUCHKERN.uiTexte.verbotene_wendungen;
+    const a = SUCHKERN.uiTexte.erlaubte_ausnahmen;
     expect(verboteneWendungen('Eine wirksame Methode.', v, a)).toEqual(['wirksame']);
     expect(verboteneWendungen('Keine Aussage über Lernwirksamkeit.', v, a)).toEqual([]);
-    expect(verboteneWendungen('Die Gruppe ist geeignet.', FMT3.uiTexte.nicht_gestuetzt_verboten, a)).toEqual(['geeignet']);
+    expect(verboteneWendungen('Die Gruppe ist geeignet.', SUCHKERN.uiTexte.nicht_gestuetzt_verboten, a)).toEqual(['geeignet']);
   });
 
   it('kein Oberflächentext enthält eine verbotene Wendung (Daten und Zitate ausgenommen)', () => {
     zeige();
     const t = oberflaechentext(document.body);
-    const treffer = verboteneWendungen(t, FMT3.uiTexte.verbotene_wendungen, FMT3.uiTexte.erlaubte_ausnahmen);
+    const treffer = verboteneWendungen(t, SUCHKERN.uiTexte.verbotene_wendungen, SUCHKERN.uiTexte.erlaubte_ausnahmen);
     expect(treffer, umgebung(t, treffer)).toEqual([]);
   });
 
   it('außer in der Ablaufplanung beschreibt nur „gestützt“ eine Passung: kein passt, passend, geeignet, empfohlen', () => {
     zeige();
     const t = ABSCHNITT_IDS.filter((id) => id !== 'ablaufplanung').map((id) => oberflaechentext(document.getElementById(id)!)).join(' ');
-    const treffer = verboteneWendungen(t, FMT3.uiTexte.nicht_gestuetzt_verboten, FMT3.uiTexte.erlaubte_ausnahmen);
+    const treffer = verboteneWendungen(t, SUCHKERN.uiTexte.nicht_gestuetzt_verboten, SUCHKERN.uiTexte.erlaubte_ausnahmen);
     expect(treffer, umgebung(t, treffer)).toEqual([]);
   });
 
@@ -232,7 +232,7 @@ describe('Systematik nach Facetten und W-Feldern', () => {
     const sec = document.getElementById('ablaufplanung')!;
     expect(within(sec).getByRole('heading', { level: 2 }).textContent).toBe('Ablaufplanung: wie der Baukasten Methoden zu einem Ablauf zusammensetzt');
     expect(sec.textContent).toMatch(/Ungeprüfte Ablaufvorlagen/);
-    expect(sec.textContent).toContain(FMT3.uiTexte.zusagegrenzen.plan);
+    expect(sec.textContent).toContain(SUCHKERN.uiTexte.zusagegrenzen.plan);
   });
 
   it('Grenzen: Z1–Z3 entschieden und umgesetzt, Z4 (Cocktail-Party) bleibt eigene Methode', () => {
@@ -240,12 +240,12 @@ describe('Systematik nach Facetten und W-Feldern', () => {
     const t = (document.getElementById('grenzen')!.textContent ?? '').replace(/\s+/g, ' ');
     expect(t).toMatch(/Z1–Z3 sind entschieden und umgesetzt/);
     expect(t).toMatch(/Cocktail-Party \(Z4\) bleibt eine eigene Methode/);
-    expect(t).toContain(`${de(bestand(FMT3).suchfaehig.vorschlag ?? 0)} nur einen Vorschlag`);
+    expect(t).toContain(`${de(bestand(SUCHKERN).suchfaehig.vorschlag ?? 0)} nur einen Vorschlag`);
   });
 
   it('jede Grafik hat einen Titel und eine Textalternative', () => {
     zeige();
-    const figuren = document.querySelectorAll('figure.fmt3-grafik');
+    const figuren = document.querySelectorAll('figure.suchkern-grafik');
     expect(figuren.length).toBeGreaterThanOrEqual(4);
     figuren.forEach((f) => {
       const svg = f.querySelector('svg')!;

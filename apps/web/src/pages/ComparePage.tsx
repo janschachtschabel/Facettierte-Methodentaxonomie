@@ -1,13 +1,13 @@
 import { useCatalog } from '../data/CatalogContext.js';
-import { useFmt3 } from '../data/Fmt3Context.js';
+import { useSuchdaten } from '../data/SuchdatenContext.js';
 import { ProfileRadarSvg } from '../components/ProfileRadarSvg.js';
 import { ControlBars } from '../components/ControlBars.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
-import { lernhandlungText } from '../components/fmt3/fmt3Ansicht.js';
-import { fmt3, istHilfe, type Baustein, type FacetMeta } from '@fmt/core';
+import { lernhandlungText } from '../components/suchkern/suchkernAnsicht.js';
+import { suchkern, istHilfe, type Baustein, type FacetMeta } from '@fmt/core';
 import { eignungNachWFeld } from '../planner/methodeRaster.js';
 import { EVIDENZBEZUG_KURZ } from '../planner/evidenz.js';
-import '../styles/fmt3-anzeige.css';
+import '../styles/suchkern-anzeige.css';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import { ProfilVergleichGrafik, profilVergleich, type ProfilGruppe, type Spannen } from '../components/profil/ProfilVergleich.js';
 import { useProfile } from '../data/ProfileContext.js';
@@ -32,7 +32,7 @@ export const RADAR_INFO =
 
 export function ComparePage() {
   const { bundle, blocksById, search, labelOf, comparePair, setComparePair } = useCatalog();
-  const f3 = useFmt3();
+  const f3 = useSuchdaten();
   const profile = useProfile();
   if (!bundle || !search) return <div className="page-section">Lade…</div>;
 
@@ -108,9 +108,9 @@ export function ComparePage() {
   const gruppen = profile.buendel
     ? profilVergleich(profile.anzeige(a.kennung), profile.anzeige(b.kennung), profile.buendel.wFelder, { a: spannen(a), b: spannen(b) })
     : null;
-  const stand = (m: fmt3.Methode3Anzeige) => ({
-    such: fmt3.suchstandKlartext(fmt3.suchstand(m)),
-    lh: (f3.fmt3 && lernhandlungText(m, f3.fmt3)) || 'keine angegeben',
+  const stand = (m: suchkern.Methode3Anzeige) => ({
+    such: suchkern.suchstandKlartext(suchkern.suchstand(m)),
+    lh: (f3.suchkern && lernhandlungText(m, f3.suchkern)) || 'keine angegeben',
     aussagen: `${m.merkmale.length} Aussagen`,
     kuration: `${m.kuration_offen.length} offene Kurationspunkte`
   });
@@ -153,13 +153,13 @@ export function ComparePage() {
         </section>
       )}
 
-      <section data-fmt3-bereich>
+      <section data-suchkern-bereich>
         <h2>Eigenschaften im Vergleich</h2>
         {!gruppen ? (
           <p className="muted">{profile.loading ? 'Die Eigenschaften werden geladen …' : (profile.error ?? 'Die Eigenschaften sind gerade nicht verfügbar.')}</p>
         ) : (
           <div className="scroll">
-            <table aria-label="Eigenschaften im Vergleich" className="fmt3-vergleich">
+            <table aria-label="Eigenschaften im Vergleich" className="suchkern-vergleich">
               <thead>
                 <tr>
                   <th style={{ width: '28%' }}>Facette</th>
@@ -168,10 +168,10 @@ export function ComparePage() {
                 </tr>
               </thead>
               <tbody>
-                {a3 && b3 && f3.fmt3 && (
+                {a3 && b3 && f3.suchkern && (
                   <tr>
                     <th colSpan={3} scope="colgroup" style={{ background: 'var(--surface)' }}>
-                      Stand der Angaben <span className="muted">{f3.fmt3.uiTexte.datengrundlage['ungeprüft']}</span>
+                      Stand der Angaben <span className="muted">{f3.suchkern.uiTexte.datengrundlage['ungeprüft']}</span>
                     </th>
                   </tr>
                 )}

@@ -5,7 +5,7 @@ import type { FastifyInstance } from 'fastify';
 import { buildApp } from '../src/app.js';
 
 /**
- * Befunde aus dem Musterszenarientest vom 2026-12-03 (/mnt/project-files/fmt3/musterszenarien/, Bericht als Claude Doc):
+ * Befunde aus dem Musterszenarientest vom 2026-12-03 (/mnt/project-files/suchkern/musterszenarien/, Bericht als Claude Doc):
  * M7 genannte Methoden, die nicht in den Ablauf passen, stehen mit Grund in den Hinweisen; M9 kleinere Fehler.
  */
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');

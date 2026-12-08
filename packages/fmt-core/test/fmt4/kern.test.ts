@@ -79,7 +79,7 @@ describe('FMT 4.0 Datenkern', () => {
 
   it('jedes Profil weist seine Herkunft aus FMT 2.1 und FMT 3 aus', () => {
     expect(profile.filter((p) => !p.provenienz?.fmt21?.datei).map((p) => p.kennung)).toEqual([]);
-    const ohneFmt3 = profile.filter((p) => !(p.provenienz?.fmt3 || []).length).map((p) => p.kennung);
-    expect(ohneFmt3).toEqual([]);
+    const ohneSuchkern = profile.filter((p) => !(p.provenienz?.fmt3 || []).length).map((p) => p.kennung);
+    expect(ohneSuchkern).toEqual([]);
   });
 });

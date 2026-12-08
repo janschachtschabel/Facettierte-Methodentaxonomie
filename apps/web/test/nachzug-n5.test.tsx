@@ -14,9 +14,9 @@ import { SystematikPage, zuordnungsStufen } from '../src/pages/SystematikPage.js
 import { ApiMcpPage } from '../src/pages/ApiMcpPage.js';
 import { Layout } from '../src/components/Layout.js';
 import { filterAusUrl, filterInUrl } from '../src/data/katalogFilter.js';
-import { Fmt3Provider } from '../src/data/Fmt3Context.js';
-import { FMT3 } from './katalogMock.js';
-import { MitFmt3, PROFILE } from './fmt3-hilfe.js';
+import { SuchdatenProvider } from '../src/data/SuchdatenContext.js';
+import { SUCHKERN } from './katalogMock.js';
+import { MitSuchdaten, PROFILE } from './suchkern-hilfe.js';
 import { ProfileProvider } from '../src/data/ProfileContext.js';
 
 /** Öffnet auf der Seite „Binnendifferenzierungsmatrix“ den Aufklapper der bisherigen Funktion (Szenario prüfen). */
@@ -149,13 +149,13 @@ describe('Methodendetail nach W-Raster (App-Nachzug N5)', () => {
 describe('Vergleich (App-Nachzug N5)', () => {
   it('hat Zeilen für Eintragsart, Raumbedarf, Schriftbedarf, Termine, Fachbereich, Eignung und Evidenzbezug; Hilfen sind gekennzeichnet', () => {
     render(
-      <Fmt3Provider initial={FMT3}>
+      <SuchdatenProvider initial={SUCHKERN}>
         <ProfileProvider initial={PROFILE}>
           <MemoryRouter>
             <ComparePage />
           </MemoryRouter>
         </ProfileProvider>
-      </Fmt3Provider>
+      </SuchdatenProvider>
     );
     // The comparison is ordered by W-fields; every facet of both profiles has a row, group size first.
     const eigenschaften = screen.getByRole('table', { name: 'Eigenschaften im Vergleich' });
@@ -346,9 +346,9 @@ describe('Systematik: Zuordnungsstufen und Eintragsart Hilfe (App-Nachzug N5)', 
     expect(stufen[4].join(' ')).toMatch(/Begleitziel ordnet nur innerhalb der Toleranz/);
 
     render(
-      <MitFmt3>
+      <MitSuchdaten>
         <SystematikPage />
-      </MitFmt3>
+      </MitSuchdaten>
     );
     expect(screen.getByRole('heading', { name: 'Eintragsart Hilfe' })).toBeTruthy();
     const liste = screen.getByRole('list', { name: 'Hilfen im Katalog' });

@@ -181,7 +181,7 @@ describe('Befund 3: unbekannte Werte mit Vorschlag', () => {
 });
 
 describe('Befund 4: keine Versionsreste in neuen Antworten', () => {
-  const VERSION = /fmt3|fmt21|"\$schema"|"legacy"|"provenienz"|"F\d\d"/;
+  const VERSION = /suchkern|fmt21|"\$schema"|"legacy"|"provenienz"|"F\d\d"/;
 
   it('Vokabulare nennen eine neutrale Quelle', async () => {
     const quellen = new Set(Object.values(store.fmt4.vokabulare).map((v) => v.quelle));

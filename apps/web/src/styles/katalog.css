@@ -48,7 +48,7 @@
 
 /* ------------------------------------------------------------------ Stand des Katalogs: eine schlanke Zeile im Kopf */
 
-.kat .fmt3-bestand {
+.kat .suchkern-bestand {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -58,27 +58,27 @@
   font: 500 13px/1.4 var(--display);
   color: var(--ink-2);
 }
-.kat .fmt3-bestand h2 {
+.kat .suchkern-bestand h2 {
   margin: 0;
   font: 600 13px/1.4 var(--display);
   color: var(--ink-2);
 }
-.kat .fmt3-zahl {
+.kat .suchkern-zahl {
   display: inline;
   font-size: 13px;
   white-space: nowrap;
 }
-.kat .fmt3-zahl strong {
+.kat .suchkern-zahl strong {
   font-size: 13px;
   font-weight: 700;
   color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
-.kat .fmt3-bestand-marke {
+.kat .suchkern-bestand-marke {
   display: inline-flex;
   align-items: center;
 }
-.kat .fmt3-bestand .fmt3-ungeprueft {
+.kat .suchkern-bestand .suchkern-ungeprueft {
   margin: 0;
   padding: 2px 10px;
   font-size: 12px;

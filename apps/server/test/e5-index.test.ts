@@ -5,11 +5,11 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '@fmt/core/load-data';
 import { buildE5Index, e5Texte, leseVektordatei, schreibeVektordatei, type TextEncoder } from '../src/embeddings/e5-index.js';
-import type { fmt3 } from '@fmt/core';
+import type { suchkern } from '@fmt/core';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const data = loadFmtData(path.join(ROOT, 'data'));
-const f3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'fmt3.data.json'), 'utf8')) as fmt3.Fmt3Data;
+const f3 = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'suchkern.data.json'), 'utf8')) as suchkern.SuchkernData;
 /** Same keys as `data`, but the text of one method changed. */
 const geaendert = { ...data, bausteine: data.bausteine.map((b) => (b.kennung === 'design-thinking' ? { ...b, name: `${b.name} (geändert)` } : b)) };
 

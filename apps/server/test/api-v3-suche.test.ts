@@ -5,7 +5,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath } from 'node:url';
 import Ajv2020 from 'ajv/dist/2020.js';
 import type { FastifyInstance } from 'fastify';
-import { ladeSuche32 } from '@fmt/core/fmt3-suche-laden';
+import { ladeSuche32 } from '@fmt/core/suchkern-suche-laden';
 import { buildApp } from '../src/app.js';
 
 // REST: Suche, Differenzierung, Ablauf- und Auftragsprüfung, Beispiele und OpenAPI (früher /api/v3).
@@ -267,7 +267,7 @@ describe('REST: Suche, Differenzierung, Beispiele, OpenAPI', () => {
   it('POST /api/checks/plan: Komposition 3.1 wie die Referenz (Abnahmefälle), Eingabefehler 422', async () => {
     const abnahme = fix('abnahmefaelle-komposition.json') as { faelle: Array<{ id: string; plan: unknown; bausteine: unknown[] }> };
     const gold = new Map(
-      (JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages/fmt-core/test/fmt3/komposition/komposition_abnahme.json.gz'))).toString('utf8')) as Array<{
+      (JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages/fmt-core/test/suchkern/komposition/komposition_abnahme.json.gz'))).toString('utf8')) as Array<{
         id: string;
         ok?: unknown;
         fehler?: string;
@@ -294,7 +294,7 @@ describe('REST: Suche, Differenzierung, Beispiele, OpenAPI', () => {
   it('POST /api/checks/order: Planungsauftrag 3.2 wie die Referenz (Szenarien), Eingabefehler 422', async () => {
     const d = fix('szenarien.json') as { bausteine: unknown[]; szenarien: Array<{ id: string; auftrag: unknown }> };
     const gold = new Map(
-      (JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages/fmt-core/test/fmt3/komposition/auftrag_szenarien_3.2.json.gz'))).toString('utf8')) as Array<{
+      (JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages/fmt-core/test/suchkern/komposition/auftrag_szenarien_3.2.json.gz'))).toString('utf8')) as Array<{
         id: string;
         ok?: unknown;
         fehler?: string;

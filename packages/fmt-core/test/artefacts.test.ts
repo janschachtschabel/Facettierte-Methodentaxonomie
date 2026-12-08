@@ -7,7 +7,7 @@ import { Parser } from 'n3';
 import Ajv2020 from 'ajv/dist/2020.js';
 import jsonld from 'jsonld';
 import { loadFmtData } from '../src/load-data.js';
-import { loadFmt3Data } from '../src/fmt3/laden.js';
+import { loadSuchkernData } from '../src/suchkern/laden.js';
 import { loadFmt4Data } from '../src/fmt4/laden.js';
 import { VOCAB_PROPS } from '../scripts/build-artefacts.js';
 import type { CatalogBundle } from '../src/types.js';
@@ -53,7 +53,7 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
 
   it('parses all SKOS vocabularies and ontology as valid Turtle with creator & CC-BY 4.0 license', () => {
     const vocabFiles = fs.readdirSync(path.join(DIST, 'vocabs')).map((f) => 'vocabs/' + f);
-    // Schemata aus vocab.json + funktionskette.ttl + die übrigen FMT-4.1-Vokabulare (Gruppen, Crosswalks, fmt3, Typisierung …)
+    // Schemata aus vocab.json + funktionskette.ttl + die übrigen FMT-4.1-Vokabulare (Gruppen, Crosswalks, suchkern, Typisierung …)
     const fmt4Extra = Object.keys(loadFmt4Data(DATA_DIR).vokabulare).filter((id) => !D.schemes.some((s) => s.id === id)).length;
     expect(vocabFiles.length).toBe(D.schemes.length + 1 + fmt4Extra);
     expect(vocabFiles).toContain('vocabs/ansatz.ttl');
@@ -245,7 +245,7 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
     }
   });
 
-  it('dist-data/fmt3.data.json enthält die FMT-3.0-Daten wie loadFmt3Data (für den Server, der data/ nicht mitbringt)', () => {
-    expect(readJson('fmt3.data.json')).toEqual(JSON.parse(JSON.stringify(loadFmt3Data(DATA_DIR))));
+  it('dist-data/suchkern.data.json enthält die Engine-Daten wie loadSuchkernData (für den Server, der data/ nicht mitbringt)', () => {
+    expect(readJson('suchkern.data.json')).toEqual(JSON.parse(JSON.stringify(loadSuchkernData(DATA_DIR))));
   });
 });

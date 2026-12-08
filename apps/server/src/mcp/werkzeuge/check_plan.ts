@@ -1,8 +1,8 @@
 import { z } from 'zod';
-import { FMT_GUARDRAILS, MELDUNG_LAGE_FELDER, fmt3, type Arrangement, type MatchRequest } from '@fmt/core';
+import { FMT_GUARDRAILS, MELDUNG_LAGE_FELDER, suchkern, type Arrangement, type MatchRequest } from '@fmt/core';
 import { ERSATZ_AUSGESCHLOSSEN_MAX, ersatzAntwort, pruefungsAntwort } from '../../antworten.js';
 import { pruefSituationFehler, situationFehler } from '../../kandidaten.js';
-import { fmt3InterneMeldung } from '../../fmt3-antworten.js';
+import { suchkernInterneMeldung } from '../../suchkern-antworten.js';
 import { MAX_TEXT_CHARS } from '../../routes/validation.js';
 import {
   errorResult,
@@ -42,24 +42,24 @@ const EIGENE = {
 
 export function registriere(ctx: WerkzeugKontext) {
   const { server, store } = ctx;
-  const f3 = store.fmt3;
+  const f3 = store.suchkern;
   ctx.argumente.set('check_plan', EIGENE);
   /** Katalog der Bausteine: die Methoden der Datenbank, ergänzt um mitgeschickte (wie REST /api/checks/plan). */
-  const katalogMit = (bausteine?: unknown[]): fmt3.Katalog31 => {
+  const katalogMit = (bausteine?: unknown[]): suchkern.Katalog31 => {
     if (!bausteine) return f3.katalog31;
-    const k: fmt3.Katalog31 = { ...f3.katalog31 };
+    const k: suchkern.Katalog31 = { ...f3.katalog31 };
     for (const x of bausteine) {
       const id = (x as { id?: unknown } | null)?.id;
       if (!x || typeof x !== 'object' || typeof id !== 'string' || !id || ['__proto__', 'constructor', 'prototype'].includes(id))
-        throw new fmt3.Fmt3KompositionFehler('bausteine: jeder Baustein braucht eine id');
+        throw new suchkern.SuchkernKompositionFehler('bausteine: jeder Baustein braucht eine id');
       k[id] = x as never;
     }
     return k;
   };
   const intern = (e: unknown) => {
-    if (e instanceof fmt3.Fmt3KompositionFehler) return fehlerResult({ fehler: 'EingabeFehler', meldung: e.message });
+    if (e instanceof suchkern.SuchkernKompositionFehler) return fehlerResult({ fehler: 'EingabeFehler', meldung: e.message });
     ctx.log?.error({ err: e }, 'check_plan: interner Fehler');
-    return errorResult(fmt3InterneMeldung(e));
+    return errorResult(suchkernInterneMeldung(e));
   };
 
   server.registerTool(

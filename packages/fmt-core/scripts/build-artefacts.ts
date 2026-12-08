@@ -3,7 +3,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '../src/load-data.js';
-import { loadFmt3Data } from '../src/fmt3/laden.js';
+import { loadSuchkernData } from '../src/suchkern/laden.js';
 import { loadFmt4Data } from '../src/fmt4/laden.js';
 import { createValidator } from '../src/validate.js';
 import { createMatcher } from '../src/zuordnung.js';
@@ -854,7 +854,7 @@ export function buildAllArtefacts(rootDir: string) {
   };
   write('catalog.bundle.json', json(bundle));
   // Engine-Daten der FMT-3-Schicht für den Server: das Laufzeitabbild bringt nur dist-data mit, nicht data/.
-  write('fmt3.data.json', JSON.stringify(loadFmt3Data(dataDir)));
+  write('suchkern.data.json', JSON.stringify(loadSuchkernData(dataDir)));
   // FMT 4.1 (data/fmt4: Facettenregister, Anfragevertrag, Profile, Vokabulare) für den Server, ebenso nur aus dist-data.
   write('fmt4.data.json', JSON.stringify(F4));
   // Crosswalk vocabularies with labels, altLabels and definitions for the server's E5 index (FMT_E5_CROSSWALKS).

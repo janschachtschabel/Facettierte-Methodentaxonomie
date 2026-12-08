@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { fmt3, type MatchRequest } from '@fmt/core';
+import { suchkern, type MatchRequest } from '@fmt/core';
 import { zuordnungsAntwort } from '../../antworten.js';
 import { buildScenarioPlanZeroLlm } from '../../llm/briefings.js';
 import { WLO_PRO_PHASE } from '../../wlo-plan.js';
@@ -76,7 +76,7 @@ export function registriere(ctx: WerkzeugKontext) {
           ...(wlo !== undefined ? { wlo: wlo as never } : {}),
           umfang: umfang === 'voll' ? 'voll' : 'kompakt'
         } as never);
-        return 'fehler' in plan && typeof plan.fehler === 'string' ? fehlerResult({ ...plan }) : textResult({ ...plan, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS, ...extra });
+        return 'fehler' in plan && typeof plan.fehler === 'string' ? fehlerResult({ ...plan }) : textResult({ ...plan, ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS, ...extra });
       } catch (e) {
         return errorResult(e instanceof Error ? e.message : 'Szenarioplan fehlgeschlagen.');
       }

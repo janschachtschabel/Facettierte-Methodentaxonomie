@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
 import { Ajv2020 } from 'ajv/dist/2020.js';
-import { FMT_GUARDRAILS, extractSubjectAndTopic, fmt3, wiederkehrZeile, type Arrangement, type Entwurf, type MatchRequest, type Regelmeldung, type ValidationResult, type WiederkehrNode } from '@fmt/core';
+import { FMT_GUARDRAILS, extractSubjectAndTopic, suchkern, wiederkehrZeile, type Arrangement, type Entwurf, type MatchRequest, type Regelmeldung, type ValidationResult, type WiederkehrNode } from '@fmt/core';
 import type { CatalogStore } from '../catalog-store.js';
 import type { ServerConfig } from '../config.js';
 import { LruTtlCache } from '../llm/cache.js';
@@ -1116,7 +1116,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
         tableBatches: b.tableBatches,
         leitplanken: FMT_GUARDRAILS,
         // As elaborate_plan: the sequence is an unchecked template (rule K9, D5).
-        ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS
+        ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS
       });
     }
 
@@ -1137,7 +1137,7 @@ export function registerAssistantRoutes(app: FastifyInstance, store: CatalogStor
 
     try {
       const res = await elaborateScenarioCore(store, config, override, body as ElaboratePayload);
-      return reply.send({ ...res, leitplanken: FMT_GUARDRAILS, ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS });
+      return reply.send({ ...res, leitplanken: FMT_GUARDRAILS, ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS });
     } catch (e) {
       return reply.code(502).send({
         fehler: e instanceof Error ? e.message : 'LLM-Ausgestaltung fehlgeschlagen.'

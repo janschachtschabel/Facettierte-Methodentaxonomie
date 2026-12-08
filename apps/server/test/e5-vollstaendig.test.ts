@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { loadFmtData } from '@fmt/core/load-data';
-import type { fmt3 } from '@fmt/core';
+import type { suchkern } from '@fmt/core';
 import { e5Texte } from '../src/embeddings/e5-index.js';
 import { e5Crosswalks } from '../src/embeddings/e5-laden.js';
 
@@ -16,7 +16,7 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 const DIST = path.join(ROOT, 'dist-data');
 const readJson = (rel: string) => JSON.parse(fs.readFileSync(path.join(ROOT, rel), 'utf8'));
 const data = loadFmtData(path.join(ROOT, 'data'));
-const f3 = JSON.parse(fs.readFileSync(path.join(DIST, 'fmt3.data.json'), 'utf8')) as fmt3.Fmt3Data;
+const f3 = JSON.parse(fs.readFileSync(path.join(DIST, 'suchkern.data.json'), 'utf8')) as suchkern.SuchkernData;
 const facetten = readJson('data/fmt4/facetten.json').methoden_facetten as any[];
 const vocab = readJson('data/vocab.json');
 

@@ -12,8 +12,8 @@ import {
   SUCHE_BEISPIEL_FEHLER,
   RUECKFRAGE_HANDLUNG
 } from '../src/pages/ApiMcpPage.js';
-import { verboteneWendungen } from '../src/components/fmt3/systematik/daten.js';
-import { FMT3, ROOT } from './fmt3-hilfe.js';
+import { verboteneWendungen } from '../src/components/suchkern/systematik/daten.js';
+import { SUCHKERN, ROOT } from './suchkern-hilfe.js';
 
 // Die Seite braucht vom alten Katalog nur Zahlen und Meta; ohne Bündel zeigt sie ihre Ersatztexte.
 vi.mock('../src/data/CatalogContext.js', () => ({ useCatalog: () => ({ bundle: null, meta: null, setLlmSettingsOpen: () => {} }) }));
@@ -90,7 +90,7 @@ describe('API-Seite: Vokabular, Suche und Prüfungen oben, Ablaufplanung darunte
     expect(fehler).toContain(SUCHE_BEISPIEL_FEHLER.meldung);
     // Der Eingabevertrag ist kurz erklärt: Absichten aus der Datei, geschlossen, Rückfrage bei fehlender Lernhandlung.
     const vertrag = screen.getByRole('list', { name: 'Suchvertrag' }).textContent || '';
-    for (const w of FMT3.eingabevertrag.absicht.werte) expect(vertrag, w).toContain(w);
+    for (const w of SUCHKERN.eingabevertrag.absicht.werte) expect(vertrag, w).toContain(w);
     expect(vertrag).toMatch(/Eingabefehler/);
     expect(vertrag).toContain(RUECKFRAGE_HANDLUNG);
   });
@@ -123,11 +123,11 @@ describe('API-Seite: Vokabular, Suche und Prüfungen oben, Ablaufplanung darunte
   });
 
   it('die Hinweise für KI-Clients: nur „gestützt“, keine Lernwirksamkeit, Lernhandlung erfragen, keine Einzelnen', () => {
-    expect(RUECKFRAGE_HANDLUNG).toBe(FMT3.uiTexte.rueckfragen.actions);
+    expect(RUECKFRAGE_HANDLUNG).toBe(SUCHKERN.uiTexte.rueckfragen.actions);
     zeige();
     const h = screen.getByRole('list', { name: 'Hinweise für KI-Clients' }).textContent || '';
     expect(h).toMatch(/Nur die Klasse „gestützt“ beschreibt eine Passung/);
-    expect(h).toContain(FMT3.uiTexte.zusagegrenzen.lernwirksamkeit);
+    expect(h).toContain(SUCHKERN.uiTexte.zusagegrenzen.lernwirksamkeit);
     expect(h).toContain(RUECKFRAGE_HANDLUNG);
     expect(h).toMatch(/einzelne Lernende/);
   });
@@ -138,7 +138,7 @@ describe('API-Seite: Vokabular, Suche und Prüfungen oben, Ablaufplanung darunte
     expect(klon.querySelectorAll('[data-daten]').length).toBe(2);
     klon.querySelectorAll('[data-zitat], [data-daten]').forEach((e) => e.remove());
     const t = klon.textContent || '';
-    const u = FMT3.uiTexte;
+    const u = SUCHKERN.uiTexte;
     expect(verboteneWendungen(t, u.verbotene_wendungen, u.erlaubte_ausnahmen)).toEqual([]);
     expect(verboteneWendungen(t, u.nicht_gestuetzt_verboten, u.erlaubte_ausnahmen)).toEqual([]);
   });

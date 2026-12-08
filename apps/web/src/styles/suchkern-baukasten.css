@@ -1,0 +1,321 @@
+/* FMT 3.0 im Baukasten: Lernhandlung (Schritt 1), Prüfung nach FMT 3.0 (Schritt 2), Anpassungen (Schritt 3). */
+
+.suchkern-bk-klein {
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.suchkern-bk-datenschutz {
+  margin: 6px 0 0;
+  font-size: 11.5px;
+  color: var(--ink-2);
+  max-width: 760px;
+}
+
+/* Schritt 1 */
+.suchkern-bk-schritt1 {
+  margin: 14px 0 0;
+  padding: 12px 14px;
+  border: 1px solid var(--rule);
+  border-left: 4px solid var(--dA);
+  border-radius: var(--radius);
+  min-width: 0;
+}
+
+.suchkern-bk-schritt1 legend {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13.5px;
+  padding: 0 6px;
+}
+
+.suchkern-bk-felder {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 10px 14px;
+  align-items: start;
+}
+
+.suchkern-bk-feld {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 600;
+  font-family: var(--display);
+  min-width: 0;
+}
+
+.suchkern-bk-feld select,
+.suchkern-bk-feld input[type='number'] {
+  width: 100%;
+  min-width: 0;
+}
+
+.suchkern-bk-haken {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.suchkern-bk-definition {
+  margin: 8px 0 0;
+  max-width: 760px;
+}
+
+.suchkern-bk-mehr {
+  margin-top: 10px;
+}
+
+.suchkern-bk-mehr > summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 12px;
+  color: var(--dA);
+  margin-bottom: 8px;
+}
+
+.suchkern-bk-uebertragung {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px solid var(--grid);
+  font-size: 12px;
+}
+
+.suchkern-bk-zeile {
+  margin: 4px 0;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.suchkern-bk-liste {
+  margin: 2px 0 6px;
+  padding-left: 18px;
+  font-size: 12px;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.suchkern-bk-liste li + li {
+  margin-top: 2px;
+}
+
+/* Schritt 2 */
+.suchkern-bk-ablauf {
+  margin: 10px 0 0;
+  padding: 8px 12px;
+  border-left: 4px solid var(--dB);
+  background: var(--dB-soft);
+  border-radius: 6px;
+  font-size: 12px;
+  line-height: 1.45;
+}
+
+.suchkern-bk-pruefung {
+  margin-top: 10px;
+  padding: 14px 16px;
+  border-left: 4px solid var(--dA);
+  min-width: 0;
+}
+
+.suchkern-bk-pruefung h3 {
+  margin: 0 0 4px;
+  font-size: 15px;
+  font-family: var(--display);
+}
+
+.suchkern-bk-h4 {
+  margin: 14px 0 6px;
+  font-size: 13px;
+  font-family: var(--display);
+}
+
+.suchkern-bk-rueckfrage {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: var(--dA-soft);
+  border-radius: 6px;
+  font-size: 12px;
+}
+
+.suchkern-bk-fehler {
+  margin: 10px 0;
+  padding: 8px 12px;
+  background: var(--err-soft);
+  border-left: 4px solid var(--err);
+  border-radius: 6px;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+.suchkern-bk-sprung {
+  margin-top: 4px;
+}
+
+.suchkern-bk-eintraege {
+  display: grid;
+  gap: 6px;
+}
+
+.suchkern-bk-eintrag {
+  border: 1px solid var(--grid);
+  border-radius: 6px;
+  padding: 6px 10px;
+  background: var(--surface);
+  min-width: 0;
+}
+
+.suchkern-bk-eintrag-kopf {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 10px;
+  font-family: var(--display);
+  font-size: 13px;
+}
+
+summary.suchkern-bk-eintrag-kopf {
+  cursor: pointer;
+  list-style: none;
+  justify-content: flex-start;
+}
+
+/* Der Pfeil ist ein eigenes Flex-Element: Name links daneben, die Klasse rechts. */
+summary.suchkern-bk-eintrag-kopf > :last-child {
+  margin-left: auto;
+}
+
+/* Lange Namen umbrechen neben dem Pfeil statt in eine eigene Zeile zu rutschen. */
+summary.suchkern-bk-eintrag-kopf {
+  flex-wrap: nowrap;
+}
+
+summary.suchkern-bk-eintrag-kopf .suchkern-bk-name {
+  flex: 1 1 auto;
+}
+
+summary.suchkern-bk-eintrag-kopf > :last-child {
+  flex: none;
+}
+
+summary.suchkern-bk-eintrag-kopf::-webkit-details-marker {
+  display: none;
+}
+
+summary.suchkern-bk-eintrag-kopf::before {
+  content: '▸';
+  margin-right: 6px;
+  color: var(--ink-2);
+}
+
+details[open] > summary.suchkern-bk-eintrag-kopf::before {
+  content: '▾';
+}
+
+.suchkern-bk-name {
+  font-weight: 700;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.suchkern-bk-eintrag-inhalt {
+  margin-top: 4px;
+}
+
+.suchkern-bk-unter {
+  display: block;
+  font-family: var(--display);
+  font-size: 12px;
+  margin-top: 6px;
+}
+
+.suchkern-bk-klasse,
+.suchkern-bk-etikett {
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.6;
+  padding: 0 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+  border: 1px solid var(--rule);
+  background: var(--surface-2);
+  color: var(--ink);
+}
+
+.suchkern-bk-etikett {
+  font-size: 10px;
+  white-space: normal;
+}
+
+.suchkern-klasse-gestuetzt {
+  background: var(--dC-soft);
+  border-color: var(--dC);
+}
+
+.suchkern-klasse-gestuetzt-mit-vorbehalt,
+.suchkern-klasse-zu-klaeren {
+  background: var(--dB-soft);
+  border-color: var(--dB);
+}
+
+.suchkern-klasse-konflikt,
+.suchkern-klasse-nicht-gedeckt {
+  background: var(--err-soft);
+  border-color: var(--err);
+}
+
+.suchkern-klasse-idee {
+  background: var(--dD-soft);
+  border-color: var(--dD);
+}
+
+.suchkern-bk-grenzen {
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid var(--grid);
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+
+.suchkern-bk-grenzen ul {
+  margin: 2px 0 0;
+  padding-left: 18px;
+}
+
+/* Schritt 3 */
+.suchkern-bk-befunde {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 4px 14px;
+}
+
+.suchkern-bk-art {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 4px;
+  background: var(--surface-2);
+}
+
+/* Runde 3: Beschriftung mit Info-Knopf, „Nicht Teil der 3.0-Prüfung“ zum Aufklappen */
+.suchkern-bk-feldkopf {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+.suchkern-bk-nichtteil {
+  margin: 4px 0 0;
+  font-size: 12px;
+}
+.suchkern-bk-nichtteil > summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--ink-2);
+}

@@ -10,7 +10,7 @@ import {
   type Arrangement,
   type Baustein,
   type MatchRequest,
-  fmt3
+  suchkern
 } from '@fmt/core';
 import { kettenUebersicht, schemeValues, type CatalogStore } from './catalog-store.js';
 import { ersatzHinweis, mitFachAufgeloest } from './kandidaten.js';
@@ -139,7 +139,7 @@ export function zuordnungsAntwort(store: CatalogStore, anfrage: MatchRequest, li
     : {};
   const dauerMs = Math.round(Number(process.hrtime.bigint() - t0) / 1e4) / 100;
   // A sequence is an unchecked template (rule K9, D5); proposals for one phase are no sequence.
-  return { ...res, dauerMs, ...extra, leitplanken: FMT_GUARDRAILS, ...(res.modus === 'phase' ? {} : { ablaufvorlage: fmt3.FMT3_ABLAUF_HINWEIS }) };
+  return { ...res, dauerMs, ...extra, leitplanken: FMT_GUARDRAILS, ...(res.modus === 'phase' ? {} : { ablaufvorlage: suchkern.SUCHKERN_ABLAUF_HINWEIS }) };
 }
 
 /**

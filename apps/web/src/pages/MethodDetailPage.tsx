@@ -2,10 +2,10 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom';
 import { gruppenspanne, istHilfe, type FacetMeta } from '@fmt/core';
 import { useCatalog } from '../data/CatalogContext.js';
-import { useFmt3 } from '../data/Fmt3Context.js';
+import { useSuchdaten } from '../data/SuchdatenContext.js';
 import { useProfile } from '../data/ProfileContext.js';
 import { EigenschaftenNachWFeldern } from '../components/profil/EigenschaftenNachWFeldern.js';
-import { Typisierung } from '../components/fmt3/Typisierung.js';
+import { Typisierung } from '../components/suchkern/Typisierung.js';
 import { MethodPictogram } from '../components/MethodPictogram.js';
 import { ControlBars } from '../components/ControlBars.js';
 import { InterfaceFlow } from '../components/InterfaceFlow.js';
@@ -13,13 +13,13 @@ import { EvidenceBadge } from '../components/EvidenceBadge.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import {
   EvidenzListe,
-  Fmt3Stand,
-  Fmt3Zustand,
+  SuchkernStand,
+  SuchkernZustand,
   KurationOffen,
   HerkunftDerAussagen,
   Vorschlaege22,
   type EvidenzEintrag
-} from '../components/fmt3/MethodeFmt3.js';
+} from '../components/suchkern/MethodeSuchkern.js';
 import { bedarfNachWFeld } from '../planner/bedarfAnzeige.js';
 import { beitragNachWFeld, eignungNachWFeld, einordnungNachWFeld, kettenPlaetze, type RasterZeile } from '../planner/methodeRaster.js';
 import { EVIDENZBEZUG_TEXT } from '../planner/evidenz.js';
@@ -72,7 +72,7 @@ export function MethodDetailPage() {
   const { kennung } = useParams();
   const navigate = useNavigate();
   const { bundle, blocksById, search, labelOf, setComparePair, comparePair, queueBlockForPlanner } = useCatalog();
-  const f3 = useFmt3();
+  const f3 = useSuchdaten();
   const profile = useProfile();
   const [copied, setCopied] = useState(false);
 
@@ -319,17 +319,17 @@ export function MethodDetailPage() {
       )}
 
       {/* Typisierung der Planungsinstrumente 3.2.9: Art, Einsatzzweck, Handlungsebene (Vorschlag) */}
-      {f3.fmt3?.typisierung && (
-        <section style={{ marginTop: 28 }} data-fmt3-bereich>
+      {f3.suchkern?.typisierung && (
+        <section style={{ marginTop: 28 }} data-suchkern-bereich>
           <h2>Art und Einsatzzweck</h2>
-          <Typisierung daten={f3.fmt3.typisierung} kennung={b.kennung} />
+          <Typisierung daten={f3.suchkern.typisierung} kennung={b.kennung} />
         </section>
       )}
 
       {/* The properties of the method by the W-fields of the profile; curation details stay below (Jan, 2026-12-03) */}
       <section style={{ marginTop: 28 }} className="methode-eigenschaften">
         <h2>Eigenschaften der Methode</h2>
-        <p className="muted fmt3-intro">
+        <p className="muted suchkern-intro">
           Die Werte der Methode, geordnet nach den Fragen des W-Rasters. Eine Marke nennt, was kein Angebot ist: eine
           Bedingung, die die Situation erfüllen muss, oder einen Hinweis. Vorschläge sind noch ungeprüft und filtern nie.
         </p>
@@ -343,11 +343,11 @@ export function MethodDetailPage() {
       </section>
 
       {/* Evidence as catalogue statements (replaces Q4) */}
-      <section style={{ marginTop: 28 }} data-fmt3-bereich>
+      <section style={{ marginTop: 28 }} data-suchkern-bereich>
         <h2>Evidenz (ungeprüft)</h2>
-        <p className="muted fmt3-intro">
+        <p className="muted suchkern-intro">
           Befunde, Geltung und Quelle, wie der Katalog sie führt (ungeprüfte Angaben).{' '}
-          {f3.fmt3?.uiTexte.zusagegrenzen.lernwirksamkeit ?? 'Keine Aussage über Lernwirksamkeit.'}
+          {f3.suchkern?.uiTexte.zusagegrenzen.lernwirksamkeit ?? 'Keine Aussage über Lernwirksamkeit.'}
         </p>
         <EvidenzListe eintraege={evidenz} />
         {(b.fachbereich || []).includes('aesthetik') && (
@@ -449,7 +449,7 @@ export function MethodDetailPage() {
           <span className="muted">Redaktionsstatus, Herkunft der Werte, Vorschläge, offene Punkte, weitere Angaben</span>
         </summary>
 
-        <p className="methode-redaktion" data-fmt3-bereich>
+        <p className="methode-redaktion" data-suchkern-bereich>
           <span className="muted">Redaktionsstatus:</span>{' '}
           <span className={`status-badge ${b.status === 'kuratiert' ? 'status-kuratiert' : ''}`}>
             {b.status === 'kuratiert' ? 'Kuratiert' : 'Ersterfassung'}
@@ -457,47 +457,47 @@ export function MethodDetailPage() {
           <InfoKnopf thema="Redaktionsstatus">{REDAKTIONSSTATUS_INFO}</InfoKnopf>
         </p>
 
-        <section className="methode-stand" data-fmt3-bereich>
-          {m3 && f3.fmt3 ? (
-            <Fmt3Stand methode={m3} data={f3.fmt3} />
+        <section className="methode-stand" data-suchkern-bereich>
+          {m3 && f3.suchkern ? (
+            <SuchkernStand methode={m3} data={f3.suchkern} />
           ) : (
-            <div className="card fmt3-stand" role="region" aria-label="Stand der Angaben">
+            <div className="card suchkern-stand" role="region" aria-label="Stand der Angaben">
               <h3>Stand der Angaben</h3>
-              <Fmt3Zustand state={f3} methode={m3} />
+              <SuchkernZustand state={f3} methode={m3} />
             </div>
           )}
         </section>
 
-        {m3 && f3.fmt3 && (
-          <section data-fmt3-bereich>
+        {m3 && f3.suchkern && (
+          <section data-suchkern-bereich>
             <h3>Herkunft der Werte</h3>
-            <HerkunftDerAussagen methode={m3} data={f3.fmt3} />
+            <HerkunftDerAussagen methode={m3} data={f3.suchkern} />
           </section>
         )}
 
         {/* Suggestions of the FMT 2.2 check list: shown, never filtering */}
-        <section data-fmt3-bereich>
+        <section data-suchkern-bereich>
           <h3>Feldvorschläge (ungeprüft)</h3>
-          <p className="muted fmt3-intro">
+          <p className="muted suchkern-intro">
             Feldvorschläge der Prüfliste. Sie stehen hier als Arbeitsstand für die Kuration: Vorschläge filtern
             nie und wirken nie als Bedingung, weder im Katalog noch in der Methodensuche.
           </p>
-          {m3 && f3.fmt3 ? <Vorschlaege22 methode={m3} bestand={b} labelOf={labelOf} /> : <Fmt3Zustand state={f3} methode={m3} />}
+          {m3 && f3.suchkern ? <Vorschlaege22 methode={m3} bestand={b} labelOf={labelOf} /> : <SuchkernZustand state={f3} methode={m3} />}
         </section>
 
         {/* Work list of the curation */}
-        <section data-fmt3-bereich>
+        <section data-suchkern-bereich>
           <h3>Offene Kurationspunkte</h3>
-          {m3 && f3.fmt3 ? <KurationOffen methode={m3} /> : <Fmt3Zustand state={f3} methode={m3} />}
+          {m3 && f3.suchkern ? <KurationOffen methode={m3} /> : <SuchkernZustand state={f3} methode={m3} />}
         </section>
 
       {/* Fields of the building block that the profile view above does not show, folded */}
-      <details className="fmt3-altbestand">
+      <details className="suchkern-altbestand">
         <summary>
           <span>Weitere Angaben des Bausteins</span>{' '}
           <span className="muted">Kurzprofil, W-Raster, Steuerungsort, Kernkomponenten</span>
         </summary>
-        <p className="muted fmt3-intro">
+        <p className="muted suchkern-intro">
           Diese Angaben stehen im Baustein der Methode, den der Ablaufplaner liest. Die Eigenschaften oben gehen vor.
         </p>
 

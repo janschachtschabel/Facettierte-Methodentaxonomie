@@ -1,6 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
-import { nurMethoden, type FmtData, type OehSubjectCrosswalk, type VocabValue, type fmt3 } from '@fmt/core';
+import { nurMethoden, type FmtData, type OehSubjectCrosswalk, type VocabValue, type suchkern } from '@fmt/core';
 import { methodenText, ZIELART_PROTOTYPEN } from './prototypen.js';
 
 /** A sentence encoder: normalised vectors, one per text. */
@@ -95,16 +95,16 @@ export function crosswalkAusFaechern(id: string, f: OehSubjectCrosswalk): E5Cros
 const werteVon = (s: FmtData['schemes'][number]): VocabValue[] => s.werte || (s.gruppen || []).flatMap((g) => g.werte);
 
 /** FMT 3.0 sources: vocabularies (terms with label and definition) and the categories of the input contract. */
-export type Fmt3Quellen = Pick<fmt3.Fmt3Data, 'vokabulare' | 'eingabevokabulare'> & Partial<Pick<fmt3.Fmt3Data, 'typisierung'>>;
+export type SuchkernQuellen = Pick<suchkern.SuchkernData, 'vokabulare' | 'eingabevokabulare'> & Partial<Pick<suchkern.SuchkernData, 'typisierung'>>;
 
-const begriffText = (t: fmt3.Begriff) => [t.pref_label_de, ...(t.aliases || []).map((a) => a.label_de), t.definition_de].filter(Boolean).join('. ');
+const begriffText = (t: suchkern.Begriff) => [t.pref_label_de, ...(t.aliases || []).map((a) => a.label_de), t.definition_de].filter(Boolean).join('. ');
 
 /**
  * Values of the input contract's enumerations (eingabevokabulare): a value that stands for an FMT 3.0 term gets the
  * term's label and definition, a plain value its category and word. A category that repeats a vocabulary already
  * listed (handlung2, handlung_zuhause → actions) is left out: the same vectors serve it.
  */
-function eingabeTexte(f3: Fmt3Quellen): E5Text[] {
+function eingabeTexte(f3: SuchkernQuellen): E5Text[] {
   const begriffe = new Map(f3.vokabulare.flatMap((v) => v.terms.map((t) => [t.id, t] as const)));
   const gesehen = new Set<string>();
   const texte: E5Text[] = [];
@@ -134,7 +134,7 @@ function eingabeTexte(f3: Fmt3Quellen): E5Text[] {
  * OHNE_E5) and, with FMT 3.0, the values of the input contract's categories, every term of every FMT 3.0 vocabulary
  * (vokabular:<id>) and of the typing vocabularies (typisierung:<id>); with crosswalks every concept (crosswalk:<id>).
  */
-export function e5Texte(data: Pick<FmtData, 'bausteine' | 'schemes'>, f3?: Fmt3Quellen | null, crosswalks?: E5Crosswalk[] | null): E5Text[] {
+export function e5Texte(data: Pick<FmtData, 'bausteine' | 'schemes'>, f3?: SuchkernQuellen | null, crosswalks?: E5Crosswalk[] | null): E5Text[] {
   const texte: E5Text[] = ZIELART_PROTOTYPEN.map((z) => ({ art: 'zielart', code: z.code, text: `${z.label}: ${z.text}` }));
   for (const b of nurMethoden(data.bausteine)) texte.push({ art: 'methode', code: b.kennung, text: methodenText(b) });
   for (const s of data.schemes) {
@@ -179,7 +179,7 @@ export async function buildE5Index(
   encoder: TextEncoder,
   data: Pick<FmtData, 'bausteine' | 'schemes'>,
   vorberechnet?: E5Vektoren | null | Array<E5Vektoren | null>,
-  f3?: Fmt3Quellen | null,
+  f3?: SuchkernQuellen | null,
   crosswalks?: E5Crosswalk[] | null
 ): Promise<E5Index> {
   const texte = e5Texte(data, f3, crosswalks);

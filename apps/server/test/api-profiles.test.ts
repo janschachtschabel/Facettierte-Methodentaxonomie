@@ -42,7 +42,7 @@ describe('REST /api/profiles', () => {
     expect(b.methoden.length).toBe(345);
     const tps = fmt4.profilAusBuendel(b, 'tps')!;
     expect(tps.felder.some((f) => f.wFeld === 'methode')).toBe(true);
-    expect(JSON.stringify(b)).not.toMatch(/"legacy"|fmt3|fmt2\.1/);
+    expect(JSON.stringify(b)).not.toMatch(/"legacy"|suchkern|fmt2\.1/);
   });
 
   it('Version: gleicher Hash bei zwei Aufrufen; ?v=<Hash> unveränderlich cachebar', async () => {

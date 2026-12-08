@@ -2,7 +2,7 @@ import { textsignale } from './textsignale.js';
 import {
   ENTWURF_LEITPLANKEN,
   FMT_GUARDRAILS,
-  fmt3,
+  suchkern,
   adaptScenario,
   entwurfMarkdown,
   istPruefschritt,
@@ -734,7 +734,7 @@ export function compactScenarioPlan<T extends Record<string, unknown>>(plan: T):
  * learning action for few methods, the others are not moved.
  */
 export function bevorzugtNachHandlung(store: CatalogStore, args: Pick<ScenarioPlanArgs, 'handlung' | 'handlung2'>): string[] {
-  const f3 = store.fmt3;
+  const f3 = store.suchkern;
   for (const [feld, wert] of [['handlung', args.handlung], ['handlung2', args.handlung2]] as const) {
     if (wert != null && (typeof wert !== 'string' || !f3.suche.aktionen.has(wert))) {
       throw new FmtRequestError(`Feld „${feld}“: unbekannte Lernhandlung „${String(wert)}“. Erlaubt sind die Kennungen des Vokabulars actions (act.*), siehe describe_vocabulary mit feld "handlung".`);
@@ -746,7 +746,7 @@ export function bevorzugtNachHandlung(store: CatalogStore, args: Pick<ScenarioPl
   }
   const angaben: Record<string, unknown> = { handlung: args.handlung };
   if (args.handlung2 && args.handlung2 !== args.handlung) angaben.handlung2 = args.handlung2;
-  return fmt3.bevorzugtAusSuche(f3.suche32.sucheJson({ id: 'plan', angaben } as never, 'streng'));
+  return suchkern.bevorzugtAusSuche(f3.suche32.sucheJson({ id: 'plan', angaben } as never, 'streng'));
 }
 
 /** Phase words that, opening the text with a colon ("Einstieg: …", "Abschluss: …"), ask for one phase. */
@@ -789,7 +789,7 @@ export async function buildScenarioPlanZeroLlm(store: CatalogStore, args: Scenar
   if (!matchReq.bevorzugt?.length) {
     // Stated fields are checked as before (an unknown or lone handlung2 is an input error).
     const angegeben = args.handlung != null || args.handlung2 != null;
-    const bekannt = (x: unknown) => (typeof x === 'string' && store.fmt3.suche.aktionen.has(x) ? x : undefined);
+    const bekannt = (x: unknown) => (typeof x === 'string' && store.suchkern.suche.aktionen.has(x) ? x : undefined);
     const handlungen = angegeben ? args : { handlung: bekannt(gelesen.handlung), handlung2: bekannt(gelesen.handlung) && bekannt(gelesen.handlung2) };
     const bevorzugt = bevorzugtNachHandlung(store, handlungen);
     if (bevorzugt.length) matchReq.bevorzugt = bevorzugt;

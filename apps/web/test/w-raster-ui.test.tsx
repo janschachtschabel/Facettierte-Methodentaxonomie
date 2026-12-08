@@ -11,7 +11,7 @@ import { MethodDetailPage } from '../src/pages/MethodDetailPage.js';
 import { ApiMcpPage } from '../src/pages/ApiMcpPage.js';
 import { CatalogPage } from '../src/pages/CatalogPage.js';
 import { RAUM_EIGENSCHAFT_KLARTEXT } from '../src/planner/rahmen.js';
-import { MitFmt3 } from './fmt3-hilfe.js';
+import { MitSuchdaten } from './suchkern-hilfe.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 const BUNDLE = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8')) as CatalogBundle;
@@ -44,9 +44,9 @@ const sectionOf = (heading: string) => screen.getByRole('heading', { name: headi
 describe('W-Raster in der Oberfläche', () => {
   it('Systematik ordnet nach den neun W-Feldern; Zielarten stehen bei der Ablaufplanung', () => {
     render(
-      <MitFmt3>
+      <MitSuchdaten>
         <SystematikPage />
-      </MitFmt3>
+      </MitSuchdaten>
     );
     // Die Systematik ordnet die Facetten nach den neun W-Feldern; die alte Tabelle W-Raster und die Raumtypen gibt es nicht mehr.
     expect(screen.queryByRole('table', { name: 'W-Raster' })).toBeNull();
@@ -70,9 +70,9 @@ describe('W-Raster in der Oberfläche', () => {
 
   it('Systematik zeigt die Kette vollständige Handlung mit ihrer Grundlage (Paket D, D5)', () => {
     render(
-      <MitFmt3>
+      <MitSuchdaten>
         <SystematikPage />
-      </MitFmt3>
+      </MitSuchdaten>
     );
     const tabelle = screen.getByRole('table', { name: 'Funktionsketten' });
     expect(within(tabelle).getAllByRole('row').slice(1).length).toBe(BUNDLE.ketten.length);
@@ -86,9 +86,9 @@ describe('W-Raster in der Oberfläche', () => {
 
   it('Systematik zeigt die Passungsregeln aus den Daten neben den 13 Kompositionsregeln (Task B4)', () => {
     render(
-      <MitFmt3>
+      <MitSuchdaten>
         <SystematikPage />
-      </MitFmt3>
+      </MitSuchdaten>
     );
     const sec = sectionOf('Passungsregeln');
     const tabelle = within(sec).getByRole('table', { name: 'Passungsregeln' });
@@ -275,9 +275,9 @@ describe('Lesarten und Evidenzbezug in der Oberfläche (Paket D, D4)', () => {
 
   it('Systematik zeigt die Tabelle der Lesarten: zwölf Lernstände, fünf Lesarten, Strich als Label', () => {
     render(
-      <MitFmt3>
+      <MitSuchdaten>
         <SystematikPage />
-      </MitFmt3>
+      </MitSuchdaten>
     );
     const tabelle = screen.getByRole('table', { name: 'Lesarten der Lernstände' });
     const zeilen = within(tabelle).getAllByRole('row').slice(1);
@@ -295,9 +295,9 @@ describe('Lesarten und Evidenzbezug in der Oberfläche (Paket D, D4)', () => {
 describe('Systematik nach FMT 2.0 (Paket D, D7)', () => {
   const zeige = () =>
     render(
-      <MitFmt3>
+      <MitSuchdaten>
         <SystematikPage />
-      </MitFmt3>
+      </MitSuchdaten>
     );
 
   it('Tabelle „Tausch oder Hilfe“: jede Zeile aus teilgruppen.json mit Antwort, Grundlage und Quelle, dazu sonst und gesperrt', () => {
@@ -383,9 +383,9 @@ describe('Zahlen des Katalogs: Methoden und Hilfen getrennt (Fix-Welle D)', () =
   };
   it('Systematik, API-Seite und Katalog zählen Hilfen nicht als Methoden', () => {
     render(
-      <MitFmt3>
+      <MitSuchdaten>
         <SystematikPage />
-      </MitFmt3>
+      </MitSuchdaten>
     );
     pruefe(document.body.textContent || '', 'Systematik');
     // Binding word rule: the heading names no "Anforderungen".

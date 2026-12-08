@@ -13,14 +13,14 @@
  * 3. Suchnamen der Ziele einer Zusammenführung: Name und Alternativnamen der aufgegangenen Methoden (wie der frühere Lader sie
  *    an das Suchdokument der behaltenen hängte) → `kuration.fmt3.suchnamen`.
  *
- * Aufruf: npx tsx scripts/fmt4/archiv-nachtrag.mts [--quelle <ordner mit fmt3/>] [--archiv-commit <commit>] [--alt-commit ce767c2]   (idempotent)
+ * Aufruf: npx tsx scripts/fmt4/archiv-nachtrag.mts [--quelle <ordner mit suchkern/>] [--archiv-commit <commit>] [--alt-commit ce767c2]   (idempotent)
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { projektion } from '../../packages/fmt-core/src/fmt3/aus-baustein.js';
-import { loadFmt3Data } from '../../packages/fmt-core/src/fmt3/laden.js';
+import { projektion } from '../../packages/fmt-core/src/suchkern/aus-baustein.js';
+import { loadSuchkernData } from '../../packages/fmt-core/src/suchkern/laden.js';
 import { archiv, LETZTER_STAND } from './archiv.mjs';
 
 type Obj = Record<string, any>;
@@ -30,16 +30,16 @@ const arg = (n: string, d: string) => {
   return i >= 0 ? process.argv[i + 1] : d;
 };
 // Letzter Stand von data/fmt3 (scripts/fmt4/archiv.mjs); --quelle <ordner wie data/> liest stattdessen aus einem Ordner.
-const FMT3 = archiv(process.argv, { commit: LETZTER_STAND });
+const SUCHKERN = archiv(process.argv, { commit: LETZTER_STAND });
 const ALT_COMMIT = arg('--alt-commit', 'ce767c2');
 const METHODEN = path.join(ROOT, 'data', 'fmt4', 'methoden');
 const lies = (p: string) => JSON.parse(fs.readFileSync(p, 'utf8'));
 
-const typArchiv: Record<string, Obj> = FMT3.liesJson('fmt3/typisierung/typisierung_3.2.9.json').methoden;
+const typArchiv: Record<string, Obj> = SUCHKERN.liesJson('suchkern/typisierung/typisierung_3.2.9.json').methoden;
 const AUS_AUSSAGEN = new Set(['kennung', 'name', 'klasse', 'klasse_grund', 'zwecke', 'zweck_quelle', 'ebene', 'review', 'status', 'quelle', 'punkte']);
 
 const archivMethode = (k: string): Obj | null => {
-  return FMT3.liesJson(`fmt3/methoden/${k}.json`) ?? FMT3.liesJson(`fmt3/ergaenzungen/methoden/${k}.json`);
+  return SUCHKERN.liesJson(`suchkern/methoden/${k}.json`) ?? SUCHKERN.liesJson(`suchkern/ergaenzungen/methoden/${k}.json`);
 };
 const altBaustein = (k: string): Obj | null => {
   try {
@@ -59,7 +59,7 @@ for (const f of fs.readdirSync(METHODEN).filter((x) => x.endsWith('.json'))) {
     fs.writeFileSync(path.join(METHODEN, f), JSON.stringify(p, null, 2) + '\n');
   }
 }
-const adapter = new Map(loadFmt3Data(path.join(ROOT, 'data')).methoden.map((m) => [m.kennung, m.operativ[0] as unknown as Obj]));
+const adapter = new Map(loadSuchkernData(path.join(ROOT, 'data')).methoden.map((m) => [m.kennung, m.operativ[0] as unknown as Obj]));
 
 const WEITER: Record<string, string> = lies(path.join(ROOT, 'data', 'weiterleitungen.json'));
 const suchnamenFuer = new Map<string, string[]>();
@@ -73,24 +73,24 @@ for (const datei of fs.readdirSync(METHODEN).filter((f) => f.endsWith('.json')).
   const pfad = path.join(METHODEN, datei);
   const p = lies(pfad);
   const k: string = p.kennung;
-  const fmt3: Obj = (p.kuration ??= {}).fmt3 ??= {};
+  const suchkern: Obj = (p.kuration ??= {}).suchkern ??= {};
   const vorher = JSON.stringify(p);
 
   const namen = suchnamenFuer.get(k);
   if (namen?.length) {
-    fmt3.suchnamen = namen;
+    suchkern.suchnamen = namen;
     zaehler.suchnamen++;
   }
 
   const t = typArchiv[k];
   if (t) {
     const rest = Object.fromEntries(Object.entries(t).filter(([f, w]) => !AUS_AUSSAGEN.has(f) && w !== undefined));
-    fmt3.typisierung = rest;
+    suchkern.typisierung = rest;
     zaehler.typisierung++;
   }
 
   const a = archivMethode(k);
-  if (a && fmt3.suchfaehig_3x === 'pilot' && Array.isArray(a.operativ)) {
+  if (a && suchkern.suchfaehig_3x === 'pilot' && Array.isArray(a.operativ)) {
     const heute = varianteVon(k, lies(path.join(ROOT, 'data', 'bausteine', `${k}.json`)))!;
     const frueher = varianteVon(k, altBaustein(k));
     const bekannt = new Set([...heute.requirements, ...(frueher?.requirements ?? [])].map(reqSchluessel));
@@ -136,8 +136,8 @@ for (const datei of fs.readdirSync(METHODEN).filter((f) => f.endsWith('.json')).
     }
     // Ergänzungen der KI-Kuration 3.2.3/3.2.6 (rahmen:fall, Wahl, Nachweis, zweck:bewertung) setzt der Adapter selbst.
     if (bedingungen.length || Object.keys(fakten).length || geltung.length || faktenMitGeltung.length) {
-      fmt3.pilot_operativ = {
-        quelle: 'fmt3:pilot_3.0',
+      suchkern.pilot_operativ = {
+        quelle: 'suchkern:pilot_3.0',
         grund: 'Kuratierte Bedingungen und Fakten der Pilotvariante, die keine Projektion des Bausteins ergibt (Nachtrag PR 3).',
         ...(bedingungen.length ? { bedingungen } : {}),
         ...(Object.keys(fakten).length ? { fakten } : {}),
@@ -147,7 +147,7 @@ for (const datei of fs.readdirSync(METHODEN).filter((f) => f.endsWith('.json')).
       zaehler.pilot++;
       zaehler.bedingungen += bedingungen.length;
       zaehler.fakten += Object.values(fakten).flat().length;
-    } else delete fmt3.pilot_operativ;
+    } else delete suchkern.pilot_operativ;
   }
 
   if (JSON.stringify(p) !== vorher) fs.writeFileSync(pfad, JSON.stringify(p, null, 2) + '\n');

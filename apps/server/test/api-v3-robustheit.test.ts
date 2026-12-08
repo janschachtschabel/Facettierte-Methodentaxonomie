@@ -5,14 +5,14 @@ import { fileURLToPath } from 'node:url';
 import type { FastifyInstance } from 'fastify';
 import { Client } from '@modelcontextprotocol/sdk/client/index.js';
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js';
-import { fmt3 } from '@fmt/core';
+import { suchkern } from '@fmt/core';
 import { buildApp } from '../src/app.js';
 import type { CatalogStore } from '../src/catalog-store.js';
 import { loadConfig } from '../src/config.js';
 import { createFmtMcpServer } from '../src/mcp/server.js';
 
 // Robustheit von /api/v3 und den fmt3_*-Werkzeugen: tiefe Schachtelung, viele gleiche Kennungen, Fehler aus Kuration
-// und Prüfer (Fmt3KurationFehler, Fmt3PrueferFehler) ohne interne Details nach außen, mit Logeintrag.
+// und Prüfer (SuchkernKurationFehler, SuchkernPrueferFehler) ohne interne Details nach außen, mit Logeintrag.
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
 
@@ -98,11 +98,11 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
     });
 
     for (const [name, fehler, roh] of [
-      ['Fmt3KurationFehler', () => new fmt3.Fmt3KurationFehler(GEHEIM), GEHEIM],
-      ['Fmt3PrueferFehler', () => new fmt3.Fmt3PrueferFehler(PRUEFER_GEHEIM), PRUEFER_GEHEIM]
+      ['SuchkernKurationFehler', () => new suchkern.SuchkernKurationFehler(GEHEIM), GEHEIM],
+      ['SuchkernPrueferFehler', () => new suchkern.SuchkernPrueferFehler(PRUEFER_GEHEIM), PRUEFER_GEHEIM]
     ] as const) {
       it(`(c) ${name} in POST /api/search: 500 mit neutraler Meldung, Logeintrag, keine internen Details`, async () => {
-        vi.spyOn(app.fmtStore.fmt3.suche32.kern, 'beantworten').mockImplementation(() => {
+        vi.spyOn(app.fmtStore.suchkern.suche32.kern, 'beantworten').mockImplementation(() => {
           throw fehler();
         });
         const r = await postRoh('/api/search', JSON.stringify({ id: 'T2', angaben: { handlung: 'act.explain' } }));
@@ -119,8 +119,8 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
       const r = await postRoh('/api/search?modus=pilot', JSON.stringify({ id: 'T3', angaben: { handlung: 'act.explain' } }));
       expect(r.statusCode).toBe(422);
       expect(r.json()).toMatchObject({ fehler: 'EingabeFehler', kategorie: 'modus' });
-      vi.spyOn(app.fmtStore.fmt3.suche32.kern, 'beantworten').mockImplementation(() => {
-        throw new fmt3.Fmt3EingabeFehler('Modus x wird nicht angeboten', 'modus');
+      vi.spyOn(app.fmtStore.suchkern.suche32.kern, 'beantworten').mockImplementation(() => {
+        throw new suchkern.SuchkernEingabeFehler('Modus x wird nicht angeboten', 'modus');
       });
       const k = await postRoh('/api/search', JSON.stringify({ id: 'T3', angaben: { handlung: 'act.explain' } }));
       expect(k.statusCode).toBe(422);
@@ -128,7 +128,7 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
     });
 
     it('(c) ein unerwarteter Fehler der Differenzierung: 500 neutral mit Logeintrag', async () => {
-      vi.spyOn(app.fmtStore.fmt3.differenzierung, 'pruefe').mockImplementation(() => {
+      vi.spyOn(app.fmtStore.suchkern.differenzierung, 'pruefe').mockImplementation(() => {
         throw new TypeError(GEHEIM);
       });
       const r = await postRoh('/api/checks/differentiation', JSON.stringify({ anfrage: { anzahl: 1 }, variante: {}, anpassungen: [] }));
@@ -184,11 +184,11 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
     });
 
     for (const [name, fehler] of [
-      ['Fmt3KurationFehler', () => new fmt3.Fmt3KurationFehler(GEHEIM)],
-      ['Fmt3PrueferFehler', () => new fmt3.Fmt3PrueferFehler(PRUEFER_GEHEIM)]
+      ['SuchkernKurationFehler', () => new suchkern.SuchkernKurationFehler(GEHEIM)],
+      ['SuchkernPrueferFehler', () => new suchkern.SuchkernPrueferFehler(PRUEFER_GEHEIM)]
     ] as const) {
       it(`fmt3_search bei ${name}: isError mit verständlicher, neutraler Meldung und Logeintrag`, async () => {
-        vi.spyOn(app.fmtStore.fmt3.suche32.kern, 'beantworten').mockImplementation(() => {
+        vi.spyOn(app.fmtStore.suchkern.suche32.kern, 'beantworten').mockImplementation(() => {
           throw fehler();
         });
         const r = await rufe('search_methods', { modus: 'lernhandlung', id: 'M2', angaben: { handlung: 'act.explain' } });
@@ -201,7 +201,7 @@ describe('Robustheit /api/v3 und fmt3_* (tiefe Schachtelung, viele Kennungen, Ku
     }
 
     it('fmt3_check_differentiation bei einem unerwarteten Fehler: isError neutral mit Logeintrag', async () => {
-      vi.spyOn(app.fmtStore.fmt3.differenzierung, 'pruefe').mockImplementation(() => {
+      vi.spyOn(app.fmtStore.suchkern.differenzierung, 'pruefe').mockImplementation(() => {
         throw new TypeError(GEHEIM);
       });
       const r = await rufe('differentiate_plan', { art: 'pruefen', anfrage: { anzahl: 1 }, variante: {}, anpassungen: [] });

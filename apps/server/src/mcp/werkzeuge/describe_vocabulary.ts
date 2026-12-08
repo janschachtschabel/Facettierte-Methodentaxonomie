@@ -2,7 +2,7 @@ import { z } from 'zod';
 import { DIFF_MATRIX_PERSONAS, getDifferentiationMetaSummary } from '@fmt/core';
 import { differenzierungsMerkmale } from '../../catalog-store.js';
 import { vokabularUebersicht } from '../../antworten.js';
-import { fmt3Vertrag, fmt3Vokabular } from '../../fmt3-antworten.js';
+import { suchkernVertrag, suchkernVokabular } from '../../suchkern-antworten.js';
 import { MAX_TEXT_CHARS } from '../../routes/validation.js';
 import { aehnlichste, argumenteAlsSchema, fehlerResult, textResult, type WerkzeugKontext } from '../schema.js';
 
@@ -66,7 +66,7 @@ export function registriere(ctx: WerkzeugKontext) {
       }
       if (feld === 'katalog') return textResult({ schemes: store.bundle.schemes.map((s) => ({ id: s.id, titel: s.titel })), ...vokabularUebersicht(store) });
       if (feld === 'suchvertrag') {
-        const { version: _v, ergaenzung_3_2: ergaenzung, ...vertrag } = fmt3Vertrag(store.fmt3);
+        const { version: _v, ergaenzung_3_2: ergaenzung, ...vertrag } = suchkernVertrag(store.suchkern);
         return textResult({ ...vertrag, ergaenzung });
       }
       const argumente = ctx.argumente.get(feld);
@@ -77,7 +77,7 @@ export function registriere(ctx: WerkzeugKontext) {
         return textResult(ps || seite ? store.vokabular.vokabular(feld, { seite, proSeite: ps ?? PRO_SEITE_MAX, ...(suche ? { suche } : {}) }) : gross);
       }
       // Vokabulare der Lernhandlungssuche, die das Register noch nicht führt.
-      const alt = fmt3Vokabular(store.fmt3, feld);
+      const alt = suchkernVokabular(store.suchkern, feld);
       if (alt) return textResult(alt);
       const u = store.vokabular.uebersicht();
       // Anfragefelder ohne Werteliste (Zahl, Ja/Nein, Text, Kennungen): Typ und Grenzen.

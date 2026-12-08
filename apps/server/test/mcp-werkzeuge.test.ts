@@ -10,7 +10,7 @@ import { buildApp } from '../src/app.js';
 import { loadCatalogStore, type CatalogStore } from '../src/catalog-store.js';
 import { createFmtMcpServer } from '../src/mcp/server.js';
 import { loadConfig } from '../src/config.js';
-import { fmt3SucheKompakt } from '../src/fmt3-antworten.js';
+import { suchkernSucheKompakt } from '../src/suchkern-antworten.js';
 
 // Zuschnitt der MCP-Werkzeuge (PR 2, Task 3): neun Werkzeuge, eine Begriffswelt (Anfragefelder und Facetten),
 // Werkzeugliste unter 10.000 Tokens, Werte als Code oder Bezeichnung, unbekannte Werte mit den nächsten Treffern.
@@ -70,7 +70,7 @@ describe('MCP-Werkzeuge (neuer Zuschnitt)', () => {
 
     it('keine Versionsnummern und keine Begriffe einer früheren Fassung in Namen und Beschreibungen', () => {
       const alles = JSON.stringify(tools);
-      for (const muster of [/fmt3/i, /FMT 3/, /\bF\d\d\b/, /\bv1\b/, /\bv3\b/, /\b2\.1\b/, /Merkmal F/, /Sicht(en)?\b/]) expect(alles).not.toMatch(muster);
+      for (const muster of [/suchkern/i, /FMT 3/, /\bF\d\d\b/, /\bv1\b/, /\bv3\b/, /\b2\.1\b/, /Merkmal F/, /Sicht(en)?\b/]) expect(alles).not.toMatch(muster);
       for (const alt of ['build_scenario_plan', 'match_scenario', 'list_vocabularies', 'classify_scenario_text', 'adapt_scenario', 'search_wlo_oer', 'get_method"'])
         expect(alles).not.toContain(alt);
     });
@@ -197,7 +197,7 @@ describe('MCP-Werkzeuge (neuer Zuschnitt)', () => {
       const ein = { id: 'L1', angaben: { handlung: 'act.explain', anzahl: 26 } };
       const r = await rufe('search_methods', { modus: 'lernhandlung', ...ein });
       expect(r.fehler, r.text.slice(0, 300)).toBe(false);
-      expect(r.json).toEqual(JSON.parse(JSON.stringify(fmt3SucheKompakt(store.fmt3, store.fmt3.suche32.sucheJson(ein as never, store.fmt3.modusStandard), 10))));
+      expect(r.json).toEqual(JSON.parse(JSON.stringify(suchkernSucheKompakt(store.suchkern, store.suchkern.suche32.sucheJson(ein as never, store.suchkern.modusStandard), 10))));
       // Die Lernhandlung als Bezeichnung in facetten, die Gruppengröße als Kernfeld: dieselbe Suche.
       const b = await rufe('search_methods', { modus: 'lernhandlung', id: 'L1', gruppe: 26, facetten: { handlung: 'Erklären' } });
       expect(b.json.liste).toEqual(r.json.liste);

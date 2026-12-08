@@ -4,10 +4,10 @@
  * reserviert, damit nichts springt, wenn die Prüfung nachlädt.
  */
 import type { ReactNode } from 'react';
-import { useFmt3 } from '../../data/Fmt3Context.js';
-import { EintragKarte, zusagegrenzen } from '../fmt3/Baukasten3.js';
-import { eintragTexte, methodeVon, type SucheZustand } from '../fmt3/baukastenSuche.js';
-import { FELD, SPRUNGZIEL, type Fmt3Abbildung } from '../../planner/fmt3Eingabe.js';
+import { useSuchdaten } from '../../data/SuchdatenContext.js';
+import { EintragKarte, zusagegrenzen } from '../suchkern/Baukasten3.js';
+import { eintragTexte, methodeVon, type SucheZustand } from '../suchkern/baukastenSuche.js';
+import { FELD, SPRUNGZIEL, type SuchkernAbbildung } from '../../planner/suchkernEingabe.js';
 import { KlassenMarke } from './KlassenMarke.js';
 
 export function MethodenPruefung3({
@@ -19,12 +19,12 @@ export function MethodenPruefung3({
 }: {
   zustand: SucheZustand;
   kennung: string;
-  abbildung: Fmt3Abbildung;
+  abbildung: SuchkernAbbildung;
   onSprung: (feld: string) => void;
   /** Auswahl der Lernhandlung an Ort und Stelle; ohne sie führt ein Verweis zum Feld in Schritt 1. */
   lernhandlungWahl?: ReactNode;
 }) {
-  const { fmt3: b, methode } = useFmt3();
+  const { suchkern: b, methode } = useSuchdaten();
   if (!b) return null;
   const ui = b.uiTexte;
   const angabeText = (kategorie: string) => abbildung.uebertragen.find((u) => u.kategorie === kategorie)?.klartext;
@@ -95,7 +95,7 @@ export function MethodenPruefung3({
     inhalt = <p role="status">Die Methodensuche prüft deine Angaben …</p>;
   }
   return (
-    <div className="bk-pruefplatz" data-fmt3-bereich="methode">
+    <div className="bk-pruefplatz" data-suchkern-bereich="methode">
       {inhalt}
     </div>
   );

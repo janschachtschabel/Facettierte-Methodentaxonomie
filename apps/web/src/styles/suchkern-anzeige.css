@@ -1,0 +1,810 @@
+/* FMT 3.0: Methodendetail, Katalog und Vergleich (Merkmale nach Sichten, Stand, Vorschläge, Evidenz). */
+
+.suchkern-hinweis {
+  margin: 8px 0 0;
+}
+
+.suchkern-klein {
+  font-size: 12px;
+  margin-top: 3px;
+}
+
+/* Stand im Modell */
+.suchkern-stand {
+  padding: 16px 18px;
+  border-left: 4px solid var(--dB);
+}
+
+.suchkern-ungeprueft {
+  font-family: var(--display);
+  font-size: 13px;
+  background: var(--dB-soft);
+  border-radius: 6px;
+  padding: 4px 10px;
+  display: inline-block;
+  margin: 2px 0 10px;
+}
+
+.suchkern-stand-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+  display: grid;
+  gap: 4px;
+}
+
+/* Sichten */
+.suchkern-intro {
+  font-size: 12.5px;
+  max-width: var(--prosa);
+}
+
+.suchkern-sichten {
+  display: grid;
+  gap: 14px;
+}
+
+.suchkern-sicht {
+  padding: 14px 18px 8px;
+}
+
+.suchkern-sicht h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--grid);
+}
+
+.suchkern-w {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.suchkern-leer {
+  font-size: 12.5px;
+  margin: 6px 0 8px;
+}
+
+.suchkern-merkmal {
+  display: grid;
+  grid-template-columns: minmax(180px, 30%) 1fr;
+  gap: 4px 16px;
+  padding: 8px 0;
+  border-bottom: 1px solid var(--grid);
+}
+
+.suchkern-merkmal:last-child {
+  border-bottom: 0;
+}
+
+.suchkern-merkmal-kopf {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.3;
+  overflow-wrap: anywhere;
+}
+
+.suchkern-kennung {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--dA);
+}
+
+.suchkern-aussagen {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.suchkern-aussage {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.suchkern-wert {
+  margin-right: 8px;
+  overflow-wrap: anywhere;
+}
+
+.suchkern-etiketten {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  vertical-align: 1px;
+}
+
+.suchkern-rolle,
+.suchkern-tag {
+  font-family: var(--display);
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 1.5;
+  padding: 0 7px;
+  border-radius: 4px;
+  white-space: nowrap;
+}
+
+.suchkern-rolle {
+  color: var(--ink);
+  background: var(--surface-2);
+}
+.suchkern-rolle-bedingung {
+  background: var(--dB-soft);
+}
+.suchkern-rolle-angebot {
+  background: var(--dA-soft);
+}
+.suchkern-rolle-hinweis {
+  background: var(--dC-soft);
+}
+.suchkern-rolle-interpretation {
+  background: var(--surface-2);
+}
+
+.suchkern-tag {
+  border: 1px solid var(--rule);
+  color: var(--ink-2);
+}
+
+.suchkern-tag-vorschlag {
+  border-style: dashed;
+  border-color: var(--dD);
+  color: var(--dD);
+}
+
+.suchkern-herkunft {
+  font-size: 12px;
+  color: var(--ink-2);
+  margin-top: 2px;
+}
+
+.suchkern-herkunft summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-weight: 600;
+  width: fit-content;
+}
+
+.suchkern-herkunft code {
+  font-family: var(--mono);
+  font-size: 11px;
+  overflow-wrap: anywhere;
+}
+
+/* F47: interpretierende Altwerte, optisch nachrangig */
+.suchkern-nachrangig {
+  color: var(--ink-2);
+  border-top: 1px dashed var(--rule);
+  margin-top: 4px;
+}
+
+.suchkern-nachrangig .suchkern-merkmal-kopf {
+  font-weight: 500;
+}
+
+.suchkern-altwert-titel {
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.suchkern-altwerte {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 6px;
+}
+
+.suchkern-altwerte li {
+  font-family: var(--display);
+  font-size: 12px;
+  padding: 0 8px;
+  border-radius: 999px;
+  border: 1px solid var(--grid);
+}
+
+/* Vorschläge, Evidenz, Kuration */
+.suchkern-tabelle td,
+.suchkern-tabelle th {
+  font-size: 12.5px;
+}
+
+.suchkern-feld {
+  font-family: var(--display);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.suchkern-abweichung {
+  font-family: var(--display);
+  font-weight: 600;
+  color: var(--dB);
+}
+
+.suchkern-evidenz {
+  display: grid;
+  gap: 12px;
+}
+
+.suchkern-evidenz-eintrag {
+  padding: 14px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.suchkern-kuration {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.suchkern-kuration li {
+  margin-bottom: 4px;
+}
+
+/* Altbestand FMT 2.1 */
+.suchkern-altbestand {
+  margin-top: 32px;
+}
+
+.suchkern-altbestand > summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  padding: 10px 0;
+}
+
+.suchkern-altbestand > summary .muted {
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.suchkern-altbestand section {
+  margin-top: 20px;
+}
+
+/* Katalog */
+.suchkern-zahlen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.suchkern-zahl {
+  display: flex;
+  flex-direction: column;
+  font-family: var(--display);
+  font-size: 12px;
+  color: var(--ink-2);
+  line-height: 1.25;
+}
+
+.suchkern-zahl strong {
+  font-size: 21px;
+  color: var(--ink);
+}
+
+.suchkern-bestand {
+  padding: 14px 18px;
+  margin-top: 18px;
+}
+
+.suchkern-bestand h2 {
+  font-size: 17.5px;
+  margin: 0;
+}
+
+/* A grid item may shrink below the width of its one-line texts (otherwise a single column overflows on phones). */
+.catalog-grid > .method-card {
+  min-width: 0;
+}
+
+.method-card-lh {
+  font-family: var(--display);
+  font-size: 11.5px;
+  color: var(--ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-height: 1.5em;
+  line-height: 1.5;
+}
+
+.method-card-lh strong {
+  color: var(--dC);
+  font-weight: 600;
+}
+
+.filter-gruppen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 380px), 1fr));
+  gap: 12px 24px;
+}
+
+.filter-gruppen .filter-grid {
+  grid-template-columns: repeat(auto-fill, minmax(165px, 1fr));
+}
+
+.filter-gruppe label:has(> input[type='checkbox']) {
+  white-space: nowrap;
+}
+
+.filter-gruppe {
+  border: 0;
+  border-top: 1px solid var(--grid);
+  margin: 0;
+  padding: 10px 0 0;
+  min-width: 0;
+}
+
+.filter-gruppe > legend {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 13px;
+  padding: 0 8px 0 0;
+}
+
+.filter-gruppe > legend .muted {
+  font-weight: 500;
+}
+
+.filter-hinweis {
+  font-size: 12px;
+  margin: 8px 0 0;
+  max-width: 90ch;
+}
+
+.filter-alt {
+  font-weight: 500;
+  font-size: 10.5px;
+  color: var(--ink-2);
+}
+
+/* Vergleich */
+.suchkern-vergleich td ul {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.suchkern-vergleich td {
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 640px) {
+  .suchkern-merkmal {
+    grid-template-columns: 1fr;
+  }
+  .suchkern-sicht {
+    padding: 12px 12px 6px;
+  }
+  .suchkern-evidenz-eintrag {
+    padding: 12px;
+    gap: 10px;
+  }
+  .suchkern-feld {
+    white-space: normal;
+  }
+}
+
+/* Systematik: Seitenkopf mit Gesamtbild (Titel und Lead links, Grafik rechts; schmal darunter) */
+.suchkern-kopf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 48px;
+  align-items: start;
+}
+
+.suchkern-kopf .suchkern-grafik {
+  margin: 16px 0 0;
+  max-width: 520px;
+}
+
+@media (min-width: 1000px) {
+  .suchkern-kopf {
+    grid-template-columns: minmax(0, 1fr) minmax(400px, 500px);
+  }
+
+  .suchkern-kopf .suchkern-grafik {
+    margin-top: 4px;
+  }
+}
+
+.suchkern-gesamtbild .kasten {
+  fill: var(--surface);
+  stroke: var(--rule);
+  stroke-width: 1;
+}
+
+.suchkern-gesamtbild-link:hover .kasten {
+  fill: var(--surface-2);
+  stroke: var(--ink-2);
+}
+
+.suchkern-gesamtbild-link {
+  outline: none;
+}
+
+.suchkern-gesamtbild-link:focus-visible .fokus {
+  stroke: var(--focus);
+  stroke-width: 2;
+}
+
+/* Übersicht der Taxonomie im Kopf der Systematik */
+.suchkern-taxo {
+  margin: 16px 0 0;
+  padding: 16px;
+  background: var(--surface);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+}
+.suchkern-taxo-titel {
+  font-family: var(--display);
+  font-size: 16px;
+  margin-bottom: 12px;
+}
+.suchkern-taxo-sichten {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+.suchkern-taxo-sichten li {
+  border: 1px solid var(--rule);
+  border-top: 4px solid var(--rule);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+.suchkern-taxo-sichten a {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  height: 100%;
+  min-height: 36px;
+  padding: 10px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: 6px;
+}
+.suchkern-taxo-sichten a:hover .suchkern-taxo-name {
+  text-decoration: underline;
+}
+.suchkern-taxo-sichten a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+}
+.suchkern-taxo-kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.suchkern-taxo-zahl {
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+.suchkern-taxo-name {
+  font-family: var(--display);
+  font-weight: 600;
+  font-size: 12.5px;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+.suchkern-taxo-frage {
+  font-size: 11.5px;
+  color: var(--ink-2);
+}
+.suchkern-taxo-fuss {
+  margin: 12px 0 0;
+  font-size: 12px;
+  color: var(--ink-2);
+}
+.suchkern-kopf-nav {
+  margin-top: 18px;
+}
+.suchkern-kopf-nav ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 6px 16px;
+  margin: 0;
+  padding-left: 0;
+  list-style-position: inside;
+  font-size: 12.5px;
+}
+.suchkern-kopf-lede {
+  max-width: 62ch;
+  font-size: 15px;
+  margin-top: 12px;
+}
+@media (min-width: 1000px) {
+  .suchkern-kopf .suchkern-taxo {
+    margin-top: 4px;
+  }
+}
+@media (max-width: 420px) {
+  .suchkern-taxo-sichten {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.suchkern-vorgehen-bild {
+  max-width: 560px;
+  margin: 8px 0 20px;
+}
+
+.methode-stand {
+  margin: 20px 0 0;
+  max-width: 760px;
+}
+
+/* Fließtext der Systematik: lesbare Zeilenlänge, auf breiten Schirmen etwas weiter, damit rechts keine halbe Seite leer bleibt */
+.suchkern-text {
+  max-width: var(--prosa);
+}
+.suchkern-einstieg {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px 40px;
+  align-items: start;
+}
+.suchkern-einstieg .suchkern-text {
+  max-width: 76ch;
+}
+@media (min-width: 1100px) {
+  .suchkern-einstieg {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+
+/* Systematik: Bausteine im Einstieg, Zusagen-Reihe, Text neben Kasten, Definitionslisten */
+.suchkern-einstieg .suchkern-vorgehen-bild {
+  margin: 0;
+  max-width: 600px;
+}
+.suchkern-bausteine {
+  margin: 4px 0 14px;
+  display: grid;
+  gap: 10px;
+  max-width: 76ch;
+}
+.suchkern-bausteine > div {
+  border-left: 3px solid var(--rule);
+  padding-left: 12px;
+}
+.suchkern-bausteine dt {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 15px;
+}
+.suchkern-bausteine dd {
+  margin: 2px 0 0;
+}
+.suchkern-zusagen-reihe {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
+  gap: 14px;
+  margin-top: 22px;
+}
+.suchkern-kartenliste {
+  padding-left: 18px;
+  margin: 0;
+  font-size: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.suchkern-nebeneinander {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 8px 40px;
+  align-items: start;
+  margin: 8px 0 16px;
+}
+@media (min-width: 1100px) {
+  .suchkern-nebeneinander {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.suchkern-merke {
+  padding: 14px 16px;
+  margin-top: 18px;
+  max-width: 640px;
+}
+.suchkern-merke p {
+  margin: 0;
+}
+.suchkern-dl {
+  display: grid;
+  grid-template-columns: minmax(110px, max-content) minmax(0, 1fr);
+  gap: 6px 16px;
+  max-width: 90ch;
+}
+.suchkern-dl--breit {
+  grid-template-columns: minmax(150px, max-content) minmax(0, 1fr);
+}
+.suchkern-dl dt {
+  font-family: var(--display);
+  font-weight: 700;
+}
+.suchkern-dl dd {
+  margin: 0;
+}
+.suchkern-sicht-merkmale {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px 32px;
+}
+.suchkern-sicht-merkmale > li {
+  border-top: 1px solid var(--grid);
+  padding-top: 10px;
+}
+@media (min-width: 1100px) {
+  .suchkern-sicht-merkmale {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+.suchkern-systematik .suchkern-kacheln {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
+  gap: 10px;
+  margin: 12px 0;
+  max-width: 900px;
+}
+/* Filter der Merkmalstabelle: auf schmalen Schirmen nie breiter als die Spalte (lange Sichtnamen in den Optionen) */
+.suchkern-filter > label,
+.suchkern-filter > div {
+  max-width: 100%;
+  min-width: 0;
+}
+.suchkern-filter select {
+  max-width: 100%;
+}
+.suchkern-nebeneinander > .suchkern-merke {
+  margin-top: 0;
+}
+.suchkern-nebeneinander > .suchkern-merke--h3 {
+  margin-top: 22px;
+}
+
+/*
+ * Methodenseite (Jan, 2026-12-03): links Name und Kurzinfo, rechts die Eckdaten; die Durchführung folgt in voller
+ * Breite; Angaben zur Kuration stehen zugeklappt ganz unten.
+ */
+.methode-kopf {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px;
+  gap: 24px;
+  align-items: start;
+}
+.methode-alias {
+  font-family: var(--display);
+  font-size: 14px;
+  margin: 4px 0 0;
+}
+.methode-kurz {
+  font-size: 15.5px;
+  margin: 8px 0 0;
+  max-width: var(--prosa);
+}
+.methode-eckdaten {
+  padding: 14px 16px;
+}
+.methode-eckdaten dl {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+.methode-eckdaten dl > div {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  gap: 8px;
+  align-items: baseline;
+}
+.methode-eckdaten dt {
+  font-family: var(--display);
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--ink-2);
+}
+.methode-eckdaten dd {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 600;
+}
+.methode-durchfuehrung {
+  margin-top: 20px;
+  padding: 16px 18px;
+}
+.methode-durchfuehrung-raster {
+  display: grid;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: 28px;
+}
+.methode-schritte {
+  padding-left: 20px;
+  margin: 0;
+}
+.methode-schritte li {
+  margin-bottom: 6px;
+}
+.methode-praxis p {
+  font-size: 13.5px;
+}
+.methode-hilfe {
+  margin-top: 16px;
+  padding: 16px 18px;
+}
+.methode-kuration {
+  margin-top: 32px;
+  border-top: 1px solid var(--rule);
+  padding-top: 8px;
+}
+.methode-kuration > summary {
+  cursor: pointer;
+  font-family: var(--display);
+  font-size: 17px;
+  font-weight: 600;
+  padding: 8px 0;
+}
+.methode-kuration > summary .muted {
+  font-size: 13px;
+  font-weight: 500;
+}
+.methode-kuration > section {
+  margin-top: 20px;
+}
+.methode-redaktion {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+@media (max-width: 900px) {
+  .methode-kopf,
+  .methode-durchfuehrung-raster {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Typisierung 3.2.9 (Art, Einsatzzweck, Handlungsebene) auf der Methodenseite */
+.typ-liste {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 6px 16px;
+  margin: 0;
+  max-width: var(--prosa, 72ch);
+}
+.typ-liste dt {
+  font-weight: 600;
+}
+.typ-liste dd {
+  margin: 0;
+}
+.typ-zwecke {
+  margin: 0;
+  padding-left: 1.1em;
+}
+.typ-hinweis {
+  font-size: 13px;
+  margin-top: 10px;
+  max-width: var(--prosa, 72ch);
+}
+@media (max-width: 560px) {
+  .typ-liste {
+    grid-template-columns: 1fr;
+  }
+}

@@ -8,7 +8,7 @@ import { buildApp } from '../src/app.js';
 import type { CatalogStore } from '../src/catalog-store.js';
 import { loadConfig } from '../src/config.js';
 import { createFmtMcpServer } from '../src/mcp/server.js';
-import { fmt3 } from '@fmt/core';
+import { suchkern } from '@fmt/core';
 import { openapiBeschreibung } from '../src/routes/openapi.js';
 
 // Befunde aus dem Review von /api/v3 und den fmt3_*-Werkzeugen (W5, K1–K8): je Befund ein Block.
@@ -229,25 +229,25 @@ describe('K6: „alles ungeprüft“ nur, solange es stimmt (aus den Daten abgel
   /** Store, in dem eine Aussage von abc-liste geprüft ist. */
   const teilsGeprueft = (): CatalogStore => {
     const store = app.fmtStore;
-    const m0 = store.fmt3.methodenById.get('abc-liste')!;
+    const m0 = store.suchkern.methodenById.get('abc-liste')!;
     const geprueft = { ...m0, merkmale: m0.merkmale.map((a, i) => (i === 0 ? { ...a, review: 'reviewed' as const } : a)) };
-    const methoden = store.fmt3.data.methoden.map((m) => (m.kennung === 'abc-liste' ? geprueft : m));
+    const methoden = store.suchkern.data.methoden.map((m) => (m.kennung === 'abc-liste' ? geprueft : m));
     return {
       ...store,
-      fmt3: {
-        ...store.fmt3,
-        data: { ...store.fmt3.data, methoden },
-        alleUngeprueft: fmt3.katalogAlleUngeprueft({ methoden }),
+      suchkern: {
+        ...store.suchkern,
+        data: { ...store.suchkern.data, methoden },
+        alleUngeprueft: suchkern.katalogAlleUngeprueft({ methoden }),
         methodenById: new Map([['abc-liste', geprueft]])
       }
     } as CatalogStore;
   };
 
   it('heute (keine geprüfte Aussage): der Satz steht in den hinweise der Suche nach Lernhandlung, in get_methods und OpenAPI', async () => {
-    expect(app.fmtStore.fmt3.alleUngeprueft).toBe(true);
+    expect(app.fmtStore.suchkern.alleUngeprueft).toBe(true);
     const c = await verbinde(app.fmtStore);
     const s = text(await c.callTool({ name: 'search_methods', arguments: { modus: 'lernhandlung', id: 'U1', angaben: { handlung: 'act.explain' } } }));
-    expect(s.hinweise).toEqual(fmt3.fmt3KiHinweise(true));
+    expect(s.hinweise).toEqual(suchkern.suchkernKiHinweise(true));
     expect(text(await c.callTool({ name: 'get_methods', arguments: { kennungen: ['abc-liste'] } })).methoden[0].pruefstand.hinweis).toMatch(/Alle Aussagen sind ungeprüft/);
     const o = (await app.inject({ method: 'GET', url: '/api/openapi' })).json();
     expect(o.info.description).toMatch(/alle Katalogangaben sind derzeit ungeprüft/);
@@ -256,17 +256,17 @@ describe('K6: „alles ungeprüft“ nur, solange es stimmt (aus den Daten abgel
 
   it('mit einer geprüften Aussage: kein „alles ungeprüft“ mehr, statt dessen der Hinweis auf den Prüfstand je Angabe', async () => {
     const store = teilsGeprueft();
-    expect(store.fmt3.alleUngeprueft).toBe(false);
+    expect(store.suchkern.alleUngeprueft).toBe(false);
     const c = await verbinde(store);
     // Die Beschreibungen sagen nie „alles ungeprüft“; das steht nur in den Antworten, abgeleitet aus den Daten.
     const { tools } = await c.listTools();
-    expect(JSON.stringify(tools)).not.toContain(fmt3.FMT3_KI_UNGEPRUEFT);
+    expect(JSON.stringify(tools)).not.toContain(suchkern.SUCHKERN_KI_UNGEPRUEFT);
     const s = text(await c.callTool({ name: 'search_methods', arguments: { modus: 'lernhandlung', id: 'U2', angaben: { handlung: 'act.explain' } } }));
-    expect(s.hinweise).toEqual(fmt3.fmt3KiHinweise(false));
+    expect(s.hinweise).toEqual(suchkern.suchkernKiHinweise(false));
     const m = text(await c.callTool({ name: 'get_methods', arguments: { kennungen: ['abc-liste'] } })).methoden[0].pruefstand;
     expect(m.hinweis).not.toMatch(/Alle Aussagen sind ungeprüft/);
     expect(m.hinweis).toMatch(/Prüfstand/);
-    const o = openapiBeschreibung({ schemas: store.fmt3.data.schemas, alleUngeprueft: false, version: store.fmt4.version });
+    const o = openapiBeschreibung({ schemas: store.suchkern.data.schemas, alleUngeprueft: false, version: store.fmt4.version });
     expect(o.info.description).not.toMatch(/ungeprüft/);
     await c.close();
   });
