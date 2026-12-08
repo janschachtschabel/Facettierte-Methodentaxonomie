@@ -89,8 +89,7 @@ describe('MCP FMT 3.0', () => {
       for (const t of offen) expect(Object.values(UI.rueckfragen).includes(t) || t.startsWith('Noch offen: ')).toBe(true);
     });
 
-    // PR3-Vergleich: mcp-taetigkeit – gruppenbildung-zufall steht jetzt ohne Katalogangabe zur Tätigkeit in der Liste.
-    it.skip('verlangte Tätigkeit: je Eintrag steht, ob der Katalog genau diese Tätigkeit nennt; die Abdeckung wird einmal gesagt', async () => {
+    it('verlangte Tätigkeit: je Eintrag steht, ob der Katalog genau diese Tätigkeit nennt; die Abdeckung wird einmal gesagt', async () => {
       type E = { kennung: string; taetigkeit: string; offen: string[] };
       const { json } = await rufe('search_methods', { modus: 'lernhandlung', id: 'M1t', angaben: { handlung: 'act.explain', anzahl: 26 }, limit: 400 });
       const liste = json.liste as E[];
@@ -168,8 +167,7 @@ describe('MCP FMT 3.0', () => {
       expect(offenOhne).not.toContain(UI.rueckfragen.actions);
     });
 
-    // PR3-Vergleich: mcp-vorbehalte – kein Vorbehalt „Hinweis aus dem Methodenkatalog“ mehr in M2.
-    it.skip('Vorbehalte nach Ursache im Klartext (Wunsch nicht erfüllt / Hinweis aus dem Methodenkatalog)', async () => {
+    it('Vorbehalte nach Ursache im Klartext (Wunsch nicht erfüllt / Hinweis aus dem Methodenkatalog)', async () => {
       const { json } = await rufe('search_methods', { modus: 'lernhandlung',
         id: 'M2',
         angaben: { handlung: 'act.explain', austausch: 'exchange', stufe: 'primar-2', vorwissen: 'keins', anzahl: 24, zeit: 45, raum: ['schreibplatz'] },

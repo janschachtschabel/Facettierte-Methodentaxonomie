@@ -32,9 +32,13 @@ const GOLD = JSON.parse(
   zlib.gunzipSync(fs.readFileSync(path.join(ROOT, 'packages', 'fmt-core', 'test', 'fixtures', 'fmt3', 'suche_gold.json.gz'))).toString('utf8')
 ) as { faelle: GoldFall[] };
 const BEISPIELE = GOLD.faelle.filter((f) => f.satz === 'beispiel');
-/** PR3-Vergleich: Klasse/Status, die seit der Umstellung auf die 4.1-Profile von der Goldantwort abweichen (je Beispiel). */
-const PR3_ABWEICHUNGEN: Record<string, string[]> = {
-  B03: ['ki-tutor: Idee/conditional → Idee/unknown', 'lernentwicklungsgespraech: Idee/unknown → Idee/conditional']
+/**
+ * Klasse/Status, die seit der Umstellung auf die 4.1-Profile von der Goldantwort abweichen (je Beispiel), mit Grund aus dem
+ * Vergleich alt/neu (test/fixtures/abloesung/gruende.json).
+ */
+const ABWEICHUNGEN: Record<string, string[]> = {
+  // Grund a: Der Baustein verlangt heute Schreiben und einen Schreibplatz (F15, F40); die Suche kann das jetzt prüfen.
+  B03: ['lernentwicklungsgespraech: Idee/unknown → Idee/conditional']
 };
 
 /** Paarform der Goldfälle → Objektform nach eingabe_3.0.schema.json (die Beispiele nennen keine Kategorie doppelt). */
@@ -112,8 +116,7 @@ describe('REST /api/v3: Suche, Differenzierung, Beispiele, OpenAPI', () => {
           expect(g, e.variant_id).toBeDefined();
           if (e.klasse !== g!.klasse || e.status !== g!.status) abweichend.push(`${e.variant_id}: ${g!.klasse}/${g!.status} → ${e.klasse}/${e.status}`);
         }
-        // PR3-Vergleich: suche-beispiele – Abweichungen seit der Umstellung auf die Profile, Gründe in Aufgabe 6.
-        expect(abweichend.sort(), fall.eingabe.id).toEqual(PR3_ABWEICHUNGEN[fall.eingabe.id] ?? []);
+        expect(abweichend.sort(), fall.eingabe.id).toEqual(ABWEICHUNGEN[fall.eingabe.id] ?? []);
       });
     }
   });

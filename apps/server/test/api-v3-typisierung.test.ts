@@ -49,8 +49,8 @@ describe('REST /api/v3/typisierung', () => {
     const g = (await get('/api/v3/typisierung?klasse=klasse.geruest')).json();
     expect(g.anzahl).toBeGreaterThan(6);
     expect(g.anzahl).toBe(g.methoden.length);
-    // PR3-Vergleich: typisierung-ansatz – das Profil trägt den Ablaufansatz nicht; bis Aufgabe 6 ausgesetzt:
-    // expect(g.methoden.every((m: { ansatz?: unknown }) => m.ansatz)).toBe(true);
+    // Ablaufansatz aus kuration.fmt3.typisierung (Nachtrag aus dem Archiv, PR 3).
+    expect(g.methoden.every((m: { ansatz?: unknown }) => m.ansatz)).toBe(true);
     const z = (await get('/api/v3/typisierung?zweck=zweck.einstieg')).json();
     expect(z.methoden.map((m: { kennung: string }) => m.kennung)).toContain('brainstorming');
     expect(z.methoden.every((m: { zwecke: { id: string }[] }) => m.zwecke.some((x) => x.id === 'zweck.einstieg'))).toBe(true);
@@ -119,8 +119,7 @@ describe('MCP fmt3_method: Typisierung', () => {
     const katalog = JSON.parse(fs.readFileSync(path.join(ROOT, 'dist-data', 'catalog.bundle.json'), 'utf8'));
     const f3 = loadFmt3Store(path.join(ROOT, 'dist-data'), katalog.weiterleitungen, katalog.bausteine);
     const r = fmt3Methode(f3, f3.methodenById.get('flipped')!, 'flipped') as { typisierung?: Record<string, unknown> };
-    // PR3-Vergleich: typisierung-ansatz – vorher dazu ansatz: { id: 'ansatz.flexibel' }.
-    expect(r.typisierung).toMatchObject({ klasse: { id: 'klasse.geruest', label: 'Ablaufgerüst' }, review: 'unreviewed' });
+    expect(r.typisierung).toMatchObject({ klasse: { id: 'klasse.geruest', label: 'Ablaufgerüst' }, ansatz: { id: 'ansatz.flexibel' }, review: 'unreviewed' });
     expect(String(r.typisierung!.hinweis)).toMatch(/Rangfolge der Suche nicht/);
   });
 });

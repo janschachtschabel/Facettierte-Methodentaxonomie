@@ -150,7 +150,9 @@ describe('Namen aufgegangener Methoden im Suchdokument der behaltenen (K7)', () 
   const platz = (s: Fmt3Suche, text: string, kennung: string) => {
     const a = s.beantworten({ id: 'K7', absicht: 'suche', text, angaben: { anzahl: 20 } }) as unknown as Liste;
     const i = a.liste.findIndex((e) => e.variant_id.split(':')[0] === kennung);
-    return { platz: i + 1, textnaehe: -a.liste[i].rang.textnaehe_negativ };
+    const naehe = (e: Liste['liste'][number]) => -e.rang.textnaehe_negativ;
+    // Platz nach Textnähe: wie viele Einträge eine größere Textnähe haben (+1).
+    return { platz: i + 1, platzTextnaehe: a.liste.filter((e) => naehe(e) > naehe(a.liste[i])).length + 1, textnaehe: naehe(a.liste[i]) };
   };
 
   for (const [text, ziel] of [
@@ -158,11 +160,14 @@ describe('Namen aufgegangener Methoden im Suchdokument der behaltenen (K7)', () 
     ['Kopfstandmethode', 'reverse-brainstorming'],
     ['Umkehrmethode', 'reverse-brainstorming']
   ]) {
-    // PR3-Vergleich: k7-partnerinterview – drei-schritt-interview hat jetzt drei offene Klärungen statt einer (Platz 195).
-    (text === 'Partnerinterview' ? it.skip : it)(`Ideensuche „${text}“ findet ${ziel} mit Textnähe auf Platz 1`, () => {
+    // Die Textnähe ordnet erst nach den offenen Klärungen: drei-schritt-interview hat seit FMT 4 drei statt einer (der Baustein
+    // verlangt Schreiben und nennt Gruppengrößen; PR 3, Grund a) und steht darum hinter Methoden ohne Klärung. Geprüft wird
+    // daher, dass der alte Name die größte Textnähe ergibt.
+    it(`Ideensuche „${text}“ findet ${ziel} mit der größten Textnähe`, () => {
       const p = platz(suche, text, ziel);
       expect(p.textnaehe).toBeGreaterThan(0);
-      expect(p.platz).toBe(1);
+      expect(p.platzTextnaehe).toBe(1);
+      if (text !== 'Partnerinterview') expect(p.platz).toBe(1);
     });
   }
 

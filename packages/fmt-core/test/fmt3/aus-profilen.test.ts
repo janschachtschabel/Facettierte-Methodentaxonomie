@@ -84,10 +84,11 @@ describe('methodeAusProfil: Lernhandlungen und Suchstand', () => {
     expect(nachher.operativ).toEqual(vorher.operativ);
   });
 
-  it('ausdrücklich leere Lernhandlung ohne F03: Suchstand keine, Katalogvariante ohne Handlung', () => {
+  it('ausdrücklich leere Lernhandlung ohne F03: Suchstand keine, Katalogvariante mit bekannt leerer Handlung (wie die Datenbank 3.2.7)', () => {
     const x = m(profil([], { baustein_3_2_2: { handlungen: [] } }));
     expect(suchstand(x)).toBe('keine');
-    expect(fakt(x, 'actions')).toBeUndefined();
+    expect(fakt(x, 'actions')).toEqual([]);
+    expect(x.operativ[0].facts.find((f) => f.key === 'actions')!.state).toBe('known');
     expect(x.operativ).toHaveLength(1);
   });
 
@@ -195,4 +196,54 @@ describe('fmt3DatenAusProfilen: echter Bestand gegen den Ausgang', () => {
     const p = D4.methoden[0];
     expect(() => fmt3DatenAusProfilen({ statisch: ladeFmt3Statisch(DATA), profile: [p], bausteine: [], facetten: D4.facetten, weiterleitungen: {} })).toThrow(/Baustein/);
   });
+});
+
+describe('Nachtrag aus dem Archiv (PR 3, Aufgabe 6: kuration.fmt3.pilot_operativ, typisierung, suchnamen)', () => {
+  const bild = (k: string) => {
+    const p = D4.methoden.find((x) => x.kennung === k)!;
+    return methodeAusProfil(p, D.bausteine.find((b) => b.kennung === k)!, D4.facetten);
+  };
+  const v = (k: string) => bild(k).operativ[0];
+
+  it('Pilotvarianten tragen ihre kuratierten Bedingungen und Fakten wieder', () => {
+    expect(v('experiment').requirements.some((r) => r.key === 'safety_cleared' && r.expected === true)).toBe(true);
+    const pf = v('productive-failure').requirements.map((r) => `${r.key} ${r.operator} ${String(r.expected)}`);
+    expect(pf).toEqual(expect.arrayContaining(['education_context ne primar', 'prior_knowledge ne none']));
+    expect(v('direkte-instruktion').facts.find((f) => f.key === 'methods')!.value).toContain('lehrkraft:vormachen');
+    expect(v('gruppenpuzzle').facts.find((f) => f.key === 'methods')!.value).toContain('struktur:expertengruppen');
+  });
+
+  it('eine Bedingung des heutigen Bausteins gewinnt gegen die gleiche Bedingung der Pilotvariante; Phasen-Geltung bleibt', () => {
+    const lb = v('loesungsbeispiele').requirements.filter((r) => r.key === 'participants' && r.operator === 'le');
+    expect(lb.map((r) => r.expected)).toEqual([35]);
+    const fl = v('flipped');
+    expect(fl.requirements.find((r) => r.key === 'network')!.scope).toEqual({ time_window_ref: 'phase:zuhause' });
+    expect(fl.requirements.filter((r) => r.key === 'available_time_seconds').map((r) => [r.expected, r.scope])).toEqual(
+      expect.arrayContaining([[1200, { time_window_ref: 'phase:zuhause' }], [2700, { time_window_ref: 'phase:praesenz' }]])
+    );
+    expect(fl.facts.some((f) => f.key === 'actions' && (f.scope as { time_window_ref?: string }).time_window_ref === 'phase:zuhause')).toBe(true);
+  });
+
+  it('bekannt ohne Lernhandlung: die Gruppenbildung führt die Tätigkeit als bekannt leer', () => {
+    const a = v('gruppenbildung-zufall').facts.find((f) => f.key === 'actions')!;
+    expect(a).toMatchObject({ value: [], state: 'known' });
+    expect(suchstand(bild('gruppenbildung-zufall'))).toBe('keine');
+  });
+
+  it('Typisierung mit Ablaufansatz und Nachprüfung; Ziele einer Zusammenführung mit den Namen der aufgegangenen Methoden', () => {
+    const t = typisierungAusProfil(D4.methoden.find((x) => x.kennung === 'flipped')!)!;
+    expect(t.ansatz).toBe('ansatz.flexibel');
+    const w = typisierungAusProfil(D4.methoden.find((x) => x.kennung === 'wochenplanarbeit')!)!;
+    expect(w.nachpruefung?.vorher.klasse).toBe('klasse.methode');
+    expect(bild('drei-schritt-interview').suchnamen).toEqual(['Partnerinterview', 'Wechselseitiges Interview']);
+  });
+
+  it('Vergleich alt/neu: jede Abweichung gegen die Aufnahme des Ausgangs hat einen Grund in gruende.json', async () => {
+    const { aufnehmen } = await import('../../../../scripts/fmt4/vergleich-engines.mjs');
+    const { vergleiche } = await import('../../src/fmt3/vergleich.js');
+    const alt = JSON.parse(zlib.gunzipSync(fs.readFileSync(path.join(HERE, '..', 'fixtures', 'abloesung', 'alt.json.gz'))).toString('utf8')) as Aufnahme;
+    const gruende = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'fixtures', 'abloesung', 'gruende.json'), 'utf8')) as { id: string; gruppe?: string }[];
+    const ohne = vergleiche(alt, aufnehmen()).filter((a) => !gruende.some((g) => g.id === a.id && (!g.gruppe || g.gruppe === a.gruppe)));
+    expect(ohne.map((a) => `${a.id} ${a.pfad}`)).toEqual([]);
+  }, 300_000);
 });

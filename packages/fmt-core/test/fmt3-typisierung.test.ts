@@ -23,8 +23,7 @@ describe('Typisierung 3.2.9: Daten', () => {
     expect(F3.methoden.every((m) => T.methoden[m.kennung])).toBe(true);
     expect(Object.values(T.methoden).every((t) => t.review === 'unreviewed' && t.zwecke.length >= 1 && t.zwecke.length <= 3)).toBe(true);
   });
-  // PR3-Vergleich: typisierung-ansatz – das Profil trägt den Ablaufansatz (sequence_approaches) nicht; Datenvorschlag im Bericht.
-  it.skip('Ablaufgerüste mit Ansatz (die sechs des Pakets und die der Nachprüfung), sonst Methoden ohne Ansatz', () => {
+  it('Ablaufgerüste mit Ansatz (die sechs des Pakets und die der Nachprüfung), sonst Methoden ohne Ansatz', () => {
     const geruest = Object.values(T.methoden).filter((t) => t.klasse === 'klasse.geruest');
     const kennungen = geruest.map((t) => t.kennung);
     for (const k of ['direkte-instruktion', 'flipped', 'fuenf-e-zyklus', 'productive-failure', 'projektmethode', 'stationenlernen']) expect(kennungen).toContain(k);
@@ -32,8 +31,7 @@ describe('Typisierung 3.2.9: Daten', () => {
     expect(geruest.every((t) => t.ansatz)).toBe(true);
     expect(Object.values(T.methoden).filter((t) => t.klasse === 'klasse.methode').every((t) => t.ansatz === null)).toBe(true);
   });
-  // PR3-Vergleich: typisierung-nachpruefung – das Profil trägt den Stand vor der Nachprüfung nicht; Datenvorschlag im Bericht.
-  it.skip('die Nachprüfung (2026-12-04) nennt Grund und den Stand davor; geänderte Zwecke heißen nachgeprüft', () => {
+  it('die Nachprüfung (2026-12-04) nennt Grund und den Stand davor; geänderte Zwecke heißen nachgeprüft', () => {
     const np = Object.values(T.methoden).filter((t) => t.nachpruefung);
     expect(np.length).toBeGreaterThan(100);
     for (const t of np) {

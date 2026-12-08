@@ -238,15 +238,15 @@ describe('baueDifferenzierungspruefungFuerPlan mit Antworten aus teilgruppenAntw
     for (const [id, h] of sinn) expect(h.pruefen, id).toBeTruthy();
   });
 
-  // PR3-Vergleich: teilgruppen-tps-hoeren – die Variante braucht jetzt auch cap.create_text.
-  it.skip('Hörbeeinträchtigung bei einer Methode ohne Aussage dazu: Hilfe mit Zugang, nie Zusage', () => {
+  it('Hörbeeinträchtigung bei einer Methode ohne Aussage dazu: Hilfe mit Zugang, nie Zusage', () => {
     expect(M3.get('tps')!.merkmale.some((m) => m.wert === 'cap.hear_spoken')).toBe(false);
     const p = pruefe('tps', { gruppen: [G.hoeren], handlungen: ['act.explain'] });
     const t = von(p, 'hoeren');
     expect(t.antwort).toBe('hilfe');
     expect(t.status).toBe('geprueft');
-    // berührt nur, weil die App wegen genau dieses Bedarfs eine Hilfe vorschlägt
-    expect(t.eingabe!.variante.braucht).toEqual(['cap.hear_spoken']);
+    // berührt nur, weil die App wegen genau dieses Bedarfs eine Hilfe vorschlägt; dazu Schreiben, das tps seit FMT 4 verlangt
+    // (F15 aus dem Baustein; PR 3, Grund a)
+    expect(t.eingabe!.variante.braucht).toEqual(['cap.create_text', 'cap.hear_spoken']);
     const zeile = t.eingabe!.anpassungen.find((a) => a.id === 's1:hoeren:teilgruppe:sehen-hoeren')!;
     expect(zeile).toMatchObject({ art: 'zugang', deckt: 'cap.hear_spoken', beleg: { review: 'unreviewed', quelle: 'KMK 2011' } });
     expect(t.ergebnis!.stand).toBe('zu klären');

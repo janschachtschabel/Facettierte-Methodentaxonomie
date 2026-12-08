@@ -51,8 +51,7 @@ describe('Web: Typisierung 3.2.9', () => {
     );
     const t = screen.getByTestId('typisierung');
     expect(within(t).getByText('Ablaufgerüst')).toBeTruthy();
-    // PR3-Vergleich: typisierung-ansatz – das Profil trägt den Ablaufansatz nicht; bis Aufgabe 6 ausgesetzt:
-    // expect(t.textContent).toMatch(/Ansatz: Zeitlich und örtlich flexibel/);
+    expect(t.textContent).toMatch(/Ansatz: Zeitlich und örtlich flexibel/);
     expect(t.textContent).toMatch(/Hauptzweck/);
     expect(t.textContent).toMatch(/Vorschlag einer KI, von keiner Fachperson geprüft/);
     expect(within(t).getByText('Ablaufgerüst').closest('a')?.getAttribute('href')).toBe('/?klasse=klasse.geruest');

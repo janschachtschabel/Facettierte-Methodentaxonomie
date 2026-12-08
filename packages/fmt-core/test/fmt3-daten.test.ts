@@ -43,11 +43,11 @@ describe('Engine-Daten aus data/fmt4 (Profile, Bausteine, Vokabulare)', () => {
     for (const [alt, neu] of Object.entries(AUFGEGANGEN)) expect(D.weiterleitungen?.[alt], alt).toBe(neu);
   });
 
-  it('Ziele einer Zusammenführung tragen die Namen der aufgegangenen Methoden als Suchnamen', () => {
+  it('Ziele einer Zusammenführung tragen Name und Alternativnamen der aufgegangenen Methoden als Suchnamen (kuration.fmt3.suchnamen)', () => {
     const mit = Object.fromEntries(F3.methoden.filter((m) => m.suchnamen).map((m) => [m.kennung, m.suchnamen!]));
     expect(Object.keys(mit).sort()).toEqual([...new Set(Object.values(AUFGEGANGEN))].sort());
     expect(mit['drei-schritt-interview']).toContain('Partnerinterview');
-    expect(mit['reverse-brainstorming']).toContain('Kopfstandmethode');
+    expect(mit['reverse-brainstorming']).toContain('Kopfstandmethode (Umkehrtechnik)');
   });
 
   it('liest kein <dataDir>/fmt3: lädt aus einer Kopie ohne den Ordner', () => {
