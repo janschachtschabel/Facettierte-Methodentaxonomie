@@ -9,13 +9,13 @@ const zahl = (n: number) => n.toLocaleString('de-DE');
 export const UNGEPRUEFT_INFO =
   'Die Merkmale und Aussagen im Katalog sind fachlich noch nicht geprüft; lies sie als Beschreibung der Methoden, nicht als Zusage.';
 
-/** Schlanke Zeile „Stand der Datenbank 3.0“: Methoden, Aussagen und die Marke der ungeprüften Angaben; Zahlen aus den Daten. */
+/** Schlanke Zeile „Stand des Katalogs“: Methoden, Aussagen und die Marke der ungeprüften Angaben; Zahlen aus den Daten. */
 export function Fmt3Bestand({ data }: { data: fmt3.Fmt3Bundle }) {
   const z = bestandZahlen(data.methoden);
   const marke = data.uiTexte.datengrundlage['ungeprüft'];
   return (
-    <section className="fmt3-bestand" aria-label="Stand der Datenbank 3.0" data-fmt3-bereich>
-      <h2>Stand der Datenbank 3.0:</h2>
+    <section className="fmt3-bestand" aria-label="Stand des Katalogs" data-fmt3-bereich>
+      <h2>Stand des Katalogs:</h2>
       <span className="fmt3-zahl">
         <strong>{zahl(z.methoden)}</strong> Methoden
       </span>

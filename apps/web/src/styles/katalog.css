@@ -1,5 +1,5 @@
 /*
- * Katalogseite: Such- und Filterleiste, Übersicht „Stand der Datenbank 3.0“ und Kopf der Trefferliste.
+ * Katalogseite: Such- und Filterleiste, Übersicht „Stand des Katalogs“ und Kopf der Trefferliste.
  * Baut auf dem System des Baukastens auf (bk-btn, bk-feld, bk-lbl; Abstände 4/8/12/16/24/32, Radius 8,
  * Rand der Bedienelemente --bk-rand mit 3:1). Hervorhebung über Kontrast, nicht über Farbflächen.
  * Bewegung: nur der Pfeil von „Weitere Filter“ dreht sich (150 ms ease-out) und Knöpfe geben beim Drücken nach;
@@ -46,7 +46,7 @@
   flex-wrap: wrap;
 }
 
-/* ------------------------------------------------------------------ Stand der Datenbank 3.0: eine schlanke Zeile im Kopf */
+/* ------------------------------------------------------------------ Stand des Katalogs: eine schlanke Zeile im Kopf */
 
 .kat .fmt3-bestand {
   display: flex;

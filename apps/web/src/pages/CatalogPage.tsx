@@ -8,19 +8,19 @@ import { ProfileRadarSvg } from '../components/ProfileRadarSvg.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
 import { AnsatzLeiste } from '../components/AnsatzLeiste.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
-import { FMT3_FILTER_SCHLUESSEL, filterAusUrl, filterInUrl } from '../data/katalogFilter.js';
+import { SUCHDATEN_FILTER_SCHLUESSEL, filterAusUrl, filterInUrl } from '../data/katalogFilter.js';
 import { useFmt3 } from '../data/Fmt3Context.js';
 import { Fmt3Bestand } from '../components/fmt3/Fmt3Bestand.js';
 import { STAND3_LABEL, lernhandlungText, passtZuFmt3Filter } from '../components/fmt3/fmt3Ansicht.js';
 import '../styles/katalog.css';
 
-/** Labels and W-questions of the six views, until the 3.0 data are loaded (sichten_3.2.json). */
-const SICHT_ERSATZ: Record<string, { label: string; w: string[] }> = {
-  goals_contents: { label: 'Ziele und Inhalte', w: ['Wozu', 'Was'] },
-  participants: { label: 'Lernende und Teilhabe', w: ['Wer'] },
-  activities: { label: 'Aufgaben, Zusammenarbeit und Begleitung', w: ['Wie', 'Mit wem'] },
-  resources: { label: 'Material, Raum und Ressourcen', w: ['Womit', 'Wo'] },
-  time: { label: 'Ablauf und Zeit', w: ['Wann'] }
+/** Filter groups by W-field: label and question of the W-field (data/vocab.json → wfelder). */
+const FILTER_GRUPPEN: Record<string, { label: string; frage: string }> = {
+  lernziele: { label: 'Lernziele und Lerninhalte', frage: 'Wozu und was wird gelernt?' },
+  lernende: { label: 'Lernende', frage: 'Wer lernt?' },
+  methode: { label: 'Lehr- und Lernmethode, Lernbegleitung', frage: 'Wie und mit wem wird gelernt?' },
+  lernumgebung: { label: 'Lernumgebung und Medien', frage: 'Wo und womit wird gelernt?' },
+  zeit: { label: 'Zeit', frage: 'Wann und wie lange?' }
 };
 
 /**
@@ -43,14 +43,12 @@ function Kennz({ id, kurz, lang }: { id: string; kurz: string; lang: string }) {
  */
 /** Erklärung des Fachbereichsfilters (früher nur als title am Feld). */
 export const FACHBEREICH_INFO =
-  'Zeigt Methoden dieses Fachbereichs und fachübergreifende Methoden; Methoden, die für den Fachbereich ausgeschlossen sind, fallen weg. Altwert aus FMT 2.1.';
+  'Zeigt Methoden dieses Fachbereichs und fachübergreifende Methoden; Methoden, die für den Fachbereich ausgeschlossen sind, fallen weg.';
 
 export const ERGEBNIS_LABEL = 'Ergebnis (Lernstand danach)';
 export const ERGEBNIS_INFO =
   'Der Lernstand, den die Methode nach ihrer Beschreibung hinterlässt; das Gegenstück ist die Voraussetzung, also der Lernstand davor.';
 
-const KENNZ_ALT = (zusatz?: string): [string, string] => ['2.1', `Altwert FMT 2.1${zusatz ? `, ${zusatz}` : ''}`];
-const KENNZ_NEU: [string, string] = ['3.0', 'FMT 3.0, ungeprüft'];
 const KENNZ_UNGEPRUEFT: [string, string] = ['ungeprüft', 'Angabe ungeprüft'];
 
 /** Filters shown in the first row (and the search, type and approach); every other filter sits under „Weitere Filter“. */
@@ -109,11 +107,11 @@ export function CatalogPage() {
   const toggleSchrift = (was: 'lesen' | 'schreiben', an: boolean) =>
     setFilter('ohneSchrift', (['lesen', 'schreiben'] as const).filter((x) => (x === was ? an : ohneSchrift.includes(x))));
 
-  // FMT 3.0 filters read the 3.0 statements (F03, Suchfähigkeit); the rest goes to the core search.
+  // Filters on the statements of the profiles (learning action, its state); the rest goes to the core search.
   const f3 = useFmt3();
   const f3Filter = { lernhandlung: typeof filters.lernhandlung === 'string' ? filters.lernhandlung : undefined, stand3: typeof filters.stand3 === 'string' ? filters.stand3 : undefined };
   const textFilter = (k: string) => (typeof filters[k] === 'string' ? (filters[k] as string) : undefined);
-  // Typisierung 3.2.9: nur bekannte Werte filtern. Solange sie nicht geladen ist oder bei einem unbekannten Wert (alter
+  // Typisierung: nur bekannte Werte filtern. Solange sie nicht geladen ist oder bei einem unbekannten Wert (alter
   // Link, Tippfehler) wirkt der Filter nicht; der Chip sagt das.
   const typDaten = f3.fmt3?.typisierung;
   const typGueltig = (feld: fmt3.TypFilterFeld): string | undefined => {
@@ -124,13 +122,13 @@ export function CatalogPage() {
   const hits = useMemo(() => {
     if (!search) return [];
     const kern: Record<string, unknown> = { ...filters };
-    for (const k of FMT3_FILTER_SCHLUESSEL) delete kern[k];
+    for (const k of SUCHDATEN_FILTER_SCHLUESSEL) delete kern[k];
     const treffer = search.suche(kern as SearchCriteria);
     if (!f3.fmt3) return treffer;
     const typ = f3.fmt3.typisierung;
     return treffer.filter((b) => passtZuFmt3Filter(f3.methode(b.kennung), f3Filter) && fmt3.passtZuTypFilter(typ?.methoden[b.kennung], typFilter));
   }, [search, filters, f3]);
-  // Typisierung 3.2.9 (Vorschlag einer KI): Werte der drei Filter mit Anzahl der Methoden.
+  // Typisierung (Vorschlag einer KI): Werte der drei Filter mit Anzahl der Methoden.
   const typ = f3.fmt3?.typisierung;
   const typWerte = (feld: fmt3.TypFilterFeld): Wert[] => {
     const z = fmt3.typAnzahlen(Object.values(typ?.methoden ?? {}), feld);
@@ -142,7 +140,7 @@ export function CatalogPage() {
     for (const m of f3.fmt3?.methoden ?? []) for (const a of new Set(m.merkmale.filter((x) => x.merkmal === 'F03').map((x) => String(x.wert)))) z.set(a, (z.get(a) ?? 0) + 1);
     return z;
   }, [f3.fmt3]);
-  // Learning actions of a method (F03) for card and table: setting or proposal, both unreviewed.
+  // Learning actions of a method for card and table: setting or proposal, both unreviewed.
   const lhText = (kennung: string) => {
     const m = f3.methode(kennung);
     return m && f3.fmt3 ? lernhandlungText(m, f3.fmt3) : null;
@@ -151,7 +149,7 @@ export function CatalogPage() {
     const m = f3.methode(kennung);
     const lh = m ? fmt3.lernhandlungen(m) : [];
     if (!m || !f3.fmt3 || !lh.length) return <div className="method-card-lh">{' '}</div>;
-    // Ohne Setzung im Pilot ist die Lernhandlung nur Vorschlag oder vorläufig (KI-Kuration 3.2.7, nicht fachlich geprüft).
+    // Ohne Setzung im Pilot ist die Lernhandlung nur Vorschlag oder vorläufig (KI-Kuration, nicht fachlich geprüft).
     const vorlaeufig = lh.every((l) => l.status !== 'setzung');
     return (
       <div className="method-card-lh" title={`Lernhandlung: ${lhText(kennung)}`}>
@@ -159,10 +157,9 @@ export function CatalogPage() {
       </div>
     );
   };
-  const sicht = (id: string) => f3.fmt3?.sichten.views[id as keyof typeof f3.fmt3.sichten.views] ?? SICHT_ERSATZ[id];
   const legende = (id: string) => (
     <legend>
-      {sicht(id).label} <span className="muted">{sicht(id).w.map((w) => `${w}?`).join(' ')}</span>
+      {FILTER_GRUPPEN[id].label} <span className="muted">{FILTER_GRUPPEN[id].frage}</span>
     </legend>
   );
   const resetFilters = () => setSearchParams(new URLSearchParams(), { replace: true });
@@ -296,7 +293,7 @@ export function CatalogPage() {
           <h1>Methodenkatalog</h1>
           <p className="muted kat-lead">
             {bundle.bausteine.length - hilfenAnzahl} Unterrichtsmethoden und {hilfenAnzahl} Hilfen für Bildung im deutschsprachigen Raum – beschrieben
-            nach FMT 3.0 in Merkmalen aus sechs Sichten, verknüpfbar über Lernzustände und maschinenlesbar unter CC BY 4.0 (Jan Schachtschabel).
+            in Facetten nach W-Feldern, verknüpfbar über Lernzustände und maschinenlesbar unter CC BY 4.0 (Jan Schachtschabel).
           </p>
           {f3.fmt3 && <Fmt3Bestand data={f3.fmt3} />}
         </div>
@@ -305,7 +302,7 @@ export function CatalogPage() {
             ✦ Szenario im Baukasten planen
           </Link>
           <Link to="/systematik" className="btn">
-            Systematik (FMT)
+            Systematik
           </Link>
         </div>
       </div>
@@ -381,8 +378,8 @@ export function CatalogPage() {
             key: 'lernhandlung',
             label: 'Lernhandlung',
             werte: actions.map((t) => ({ id: t.id, label: `${t.pref_label_de} (${handlungZahl.get(t.id) ?? 0})` })),
-            kennz: KENNZ_NEU,
-            info: 'Lernhandlung (F03): an der Methode als Setzung im Pilot oder als Vorschlag, beides ungeprüft. In der Methodensuche des Baukastens wirken Vorschläge nie als Filter.',
+            kennz: KENNZ_UNGEPRUEFT,
+            info: 'Lernhandlung: an der Methode als Setzung im Pilot oder als Vorschlag, beides ungeprüft. In der Methodensuche des Baukastens wirken Vorschläge nie als Filter.',
             disabled: !f3.fmt3
           })}
           {auswahl({
@@ -390,7 +387,6 @@ export function CatalogPage() {
             label: 'Fachbereich',
             leer: 'alle',
             werte: valuesOf('fachbereich').filter((w) => w.id !== 'uebergreifend'),
-            kennz: KENNZ_ALT(),
             info: FACHBEREICH_INFO
           })}
           {zahlFeld({ key: 'maxDauer', label: 'Zeitbudget (min)', min: 0, placeholder: 'verfügbar' })}
@@ -416,12 +412,12 @@ export function CatalogPage() {
         )}
         {(f3.loading || f3.error) && (
           <p className="muted filter-hinweis" role="status">
-            {f3.loading && 'Die Filter nach FMT 3.0 werden geladen …'}
-            {f3.error && 'Die Filter nach FMT 3.0 sind gerade nicht verfügbar.'}
+            {f3.loading && 'Die Filter zur Lernhandlung werden geladen …'}
+            {f3.error && 'Die Filter zur Lernhandlung sind gerade nicht verfügbar.'}
           </p>
         )}
 
-        {/* Further filters, grouped by the six views of FMT 3.0; hidden by CSS while closed, so they stay in the DOM. */}
+        {/* Further filters, grouped by W-fields; hidden by CSS while closed, so they stay in the DOM. */}
         <div id="kat-weitere" className="kat-weitere" data-offen={weitereOffen ? '' : undefined}>
           <div className="filter-gruppen kat-gruppen">
             {typ && (
@@ -449,15 +445,15 @@ export function CatalogPage() {
               </fieldset>
             )}
             <fieldset className="filter-gruppe">
-              {legende('goals_contents')}
+              {legende('lernziele')}
               <div className="kat-raster">
-                {auswahl({ key: 'lernfunktion', label: 'Lernfunktion', werte: valuesOf('lernfunktion'), kennz: KENNZ_ALT('A1') })}
+                {auswahl({ key: 'lernfunktion', label: 'Lernfunktion', werte: valuesOf('lernfunktion') })}
                 {auswahl({ key: 'liefert', label: ERGEBNIS_LABEL, werte: valuesOf('lernzustand'), info: ERGEBNIS_INFO })}
               </div>
             </fieldset>
 
             <fieldset className="filter-gruppe">
-              {legende('participants')}
+              {legende('lernende')}
               <div className="kat-raster">
                 <fieldset className="kat-kreuze">
                   <legend className="kat-feld-kopf">
@@ -479,17 +475,16 @@ export function CatalogPage() {
             </fieldset>
 
             <fieldset className="filter-gruppe">
-              {legende('activities')}
+              {legende('methode')}
               <div className="kat-raster">
-                {auswahl({ key: 'anleitung', label: 'Anleitungsgrad', werte: valuesOf('anleitung'), kennz: KENNZ_ALT('B1') })}
-                {auswahl({ key: 'engagement', label: 'Engagement', werte: valuesOf('engagement'), kennz: KENNZ_ALT('A2') })}
+                {auswahl({ key: 'anleitung', label: 'Anleitungsgrad', werte: valuesOf('anleitung') })}
+                {auswahl({ key: 'engagement', label: 'Engagement', werte: valuesOf('engagement') })}
                 {auswahl({
                   key: 'reichweite',
                   label: 'Granularität / Reichweite',
-                  werte: valuesOf('reichweite').map((w) => ({ id: w.id, label: GRANULARITY_READABLE[w.id] || `${w.label} (${w.id.toUpperCase()})` })),
-                  kennz: KENNZ_ALT('in 3.0: F46')
+                  werte: valuesOf('reichweite').map((w) => ({ id: w.id, label: GRANULARITY_READABLE[w.id] || `${w.label} (${w.id.toUpperCase()})` }))
                 })}
-                {auswahl({ key: 'interaktion', label: 'Interaktionsstruktur', werte: valuesOf('interaktion'), kennz: KENNZ_ALT('C1, in 3.0: F18') })}
+                {auswahl({ key: 'interaktion', label: 'Interaktionsstruktur', werte: valuesOf('interaktion') })}
                 <label className="kat-kreuz kat-kreuz--allein">
                   <input type="checkbox" checked={Boolean(filters.ohneKI)} onChange={(e) => setFilter('ohneKI', e.target.checked)} />
                   Ohne KI-Bausteine
@@ -498,7 +493,7 @@ export function CatalogPage() {
             </fieldset>
 
             <fieldset className="filter-gruppe">
-              {legende('resources')}
+              {legende('lernumgebung')}
               <div className="kat-raster">
                 {auswahl({ key: 'raumbedarf', label: 'Braucht im Raum', werte: valuesOf('raumbedarf'), info: 'Zeigt Methoden, die diese Raumeigenschaft brauchen.' })}
                 {auswahl({ key: 'ohneRaumbedarf', label: 'Ohne Bedarf an', werte: valuesOf('raumbedarf'), info: 'Lässt Methoden weg, die diese Raumeigenschaft brauchen.' })}
@@ -507,10 +502,10 @@ export function CatalogPage() {
             </fieldset>
 
             <fieldset className="filter-gruppe">
-              {legende('time')}
+              {legende('zeit')}
               <div className="kat-raster">
                 {zahlFeld({ key: 'termine', label: 'Termine verfügbar', min: 1, placeholder: 'z. B. 1', info: 'Lässt Methoden weg, die mehr Termine brauchen, als du angibst.' })}
-                {auswahl({ key: 'raumzeit', label: 'Raum-Zeit-Modus', werte: valuesOf('raumzeit'), kennz: KENNZ_ALT('C3, in 3.0: F26, F27') })}
+                {auswahl({ key: 'raumzeit', label: 'Raum-Zeit-Modus', werte: valuesOf('raumzeit') })}
               </div>
             </fieldset>
 
@@ -521,10 +516,10 @@ export function CatalogPage() {
               <div className="kat-raster">
                 {auswahl({
                   key: 'stand3',
-                  label: 'Stand in FMT 3.0',
+                  label: 'Stand der Lernhandlung',
                   leer: 'alle',
                   werte: fmt3.SUCHSTAENDE.map((s) => ({ id: s, label: STAND3_LABEL[s] })),
-                  info: 'Stand der Lernhandlung in der Methodendatenbank 3.2.7: gesetzt (Pilot), vorläufig (von einer KI geprüft), nur als Vorschlag, bekannt ohne oder keine Lernhandlung.',
+                  info: 'Stand der Lernhandlung an der Methode: gesetzt (Pilot), vorläufig (von einer KI geprüft), nur als Vorschlag, bekannt ohne oder keine Lernhandlung.',
                   disabled: !f3.fmt3
                 })}
                 {auswahl({
@@ -550,8 +545,7 @@ export function CatalogPage() {
             </fieldset>
           </div>
           <p className="kat-fussnote">
-            <span className="kat-kennz" aria-hidden="true">2.1</span> Klassifikation (Altwerte FMT 2.1); FMT 3.0 führt sie als Interpretation (F47),
-            nicht als Bedingung der Methodensuche. <span className="kat-kennz" aria-hidden="true">3.0</span> Aussage nach FMT 3.0, ungeprüft.
+            <span className="kat-kennz" aria-hidden="true">ungeprüft</span> Angabe an der Methode, fachlich noch nicht geprüft.
           </p>
         </div>
       </section>
@@ -706,7 +700,7 @@ export function CatalogPage() {
                 <th>Lernfunktion</th>
                 <th>Anleitung</th>
                 <th>{ERGEBNIS_LABEL}</th>
-                <th>Lernhandlung (3.0, ungeprüft)</th>
+                <th>Lernhandlung (ungeprüft)</th>
                 <th>Evidenz</th>
                 <th>Aktion</th>
               </tr>

@@ -195,10 +195,10 @@ const zeigeKatalog = (url = '/') =>
   );
 const anzahl = () => Number((screen.getByTestId('trefferzahl').textContent || '').match(/\d+/)![0]);
 
-describe('Katalog nach FMT 3.0', () => {
+describe('Katalog nach Facetten', () => {
   const mitHandlung = (act: string) => new Set(FMT3.methoden.filter((m) => fmt3.lernhandlungen(m).some((l) => l.handlung === act)).map((m) => m.kennung));
 
-  it('Filter „Lernhandlung“: 22 Handlungen, filtert nach F03, steht im Link, mit Kennzeichnung ungeprüft', () => {
+  it('Filter „Lernhandlung“: 22 Handlungen, filtert nach der Lernhandlung, steht im Link, mit Kennzeichnung ungeprüft', () => {
     zeigeKatalog('/?lernhandlung=act.analyse');
     fireEvent.click(screen.getByRole('button', { name: 'Tabelle' }));
     const sel = screen.getByLabelText('Lernhandlung') as HTMLSelectElement;
@@ -217,10 +217,12 @@ describe('Katalog nach FMT 3.0', () => {
     expect(hinweis.textContent).toMatch(/ungeprüft/);
   }, 60_000);
 
-  it('Filter „Stand in FMT 3.0“: Stand der Lernhandlung nach den Aussagen 3.2.7', () => {
-    zeigeKatalog();
+  it('Filter „Stand der Lernhandlung“ nach den Aussagen; alter Link mit lernhandlung und stand3 wirkt weiter', () => {
+    zeigeKatalog('/?lernhandlung=act.create&stand3=vorschlag');
     fireEvent.click(screen.getByRole('button', { name: 'Tabelle' }));
-    const sel = screen.getByLabelText('Stand in FMT 3.0') as HTMLSelectElement;
+    expect(anzahl()).toBe(FMT3.methoden.filter((m) => mitHandlung('act.create').has(m.kennung) && fmt3.suchstand(m) === 'vorschlag').length);
+    fireEvent.change(screen.getByLabelText('Lernhandlung'), { target: { value: '' } });
+    const sel = screen.getByLabelText('Stand der Lernhandlung') as HTMLSelectElement;
     for (const s of fmt3.SUCHSTAENDE) {
       fireEvent.change(sel, { target: { value: s } });
       expect(anzahl(), s).toBe(FMT3.methoden.filter((m) => fmt3.suchstand(m) === s).length);
@@ -238,18 +240,18 @@ describe('Katalog nach FMT 3.0', () => {
     expect(lh.textContent).toContain('Lernhandlung (vorläufig):');
   }, 60_000);
 
-  it('Filtergruppen nach den sechs Sichten, Facettenfilter als Altwerte gekennzeichnet; vorhandene Filter bleiben', () => {
+  it('Filtergruppen nach W-Feldern, ohne Versionskennzeichen; vorhandene Filter bleiben', () => {
     zeigeKatalog();
     const panel = screen.getByRole('region', { name: 'Such- und Facettenfilter' });
-    for (const s of ['goals_contents', 'participants', 'activities', 'resources', 'time'] as const)
-      expect(within(panel).getByRole('group', { name: new RegExp(FMT3.sichten.views[s].label) })).toBeTruthy();
-    expect(panel.textContent).toContain('Klassifikation (Altwerte FMT 2.1)');
-    for (const l of ['Raum', 'ohne Lesen', 'ohne Schreiben', 'Lernhandlung', 'Stand in FMT 3.0']) expect(within(panel).getByLabelText(l)).toBeTruthy();
+    for (const g of ['Lernziele und Lerninhalte', 'Lernende', 'Lehr- und Lernmethode, Lernbegleitung', 'Lernumgebung und Medien', 'Zeit'])
+      expect(within(panel).getByRole('group', { name: new RegExp(`^${g} `) })).toBeTruthy();
+    expect(panel.textContent).not.toMatch(/FMT|\b[23]\.\d\b|\bF\d\d\b|Altwert/);
+    for (const l of ['Raum', 'ohne Lesen', 'ohne Schreiben', 'Lernhandlung', 'Stand der Lernhandlung']) expect(within(panel).getByLabelText(l)).toBeTruthy();
   }, 60_000);
 
-  it('Übersicht „Stand der Datenbank 3.0“: Methoden und Aussagen aus den Daten, Marke „ungeprüft“ mit Info-Knopf', () => {
+  it('Übersicht „Stand des Katalogs“: Methoden und Aussagen aus den Daten, Marke „ungeprüft“ mit Info-Knopf', () => {
     zeigeKatalog('/?lernhandlung=act.create');
-    const box = screen.getByRole('region', { name: 'Stand der Datenbank 3.0' });
+    const box = screen.getByRole('region', { name: 'Stand des Katalogs' });
     const zahl = (n: number) => n.toLocaleString('de-DE');
     const aussagen = FMT3.methoden.reduce((s, m) => s + m.merkmale.length, 0);
     const t = box.textContent!;

@@ -142,8 +142,8 @@ describe('Info-Knöpfe im Katalog (Runde 3, Aufgabe 2)', () => {
     expect(infoText('Raum', panel)).toMatch(/Raumbedarf/);
     expect(infoText('Hilfen', panel)).toMatch(/Baukasten/);
     // Herkunftsmarke: Klartext für Hilfsmittel am Feld (aria-describedby), ohne title.
-    const fb = screen.getByLabelText('Fachbereich');
-    expect(document.getElementById(fb.getAttribute('aria-describedby')!)!.textContent).toContain('Altwert FMT 2.1');
+    const lh = screen.getByLabelText('Lernhandlung');
+    expect(document.getElementById(lh.getAttribute('aria-describedby')!)!.textContent).toContain('Angabe ungeprüft');
     // Höchstens ein Info-Knopf je Feld.
     for (const kopf of panel.querySelectorAll('.kat-feld-kopf')) expect(kopf.querySelectorAll('.info-knopf').length).toBeLessThanOrEqual(1);
   }, 60_000);
