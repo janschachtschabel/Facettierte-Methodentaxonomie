@@ -1,0 +1,66 @@
+/* Eigenschaften einer Methode nach W-Feldern (components/profil/EigenschaftenNachWFeldern.tsx). */
+.profil-felder {
+  display: grid;
+  gap: 14px;
+}
+.profil-feld {
+  padding: 14px 18px 8px;
+}
+.profil-feld h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  padding-bottom: 8px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--grid);
+}
+.profil-frage {
+  font-size: 13px;
+  font-weight: 400;
+}
+.profil-feld dl {
+  display: grid;
+  grid-template-columns: minmax(140px, 28%) minmax(0, 1fr);
+  gap: 8px 16px;
+  margin: 8px 0;
+}
+.profil-facette {
+  display: contents;
+}
+.profil-facette dt {
+  font-weight: 600;
+}
+.profil-facette dd {
+  margin: 0;
+}
+.profil-facette ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.profil-facette li {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  align-items: baseline;
+}
+.profil-vorschlag {
+  opacity: 0.8;
+}
+.profil-rolle,
+.profil-vorschlag-marke {
+  font-size: 11.5px;
+}
+@media (max-width: 640px) {
+  .profil-feld {
+    padding: 12px 12px 6px;
+  }
+  .profil-feld dl {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2px 0;
+  }
+  .profil-facette dd {
+    margin-bottom: 8px;
+  }
+}

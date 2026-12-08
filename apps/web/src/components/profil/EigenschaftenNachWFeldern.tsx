@@ -1,3 +1,4 @@
+import '../../styles/profil.css';
 import type { fmt4 } from '@fmt/core';
 
 const ROLLE: Record<string, string> = {
