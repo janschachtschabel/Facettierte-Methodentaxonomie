@@ -71,6 +71,8 @@ describe('API-Seite: Vokabular, Suche und Prüfungen oben, Ablaufplanung darunte
       'GET /api/vocabularies/:id',
       'POST /api/terms',
       'GET /api/facets',
+      'GET /api/ablaufmuster',
+      'GET /api/ansaetze',
       'GET /api/profiles',
       'GET /api/profiles/:kennung',
       'POST /api/search',

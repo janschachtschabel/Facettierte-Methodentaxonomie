@@ -12,6 +12,7 @@ import { FacettenTabelle } from '../components/profil/FacettenTabelle.js';
 import { profilBestand, neueSprungmarke, type ProfilBestand } from '../components/profil/systematikDaten.js';
 import { Vokabulare } from '../components/suchkern/systematik/Vokabulare.js';
 import { Ablaufplanung } from '../components/suchkern/systematik/Ablaufplanung.js';
+import { Link } from 'react-router-dom';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import { PLAN_STATUS_KLARTEXT, bestand, planStatus, verbindlichkeiten } from '../components/suchkern/systematik/daten.js';
 
@@ -466,6 +467,10 @@ export function SystematikPage() {
         <p className="card" style={{ padding: '10px 14px', borderLeft: '4px solid var(--dB)', maxWidth: 'none' }}>
           <strong>Ungeprüfte Ablaufvorlagen.</strong> Die Planstufe der Systematik (Komposition, Stufe 2) ist beschrieben, aber
           noch nicht abgenommen. Abläufe des Baukastens sind Vorlagen, keine Zusage: {uiT.zusagegrenzen.plan}
+        </p>
+        <p className="suchkern-text">
+          Alle Ablaufmuster mit ihren Schritten, Zeitanteilen und Varianten und die didaktischen Ansätze stehen auf der Seite{' '}
+          <Link to="/ablaufmuster">Ablaufmuster und Ansätze</Link>.
         </p>
         <Ablaufplanung />
       </Abschnitt>

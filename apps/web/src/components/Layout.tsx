@@ -65,6 +65,7 @@ export function Layout({ children }: { children: React.ReactNode }) {
               Binnendifferenzierungsmatrix
             </NavLink>
             <NavLink to="/vergleich">Vergleich</NavLink>
+            <NavLink to="/ablaufmuster">Ablaufmuster</NavLink>
             <NavLink to="/systematik">Systematik</NavLink>
             <NavLink to="/api-mcp">API &amp; MCP</NavLink>
           </nav>

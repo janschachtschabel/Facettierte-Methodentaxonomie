@@ -136,17 +136,27 @@ export function MehrAngabenFelder({
               }}
             />
           </Feld>
-          <Feld titel="Funktionskette / Zieltyp">
-            <select value={w.kette} onChange={(e) => a.kette(e.target.value)}>
-              <option value="">Aus der Zielart (Vorschlag des Baukastens)</option>
-              <option value={freierAblauf}>Freier Ablauf (ohne Kette)</option>
-              {ketten.map((k) => (
-                <option key={k.id} value={k.id}>
-                  {k.label}
-                </option>
-              ))}
-            </select>
-          </Feld>
+          <div className="bk-angabe-feld-mit-link">
+            <Feld titel="Funktionskette / Zieltyp">
+              <select value={w.kette} onChange={(e) => a.kette(e.target.value)}>
+                <option value="">Aus der Zielart (Vorschlag des Baukastens)</option>
+                <option value={freierAblauf}>Freier Ablauf (ohne Kette)</option>
+                {ketten.map((k) => (
+                  <option key={k.id} value={k.id}>
+                    {k.label}
+                  </option>
+                ))}
+              </select>
+            </Feld>
+            <a
+              className="bk-feld-link"
+              href={`/ablaufmuster${w.kette && w.kette !== freierAblauf ? `?kette=${encodeURIComponent(w.kette)}` : ''}`}
+              target="_blank"
+              rel="noopener"
+            >
+              Ablaufmuster ansehen (neuer Tab)
+            </a>
+          </div>
           <Feld titel="Granularität / Rahmen">
             <select value={w.reichweite} onChange={(e) => a.reichweite(e.target.value)}>
               <option value="r2">Szenario / Einzelstunde (R2)</option>

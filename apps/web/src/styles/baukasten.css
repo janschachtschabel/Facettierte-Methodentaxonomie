@@ -2050,3 +2050,14 @@ textarea.bk-feld {
   width: 100% !important;
   max-width: 100%;
 }
+
+/* Verweis unter einer Auswahl (z. B. „Ablaufmuster ansehen“) */
+.bk-feld-link {
+  display: inline-block;
+  margin-top: 4px;
+  font-size: 12.5px;
+}
+.bk-angabe-feld-mit-link {
+  display: flex;
+  flex-direction: column;
+}

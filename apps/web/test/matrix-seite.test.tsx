@@ -206,7 +206,7 @@ describe('Seite „Binnendifferenzierungsmatrix“', () => {
 });
 
 describe('Menü', () => {
-  it('Reihenfolge: Katalog · Szenario-Baukasten · Binnendifferenzierungsmatrix · Vergleich · Systematik · API & MCP', () => {
+  it('Reihenfolge: Katalog · Szenario-Baukasten · Binnendifferenzierungsmatrix · Vergleich · Ablaufmuster · Systematik · API & MCP', () => {
     render(
       <MemoryRouter initialEntries={['/matrix']}>
         <Layout>
@@ -216,7 +216,7 @@ describe('Menü', () => {
     );
     const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' });
     const namen = within(nav).getAllByRole('link').map((a) => a.textContent!.replace(/\s*\(.*\)$/, ''));
-    expect(namen).toEqual(['Katalog', 'Szenario-Baukasten', 'Binnendifferenzierungsmatrix', 'Vergleich', 'Systematik', 'API & MCP']);
+    expect(namen).toEqual(['Katalog', 'Szenario-Baukasten', 'Binnendifferenzierungsmatrix', 'Vergleich', 'Ablaufmuster', 'Systematik', 'API & MCP']);
     const matrix = within(nav).getByRole('link', { name: 'Binnendifferenzierungsmatrix' });
     expect(matrix.getAttribute('href')).toBe('/differenzierung');
     expect(matrix.classList.contains('active')).toBe(true);

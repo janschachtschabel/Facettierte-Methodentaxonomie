@@ -9,6 +9,7 @@ import { ComparePage } from './pages/ComparePage.js';
 import { PlannerPage } from './pages/PlannerPage.js';
 import { DifferentiationPage } from './pages/DifferentiationPage.js';
 import { SystematikPage } from './pages/SystematikPage.js';
+import { AblaufmusterPage } from './pages/AblaufmusterPage.js';
 import { ApiMcpPage } from './pages/ApiMcpPage.js';
 import { ImpressumPage } from './pages/ImpressumPage.js';
 import { DatenschutzPage } from './pages/DatenschutzPage.js';
@@ -28,6 +29,7 @@ export function App() {
                 <Route path="/planer" element={<PlannerPage />} />
                 <Route path="/differenzierung" element={<DifferentiationPage />} />
                 <Route path="/matrix" element={<DifferentiationPage />} />
+                <Route path="/ablaufmuster" element={<AblaufmusterPage />} />
                 <Route path="/systematik" element={<SystematikPage />} />
                 <Route path="/api-mcp" element={<ApiMcpPage />} />
                 <Route path="/impressum" element={<ImpressumPage />} />
