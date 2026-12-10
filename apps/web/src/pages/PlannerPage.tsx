@@ -468,6 +468,8 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       return null;
     }
   });
+  // Der wiederhergestellte Entwurf kam ohne seinen KI-Teil (zu groß für den Speicher).
+  const [kiNichtGespeichert, setKiNichtGespeichert] = useState(false);
   // Die Anfrage aus einem wiederhergestellten Entwurf: Sie bleibt im Entwurf, bis ein neuer Vorschlag eine eigene bringt.
   const [entwurfAnfrage, setEntwurfAnfrage] = useState<MatchRequest | undefined>(undefined);
 
@@ -492,6 +494,13 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
       if (kern.lehrende) setMehr((m) => ({ ...m, lehrende: kern.lehrende }));
     }
     // Ältere Entwürfe kennen keinen Schritt: mit Ablauf geht es bei den Methoden weiter, sonst beim Vorhaben.
+    // Material und KI-Ergebnisse; war der KI-Teil zu groß für den Speicher, sagt ein Hinweis, dass er fehlt.
+    if (draft.oerByStep) setOerByStep(draft.oerByStep);
+    if (draft.generatedMaterials) setGeneratedMaterials(draft.generatedMaterials);
+    if (draft.thematicRows !== undefined) setThematicRows(draft.thematicRows);
+    if (draft.elaboration !== undefined) setElaboration(draft.elaboration);
+    if (draft.aiDiffByStep) setAiDiffByStep(draft.aiDiffByStep);
+    setKiNichtGespeichert(draft.kiAusgelassen === true);
     const mitAblauf = collectUsedBlocks(ablauf, blocksById).length > 0;
     const schritt = draft.schritt;
     setStep(mitAblauf && typeof schritt === 'number' && schritt >= 1 && schritt <= 5 ? schritt : mitAblauf ? 2 : 1);
@@ -615,9 +624,14 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
         ...(Number(gruppeSize) > 0 && Number.isInteger(Number(gruppeSize)) ? { anzahl: Number(gruppeSize) } : {}),
         ...(mehr.lehrende ? { lehrende: mehr.lehrende } : {})
       },
-      schritt: step
+      schritt: step,
+      oerByStep,
+      generatedMaterials,
+      thematicRows,
+      elaboration,
+      aiDiffByStep
     });
-  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step]);
+  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step, oerByStep, generatedMaterials, thematicRows, elaboration, aiDiffByStep]);
 
   useEffect(() => {
     if (matchAuftrag) runMatchRef.current?.(matchAuftrag);
@@ -2402,6 +2416,14 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
           zuStation={zuStation}
           zuOffenemPunkt={zuOffenemPunkt}
         />
+        {kiNichtGespeichert && (
+          <p className="bk-meldung no-print" role="status">
+            Die KI-Ausgestaltung war zu groß zum Zwischenspeichern und muss neu erzeugt werden.{' '}
+            <button type="button" className="bk-btn bk-btn--klein" onClick={() => setKiNichtGespeichert(false)}>
+              Ausblenden
+            </button>
+          </p>
+        )}
 
         {hasFlow && (
           <div style={{ position: 'absolute', left: -9999, top: -9999, width: 1000, pointerEvents: 'none' }} aria-hidden="true">

@@ -7,7 +7,14 @@ import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
 import { createMatcher, createSearch, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
 import { PlannerPage } from '../src/pages/PlannerPage.js';
-import { ACTIVE_PLANNER_DRAFT_KEY, DIFF_HANDOFF_KEY, SAVED_SCENARIOS_KEY } from '../src/planner/scenarioStorage.js';
+import {
+  ACTIVE_PLANNER_DRAFT_KEY,
+  DIFF_HANDOFF_KEY,
+  SAVED_SCENARIOS_KEY,
+  loadActivePlannerDraft,
+  saveActivePlannerDraft,
+  type ActivePlannerDraft
+} from '../src/planner/scenarioStorage.js';
 import { createChainPreset } from './kettenVorlage.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -178,6 +185,100 @@ describe('Baukasten-Stand bleibt erhalten', () => {
     const gespeichert = JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!);
     expect(gespeichert.scenarioText).toBe('Biologie Zelle');
     expect(gespeichert.anfrage).toBeUndefined();
+  });
+});
+
+/** Material und KI-Ergebnisse eines Entwurfs in Schritt 5. */
+const OER = { id: 'oer-1', title: 'Arbeitsblatt Dichte', description: '', url: 'https://example.org/dichte', wwwurl: 'https://example.org/dichte', source: 'wlo' };
+const HILFE = { id: 'hilfe-1', stepKey: 'step-0', title: 'Wortliste', materialType: 'hilfe', content: 'Masse, Volumen', createdAt: '2026-12-10T10:00:00.000Z', groupId: 'g1' };
+const KI_MATERIAL = { id: 'ki-1', stepKey: 'step-0', title: 'Lesetext', materialType: 'lesetext', content: 'Ein langer Text …', createdAt: '2026-12-10T10:00:00.000Z' };
+const ZEILE = {
+  key: 'step-0',
+  orderLabel: '1',
+  phaseLabel: 'Einstieg',
+  durationMin: 10,
+  methodId: 'loesungsbeispiele',
+  methodName: 'Lösungsbeispiele',
+  methodProcedure: 'Vorgehen',
+  teacherAction: 'zeigt',
+  learnerAction: 'lesen',
+  groupAdaptations: {},
+  materialsAndOer: ''
+};
+const MATERIAL_UND_KI = {
+  oerByStep: { 'step-0': [OER] },
+  generatedMaterials: [HILFE, KI_MATERIAL],
+  thematicRows: [ZEILE],
+  elaboration: '# Ausgestaltung\nText der KI',
+  aiDiffByStep: { 'step-0': [{ groupId: 'g1', text: 'Mehr Zeit' }] }
+};
+
+describe('Entwurf mit Material und KI-Ergebnissen', () => {
+  it('Rückkehr: Material und KI-Ausgestaltung kommen mit und werden wieder gespeichert', () => {
+    entwurf({ schritt: 5, ...MATERIAL_UND_KI });
+    const erst = zeige();
+    expect(station(5).getAttribute('aria-current')).toBe('step');
+    expect(screen.queryByText(/zu groß zum Zwischenspeichern/)).toBeNull();
+    erst.unmount();
+    // Der Baukasten schreibt den Entwurf aus seinem Zustand neu: Was er hergestellt hat, steht wieder darin.
+    const gespeichert = JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!);
+    expect(gespeichert.schritt).toBe(5);
+    expect(gespeichert.oerByStep).toEqual(MATERIAL_UND_KI.oerByStep);
+    expect(gespeichert.generatedMaterials).toEqual(MATERIAL_UND_KI.generatedMaterials);
+    expect(gespeichert.thematicRows).toEqual(MATERIAL_UND_KI.thematicRows);
+    expect(gespeichert.elaboration).toBe(MATERIAL_UND_KI.elaboration);
+    expect(gespeichert.aiDiffByStep).toEqual(MATERIAL_UND_KI.aiDiffByStep);
+  });
+
+  it('Speichern und Laden: Material und KI-Ergebnisse überstehen den Weg durch sessionStorage', () => {
+    const draft = { updatedAt: '', title: 't', fach: '', thema: '', scenarioText: 'x', maxTechnik: '', ohneInternet: false, ohneKI: false, arrangement: createChainPreset('konzeptaufbau', BUNDLE), groups: [], schritt: 5, ...MATERIAL_UND_KI } as unknown as ActivePlannerDraft;
+    expect(saveActivePlannerDraft(draft)).toBe('voll');
+    const geladen = loadActivePlannerDraft()!;
+    expect(geladen.oerByStep).toEqual(MATERIAL_UND_KI.oerByStep);
+    expect(geladen.generatedMaterials).toEqual(MATERIAL_UND_KI.generatedMaterials);
+    expect(geladen.thematicRows).toEqual(MATERIAL_UND_KI.thematicRows);
+    expect(geladen.elaboration).toBe(MATERIAL_UND_KI.elaboration);
+    expect(geladen.kiAusgelassen).toBeUndefined();
+  });
+
+  it('Zu groß: ohne den KI-Teil gespeichert; nach der Rückkehr steht ein Hinweis da', () => {
+    const echt = Storage.prototype.setItem;
+    // Der Speicher nimmt nur Entwürfe ohne die Ausgestaltung der KI.
+    const spion = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(function (this: Storage, k: string, v: string) {
+      if (k === ACTIVE_PLANNER_DRAFT_KEY && v.includes('Text der KI')) throw new DOMException('voll', 'QuotaExceededError');
+      echt.call(this, k, v);
+    });
+    try {
+      const draft = { updatedAt: '', title: 't', fach: '', thema: '', scenarioText: 'x', maxTechnik: '', ohneInternet: false, ohneKI: false, arrangement: createChainPreset('konzeptaufbau', BUNDLE), groups: [], schritt: 5, ...MATERIAL_UND_KI } as unknown as ActivePlannerDraft;
+      expect(saveActivePlannerDraft(draft)).toBe('ohneKi');
+      const geladen = loadActivePlannerDraft()!;
+      expect(geladen.kiAusgelassen).toBe(true);
+      // Das Material bleibt: zugeordnete OER und übernommene Hilfen; KI-Ergebnisse fallen weg.
+      expect(geladen.oerByStep).toEqual(MATERIAL_UND_KI.oerByStep);
+      expect(geladen.generatedMaterials).toEqual([HILFE]);
+      expect(geladen.thematicRows ?? null).toBeNull();
+      expect(geladen.elaboration ?? null).toBeNull();
+      expect(geladen.aiDiffByStep ?? {}).toEqual({});
+    } finally {
+      spion.mockRestore();
+    }
+    zeige();
+    expect(station(5).getAttribute('aria-current')).toBe('step');
+    expect(screen.getByText('Die KI-Ausgestaltung war zu groß zum Zwischenspeichern und muss neu erzeugt werden.')).toBeTruthy();
+    // Der neu geschriebene Entwurf trägt den Hinweis nicht weiter.
+    expect(JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!).kiAusgelassen).toBeUndefined();
+  });
+
+  it('Speicher gesperrt: kein Fehler', () => {
+    const spion = vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('gesperrt');
+    });
+    try {
+      const draft = { updatedAt: '', title: 't', fach: '', thema: '', scenarioText: 'x', maxTechnik: '', ohneInternet: false, ohneKI: false, arrangement: createChainPreset('konzeptaufbau', BUNDLE), groups: [], ...MATERIAL_UND_KI } as unknown as ActivePlannerDraft;
+      expect(saveActivePlannerDraft(draft)).toBe('nicht');
+    } finally {
+      spion.mockRestore();
+    }
   });
 });
 
