@@ -30,8 +30,19 @@ Eine offene, maschinenlesbare **Datenbank für 307 Unterrichtsmethoden und 4 Hil
 
 Links steht eine Seitenleiste mit drei Gruppen: Planen, Katalog, Verstehen. Sie ist 248 px breit ab 1100 px Fensterbreite;
 darunter gibt es eine Kopfzeile mit Menüknopf und eine Schublade. Im Baukasten startet sie unter 1440 px als Schiene von
-64 px; ob sie auf- oder zugeklappt ist, merkt sich der Browser unter `fmt_leiste` (`localStorage`). Die Zahlen in der
-Leiste kommen aus dem geladenen Bündel. Der Prüfstand zählt die kuratierten Methoden (derzeit 22 von 340).
+64 px; ob sie auf- oder zugeklappt ist, merkt sich der Browser unter `fmt_leiste` (`localStorage`). Die Schiene zeigt je
+Gruppe ein Symbol (Planen, Katalog, Verstehen) und Knöpfe für KI-Einstellungen und Farbschema. Die Zahlen in der Leiste
+kommen aus dem geladenen Bündel. Der Prüfstand zählt die kuratierten Methoden (derzeit 22 von 340).
+
+- **Merkliste:** „Merken“ an Methodenkarten, Tabellenzeilen und auf der Methodenseite; gespeichert in `localStorage` unter
+  `fmt_merkliste`. Aus der Leiste am unteren Rand geht es zum Vergleich zweier gemerkter Methoden.
+- **Entwurf des Baukastens:** liegt in `sessionStorage` (je Tab, bis der Tab schließt) unter
+  `fmt_active_planner_draft_v1`, mit Material und KI-Ergebnissen. Ist er zu groß, fehlen nach der Rückkehr die
+  KI-Ergebnisse, und ein Hinweis sagt das.
+- **Suche je Art:** Ablaufmuster, Ansätze, Teilgruppen und Facetten haben ein Feld „Suchen“ mit Trefferzahl „n von m“;
+  die Methoden behalten ihre Suche mit Filtern.
+- **Stylesheets:** `leiste.css`, `kacheln.css` und `merkliste.css` sind neu; `baukasten.css`, `global.css`,
+  `ablaufmuster.css` und `katalog.css` wurden angepasst.
 
 | Adresse | Inhalt |
 |---|---|

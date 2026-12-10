@@ -175,6 +175,9 @@ bleiben geteilte Katalog-Links gültig.
 - Baukasten-Führung (Schrittleiste, Weiter-Leiste, Zustände).
 - Katalog mit den Arten aus heutigen Daten: Methoden, Großformen, Hilfen, Ablaufmuster, Ansätze, Teilgruppen, Merkmale.
 - Kachel-Komponente und Merkliste.
+- Nachtrag nach der Umsetzung: „Merkmale“ heißt jetzt „Facetten“ (Adresse `/katalog/facetten`; `/katalog/merkmale`
+  leitet weiter). Die Komponente `Kachel` nutzt in Etappe 1 nur die Übersicht `/katalog`; die Listenseiten der Arten
+  (Methodenkarten, Muster- und Ansatz-Kacheln) bekommen sie erst in Etappe 2.
 
 **Etappe 2 (nach dem Datenumbau):**
 - Neue Arten „Quellen & Belege“ (als zweite oder dritte Art, wegen des Stellenwerts der Evidenz) und „Regeln“.
