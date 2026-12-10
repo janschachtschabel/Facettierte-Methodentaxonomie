@@ -27,8 +27,8 @@ vi.mock('../src/data/CatalogContext.js', async () => {
 
 afterEach(() => cleanup());
 
-/** Wörter, die eine verbotene Wendung nur als Buchstabenfolge enthalten („besteht“ enthält „beste“). */
-const HARMLOS = [/\bbesteh\w*/g, /\bbestell\w*/g];
+/** Wörter, die eine verbotene Wendung nur als Buchstabenfolge enthalten („besteht“ enthält „beste“); „bester Grad“ nennt den höchsten Evidenzgrad (Prüfstand je Eintrag), keine Empfehlung. */
+const HARMLOS = [/\bbesteh\w*/g, /\bbestell\w*/g, /\bbester grad\b/g];
 
 /** Der sichtbare App-Text eines Bereichs: ohne Katalogdaten, mit title- und aria-label-Texten. */
 function appText(root: Element): string {

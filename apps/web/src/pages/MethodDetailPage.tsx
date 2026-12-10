@@ -11,6 +11,7 @@ import { MethodPictogram } from '../components/MethodPictogram.js';
 import { ControlBars } from '../components/ControlBars.js';
 import { InterfaceFlow } from '../components/InterfaceFlow.js';
 import { EvidenceBadge } from '../components/EvidenceBadge.js';
+import { EintragPruefstandKarte } from '../components/EintragPruefstand.js';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import {
   EvidenzListe,
@@ -449,6 +450,8 @@ export function MethodDetailPage() {
        * Kuration ganz unten und zugeklappt: Nutzende interessiert sie nicht (Jan, 2026-12-03). Hier stehen
        * Redaktionsstatus, Stand der Angaben, Herkunft jeder Aussage, Feldvorschläge, offene Punkte und weitere Angaben.
        */}
+      <EintragPruefstandKarte baustein={b} />
+
       <details className="methode-kuration">
         <summary>
           <span>Angaben zur Kuration</span>{' '}
