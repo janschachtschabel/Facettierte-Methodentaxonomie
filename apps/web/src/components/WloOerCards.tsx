@@ -29,7 +29,7 @@ interface Props {
 }
 
 const WLO_CONTENT_TYPES = [
-  { id: '', label: 'Alle Medientypen' },
+  { id: '', label: 'Alle Medientypen (Materialart der Methode zuerst)' },
   { id: 'arbeitsblatt', label: 'Arbeitsblatt' },
   { id: 'uebung', label: 'Übungsmaterial' },
   { id: 'interaktiv', label: 'Interaktives Medium' },
@@ -39,15 +39,6 @@ const WLO_CONTENT_TYPES = [
   { id: 'rollenspiel', label: 'Rollenspiel' },
   { id: 'fallstudie', label: 'Fallstudie' }
 ];
-
-function preferredContentTypeForRow(row: ScenarioPhaseRow): string {
-  const fns = row.block?.lernfunktion || [];
-  if (row.block?.piktogramm === 'experiment') return 'experiment';
-  if (fns.includes('diagnose') || row.methodId === 'abrufquiz') return 'quiz';
-  if (fns.includes('erwerb')) return 'video';
-  if (fns.includes('konsolidierung')) return 'uebung';
-  return 'arbeitsblatt';
-}
 
 export function WloOerCards({
   scenarioRows,
@@ -91,7 +82,10 @@ export function WloOerCards({
     if (!query && thema) setQuery(thema);
   }, [thema, query]);
 
-  const fetchWlo = async (q: string, lrt: string, maxItems = 6) => {
+  /** Methode der gewählten Phase: der Server stellt Treffer ihrer Materialart nach vorn (ohne gewählten Medientyp). */
+  const methodeVon = (stepKey: string) => scenarioRows.find((r) => r.key === stepKey)?.methodId || undefined;
+
+  const fetchWlo = async (q: string, lrt: string, maxItems = 6, methode?: string) => {
     const res = await fetch('/api/oer/wlo-search', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
@@ -101,6 +95,7 @@ export function WloOerCards({
         fachbereich: fachbereich || undefined,
         bildungsstufe,
         inhaltstyp: lrt || undefined,
+        methode: lrt ? undefined : methode,
         nurOffeneLizenz,
         maxItems
       })
@@ -121,14 +116,14 @@ export function WloOerCards({
     };
   };
 
-  const runSearch = async (overrideQuery?: string) => {
+  const runSearch = async (overrideQuery?: string, stepKey = targetStep) => {
     const q = (overrideQuery ?? query).trim() || thema.trim() || fach.trim();
     if (!q) return;
     setBusy(true);
     setError(null);
     setHint(null);
     try {
-      const { items, hinweis } = await fetchWlo(q, inhaltstyp, 6);
+      const { items, hinweis } = await fetchWlo(q, inhaltstyp, 6, methodeVon(stepKey));
       setResults(items);
       if (hinweis) setHint(hinweis);
       else if (items.length === 0) setHint('Keine Treffer – versuche einen kürzeren Fachbegriff oder „Alle Medientypen“.');
@@ -139,15 +134,17 @@ export function WloOerCards({
     }
   };
 
-  // Auto-run an initial WLO Prod search once when entering Step 3 with a topic so tiles are immediately visible!
+  // Auto-run a WLO Prod search when entering the step with a topic, and again for another target phase: its method
+  // decides which kinds of material come first.
   useEffect(() => {
     const seed = (thema || fach).trim();
-    if (!seed || autoSearchedRef.current === `${seed}|${fach}|${fachbereich || ''}|${bildungsstufe}`) return;
-    autoSearchedRef.current = `${seed}|${fach}|${fachbereich || ''}|${bildungsstufe}`;
-    void runSearch(seed);
-  }, [thema, fach, fachbereich, bildungsstufe]);
+    const key = `${seed}|${fach}|${fachbereich || ''}|${bildungsstufe}|${methodeVon(targetStep) || ''}`;
+    if (!seed || autoSearchedRef.current === key) return;
+    autoSearchedRef.current = key;
+    void runSearch(query.trim() || seed, targetStep);
+  }, [thema, fach, fachbereich, bildungsstufe, targetStep]);
 
-  // Smart batch search: fetches topic OERs across phase-appropriate content types and assigns 1 suggestion per empty phase
+  // Smart batch search: one search per method of an empty phase (its material kinds first), 1 suggestion per empty phase
   const runAutoSuggestAllPhases = async () => {
     const q = (query || thema || fach).trim();
     if (!q) return;
@@ -155,25 +152,24 @@ export function WloOerCards({
     setError(null);
     setHint(null);
     try {
-      const { items } = await fetchWlo(q, '', 12);
-      setResults(items);
-      if (!items.length) {
+      const next = { ...oerByStep };
+      const leer = scenarioRows.filter((row) => (next[row.key] || []).length === 0);
+      const jeMethode = new Map<string, OerResource[]>();
+      for (const methode of new Set(leer.map((row) => row.methodId))) {
+        jeMethode.set(methode, (await fetchWlo(q, '', 12, methode)).items);
+      }
+      const alle = [...jeMethode.values()].flat();
+      if (!alle.length) {
         setHint('Keine WLO-Treffer für automatische Phasenzuordnung gefunden.');
         return;
       }
-      const next = { ...oerByStep };
+      setResults(jeMethode.get(methodeVon(targetStep) || '') || jeMethode.values().next().value || []);
       const usedUrls = new Set(Object.values(next).flat().map((x) => getOerWwwUrl(x)));
       let assigned = 0;
 
-      for (const row of scenarioRows) {
-        if ((next[row.key] || []).length > 0) continue;
-        const wantedType = preferredContentTypeForRow(row);
-        const match =
-          items.find(
-            (it) =>
-              !usedUrls.has(getOerWwwUrl(it)) &&
-              (it.resourceType || '').toLowerCase().includes(wantedType.slice(0, 5))
-          ) || items.find((it) => !usedUrls.has(getOerWwwUrl(it)));
+      for (const row of leer) {
+        const items = jeMethode.get(row.methodId) || [];
+        const match = items.find((it) => !usedUrls.has(getOerWwwUrl(it)));
         if (match) {
           usedUrls.add(getOerWwwUrl(match));
           next[row.key] = [
@@ -260,6 +256,7 @@ export function WloOerCards({
           </strong>
           <p className="muted" style={{ fontSize: 13.5, margin: '2px 0 0' }}>
             Live-Suche auf der <strong>WLO-Produktionsinstanz</strong> mit offiziellen Fach-, Bildungsstufen- und Medientyp-URIs.
+            Treffer mit dem Thema im Titel und in der Materialart, die die Methode der Ziel-Phase braucht, stehen vorn.
             Jede zugeordnete Ressource wird mit ihrer <strong>wwwurl</strong> als Anlage in den Plan und alle Exporte übernommen.
           </p>
         </div>

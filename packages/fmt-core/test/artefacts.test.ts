@@ -181,7 +181,8 @@ describe('FMT Generated Artefacts (SKOS, JSON-LD, JSON Schema, Bundle)', () => {
       beispiele: bundle.beispiele,
       oeh: bundle.oeh,
       faecher: bundle.faecher,
-      weiterleitungen: bundle.weiterleitungen
+      weiterleitungen: bundle.weiterleitungen,
+      wloMaterialrollen: bundle.wloMaterialrollen
     });
     const expectedHash = crypto.createHash('sha256').update(hashPayload).digest('hex');
     expect(bundle.versionHash).toBe(expectedHash);

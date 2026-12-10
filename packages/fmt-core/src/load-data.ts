@@ -1,6 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { OehSubjectCrosswalk } from './fach.js';
+import type { WloMaterialrollen } from './types.js';
 import type { Arrangement, Aussageart, Baustein, FacetMeta, FmtData, FmtMeta, Funktionskette, Passungsregel, Merkmal, Scheme, PlanungsprofileRegelsatz, TeilgruppenRegelsatz, WFeld } from './types.js';
 
 export function loadFmtData(dataDir: string): FmtData {
@@ -34,6 +35,9 @@ export function loadFmtData(dataDir: string): FmtData {
     ? readJson<Record<string, string>>('weiterleitungen.json')
     : undefined;
 
+  const rollenPath = path.join(dataDir, 'crosswalk', 'wlo-materialrollen.json');
+  const wloMaterialrollen = fs.existsSync(rollenPath) ? readJson<WloMaterialrollen>('crosswalk/wlo-materialrollen.json') : undefined;
+
   return {
     VERSION: meta.version,
     NS: meta.NS,
@@ -53,6 +57,7 @@ export function loadFmtData(dataDir: string): FmtData {
     bausteine,
     beispiele,
     faecher,
-    weiterleitungen
+    weiterleitungen,
+    wloMaterialrollen
   };
 }

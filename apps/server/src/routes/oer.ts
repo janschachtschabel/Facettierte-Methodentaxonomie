@@ -83,7 +83,13 @@ export interface WloSearchParams {
   /** FMT subject area; filters by all OEH subjects of the area when no single subject is known. */
   fachbereich?: string;
   bildungsstufe?: string;
+  /** Harter Filter auf einen Inhaltstyp (mit Lockerung bei zu wenig Treffern), etwa aus der Auswahl in der Oberfläche. */
   inhaltstyp?: string;
+  /**
+   * Weicher Vorrang: Inhaltstypen der Materialrolle einer Methode. Treffer dieser Typen stehen vorn, andere bleiben.
+   * Wirkt nicht, wenn `inhaltstyp` gesetzt ist.
+   */
+  inhaltstypen?: string[];
   nurOffeneLizenz?: boolean;
   maxItems?: number;
 }
@@ -96,6 +102,8 @@ export interface WloSearchResponse {
   /** Which subject filter the search started with: the named subject or the OEH subjects of the subject area. */
   fachfilter?: WloFachfilter;
   hinweis?: string;
+  /** Nur bei Inhaltstyp-Vorrang: die Typen (Klartext) und wie viele Treffer davon in der Liste stehen. */
+  vorrang?: { inhaltstypen: string[]; treffer: number };
   /** Was die Treffer sind (WLO_EINORDNUNG). */
   einordnung: string;
   anzahl: number;
@@ -120,8 +128,15 @@ const WLO_ENDPOINT = `${WLO_PROD_ORIGIN}/edu-sharing/rest/search/v1/queries/-hom
 
 /** Codes der Bildungsstufe, nach denen die WLO-Suche filtern kann. */
 export const WLO_BILDUNGSSTUFEN = ['primar', 'sek1', 'sek2', 'berufsbildung', 'hochschule', 'erwachsenenbildung'] as const;
-/** Inhaltstypen, nach denen die WLO-Suche filtern kann. */
-export const WLO_INHALTSTYPEN = ['arbeitsblatt', 'uebung', 'video', 'interaktiv', 'experiment', 'quiz', 'rollenspiel', 'fallstudie', 'handout', 'lernspiel'] as const;
+/**
+ * Inhaltstypen (OEH-Vokabular new_lrt_aggregated), nach denen die WLO-Suche filtern oder vorsortieren kann. Die ersten
+ * zehn gibt es seit Beginn; die übrigen kamen mit den Materialrollen der Methoden (data/crosswalk/wlo-materialrollen.json).
+ */
+export const WLO_INHALTSTYPEN = [
+  'arbeitsblatt', 'uebung', 'video', 'interaktiv', 'experiment', 'quiz', 'rollenspiel', 'fallstudie', 'handout', 'lernspiel',
+  'bild', 'audio', 'artikel', 'quelle', 'daten', 'recherche', 'webseite', 'praesentation', 'entdeckend', 'buch', 'noten',
+  'projekt', 'modell', 'kurs', 'wortliste', 'nachschlagewerk', 'tool'
+] as const;
 export type WloInhaltstyp = (typeof WLO_INHALTSTYPEN)[number];
 
 const STAGE_TO_WLO_CONTEXT: Record<string, string> = {
@@ -169,19 +184,67 @@ const FACH_TO_TAXON_URI: Record<string, string> = {
   mint: 'http://w3id.org/openeduhub/vocabs/discipline/04003'
 };
 
-// Official OpenEduHub content type URIs (ccm:oeh_lrt_aggregated)
-const CONTENT_TYPE_TO_LRT_URI: Record<string, string> = {
-  arbeitsblatt: 'http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/c8e52242-361b-4a2a-b95d-25e516b28b45',
-  uebung: 'http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/0b2d7dec-8eb1-4a28-9cf2-4f3a4f5a511b',
-  video: 'http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/38774279-af36-4ec2-8e70-811d5a51a6a1',
-  interaktiv: 'http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/05aa0f49-7e1b-498b-a7d5-c5fc8e73b2e2',
-  experiment: 'http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/ffe4d8e8-3cfd-4e9a-b025-83f129eb5c9d',
-  quiz: 'http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/02bfd0fe-96ab-4dd6-a306-ec362ec25ea0',
-  rollenspiel: 'http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/d0c115e4-848d-4aea-8e31-23869e9add3e',
-  fallstudie: 'http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/41eaccae-899b-4209-8a54-c793a3cdf538',
-  handout: 'http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/9abf6ace-85bc-44e2-af4f-93a6bd255a21',
-  lernspiel: 'http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/ded96854-280a-45ac-ad3a-f5b9b8dd0a03'
+// Official OpenEduHub content type URIs (ccm:oeh_lrt_aggregated) and their German labels
+const LRT = 'http://w3id.org/openeduhub/vocabs/new_lrt_aggregated/';
+export const WLO_INHALTSTYP_URI: Record<WloInhaltstyp, string> = {
+  arbeitsblatt: LRT + 'c8e52242-361b-4a2a-b95d-25e516b28b45',
+  uebung: LRT + '0b2d7dec-8eb1-4a28-9cf2-4f3a4f5a511b',
+  video: LRT + '38774279-af36-4ec2-8e70-811d5a51a6a1',
+  interaktiv: LRT + '05aa0f49-7e1b-498b-a7d5-c5fc8e73b2e2',
+  experiment: LRT + 'ffe4d8e8-3cfd-4e9a-b025-83f129eb5c9d',
+  quiz: LRT + '02bfd0fe-96ab-4dd6-a306-ec362ec25ea0',
+  rollenspiel: LRT + 'd0c115e4-848d-4aea-8e31-23869e9add3e',
+  fallstudie: LRT + '41eaccae-899b-4209-8a54-c793a3cdf538',
+  handout: LRT + '9abf6ace-85bc-44e2-af4f-93a6bd255a21',
+  lernspiel: LRT + 'ded96854-280a-45ac-ad3a-f5b9b8dd0a03',
+  bild: LRT + 'b8fb5fb2-d8bf-4bbe-ab68-358b65a26bed',
+  audio: LRT + '39197d6f-dfb1-4e82-92e5-79f906e9d2a9',
+  artikel: LRT + 'c77df53a-2611-4029-9712-f9c0eeb032a3',
+  quelle: LRT + '2e678af3-1026-4171-b88e-3b3a915d1673',
+  daten: LRT + '620a3fee-ac87-40e6-8408-20b48b430eca',
+  recherche: LRT + '90a082d8-ee5f-4b33-bd5c-f1738262c47d',
+  webseite: LRT + '55761ec6-0cd4-4677-86ee-6f395934dae7',
+  praesentation: LRT + '1e300ea3-a687-45a3-b215-9c240c1666dc',
+  entdeckend: LRT + 'ec402e87-c623-47e2-8d2e-1c4ea6923409',
+  buch: LRT + '3927fdb6-0477-422c-9f5a-6285948aeaf4',
+  noten: LRT + '854e5bcf-d898-43ca-bc70-caf2a7e33673',
+  projekt: LRT + '71c71f72-fc8d-4263-902f-abf1366a73ca',
+  modell: LRT + '25957b6b-338e-4379-ba4f-67fc7654ef34',
+  kurs: LRT + 'e10e9add-700e-4b57-a9c5-8f1088bb0545',
+  wortliste: LRT + '9337a93e-777d-4d76-99a5-51f5e9935e63',
+  nachschlagewerk: LRT + 'cf8929a7-d521-4f17-bbe3-96748c862486',
+  tool: LRT + '37a3ad9c-727f-4b74-bbab-27d59015c695'
 };
+export const WLO_INHALTSTYP_LABEL: Record<WloInhaltstyp, string> = {
+  arbeitsblatt: 'Arbeitsblatt',
+  uebung: 'Übungsmaterial',
+  video: 'Video',
+  interaktiv: 'Interaktives Medium',
+  experiment: 'Experiment',
+  quiz: 'Tests / Fragebögen',
+  rollenspiel: 'Rollenspiel',
+  fallstudie: 'Fallstudie',
+  handout: 'Handout',
+  lernspiel: 'Lernspiel',
+  bild: 'Bild',
+  audio: 'Audio',
+  artikel: 'Artikel',
+  quelle: 'Quelle',
+  daten: 'Daten',
+  recherche: 'Recherche, Lernauftrag',
+  webseite: 'Webseite',
+  praesentation: 'Präsentation',
+  entdeckend: 'Entdeckendes Lernen',
+  buch: '(Lehr-)Buch',
+  noten: 'Noten',
+  projekt: 'Projekt-Material',
+  modell: 'Modell / 3D',
+  kurs: 'Kurs',
+  wortliste: 'Wort-/Vokabelliste',
+  nachschlagewerk: 'Nachschlagewerk',
+  tool: 'Tool'
+};
+const istInhaltstyp = (t: string): t is WloInhaltstyp => Object.hasOwn(WLO_INHALTSTYP_URI, t);
 
 // Guard against edu-sharing Trap #2.8 ("Ein Rahmenwort ruiniert eine Anfrage"):
 const DE_STOPWORDS = new Set([
@@ -389,9 +452,29 @@ export function normalizeWloNodes(nodes: WloNode[]): OerItem[] {
   return [...externalItems, ...repoFallbackItems];
 }
 
-const wloCache = new LruTtlCache<{ items: OerItem[]; hinweis?: string; fachfilter?: WloFachfilter }>(300, 10 * 60 * 1000);
+const wloCache = new LruTtlCache<{ items: OerItem[]; hinweis?: string; fachfilter?: WloFachfilter; vorrang?: WloSearchResponse['vorrang'] }>(300, 10 * 60 * 1000);
 
-async function queryEduSharing(
+/**
+ * Gleiche Anfragen an edu-sharing laufen nur einmal: eine laufende oder kurz zurückliegende Anfrage mit denselben
+ * Kriterien wird geteilt (mehrere Phasen eines Plans teilen sich die Suche ohne Inhaltstyp). Fehler werden nicht gemerkt.
+ */
+const anfrageCache = new LruTtlCache<Promise<OerItem[]>>(300, 2 * 60 * 1000);
+
+function queryEduSharing(
+  criteria: Array<{ property: string; values: string[] }>,
+  maxItems: number,
+  signal: AbortSignal
+): Promise<OerItem[]> {
+  const key = JSON.stringify([criteria, maxItems]);
+  const vorhanden = anfrageCache.get(key);
+  if (vorhanden) return vorhanden;
+  const anfrage = fetchEduSharing(criteria, maxItems, signal);
+  anfrageCache.set(key, anfrage);
+  anfrage.catch(() => anfrageCache.delete(key));
+  return anfrage;
+}
+
+async function fetchEduSharing(
   criteria: Array<{ property: string; values: string[] }>,
   maxItems: number,
   signal: AbortSignal
@@ -419,12 +502,49 @@ async function queryEduSharing(
   return normalizeWloNodes(Array.isArray(data.nodes) ? data.nodes : []);
 }
 
+/** Kleinschreibung, Umlaute ausgeschrieben, „ph“ als „f“ (Photosynthese = Fotosynthese), nur Buchstaben und Ziffern. */
+function vergleichsform(text: string): string {
+  return text
+    .toLowerCase()
+    .replace(/ä/g, 'ae')
+    .replace(/ö/g, 'oe')
+    .replace(/ü/g, 'ue')
+    .replace(/ß/g, 'ss')
+    .replace(/ph/g, 'f')
+    .replace(/[^a-z0-9]+/g, ' ');
+}
+
+/**
+ * Ordnet WLO-Treffer nach (1) wie viele Suchwörter im Titel oder in den Schlagworten stehen, (2) ob der Treffer zum
+ * Inhaltstyp-Vorrang gehört, (3) Treffer mit eigenem Link vor bloßen WLO-Ansichten, (4) der Reihenfolge von WLO.
+ * Die Volltextsuche von WLO wertet Beschreibungen so hoch wie Titel; das holt Treffer zum Thema nach vorn.
+ */
+export function sortiereWloTreffer(items: OerItem[], suchbegriff: string, vorrang: ReadonlySet<string> = new Set()): OerItem[] {
+  const woerter = [...new Set(vergleichsform(suchbegriff).split(' ').filter((w) => w.length >= 3))];
+  const wertung = items.map((item, index) => {
+    const ort = ` ${vergleichsform([item.titel, ...item.schlagworte].join(' '))} `;
+    return {
+      item,
+      index,
+      thema: woerter.filter((w) => ort.includes(w)).length,
+      typ: vorrang.has(item.id) ? 0 : 1,
+      link: item.wwwurl.startsWith(WLO_PROD_ORIGIN) ? 1 : 0
+    };
+  });
+  wertung.sort((a, b) => b.thema - a.thema || a.typ - b.typ || a.link - b.link || a.index - b.index);
+  return wertung.map((w) => w.item);
+}
+
 export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOptionen = {}): Promise<WloSearchResponse> {
   const rawQuery = (params.query || '').trim();
   const fach = (params.fach || '').trim();
   const fachbereich = (params.fachbereich || '').trim();
   const bildungsstufe = (params.bildungsstufe || '').trim();
   const inhaltstyp = (params.inhaltstyp || '').trim().toLowerCase();
+  // Vorrang nur ohne ausdrücklichen Filter; unbekannte Typen fallen weg.
+  const vorrangTypen = inhaltstyp
+    ? []
+    : [...new Set((params.inhaltstypen || []).map((t) => String(t).trim().toLowerCase()).filter(istInhaltstyp))];
   const nurOffeneLizenz = Boolean(params.nurOffeneLizenz);
   const maxItems = Math.max(1, Math.min(16, Number(params.maxItems) || 8));
   const rawFetchLimit = Math.min(24, Math.max(16, maxItems * 2));
@@ -440,11 +560,11 @@ export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOpt
     ? { art: subject.art, ...(subject.art === 'fachbereich' ? { fachbereich } : {}), faecher: fachUris }
     : undefined;
   const ctxUri = Object.hasOwn(STAGE_TO_WLO_CONTEXT, bildungsstufe) ? STAGE_TO_WLO_CONTEXT[bildungsstufe] : null;
-  const lrtUri = Object.hasOwn(CONTENT_TYPE_TO_LRT_URI, inhaltstyp) ? CONTENT_TYPE_TO_LRT_URI[inhaltstyp] : null;
+  const lrtUri = istInhaltstyp(inhaltstyp) ? WLO_INHALTSTYP_URI[inhaltstyp] : null;
 
   const cacheKey = crypto
     .createHash('sha256')
-    .update(JSON.stringify(['v4', cleanWord.toLowerCase(), fachUris, ctxUri, lrtUri, nurOffeneLizenz, maxItems]))
+    .update(JSON.stringify(['v5', cleanWord.toLowerCase(), fachUris, ctxUri, lrtUri, vorrangTypen, nurOffeneLizenz, maxItems]))
     .digest('hex');
 
   const cached = wloCache.get(cacheKey);
@@ -456,6 +576,7 @@ export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOpt
       suchbegriff: cleanWord,
       fachfilter: cached.fachfilter,
       hinweis: cached.hinweis,
+      ...(cached.vorrang ? { vorrang: cached.vorrang } : {}),
       einordnung: WLO_EINORDNUNG,
       anzahl: cached.items.length,
       ergebnisse: cached.items
@@ -468,11 +589,11 @@ export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOpt
   if (optionen.signal?.aborted) controller.abort();
   else optionen.signal?.addEventListener('abort', abbrechen, { once: true });
   try {
-    const buildCriteria = (word: string, useLrt: boolean, useCtx: boolean, useFach: boolean) => {
+    const buildCriteria = (word: string, useLrt: boolean, useCtx: boolean, useFach: boolean, lrtUris: string[] = lrtUri ? [lrtUri] : []) => {
       const c: Array<{ property: string; values: string[] }> = [{ property: 'ngsearchword', values: [word] }];
       if (useFach && fachUris.length) c.push({ property: 'virtual:taxonid', values: fachUris });
       if (useCtx && ctxUri) c.push({ property: 'ccm:educationalcontext', values: [ctxUri] });
-      if (useLrt && lrtUri) c.push({ property: 'ccm:oeh_lrt_aggregated', values: [lrtUri] });
+      if (useLrt && lrtUris.length) c.push({ property: 'ccm:oeh_lrt_aggregated', values: lrtUris });
       if (nurOffeneLizenz) {
         c.push({ property: 'ccm:commonlicense_key', values: ['CC_0', 'CC_BY', 'CC_BY_SA', 'PDM'] });
       }
@@ -500,6 +621,11 @@ export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOpt
     let hinweis: string | undefined;
     // The subject filter only counts as applied while no query had to drop it.
     let fachGelockert = false;
+    // Inhaltstyp-Vorrang: eine zusätzliche Anfrage mit allen Typen der Materialrolle (ODER), parallel zur üblichen.
+    // Fällt sie aus, bleibt es bei der üblichen Suche.
+    const vorrangAnfrage: Promise<OerItem[]> = vorrangTypen.length
+      ? queryEduSharing(buildCriteria(cleanWord, true, true, true, vorrangTypen.map((t) => WLO_INHALTSTYP_URI[t])), rawFetchLimit, controller.signal).catch(() => [])
+      : Promise.resolve([]);
     let items = await queryEduSharing(buildCriteria(cleanWord, true, true, true), rawFetchLimit, controller.signal);
 
     // Progressive relaxation if strict URI combination yields fewer than 4 hits
@@ -527,10 +653,30 @@ export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOpt
       items = mergeUnique(items, more);
       if (items.length > 0) hinweis = `Auswahl um Treffer zum Kernbegriff „${coreWord}“ erweitert.`;
     }
-    items = mergeUnique([], items);
+    const getypt = await vorrangAnfrage;
+    const vorrangIds = new Set(getypt.map((x) => x.id));
+    // Getypte Treffer zuerst zusammenführen, damit sie Doppelte gewinnen; dann nach Thema und Vorrang ordnen.
+    const alle = getypt.length ? [...getypt, ...items] : items;
+    const seenU = new Set<string>();
+    const seenT = new Set<string>();
+    const eindeutig = alle.filter((it) => {
+      const nt = it.title.toLowerCase().trim();
+      if (seenU.has(it.wwwurl) || seenT.has(nt)) return false;
+      seenU.add(it.wwwurl);
+      seenT.add(nt);
+      return true;
+    });
+    items = sortiereWloTreffer(eindeutig, cleanWord, vorrangIds).slice(0, maxItems);
+    const vorrang = vorrangTypen.length
+      ? { inhaltstypen: vorrangTypen.map((t) => WLO_INHALTSTYP_LABEL[t]), treffer: items.filter((x) => vorrangIds.has(x.id)).length }
+      : undefined;
+    if (vorrang && vorrang.treffer > 0) {
+      const satz = `Nach Materialart der Methode vorsortiert (${vorrang.inhaltstypen.join(', ')}).`;
+      hinweis = hinweis ? `${satz} ${hinweis}` : satz;
+    }
 
     const appliedFilter = fachGelockert ? undefined : fachfilter;
-    wloCache.set(cacheKey, { items, hinweis, fachfilter: appliedFilter });
+    wloCache.set(cacheKey, { items, hinweis, fachfilter: appliedFilter, vorrang });
     return {
       quelle: 'wlo',
       instanz: WLO_PROD_ORIGIN,
@@ -538,6 +684,7 @@ export async function searchWloOer(params: WloSearchParams, optionen: WloSuchOpt
       suchbegriff: cleanWord,
       fachfilter: appliedFilter,
       hinweis,
+      ...(vorrang ? { vorrang } : {}),
       einordnung: WLO_EINORDNUNG,
       anzahl: items.length,
       ergebnisse: items
@@ -586,7 +733,11 @@ async function readCapped(res: Response, max: number): Promise<Buffer | null> {
   return Buffer.concat(chunks);
 }
 
-export function registerOerRoutes(app: FastifyInstance, config: ServerConfig) {
+/**
+ * @param materialrolle WLO-Inhaltstypen der Materialrolle einer Methode (Kennung); leer für Methoden ohne Rolle oder
+ * unbekannte Kennungen. Der Parameter `methode` der Suche setzt damit den Inhaltstyp-Vorrang.
+ */
+export function registerOerRoutes(app: FastifyInstance, config: ServerConfig, materialrolle: (kennung: string) => string[] = () => []) {
   // Preview images of WLO hits travel through this server: the visitor's browser never contacts WLO itself.
   app.get(
     '/api/oer/vorschau',
@@ -637,7 +788,7 @@ export function registerOerRoutes(app: FastifyInstance, config: ServerConfig) {
       }
     },
     async (req, reply) => {
-      const body = req.body as Partial<WloSearchParams> | null;
+      const body = req.body as (Partial<WloSearchParams> & { methode?: unknown }) | null;
       const rawQuery = typeof body?.query === 'string' ? body.query.trim() : '';
       const fach = typeof body?.fach === 'string' ? body.fach.trim() : '';
       if (!rawQuery && !fach) {
@@ -650,6 +801,7 @@ export function registerOerRoutes(app: FastifyInstance, config: ServerConfig) {
           fachbereich: typeof body?.fachbereich === 'string' ? body.fachbereich : undefined,
           bildungsstufe: typeof body?.bildungsstufe === 'string' ? body.bildungsstufe : undefined,
           inhaltstyp: typeof body?.inhaltstyp === 'string' ? body.inhaltstyp : undefined,
+          inhaltstypen: typeof body?.methode === 'string' ? materialrolle(body.methode.trim()) : undefined,
           nurOffeneLizenz: Boolean(body?.nurOffeneLizenz),
           maxItems: typeof body?.maxItems === 'number' ? body.maxItems : 9
         });

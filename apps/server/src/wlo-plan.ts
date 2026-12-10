@@ -12,7 +12,9 @@ import {
 
 /**
  * WLO-Inhalte zu einem Plan: je Phase des Ablaufs bis zu n Treffer im Kachel-Format, gesucht mit Thema, Fach und
- * Bildungsstufe des Plans und einem Inhaltstyp, der zur Funktion der Phase gehört. Freiwillig (Parameter `wlo`).
+ * Bildungsstufe des Plans. Die Materialart steuert nur die Reihenfolge (Inhaltstyp-Vorrang): zuerst die Materialrolle der
+ * Methode (data/crosswalk/wlo-materialrollen.json), ohne Rolle ein Inhaltstyp aus der Bezeichnung der Phase.
+ * Freiwillig (Parameter `wlo`).
  */
 
 /** Treffer je Phase: Voreinstellung und Obergrenze. */
@@ -46,8 +48,8 @@ export function wloPlanOption(v: unknown): { optionen: WloPlanOptionen | null } 
 }
 
 /**
- * Inhaltstyp, der zur Funktion einer Phase gehört (aus der Bezeichnung des Kettenschritts). Ohne Treffer sucht die
- * Phase ohne Inhaltstyp. Die Suche lockert den Inhaltstyp selbst, wenn er zu wenig Treffer bringt.
+ * Inhaltstyp, der zur Funktion einer Phase gehört (aus der Bezeichnung des Kettenschritts). Nur Rückfall für Methoden
+ * ohne Materialrolle; der Test vom 2026-12-10 zeigte, dass die Phase allein oft den falschen Typ wählt.
  */
 const PHASE_ZU_INHALTSTYP: Array<[RegExp, WloInhaltstyp]> = [
   [/einstieg|vorwissen|engage|interesse|aktivier|motivier|hinf(ü|ue)hr/i, 'video'],
@@ -69,10 +71,16 @@ export interface WloSuchrahmen {
   bildungsstufe?: string;
 }
 
+/** Woher der Inhaltstyp-Vorrang einer Phase kommt: Materialrolle der Methode, Bezeichnung der Phase oder keiner. */
+export type WloVorrangHerkunft = 'methode' | 'phase' | null;
+
 export interface WloPhasenTreffer {
   key: string;
   phase: string;
+  /** Erster (wichtigster) Inhaltstyp des Vorrangs; null ohne Vorrang. */
   inhaltstyp: WloInhaltstyp | null;
+  inhaltstypen: string[];
+  herkunft: WloVorrangHerkunft;
   treffer: WloKachel[];
   fehler?: string;
 }
@@ -84,7 +92,7 @@ export interface WloPlanErgebnis {
     fachbereich: string | null;
     bildungsstufe: string | null;
     proPhase: number;
-    phasen: Array<{ phase: string; inhaltstyp: WloInhaltstyp | null }>;
+    phasen: Array<{ phase: string; inhaltstyp: WloInhaltstyp | null; inhaltstypen: string[]; herkunft: WloVorrangHerkunft }>;
   };
   jePhase: WloPhasenTreffer[];
   /** Nur gesetzt, wenn keine einzige Suche gelang. */
@@ -150,7 +158,7 @@ const fehlerText = (e: unknown) => `WirLernenOnline-Suche fehlgeschlagen (${e in
  * einer Phase, solange die Suche für die übrigen Phasen Alternativen bringt. Wirft nie: Fehler stehen im Ergebnis.
  */
 export async function wloTrefferFuerPlan(
-  phasen: ReadonlyArray<{ key: string; phaseLabel: string }>,
+  phasen: ReadonlyArray<{ key: string; phaseLabel: string; inhaltstypen?: readonly string[] }>,
   rahmen: WloSuchrahmen,
   optionen: WloPlanOptionen,
   abh: WloAbhaengigkeiten = {}
@@ -161,21 +169,28 @@ export async function wloTrefferFuerPlan(
   // Die Suche filtert nur nach Stufen, die WLO kennt; andere Angaben bleiben ungenutzt und werden nicht genannt.
   const bildungsstufe = rahmen.bildungsstufe && (WLO_BILDUNGSSTUFEN as readonly string[]).includes(rahmen.bildungsstufe) ? rahmen.bildungsstufe : undefined;
   const fachbereich = rahmen.fachbereich && rahmen.fachbereich !== 'uebergreifend' ? rahmen.fachbereich : undefined;
-  const typen = phasen.map((p) => inhaltstypFuerPhase(p.phaseLabel));
+  const vorrang = phasen.map((p): { inhaltstypen: string[]; herkunft: WloVorrangHerkunft } => {
+    if (p.inhaltstypen?.length) return { inhaltstypen: [...p.inhaltstypen], herkunft: 'methode' };
+    const t = inhaltstypFuerPhase(p.phaseLabel);
+    return t ? { inhaltstypen: [t], herkunft: 'phase' } : { inhaltstypen: [], herkunft: null };
+  });
+  const erster = (i: number) => (vorrang[i].inhaltstypen[0] as WloInhaltstyp | undefined) ?? null;
+  const angaben = (i: number) => ({ inhaltstyp: erster(i), inhaltstypen: vorrang[i].inhaltstypen, herkunft: vorrang[i].herkunft });
+  const typen = vorrang.map((v) => v.inhaltstypen.join('+'));
   const suchangaben: WloPlanErgebnis['suchangaben'] = {
     suchbegriff: sanitizeWloSearchWord(rahmen.thema || rahmen.fach || ''),
     fach: rahmen.fach || null,
     fachbereich: fachbereich || null,
     bildungsstufe: bildungsstufe || null,
     proPhase: n,
-    phasen: phasen.map((p, i) => ({ phase: p.phaseLabel, inhaltstyp: typen[i] }))
+    phasen: phasen.map((p, i) => ({ phase: p.phaseLabel, ...angaben(i) }))
   };
   if (!phasen.length || !suchangaben.suchbegriff) {
-    return { suchangaben, jePhase: phasen.map((p, i) => ({ key: p.key, phase: p.phaseLabel, inhaltstyp: typen[i], treffer: [] })) };
+    return { suchangaben, jePhase: phasen.map((p, i) => ({ key: p.key, phase: p.phaseLabel, ...angaben(i), treffer: [] })) };
   }
 
-  // Gleiche Suchanfragen (hier: gleicher Inhaltstyp bei gleichem Rahmen) nur einmal; genug Treffer für die Entdoppelung.
-  const schluessel = [...new Set(typen.map((t) => t ?? ''))];
+  // Gleiche Suchanfragen (hier: gleicher Vorrang bei gleichem Rahmen) nur einmal; genug Treffer für die Entdoppelung.
+  const schluessel = [...new Set(typen)];
   const maxItems = Math.min(16, Math.max(n * 2, n * phasen.length));
   const gesamt = new AbortController();
   const gesamtTimer = setTimeout(() => gesamt.abort(), abh.gesamtMs ?? WLO_GESAMT_MS);
@@ -186,7 +201,7 @@ export async function wloTrefferFuerPlan(
         mitZeitlimit(
           (signal) =>
             suche(
-              { query: rahmen.thema || rahmen.fach || '', fach: rahmen.fach, fachbereich, bildungsstufe, inhaltstyp: typ || undefined, maxItems },
+              { query: rahmen.thema || rahmen.fach || '', fach: rahmen.fach, fachbereich, bildungsstufe, inhaltstypen: typ ? typ.split('+') : [], maxItems },
               { timeoutMs: zeitlimitMs, signal }
             ),
           zeitlimitMs,
@@ -202,8 +217,8 @@ export async function wloTrefferFuerPlan(
 
   const vergeben = new Set<string>();
   const jePhase: WloPhasenTreffer[] = phasen.map((p, i) => {
-    const r = jeSchluessel.get(typen[i] ?? '')!;
-    const basis = { key: p.key, phase: p.phaseLabel, inhaltstyp: typen[i] };
+    const r = jeSchluessel.get(typen[i])!;
+    const basis = { key: p.key, phase: p.phaseLabel, ...angaben(i) };
     if (r.status === 'rejected') return { ...basis, treffer: [], fehler: fehlerText(r.reason) };
     const liste = r.value.ergebnisse;
     const kennung = (k: WloKachel) => k.wwwurl || k.id;

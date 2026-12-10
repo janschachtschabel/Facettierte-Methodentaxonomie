@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { wloInhaltstypenFuerMethode } from '@fmt/core';
 import { KACHEL_FELDER, WLO_INHALTSTYPEN, searchWloOer } from '../../routes/oer.js';
 import { MAX_TEXT_CHARS } from '../../routes/validation.js';
 import { errorResult, kernfelder, mitUebersetzt, normalFehler, normalisiereAnfrage, textResult, type WerkzeugKontext } from '../schema.js';
@@ -16,12 +17,17 @@ export function registriere(ctx: WerkzeugKontext) {
         fach: z.string().max(MAX_TEXT_CHARS).optional().describe('Fachname, z. B. "Physik"'),
         fachbereich: kernfelder.fachbereich,
         bildungsstufe: kernfelder.bildungsstufe,
-        inhaltstyp: z.string().max(40).optional().describe(`Einer von: ${WLO_INHALTSTYPEN.join(', ')}`),
+        inhaltstyp: z.string().max(40).optional().describe('Filtert auf einen Inhaltstyp, z. B. arbeitsblatt, uebung, video, interaktiv, quiz, experiment'),
+        methode: z
+          .string()
+          .max(120)
+          .optional()
+          .describe('Kennung der Methode (z. B. "erklaervideo"): Treffer ihrer Materialart stehen vorn, andere bleiben'),
         nurOffeneLizenz: z.boolean().optional(),
         maxItems: z.number().int().min(1).max(15).optional().describe('Höchstzahl der Treffer (Standard 6)')
       }
     },
-    async ({ query, fach, fachbereich, bildungsstufe, inhaltstyp, nurOffeneLizenz, maxItems }) => {
+    async ({ query, fach, fachbereich, bildungsstufe, inhaltstyp, methode, nurOffeneLizenz, maxItems }) => {
       const n = normalisiereAnfrage(store, { fachbereich, bildungsstufe, ...(inhaltstyp !== undefined ? { inhaltstyp } : {}) }, { zusatz: { inhaltstyp: WLO_INHALTSTYPEN } });
       if ('fehler' in n) return normalFehler(n);
       if (Array.isArray(n.anfrage.fachbereich)) return errorResult('Feld „fachbereich“: nur ein Wert erlaubt.');
@@ -30,6 +36,7 @@ export function registriere(ctx: WerkzeugKontext) {
           query,
           ...(fach !== undefined ? { fach } : {}),
           ...(n.anfrage as { fachbereich?: string; bildungsstufe?: string; inhaltstyp?: (typeof WLO_INHALTSTYPEN)[number] }),
+          ...(methode ? { inhaltstypen: wloInhaltstypenFuerMethode(store.data, methode.trim()) } : {}),
           nurOffeneLizenz: nurOffeneLizenz ?? false,
           maxItems: maxItems ?? 6
         });
