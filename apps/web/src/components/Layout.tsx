@@ -27,10 +27,11 @@ function Rahmen({ children }: { children: React.ReactNode }) {
   const ort = useLocation();
   const navArt = useNavigationType();
   // Eine neu geöffnete Seite beginnt oben. Ohne das behält der Browser die Rollposition der vorigen Seite (etwa der
-  // Katalogliste), und die Methodenansicht öffnet mitten im Text. Zurück/Vor (POP) und Sprungmarken bleiben unberührt.
+  // Katalogliste), und die Methodenansicht öffnet mitten im Text. Zurück/Vor (POP) und Sprungmarken bleiben unberührt,
+  // ebenso REPLACE: So ersetzt die App nur Adressen auf derselben Seite (Kachel öffnen, Filter) oder leitet beim Laden um.
   useEffect(() => {
-    if (navArt === 'POP' || ort.hash) return;
-    if (typeof window === 'undefined' || /jsdom/.test(navigator.userAgent)) return;
+    if (navArt === 'POP' || navArt === 'REPLACE' || ort.hash) return;
+    if (typeof window === 'undefined') return;
     window.scrollTo({ top: 0, left: 0 });
   }, [ort.pathname, ort.hash, navArt]);
   const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>(() => {

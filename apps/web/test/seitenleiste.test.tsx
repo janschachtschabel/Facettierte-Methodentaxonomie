@@ -1,12 +1,15 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect, afterEach, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
-import type { CatalogBundle, fmt4 } from '@fmt/core';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
+import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { fmt4, type CatalogBundle } from '@fmt/core';
+import { ladeMusterRegister } from '@fmt/core/fmt4-laden';
 import { katalogArten } from '../src/data/katalogArten.js';
 import { Seitenleiste } from '../src/components/Seitenleiste.js';
 import { Layout } from '../src/components/Layout.js';
+import { AblaufmusterPage } from '../src/pages/AblaufmusterPage.js';
+import { vergissMuster } from '../src/data/musterDaten.js';
 import type { BaukastenStand } from '../src/planner/BaukastenStand.js';
 import { PROFILE, ROOT, SUCHKERN } from './suchkern-hilfe.js';
 
@@ -279,5 +282,59 @@ describe('Layout mit Seitenleiste', () => {
     expect(link(/^Großformen/)).toBe('…');
     expect(link(/^Ablaufmuster/)).toBe('…');
     expect(link(/^Facetten/)).toBe('…');
+  });
+  it('Kachel-Klick bei Ablaufmustern und Ansätzen rollt nicht nach oben; die Details kommen ins Bild', async () => {
+    const ANSICHT = fmt4.musterAnsicht(ladeMusterRegister(path.join(ROOT, 'data')), {
+      label: () => undefined,
+      methodeName: (k) => BUNDLE.bausteine.find((b) => b.kennung === k)?.name
+    });
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => ({
+        ok: true,
+        status: 200,
+        json: async () =>
+          url.startsWith('/api/ansaetze') ? { arten: ANSICHT.arten, ansaetze: ANSICHT.ansaetze } : { regeln: ANSICHT.regeln, muster: ANSICHT.muster }
+      }))
+    );
+    const nachOben = vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
+    const insBild = vi.fn();
+    Element.prototype.scrollIntoView = insBild;
+    try {
+      render(
+        <MemoryRouter initialEntries={['/katalog/ablaufmuster']}>
+          <Layout>
+            <Routes>
+              <Route path="/katalog/ablaufmuster/:id?" element={<AblaufmusterPage teil="muster" />} />
+              <Route path="/katalog/ansaetze/:id?" element={<AblaufmusterPage teil="ansaetze" />} />
+            </Routes>
+          </Layout>
+        </MemoryRouter>
+      );
+      const main = screen.getByRole('main');
+      const kachel = await within(main).findByRole('button', { name: new RegExp(ANSICHT.muster[ANSICHT.muster.length - 1].label.replace(/[()]/g, '.')) });
+      fireEvent.click(kachel);
+      expect(kachel.getAttribute('aria-expanded')).toBe('true');
+      await waitFor(() => expect(insBild).toHaveBeenCalled());
+      expect((insBild.mock.contexts.at(-1) as HTMLElement).id).toBe('am-muster-details');
+      // Schließen rollt ebenfalls nicht nach oben.
+      fireEvent.click(kachel);
+      expect(kachel.getAttribute('aria-expanded')).toBe('false');
+      expect(nachOben).not.toHaveBeenCalled();
+
+      // Ein Link auf eine andere Seite beginnt dagegen oben.
+      fireEvent.click(within(main).getAllByRole('link', { name: 'Ansätze' })[0]);
+      await waitFor(() => expect(nachOben).toHaveBeenCalledTimes(1));
+      const ansatz = (await within(main).findAllByRole('button', { expanded: false }))[0];
+      insBild.mockClear();
+      fireEvent.click(ansatz);
+      expect(ansatz.getAttribute('aria-expanded')).toBe('true');
+      await waitFor(() => expect(insBild).toHaveBeenCalled());
+      expect((insBild.mock.contexts.at(-1) as HTMLElement).id).toBe('am-ansatz-details');
+      expect(nachOben).toHaveBeenCalledTimes(1);
+    } finally {
+      delete (Element.prototype as { scrollIntoView?: unknown }).scrollIntoView;
+      vergissMuster();
+    }
   });
 });

@@ -17,6 +17,8 @@ const MUSTER_PFAD = '/katalog/ablaufmuster';
 const ANSATZ_PFAD = '/katalog/ansaetze';
 /** Ein Link aus den Details springt zu den Details des Ziels. */
 const SPRINGEN = { springen: true };
+/** Ein Kachel-Klick öffnet die Details an Ort und Stelle. */
+const OEFFNEN = { oeffnen: true };
 
 const ART_TEXT: Record<string, string> = {
   approach_family: 'bestimmt oder variiert ein Ablaufmuster',
@@ -214,16 +216,20 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
   const basis = teil === 'muster' ? MUSTER_PFAD : ANSATZ_PFAD;
   const detailsId = teil === 'muster' ? 'am-muster-details' : 'am-ansatz-details';
 
-  // Kachel öffnet ihre Details, ein zweiter Klick schließt sie wieder.
-  const waehle = (neu: string) => navigate(neu === id ? basis : `${basis}/${neu}`, { replace: true });
+  // Kachel öffnet ihre Details, ein zweiter Klick schließt sie wieder. Die Seite bleibt stehen (REPLACE, siehe Layout).
+  const waehle = (neu: string) => navigate(neu === id ? basis : `${basis}/${neu}`, { replace: true, state: OEFFNEN });
 
-  // Beim ersten Aufruf mit Kennung und nach einem Link aus den Details: zu den Details springen.
+  // Beim ersten Aufruf mit Kennung und nach einem Link aus den Details: zu den Details springen. Nach einem
+  // Kachel-Klick nur so weit rollen, dass die Details zu sehen sind.
   const erster = useRef(true);
   useEffect(() => {
     if (!daten) return;
-    const springen = erster.current || (ort.state as { springen?: boolean } | null)?.springen;
+    const zustand = ort.state as { springen?: boolean; oeffnen?: boolean } | null;
+    const springen = erster.current || zustand?.springen;
     erster.current = false;
-    if (id && springen) setTimeout(() => document.getElementById(detailsId)?.scrollIntoView?.({ block: 'start' }), 0);
+    if (!id) return;
+    const block: ScrollLogicalPosition | null = springen ? 'start' : zustand?.oeffnen ? 'nearest' : null;
+    if (block) setTimeout(() => document.getElementById(detailsId)?.scrollIntoView?.({ block, behavior: 'auto' }), 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [daten, id]);
 
