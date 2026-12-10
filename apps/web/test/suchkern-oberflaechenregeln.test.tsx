@@ -14,6 +14,7 @@ import { PROFILE } from './suchkern-hilfe.js';
 import { MethodDetailPage } from '../src/pages/MethodDetailPage.js';
 import { CatalogPage } from '../src/pages/CatalogPage.js';
 import { ComparePage } from '../src/pages/ComparePage.js';
+import { vergissMethodenProfile } from '../src/data/methodenProfil.js';
 import { BUNDLE, CATALOG, SUCHKERN, UI_TEXTE } from './katalogMock.js';
 import { SuchkernAblaufHinweis, SuchkernBaukastenPruefung, SuchkernKlassenEtikett, SuchkernTeilgruppen } from '../src/components/suchkern/Baukasten3.js';
 import type { SucheZustand } from '../src/components/suchkern/baukastenSuche.js';
@@ -25,10 +26,13 @@ vi.mock('../src/data/CatalogContext.js', async () => {
   return { useCatalog: () => C };
 });
 
-afterEach(() => cleanup());
+afterEach(() => {
+  cleanup();
+  vergissMethodenProfile();
+});
 
-/** Wörter, die eine verbotene Wendung nur als Buchstabenfolge enthalten („besteht“ enthält „beste“); „bester Grad“ nennt den höchsten Evidenzgrad (Prüfstand je Eintrag), keine Empfehlung. */
-const HARMLOS = [/\bbesteh\w*/g, /\bbestell\w*/g, /\bbester grad\b/g];
+/** Wörter, die eine verbotene Wendung nur als Buchstabenfolge enthalten („besteht“ enthält „beste“). */
+const HARMLOS = [/\bbesteh\w*/g, /\bbestell\w*/g];
 
 /** Der sichtbare App-Text eines Bereichs: ohne Katalogdaten, mit title- und aria-label-Texten. */
 function appText(root: Element): string {

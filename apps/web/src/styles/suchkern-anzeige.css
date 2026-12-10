@@ -749,6 +749,13 @@
   margin-top: 16px;
   padding: 16px 18px;
 }
+.methode-pruefstand {
+  margin-top: 28px;
+  padding: 16px;
+}
+.methode-pruefstand > p:last-child {
+  margin-bottom: 0;
+}
 .methode-kuration {
   margin-top: 32px;
   border-top: 1px solid var(--rule);

@@ -37,6 +37,9 @@ export function herkunftArt(quelle: string | undefined): HerkunftArt {
   return REGELN.find(([p]) => quelle.startsWith(p))?.[1] ?? 'sonst';
 }
 
+/** „1 Aussage“, „2 Aussagen“. */
+export const einzahl = (n: number, eins: string, viele: string): string => `${n} ${n === 1 ? eins : viele}`;
+
 export const reviewText = (review: string | undefined): string => (review === undefined ? 'ohne Angabe' : (REVIEW_TEXT[review] ?? review));
 
 export interface Zaehlung<T extends string = string> {

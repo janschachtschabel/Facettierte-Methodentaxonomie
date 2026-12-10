@@ -446,12 +446,12 @@ export function MethodDetailPage() {
         </div>
       </section>
 
+      <EintragPruefstandKarte baustein={b} />
+
       {/*
        * Kuration ganz unten und zugeklappt: Nutzende interessiert sie nicht (Jan, 2026-12-03). Hier stehen
        * Redaktionsstatus, Stand der Angaben, Herkunft jeder Aussage, Feldvorschläge, offene Punkte und weitere Angaben.
        */}
-      <EintragPruefstandKarte baustein={b} />
-
       <details className="methode-kuration">
         <summary>
           <span>Angaben zur Kuration</span>{' '}
