@@ -107,7 +107,7 @@ try {
     if (breite === 1280) {
       // Katalog-Art Ablaufmuster: Ein Klick auf eine Kachel weit unten bleibt an Ort und Stelle; die Details sind zu sehen.
       await seite.goto(`${BASIS}/katalog/ablaufmuster`);
-      const kachel = seite.locator('#muster .am-kachel').last();
+      const kachel = seite.locator('#muster .kachel').last();
       await kachel.waitFor();
       await kachel.scrollIntoViewIfNeeded();
       const vorher = await seite.evaluate(() => window.scrollY);

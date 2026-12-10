@@ -70,6 +70,51 @@ describe('Katalog-Arten Ablaufmuster und Ansätze', () => {
     expect(entwurf.closest('section')!.textContent).toContain('noch nicht im Baukasten');
   });
 
+  it('Jede Muster- und Ansatzkachel ist ein button.kachel; .am-kachel kommt nicht mehr vor', async () => {
+    const { container } = zeige();
+    await screen.findByRole('list', { name: 'Ablaufmuster im Baukasten' });
+    expect(container.querySelectorAll('.kachel').length).toBe(ANSICHT.muster.length);
+    expect([...container.querySelectorAll('.kachel')].every((k) => k.tagName === 'BUTTON')).toBe(true);
+    expect(container.querySelector('.am-kachel')).toBeNull();
+    cleanup();
+    vergissMuster();
+    const a = zeige('/katalog/ansaetze');
+    await screen.findAllByRole('list', { name: /^Ansätze: / });
+    expect(a.container.querySelectorAll('button.kachel').length).toBe(ANSICHT.ansaetze.length);
+    expect(a.container.querySelector('.am-kachel')).toBeNull();
+  });
+
+  it('Filter Stand „Entwurf“ lässt genau die Entwurfsmuster übrig', async () => {
+    zeige();
+    await screen.findByRole('list', { name: 'Ablaufmuster im Baukasten' });
+    fireEvent.change(screen.getByLabelText('Stand'), { target: { value: 'entwurf' } });
+    const n = ANSICHT.muster.filter((m) => m.status === 'entwurf').length;
+    expect(n).toBeGreaterThan(0);
+    expect(screen.getByTestId('art-treffer').textContent).toBe(`${n} von ${ANSICHT.muster.length}`);
+    expect(screen.queryByRole('list', { name: 'Ablaufmuster im Baukasten' })).toBeNull();
+    expect(within(screen.getByRole('list', { name: 'Ablaufmuster im Entwurf' })).getAllByRole('button').length).toBe(n);
+  });
+
+  it('Filter Art lässt genau die Ansätze dieser Art übrig', async () => {
+    zeige('/katalog/ansaetze');
+    await screen.findAllByRole('list', { name: /^Ansätze: / });
+    const art = ANSICHT.arten[1];
+    fireEvent.change(screen.getByLabelText('Art'), { target: { value: art.id } });
+    const n = ANSICHT.ansaetze.filter((a) => a.art === art.id).length;
+    expect(screen.getByTestId('art-treffer').textContent).toBe(`${n} von ${ANSICHT.ansaetze.length}`);
+    const listen = screen.getAllByRole('list', { name: /^Ansätze: / });
+    expect(listen.length).toBe(1);
+    expect(within(listen[0]).getAllByRole('button').length).toBe(n);
+  });
+
+  it('Filter und Suche zusammen ohne Treffer: „Keine Treffer.“', async () => {
+    zeige();
+    await screen.findByRole('list', { name: 'Ablaufmuster im Baukasten' });
+    fireEvent.change(screen.getByLabelText('Stand'), { target: { value: 'entwurf' } });
+    fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'qqqqqq' } });
+    expect(screen.getByText('Keine Treffer.')).toBeTruthy();
+  });
+
   it('Klick auf eine Musterkachel zeigt die Schritte mit Rolle, Zeitanteil, Lernfunktion und Nachweis', async () => {
     zeige();
     const kachel = await screen.findByRole('button', { name: /Forschend-entdeckend \(5E\)/ });

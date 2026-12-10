@@ -1,9 +1,10 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useId, useMemo, useRef, useState } from 'react';
 import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom';
 import type { fmt4 } from '@fmt/core';
 import { InfoKnopf } from '../components/InfoKnopf.js';
 import { ArtKopf } from '../components/ArtKopf.js';
 import { ArtSuche, KeineTreffer, trifftSuche } from '../components/ArtSuche.js';
+import { Kachel, KachelListe } from '../components/Kachel.js';
 import { useMusterDaten } from '../data/musterDaten.js';
 import { useKatalogArt } from '../data/useKatalogArten.js';
 import '../styles/ablaufmuster.css';
@@ -25,6 +26,13 @@ const OEFFNEN = { oeffnen: true };
 const passtMuster = (q: string, m: Muster) =>
   trifftSuche(q, m.label, m.zielarten.map((z) => z.label).join(' '), m.schritte.map((x) => x.label).join(' '), m.varianten.join(' '));
 const passtAnsatz = (q: string, a: Ansatz) => trifftSuche(q, a.name, a.artLabel, a.bereich);
+/** Filter „Stand“ (aktiv, Entwurf) und „Art“; leer heißt alle. */
+const passtStand = (f: string, m: Muster) => !f || m.status === f;
+const passtArt = (f: string, a: Ansatz) => !f || a.art === f;
+const STAENDE = [
+  { id: 'aktiv', label: 'aktiv' },
+  { id: 'entwurf', label: 'Entwurf' }
+];
 
 const ART_TEXT: Record<string, string> = {
   approach_family: 'bestimmt oder variiert ein Ablaufmuster',
@@ -46,16 +54,16 @@ function Schrittleiste({ m }: { m: Muster }) {
 
 function MusterKachel({ m, offen, onWaehle }: { m: Muster; offen: boolean; onWaehle: () => void }) {
   return (
-    <li>
-      <button type="button" className="am-kachel" aria-expanded={offen} aria-controls="am-muster-details" onClick={onWaehle}>
-        <span className="am-kachel-titel">{m.label}</span>
-        <span className="am-kachel-unter">
-          {[m.zielarten.map((z) => z.label).join(', '), `${m.schritte.length} Schritte`].filter(Boolean).join(' · ')}
-        </span>
-        <Schrittleiste m={m} />
-        {m.nachweisLuecke && <span className="am-marke">ohne Nachweisschritt</span>}
-      </button>
-    </li>
+    <Kachel
+      titel={m.label}
+      satz={[m.zielarten.map((z) => z.label).join(', '), `${m.schritte.length} Schritte`].filter(Boolean).join(' · ')}
+      offen={offen}
+      steuert="am-muster-details"
+      onWaehle={onWaehle}
+    >
+      <Schrittleiste m={m} />
+      {m.nachweisLuecke && <span className="am-marke">ohne Nachweisschritt</span>}
+    </Kachel>
   );
 }
 
@@ -241,6 +249,8 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
 
   const ansatzName = useMemo(() => new Map((daten?.ansaetze ?? []).map((a) => [a.id, a.name])), [daten]);
   const [suche, setSuche] = useState('');
+  const [filter, setFilter] = useState('');
+  const filterId = useId();
 
   if (fehler)
     return (
@@ -265,7 +275,10 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
   const unbekannt = id && !gewaehlt && !ansatz;
 
   const gesamt = teil === 'muster' ? daten.muster.length : daten.ansaetze.length;
-  const treffer = teil === 'muster' ? daten.muster.filter((m) => passtMuster(suche, m)).length : daten.ansaetze.filter((a) => passtAnsatz(suche, a)).length;
+  const treffer =
+    teil === 'muster'
+      ? daten.muster.filter((m) => passtMuster(suche, m) && passtStand(filter, m)).length
+      : daten.ansaetze.filter((a) => passtAnsatz(suche, a) && passtArt(filter, a)).length;
 
   return (
     <div className="page-section am-seite">
@@ -277,7 +290,21 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
         gesamt={gesamt}
         einheit={teil === 'muster' ? 'Ablaufmustern' : 'Ansätzen'}
         platzhalter={teil === 'muster' ? 'z. B. Forschend, Übung' : 'z. B. Kooperativ, Inklusion'}
-      />
+      >
+        <div className="art-suche-filter">
+          <label htmlFor={filterId} className="bk-lbl">
+            {teil === 'muster' ? 'Stand' : 'Art'}
+          </label>
+          <select id={filterId} className="bk-feld" value={filter} onChange={(e) => setFilter(e.target.value)}>
+            <option value="">alle</option>
+            {(teil === 'muster' ? STAENDE : daten.arten).map((o) => (
+              <option key={o.id} value={o.id}>
+                {o.label}
+              </option>
+            ))}
+          </select>
+        </div>
+      </ArtSuche>
       {treffer === 0 && <KeineTreffer />}
       {unbekannt && (
         <p role="status" className="am-hinweis">
@@ -285,9 +312,9 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
         </p>
       )}
       {teil === 'muster' ? (
-        <MusterTeil daten={daten} suche={suche} gewaehlt={gewaehlt} ansatzName={ansatzName} onWaehle={waehle} />
+        <MusterTeil daten={daten} suche={suche} filter={filter} gewaehlt={gewaehlt} ansatzName={ansatzName} onWaehle={waehle} />
       ) : (
-        <AnsatzTeil daten={daten} suche={suche} gewaehlt={ansatz} onWaehle={waehle} />
+        <AnsatzTeil daten={daten} suche={suche} filter={filter} gewaehlt={ansatz} onWaehle={waehle} />
       )}
     </div>
   );
@@ -296,12 +323,14 @@ export function AblaufmusterPage({ teil }: { teil: 'muster' | 'ansaetze' }) {
 function MusterTeil({
   daten,
   suche,
+  filter,
   gewaehlt,
   ansatzName,
   onWaehle
 }: {
   daten: fmt4.MusterAnsicht;
   suche: string;
+  filter: string;
   gewaehlt: Muster | undefined;
   ansatzName: Map<string, string>;
   onWaehle: (id: string) => void;
@@ -311,15 +340,15 @@ function MusterTeil({
       titel: 'Im Baukasten',
       liste: 'Ablaufmuster im Baukasten',
       text: 'Nach diesen Mustern setzt der Baukasten einen Ablauf zusammen; die Zielart wählt das Muster.',
-      muster: daten.muster.filter((m) => m.imBaukasten && passtMuster(suche, m))
+      muster: daten.muster.filter((m) => m.imBaukasten && passtMuster(suche, m) && passtStand(filter, m))
     },
     {
       titel: 'Im Entwurf',
       liste: 'Ablaufmuster im Entwurf',
       text: 'Beschrieben, aber noch nicht im Baukasten: Sie werden erst nach einer Erprobung aufgenommen.',
-      muster: daten.muster.filter((m) => !m.imBaukasten && passtMuster(suche, m))
+      muster: daten.muster.filter((m) => !m.imBaukasten && passtMuster(suche, m) && passtStand(filter, m) && passtStand(filter, m))
     }
-  ].filter((g) => g.muster.length > 0 || !suche.trim());
+  ].filter((g) => g.muster.length > 0 || (!suche.trim() && !filter));
   return (
     <>
       <p className="am-lede">
@@ -345,11 +374,11 @@ function MusterTeil({
               {g.titel} <span className="muted">({g.muster.length})</span>
             </h2>
             <p className="muted am-gruppe-text">{g.text}</p>
-            <ul className="am-kacheln" aria-label={g.liste}>
+            <KachelListe label={g.liste}>
               {g.muster.map((m) => (
                 <MusterKachel key={m.id} m={m} offen={m.id === gewaehlt?.id} onWaehle={() => onWaehle(m.id)} />
               ))}
-            </ul>
+            </KachelListe>
             {gewaehlt && g.muster.includes(gewaehlt) && <MusterDetails m={gewaehlt} ansatzName={ansatzName} />}
           </section>
         ))}
@@ -361,11 +390,13 @@ function MusterTeil({
 function AnsatzTeil({
   daten,
   suche,
+  filter,
   gewaehlt,
   onWaehle
 }: {
   daten: fmt4.MusterAnsicht;
   suche: string;
+  filter: string;
   gewaehlt: Ansatz | undefined;
   onWaehle: (id: string) => void;
 }) {
@@ -381,7 +412,7 @@ function AnsatzTeil({
           beide Listen stehen hier nebeneinander, bis sie zusammengeführt sind.
         </p>
         {daten.arten.map((art) => {
-          const liste = daten.ansaetze.filter((a) => a.art === art.id && passtAnsatz(suche, a));
+          const liste = daten.ansaetze.filter((a) => a.art === art.id && passtAnsatz(suche, a) && passtArt(filter, a));
           if (!liste.length) return null;
           return (
             <section key={art.id} aria-label={art.label} className="am-gruppe">
@@ -389,26 +420,20 @@ function AnsatzTeil({
                 {art.label} <span className="muted">({liste.length})</span>
               </h2>
               <p className="muted am-gruppe-text">Ein Ansatz dieser Art {ART_TEXT[art.id] ?? ''}.</p>
-              <ul className="am-kacheln am-kacheln--klein" aria-label={`Ansätze: ${art.label}`}>
+              <KachelListe label={`Ansätze: ${art.label}`} klein>
                 {liste.map((a) => (
-                  <li key={a.id}>
-                    <button
-                      type="button"
-                      className="am-kachel"
-                      aria-expanded={a.id === gewaehlt?.id}
-                      aria-controls="am-ansatz-details"
-                      aria-label={`${a.name}, ${a.bereich}, ${a.muster.length} Muster, ${a.methoden.length} ${a.methoden.length === 1 ? 'Methode' : 'Methoden'}`}
-                      onClick={() => onWaehle(a.id)}
-                    >
-                      <span className="am-kachel-titel">{a.name}</span>
-                      <span className="am-kachel-unter">{a.bereich}</span>
-                      <span className="am-kachel-unter">
-                        {a.muster.length} Muster · {a.methoden.length} {a.methoden.length === 1 ? 'Methode' : 'Methoden'}
-                      </span>
-                    </button>
-                  </li>
+                  <Kachel
+                    key={a.id}
+                    titel={a.name}
+                    satz={a.bereich}
+                    fuss={`${a.muster.length} Muster · ${a.methoden.length} ${a.methoden.length === 1 ? 'Methode' : 'Methoden'}`}
+                    offen={a.id === gewaehlt?.id}
+                    steuert="am-ansatz-details"
+                    ariaLabel={`${a.name}, ${a.bereich}, ${a.muster.length} Muster, ${a.methoden.length} ${a.methoden.length === 1 ? 'Methode' : 'Methoden'}`}
+                    onWaehle={() => onWaehle(a.id)}
+                  />
                 ))}
-              </ul>
+              </KachelListe>
               {gewaehlt && liste.includes(gewaehlt) && <AnsatzDetails a={gewaehlt} />}
             </section>
           );
