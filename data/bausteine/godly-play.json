@@ -48,7 +48,8 @@
   },
   "adaptivitaet": [
     "udl",
-    "diff-produkt"
+    "diff-produkt",
+    "uniform"
   ],
   "interaktion": [
     "plenum-lehrergeleitet",

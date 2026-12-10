@@ -566,6 +566,39 @@
       "stand": "vorschlag",
       "review": "unreviewed",
       "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN004",
+      "kraft": "hart"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN121"
+    },
+    {
+      "facette": "feedback.timing",
+      "wert": "unmittelbar",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN122"
+    },
+    {
+      "facette": "feedback.information",
+      "wert": "fb-elaboriert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN123"
     }
   ],
   "komposition": {
@@ -1073,6 +1106,46 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Organisation geteilt → Lehrkraft; Lernweg Lernende → Lehrkraft; Inhalt geteilt → Lehrkraft; Sozialform Lernende → Lehrkraft. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "K41-FN004",
+        "facette": "delivery.time",
+        "vorher": [],
+        "nachher": [
+          "synchron"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil A: Läuft gemeinsam im Raum oder in der Videokonferenz; delivery.place ist gesetzt, die Zeit fehlte. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+      },
+      {
+        "id": "K41-FN121",
+        "facette": "differentiation.mode",
+        "vorher": [],
+        "nachher": [
+          "uniform"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt"
+      },
+      {
+        "id": "K41-FN122",
+        "facette": "feedback.timing",
+        "vorher": [],
+        "nachher": [
+          "unmittelbar"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation"
+      },
+      {
+        "id": "K41-FN123",
+        "facette": "feedback.information",
+        "vorher": [],
+        "nachher": [
+          "fb-elaboriert"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „kriteriengeleiteten Feedback“"
       }
     ]
   }

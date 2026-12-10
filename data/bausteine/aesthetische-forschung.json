@@ -44,7 +44,8 @@
   "adaptivitaet": [
     "diff-inhalt",
     "diff-produkt",
-    "diff-tempo"
+    "diff-tempo",
+    "uniform"
   ],
   "interaktion": [
     "einzel",

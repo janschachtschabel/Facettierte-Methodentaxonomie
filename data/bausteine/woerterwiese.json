@@ -46,7 +46,8 @@
   },
   "adaptivitaet": [
     "udl",
-    "diff-inhalt"
+    "diff-inhalt",
+    "uniform"
   ],
   "interaktion": [
     "plenum-lehrergeleitet",
@@ -68,7 +69,8 @@
     "fb-lehrkraft",
     "peer",
     "unmittelbar",
-    "diagnostisch"
+    "diagnostisch",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "fakten",

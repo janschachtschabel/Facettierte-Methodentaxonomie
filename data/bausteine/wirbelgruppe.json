@@ -61,7 +61,9 @@
   "feedback": [
     "peer",
     "fb-lehrkraft",
-    "formativ"
+    "formativ",
+    "unmittelbar",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "konzepte",

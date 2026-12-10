@@ -44,7 +44,8 @@
     "bewertung": "geteilt"
   },
   "adaptivitaet": [
-    "diff-tempo"
+    "diff-tempo",
+    "uniform"
   ],
   "interaktion": [
     "partner"
@@ -67,7 +68,8 @@
     "system",
     "unmittelbar",
     "prozessebene",
-    "formativ"
+    "formativ",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "prozeduren",

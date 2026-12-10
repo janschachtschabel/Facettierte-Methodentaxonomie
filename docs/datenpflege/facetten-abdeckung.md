@@ -23,14 +23,14 @@ Spalten: **Soll** = P an jede Methode, Z nur wo zutreffend, H nur an Hilfen. **a
 | `ai.role` | Rolle einer KI | lernbegleitung, medien | bauweise | angebot | weich | score | P | 340 | 0 | 8 | 5 |  |
 | `representation.form` | Darstellungsform | methode, medien | bauweise | angebot | weich | score | P | 340 | 0 | 3 | 5 |  |
 | `delivery.place` | Räumliche Teilnahme | lernumgebung | bauweise | angebot | hart | constraint | P | 340 | 0 | 2 | 5 |  |
-| `delivery.time` | Zeitliche Teilnahme | zeit | bauweise | angebot | hart | constraint | P | 334 | 0 | 2 | 5 | fehlt an 6: case-based-learning, gradual-release, kooperatives-skript, lernprodukt-galerie, numbered-heads-together, rosenshine-daily-review |
+| `delivery.time` | Zeitliche Teilnahme | zeit | bauweise | angebot | hart | constraint | P | 340 | 0 | 2 | 5 |  |
 | `support.function` | Funktion einer Hilfe | lernbegleitung | bauweise | angebot | weich | info | H | 51 | 1 | 3 | 3 | nur Hilfen; an Methoden kommt der Wert aus Kooperationsstrukturen |
-| `differentiation.mode` | Differenzierungsmodus | methode, lernende | bauweise | angebot | weich | score | P | 295 | 0 | 3 | 5 | fehlt an 45 |
+| `differentiation.mode` | Differenzierungsmodus | methode, lernende | bauweise | angebot | weich | score | P | 340 | 0 | 3 | 5 |  |
 | `access.design` | Zugangsgestaltung | methode, lernende | bauweise | angebot | weich | score | Z | 22 | 0 | 1 | 3 | nur Methoden mit eigener Zugangsgestaltung |
 | `differentiation.object` | Differenzierungsgegenstand | methode, lernende | bauweise | angebot | weich | score | Z | 173 | 0 | 4 | 2 |  |
-| `performance.action` | Lernhandlung | methode, lernziele | bauweise | angebot | weich | score | P | 333 | 47 | 22 | 5 | fehlt an 7: amerikanische-debatte, gruppenbildung-zufall, kreatives-schreiben, methodische-uebungsreihe, multiple-choice-test, spielform-zielspiel, vokabeltest-kurzkontrolle |
+| `performance.action` | Lernhandlung | methode, lernziele | bauweise | angebot | weich | score | P | 339 | 41 | 22 | 5 | fehlt an 1: gruppenbildung-zufall |
 | `task.knowledge_type` | Wissensart | lernziele, lerninhalte | bauweise | angebot | weich | score | P | 339 | 0 | 6 | 5 | fehlt an 1: ki-chat |
-| `task.demand_level` | Anforderungsbereich (AFB) | lernziele | bauweise | angebot | weich | score | P | 330 | 0 | 3 | 5 | fehlt an 10: cognitive-apprenticeship, flipped, gradual-release, ki-chat, kooperatives-skript, mastery-learning-bloom, microlearning-spaced, numbered-heads-together, rosenshine-daily-review, station-rotation-blended |
+| `task.demand_level` | Anforderungsbereich (AFB) | lernziele | bauweise | angebot | weich | score | P | 339 | 0 | 3 | 5 | fehlt an 1: ki-chat |
 | `task.structure` | Problemstruktur | lerninhalte | bauweise | angebot | weich | score | Z | 200 | 0 | 2 | 1 |  |
 | `task.context` | Aufgabenkontext | lerninhalte | bauweise | angebot | weich | score | Z | 192 | 0 | 4 | 1 |  |
 | `task.solution_path` | Vorgabe des Bearbeitungswegs | methode | bauweise | angebot | weich | info | Z | 170 | 3 | 3 | 1 |  |
@@ -41,12 +41,12 @@ Spalten: **Soll** = P an jede Methode, Z nur wo zutreffend, H nur an Hilfen. **a
 | `sequencing.spacing` | Verteilung | methode, zeit | bauweise | angebot | weich | score | Z | 153 | 0 | 2 | 1 | nur Übungsformen |
 | `learning_state.requires` | Vorausgesetzter Lernzustand | lernende | bedarf | bedingung | hart | constraint | Z | 198 | 0 | 8 | 2 | nur wenn ein Vorzustand nötig ist |
 | `learning_state.produces` | Erzeugter Lernzustand | lernziele | beitrag | angebot | weich | score | P | 335 | 0 | 12 | 0 | fehlt an 5: bewegungspause, freie-internetrecherche, ki-chat, punktabfrage, stilleuebung |
-| `feedback.source` | Feedbackquelle | ueberpruefung | bauweise | angebot | weich | score | P | 329 | 0 | 4 | 5 | fehlt an 11: bewegungspause, brainstorming, cognitive-apprenticeship, erfindungsaufgabe, fuenf-finger-feedback, gradual-release, impulsreferat, lehrervortrag, punktabfrage, rosenshine-daily-review, stilleuebung |
-| `feedback.timing` | Feedbackzeitpunkt | ueberpruefung | bauweise | angebot | weich | score | P | 275 | 0 | 2 | 3 | fehlt an 65 |
-| `feedback.level` | Feedbackebene | ueberpruefung | bauweise | angebot | weich | score | Z | 232 | 0 | 3 | 3 | wo Rückmeldung vorkommt |
-| `feedback.information` | Informationsgehalt | ueberpruefung | bauweise | angebot | weich | score | Z | 150 | 0 | 3 | 2 | wo Rückmeldung inhaltlich gestuft ist |
+| `feedback.source` | Feedbackquelle | ueberpruefung | bauweise | angebot | weich | score | P | 334 | 0 | 4 | 5 | fehlt an 6: bewegungspause, brainstorming, impulsreferat, lehrervortrag, punktabfrage, stilleuebung |
+| `feedback.timing` | Feedbackzeitpunkt | ueberpruefung | bauweise | angebot | weich | score | P | 334 | 0 | 2 | 3 | fehlt an 6: bewegungspause, exkursionsfuehrung-rezeptiv, freie-internetrecherche, stilleuebung, tafelabschrift-abschreiben, vorlesen-lesung |
+| `feedback.level` | Feedbackebene | ueberpruefung | bauweise | angebot | weich | score | Z | 247 | 0 | 3 | 3 | wo Rückmeldung vorkommt |
+| `feedback.information` | Informationsgehalt | ueberpruefung | bauweise | angebot | weich | score | Z | 162 | 0 | 3 | 2 | wo Rückmeldung inhaltlich gestuft ist |
 | `assessment.function` | Funktion der Beurteilung | ueberpruefung | bauweise | angebot | weich | score | Z | 259 | 0 | 3 | 4 |  |
-| `assessment.norm` | Bezugsnorm | ueberpruefung | bauweise | angebot | weich | score | Z | 183 | 0 | 3 | 2 | wo beurteilt wird |
+| `assessment.norm` | Bezugsnorm | ueberpruefung | bauweise | angebot | weich | score | Z | 265 | 0 | 3 | 2 | wo beurteilt wird |
 | `feedback.participants` | Quelle, Empfänger und Bezug der Rückmeldung | ueberpruefung | bauweise | angebot | weich | info | Z | 135 | 1 | 117 | 1 |  |
 | `feedback.follow_up` | Geplante Nutzung der Rückmeldung | ueberpruefung | bauweise | angebot | weich | info | Z | 88 | 0 | 88 | 0 |  |
 | `workflow.repetition` | Wiederholung und Termine | zeit | bedarf | hinweis | weich | info | Z | 0 | 68 | 0 | 0 | nur Methoden mit Terminen oder Wiederholung |
@@ -106,14 +106,12 @@ Spalten: **Soll** = P an jede Methode, Z nur wo zutreffend, H nur an Hilfen. **a
 ## Lücken bei Pflichtfacetten
 
 - `teacher.role`: 1 ohne aktive Aussage (ki-chat)
-- `delivery.time`: 6 ohne aktive Aussage (case-based-learning, gradual-release, kooperatives-skript, lernprodukt-galerie, numbered-heads-together, rosenshine-daily-review)
-- `differentiation.mode`: 45 ohne aktive Aussage
-- `performance.action`: 7 ohne aktive Aussage, 47 mit Vorschlag (amerikanische-debatte, gruppenbildung-zufall, kreatives-schreiben, methodische-uebungsreihe, multiple-choice-test, spielform-zielspiel, vokabeltest-kurzkontrolle)
+- `performance.action`: 1 ohne aktive Aussage, 41 mit Vorschlag (gruppenbildung-zufall)
 - `task.knowledge_type`: 1 ohne aktive Aussage (ki-chat)
-- `task.demand_level`: 10 ohne aktive Aussage (cognitive-apprenticeship, flipped, gradual-release, ki-chat, kooperatives-skript, mastery-learning-bloom, microlearning-spaced, numbered-heads-together, rosenshine-daily-review, station-rotation-blended)
+- `task.demand_level`: 1 ohne aktive Aussage (ki-chat)
 - `learning_state.produces`: 5 ohne aktive Aussage (bewegungspause, freie-internetrecherche, ki-chat, punktabfrage, stilleuebung)
-- `feedback.source`: 11 ohne aktive Aussage (bewegungspause, brainstorming, cognitive-apprenticeship, erfindungsaufgabe, fuenf-finger-feedback, gradual-release, impulsreferat, lehrervortrag, punktabfrage, rosenshine-daily-review, stilleuebung)
-- `feedback.timing`: 65 ohne aktive Aussage
+- `feedback.source`: 6 ohne aktive Aussage (bewegungspause, brainstorming, impulsreferat, lehrervortrag, punktabfrage, stilleuebung)
+- `feedback.timing`: 6 ohne aktive Aussage (bewegungspause, exkursionsfuehrung-rezeptiv, freie-internetrecherche, stilleuebung, tafelabschrift-abschreiben, vorlesen-lesung)
 - `method.class`: 340 ohne aktive Aussage, 340 mit Vorschlag
 - `method.purpose`: 340 ohne aktive Aussage, 340 mit Vorschlag
 - `method.action_level`: 340 ohne aktive Aussage, 340 mit Vorschlag
@@ -122,7 +120,7 @@ Spalten: **Soll** = P an jede Methode, Z nur wo zutreffend, H nur an Hilfen. **a
 
 | hat | fehlt | Anzahl |
 |---|---|---:|
-| `feedback.source` | `feedback.timing` | 62 |
-| `feedback.source` | `feedback.level` | 98 |
-| `feedback.source` | `feedback.information` | 179 |
-| `assessment.function` | `assessment.norm` | 82 |
+| `feedback.source` | `feedback.timing` | 4 |
+| `feedback.source` | `feedback.level` | 87 |
+| `feedback.source` | `feedback.information` | 172 |
+| `assessment.function` | `assessment.norm` | 0 |

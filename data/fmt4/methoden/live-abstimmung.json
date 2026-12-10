@@ -487,6 +487,14 @@
       "review": "freigegeben",
       "quelle": "freigabe:K4-004b",
       "kraft": "hart"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN130"
     }
   ],
   "komposition": {
@@ -818,6 +826,16 @@
         ],
         "freigegeben": "2026-12-07",
         "begruendung": "Siehe K4-004: der Abstimmungsdienst läuft im Netz."
+      },
+      {
+        "id": "K41-FN130",
+        "facette": "assessment.norm",
+        "vorher": [],
+        "nachher": [
+          "bn-kriterial"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium"
       }
     ]
   }

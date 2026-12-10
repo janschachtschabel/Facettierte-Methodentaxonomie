@@ -721,6 +721,22 @@
       "stand": "vorschlag",
       "review": "unreviewed",
       "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "feedback.information",
+      "wert": "fb-elaboriert",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN081"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN082"
     }
   ],
   "komposition": {
@@ -1088,6 +1104,28 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-FN081",
+        "facette": "feedback.information",
+        "vorher": [],
+        "nachher": [
+          "fb-elaboriert"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „berät“"
+      },
+      {
+        "id": "K41-FN082",
+        "facette": "assessment.norm",
+        "vorher": [],
+        "nachher": [
+          "bn-kriterial"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium"
       }
     ]
   }

@@ -742,6 +742,14 @@
       "stand": "vorschlag",
       "review": "unreviewed",
       "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN202"
     }
   ],
   "komposition": {
@@ -1132,6 +1140,18 @@
       {
         "feld": "fmt3.komposition.schritte_2_1",
         "grund": "Kopie von beschreibung.durchfuehrung"
+      }
+    ],
+    "korrekturen_4_0": [
+      {
+        "id": "K41-FN202",
+        "facette": "assessment.norm",
+        "vorher": [],
+        "nachher": [
+          "bn-kriterial"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium"
       }
     ]
   }

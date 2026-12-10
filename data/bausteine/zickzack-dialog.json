@@ -43,7 +43,8 @@
   },
   "adaptivitaet": [
     "udl",
-    "diff-inhalt"
+    "diff-inhalt",
+    "uniform"
   ],
   "interaktion": [
     "partner",
@@ -64,7 +65,8 @@
     "peer",
     "fb-lehrkraft",
     "unmittelbar",
-    "formativ"
+    "formativ",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "prozeduren",

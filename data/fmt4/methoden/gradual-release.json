@@ -508,6 +508,55 @@
       "stand": "vorschlag",
       "review": "unreviewed",
       "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN002",
+      "kraft": "hart"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN009"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN009"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN017"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "mikro",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN086"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN087"
     }
   ],
   "komposition": {
@@ -967,6 +1016,57 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Lernweg geteilt → Lehrkraft; Sozialform geteilt → Lehrkraft. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "K41-FN002",
+        "facette": "delivery.time",
+        "vorher": [],
+        "nachher": [
+          "synchron"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil A: Läuft gemeinsam im Raum oder in der Videokonferenz; delivery.place ist gesetzt, die Zeit fehlte. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+      },
+      {
+        "id": "K41-FN009",
+        "facette": "task.demand_level",
+        "vorher": [],
+        "nachher": [
+          "afb1",
+          "afb2"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil A: Vom Nachvollzug zur selbstständigen Anwendung. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+      },
+      {
+        "id": "K41-FN017",
+        "facette": "feedback.source",
+        "vorher": [],
+        "nachher": [
+          "fb-lehrkraft"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil A: Coaching bzw. Kontrolle durch die Lehrkraft ist Teil der Methode. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+      },
+      {
+        "id": "K41-FN086",
+        "facette": "differentiation.mode",
+        "vorher": [],
+        "nachher": [
+          "mikro"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Verantwortung wird schrittweise übergeben, Unterstützung nach Bedarf zurückgenommen"
+      },
+      {
+        "id": "K41-FN087",
+        "facette": "assessment.norm",
+        "vorher": [],
+        "nachher": [
+          "bn-kriterial"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium"
       }
     ]
   }

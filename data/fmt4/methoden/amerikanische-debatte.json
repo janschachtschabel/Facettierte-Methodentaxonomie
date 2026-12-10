@@ -359,13 +359,14 @@
       "facette": "performance.action",
       "wert": "act.justify",
       "rolle": "angebot",
-      "stand": "vorschlag",
-      "review": "unreviewed",
+      "stand": "aktiv",
+      "review": "freigegeben",
       "quelle": "fmt3:vorschlag:2.3-handlungsart",
       "fmt3": {
         "merkmal": "F03",
         "status": "vorschlag"
-      }
+      },
+      "freigegeben": "2026-12-10"
     },
     {
       "facette": "decision.authority",

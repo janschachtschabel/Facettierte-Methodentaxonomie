@@ -68,7 +68,9 @@
   "feedback": [
     "selbstkontrolle",
     "fb-lehrkraft",
-    "unmittelbar"
+    "unmittelbar",
+    "selbstregulationsebene",
+    "aufgabenebene"
   ],
   "aufgabe": [
     "fakten",

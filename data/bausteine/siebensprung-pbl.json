@@ -45,7 +45,8 @@
   },
   "adaptivitaet": [
     "diff-inhalt",
-    "diff-tempo"
+    "diff-tempo",
+    "uniform"
   ],
   "interaktion": [
     "kleingruppe-kooperativ",
@@ -66,7 +67,9 @@
   ],
   "feedback": [
     "peer",
-    "formativ"
+    "formativ",
+    "verzoegert",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "konzepte",

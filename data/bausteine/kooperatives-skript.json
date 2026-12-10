@@ -44,7 +44,8 @@
   },
   "adaptivitaet": [
     "diff-tempo",
-    "diff-prozess"
+    "diff-prozess",
+    "uniform"
   ],
   "interaktion": [
     "partner"
@@ -55,7 +56,8 @@
   ],
   "raumzeit": [
     "praesenz",
-    "distanz"
+    "distanz",
+    "synchron"
   ],
   "rolle": [
     "coach",
@@ -63,11 +65,15 @@
   ],
   "feedback": [
     "peer",
-    "bn-kriterial"
+    "bn-kriterial",
+    "unmittelbar",
+    "aufgabenebene"
   ],
   "aufgabe": [
     "konzepte",
-    "fakten"
+    "fakten",
+    "afb1",
+    "afb2"
   ],
   "sequenz": [
     "geblockt",

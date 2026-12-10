@@ -664,6 +664,38 @@
       "stand": "vorschlag",
       "review": "unreviewed",
       "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb2",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN007"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb3",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN007"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN016"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "mikro",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN043"
     }
   ],
   "komposition": {
@@ -1161,6 +1193,37 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Übernommen: Organisation geteilt → Lehrkraft; Sozialform geteilt → Lehrkraft. Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "K41-FN007",
+        "facette": "task.demand_level",
+        "vorher": [],
+        "nachher": [
+          "afb2",
+          "afb3"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil A: Modellieren bis Exploration, endet im Transfer. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+      },
+      {
+        "id": "K41-FN016",
+        "facette": "feedback.source",
+        "vorher": [],
+        "nachher": [
+          "fb-lehrkraft"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil A: Coaching bzw. Kontrolle durch die Lehrkraft ist Teil der Methode. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+      },
+      {
+        "id": "K41-FN043",
+        "facette": "differentiation.mode",
+        "vorher": [],
+        "nachher": [
+          "mikro"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Coaching, Scaffolding und Fading passen die Unterstützung laufend an"
       }
     ]
   }

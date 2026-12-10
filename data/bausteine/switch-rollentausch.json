@@ -45,7 +45,8 @@
     "sozial": "lehrkraft"
   },
   "adaptivitaet": [
-    "diff-prozess"
+    "diff-prozess",
+    "uniform"
   ],
   "interaktion": [
     "partner",
@@ -67,7 +68,8 @@
     "peer",
     "fb-lehrkraft",
     "unmittelbar",
-    "formativ"
+    "formativ",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "konzepte",

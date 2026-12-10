@@ -473,6 +473,14 @@
       "stand": "vorschlag",
       "review": "unreviewed",
       "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN019"
     }
   ],
   "komposition": {
@@ -929,6 +937,16 @@
         ],
         "freigegeben": "2026-12-10",
         "begruendung": "Entscheidungsrecht bereinigt: aktiver Wert (FMT 2.1) und offener KI-Vorschlag (FMT 3) widersprachen sich. Sozialform bleibt geteilt (Vorschlag Lehrkraft verworfen, kuratierter Wert). Regel: Was die Methode selbst festlegt, entscheidet die Lehrkraft; geteilt oder Lernende nur, wenn die Methode Wahl vorsieht. Kuratierte Werte bleiben, außer bei offensichtlichem Fehler."
+      },
+      {
+        "id": "K41-FN019",
+        "facette": "feedback.source",
+        "vorher": [],
+        "nachher": [
+          "fb-lehrkraft"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil A: Die Rückmeldung kommt mit der anschließenden Instruktion (feedback.timing verzögert ist gesetzt). (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
       }
     ]
   }

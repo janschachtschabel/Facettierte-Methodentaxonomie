@@ -42,7 +42,8 @@
     "bewertung": "lehrkraft"
   },
   "adaptivitaet": [
-    "diff-tempo"
+    "diff-tempo",
+    "uniform"
   ],
   "interaktion": [
     "partner",

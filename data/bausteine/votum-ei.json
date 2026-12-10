@@ -40,7 +40,8 @@
     "bewertung": "lernende"
   },
   "adaptivitaet": [
-    "udl"
+    "udl",
+    "uniform"
   ],
   "interaktion": [
     "einzel",
@@ -63,7 +64,8 @@
     "fb-lehrkraft",
     "unmittelbar",
     "diagnostisch",
-    "selbstregulationsebene"
+    "selbstregulationsebene",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "metakognitiv",

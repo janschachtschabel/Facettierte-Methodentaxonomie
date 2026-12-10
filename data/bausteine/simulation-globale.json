@@ -61,7 +61,8 @@
   "adaptivitaet": [
     "diff-produkt",
     "diff-prozess",
-    "diff-inhalt"
+    "diff-inhalt",
+    "uniform"
   ],
   "interaktion": [
     "kleingruppe-kooperativ",
@@ -86,7 +87,9 @@
     "peer",
     "fb-lehrkraft",
     "formativ",
-    "prozessebene"
+    "prozessebene",
+    "unmittelbar",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "konzepte",

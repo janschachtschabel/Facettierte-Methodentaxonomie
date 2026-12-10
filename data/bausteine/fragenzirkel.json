@@ -42,7 +42,8 @@
   },
   "adaptivitaet": [
     "diff-inhalt",
-    "diff-produkt"
+    "diff-produkt",
+    "uniform"
   ],
   "interaktion": [
     "einzel",
@@ -64,7 +65,9 @@
     "peer",
     "fb-lehrkraft",
     "formativ",
-    "aufgabenebene"
+    "aufgabenebene",
+    "unmittelbar",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "konzepte",

@@ -41,7 +41,8 @@
   },
   "adaptivitaet": [
     "diff-tempo",
-    "udl"
+    "udl",
+    "uniform"
   ],
   "interaktion": [
     "partner"
@@ -60,7 +61,8 @@
   "feedback": [
     "peer",
     "unmittelbar",
-    "diagnostisch"
+    "diagnostisch",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "fakten",

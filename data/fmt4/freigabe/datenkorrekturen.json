@@ -13642,6 +13642,2581 @@
       "test": "packages/fmt-core/test/fmt4/entscheidungsrecht.test.ts",
       "freigegeben": "2026-12-10",
       "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN001",
+      "kennung": "case-based-learning",
+      "facette": "delivery.time",
+      "hinzufuegen": [
+        "synchron"
+      ],
+      "begruendung": "Nachtrag Teil A: Läuft gemeinsam im Raum oder in der Videokonferenz; delivery.place ist gesetzt, die Zeit fehlte. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN002",
+      "kennung": "gradual-release",
+      "facette": "delivery.time",
+      "hinzufuegen": [
+        "synchron"
+      ],
+      "begruendung": "Nachtrag Teil A: Läuft gemeinsam im Raum oder in der Videokonferenz; delivery.place ist gesetzt, die Zeit fehlte. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN003",
+      "kennung": "kooperatives-skript",
+      "facette": "delivery.time",
+      "hinzufuegen": [
+        "synchron"
+      ],
+      "begruendung": "Nachtrag Teil A: Läuft gemeinsam im Raum oder in der Videokonferenz; delivery.place ist gesetzt, die Zeit fehlte. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN004",
+      "kennung": "lernprodukt-galerie",
+      "facette": "delivery.time",
+      "hinzufuegen": [
+        "synchron"
+      ],
+      "begruendung": "Nachtrag Teil A: Läuft gemeinsam im Raum oder in der Videokonferenz; delivery.place ist gesetzt, die Zeit fehlte. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN005",
+      "kennung": "numbered-heads-together",
+      "facette": "delivery.time",
+      "hinzufuegen": [
+        "synchron"
+      ],
+      "begruendung": "Nachtrag Teil A: Läuft gemeinsam im Raum oder in der Videokonferenz; delivery.place ist gesetzt, die Zeit fehlte. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN006",
+      "kennung": "rosenshine-daily-review",
+      "facette": "delivery.time",
+      "hinzufuegen": [
+        "synchron"
+      ],
+      "begruendung": "Nachtrag Teil A: Läuft gemeinsam im Raum oder in der Videokonferenz; delivery.place ist gesetzt, die Zeit fehlte. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN007",
+      "kennung": "cognitive-apprenticeship",
+      "facette": "task.demand_level",
+      "hinzufuegen": [
+        "afb2",
+        "afb3"
+      ],
+      "begruendung": "Nachtrag Teil A: Modellieren bis Exploration, endet im Transfer. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN008",
+      "kennung": "flipped",
+      "facette": "task.demand_level",
+      "hinzufuegen": [
+        "afb1",
+        "afb2"
+      ],
+      "begruendung": "Nachtrag Teil A: Ersterwerb vorab, Anwendung in Präsenz. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN009",
+      "kennung": "gradual-release",
+      "facette": "task.demand_level",
+      "hinzufuegen": [
+        "afb1",
+        "afb2"
+      ],
+      "begruendung": "Nachtrag Teil A: Vom Nachvollzug zur selbstständigen Anwendung. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN010",
+      "kennung": "kooperatives-skript",
+      "facette": "task.demand_level",
+      "hinzufuegen": [
+        "afb1",
+        "afb2"
+      ],
+      "begruendung": "Nachtrag Teil A: Zusammenfassen und Erläutern eines Textes. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN011",
+      "kennung": "mastery-learning-bloom",
+      "facette": "task.demand_level",
+      "hinzufuegen": [
+        "afb1",
+        "afb2"
+      ],
+      "begruendung": "Nachtrag Teil A: Lernziele mit Diagnose und Korrektur. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN012",
+      "kennung": "microlearning-spaced",
+      "facette": "task.demand_level",
+      "hinzufuegen": [
+        "afb1"
+      ],
+      "begruendung": "Nachtrag Teil A: Abruf kurzer Einheiten. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN013",
+      "kennung": "numbered-heads-together",
+      "facette": "task.demand_level",
+      "hinzufuegen": [
+        "afb1",
+        "afb2"
+      ],
+      "begruendung": "Nachtrag Teil A: Gemeinsame Antwort auf Fragen. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN014",
+      "kennung": "rosenshine-daily-review",
+      "facette": "task.demand_level",
+      "hinzufuegen": [
+        "afb1"
+      ],
+      "begruendung": "Nachtrag Teil A: Abruf von Vorwissen. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN015",
+      "kennung": "station-rotation-blended",
+      "facette": "task.demand_level",
+      "hinzufuegen": [
+        "afb1",
+        "afb2"
+      ],
+      "begruendung": "Nachtrag Teil A: Instruktion, Übung, Anwendung. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN016",
+      "kennung": "cognitive-apprenticeship",
+      "facette": "feedback.source",
+      "hinzufuegen": [
+        "fb-lehrkraft"
+      ],
+      "begruendung": "Nachtrag Teil A: Coaching bzw. Kontrolle durch die Lehrkraft ist Teil der Methode. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN017",
+      "kennung": "gradual-release",
+      "facette": "feedback.source",
+      "hinzufuegen": [
+        "fb-lehrkraft"
+      ],
+      "begruendung": "Nachtrag Teil A: Coaching bzw. Kontrolle durch die Lehrkraft ist Teil der Methode. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN018",
+      "kennung": "rosenshine-daily-review",
+      "facette": "feedback.source",
+      "hinzufuegen": [
+        "fb-lehrkraft"
+      ],
+      "begruendung": "Nachtrag Teil A: Coaching bzw. Kontrolle durch die Lehrkraft ist Teil der Methode. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN019",
+      "kennung": "erfindungsaufgabe",
+      "facette": "feedback.source",
+      "hinzufuegen": [
+        "fb-lehrkraft"
+      ],
+      "begruendung": "Nachtrag Teil A: Die Rückmeldung kommt mit der anschließenden Instruktion (feedback.timing verzögert ist gesetzt). (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN020",
+      "kennung": "fuenf-finger-feedback",
+      "facette": "feedback.source",
+      "hinzufuegen": [
+        "peer"
+      ],
+      "begruendung": "Nachtrag Teil A: Lernende geben einander und der Lehrkraft Rückmeldung. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN021",
+      "kennung": "aesthetische-forschung",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN022",
+      "kennung": "ampelabfrage",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN023",
+      "kennung": "ampelspiel",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN024",
+      "kennung": "analogiebildung",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN025",
+      "kennung": "analogiebildung",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN026",
+      "kennung": "argumentationsmap",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN027",
+      "kennung": "argumentationsmap",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN028",
+      "kennung": "autogrammjagd",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN029",
+      "kennung": "autogrammjagd",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN030",
+      "kennung": "belehrbarer-ki-agent",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN031",
+      "kennung": "beobachtungsbogen",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "prozessebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Strategie“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN032",
+      "kennung": "black-box-experiment",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN033",
+      "kennung": "blitzlicht",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "selbstregulationsebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Lernstand“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN034",
+      "kennung": "blitzlicht",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN035",
+      "kennung": "brain-dump",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN036",
+      "kennung": "buddy-book",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN037",
+      "kennung": "buddy-book",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN038",
+      "kennung": "buddy-book",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN039",
+      "kennung": "case-based-learning",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN040",
+      "kennung": "case-based-learning",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN041",
+      "kennung": "case-based-learning",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN042",
+      "kennung": "cocktail-party",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN043",
+      "kennung": "cognitive-apprenticeship",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "mikro"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Coaching, Scaffolding und Fading passen die Unterstützung laufend an",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN044",
+      "kennung": "concept-cartoon",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN045",
+      "kennung": "concept-mapping",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN046",
+      "kennung": "cool-down-auswertung",
+      "facette": "feedback.information",
+      "hinzufuegen": [
+        "fb-elaboriert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Rückmeldung zu Belastung, Gelungenem und nächste“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN047",
+      "kennung": "darstellungswechsel",
+      "facette": "feedback.information",
+      "hinzufuegen": [
+        "fb-kcr"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Lösungen vergleich“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN048",
+      "kennung": "darstellungswechsel",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN049",
+      "kennung": "design-thinking",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN050",
+      "kennung": "digitale-messwerterfassung",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN051",
+      "kennung": "dilemmadiskussion",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN052",
+      "kennung": "e-portfolio-kurs",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN053",
+      "kennung": "eduscrum",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN054",
+      "kennung": "eduscrum",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar",
+        "verzoegert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): laufende Abstimmung im Ablauf und Auswertung am Ende",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN055",
+      "kennung": "eduscrum",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN056",
+      "kennung": "elevator-pitch",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN057",
+      "kennung": "experiment",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN058",
+      "kennung": "experteninterview",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN059",
+      "kennung": "fallstudie",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN060",
+      "kennung": "fallstudie",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN061",
+      "kennung": "flipped",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN062",
+      "kennung": "flipped",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN063",
+      "kennung": "forumtheater",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN064",
+      "kennung": "fragenzirkel",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN065",
+      "kennung": "fragenzirkel",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN066",
+      "kennung": "fragenzirkel",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN067",
+      "kennung": "freiarbeit",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN068",
+      "kennung": "freiarbeit",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "selbstregulationsebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Lernprozess“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN069",
+      "kennung": "freiarbeit",
+      "facette": "feedback.information",
+      "hinzufuegen": [
+        "fb-elaboriert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „berät“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN070",
+      "kennung": "freiday-genius-hour",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "verzoegert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung nach Abgabe, Meilenstein oder am Ende der Einheit",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN071",
+      "kennung": "freiday-genius-hour",
+      "facette": "feedback.information",
+      "hinzufuegen": [
+        "fb-elaboriert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Coaching“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN072",
+      "kennung": "freie-internetrecherche",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN073",
+      "kennung": "freies-stoebern-leseecke",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN074",
+      "kennung": "freinet-druckerei",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN075",
+      "kennung": "freispiel-primar",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN076",
+      "kennung": "freispiel-primar",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN077",
+      "kennung": "fuenf-e-zyklus",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN078",
+      "kennung": "fuenf-e-zyklus",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN079",
+      "kennung": "fuenf-finger-feedback",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN080",
+      "kennung": "fuenf-finger-feedback",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN081",
+      "kennung": "gerichtssimulation",
+      "facette": "feedback.information",
+      "hinzufuegen": [
+        "fb-elaboriert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „berät“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN082",
+      "kennung": "gerichtssimulation",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN083",
+      "kennung": "gestaltungsaufgabe-gruppen",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN084",
+      "kennung": "gestaltungsaufgabe-gruppen",
+      "facette": "feedback.information",
+      "hinzufuegen": [
+        "fb-elaboriert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „berät“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN085",
+      "kennung": "godly-play",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN086",
+      "kennung": "gradual-release",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "mikro"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Verantwortung wird schrittweise übergeben, Unterstützung nach Bedarf zurückgenommen",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN087",
+      "kennung": "gradual-release",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN088",
+      "kennung": "gruppen-karussell",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN089",
+      "kennung": "gruppenpuzzle",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN090",
+      "kennung": "heimexperiment",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN091",
+      "kennung": "juniorfirma-schuelerfirma",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN092",
+      "kennung": "juniorfirma-schuelerfirma",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "verzoegert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung nach Abgabe, Meilenstein oder am Ende der Einheit",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN093",
+      "kennung": "kanban-lernboard",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN094",
+      "kennung": "kanban-lernboard",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN095",
+      "kennung": "karikatur-bildanalyse",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN096",
+      "kennung": "klanggeschichte",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN097",
+      "kennung": "klassen-glossar",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN098",
+      "kennung": "klassen-glossar",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN099",
+      "kennung": "klassenmusizieren",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN100",
+      "kennung": "klassenspaziergang",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN101",
+      "kennung": "kofferpacken",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN102",
+      "kennung": "kompetenzraster-checkliste",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN103",
+      "kennung": "kompetenzraster-checkliste",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "selbstregulationsebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Ich-kann“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN104",
+      "kennung": "kompetenzraster-diagnose",
+      "facette": "feedback.information",
+      "hinzufuegen": [
+        "fb-kcr"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Mit Lösung“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN105",
+      "kennung": "kooperatives-skript",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN106",
+      "kennung": "kooperatives-skript",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN107",
+      "kennung": "kooperatives-skript",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "aufgabenebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „korrigier“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN108",
+      "kennung": "kreatives-schreiben",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN109",
+      "kennung": "kriteriengeleitete-beobachtung",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN110",
+      "kennung": "kugellager",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN111",
+      "kennung": "kwl-methode",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "verzoegert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung nach Abgabe, Meilenstein oder am Ende der Einheit",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN112",
+      "kennung": "kwl-methode",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "aufgabenebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „korrigier“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN113",
+      "kennung": "laborfuehrerschein",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN114",
+      "kennung": "lehrgespraech",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN115",
+      "kennung": "lern-bingo",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN116",
+      "kennung": "lernbuero",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN117",
+      "kennung": "lernbuero",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "selbstregulationsebene",
+        "aufgabenebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Wochenziel“, „Selbsttest“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN118",
+      "kennung": "lernbuero",
+      "facette": "feedback.information",
+      "hinzufuegen": [
+        "fb-elaboriert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Beratung“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN119",
+      "kennung": "lernen-durch-lehren",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN120",
+      "kennung": "lernpodcast-hoeren",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN121",
+      "kennung": "lernprodukt-galerie",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN122",
+      "kennung": "lernprodukt-galerie",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN123",
+      "kennung": "lernprodukt-galerie",
+      "facette": "feedback.information",
+      "hinzufuegen": [
+        "fb-elaboriert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „kriteriengeleiteten Feedback“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN124",
+      "kennung": "lernspiel",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-sozial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Vergleich in Wettbewerb oder Rangfolge",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN125",
+      "kennung": "lerntagebuch",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "verzoegert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung nach Abgabe, Meilenstein oder am Ende der Einheit",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN126",
+      "kennung": "lerntagebuch",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "selbstregulationsebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Lernplanung“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN127",
+      "kennung": "lerntempo-duett",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN128",
+      "kennung": "lerntheke",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "selbstregulationsebene",
+        "aufgabenebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Selbsteinsch“, „Selbstkontrolle“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN129",
+      "kennung": "literaturkreis",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN130",
+      "kennung": "live-abstimmung",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN131",
+      "kennung": "makerspace-tueftelwerkstatt",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN132",
+      "kennung": "makerspace-tueftelwerkstatt",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "selbstregulationsebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Lernprozess“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN133",
+      "kennung": "mastery-learning-bloom",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "makro"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): nach dem Diagnosetest Korrektiv- oder Vertiefungsschleifen je Lernstand",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN134",
+      "kennung": "mastery-learning-bloom",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN135",
+      "kennung": "mastery-learning-bloom",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "aufgabenebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Diagnose-Test“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN136",
+      "kennung": "mathekonferenz",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN137",
+      "kennung": "mathekonferenz",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN138",
+      "kennung": "messreihe-auswertung",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN139",
+      "kennung": "messreihe-auswertung",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN140",
+      "kennung": "microlearning-spaced",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN141",
+      "kennung": "mind-mapping",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN142",
+      "kennung": "modellbildung",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN143",
+      "kennung": "modellbildung",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN144",
+      "kennung": "museumsgang",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN145",
+      "kennung": "numbered-heads-together",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN146",
+      "kennung": "one-minute-paper",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN147",
+      "kennung": "pair-programming",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN148",
+      "kennung": "pair-programming",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN149",
+      "kennung": "partnerpuzzle",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN150",
+      "kennung": "partnerpuzzle",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN151",
+      "kennung": "pecha-kucha",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN152",
+      "kennung": "pecha-kucha",
+      "facette": "feedback.information",
+      "hinzufuegen": [
+        "fb-elaboriert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „kriteriengeleitetes Peer-Feedback“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN153",
+      "kennung": "peer-instruction",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN154",
+      "kennung": "peer-tutoring",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN155",
+      "kennung": "planspiel",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN156",
+      "kennung": "podcast-produktion",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "verzoegert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung nach Abgabe, Meilenstein oder am Ende der Einheit",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN157",
+      "kennung": "pro-contra-debatte",
+      "facette": "feedback.information",
+      "hinzufuegen": [
+        "fb-elaboriert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „kriteriengeleitetes Feedback“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN158",
+      "kennung": "problemorientiertes-lernen",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN159",
+      "kennung": "projektmethode",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar",
+        "verzoegert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): laufende Abstimmung im Ablauf und Auswertung am Ende",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN160",
+      "kennung": "projektmethode",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "prozessebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Prozess auswerten“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN161",
+      "kennung": "punktabfrage",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN162",
+      "kennung": "quellenkritik-faktencheck",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN163",
+      "kennung": "reflexionsprompt",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN164",
+      "kennung": "reflexionsprompt",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "prozessebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „strategie“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN165",
+      "kennung": "rollenspiel",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN166",
+      "kennung": "rosenshine-daily-review",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN167",
+      "kennung": "rosenshine-daily-review",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN168",
+      "kennung": "schreibkonferenz",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN169",
+      "kennung": "schreibkonferenz",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN170",
+      "kennung": "schuelercoaching",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN171",
+      "kennung": "schuelerlabor-frei",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN172",
+      "kennung": "schuelerlabor-frei",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN173",
+      "kennung": "sechs-denkhuete",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN174",
+      "kennung": "serious-game",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN175",
+      "kennung": "service-learning",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-individuell"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Vergleich mit dem eigenen früheren Stand",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN176",
+      "kennung": "siebensprung-pbl",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN177",
+      "kennung": "siebensprung-pbl",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "verzoegert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung nach Abgabe, Meilenstein oder am Ende der Einheit",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN178",
+      "kennung": "siebensprung-pbl",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN179",
+      "kennung": "simulation-globale",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN180",
+      "kennung": "simulation-globale",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN181",
+      "kennung": "simulation-globale",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN182",
+      "kennung": "sketchnotes",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN183",
+      "kennung": "sos-modell",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN184",
+      "kennung": "sos-modell",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN185",
+      "kennung": "soziometrie-aufstellung",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN186",
+      "kennung": "spielform-zielspiel",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN187",
+      "kennung": "sq3r-lesemethode",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN188",
+      "kennung": "station-rotation-blended",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "makro",
+        "mikro"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): leistungshomogene Teams mit bedarfsgerechter Instruktion; adaptives digitales Üben",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN189",
+      "kennung": "station-rotation-blended",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN190",
+      "kennung": "station-rotation-blended",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN191",
+      "kennung": "stationenlernen",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN192",
+      "kennung": "stationenlernen",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "aufgabenebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „Selbstkontrolle“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN193",
+      "kennung": "stop-motion-erklaerfilm",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN194",
+      "kennung": "strukturierte-gruppenreflexion",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN195",
+      "kennung": "strukturierte-kontroverse",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN196",
+      "kennung": "strukturlegetechnik",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN197",
+      "kennung": "switch-rollentausch",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN198",
+      "kennung": "switch-rollentausch",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN199",
+      "kennung": "swot-analyse",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN200",
+      "kennung": "swot-analyse",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN201",
+      "kennung": "szenario-technik",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN202",
+      "kennung": "szenische-interpretation",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN203",
+      "kennung": "team-based-learning",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN204",
+      "kennung": "team-based-learning",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN205",
+      "kennung": "teil-ganz-ueben",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN206",
+      "kennung": "text-exzerpieren",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN207",
+      "kennung": "text-exzerpieren",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN208",
+      "kennung": "training-sozialer-fertigkeiten",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN209",
+      "kennung": "unangeleitete-gruppenarbeit",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN210",
+      "kennung": "unangeleitete-gruppenarbeit",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN211",
+      "kennung": "vbe",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN212",
+      "kennung": "versuchsplanung",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN213",
+      "kennung": "versuchsplanung",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN214",
+      "kennung": "versuchsplanung",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN215",
+      "kennung": "versuchsprotokoll",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN216",
+      "kennung": "vier-ecken-methode",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN217",
+      "kennung": "vorhersage-aufgabe",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN218",
+      "kennung": "vortrag-prompts",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN219",
+      "kennung": "votum-ei",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN220",
+      "kennung": "votum-ei",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN221",
+      "kennung": "walt-disney-methode",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN222",
+      "kennung": "werkstattunterricht",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN223",
+      "kennung": "werkstattunterricht",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN224",
+      "kennung": "wirbelgruppe",
+      "facette": "feedback.timing",
+      "hinzufuegen": [
+        "unmittelbar"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Rückmeldung in derselben Arbeitssituation",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN225",
+      "kennung": "wirbelgruppe",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN226",
+      "kennung": "wochenplanarbeit",
+      "facette": "feedback.level",
+      "hinzufuegen": [
+        "aufgabenebene"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „selbst kontrollieren“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN227",
+      "kennung": "wochenplanarbeit",
+      "facette": "feedback.information",
+      "hinzufuegen": [
+        "fb-elaboriert"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Text nennt „berät“",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN228",
+      "kennung": "woerterwiese",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN229",
+      "kennung": "woerterwiese",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN230",
+      "kennung": "wortwolke",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN231",
+      "kennung": "zickzack-dialog",
+      "facette": "differentiation.mode",
+      "hinzufuegen": [
+        "uniform"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN232",
+      "kennung": "zickzack-dialog",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
+    },
+    {
+      "id": "K41-FN233",
+      "kennung": "zielscheiben-feedback",
+      "facette": "assessment.norm",
+      "hinzufuegen": [
+        "bn-kriterial"
+      ],
+      "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium",
+      "freigegeben": "2026-12-10",
+      "fmt3_abweichung": null
     }
   ]
 }

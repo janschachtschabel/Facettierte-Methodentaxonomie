@@ -44,7 +44,8 @@
   },
   "adaptivitaet": [
     "diff-inhalt",
-    "diff-prozess"
+    "diff-prozess",
+    "uniform"
   ],
   "interaktion": [
     "kleingruppe-kooperativ",
@@ -56,7 +57,8 @@
   ],
   "raumzeit": [
     "praesenz",
-    "distanz"
+    "distanz",
+    "synchron"
   ],
   "rolle": [
     "moderator",
@@ -65,7 +67,9 @@
   ],
   "feedback": [
     "peer",
-    "formativ"
+    "formativ",
+    "unmittelbar",
+    "bn-kriterial"
   ],
   "aufgabe": [
     "konzepte",

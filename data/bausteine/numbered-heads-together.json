@@ -41,7 +41,8 @@
     "sozial": "lehrkraft"
   },
   "adaptivitaet": [
-    "diff-prozess"
+    "diff-prozess",
+    "uniform"
   ],
   "interaktion": [
     "kleingruppe-kooperativ",
@@ -51,7 +52,8 @@
     "symbolisch"
   ],
   "raumzeit": [
-    "praesenz"
+    "praesenz",
+    "synchron"
   ],
   "rolle": [
     "moderator",
@@ -64,7 +66,9 @@
   "aufgabe": [
     "konzepte",
     "fakten",
-    "prozeduren"
+    "prozeduren",
+    "afb1",
+    "afb2"
   ],
   "sequenz": [
     "geblockt",

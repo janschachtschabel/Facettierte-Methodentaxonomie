@@ -519,6 +519,47 @@
       "stand": "vorschlag",
       "review": "unreviewed",
       "quelle": "fmt3:typisierung_3.2.9"
+    },
+    {
+      "facette": "delivery.time",
+      "wert": "synchron",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN006",
+      "kraft": "hart"
+    },
+    {
+      "facette": "task.demand_level",
+      "wert": "afb1",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN014"
+    },
+    {
+      "facette": "feedback.source",
+      "wert": "fb-lehrkraft",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN018"
+    },
+    {
+      "facette": "differentiation.mode",
+      "wert": "uniform",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN166"
+    },
+    {
+      "facette": "assessment.norm",
+      "wert": "bn-kriterial",
+      "rolle": "angebot",
+      "stand": "aktiv",
+      "review": "freigegeben",
+      "quelle": "freigabe:K41-FN167"
     }
   ],
   "komposition": {
@@ -847,6 +888,56 @@
         ],
         "freigegeben": "2026-12-08",
         "begruendung": "3–5 Kernfragen werden still schriftlich oder auf Mini-Whiteboards beantwortet und abgeglichen; „Fehlerquellen direkt klären“ ist Teil der Methode, die Antworten der ganzen Klasse sind sichtbar. Einsatzposition ist bereits Einstieg."
+      },
+      {
+        "id": "K41-FN006",
+        "facette": "delivery.time",
+        "vorher": [],
+        "nachher": [
+          "synchron"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil A: Läuft gemeinsam im Raum oder in der Videokonferenz; delivery.place ist gesetzt, die Zeit fehlte. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+      },
+      {
+        "id": "K41-FN014",
+        "facette": "task.demand_level",
+        "vorher": [],
+        "nachher": [
+          "afb1"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil A: Abruf von Vorwissen. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+      },
+      {
+        "id": "K41-FN018",
+        "facette": "feedback.source",
+        "vorher": [],
+        "nachher": [
+          "fb-lehrkraft"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil A: Coaching bzw. Kontrolle durch die Lehrkraft ist Teil der Methode. (Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md)"
+      },
+      {
+        "id": "K41-FN166",
+        "facette": "differentiation.mode",
+        "vorher": [],
+        "nachher": [
+          "uniform"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): gleiches Angebot für alle; keine vorab zugeteilten Varianten genannt"
+      },
+      {
+        "id": "K41-FN167",
+        "facette": "assessment.norm",
+        "vorher": [],
+        "nachher": [
+          "bn-kriterial"
+        ],
+        "freigegeben": "2026-12-10",
+        "begruendung": "Nachtrag Teil B (Kodierrunde 2026-12-10, Datenvorschlag docs/datenpflege/2026-12-10-facetten-datenvorschlag.md): Normalfall: Vergleich mit einem sachlichen Kriterium"
       }
     ]
   }
