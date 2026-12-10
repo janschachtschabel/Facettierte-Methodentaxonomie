@@ -7,7 +7,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { vi } from 'vitest';
 import { createMatcher, createSearch, createValidator, type CatalogBundle, type FmtData } from '@fmt/core';
 import { PlannerPage } from '../src/pages/PlannerPage.js';
-import { ACTIVE_PLANNER_DRAFT_KEY, DIFF_HANDOFF_KEY } from '../src/planner/scenarioStorage.js';
+import { ACTIVE_PLANNER_DRAFT_KEY, DIFF_HANDOFF_KEY, SAVED_SCENARIOS_KEY } from '../src/planner/scenarioStorage.js';
 import { createChainPreset } from './kettenVorlage.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', '..');
@@ -116,10 +116,109 @@ describe('Baukasten-Stand bleibt erhalten', () => {
     expect(JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!).schritt).toBe(3);
   });
 
-  it('Übergabe aus der Matrix bleibt vorrangig', () => {
-    entwurf({ schritt: 2 });
-    window.sessionStorage.setItem(DIFF_HANDOFF_KEY, JSON.stringify({ returnToStep3: true }));
+  it('Übergabe aus der Matrix bleibt vorrangig: ihre Teilgruppen gelten, nicht die des Entwurfs', () => {
+    const gruppe = (id: string, label: string) => ({ id, label, profile: label, focus: 'basis', active: true, matrixValues: {} });
+    entwurf({ schritt: 2, groups: [gruppe('entwurf_a', 'Gruppe aus dem Entwurf')] });
+    window.sessionStorage.setItem(
+      DIFF_HANDOFF_KEY,
+      JSON.stringify({ returnToStep3: true, groups: [{ id: 'matrix_b', label: 'Gruppe aus der Matrix', matrixValues: {} }] })
+    );
     zeige();
     expect(station(3).getAttribute('aria-current')).toBe('step');
+    const gruppen = (JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!).groups as Array<{ label: string }>).map((g) => g.label);
+    expect(gruppen).toEqual(['Gruppe aus der Matrix']);
+    // Der übrige Stand kommt aus dem Entwurf.
+    fireEvent.click(station(1));
+    expect(textfeld().value).toBe('Physik Dichte');
+  });
+
+  it('Ein Beispiel ersetzt den Entwurf und bleibt auch nach erneutem Zeichnen', () => {
+    entwurf({ schritt: 2 });
+    const ansicht = zeige();
+    const phasenEntwurf = station(2).textContent;
+    fireEvent.click(station(1));
+    fireEvent.click(screen.getByRole('button', { name: 'Mathe · Bruchrechnen (90 min)' }));
+    const text = textfeld().value;
+    expect(text).not.toBe('Physik Dichte');
+    const phasenBeispiel = station(2).textContent;
+    expect(phasenBeispiel).not.toBe(phasenEntwurf);
+    ansicht.rerender(
+      <MemoryRouter initialEntries={['/']}>
+        <PlannerPage />
+      </MemoryRouter>
+    );
+    expect(textfeld().value).toBe(text);
+    expect(station(2).textContent).toBe(phasenBeispiel);
+    expect(JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!).scenarioText).toBe(text);
+  });
+
+  it('Ein geladenes Szenario übernimmt nicht die Anfrage des alten Entwurfs', () => {
+    entwurf({ schritt: 2, anfrage: { text: 'alt', raum: 'turnhalle' } });
+    zeige();
+    expect(JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!).anfrage).toBeDefined();
+    cleanup();
+    const szenario = {
+      id: 'sc_1',
+      savedAt: '2026-12-01T10:00:00.000Z',
+      title: 'Gespeichertes Szenario',
+      fach: 'Biologie',
+      thema: 'Zelle',
+      hinweise: '',
+      scenarioText: 'Biologie Zelle',
+      arrangement: createChainPreset('konzeptaufbau', BUNDLE),
+      groups: [],
+      aiDiffByStep: {},
+      oerByStep: {},
+      elaboration: null
+    };
+    window.localStorage.setItem(SAVED_SCENARIOS_KEY, JSON.stringify([szenario]));
+    zeige();
+    fireEvent.click(screen.getByRole('button', { name: 'Gespeichert (1)' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Laden' }));
+    const gespeichert = JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!);
+    expect(gespeichert.scenarioText).toBe('Biologie Zelle');
+    expect(gespeichert.anfrage).toBeUndefined();
+  });
+});
+
+describe('Neu beginnen', () => {
+  const oeffneMehr = () => fireEvent.click(screen.getByText('Mehr', { selector: 'summary' }));
+
+  it('leert den Baukasten und den Entwurf; gespeicherte Szenarien bleiben', () => {
+    window.localStorage.setItem(SAVED_SCENARIOS_KEY, '[]');
+    const vorher = window.localStorage.getItem(SAVED_SCENARIOS_KEY);
+    entwurf({ schritt: 3, anfrage: { text: 'alt', raum: 'turnhalle' } });
+    const erst = zeige();
+    expect(station(3).getAttribute('aria-current')).toBe('step');
+    oeffneMehr();
+    fireEvent.click(screen.getByRole('button', { name: 'Neu beginnen' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Ja, alles leeren' }));
+
+    expect(station(1).getAttribute('aria-current')).toBe('step');
+    expect(textfeld().value).toBe('');
+    expect(station(2).textContent).not.toMatch(/\d+ Phasen/);
+    expect(screen.getByRole('status').textContent).toContain('Neu begonnen');
+    // Der alte Entwurf ist weg; der neue ist leer.
+    const neu = JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY) || '{}');
+    expect(neu.scenarioText || '').toBe('');
+    expect(neu.anfrage).toBeUndefined();
+    expect(neu.schritt ?? 1).toBe(1);
+    expect(window.localStorage.getItem(SAVED_SCENARIOS_KEY)).toBe(vorher);
+
+    erst.unmount();
+    zeige();
+    expect(station(1).getAttribute('aria-current')).toBe('step');
+    expect(textfeld().value).toBe('');
+  });
+
+  it('Abbrechen lässt alles, wie es ist', () => {
+    entwurf({ schritt: 2 });
+    zeige();
+    oeffneMehr();
+    fireEvent.click(screen.getByRole('button', { name: 'Neu beginnen' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Abbrechen' }));
+    expect(screen.getByRole('button', { name: 'Neu beginnen' })).toBeTruthy();
+    expect(station(2).getAttribute('aria-current')).toBe('step');
+    expect(JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!).scenarioText).toBe('Physik Dichte');
   });
 });

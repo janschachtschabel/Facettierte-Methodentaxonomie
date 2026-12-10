@@ -539,6 +539,19 @@ html.bk-aktiv {
   width: 100%;
   border-color: transparent;
 }
+/* Rückfrage zu „Neu beginnen“: im Menü selbst, ohne Dialogfenster. */
+.bk-mehr-frage {
+  display: grid;
+  gap: var(--s1);
+  padding-top: var(--s2);
+  border-top: 1px solid var(--rule);
+}
+.bk-mehr-frage p {
+  margin: 0;
+  max-width: 260px;
+  font-size: 13.5px;
+  line-height: 1.4;
+}
 
 .bk-meldung {
   margin-top: var(--s3);

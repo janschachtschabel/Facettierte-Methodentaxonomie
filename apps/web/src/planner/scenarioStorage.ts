@@ -47,6 +47,17 @@ export function saveActivePlannerDraft(draft: ActivePlannerDraft): void {
   }
 }
 
+/** Löscht den laufenden Entwurf dieser Sitzung („Neu beginnen“); gespeicherte Szenarien bleiben. */
+export function clearActivePlannerDraft(): void {
+  try {
+    if (typeof window !== 'undefined' && window.sessionStorage) {
+      window.sessionStorage.removeItem(ACTIVE_PLANNER_DRAFT_KEY);
+    }
+  } catch {
+    // ignore storage errors
+  }
+}
+
 export function loadActivePlannerDraft(): ActivePlannerDraft | null {
   try {
     if (typeof window === 'undefined' || !window.sessionStorage) return null;

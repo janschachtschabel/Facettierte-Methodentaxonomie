@@ -121,6 +121,7 @@ import {
   DIFF_HANDOFF_KEY,
   exportScenarioProjectJson,
   importScenarioProjectJson,
+  clearActivePlannerDraft,
   loadActivePlannerDraft,
   loadSavedScenarios,
   ohneGesperrteMerkmale,
@@ -216,7 +217,25 @@ function mitKontext<K extends keyof NonNullable<Arrangement['kontext']>>(
   return next;
 }
 
+/**
+ * Der Baukasten. „Neu beginnen“ löscht den Entwurf dieser Sitzung und baut den Baukasten neu auf: So steht jeder
+ * Wert wieder auf seinem Anfang, ohne dass eine Liste von Rücksetzern vollständig sein muss.
+ */
 export function PlannerPage() {
+  const [lauf, setLauf] = useState(0);
+  return (
+    <PlannerBaukasten
+      key={lauf}
+      neuBegonnen={lauf > 0}
+      onNeuBeginnen={() => {
+        clearActivePlannerDraft();
+        setLauf((n) => n + 1);
+      }}
+    />
+  );
+}
+
+function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean; onNeuBeginnen: () => void }) {
   const {
     bundle,
     meta,
@@ -362,7 +381,16 @@ export function PlannerPage() {
   const [showSavedDrawer, setShowSavedDrawer] = useState(false);
   const [showJsonImport, setShowJsonImport] = useState(false);
   const [jsonImportDraft, setJsonImportDraft] = useState('');
-  const [saveNotice, setSaveNotice] = useState<string | null>(null);
+  const [saveNotice, setSaveNotice] = useState<string | null>(() =>
+    neuBegonnen ? 'Neu begonnen. Deine gespeicherten Szenarien bleiben erhalten.' : null
+  );
+  useEffect(() => {
+    if (!neuBegonnen) return;
+    const t = setTimeout(() => setSaveNotice(null), 4000);
+    return () => clearTimeout(t);
+  }, []);
+  // „Neu beginnen“ fragt im Menü nach, bevor der Entwurf gelöscht wird.
+  const [neuFrage, setNeuFrage] = useState(false);
   // FMT 3.0 in step 1: nothing preselected; a jump from a question of step 2 targets one field.
   const [suchkernWerte, setSuchkernWerte] = useState<SuchkernSchritt1Werte>({ handlung: '', handlung2: '', pruef: {} });
   // M1 (Musterszenarien 2026-12-03): methods whose learning action fits (FMT 3.0) come first in each step of the flow.
@@ -1483,6 +1511,8 @@ export function PlannerPage() {
     if (p.thematicRows !== undefined) setThematicRows(p.thematicRows);
     if (p.elaboration !== undefined) setElaboration(p.elaboration);
     setMatchResult(null);
+    // Die Anfrage eines früheren Entwurfs gehört nicht zum geladenen Szenario.
+    setEntwurfAnfrage(undefined);
     clearErgaenzungen();
     setActiveSavedId(savedId);
     setShowSavedDrawer(false);
@@ -2238,6 +2268,21 @@ export function PlannerPage() {
                 <button type="button" className="bk-btn bk-btn--klein" onClick={() => setLlmSettingsOpen(true)}>
                   {userLlmActive ? `KI (${byok.model || byok.provider})` : 'KI verbinden'}
                 </button>
+                {neuFrage ? (
+                  <div className="bk-mehr-frage" role="group" aria-label="Neu beginnen bestätigen">
+                    <p>Wirklich neu beginnen? Text, Ablauf und Teilgruppen werden geleert. Gespeicherte Szenarien bleiben.</p>
+                    <button type="button" className="bk-btn bk-btn--klein" onClick={onNeuBeginnen}>
+                      Ja, alles leeren
+                    </button>
+                    <button type="button" className="bk-btn bk-btn--klein" autoFocus onClick={() => setNeuFrage(false)}>
+                      Abbrechen
+                    </button>
+                  </div>
+                ) : (
+                  <button type="button" className="bk-btn bk-btn--klein" onClick={() => setNeuFrage(true)}>
+                    Neu beginnen
+                  </button>
+                )}
               </div>
             </details>
             <input
