@@ -74,6 +74,8 @@ export interface Komposition31Daten {
   faehigkeiten: Iterable<string>;
   /** Kennungen aus vokabulare/legacy_learning_functions_3.0.json */
   lernfunktionen: Iterable<string>;
+  /** IDs des Facettenregisters (data/fmt4/facetten.json) für `kontext.facette` im Planungsauftrag; ohne Liste gilt die Form `bereich.name`. */
+  facetten?: Iterable<string>;
 }
 export interface Komposition31 {
   pruefePlan(plan: Plan31, katalog: Katalog31): Ergebnis31;

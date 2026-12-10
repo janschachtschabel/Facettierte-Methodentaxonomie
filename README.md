@@ -1,6 +1,6 @@
 # Facettierte Methodentaxonomie (FMT) – Methodendatenbank, Web-App, REST-API & MCP-Server
 
-Eine offene, maschinenlesbare **Datenbank für 307 Unterrichtsmethoden und 4 Hilfen** im deutschsprachigen Bildungsraum auf Basis der **Facettierten Methodentaxonomie (FMT)** – für Lehrkräfte, Didaktiker:innen und KI-Agents.
+Eine offene, maschinenlesbare **Datenbank für 340 Unterrichtsmethoden und 5 Hilfen** im deutschsprachigen Bildungsraum auf Basis der **Facettierten Methodentaxonomie (FMT)** – für Lehrkräfte, Didaktiker:innen und KI-Agents.
 
 - **Autor (Inhalte, Taxonomie & Grafiken):** Jan Schachtschabel
 - **Inhalts- & Datenlizenz:** [CC BY 4.0](LICENSE-CONTENT.md) (`https://creativecommons.org/licenses/by/4.0/`)
@@ -12,17 +12,17 @@ Eine offene, maschinenlesbare **Datenbank für 307 Unterrichtsmethoden und 4 Hil
 ## Funktionsumfang
 
 - **FMT 4.1 (aktueller Stand):** Jede Methode hat ein Profil aus 65 Methodenfacetten, geordnet nach den neun W-Feldern (Lernziele, Lerninhalte, Lernende, Lernbegleitung, Lernumgebung, Zeit, Lehr- und Lernmethode, Medien, Überprüfung); jede Aussage hat eine Aussageart (Bauweise, Beitrag, Bedarf, Eignung, Einordnung) und eine Rolle (Angebot, Bedingung, Hinweis). Neun Szenariofacetten beschreiben die Anfrage. Die Methodensuche nach dem Eingabevertrag ordnet jede Methode in eine Zusageklasse ein (gestützt, gestützt mit Vorbehalt, zu klären, Idee, Konflikt) und nennt offene Punkte und die nächste Rückfrage; Anpassungen für Teilgruppen werden in fester Reihenfolge geprüft. Alle Katalogaussagen sind ungeprüft, bis die Kuration läuft; die App gibt keine Planzusage. Web-App: Methodenseite, Vergleich, Katalog und Systematik nach W-Feldern und Facetten; REST `GET /api/profiles` (kompaktes Profilbündel), `POST /api/search`, MCP `search_methods`. Änderungen: [docs/fmt4/AENDERUNGEN-2.1-bis-4.1.md](docs/fmt4/AENDERUNGEN-2.1-bis-4.1.md).
-- **Methodenkatalog (341 Methoden, 4 Hilfen, 36 SKOS-Vokabulare):** Kuratierte Kernbausteine + breit gestreute Ersterfassungen über alle 12 didaktischen Ansätze, Granularitätsebenen (`R1`–`R4`) und Facetten – jeweils mit Methodenprofil nach W-Feldern, Kurzprofil und 5-Achsen-Steuerungsprofil des Bausteins, Durchführungsschritten, Kernkomponenten, Qualitätsrisiken, Evidenzgrad (mit Geltung & Gegenposition), Piktogramm, Mini-Ablaufgrafik und geprüften freien Quellen.
+- **Methodenkatalog (340 Methoden, 5 Hilfen, 77 SKOS-Vokabulare):** 22 redaktionell kuratierte Kernbausteine + breit gestreute Ersterfassungen über das Ansatzregister (50 Einträge: 28 Ansatzfamilien, 9 Querschnittsprinzipien, 8 Rahmen, 5 Bildungsaufgaben), Granularitätsebenen (`R1`–`R4`) und Facetten – jeweils mit Methodenprofil nach W-Feldern, Kurzprofil und 5-Achsen-Steuerungsprofil des Bausteins, Durchführungsschritten, Kernkomponenten, Qualitätsrisiken, Evidenzgrad (mit Geltung & Gegenposition), Piktogramm, Mini-Ablaufgrafik und geprüften freien Quellen.
 - **Zero-LLM-First (`< 5 ms`, 0 € Betriebskosten):**
   - Facettierte Suche, 5-Stufen-Zuordnung (`lesen()` + `zuordnen()`), 13-Regeln-Validator (`R-00`–`R-12`), Binnendifferenzierungsmatrix (115 Variablen × 172 Maßnahmen), 7 druckfertige Material-Strukturvorlagen und hybride Freitext-Klassifikation (`POST /api/classify`, `POST /api/plan`) laufen **komplett ohne Sprachmodell**.
-  - Optionales statisches deutsches Bildungs-Embedding (**`JanSchachtschabel/m2v-qwen3-4b-256-edu`**, Apache-2.0) direkt in reinem Node.js ohne Python/ONNX nachladbar (`npm run download:m2v`).
+  - Optionales kontextuelles Embedding **`multilingual-e5-small`** (ONNX, MIT) für Textsignale im Baukasten und in der API (`npm run download:e5`, im Docker-Image automatisch nachgeladen). Das ältere statische Model2Vec-Modell (`npm run download:m2v`) wird weiter unterstützt, E5 hat Vorrang.
 - **Ablaufplanung (ungeprüfte Ablaufvorlagen, Regel K9): W-Raster, Bedarf, Teilgruppen, Planungsprofile und Begleitziele:** Jede Angabe einer Methode gehört zu einer von neun W-Fragen und einer von fünf Arten von Aussagen (Bauweise, Beitrag, Bedarf, Eignung, Einordnung). Die Wissensart eines Schritts bindet die Kette, Raum- und Schriftbedarf werden mit den Rahmenbedingungen abgeglichen, und 16 Passungsregeln nennen jede Meldung mit Wirkung und Grundlage (`regelmeldungen`). Ein Merkmal einer Teilgruppe tauscht die Methode nur mit Befund, sonst gibt es eine Hilfe in derselben Methode (`data/teilgruppen.json`). Fünf Planungsprofile (Schule, Berufsschule, Betrieb, Hochschule, Erwachsenenbildung) geben dem Entwurf mit sieben Kernfeldern die Begriffe des Bereichs. Begleitziele (Sprache, soziales Lernen, Selbstregulation) ordnen nur unter gleichwertigen Methoden und schlagen einen kurzen `begleitstrang` vor. Hilfen (`eintragsart: hilfe`) sind nie eine Phase. Grenzen und offene Punkte stehen auf der Systematikseite; Datenpflege nach dem [Kodierleitfaden](docs/datenpflege/2026-11-27-kodierleitfaden-fmt2.md), Stand der Qualitätsfälle im [Abschlussbericht](docs/qualitaet/2026-11-27-fmt2-abschluss.md).
 - **Szenario-Baukasten (5 Schritte) & Exporte:** Live-Zeitband (`TimelineBandSvg`), Didaktische Partitur, IMS-LD-Verlaufsplan, eigener Schritt 3 „Binnendifferenzierung“ (startet mit Standardgruppe + klickbaren Teilgruppen-Chips, UDL-Basis & Zielkonflikten), Live-WLO-OER-Suche (`wwwurl`), druckfertiger PDF-Export (inkl. UDL, Zielkonflikten & isolierten Materialseiten), **1-Seiten-A4-Kurzablauf (Pultvorlage)**, Markdown/LaTeX-Formeln (KaTeX offline), Word/LibreOffice (`.doc`), HTML+JSON-LD, **IMS Common Cartridge (`.imscc`)** und **Moodle-XML**.
 - **Flexible KI-Anbindung (optional):**
   1. **Zero-LLM-Standard:** Server läuft ohne API-Key; API & MCP liefern bei komplexen Aufgaben fertige `llmBriefing`-Pakete für das eigene Enduser-LLM.
   2. **Eigene KI in den App-Einstellungen (`⚙ KI-Einstellungen`):** Endnutzer können direkt im Browser jede OpenAI-kompatible Anbindung eintragen (OpenAI, Google Gemini, Mistral AI, OpenRouter, GWDG Academic Cloud, Groq, **lokales Ollama / LM Studio** oder eigene LiteLLM/vLLM-Endpunkte – inkl. Browser-Direktmodus ohne Weitergabe des Keys an den FMT-Server).
   3. **Optionales Server-LLM per ENV:** Strikt opt-in über `LLM_API_KEY`.
-- **MCP-Server (9 Werkzeuge) & Linked Data:** Remote-MCP (`/mcp` via Streamable HTTP) + lokaler `stdio`-Start mit `describe_vocabulary`, `resolve_terms`, `search_methods`, `get_methods`, `plan_scenario`, `check_plan`, `differentiate_plan` (auch für Einzelmethoden & freie Chat-Entwürfe), `elaborate_plan` und `search_oer`; REST-API ohne Versionsnummer unter `/api` (frühere Pfade `/api/v1`, `/api/v3` und v0.7.0-Aliase antworten weiter), SKOS je Vokabular (`/vocabs/<id>.ttl`), JSON-LD, JSON Schema und `w3id.org/fmt/`-Content-Negotiation.
+- **MCP-Server (9 Werkzeuge) & Linked Data:** Remote-MCP (`/mcp` via Streamable HTTP) + lokaler `stdio`-Start mit `describe_vocabulary`, `resolve_terms`, `search_methods`, `get_methods`, `plan_scenario`, `check_plan`, `differentiate_plan` (auch für Einzelmethoden & freie Chat-Entwürfe), `elaborate_plan` und `search_oer`; REST-API ohne Versionsnummer unter `/api` (frühere Pfade unter `/api/v1` und der Alias `/zuordnung` antworten weiter, die unter `/api/v3` sind beendet und antworten mit `410`), SKOS je Vokabular (`/vocabs/<id>.ttl`), JSON-LD, JSON Schema und `w3id.org/fmt/`-Content-Negotiation.
 
 ---
 
@@ -114,9 +114,9 @@ cp .env.example .env
 docker compose -f docker-compose.build.yml up --build -d
 ```
 
-### 4. Optional: Lokales Model2Vec-Embedding im Docker-Container aktivieren
+### 4. Optional: Älteres Model2Vec-Embedding im Docker-Container aktivieren
 
-Standardmäßig nutzt der Container den 0-MB-Hybridklassifikator (`hybrid-bm25-trigram`). Um zusätzlich das deutsche Bildungs-Embedding `JanSchachtschabel/m2v-qwen3-4b-256-edu` (~255 MB, einmalig ins Volume `fmt-models`) zu aktivieren:
+E5 (Abschnitt 5) ist der empfohlene Weg und hat Vorrang. Ist E5 aus, nutzt der Container den 0-MB-Hybridklassifikator (`hybrid-bm25-trigram`). Um stattdessen das deutsche Bildungs-Embedding `JanSchachtschabel/m2v-qwen3-4b-256-edu` (~255 MB, einmalig ins Volume `fmt-models`) zu aktivieren:
 
 ```bash
 docker compose exec fmt node scripts/download-m2v.mjs
@@ -151,14 +151,14 @@ git clone https://github.com/janschachtschabel/Facettierte-Methodentaxonomie.git
 cd Facettierte-Methodentaxonomie
 
 npm ci
-npm run build      # baut @fmt/core, dist-data/ (345 Einträge: 341 Methoden und 4 Hilfen, 36 SKOS-Vokabulare), @fmt/web und @fmt/server
-npm test           # führt alle 1607 automatisierten Tests aus (Kern 986, Server 274, Web 347)
+npm run build      # baut @fmt/core, dist-data/ (345 Einträge: 340 Methoden und 5 Hilfen, 77 SKOS-Vokabulare), @fmt/web und @fmt/server
+npm test           # führt alle automatisierten Tests aus (Stand 2026-12-10: Kern 1831, Server 529, Web 749)
 
 # Optional: lokale Konfiguration anlegen (wird beim Start automatisch aus ./.env geladen)
 cp .env.example .env
 
-# Optional: Model2Vec-Embedding herunterladen (~255 MB, sonst 0-MB BM25+Trigram)
-npm run download:m2v
+# Optional: E5-Embedding herunterladen (fp32 ca. 470 MB, sonst 0-MB BM25+Trigram)
+npm run download:e5
 
 # Produktionsserver starten (Standard: http://0.0.0.0:8080)
 npm start
@@ -223,7 +223,7 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 | `LLM_MODEL` | `gpt-6-luna` | Modellname beim Server-LLM. OpenAI-Reasoning-Modelle (`gpt-5*`, `gpt-6*`, `o1`/`o3`/`o4`) nutzen automatisch `max_completion_tokens` und `reasoning_effort`. |
 | `LLM_USE_OPENAI_ENV` | `false` | Nur auf `true` setzen, wenn explizit ein bereits im Betriebssystem gesetzter `OPENAI_API_KEY` übernommen werden soll. |
 | `OPENAI_API_KEY` | *(leer)* | Wird **nur** verwendet, wenn `LLM_USE_OPENAI_ENV=true`, `LLM_API_KEY` leer und `LLM_BASE_URL` auf `*.openai.com` zeigt. |
-| `LLM_REASONING_EFFORT` | `low` | Reasoning-Stufe für OpenAI-Reasoning-Modelle (`low`, `medium`, `high`). |
+| `LLM_REASONING_EFFORT` | `low` | Reasoning-Stufe für OpenAI-Reasoning-Modelle (`none`, `minimal`, `low`, `medium`, `high`; was erlaubt ist, hängt vom Modell ab). |
 | `LLM_ALLOW_BYOK` | `true` | Erlaubt Nutzern den Server-Proxy für freigegebene Provider (`openai`, `gemini`, `mistral`, `openrouter`, `groq`, `academiccloud`, `deepseek`, `together`). Eigene/lokale URLs (Ollama, LM Studio, LiteLLM) verbinden sich sicherheitshalber direkt aus dem Browser (SSRF-Schutz). |
 | `LLM_RATE_LIMIT_PER_MIN` | `20` | Maximale KI-Anfragen pro Minute und Client-IP auf `/api/assistant/*`. |
 | `API_RATE_LIMIT_PER_MIN` | `300` | Maximale Anfragen pro Minute und Client-IP auf die Rechen-Endpunkte ohne LLM (match, plan, adapt, classify, validate …). |
@@ -246,7 +246,7 @@ Die Anwendung lädt lokal automatisch eine `.env`-Datei im Projekt-Hauptordner (
 
 ## REST-API (`/api`)
 
-Alle Endpunkte stehen ohne Versionsnummer unter `/api`; `GET /api/openapi` beschreibt sie. Frühere Pfade unter `/api/v1` und `/api/v3` antworten weiter, mit `Deprecation: true` und `Link` auf den neuen Pfad (Tabelle: [docs/api/weiterleitungen.md](docs/api/weiterleitungen.md)).
+Alle Endpunkte stehen ohne Versionsnummer unter `/api`; `GET /api/openapi` beschreibt sie. Frühere Pfade unter `/api/v1` antworten weiter, mit `Deprecation: true` und `Link` auf den neuen Pfad; die Pfade unter `/api/v3` sind beendet und antworten mit `410 Gone`, `Link` auf den Ersatz und `{ fehler, ersatz }` (Tabelle: [docs/api/weiterleitungen.md](docs/api/weiterleitungen.md)).
 
 | Endpunkt | Zweck |
 |---|---|
@@ -348,7 +348,7 @@ curl -s -X POST http://localhost:8080/api/plan \
 }
 ```
 
-Im MCP-Aufruf heißt der Parameter gleich: `build_scenario_plan { "text": "…", "wlo": true }`.
+Im MCP-Aufruf heißt der Parameter gleich: `plan_scenario { "text": "…", "wlo": true }`.
 
 **Binnendifferenzierung bleibt eigenständig nutzbar** (unabhängig vom Plan und von WLO): MCP `differentiate_plan` (`art` `anpassen`, `matrix`, `pruefen`) und `describe_vocabulary` mit `feld: "differenzierung"`; REST `POST /api/differentiation/score`, `POST /api/adapt`, `GET /api/differentiation/meta` und `POST /api/checks/differentiation`. Sie nehmen den Parameter `wlo` nicht an.
 
@@ -368,7 +368,7 @@ Neun Werkzeuge (`/mcp` und `stdio`); sie antworten ohne Server-LLM und liefern b
 8. `elaborate_plan` – `teil: "ausarbeitung"` (Standard): Verlaufstabelle und Entwurf mit sieben Kernfeldern in den Begriffen des Planungsprofils und `llmBriefing`, `regelmeldungen` unter Reflexion; `"material"`: druckfertige Vorlage (7 Typen) zur Methode einer Phase
 9. `search_oer` – Live-OER-Suche auf WirLernenOnline (`redaktion.openeduhub.net`); jeder Treffer im Kachel-Format (`id`, `titel`, `beschreibung`, `vorschaubild`, `schlagworte`, `inhaltstyp`, `fach`, `bildungsstufe`, `lizenz`, `wwwurl`, `quelle`)
 
-Ressourcen: `fmt://catalog/summary`, `fmt://method/{kennung}`, `fmt://vocab/{id}`, `fmt://facets`, `fmt://differentiation/options`. Prompts: `design_learning_scenario`, `adapt_lesson_differentiation`, `audit_lesson_plan`.
+Ressourcen: `fmt://catalog/summary`, `fmt://facets`, `fmt://sequence-patterns` (Ablaufmuster), `fmt://approaches` (Ansatzregister), `fmt://differentiation/options`, `fmt://method/{kennung}`, `fmt://vocab/{id}`. Prompts: `design_learning_scenario`, `adapt_lesson_differentiation`, `audit_lesson_plan`.
 
 Was die Planungswerkzeuge als Ablauf liefern (`plan_scenario`, `elaborate_plan`, `differentiate_plan`), ist eine ungeprüfte Ablaufvorlage (Regel K9, Feld `ablaufvorlage`, ebenso in den REST-Antworten von `/api/match` im Modus `ablauf`, `/api/plan`, `/api/assistant/elaborate` und `/api/adapt`).
 
@@ -405,12 +405,12 @@ Frühere Werkzeugnamen und ihre neuen Aufrufe: [docs/api/weiterleitungen.md](doc
 
 ## Architektur, Verzeichnisse & Skripte
 
-- `data/` – Single Source of Truth unter **CC BY 4.0** (`meta.json`, `vocab.json`, `ketten.json`, `crosswalk/`, `beispiele/`, `bausteine/*.json` mit **345 Einträgen**: 341 Methoden und 4 Hilfen), dazu die Regelsätze `regeln.json` (Passungsregeln), `teilgruppen.json` (Tausch oder Hilfe), `planungsprofile.json` und `weiterleitungen.json`
+- `data/` – Single Source of Truth unter **CC BY 4.0** (`meta.json`, `vocab.json`, `ketten.json`, `crosswalk/`, `beispiele/`, `bausteine/*.json` mit **345 Einträgen**: 340 Methoden und 5 Hilfen), dazu die Regelsätze `regeln.json` (Passungsregeln), `teilgruppen.json` (Tausch oder Hilfe), `planungsprofile.json` und `weiterleitungen.json`
 - `data/crosswalk/oeh-faecher.json` – Erkennungsschicht: 70 OEH-Schulfächer und 344 Hochschulfächer (Destatis) mit Zuordnung zu den acht FMT-Fachbereichen. Ein im Text genanntes Fach liefert Fachbereich und OEH-Kennung; an Methoden hängen keine Einzelfächer.
 - `data/fmt4/` – FMT 4.1: Methodenprofile (`methoden/<kennung>.json`, Quelle der Bausteine), Facettenregister, Vokabulare (`vokabulare/`), Suchvertrag, Schemas und Beispiele (`suche/`), Regeln der Suche und Prüfungen (`regeln/`), Übergangsdaten (`uebergang/`). Suche und Prüfungen leiten ihre Daten aus den Profilen ab. Das frühere `data/fmt3/` ist seit 2026-12-08 nur noch in der Git-Historie (Migrationsstand `3d3d7fc`, letzter Stand `a3c6086`); die Pflegeskripte lesen es über `scripts/fmt4/archiv.mjs`.
 - `packages/fmt-core/` – Abhängigkeitsfreier TypeScript-Kern (`validate`, `suche`, `zuordnung`, `semantic`, `differentiationMatrix`; unter `src/suchkern/` Suche, Prüfer und Binnendifferenzierung, abgeleitet aus den Profilen; unter `src/fmt4/` Profile und Profilanzeige) & Artefakt-Generator (`dist-data/`)
-- `apps/server/` – Fastify-Server (Static SPA, REST API `/api` inkl. `/api/classify`, `/api/plan`, `/api/assistant/briefing`, Linked Data + `w3id.org`, MCP Streamable HTTP + `stdio`, optionales Model2Vec & OpenAI-kompatibles LLM)
-- `apps/web/` – React + TypeScript + Vite SPA mit Browser-Cache-Sync, 4-Schritte-Szenario-Studio, globalen **⚙ KI-Einstellungen** (Proxy + Browser-Direktmodus) und KaTeX/Markdown-Export
+- `apps/server/` – Fastify-Server (Static SPA, REST API `/api` inkl. `/api/classify`, `/api/plan`, `/api/assistant/briefing`, Linked Data + `w3id.org`, MCP Streamable HTTP + `stdio`, optionales E5- bzw. Model2Vec-Embedding & OpenAI-kompatibles LLM)
+- `apps/web/` – React + TypeScript + Vite SPA mit Browser-Cache-Sync, Szenario-Baukasten in fünf Schritten, globalen **⚙ KI-Einstellungen** (Proxy + Browser-Direktmodus) und KaTeX/Markdown-Export
 - `docs/` – Vertiefende Dokumentation ([DEPLOYMENT-UND-KONFIGURATION.md](docs/DEPLOYMENT-UND-KONFIGURATION.md))
 - `.github/workflows/` – Automatisierte CI (`ci.yml` inkl. Docker First-Deploy Smoke Test) & Multi-Arch-Image-Publish (`docker-publish.yml` → Docker Hub & GHCR)
 
@@ -418,8 +418,9 @@ Frühere Werkzeugnamen und ihre neuen Aufrufe: [docs/api/weiterleitungen.md](doc
 |---|---|
 | `npm run build` | Baut Core, `dist-data/`, Web-App und Server |
 | `npm run build:data` | Baut nur `@fmt/core` und generiert `dist-data/` |
-| `npm test` | Führt die komplette Testsuite über alle 3 Workspaces aus (Kern 986, Server 274, Web 347 Tests) |
+| `npm test` | Führt die komplette Testsuite über alle 3 Workspaces aus (Stand 2026-12-10: Kern 1831, Server 529, Web 749 Tests) |
 | `npm run qualitaet [-- reihe2\|reihe3\|reihe4]` | Qualitätsbericht der Szenariovorschläge je Testreihe (Markdown-Tabelle) |
+| `npm run qualitaet:getrennt` | Getrennter Bericht: Lesetest (Freitext → Werte) und Taxonomietest (Werte → Methoden) |
 | `npm run qualitaet:ausgang` | Vergleicht die Reihen 1 bis 3 mit dem Ausgangsstand `ausgang.json`; meldet nur Verschlechterungen |
 | `npm start` | Startet den gebauten Produktionsserver (`apps/server/dist/index.js`) |
 | `npm run mcp:stdio` | Startet den lokalen MCP-Server über `stdin`/`stdout` |

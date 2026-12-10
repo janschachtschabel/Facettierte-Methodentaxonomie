@@ -282,12 +282,13 @@ export function registerApiRoutes(app: FastifyInstance, store: CatalogStore, con
 
   // FMT 4.1: Facettenregister mit Anfragevertrag, Vokabulare (Vokabulardienst) und Methodenprofile.
   // Ohne Angabe ohne Herkunftsfelder (frühere Fassungen, Migration); ?herkunft=1 liefert das Register wie gespeichert.
-  const facetten = { version: store.fmt4.version, facetten: store.fmt4.facetten, szenarioFacetten: store.fmt4.szenarioFacetten, anfragevertrag: store.fmt4.anfragevertrag };
+  const facetten = { version: store.fmt4.version, facetten: store.fmt4.facetten, szenarioFacetten: store.fmt4.szenarioFacetten, anfragevertrag: store.fmt4.anfragevertrag, szenarioVorgesehen: store.fmt4.szenarioVorgesehen ?? [] };
   const facettenNeutralAntwort = {
     version: store.fmt4.version,
     facetten: facettenNeutral(store.fmt4.facetten, store.fmt4.vokabularVon),
     szenarioFacetten: facettenNeutral(store.fmt4.szenarioFacetten, store.fmt4.vokabularVon),
-    anfragevertrag: ohneHerkunft(store.fmt4.anfragevertrag)
+    anfragevertrag: ohneHerkunft(store.fmt4.anfragevertrag),
+    szenarioVorgesehen: store.fmt4.szenarioVorgesehen ?? []
   };
   app.get('/api/facets', async (req) => (mitHerkunft(req.query) ? facetten : facettenNeutralAntwort));
   const uebersicht = store.vokabular.uebersicht();

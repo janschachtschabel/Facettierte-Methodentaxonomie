@@ -58,6 +58,7 @@ export function registriereRessourcen({ server, store }: WerkzeugKontext) {
       facetten: facettenNeutral(store.fmt4.facetten, store.fmt4.vokabularVon),
       szenarioFacetten: facettenNeutral(store.fmt4.szenarioFacetten, store.fmt4.vokabularVon),
       anfragevertrag: ohneHerkunft(store.fmt4.anfragevertrag),
+      szenarioVorgesehen: store.fmt4.szenarioVorgesehen ?? [],
       regeln: FMT_RULES,
       passungsregeln: store.bundle.regeln,
       leitplanken: FMT_GUARDRAILS,

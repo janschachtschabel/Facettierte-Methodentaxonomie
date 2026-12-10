@@ -178,6 +178,7 @@ export function loadFmt4Data(dataDir: string): Fmt4Data {
     facetten,
     szenarioFacetten,
     anfragevertrag: register.anfragevertrag as Anfragefeld[],
+    szenarioVorgesehen: ((register.szenario_vorgesehen ?? []) as Array<{ id: string; label: string }>).map((f) => ({ id: f.id, label: f.label })),
     methoden,
     vokabulare,
     vokabularVon

@@ -69,3 +69,10 @@
 .belege-seite section[id] h2 {
   margin: var(--s5) 0 var(--s4);
 }
+.belege-seite .belege-methodenfilter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--s2);
+  margin: var(--s4) 0 0;
+}
