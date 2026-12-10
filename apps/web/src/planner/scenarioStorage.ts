@@ -33,6 +33,8 @@ export interface ActivePlannerDraft {
   anfrage?: MatchRequest;
   /** What step 1 states explicitly for the check of the subgroups (learning actions, class size, teachers). */
   suchkern?: { handlungen: string[]; anzahl?: number; lehrende?: number };
+  /** Offener Schritt des Baukastens (1 bis 5); fehlt bei älteren Entwürfen. */
+  schritt?: 1 | 2 | 3 | 4 | 5;
 }
 
 export function saveActivePlannerDraft(draft: ActivePlannerDraft): void {

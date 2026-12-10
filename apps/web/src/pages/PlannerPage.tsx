@@ -129,6 +129,7 @@ import {
   saveActivePlannerDraft,
   saveScenarioToStorage,
   entwurfAngabenAus,
+  type ActivePlannerDraft,
   type EntwurfAngaben,
   REGEL_MEHR_FELDER,
   type GewaehltesFeld,
@@ -430,10 +431,49 @@ export function PlannerPage() {
     (() => { planHtml: string; anlagenHtml: string; rollenAblauf: Array<{ titel: string; zeilen: string[] }>; teilgruppenAnpassungen: string[] }) | null
   >(null);
 
+  // Der Entwurf dieser Sitzung, wie er beim Öffnen vorlag: Wer den Baukasten verlässt (Katalog, Matrix) und
+  // wiederkommt, findet seinen Stand. Liegt eine Übergabe aus der Matrix vor, bringt diese den Stand zurück.
+  const [entwurfBeimStart] = useState<ActivePlannerDraft | null>(() => {
+    try {
+      return window.sessionStorage.getItem(DIFF_HANDOFF_KEY) ? null : loadActivePlannerDraft();
+    } catch {
+      return null;
+    }
+  });
+  // Die Anfrage aus einem wiederhergestellten Entwurf: Sie bleibt im Entwurf, bis ein neuer Vorschlag eine eigene bringt.
+  const [entwurfAnfrage, setEntwurfAnfrage] = useState<MatchRequest | undefined>(undefined);
+
+  /** Stellt den gespeicherten Stand her (Ablauf, Angaben, Teilgruppen, Schritt); gibt den Ablauf zurück. */
+  const entwurfHerstellen = (draft: ActivePlannerDraft): Arrangement => {
+    const ablauf = migrateKennungen(draft.arrangement, bundle?.weiterleitungen);
+    setArrangement(ablauf);
+    setFachVonHand(draft.fach || '');
+    setThema(draft.thema || '');
+    setScenarioText(draft.scenarioText || '');
+    clearErgaenzungen();
+    setMaxTechnik(draft.maxTechnik || '');
+    setOhneInternet(Boolean(draft.ohneInternet));
+    setOhneKI(Boolean(draft.ohneKI));
+    if (Array.isArray(draft.groups) && draft.groups.length > 0) setGroups(draft.groups);
+    setEntwurfAnfrage(draft.anfrage);
+    const kern = draft.suchkern;
+    if (kern) {
+      const [handlung = '', handlung2 = ''] = Array.isArray(kern.handlungen) ? kern.handlungen : [];
+      setSuchkernWerte((w) => ({ ...w, handlung, handlung2 }));
+      setGruppeSize(kern.anzahl ? String(kern.anzahl) : '');
+      if (kern.lehrende) setMehr((m) => ({ ...m, lehrende: kern.lehrende }));
+    }
+    // Ältere Entwürfe kennen keinen Schritt: mit Ablauf geht es bei den Methoden weiter, sonst beim Vorhaben.
+    const mitAblauf = collectUsedBlocks(ablauf, blocksById).length > 0;
+    const schritt = draft.schritt;
+    setStep(mitAblauf && typeof schritt === 'number' && schritt >= 1 && schritt <= 5 ? schritt : mitAblauf ? 2 : 1);
+    return ablauf;
+  };
+
   useEffect(() => {
     if (!bundle) return;
     if (!arrangement) {
-      let initial = createEmptyArrangement(bundle);
+      let initial = entwurfBeimStart ? entwurfHerstellen(entwurfBeimStart) : createEmptyArrangement(bundle);
       if (pendingPlannerBlock) {
         const queued = consumePendingPlannerBlock();
         const b = queued ? blocksById.get(queued) : null;
@@ -478,6 +518,9 @@ export function PlannerPage() {
           ohneBewegung?: boolean;
         }>;
       };
+      // Rückkehr: erst der Stand aus dem Entwurf, dann gilt, was die Matrix mitbringt.
+      const draft = h.returnToStep3 ? loadActivePlannerDraft() : null;
+      if (draft) entwurfHerstellen(draft);
       if (h.scenarioText && !h.returnToStep3) setScenarioText(h.scenarioText);
       if (typeof h.maxTechnik === 'string') setMaxTechnik(h.maxTechnik);
       if (typeof h.ohneInternet === 'boolean') setOhneInternet(h.ohneInternet);
@@ -503,14 +546,8 @@ export function PlannerPage() {
         if (geprueft.entfernt) setGesperrtHinweis('offen');
       }
       if (h.returnToStep3) {
-        // The page was left for /differenzierung and mounts anew: bring the flow back from the live draft.
-        const draft = loadActivePlannerDraft();
+        // The page was left for /differenzierung and mounts anew: the flow came back from the live draft above.
         if (draft) {
-          setArrangement(migrateKennungen(draft.arrangement, bundle?.weiterleitungen));
-          setFachVonHand(draft.fach || '');
-          setThema(draft.thema || '');
-          setScenarioText(draft.scenarioText || '');
-          clearErgaenzungen();
           setStep(3);
           setResourceTab('diff');
           setMatchNotice('Aktualisierte Teilgruppen & Rahmenbedingungen aus „Differenzierung“ übernommen; du findest sie im Schritt „Teilgruppen“.');
@@ -543,15 +580,16 @@ export function PlannerPage() {
       ohneKI,
       arrangement,
       groups,
-      ...(matchResult?.kriterien ? { anfrage: matchResult.kriterien as MatchRequest } : {}),
+      ...(matchResult?.kriterien ? { anfrage: matchResult.kriterien as MatchRequest } : entwurfAnfrage ? { anfrage: entwurfAnfrage } : {}),
       // FMT 3.0: only what step 1 states explicitly (learning action, class size, teachers) for the subgroup check.
       suchkern: {
         handlungen: [suchkernWerte.handlung, suchkernWerte.handlung2].filter(Boolean),
         ...(Number(gruppeSize) > 0 && Number.isInteger(Number(gruppeSize)) ? { anzahl: Number(gruppeSize) } : {}),
         ...(mehr.lehrende ? { lehrende: mehr.lehrende } : {})
-      }
+      },
+      schritt: step
     });
-  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, suchkernWerte, gruppeSize, mehr.lehrende]);
+  }, [arrangement, fach, thema, scenarioText, maxTechnik, ohneInternet, ohneKI, groups, matchResult, entwurfAnfrage, suchkernWerte, gruppeSize, mehr.lehrende, step]);
 
   useEffect(() => {
     if (matchAuftrag) runMatchRef.current?.(matchAuftrag);
@@ -770,6 +808,7 @@ export function PlannerPage() {
   /** Everything that is keyed by the steps of the current flow; a new flow starts without it. */
   const resetFlowDerived = () => {
     setThematicRows(null);
+    setEntwurfAnfrage(undefined);
     setElaboration(null);
     setOerByStep({});
     setGeneratedMaterials([]);
