@@ -95,3 +95,10 @@ a.kachel p {
   font: 600 15px var(--display);
   font-variant-numeric: tabular-nums;
 }
+
+/* Merken-Knopf der Methodenkarte: nur dieser Knopf bekommt die Hervorhebung */
+.method-card .merken[aria-pressed='true'] {
+  background: var(--dB-soft);
+  color: var(--dB);
+  border-color: var(--dB);
+}

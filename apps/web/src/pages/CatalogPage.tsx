@@ -738,11 +738,11 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
                   <div style={{ display: 'flex', gap: 6 }}>
                     <button
                       type="button"
-                      className="btn btn-sm"
+                      className="btn btn-sm merken"
                       aria-pressed={merkliste.kennungen.includes(b.kennung)}
                       onClick={() => merkliste.umschalten(b.kennung)}
                     >
-                      Merken
+                      {merkliste.kennungen.includes(b.kennung) ? 'Gemerkt' : 'Merken'}
                     </button>
                     {!istHilfe(b) && (
                       <button type="button" className="btn btn-sm" onClick={() => addToPlanner(b.kennung)}>

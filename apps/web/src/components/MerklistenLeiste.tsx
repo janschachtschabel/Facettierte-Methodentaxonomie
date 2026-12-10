@@ -15,26 +15,31 @@ export function MerklistenLeiste() {
   const { blocksById, queueBlockForPlanner } = useCatalog();
   const { kennungen, leeren } = useMerkliste();
   const [wahl, setWahl] = useState<[string, string] | null>(null);
+  const [verwendung, setVerwendung] = useState<string | null>(null);
   if (!imKatalog(pathname) || !kennungen.length) return null;
 
   const name = (k: string) => blocksById.get(k)?.name ?? k;
   // Die Auswahl gilt nur, solange beide Methoden noch gemerkt sind; sonst die ersten beiden.
   const [a, b] = wahl && wahl.every((k) => kennungen.includes(k)) ? wahl : [kennungen[0], kennungen[1]];
   const vergleichbar = kennungen.length >= 2 && a !== b;
-  const ersteMethode = kennungen.find((k) => {
+  // In den Baukasten geht immer genau eine Methode; Hilfen lassen sich nicht einzeln übernehmen.
+  const methoden = kennungen.filter((k) => {
     const x = blocksById.get(k);
     return x && !istHilfe(x);
   });
+  const verwende = verwendung && methoden.includes(verwendung) ? verwendung : methoden[0];
 
-  const auswahl = (label: string, wert: string, setze: (k: string) => void) => (
+  const auswahl = (label: string, wert: string, setze: (k: string) => void, optionen: string[], ohne?: string) => (
     <label className="merkliste-wahl">
       <span className="merkliste-wahl-label">{label}</span>
       <select value={wert} onChange={(e) => setze(e.target.value)} data-katalogtext>
-        {kennungen.map((k) => (
-          <option key={k} value={k}>
-            {name(k)}
-          </option>
-        ))}
+        {optionen
+          .filter((k) => k !== ohne)
+          .map((k) => (
+            <option key={k} value={k}>
+              {name(k)}
+            </option>
+          ))}
       </select>
     </label>
   );
@@ -51,10 +56,12 @@ export function MerklistenLeiste() {
       </div>
       {kennungen.length > 2 && (
         <>
-          {auswahl('Erste Methode', a, (k) => setWahl([k, b]))}
-          {auswahl('Zweite Methode', b, (k) => setWahl([a, k]))}
+          {auswahl('Erste Methode', a, (k) => setWahl([k, b]), kennungen, b)}
+          {auswahl('Zweite Methode', b, (k) => setWahl([a, k]), kennungen, a)}
         </>
       )}
+      {methoden.length > 1 && auswahl('Für den Baukasten', verwende, setVerwendung, methoden)}
+      {!methoden.length && <span className="merkliste-hinweis">Hilfen lassen sich nicht einzeln in den Baukasten übernehmen.</span>}
       <div className="merkliste-aktionen">
         <button
           type="button"
@@ -68,14 +75,14 @@ export function MerklistenLeiste() {
         <button
           type="button"
           className="btn btn-sm"
-          disabled={!ersteMethode}
+          disabled={!verwende}
           onClick={() => {
-            if (!ersteMethode) return;
-            queueBlockForPlanner(ersteMethode);
+            if (!verwende) return;
+            queueBlockForPlanner(verwende);
             navigate('/');
           }}
         >
-          Im Baukasten verwenden
+          {methoden.length > 1 ? `${name(verwende)} im Baukasten verwenden` : 'Im Baukasten verwenden'}
         </button>
         <button type="button" className="btn btn-sm" onClick={leeren}>
           Leeren

@@ -14,7 +14,8 @@ vi.mock('../src/pages/PlannerPage.js', () => ({ PlannerPage: () => <h1>Baukasten
 
 import { AppRoutes } from '../src/App.js';
 import { MerklistenLeiste } from '../src/components/MerklistenLeiste.js';
-import { SCHLUESSEL } from '../src/data/merkliste.js';
+import { SCHLUESSEL, setzeMerklisteZurueck } from '../src/data/merkliste.js';
+import { Layout } from '../src/components/Layout.js';
 
 function Ort() {
   const o = useLocation();
@@ -38,8 +39,10 @@ function zeige(url: string) {
 
 const methoden = BUNDLE.bausteine.filter((b) => b.eintragsart !== 'hilfe');
 const [M1, M2, M3] = methoden;
+const hilfen = BUNDLE.bausteine.filter((b) => b.eintragsart === 'hilfe');
 
 beforeEach(() => {
+  setzeMerklisteZurueck();
   localStorage.clear();
 });
 afterEach(() => {
@@ -90,6 +93,61 @@ describe('Merkliste', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Im Baukasten verwenden' }));
     expect(spy).toHaveBeenCalledWith(M1.kennung);
     expect(ort()).toBe('/');
+  });
+
+  it('Mehrere Methoden: Auswahl bestimmt, welche in den Baukasten geht; der Knopf nennt sie', () => {
+    const spy = vi.spyOn(CATALOG, 'queueBlockForPlanner');
+    localStorage.setItem(SCHLUESSEL, JSON.stringify([M1.kennung, M2.kennung, M3.kennung]));
+    zeige('/katalog/hilfen');
+    const leiste = screen.getByRole('region', { name: 'Merkliste' });
+    fireEvent.change(within(leiste).getByLabelText('Für den Baukasten'), { target: { value: M2.kennung } });
+    fireEvent.click(within(leiste).getByRole('button', { name: `${M2.name} im Baukasten verwenden` }));
+    expect(spy).toHaveBeenCalledTimes(1);
+    expect(spy).toHaveBeenCalledWith(M2.kennung);
+    expect(ort()).toBe('/');
+  });
+
+  it('Nur Hilfen gemerkt: Knopf gesperrt, Hinweis sichtbar', () => {
+    localStorage.setItem(SCHLUESSEL, JSON.stringify([hilfen[0].kennung]));
+    zeige('/katalog/hilfen');
+    const leiste = screen.getByRole('region', { name: 'Merkliste' });
+    expect((within(leiste).getByRole('button', { name: 'Im Baukasten verwenden' }) as HTMLButtonElement).disabled).toBe(true);
+    expect(leiste.textContent).toContain('Hilfen lassen sich nicht einzeln in den Baukasten übernehmen.');
+  });
+
+  it('Die Vergleichsauswahl bietet die Wahl der anderen Auswahl nicht an', () => {
+    localStorage.setItem(SCHLUESSEL, JSON.stringify([M1.kennung, M2.kennung, M3.kennung]));
+    zeige('/katalog/hilfen');
+    const leiste = screen.getByRole('region', { name: 'Merkliste' });
+    const werte = (l: string) => [...(within(leiste).getByLabelText(l) as HTMLSelectElement).options].map((o) => o.value);
+    expect(werte('Erste Methode')).not.toContain(M2.kennung);
+    expect(werte('Zweite Methode')).not.toContain(M1.kennung);
+  });
+
+  it('Schreiben scheitert, Lesen geht: Umschaltungen bleiben im Arbeitsspeicher erhalten', () => {
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('gesperrt');
+    });
+    const { container } = zeige('/katalog/hilfen');
+    fireEvent.click(container.querySelector<HTMLButtonElement>('article button[aria-pressed="false"]')!);
+    expect(screen.getByRole('region', { name: 'Merkliste' }).textContent).toContain('1 gemerkt');
+    expect(container.querySelector('article button[aria-pressed="true"]')!.textContent).toBe('Gemerkt');
+  });
+
+  it('Layout: Die Leiste hängt in der Methodenansicht am Rahmen', () => {
+    localStorage.setItem(SCHLUESSEL, JSON.stringify([M1.kennung]));
+    render(
+      <SuchdatenProvider initial={SUCHKERN}>
+        <ProfileProvider initial={PROFILE}>
+          <MemoryRouter initialEntries={[`/methoden/${M1.kennung}`]}>
+            <Layout>
+              <AppRoutes />
+            </Layout>
+          </MemoryRouter>
+        </ProfileProvider>
+      </SuchdatenProvider>
+    );
+    expect(screen.getByRole('region', { name: 'Merkliste' }).textContent).toContain('1 gemerkt');
   });
 
   it('Die Leiste erscheint nicht außerhalb des Katalogs', () => {

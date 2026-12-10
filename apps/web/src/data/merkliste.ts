@@ -9,9 +9,12 @@ export const SCHLUESSEL = 'fmt_merkliste';
  * Speicher; ein kleiner Zwischenspeicher im Arbeitsspeicher hält die Liste auch dann, wenn der Browser den Speicher sperrt.
  */
 let arbeitsspeicher = '[]';
+/** Sobald ein Schreiben scheitert, gilt der Arbeitsspeicher; sonst gingen die Umschaltungen beim Lesen verloren. */
+let schreibenGescheitert = false;
 const hoerer = new Set<() => void>();
 
 function lies(): string {
+  if (schreibenGescheitert) return arbeitsspeicher;
   try {
     return localStorage.getItem(SCHLUESSEL) ?? '[]';
   } catch {
@@ -21,12 +24,21 @@ function lies(): string {
 
 function schreibe(liste: string[]) {
   const roh = JSON.stringify(liste);
+  arbeitsspeicher = roh;
   try {
     localStorage.setItem(SCHLUESSEL, roh);
+    schreibenGescheitert = false;
   } catch {
     // Speicher gesperrt: Die Liste gilt nur bis zum Neuladen.
-    arbeitsspeicher = roh;
+    schreibenGescheitert = true;
   }
+  hoerer.forEach((h) => h());
+}
+
+/** Nur für Tests: vergisst den Arbeitsspeicher. */
+export function setzeMerklisteZurueck() {
+  arbeitsspeicher = '[]';
+  schreibenGescheitert = false;
   hoerer.forEach((h) => h());
 }
 
