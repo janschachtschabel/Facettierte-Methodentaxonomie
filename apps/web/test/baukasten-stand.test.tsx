@@ -360,6 +360,23 @@ describe('Entscheidungen aus Schritt 3', () => {
     }
   });
 
+  it('Schlüssel wie __proto__, constructor und prototype im Entwurf fallen weg; der Baukasten öffnet', () => {
+    entwurf({ schritt: 2 });
+    const mit = JSON.parse(window.sessionStorage.getItem(ACTIVE_PLANNER_DRAFT_KEY)!);
+    // JSON.parse legt „__proto__“ als eigenen Schlüssel an; so liegt der Entwurf im Speicher.
+    const gift = '{"__proto__":{"g1":"gruppenpuzzle"},"constructor":{"g1":"gruppenpuzzle"},"prototype":{"g1":"gruppenpuzzle"},"step-0":{"__proto__":"gruppenpuzzle","constructor":"gruppenpuzzle","g1":"gruppenpuzzle"}}';
+    window.sessionStorage.setItem(ACTIVE_PLANNER_DRAFT_KEY, JSON.stringify(mit).replace(/\}$/, `,"subgroupMethods":${gift}}`));
+    const geladen = loadActivePlannerDraft()!.subgroupMethods!;
+    expect(Object.keys(geladen)).toEqual(['step-0']);
+    expect(Object.keys(geladen['step-0'])).toEqual(['g1']);
+    zeige();
+    expect(station(2).getAttribute('aria-current')).toBe('step');
+    const nach = gespeichert().subgroupMethods;
+    expect(Object.keys(nach)).toEqual(['step-0']);
+    expect(Object.keys(nach['step-0'])).toEqual(['g1']);
+    expect(({} as Record<string, unknown>).g1).toBeUndefined();
+  });
+
   it('Neu beginnen leert auch die Zuordnung', () => {
     entwurf({ schritt: 3, subgroupMethods: { 'step-0': { g1: 'gruppenpuzzle' } } });
     zeige();

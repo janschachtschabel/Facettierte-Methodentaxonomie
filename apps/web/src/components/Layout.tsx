@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigationType } from 'react-router-dom';
 import { useCatalog } from '../data/CatalogContext.js';
 import { useKatalogArten } from '../data/useKatalogArten.js';
@@ -6,7 +6,7 @@ import { BaukastenStandProvider, useBaukastenStand } from '../planner/BaukastenS
 import { MerklistenLeiste } from './MerklistenLeiste.js';
 import { ByokModal } from './ByokModal.js';
 import { Seitenleiste, useLeistenZustand } from './Seitenleiste.js';
-import { isUserLlmConfigured } from '../lib/directLlm.js';
+import { kiStatus } from '../lib/kiStatus.js';
 
 /** Rahmen jeder Seite: Seitenleiste plus Inhalt. Der Baukasten meldet seinen Stand über den Context an die Leiste. */
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -23,14 +23,20 @@ function Rahmen({ children }: { children: React.ReactNode }) {
   const { stand } = useBaukastenStand();
   const arten = useKatalogArten();
   const { schiene, setSchiene } = useLeistenZustand();
-  const userLlmActive = isUserLlmConfigured(byok);
+  const ki = kiStatus(byok, meta);
   const ort = useLocation();
   const navArt = useNavigationType();
   // Eine neu geöffnete Seite beginnt oben. Ohne das behält der Browser die Rollposition der vorigen Seite (etwa der
-  // Katalogliste), und die Methodenansicht öffnet mitten im Text. Zurück/Vor (POP) und Sprungmarken bleiben unberührt,
-  // ebenso REPLACE: So ersetzt die App nur Adressen auf derselben Seite (Kachel öffnen, Filter) oder leitet beim Laden um.
+  // Katalogliste), und die Methodenansicht öffnet mitten im Text. Zurück/Vor (POP) und Sprungmarken bleiben unberührt.
+  // REPLACE behält die Position nur, wenn der Pfad gleich bleibt (Filter) oder der Zustand `oeffnen`/`springen` trägt
+  // (Kachel bei Ablaufmustern und Ansätzen: die Seite rollt selbst); sonst beginnt die Seite oben wie bei PUSH.
+  const vorigerPfad = useRef(ort.pathname);
   useEffect(() => {
-    if (navArt === 'POP' || navArt === 'REPLACE' || ort.hash) return;
+    const vorher = vorigerPfad.current;
+    vorigerPfad.current = ort.pathname;
+    if (navArt === 'POP' || ort.hash) return;
+    const zustand = ort.state as { oeffnen?: unknown; springen?: unknown } | null;
+    if (navArt === 'REPLACE' && (vorher === ort.pathname || zustand?.oeffnen || zustand?.springen)) return;
     if (typeof window === 'undefined') return;
     window.scrollTo({ top: 0, left: 0 });
   }, [ort.pathname, ort.hash, navArt]);
@@ -72,17 +78,17 @@ function Rahmen({ children }: { children: React.ReactNode }) {
         className="btn btn-sm"
         onClick={() => setLlmSettingsOpen(true)}
         title={
-          userLlmActive
+          ki.art === 'eigene'
             ? `Eigene KI aktiv (${byok.directBrowser ? 'Direkt' : 'Proxy'}: ${byok.model || byok.provider})`
-            : meta?.llmConfigured
-              ? `Server-KI aktiv (${meta.llmModel}) · Klicken für eigene KI-Einstellungen`
+            : ki.art === 'server'
+              ? `Server-KI aktiv (${meta?.llmModel}) · Klicken für eigene KI-Einstellungen`
               : 'Zero-LLM-Modus aktiv · Klicken, um eigene OpenAI-kompatible KI zu verbinden'
         }
       >
-        {userLlmActive
-          ? `🔑 KI: ${byok.model ? byok.model.slice(0, 16) : byok.provider}`
-          : meta?.llmConfigured
-            ? `✨ KI: ${meta.llmModel ? meta.llmModel.slice(0, 14) : 'Server'}`
+        {ki.art === 'eigene'
+          ? `🔑 KI: ${ki.modell ? ki.modell.slice(0, 16) : byok.provider}`
+          : ki.art === 'server'
+            ? `✨ KI: ${ki.modell ? ki.modell.slice(0, 14) : 'Server'}`
             : '⚙ KI-Einstellungen'}
       </button>
       <button type="button" className="btn btn-sm" onClick={cycleTheme} title="Farbschema umschalten">
@@ -92,10 +98,12 @@ function Rahmen({ children }: { children: React.ReactNode }) {
   );
 
   const themaName = theme === 'auto' ? 'Auto' : theme === 'dark' ? 'Dunkel' : 'Hell';
+  const kiName = `KI-Einstellungen: ${ki.kurz}${ki.modell ? ` (${ki.modell})` : ''}`;
   const schienenFuss = (
     <>
-      <button type="button" className="lt-symbol" onClick={() => setLlmSettingsOpen(true)} aria-label="KI-Einstellungen" title="KI-Einstellungen">
+      <button type="button" className="lt-symbol" onClick={() => setLlmSettingsOpen(true)} aria-label={kiName} title={kiName} data-ki={ki.art}>
         <span aria-hidden="true">⚙</span>
+        {ki.art !== 'aus' && <span className="lt-ki-punkt" aria-hidden="true" />}
       </button>
       <button
         type="button"

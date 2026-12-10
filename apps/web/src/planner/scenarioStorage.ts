@@ -16,6 +16,9 @@ export const SAVED_SCENARIOS_KEY = 'fmt_saved_scenarios_v1';
 export const ACTIVE_PLANNER_DRAFT_KEY = 'fmt_active_planner_draft_v1';
 export const DIFF_HANDOFF_KEY = 'fmt_diff_handoff_v1';
 
+/** Schlüssel, die in einer Zuordnung aus dem Speicher nichts zu suchen haben (Prototyp-Verschmutzung). */
+export const GEFAEHRLICHE_SCHLUESSEL: ReadonlySet<string> = new Set(['__proto__', 'constructor', 'prototype']);
+
 export interface ActivePlannerDraft {
   updatedAt: string;
   title: string;
@@ -159,8 +162,11 @@ export function loadActivePlannerDraft(): ActivePlannerDraft | null {
         ? {
             subgroupMethods: Object.fromEntries(
               Object.entries(subgroupMethods)
-                .filter(([, v]) => istObjekt(v))
-                .map(([k, v]) => [k, Object.fromEntries(Object.entries(v as Record<string, unknown>).filter(([, w]) => typeof w === 'string'))])
+                .filter(([k, v]) => !GEFAEHRLICHE_SCHLUESSEL.has(k) && istObjekt(v))
+                .map(([k, v]) => [
+                  k,
+                  Object.fromEntries(Object.entries(v as Record<string, unknown>).filter(([g, w]) => !GEFAEHRLICHE_SCHLUESSEL.has(g) && typeof w === 'string'))
+                ])
             ) as SubgroupMethodMap
           }
         : {})

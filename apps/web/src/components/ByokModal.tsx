@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { DEFAULT_BYOK_SETTINGS, type ByokSettings, type LlmProviderId } from '../data/CatalogContext.js';
 import type { ServerMeta } from '../data/catalogCache.js';
 import { OPENAI_PRESETS, testOpenAiConnection } from '../lib/directLlm.js';
@@ -9,6 +9,15 @@ interface Props {
   value: ByokSettings;
   onSave: (next: ByokSettings) => void;
   meta?: ServerMeta | null;
+}
+
+const FOKUSSIERBAR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Liegt das Element in der Schublade, die unter 1100 px zu ist? Dann kann es den Fokus nicht annehmen. */
+function inGeschlossenerSchublade(el: Element): boolean {
+  const leiste = el.closest('.leiste');
+  if (!leiste || leiste.getAttribute('data-offen') === 'true') return false;
+  return typeof window.matchMedia === 'function' && !window.matchMedia('(min-width: 1100px)').matches;
 }
 
 const PROXY_ALLOWED = new Set(['openai', 'gemini', 'mistral', 'openrouter', 'academiccloud', 'groq', 'server']);
@@ -33,6 +42,46 @@ export function ByokModal({ open, onClose, value, onSave, meta }: Props) {
     setPersistLocal(value.persistLocal);
     setTestResult(null);
   }, [open, value]);
+
+  const dialogRef = useRef<HTMLDivElement>(null);
+  const onCloseRef = useRef(onClose);
+  onCloseRef.current = onClose;
+
+  // Dialog: Fokus auf das erste Feld, Esc schließt, Tab bleibt im Dialog. Beim Schließen geht der Fokus zurück an das
+  // Element davor; ist es nicht mehr zu erreichen (Schublade zu), an den Knopf „Menü“.
+  useEffect(() => {
+    if (!open) return;
+    const davor = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+    const ziele = () => Array.from(dialogRef.current?.querySelectorAll<HTMLElement>(FOKUSSIERBAR) ?? []);
+    ziele()[0]?.focus();
+    const taste = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        onCloseRef.current();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const f = ziele();
+      if (!f.length) return;
+      const jetzt = document.activeElement;
+      const draussen = !dialogRef.current?.contains(jetzt);
+      if (e.shiftKey && (draussen || jetzt === f[0])) {
+        e.preventDefault();
+        f[f.length - 1].focus();
+      } else if (!e.shiftKey && (draussen || jetzt === f[f.length - 1])) {
+        e.preventDefault();
+        f[0].focus();
+      }
+    };
+    document.addEventListener('keydown', taste);
+    return () => {
+      document.removeEventListener('keydown', taste);
+      if (davor && davor.isConnected && !inGeschlossenerSchublade(davor)) davor.focus();
+      if (!davor || document.activeElement !== davor) {
+        document.querySelector<HTMLElement>('.lt-kopf button[aria-controls="leiste"]')?.focus();
+      }
+    };
+  }, [open]);
 
   if (!open) return null;
 
@@ -72,6 +121,7 @@ export function ByokModal({ open, onClose, value, onSave, meta }: Props) {
 
   return (
     <div
+      ref={dialogRef}
       role="dialog"
       aria-modal="true"
       aria-label="KI-Einstellungen (OpenAI-kompatible LLM-Anbindung)"

@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { useId, useState } from 'react';
 import { InfoKnopf } from '../InfoKnopf.js';
 import { MERKMAL_GRUPPEN, VORLAGEN, passtMerkmal, type MatrixAuswahl } from './matrixRechnung.js';
 
@@ -27,6 +27,8 @@ export function MatrixAuswahlPanel({
   onZuruecksetzen: () => void;
 }) {
   const basis = useId();
+  // Von Hand geöffnete Gruppen: Sie bleiben offen, wenn die Suche endet; die der Suche klappen wieder zu.
+  const [offen, setOffen] = useState<Set<string>>(() => new Set());
   const gewaehlt = Object.keys(auswahl).length;
   const vorlage = VORLAGEN.find((v) => v.id === vorlageAktiv);
 
@@ -64,7 +66,19 @@ export function MatrixAuswahlPanel({
             const sichtbar = g.merkmale.filter((m) => passtMerkmal(suche, m));
             if (!sichtbar.length) return null;
             return (
-              <details key={g.id} className="mx-gruppe" data-gewaehlt={n > 0 ? '' : undefined} open={sucht || undefined}>
+              <details key={g.id} className="mx-gruppe" data-gewaehlt={n > 0 ? '' : undefined} open={sucht || offen.has(g.id) || undefined}
+                onToggle={(e) => {
+                  if (sucht) return;
+                  const auf = e.currentTarget.open;
+                  setOffen((alt) => {
+                    if (alt.has(g.id) === auf) return alt;
+                    const neu = new Set(alt);
+                    if (auf) neu.add(g.id);
+                    else neu.delete(g.id);
+                    return neu;
+                  });
+                }}
+              >
                 <summary>
                   <span className="mx-gruppe-name">{g.name}</span>
                   <span className="mx-gruppe-zahl">

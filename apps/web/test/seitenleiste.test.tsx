@@ -223,7 +223,7 @@ describe('Layout mit Seitenleiste', () => {
     expect(within(fuss as HTMLElement).getByRole('button', { name: /Auto|Dunkel|Hell/ })).toBeTruthy();
   });
 
-  it('schmal: der KI-Knopf in der Schublade öffnet den Dialog; Tab und Esc gehören dann dem Dialog', () => {
+  it('schmal: der KI-Knopf in der Schublade öffnet den Dialog; Tab gehört dann dem Dialog, Esc schließt ihn und der Fokus geht an „Menü“', () => {
     schmalesFenster();
     zeigeLayout('/katalog/methoden');
     const menue = screen.getByRole('button', { name: 'Menü' });
@@ -240,10 +240,10 @@ describe('Layout mit Seitenleiste', () => {
     expect(fireEvent.keyDown(feld, { key: 'Tab' })).toBe(true);
     expect(leiste().contains(document.activeElement)).toBe(false);
     expect(dialog.contains(document.activeElement)).toBe(true);
-    // Esc schiebt den Fokus nicht auf den Menüknopf.
-    expect(fireEvent.keyDown(feld, { key: 'Escape' })).toBe(true);
-    expect(document.activeElement).not.toBe(menue);
-    expect(dialog.contains(document.activeElement)).toBe(true);
+    // Esc gehört dem Dialog: Er schließt, und der Fokus geht an „Menü“ (die Schublade ist zu).
+    fireEvent.keyDown(feld, { key: 'Escape' });
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(document.activeElement).toBe(menue);
   });
 
   it('wirft localStorage, rendert die Leiste trotzdem', () => {
@@ -300,7 +300,7 @@ describe('Layout mit Seitenleiste', () => {
     const thema = within(fuss).getByRole('button', { name: /^Farbschema: Auto/ });
     fireEvent.click(thema);
     expect(thema.getAttribute('aria-label')).toMatch(/^Farbschema: Dunkel/);
-    fireEvent.click(within(fuss).getByRole('button', { name: 'KI-Einstellungen' }));
+    fireEvent.click(within(fuss).getByRole('button', { name: 'KI-Einstellungen: keine KI aktiv' }));
     expect(screen.getByRole('dialog')).toBeTruthy();
     cleanup();
     // Aufgeklappt gibt es die Schienen-Links nicht: dort steht die volle Navigation.

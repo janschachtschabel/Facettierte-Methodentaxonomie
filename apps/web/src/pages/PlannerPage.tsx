@@ -123,6 +123,7 @@ import {
   exportScenarioProjectJson,
   importScenarioProjectJson,
   clearActivePlannerDraft,
+  GEFAEHRLICHE_SCHLUESSEL,
   loadActivePlannerDraft,
   loadSavedScenarios,
   ohneGesperrteMerkmale,
@@ -504,7 +505,10 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
     // Entscheidungen aus Schritt 3: frühere Kennungen werden aufgelöst, unbekannte Methoden fallen weg.
     const entscheidungen: SubgroupMethodMap = {};
     for (const [stepKey, je] of Object.entries(draft.subgroupMethods ?? {})) {
+      if (GEFAEHRLICHE_SCHLUESSEL.has(stepKey)) continue;
       for (const [groupId, kennung] of Object.entries(je)) {
+        if (GEFAEHRLICHE_SCHLUESSEL.has(groupId)) continue;
+        // Der Entwurf kann eine frühere Kennung tragen; resolveKennung folgt den Weiterleitungen des Bündels.
         const b = blocksById.get(kennung) ?? blocksById.get(resolveKennung(kennung, bundle?.weiterleitungen));
         if (b) (entscheidungen[stepKey] ??= {})[groupId] = b.kennung;
       }
