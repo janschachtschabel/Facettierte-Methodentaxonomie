@@ -3,6 +3,7 @@ import { FMT_RULES, istHilfe, nurMethoden, traegtBegleitziel, type Passungsregel
 import { katalogZahlenText } from '../../../data/katalogZahlen.js';
 import { useCatalog } from '../../../data/CatalogContext.js';
 import { InfoKnopf } from '../../InfoKnopf.js';
+import { TEILGRUPPE_NAME } from '../../../data/teilgruppenNamen.js';
 
 /*
  * Ablaufplanung der Systematik: womit der Baukasten Methoden zu einem Ablauf zusammensetzt (Operatoren, Lernzustände,
@@ -19,20 +20,6 @@ const LESART_SPALTEN = [
   { id: 'gestalten', titel: 'Gestalten und Produzieren' },
   { id: 'handlung', titel: 'Berufliche Handlung' }
 ] as const;
-
-/** Readable names of the subgroup rows in data/teilgruppen.json (table "Tausch oder Hilfe"). */
-export const TEILGRUPPE_NAME: Record<string, string> = {
-  'vorwissen-gering': 'Geringes Vorwissen oder Leistungsniveau',
-  'vorwissen-hoch': 'Hohes Vorwissen oder Leistungsniveau',
-  lernschwierigkeiten: 'Förderbedarf Lernen',
-  sprachstand: 'Sprachstand und Ausdruck',
-  'sehen-hoeren': 'Sehen und Hören',
-  arbeitsgedaechtnis: 'Langsame Verarbeitung (Arbeitsgedächtnis)',
-  'motivation-interesse': 'Motivation und Interesse',
-  'emotional-sozial': 'Emotional-soziale Entwicklung',
-  'selbstregulation-gering': 'Geringe Selbstregulation',
-  'kann-sich-nicht-frei-bewegen': 'Kann sich nicht frei bewegen'
-};
 
 /** Readable names of the planning profiles in data/planungsprofile.json. */
 const PROFIL_NAME: Record<string, string> = {

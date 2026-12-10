@@ -206,19 +206,21 @@ describe('Seite „Binnendifferenzierungsmatrix“', () => {
 });
 
 describe('Menü', () => {
-  it('Reihenfolge: Katalog · Szenario-Baukasten · Binnendifferenzierungsmatrix · Vergleich · Ablaufmuster · Systematik · API & MCP', () => {
+  it('Reihenfolge der Leiste: Planen · Katalog (mit Teilgruppen) · Verstehen', () => {
     render(
-      <MemoryRouter initialEntries={['/matrix']}>
+      <MemoryRouter initialEntries={['/katalog/teilgruppen']}>
         <Layout>
           <div />
         </Layout>
       </MemoryRouter>
     );
     const nav = screen.getByRole('navigation', { name: 'Hauptnavigation' });
-    const namen = within(nav).getAllByRole('link').map((a) => a.textContent!.replace(/\s*\(.*\)$/, ''));
-    expect(namen).toEqual(['Katalog', 'Szenario-Baukasten', 'Binnendifferenzierungsmatrix', 'Vergleich', 'Ablaufmuster', 'Systematik', 'API & MCP']);
-    const matrix = within(nav).getByRole('link', { name: 'Binnendifferenzierungsmatrix' });
-    expect(matrix.getAttribute('href')).toBe('/differenzierung');
-    expect(matrix.classList.contains('active')).toBe(true);
+    const namen = within(nav)
+      .getAllByRole('link')
+      .map((a) => a.querySelector('.lt-name')?.textContent ?? a.textContent);
+    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Merkmale', 'Systematik', 'API & MCP']);
+    const matrix = within(nav).getByRole('link', { name: /^Teilgruppen/ });
+    expect(matrix.getAttribute('href')).toBe('/katalog/teilgruppen');
+    expect(matrix.getAttribute('aria-current')).toBe('page');
   });
 });

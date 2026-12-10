@@ -1,0 +1,262 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import type { KatalogArt } from '../data/katalogArten.js';
+import type { BaukastenStand } from '../planner/BaukastenStand.js';
+
+/** Speicherschlüssel: ob die Leiste im Baukasten auf- oder zugeklappt ist. */
+export const LEISTE_SCHLUESSEL = 'fmt_leiste';
+
+/** Breite, ab der die Leiste im Baukasten offen startet; darunter als Schiene. */
+const SCHIENE_UNTER = 1440;
+
+/** Liegt die Adresse im Baukasten? `/planer` ist die bisherige Adresse. */
+export const istBaukastenPfad = (pfad: string) => pfad === '/' || pfad === '/planer';
+
+function liesGespeichert(): 'schiene' | 'offen' | null {
+  try {
+    const v = window.localStorage.getItem(LEISTE_SCHLUESSEL);
+    return v === 'schiene' || v === 'offen' ? v : null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Auf- oder zugeklappt: Nur im Baukasten kann die Leiste eine Schiene sein. Ohne gespeicherten Wert startet sie dort
+ * unter 1440 px als Schiene; wer sie auf- oder zuklappt, dessen Wahl gilt danach (auch ohne Speicher für diese Sitzung).
+ */
+export function useLeistenZustand(): { schiene: boolean; setSchiene(s: boolean): void } {
+  const imBaukasten = istBaukastenPfad(useLocation().pathname);
+  const [gespeichert, setGespeichert] = useState(liesGespeichert);
+  const schmal = typeof window !== 'undefined' && window.innerWidth < SCHIENE_UNTER;
+  const schiene = imBaukasten && (gespeichert ? gespeichert === 'schiene' : schmal);
+  const setSchiene = useCallback((s: boolean) => {
+    const wert = s ? 'schiene' : 'offen';
+    setGespeichert(wert);
+    try {
+      window.localStorage.setItem(LEISTE_SCHLUESSEL, wert);
+    } catch {
+      // ohne Speicher gilt die Wahl nur bis zum Neuladen
+    }
+  }, []);
+  return { schiene, setSchiene };
+}
+
+function Marke() {
+  return (
+    <svg className="brand-mark" viewBox="0 0 32 32" aria-hidden="true">
+      <circle cx="16" cy="16" r="14" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.5" />
+      <path d="M16 16 L16 3 A13 13 0 0 1 29 16 Z" fill="var(--dA)" />
+      <path d="M16 16 L29 16 A13 13 0 0 1 16 29 Z" fill="var(--dB)" />
+      <path d="M16 16 L16 29 A13 13 0 0 1 3 16 Z" fill="var(--dC)" />
+      <path d="M16 16 L3 16 A13 13 0 0 1 16 3 Z" fill="var(--dD)" />
+      <circle cx="16" cy="16" r="5" fill="var(--surface)" stroke="var(--ink)" strokeWidth="1.4" />
+    </svg>
+  );
+}
+
+const FOKUSSIERBAR = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+function BaukastenSchritte({ stand }: { stand: BaukastenStand }) {
+  return (
+    <>
+      <nav className="lt-schritte" aria-label="Planungsschritte">
+        <ol>
+          {stand.stationen.map((s) => (
+            <li key={s.id}>
+              <button
+                type="button"
+                className={`lt-schritt lt-${s.zustand}`}
+                aria-current={s.id === stand.aktuell ? 'step' : undefined}
+                disabled={s.zustand === 'gesperrt'}
+                title={s.grund ?? s.label}
+                onClick={() => stand.zuStation(s.id)}
+              >
+                <span className="lt-punkt" aria-hidden="true">
+                  {s.zustand === 'erledigt' ? '✓' : s.id}
+                </span>
+                <span className="lt-name">
+                  <span className="sr-only">Schritt {s.id}: </span>
+                  {s.label}
+                  {s.zustand === 'erledigt' && <span className="sr-only"> (erledigt)</span>}
+                </span>
+                {s.offen > 0 && (
+                  <span className="lt-offen" title={s.offen === 1 ? '1 offener Punkt' : `${s.offen} offene Punkte`}>
+                    {s.offen}
+                    <span className="sr-only"> offen</span>
+                  </span>
+                )}
+              </button>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      {stand.naechster && (
+        <p className="lt-hinweis">
+          Als Nächstes: {stand.naechster.label} – {stand.naechster.sub}
+        </p>
+      )}
+    </>
+  );
+}
+
+function ArtEintrag({ art }: { art: KatalogArt }) {
+  const g = art.geprueft;
+  return (
+    <NavLink to={art.pfad} className="lt-eintrag" title={g?.text}>
+      <span className="lt-name">{art.titel}</span> <span className="lt-zahl">{art.anzahl ?? '…'}</span>
+      {g && g.anzahl > 0 && g.von > 0 && (
+        <span className="lt-balken" aria-hidden="true">
+          <i style={{ width: `${Math.round((g.anzahl / g.von) * 100)}%` }} />
+        </span>
+      )}
+    </NavLink>
+  );
+}
+
+/**
+ * Feste Seitenleiste: Planen, Katalog, Verstehen. Ab 1100 px steht sie links; darunter öffnet „Menü“ in der Kopfzeile
+ * sie als Schublade, die den Fokus hält und mit Esc schließt. Im Baukasten zeigt sie dessen Schritte.
+ */
+export function Seitenleiste(p: {
+  arten: KatalogArt[];
+  baukasten: BaukastenStand | null;
+  schiene: boolean;
+  onSchiene: (s: boolean) => void;
+  /** Status, KI-Einstellungen und Farbschema. */
+  fuss?: React.ReactNode;
+}): React.JSX.Element {
+  const { arten, baukasten, schiene, onSchiene, fuss } = p;
+  const ort = useLocation();
+  const imBaukasten = istBaukastenPfad(ort.pathname);
+  const [schublade, setSchublade] = useState(false);
+  const menueRef = useRef<HTMLButtonElement>(null);
+  const leisteRef = useRef<HTMLElement>(null);
+
+  // Ein Seitenwechsel schließt die Schublade.
+  useEffect(() => setSchublade(false), [ort.pathname]);
+
+  const schliessen = useCallback(() => {
+    setSchublade(false);
+    menueRef.current?.focus();
+  }, []);
+
+  useEffect(() => {
+    const leiste = leisteRef.current;
+    if (!schublade || !leiste) return;
+    const ziele = () => Array.from(leiste.querySelectorAll<HTMLElement>(FOKUSSIERBAR));
+    ziele()[0]?.focus();
+    const taste = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        schliessen();
+        return;
+      }
+      if (e.key !== 'Tab') return;
+      const f = ziele();
+      if (!f.length) return;
+      const jetzt = document.activeElement;
+      const draussen = !leiste.contains(jetzt);
+      if (e.shiftKey && (draussen || jetzt === f[0])) {
+        e.preventDefault();
+        f[f.length - 1].focus();
+      } else if (!e.shiftKey && (draussen || jetzt === f[f.length - 1])) {
+        e.preventDefault();
+        f[0].focus();
+      }
+    };
+    document.addEventListener('keydown', taste);
+    // Wird das Fenster breit genug für die feste Leiste, ist die Schublade überflüssig.
+    const breit = typeof window.matchMedia === 'function' ? window.matchMedia('(min-width: 1100px)') : null;
+    const aufBreit = () => {
+      if (breit?.matches) setSchublade(false);
+    };
+    breit?.addEventListener?.('change', aufBreit);
+    return () => {
+      document.removeEventListener('keydown', taste);
+      breit?.removeEventListener?.('change', aufBreit);
+    };
+  }, [schublade, schliessen]);
+
+  return (
+    <>
+      <div className="lt-kopf">
+        <button
+          ref={menueRef}
+          type="button"
+          className="btn btn-sm"
+          aria-expanded={schublade}
+          aria-controls="leiste"
+          onClick={() => (schublade ? schliessen() : setSchublade(true))}
+        >
+          <span aria-hidden="true">☰ </span>Menü
+        </button>
+        <Link to="/" className="brand">
+          <Marke />
+          <span>FMT Methodendatenbank</span>
+        </Link>
+      </div>
+      {schublade && <div className="lt-abdeckung" aria-hidden="true" onClick={schliessen} />}
+
+      <aside id="leiste" ref={leisteRef} className="leiste" data-schiene={String(schiene)} data-offen={String(schublade)}>
+        <div className="lt-oben">
+          <Link to="/" className="brand lt-marke" title="FMT Methodendatenbank">
+            <Marke />
+            <span className="lt-text">FMT Methodendatenbank</span>
+          </Link>
+          {imBaukasten && (
+            <button type="button" className="lt-klappe" title={schiene ? 'Leiste aufklappen' : 'Leiste einklappen'} onClick={() => onSchiene(!schiene)}>
+              <span aria-hidden="true">{schiene ? '»' : '«'}</span>
+              <span className="sr-only">{schiene ? 'Leiste aufklappen' : 'Leiste einklappen'}</span>
+            </button>
+          )}
+        </div>
+
+        <nav className="lt-nav" aria-label="Hauptnavigation">
+          <div className="lt-gruppe lt-planen">
+            <h2 className="lt-titel">Planen</h2>
+            <ul className="lt-liste">
+              <li>
+                <Link to="/" className="lt-eintrag" aria-current={imBaukasten ? 'page' : undefined}>
+                  <span className="lt-name">Szenario-Baukasten</span>
+                </Link>
+                {baukasten && <BaukastenSchritte stand={baukasten} />}
+              </li>
+            </ul>
+          </div>
+          <div className="lt-gruppe">
+            <h2 className="lt-titel">
+              <NavLink to="/katalog" end title="Übersicht aller Arten">
+                Katalog
+              </NavLink>
+            </h2>
+            <ul className="lt-liste">
+              {arten.map((a) => (
+                <li key={a.id}>
+                  <ArtEintrag art={a} />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="lt-gruppe">
+            <h2 className="lt-titel">Verstehen</h2>
+            <ul className="lt-liste">
+              <li>
+                <NavLink to="/systematik" className="lt-eintrag">
+                  <span className="lt-name">Systematik</span>
+                </NavLink>
+              </li>
+              <li>
+                <NavLink to="/api-mcp" className="lt-eintrag">
+                  <span className="lt-name">API &amp; MCP</span>
+                </NavLink>
+              </li>
+            </ul>
+          </div>
+        </nav>
+
+        {fuss && <div className="lt-fuss">{fuss}</div>}
+      </aside>
+    </>
+  );
+}

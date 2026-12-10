@@ -2,16 +2,11 @@ import { useEffect, useMemo, useState } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import type { fmt4 } from '@fmt/core';
 import { InfoKnopf } from '../components/InfoKnopf.js';
+import { useMusterDaten } from '../data/musterDaten.js';
 import '../styles/ablaufmuster.css';
 
 type Muster = fmt4.AblaufmusterAnsicht;
 type Ansatz = fmt4.AnsatzAnsicht;
-
-interface Daten {
-  muster: Muster[];
-  ansaetze: Ansatz[];
-  arten: fmt4.Begriff[];
-}
 
 /** Farbe eines Schritts in der Schrittleiste nach seiner Rolle (Farbe ist nie die einzige Angabe: Liste und Text nennen sie). */
 const ROLLE_KLASSE: Record<string, string> = { Hauptschritt: 'haupt', Randschritt: 'rand', Sicherung: 'sicherung' };
@@ -22,30 +17,6 @@ const ART_TEXT: Record<string, string> = {
   education_task: 'nennt eine Bildungsaufgabe, auf die der Unterricht zielt',
   frame: 'umschließt ein Muster, etwa digital oder fächerübergreifend'
 };
-
-function useMusterDaten(): { daten: Daten | null; fehler: string | null } {
-  const [daten, setDaten] = useState<Daten | null>(null);
-  const [fehler, setFehler] = useState<string | null>(null);
-  useEffect(() => {
-    let aktiv = true;
-    const hole = async (url: string) => {
-      const r = await fetch(url);
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
-    };
-    Promise.all([hole('/api/ablaufmuster'), hole('/api/ansaetze')])
-      .then(([m, a]) => {
-        if (aktiv) setDaten({ muster: m.muster, ansaetze: a.ansaetze, arten: a.arten });
-      })
-      .catch((e: Error) => {
-        if (aktiv) setFehler(e.message);
-      });
-    return () => {
-      aktiv = false;
-    };
-  }, []);
-  return { daten, fehler };
-}
 
 /** Schrittleiste: ein Feld je Schritt, Breite nach Zeitanteil. */
 function Schrittleiste({ m }: { m: Muster }) {

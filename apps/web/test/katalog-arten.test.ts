@@ -59,6 +59,13 @@ describe('katalogArten', () => {
     }
   });
 
+  it('ohne Typisierung keine Zahl bei den Großformen, die übrigen bleiben', () => {
+    const ohne = katalogArten({ bundle: BUNDLE, muster: MUSTER, profile: PROFILE, istGeruest: null });
+    expect(ohne.find((a) => a.id === 'grossformen')!.anzahl).toBeNull();
+    expect(ohne.find((a) => a.id === 'grossformen')!.beispiele).toEqual([]);
+    expect(ohne.find((a) => a.id === 'methoden')!.anzahl).toBe(methoden.length);
+  });
+
   it('nennt höchstens drei Beispiele, alle aus den Daten', () => {
     const namen = new Set<string>([
       ...BUNDLE.bausteine.map((b) => b.name),

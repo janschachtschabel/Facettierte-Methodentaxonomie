@@ -1,0 +1,339 @@
+/* Seitenleiste: Planen, Katalog, Verstehen. Ab 1100 px fest links (248 px, im Baukasten wahlweise Schiene von
+   64 px); darunter Kopfzeile mit Menüknopf und Schublade. Bewegung nur beim Ein- und Ausblenden der Schublade. */
+
+.lt-app {
+  display: grid;
+  grid-template-columns: 248px minmax(0, 1fr);
+  min-height: 100vh;
+}
+.lt-app[data-schiene='true'] {
+  grid-template-columns: 64px minmax(0, 1fr);
+}
+.lt-inhalt {
+  min-width: 0;
+}
+#inhalt:focus {
+  outline: none;
+}
+
+/* Sprunglink: erst bei Fokus sichtbar */
+.lt-sprung {
+  position: absolute;
+  left: 8px;
+  top: -80px;
+  z-index: 100;
+  padding: 8px 14px;
+  border-radius: 6px;
+  background: var(--ink);
+  color: var(--paper);
+  font: 600 14px var(--display);
+  text-decoration: none;
+}
+.lt-sprung:focus {
+  top: 8px;
+}
+
+/* Leiste */
+.leiste {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 18px 14px 14px;
+  border-right: 1px solid var(--rule);
+  background: var(--paper);
+}
+.lt-oben {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.lt-marke {
+  padding: 0 8px;
+  font-size: 17px;
+  line-height: 1.1;
+}
+.lt-marke .brand-mark {
+  width: 28px;
+  height: 28px;
+}
+.lt-klappe {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--rule);
+  border-radius: 6px;
+  background: var(--surface);
+  color: var(--ink-2);
+  font: 600 16px/1 var(--display);
+  cursor: pointer;
+}
+.lt-klappe:hover {
+  color: var(--ink);
+  border-color: var(--ink-2);
+}
+
+.lt-nav {
+  display: grid;
+  gap: 18px;
+}
+.lt-titel {
+  margin: 0 8px 4px;
+  font: 600 12.5px var(--display);
+  letter-spacing: 0.02em;
+  color: var(--ink-2);
+}
+.lt-titel a {
+  color: inherit;
+  text-decoration: none;
+}
+.lt-titel a:hover,
+.lt-titel a[aria-current='page'] {
+  color: var(--ink);
+  text-decoration: underline;
+}
+.lt-liste {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1px;
+}
+
+/* Eintrag: Name links, Zahl rechtsbündig in Tabellenziffern, darunter der feine Prüfbalken */
+.lt-eintrag {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 3px 8px;
+  padding: 7px 8px;
+  border-radius: 6px;
+  color: var(--ink);
+  text-decoration: none;
+  font: 500 15px/1.2 var(--display);
+}
+.lt-eintrag:hover {
+  background: var(--surface-2);
+}
+.lt-eintrag[aria-current='page'] {
+  background: var(--dA-soft);
+  color: var(--dA);
+  font-weight: 600;
+}
+.lt-zahl {
+  font: 500 13.5px var(--display);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-2);
+  text-align: right;
+}
+.lt-balken {
+  grid-column: 1 / -1;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--surface-2);
+  overflow: hidden;
+}
+.lt-balken i {
+  display: block;
+  height: 100%;
+  background: var(--dC);
+}
+
+/* Baukasten-Schritte unter dem Eintrag */
+.lt-schritte ol {
+  list-style: none;
+  margin: 2px 0 4px 14px;
+  padding: 0 0 0 12px;
+  border-left: 1px solid var(--rule);
+  display: grid;
+  gap: 1px;
+}
+.lt-schritt {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 8px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--ink-2);
+  font: 500 14px var(--display);
+  text-align: left;
+  cursor: pointer;
+}
+.lt-schritt:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+.lt-schritt[aria-current='step'] {
+  color: var(--ink);
+  font-weight: 600;
+  background: var(--surface);
+}
+.lt-schritt:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.lt-punkt {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  display: grid;
+  place-items: center;
+  border: 1.5px solid var(--rule);
+  border-radius: 50%;
+  background: var(--paper);
+  font: 700 11px var(--display);
+}
+.lt-erledigt .lt-punkt {
+  background: var(--dC);
+  border-color: var(--dC);
+  color: var(--on-domain);
+}
+.lt-schritt[aria-current='step'] .lt-punkt {
+  background: var(--dA);
+  border-color: var(--dA);
+  color: var(--on-domain);
+}
+.lt-offen {
+  margin-left: auto;
+  padding: 1px 7px;
+  border-radius: 999px;
+  background: var(--dB-soft);
+  color: var(--dB);
+  font: 600 12px var(--display);
+}
+.lt-hinweis {
+  margin: 2px 8px 4px 26px;
+  font: 400 13px/1.4 var(--text);
+  color: var(--ink-2);
+}
+
+/* Fuß: Status, KI-Einstellungen, Farbschema */
+.lt-fuss {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 8px 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* Kopfzeile und Schublade nur auf schmalen Fenstern */
+.lt-kopf {
+  display: none;
+}
+
+@media (min-width: 1100px) {
+  .lt-abdeckung {
+    display: none;
+  }
+  /* Schiene: nur Marke, Aufklappen und die Punkte der Baukasten-Schritte */
+  .leiste[data-schiene='true'] {
+    padding: 18px 8px 14px;
+    align-items: center;
+  }
+  .leiste[data-schiene='true'] .lt-oben {
+    flex-direction: column;
+  }
+  .leiste[data-schiene='true'] .lt-marke {
+    padding: 0;
+  }
+  .leiste[data-schiene='true'] .lt-text,
+  .leiste[data-schiene='true'] .lt-titel,
+  .leiste[data-schiene='true'] .lt-gruppe:not(.lt-planen),
+  .leiste[data-schiene='true'] .lt-planen > .lt-liste > li > .lt-eintrag,
+  .leiste[data-schiene='true'] .lt-schritt .lt-name,
+  .leiste[data-schiene='true'] .lt-offen,
+  .leiste[data-schiene='true'] .lt-hinweis,
+  .leiste[data-schiene='true'] .lt-fuss {
+    display: none;
+  }
+  .leiste[data-schiene='true'] .lt-schritte ol {
+    margin: 0;
+    padding: 0;
+    border-left: 0;
+    gap: 4px;
+  }
+  .leiste[data-schiene='true'] .lt-schritt {
+    justify-content: center;
+    padding: 6px;
+  }
+}
+
+@media (max-width: 1099.98px) {
+  .lt-app,
+  .lt-app[data-schiene='true'] {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .lt-kopf {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--paper);
+  }
+  .lt-kopf .brand {
+    font-size: 16px;
+  }
+  .lt-kopf .brand-mark {
+    width: 26px;
+    height: 26px;
+  }
+  .leiste {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 60;
+    width: min(300px, 86vw);
+    height: auto;
+    box-shadow: var(--shadow);
+    transform: translateX(-105%);
+    visibility: hidden;
+    transition:
+      transform 0.2s ease,
+      visibility 0s linear 0.2s;
+  }
+  .leiste[data-offen='true'] {
+    transform: none;
+    visibility: visible;
+    transition: transform 0.2s ease;
+  }
+  .lt-klappe {
+    display: none;
+  }
+  .lt-abdeckung {
+    position: fixed;
+    inset: 0;
+    z-index: 55;
+    background: color-mix(in srgb, var(--ink) 35%, transparent);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leiste,
+  .leiste[data-offen='true'] {
+    transition: none;
+  }
+}
+
+@media print {
+  .lt-kopf,
+  .leiste,
+  .lt-sprung,
+  .lt-abdeckung {
+    display: none !important;
+  }
+  .lt-app {
+    display: block;
+  }
+}

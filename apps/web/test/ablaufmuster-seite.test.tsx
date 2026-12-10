@@ -6,6 +6,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { fmt4 } from '@fmt/core';
 import { ladeMusterRegister } from '@fmt/core/fmt4-laden';
 import { AblaufmusterPage } from '../src/pages/AblaufmusterPage.js';
+import { vergissMuster } from '../src/data/musterDaten.js';
 import { ROOT } from './suchkern-hilfe.js';
 
 const DATA = path.join(ROOT, 'data');
@@ -41,6 +42,7 @@ const zeige = (url = '/ablaufmuster') => {
 afterEach(() => {
   cleanup();
   vi.unstubAllGlobals();
+  vergissMuster();
   window.history.replaceState(null, '', '/');
 });
 

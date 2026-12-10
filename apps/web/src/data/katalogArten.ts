@@ -1,5 +1,5 @@
 import { istHilfe, type Baustein, type CatalogBundle, type fmt4 } from '@fmt/core';
-import { TEILGRUPPE_NAME } from '../components/suchkern/systematik/Ablaufplanung.js';
+import { TEILGRUPPE_NAME } from './teilgruppenNamen.js';
 
 export type ArtId = 'methoden' | 'grossformen' | 'hilfen' | 'ablaufmuster' | 'ansaetze' | 'teilgruppen' | 'merkmale';
 
@@ -21,8 +21,11 @@ export interface KatalogArtenQuelle {
   bundle: CatalogBundle | null;
   muster: fmt4.MusterAnsicht | null;
   profile: fmt4.ProfilBuendel | null;
-  /** Ist die Methode eine Großform (Typisierung Gerüst)? Der Aufrufer entscheidet, woher das kommt. */
-  istGeruest: (kennung: string) => boolean;
+  /**
+   * Ist die Methode eine Großform (Typisierung Gerüst)? Der Aufrufer entscheidet, woher das kommt. null, solange
+   * diese Quelle lädt; dann steht auch bei den Großformen noch keine Zahl.
+   */
+  istGeruest: ((kennung: string) => boolean) | null;
 }
 
 const erste = (namen: Array<string | undefined>, n = 3): string[] => namen.filter((x): x is string => !!x).slice(0, n);
@@ -31,7 +34,7 @@ export function katalogArten(q: KatalogArtenQuelle): KatalogArt[] {
   const { bundle, muster, profile, istGeruest } = q;
   const methoden: Baustein[] = bundle ? bundle.bausteine.filter((b) => !istHilfe(b)) : [];
   const hilfen: Baustein[] = bundle ? bundle.bausteine.filter(istHilfe) : [];
-  const grossformen = methoden.filter((b) => istGeruest(b.kennung));
+  const grossformen = istGeruest ? methoden.filter((b) => istGeruest(b.kennung)) : [];
   const kuratiert = methoden.filter((b) => b.status === 'kuratiert').length;
   const aktiv = muster ? muster.muster.filter((m) => m.status === 'aktiv').length : 0;
   const teilgruppen = bundle?.teilgruppen.merkmale ?? [];
@@ -50,7 +53,7 @@ export function katalogArten(q: KatalogArtenQuelle): KatalogArt[] {
     art('methoden', 'Methoden', 'Unterrichtsmethoden mit Ablauf, Eignung und Belegen', bundle ? methoden.length : null, erste(methoden.map((b) => b.name)), {
       geprueft: bundle ? { anzahl: kuratiert, von: methoden.length, text: `${kuratiert} von ${methoden.length} kuratiert` } : undefined
     }),
-    art('grossformen', 'Großformen', 'Formen über mehrere Termine, etwa Projekt oder Flipped Classroom', bundle ? grossformen.length : null, erste(grossformen.map((b) => b.name))),
+    art('grossformen', 'Großformen', 'Formen über mehrere Termine, etwa Projekt oder Flipped Classroom', bundle && istGeruest ? grossformen.length : null, erste(grossformen.map((b) => b.name))),
     art('hilfen', 'Hilfen', 'Begleiten eine Methode, etwa für Lernende mit Förderbedarf', bundle ? hilfen.length : null, erste(hilfen.map((b) => b.name))),
     art('ablaufmuster', 'Ablaufmuster', 'Phasenfolgen, nach denen der Baukasten plant', muster ? muster.muster.length : null, erste((muster?.muster ?? []).map((m) => m.label)), {
       zusatz: muster ? `${aktiv} aktiv, ${muster.muster.length - aktiv} Entwurf` : undefined
