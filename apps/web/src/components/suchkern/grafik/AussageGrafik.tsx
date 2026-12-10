@@ -73,7 +73,7 @@ export function AussageGrafik({ daten }: { daten: AussageGrafikDaten }) {
         <g key={l.t.feld}>
           <rect x={x0 + 0.5} y={y0 + 0.5} width={tw - 1} height={l.h - 1} rx={6} fill="var(--surface)" stroke="var(--rule)" />
           <text x={x0 + 8} y={y0 + 8 + 12} fontSize={12} fontWeight={700} className="t2" letterSpacing={0.6}>
-            {l.t.feld.toUpperCase()}
+            {l.t.feld}
           </text>
           <TextZeilen zeilen={l.wertZ} x={x0 + 8} y={y0 + 8 + 15 + 14} schrift={14} zeilenhoehe={18} gewicht={600} className={l.t.mono ? 'mono' : undefined} />
           <TextZeilen zeilen={l.erkZ} x={x0 + 8} y={y0 + 8 + 15 + l.wertZ.length * 18 + 4 + 12} schrift={12.5} zeilenhoehe={16} className="t2" />
@@ -124,7 +124,7 @@ export function AussageGrafik({ daten }: { daten: AussageGrafikDaten }) {
           <rect x={mitteX + 1} y={mitteY + 1} width={mitteW - 2} height={mitteH - 2} rx={10} fill="var(--surface-2)" stroke="var(--ink)" strokeWidth={2} />
           <rect x={mitteX + 2} y={mitteY + 2} width={mitteW - 4} height={6} rx={3} fill="var(--dA)" />
           <text x={mitteX + pad} y={mitteY + pad + 14} fontSize={12} fontWeight={700} className="t2" letterSpacing={0.6}>
-            AUSSAGE AN DER METHODE
+            Aussage an der Methode
           </text>
           <TextZeilen zeilen={methZ} x={mitteX + pad} y={mitteY + pad + 16 + 16} schrift={15} zeilenhoehe={19} gewicht={700} />
           <TextZeilen zeilen={merkZ} x={mitteX + pad} y={mitteY + pad + 16 + methZ.length * 19 + 8 + 13} schrift={14} zeilenhoehe={18} gewicht={600} />

@@ -914,7 +914,7 @@ describe('Schritt 1 und 5: jede Angabe erreicht den Kern (App-Nachzug N3)', () =
       fireEvent.change(within(zeile).getByLabelText('Bildungsstufe ergänzen'), { target: { value: 'primar' } });
       fireEvent.change(within(zeile).getByLabelText('Zeit in Minuten ergänzen'), { target: { value: '45' } });
       waehle('Sprachniveau', 'a2');
-      fireEvent.click(screen.getByRole('button', { name: /✨ Ablauf vorschlagen/ }));
+      fireEvent.click(screen.getByRole('button', { name: /^Ablauf vorschlagen/ }));
       await waitFor(() => expect(bodies.length).toBe(1));
       expect(bodies[0]).toMatchObject({ bildungsstufe: 'primar', zeitMin: 45, sprachniveau: 'a2' });
       expect(String(bodies[0].text)).toContain('etwas über Pflanzen');
@@ -1232,7 +1232,7 @@ describe('Beispiele, Kettenwahl und Schritt 2 über den Kern (App-Nachzug N4)', 
     propose('Biologie Klasse 7, Fotosynthese, 45 Minuten, Teilgruppe: 4 Lernende DaZ Niveau A2');
     const kriterien = (spy.mock.results.at(-1)!.value as ReturnType<typeof CATALOG.matcher.zuordnen>).kriterien;
     zuSchritt(3);
-    fireEvent.click(screen.getByRole('button', { name: '✏ Hinweise und Methoden bearbeiten' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Hinweise und Methoden bearbeiten' }));
     const selects = screen.getAllByLabelText(/^Alternative Methode für /) as HTMLSelectElement[];
     expect(selects.length).toBeGreaterThan(0);
     const { text: _t, ...anfrage } = kriterien as Record<string, unknown>;

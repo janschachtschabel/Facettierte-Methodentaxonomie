@@ -4,6 +4,7 @@ import { kennzahlen } from './ArtKopf.js';
 import type { KatalogArt } from '../data/katalogArten.js';
 import type { BaukastenStand } from '../planner/BaukastenStand.js';
 import { useHoeheAlsVariable } from './hoeheAlsVariable.js';
+import { Menu } from 'lucide-react';
 
 /** Speicherschlüssel: ob die Leiste im Baukasten auf- oder zugeklappt ist. */
 export const LEISTE_SCHLUESSEL = 'fmt_leiste';
@@ -240,7 +241,7 @@ export function Seitenleiste(p: {
           aria-controls="leiste"
           onClick={() => (schublade ? schliessen() : setSchublade(true))}
         >
-          <span aria-hidden="true">☰ </span>Menü
+          <Menu className="ikon" size={16} strokeWidth={1.5} />Menü
         </button>
         <Link to="/" className="brand">
           <Marke />

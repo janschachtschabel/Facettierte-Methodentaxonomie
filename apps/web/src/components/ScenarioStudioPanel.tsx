@@ -654,14 +654,14 @@ export function ScenarioStudioPanel({
               className={`btn btn-sm ${effectiveTab === 'oer' ? 'btn-primary' : ''}`}
               onClick={() => onResourceTabChange('oer')}
             >
-              🌐 WLO / OER finden &amp; zuordnen {totalAttachedOer > 0 ? `(${totalAttachedOer})` : ''}
+              WLO / OER finden &amp; zuordnen {totalAttachedOer > 0 ? `(${totalAttachedOer})` : ''}
             </button>
             <button
               type="button"
               className={`btn btn-sm ${effectiveTab === 'material' ? 'btn-primary' : ''}`}
               onClick={() => onResourceTabChange('material')}
             >
-              📝 Material per KI erstellen {generatedMaterials.length > 0 ? `(${generatedMaterials.length} angehängt)` : ''}
+              Material per KI erstellen {generatedMaterials.length > 0 ? `(${generatedMaterials.length} angehängt)` : ''}
             </button>
           </div>
           {onNextStep && (
@@ -693,7 +693,7 @@ export function ScenarioStudioPanel({
         {effectiveTab === 'material' && (
           <div>
             <strong style={{ fontFamily: 'var(--display)', fontSize: 16 }}>
-              📝 Materialauftrag an die KI (Arbeitsblatt, Quiz, Checkliste, Karten)
+              Materialauftrag an die KI (Arbeitsblatt, Quiz, Checkliste, Karten)
             </strong>
             <p className="muted" style={{ fontSize: 13.5, margin: '3px 0 12px' }}>
               Erzeugt druckfertiges Material zur Methode der Phase, zu deinem Thema und zu deinen Teilgruppen. Du kannst den
@@ -750,7 +750,7 @@ export function ScenarioStudioPanel({
                     disabled={busyMat || !selectedMatRow}
                     onClick={() => void runMaterialGen('ki')}
                   >
-                    ✨ {busyMat ? 'Generiere Material…' : 'Material per KI erstellen'}
+                    {busyMat ? 'Generiere Material…' : 'Material per KI erstellen'}
                   </button>
                   <button
                     type="button"
@@ -759,7 +759,7 @@ export function ScenarioStudioPanel({
                     title="Erzeugt sofort ein druckfertiges Struktur-Arbeitsblatt ohne KI-Tokens aus FMT-Schritten & Matrix"
                     onClick={() => void runMaterialGen('template')}
                   >
-                    📄 Struktur-Vorlage ohne KI (&lt;1 ms)
+                    Struktur-Vorlage ohne KI (&lt;1 ms)
                   </button>
                 </>
               ) : (
@@ -769,7 +769,7 @@ export function ScenarioStudioPanel({
                   disabled={busyMat || !selectedMatRow}
                   onClick={() => void runMaterialGen('template')}
                 >
-                  📄 {busyMat ? 'Erstelle Vorlage…' : 'Material-Vorlage erstellen (ohne KI)'}
+                  {busyMat ? 'Erstelle Vorlage…' : 'Material-Vorlage erstellen (ohne KI)'}
                 </button>
               )}
             </div>
@@ -797,7 +797,7 @@ export function ScenarioStudioPanel({
                       ✓ An gewählte Phase anhängen
                     </button>
                     <button type="button" className="btn btn-sm" onClick={() => setEditingDraftMat((s) => !s)}>
-                      {editingDraftMat ? '👁 Vorschau' : '✏ Bearbeiten'}
+                      {editingDraftMat ? 'Vorschau' : 'Bearbeiten'}
                     </button>
                     <button
                       type="button"
@@ -806,7 +806,7 @@ export function ScenarioStudioPanel({
                         printHtmlDocument(exportMarkdownToPrintableHtml(draftMaterial.title, draftMaterial.content))
                       }
                     >
-                      🖨 PDF
+                      PDF
                     </button>
                     <button
                       type="button"
@@ -865,7 +865,7 @@ export function ScenarioStudioPanel({
                             className="btn btn-sm"
                             onClick={() => printHtmlDocument(exportMarkdownToPrintableHtml(m.title, m.content))}
                           >
-                            🖨 PDF
+                            PDF
                           </button>
                           <button
                             type="button"
@@ -908,7 +908,7 @@ export function ScenarioStudioPanel({
           </div>
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="btn btn-primary" disabled={busyElab} onClick={() => void runAiElaborate()}>
-              ✨{' '}
+              {' '}
               {busyElab
                 ? `Arbeite ${scenarioRows.length} Phasen + Entwurf in ${Math.max(1, Math.ceil(scenarioRows.length / 3)) + 1} parallelen Teilprompts aus…`
                 : elaboration
@@ -916,7 +916,7 @@ export function ScenarioStudioPanel({
                   : 'Thematische Tabelle & Entwurf ausarbeiten (KI)'}
             </button>
             <button type="button" className="btn btn-primary" onClick={onPrintPdf}>
-              🖨 Als PDF drucken / speichern
+              Als PDF drucken / speichern
             </button>
             <button
               type="button"
@@ -930,7 +930,7 @@ export function ScenarioStudioPanel({
                 }
               }}
             >
-              📄 Kurzablauf (1 A4-Seite)
+              Kurzablauf (1 A4-Seite)
             </button>
           </div>
         </div>
@@ -1038,7 +1038,7 @@ export function ScenarioStudioPanel({
             ⬇ Maschinenlesbar IMS-LD (.json)
           </button>
           <button type="button" className="btn btn-sm" onClick={onSaveBrowser}>
-            💾 Speichern
+            Speichern
           </button>
           <button type="button" className="btn btn-sm" onClick={onDownloadProject}>
             ⬇ Projekt (.fmt.json)
@@ -1088,7 +1088,7 @@ export function ScenarioStudioPanel({
                 disabled={busyElab}
                 onClick={() => void runAiElaborate()}
               >
-                ✨ {busyElab ? 'Generiere…' : 'Jetzt thematisch ausarbeiten (KI)'}
+                {busyElab ? 'Generiere…' : 'Jetzt thematisch ausarbeiten (KI)'}
               </button>
             )}
           </div>
@@ -1101,7 +1101,7 @@ export function ScenarioStudioPanel({
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
               <strong style={{ fontFamily: 'var(--display)', fontSize: 18 }}>
-                📋 Thematischer Verlaufsplan: {fach ? `${fach} – ` : ''}{thema || arrangement.name}
+                Thematischer Verlaufsplan: {fach ? `${fach} – ` : ''}{thema || arrangement.name}
               </strong>
               <span className="status-badge" style={{ borderColor: 'var(--dC)', color: 'var(--dC)' }}>
                 {thematicRows ? 'Thematisch angepasst' : 'Vorbelegt aus FMT + Matrix + OER'}
@@ -1114,7 +1114,7 @@ export function ScenarioStudioPanel({
           </div>
           <div className="no-print" style={{ display: 'flex', gap: 6 }}>
             <button type="button" className="btn btn-sm" onClick={() => setEditingTable((s) => !s)}>
-              {editingTable ? '✓ Bearbeitung beenden' : '✏ Tabelle direkt bearbeiten'}
+              {editingTable ? '✓ Bearbeitung beenden' : 'Tabelle direkt bearbeiten'}
             </button>
             {thematicRows && (
               <button type="button" className="btn btn-sm btn-ghost" onClick={() => onThematicRowsChange(null)}>
@@ -1132,18 +1132,18 @@ export function ScenarioStudioPanel({
                 <th style={{ width: '13%' }}>Phase &amp; FMT-Methode</th>
                 <th style={{ width: 58 }}>Zeit</th>
                 <th style={{ width: '22%', background: 'color-mix(in srgb, var(--dC-soft) 45%, var(--surface))' }}>
-                  🧭 Methodisches Vorgehen (am Thema)
+                  Methodisches Vorgehen (am Thema)
                 </th>
                 <th style={{ width: '15%', background: 'color-mix(in srgb, var(--dA-soft) 55%, var(--surface))' }}>
-                  👩‍🏫 {spalten?.lehrende || lehrendeZeile || 'Lehrkraft'}
+                  {spalten?.lehrende || lehrendeZeile || 'Lehrkraft'}
                 </th>
-                <th style={{ width: '15%' }}>👥 {spalten?.lernende || 'Lernende'}</th>
+                <th style={{ width: '15%' }}>{spalten?.lernende || 'Lernende'}</th>
                 {activeGroups.length > 0 && (
                   <th style={{ width: '18%', background: 'color-mix(in srgb, var(--dB-soft) 45%, var(--surface))' }}>
-                    ⚖ Binnendifferenzierung
+                    Binnendifferenzierung
                   </th>
                 )}
-                <th style={{ width: '15%' }}>🌐 Material &amp; WLO-OER</th>
+                <th style={{ width: '15%' }}>Material &amp; WLO-OER</th>
               </tr>
             </thead>
             <tbody>
@@ -1163,7 +1163,7 @@ export function ScenarioStudioPanel({
                             const g = groups.find((x) => x.id === gid);
                             return (
                               <div key={gid}>
-                                🔀 {g?.label.split(' ')[0] || gid}:{' '}
+                                {g?.label.split(' ')[0] || gid}:{' '}
                                 <Link to={`/methoden/${sm.methodId}`}>{sm.methodName}</Link>
                               </div>
                             );
@@ -1263,7 +1263,7 @@ export function ScenarioStudioPanel({
                                 fontSize: 11.5
                               }}
                             >
-                              <div style={{ fontWeight: 700, fontFamily: 'var(--display)' }}>📝 {m.title}</div>
+                              <div style={{ fontWeight: 700, fontFamily: 'var(--display)' }}>{m.title}</div>
                               <div className="no-print" style={{ display: 'flex', gap: 6, flexWrap: 'wrap', marginTop: 4 }}>
                                 <button
                                   type="button"
@@ -1271,7 +1271,7 @@ export function ScenarioStudioPanel({
                                   style={{ fontSize: 11, padding: '1px 6px' }}
                                   onClick={() => setPreviewModal({ kind: 'material', item: m })}
                                 >
-                                  👁 Öffnen
+                                  Öffnen
                                 </button>
                                 <button
                                   type="button"
@@ -1302,7 +1302,7 @@ export function ScenarioStudioPanel({
                                 }}
                               >
                                 <a href={href} target="_blank" rel="noreferrer" style={{ fontWeight: 700 }}>
-                                  🌐 {o.title} ↗
+                                  {o.title} ↗
                                 </a>
                                 <div style={{ fontFamily: 'var(--mono)', fontSize: 10.5, wordBreak: 'break-all', color: 'var(--ink-2)' }}>
                                   {href}
@@ -1314,7 +1314,7 @@ export function ScenarioStudioPanel({
                                     style={{ fontSize: 11, padding: '1px 6px' }}
                                     onClick={() => setPreviewModal({ kind: 'oer', item: o, phaseLabel: `${tr.orderLabel} · ${tr.methodName}` })}
                                   >
-                                    👁 Details
+                                    Details
                                   </button>
                                 </div>
                               </div>
@@ -1348,8 +1348,8 @@ export function ScenarioStudioPanel({
           <div>
             <span className="status-badge" style={{ marginBottom: 4 }}>
               {elaboration
-                ? '✨ Ausformulierter Unterrichtsentwurf (mit Material- & OER-Bezug)'
-                : '📋 Strukturierter Textentwurf (druckbereit aus FMT + Kontext + Matrix + OER)'}
+                ? 'Ausformulierter Unterrichtsentwurf (mit Material- & OER-Bezug)'
+                : 'Strukturierter Textentwurf (druckbereit aus FMT + Kontext + Matrix + OER)'}
             </span>
             <h3 style={{ margin: '4px 0 0', fontSize: 20 }}>
               {thema ? `${fach ? `${fach}: ` : ''}${thema}` : arrangement.name}
@@ -1366,7 +1366,7 @@ export function ScenarioStudioPanel({
                 setEditingText((s) => !s);
               }}
             >
-              {editingText ? '👁 Leseansicht' : '✏ Entwurfstext bearbeiten'}
+              {editingText ? 'Leseansicht' : 'Entwurfstext bearbeiten'}
             </button>
             {elaboration && (
               <button
@@ -1398,7 +1398,7 @@ export function ScenarioStudioPanel({
         {generatedMaterials.length > 0 && (
           <div style={{ marginTop: 20, paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
             <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--display)', fontSize: 15.5 }}>
-              📝 Erstellte Unterrichtsmaterialien ({generatedMaterials.length}) — im PDF-Druck jeweils auf eigener Seite
+              Erstellte Unterrichtsmaterialien ({generatedMaterials.length}) — im PDF-Druck jeweils auf eigener Seite
             </h4>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {generatedMaterials.map((m) => {
@@ -1430,7 +1430,7 @@ export function ScenarioStudioPanel({
                         className="btn btn-sm btn-primary"
                         onClick={() => setPreviewModal({ kind: 'material', item: m })}
                       >
-                        👁 Im Fenster öffnen
+                        Im Fenster öffnen
                       </button>
                       <button type="button" className="btn btn-sm" onClick={() => openMaterialInNewTab(m)}>
                         ↗ In neuem Tab
@@ -1440,7 +1440,7 @@ export function ScenarioStudioPanel({
                         className="btn btn-sm"
                         onClick={() => printHtmlDocument(exportMarkdownToPrintableHtml(m.title, m.content))}
                       >
-                        🖨 Isoliert drucken
+                        Isoliert drucken
                       </button>
                     </div>
                   </div>
@@ -1454,7 +1454,7 @@ export function ScenarioStudioPanel({
         {totalAttachedOer > 0 && (
           <div style={{ marginTop: 20, paddingTop: 14, borderTop: '1px solid var(--grid)' }}>
             <h4 style={{ margin: '0 0 8px', fontFamily: 'var(--display)', fontSize: 15.5 }}>
-              🌐 Verknüpfte WLO / OER-Ressourcen (inkl. wwwurl) ({totalAttachedOer})
+              Verknüpfte WLO / OER-Ressourcen (inkl. wwwurl) ({totalAttachedOer})
             </h4>
             <ul style={{ paddingLeft: 18, margin: 0, fontSize: 13.5, display: 'flex', flexDirection: 'column', gap: 5 }}>
               {scenarioRows.flatMap((r) =>
@@ -1566,7 +1566,7 @@ export function ScenarioStudioPanel({
             >
               <div>
                 <span className="status-badge">
-                  {previewModal.kind === 'material' ? '📝 Erstelltes Unterrichtsmaterial' : `🌐 WLO-OER · ${previewModal.phaseLabel}`}
+                  {previewModal.kind === 'material' ? 'Erstelltes Unterrichtsmaterial' : `WLO-OER · ${previewModal.phaseLabel}`}
                 </span>
                 <h3 style={{ margin: '4px 0 0', fontSize: 18 }}>
                   {previewModal.kind === 'material' ? previewModal.item.title : previewModal.item.title}
@@ -1582,7 +1582,7 @@ export function ScenarioStudioPanel({
                         printHtmlDocument(exportMarkdownToPrintableHtml(previewModal.item.title, previewModal.item.content))
                       }
                     >
-                      🖨 Drucken / PDF
+                      Drucken / PDF
                     </button>
                     <button type="button" className="btn btn-sm" onClick={() => openMaterialInNewTab(previewModal.item)}>
                       ↗ Neuer Tab

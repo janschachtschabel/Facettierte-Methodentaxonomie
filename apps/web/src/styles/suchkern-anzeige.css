@@ -688,8 +688,6 @@
 .methode-eckdaten dt {
   font-family: var(--display);
   font-size: 12px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
   color: var(--ink-2);
 }
 .methode-eckdaten dd {

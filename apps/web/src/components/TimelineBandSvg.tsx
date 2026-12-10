@@ -245,8 +245,8 @@ export function TimelineBandSvg({
             const selected = isSelected(it.stepKey);
             const oerCnt = oerByStep[it.stepKey]?.length || 0;
             const matCnt = generatedMaterials.filter((m) => m.stepKey === it.stepKey).length;
-            const oerPillW = oerCnt > 0 ? 34 : 0;
-            const matPillW = matCnt > 0 ? 34 : 0;
+            const oerPillW = oerCnt > 0 ? 44 : 0;
+            const matPillW = matCnt > 0 ? 46 : 0;
             const badgeExtra = oerPillW + matPillW + (oerCnt > 0 && matCnt > 0 ? 6 : oerCnt > 0 || matCnt > 0 ? 4 : 0);
             const maxChars = Math.floor((w - 14 - badgeExtra) / 6.3);
             let txt = shortName(it.b.name);
@@ -302,7 +302,7 @@ export function TimelineBandSvg({
                       fill="#1B466E"
                       fontFamily="var(--display)"
                     >
-                      🌐{oerCnt}
+                      OER {oerCnt}
                     </text>
                   </g>
                 )}
@@ -318,7 +318,7 @@ export function TimelineBandSvg({
                       fill="#7A4400"
                       fontFamily="var(--display)"
                     >
-                      📝{matCnt}
+                      Mat. {matCnt}
                     </text>
                   </g>
                 )}
@@ -472,7 +472,7 @@ export function TimelineBandSvg({
         <span><span style={{ color: 'var(--dD)' }}>■</span> offen → explizit</span>
         <span>□ in R1: verteilte Wiederkehr</span>
         {activeSubLaneIds.length > 0 && <span>┄ Parallele Schwimmlinie</span>}
-        {onSelectStep && <span>🌐N = WLO-OER · 📝N = KI-Material · Baustein anklicken zum Auswählen</span>}
+        {onSelectStep && <span>OER N = WLO-Material · Mat. N = KI-Material · Baustein anklicken zum Auswählen</span>}
       </div>
     </div>
   );

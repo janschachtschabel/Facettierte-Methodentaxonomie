@@ -1067,8 +1067,8 @@ function exportArrangementOnePageSheetRoh(
           return `**${shortLabel}:** ${val || ''}${altNote}`;
         })
         .filter(Boolean);
-      const oerNames = (scRow?.oerResources || []).map((o) => `🌐 ${o.title}`);
-      const matNames = genMats.filter((m) => m.stepKey === tr.key).map((m) => `📝 ${m.title}`);
+      const oerNames = (scRow?.oerResources || []).map((o) => `${o.title}`);
+      const matNames = genMats.filter((m) => m.stepKey === tr.key).map((m) => `${m.title}`);
       const matSummary = [...matNames, ...oerNames].length
         ? [...matNames, ...oerNames].join(' · ')
         : tr.materialsAndOer;
@@ -1086,7 +1086,7 @@ function exportArrangementOnePageSheetRoh(
     })
     : scenarioRows.length
       ? scenarioRows.map((r) => {
-        const matNames = r.key ? genMats.filter((m) => m.stepKey === r.key).map((m) => `📝 ${m.title}`) : [];
+        const matNames = r.key ? genMats.filter((m) => m.stepKey === r.key).map((m) => `${m.title}`) : [];
         return {
           orderLabel: r.orderLabel,
           durationMin: r.durationMin,
@@ -1096,7 +1096,7 @@ function exportArrangementOnePageSheetRoh(
           teacher: r.teacherRole,
           learner: r.learnerRole,
           diffLines: r.differentiation.map((d) => `**${d.groupLabel.split(/[\s&(]/)[0]}:** ${d.measure}`),
-          material: [...matNames, ...r.oerResources.map((o) => `🌐 ${o.title}`)].join(' · ') || '–'
+          material: [...matNames, ...r.oerResources.map((o) => `${o.title}`)].join(' · ') || '–'
         };
       })
       : collectUsedBlocks(arr, blocksById).map((b, idx) => ({

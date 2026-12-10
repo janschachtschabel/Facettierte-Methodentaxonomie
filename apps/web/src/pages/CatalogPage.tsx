@@ -18,6 +18,7 @@ import { useKatalogArt } from '../data/useKatalogArten.js';
 import type { ArtId } from '../data/katalogArten.js';
 import '../styles/katalog.css';
 import '../styles/kacheln.css';
+import { Clock, Users } from 'lucide-react';
 
 /** Filter groups by W-field: label and question of the W-field (data/vocab.json → wfelder). */
 const FILTER_GRUPPEN: Record<string, { label: string; frage: string }> = {
@@ -358,7 +359,7 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
         </div>
         <div className="kat-kopf-aktionen">
           <Link to="/" className="btn btn-primary">
-            ✦ Szenario im Baukasten planen
+            Szenario im Baukasten planen
           </Link>
           <Link to="/systematik" className="btn">
             Systematik
@@ -730,9 +731,13 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
                 <div className="method-card-foot">
                   <div className="meta-row">
                     <span>
-                      ⏱ {b.dauerMin}–{b.dauerMax} min
+                      <Clock className="ikon" size={14} strokeWidth={1.5} />
+                      {b.dauerMin}–{b.dauerMax} min
                     </span>
-                    <span>👥 {gruppenspanne(b)}</span>
+                    <span>
+                      <Users className="ikon" size={14} strokeWidth={1.5} />
+                      {gruppenspanne(b)}
+                    </span>
                     <EvidenceBadge grade={grade} />
                   </div>
                   <div style={{ display: 'flex', gap: 6 }}>

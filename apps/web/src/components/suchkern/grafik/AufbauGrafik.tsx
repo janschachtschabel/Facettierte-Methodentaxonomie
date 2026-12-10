@@ -173,7 +173,7 @@ export function AufbauGrafik({ kaesten }: { kaesten: AufbauKasten[] }) {
               strokeDasharray="5 3"
             />
             <text x={bandRahmen.x + BAND_PAD} y={bandRahmen.y + 20} fontSize={12.5} fontWeight={700} className="t2" letterSpacing={0.6}>
-              BEGLEITET VON
+              Begleitet von
             </text>
           </g>
         )}

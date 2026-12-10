@@ -13,6 +13,7 @@
     "@fontsource/barlow-semi-condensed": "^5.1.0",
     "@fontsource/literata": "^5.1.0",
     "katex": "^0.19.1",
+    "lucide-react": "^1.89.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-router-dom": "^7.1.5"

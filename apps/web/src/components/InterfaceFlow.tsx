@@ -37,7 +37,7 @@ export function InterfaceFlow({ baustein, allBlocks, labelOf }: Props) {
       >
         <div className="card" style={{ padding: 12 }}>
           <div style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', marginBottom: 6 }}>
-            VORBEDINGUNGEN
+            Vorbedingungen
           </div>
           {pre.length ? (
             <ul className="chips">
@@ -69,7 +69,7 @@ export function InterfaceFlow({ baustein, allBlocks, labelOf }: Props) {
           {baustein.slot && baustein.slot.length > 0 && (
             <div style={{ marginTop: 8, paddingTop: 8, borderTop: '1px dashed var(--rule)' }}>
               <div style={{ fontFamily: 'var(--display)', fontSize: 12.5, color: 'var(--ink-2)', marginBottom: 4 }}>
-                SLOTS ({baustein.slot.length}):
+                Plätze ({baustein.slot.length}):
               </div>
               <ul className="chips">
                 {baustein.slot.map((s) => (
@@ -89,7 +89,7 @@ export function InterfaceFlow({ baustein, allBlocks, labelOf }: Props) {
 
         <div className="card" style={{ padding: 12 }}>
           <div style={{ fontFamily: 'var(--display)', fontSize: 13, fontWeight: 700, color: 'var(--ink-2)', marginBottom: 6 }}>
-            NACHBEDINGUNGEN
+            Nachbedingungen
           </div>
           {post.length ? (
             <ul className="chips">

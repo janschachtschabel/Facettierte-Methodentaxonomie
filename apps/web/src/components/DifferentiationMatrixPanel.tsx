@@ -914,7 +914,7 @@ export function DifferentiationMatrixPanel({
                     disabled={busyDiff || !llmAvailable}
                     onClick={onRunAiDifferentiate}
                   >
-                    ✨ {busyDiff ? 'Konkretisiere…' : 'Mit KI auf Thema konkretisieren'}
+                    {busyDiff ? 'Konkretisiere…' : 'Mit KI auf Thema konkretisieren'}
                   </button>
                   {Object.keys(aiDiffByStep).length > 0 && (
                     <button type="button" className="btn btn-sm" onClick={applyMatrixToAllPhases}>

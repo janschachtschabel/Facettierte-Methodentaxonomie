@@ -290,7 +290,7 @@ export function PartiturView({
                               title="In Schritt 3 wechseln: WLO-OER suchen oder Material per KI erstellen"
                               onClick={() => onOpenOerForStep(`step-${realIdx}`)}
                             >
-                              🌐 OER / Material →
+                              OER / Material →
                             </button>
                           )}
                         </div>
@@ -545,7 +545,7 @@ export function PartiturView({
                                 className="btn btn-sm btn-primary"
                                 onClick={() => onChange(em.quickFix!.apply(arrangement))}
                               >
-                                ✦ {em.quickFix.label}
+                                {em.quickFix.label}
                               </button>
                             )}
                           </div>

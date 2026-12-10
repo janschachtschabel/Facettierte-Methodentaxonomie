@@ -2515,7 +2515,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
               {llmAvailable ? (
                 <>
                   <button type="button" className={hasFlow ? 'bk-btn' : 'bk-btn bk-btn--haupt'} disabled={busyAi || !canPropose} onClick={() => void runAiTranslate()}>
-                    {busyAi ? 'Vorschlag wird erstellt…' : '✨ Ablauf vorschlagen'}
+                    {busyAi ? 'Vorschlag wird erstellt…' : 'Ablauf vorschlagen'}
                   </button>
                   <button
                     type="button"
@@ -3610,7 +3610,7 @@ function PlannerBaukasten({ neuBegonnen, onNeuBeginnen }: { neuBegonnen: boolean
                       ohneKI={ohneKI}
                       heading="Ablauf mit allen Teilgruppen"
                       lead="Je Teilgruppe eine Spalte: Hinweise zur Anpassung und, wo eingetragen, eine eigene Methode. Mit dem Stift an einer Phase änderst du Hinweise oder wählst selbst eine andere Methode."
-                      editLabel="✏ Hinweise und Methoden bearbeiten"
+                      editLabel="Hinweise und Methoden bearbeiten"
                     />
                   </Abschnitt>
                 </>
