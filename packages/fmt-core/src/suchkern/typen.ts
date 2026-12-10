@@ -329,7 +329,8 @@ export interface EingabeKategorie {
   min_elemente?: number;
   einheit?: string;
   muster?: string;
-  merkmal: string;
+  /** Facetten des Registers (data/fmt4/facetten.json), die die Kategorie füllt; früher F-Codes unter `merkmal`. */
+  facetten?: string[];
   schluessel: string;
   rolle?: string;
   akteur?: string;

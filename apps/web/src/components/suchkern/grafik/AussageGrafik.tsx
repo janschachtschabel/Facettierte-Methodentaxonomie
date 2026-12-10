@@ -1,3 +1,4 @@
+import { useId } from 'react';
 import { GrafikRahmen, TextZeilen, umbrechen, useBreite, zeichenJeZeile } from './gemeinsam.js';
 
 export interface AussageTeil {
@@ -28,6 +29,7 @@ export interface AussageGrafikDaten {
  * Bedeutung. Schmal: die Aussage oben, die Bestandteile darunter.
  */
 export function AussageGrafik({ daten }: { daten: AussageGrafikDaten }) {
+  const titelId = `${useId()}-aussage-titel`;
   const [ref, W] = useBreite();
   const breit = W >= 760;
   const mitteW = breit ? Math.min(300, W * 0.32) : W;
@@ -116,8 +118,8 @@ export function AussageGrafik({ daten }: { daten: AussageGrafikDaten }) {
         </dl>
       }
     >
-      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="aussage-titel">
-        <title id="aussage-titel">
+      <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby={titelId}>
+        <title id={titelId}>
           Anatomie einer Aussage: {daten.methode}, {daten.facetteLabel} = {daten.wert}
         </title>
         <g>

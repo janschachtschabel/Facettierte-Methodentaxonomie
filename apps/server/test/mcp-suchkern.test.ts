@@ -246,6 +246,10 @@ describe('MCP FMT 3.0', () => {
     expect(Object.keys(json.kategorien)).toEqual(Object.keys(vertrag.kategorien));
     expect(json.kategorien.raum).toMatchObject({ typ: 'menge', werte: ['schreibplatz', 'stellflaeche', 'fachausstattung'] });
     expect(json.kategorien.handlung.werte).toBe('vokabular:actions');
+    // Jede Kategorie nennt die Facetten des Registers, die sie füllt (statt der F-Codes von FMT 3).
+    expect(json.kategorien.anzahl.facetten).toEqual(['scenario.group_size']);
+    expect(json.kategorien.stufe.facetten).toEqual(['scenario.sector', 'education.sector']);
+    expect(JSON.stringify(json)).not.toMatch(/"F[0-5][0-9]/);
     const actions = roh('fmt4/vokabulare/actions.json');
     expect(json.lernhandlungen).toHaveLength(actions.terms.length);
     expect(json.lernhandlungen[0]).toEqual({ id: actions.terms[0].id, label: actions.terms[0].pref_label_de, definition: actions.terms[0].definition_de });
@@ -262,6 +266,8 @@ describe('MCP FMT 3.0', () => {
       expect(ansatz).toMatchObject({ id: 'method.approach', label: expect.any(String), traeger: expect.any(String) });
       expect(facets.facetten.some((f: { w_felder?: unknown[] }) => Array.isArray(f.w_felder) && f.w_felder.length)).toBe(true);
       expect(facets.facetten.some((f: { definition?: string }) => f.definition)).toBe(true);
+      // Vorgesehene Szenariofacetten: im Suchvertrag genannt, als kontext im Planungsauftrag nennbar, also auch hier nachschlagbar.
+      expect(facets.szenarioVorgesehen).toContainEqual({ id: 'learner.choice', label: expect.any(String) });
     });
     it('describe_vocabulary mit Facetten-ID liefert ihr Vokabular', async () => {
       const v = (await rufe('describe_vocabulary', { feld: 'performance.action' })).json;

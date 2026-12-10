@@ -111,7 +111,7 @@ export interface SuchkernStore {
   modusStandard: suchkern.SuchkernModus;
   /** Ob alle Katalogangaben ungeprüft sind (aus den Daten abgeleitet); nur dann sagen Texte „alles ungeprüft“. */
   alleUngeprueft: boolean;
-  /** Binnendifferenzierung (E50/F50) mit den Vokabularen actions und capabilities. */
+  /** Binnendifferenzierung mit den Vokabularen actions und capabilities. */
   differenzierung: suchkern.Differenzierungspruefung;
   /** Komposition 3.1 (K1–K16) und Planungsauftrag 3.2 (K17–K19), zustandslos. */
   komposition: suchkern.Komposition31;
@@ -131,7 +131,8 @@ export interface SuchkernStore {
 export function loadSuchkernStore(
   distDataDir: string,
   weiterleitungen: Record<string, string> | undefined,
-  bausteine: ReadonlyArray<{ kennung: string } & suchkern.Baustein32>
+  bausteine: ReadonlyArray<{ kennung: string } & suchkern.Baustein32>,
+  facetten?: readonly string[]
 ): SuchkernStore {
   const data = JSON.parse(fs.readFileSync(path.join(distDataDir, 'suchkern.data.json'), 'utf8')) as suchkern.SuchkernData;
   const bundle = baueSuchkernBundle(data);
@@ -166,7 +167,7 @@ export function loadSuchkernStore(
     alleUngeprueft: suchkern.katalogAlleUngeprueft(data),
     differenzierung: suchkern.erstelleDifferenzierungspruefung({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities') }),
     komposition,
-    auftrag: suchkern.erstelleAuftrag32(kompDaten),
+    auftrag: suchkern.erstelleAuftrag32({ ...kompDaten, ...(facetten ? { facetten } : {}) }),
     katalog31: komposition.bausteineAusDatenbank({ methoden: data.methoden } as never),
     variantenById,
     bedingungen
@@ -440,7 +441,7 @@ export function loadCatalogStore(distDataDir: string): CatalogStore {
     anfrageSchemaJson,
     anfrageSchemaObj: JSON.parse(anfrageSchemaJson) as Record<string, unknown>,
     katalogJsonld: read(path.join('bausteine', 'katalog.jsonld')),
-    suchkern: loadSuchkernStore(distDataDir, bundle.weiterleitungen, bundle.bausteine),
+    suchkern: loadSuchkernStore(distDataDir, bundle.weiterleitungen, bundle.bausteine, fmt4.facettenIds(daten4)),
     fmt4: daten4,
     vokabular: fmt4.createVokabulardienst(daten4, begriffe),
     muster: fmt4.musterAnsicht(JSON.parse(read('muster.data.json')) as fmt4.MusterRegister, {

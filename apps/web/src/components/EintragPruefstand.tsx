@@ -63,7 +63,7 @@ export function EintragPruefstandKarte({ baustein }: { baustein: Baustein }) {
             const text = `${einzahl(p.evidenz.anzahl, "Evidenzaussage", "Evidenzaussagen")}${p.evidenz.besterGrad ? `, höchster Grad ${p.evidenz.besterGrad}` : ""}`;
             return p.evidenz.anzahl > 0 ? (
               <Link
-                to={`/katalog/belege?text=${encodeURIComponent(baustein.name)}`}
+                to={`/katalog/belege?methode=${encodeURIComponent(baustein.kennung)}`}
               >
                 {text}
               </Link>

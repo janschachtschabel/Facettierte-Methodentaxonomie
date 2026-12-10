@@ -98,6 +98,26 @@ describe('Seite Quellen & Belege', () => {
     expect(kacheln(r.container).length).toBe(0);
   });
 
+  it('Filter ?methode= zeigt genau die Aussagen und Quellen dieser Methode, mit Knopf zum Aufheben', () => {
+    const k = aussagen[0]!.kennung;
+    const eigene = aussagen.filter((a) => a.kennung === k).length;
+    const { container, unmount } = zeige(`/katalog/belege?methode=${k}`);
+    expect(kacheln(container).length).toBe(eigene);
+    expect(screen.getByTestId('art-treffer').textContent).toBe(`${eigene} von ${z.aussagen}`);
+    fireEvent.click(screen.getByRole('button', { name: 'Alle Methoden zeigen' }));
+    expect(ort()).not.toContain('methode=');
+    unmount();
+    const mitQuelle = quellen.filter((q) => q.methoden.some((m) => m.kennung === k)).length;
+    const r = zeige(`/katalog/belege?ansicht=quellen&methode=${k}`);
+    expect(kacheln(r.container).length).toBe(mitQuelle);
+  });
+
+  it('Link „Quelle öffnen“ nennt den Titel und das neue Fenster', () => {
+    zeige('/katalog/belege?ansicht=quellen');
+    const q = quellen.find((x) => x.url)!;
+    expect(screen.getAllByRole('link', { name: `Quelle öffnen: ${q.titel} (öffnet in neuem Fenster)` }).length).toBeGreaterThanOrEqual(1);
+  });
+
   it('Quellen: Kacheln je Typ mit Methoden-Links, Felder Grad und Bezug fehlen', () => {
     const erwartet = quellen.filter((q) => q.quelltyp === 'wikipedia').length;
     const { container } = zeige('/katalog/belege?ansicht=quellen&quelltyp=wikipedia');

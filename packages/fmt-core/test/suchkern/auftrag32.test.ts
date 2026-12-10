@@ -230,3 +230,26 @@ describe('Grenzen der App (Review PR 2)', () => {
     expect(fehler(() => pruefe(a({ min: 450, max: 540 }) as Auftrag32))).toContain('Grenze der App');
   });
 });
+
+describe('Auftrag: kontext mit Facetten-ID statt F-Code', () => {
+  const facetten = lies(path.join(DATA, 'fmt4', 'facetten.json'));
+  const ids = [...facetten.methoden_facetten, ...facetten.szenario_facetten, ...facetten.szenario_vorgesehen].map((f: { id: string }) => f.id)
+    .concat(facetten.anfragevertrag.map((f: { facette: string }) => f.facette));
+  const AF = erstelleAuftrag32({ aktionen: begriffe('actions'), faehigkeiten: begriffe('capabilities'), lernfunktionen: begriffe('legacy_learning_functions'), facetten: ids });
+  const mitKontext = (wert: unknown) => ({ text: 'Idee für Bruchrechnung', angaben: [{ feld: 'kontext', wert, stand: 'genannt', beleg: 'Bruchrechnung' }] });
+
+  it('nimmt eine Facetten-ID aus dem Register an und reicht sie ungeprüft weiter', () => {
+    const r = AF.pruefeAuftrag(mitKontext({ facette: 'scenario.topic', wert: 'Bruchrechnung' }), KAT) as Record<string, any>;
+    expect(r.angaben.nicht_geprueft).toContain('scenario.topic: Bruchrechnung');
+  });
+
+  it('weist eine unbekannte Facetten-ID ab', () => {
+    expect(fehler(() => AF.pruefeAuftrag(mitKontext({ facette: 'scenario.gibtsnicht', wert: 1 }), KAT)))
+      .toBe('Angabe kontext: facette (ID aus dem Facettenregister, GET /api/facets) und wert; früher merkmal F01–F55 (AU8)');
+  });
+
+  it('nimmt den früheren F-Code weiter an', () => {
+    const r = AF.pruefeAuftrag(mitKontext({ merkmal: 'F52', wert: 'Bruchrechnung' }), KAT) as Record<string, any>;
+    expect(r.angaben.nicht_geprueft).toContain('F52: Bruchrechnung');
+  });
+});

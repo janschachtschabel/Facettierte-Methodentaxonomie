@@ -24,7 +24,10 @@
     "turnhalle",
     "werkstatt"
    ],
-   "merkmal": "F41+F26",
+   "facetten": [
+    "scenario.room",
+    "scenario.delivery"
+   ],
    "abbildung": "Ortsprofil -> raum (und je nach Ort geraete, netz, teilnahme_ort, wenn nicht genannt)",
    "profile": {
     "klassenraum": {
@@ -197,7 +200,10 @@
     "ueben",
     "wiederholen"
    ],
-   "merkmal": "F08+F28+F47",
+   "facetten": [
+    "method.function",
+    "objective.kind"
+   ],
    "kraft": "rang",
    "abbildung": {
     "einfuehren": [

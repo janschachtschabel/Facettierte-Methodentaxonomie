@@ -129,7 +129,7 @@ function pruefeBeleg(a: any, text: any): void {
   }
 }
 
-function pruefeWert(a: any): void {
+function pruefeWert(a: any, facetten?: ReadonlySet<string>): void {
   const f = a.feld, w = a.wert, ort = `Angabe ${pyStr(a.feld)}`;
   if (f === 'anzahl' || f === 'zeit') {
     const [mi, ma] = spanne(w, ort);
@@ -142,6 +142,11 @@ function pruefeWert(a: any): void {
   } else if ((f === 'ausschluss' || f === 'wunsch') && (!istDict(w) || Object.keys(w).length !== 2 || !hatK(w, 'art') || !hatK(w, 'wert')
     || !(f === 'ausschluss' ? ['baustein', 'sozialform', 'ressource'] : ['baustein']).includes(w.art))) {
     throw new Fehler(`${ort}: art und wert (AU7)`);
+  } else if (f === 'kontext' && istDict(w) && hatK(w, 'facette')) {
+    // Facetten-ID aus dem Register (seit 4.1); der frühere F-Code unter `merkmal` bleibt gültig.
+    if (Object.keys(w).length !== 2 || !hatK(w, 'wert') || typeof w.facette !== 'string' || !(facetten?.has(w.facette) ?? /^[a-z_]+\.[a-z_]+$/.test(w.facette))) {
+      throw new Fehler(`${ort}: facette (ID aus dem Facettenregister, GET /api/facets) und wert; früher merkmal F01–F55 (AU8)`);
+    }
   } else if (f === 'kontext' && (!istDict(w) || Object.keys(w).length !== 2 || !hatK(w, 'merkmal') || !hatK(w, 'wert')
     || !/^F(0[1-9]|[1-4]\d|5[0-5])$/.test(pyStr(hole(w, 'merkmal'))))) {
     throw new Fehler(`${ort}: merkmal F01–F55 und wert (AU8)`);
@@ -172,7 +177,7 @@ interface Angaben {
 }
 
 /** Geprüfte Angaben nach Stand. Widersprüchliche Nennungen gelten als nicht gesichert (AU6). */
-function angaben(auftrag: any): Angaben {
+function angaben(auftrag: any, facetten?: ReadonlySet<string>): Angaben {
   const erlaubt = ['id', 'version', 'text', 'angaben', 'ablauf', 'anpassungen', 'annahmen_bindung'];
   if (!istDict(auftrag) || Object.keys(auftrag).some((k) => !erlaubt.includes(k))) {
     if (auftrag === null || auftrag === undefined || typeof auftrag === 'number' || typeof auftrag === 'boolean') {
@@ -199,7 +204,7 @@ function angaben(auftrag: any): Angaben {
       continue;
     }
     if (!hatK(a, 'wert')) throw new Fehler(`Angabe ${a.feld}: Wert fehlt (AU1)`);
-    pruefeWert(a);
+    pruefeWert(a, facetten);
     if (a.stand === 'angenommen') {
       if (!wahr(hole(a, 'begruendung'))) throw new Fehler(`Angabe ${a.feld}: Annahme ohne Begründung (AU4)`);
       if (MEHRFACH.includes(a.feld)) mehrAnnahme[a.feld].push(a.wert);
@@ -266,6 +271,7 @@ const basisVon = (k: Kat, bid: any) => hole(oder(teil(k, bid), {}), 'basis', bid
 
 export function erstelleAuftrag32(daten: Komposition31Daten): Auftrag32Pruefung {
   const K = erstelleKomposition31Intern(daten);
+  const facetten = daten.facetten ? new Set(daten.facetten) : undefined;
 
   /** Ablauf des Auftrags; ohne Ablauf ein offener Pflichtplatz (K16). Angenommene Bindungen entfallen im gesicherten Stand. */
   function ablaufVon(auftrag: any, ohneAnnahmen: boolean): any {
@@ -845,7 +851,7 @@ export function erstelleAuftrag32(daten: Komposition31Daten): Auftrag32Pruefung 
 
   /** Prüft einen unterschiedlich vollständigen Auftrag. katalog: Kennung -> Baustein. */
   function pruefeAuftrag(auftragEingabe: Auftrag32, katalogEingabe: Katalog31): Record<string, any> {
-    const ang = angaben(auftragEingabe);
+    const ang = angaben(auftragEingabe, facetten);
     const [auftrag, kat] = abschnitte(auftragEingabe, katalogEingabe);
     const stand = auswerten(auftrag, ang, kat, false);
     const annahmen: { feld: string; wert: any }[] = [
@@ -873,7 +879,7 @@ export function erstelleAuftrag32(daten: Komposition31Daten): Auftrag32Pruefung 
       angaben: {
         gesichert: sortiere([...Object.keys(ang.sicher), ...MEHRFACH.filter(fest)]), angenommen: annahmen.map((x) => x.feld),
         egal: ang.egal, unbekannt: ang.unbekannt, widerspruch: sortiere(Object.keys(ang.widerspruch)),
-        nicht_geprueft: [...[...ang.mehr.frei, ...ang.mehr.kontext].map((x) => (typeof x === 'string' ? x : `${pyStr(x.merkmal)}: ${pyStr(x.wert)}`)),
+        nicht_geprueft: [...[...ang.mehr.frei, ...ang.mehr.kontext].map((x) => (typeof x === 'string' ? x : `${pyStr(x.facette ?? x.merkmal)}: ${pyStr(x.wert)}`)),
           ...('vorwissen' in ang.sicher ? [`vorwissen: ${pyStr(ang.sicher.vorwissen)}`] : [])]
       },
       vorschau, pruefbereich: stand.pruefbereich, teilgruppen: stand.teilgruppen, ungepruefte_bausteine: stand.ungepruefte_bausteine,
