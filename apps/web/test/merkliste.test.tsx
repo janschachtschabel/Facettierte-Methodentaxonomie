@@ -67,6 +67,33 @@ describe('Merkliste', () => {
     expect(ort()).toBe(`/vergleich?a=${erste}&b=${zweite}`);
   });
 
+  it('Tabellenansicht: jede Zeile hat „Merken“; gemerkt erscheint die Methode in der Leiste', () => {
+    const { container } = zeige('/katalog/hilfen');
+    fireEvent.click(screen.getByRole('button', { name: 'Tabelle' }));
+    const zeilen = [...container.querySelectorAll('tbody tr')];
+    expect(zeilen.length).toBe(hilfen.length);
+    const knopf = within(zeilen[0] as HTMLElement).getByRole('button', { name: 'Merken' });
+    expect(knopf.getAttribute('aria-pressed')).toBe('false');
+    fireEvent.click(knopf);
+    expect(knopf.getAttribute('aria-pressed')).toBe('true');
+    expect(knopf.textContent).toBe('Gemerkt');
+    expect(screen.getByRole('region', { name: 'Merkliste' }).textContent).toContain('1 gemerkt');
+  });
+
+  it('Methodenseite: „Merken“ statt „Mit anderer Methode vergleichen“; kein Link auf /vergleich ohne Paar', () => {
+    const { container } = zeige(`/methoden/${M1.kennung}`);
+    expect(screen.queryByRole('button', { name: /anderer Methode vergleichen/ })).toBeNull();
+    const knopf = screen.getByRole('button', { name: 'Merken' });
+    fireEvent.click(knopf);
+    expect(knopf.getAttribute('aria-pressed')).toBe('true');
+    expect(knopf.textContent).toBe('Gemerkt');
+    expect(JSON.parse(localStorage.getItem(SCHLUESSEL)!)).toEqual([M1.kennung]);
+    fireEvent.click(knopf);
+    expect(JSON.parse(localStorage.getItem(SCHLUESSEL)!)).toEqual([]);
+    for (const a of container.querySelectorAll('a[href^="/vergleich"]')) expect(a.getAttribute('href')).toMatch(/\?a=.+&b=/);
+    expect(ort()).toBe(`/methoden/${M1.kennung}`);
+  });
+
   it('Bei mehr als zwei: Auswahl von zwei; „Leeren“ räumt auf', () => {
     localStorage.setItem(SCHLUESSEL, JSON.stringify([M1.kennung, M2.kennung, M3.kennung]));
     zeige('/katalog/hilfen');

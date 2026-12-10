@@ -794,13 +794,23 @@ export function CatalogPage({ voreinstellung, art = 'methoden' }: CatalogPagePro
                     <EvidenceBadge grade={search.bestGrade(b)} />
                   </td>
                   <td style={{ whiteSpace: 'nowrap' }}>
-                    {istHilfe(b) ? (
-                      <span className="muted">Hilfe</span>
-                    ) : (
-                      <button type="button" className="btn btn-sm" onClick={() => addToPlanner(b.kennung)}>
-                        + Baukasten
+                    <div style={{ display: 'flex', gap: 6 }}>
+                      <button
+                        type="button"
+                        className="btn btn-sm merken"
+                        aria-pressed={merkliste.kennungen.includes(b.kennung)}
+                        onClick={() => merkliste.umschalten(b.kennung)}
+                      >
+                        {merkliste.kennungen.includes(b.kennung) ? 'Gemerkt' : 'Merken'}
                       </button>
-                    )}
+                      {istHilfe(b) ? (
+                        <span className="muted">Hilfe</span>
+                      ) : (
+                        <button type="button" className="btn btn-sm" onClick={() => addToPlanner(b.kennung)}>
+                          + Baukasten
+                        </button>
+                      )}
+                    </div>
                   </td>
                 </tr>
               ))}
