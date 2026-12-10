@@ -192,6 +192,11 @@ export function DifferentiationPage() {
         <p className="mx-lead">
           Die Binnendifferenzierungsmatrix: Wähle Lernvoraussetzungen oder eine Teilgruppen-Vorlage und sieh, welche Differenzierungsmaßnahmen die Matrix dazu führt.
         </p>
+        <p className="mx-lead">
+          {art.anzahl === null
+            ? '…'
+            : `Die ${art.anzahl} Teilgruppen-Regeln legen fest, wann der Baukasten tauscht oder eine Hilfe ergänzt. Die Matrix darunter führt ${MERKMALE_GESAMT} Lernvoraussetzungen.`}
+        </p>
         <p className="mx-verweis">
           Eine konkrete Stunde planst du im <Link to="/">Baukasten (Schritt Teilgruppen)</Link>.
           {!leer && (

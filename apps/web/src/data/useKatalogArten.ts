@@ -3,7 +3,10 @@ import { useCatalog } from './CatalogContext.js';
 import { useProfile } from './ProfileContext.js';
 import { useSuchdaten } from './SuchdatenContext.js';
 import { useMusterDaten } from './musterDaten.js';
+import { MERKMAL_GRUPPEN } from '../components/matrix/matrixRechnung.js';
 import { KLASSE_GERUEST, katalogArten, type ArtId, type KatalogArt } from './katalogArten.js';
+
+const LERNVORAUSSETZUNGEN = MERKMAL_GRUPPEN.reduce((n, g) => n + g.merkmale.length, 0);
 
 function useArten(musterLaden: boolean): KatalogArt[] {
   const bundle = useCatalog().bundle;
@@ -14,7 +17,7 @@ function useArten(musterLaden: boolean): KatalogArt[] {
   return useMemo(() => {
     const typ = suchkern?.typisierung;
     const istGeruest = suchkern ? (k: string) => typ?.methoden[k]?.klasse === KLASSE_GERUEST : null;
-    return katalogArten({ bundle, muster, profile, istGeruest });
+    return katalogArten({ bundle, muster, profile, istGeruest, lernvoraussetzungen: LERNVORAUSSETZUNGEN });
   }, [bundle, muster, profile, suchkern]);
 }
 

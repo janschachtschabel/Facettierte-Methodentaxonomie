@@ -5,6 +5,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { MemoryRouter, Route, Routes } from 'react-router-dom';
 import { fmt4, type CatalogBundle } from '@fmt/core';
 import { ladeMusterRegister } from '@fmt/core/fmt4-laden';
+import { kennzahlen } from '../src/components/ArtKopf.js';
 import { katalogArten } from '../src/data/katalogArten.js';
 import { Seitenleiste, istBaukastenPfad } from '../src/components/Seitenleiste.js';
 import { Layout } from '../src/components/Layout.js';
@@ -79,7 +80,7 @@ describe('Seitenleiste', () => {
     const namen = within(hauptnav())
       .getAllByRole('link')
       .map((a) => a.querySelector('.lt-name')?.textContent ?? a.textContent);
-    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Facetten', 'Systematik', 'API & MCP']);
+    expect(namen).toEqual(['Szenario-Baukasten', 'Katalog', 'Methoden', 'Quellen & Belege', 'Großformen', 'Hilfen', 'Ablaufmuster', 'Ansätze', 'Teilgruppen', 'Facetten', 'Regeln', 'Systematik', 'API & MCP']);
   });
 
   it('Methoden zeigt die Zahl aus dem Bündel und den Prüfstand im Titel', () => {
@@ -92,6 +93,14 @@ describe('Seitenleiste', () => {
     // Feiner Balken nur dort, wo es einen Prüfstand gibt.
     expect(methodenLink().querySelector('.lt-balken')).not.toBeNull();
     expect(within(hauptnav()).getByRole('link', { name: /^Hilfen/ }).querySelector('.lt-balken')).toBeNull();
+  });
+
+  it('Teilgruppen trägt die Kennzahlen im Titel, Quellen & Belege steht nach Methoden', () => {
+    zeige();
+    const t = ARTEN.find((a) => a.id === 'teilgruppen')!;
+    expect(within(hauptnav()).getByRole('link', { name: /^Teilgruppen/ }).getAttribute('title')).toBe(kennzahlen(t));
+    const namen = within(hauptnav()).getAllByRole('link').map((a) => a.querySelector('.lt-name')?.textContent);
+    expect(namen[namen.indexOf('Methoden') + 1]).toBe('Quellen & Belege');
   });
 
   it('die aktive Seite trägt aria-current="page"', () => {

@@ -52,10 +52,6 @@ a.kachel:focus-visible {
   padding-top: 8px;
   margin-top: auto;
 }
-.kachel-leer {
-  color: var(--ink-2);
-  border-style: dashed;
-}
 .kacheln-hinweis {
   font: 400 13px var(--text);
   color: var(--ink-2);

@@ -1,5 +1,6 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
+import { kennzahlen } from './ArtKopf.js';
 import type { KatalogArt } from '../data/katalogArten.js';
 import type { BaukastenStand } from '../planner/BaukastenStand.js';
 import { useHoeheAlsVariable } from './hoeheAlsVariable.js';
@@ -137,8 +138,9 @@ function BaukastenSchritte({ stand, onGewaehlt }: { stand: BaukastenStand; onGew
 
 function ArtEintrag({ art }: { art: KatalogArt }) {
   const g = art.geprueft;
+  const titel = g?.text ?? (art.einheit && art.anzahl !== null ? kennzahlen(art) : undefined);
   return (
-    <NavLink to={art.pfad} className="lt-eintrag" title={g?.text}>
+    <NavLink to={art.pfad} className="lt-eintrag" title={titel}>
       <span className="lt-name">{art.titel}</span> <span className="lt-zahl">{art.anzahl ?? '…'}</span>
       {g && g.anzahl > 0 && g.von > 0 && (
         <span className="lt-balken" aria-hidden="true">
